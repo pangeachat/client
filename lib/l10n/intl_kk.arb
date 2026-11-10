@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Егер бас тартсаңыз, {course} курсынан шығасыз.",
     "managedByCourse": "{course} арқылы басқарылады",
     "graduatedTitle": "Бітірді",
-    "sessionFinished": "Кеш қалдыңыз! Бұл әрекет аяқталды."
+    "sessionFinished": "Кеш қалдыңыз! Бұл әрекет аяқталды.",
+    "scanQrCodeCameraDenied": "Pangea Chat камераңызды пайдалана алмайды. Оның орнына кодыңызды теріңіз немесе телефон параметрлерінде камераға рұқсат беріңіз."
 }

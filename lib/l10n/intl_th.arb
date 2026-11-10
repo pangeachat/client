@@ -10654,5 +10654,6 @@
     "protectedDeclineLeaves": "หากคุณปฏิเสธ คุณจะออกจาก {course}",
     "managedByCourse": "จัดการโดย {course}",
     "graduatedTitle": "เรียนจบแล้ว",
-    "sessionFinished": "สายเกินไป! กิจกรรมนี้สิ้นสุดลงแล้ว"
+    "sessionFinished": "สายเกินไป! กิจกรรมนี้สิ้นสุดลงแล้ว",
+    "scanQrCodeCameraDenied": "Pangea Chat ไม่สามารถใช้กล้องของคุณได้ โปรดพิมพ์รหัสแทน หรืออนุญาตการเข้าถึงกล้องในการตั้งค่าโทรศัพท์ของคุณ"
 }

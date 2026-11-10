@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Lamun anjeun nolak, anjeun bakal ninggalkeun {course}.",
     "managedByCourse": "Diatur ku {course}",
     "graduatedTitle": "Lulus",
-    "sessionFinished": "Kacida telat! Kagiatan ieu parantos réngsé."
+    "sessionFinished": "Kacida telat! Kagiatan ieu parantos réngsé.",
+    "scanQrCodeCameraDenied": "Pangea Chat teu tiasa nganggo kaméra anjeun. Ketik kode anjeun waé, atanapi kéngingkeun aksés kaméra dina setélan telepon anjeun."
 }

@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Se ricusate, lasciate {course}.",
     "managedByCourse": "Gestitu da {course}",
     "graduatedTitle": "Diplumatu",
-    "sessionFinished": "Troppu tardi! Sta attività hè finita."
+    "sessionFinished": "Troppu tardi! Sta attività hè finita.",
+    "scanQrCodeCameraDenied": "Pangea Chat ùn pò micca aduprà a vostra camera. Scrivite u vostru codice invece, o permettite l'accessu à a camera in i paràmetri di u vostru telefunu."
 }

@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Si recusaveris, {course} relinques.",
     "managedByCourse": "Administratur a {course}",
     "graduatedTitle": "Graduatus",
-    "sessionFinished": "Sero! Haec actio perfecta est."
+    "sessionFinished": "Sero! Haec actio perfecta est.",
+    "scanQrCodeCameraDenied": "Pangea Chat camera tua uti non potest. Codicem tuum potius inscribe, aut aditum camerae in uncinis telephoni tui permitte."
 }

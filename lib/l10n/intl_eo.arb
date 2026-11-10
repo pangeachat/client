@@ -10967,5 +10967,6 @@
     "protectedDeclineLeaves": "Se vi rifuzas, vi forlasos {course}.",
     "managedByCourse": "Administrita de {course}",
     "graduatedTitle": "Diplomiĝis",
-    "sessionFinished": "Tro malfrue! Ĉi tiu agado finiĝis."
+    "sessionFinished": "Tro malfrue! Ĉi tiu agado finiĝis.",
+    "scanQrCodeCameraDenied": "Pangea Chat ne povas uzi vian fotilon. Tajpu vian kodon anstataŭe, aŭ permesu aliron al la fotilo en la agordoj de via telefono."
 }

@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Hvis du avslår, forlater du {course}.",
     "managedByCourse": "Administrert av {course}",
     "graduatedTitle": "Fullført",
-    "sessionFinished": "For sent! Denne aktiviteten er avsluttet."
+    "sessionFinished": "For sent! Denne aktiviteten er avsluttet.",
+    "scanQrCodeCameraDenied": "Pangea Chat kan ikke bruke kameraet ditt. Skriv inn koden din i stedet, eller tillat kameratilgang i telefonens innstillinger."
 }

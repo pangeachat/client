@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "ئەگەر ڕەتی بکەیتەوە، {course} جێدەهێڵیت.",
     "managedByCourse": "لە لایەن {course} بەڕێوەدەبرێت",
     "graduatedTitle": "دەرچوو",
-    "sessionFinished": "درەنگ کەوتیت! ئەم چالاکییە تەواو بوو."
+    "sessionFinished": "درەنگ کەوتیت! ئەم چالاکییە تەواو بوو.",
+    "scanQrCodeCameraDenied": "Pangea Chat ناتوانێت کامێراکەت بەکاربهێنێت. لەبری ئەوە کۆدەکەت بنووسە، یان ڕێگە بە دەستگەیشتن بە کامێرا بدە لە ڕێکخستنەکانی مۆبایلەکەت."
 }

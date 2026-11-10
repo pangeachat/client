@@ -10328,5 +10328,6 @@
     "protectedDeclineLeaves": "إذا رفضت، ستغادر {course}.",
     "managedByCourse": "تتم إدارته بواسطة {course}",
     "graduatedTitle": "تخرجت",
-    "sessionFinished": "فات الأوان! انتهى هذا النشاط."
+    "sessionFinished": "فات الأوان! انتهى هذا النشاط.",
+    "scanQrCodeCameraDenied": "لا يمكن لتطبيق Pangea Chat استخدام الكاميرا. اكتب الرمز بدلاً من ذلك، أو اسمح بالوصول إلى الكاميرا في إعدادات هاتفك."
 }

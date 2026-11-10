@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Yen kowe nolak, kowe bakal ninggalake {course}.",
     "managedByCourse": "Dikelola dening {course}",
     "graduatedTitle": "Lulus",
-    "sessionFinished": "Kasep! Kagiyatan iki wis rampung."
+    "sessionFinished": "Kasep! Kagiyatan iki wis rampung.",
+    "scanQrCodeCameraDenied": "Pangea Chat ora bisa nggunakake kamera sampeyan. Ketik kode sampeyan, utawa ijini akses kamera ing setelan telpon sampeyan."
 }

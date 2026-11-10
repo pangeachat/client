@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Ако одбиете, ќе го напуштите {course}.",
     "managedByCourse": "Управувано од {course}",
     "graduatedTitle": "Дипломиран",
-    "sessionFinished": "Предоцна! Оваа активност е завршена."
+    "sessionFinished": "Предоцна! Оваа активност е завршена.",
+    "scanQrCodeCameraDenied": "Pangea Chat не може да ја користи вашата камера. Внесете го вашиот код наместо тоа или дозволете пристап до камерата во поставките на телефонот."
 }

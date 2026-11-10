@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Idan ka/ki ƙi, za ka/ki bar {course}.",
     "managedByCourse": "An sarrafa shi ta {course}",
     "graduatedTitle": "An kammala karatu",
-    "sessionFinished": "Ya yi latti! Wannan aikin ya ƙare."
+    "sessionFinished": "Ya yi latti! Wannan aikin ya ƙare.",
+    "scanQrCodeCameraDenied": "Pangea Chat ba zai iya amfani da kyamararka ba. Rubuta lambar ka a maimakon haka, ko kuma ka ba da damar shiga kyamara a cikin saitunan wayarka."
 }

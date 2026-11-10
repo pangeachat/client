@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Ọ bụrụ na ị jụ, ị ga-ahapụ {course}.",
     "managedByCourse": "{course} na-elekọta ya",
     "graduatedTitle": "Gụsịrị akwụkwọ",
-    "sessionFinished": "Oge agafeela! Ihe omume a agwụla."
+    "sessionFinished": "Oge agafeela! Ihe omume a agwụla.",
+    "scanQrCodeCameraDenied": "Pangea Chat enweghị ike iji igwefoto gị. Tinye koodu gị kama, ma ọ bụ kwe ka igwefoto nweta ohere na ntọala ekwentị gị."
 }

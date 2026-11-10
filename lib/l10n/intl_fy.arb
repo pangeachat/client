@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "As jo wegerje, ferlitte jo {course}.",
     "managedByCourse": "Beheard troch {course}",
     "graduatedTitle": "Ofstudearre",
-    "sessionFinished": "Te let! Dizze aktiviteit is dien."
+    "sessionFinished": "Te let! Dizze aktiviteit is dien.",
+    "scanQrCodeCameraDenied": "Pangea Chat kin jo kamera net brûke. Fier jo koade yn, of tastean tagong ta de kamera yn de ynstellings fan jo tillefoan."
 }

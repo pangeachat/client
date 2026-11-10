@@ -10540,5 +10540,6 @@
     "protectedDeclineLeaves": "Om du tackar nej lämnar du {course}.",
     "managedByCourse": "Hanteras av {course}",
     "graduatedTitle": "Utexaminerad",
-    "sessionFinished": "För sent! Den här aktiviteten är avslutad."
+    "sessionFinished": "För sent! Den här aktiviteten är avslutad.",
+    "scanQrCodeCameraDenied": "Pangea Chat kan inte använda din kamera. Skriv in din kod istället, eller tillåt kameraåtkomst i telefonens inställningar."
 }

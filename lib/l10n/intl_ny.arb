@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Ngati mukana, muchoka mu {course}.",
     "managedByCourse": "Ikuyang'aniridwa ndi {course}",
     "graduatedTitle": "Wamaliza Maphunziro",
-    "sessionFinished": "Kwachedwa! Ntchito iyi yatha."
+    "sessionFinished": "Kwachedwa! Ntchito iyi yatha.",
+    "scanQrCodeCameraDenied": "Pangea Chat singagwiritse ntchito kamera yanu. Lembani nambala yanu m'malo mwake, kapena lolani kamera kugwiritsidwa ntchito mu zoikamo za foni yanu."
 }

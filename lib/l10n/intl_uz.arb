@@ -10029,5 +10029,6 @@
     "protectedDeclineLeaves": "Agar rad etsangiz, {course} kursini tark etasiz.",
     "managedByCourse": "{course} tomonidan boshqariladi",
     "graduatedTitle": "Bitirgan",
-    "sessionFinished": "Juda kech! Bu mashg'ulot tugadi."
+    "sessionFinished": "Juda kech! Bu mashg'ulot tugadi.",
+    "scanQrCodeCameraDenied": "Pangea Chat kamerangizdan foydalana olmaydi. Buning oʻrniga kodingizni tering yoki telefoningiz sozlamalarida kamera ruxsatini bering."
 }

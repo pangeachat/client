@@ -10062,5 +10062,6 @@
     "protectedDeclineLeaves": "Jos kieltäydyt, poistut kurssilta {course}.",
     "managedByCourse": "Hallinnoi {course}",
     "graduatedTitle": "Valmistunut",
-    "sessionFinished": "Liian myöhäistä! Tämä aktiviteetti on päättynyt."
+    "sessionFinished": "Liian myöhäistä! Tämä aktiviteetti on päättynyt.",
+    "scanQrCodeCameraDenied": "Pangea Chat ei voi käyttää kameraasi. Kirjoita koodi sen sijaan tai salli kameran käyttö puhelimen asetuksista."
 }

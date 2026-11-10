@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Haddii aad diido, waxaad ka bixi doontaa {course}.",
     "managedByCourse": "Waxaa maamula {course}",
     "graduatedTitle": "Qalinjabiyay",
-    "sessionFinished": "Waa goor dambe! Hawshan waa la dhammeeyay."
+    "sessionFinished": "Waa goor dambe! Hawshan waa la dhammeeyay.",
+    "scanQrCodeCameraDenied": "Pangea Chat ma isticmaali karo kamaradaada. Ku qor koodhkaaga, ama u oggolow kamarada in la isticmaalo goobaha taleefankaaga."
 }

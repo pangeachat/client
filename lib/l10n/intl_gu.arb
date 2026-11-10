@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "જો તમે ના પાડશો, તો તમે {course} છોડી દેશો.",
     "managedByCourse": "{course} દ્વારા સંચાલિત",
     "graduatedTitle": "ગ્રેજ્યુએટ થયા",
-    "sessionFinished": "ઘણું મોડું! આ પ્રવૃત્તિ સમાપ્ત થઈ ગઈ છે."
+    "sessionFinished": "ઘણું મોડું! આ પ્રવૃત્તિ સમાપ્ત થઈ ગઈ છે.",
+    "scanQrCodeCameraDenied": "Pangea Chat તમારા કૅમેરાનો ઉપયોગ કરી શકતું નથી. તેના બદલે તમારો કોડ ટાઇપ કરો અથવા તમારા ફોનની સેટિંગ્સમાં કૅમેરા ઍક્સેસની મંજૂરી આપો."
 }

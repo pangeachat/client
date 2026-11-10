@@ -10377,5 +10377,6 @@
     "protectedDeclineLeaves": "Si vous refusez, vous quitterez {course}.",
     "managedByCourse": "Géré par {course}",
     "graduatedTitle": "Diplômé",
-    "sessionFinished": "Trop tard ! Cette activité est terminée."
+    "sessionFinished": "Trop tard ! Cette activité est terminée.",
+    "scanQrCodeCameraDenied": "Pangea Chat ne peut pas utiliser votre appareil photo. Saisissez votre code à la place ou autorisez l'accès à l'appareil photo dans les réglages de votre téléphone."
 }

@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Jekk tirrifjuta, titlaq minn {course}.",
     "managedByCourse": "Immaniġġjat minn {course}",
     "graduatedTitle": "Ggradwat",
-    "sessionFinished": "Tard wisq! Din l-attività spiċċat."
+    "sessionFinished": "Tard wisq! Din l-attività spiċċat.",
+    "scanQrCodeCameraDenied": "Pangea Chat ma jistax juża l-kamera tiegħek. Daħħal il-kodiċi tiegħek minflok, jew ħalli l-aċċess għall-kamera fis-settings tat-telefon tiegħek."
 }

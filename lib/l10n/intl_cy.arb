@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Os byddwch chi'n gwrthod, byddwch chi'n gadael {course}.",
     "managedByCourse": "Wedi'i reoli gan {course}",
     "graduatedTitle": "Wedi Graddio",
-    "sessionFinished": "Rhy hwyr! Mae'r gweithgaredd hwn wedi dod i ben."
+    "sessionFinished": "Rhy hwyr! Mae'r gweithgaredd hwn wedi dod i ben.",
+    "scanQrCodeCameraDenied": "Ni all Pangea Chat ddefnyddio'ch camera. Teipiwch eich cod yn lle hynny, neu caniatewch fynediad i'r camera yn gosodiadau eich ffôn."
 }

@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "নখোয়না ডিক্লাইন তৌরবদি, নখোয়না {course} থাদোক্কনি।",
     "managedByCourse": "{course} না মেনেজ তৌরি",
     "graduatedTitle": "গ্রাজুয়েট ওইখ্রে",
-    "sessionFinished": "হাওবা থোকখ্রে! হায়রিবা থবক অসি লোইখ্রে।"
+    "sessionFinished": "হাওবা থোকখ্রে! হায়রিবা থবক অসি লোইখ্রে।",
+    "scanQrCodeCameraDenied": "Pangea Chat-na nanggi camera sijinnaba ngamde. Adudagi nanggi code type tou, nattraga nanggi phone-gi setting-ta camera sijinnaba yaba tou."
 }

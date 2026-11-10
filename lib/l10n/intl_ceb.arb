@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Kung imong isalikway, mobiya ka sa {course}.",
     "managedByCourse": "Gidumala sa {course}",
     "graduatedTitle": "Nakamatuod",
-    "sessionFinished": "Ulahi na! Nahuman na kini nga kalihokan."
+    "sessionFinished": "Ulahi na! Nahuman na kini nga kalihokan.",
+    "scanQrCodeCameraDenied": "Dili magamit sa Pangea Chat ang imong camera. I-type na lang ang imong code, o tugoti ang pag-access sa camera sa settings sa imong telepono."
 }

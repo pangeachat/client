@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Inā ʻoe e hōʻole, e haʻalele ʻoe iā {course}.",
     "managedByCourse": "Hoʻokele ʻia e {course}",
     "graduatedTitle": "Puka",
-    "sessionFinished": "Ua lohi! Ua pau kēia hana."
+    "sessionFinished": "Ua lohi! Ua pau kēia hana.",
+    "scanQrCodeCameraDenied": "ʻAʻole hiki iā Pangea Chat ke hoʻohana i kāu pahupaʻi kiʻi. E kikokiko i kāu code, a i ʻole e ʻae i ke komo ʻana o ka pahupaʻi kiʻi ma nā hoʻonohonoho o kāu kelepona."
 }

@@ -10025,5 +10025,6 @@
     "protectedDeclineLeaves": "Als je weigert, verlaat je {course}.",
     "managedByCourse": "Beheerd door {course}",
     "graduatedTitle": "Afgestudeerd",
-    "sessionFinished": "Te laat! Deze activiteit is afgelopen."
+    "sessionFinished": "Te laat! Deze activiteit is afgelopen.",
+    "scanQrCodeCameraDenied": "Pangea Chat kan uw camera niet gebruiken. Typ uw code in, of sta cameratoegang toe in de instellingen van uw telefoon."
 }

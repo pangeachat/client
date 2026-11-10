@@ -10025,5 +10025,6 @@
     "protectedDeclineLeaves": "Ja atteiksieties, jūs pametīsiet {course}.",
     "managedByCourse": "Pārvalda {course}",
     "graduatedTitle": "Absolvējis",
-    "sessionFinished": "Par vēlu! Šī aktivitāte ir beigusies."
+    "sessionFinished": "Par vēlu! Šī aktivitāte ir beigusies.",
+    "scanQrCodeCameraDenied": "Pangea Chat nevar izmantot jūsu kameru. Tā vietā ievadiet kodu vai atļaujiet piekļuvi kamerai tālruņa iestatījumos."
 }

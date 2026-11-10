@@ -10025,5 +10025,6 @@
     "protectedDeclineLeaves": "Se rexeitas, abandonarás {course}.",
     "managedByCourse": "Xestionado por {course}",
     "graduatedTitle": "Graduado",
-    "sessionFinished": "Demasiado tarde! Esta actividade rematou."
+    "sessionFinished": "Demasiado tarde! Esta actividade rematou.",
+    "scanQrCodeCameraDenied": "Pangea Chat non pode usar a túa cámara. Introduce o teu código manualmente ou permite o acceso á cámara na configuración do teu teléfono."
 }

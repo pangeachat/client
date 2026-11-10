@@ -10025,5 +10025,6 @@
     "protectedDeclineLeaves": "Uko egiten baduzu, {course} ikastarotik aterako zara.",
     "managedByCourse": "{course} ikastaroak kudeatua",
     "graduatedTitle": "Graduatua",
-    "sessionFinished": "Beranduegi! Jarduera hau amaitu da."
+    "sessionFinished": "Beranduegi! Jarduera hau amaitu da.",
+    "scanQrCodeCameraDenied": "Pangea Chat-ek ezin du zure kamera erabili. Idatzi zure kodea, edo baimendu kameraren sarbidea telefonoaren ezarpenetan."
 }

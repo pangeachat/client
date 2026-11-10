@@ -10022,5 +10022,6 @@
     "protectedDeclineLeaves": "Kui keeldud, lahkud kursuselt {course}.",
     "managedByCourse": "Haldab {course}",
     "graduatedTitle": "Lõpetanud",
-    "sessionFinished": "Liiga hilja! See tegevus on lõppenud."
+    "sessionFinished": "Liiga hilja! See tegevus on lõppenud.",
+    "scanQrCodeCameraDenied": "Pangea Chat ei saa teie kaamerat kasutada. Sisestage kood käsitsi või lubage kaamera juurdepääs telefoni seadetes."
 }

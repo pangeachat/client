@@ -10654,5 +10654,6 @@
     "protectedDeclineLeaves": "Má dhiúltaíonn tú, fágfaidh tú {course}.",
     "managedByCourse": "Bainistithe ag {course}",
     "graduatedTitle": "Céimnithe",
-    "sessionFinished": "Ró-dhéanach! Tá an ghníomhaíocht seo críochnaithe."
+    "sessionFinished": "Ró-dhéanach! Tá an ghníomhaíocht seo críochnaithe.",
+    "scanQrCodeCameraDenied": "Ní féidir le Pangea Chat do cheamara a úsáid. Clóscríobh do chód ina ionad, nó ceadaigh rochtain ar an gceamara i socruithe do ghutháin."
 }

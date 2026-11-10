@@ -10967,5 +10967,6 @@
     "protectedDeclineLeaves": "Ak odmietnete, opustíte kurz {course}.",
     "managedByCourse": "Spravuje kurz {course}",
     "graduatedTitle": "Absolvované",
-    "sessionFinished": "Príliš neskoro! Táto aktivita sa skončila."
+    "sessionFinished": "Príliš neskoro! Táto aktivita sa skončila.",
+    "scanQrCodeCameraDenied": "Pangea Chat nemôže používať váš fotoaparát. Zadajte kód namiesto toho, alebo povoľte prístup k fotoaparátu v nastaveniach telefónu."
 }

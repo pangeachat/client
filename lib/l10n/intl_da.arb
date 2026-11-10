@@ -10942,5 +10942,6 @@
     "protectedDeclineLeaves": "Hvis du afviser, forlader du {course}.",
     "managedByCourse": "Administreret af {course}",
     "graduatedTitle": "Færdiguddannet",
-    "sessionFinished": "For sent! Denne aktivitet er afsluttet."
+    "sessionFinished": "For sent! Denne aktivitet er afsluttet.",
+    "scanQrCodeCameraDenied": "Pangea Chat kan ikke bruge dit kamera. Indtast din kode i stedet, eller tillad kameraadgang i din telefons indstillinger."
 }

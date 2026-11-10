@@ -10997,5 +10997,6 @@
     "protectedDeclineLeaves": "Если вы отклоните, то покинете курс «{course}».",
     "managedByCourse": "Управляется курсом «{course}»",
     "graduatedTitle": "Курс завершен",
-    "sessionFinished": "Слишком поздно! Это занятие завершено."
+    "sessionFinished": "Слишком поздно! Это занятие завершено.",
+    "scanQrCodeCameraDenied": "Pangea Chat не может использовать вашу камеру. Введите код вручную или разрешите доступ к камере в настройках телефона."
 }

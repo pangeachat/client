@@ -10803,5 +10803,6 @@
     "protectedDeclineLeaves": "Jei atsisakysite, paliksite {course} kursą.",
     "managedByCourse": "Valdo {course}",
     "graduatedTitle": "Baigėte",
-    "sessionFinished": "Per vėlu! Ši veikla baigėsi."
+    "sessionFinished": "Per vėlu! Ši veikla baigėsi.",
+    "scanQrCodeCameraDenied": "„Pangea Chat“ negali naudoti jūsų kameros. Įveskite kodą arba leiskite prieigą prie kameros telefono nustatymuose."
 }
