@@ -2532,7 +2532,9 @@
     "approvalRequired": "Persetujuan diperyogikeun",
     "courseAccessPublicDesc": "Saha waé tiasa milarian sareng ngagabung kana kursus ieu.",
     "courseAccessApprovalRequiredDesc": "Saha waé tiasa milarian kursus ieu sareng nyuhunkeun ngagabung. Anjeun nyatujuan unggal paménta.",
-    "courseAccessPrivateDesc": "Ngan jalma anu gaduh uleman atanapi kode kursus anjeun anu tiasa ngagabung. Kursus ieu henteu muncul dina pamilarian.",
+    "courseAccessPrivateDesc": "Kursus ieu moal muncul dina pamilarian. Jalma-jalma ngagabung nganggo uleman anjeun atanapi kode kursus.",
     "courseAccessCodeNote": "Murid anu gaduh kode kursus anjeun atanapi uleman tiasa langsung ngagabung, naon waé anu anjeun pilih.",
-    "requireAnalyticsAccessSummary": "Murid ngabagikeun kamajuan diajarna ka anjeun nalika aranjeunna ngagabung."
+    "requireAnalyticsAccessSummary": "Murid ngabagikeun kamajuan diajarna ka anjeun nalika aranjeunna ngagabung.",
+    "courseAccessProtected": "Ditangtayungan",
+    "courseAccessProtectedDesc": "Pikeun murid-murid pangajar. Kursus ieu ngatur akun maranéhanana. Atur ti dasbor pangajar."
 }

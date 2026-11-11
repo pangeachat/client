@@ -10104,7 +10104,9 @@
     "approvalRequired": "Jóváhagyás szükséges",
     "courseAccessPublicDesc": "Bárki megtalálhatja és csatlakozhat ehhez a kurzushoz.",
     "courseAccessApprovalRequiredDesc": "Bárki megtalálhatja ezt a kurzust, és kérheti a csatlakozást. Ön hagyja jóvá az egyes kéréseket.",
-    "courseAccessPrivateDesc": "Csak azok csatlakozhatnak, akiknek van meghívójuk vagy kurzuskódjuk. A kurzus nem jelenik meg a keresésben.",
+    "courseAccessPrivateDesc": "A kurzus nem jelenik meg a keresésben. Az emberek a meghívóddal vagy a kurzuskódoddal csatlakoznak.",
     "courseAccessCodeNote": "A kurzuskóddal vagy meghívóval rendelkező diákok azonnal csatlakozhatnak, bármit is választ.",
-    "requireAnalyticsAccessSummary": "A diákok megosztják veled a tanulási folyamatukat, amikor csatlakoznak."
+    "requireAnalyticsAccessSummary": "A diákok megosztják veled a tanulási folyamatukat, amikor csatlakoznak.",
+    "courseAccessProtected": "Védett",
+    "courseAccessProtectedDesc": "Oktató saját diákjai számára. A kurzus kezeli a fiókjaikat. Beállítás az oktatói irányítópultról."
 }

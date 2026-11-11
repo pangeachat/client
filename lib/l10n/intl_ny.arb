@@ -2532,7 +2532,9 @@
     "approvalRequired": "Kuvomerezedwa kofunikira",
     "courseAccessPublicDesc": "Aliyense angapeze ndi kulowa maphunzirowa.",
     "courseAccessApprovalRequiredDesc": "Aliyense angapeze maphunzirowa ndikupempha kulowa. Inu mumavomereza pempho lililonse.",
-    "courseAccessPrivateDesc": "Anthu okhawo omwe ali ndi kuitana kwanu kapena nambala ya maphunzirowa ndi omwe angalowe. Maphunzirowa saonekera pakufufuza.",
+    "courseAccessPrivateDesc": "Maphunzirowa sapezeka mukafufuza. Anthu amalowa ndi kuitana kwanu kapena nambala ya maphunziro.",
     "courseAccessCodeNote": "Ophunzira omwe ali ndi nambala yanu ya maphunziro kapena kuitana angalowe nthawi yomweyo, ziribe kanthu zomwe mwasankha.",
-    "requireAnalyticsAccessSummary": "Ophunzira amagawana nanu momwe akupitira patsogolo pakuphunzira akalowa nawo."
+    "requireAnalyticsAccessSummary": "Ophunzira amagawana nanu momwe akupitira patsogolo pakuphunzira akalowa nawo.",
+    "courseAccessProtected": "Otetezedwa",
+    "courseAccessProtectedDesc": "Kwa ophunzira a mphunzitsi. Maphunzirowa amayang'anira maakaunti awo. Konzani kuchokera pa dashboard ya mphunzitsi."
 }

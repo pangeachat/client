@@ -10489,7 +10489,9 @@
     "approvalRequired": "Vyžadováno schválení",
     "courseAccessPublicDesc": "Kdokoli může tento kurz najít a připojit se k němu.",
     "courseAccessApprovalRequiredDesc": "Kdokoli může tento kurz najít a požádat o připojení. Každou žádost schválíte.",
-    "courseAccessPrivateDesc": "Připojit se mohou pouze lidé s vaší pozvánkou nebo kódem kurzu. Kurz se nezobrazuje ve vyhledávání.",
+    "courseAccessPrivateDesc": "Kurz se nezobrazuje ve vyhledávání. Lidé se připojí pomocí vaší pozvánky nebo kódu kurzu.",
     "courseAccessCodeNote": "Studenti s kódem kurzu nebo pozvánkou se mohou připojit okamžitě, bez ohledu na to, co si vyberete.",
-    "requireAnalyticsAccessSummary": "Studenti s vámi sdílí svůj pokrok v učení, když se připojí."
+    "requireAnalyticsAccessSummary": "Studenti s vámi sdílí svůj pokrok v učení, když se připojí.",
+    "courseAccessProtected": "Chráněno",
+    "courseAccessProtectedDesc": "Pro vlastní studenty pedagoga. Kurz spravuje jejich účty. Nastavte z panelu pedagoga."
 }

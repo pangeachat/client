@@ -2532,7 +2532,9 @@
     "approvalRequired": "Idhini inahitajika",
     "courseAccessPublicDesc": "Mtu yeyote anaweza kupata na kujiunga na kozi hii.",
     "courseAccessApprovalRequiredDesc": "Mtu yeyote anaweza kupata kozi hii na kuomba kujiunga. Unaidhinisha kila ombi.",
-    "courseAccessPrivateDesc": "Ni watu tu walio na mwaliko wako au msimbo wa kozi wanaoweza kujiunga. Kozi haionekani kwenye utafutaji.",
+    "courseAccessPrivateDesc": "Kozi haionekani kwenye utafutaji. Watu hujiunga kwa mwaliko wako au msimbo wa kozi.",
     "courseAccessCodeNote": "Wanafunzi walio na msimbo wako wa kozi au mwaliko wanaweza kujiunga mara moja, bila kujali unachochagua.",
-    "requireAnalyticsAccessSummary": "Wanafunzi hushiriki maendeleo yao ya kujifunza nawe wanapojiunga."
+    "requireAnalyticsAccessSummary": "Wanafunzi hushiriki maendeleo yao ya kujifunza nawe wanapojiunga.",
+    "courseAccessProtected": "Imelindwa",
+    "courseAccessProtectedDesc": "Kwa wanafunzi wa mwalimu mwenyewe. Kozi inasimamia akaunti zao. Weka kutoka kwenye dashibodi ya mwalimu."
 }

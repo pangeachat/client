@@ -2532,7 +2532,9 @@
     "approvalRequired": "Potrebno odobrenje",
     "courseAccessPublicDesc": "Svako može pronaći i pridružiti se ovom kursu.",
     "courseAccessApprovalRequiredDesc": "Svako može pronaći ovaj kurs i zatražiti pridruživanje. Vi odobravate svaki zahtjev.",
-    "courseAccessPrivateDesc": "Samo se osobe s vašom pozivnicom ili kodom kursa mogu pridružiti. Kurs se ne pojavljuje u pretrazi.",
+    "courseAccessPrivateDesc": "Kurs se ne pojavljuje u pretrazi. Ljudi se pridružuju putem vaše pozivnice ili koda kursa.",
     "courseAccessCodeNote": "Studenti s vašim kodom kursa ili pozivnicom mogu se odmah pridružiti, bez obzira na vaš izbor.",
-    "requireAnalyticsAccessSummary": "Učenici dijele svoj napredak u učenju s vama kada se pridruže."
+    "requireAnalyticsAccessSummary": "Učenici dijele svoj napredak u učenju s vama kada se pridruže.",
+    "courseAccessProtected": "Zaštićeno",
+    "courseAccessProtectedDesc": "Za vlastite učenike edukatora. Kurs upravlja njihovim računima. Postavlja se sa kontrolne table edukatora."
 }

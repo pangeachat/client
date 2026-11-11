@@ -2532,7 +2532,9 @@
     "approvalRequired": "Kërkohet miratim",
     "courseAccessPublicDesc": "Kushdo mund ta gjejë dhe t'i bashkohet këtij kursi.",
     "courseAccessApprovalRequiredDesc": "Kushdo mund ta gjejë këtë kurs dhe të kërkojë të bashkohet. Ju miratoni çdo kërkesë.",
-    "courseAccessPrivateDesc": "Vetëm personat me ftesën ose kodin tuaj të kursit mund të bashkohen. Kursi nuk shfaqet në kërkim.",
+    "courseAccessPrivateDesc": "Kursi nuk shfaqet në kërkim. Njerëzit bashkohen me ftesën ose kodin tuaj të kursit.",
     "courseAccessCodeNote": "Studentët me kodin e kursit ose një ftesë mund të bashkohen menjëherë, pavarësisht se çfarë zgjidhni.",
-    "requireAnalyticsAccessSummary": "Studentët ndajnë progresin e tyre të të nxënit me ju kur bashkohen."
+    "requireAnalyticsAccessSummary": "Studentët ndajnë progresin e tyre të të nxënit me ju kur bashkohen.",
+    "courseAccessProtected": "Mbrojtur",
+    "courseAccessProtectedDesc": "Për studentët e vetë edukatorit. Kursi menaxhon llogaritë e tyre. Konfigurohet nga paneli i edukatorit."
 }

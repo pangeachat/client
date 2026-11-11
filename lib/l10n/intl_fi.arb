@@ -10038,7 +10038,9 @@
     "approvalRequired": "Hyväksyntä vaaditaan",
     "courseAccessPublicDesc": "Kuka tahansa voi löytää ja liittyä tälle kurssille.",
     "courseAccessApprovalRequiredDesc": "Kuka tahansa voi löytää tämän kurssin ja pyytää liittymistä. Hyväksyt jokaisen pyynnön.",
-    "courseAccessPrivateDesc": "Vain henkilöt, joilla on kutsusi tai kurssikoodisi, voivat liittyä. Kurssi ei näy haussa.",
+    "courseAccessPrivateDesc": "Kurssi ei näy haussa. Ihmiset liittyvät kutsullasi tai kurssikoodillasi.",
     "courseAccessCodeNote": "Opiskelijat, joilla on kurssikoodisi tai kutsu, voivat liittyä heti, riippumatta valinnastasi.",
-    "requireAnalyticsAccessSummary": "Oppilaat jakavat oppimisen edistymisensä kanssasi liittyessään."
+    "requireAnalyticsAccessSummary": "Oppilaat jakavat oppimisen edistymisensä kanssasi liittyessään.",
+    "courseAccessProtected": "Suojattu",
+    "courseAccessProtectedDesc": "Opettajan omille opiskelijoille. Kurssi hallinnoi heidän tilejään. Määritä opettajan hallintapaneelista."
 }

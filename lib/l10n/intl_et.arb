@@ -9998,7 +9998,9 @@
     "approvalRequired": "Vajalik on heakskiit",
     "courseAccessPublicDesc": "Igaüks saab selle kursuse leida ja sellega liituda.",
     "courseAccessApprovalRequiredDesc": "Igaüks saab selle kursuse leida ja liitumist paluda. Teie kinnitate iga taotluse.",
-    "courseAccessPrivateDesc": "Ainult teie kutse või kursuse koodiga inimesed saavad liituda. Kursus ei ilmu otsingutulemustes.",
+    "courseAccessPrivateDesc": "Kursus ei ilmu otsingus. Inimesed liituvad sinu kutse või kursuse koodiga.",
     "courseAccessCodeNote": "Õpilased, kellel on teie kursuse kood või kutse, saavad kohe liituda, olenemata teie valikust.",
-    "requireAnalyticsAccessSummary": "Õpilased jagavad sinuga oma õppimise edenemist, kui nad liituvad."
+    "requireAnalyticsAccessSummary": "Õpilased jagavad sinuga oma õppimise edenemist, kui nad liituvad.",
+    "courseAccessProtected": "Kaitstud",
+    "courseAccessProtectedDesc": "Õpetaja enda õpilastele. Kursus haldab nende kontosid. Seadistatakse õpetaja juhtpaneelilt."
 }

@@ -2532,7 +2532,9 @@
     "approvalRequired": "Ilaina ny fankatoavana",
     "courseAccessPublicDesc": "Afaka mahita sy miditra amin'ity taranja ity ny rehetra.",
     "courseAccessApprovalRequiredDesc": "Afaka mahita ity taranja ity ny rehetra ary mangataka hiditra. Ianao no mankatoa ny fangatahana tsirairay.",
-    "courseAccessPrivateDesc": "Ireo olona manana fanasana na kaody taranja avy aminao ihany no afaka miditra. Tsy hiseho amin'ny fikarohana ity taranja ity.",
+    "courseAccessPrivateDesc": "Tsy miseho amin'ny fikarohana ilay taranja. Miditra amin'ny alalan'ny fanasanao na kaody taranja ny olona.",
     "courseAccessCodeNote": "Afaka miditra avy hatrany ny mpianatra manana ny kaody taranjao na fanasana, na inona na inona safidinao.",
-    "requireAnalyticsAccessSummary": "Mizara ny fivoaran'ny fianarany aminao ny mpianatra rehefa miditra."
+    "requireAnalyticsAccessSummary": "Mizara ny fivoaran'ny fianarany aminao ny mpianatra rehefa miditra.",
+    "courseAccessProtected": "Voaaro",
+    "courseAccessProtectedDesc": "Ho an'ny mpianatry ny mpampianatra manokana. Ny taranja no mitantana ny kaontiny. Apetraka avy amin'ny dashboard an'ny mpampianatra."
 }

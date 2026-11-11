@@ -2532,7 +2532,9 @@
     "approvalRequired": "Butuh persetujuan",
     "courseAccessPublicDesc": "Sapa wae bisa nemokake lan gabung kursus iki.",
     "courseAccessApprovalRequiredDesc": "Sapa wae bisa nemokake kursus iki lan njaluk gabung. Sampeyan nyetujoni saben panjaluk.",
-    "courseAccessPrivateDesc": "Mung wong sing duwe undhangan utawa kode kursus sampeyan sing bisa gabung. Kursus iki ora katon ing panelusuran.",
+    "courseAccessPrivateDesc": "Kursus ora katon ing panelusuran. Wong-wong gabung nganggo undhangan utawa kode kursus sampeyan.",
     "courseAccessCodeNote": "Siswa sing duwe kode kursus utawa undhangan sampeyan bisa langsung gabung, apa wae sing sampeyan pilih.",
-    "requireAnalyticsAccessSummary": "Siswa nuduhake kemajuan sinau karo sampeyan nalika gabung."
+    "requireAnalyticsAccessSummary": "Siswa nuduhake kemajuan sinau karo sampeyan nalika gabung.",
+    "courseAccessProtected": "Dilindungi",
+    "courseAccessProtectedDesc": "Kanggo siswa pendidik dhewe. Kursus ngatur akun-akun kasebut. Disiyapake saka dasbor pendidik."
 }

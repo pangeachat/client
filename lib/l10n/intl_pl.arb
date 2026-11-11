@@ -10086,7 +10086,9 @@
     "approvalRequired": "Wymagana zgoda",
     "courseAccessPublicDesc": "Każdy może znaleźć ten kurs i dołączyć do niego.",
     "courseAccessApprovalRequiredDesc": "Każdy może znaleźć ten kurs i poprosić o dołączenie. Ty zatwierdzasz każde zgłoszenie.",
-    "courseAccessPrivateDesc": "Tylko osoby z Twoim zaproszeniem lub kodem kursu mogą dołączyć. Kurs nie pojawia się w wyszukiwarce.",
+    "courseAccessPrivateDesc": "Kurs nie pojawia się w wyszukiwarce. Użytkownicy dołączają za pomocą Twojego zaproszenia lub kodu kursu.",
     "courseAccessCodeNote": "Uczniowie z Twoim kodem kursu lub zaproszeniem mogą dołączyć od razu, niezależnie od Twojego wyboru.",
-    "requireAnalyticsAccessSummary": "Uczniowie udostępniają Ci swoje postępy w nauce, gdy dołączają."
+    "requireAnalyticsAccessSummary": "Uczniowie udostępniają Ci swoje postępy w nauce, gdy dołączają.",
+    "courseAccessProtected": "Chroniony",
+    "courseAccessProtectedDesc": "Dla uczniów danego nauczyciela. Kurs zarządza ich kontami. Konfiguracja z panelu nauczyciela."
 }

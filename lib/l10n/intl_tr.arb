@@ -10299,7 +10299,9 @@
     "approvalRequired": "Onay gerekli",
     "courseAccessPublicDesc": "Herkes bu kursu bulabilir ve katılabilir.",
     "courseAccessApprovalRequiredDesc": "Herkes bu kursu bulabilir ve katılma isteği gönderebilir. Her isteği siz onaylarsınız.",
-    "courseAccessPrivateDesc": "Sadece davetiyeniz veya kurs kodunuz olan kişiler katılabilir. Kurs aramalarda görünmez.",
+    "courseAccessPrivateDesc": "Kurs aramalarda görünmez. Kişiler davetiyenizle veya kurs kodunuzla katılır.",
     "courseAccessCodeNote": "Kurs kodunuz veya davetiyeniz olan öğrenciler, ne seçerseniz seçin, hemen katılabilirler.",
-    "requireAnalyticsAccessSummary": "Öğrenciler katıldıklarında öğrenme ilerlemelerini sizinle paylaşır."
+    "requireAnalyticsAccessSummary": "Öğrenciler katıldıklarında öğrenme ilerlemelerini sizinle paylaşır.",
+    "courseAccessProtected": "Korumalı",
+    "courseAccessProtectedDesc": "Bir eğitimcinin kendi öğrencileri için. Kurs, hesaplarını yönetir. Eğitimci panosundan ayarlanır."
 }

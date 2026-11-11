@@ -10915,7 +10915,9 @@
     "approvalRequired": "Godkendelse påkrævet",
     "courseAccessPublicDesc": "Alle kan finde og deltage i dette kursus.",
     "courseAccessApprovalRequiredDesc": "Alle kan finde dette kursus og anmode om at deltage. Du godkender hver anmodning.",
-    "courseAccessPrivateDesc": "Kun personer med din invitation eller kursuskode kan deltage. Kurset vises ikke i søgninger.",
+    "courseAccessPrivateDesc": "Kurset vises ikke i søgeresultater. Folk tilmelder sig med din invitation eller kursuskode.",
     "courseAccessCodeNote": "Studerende med din kursuskode eller en invitation kan deltage med det samme, uanset hvad du vælger.",
-    "requireAnalyticsAccessSummary": "Elever deler deres læringsfremskridt med dig, når de tilmelder sig."
+    "requireAnalyticsAccessSummary": "Elever deler deres læringsfremskridt med dig, når de tilmelder sig.",
+    "courseAccessProtected": "Beskyttet",
+    "courseAccessProtectedDesc": "For en undervisers egne elever. Kurset administrerer deres konti. Opsætning sker fra underviserens dashboard."
 }

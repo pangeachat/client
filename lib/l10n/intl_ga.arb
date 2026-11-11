@@ -10012,7 +10012,9 @@
     "approvalRequired": "Ceadaítear iarratais",
     "courseAccessPublicDesc": "Is féidir le duine ar bith an cúrsa seo a aimsiú agus páirt a ghlacadh ann.",
     "courseAccessApprovalRequiredDesc": "Is féidir le duine ar bith an cúrsa seo a aimsiú agus iarratas a dhéanamh chun páirt a ghlacadh. Ceadaíonn tú gach iarratas.",
-    "courseAccessPrivateDesc": "Ní féidir ach le daoine a bhfuil do chuireadh nó cód cúrsa acu páirt a ghlacadh. Ní thaispeántar an cúrsa sa chuardach.",
+    "courseAccessPrivateDesc": "Ní thaispeántar an cúrsa sa chuardach. Tagann daoine isteach le do chuireadh nó le cód cúrsa.",
     "courseAccessCodeNote": "Is féidir le mic léinn a bhfuil do chód cúrsa nó cuireadh acu páirt a ghlacadh láithreach, is cuma cad a roghnaíonn tú.",
-    "requireAnalyticsAccessSummary": "Roinneann mic léinn a ndul chun cinn foghlama leat nuair a thagann siad isteach."
+    "requireAnalyticsAccessSummary": "Roinneann mic léinn a ndul chun cinn foghlama leat nuair a thagann siad isteach.",
+    "courseAccessProtected": "Cosanta",
+    "courseAccessProtectedDesc": "Do mhic léinn an oideachasóra féin. Bainistíonn an cúrsa a gcuntais. Socraigh é ó phainéal an oideachasóra."
 }

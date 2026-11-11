@@ -2532,7 +2532,9 @@
     "approvalRequired": "Kelulusan diperlukan",
     "courseAccessPublicDesc": "Sesiapa sahaja boleh mencari dan menyertai kursus ini.",
     "courseAccessApprovalRequiredDesc": "Sesiapa sahaja boleh mencari kursus ini dan meminta untuk menyertai. Anda meluluskan setiap permintaan.",
-    "courseAccessPrivateDesc": "Hanya orang yang mempunyai jemputan atau kod kursus anda boleh menyertai. Kursus ini tidak muncul dalam carian.",
+    "courseAccessPrivateDesc": "Kursus ini tidak muncul dalam carian. Orang ramai menyertai dengan jemputan atau kod kursus anda.",
     "courseAccessCodeNote": "Pelajar dengan kod kursus anda atau jemputan boleh menyertai serta-merta, walau apa pun yang anda pilih.",
-    "requireAnalyticsAccessSummary": "Pelajar berkongsi kemajuan pembelajaran mereka dengan anda apabila mereka menyertai."
+    "requireAnalyticsAccessSummary": "Pelajar berkongsi kemajuan pembelajaran mereka dengan anda apabila mereka menyertai.",
+    "courseAccessProtected": "Dilindungi",
+    "courseAccessProtectedDesc": "Untuk pelajar pendidik sendiri. Kursus ini menguruskan akaun mereka. Sediakan dari papan pemuka pendidik."
 }

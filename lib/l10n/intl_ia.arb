@@ -10931,7 +10931,9 @@
     "approvalRequired": "Approbation requirite",
     "courseAccessPublicDesc": "Qualcunque persona pote trovar e adherer a iste curso.",
     "courseAccessApprovalRequiredDesc": "Qualcunque persona pote trovar iste curso e demandar de adherer. Tu approba cata requesta.",
-    "courseAccessPrivateDesc": "Solmente personas con tu invitation o codice de curso pote adherer. Le curso non appare in le recerca.",
+    "courseAccessPrivateDesc": "Le curso non appare in le recerca. Le gente se junge con tu invitation o codice de curso.",
     "courseAccessCodeNote": "Studentes con tu codice de curso o un invitation pote adherer immediatemente, non importa lo que tu selige.",
-    "requireAnalyticsAccessSummary": "Le studentes condivide lor progresso de apprender con vos quando illos se junge."
+    "requireAnalyticsAccessSummary": "Le studentes condivide lor progresso de apprender con vos quando illos se junge.",
+    "courseAccessProtected": "Protegite",
+    "courseAccessProtectedDesc": "Pro le proprie studentes de un educator. Le curso gere lor contos. Configurate del tableau de bordo del educator."
 }

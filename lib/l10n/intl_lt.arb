@@ -10776,7 +10776,9 @@
     "approvalRequired": "Reikalingas patvirtinimas",
     "courseAccessPublicDesc": "Kiekvienas gali rasti ir prisijungti prie šio kurso.",
     "courseAccessApprovalRequiredDesc": "Kiekvienas gali rasti šį kursą ir paprašyti prisijungti. Jūs patvirtinate kiekvieną užklausą.",
-    "courseAccessPrivateDesc": "Tik žmonės, turintys jūsų kvietimą arba kurso kodą, gali prisijungti. Kursas nerodomas paieškoje.",
+    "courseAccessPrivateDesc": "Kursas nerodomas paieškoje. Žmonės prisijungia naudodami jūsų kvietimą arba kurso kodą.",
     "courseAccessCodeNote": "Studentai, turintys jūsų kurso kodą arba kvietimą, gali prisijungti iš karto, kad ir ką pasirinktumėte.",
-    "requireAnalyticsAccessSummary": "Mokiniai prisijungę dalijasi su jumis savo mokymosi pažanga."
+    "requireAnalyticsAccessSummary": "Mokiniai prisijungę dalijasi su jumis savo mokymosi pažanga.",
+    "courseAccessProtected": "Apsaugotas",
+    "courseAccessProtectedDesc": "Skirta pedagogo studentams. Kursas tvarko jų paskyras. Nustatoma pedagogo prietaisų skydelyje."
 }

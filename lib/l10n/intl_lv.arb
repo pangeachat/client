@@ -10001,7 +10001,9 @@
     "approvalRequired": "Nepieciešams apstiprinājums",
     "courseAccessPublicDesc": "Ikviens var atrast un pievienoties šim kursam.",
     "courseAccessApprovalRequiredDesc": "Ikviens var atrast šo kursu un lūgt pievienoties. Jūs apstiprināt katru pieprasījumu.",
-    "courseAccessPrivateDesc": "Tikai personas ar jūsu ielūgumu vai kursa kodu var pievienoties. Kurss neparādās meklēšanā.",
+    "courseAccessPrivateDesc": "Kurss neparādās meklēšanā. Cilvēki pievienojas ar jūsu ielūgumu vai kursa kodu.",
     "courseAccessCodeNote": "Studenti ar jūsu kursa kodu vai ielūgumu var pievienoties nekavējoties, neatkarīgi no jūsu izvēles.",
-    "requireAnalyticsAccessSummary": "Studenti kopīgo ar jums savu mācību progresu, kad viņi pievienojas."
+    "requireAnalyticsAccessSummary": "Studenti kopīgo ar jums savu mācību progresu, kad viņi pievienojas.",
+    "courseAccessProtected": "Aizsargāts",
+    "courseAccessProtectedDesc": "Pedagoga paša studentiem. Kurss pārvalda viņu kontus. Iestatāms no pedagoga informācijas paneļa."
 }

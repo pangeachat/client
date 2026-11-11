@@ -2532,7 +2532,9 @@
     "approvalRequired": "Təsdiq tələb olunur",
     "courseAccessPublicDesc": "Hər kəs bu kursu tapa və ona qoşula bilər.",
     "courseAccessApprovalRequiredDesc": "Hər kəs bu kursu tapa və qoşulmaq üçün sorğu göndərə bilər. Hər bir sorğunu siz təsdiq edirsiniz.",
-    "courseAccessPrivateDesc": "Yalnız sizin dəvətiniz və ya kurs kodunuz olan şəxslər qoşula bilər. Kurs axtarışda görünmür.",
+    "courseAccessPrivateDesc": "Kurs axtarışda görünmür. İnsanlar sizin dəvətinizlə və ya kurs kodu ilə qoşulurlar.",
     "courseAccessCodeNote": "Kurs kodunuz və ya dəvətiniz olan tələbələr, nə seçməyinizdən asılı olmayaraq, dərhal qoşula bilərlər.",
-    "requireAnalyticsAccessSummary": "Tələbələr qoşulduqda öyrənmə tərəqqilərini sizinlə bölüşürlər."
+    "requireAnalyticsAccessSummary": "Tələbələr qoşulduqda öyrənmə tərəqqilərini sizinlə bölüşürlər.",
+    "courseAccessProtected": "Qorunur",
+    "courseAccessProtectedDesc": "Müəllimin öz tələbələri üçün. Kurs onların hesablarını idarə edir. Müəllim panelindən quraşdırın."
 }

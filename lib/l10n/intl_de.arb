@@ -9988,7 +9988,9 @@
     "approvalRequired": "Genehmigung erforderlich",
     "courseAccessPublicDesc": "Jeder kann diesen Kurs finden und beitreten.",
     "courseAccessApprovalRequiredDesc": "Jeder kann diesen Kurs finden und eine Beitrittsanfrage senden. Du genehmigst jede Anfrage.",
-    "courseAccessPrivateDesc": "Nur Personen mit deiner Einladung oder deinem Kurscode können beitreten. Der Kurs erscheint nicht in der Suche.",
+    "courseAccessPrivateDesc": "Der Kurs erscheint nicht in der Suche. Teilnehmer treten mit deiner Einladung oder deinem Kurscode bei.",
     "courseAccessCodeNote": "Schüler mit deinem Kurscode oder einer Einladung können sofort beitreten, egal was du wählst.",
-    "requireAnalyticsAccessSummary": "Schüler teilen ihren Lernfortschritt mit dir, wenn sie beitreten."
+    "requireAnalyticsAccessSummary": "Schüler teilen ihren Lernfortschritt mit dir, wenn sie beitreten.",
+    "courseAccessProtected": "Geschützt",
+    "courseAccessProtectedDesc": "Für die eigenen Schüler eines Lehrers. Der Kurs verwaltet ihre Konten. Einrichtung über das Lehrer-Dashboard."
 }
