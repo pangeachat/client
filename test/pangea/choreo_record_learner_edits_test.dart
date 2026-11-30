@@ -40,11 +40,11 @@ void main() {
     record.addRecord('$typed?', match: _automatic('$typed?', 'Ana?'));
 
     expect(record.originalText, 'Hola. Me llamo Ana');
-    final step = record.choreoSteps.single;
-    expect(
-      (step.edits!.offset, step.edits!.length, step.edits!.insert),
-      (18, 0, '?'),
-    );
+    // The step holds only the question mark the correction added.
+    final edit = record.choreoSteps.single.edits!;
+    expect(edit.offset, 18);
+    expect(edit.length, 0);
+    expect(edit.insert, '?');
     expect(record.stepText(), 'Hola. Me llamo Ana?');
   });
 

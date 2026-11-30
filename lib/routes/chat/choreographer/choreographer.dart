@@ -216,9 +216,7 @@ class Choreographer extends ChangeNotifier {
     }
 
     // _lastChecked is the composer's text before this change. The record takes
-    // every edit the learner makes once it exists, so its original text is
-    // what they typed rather than what the composer held when it began
-    // (#9877).
+    // each of the learner's edits, so its original text is what they typed.
     final before = _lastChecked;
     if (learnerEdit && before != null) {
       _choreoRecord?.addLearnerEdit(before: before, after: textController.text);
@@ -316,11 +314,9 @@ class Choreographer extends ChangeNotifier {
   }
 
   Future<PangeaMessageContentModel> getMessageContent(String message) async {
-    // Taken now, from the text being sent: the send has already emptied the
-    // composer, so a record begun from it would say the learner wrote nothing,
-    // and the learner may start their next message while the tokens load. The
-    // matches left open (neither accepted nor applied automatically) go with
-    // it.
+    // From the text being sent, before the tokens load: the send has already
+    // emptied the composer, and the learner may start their next message. The
+    // matches left open (neither accepted nor applied) go with the record.
     final record = _choreoRecord ??= ChoreoRecordModel(
       originalText: message,
       choreoSteps: [],

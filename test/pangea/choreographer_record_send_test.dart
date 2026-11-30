@@ -80,7 +80,8 @@ void main() {
 
   test('an undone correction is not in the record sent', () async {
     final c = await choreographer();
-    // The record begins with the text the check ran on.
+    // Text set all at once reads as a paste, which begins the record, as the
+    // check would have.
     c.textController.text = 'te gusta';
     c.igcController.loadResponse(
       IGCResponseModel.fromJson({

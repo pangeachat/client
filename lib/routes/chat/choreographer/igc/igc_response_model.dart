@@ -81,16 +81,11 @@ class IGCResponseModel extends BaseResponse {
     ChoreoConstants.enableIGC: enableIGC,
   };
 
-  /// Punctuation, capitalization and accent corrections are applied the moment
-  /// they arrive, without asking ([ReplacementTypeEnum.isAutoApply]), which is
-  /// safe only because those types leave the words alone. One of them that
-  /// adds or removes letters is a rewrite under the wrong label: a learner's
-  /// "Te gusta patinar?" went out as "Te gusta patinar¿Te gusta patinar?"
-  /// when a punctuation correction replaced the "?" with the whole question
-  /// (#9877). Such a span is dropped and reported, so a server that breaks
-  /// the contract costs the learner a suggestion rather than their words.
-  /// Letters are counted per character as drawn, so a change of accent or
-  /// case, in any script, keeps the count.
+  /// Punctuation, capitalization and accent corrections apply without asking
+  /// ([ReplacementTypeEnum.isAutoApply]), which is safe only because they
+  /// leave the words alone. One that adds or removes letters is a rewrite
+  /// under the wrong label ("?" corrected to the whole question repeated it,
+  /// #9877), so it is dropped and reported, like an overlapping span.
   static List<PangeaMatch> _withoutRewritesTypedAsAutomatic(
     List<PangeaMatch> matches,
   ) {
@@ -129,6 +124,8 @@ class IGCResponseModel extends BaseResponse {
 
   static final _letterOrDigit = RegExp(r'[\p{L}\p{N}]', unicode: true);
 
+  /// One per character as drawn, so a change of accent or case, in any
+  /// script, leaves the count alone.
   static int _letterCount(String text) =>
       text.characters.where(_letterOrDigit.hasMatch).length;
 

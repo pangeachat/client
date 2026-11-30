@@ -30,26 +30,12 @@ void main() {
 
   tearDown(() => harness.close());
 
-  /// A controller over a composer the test types into, whose one check is
-  /// answered when the test completes [reply].
-  ({IgcController igc, Completer<Result<IGCResponseModel>> reply}) checking(
-    String Function() composer,
-  ) {
-    final reply = Completer<Result<IGCResponseModel>>();
-    final igc = IgcController(
-      (_) {},
-      () {},
-      composerText: composer,
-      fetch: (_) => reply.future,
-    );
-    return (igc: igc, reply: reply);
-  }
-
   test(
     'a check that returns after the learner typed on changes nothing',
     () async {
       var composer = 'te gusta patinar';
-      final (:igc, :reply) = checking(() => composer);
+      final reply = Completer<Result<IGCResponseModel>>();
+      final igc = _controller(() => composer, reply);
 
       final run = igc.fetchIGC(_request(composer));
       // The learner keeps typing while the check runs.
@@ -74,7 +60,8 @@ void main() {
   // would pass the case above.
   test('a check of the text still in the composer is applied', () async {
     const composer = 'te gusta patinar?';
-    final (:igc, :reply) = checking(() => composer);
+    final reply = Completer<Result<IGCResponseModel>>();
+    final igc = _controller(() => composer, reply);
 
     final run = igc.fetchIGC(_request(composer));
     reply.complete(
@@ -90,7 +77,8 @@ void main() {
   test('a correction keeps the space the learner typed after it', () async {
     // Mobile keyboards end a word with a space, and the server trims it.
     const composer = 'te gusta patinar ';
-    final (:igc, :reply) = checking(() => composer);
+    final reply = Completer<Result<IGCResponseModel>>();
+    final igc = _controller(() => composer, reply);
 
     final run = igc.fetchIGC(_request(composer));
     reply.complete(
@@ -105,7 +93,8 @@ void main() {
 
   test('a correction lands on its word after leading spaces', () async {
     const composer = '  hola';
-    final (:igc, :reply) = checking(() => composer);
+    final reply = Completer<Result<IGCResponseModel>>();
+    final igc = _controller(() => composer, reply);
 
     final run = igc.fetchIGC(_request(composer));
     reply.complete(
@@ -121,7 +110,8 @@ void main() {
 
   test('a response about some other text is dropped and reported', () async {
     const composer = 'hola';
-    final (:igc, :reply) = checking(() => composer);
+    final reply = Completer<Result<IGCResponseModel>>();
+    final igc = _controller(() => composer, reply);
 
     late Future<bool> run;
     final event = await harness.capture(() {
@@ -137,6 +127,18 @@ void main() {
     expect(event.throwable, isA<StateError>());
   });
 }
+
+/// A controller over a composer the test types into, whose one check is
+/// answered when the test completes [reply].
+IgcController _controller(
+  String Function() composer,
+  Completer<Result<IGCResponseModel>> reply,
+) => IgcController(
+  (_) {},
+  () {},
+  composerText: composer,
+  fetch: (_) => reply.future,
+);
 
 IGCRequestModel _request(String text) => IGCRequestModel(
   fullText: text,

@@ -406,21 +406,17 @@ class IgcController {
     if (!_isFetching) return false;
     _isFetching = false;
 
-    // A check's corrections are placed in the text it was asked about. If the
-    // learner typed on while it ran, they no longer describe the composer, and
-    // applying them would write that older text back over what was typed
-    // since (#9877). Drop it; the next pause or send checks the text as it is.
+    // Corrections are placed in the text that was checked. Applied after the
+    // learner typed on, they would write that text back over the new typing
+    // (#9877); the next pause or send checks the text as it is.
     if (composerText() != request.fullText) return false;
 
     return loadResponse(res.result!, checkedText: request.fullText);
   }
 
-  /// Loads [response]'s matches, placed in [checkedText] — the composer's text
-  /// as it was sent to be checked — when given. The server trims the text it
-  /// checks and answers with the trimmed copy, so the matches move onto the
-  /// learner's own text, and a correction leaves the spaces around their
-  /// message where they were. Returns false, loading nothing, when the
-  /// response is about some other text.
+  /// Loads [response]'s matches into [checkedText], the composer's text as
+  /// sent: the server answers with a trimmed copy, and a correction must keep
+  /// the learner's surrounding spaces. Returns false for other text.
   @visibleForTesting
   bool loadResponse(IGCResponseModel response, {String? checkedText}) {
     final checked = response.originalInput;

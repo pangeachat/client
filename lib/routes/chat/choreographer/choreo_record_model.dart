@@ -263,27 +263,17 @@ class ChoreoRecordModel {
     );
   }
 
-  /// Records an edit the learner made to the composer, which held [before] and
-  /// now holds [after].
-  ///
-  /// A record begins when writing assistance first looks at the message, often
-  /// mid-sentence: a pause in typing starts a check. Without this, everything
-  /// typed after that moment reached the record only inside the next
-  /// correction's step, so [originalText] kept the few words typed before the
-  /// pause and the summary read the rest as writing assistance's (#9877).
-  ///
-  /// An edit that starts after every step's change joins [originalText], since
-  /// moving it ahead of those steps changes nothing they did; with no steps
-  /// yet, that is every edit. An edit that starts before or inside a step's
-  /// change is recorded as a step of its own, with no match, so each
-  /// correction's step still holds only what the correction changed.
+  /// Records the learner's edit of the composer from [before] to [after]. A
+  /// record begins at the first check, often mid-sentence, and without this
+  /// kept only the words typed before it (#9877). An edit after every step's
+  /// change joins [originalText]; any other is a step with no match, so a
+  /// correction's step holds only what the correction changed.
   void addLearnerEdit({required String before, required String after}) {
     if (before == after) return;
-    // The record and the composer part ways only after a change the record
-    // does not model, such as an accepted orchestrator suggestion's insert.
-    // The record then keeps what it has, as it always did, rather than read
-    // that text as the learner's own (#9095).
-    // silent-ok: an edit to text the record does not hold is left out of it
+    // The record parts from the composer only after a change it does not
+    // model, such as an orchestrator suggestion's insert; reading on would
+    // score that text as the learner's own (#9095).
+    // silent-ok: the record keeps what it has
     if (stepText() != before) return;
 
     final edit = ChoreoEditModel.fromText(
@@ -298,14 +288,10 @@ class ChoreoRecordModel {
     }
   }
 
-  /// Takes back [step], a correction the learner has undone, which left the
-  /// composer holding [textAfter]. Returns false when [step] is not in this
-  /// record.
-  ///
-  /// The last step leaves the record, which then reads as it did before the
-  /// correction. An earlier one stays as a plain edit, since every later step
-  /// was measured against the text it made, but no longer claims the
-  /// correction; the undo follows as one more edit.
+  /// Takes back [step], a correction the learner undid, leaving the composer
+  /// at [textAfter]; false when [step] is not in this record. The last step
+  /// leaves the record. An earlier one, which later steps were measured
+  /// against, stays as a plain edit with the undo after it.
   bool undoCorrection(ChoreoRecordStepModel step, {required String textAfter}) {
     final index = choreoSteps.indexWhere((s) => identical(s, step));
     if (index < 0) return false;
