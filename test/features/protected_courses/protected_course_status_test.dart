@@ -70,4 +70,27 @@ void main() {
       expect(status.asked, isEmpty);
     });
   });
+
+  test('reads whether course chats are allowed', () {
+    expect(
+      ProtectedCourseStatus.fromJson({
+        'controls': {
+          'in_course': {'other_courses': false},
+        },
+      }).courseChatsAllowed,
+      isFalse,
+    );
+    expect(
+      ProtectedCourseStatus.fromJson({
+        'controls': {
+          'in_course': {'other_courses': true},
+        },
+      }).courseChatsAllowed,
+      isTrue,
+    );
+    expect(
+      ProtectedCourseStatus.fromJson({'controls': {}}).courseChatsAllowed,
+      isNull,
+    );
+  });
 }

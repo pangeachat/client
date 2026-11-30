@@ -7,6 +7,7 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/protected_courses/course_chats_notice_repo.dart';
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/features/protected_courses/run_when_unblocked.dart';
@@ -51,6 +52,7 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
   void dispose() {
     _gate?.dispose();
     _syncs?.cancel();
+    ProtectedCourseStatusStore.instance.removeListener(_onStatus);
     super.dispose();
   }
 
@@ -70,27 +72,47 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
     final client = _client = Matrix.of(context).client;
     final userId = client.userID;
     if (userId == null) return;
-    _syncs = client.onSync.stream
-        .where(
-          (update) => touchesProtectedStatus(
-            update,
-            userId,
-            (roomId) => client.getRoomById(roomId)?.isSpace,
-          ),
-        )
-        .listen((_) => _refresh());
+    _syncs = client.onSync.stream.listen((update) {
+      if (removedFromCourseChats(update, userId)) _courseChatsTurnedOff();
+      if (touchesProtectedStatus(
+        update,
+        userId,
+        (roomId) => client.getRoomById(roomId)?.isSpace,
+      )) {
+        _refresh();
+      }
+    });
+    // Every read lands in the store, whoever asked for it, so the prompt
+    // queues from there: a read that ran behind another one is not lost.
+    ProtectedCourseStatusStore.instance.addListener(_onStatus);
     await _refresh();
   }
 
   Future<void> _refresh() async {
     final client = _client;
     if (client == null || !mounted) return;
-    final ProtectedCourseStatus status;
     try {
-      status = await ProtectedCourseStatusStore.instance.refresh(client);
+      await ProtectedCourseStatusStore.instance.refresh(client);
     } catch (e, s) {
       ErrorHandler.logError(e: e, s: s, data: {});
-      return;
+    }
+  }
+
+  Future<void> _onStatus() async {
+    final client = _client;
+    if (client == null || !mounted) return;
+    final userId = client.userID!;
+    final status = ProtectedCourseStatusStore.instance.statusOf(userId);
+    if (status == null) return;
+    if (status.courseChatsAllowed == true || status.managedBy.isEmpty) {
+      _courseChatsNoticeQueued = false;
+      // Not awaited: the asks and graduations below never wait on storage.
+      unawaited(
+        CourseChatsNoticeRepo.clear(userId).catchError(
+          (Object e, StackTrace s) =>
+              ErrorHandler.logError(e: e, s: s, data: {}),
+        ),
+      );
     }
     final graduations = status.graduations
         .where((roomId) => _queued.add('graduated $roomId'))
@@ -115,6 +137,27 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
   }
 
   final List<Future<void> Function()> _steps = [];
+
+  bool _courseChatsNoticeQueued = false;
+
+  /// Once per turn-off: the teacher's turn-off takes the student out of each
+  /// course chat, one leave per room, and they are told once.
+  Future<void> _courseChatsTurnedOff() async {
+    final userId = _client?.userID;
+    if (userId == null || _courseChatsNoticeQueued) return;
+    _courseChatsNoticeQueued = true;
+    if (await CourseChatsNoticeRepo.told(userId)) return;
+    await CourseChatsNoticeRepo.markTold(userId);
+    if (!mounted) return;
+    _steps.add(() async {
+      if (!mounted) return;
+      await showOkAlertDialog(
+        context: context,
+        title: L10n.of(context).courseChatsTurnedOff,
+      );
+    });
+    if (_gate == null) _next();
+  }
 
   /// Each dialog waits its own turn, decided when it would open: a tutorial
   /// that started during the reads or an earlier dialog is waited for, not
@@ -171,7 +214,11 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
       future: () => client.answerManagement(roomId, accept: accept),
     );
     if (!accept && answered.isError) SpaceGoneGate.unsuppressFor(roomId);
-    if (accept || answered.isError || !mounted) return;
+    if (answered.isError) return;
+    // The answer changes who manages the account, which the refusal wording
+    // and "Managed by" read; it need not come with a sync that says so.
+    unawaited(_refresh());
+    if (accept || !mounted) return;
     // Off the course they just left, if it is the one on screen.
     final router = GoRouter.maybeOf(context);
     if (router != null &&

@@ -106,6 +106,10 @@ class _Server extends http.BaseClient {
   Map<String, Object?> mine = {};
   int mineReads = 0;
 
+  /// When set, a `/mine` read answers with what it read on arrival only once
+  /// this completes.
+  Completer<void>? holdMine;
+
   /// When set, a class-code join is refused with this control.
   String? refuseCode;
   final List<(String, Object?)> posts = [];
@@ -156,6 +160,8 @@ class _Server extends http.BaseClient {
     if (path.endsWith('/mine')) mineReads++;
     final route = path.substring(prefix.length);
     Object? body = route == 'mine' ? mine : <String, Object?>{};
+    final hold = holdMine;
+    if (route == 'mine' && hold != null) await hold.future;
     if (request.method == 'POST') {
       posts.add((route, jsonDecode((request as http.Request).body)));
       if (route == 'answer') body = {'status': 'managed'};
@@ -198,6 +204,9 @@ void main() {
           (methodCall) async => tempDir.path,
         );
     await GetStorage.init('env_override');
+    // Opened here, on the real clock: a box first opened inside a test's fake
+    // clock never finishes opening, and every later test would wait on it.
+    await GetStorage.init('protected_courses');
     dotenv.testLoad(
       mergeWith: {'SYNAPSE_URL': 'https://fakeServer.notExisting'},
     );
@@ -577,6 +586,30 @@ void main() {
     );
   });
 
+  void syncCourseChangeFor(String roomId) => client.onSync.add(
+    SyncUpdate(
+      nextBatch: 'next',
+      rooms: RoomsUpdate(
+        join: {
+          roomId: JoinedRoomUpdate(
+            timeline: TimelineUpdate(
+              events: [
+                MatrixEvent(
+                  type: 'pangea.course_management',
+                  content: const {'protected': true},
+                  senderId: '@teacher:fakeServer.notExisting',
+                  eventId: '\$management',
+                  originServerTs: DateTime.now(),
+                  stateKey: '',
+                ),
+              ],
+            ),
+          ),
+        },
+      ),
+    ),
+  );
+
   group('live', () {
     void syncCourseChange() => client.onSync.add(
       SyncUpdate(
@@ -619,6 +652,47 @@ void main() {
       expect(find.text(asked), findsOneWidget);
     });
 
+    testWidgets('an ask that arrives while a read is out is not lost', (
+      tester,
+    ) async {
+      server.mine = {'courses': [], 'graduations': [], 'asked': []};
+      await open(tester, const ProtectedCoursePrompt());
+      final hold = server.holdMine = Completer<void>();
+      syncCourseChange();
+      await settle(tester);
+      // The course turns Protected while that read is still out.
+      server.mine = {
+        'asked': [
+          {'room_id': course},
+        ],
+      };
+      syncCourseChange();
+      await settle(tester);
+      server.holdMine = null;
+      hold.complete();
+      await settle(tester);
+      expect(find.text(asked), findsOneWidget);
+    });
+
+    testWidgets('accepting re-reads who manages the account', (tester) async {
+      server.mine = {
+        'asked': [
+          {'room_id': course},
+        ],
+      };
+      await open(tester, const ProtectedCoursePrompt());
+      server.mine = {
+        'courses': [
+          {'room_id': course, 'admin': false},
+        ],
+      };
+      await tap(tester, 'Accept');
+      expect(
+        ProtectedCourseStatusStore.instance.isManaged(client.userID),
+        isTrue,
+      );
+    });
+
     testWidgets('an unrelated sync reads nothing', (tester) async {
       server.mine = {'courses': [], 'graduations': [], 'asked': []};
       await open(tester, const ProtectedCoursePrompt());
@@ -643,6 +717,98 @@ void main() {
       );
       await settle(tester);
       expect(find.text('Managed by Spanish 2'), findsOneWidget);
+    });
+  });
+
+  group('course chats turned off', () {
+    const notice =
+        "Your teacher has turned off course chats for now. They'll come back "
+        'when your teacher turns them on or you graduate.';
+    const chatA = '!chatA:fakeServer.notExisting';
+    const chatB = '!chatB:fakeServer.notExisting';
+
+    Map<String, Object?> controls({required bool courseChats}) => {
+      'courses': [
+        {'room_id': course, 'admin': false},
+      ],
+      'controls': {
+        'in_course': {'other_courses': courseChats},
+      },
+    };
+
+    void takenOut(String roomId) => client.onSync.add(
+      SyncUpdate(
+        nextBatch: 'next',
+        rooms: RoomsUpdate(
+          leave: {
+            roomId: LeftRoomUpdate(
+              timeline: TimelineUpdate(
+                events: [
+                  MatrixEvent(
+                    type: EventTypes.RoomMember,
+                    content: const {
+                      'membership': 'leave',
+                      'org.pangea.removed_by': 'in_course.other_courses',
+                    },
+                    senderId: client.userID!,
+                    eventId: '\$leave$roomId',
+                    originServerTs: DateTime.now(),
+                    stateKey: client.userID,
+                  ),
+                ],
+              ),
+            ),
+          },
+        ),
+      ),
+    );
+
+    setUp(() async {
+      await GetStorage.init('protected_courses');
+      await GetStorage('protected_courses').erase();
+    });
+
+    testWidgets('told once per turn-off, and again after a turn-on', (
+      tester,
+    ) async {
+      server.mine = controls(courseChats: true);
+      await open(tester, const ProtectedCoursePrompt());
+
+      server.mine = controls(courseChats: false);
+      takenOut(chatA);
+      takenOut(chatB);
+      await settle(tester);
+      expect(find.text(notice), findsOneWidget);
+      await tap(tester, 'Close');
+      expect(find.text(notice), findsNothing);
+
+      // Another room of the same turn-off.
+      takenOut(chatA);
+      await settle(tester);
+      expect(find.text(notice), findsNothing);
+
+      // Turned on, then off again.
+      server.mine = controls(courseChats: true);
+      syncCourseChangeFor(course);
+      await settle(tester);
+      server.mine = controls(courseChats: false);
+      takenOut(chatB);
+      await settle(tester);
+      expect(find.text(notice), findsOneWidget);
+    });
+
+    testWidgets('not told again on the next launch', (tester) async {
+      server.mine = controls(courseChats: false);
+      await open(tester, const ProtectedCoursePrompt());
+      takenOut(chatA);
+      await settle(tester);
+      await tap(tester, 'Close');
+
+      await tester.pumpWidget(const SizedBox());
+      await open(tester, const ProtectedCoursePrompt());
+      takenOut(chatB);
+      await settle(tester);
+      expect(find.text(notice), findsNothing);
     });
   });
 

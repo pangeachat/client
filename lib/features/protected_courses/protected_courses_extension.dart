@@ -16,10 +16,16 @@ class ProtectedCourseStatus {
   final List<String> graduations;
   final List<String> asked;
 
+  /// Whether the account may take part in its managing courses' chats and
+  /// sessions (the effective `in_course.other_courses`); null when `/mine`
+  /// did not say.
+  final bool? courseChatsAllowed;
+
   const ProtectedCourseStatus({
     this.managedBy = const [],
     this.graduations = const [],
     this.asked = const [],
+    this.courseChatsAllowed,
   });
 
   static List<Map> _entries(Object? list) =>
@@ -35,6 +41,10 @@ class ProtectedCourseStatus {
         ),
         graduations: _roomIds(_entries(json['graduations'])),
         asked: _roomIds(_entries(json['asked'])),
+        courseChatsAllowed: switch (json['controls']) {
+          {'in_course': {'other_courses': final bool allowed}} => allowed,
+          _ => null,
+        },
       );
 }
 

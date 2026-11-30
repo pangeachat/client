@@ -85,4 +85,46 @@ void main() {
     expect(touches(joined(chat, event(EventTypes.RoomPowerLevels))), isFalse);
     expect(touches(SyncUpdate(nextBatch: 'n')), isFalse);
   });
+
+  group('removedFromCourseChats', () {
+    MatrixEvent leave(Map<String, Object?> content, {String stateKey = me}) =>
+        MatrixEvent(
+          type: EventTypes.RoomMember,
+          content: {'membership': 'leave', ...content},
+          senderId: me,
+          eventId: '\$leave',
+          originServerTs: DateTime.now(),
+          stateKey: stateKey,
+        );
+
+    SyncUpdate left(MatrixEvent e) => SyncUpdate(
+      nextBatch: 'n',
+      rooms: RoomsUpdate(
+        leave: {
+          chat: LeftRoomUpdate(timeline: TimelineUpdate(events: [e])),
+        },
+      ),
+    );
+
+    const mark = {'org.pangea.removed_by': 'in_course.other_courses'};
+
+    test('the controls taking the account out of a course chat', () {
+      expect(removedFromCourseChats(left(leave(mark)), me), isTrue);
+    });
+
+    test('not: a plain leave, another control, or someone else', () {
+      expect(removedFromCourseChats(left(leave({})), me), isFalse);
+      expect(
+        removedFromCourseChats(
+          left(leave({'org.pangea.removed_by': 'outside.other_courses'})),
+          me,
+        ),
+        isFalse,
+      );
+      expect(
+        removedFromCourseChats(left(leave(mark, stateKey: '@b:x')), me),
+        isFalse,
+      );
+    });
+  });
 }
