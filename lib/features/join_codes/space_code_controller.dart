@@ -20,6 +20,7 @@ import 'package:fluffychat/features/navigation/panel_token.dart';
 import 'package:fluffychat/features/navigation/route_paths.dart';
 import 'package:fluffychat/features/navigation/token_params/room_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
@@ -141,6 +142,8 @@ class SpaceCodeController {
     Object error, {
     String? notFoundError,
   }) {
+    final refusal = ProtectedRefusal.fromError(error);
+    if (refusal != null) return refusal.message(L10n.of(context));
     if (error is BannedFromRoomException) {
       return L10n.of(context).removedFromCourseError;
     }

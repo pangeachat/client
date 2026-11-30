@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'package:livekit_client/livekit_client.dart' as lk;
 
+import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/features/subscription/widgets/unlock_button.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/calls/active_call.dart';
@@ -558,6 +559,8 @@ String _declinedLine(L10n l10n, CallSession session) => session.peerWasBusy
 /// no-focus, a refused token, an unreachable SFU and being already in a call
 /// all indistinguishable — undiagnosable in the field and unhelpful on screen.
 String callFailureLine(L10n l10n, Object? error) {
+  final refusal = ProtectedRefusal.fromError(error);
+  if (refusal != null) return refusal.message(l10n);
   if (error is AlreadyInACall) return l10n.callFailedBusy;
   if (error is CallTokenException) {
     return l10n.callFailedService;

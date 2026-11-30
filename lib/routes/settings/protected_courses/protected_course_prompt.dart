@@ -1,0 +1,83 @@
+import 'package:flutter/material.dart';
+
+import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
+import 'package:fluffychat/features/tutorials/tutorial_seen_backfill.dart';
+import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/routes/settings/protected_courses/protected_course_name.dart';
+import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
+import 'package:fluffychat/widgets/future_loading_dialog.dart';
+import 'package:fluffychat/widgets/matrix.dart';
+
+/// Headless shell resident that, when the app opens, tells a student about
+/// each unseen graduation and asks about each Protected course that asked to
+/// manage their account (managed-accounts.instructions.md). A dialog closed
+/// without an answer is asked again the next time the app opens.
+class ProtectedCoursePrompt extends StatefulWidget {
+  const ProtectedCoursePrompt({super.key});
+
+  @override
+  State<ProtectedCoursePrompt> createState() => _ProtectedCoursePromptState();
+}
+
+class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _show());
+  }
+
+  Future<void> _show() async {
+    // After the first sync, so course names are the rooms' own.
+    await TutorialSeenBackfill.instance.ensureResolved();
+    if (!mounted) return;
+    final client = Matrix.of(context).client;
+    final ProtectedCourseStatus status;
+    try {
+      status = await client.protectedCourseStatus();
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: {});
+      return;
+    }
+
+    for (final roomId in status.graduations) {
+      if (!mounted) return;
+      final l10n = L10n.of(context);
+      final result = await showOkAlertDialog(
+        context: context,
+        title: l10n.graduatedTitle,
+        message: protectedCourseName(context, roomId),
+        okLabel: l10n.continueText,
+      );
+      if (result != OkCancelResult.ok || !mounted) continue;
+      await showFutureLoadingDialog(
+        context: context,
+        future: () => client.markGraduationSeen(roomId),
+      );
+    }
+
+    for (final roomId in status.asked) {
+      if (!mounted) return;
+      final l10n = L10n.of(context);
+      final result = await showOkCancelAlertDialog(
+        context: context,
+        title: l10n.protectedAskedToManage(
+          protectedCourseName(context, roomId),
+        ),
+        okLabel: l10n.accept,
+        cancelLabel: l10n.decline,
+      );
+      if (result == null || !mounted) continue;
+      await showFutureLoadingDialog(
+        context: context,
+        future: () => client.answerManagement(
+          roomId,
+          accept: result == OkCancelResult.ok,
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
+}

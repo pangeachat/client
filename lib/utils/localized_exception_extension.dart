@@ -10,6 +10,7 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/features/authentication/delete_account_exception.dart';
 import 'package:fluffychat/features/authentication/email_link_not_clicked.dart';
 import 'package:fluffychat/features/discussions/discussion_join_exceptions.dart';
+import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
@@ -37,6 +38,13 @@ extension LocalizedExceptionExtension on Object {
     BuildContext context, [
     ExceptionContext? exceptionContext,
   ]) {
+    // A Protected course's control refused the action: its sentence, never
+    // the server's text, which reads "Invites have been disabled on this
+    // server" on a refused invite.
+    final protectedRefusal = ProtectedRefusal.fromError(this);
+    if (protectedRefusal != null) {
+      return protectedRefusal.message(L10n.of(context));
+    }
     // #Pangea
     if (this is DiscussionRemovedException) {
       return L10n.of(context).discussionRemoved;

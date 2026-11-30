@@ -1,0 +1,80 @@
+import 'dart:convert';
+
+import 'package:http/http.dart' hide Client;
+import 'package:matrix/matrix.dart';
+import 'package:matrix/matrix_api_lite/generated/api.dart';
+
+import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+
+/// What `course_management/mine` says about the signed-in account
+/// (managed-accounts.instructions.md): the courses managing it, its unseen
+/// graduations, and the Protected courses asking to manage it.
+class ProtectedCourseStatus {
+  /// The courses managing the account. A course the student admins keeps its
+  /// record, but its controls do not apply, so it is not shown as managing.
+  final List<String> managedBy;
+  final List<String> graduations;
+  final List<String> asked;
+
+  const ProtectedCourseStatus({
+    this.managedBy = const [],
+    this.graduations = const [],
+    this.asked = const [],
+  });
+
+  static List<Map> _entries(Object? list) =>
+      list is List ? list.whereType<Map>().toList() : const [];
+
+  static List<String> _roomIds(Iterable<Map> entries) =>
+      entries.map((e) => e['room_id']).whereType<String>().toList();
+
+  factory ProtectedCourseStatus.fromJson(Map<String, Object?> json) =>
+      ProtectedCourseStatus(
+        managedBy: _roomIds(
+          _entries(json['courses']).where((c) => c['admin'] != true),
+        ),
+        graduations: _roomIds(_entries(json['graduations'])),
+        asked: _roomIds(_entries(json['asked'])),
+      );
+}
+
+extension on Api {
+  Future<Map<String, Object?>> _courseManagement(
+    String method,
+    String route, [
+    Map<String, Object?>? body,
+  ]) async {
+    final requestUri = Uri(
+      path: '_synapse/client/pangea/v1/course_management/$route',
+    );
+    final request = Request(method, baseUri!.resolveUri(requestUri));
+    request.headers['authorization'] = 'Bearer ${bearerToken!}';
+    if (body != null) {
+      request.headers['content-type'] = 'application/json';
+      request.bodyBytes = utf8.encode(jsonEncode(body));
+    }
+    final response = await Response.fromStream(await httpClient.send(request));
+    if (response.statusCode != 200) {
+      // A Synapse module route outside `Requests`: raise the typed failure
+      // (repos-and-error-handling.instructions.md).
+      throw PangeaHttpException.fromResponse(response);
+    }
+    return jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, Object?>;
+  }
+}
+
+extension ProtectedCoursesExtension on Client {
+  Future<ProtectedCourseStatus> protectedCourseStatus() async =>
+      ProtectedCourseStatus.fromJson(await _courseManagement('GET', 'mine'));
+
+  /// Accepts or declines a Protected course's ask to manage the account.
+  /// Declining keeps the student in the course, unmanaged.
+  Future<void> answerManagement(String roomId, {required bool accept}) =>
+      _courseManagement('POST', 'answer', {
+        'room_id': roomId,
+        'accept': accept,
+      });
+
+  Future<void> markGraduationSeen(String roomId) =>
+      _courseManagement('POST', 'graduation_seen', {'room_id': roomId});
+}
