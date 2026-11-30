@@ -148,24 +148,36 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
     if (userId == null) return;
     if (await CourseChatsNoticeRepo.told(userId)) return;
     if (!mounted) return;
-    _steps.add(() async {
-      // Checked again as it opens: several reads can queue it before the
-      // first one is shown, and course chats may be back on by then.
-      final now = ProtectedCourseStatusStore.instance.statusOf(userId);
-      if (now == null ||
-          now.courseChatsAllowed != false ||
-          now.managedBy.isEmpty) {
-        return;
-      }
-      if (!mounted || await CourseChatsNoticeRepo.told(userId)) return;
-      await CourseChatsNoticeRepo.markTold(userId);
-      if (!mounted) return;
-      await showOkAlertDialog(
-        context: context,
-        title: L10n.of(context).courseChatsTurnedOff,
-      );
-    });
+    _steps.add(() => _courseChatsNotice(userId));
     if (_gate == null) _next();
+  }
+
+  Future<void> _courseChatsNotice(String userId) async {
+    if (!mounted || await CourseChatsNoticeRepo.told(userId)) return;
+    if (!mounted) return;
+    // Everything below runs without a wait up to the dialog, so what it
+    // checks is still true when it opens. A tutorial that started during the
+    // read above sends it back to wait its turn.
+    if (_orientationRunningOrAboutToStart) {
+      _steps.insert(0, () => _courseChatsNotice(userId));
+      return;
+    }
+    // Several reads can queue it, and course chats may be back on by now.
+    final now = ProtectedCourseStatusStore.instance.statusOf(userId);
+    if (now == null ||
+        now.courseChatsAllowed != false ||
+        now.managedBy.isEmpty) {
+      return;
+    }
+    unawaited(
+      CourseChatsNoticeRepo.markTold(userId).catchError(
+        (Object e, StackTrace s) => ErrorHandler.logError(e: e, s: s, data: {}),
+      ),
+    );
+    await showOkAlertDialog(
+      context: context,
+      title: L10n.of(context).courseChatsTurnedOff,
+    );
   }
 
   /// Each dialog waits its own turn, decided when it would open: a tutorial
@@ -179,7 +191,12 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
       blocked: () => !mounted || _orientationRunningOrAboutToStart,
       retry: MatrixState.tutorialOverlayController.sequenceEnded,
       run: () async {
-        await _steps.removeAt(0)();
+        try {
+          await _steps.removeAt(0)();
+        } catch (e, s) {
+          // One dialog failing never holds up the rest.
+          ErrorHandler.logError(e: e, s: s, data: {});
+        }
         _next();
       },
     )..start();
