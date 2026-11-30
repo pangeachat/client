@@ -185,8 +185,21 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
     )..start();
   }
 
+  /// Whether the last read still lists [roomId] in [of]: an ask answered or
+  /// a graduation seen elsewhere while this one waited is not shown.
+  bool _stillPending(
+    Client client,
+    String roomId,
+    List<String> Function(ProtectedCourseStatus) of,
+  ) {
+    final status = ProtectedCourseStatusStore.instance.statusOf(client.userID);
+    return status != null && of(status).contains(roomId);
+  }
+
   Future<void> _graduated(Client client, String roomId, String name) async {
-    if (!mounted) return;
+    if (!mounted || !_stillPending(client, roomId, (s) => s.graduations)) {
+      return;
+    }
     final l10n = L10n.of(context);
     final result = await showOkAlertDialog(
       context: context,
@@ -202,7 +215,7 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
   }
 
   Future<void> _asked(Client client, String roomId, String name) async {
-    if (!mounted) return;
+    if (!mounted || !_stillPending(client, roomId, (s) => s.asked)) return;
     final l10n = L10n.of(context);
     final result = await showOkCancelAlertDialog(
       context: context,

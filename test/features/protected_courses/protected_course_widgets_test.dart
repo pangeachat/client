@@ -703,6 +703,63 @@ void main() {
       expect(server.mineReads, reads);
     });
 
+    testWidgets('Managed by shows a read made before settings opened', (
+      tester,
+    ) async {
+      server.mine = {
+        'courses': [
+          {'room_id': course, 'admin': false},
+        ],
+      };
+      await tester.runAsync(
+        () => ProtectedCourseStatusStore.instance.refresh(client),
+      );
+      await open(tester, const ManagedByTiles());
+      expect(find.text('Managed by Spanish 2'), findsOneWidget);
+    });
+
+    testWidgets('an ask answered elsewhere while waiting is not shown', (
+      tester,
+    ) async {
+      final tour = [TutorialEnum.appTour];
+      tutorials.requestSequence(tour);
+      server.mine = {
+        'asked': [
+          {'room_id': course},
+        ],
+      };
+      await open(tester, const ProtectedCoursePrompt());
+      server.mine = {
+        'courses': [
+          {'room_id': course, 'admin': false},
+        ],
+      };
+      syncCourseChange();
+      await settle(tester);
+      tutorials.releaseSequence(tour);
+      await settle(tester);
+      expect(find.text(asked), findsNothing);
+    });
+
+    testWidgets('a graduation seen elsewhere while waiting is not shown', (
+      tester,
+    ) async {
+      final tour = [TutorialEnum.appTour];
+      tutorials.requestSequence(tour);
+      server.mine = {
+        'graduations': [
+          {'room_id': course, 'graduated_by': '@t:x', 'graduated_at_ms': 1},
+        ],
+      };
+      await open(tester, const ProtectedCoursePrompt());
+      server.mine = {'courses': [], 'graduations': [], 'asked': []};
+      syncCourseChange();
+      await settle(tester);
+      tutorials.releaseSequence(tour);
+      await settle(tester);
+      expect(find.text('Graduated'), findsNothing);
+    });
+
     testWidgets('Managed by follows the latest read', (tester) async {
       server.mine = {'courses': []};
       await open(tester, const ManagedByTiles());

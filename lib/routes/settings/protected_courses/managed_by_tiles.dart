@@ -28,8 +28,12 @@ class _ManagedByTilesState extends State<ManagedByTiles> {
     // Live: the shell's prompt refreshes the store when a sync may have
     // changed it; opening settings reads it fresh too.
     _store.addListener(_show);
-    _show();
-    _load();
+    // After the first frame: the names read inherited widgets, which
+    // initState may not.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _show();
+      _load();
+    });
   }
 
   @override
