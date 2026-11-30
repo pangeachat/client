@@ -6479,6 +6479,15 @@
         "description": "Shown when the server cannot confirm a Protected course allows an action."
     },
     "protectedAskedToManage": "Your teacher asked to manage your account in {course}",
+    "protectedDeclineLeaves": "If you decline, you'll leave {course}.",
+    "@protectedDeclineLeaves": {
+        "description": "Under the ask to manage a student's account: declining removes the student from the course.",
+        "placeholders": {
+            "course": {
+                "type": "String"
+            }
+        }
+    },
     "@protectedAskedToManage": {
         "description": "Asks a student whether a Protected course may manage their account; Accept and Decline follow.",
         "placeholders": {

@@ -109,4 +109,24 @@ void main() {
       expect(message, "This isn't available right now, try again later.");
     });
   });
+
+  group('ProtectedRefusal.exceptionFromBody', () {
+    test('a refusal body becomes the refusal', () {
+      final error = ProtectedRefusal.exceptionFromBody(
+        '{"errcode":"M_FORBIDDEN","error":"x","org.pangea.control":"unavailable"}',
+      );
+      expect(ProtectedRefusal.fromError(error)?.control, 'unavailable');
+    });
+
+    test('any other body is not one', () {
+      expect(
+        ProtectedRefusal.exceptionFromBody(
+          '{"errcode":"M_FORBIDDEN","error":"Forbidden"}',
+        ),
+        isNull,
+      );
+      expect(ProtectedRefusal.exceptionFromBody('<html>'), isNull);
+      expect(ProtectedRefusal.exceptionFromBody('[1]'), isNull);
+    });
+  });
 }

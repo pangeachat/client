@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/themes.dart';
+import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/routes/courses/add_course_error_message.dart';
@@ -120,9 +121,13 @@ class CourseSearchView<T> extends StatelessWidget {
                           child: CircularProgressIndicator.adaptive(),
                         ),
                       );
-                    case AsyncError():
+                    case AsyncError(:final error):
                       return AddCourseErrorMessage(
-                        message: L10n.of(context).oopsSomethingWentWrong,
+                        message:
+                            ProtectedRefusal.fromError(
+                              error,
+                            )?.message(L10n.of(context)) ??
+                            L10n.of(context).oopsSomethingWentWrong,
                         buttonLabel: L10n.of(context).tryAgain,
                         onPressed: courseSearch.loadMore,
                       );

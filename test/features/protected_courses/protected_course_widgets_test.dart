@@ -13,6 +13,7 @@ import 'package:matrix/matrix.dart' hide Profile;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
 import 'package:fluffychat/features/join_codes/space_code_controller.dart';
 import 'package:fluffychat/features/tutorials/tutorial_enum.dart';
 import 'package:fluffychat/features/tutorials/tutorial_overlay_controller.dart';
@@ -21,6 +22,7 @@ import 'package:fluffychat/features/tutorials/tutorial_sequences.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
+import 'package:fluffychat/pangea/spaces/space_gone_gate.dart';
 import 'package:fluffychat/routes/chat/calls/call_panel.dart';
 import 'package:fluffychat/routes/settings/protected_courses/managed_by_tiles.dart';
 import 'package:fluffychat/routes/settings/protected_courses/protected_course_prompt.dart';
@@ -103,10 +105,29 @@ class _Server extends http.BaseClient {
   Map<String, Object?> mine = {};
   final List<(String, Object?)> posts = [];
 
+  /// When set, every room join is refused with this control.
+  String? refuseJoins;
+
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) async {
     const prefix = '/_synapse/client/pangea/v1/course_management/';
     final path = request.url.path;
+    final refusal = refuseJoins;
+    if (refusal != null && path.contains('/join')) {
+      return http.StreamedResponse(
+        Stream.value(
+          utf8.encode(
+            jsonEncode({
+              'errcode': 'M_FORBIDDEN',
+              'error': 'Invites have been disabled on this server',
+              'org.pangea.control': refusal,
+            }),
+          ),
+        ),
+        403,
+        headers: {'content-type': 'application/json'},
+      );
+    }
     if (!path.startsWith(prefix)) return _matrix.send(request);
     final route = path.substring(prefix.length);
     Object? body = route == 'mine' ? mine : <String, Object?>{};
@@ -240,14 +261,34 @@ void main() {
       expect(server.posts.single.$2, {'room_id': course, 'accept': true});
     });
 
-    testWidgets('Decline answers accept: false', (tester) async {
+    testWidgets('Decline says it leaves the course and answers accept: false', (
+      tester,
+    ) async {
       server.mine = {
         'asked': [
           {'room_id': course},
         ],
       };
       await open(tester, const ProtectedCoursePrompt());
+      expect(find.text("If you decline, you'll leave Spanish 2."), findsOne);
       await tap(tester, 'Decline');
+
+      // The server then takes the student out; they chose it, so no
+      // "removed from this course" notice.
+      final room = client.getRoomById(course)!;
+      room.membership = Membership.leave;
+      room.setState(
+        Event(
+          type: EventTypes.RoomMember,
+          content: {'membership': 'leave'},
+          stateKey: client.userID,
+          senderId: '@bot:fakeServer.notExisting',
+          eventId: '\$leave',
+          originServerTs: DateTime.now(),
+          room: room,
+        ),
+      );
+      expect(SpaceGoneGate.reasonFor(room), isNull);
       expect(server.posts.single.$1, 'answer');
       expect(server.posts.single.$2, {'room_id': course, 'accept': false});
     });
@@ -384,6 +425,26 @@ void main() {
     await open(tester, const ManagedByTiles());
     expect(find.text('Managed by Spanish 2'), findsOneWidget);
     expect(find.textContaining('French 1'), findsNothing);
+  });
+
+  test('a refused knock-approved join reaches the caller\'s dialog', () async {
+    server.refuseJoins = 'outside.other_courses';
+    final room = Room(
+      id: '!other:fakeServer.notExisting',
+      client: client,
+      membership: Membership.invite,
+    );
+    client.rooms.add(room);
+    await expectLater(
+      room.joinKnockedRoom(),
+      throwsA(
+        isA<MatrixException>().having(
+          (e) => e.raw['org.pangea.control'],
+          'control',
+          'outside.other_courses',
+        ),
+      ),
+    );
   });
 
   testWidgets('a refusal reads as the teacher\'s control where it surfaces', (

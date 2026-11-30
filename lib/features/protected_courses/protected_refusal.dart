@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
@@ -14,6 +16,22 @@ class ProtectedRefusal {
   final String control;
 
   const ProtectedRefusal(this.control);
+
+  /// A Synapse module route answered outside the SDK: its body as the
+  /// [MatrixException] the rest of the app reads refusals from, when it is a
+  /// refusal; null otherwise, and the caller raises its own failure.
+  static MatrixException? exceptionFromBody(String body) {
+    try {
+      final json = jsonDecode(body);
+      if (json is! Map<String, Object?>) return null;
+      final error = MatrixException.fromJson(json);
+      return fromError(error) == null ? null : error;
+    } on FormatException {
+      // silent-ok: a body that is not JSON is no refusal; the caller raises
+      // its own failure for it.
+      return null;
+    }
+  }
 
   static ProtectedRefusal? fromError(Object? error) {
     if (error is! MatrixException || error.error != MatrixError.M_FORBIDDEN) {

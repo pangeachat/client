@@ -7,7 +7,9 @@ import 'package:matrix/matrix.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
+import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/pangea/spaces/public_course_extension.dart';
 
 /// The course_management routes as synapse-pangea-chat serves them
 /// (student_invitations/protected_api.py): the path, method and body each
@@ -87,5 +89,36 @@ void main() {
         isA<PangeaHttpException>().having((e) => e.statusCode, 'status', 404),
       ),
     );
+  });
+
+  group('Browse (public_courses)', () {
+    test('a refusal arrives as the refusal, so the list can say why', () async {
+      final client = await clientAnswering(403, {
+        'errcode': 'M_FORBIDDEN',
+        'error': 'Browsing courses is off for this account',
+        'org.pangea.control': 'outside.other_courses',
+      });
+      await expectLater(
+        client.requestPublicCourses(),
+        throwsA(
+          predicate(
+            (e) =>
+                ProtectedRefusal.fromError(e)?.control ==
+                'outside.other_courses',
+          ),
+        ),
+      );
+    });
+
+    test('any other failure stays the typed HTTP failure', () async {
+      final client = await clientAnswering(403, {
+        'errcode': 'M_FORBIDDEN',
+        'error': 'Forbidden',
+      });
+      await expectLater(
+        client.requestPublicCourses(),
+        throwsA(isA<PangeaHttpException>()),
+      );
+    });
   });
 }
