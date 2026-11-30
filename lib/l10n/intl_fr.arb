@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-10-27 14:57:14.603077",
+    "@@last_modified": "2026-11-12 09:04:01.767267",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -3274,13 +3274,11 @@
     "editCourseLater": "Vous pouvez modifier le titre du modèle, les descriptions et l'image du cours plus tard.",
     "createCourse": "Créer un cours",
     "stats": "Statistiques",
-    "createGroupChat": "Créer un chat de groupe",
     "editCourse": "Modifier le cours",
     "inviteDesc": "Par nom d'utilisateur, par code ou lien",
     "editCourseDesc": "Ici, vous pouvez modifier le titre du cours, la description, etc.",
     "permissionsDesc": "Définissez les autorisations telles que qui peut inviter des utilisateurs, envoyer des messages, créer des discussions, etc.",
     "accessDesc": "Vous pouvez rendre votre cours accessible au monde entier ! Ou, rendre votre cours privé et sécurisé.",
-    "createGroupChatDesc": "Alors que les sessions d'activité commencent et se terminent, les discussions de groupe resteront ouvertes pour la communication de routine.",
     "deleteDesc": "Seuls les administrateurs peuvent supprimer un cours. Il s'agit d'une action destructive qui supprime tous les utilisateurs et supprime toutes les discussions sélectionnées dans le cours. Proceed with caution.",
     "whatNow": "Et maintenant ?",
     "chooseNextActivity": "Choisissez votre prochaine activité !",
@@ -6264,10 +6262,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@createGroupChat": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@editCourse": {
         "type": "String",
         "placeholders": {}
@@ -6285,10 +6279,6 @@
         "placeholders": {}
     },
     "@accessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@createGroupChatDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6639,7 +6629,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "Aucun DM ou chat trouvé. Assurez-vous que votre recherche est correctement orthographiée.",
-    "activityAnalyticsTooltipBody": "Ce sont vos activités enregistrées pour révision et pratique.",
     "numSavedActivities": "Nombre d'activités enregistrées",
     "saveActivityTitle": "Enregistrer l'activité",
     "saveActivityDesc": "Bon travail ! Enregistrez cette activité pour une révision et une pratique ultérieures",
@@ -6874,10 +6863,6 @@
     "zhTWDisplayName": "Chinois (Traditionnel)",
     "zuDisplayName": "Zulu",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -9640,7 +9625,6 @@
     },
     "pageLabel": "page {title}",
     "closeHint": "Fermer l'indice",
-    "starListLabel": "Activités enregistrées et étoiles",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -9650,10 +9634,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -9970,7 +9950,6 @@
     "selectImageLabel": "Sélectionner une image",
     "userSearchTagsLabel": "Rechercher dans...",
     "courseDetails": "Détails du cours",
-    "objective": "Objectif",
     "pingedLabel": "Pingé",
     "mapFilterPlayerCount": "{count} joueurs",
     "practiceFeedbackButtonTooltip": "Signaler un problème avec cet exercice",
@@ -10232,9 +10211,7 @@
     "practiceMeaningPrompt": "Que signifie « {word} » ?",
     "practiceEmojiPrompt": "Choisissez un émoji pour « {word} »",
     "practiceStepProgress": "{done} sur {total}",
-    "leaderboard": "Classement",
-    "leaderboardRank": "Rang {rank}",
-    "courseLeaderboardTooltip": "Tous les membres de ce cours, classés selon leurs étoiles dans cette langue. Touchez un membre et choisissez « Démarrer une conversation » pour lui envoyer un message direct.",
+    "courseParticipantTooltip": "Voici tout le monde dans ce cours. Cliquez sur l'avatar de n'importe quel utilisateur et \"démarrer une conversation\" pour envoyer un DM.",
     "goalReportTitle": "Signaler cette étoile",
     "goalReportOverAwardPrompt": "Si vous n'auriez pas dû recevoir cette étoile, veuillez expliquer pourquoi.",
     "goalReportUnderAwardPrompt": "Si vous pensez que vous auriez dû recevoir cette étoile, pourquoi ?",
@@ -10253,11 +10230,6 @@
     "callTranscriptPreparingRecording": "Préparation de l'enregistrement complet…",
     "callTranscriptNoRecording": "Aucun enregistrement de l'appel complet.",
     "callTranscriptNotSubscribed": "{name} n'avait pas d'abonnement pendant cet appel, donc ce qui a été dit n'a pas été transcrit.",
-    "joinYourCourse": "Rejoignez votre cours",
-    "courseCodeJoinExplanation": "Connectez-vous ou inscrivez-vous, et nous utiliserons votre code de cours pour vous ajouter automatiquement à votre cours.",
-    "courseCodeLabel": "Code de cours",
-    "courseCodeSaved": "Code de cours {code} enregistré",
-    "courseCodeSavedExplanation": "Inscrivez-vous ou connectez-vous et nous vous ajouterons à votre cours.",
     "moderationRefusedContactDetails": "Votre message n'a pas été envoyé. Un filtre automatique a détecté des coordonnées, comme un numéro de téléphone. Veuillez les supprimer et réessayer.",
     "moderationRefusedProfanity": "Votre message n'a pas été envoyé. Un filtre automatique a détecté un mot que nous n'autorisons pas dans le chat. Veuillez le modifier et réessayer.",
     "callTranscriptTranscribeButton": "Transcrire",
@@ -10278,17 +10250,9 @@
     "reportSent": "Signalement envoyé",
     "reportNotSent": "Votre signalement n'a pas pu être envoyé. Vérifiez votre connexion et réessayez.",
     "reportPointerMessage": "Un message a été signalé dans {courseName} — voir Sécurité",
-    "learningObjective": "Objectif d'apprentissage",
-    "learningObjectives": "Objectifs d'apprentissage",
-    "missionNofM": "Mission {index} sur {count}",
-    "xpTowardObjective": "{xp} sur {threshold} XP pour cet objectif",
     "xpOfThreshold": "{xp} / {threshold} XP",
     "courseComplete": "Cours terminé !",
-    "courseCompleteDesc": "Vous avez terminé les {count} objectifs de ce cours. Continuez à pratiquer pour ne pas oublier ce que vous avez appris.",
-    "practiceObjective": "Pratiquer cet objectif",
     "otherActivities": "Autres activités",
-    "objectiveCircleComplete": "Mission {index} : terminée",
-    "objectiveCircleUpNext": "Mission {index} : à suivre",
     "useActivityImageAsChatBackground": "Utiliser l'image de l'activité comme arrière-plan de discussion",
     "andCertifyIMeetTheMinimumAge": " et certifie que j'ai au moins 13 ans, ou l'âge minimum requis dans mon pays si celui-ci est plus élevé.",
     "filteredNetworkBlockedTitle": "Ce réseau bloque Pangea Chat",
@@ -10338,7 +10302,6 @@
     "offlinePracticeNote": "Hors ligne. Vos réponses seront téléchargées lorsque vous serez de retour.",
     "offlinePracticeSavedNote": "Enregistré sur cet appareil. Votre XP sera téléchargé lorsque vous serez de nouveau en ligne.",
     "offlinePracticeNothingSaved": "Pas assez de contenu est enregistré sur cet appareil pour pratiquer hors ligne. Réessayez lorsque vous serez de nouveau en ligne.",
-    "missionNumber": "Mission {index}",
     "xpToYourStar": "{xp} XP pour votre étoile",
     "missionStarEarned": "Étoile gagnée !",
     "xpFromChats": "Chats {xp}",
@@ -10347,8 +10310,6 @@
     "playMission": "Jouer",
     "wordCount": "{count, plural, =1{1 mot} other{{count} mots}}",
     "continueActivity": "Continuer",
-    "noObjectiveActivitiesYet": "Vous n'avez pas encore terminé d'activité pour cet objectif. Commencez-en une depuis votre cours.",
-    "objectiveNotInYourCourses": "Cet objectif ne fait partie d'aucun de vos cours.",
     "objectiveActivityCount": "{count, plural, =0{Aucune activité pour l'instant} =1{1 activité jouée} other{{count} activités jouées}}",
     "activityCompleted": "Terminé",
     "completedTimes": "Terminé {count} fois",
@@ -10356,8 +10317,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "Conversation {xp}",
     "xpIncludingGoals": "y compris {xp} des objectifs",
-    "missionOtherLanguageNotice": "Cette mission provient d'un cours en {language}. Votre progression ne compte que si vous apprenez le {language}.",
-    "missionLanguageMismatchDesc": "Cette mission provient d'un cours en {language}. Changer votre langue cible pour le {language} ?",
     "xpBySkillTitle": "Par compétence",
     "missionNextActivity": "Activité suivante",
     "missionContinueActivity": "Continuer l'activité",
@@ -10367,7 +10326,6 @@
     "otherCoursesSessions": "Autres cours ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, {xp} XP gagnés",
-    "currentMission": "Mission actuelle",
     "constructUseCorRADesc": "Lu à voix haute et entendu",
     "constructUseIncRADesc": "Lu à voix haute, non entendu",
     "hearItFirstToolName": "Écouter d'abord",
@@ -10389,9 +10347,6 @@
     "readAloudTake": "Prendre {number}",
     "videoWontPlayHere": "Cette vidéo ne peut pas être lue ici.",
     "watchOnYoutube": "Regarder sur YouTube",
-    "createMyOwnCourse": "Créer mon propre cours",
-    "xpTowardMission": "{xp} XP pour cette mission",
-    "centralCourseMembersSeeYou": "Les membres de ce cours peuvent voir votre nom et votre profil.",
     "practiceStartWordCount": "{count, plural, =1{mot à pratiquer} other{mots à pratiquer}}",
     "practiceStartGrammarCount": "{count, plural, =1{point de grammaire à pratiquer} other{points de grammaire à pratiquer}}",
     "practiceStartExerciseTypes": "Types d'exercices",
@@ -10402,9 +10357,6 @@
     "sharedAnalyticsOthersTitle": "Autres personnes qui peuvent voir votre progression",
     "removeAnalyticsAccess": "Supprimer l'accès",
     "removeAnalyticsAccessDesc": "{name} ne pourra plus voir votre progression d'apprentissage.",
-    "centralCourseOfferBody": "C'est le cours Pangea pour les apprenants de {language}. Ses membres peuvent voir votre nom et votre profil.",
-    "centralCourseOfferTitle": "Rejoindre {course} ?",
-    "makeMyOwnCourseInstead": "Créer mon propre cours à la place",
     "suggestMobileSignInSameAccount": "Connectez-vous ensuite à l'application avec ce compte.",
     "botJoinsIn": "Le bot Pangea se joint dans {duration}",
     "botIsJoining": "Le bot Pangea se joint…",
@@ -10422,5 +10374,41 @@
     "yourTeacher": "Votre professeur",
     "seatInviteNotLive": "Cette invitation n'est plus disponible. Vous pouvez toujours utiliser le code de la classe.",
     "seatInviteAlreadyClaimed": "Vous avez déjà rejoint ce cours avec une autre invitation.",
-    "seatInviteFailed": "Nous n'avons pas pu ouvrir l'invitation. Veuillez réessayer plus tard."
+    "seatInviteFailed": "Nous n'avons pas pu ouvrir l'invitation. Veuillez réessayer plus tard.",
+    "subscriptionGracePeriodEndsOn": "Le paiement a échoué. La période de grâce se termine le {date}",
+    "changeBaseLanguageTitle": "Changer la langue de base ?",
+    "changeBaseLanguageDesc": "Les menus et les boutons de l'application passeront en {language}.",
+    "accountSetupFailedHelp": "Nous n'avons pas pu terminer la configuration de votre compte. Vérifiez votre connexion et réessayez, ou déconnectez-vous et connectez-vous plus tard.",
+    "onboardingOfflineError": "Vous êtes hors ligne. Réessayez une fois que vous serez de nouveau connecté.",
+    "activitySavedTo": "Activité enregistrée dans {page}",
+    "joinWithYourCode": "Rejoindre avec votre code",
+    "joinCodeJoinExplanation": "Connectez-vous ou inscrivez-vous, et nous utiliserons votre code pour vous ajouter automatiquement.",
+    "joinCodeLabel": "Code",
+    "joinCodeSaved": "Code {code} enregistré",
+    "joinCodeSavedExplanation": "Inscrivez-vous ou connectez-vous et nous vous ajouterons.",
+    "discussionLabel": "Discussion",
+    "discussionCardSemantics": "Discussion : {title}",
+    "discussionJoined": "Rejointe",
+    "discussionAnswered": "Répondu",
+    "joinTheDiscussion": "Rejoindre la discussion",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 camarade est dans cette discussion} other{{count} camarades sont dans cette discussion}}",
+    "discussionStartIt": "Soyez le premier à lancer cette discussion",
+    "discussionRemoved": "Vous ne pouvez pas rejoindre cette discussion.",
+    "discussionJoinArriving": "Vous êtes là ! La discussion s’ouvrira dès qu’elle arrivera.",
+    "roleplayLabel": "Jeu de rôle",
+    "canDoAnalyticsTooltipBody": "Chaque {canDo} se remplit d'XP grâce à ses activités et à sa pratique. Un {canDo} complet rapporte une étoile.",
+    "canDoStarListLabel": "{canDos} et activités enregistrées",
+    "canDoNofM": "{canDo} {index} sur {count}",
+    "xpOfThresholdTowardCanDo": "{xp} sur {threshold} XP pour ce {canDo}",
+    "courseCompleteCanDosDesc": "Vous avez terminé les {count} {canDos} de ce cours. Continuez à vous entraîner pour ne pas oublier ce que vous avez appris.",
+    "practiceCanDo": "Pratiquer ce {canDo}",
+    "canDoCircleComplete": "{canDo} {index} : terminé",
+    "canDoCircleUpNext": "{canDo} {index} : à suivre",
+    "canDoNumber": "{canDo} {index}",
+    "canDoOtherLanguageNotice": "Ce {canDo} provient d'un cours en {language}. Votre progression ne compte que lorsque vous apprenez le {language}.",
+    "canDoLanguageMismatchDesc": "Ce {canDo} provient d'un cours en {language}. Changer votre langue cible pour le {language} ?",
+    "noCanDoActivitiesYet": "Vous n'avez pas encore terminé d'activité pour ce {canDo}. Commencez-en une depuis votre cours.",
+    "canDoNotInYourCourses": "Ce {canDo} ne fait partie d'aucun de vos cours.",
+    "currentCanDo": "{canDo} actuel",
+    "xpGainedTowardCanDo": "{xp} XP pour ce {canDo}"
 }

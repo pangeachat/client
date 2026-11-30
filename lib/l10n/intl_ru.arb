@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-10-27 14:57:20.964185",
+    "@@last_modified": "2026-11-12 09:04:22.102416",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -4077,13 +4077,11 @@
     "editCourseLater": "Вы сможете отредактировать название шаблона, описания и изображение курса позже.",
     "createCourse": "Создать курс",
     "stats": "Статистика",
-    "createGroupChat": "Создать групповой чат",
     "editCourse": "Редактировать курс",
     "inviteDesc": "По имени пользователя, по коду или ссылке",
     "editCourseDesc": "Здесь вы можете редактировать название курса, описание и т.д.",
     "permissionsDesc": "Настройте разрешения: кто может приглашать пользователей, отправлять сообщения, создавать чаты и т.д.",
     "accessDesc": "Вы можете сделать ваш курс открытым для всех! Или сделать его приватным и безопасным.",
-    "createGroupChatDesc": "В отличие от заданий, которые имеют начало и конец, групповые чаты остаются открытыми для повседневного общения.",
     "deleteDesc": "Только администраторы могут удалить курс. Это разрушительное действие, которое удаляет всех пользователей и удаляет все выбранные чаты внутри курса. Будьте осторожны.",
     "directMessages": "Личные сообщения",
     "whatNow": "Что дальше?",
@@ -6920,10 +6918,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@createGroupChat": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@editCourse": {
         "type": "String",
         "placeholders": {}
@@ -6941,10 +6935,6 @@
         "placeholders": {}
     },
     "@accessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@createGroupChatDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7360,7 +7350,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "Нет личных сообщений или чатов. Убедитесь, что ваш запрос написан правильно.",
-    "activityAnalyticsTooltipBody": "Здесь собраны сохранённые задания для повторения и практики.",
     "numSavedActivities": "Количество сохраненных заданий",
     "saveActivityTitle": "Сохранить задание",
     "saveActivityDesc": "Хорошая работа! Сохраните это задание для дальнейшего обзора и практики",
@@ -7595,10 +7584,6 @@
     "zhTWDisplayName": "Китайский (традиционный)",
     "zuDisplayName": "Зулу",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -10260,7 +10245,6 @@
     },
     "pageLabel": "{title} страница",
     "closeHint": "Закрыть подсказку",
-    "starListLabel": "Сохраненные активности и звезды",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -10270,10 +10254,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -10590,7 +10570,6 @@
     "selectImageLabel": "Выбрать изображение",
     "userSearchTagsLabel": "Искать в...",
     "courseDetails": "Детали курса",
-    "objective": "Цель",
     "pingedLabel": "Упомянут",
     "mapFilterPlayerCount": "{count} игроков",
     "practiceFeedbackButtonTooltip": "Сообщить о проблеме с этим упражнением",
@@ -10852,9 +10831,7 @@
     "practiceMeaningPrompt": "Что означает «{word}»?",
     "practiceEmojiPrompt": "Выберите эмодзи для «{word}»",
     "practiceStepProgress": "{done} из {total}",
-    "leaderboard": "Таблица лидеров",
-    "leaderboardRank": "Место {rank}",
-    "courseLeaderboardTooltip": "Все участники этого курса, отсортированные по количеству звёзд в изучаемом языке. Нажмите на участника и выберите «Начать беседу», чтобы отправить ему личное сообщение.",
+    "courseParticipantTooltip": "Это все участники этого курса. Нажмите на аватар любого пользователя и выберите «начать разговор», чтобы отправить личное сообщение.",
     "goalReportTitle": "Пожаловаться на эту звезду",
     "goalReportOverAwardPrompt": "Если вы не должны были получить эту звезду, объясните, почему.",
     "goalReportUnderAwardPrompt": "Если вы считаете, что должны были получить эту звезду, то почему?",
@@ -10873,11 +10850,6 @@
     "callTranscriptPreparingRecording": "Подготовка полной записи…",
     "callTranscriptNoRecording": "Нет записи всего звонка.",
     "callTranscriptNotSubscribed": "У {name} не было подписки во время этого звонка, поэтому сказанное не было расшифровано.",
-    "joinYourCourse": "Присоединиться к курсу",
-    "courseCodeJoinExplanation": "Войдите или зарегистрируйтесь, и мы автоматически добавим вас к вашему курсу, используя ваш код курса.",
-    "courseCodeLabel": "Код курса",
-    "courseCodeSaved": "Код курса {code} сохранен",
-    "courseCodeSavedExplanation": "Зарегистрируйтесь или войдите, и мы добавим вас к вашему курсу.",
     "moderationRefusedContactDetails": "Ваше сообщение не было отправлено. Автоматический фильтр обнаружил контактные данные, например, номер телефона. Пожалуйста, удалите их и попробуйте снова.",
     "moderationRefusedProfanity": "Ваше сообщение не было отправлено. Автоматический фильтр обнаружил слово, которое мы не разрешаем использовать в чате. Пожалуйста, измените его и попробуйте снова.",
     "callTranscriptTranscribeButton": "Расшифровать",
@@ -10898,17 +10870,9 @@
     "reportSent": "Жалоба отправлена",
     "reportNotSent": "Не удалось отправить жалобу. Проверьте подключение и повторите попытку.",
     "reportPointerMessage": "Сообщение было отправлено в {courseName} — см. раздел «Безопасность»",
-    "learningObjective": "Цель обучения",
-    "learningObjectives": "Цели обучения",
-    "missionNofM": "Миссия {index} из {count}",
-    "xpTowardObjective": "{xp} из {threshold} XP до цели",
     "xpOfThreshold": "{xp} / {threshold} XP",
     "courseComplete": "Курс завершен!",
-    "courseCompleteDesc": "Вы выполнили все {count} цели этого курса. Продолжайте практиковаться, чтобы закрепить изученное.",
-    "practiceObjective": "Практиковать эту цель",
     "otherActivities": "Другие занятия",
-    "objectiveCircleComplete": "Миссия {index}: выполнена",
-    "objectiveCircleUpNext": "Миссия {index}: следующая",
     "useActivityImageAsChatBackground": "Использовать изображение активности в качестве фона чата",
     "andCertifyIMeetTheMinimumAge": " и подтверждаю, что мне не менее 13 лет или минимальный возраст, требуемый в моей стране, если он выше.",
     "filteredNetworkBlockedTitle": "Эта сеть блокирует Pangea Chat",
@@ -10958,7 +10922,6 @@
     "offlinePracticeNote": "Офлайн. Ваши ответы загрузятся, когда вы вернетесь в сеть.",
     "offlinePracticeSavedNote": "Сохранено на этом устройстве. Ваш опыт загрузится, когда вы снова будете онлайн.",
     "offlinePracticeNothingSaved": "На этом устройстве недостаточно сохранено для практики в автономном режиме. Повторите попытку, когда снова будете в сети.",
-    "missionNumber": "Миссия {index}",
     "xpToYourStar": "{xp} XP до вашей звезды",
     "missionStarEarned": "Звезда получена!",
     "xpFromChats": "Чаты {xp}",
@@ -10967,8 +10930,6 @@
     "playMission": "Играть",
     "wordCount": "{count, plural, =1{1 слово} few{{count} слова} many{{count} слов} other{{count} слов}}",
     "continueActivity": "Продолжить",
-    "noObjectiveActivitiesYet": "Вы еще не выполнили задание для этой цели. Начните его из своего курса.",
-    "objectiveNotInYourCourses": "Этой цели нет ни в одном из ваших курсов.",
     "objectiveActivityCount": "{count, plural, =0{Пока нет заданий} =1{Выполнено 1 задание} few{Выполнено {count} задания} many{Выполнено {count} заданий} other{Выполнено {count} заданий}}",
     "activityCompleted": "Выполнено",
     "completedTimes": "Выполнено {count} раз",
@@ -10976,8 +10937,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "Разговор {xp}",
     "xpIncludingGoals": "включая {xp} за цели",
-    "missionOtherLanguageNotice": "Эта миссия из курса на {language}. Ваш прогресс по ней учитывается только при изучении {language}.",
-    "missionLanguageMismatchDesc": "Эта миссия из курса на {language}. Переключить целевой язык на {language}?",
     "xpBySkillTitle": "По навыкам",
     "missionNextActivity": "Следующее задание",
     "missionContinueActivity": "Продолжить задание",
@@ -10987,7 +10946,6 @@
     "otherCoursesSessions": "Другие курсы ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, получено {xp} XP",
-    "currentMission": "Текущая миссия",
     "constructUseCorRADesc": "Прочитано вслух и услышано",
     "constructUseIncRADesc": "Прочитано вслух, но не услышано",
     "hearItFirstToolName": "Сначала послушать",
@@ -11009,9 +10967,6 @@
     "readAloudTake": "Попытка {number}",
     "videoWontPlayHere": "Это видео здесь не воспроизводится.",
     "watchOnYoutube": "Смотреть на YouTube",
-    "createMyOwnCourse": "Создать свой курс",
-    "xpTowardMission": "{xp} XP для этой миссии",
-    "centralCourseMembersSeeYou": "Участники этого курса могут видеть ваше имя и профиль.",
     "practiceStartWordCount": "{count, plural, =1{слово для практики} other{слов для практики}}",
     "practiceStartGrammarCount": "{count, plural, =1{грамматическая тема для практики} other{грамматических тем для практики}}",
     "practiceStartExerciseTypes": "Типы упражнений",
@@ -11022,9 +10977,6 @@
     "sharedAnalyticsOthersTitle": "Другие пользователи, которые видят ваш прогресс",
     "removeAnalyticsAccess": "Удалить доступ",
     "removeAnalyticsAccessDesc": "{name} больше не сможет видеть ваш прогресс в обучении.",
-    "centralCourseOfferBody": "Это курс Pangea для изучающих {language}. Участники курса могут видеть ваше имя и профиль.",
-    "centralCourseOfferTitle": "Присоединиться к {course}?",
-    "makeMyOwnCourseInstead": "Создать свой курс",
     "suggestMobileSignInSameAccount": "Затем войдите в приложение с этой учетной записью.",
     "botJoinsIn": "Бот Pangea присоединится через {duration}",
     "botIsJoining": "Бот Pangea присоединяется…",
@@ -11042,5 +10994,41 @@
     "yourTeacher": "Ваш учитель",
     "seatInviteNotLive": "Это приглашение больше недействительно. Вы все еще можете использовать код класса.",
     "seatInviteAlreadyClaimed": "Вы уже присоединились к этому курсу по другому приглашению.",
-    "seatInviteFailed": "Не удалось открыть приглашение. Пожалуйста, попробуйте еще раз позже."
+    "seatInviteFailed": "Не удалось открыть приглашение. Пожалуйста, попробуйте еще раз позже.",
+    "subscriptionGracePeriodEndsOn": "Платёж не прошёл. Льготный период заканчивается {date}",
+    "changeBaseLanguageTitle": "Изменить базовый язык?",
+    "changeBaseLanguageDesc": "Меню и кнопки приложения переключатся на {language}.",
+    "accountSetupFailedHelp": "Не удалось завершить настройку вашей учетной записи. Проверьте подключение и повторите попытку, либо выйдите из системы и войдите позже.",
+    "onboardingOfflineError": "Вы не в сети. Повторите попытку, когда снова будете в сети.",
+    "activitySavedTo": "Занятие сохранено в разделе «{page}»",
+    "joinWithYourCode": "Присоединиться по коду",
+    "joinCodeJoinExplanation": "Войдите или зарегистрируйтесь, и мы автоматически добавим вас по вашему коду.",
+    "joinCodeLabel": "Код",
+    "joinCodeSaved": "Код {code} сохранен",
+    "joinCodeSavedExplanation": "Зарегистрируйтесь или войдите, и мы добавим вас.",
+    "discussionLabel": "Обсуждение",
+    "discussionCardSemantics": "Обсуждение: {title}",
+    "discussionJoined": "Присоединились",
+    "discussionAnswered": "Ответили",
+    "joinTheDiscussion": "Присоединиться к обсуждению",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 одноклассник участвует в этом обсуждении} other{{count} одноклассников участвуют в этом обсуждении}}",
+    "discussionStartIt": "Будьте первым, кто начнет это обсуждение",
+    "discussionRemoved": "Вы не можете присоединиться к этому обсуждению.",
+    "discussionJoinArriving": "Вы внутри! Обсуждение начнется, как только оно появится.",
+    "roleplayLabel": "Ролевая игра",
+    "canDoAnalyticsTooltipBody": "Каждый {canDo} заполняется очками опыта (XP) от его действий и практики. Полный {canDo} приносит звезду.",
+    "canDoStarListLabel": "{canDos} и сохраненные действия",
+    "canDoNofM": "{canDo} {index} из {count}",
+    "xpOfThresholdTowardCanDo": "{xp} из {threshold} XP для этого {canDo}",
+    "courseCompleteCanDosDesc": "Вы завершили все {count} {canDos} в этом курсе. Продолжайте практиковаться, чтобы сохранить то, что вы выучили.",
+    "practiceCanDo": "Практиковать этот {canDo}",
+    "canDoCircleComplete": "{canDo} {index}: завершено",
+    "canDoCircleUpNext": "{canDo} {index}: далее",
+    "canDoNumber": "{canDo} {index}",
+    "canDoOtherLanguageNotice": "Этот {canDo} из курса на {language}. Ваш прогресс по нему учитывается только тогда, когда вы изучаете {language}.",
+    "canDoLanguageMismatchDesc": "Этот {canDo} из курса на {language}. Переключить целевой язык на {language}?",
+    "noCanDoActivitiesYet": "Вы еще не выполнили ни одного действия для этого {canDo}. Начните одно из вашего курса.",
+    "canDoNotInYourCourses": "Этот {canDo} не входит ни в один из ваших курсов.",
+    "currentCanDo": "Текущий {canDo}",
+    "xpGainedTowardCanDo": "{xp} XP для этого {canDo}"
 }

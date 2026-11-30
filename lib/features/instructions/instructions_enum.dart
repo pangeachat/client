@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/foundation.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -22,7 +23,7 @@ enum InstructionsEnum {
   emptyChatWarning,
   activityStatsMenu,
   chatParticipantTooltip,
-  courseLeaderboardTooltip,
+  courseParticipantTooltip,
   noSavedActivitiesYet,
   setLemmaEmoji,
   disableLanguageTools,
@@ -62,7 +63,7 @@ extension InstructionsEnumExtension on InstructionsEnum {
       case InstructionsEnum.morphAnalyticsList:
       case InstructionsEnum.activityStatsMenu:
       case InstructionsEnum.chatParticipantTooltip:
-      case InstructionsEnum.courseLeaderboardTooltip:
+      case InstructionsEnum.courseParticipantTooltip:
       case InstructionsEnum.activityAnalyticsList:
       case InstructionsEnum.levelAnalytics:
       case InstructionsEnum.noSavedActivitiesYet:
@@ -118,15 +119,15 @@ extension InstructionsEnumExtension on InstructionsEnum {
       case InstructionsEnum.morphAnalyticsList:
         return l10n.morphAnalyticsListBody;
       case InstructionsEnum.activityAnalyticsList:
-        return l10n.activityAnalyticsTooltipBody;
+        return l10n.canDoAnalyticsTooltipBody(CanDoTerm.singular);
       case InstructionsEnum.emptyChatWarning:
         return l10n.emptyChatWarningDesc;
       case InstructionsEnum.activityStatsMenu:
         return l10n.activityStatsButtonInstruction;
       case InstructionsEnum.chatParticipantTooltip:
         return l10n.chatParticipantTooltip;
-      case InstructionsEnum.courseLeaderboardTooltip:
-        return l10n.courseLeaderboardTooltip;
+      case InstructionsEnum.courseParticipantTooltip:
+        return l10n.courseParticipantTooltip;
       case InstructionsEnum.levelAnalytics:
         return l10n.levelInfoTooltip;
       case InstructionsEnum.noSavedActivitiesYet:

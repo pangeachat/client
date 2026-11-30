@@ -39,9 +39,11 @@ class ActivityCardGoal {
       );
 }
 
-/// A thin activity projection for lists and map pins, read from `activities-v2`
-/// with a field projection (no full plan body). The full `ActivityPlanModel`
-/// is fetched only when an activity is opened.
+/// A thin activity projection for map pins and map search, read with a field
+/// projection (no full plan body). Course lists carry full plans instead
+/// (`QuestActivity`); a pin's full `ActivityPlanModel` loads when its preview
+/// card opens, before the activity itself does (activities.instructions.md,
+/// "Cards and pins").
 ///
 /// Beyond the search/relevance fields, the bbox card carries cheap,
 /// **non-localized** structural metadata so the map can rank and show progress
@@ -88,8 +90,9 @@ class QuestActivityCard {
   /// without hydrating the full plan. Empty when not projected.
   final List<ActivityCardGoal> goals;
 
-  /// Conversation mode / format (Roleplay, Conversation, Debate, …),
-  /// non-localized. Null when not projected.
+  /// The plan's mode, non-localized: "Roleplay" or "Discussion" for new
+  /// activities; older free-text modes play as roleplay
+  /// (`ActivityMode.fromShape`). Null when not projected.
   final String? mode;
 
   final double? ratingAverage;
@@ -157,6 +160,13 @@ class QuestActivityCard {
       // and the card shows), so a course-scoped pin can dim when the course
       // lacks enough members to start it. Null when roles weren't projected.
       roleCount: rolesJson?.length,
+      // With the mode, they decide whether the card is a discussion
+      // (ActivityMode.fromShape).
+      roleIds: [
+        for (final r in rolesJson ?? const [])
+          if (r is Map && r['role_id'] is String) r['role_id'] as String,
+      ],
+      mode: plan['mode'] as String?,
     );
   }
 

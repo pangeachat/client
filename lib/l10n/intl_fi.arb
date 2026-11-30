@@ -3448,13 +3448,11 @@
     "editCourseLater": "Voit muokata mallin otsikkoa, kuvauksia ja kurssikuvaa myöhemmin.",
     "createCourse": "Luo kurssi",
     "stats": "Tilastot",
-    "createGroupChat": "Luo ryhmäkeskustelu",
     "editCourse": "Muokkaa kurssia",
     "inviteDesc": "Kutsulla käyttäjänimellä, koodilla tai linkillä",
     "editCourseDesc": "Täällä voit muokata kurssin otsikkoa, kuvausta jne.",
     "permissionsDesc": "Aseta oikeudet, kuten kuka voi kutsua käyttäjiä, lähettää viestejä, luoda keskusteluja jne.",
     "accessDesc": "Voit tehdä kurssistasi avoimen maailmalle! Tai tehdä siitä yksityisen ja turvallisen.",
-    "createGroupChatDesc": "Sillä aikaa kun aktiviteettisessiot alkavat ja päättyvät, ryhmäkeskustelut pysyvät avoimina säännöllistä viestintää varten.",
     "deleteDesc": "Vain ylläpitäjät voivat poistaa kurssin. Tämä on tuhoava toimenpide, joka poistaa kaikki käyttäjät ja poistaa kaikki valitut keskustelut kurssin sisällä. Toimi varoen.",
     "whatNow": "Mitä nyt?",
     "chooseNextActivity": "Valitse seuraava toimintosi!",
@@ -3516,7 +3514,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-10-27 14:57:14.694714",
+    "@@last_modified": "2026-11-12 09:04:01.871687",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -6065,10 +6063,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@createGroupChat": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@editCourse": {
         "type": "String",
         "placeholders": {}
@@ -6086,10 +6080,6 @@
         "placeholders": {}
     },
     "@accessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@createGroupChatDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6440,7 +6430,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "Ei DM:itä tai keskusteluja löytynyt. Varmista, että hakusi on kirjoitettu oikein.",
-    "activityAnalyticsTooltipBody": "Nämä ovat tallennetut aktiviteettisi tarkistettavaksi ja harjoiteltavaksi.",
     "numSavedActivities": "Tallennettujen aktiviteettien määrä",
     "saveActivityTitle": "Tallenna aktiviteetti",
     "saveActivityDesc": "Hyvä työ! Tallenna tämä aktiviteetti myöhempää tarkistusta ja harjoittelua varten",
@@ -6675,10 +6664,6 @@
     "zhTWDisplayName": "Kiina (perinteinen)",
     "zuDisplayName": "Zulu",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -9325,7 +9310,6 @@
     },
     "pageLabel": "{title} sivu",
     "closeHint": "Sulje vihje",
-    "starListLabel": "Tallennetut aktiviteetit ja tähdet",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -9335,10 +9319,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -9655,7 +9635,6 @@
     "selectImageLabel": "Valitse kuva",
     "userSearchTagsLabel": "Hae kohteesta...",
     "courseDetails": "Kurssin tiedot",
-    "objective": "Tavoite",
     "pingedLabel": "Pingattu",
     "mapFilterPlayerCount": "{count} pelaajaa",
     "practiceFeedbackButtonTooltip": "Ilmoita ongelmasta tässä harjoituksessa",
@@ -9917,9 +9896,7 @@
     "practiceMeaningPrompt": "Mitä ”{word}” tarkoittaa?",
     "practiceEmojiPrompt": "Valitse emoji sanalle ”{word}”",
     "practiceStepProgress": "{done}/{total}",
-    "leaderboard": "Tulostaulu",
-    "leaderboardRank": "Sija {rank}",
-    "courseLeaderboardTooltip": "Kaikki tällä kurssilla, järjestettynä heidän kielensä tähtien mukaan. Napauta jäsentä ja valitse ”Aloita keskustelu” lähettääksesi hänelle yksityisviestin.",
+    "courseParticipantTooltip": "Tässä ovat kaikki tämän kurssin osallistujat. Napsauta kenen tahansa käyttäjän avataria ja valitse \"aloita keskustelu\" lähettääksesi yksityisviestin.",
     "goalReportTitle": "Ilmoita tästä tähdestä",
     "goalReportOverAwardPrompt": "Jos sinun ei pitänyt saada tätä tähteä, selitä miksi.",
     "goalReportUnderAwardPrompt": "Jos mielestäsi sinun olisi pitänyt saada tämä tähti, miksi?",
@@ -9938,11 +9915,6 @@
     "callTranscriptPreparingRecording": "Valmistelen koko tallennetta…",
     "callTranscriptNoRecording": "Koko puhelusta ei ole tallennetta.",
     "callTranscriptNotSubscribed": "{name} ei ollut tilannut palvelua tämän puhelun aikana, joten puhetta ei litteroitu.",
-    "joinYourCourse": "Liity kurssillesi",
-    "courseCodeJoinExplanation": "Kirjaudu sisään tai rekisteröidy, niin lisäämme sinut kurssillesi automaattisesti kurssikoodisi avulla.",
-    "courseCodeLabel": "Kurssikoodi",
-    "courseCodeSaved": "Kurssikoodi {code} tallennettu",
-    "courseCodeSavedExplanation": "Rekisteröidy tai kirjaudu sisään, niin lisäämme sinut kurssillesi.",
     "moderationRefusedContactDetails": "Viestisi ei lähetetty. Automaattinen suodatin löysi yhteystietoja, kuten puhelinnumeron. Poista ne ja yritä uudelleen.",
     "moderationRefusedProfanity": "Viestisi ei lähetetty. Automaattinen suodatin löysi sanan, jota emme salli chatissa. Muuta sitä ja yritä uudelleen.",
     "callTranscriptTranscribeButton": "Transkriboi",
@@ -9963,17 +9935,9 @@
     "reportSent": "Ilmoitus lähetetty",
     "reportNotSent": "Ilmoitustasi ei voitu lähettää. Tarkista yhteytesi ja yritä uudelleen.",
     "reportPointerMessage": "Viestistä ilmoitettiin kurssilla {courseName} – katso Turvallisuus",
-    "learningObjective": "Oppimistavoite",
-    "learningObjectives": "Oppimistavoitteet",
-    "missionNofM": "Tehtävä {index} / {count}",
-    "xpTowardObjective": "{xp} / {threshold} XP tästä tavoitteesta",
     "xpOfThreshold": "{xp} / {threshold} XP",
     "courseComplete": "Kurssi suoritettu!",
-    "courseCompleteDesc": "Olet suorittanut kaikki {count} tavoitetta tällä kurssilla. Jatka harjoittelua pitääksesi oppimasi mielessä.",
-    "practiceObjective": "Harjoittele tätä tavoitetta",
     "otherActivities": "Muut aktiviteetit",
-    "objectiveCircleComplete": "Tehtävä {index}: valmis",
-    "objectiveCircleUpNext": "Tehtävä {index}: seuraavana",
     "useActivityImageAsChatBackground": "Käytä aktiviteetin kuvaa chatin taustana",
     "andCertifyIMeetTheMinimumAge": " ja vakuutan olevani vähintään 13-vuotias tai maassani vaaditun korkeamman vähimmäisiän mukainen.",
     "filteredNetworkBlockedTitle": "Tämä verkko estää Pangea Chatin",
@@ -10023,7 +9987,6 @@
     "offlinePracticeNote": "Offline-tilassa. Vastauksesi lähetetään, kun olet taas online-tilassa.",
     "offlinePracticeSavedNote": "Tallennettu tälle laitteelle. XP-pisteesi lähetetään, kun olet taas online-tilassa.",
     "offlinePracticeNothingSaved": "Tälle laitteelle ei ole tallennettu tarpeeksi harjoiteltavaa offline-tilassa. Yritä uudelleen, kun olet taas online-tilassa.",
-    "missionNumber": "Tehtävä {index}",
     "xpToYourStar": "{xp} XP tähteesi",
     "missionStarEarned": "Tähti ansaittu!",
     "xpFromChats": "Keskustelut {xp}",
@@ -10032,8 +9995,6 @@
     "playMission": "Pelaa",
     "wordCount": "{count, plural, =1{1 sana} other{{count} sanaa}}",
     "continueActivity": "Jatka",
-    "noObjectiveActivitiesYet": "Et ole vielä suorittanut tähän tavoitteeseen liittyvää tehtävää. Aloita sellainen kurssiltasi.",
-    "objectiveNotInYourCourses": "Tämä tavoite ei sisälly mihinkään kursseistasi.",
     "objectiveActivityCount": "{count, plural, =0{Ei vielä tehtäviä} =1{1 tehtävä suoritettu} other{{count} tehtävää suoritettu}}",
     "activityCompleted": "Suoritettu",
     "completedTimes": "Suoritettu {count} kertaa",
@@ -10041,8 +10002,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "Keskustelu {xp}",
     "xpIncludingGoals": "sisältäen {xp} tavoitteista",
-    "missionOtherLanguageNotice": "Tämä tehtävä on kurssilta kielellä {language}. Edistymisesi lasketaan vain, kun opiskelet kieltä {language}.",
-    "missionLanguageMismatchDesc": "Tämä tehtävä on kurssilta kielellä {language}. Vaihdetaanko kohdekieleksi {language}?",
     "xpBySkillTitle": "Taidon mukaan",
     "missionNextActivity": "Seuraava tehtävä",
     "missionContinueActivity": "Jatka tehtävää",
@@ -10052,7 +10011,6 @@
     "otherCoursesSessions": "Muut kurssit ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, {xp} XP ansaittu",
-    "currentMission": "Nykyinen tehtävä",
     "constructUseCorRADesc": "Luettu ääneen ja kuultu",
     "constructUseIncRADesc": "Luettu ääneen, ei kuultu",
     "hearItFirstToolName": "Kuule ensin",
@@ -10074,9 +10032,6 @@
     "readAloudTake": "Ota {number}",
     "videoWontPlayHere": "Tätä videota ei voi toistaa täällä.",
     "watchOnYoutube": "Katso YouTubessa",
-    "createMyOwnCourse": "Luo oma kurssini",
-    "xpTowardMission": "{xp} XP tähän tehtävään",
-    "centralCourseMembersSeeYou": "Tämän kurssin jäsenet näkevät nimesi ja profiilisi.",
     "practiceStartWordCount": "{count, plural, =1{sana harjoiteltavana} other{sanaa harjoiteltavana}}",
     "practiceStartGrammarCount": "{count, plural, =1{kielioppikohta harjoiteltavana} other{kielioppikohtaa harjoiteltavana}}",
     "practiceStartExerciseTypes": "Harjoitustyypit",
@@ -10087,9 +10042,6 @@
     "sharedAnalyticsOthersTitle": "Muut, jotka näkevät edistymisesi",
     "removeAnalyticsAccess": "Poista pääsy",
     "removeAnalyticsAccessDesc": "{name} ei enää näe oppimisesi edistymistä.",
-    "centralCourseOfferBody": "Tämä on Pangean kurssi {language}-kielen opiskelijoille. Kurssin jäsenet näkevät nimesi ja profiilisi.",
-    "centralCourseOfferTitle": "Liity kurssille {course}?",
-    "makeMyOwnCourseInstead": "Luo oma kurssi sen sijaan",
     "suggestMobileSignInSameAccount": "Kirjaudu sitten sovellukseen tällä tilillä.",
     "botJoinsIn": "Pangea Bot liittyy {duration} kuluttua",
     "botIsJoining": "Pangea Bot liittyy…",
@@ -10107,5 +10059,41 @@
     "yourTeacher": "Opettajasi",
     "seatInviteNotLive": "Tämä kutsu ei ole enää saatavilla. Voit silti käyttää luokkakoodia.",
     "seatInviteAlreadyClaimed": "Olet jo liittynyt tälle kurssille toisella kutsulla.",
-    "seatInviteFailed": "Kutsua ei voitu avata. Yritä myöhemmin uudelleen."
+    "seatInviteFailed": "Kutsua ei voitu avata. Yritä myöhemmin uudelleen.",
+    "subscriptionGracePeriodEndsOn": "Maksu epäonnistui. Armonaika päättyy {date}",
+    "changeBaseLanguageTitle": "Vaihda peruskieli?",
+    "changeBaseLanguageDesc": "Sovelluksen valikot ja painikkeet vaihtuvat kielelle {language}.",
+    "accountSetupFailedHelp": "Emme saaneet tiliäsi valmiiksi. Tarkista yhteytesi ja yritä uudelleen, tai kirjaudu ulos ja sisään myöhemmin.",
+    "onboardingOfflineError": "Olet offline-tilassa. Yritä uudelleen, kun olet taas online-tilassa.",
+    "activitySavedTo": "Aktiviteetti tallennettu kohteeseen {page}",
+    "joinWithYourCode": "Liity koodillasi",
+    "joinCodeJoinExplanation": "Kirjaudu sisään tai rekisteröidy, niin lisäämme sinut automaattisesti koodillasi.",
+    "joinCodeLabel": "Koodi",
+    "joinCodeSaved": "Koodi {code} tallennettu",
+    "joinCodeSavedExplanation": "Rekisteröidy tai kirjaudu sisään, niin lisäämme sinut.",
+    "discussionLabel": "Keskustelu",
+    "discussionCardSemantics": "Keskustelu: {title}",
+    "discussionJoined": "Liitytty",
+    "discussionAnswered": "Vastattu",
+    "joinTheDiscussion": "Liity keskusteluun",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 luokkatoveri on tässä keskustelussa} other{{count} luokkatoveria on tässä keskustelussa}}",
+    "discussionStartIt": "Aloita tämä keskustelu ensimmäisenä",
+    "discussionRemoved": "Et voi liittyä tähän keskusteluun.",
+    "discussionJoinArriving": "Olet mukana! Keskustelu avautuu heti, kun se saapuu.",
+    "roleplayLabel": "Roolipeli",
+    "canDoAnalyticsTooltipBody": "Jokainen {canDo} täyttyy XP:llä sen aktiviteeteista ja harjoittelusta. Täysi {canDo} ansaitsee tähden.",
+    "canDoStarListLabel": "{canDos} ja tallennetut aktiviteetit",
+    "canDoNofM": "{canDo} {index}/{count}",
+    "xpOfThresholdTowardCanDo": "{xp}/{threshold} XP kohti tätä {canDo}ta",
+    "courseCompleteCanDosDesc": "Olet suorittanut kaikki {count} {canDos} tässä kurssissa. Jatka harjoittelua pitääksesi kiinni oppimistasi asioista.",
+    "practiceCanDo": "Harjoittele tätä {canDo}ta",
+    "canDoCircleComplete": "{canDo} {index}: valmis",
+    "canDoCircleUpNext": "{canDo} {index}: seuraavana",
+    "canDoNumber": "{canDo} {index}",
+    "canDoOtherLanguageNotice": "Tämä {canDo} on kurssilta kielellä {language}. Edistymisesi siinä lasketaan vain, kun opiskelet kieltä {language}.",
+    "canDoLanguageMismatchDesc": "Tämä {canDo} on kurssilta kielellä {language}. Vaihdetaanko kohdekieleksi {language}?",
+    "noCanDoActivitiesYet": "Et ole vielä suorittanut aktiviteettia tälle {canDo}lle. Aloita sellainen kurssiltasi.",
+    "canDoNotInYourCourses": "Tämä {canDo} ei ole millään kursseistasi.",
+    "currentCanDo": "Nykyinen {canDo}",
+    "xpGainedTowardCanDo": "{xp} XP kohti tätä {canDo}ta"
 }

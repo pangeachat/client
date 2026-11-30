@@ -9,22 +9,16 @@ class CourseCtaAction {
   const CourseCtaAction({required this.label, this.icon, this.onPressed});
 }
 
-/// The course preview's pinned footer (#7826), kept visually in step with the
-/// activity start page's mobile CTA row (activity_session_button_widget.dart):
-/// one filled primary that stretches when everything fits, light chips after
-/// it, and a horizontal scroll on overflow.
+/// The course preview's pinned footer (#7826): one filled primary that
+/// stretches when everything fits, light chips after it, and a horizontal
+/// scroll on overflow.
 class CourseCtaRow extends StatelessWidget {
   final CourseCtaAction primary;
   final List<CourseCtaAction> secondary;
 
-  /// A full-width tonal pill under the row: another way forward that should
-  /// not compete with the primary (#9590).
-  final CourseCtaAction? below;
-
   const CourseCtaRow({
     required this.primary,
     this.secondary = const [],
-    this.below,
     super.key,
   });
 
@@ -34,19 +28,6 @@ class CourseCtaRow extends StatelessWidget {
       _CourseCtaChip(action: primary, filled: true),
       for (final action in secondary) _CourseCtaChip(action: action),
     ];
-
-    final below = this.below;
-    if (below != null) {
-      return Column(
-        spacing: 8.0,
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          CourseCtaRow(primary: primary, secondary: secondary),
-          _CourseCtaChip(action: below),
-        ],
-      );
-    }
 
     return LayoutBuilder(
       builder: (context, constraints) => SingleChildScrollView(
@@ -101,7 +82,8 @@ class _CourseCtaChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     // The lead chip is the filled primary; every other chip is the tonal
-    // secondaryContainer pill, as in the activity page's CTA row.
+    // secondaryContainer pill, the same hierarchy as the activity page's
+    // buttons.
     final style = ElevatedButton.styleFrom(
       backgroundColor: filled
           ? theme.colorScheme.primary

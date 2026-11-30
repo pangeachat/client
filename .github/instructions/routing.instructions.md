@@ -30,14 +30,17 @@ Learners use panels that open over one world map, on any screen size. Outside li
 ### Panels are independent
 
 - Chats and courses open to the left, analytics and settings to the right, so a chat stays open beside analytics. Gabby.
+- Analytics, practice and settings take the right side one at a time, so a learner sees what they just opened.
 - Closing one panel leaves the others open, so a learner can uncover the map and keep their chat. Choosing from the rail replaces only the left side. Gabby.
 - A detail opens beside its list and covers it only when space runs out, so nothing closes to make room. Gabby.
+- A right panel sits as far from the cluster as a left panel sits from the rail, so neither side looks squeezed; a long count in the cluster can narrow that gap a little.
 - One live chat at a time, because two open copies of a chat overwrite each other. Gabby.
 
 ### Closing a panel: X or back arrow
 
 - A back arrow goes up one level; an X closes to reveal what is underneath. Will.
-- The course never closes: a chevron moves it between card and bar without moving its neighbor, so the map always names its course. Gabby.
+- Closing or leaving a session started from an activity on the course card's Can-Do card or full plan, or reopened from them, reopens the card on that activity's Can-Do, because the activity took the card's place and the session took the activity's. A session opened any other way just reveals what is underneath.
+- The course never closes: a chevron moves it between card and bar without moving its neighbor. The bar names the course on the map; with another panel open the collapsed course has no bar ([world-map](world-map.instructions.md#the-course-context-bar)). Gabby.
 - On a phone the chevron points where the sheet slides; on a wide screen, where nothing slides, down opens and up closes. Gabby.
 
 ### Every panel is a named group to assistive tech
@@ -75,12 +78,12 @@ Learners use panels that open over one world map, on any screen size. Outside li
 
 ### A signed-out visitor's destination
 
-- A signed-out visitor's last link opens once after sign-in; it expires so a shared browser cannot pass it on, and is never logged or reported. Will.
+- A signed-out visitor's last link is kept on the device and opens once after sign-in; it expires an hour after it was opened, so a shared browser cannot pass it on, and is never logged or reported. Will.
 
 ## Open questions
 
 - Does a pushed page show X or back arrow (this doc) or both (the code)?
-- Pin taps: this doc opened the plan on any tap and cleared focus on an empty-map tap; [world-map](world-map.instructions.md) disagrees on both.
+- Empty-map taps: this doc cleared focus on one; [world-map](world-map.instructions.md) keeps it.
 - This doc counted four outside link shapes; is the gift link a fifth?
 - This doc derived the two-column breakpoint from panel widths; the code fixes it.
 - Does the phone's search bar shrink while the map scrolls? Only its filter bar does in the code.

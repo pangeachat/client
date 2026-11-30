@@ -44,12 +44,18 @@ class BotFace extends StatefulWidget {
   /// worth the cost.
   final bool useRive;
 
+  /// When false, the bot appears already in place on his resting face instead
+  /// of dropping in. For a face sitting inside other UI, such as a button,
+  /// where the drop from above reads as out of place.
+  final bool playEntrance;
+
   const BotFace({
     super.key,
     required this.width,
     required this.expression,
     this.forceColor,
     this.useRive = true,
+    this.playEntrance = true,
   });
 
   @override
@@ -75,8 +81,10 @@ class BotFaceState extends State<BotFace> {
   /// memory on every animated frame, so a face left animating filled the
   /// 2 GiB heap in under an hour and aborted the tab (#9286, CLIENT-EWG).
   /// Long enough for Enter, the idle re-fire at [_enterSettle], and the
-  /// emote to land.
-  static const _webAnimateFor = Duration(seconds: 3);
+  /// emote to land. Timed for the middle of the idle loop's still stretch
+  /// between its blinks at 3.05s and 4.55s: a hold at 3s froze faces mid-blink.
+  @visibleForTesting
+  static const webAnimateFor = Duration(milliseconds: 3850);
 
   File? _file;
   RiveWidgetController? _controller;
@@ -203,7 +211,7 @@ class BotFaceState extends State<BotFace> {
     _applyColour();
     _animateBriefly();
     _settleTimer?.cancel();
-    if (widget.expression == BotExpression.idle) {
+    if (widget.expression == BotExpression.idle && widget.playEntrance) {
       // Enter ends in idle on its own. The re-fire is for an expression that
       // changes while Enter is still swallowing triggers.
       _settleTimer = Timer(_enterSettle, () {
@@ -211,8 +219,10 @@ class BotFaceState extends State<BotFace> {
       });
       return;
     }
-    // Otherwise the bot drops in wearing its resting face and only changes a
-    // second later, which reads as a glitch on a dialog that opens addled.
+    // Otherwise skip Enter: a face opening on an emote would drop in wearing
+    // its resting face and only change a second later, which reads as a
+    // glitch on a dialog that opens addled; and a face asked not to play its
+    // entrance appears already in place.
     skipEnter(controller.stateMachine);
     _playExpression();
     // Addled swaps on the next frame, so taking that frame now makes it the
@@ -245,7 +255,7 @@ class BotFaceState extends State<BotFace> {
     _viewModel?.trigger(widget.expression.trigger)?.trigger();
   }
 
-  /// On web, lets the face animate for [_webAnimateFor], then holds its
+  /// On web, lets the face animate for [webAnimateFor], then holds its
   /// current frame. An inactive controller stops its ticker but still paints,
   /// so the face stays drawn; colour changes land on the next repaint.
   void _animateBriefly() {
@@ -253,7 +263,7 @@ class BotFaceState extends State<BotFace> {
     if (!kIsWeb || controller == null) return;
     controller.active = true;
     _holdTimer?.cancel();
-    _holdTimer = Timer(_webAnimateFor, () {
+    _holdTimer = Timer(webAnimateFor, () {
       if (mounted) _controller?.active = false;
     });
   }
@@ -267,8 +277,11 @@ class BotFaceState extends State<BotFace> {
       child: controller != null
           ? RiveWidget(controller: controller, fit: Fit.cover)
           // The fallback image is the resting face. A bot about to open on an
-          // emote waits out the decode empty rather than flash the wrong face.
-          : _loading && widget.expression != BotExpression.idle
+          // emote waits out the decode empty rather than flash the wrong face,
+          // and so does a recoloured one: the image can't wear the colour.
+          : _loading &&
+                (widget.expression != BotExpression.idle ||
+                    widget.forceColor != null)
           ? null
           : CachedNetworkImage(
               imageUrl: '${AppConfig.assetsBaseURL}/bot_face_neutral.png',

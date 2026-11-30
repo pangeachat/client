@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-10-27 14:57:22.276814",
+    "@@last_modified": "2026-11-12 09:04:25.894897",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -3379,13 +3379,11 @@
     "editCourseLater": "பின்னர் நீங்கள் மாதிரி தலைப்பு, விளக்கங்கள் மற்றும் பாடம் படத்தைத் திருத்தலாம்.",
     "createCourse": "பாடத்தைக் கற்பிக்கவும்",
     "stats": "புள்ளிவிவரங்கள்",
-    "createGroupChat": "குழு உரையாடலை உருவாக்கவும்",
     "editCourse": "பாடத்தைக் திருத்தவும்",
     "inviteDesc": "பயனர்பெயர், குறியீடு அல்லது இணைப்பு மூலம்",
     "editCourseDesc": "இங்கே நீங்கள் பாடத்தின் தலைப்பு, விளக்கம் ஆகியவற்றை திருத்தலாம்.",
     "permissionsDesc": "யார் பயனர்களை அழைக்கலாம், செய்திகள் அனுப்பலாம், உரையாடலை உருவாக்கலாம் போன்ற அனுமதிகளை அமைக்கவும்.",
     "accessDesc": "உங்கள் பாடத்தைக் உலகிற்கு திறக்கலாம்! அல்லது, தனிப்பட்ட மற்றும் பாதுகாப்பானதாக மாற்றவும்.",
-    "createGroupChatDesc": "செயல்பாட்டுக் கூட்டங்கள் தொடங்கும் மற்றும் முடிவடையும் இடம், குழு உரையாடல்கள் வழக்கமான தொடர்புக்கு திறந்தவையாக இருக்கும்.",
     "deleteDesc": "பாடத்தைக் நீக்குவதற்கு மட்டுமே நிர்வாகிகள் அனுமதிக்கின்றனர். இது அனைத்து பயனர்களையும் நீக்கி, தேர்ந்தெடுத்த அனைத்து உரையாடல்களையும் அழிக்கும் அழிப்பான நடவடிக்கை. கவனமாக செயல்படவும்.",
     "whatNow": "இப்போது என்ன?",
     "chooseNextActivity": "உங்கள் அடுத்த செயல்பாட்டை தேர்ந்தெடுக்கவும்!",
@@ -5999,10 +5997,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@createGroupChat": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@editCourse": {
         "type": "String",
         "placeholders": {}
@@ -6020,10 +6014,6 @@
         "placeholders": {}
     },
     "@accessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@createGroupChatDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6374,7 +6364,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "DMs அல்லது உரையாடல்கள் எதுவும் கிடைக்கவில்லை. உங்கள் தேடல் சரியாக எழுத்துப்பிழையின்றி உள்ளது என்பதை உறுதி செய்யவும்.",
-    "activityAnalyticsTooltipBody": "இவை உங்கள் மதிப்பீடு மற்றும் பயிற்சிக்கான சேமிக்கப்பட்ட செயல்பாடுகள்.",
     "numSavedActivities": "சேமிக்கப்பட்ட செயல்பாடுகளின் எண்ணிக்கை",
     "saveActivityTitle": "செயல்பாட்டை சேமிக்கவும்",
     "saveActivityDesc": "சிறந்த வேலை! இந்த செயல்பாட்டை பின்னர் மதிப்பீடு மற்றும் பயிற்சிக்காக சேமிக்கவும்",
@@ -6609,10 +6598,6 @@
     "zhTWDisplayName": "சீனம் (பாரம்பரிய)",
     "zuDisplayName": "ஜுலு",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -9380,7 +9365,6 @@
     },
     "pageLabel": "{title} பக்கம்",
     "closeHint": "மூடு குறிப்பு",
-    "starListLabel": "சேமிக்கப்பட்ட செயல்கள் மற்றும் நட்சத்திரங்கள்",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -9390,10 +9374,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -9710,7 +9690,6 @@
     "selectImageLabel": "படத்தைத் தேர்ந்தெடுக்கவும்",
     "userSearchTagsLabel": "இதில் தேடவும்...",
     "courseDetails": "பாட விவரங்கள்",
-    "objective": "நோக்கம்",
     "pingedLabel": "பிங் செய்யப்பட்டது",
     "mapFilterPlayerCount": "{count} வீரர்கள்",
     "practiceFeedbackButtonTooltip": "இந்த பயிற்சியில் உள்ள சிக்கலைப் புகாரளிக்கவும்",
@@ -9972,9 +9951,7 @@
     "practiceMeaningPrompt": "‘{word}’ என்றால் என்ன அர்த்தம்?",
     "practiceEmojiPrompt": "‘{word}’ என்பதற்கு ஒரு ஈமோஜியைத் தேர்ந்தெடுக்கவும்",
     "practiceStepProgress": "{total} இல் {done}",
-    "leaderboard": "லீடர்போர்டு",
-    "leaderboardRank": "தரம் {rank}",
-    "courseLeaderboardTooltip": "இந்தக் கோர்ஸில் உள்ள அனைவரும், அந்த மொழியில் அவர்கள் பெற்ற நட்சத்திரங்களின் அடிப்படையில் தரவரிசைப்படுத்தப்பட்டுள்ளனர். ஒரு உறுப்பினரைத் தட்டி, அவர்களுக்கு DM அனுப்ப “உரையாடலைத் தொடங்கு” என்பதைத் தேர்வுசெய்யவும்.",
+    "courseParticipantTooltip": "இந்த பாடத்தில் உள்ள அனைவரும் இதுவே. எந்த பயனரின் அவதாரில் கிளிக் செய்து \"சரசரி உரையாடலை தொடங்கு\" என்பதன் மூலம் ஒரு நேரடி செய்தி அனுப்பவும்.",
     "goalReportTitle": "இந்த நட்சத்திரத்தைப் புகாரளி",
     "goalReportOverAwardPrompt": "இந்த நட்சத்திரம் உங்களுக்குக் கிடைக்கக் கூடாது என்றால், ஏன் என்று விளக்குங்கள்.",
     "goalReportUnderAwardPrompt": "இந்த நட்சத்திரம் உங்களுக்குக் கிடைத்திருக்க வேண்டும் என்று நீங்கள் நினைத்தால், ஏன்?",
@@ -9993,11 +9970,6 @@
     "callTranscriptPreparingRecording": "முழு பதிவும் தயாராகிறது…",
     "callTranscriptNoRecording": "முழு அழைப்பிலும் பதிவு இல்லை.",
     "callTranscriptNotSubscribed": "{name} இந்த அழைப்பின் போது சந்தா வைத்திருக்கவில்லை, எனவே பேசியது படியெடுக்கப்படவில்லை.",
-    "joinYourCourse": "உங்கள் பாடத்திட்டத்தில் சேரவும்",
-    "courseCodeJoinExplanation": "உள்நுழையவும் அல்லது பதிவு செய்யவும், உங்கள் பாடத்திட்டக் குறியீட்டைப் பயன்படுத்தி உங்களை தானாகவே உங்கள் பாடத்திட்டத்தில் சேர்ப்போம்.",
-    "courseCodeLabel": "பாடத்திட்டக் குறியீடு",
-    "courseCodeSaved": "பாடத்திட்டக் குறியீடு {code} சேமிக்கப்பட்டது",
-    "courseCodeSavedExplanation": "பதிவு செய்யவும் அல்லது உள்நுழையவும், உங்களை உங்கள் பாடத்திட்டத்தில் சேர்ப்போம்.",
     "moderationRefusedContactDetails": "உங்கள் செய்தி அனுப்பப்படவில்லை. தானியங்கு வடிகட்டி தொலைபேசி எண் போன்ற தொடர்பு விவரங்களைக் கண்டறிந்தது. அவற்றை அகற்றிவிட்டு மீண்டும் முயற்சிக்கவும்.",
     "moderationRefusedProfanity": "உங்கள் செய்தி அனுப்பப்படவில்லை. தானியங்கு வடிகட்டி அரட்டையில் நாங்கள் அனுமதிக்காத ஒரு வார்த்தையைக் கண்டறிந்தது. அதை மாற்றிவிட்டு மீண்டும் முயற்சிக்கவும்.",
     "callTranscriptTranscribeButton": "படியெடுக்கவும்",
@@ -10018,17 +9990,9 @@
     "reportSent": "புகார் அனுப்பப்பட்டது",
     "reportNotSent": "உங்கள் புகாரை அனுப்ப முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
     "reportPointerMessage": "{courseName} இல் ஒரு செய்தி புகாரளிக்கப்பட்டது — பாதுகாப்பைப் பார்க்கவும்",
-    "learningObjective": "கற்றல் நோக்கம்",
-    "learningObjectives": "கற்றல் நோக்கங்கள்",
-    "missionNofM": "{count} இல் {index} பணி",
-    "xpTowardObjective": "இந்த நோக்கத்திற்கான {threshold} XP இல் {xp}",
     "xpOfThreshold": "{xp} / {threshold} XP",
     "courseComplete": "பாடநெறி முடிந்தது!",
-    "courseCompleteDesc": "இந்த பாடத்திட்டத்தில் உள்ள {count} நோக்கங்களையும் நீங்கள் முடித்துவிட்டீர்கள். நீங்கள் கற்றுக்கொண்டதை தக்கவைத்துக்கொள்ள தொடர்ந்து பயிற்சி செய்யுங்கள்.",
-    "practiceObjective": "இந்த நோக்கத்தைப் பயிற்சி செய்யுங்கள்",
     "otherActivities": "பிற செயல்பாடுகள்",
-    "objectiveCircleComplete": "பணி {index}: முடிந்தது",
-    "objectiveCircleUpNext": "பணி {index}: அடுத்து",
     "useActivityImageAsChatBackground": "செயல்பாட்டுப் படத்தை அரட்டைப் பின்னணியாகப் பயன்படுத்து",
     "andCertifyIMeetTheMinimumAge": " மேலும் எனக்கு குறைந்தபட்சம் 13 வயது அல்லது எனது நாட்டில் தேவைப்படும் குறைந்தபட்ச வயது (அது அதிகமாக இருந்தால்) ஆகிறது என்பதை நான் சான்றளிக்கிறேன்.",
     "filteredNetworkBlockedTitle": "இந்த நெட்வொர்க் பான்ஜியா அரட்டையைத் தடுக்கிறது",
@@ -10078,7 +10042,6 @@
     "offlinePracticeNote": "ஆஃப்லைனில். நீங்கள் திரும்ப வரும்போது உங்கள் பதில்கள் பதிவேற்றப்படும்.",
     "offlinePracticeSavedNote": "இந்தச் சாதனத்தில் சேமிக்கப்பட்டது. நீங்கள் மீண்டும் ஆன்லைனில் வரும்போது உங்கள் XP பதிவேற்றப்படும்.",
     "offlinePracticeNothingSaved": "ஆஃப்லைனில் பயிற்சி செய்ய இந்தச் சாதனத்தில் போதுமான அளவு சேமிக்கப்படவில்லை. நீங்கள் மீண்டும் ஆன்லைனில் வரும்போது மீண்டும் முயற்சிக்கவும்.",
-    "missionNumber": "பணி {index}",
     "xpToYourStar": "உங்கள் நட்சத்திரத்திற்கு {xp} XP",
     "missionStarEarned": "நட்சத்திரம் கிடைத்தது!",
     "xpFromChats": "அரட்டைகள் {xp}",
@@ -10087,8 +10050,6 @@
     "playMission": "விளையாடு",
     "wordCount": "{count, plural, =1{1 வார்த்தை} other{{count} வார்த்தைகள்}}",
     "continueActivity": "தொடரவும்",
-    "noObjectiveActivitiesYet": "இந்த நோக்கத்திற்கான எந்தச் செயலையும் நீங்கள் இன்னும் முடிக்கவில்லை. உங்கள் பாடத்திட்டத்திலிருந்து ஒன்றைத் தொடங்குங்கள்.",
-    "objectiveNotInYourCourses": "இந்த நோக்கம் உங்கள் பாடத்திட்டங்களில் இல்லை.",
     "objectiveActivityCount": "{count, plural, =0{இதுவரை செயல்பாடுகள் இல்லை} =1{1 செயல்பாடு விளையாடப்பட்டது} other{{count} செயல்பாடுகள் விளையாடப்பட்டன}}",
     "activityCompleted": "முடிந்தது",
     "completedTimes": "{count} முறை முடிந்தது",
@@ -10096,8 +10057,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "உரையாடல் {xp}",
     "xpIncludingGoals": "இலக்குகளிலிருந்து {xp} உட்பட",
-    "missionOtherLanguageNotice": "இந்த மிஷன் {language} மொழியில் உள்ள ஒரு பாடத்திட்டத்திலிருந்து வந்தது. நீங்கள் {language} மொழியைக் கற்கும்போது மட்டுமே இதில் உங்கள் முன்னேற்றம் கணக்கிடப்படும்.",
-    "missionLanguageMismatchDesc": "இந்த மிஷன் {language} மொழியில் உள்ள ஒரு பாடத்திட்டத்திலிருந்து வந்தது. உங்கள் இலக்கு மொழியை {language} ஆக மாற்றவா?",
     "xpBySkillTitle": "திறமையின் அடிப்படையில்",
     "missionNextActivity": "அடுத்த செயல்பாடு",
     "missionContinueActivity": "செயல்பாட்டைத் தொடரவும்",
@@ -10107,7 +10066,6 @@
     "otherCoursesSessions": "பிற பாடத்திட்டங்கள் ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, {xp} XP பெறப்பட்டது",
-    "currentMission": "தற்போதைய மிஷன்",
     "constructUseCorRADesc": "சத்தமாகப் படித்துக் கேட்கப்பட்டது",
     "constructUseIncRADesc": "சத்தமாகப் படிக்கப்பட்டது, கேட்கப்படவில்லை",
     "hearItFirstToolName": "முதலில் கேளுங்கள்",
@@ -10129,9 +10087,6 @@
     "readAloudTake": "{number} எடு",
     "videoWontPlayHere": "இந்த வீடியோ இங்கே பிளே ஆகாது.",
     "watchOnYoutube": "YouTube-ல் பாருங்கள்",
-    "createMyOwnCourse": "எனது சொந்தப் பாடத்திட்டத்தை உருவாக்கவும்",
-    "xpTowardMission": "இந்த மிஷனை நோக்கி {xp} XP",
-    "centralCourseMembersSeeYou": "இந்த பாடத்திட்டத்தின் உறுப்பினர்கள் உங்கள் பெயரையும் சுயவிவரத்தையும் பார்க்கலாம்.",
     "practiceStartWordCount": "{count, plural, =1{பயிற்சி செய்ய ஒரு சொல்} other{பயிற்சி செய்ய சொற்கள்}}",
     "practiceStartGrammarCount": "{count, plural, =1{பயிற்சி செய்ய ஒரு இலக்கணப் புள்ளி} other{பயிற்சி செய்ய இலக்கணப் புள்ளிகள்}}",
     "practiceStartExerciseTypes": "பயிற்சி வகைகள்",
@@ -10142,9 +10097,6 @@
     "sharedAnalyticsOthersTitle": "உங்கள் முன்னேற்றத்தைப் பார்க்கக்கூடிய மற்றவர்கள்",
     "removeAnalyticsAccess": "அணுகலை அகற்று",
     "removeAnalyticsAccessDesc": "{name} இனி உங்கள் கற்றல் முன்னேற்றத்தைப் பார்க்க முடியாது.",
-    "centralCourseOfferBody": "இது {language} கற்பவர்களுக்கான பான்ஜியாவின் பாடமாகும். இதன் உறுப்பினர்கள் உங்கள் பெயரையும் சுயவிவரத்தையும் பார்க்கலாம்.",
-    "centralCourseOfferTitle": "{course} இல் சேரவா?",
-    "makeMyOwnCourseInstead": "அதற்குப் பதிலாக எனது சொந்தப் பாடத்திட்டத்தை உருவாக்கவும்",
     "suggestMobileSignInSameAccount": "பின்னர் இந்த கணக்குடன் பயன்பாட்டில் உள்நுழையவும்.",
     "botJoinsIn": "{duration} இல் பாங்கேயா பாட் இணைகிறது",
     "botIsJoining": "பாங்கேயா பாட் இணைகிறது...",
@@ -10162,5 +10114,41 @@
     "yourTeacher": "உங்கள் ஆசிரியர்",
     "seatInviteNotLive": "இந்த அழைப்பு இனி கிடைக்காது. நீங்கள் இன்னும் வகுப்பு குறியீட்டைப் பயன்படுத்தலாம்.",
     "seatInviteAlreadyClaimed": "நீங்கள் ஏற்கனவே மற்றொரு அழைப்பின் மூலம் இந்தப் பாடப்பிரிவில் சேர்ந்துவிட்டீர்கள்.",
-    "seatInviteFailed": "அழைப்பை எங்களால் திறக்க முடியவில்லை. பிறகு மீண்டும் முயற்சிக்கவும்."
+    "seatInviteFailed": "அழைப்பை எங்களால் திறக்க முடியவில்லை. பிறகு மீண்டும் முயற்சிக்கவும்.",
+    "subscriptionGracePeriodEndsOn": "கட்டணம் தோல்வியடைந்தது. சலுகைக் காலம் {date} அன்று முடிவடைகிறது",
+    "changeBaseLanguageTitle": "அடிப்படை மொழியை மாற்றவா?",
+    "changeBaseLanguageDesc": "பயன்பாட்டின் மெனுக்களும் பொத்தான்களும் {language} மொழிக்கு மாறும்.",
+    "accountSetupFailedHelp": "உங்கள் கணக்கை அமைப்பதை எங்களால் முடிக்க முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும் அல்லது வெளியேறி பின்னர் உள்நுழையவும்.",
+    "onboardingOfflineError": "நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். ஆன்லைனில் வந்ததும் மீண்டும் முயற்சிக்கவும்.",
+    "activitySavedTo": "செயல்பாடு {page} இல் சேமிக்கப்பட்டது",
+    "joinWithYourCode": "உங்கள் குறியீட்டைக் கொண்டு சேரவும்",
+    "joinCodeJoinExplanation": "உள்நுழையவும் அல்லது பதிவு செய்யவும், உங்கள் குறியீட்டைப் பயன்படுத்தி உங்களை தானாகவே சேர்ப்போம்.",
+    "joinCodeLabel": "குறியீடு",
+    "joinCodeSaved": "குறியீடு {code} சேமிக்கப்பட்டது",
+    "joinCodeSavedExplanation": "பதிவு செய்யவும் அல்லது உள்நுழையவும், நாங்கள் உங்களைச் சேர்ப்போம்.",
+    "discussionLabel": "கலந்துரையாடல்",
+    "discussionCardSemantics": "கலந்துரையாடல்: {title}",
+    "discussionJoined": "சேர்ந்துவிட்டது",
+    "discussionAnswered": "பதிலளிக்கப்பட்டது",
+    "joinTheDiscussion": "கலந்துரையாடலில் சேரவும்",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 வகுப்புத் தோழர் இந்தக் கலந்துரையாடலில் இருக்கிறார்} other{{count} வகுப்புத் தோழர்கள் இந்தக் கலந்துரையாடலில் இருக்கிறார்கள்}}",
+    "discussionStartIt": "இந்தக் கலந்துரையாடலைத் தொடங்கும் முதல் நபராக இருங்கள்",
+    "discussionRemoved": "இந்தக் கலந்துரையாடலில் நீங்கள் சேர முடியாது.",
+    "discussionJoinArriving": "நீங்கள் உள்ளே வந்துவிட்டீர்கள்! கலந்துரையாடல் வந்தவுடன் திறக்கப்படும்.",
+    "roleplayLabel": "பங்கு வகிக்கும் நாடகம்",
+    "canDoAnalyticsTooltipBody": "ஒவ்வொரு {canDo}வும் அதன் செயல்பாடுகள் மற்றும் பயிற்சியிலிருந்து XP மூலம் நிரப்பப்படுகிறது. ஒரு முழு {canDo} ஒரு நட்சத்திரத்தைப் பெறுகிறது.",
+    "canDoStarListLabel": "{canDos} மற்றும் சேமிக்கப்பட்ட செயல்பாடுகள்",
+    "canDoNofM": "{canDo} {count} இல் {index}",
+    "xpOfThresholdTowardCanDo": "இந்த {canDo}க்கு {threshold} XP இல் {xp} XP",
+    "courseCompleteCanDosDesc": "இந்த பாடத்திட்டத்தில் உள்ள அனைத்து {count} {canDos}ஐயும் நீங்கள் முடித்துவிட்டீர்கள். நீங்கள் கற்றுக்கொண்டதை தக்கவைக்க தொடர்ந்து பயிற்சி செய்யுங்கள்.",
+    "practiceCanDo": "இந்த {canDo}ஐப் பயிற்சி செய்யுங்கள்",
+    "canDoCircleComplete": "{canDo} {index}: முடிந்தது",
+    "canDoCircleUpNext": "{canDo} {index}: அடுத்து",
+    "canDoNumber": "{canDo} {index}",
+    "canDoOtherLanguageNotice": "இந்த {canDo} {language} இல் உள்ள ஒரு பாடத்திட்டத்திலிருந்து வந்தது. நீங்கள் {language}ஐக் கற்கும்போது மட்டுமே இதில் உங்கள் முன்னேற்றம் கணக்கிடப்படும்.",
+    "canDoLanguageMismatchDesc": "இந்த {canDo} {language} இல் உள்ள ஒரு பாடத்திட்டத்திலிருந்து வந்தது. உங்கள் இலக்கு மொழியை {language}க்கு மாற்றவா?",
+    "noCanDoActivitiesYet": "இந்த {canDo}க்கான எந்தச் செயலையும் நீங்கள் இன்னும் முடிக்கவில்லை. உங்கள் பாடத்திட்டத்திலிருந்து ஒன்றைத் தொடங்குங்கள்.",
+    "canDoNotInYourCourses": "இந்த {canDo} உங்கள் பாடத்திட்டங்களில் இல்லை.",
+    "currentCanDo": "தற்போதைய {canDo}",
+    "xpGainedTowardCanDo": "இந்த {canDo}க்கு {xp} XP"
 }

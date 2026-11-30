@@ -18,7 +18,9 @@ extension EventsRoomExtension on Room {
     for (final child in spaceChildren) {
       if (child.roomId == null) continue;
       final Room? room = client.getRoomById(child.roomId!);
-      // Kept on leave, unlike rooms that are only hidden from the lists.
+      // Kept on leave, unlike rooms that are only hidden from the lists. A
+      // room a teacher joined only to review is left with the course
+      // (activities.instructions.md, "Activity session chat list rows").
       if (room == null || room.isAnalyticsRoom || room.hasArchivedActivity) {
         continue;
       }
@@ -56,6 +58,9 @@ extension EventsRoomExtension on Room {
     required String parentEventId,
     required String type,
   }) async {
+    // silent-ok: the server would refuse it, as in a course's Announcements
+    // chat; callers keep what the learner needs on the device (#9833).
+    if (!canSendEvent(type)) return null;
     final initialMembership = membership;
     try {
       Sentry.addBreadcrumb(Breadcrumb(data: content));

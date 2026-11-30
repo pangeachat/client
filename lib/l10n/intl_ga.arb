@@ -3475,13 +3475,11 @@
     "editCourseLater": "Is féidir leat teideal an phlean, cur síos, agus íomhá an chúrsa a chur in eagar níos déanaí.",
     "createCourse": "Cruthaigh cúrsa",
     "stats": "Staitisticí",
-    "createGroupChat": "Cruthaigh comhrá grúpa",
     "editCourse": "Cuir in eagar an cúrsa",
     "inviteDesc": "Glaoigh ar ainm úsáideora, cód nó nasc",
     "editCourseDesc": "Anseo is féidir leat teideal na cúrsa, cur síos, srl. a chur in eagar",
     "permissionsDesc": "Socraigh ceadanna mar cé a d'fhéadfadh cuireadh a thabhairt do dhaoine, teachtaireachtaí a sheoladh, comhráite a chruthú, srl.",
     "accessDesc": "Is féidir leat do chúrsa a dhéanamh oscailte don domhan! Nó, déan do chúrsa príobháideach agus slán.",
-    "createGroupChatDesc": "De réir mar a thosaíonn agus a chríochnaíonn seisiúin gníomhaíochta, fanfaidh comhráite grúpa oscailte le haghaidh cumarsáide rialta.",
     "deleteDesc": "Ní féidir le haon riarthóirí cúrsa a scriosadh ach amháin. Is gníomh díobhálach é seo a bhaint go léir na húsáideoirí agus a scriosadh na comhráite uile roghnaithe laistigh den chúrsa. Bí cúramach le do thoil.",
     "whatNow": "Cad atá le déanamh anois?",
     "chooseNextActivity": "Roghnaigh do chéad ghníomhaíocht eile!",
@@ -3543,7 +3541,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-10-27 14:57:15.332844",
+    "@@last_modified": "2026-11-12 09:04:03.544135",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -6084,10 +6082,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@createGroupChat": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@editCourse": {
         "type": "String",
         "placeholders": {}
@@ -6105,10 +6099,6 @@
         "placeholders": {}
     },
     "@accessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@createGroupChatDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6459,7 +6449,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "Níl aon DMs nó comhoibrithe le fáil. Déan cinnte go bhfuil do chuardach litrithe go ceart.",
-    "activityAnalyticsTooltipBody": "Seo do gníomhaíochtaí sábháilte le haghaidh athbhreithnithe agus cleachtaidh.",
     "numSavedActivities": "Uimhir na ngníomhaíochtaí sábháilte",
     "saveActivityTitle": "Sábháil gníomhaíocht",
     "saveActivityDesc": "Maith thú! Sábháil an gníomhaíocht seo le haghaidh athbhreithnithe agus cleachtaidh níos déanaí",
@@ -6694,10 +6683,6 @@
     "zhTWDisplayName": "Sínis (Traidisiúnta)",
     "zuDisplayName": "Zulu",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -9299,7 +9284,6 @@
     },
     "pageLabel": "{title} leathanach",
     "closeHint": "Dún an leideanna",
-    "starListLabel": "Gníomhaíochtaí agus réaltaí a shábháil",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -9309,10 +9293,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -9629,7 +9609,6 @@
     "selectImageLabel": "Roghnaigh íomhá",
     "userSearchTagsLabel": "Cuardaigh i...",
     "courseDetails": "Sonraí an chúrsa",
-    "objective": "Cuspóir",
     "pingedLabel": "Pingáilte",
     "mapFilterPlayerCount": "{count} imreoir",
     "practiceFeedbackButtonTooltip": "Tuairiscigh fadhb leis an gcleachtadh seo",
@@ -9891,9 +9870,7 @@
     "practiceMeaningPrompt": "Cad a chiallaíonn ‘{word}’?",
     "practiceEmojiPrompt": "Roghnaigh emoji do ‘{word}’",
     "practiceStepProgress": "{done} as {total}",
-    "leaderboard": "Clár Ceannródaithe",
-    "leaderboardRank": "Céim {rank}",
-    "courseLeaderboardTooltip": "Gach duine sa chúrsa seo, rangaithe de réir a gcuid réaltaí sa teanga. Beartaigh ar bhall agus roghnaigh “Tosaigh comhrá” chun teachtaireacht dhíreach a sheoladh chucu.",
+    "courseParticipantTooltip": "Is é seo gach duine sa chúrsa seo. Cliceáil ar avatar aon úsáideora agus \"tús a chur le comhrá\" chun DM a sheoladh.",
     "goalReportTitle": "Tuairiscigh an réalta seo",
     "goalReportOverAwardPrompt": "Mura raibh tú ceaptha an réalta seo a fháil, mínigh cén fáth.",
     "goalReportUnderAwardPrompt": "Má cheapann tú gur cheart duit an réalta seo a fháil, cén fáth?",
@@ -9912,11 +9889,6 @@
     "callTranscriptPreparingRecording": "Ag ullmhú an taifeadta iomláin…",
     "callTranscriptNoRecording": "Níl aon taifeadadh den ghlao iomlán.",
     "callTranscriptNotSubscribed": "Ní raibh síntiús ag {name} le linn an ghlao seo, mar sin níor tras-scríobhadh an méid a dúradh.",
-    "joinYourCourse": "Bí páirteach i do chúrsa",
-    "courseCodeJoinExplanation": "Logáil isteach nó cláraigh, agus úsáidfimid do chód cúrsa chun tú a chur le do chúrsa go huathoibríoch.",
-    "courseCodeLabel": "Cód cúrsa",
-    "courseCodeSaved": "Cód cúrsa {code} sábháilte",
-    "courseCodeSavedExplanation": "Cláraigh nó logáil isteach agus cuirfimid le do chúrsa thú.",
     "moderationRefusedContactDetails": "Níor seoladh do theachtaireacht. Fuair scagaire uathoibríoch sonraí teagmhála, cosúil le huimhir theileafóin. Bain iad le do thoil agus bain triail eile as.",
     "moderationRefusedProfanity": "Níor seoladh do theachtaireacht. Fuair scagaire uathoibríoch focal nach gceadaímid sa chomhrá. Athraigh é le do thoil agus bain triail eile as.",
     "callTranscriptTranscribeButton": "Trascríobh",
@@ -9937,17 +9909,9 @@
     "reportSent": "Tugadh tuairisc",
     "reportNotSent": "Níorbh fhéidir do thuairisc a sheoladh. Seiceáil do nasc agus bain triail eile as.",
     "reportPointerMessage": "Tugadh tuairisc ar theachtaireacht i {courseName} — féach Sábháilteacht",
-    "learningObjective": "Cuspóir Foghlama",
-    "learningObjectives": "Cuspóirí Foghlama",
-    "missionNofM": "Misean {index} de {count}",
-    "xpTowardObjective": "{xp} de {threshold} XP i dtreo an chuspóra seo",
     "xpOfThreshold": "{xp} / {threshold} XP",
     "courseComplete": "Cúrsa críochnaithe!",
-    "courseCompleteDesc": "Tá gach ceann de na {count} cuspóir sa chúrsa seo críochnaithe agat. Lean ort ag cleachtadh chun an méid atá foghlamtha agat a choinneáil.",
-    "practiceObjective": "Cleachtaigh an cuspóir seo",
     "otherActivities": "Gníomhaíochtaí eile",
-    "objectiveCircleComplete": "Misean {index}: críochnaithe",
-    "objectiveCircleUpNext": "Misean {index}: an chéad cheann eile",
     "useActivityImageAsChatBackground": "Úsáid íomhá gníomhaíochta mar chúlra comhrá",
     "andCertifyIMeetTheMinimumAge": " agus deimhním go bhfuil mé 13 bliana d’aois ar a laghad, nó an aois íosta a theastaíonn i mo thír má tá sin níos airde.",
     "filteredNetworkBlockedTitle": "Tá an líonra seo ag blocáil Pangea Chat",
@@ -9997,7 +9961,6 @@
     "offlinePracticeNote": "As líne. Uaslódálfar do chuid freagraí nuair a bheidh tú ar ais.",
     "offlinePracticeSavedNote": "Sábháilte ar an ngléas seo. Uaslódálfar do XP nuair a bheidh tú ar ais ar líne.",
     "offlinePracticeNothingSaved": "Níl go leor sábháilte ar an ngléas seo le cleachtadh as líne. Bain triail eile as nuair a bheidh tú ar líne arís.",
-    "missionNumber": "Misean {index}",
     "xpToYourStar": "{xp} XP chuig do réalta",
     "missionStarEarned": "Réalta tuillte!",
     "xpFromChats": "Comhráite {xp}",
@@ -10006,8 +9969,6 @@
     "playMission": "Seinn",
     "wordCount": "{count, plural, =1{1 fhocal} other{{count} focal}}",
     "continueActivity": "Lean ar aghaidh",
-    "noObjectiveActivitiesYet": "Níl gníomhaíocht ar bith críochnaithe agat don chuspóir seo go fóill. Cuir tús le ceann amháin ó do chúrsa.",
-    "objectiveNotInYourCourses": "Níl an cuspóir seo in aon cheann de do chúrsaí.",
     "objectiveActivityCount": "{count, plural, =0{Gan aon ghníomhaíocht go fóill} =1{1 ghníomhaíocht seinnte} other{{count} ghníomhaíocht seinnte}}",
     "activityCompleted": "Críochnaithe",
     "completedTimes": "Críochnaithe {count} uair",
@@ -10015,8 +9976,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "Comhrá {xp}",
     "xpIncludingGoals": "lena n-áirítear {xp} ó spriocanna",
-    "missionOtherLanguageNotice": "Tá an Misean seo ó chúrsa i {language}. Ní áirítear do dhul chun cinn air ach amháin fad is atá tú ag foghlaim {language}.",
-    "missionLanguageMismatchDesc": "Tá an Misean seo ó chúrsa i {language}. Athraigh do sprioc-theanga go {language}?",
     "xpBySkillTitle": "De réir scile",
     "missionNextActivity": "An chéad ghníomhaíocht eile",
     "missionContinueActivity": "Lean ar aghaidh leis an ngníomhaíocht",
@@ -10026,7 +9985,6 @@
     "otherCoursesSessions": "Cúrsaí eile ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, {xp} XP tuillte",
-    "currentMission": "Misean reatha",
     "constructUseCorRADesc": "Léite os ard agus cloiste",
     "constructUseIncRADesc": "Léite os ard, gan a bheith cloiste",
     "hearItFirstToolName": "Éist leis ar dtús",
@@ -10048,9 +10006,6 @@
     "readAloudTake": "Tóg {number}",
     "videoWontPlayHere": "Ní sheinnfidh an físeán seo anseo.",
     "watchOnYoutube": "Féach ar YouTube",
-    "createMyOwnCourse": "Cruthaigh mo chúrsa féin",
-    "xpTowardMission": "{xp} XP i dtreo na Misean seo",
-    "centralCourseMembersSeeYou": "Is féidir le baill an chúrsa seo d'ainm agus do phróifíl a fheiceáil.",
     "practiceStartWordCount": "{count, plural, =1{focal le cleachtadh} other{focail le cleachtadh}}",
     "practiceStartGrammarCount": "{count, plural, =1{pointe gramadaí le cleachtadh} other{pointí gramadaí le cleachtadh}}",
     "practiceStartExerciseTypes": "Cineálacha cleachtaí",
@@ -10061,9 +10016,6 @@
     "sharedAnalyticsOthersTitle": "Daoine eile atá in ann do dhul chun cinn a fheiceáil",
     "removeAnalyticsAccess": "Bain rochtain",
     "removeAnalyticsAccessDesc": "Ní bheidh {name} in ann do dhul chun cinn foghlama a fheiceáil a thuilleadh.",
-    "centralCourseOfferBody": "Is é seo cúrsa Pangea do fhoghlaimeoirí {language}. Is féidir le baill d'ainm agus do phróifíl a fheiceáil.",
-    "centralCourseOfferTitle": "An mbeifeá páirteach i {course}?",
-    "makeMyOwnCourseInstead": "Cruthaigh mo chúrsa féin ina ionad",
     "suggestMobileSignInSameAccount": "Ansin sínigh isteach san aip leis an gcuntas seo.",
     "botJoinsIn": "Tagann Pangea Bot isteach i {duration}",
     "botIsJoining": "Tá Pangea Bot ag teacht isteach…",
@@ -10081,5 +10033,41 @@
     "yourTeacher": "Do mhúinteoir",
     "seatInviteNotLive": "Níl an cuireadh seo ar fáil a thuilleadh. Is féidir leat an cód ranga a úsáid fós.",
     "seatInviteAlreadyClaimed": "Tá tú páirteach sa chúrsa seo cheana féin le cuireadh eile.",
-    "seatInviteFailed": "Níorbh fhéidir linn an cuireadh a oscailt. Bain triail eile as níos déanaí."
+    "seatInviteFailed": "Níorbh fhéidir linn an cuireadh a oscailt. Bain triail eile as níos déanaí.",
+    "subscriptionGracePeriodEndsOn": "Theip ar an íocaíocht. Críochnaíonn an tréimhse cairde ar {date}",
+    "changeBaseLanguageTitle": "Athraigh an bhuntheanga?",
+    "changeBaseLanguageDesc": "Athróidh biachláir agus cnaipí an aip go {language}.",
+    "accountSetupFailedHelp": "Níorbh fhéidir linn do chuntas a shocrú. Seiceáil do nasc agus bain triail eile as, nó logáil amach agus sínigh isteach níos déanaí.",
+    "onboardingOfflineError": "Tá tú as líne. Bain triail eile as nuair a bheidh tú ar líne arís.",
+    "activitySavedTo": "Gníomhaíocht sábháilte chuig {page}",
+    "joinWithYourCode": "Bí páirteach le do chód",
+    "joinCodeJoinExplanation": "Logáil isteach nó cláraigh, agus úsáidfimid do chód chun tú a chur leis go huathoibríoch.",
+    "joinCodeLabel": "Cód",
+    "joinCodeSaved": "Cód {code} sábháilte",
+    "joinCodeSavedExplanation": "Cláraigh nó logáil isteach agus cuirfimid thú.",
+    "discussionLabel": "Plé",
+    "discussionCardSemantics": "Plé: {title}",
+    "discussionJoined": "Glactha páirt",
+    "discussionAnswered": "Freagartha",
+    "joinTheDiscussion": "Glac páirt sa phlé",
+    "discussionClassmatesInRoom": "{count, plural, =1{Tá 1 comhghleacaí ranga sa phlé seo} other{Tá {count} comhghleacaí ranga sa phlé seo}}",
+    "discussionStartIt": "Bí ar an gcéad duine a chuirfidh tús leis an bplé seo",
+    "discussionRemoved": "Ní féidir leat páirt a ghlacadh sa phlé seo.",
+    "discussionJoinArriving": "Tá tú istigh! Osclófar an plé a luaithe is a thiocfaidh sé.",
+    "roleplayLabel": "Rólghlacadh",
+    "canDoAnalyticsTooltipBody": "Líontar gach {canDo} le XP óna ghníomhaíochtaí agus óna chleachtadh. Tuilleann {canDo} iomlán réalta.",
+    "canDoStarListLabel": "{canDos} agus gníomhaíochtaí sábháilte",
+    "canDoNofM": "{canDo} {index} de {count}",
+    "xpOfThresholdTowardCanDo": "{xp} de {threshold} XP i dtreo an {canDo} seo",
+    "courseCompleteCanDosDesc": "Tá gach {count} {canDos} sa chúrsa seo críochnaithe agat. Lean ort ag cleachtadh chun an méid atá foghlamtha agat a choinneáil.",
+    "practiceCanDo": "Cleachtaigh an {canDo} seo",
+    "canDoCircleComplete": "{canDo} {index}: críochnaithe",
+    "canDoCircleUpNext": "{canDo} {index}: an chéad cheann eile",
+    "canDoNumber": "{canDo} {index}",
+    "canDoOtherLanguageNotice": "Tá an {canDo} seo ó chúrsa i {language}. Ní áirítear do dhul chun cinn air ach amháin fad is atá tú ag foghlaim {language}.",
+    "canDoLanguageMismatchDesc": "Tá an {canDo} seo ó chúrsa i {language}. Athraigh do sprioc-theanga go {language}?",
+    "noCanDoActivitiesYet": "Níl gníomhaíocht críochnaithe agat don {canDo} seo fós. Tosaigh ceann ó do chúrsa.",
+    "canDoNotInYourCourses": "Níl an {canDo} seo in aon cheann de do chúrsaí.",
+    "currentCanDo": "An {canDo} reatha",
+    "xpGainedTowardCanDo": "{xp} XP i dtreo an {canDo} seo"
 }

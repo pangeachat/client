@@ -8,6 +8,7 @@ import 'package:fluffychat/features/dm_invite/dm_invite_controller.dart';
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/features/navigation/route_paths.dart';
 import 'package:fluffychat/features/navigation/user_id_url.dart';
+import 'package:fluffychat/features/shared_signin/shared_signin_web.dart';
 import 'package:fluffychat/features/student_invitations/pending_claims.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../controllers/pangea_controller.dart';
@@ -22,18 +23,16 @@ class PAuthGaurd {
     GoRouterState state,
   ) async {
     if (pController == null) {
-      return Matrix.of(context).client.isLogged() ? PRoutes.world : null;
+      return SharedSignIn.isLive(Matrix.of(context).client)
+          ? PRoutes.world
+          : null;
     }
 
-    final isLogged = Matrix.of(
-      context,
-    ).widget.clients.any((client) => client.isLogged());
+    final isLogged = Matrix.of(context).widget.clients.any(SharedSignIn.isLive);
     if (!isLogged) return null;
 
-    // If user hasn't set their L2,
-    // and their URL doesn’t include ‘course,’ redirect
-    final bool hasSetL2 = await pController!.userController.isUserL2Set;
-    return !hasSetL2 ? '/registration' : PRoutes.world;
+    final finished = await pController!.userController.finishedOnboarding;
+    return !finished ? '/registration' : PRoutes.world;
   }
 
   /// The logged-in-only guard on the world root `/`. Logged out, it is the
@@ -46,21 +45,17 @@ class PAuthGaurd {
     final withoutInvitation = await stashInvitation(state.uri);
     if (withoutInvitation != null) return withoutInvitation;
     if (pController == null) {
-      if (Matrix.of(context).client.isLogged()) return null;
+      if (SharedSignIn.isLive(Matrix.of(context).client)) return null;
       return _loginBounce(state);
     }
 
-    final isLogged = Matrix.of(
-      context,
-    ).widget.clients.any((client) => client.isLogged());
+    final isLogged = Matrix.of(context).widget.clients.any(SharedSignIn.isLive);
     if (!isLogged) {
       return _loginBounce(state);
     }
 
-    // If user hasn't set their L2,
-    // and their URL doesn’t include ‘course,’ redirect
-    final bool hasSetL2 = await pController!.userController.isUserL2Set;
-    if (!hasSetL2) return '/registration';
+    final finished = await pController!.userController.finishedOnboarding;
+    if (!finished) return '/registration';
     return consumeCachedDestination(state.uri);
   }
 
@@ -187,14 +182,14 @@ class PAuthGaurd {
   /// the one they asked for, and the router's own guards ([roomsRedirect])
   /// already vet it.
   ///
-  /// [current] is the location the app is on; [isL2Set] whether the account
-  /// has chosen a language to learn — until it has, registration outranks
+  /// [current] is the location the app is on; [finishedOnboarding] whether
+  /// the account is past onboarding — until it is, registration outranks
   /// everything, exactly as [roomsRedirect] enforces on every landing.
   static String? loggedInLanding({
     required Uri current,
-    required bool isL2Set,
+    required bool finishedOnboarding,
   }) {
-    if (!isL2Set) return '/registration';
+    if (!finishedOnboarding) return '/registration';
     return isEntryLocation(current) ? PRoutes.world : null;
   }
 
@@ -228,12 +223,10 @@ class PAuthGaurd {
     GoRouterState state,
   ) async {
     if (pController == null) {
-      return Matrix.of(context).client.isLogged() ? null : '/home';
+      return SharedSignIn.isLive(Matrix.of(context).client) ? null : '/home';
     }
 
-    final isLogged = Matrix.of(
-      context,
-    ).widget.clients.any((client) => client.isLogged());
+    final isLogged = Matrix.of(context).widget.clients.any(SharedSignIn.isLive);
     if (!isLogged) {
       return '/home';
     }

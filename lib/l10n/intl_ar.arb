@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-10-27 14:57:12.797096",
+    "@@last_modified": "2026-11-12 09:03:56.518054",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -3286,13 +3286,11 @@
     "editCourseLater": "يمكنك تعديل عنوان النموذج، الأوصاف، وصورة الدورة لاحقًا.",
     "createCourse": "إنشاء دورة",
     "stats": "إحصائيات",
-    "createGroupChat": "إنشاء دردشة جماعية",
     "editCourse": "تعديل الدورة",
     "inviteDesc": "عن طريق اسم المستخدم، أو الرمز، أو الرابط",
     "editCourseDesc": "هنا يمكنك تحرير عنوان الدورة، الوصف، إلخ.",
     "permissionsDesc": "حدد الأذونات مثل من يمكنه دعوة المستخدمين، إرسال الرسائل، إنشاء الدردشات، إلخ.",
     "accessDesc": "يمكنك جعل دورتك مفتوحة للعالم! أو، جعل دورتك خاصة وآمنة.",
-    "createGroupChatDesc": "بينما تبدأ وتنتهي جلسات النشاط، ستظل الدردشات الجماعية مفتوحة للتواصل الروتيني.",
     "deleteDesc": "يمكن للمسؤولين فقط حذف الدورة. هذا إجراء تدميري يزيل جميع المستخدمين ويحذف جميع الدردشات المختارة داخل الدورة. تابع بحذر.",
     "whatNow": "ماذا الآن؟",
     "chooseNextActivity": "اختر نشاطك التالي!",
@@ -6204,10 +6202,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@createGroupChat": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@editCourse": {
         "type": "String",
         "placeholders": {}
@@ -6225,10 +6219,6 @@
         "placeholders": {}
     },
     "@accessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@createGroupChatDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6579,7 +6569,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "لا توجد رسائل مباشرة أو محادثات. تأكد من أن بحثك مكتوب بشكل صحيح.",
-    "activityAnalyticsTooltipBody": "هذه هي أنشطتك المحفوظة للمراجعة والممارسة.",
     "numSavedActivities": "عدد الأنشطة المحفوظة",
     "saveActivityTitle": "احفظ النشاط",
     "saveActivityDesc": "عمل جيد! احفظ هذا النشاط للمراجعة والممارسة لاحقًا",
@@ -6814,10 +6803,6 @@
     "zhTWDisplayName": "صينية (تقليدية)",
     "zuDisplayName": "زولو",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -9595,7 +9580,6 @@
     },
     "pageLabel": "صفحة {title}",
     "closeHint": "إغلاق التلميح",
-    "starListLabel": "الأنشطة المحفوظة والنجوم",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -9605,10 +9589,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -9921,7 +9901,6 @@
     "selectImageLabel": "تحديد صورة",
     "userSearchTagsLabel": "البحث في...",
     "courseDetails": "تفاصيل الدورة",
-    "objective": "الهدف",
     "pingedLabel": "تم التنبيه",
     "mapFilterPlayerCount": "{count} لاعبين",
     "practiceFeedbackButtonTooltip": "الإبلاغ عن مشكلة في هذا التمرين",
@@ -10183,9 +10162,7 @@
     "practiceMeaningPrompt": "ماذا تعني '{word}'؟",
     "practiceEmojiPrompt": "اختر رمزًا تعبيريًا لـ '{word}'",
     "practiceStepProgress": "{done} من {total}",
-    "leaderboard": "لوحة الصدارة",
-    "leaderboardRank": "الترتيب {rank}",
-    "courseLeaderboardTooltip": "جميع المشاركين في هذه الدورة، مرتبين حسب نجومهم في لغتها. اضغط على عضو واختر \"بدء محادثة\" لإرسال رسالة مباشرة إليه.",
+    "courseParticipantTooltip": "هؤلاء هم جميع المشاركين في هذه الدورة. انقر على صورة أي مستخدم و\"ابدأ محادثة\" لإرسال رسالة مباشرة.",
     "goalReportTitle": "الإبلاغ عن هذه النجمة",
     "goalReportOverAwardPrompt": "إذا لم يكن من المفترض أن تحصل على هذه النجمة، فيرجى توضيح السبب.",
     "goalReportUnderAwardPrompt": "إذا كنت تعتقد أنه كان من المفترض أن تحصل على هذه النجمة، فلماذا؟",
@@ -10204,11 +10181,6 @@
     "callTranscriptPreparingRecording": "جارٍ إعداد التسجيل الكامل...",
     "callTranscriptNoRecording": "لا يوجد تسجيل للمكالمة كاملة.",
     "callTranscriptNotSubscribed": "لم يكن لدى {name} اشتراك خلال هذه المكالمة، لذلك لم يتم نسخ ما قيل.",
-    "joinYourCourse": "انضم إلى دورتك التدريبية",
-    "courseCodeJoinExplanation": "سجّل الدخول أو أنشئ حسابًا، وسنستخدم رمز دورتك التدريبية لإضافتك إلى دورتك تلقائيًا.",
-    "courseCodeLabel": "رمز الدورة التدريبية",
-    "courseCodeSaved": "تم حفظ رمز الدورة التدريبية {code}",
-    "courseCodeSavedExplanation": "سجّل أو سجّل الدخول وسنضيفك إلى دورتك التدريبية.",
     "moderationRefusedContactDetails": "لم يتم إرسال رسالتك. عثر فلتر تلقائي على تفاصيل اتصال، مثل رقم هاتف. يُرجى إزالتها والمحاولة مرة أخرى.",
     "moderationRefusedProfanity": "لم يتم إرسال رسالتك. عثر فلتر تلقائي على كلمة غير مسموح بها في الدردشة. يُرجى تغييرها والمحاولة مرة أخرى.",
     "callTranscriptTranscribeButton": "نسخ",
@@ -10229,17 +10201,9 @@
     "reportSent": "تم إرسال البلاغ",
     "reportNotSent": "تعذر إرسال بلاغك. تحقق من اتصالك وحاول مرة أخرى.",
     "reportPointerMessage": "تم الإبلاغ عن رسالة في {courseName} — راجع الأمان",
-    "learningObjective": "هدف التعلم",
-    "learningObjectives": "أهداف التعلم",
-    "missionNofM": "المهمة {index} من {count}",
-    "xpTowardObjective": "{xp} من {threshold} نقطة خبرة نحو هذا الهدف",
     "xpOfThreshold": "{xp} / {threshold} نقطة خبرة",
     "courseComplete": "اكتملت الدورة!",
-    "courseCompleteDesc": "لقد أكملت جميع الأهداف الـ {count} في هذه الدورة. استمر في التدريب للحفاظ على ما تعلمته.",
-    "practiceObjective": "تدرب على هذا الهدف",
     "otherActivities": "أنشطة أخرى",
-    "objectiveCircleComplete": "المهمة {index}: اكتملت",
-    "objectiveCircleUpNext": "المهمة {index}: التالية",
     "useActivityImageAsChatBackground": "استخدام صورة النشاط كخلفية للدردشة",
     "andCertifyIMeetTheMinimumAge": " وأقر بأن عمري لا يقل عن 13 عامًا، أو عن الحد الأدنى للسن المطلوب في بلدي إذا كان أعلى من ذلك.",
     "filteredNetworkBlockedTitle": "هذه الشبكة تحظر دردشة Pangea",
@@ -10289,7 +10253,6 @@
     "offlinePracticeNote": "غير متصل. سيتم تحميل إجاباتك عند عودتك.",
     "offlinePracticeSavedNote": "محفوظ على هذا الجهاز. سيتم تحميل نقاط XP الخاصة بك عند عودتك للاتصال بالإنترنت.",
     "offlinePracticeNothingSaved": "لم يتم حفظ ما يكفي على هذا الجهاز للتدرب دون اتصال. حاول مرة أخرى عندما تكون متصلاً بالإنترنت.",
-    "missionNumber": "المهمة {index}",
     "xpToYourStar": "{xp} نقطة خبرة لنجمتك",
     "missionStarEarned": "لقد ربحت نجمة!",
     "xpFromChats": "المحادثات {xp}",
@@ -10298,8 +10261,6 @@
     "playMission": "تشغيل",
     "wordCount": "{count, plural, =1{كلمة واحدة} other{{count} كلمات}}",
     "continueActivity": "متابعة",
-    "noObjectiveActivitiesYet": "لم تكمل أي نشاط لهذا الهدف بعد. ابدأ واحدًا من دورتك.",
-    "objectiveNotInYourCourses": "هذا الهدف ليس ضمن أي من دوراتك.",
     "objectiveActivityCount": "{count, plural, =0{لا توجد أنشطة بعد} =1{تم لعب نشاط واحد} other{تم لعب {count} أنشاط}}",
     "activityCompleted": "مكتمل",
     "completedTimes": "اكتمل {count} مرات",
@@ -10307,8 +10268,6 @@
     "xpThresholdSuffix": "/ {threshold} نقطة خبرة",
     "xpFromConversation": "محادثة {xp}",
     "xpIncludingGoals": "بما في ذلك {xp} من الأهداف",
-    "missionOtherLanguageNotice": "هذه المهمة من دورة في {language}. لا يتم احتساب تقدمك فيها إلا أثناء تعلمك {language}.",
-    "missionLanguageMismatchDesc": "هذه المهمة من دورة في {language}. هل تريد تبديل لغتك المستهدفة إلى {language}؟",
     "xpBySkillTitle": "حسب المهارة",
     "missionNextActivity": "النشاط التالي",
     "missionContinueActivity": "متابعة النشاط",
@@ -10318,7 +10277,6 @@
     "otherCoursesSessions": "دورات أخرى ({num})",
     "activityXpStamp": "{xp} نقطة خبرة",
     "activityCompletedWithXp": "{completed}، تم ربح {xp} نقطة خبرة",
-    "currentMission": "المهمة الحالية",
     "constructUseCorRADesc": "قُرِئت بصوت عالٍ وسُمِعت",
     "constructUseIncRADesc": "قُرِئت بصوت عالٍ ولم تُسمَع",
     "hearItFirstToolName": "اسمعها أولاً",
@@ -10340,9 +10298,6 @@
     "readAloudTake": "خذ {number}",
     "videoWontPlayHere": "لا يمكن تشغيل هذا الفيديو هنا.",
     "watchOnYoutube": "المشاهدة على يوتيوب",
-    "createMyOwnCourse": "إنشاء دورتي التدريبية الخاصة",
-    "xpTowardMission": "{xp} نقطة خبرة نحو هذه المهمة",
-    "centralCourseMembersSeeYou": "يمكن لأعضاء هذه الدورة رؤية اسمك وملفك الشخصي.",
     "practiceStartWordCount": "{count, plural, =1{كلمة للتدرب} other{كلمات للتدرب}}",
     "practiceStartGrammarCount": "{count, plural, =1{نقطة نحوية للتدرب} other{نقاط نحوية للتدرب}}",
     "practiceStartExerciseTypes": "أنواع التمارين",
@@ -10353,9 +10308,6 @@
     "sharedAnalyticsOthersTitle": "الآخرون الذين يمكنهم رؤية تقدمك",
     "removeAnalyticsAccess": "إزالة الوصول",
     "removeAnalyticsAccessDesc": "لن يتمكن {name} بعد الآن من رؤية تقدمك في التعلم.",
-    "centralCourseOfferBody": "إنها دورة بانجيا لمتعلمي {language}. يمكن لأعضائها رؤية اسمك وملفك الشخصي.",
-    "centralCourseOfferTitle": "هل تريد الانضمام إلى {course}؟",
-    "makeMyOwnCourseInstead": "إنشاء دورتي التدريبية بدلاً من ذلك",
     "suggestMobileSignInSameAccount": "ثم سجّل الدخول إلى التطبيق باستخدام هذا الحساب.",
     "botJoinsIn": "ينضم بوت بانجيا خلال {duration}",
     "botIsJoining": "بوت بانجيا ينضم الآن…",
@@ -10373,5 +10325,41 @@
     "yourTeacher": "معلمك",
     "seatInviteNotLive": "هذه الدعوة لم تعد متاحة. لا يزال بإمكانك استخدام رمز الفصل.",
     "seatInviteAlreadyClaimed": "لقد انضممت بالفعل إلى هذه الدورة التدريبية بدعوة أخرى.",
-    "seatInviteFailed": "تعذر علينا فتح الدعوة. الرجاء المحاولة مرة أخرى لاحقًا."
+    "seatInviteFailed": "تعذر علينا فتح الدعوة. الرجاء المحاولة مرة أخرى لاحقًا.",
+    "subscriptionGracePeriodEndsOn": "فشل الدفع. تنتهي فترة السماح في {date}",
+    "changeBaseLanguageTitle": "تغيير اللغة الأساسية؟",
+    "changeBaseLanguageDesc": "ستتحول قوائم التطبيق وأزراره إلى {language}.",
+    "accountSetupFailedHelp": "تعذر علينا إنهاء إعداد حسابك. تحقق من اتصالك وحاول مرة أخرى، أو قم بتسجيل الخروج وسجل الدخول لاحقًا.",
+    "onboardingOfflineError": "أنت غير متصل بالإنترنت. حاول مرة أخرى عندما تكون متصلاً.",
+    "activitySavedTo": "تم حفظ النشاط في {page}",
+    "joinWithYourCode": "انضم باستخدام الرمز الخاص بك",
+    "joinCodeJoinExplanation": "سجّل الدخول أو أنشئ حسابًا، وسنستخدم الرمز الخاص بك لإضافتك تلقائيًا.",
+    "joinCodeLabel": "الرمز",
+    "joinCodeSaved": "تم حفظ الرمز {code}",
+    "joinCodeSavedExplanation": "سجّل الدخول أو أنشئ حسابًا وسنضيفك.",
+    "discussionLabel": "المناقشة",
+    "discussionCardSemantics": "المناقشة: {title}",
+    "discussionJoined": "انضممت",
+    "discussionAnswered": "أجبت",
+    "joinTheDiscussion": "انضم إلى المناقشة",
+    "discussionClassmatesInRoom": "{count, plural, =1{طالب واحد في هذه المناقشة} other{{count} طلاب في هذه المناقشة}}",
+    "discussionStartIt": "كن أول من يبدأ هذه المناقشة",
+    "discussionRemoved": "لا يمكنك الانضمام إلى هذه المناقشة.",
+    "discussionJoinArriving": "لقد انضممت! ستفتح المناقشة حالما تصل.",
+    "roleplayLabel": "لعب الأدوار",
+    "canDoAnalyticsTooltipBody": "كل {canDo} يمتلئ بنقاط الخبرة من أنشطته وممارسته. {canDo} الممتلئ يكسب نجمة.",
+    "canDoStarListLabel": "{canDos} والأنشطة المحفوظة",
+    "canDoNofM": "{canDo} {index} من {count}",
+    "xpOfThresholdTowardCanDo": "{xp} من {threshold} نقطة خبرة نحو هذا {canDo}",
+    "courseCompleteCanDosDesc": "لقد أكملت جميع {count} {canDos} في هذه الدورة. استمر في الممارسة للحفاظ على ما تعلمته.",
+    "practiceCanDo": "تدرب على هذا {canDo}",
+    "canDoCircleComplete": "{canDo} {index}: مكتمل",
+    "canDoCircleUpNext": "{canDo} {index}: التالي",
+    "canDoNumber": "{canDo} {index}",
+    "canDoOtherLanguageNotice": "هذا {canDo} من دورة في {language}. تقدمك فيه يُحتسب فقط أثناء تعلمك {language}.",
+    "canDoLanguageMismatchDesc": "هذا {canDo} من دورة في {language}. هل تريد تبديل لغتك المستهدفة إلى {language}؟",
+    "noCanDoActivitiesYet": "لم تكمل أي نشاط لهذا {canDo} بعد. ابدأ واحدًا من دورتك.",
+    "canDoNotInYourCourses": "هذا {canDo} ليس في أي من دوراتك.",
+    "currentCanDo": "{canDo} الحالي",
+    "xpGainedTowardCanDo": "{xp} نقطة خبرة نحو هذا {canDo}"
 }

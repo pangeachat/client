@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-10-27 14:57:17.703488",
+    "@@last_modified": "2026-11-12 09:04:11.286372",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -3323,13 +3323,11 @@
     "editCourseLater": "템플릿 제목, 설명, 과정 이미지는 나중에 편집할 수 있습니다.",
     "createCourse": "과정 생성",
     "stats": "통계",
-    "createGroupChat": "단체 채팅 만들기",
     "editCourse": "코스 편집",
     "inviteDesc": "사용자 이름, 코드 또는 링크로 초대",
     "editCourseDesc": "여기서 코스 제목, 설명 등을 편집할 수 있습니다.",
     "permissionsDesc": "초대할 수 있는 사용자, 메시지 보내기, 채팅 만들기 등의 권한을 설정하세요.",
     "accessDesc": "코스를 공개하거나 비공개로 안전하게 설정할 수 있습니다!",
-    "createGroupChatDesc": "활동 세션이 시작되고 종료되는 동안, 그룹 채팅은 일상적인 소통을 위해 열려 있습니다.",
     "deleteDesc": "코스는 관리자만 삭제할 수 있습니다. 이는 모든 사용자와 선택된 채팅을 삭제하는 파괴적인 작업입니다. 신중히 진행하세요.",
     "whatNow": "이제 무엇을 할까요?",
     "chooseNextActivity": "다음 활동을 선택하세요!",
@@ -6090,10 +6088,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@createGroupChat": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@editCourse": {
         "type": "String",
         "placeholders": {}
@@ -6111,10 +6105,6 @@
         "placeholders": {}
     },
     "@accessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@createGroupChatDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6465,7 +6455,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "DM이나 채팅이 없습니다. 검색어가 올바르게 입력되었는지 확인하세요.",
-    "activityAnalyticsTooltipBody": "이것은 검토 및 연습을 위한 저장된 활동입니다.",
     "numSavedActivities": "저장된 활동 수",
     "saveActivityTitle": "활동 저장",
     "saveActivityDesc": "잘했어요! 이 활동을 나중에 검토하고 연습하기 위해 저장하세요.",
@@ -6700,10 +6689,6 @@
     "zhTWDisplayName": "중국어 (번체)",
     "zuDisplayName": "줄루어",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -9481,7 +9466,6 @@
     },
     "pageLabel": "{title} 페이지",
     "closeHint": "힌트 닫기",
-    "starListLabel": "저장된 활동 및 별",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -9491,10 +9475,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -9811,7 +9791,6 @@
     "selectImageLabel": "이미지 선택",
     "userSearchTagsLabel": "검색 위치...",
     "courseDetails": "코스 상세 정보",
-    "objective": "목표",
     "pingedLabel": "핑됨",
     "mapFilterPlayerCount": "{count}명",
     "practiceFeedbackButtonTooltip": "이 연습 문제에 대한 문제 보고",
@@ -10073,9 +10052,7 @@
     "practiceMeaningPrompt": "‘{word}’는 무슨 뜻인가요?",
     "practiceEmojiPrompt": "‘{word}’에 맞는 이모티콘을 선택하세요",
     "practiceStepProgress": "{done}/{total}",
-    "leaderboard": "리더보드",
-    "leaderboardRank": "순위 {rank}",
-    "courseLeaderboardTooltip": "이 코스에 있는 모든 사람을 해당 언어의 별 개수로 순위를 매겼습니다. 멤버를 탭하고 “대화 시작”을 선택하여 DM을 보내세요.",
+    "courseParticipantTooltip": "이것은 이 과정의 모든 사람입니다. 사용자의 아바타를 클릭하고 \"대화 시작\"을 클릭하여 DM을 보내세요.",
     "goalReportTitle": "이 별 신고하기",
     "goalReportOverAwardPrompt": "이 별을 받지 말았어야 했다면, 이유를 설명해주세요.",
     "goalReportUnderAwardPrompt": "이 별을 받았어야 했다고 생각한다면, 그 이유는 무엇인가요?",
@@ -10094,11 +10071,6 @@
     "callTranscriptPreparingRecording": "전체 녹음 준비 중…",
     "callTranscriptNoRecording": "전체 통화 녹음이 없습니다.",
     "callTranscriptNotSubscribed": "{name}님은 이 통화 중에 구독하지 않으셨으므로, 대화 내용이 기록되지 않았습니다.",
-    "joinYourCourse": "코스 참여하기",
-    "courseCodeJoinExplanation": "로그인 또는 가입하시면 코스 코드를 사용하여 자동으로 코스에 추가해 드립니다.",
-    "courseCodeLabel": "코스 코드",
-    "courseCodeSaved": "코스 코드 {code} 저장됨",
-    "courseCodeSavedExplanation": "가입하거나 로그인하시면 코스에 추가해 드립니다.",
     "moderationRefusedContactDetails": "메시지가 전송되지 않았습니다. 자동 필터에서 전화번호와 같은 연락처 정보를 감지했습니다. 해당 정보를 삭제하고 다시 시도해 주세요.",
     "moderationRefusedProfanity": "메시지가 전송되지 않았습니다. 자동 필터에서 채팅에서 허용되지 않는 단어를 감지했습니다. 해당 단어를 변경하고 다시 시도해 주세요.",
     "callTranscriptTranscribeButton": "텍스트 변환",
@@ -10119,17 +10091,9 @@
     "reportSent": "신고가 전송되었습니다",
     "reportNotSent": "신고를 보낼 수 없습니다. 연결 상태를 확인하고 다시 시도해 주세요.",
     "reportPointerMessage": "{courseName}에서 메시지가 신고되었습니다. 안전을 참조하세요.",
-    "learningObjective": "학습 목표",
-    "learningObjectives": "학습 목표",
-    "missionNofM": "{count}개 중 {index}번째 미션",
-    "xpTowardObjective": "이 목표 달성까지 {threshold} XP 중 {xp} XP",
     "xpOfThreshold": "{threshold} XP 중 {xp} XP",
     "courseComplete": "코스 완료!",
-    "courseCompleteDesc": "이 코스의 {count}개 목표를 모두 완료했습니다. 배운 내용을 잊지 않도록 계속 연습하세요.",
-    "practiceObjective": "이 목표 연습하기",
     "otherActivities": "다른 활동",
-    "objectiveCircleComplete": "미션 {index}: 완료",
-    "objectiveCircleUpNext": "미션 {index}: 다음",
     "useActivityImageAsChatBackground": "활동 이미지를 채팅 배경으로 사용",
     "andCertifyIMeetTheMinimumAge": " 및 저는 13세 이상이거나, 해당 국가에서 요구하는 최소 연령(더 높은 경우) 이상임을 증명합니다.",
     "filteredNetworkBlockedTitle": "이 네트워크는 Pangea Chat을 차단하고 있습니다",
@@ -10179,7 +10143,6 @@
     "offlinePracticeNote": "오프라인입니다. 다시 연결되면 답변이 업로드됩니다.",
     "offlinePracticeSavedNote": "이 기기에 저장되었습니다. 다시 온라인 상태가 되면 XP가 업로드됩니다.",
     "offlinePracticeNothingSaved": "오프라인 연습을 할 만큼 이 기기에 저장된 내용이 충분하지 않습니다. 다시 온라인 상태가 되면 다시 시도해 주세요.",
-    "missionNumber": "미션 {index}",
     "xpToYourStar": "{xp} XP를 모아 별을 받으세요",
     "missionStarEarned": "별 획득!",
     "xpFromChats": "채팅 {xp}",
@@ -10188,8 +10151,6 @@
     "playMission": "플레이",
     "wordCount": "{count, plural, =1{단어 1개} other{단어 {count}개}}",
     "continueActivity": "계속하기",
-    "noObjectiveActivitiesYet": "이 목표에 대한 활동을 아직 완료하지 않았습니다. 코스에서 시작하세요.",
-    "objectiveNotInYourCourses": "이 목표는 회원님의 코스에 없습니다.",
     "objectiveActivityCount": "{count, plural, =0{아직 활동 없음} =1{활동 1개 플레이함} other{활동 {count}개 플레이함}}",
     "activityCompleted": "완료됨",
     "completedTimes": "{count}회 완료됨",
@@ -10197,8 +10158,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "대화 {xp}",
     "xpIncludingGoals": "목표에서 {xp} 포함",
-    "missionOtherLanguageNotice": "이 미션은 {language} 코스에서 진행됩니다. 이 미션 진행 상황은 {language}를 학습하는 동안에만 집계됩니다.",
-    "missionLanguageMismatchDesc": "이 미션은 {language} 코스에서 진행됩니다. 목표 언어를 {language}로 전환하시겠습니까?",
     "xpBySkillTitle": "기술별",
     "missionNextActivity": "다음 활동",
     "missionContinueActivity": "활동 계속하기",
@@ -10208,7 +10167,6 @@
     "otherCoursesSessions": "다른 코스 ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, {xp} XP 획득",
-    "currentMission": "현재 미션",
     "constructUseCorRADesc": "소리 내어 읽고 들음",
     "constructUseIncRADesc": "소리 내어 읽었지만 들리지 않음",
     "hearItFirstToolName": "먼저 듣기",
@@ -10230,9 +10188,6 @@
     "readAloudTake": "{number}번째 시도",
     "videoWontPlayHere": "이 동영상은 여기에서 재생되지 않습니다.",
     "watchOnYoutube": "YouTube에서 시청",
-    "createMyOwnCourse": "나만의 코스 만들기",
-    "xpTowardMission": "이번 미션으로 {xp} XP 획득",
-    "centralCourseMembersSeeYou": "이 코스의 멤버는 회원님의 이름과 프로필을 볼 수 있습니다.",
     "practiceStartWordCount": "{count, plural, =1{연습할 단어} other{연습할 단어}}",
     "practiceStartGrammarCount": "{count, plural, =1{연습할 문법 포인트} other{연습할 문법 포인트}}",
     "practiceStartExerciseTypes": "연습 유형",
@@ -10243,9 +10198,6 @@
     "sharedAnalyticsOthersTitle": "내 진행 상황을 볼 수 있는 다른 사람",
     "removeAnalyticsAccess": "액세스 제거",
     "removeAnalyticsAccessDesc": "{name}님은 더 이상 회원님의 학습 진행 상황을 볼 수 없습니다.",
-    "centralCourseOfferBody": "이 코스는 {language} 학습자를 위한 Pangea 코스입니다. 코스 멤버는 회원님의 이름과 프로필을 볼 수 있습니다.",
-    "centralCourseOfferTitle": "{course}에 참여하시겠어요?",
-    "makeMyOwnCourseInstead": "대신 나만의 코스 만들기",
     "suggestMobileSignInSameAccount": "그런 다음 이 계정으로 앱에 로그인하세요.",
     "botJoinsIn": "판게아 봇이 {duration} 후에 참여합니다",
     "botIsJoining": "판게아 봇이 참여 중입니다…",
@@ -10263,5 +10215,41 @@
     "yourTeacher": "선생님",
     "seatInviteNotLive": "이 초대장은 더 이상 유효하지 않습니다. 수업 코드를 계속 사용할 수 있습니다.",
     "seatInviteAlreadyClaimed": "다른 초대장으로 이미 이 코스에 참여했습니다.",
-    "seatInviteFailed": "초대장을 열 수 없습니다. 나중에 다시 시도해 주세요."
+    "seatInviteFailed": "초대장을 열 수 없습니다. 나중에 다시 시도해 주세요.",
+    "subscriptionGracePeriodEndsOn": "결제에 실패했습니다. 유예 기간은 {date}에 종료됩니다.",
+    "changeBaseLanguageTitle": "기본 언어를 변경하시겠습니까?",
+    "changeBaseLanguageDesc": "앱 메뉴와 버튼이 {language}로 변경됩니다.",
+    "accountSetupFailedHelp": "계정을 설정할 수 없습니다. 연결 상태를 확인하고 다시 시도하거나, 로그아웃한 후 나중에 다시 로그인해 주세요.",
+    "onboardingOfflineError": "오프라인 상태입니다. 온라인 상태가 되면 다시 시도해 주세요.",
+    "activitySavedTo": "활동이 {page}에 저장되었습니다",
+    "joinWithYourCode": "코드로 참여하기",
+    "joinCodeJoinExplanation": "로그인 또는 가입하시면 회원님의 코드를 사용하여 자동으로 추가해 드립니다.",
+    "joinCodeLabel": "코드",
+    "joinCodeSaved": "코드 {code} 저장됨",
+    "joinCodeSavedExplanation": "가입하거나 로그인하시면 회원님을 추가해 드립니다.",
+    "discussionLabel": "토론",
+    "discussionCardSemantics": "토론: {title}",
+    "discussionJoined": "참여함",
+    "discussionAnswered": "답변함",
+    "joinTheDiscussion": "토론 참여하기",
+    "discussionClassmatesInRoom": "{count, plural, =1{1명의 급우가 이 토론에 참여 중입니다} other{{count}명의 급우가 이 토론에 참여 중입니다}}",
+    "discussionStartIt": "가장 먼저 토론을 시작해 보세요",
+    "discussionRemoved": "이 토론에 참여할 수 없습니다.",
+    "discussionJoinArriving": "참여 완료! 토론이 시작되면 바로 열립니다.",
+    "roleplayLabel": "역할극",
+    "canDoAnalyticsTooltipBody": "각 {canDo}는 활동과 연습으로 얻은 XP로 채워집니다. {canDo}가 가득 차면 별을 얻습니다.",
+    "canDoStarListLabel": "{canDos} 및 저장된 활동",
+    "canDoNofM": "{canDo} {count}개 중 {index}개",
+    "xpOfThresholdTowardCanDo": "이 {canDo}를 위한 {threshold} XP 중 {xp} XP",
+    "courseCompleteCanDosDesc": "이 코스의 {count}개 {canDos}를 모두 완료했습니다. 배운 내용을 유지하려면 계속 연습하세요.",
+    "practiceCanDo": "이 {canDo} 연습하기",
+    "canDoCircleComplete": "{canDo} {index}: 완료",
+    "canDoCircleUpNext": "{canDo} {index}: 다음",
+    "canDoNumber": "{canDo} {index}",
+    "canDoOtherLanguageNotice": "이 {canDo}는 {language} 코스에서 가져온 것입니다. 이 {canDo}에 대한 진행 상황은 {language}를 학습하는 동안에만 계산됩니다.",
+    "canDoLanguageMismatchDesc": "이 {canDo}는 {language} 코스에서 가져온 것입니다. 목표 언어를 {language}로 전환하시겠습니까?",
+    "noCanDoActivitiesYet": "이 {canDo}에 대한 활동을 아직 완료하지 않았습니다. 코스에서 시작하세요.",
+    "canDoNotInYourCourses": "이 {canDo}는 회원님의 코스에 없습니다.",
+    "currentCanDo": "현재 {canDo}",
+    "xpGainedTowardCanDo": "이 {canDo}를 위한 {xp} XP"
 }

@@ -9,6 +9,11 @@ import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
 
 extension OrchestratorClientExtension on Client {
+  /// The goals of role [roleId] the learner has been awarded in any of their
+  /// sessions of [activityId]. Each room's awards are read under the
+  /// learner's own award key there ([ActivityRolesRoomExtension.ownAwardKey]):
+  /// the role id in a roleplay, their seat in a discussion, where every
+  /// student holds the same role.
   Set<String> scanCompletedGoalIds({
     required String? activityId,
     required ActivityPlanModel? activity,
@@ -21,10 +26,12 @@ extension OrchestratorClientExtension on Client {
     for (final room in rooms) {
       if (room.activityId != activityId) continue;
       if (room.ownRoleState?.id != roleId) continue;
+      final awardKey = room.ownAwardKey;
+      if (awardKey == null) continue;
       final awarded = room.orchestratorAwardedGoals;
       for (final g in role.allGoals) {
         if (awarded.isGoalCompletedForRole(
-          roleId,
+          awardKey,
           g.id,
           goalSlug: g.goalSlug,
         )) {
@@ -37,7 +44,11 @@ extension OrchestratorClientExtension on Client {
 
   /// Profile star total: counts saved sessions only. Stars earned in a
   /// session bank into this total when the session is auto-saved on
-  /// completion — see activities.instructions.md → "Completion saves itself".
+  /// completion — see activity-session.instructions.md → "Completion saves
+  /// itself".
+  /// The name predates client#9420, which made goals diamonds: this is the
+  /// profile's banked goal counter. In-session diamonds stay live; this total
+  /// and an activity card's XP both wait for the save.
   int totalStarsEarned(LanguageModel lang) {
     final sessions = <SessionStars>[];
     for (final room in rooms) {

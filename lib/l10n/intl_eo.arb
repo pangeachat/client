@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-10-27 14:57:13.856170",
+    "@@last_modified": "2026-11-12 09:04:00.949951",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -2726,13 +2726,11 @@
     "editCourseLater": "Vi povas redakti la titolon, priskribojn, kaj bildon de la kurso poste.",
     "createCourse": "Krei kurson",
     "stats": "Statistikoj",
-    "createGroupChat": "Krei grupan babiladon",
     "editCourse": "Redakti kurson",
     "inviteDesc": "Per uzantnomo, per kodo aŭ ligilo",
     "editCourseDesc": "Ĉi tie vi povas redakti la titolon, priskribon, ktp. de la kurso.",
     "permissionsDesc": "Agordi permesojn kiel kiu povas inviti uzantojn, sendi mesaĝojn, krei babilejojn, ktp.",
     "accessDesc": "Vi povas fari vian kurson malfermita al la mondo! Aŭ, fari vian kurson private kaj sekura.",
-    "createGroupChatDesc": "Dum agado-sesioj komenciĝas kaj finiĝas, grupaj babilejoj restos malfermita por regula komunikado.",
     "deleteDesc": "Nur administrantoj povas forigi kurson. Ĉi tio estas detrua ago kiu forigas ĉiujn uzantojn kaj forigas ĉiujn elektitajn babilejojn ene de la kurso. Estu singarda.",
     "whatNow": "Kio nun?",
     "chooseNextActivity": "Elektu vian sekvan agadon!",
@@ -6839,10 +6837,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@createGroupChat": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@editCourse": {
         "type": "String",
         "placeholders": {}
@@ -6860,10 +6854,6 @@
         "placeholders": {}
     },
     "@accessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@createGroupChatDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7214,7 +7204,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "Neniuj DMs aŭ konversacioj trovitaj. Certiĝu, ke via serĉo estas ĝuste literumita.",
-    "activityAnalyticsTooltipBody": "Jen viaj konservitaj aktivecoj por revizio kaj praktiko.",
     "numSavedActivities": "Nombro de konservitaj aktivecoj",
     "saveActivityTitle": "Konservi aktivecon",
     "saveActivityDesc": "Bonega laboro! Konservu ĉi tiun aktivecon por posta revizio kaj praktiko",
@@ -7449,10 +7438,6 @@
     "zhTWDisplayName": "Ĉina (Tradicia)",
     "zuDisplayName": "Zulu",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -10230,7 +10215,6 @@
     },
     "pageLabel": "{title} paĝo",
     "closeHint": "Fermi konsilon",
-    "starListLabel": "Konservitaj aktivecoj kaj steloj",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -10240,10 +10224,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -10560,7 +10540,6 @@
     "selectImageLabel": "Elekti bildon",
     "userSearchTagsLabel": "Serĉi en...",
     "courseDetails": "Kursaj detaloj",
-    "objective": "Celo",
     "pingedLabel": "Pingita",
     "mapFilterPlayerCount": "{count} ludantoj",
     "practiceFeedbackButtonTooltip": "Raporti problemon pri ĉi tiu ekzerco",
@@ -10822,9 +10801,7 @@
     "practiceMeaningPrompt": "Kion signifas ‘{word}’?",
     "practiceEmojiPrompt": "Elektu emoji-on por ‘{word}’",
     "practiceStepProgress": "{done} el {total}",
-    "leaderboard": "Poenttabulo",
-    "leaderboardRank": "Rango {rank}",
-    "courseLeaderboardTooltip": "Ĉiuj en ĉi tiu kurso, rangigitaj laŭ iliaj steloj en ĝia lingvo. Frapu membron kaj elektu “Komenci konversacion” por sendi al ili rektan mesaĝon.",
+    "courseParticipantTooltip": "Ĉi tio estas ĉiuj en ĉi tiu kurso. Klaku sur la avatareto de iu ajn uzanto kaj \"komencu konversacion\" por sendi DM.",
     "goalReportTitle": "Raporti ĉi tiun stelon",
     "goalReportOverAwardPrompt": "Se vi ne supozis ricevi ĉi tiun stelon, bonvolu klarigi kial.",
     "goalReportUnderAwardPrompt": "Se vi pensas, ke vi supozis ricevi ĉi tiun stelon, kial?",
@@ -10843,11 +10820,6 @@
     "callTranscriptPreparingRecording": "Preparas la plenan registraĵon…",
     "callTranscriptNoRecording": "Neniu registraĵo de la plena voko.",
     "callTranscriptNotSubscribed": "{name} ne havis abonon dum ĉi tiu voko, do tio, kio estis dirita, ne estis transskribita.",
-    "joinYourCourse": "Aliĝu al via kurso",
-    "courseCodeJoinExplanation": "Ensalutu aŭ registriĝu, kaj ni uzos vian kurskodon por aŭtomate aldoni vin al via kurso.",
-    "courseCodeLabel": "Kurskodo",
-    "courseCodeSaved": "Kurskodo {code} konservita",
-    "courseCodeSavedExplanation": "Registriĝu aŭ ensalutu kaj ni aldonos vin al via kurso.",
     "moderationRefusedContactDetails": "Via mesaĝo ne estis sendita. Aŭtomata filtrilo trovis kontaktajn detalojn, kiel telefonnumeron. Bonvolu forigi ilin kaj reprovi.",
     "moderationRefusedProfanity": "Via mesaĝo ne estis sendita. Aŭtomata filtrilo trovis vorton, kiun ni ne permesas en la babilejo. Bonvolu ŝanĝi ĝin kaj reprovi.",
     "callTranscriptTranscribeButton": "Transskribi",
@@ -10868,17 +10840,9 @@
     "reportSent": "Raporto sendita",
     "reportNotSent": "Via raporto ne povis esti sendita. Kontrolu vian konekton kaj reprovu.",
     "reportPointerMessage": "Mesaĝo estis raportita en {courseName} — vidu Sekurecon",
-    "learningObjective": "Lernocelo",
-    "learningObjectives": "Lernoceloj",
-    "missionNofM": "Misio {index} el {count}",
-    "xpTowardObjective": "{xp} el {threshold} XP por ĉi tiu celo",
     "xpOfThreshold": "{xp} / {threshold} XP",
     "courseComplete": "Kurso finita!",
-    "courseCompleteDesc": "Vi plenumis ĉiujn {count} celojn en ĉi tiu kurso. Daŭre praktiku por konservi tion, kion vi lernis.",
-    "practiceObjective": "Praktiku ĉi tiun celon",
     "otherActivities": "Aliaj agadoj",
-    "objectiveCircleComplete": "Misio {index}: finita",
-    "objectiveCircleUpNext": "Misio {index}: sekva",
     "useActivityImageAsChatBackground": "Uzi agadan bildon kiel babilejan fonon",
     "andCertifyIMeetTheMinimumAge": " kaj mi certigas, ke mi aĝas almenaŭ 13 jarojn, aŭ la minimuman aĝon postulatan en mia lando se tio estas pli alta.",
     "filteredNetworkBlockedTitle": "Ĉi tiu reto blokas Pangea Chat",
@@ -10928,7 +10892,6 @@
     "offlinePracticeNote": "Senkonekta. Viaj respondoj alŝutiĝos kiam vi revenos.",
     "offlinePracticeSavedNote": "Konservita en ĉi tiu aparato. Viaj XP alŝutiĝos kiam vi revenos enretan.",
     "offlinePracticeNothingSaved": "Ne sufiĉas konservite en ĉi tiu aparato por ekzerci eksterrete. Provu denove kiam vi estos konektita.",
-    "missionNumber": "Misio {index}",
     "xpToYourStar": "{xp} SPertoj ĝis via stelo",
     "missionStarEarned": "Stelo gajnita!",
     "xpFromChats": "Babilejoj {xp}",
@@ -10937,8 +10900,6 @@
     "playMission": "Ludi",
     "wordCount": "{count, plural, =1{1 vorto} other{{count} vortoj}}",
     "continueActivity": "Daŭrigi",
-    "noObjectiveActivitiesYet": "Vi ankoraŭ ne kompletigis agadon por ĉi tiu celo. Komencu unu el via kurso.",
-    "objectiveNotInYourCourses": "Ĉi tiu celo ne estas en iu ajn el viaj kursoj.",
     "objectiveActivityCount": "{count, plural, =0{Ankoraŭ neniuj agadoj} =1{1 agado ludita} other{{count} agadoj luditaj}}",
     "activityCompleted": "Kompletigita",
     "completedTimes": "Kompletigita {count} fojojn",
@@ -10946,8 +10907,6 @@
     "xpThresholdSuffix": "/ {threshold} SPertoj",
     "xpFromConversation": "Konversacio {xp}",
     "xpIncludingGoals": "inkluzive {xp} de celoj",
-    "missionOtherLanguageNotice": "Ĉi tiu Misio estas de kurso en {language}. Via progreso pri ĝi validas nur dum vi lernas {language}.",
-    "missionLanguageMismatchDesc": "Ĉi tiu Misio estas de kurso en {language}. Ĉu ŝanĝi vian cellingvon al {language}?",
     "xpBySkillTitle": "Laŭ kapablo",
     "missionNextActivity": "Sekva agado",
     "missionContinueActivity": "Daŭrigi agadon",
@@ -10957,7 +10916,6 @@
     "otherCoursesSessions": "Aliaj kursoj ({num})",
     "activityXpStamp": "{xp} SPer",
     "activityCompletedWithXp": "{completed}, {xp} SPer gajnitaj",
-    "currentMission": "Nuna misio",
     "constructUseCorRADesc": "Laŭtlegita kaj aŭdita",
     "constructUseIncRADesc": "Laŭtlegita, ne aŭdita",
     "hearItFirstToolName": "Aŭdu unue",
@@ -10979,9 +10937,6 @@
     "readAloudTake": "Provo {number}",
     "videoWontPlayHere": "Ĉi tiu video ne ludos ĉi tie.",
     "watchOnYoutube": "Spektu en YouTube",
-    "createMyOwnCourse": "Krei mian propran kurson",
-    "xpTowardMission": "{xp} XP al ĉi tiu Misio",
-    "centralCourseMembersSeeYou": "Membroj de ĉi tiu kurso povas vidi vian nomon kaj profilon.",
     "practiceStartWordCount": "{count, plural, =1{vorto por ekzerci} other{vortoj por ekzerci}}",
     "practiceStartGrammarCount": "{count, plural, =1{gramatikpunkto por ekzerci} other{gramatikpunktoj por ekzerci}}",
     "practiceStartExerciseTypes": "Ekzercotipoj",
@@ -10992,9 +10947,6 @@
     "sharedAnalyticsOthersTitle": "Aliaj, kiuj povas vidi vian progreson",
     "removeAnalyticsAccess": "Forigi aliron",
     "removeAnalyticsAccessDesc": "{name} ne plu povos vidi vian lernan progreson.",
-    "centralCourseOfferBody": "Ĝi estas la kurso de Pangea por lernantoj de la {language} lingvo. Ĝiaj membroj povas vidi vian nomon kaj profilon.",
-    "centralCourseOfferTitle": "Ĉu aliĝi al {course}?",
-    "makeMyOwnCourseInstead": "Krei mian propran kurson anstataŭe",
     "suggestMobileSignInSameAccount": "Poste ensalutu al la apo per ĉi tiu konto.",
     "botJoinsIn": "Pangea Bot aliĝas post {duration}",
     "botIsJoining": "Pangea Bot aliĝas…",
@@ -11012,5 +10964,41 @@
     "yourTeacher": "Via instruisto",
     "seatInviteNotLive": "Ĉi tiu invito ne plu disponeblas. Vi ankoraŭ povas uzi la klasan kodon.",
     "seatInviteAlreadyClaimed": "Vi jam aliĝis al ĉi tiu kurso per alia invito.",
-    "seatInviteFailed": "Ni ne povis malfermi la inviton. Bonvolu reprovi poste."
+    "seatInviteFailed": "Ni ne povis malfermi la inviton. Bonvolu reprovi poste.",
+    "subscriptionGracePeriodEndsOn": "Pago malsukcesis. Tolerema periodo finiĝas je {date}",
+    "changeBaseLanguageTitle": "Ĉu ŝanĝi bazan lingvon?",
+    "changeBaseLanguageDesc": "La menuoj kaj butonoj de la aplikaĵo ŝanĝiĝos al {language}.",
+    "accountSetupFailedHelp": "Ni ne povis fini agordi vian konton. Kontrolu vian konekton kaj reprovu, aŭ elsalutu kaj ensalutu poste.",
+    "onboardingOfflineError": "Vi estas eksterrete. Provu denove kiam vi estos konektita.",
+    "activitySavedTo": "Agado konservita al {page}",
+    "joinWithYourCode": "Aliĝu per via kodo",
+    "joinCodeJoinExplanation": "Ensalutu aŭ registriĝu, kaj ni uzos vian kodon por aldoni vin aŭtomate.",
+    "joinCodeLabel": "Kodo",
+    "joinCodeSaved": "Kodo {code} konservita",
+    "joinCodeSavedExplanation": "Registriĝu aŭ ensalutu kaj ni aldonos vin.",
+    "discussionLabel": "Diskuto",
+    "discussionCardSemantics": "Diskuto: {title}",
+    "discussionJoined": "Aliĝis",
+    "discussionAnswered": "Respondita",
+    "joinTheDiscussion": "Aliĝu al la diskuto",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 samklasano estas en ĉi tiu diskuto} other{{count} samklasanoj estas en ĉi tiu diskuto}}",
+    "discussionStartIt": "Estu la unua, kiu komencas ĉi tiun diskuton",
+    "discussionRemoved": "Vi ne povas aliĝi al ĉi tiu diskuto.",
+    "discussionJoinArriving": "Vi estas en! La diskuto malfermiĝos tuj kiam ĝi alvenos.",
+    "roleplayLabel": "Roluludo",
+    "canDoAnalyticsTooltipBody": "Ĉiu {canDo} pleniĝas per SP el siaj agadoj kaj praktikado. Plena {canDo} gajnas stelon.",
+    "canDoStarListLabel": "{canDos} kaj konservitaj agadoj",
+    "canDoNofM": "{canDo} {index} el {count}",
+    "xpOfThresholdTowardCanDo": "{xp} el {threshold} SP al ĉi tiu {canDo}",
+    "courseCompleteCanDosDesc": "Vi kompletigis ĉiujn {count} {canDos} en ĉi tiu kurso. Daŭre praktiku por konservi tion, kion vi lernis.",
+    "practiceCanDo": "Praktiku ĉi tiun {canDo}",
+    "canDoCircleComplete": "{canDo} {index}: kompleta",
+    "canDoCircleUpNext": "{canDo} {index}: sekva",
+    "canDoNumber": "{canDo} {index}",
+    "canDoOtherLanguageNotice": "Ĉi tiu {canDo} estas el kurso en {language}. Via progreso pri ĝi validas nur dum vi lernas {language}.",
+    "canDoLanguageMismatchDesc": "Ĉi tiu {canDo} estas el kurso en {language}. Ĉu ŝanĝi vian celolingvon al {language}?",
+    "noCanDoActivitiesYet": "Vi ankoraŭ ne kompletigis agadon por ĉi tiu {canDo}. Komencu unu el via kurso.",
+    "canDoNotInYourCourses": "Ĉi tiu {canDo} ne estas en iu ajn el viaj kursoj.",
+    "currentCanDo": "Nuna {canDo}",
+    "xpGainedTowardCanDo": "{xp} SP al ĉi tiu {canDo}"
 }

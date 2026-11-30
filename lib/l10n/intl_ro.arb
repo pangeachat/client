@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-10-27 14:57:21.131641",
+    "@@last_modified": "2026-11-12 09:04:21.888248",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -2944,13 +2944,11 @@
     "editCourseLater": "Poți edita titlul, descrierile și imaginea cursului mai târziu.",
     "createCourse": "Creează curs",
     "stats": "Statistici",
-    "createGroupChat": "Creează chat de grup",
     "editCourse": "Editează cursul",
     "inviteDesc": "Prin nume de utilizator, cod sau link",
     "editCourseDesc": "Aici poți edita titlul, descrierea și altele ale cursului.",
     "permissionsDesc": "Setează permisiuni precum cine poate invita utilizatori, trimite mesaje, crea chat-uri etc.",
     "accessDesc": "Poți face cursul tău deschis lumii! Sau, îl poți face privat și sigur.",
-    "createGroupChatDesc": "În timp ce sesiunile de activitate încep și se termină, chat-urile de grup vor rămâne deschise pentru comunicare de rutină.",
     "deleteDesc": "Doar administratorii pot șterge un curs. Aceasta este o acțiune distructivă care elimină toți utilizatorii și șterge toate chat-urile selectate din curs. Procedează cu precauție.",
     "whatNow": "Ce urmează?",
     "chooseNextActivity": "Alege următoarea activitate!",
@@ -6626,10 +6624,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@createGroupChat": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@editCourse": {
         "type": "String",
         "placeholders": {}
@@ -6647,10 +6641,6 @@
         "placeholders": {}
     },
     "@accessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@createGroupChatDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7001,7 +6991,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "Nu s-au găsit mesaje directe sau chat-uri. Asigură-te că căutarea ta este scrisă corect.",
-    "activityAnalyticsTooltipBody": "Acestea sunt activitățile tale salvate pentru revizuire și practică.",
     "numSavedActivities": "Numărul de activități salvate",
     "saveActivityTitle": "Salvează activitatea",
     "saveActivityDesc": "Bravo! Salvează această activitate pentru revizuire și practică ulterioară",
@@ -7236,10 +7225,6 @@
     "zhTWDisplayName": "Chineză (Tradițională)",
     "zuDisplayName": "Zulu",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -10017,7 +10002,6 @@
     },
     "pageLabel": "{title} pagină",
     "closeHint": "Închideți sugestia",
-    "starListLabel": "Activități salvate și stele",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -10027,10 +10011,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -10347,7 +10327,6 @@
     "selectImageLabel": "Selectează imaginea",
     "userSearchTagsLabel": "Căutare în...",
     "courseDetails": "Detalii curs",
-    "objective": "Obiectiv",
     "pingedLabel": "Notificat",
     "mapFilterPlayerCount": "{count} jucători",
     "practiceFeedbackButtonTooltip": "Raportează o problemă cu acest exercițiu",
@@ -10609,9 +10588,7 @@
     "practiceMeaningPrompt": "Ce înseamnă „{word}”?",
     "practiceEmojiPrompt": "Alegeți un emoji pentru „{word}”",
     "practiceStepProgress": "{done} din {total}",
-    "leaderboard": "Clasament",
-    "leaderboardRank": "Locul {rank}",
-    "courseLeaderboardTooltip": "Toți participanții la acest curs, clasificați după numărul de stele obținute la limba respectivă. Atingeți un membru și alegeți „Începeți conversația” pentru a-i trimite un mesaj direct.",
+    "courseParticipantTooltip": "Aceasta este toată lumea din acest curs. Faceți clic pe avatarul oricărui utilizator și „începeți conversația” pentru a trimite un mesaj direct.",
     "goalReportTitle": "Raportează această stea",
     "goalReportOverAwardPrompt": "Dacă nu trebuia să primești această stea, te rugăm să explici de ce.",
     "goalReportUnderAwardPrompt": "Dacă crezi că trebuia să primești această stea, de ce?",
@@ -10630,11 +10607,6 @@
     "callTranscriptPreparingRecording": "Se pregătește înregistrarea completă…",
     "callTranscriptNoRecording": "Nu există nicio înregistrare a apelului complet.",
     "callTranscriptNotSubscribed": "{name} nu a avut un abonament în timpul acestui apel, așa că ceea ce s-a spus nu a fost transcris.",
-    "joinYourCourse": "Alătură-te cursului tău",
-    "courseCodeJoinExplanation": "Conectează-te sau înregistrează-te, iar noi vom folosi codul tău de curs pentru a te adăuga automat la cursul tău.",
-    "courseCodeLabel": "Codul cursului",
-    "courseCodeSaved": "Codul cursului {code} a fost salvat",
-    "courseCodeSavedExplanation": "Înregistrează-te sau conectează-te și te vom adăuga la cursul tău.",
     "moderationRefusedContactDetails": "Mesajul tău nu a fost trimis. Un filtru automat a detectat detalii de contact, cum ar fi un număr de telefon. Te rugăm să le elimini și să încerci din nou.",
     "moderationRefusedProfanity": "Mesajul tău nu a fost trimis. Un filtru automat a detectat un cuvânt pe care nu-l permitem în chat. Te rugăm să-l modifici și să încerci din nou.",
     "callTranscriptTranscribeButton": "Transcrie",
@@ -10655,17 +10627,9 @@
     "reportSent": "Raport trimis",
     "reportNotSent": "Raportul tău nu a putut fi trimis. Verifică-ți conexiunea și încearcă din nou.",
     "reportPointerMessage": "Un mesaj a fost raportat în {courseName} — vezi Siguranță",
-    "learningObjective": "Obiectiv de învățare",
-    "learningObjectives": "Obiective de învățare",
-    "missionNofM": "Misiunea {index} din {count}",
-    "xpTowardObjective": "{xp} din {threshold} XP pentru acest obiectiv",
     "xpOfThreshold": "{xp} / {threshold} XP",
     "courseComplete": "Curs finalizat!",
-    "courseCompleteDesc": "Ai finalizat toate cele {count} obiective din acest curs. Continuă să exersezi pentru a-ți menține cunoștințele.",
-    "practiceObjective": "Exersează acest obiectiv",
     "otherActivities": "Alte activități",
-    "objectiveCircleComplete": "Misiunea {index}: finalizată",
-    "objectiveCircleUpNext": "Misiunea {index}: urmează",
     "useActivityImageAsChatBackground": "Folosește imaginea activității ca fundal de chat",
     "andCertifyIMeetTheMinimumAge": " și certific că am cel puțin 13 ani, sau vârsta minimă cerută în țara mea dacă aceasta este mai mare.",
     "filteredNetworkBlockedTitle": "Această rețea blochează Pangea Chat",
@@ -10715,7 +10679,6 @@
     "offlinePracticeNote": "Ești offline. Răspunsurile tale se vor încărca atunci când vei fi din nou online.",
     "offlinePracticeSavedNote": "Salvat pe acest dispozitiv. XP-ul tău se va încărca atunci când vei fi din nou online.",
     "offlinePracticeNothingSaved": "Nu s-au salvat suficiente date pe acest dispozitiv pentru a exersa offline. Încearcă din nou când ești online.",
-    "missionNumber": "Misiunea {index}",
     "xpToYourStar": "{xp} XP până la steaua ta",
     "missionStarEarned": "Stea câștigată!",
     "xpFromChats": "Chaturi {xp}",
@@ -10724,8 +10687,6 @@
     "playMission": "Joacă",
     "wordCount": "{count, plural, =1{1 cuvânt} other{{count} cuvinte}}",
     "continueActivity": "Continuă",
-    "noObjectiveActivitiesYet": "Nu ai finalizat încă o activitate pentru acest obiectiv. Începe una din cursul tău.",
-    "objectiveNotInYourCourses": "Acest obiectiv nu se află în niciunul dintre cursurile tale.",
     "objectiveActivityCount": "{count, plural, =0{Nicio activitate încă} =1{1 activitate jucată} other{{count} activități jucate}}",
     "activityCompleted": "Finalizat",
     "completedTimes": "Finalizat de {count} ori",
@@ -10733,8 +10694,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "Conversație {xp}",
     "xpIncludingGoals": "inclusiv {xp} din obiective",
-    "missionOtherLanguageNotice": "Această misiune este dintr-un curs în {language}. Progresul tău în ea contează doar în timp ce înveți {language}.",
-    "missionLanguageMismatchDesc": "Această misiune este dintr-un curs în {language}. Vrei să schimbi limba țintă în {language}?",
     "xpBySkillTitle": "Pe abilitate",
     "missionNextActivity": "Următoarea activitate",
     "missionContinueActivity": "Continuă activitatea",
@@ -10744,7 +10703,6 @@
     "otherCoursesSessions": "Alte cursuri ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, {xp} XP câștigate",
-    "currentMission": "Misiune curentă",
     "constructUseCorRADesc": "Citit cu voce tare și auzit",
     "constructUseIncRADesc": "Citit cu voce tare, neauzit",
     "hearItFirstToolName": "Auzi mai întâi",
@@ -10766,9 +10724,6 @@
     "readAloudTake": "Preluare {number}",
     "videoWontPlayHere": "Acest videoclip nu va fi redat aici.",
     "watchOnYoutube": "Vizionează pe YouTube",
-    "createMyOwnCourse": "Creează-mi propriul curs",
-    "xpTowardMission": "{xp} XP pentru această misiune",
-    "centralCourseMembersSeeYou": "Membrii acestui curs îți pot vedea numele și profilul.",
     "practiceStartWordCount": "{count, plural, =1{cuvânt de exersat} other{cuvinte de exersat}}",
     "practiceStartGrammarCount": "{count, plural, =1{punct gramatical de exersat} other{puncte gramaticale de exersat}}",
     "practiceStartExerciseTypes": "Tipuri de exerciții",
@@ -10779,9 +10734,6 @@
     "sharedAnalyticsOthersTitle": "Alții care îți pot vedea progresul",
     "removeAnalyticsAccess": "Revocă accesul",
     "removeAnalyticsAccessDesc": "{name} nu va mai putea să-ți vadă progresul de învățare.",
-    "centralCourseOfferBody": "Este cursul Pangea pentru cursanții de {language}. Membrii săi îți pot vedea numele și profilul.",
-    "centralCourseOfferTitle": "Te alături la {course}?",
-    "makeMyOwnCourseInstead": "Creez propriul curs",
     "suggestMobileSignInSameAccount": "Apoi conectați-vă la aplicație cu acest cont.",
     "botJoinsIn": "Pangea Bot se alătură în {duration}",
     "botIsJoining": "Pangea Bot se alătură…",
@@ -10799,5 +10751,41 @@
     "yourTeacher": "Profesorul tău",
     "seatInviteNotLive": "Această invitație nu mai este disponibilă. Poți folosi în continuare codul clasei.",
     "seatInviteAlreadyClaimed": "Te-ai alăturat deja acestui curs cu o altă invitație.",
-    "seatInviteFailed": "Nu am putut deschide invitația. Te rugăm să încerci din nou mai târziu."
+    "seatInviteFailed": "Nu am putut deschide invitația. Te rugăm să încerci din nou mai târziu.",
+    "subscriptionGracePeriodEndsOn": "Plata a eșuat. Perioada de grație se încheie pe {date}",
+    "changeBaseLanguageTitle": "Schimbi limba de bază?",
+    "changeBaseLanguageDesc": "Meniurile și butoanele aplicației vor trece la {language}.",
+    "accountSetupFailedHelp": "Nu am putut finaliza configurarea contului tău. Verifică-ți conexiunea și încearcă din nou, sau deconectează-te și conectează-te mai târziu.",
+    "onboardingOfflineError": "Ești offline. Încearcă din nou când ești online.",
+    "activitySavedTo": "Activitate salvată în {page}",
+    "joinWithYourCode": "Alătură-te cu codul tău",
+    "joinCodeJoinExplanation": "Conectează-te sau înregistrează-te, iar noi vom folosi codul tău pentru a te adăuga automat.",
+    "joinCodeLabel": "Cod",
+    "joinCodeSaved": "Codul {code} a fost salvat",
+    "joinCodeSavedExplanation": "Înregistrează-te sau conectează-te și te vom adăuga.",
+    "discussionLabel": "Discuție",
+    "discussionCardSemantics": "Discuție: {title}",
+    "discussionJoined": "Alăturat",
+    "discussionAnswered": "Răspuns",
+    "joinTheDiscussion": "Alătură-te discuției",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 coleg de clasă este în această discuție} other{{count} colegi de clasă sunt în această discuție}}",
+    "discussionStartIt": "Fii primul care începe această discuție",
+    "discussionRemoved": "Nu te poți alătura acestei discuții.",
+    "discussionJoinArriving": "Ai intrat! Discuția se va deschide imediat ce sosește.",
+    "roleplayLabel": "Joc de rol",
+    "canDoAnalyticsTooltipBody": "Fiecare {canDo} se umple cu XP din activitățile și exercițiile sale. Un {canDo} complet îți aduce o stea.",
+    "canDoStarListLabel": "{canDos} și activități salvate",
+    "canDoNofM": "{canDo} {index} din {count}",
+    "xpOfThresholdTowardCanDo": "{xp} din {threshold} XP pentru acest {canDo}",
+    "courseCompleteCanDosDesc": "Ai completat toate cele {count} {canDos} din acest curs. Continuă să exersezi pentru a-ți menține cunoștințele.",
+    "practiceCanDo": "Exersează acest {canDo}",
+    "canDoCircleComplete": "{canDo} {index}: complet",
+    "canDoCircleUpNext": "{canDo} {index}: urmează",
+    "canDoNumber": "{canDo} {index}",
+    "canDoOtherLanguageNotice": "Acest {canDo} provine dintr-un curs în {language}. Progresul tău la acesta contează doar în timp ce înveți {language}.",
+    "canDoLanguageMismatchDesc": "Acest {canDo} provine dintr-un curs în {language}. Vrei să schimbi limba țintă în {language}?",
+    "noCanDoActivitiesYet": "Nu ai finalizat încă nicio activitate pentru acest {canDo}. Începe una din cursul tău.",
+    "canDoNotInYourCourses": "Acest {canDo} nu se află în niciunul dintre cursurile tale.",
+    "currentCanDo": "{canDo} curent",
+    "xpGainedTowardCanDo": "{xp} XP pentru acest {canDo}"
 }

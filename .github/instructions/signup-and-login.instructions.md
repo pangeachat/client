@@ -90,7 +90,7 @@ Spacing below is in logical pixels and applies to both layouts. The three stacke
 
 ### Slide text
 
-Each headline is localized text drawn over the carousel image rather than baked into it, so it translates and scales independently of the image, and a copy change never means re-exporting six files.
+Each headline is localized text the app draws rather than baked into the carousel image, so it translates and scales independently of the image, and a copy change never means re-exporting six files.
 
 **The headline sits above the carousel image in both layouts**, at the top of the slide, so it is read before the image and stays clear of the buttons. Nothing about the headline changes with window shape — the tables above give the measurements, and only the spacing around it differs.
 
@@ -106,7 +106,7 @@ Size and weight are the same in both layouts — a headline that changes weight 
 
 Colour and outline come from the scheme roles under Buttons, dots and colour. In the narrow layout the outline does the separating work over the map: taking the surface colour makes it near-white in light and near-dark in dark, so one rule holds in both themes.
 
-**A headline wraps to a second line rather than shrinking or clipping**, because the size is doing legibility work over the carousel image. The strip is sized for two lines: one line at 24 measures 29, so two with the same breathing room is 64. Where the operating system's text-size setting needs more, the strip grows and the carousel image gives up the height — which is what makes it safe to leave scaling enabled. The current build disables it instead, recorded in [issue #6294](https://github.com/pangeachat/client/issues/6294).
+**A headline wraps to a second line rather than shrinking or clipping**, because the size is doing the legibility work. The strip is sized for two lines: one line at 24 measures 29, so two with the same breathing room is 64. Where the operating system's text-size setting needs more, the strip grows and the carousel image gives up the height — which is what makes it safe to leave scaling enabled. The current build disables it instead, recorded in [issue #6294](https://github.com/pangeachat/client/issues/6294).
 
 Two lines is headroom for translation, not a target. **A headline should still read as one line at 24 in English** so longer languages have somewhere to go; several run twenty to thirty per cent longer. A third line means the copy is too long.
 
@@ -194,10 +194,9 @@ The login page's heading also opens the team's hidden environment switcher ([dep
 
 ## Arriving with a class code
 
-A visitor who opens a class link while signed out is sent to this screen, and the code is kept in the stored destination ([joining-courses.instructions.md § Route 1 — Class link](joining-courses.instructions.md#route-1--class-link), Pre-login). They should know the code was kept and that signing in is the only step left, so they don't look for a code field or give up on the pitch.
+A visitor who opens a class link while signed out is sent to this screen — and so is one who opens an activity session's share link, which carries a code of the same shape — and the code is kept in the stored destination ([joining-courses.instructions.md § Route 1 — Class link](joining-courses.instructions.md#route-1--class-link), Pre-login). They should know the code was kept and that signing in is the only step left, so they don't look for a code field or give up on the pitch.
 
-- **On arrival**, the landing screen opens a dialog ([`ClassCodeDialog`](../../lib/routes/home/class_code_dialog.dart)): "Join your course", a line saying we will use the class code to add them once they log in or sign up, the code itself, and "Got it!". It opens once per arrival at the landing; coming back from the signup or login page does not reopen it.
+- **On arrival**, the landing screen opens a dialog ([`ClassCodeDialog`](../../lib/routes/home/class_code_dialog.dart)): "Join with your code", a line saying we will use the code to add them once they log in or sign up, the code itself, and "Got it!". It opens once per arrival at the landing; coming back from the signup or login page does not reopen it.
 - **On the signup and login pages**, a card ([`ClassCodeNotice`](../../lib/routes/home/class_code_notice.dart)) above the method buttons names the saved code and repeats that they will be added after signing in. The dialog is gone by then, and moving between the two pages is where a visitor wonders whether the code survived.
-- **Nothing here uses up the code.** Dismissing the dialog, or moving between signup and login, leaves the stored destination as it is; the join itself runs after sign-in as joining-courses describes. When the stored destination expires (`SpaceCodeRepo.cacheTTL`) or holds no class code (an activity link, for example), neither the dialog nor the card appears.
-- **With a seat invitation**, an invitation card (`InvitationNotice`) replaces the class-code card. It says "Join <course>" and "Use a***@school.edu so your class finds you", from the module's public hint, so the student signs up with the invited address. It promises only the class, never a seat, because the course may have none. If the module no longer knows the invitation, the class-code card shows instead. Nothing is opened before sign-in.
-- **The course is named only by its code,** except the invitation card, whose hint names the course. Looking a code up needs a signed-in user, so the course's name is unknown before login.
+- **Nothing here uses up the code.** Dismissing the dialog, or moving between signup and login, leaves the stored destination as it is; the join itself runs after sign-in as joining-courses describes. When the stored destination expires (`SpaceCodeRepo.cacheTTL`) or holds no class code (the `/<uuid>` activity link, for example), neither the dialog nor the card appears.
+- **Neither names what the code joins.** Looking a code up needs a signed-in user, so before login the app cannot tell a course's code from an activity session's, nor learn the name of either. The dialog and the card say only "code" and "add you", wording true of both; they never say "course" or "activity" (#9527).

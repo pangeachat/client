@@ -3,12 +3,15 @@ import 'dart:async';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
+import 'package:collection/collection.dart';
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
+import 'package:fluffychat/features/discussions/discussion_standing.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/navigation/course_plan_return.dart';
 import 'package:fluffychat/features/navigation/panel_entry_intent.dart';
@@ -29,6 +32,7 @@ import 'package:fluffychat/features/tutorials/tutorial_sequences.dart';
 import 'package:fluffychat/features/tutorials/tutorial_step_model.dart';
 import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/common/widgets/error_indicator.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
@@ -37,6 +41,7 @@ import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart'
 import 'package:fluffychat/routes/courses/course_objectives/activity_carousel.dart';
 import 'package:fluffychat/routes/courses/course_objectives/activity_live_state_room_extension.dart';
 import 'package:fluffychat/routes/courses/course_objectives/course_objective_circles.dart';
+import 'package:fluffychat/routes/courses/course_objectives/discussion_card.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_card.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_section.dart';
 import 'package:fluffychat/routes/courses/course_objectives/suggested_activities.dart';
@@ -411,6 +416,9 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
   Future<void> _loadAvailableParticipants() async {
     final room = widget.room;
     if (room == null) return; // A preview has no members — nothing to dim.
+    // Nor does a course the learner hasn't joined: the server refuses its
+    // member list, and an unknown count dims nothing, as on the map (#9707).
+    if (room.membership != Membership.join) return;
     final available = await room.availableActivityParticipants();
     // Rebuild only on a real change — the sync handler calls this frequently.
     if (!mounted || available == _availableParticipants) return;
@@ -465,11 +473,20 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
   /// the same live state the cards render. `recency` stays 0: open sessions
   /// reach this surface through the discovery cache, which carries no
   /// per-session start time. See [rankSuggestedActivities].
+  /// [discussionStandings] is read once per build, for this course
+  /// ([DiscussionClientExtension.discussionStandingsIn]), not per activity.
   PinSignals _signalsFor(
     String activityId,
     Map<String, MissionXpBreakdown> xpByActivity,
+    Map<String, DiscussionStanding> discussionStandings,
   ) => PinSignals(
-    state: _liveStateFor(activityId).state ?? ActivityPinState.available,
+    state:
+        switch (discussionStandings[activityId]) {
+          final standing? => DiscussionCard.stateOf(standing),
+          null => null,
+        } ??
+        _liveStateFor(activityId).state ??
+        ActivityPinState.available,
     completionFraction: _finished(xpByActivity, activityId) ? 1.0 : 0.0,
     pinged: activityId == _pingedActivityId,
   );
@@ -505,7 +522,8 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
       () => LanguageMismatchPopup.show(
         context: context,
         targetId: _languageTargetId(missionId),
-        message: L10n.of(context).missionLanguageMismatchDesc(
+        message: L10n.of(context).canDoLanguageMismatchDesc(
+          CanDoTerm.singular,
           CourseLanguageScope.courseLanguageName(widget.room, L10n.of(context)),
         ),
         targetLanguage: language,
@@ -525,15 +543,33 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
   void _practiceMission(String missionId) =>
       startPractice(context, ConstructTypeEnum.vocab, missionId: missionId);
 
-  void _openSession(String roomId) {
+  /// Reopen session [roomId] from [missionId]'s card or its full plan. The
+  /// session takes the card's place, as one started from it does, and the
+  /// Mission rides the URL, so closing it reopens the card on that Mission
+  /// (quests.instructions.md, "The Mission on show"; routing.instructions.md,
+  /// "Closing a panel").
+  void _openSession(String roomId, String missionId) {
     PanelEntryIntent.instance.armForSwap();
-    context.go(
-      WorkspaceNav.openRoomById(GoRouterState.of(context).uri, roomId),
-    );
+    final uri = GoRouterState.of(context).uri;
+    final location = widget.room == null
+        ? WorkspaceNav.openRoomById(uri, roomId)
+        : WorkspaceNav.openCourseSession(uri, roomId);
+    context.go(WorkspaceNav.selectMission(Uri.parse(location), missionId));
   }
 
-  void _openActivity(QuestActivity ref) {
+  /// Open [ref], listed under [missionId] on the Mission card or the full
+  /// course plan.
+  void _openActivity(QuestActivity ref, String missionId) {
     if (widget.readOnly) return;
+    if (ref.plan.activityMode.opensSharedRoom) {
+      final own = Matrix.of(context).client
+          .discussionStandingFor(ref.activityId, courseId: widget.room?.id)
+          .room;
+      if (own != null) {
+        _openSession(own.id, missionId);
+        return;
+      }
+    }
     final room = widget.room;
     // The activity takes the card's slot, and the pressed card goes with it,
     // so the activity panel that mounts claims focus
@@ -552,17 +588,25 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
       return;
     }
     // Immersive in-course open: the token producer drops the `left=course`
-    // card (and any right panel) and keeps the `?m=course:` scope, so the plan
-    // takes the card's slot and backs out to it. A video hero autostarts
-    // (muted).
+    // card (and any right panel) and keeps the `?c=` scope, so the plan takes
+    // the card's slot and backs out to it, and a session started from it
+    // closes back to the card. The activity's Mission rides the URL, so the
+    // card comes back on it (#9632). A video hero sets the token's autoplay
+    // field, which nothing reads today, so nothing plays until tapped.
     context.go(
-      WorkspaceNav.openCourseActivity(
-        room.id,
-        ref.activityId,
-        autoplay:
-            ref.plan.heroBlock?.isVideo == true ||
-            ref.plan.heroBlock?.isYoutube == true,
-        fromCoursePlan: _isFullCoursePlan,
+      WorkspaceNav.selectMission(
+        Uri.parse(
+          WorkspaceNav.openCourseActivity(
+            room.id,
+            ref.activityId,
+            autoplay:
+                ref.plan.heroBlock?.isVideo == true ||
+                ref.plan.heroBlock?.isYoutube == true,
+            fromCoursePlan: _isFullCoursePlan,
+            fromCourseCard: true,
+          ),
+        ),
+        missionId,
       ),
     );
   }
@@ -581,7 +625,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
 
     return Semantics(
       label: widget.suggestedOnly
-          ? L10n.of(context).learningObjective
+          ? CanDoTerm.singular
           : L10n.of(context).coursePlan,
       container: true,
       child: ValueListenableBuilder(
@@ -618,6 +662,8 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                 ]),
                 builder: (context, _) {
                   final xpByActivity = _xpByActivity();
+                  final discussionStandings = widget.objectivesProvider.client
+                      .discussionStandingsIn(widget.room?.id);
                   if (widget.suggestedOnly) {
                     // The course page's Mission card and its activities
                     // (#9437), ordered by the same Priority matrix the map
@@ -637,7 +683,8 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                       groups: [current],
                       missionGradient:
                           widget.objectivesProvider.missionGradient,
-                      signalsFor: (id) => _signalsFor(id, xpByActivity),
+                      signalsFor: (id) =>
+                          _signalsFor(id, xpByActivity, discussionStandings),
                       cap: null,
                       includeOngoing: true,
                       includeCompleted: true,
@@ -650,25 +697,30 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                         roles: activity.plan.req.numberOfParticipants,
                       ),
                     );
-                    final activities = [
+                    final ranked = [
                       for (final suggestion in suggested) suggestion.activity,
                     ];
                     // Play opens the row's first card, and that card carries a
                     // small "Up next" in Play's colour (#9559), so the two are
                     // one thing. The row leads with a session the learner is
-                    // already in — Play reads "Continue activity" and reopens
-                    // it, so a started activity gets finished before a new one
-                    // starts — then a coursemate's open session, then the best
-                    // unfinished activity ("Next activity"), then a finished
-                    // one for another round ("Play again"), then what the
-                    // course can't fill yet. Each Mission keeps to its own
-                    // activities: a session from another Mission resumes from
-                    // that Mission's card or Chats.
-                    final inRow = activities.firstOrNull;
-                    final playTarget = inRow ?? current.activities.firstOrNull;
-                    final ongoingRoomId = inRow == null
+                    // already in, a roleplay's or a discussion's alike — Play
+                    // reads "Continue activity" and reopens it, so a started
+                    // activity gets finished before a new one starts — then a
+                    // coursemate's open session, then the best unfinished
+                    // activity ("Next activity"), then a finished one for
+                    // another round ("Play again"), then what the course can't
+                    // fill yet. The row is never reordered by mode. Each
+                    // Mission keeps to its own activities: a session from
+                    // another Mission resumes from that Mission's card or
+                    // Chats.
+                    final activities = ranked;
+                    final playTarget =
+                        ranked.firstOrNull ?? current.activities.firstOrNull;
+                    final ongoingRoomId = playTarget == null
                         ? null
-                        : widget.room?.activeActivityRoomId(inRow.activityId);
+                        : widget.room?.activeActivityRoomId(
+                            playTarget.activityId,
+                          );
                     final replay =
                         playTarget != null &&
                         ongoingRoomId == null &&
@@ -712,8 +764,8 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                       onPlay: widget.readOnly || playTarget == null
                           ? null
                           : ongoingRoomId != null
-                          ? () => _openSession(ongoingRoomId)
-                          : () => _openActivity(playTarget),
+                          ? () => _openSession(ongoingRoomId, missionId)
+                          : () => _openActivity(playTarget, missionId),
                       playLabel: ongoingRoomId != null
                           ? l10n.missionContinueActivity
                           : replay
@@ -768,9 +820,9 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                                 final ongoingId = widget.room
                                     ?.activeActivityRoomId(activity.activityId);
                                 if (ongoingId != null) {
-                                  _openSession(ongoingId);
+                                  _openSession(ongoingId, missionId);
                                 } else {
-                                  _openActivity(activity);
+                                  _openActivity(activity, missionId);
                                 }
                               },
                               xpByActivity: (id) =>
@@ -780,8 +832,9 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                               pingedActivityId: _pingedActivityId,
                               highlightedActivityId: widget.readOnly
                                   ? null
-                                  : inRow?.activityId,
+                                  : playTarget?.activityId,
                               interactive: !widget.readOnly,
+                              courseId: widget.room?.id,
                             ),
                     );
                   }
@@ -865,11 +918,13 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                                 group.objective.id,
                               )
                             : null,
-                        onTap: _openActivity,
+                        onTap: (activity) =>
+                            _openActivity(activity, group.objective.id),
                         xpByActivity: (id) => xpByActivity[id]?.total ?? 0,
                         liveStateByActivity: _liveStateFor,
                         availableParticipants: _availableParticipants,
                         interactive: !widget.readOnly,
+                        courseId: widget.room?.id,
                       );
                     },
                   );

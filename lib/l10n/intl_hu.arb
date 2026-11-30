@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-10-27 14:57:16.198656",
+    "@@last_modified": "2026-11-12 09:04:06.978220",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -3373,13 +3373,11 @@
     "editCourseLater": "Később szerkesztheti a sablon címet, leírásokat és a tanfolyam képét.",
     "createCourse": "Tanfolyam létrehozása",
     "stats": "Statisztika",
-    "createGroupChat": "Csoportos beszélgetés létrehozása",
     "editCourse": "Kurzus szerkesztése",
     "inviteDesc": "Felhasználónév, kód vagy link alapján",
     "editCourseDesc": "Itt szerkesztheted a kurzus címét, leírását stb.",
     "permissionsDesc": "Állíts be jogosultságokat, például ki küldhet meghívókat, üzeneteket, csoportokat hozhat létre stb.",
     "accessDesc": "Nyilvánossá teheted a kurzusodat a világ számára! Vagy, tedd priváttá és biztonságossá.",
-    "createGroupChatDesc": "Míg az aktivitási ülések kezdete és vége, a csoportos beszélgetések nyitva maradnak a rutinszerű kommunikációhoz.",
     "deleteDesc": "Csak az adminok törölhetnek kurzust. Ez egy destruktív művelet, amely minden felhasználót eltávolít és törli az összes kiválasztott csoportot a kurzuson belül. Légy óvatos.",
     "whatNow": "Most mi?",
     "chooseNextActivity": "Válaszd ki a következő tevékenységet!",
@@ -6000,10 +5998,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@createGroupChat": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@editCourse": {
         "type": "String",
         "placeholders": {}
@@ -6021,10 +6015,6 @@
         "placeholders": {}
     },
     "@accessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@createGroupChatDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6375,7 +6365,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "Nincsenek közvetlen üzenetek vagy csevegések. Győződj meg róla, hogy a keresés helyesen van írva.",
-    "activityAnalyticsTooltipBody": "Ezek a mentett tevékenységeid áttekintésre és gyakorlásra.",
     "numSavedActivities": "Mentett tevékenységek száma",
     "saveActivityTitle": "Tevékenység mentése",
     "saveActivityDesc": "Jó munka! Mentsd el ezt a tevékenységet későbbi áttekintésre és gyakorlásra",
@@ -6610,10 +6599,6 @@
     "zhTWDisplayName": "Kínai (Hagyományos)",
     "zuDisplayName": "Zulu",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -9391,7 +9376,6 @@
     },
     "pageLabel": "{title} oldal",
     "closeHint": "Bezárás",
-    "starListLabel": "Mentett tevékenységek és csillagok",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -9401,10 +9385,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -9721,7 +9701,6 @@
     "selectImageLabel": "Kép kiválasztása",
     "userSearchTagsLabel": "Keresés itt...",
     "courseDetails": "Tanfolyam részletei",
-    "objective": "Cél",
     "pingedLabel": "Pingelve",
     "mapFilterPlayerCount": "{count} játékos",
     "practiceFeedbackButtonTooltip": "Jelentés küldése a feladattal kapcsolatban",
@@ -9983,9 +9962,7 @@
     "practiceMeaningPrompt": "Mit jelent az, hogy „{word}”?",
     "practiceEmojiPrompt": "Válassz egy emojit a „{word}” szóhoz",
     "practiceStepProgress": "{done}/{total}",
-    "leaderboard": "Ranglista",
-    "leaderboardRank": "{rank}. helyezés",
-    "courseLeaderboardTooltip": "A kurzus összes résztvevője, a nyelvi csillagaik alapján rangsorolva. Koppints egy tagra, és válaszd a „Beszélgetés indítása” lehetőséget, hogy közvetlen üzenetet küldj neki.",
+    "courseParticipantTooltip": "Ez mindenki, aki ebben a kurzusban részt vesz. Kattints bármelyik felhasználó avatarjára, és válaszd a „beszélgetés indítása” lehetőséget, hogy közvetlen üzenetet küldj.",
     "goalReportTitle": "Jelentés erről a csillagról",
     "goalReportOverAwardPrompt": "Ha nem kellett volna megkapnod ezt a csillagot, kérjük, magyarázd el, miért.",
     "goalReportUnderAwardPrompt": "Ha úgy gondolod, meg kellett volna kapnod ezt a csillagot, miért?",
@@ -10004,11 +9981,6 @@
     "callTranscriptPreparingRecording": "A teljes felvétel előkészítése…",
     "callTranscriptNoRecording": "Nincs felvétel a teljes hívásról.",
     "callTranscriptNotSubscribed": "{name} nem rendelkezett előfizetéssel a hívás során, így a beszélgetés nem került átírásra.",
-    "joinYourCourse": "Csatlakozás a kurzushoz",
-    "courseCodeJoinExplanation": "Jelentkezz be vagy regisztrálj, és a kurzuskódod segítségével automatikusan hozzáadunk a kurzushoz.",
-    "courseCodeLabel": "Kurzuskód",
-    "courseCodeSaved": "A(z) {code} kurzuskód elmentve",
-    "courseCodeSavedExplanation": "Regisztrálj vagy jelentkezz be, és hozzáadunk a kurzusodhoz.",
     "moderationRefusedContactDetails": "Az üzenet nem került elküldésre. Az automatikus szűrő elérhetőségi adatokat, például telefonszámot talált. Kérjük, távolítsa el ezeket, és próbálja újra.",
     "moderationRefusedProfanity": "Az üzenet nem került elküldésre. Az automatikus szűrő olyan szót talált, amelyet nem engedélyezünk a csevegésben. Kérjük, módosítsa, és próbálja újra.",
     "callTranscriptTranscribeButton": "Átírás",
@@ -10029,17 +10001,9 @@
     "reportSent": "Jelentés elküldve",
     "reportNotSent": "A jelentés nem küldhető el. Ellenőrizze az internetkapcsolatát, és próbálja újra.",
     "reportPointerMessage": "Üzenet jelentve a {courseName} kurzusban – lásd a Biztonság menüpontot",
-    "learningObjective": "Tanulási cél",
-    "learningObjectives": "Tanulási célok",
-    "missionNofM": "{index}/{count} küldetés",
-    "xpTowardObjective": "{xp}/{threshold} XP a cél felé",
     "xpOfThreshold": "{xp}/{threshold} XP",
     "courseComplete": "A kurzus kész!",
-    "courseCompleteDesc": "Teljesítetted mind a(z) {count} célt ebben a kurzusban. Gyakorolj tovább, hogy megőrizd a tanultakat.",
-    "practiceObjective": "Gyakorold ezt a célt",
     "otherActivities": "Egyéb tevékenységek",
-    "objectiveCircleComplete": "Küldetés {index}: kész",
-    "objectiveCircleUpNext": "Küldetés {index}: következik",
     "useActivityImageAsChatBackground": "Tevékenység képének használata chat háttérként",
     "andCertifyIMeetTheMinimumAge": " és igazolom, hogy betöltöttem a 13. életévemet, vagy az országomban előírt magasabb minimális életkort.",
     "filteredNetworkBlockedTitle": "Ez a hálózat blokkolja a Pangea Chatet",
@@ -10089,7 +10053,6 @@
     "offlinePracticeNote": "Offline. A válaszaid feltöltődnek, ha visszatérsz.",
     "offlinePracticeSavedNote": "Mentve ezen az eszközön. Az XP-d feltöltődik, ha újra online leszel.",
     "offlinePracticeNothingSaved": "Nincs elég tartalom mentve ezen az eszközön az offline gyakorláshoz. Próbáld újra, ha online leszel.",
-    "missionNumber": "Küldetés: {index}",
     "xpToYourStar": "{xp} XP a csillagodhoz",
     "missionStarEarned": "Csillag szerezve!",
     "xpFromChats": "Csevegések {xp}",
@@ -10098,8 +10061,6 @@
     "playMission": "Játék",
     "wordCount": "{count, plural, =1{1 szó} other{{count} szó}}",
     "continueActivity": "Folytatás",
-    "noObjectiveActivitiesYet": "Még nem végeztél el tevékenységet ehhez a célhoz. Kezdj egyet a kurzusaid közül.",
-    "objectiveNotInYourCourses": "Ez a cél nincs benne egyik kurzusodban sem.",
     "objectiveActivityCount": "{count, plural, =0{Még nincs tevékenység} =1{1 tevékenység elvégezve} other{{count} tevékenység elvégezve}}",
     "activityCompleted": "Elkészült",
     "completedTimes": "{count} alkalommal elvégezve",
@@ -10107,8 +10068,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "Beszélgetés {xp}",
     "xpIncludingGoals": "beleértve {xp} a célokból",
-    "missionOtherLanguageNotice": "Ez a küldetés egy {language} nyelvű kurzusból származik. Az ezen elért haladásod csak akkor számít, ha {language} nyelvet tanulsz.",
-    "missionLanguageMismatchDesc": "Ez a küldetés egy {language} nyelvű kurzusból származik. Átváltod a célnyelvedet {language} nyelvre?",
     "xpBySkillTitle": "Készség szerint",
     "missionNextActivity": "Következő tevékenység",
     "missionContinueActivity": "Tevékenység folytatása",
@@ -10118,7 +10077,6 @@
     "otherCoursesSessions": "Egyéb kurzusok ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, {xp} XP szerezve",
-    "currentMission": "Jelenlegi küldetés",
     "constructUseCorRADesc": "Felolvasva és hallva",
     "constructUseIncRADesc": "Felolvasva, nem hallva",
     "hearItFirstToolName": "Először hallgasd meg",
@@ -10140,9 +10098,6 @@
     "readAloudTake": "Felvétel {number}",
     "videoWontPlayHere": "Ez a videó itt nem játszható le.",
     "watchOnYoutube": "Megtekintés YouTube-on",
-    "createMyOwnCourse": "Saját tanfolyam létrehozása",
-    "xpTowardMission": "{xp} XP ehhez a küldetéshez",
-    "centralCourseMembersSeeYou": "A kurzus tagjai láthatják a nevedet és a profilodat.",
     "practiceStartWordCount": "{count, plural, =1{gyakorlandó szó} other{gyakorlandó szó}}",
     "practiceStartGrammarCount": "{count, plural, =1{gyakorlandó nyelvtani pont} other{gyakorlandó nyelvtani pont}}",
     "practiceStartExerciseTypes": "Gyakorlattípusok",
@@ -10153,9 +10108,6 @@
     "sharedAnalyticsOthersTitle": "Mások, akik láthatják a fejlődésedet",
     "removeAnalyticsAccess": "Hozzáférés eltávolítása",
     "removeAnalyticsAccessDesc": "{name} többé nem láthatja a tanulási folyamatodat.",
-    "centralCourseOfferBody": "Ez a Pangea kurzusa {language} nyelvtanulók számára. A tagok láthatják a nevedet és a profilodat.",
-    "centralCourseOfferTitle": "Csatlakozás a(z) {course} kurzushoz?",
-    "makeMyOwnCourseInstead": "Inkább saját kurzust készítek",
     "suggestMobileSignInSameAccount": "Ezután jelentkezz be az alkalmazásba ezzel a fiókkal.",
     "botJoinsIn": "Pangea Bot csatlakozik {duration} múlva",
     "botIsJoining": "Pangea Bot csatlakozik…",
@@ -10173,5 +10125,41 @@
     "yourTeacher": "A tanárod",
     "seatInviteNotLive": "Ez a meghívó már nem elérhető. Továbbra is használhatod az osztálykódot.",
     "seatInviteAlreadyClaimed": "Már csatlakoztál ehhez a kurzushoz egy másik meghívóval.",
-    "seatInviteFailed": "Nem sikerült megnyitni a meghívót. Kérjük, próbáld újra később."
+    "seatInviteFailed": "Nem sikerült megnyitni a meghívót. Kérjük, próbáld újra később.",
+    "subscriptionGracePeriodEndsOn": "Sikertelen fizetés. A türelmi időszak ekkor jár le: {date}",
+    "changeBaseLanguageTitle": "Alapnyelv módosítása?",
+    "changeBaseLanguageDesc": "Az alkalmazás menüi és gombjai átváltanak a következő nyelvre: {language}.",
+    "accountSetupFailedHelp": "Nem sikerült befejezni a fiók beállítását. Ellenőrizze az internetkapcsolatát, és próbálja újra, vagy jelentkezzen ki, majd később jelentkezzen be.",
+    "onboardingOfflineError": "Offline vagy. Próbáld újra, ha visszatértél az internetre.",
+    "activitySavedTo": "Tevékenység mentve ide: {page}",
+    "joinWithYourCode": "Csatlakozás a kódoddal",
+    "joinCodeJoinExplanation": "Jelentkezz be vagy regisztrálj, és a kódod segítségével automatikusan hozzáadunk.",
+    "joinCodeLabel": "Kód",
+    "joinCodeSaved": "Kód {code} elmentve",
+    "joinCodeSavedExplanation": "Regisztrálj vagy jelentkezz be, és hozzáadunk.",
+    "discussionLabel": "Beszélgetés",
+    "discussionCardSemantics": "Beszélgetés: {title}",
+    "discussionJoined": "Csatlakozva",
+    "discussionAnswered": "Megválaszolva",
+    "joinTheDiscussion": "Csatlakozás a beszélgetéshez",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 osztálytárs van ebben a beszélgetésben} other{{count} osztálytárs van ebben a beszélgetésben}}",
+    "discussionStartIt": "Légy te az első, aki elindítja ezt a beszélgetést",
+    "discussionRemoved": "Nem csatlakozhatsz ehhez a beszélgetéshez.",
+    "discussionJoinArriving": "Bent vagy! A beszélgetés azonnal megnyílik, amint megérkezik.",
+    "roleplayLabel": "Szerepjáték",
+    "canDoAnalyticsTooltipBody": "Minden {canDo} XP-vel töltődik fel a tevékenységekből és a gyakorlásból. Egy teljes {canDo} egy csillagot ér.",
+    "canDoStarListLabel": "{canDos} és mentett tevékenységek",
+    "canDoNofM": "{canDo} {index}/{count}",
+    "xpOfThresholdTowardCanDo": "{xp}/{threshold} XP ehhez a {canDo}-hoz",
+    "courseCompleteCanDosDesc": "Elvégezted mind a {count} {canDos}-t ebben a kurzusban. Folytasd a gyakorlást, hogy megőrizd a tanultakat.",
+    "practiceCanDo": "Gyakorold ezt a {canDo}-t",
+    "canDoCircleComplete": "{canDo} {index}: kész",
+    "canDoCircleUpNext": "{canDo} {index}: következik",
+    "canDoNumber": "{canDo} {index}",
+    "canDoOtherLanguageNotice": "Ez a {canDo} egy {language} nyelvű kurzusból származik. Az ezen elért haladásod csak akkor számít, ha {language} nyelvet tanulsz.",
+    "canDoLanguageMismatchDesc": "Ez a {canDo} egy {language} nyelvű kurzusból származik. Átváltod a célnyelvedet {language} nyelvre?",
+    "noCanDoActivitiesYet": "Még nem végeztél el tevékenységet ehhez a {canDo}-hoz. Kezdj egyet a kurzusodból.",
+    "canDoNotInYourCourses": "Ez a {canDo} nincs egyik kurzusodban sem.",
+    "currentCanDo": "Jelenlegi {canDo}",
+    "xpGainedTowardCanDo": "{xp} XP ehhez a {canDo}-hoz"
 }

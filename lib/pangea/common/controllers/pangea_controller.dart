@@ -10,6 +10,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
 import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
 import 'package:fluffychat/features/bot/bot_client_extension.dart';
+import 'package:fluffychat/features/connection_status/network_help_repo.dart';
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/features/keyboards/keyboard_prompt_local_store.dart';
 import 'package:fluffychat/features/languages/locale_provider.dart';
@@ -125,6 +126,9 @@ class PangeaController {
     // one's XP and records, and its progress record would be written from them
     // (#9681).
     MissionXpCache.instance.clear();
+    // And the help-request limit is one a day per account, so the next
+    // account can ask for help with a filtered network (#9592).
+    unawaited(NetworkHelpRepo.onSignOut());
     // A seat approval the account logging out was waiting on would otherwise
     // hide the next account's trial offer until it expires.
     SpaceCodeRepo.setSeatApprovalPending(false);
@@ -237,11 +241,25 @@ class PangeaController {
       cefrLevel: userController.profile.userSettings.cefrLevel.string,
     );
 
+    await _clearCache(exclude: cachesKeptOnLanguageUpdate(update));
+    await matrixState.client.updateBotOptions(
+      userController.profile.userSettings,
+    );
+    await userController.updatePublicProfile();
+  }
+
+  /// The storage boxes a language change leaves alone.
+  @visibleForTesting
+  static List<String> cachesKeptOnLanguageUpdate(LanguageUpdate update) {
     final exclude = [
       'course_location_media_storage',
       'course_location_storage',
       'course_media_storage',
       'grammar_constructs_storage',
+      // Keyed by display language and pinned version, so no language change
+      // can serve a stale plan. Erasing it blanked every saved session's
+      // goals until its plan was fetched again (#9683).
+      'activity_plan_storage',
     ];
 
     // only clear course data if the base language has changed
@@ -252,12 +270,7 @@ class PangeaController {
         'course_activity_storage',
       ]);
     }
-
-    await _clearCache(exclude: exclude);
-    await matrixState.client.updateBotOptions(
-      userController.profile.userSettings,
-    );
-    await userController.updatePublicProfile();
+    return exclude;
   }
 
   void registerStorageKey(String key) => _storageKeyRegistry.add(key);

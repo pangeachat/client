@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-10-27 14:57:23.646048",
+    "@@last_modified": "2026-11-12 09:03:57.121089",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -3018,13 +3018,11 @@
     "editCourseLater": "আপনি পরে টেমপ্লেট শিরোনাম, বিবরণ, এবং কোর্স ছবি সম্পাদনা করতে পারেন।",
     "createCourse": "কোর্স তৈরি করুন",
     "stats": "পরিসংখ্যান",
-    "createGroupChat": "গ্রুপ চ্যাট তৈরি করুন",
     "editCourse": "কোর্স সম্পাদনা করুন",
     "inviteDesc": "ব্যবহারকারীর নাম, কোড বা লিঙ্কের মাধ্যমে",
     "editCourseDesc": "এখানে আপনি কোর্সের শিরোনাম, বিবরণ ইত্যাদি সম্পাদনা করতে পারেন।",
     "permissionsDesc": "অনুমতিসমূহ সেট করুন যেমন কারা আমন্ত্রণ জানাতে পারে, বার্তা পাঠাতে পারে, চ্যাট তৈরি করতে পারে, ইত্যাদি।",
     "accessDesc": "আপনি আপনার কোর্সকে বিশ্বব্যাপী উন্মুক্ত করতে পারেন! অথবা, আপনার কোর্সকে ব্যক্তিগত এবং নিরাপদ করে তুলুন।",
-    "createGroupChatDesc": "যেখানে কার্যকলাপ সেশন শুরু হয় এবং শেষ হয়, সেখানে গ্রুপ চ্যাটগুলি রুটিন যোগাযোগের জন্য খোলা থাকবে।",
     "deleteDesc": "শুধুমাত্র অ্যাডমিনরা কোর্স মুছে দিতে পারেন। এটি একটি ধ্বংসাত্মক ক্রিয়া যা সমস্ত ব্যবহারকারীকে সরিয়ে দেয় এবং কোর্সের মধ্যে নির্বাচিত সমস্ত চ্যাট মুছে দেয়। সাবধানতার সাথে এগিয়ে যান।",
     "whatNow": "এখন কি?",
     "chooseNextActivity": "আপনার পরবর্তী কার্যকলাপ নির্বাচন করুন!",
@@ -6522,10 +6520,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@createGroupChat": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@editCourse": {
         "type": "String",
         "placeholders": {}
@@ -6543,10 +6537,6 @@
         "placeholders": {}
     },
     "@accessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@createGroupChatDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6897,7 +6887,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "কোনও ডিএম বা চ্যাট পাওয়া যায়নি। নিশ্চিত করুন যে আপনার অনুসন্ধান সঠিকভাবে বানান করা হয়েছে।",
-    "activityAnalyticsTooltipBody": "এগুলি আপনার পর্যালোচনা এবং অনুশীলনের জন্য সংরক্ষিত কার্যক্রম।",
     "numSavedActivities": "সংরক্ষিত কার্যক্রমের সংখ্যা",
     "saveActivityTitle": "কার্যক্রম সংরক্ষণ করুন",
     "saveActivityDesc": "ভাল কাজ! পরবর্তী পর্যালোচনা এবং অনুশীলনের জন্য এই কার্যক্রমটি সংরক্ষণ করুন",
@@ -7132,10 +7121,6 @@
     "zhTWDisplayName": "চাইনিজ (প্রথাগত)",
     "zuDisplayName": "জুলু",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -9913,7 +9898,6 @@
     },
     "pageLabel": "{title} পৃষ্ঠা",
     "closeHint": "বন্ধ করার ইঙ্গিত",
-    "starListLabel": "সংরক্ষিত কার্যক্রম এবং তারা",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -9923,10 +9907,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -10243,7 +10223,6 @@
     "selectImageLabel": "ছবি নির্বাচন করুন",
     "userSearchTagsLabel": "অনুসন্ধান করুন...",
     "courseDetails": "কোর্সের বিবরণ",
-    "objective": "উদ্দেশ্য",
     "pingedLabel": "পিং করা হয়েছে",
     "mapFilterPlayerCount": "{count} জন খেলোয়াড়",
     "practiceFeedbackButtonTooltip": "এই অনুশীলনে একটি সমস্যা রিপোর্ট করুন",
@@ -10505,9 +10484,7 @@
     "practiceMeaningPrompt": "‘{word}’ এর অর্থ কী?",
     "practiceEmojiPrompt": "‘{word}’ এর জন্য একটি ইমোজি বেছে নিন",
     "practiceStepProgress": "{total} এর মধ্যে {done}",
-    "leaderboard": "লিডারবোর্ড",
-    "leaderboardRank": "র‍্যাঙ্ক {rank}",
-    "courseLeaderboardTooltip": "এই কোর্সের সবাই, তাদের ভাষার তারকাদের দ্বারা র‍্যাঙ্ক করা হয়েছে। একজন সদস্যকে ট্যাপ করুন এবং তাদের একটি DM পাঠাতে “কথোপকথন শুরু করুন” নির্বাচন করুন।",
+    "courseParticipantTooltip": "এটি এই কোর্সের সকল সদস্য। যে কোনো ব্যবহারকারীর অবতার ক্লিক করুন এবং \"আলাপ শুরু করুন\" এ ডিএম পাঠাতে।",
     "goalReportTitle": "এই তারকাটি রিপোর্ট করুন",
     "goalReportOverAwardPrompt": "যদি আপনার এই তারকাটি পাওয়ার কথা না থাকে, তাহলে অনুগ্রহ করে কারণ ব্যাখ্যা করুন।",
     "goalReportUnderAwardPrompt": "যদি আপনি মনে করেন যে আপনার এই তারকাটি পাওয়ার কথা ছিল, তাহলে কেন?",
@@ -10526,11 +10503,6 @@
     "callTranscriptPreparingRecording": "সম্পূর্ণ রেকর্ডিং প্রস্তুত করা হচ্ছে…",
     "callTranscriptNoRecording": "সম্পূর্ণ কলের কোনো রেকর্ডিং নেই।",
     "callTranscriptNotSubscribed": "{name} এর এই কলে কোনো সাবস্ক্রিপশন ছিল না, তাই যা বলা হয়েছে তা প্রতিলিপি করা হয়নি।",
-    "joinYourCourse": "আপনার কোর্সে যোগ দিন",
-    "courseCodeJoinExplanation": "লগ ইন করুন অথবা সাইন আপ করুন, এবং আমরা আপনার কোর্স কোড ব্যবহার করে আপনাকে স্বয়ংক্রিয়ভাবে আপনার কোর্সে যোগ করব।",
-    "courseCodeLabel": "কোর্স কোড",
-    "courseCodeSaved": "কোর্স কোড {code} সংরক্ষণ করা হয়েছে",
-    "courseCodeSavedExplanation": "সাইন আপ করুন অথবা লগ ইন করুন এবং আমরা আপনাকে আপনার কোর্সে যোগ করব।",
     "moderationRefusedContactDetails": "আপনার বার্তা পাঠানো হয়নি। একটি স্বয়ংক্রিয় ফিল্টার যোগাযোগের বিবরণ, যেমন একটি ফোন নম্বর খুঁজে পেয়েছে। অনুগ্রহ করে সেগুলি সরিয়ে আবার চেষ্টা করুন৷",
     "moderationRefusedProfanity": "আপনার বার্তা পাঠানো হয়নি। একটি স্বয়ংক্রিয় ফিল্টার এমন একটি শব্দ খুঁজে পেয়েছে যা আমরা চ্যাটে অনুমতি দিই না। অনুগ্রহ করে এটি পরিবর্তন করে আবার চেষ্টা করুন।",
     "callTranscriptTranscribeButton": "ট্রান্সক্রাইব করুন",
@@ -10551,17 +10523,9 @@
     "reportSent": "রিপোর্ট পাঠানো হয়েছে",
     "reportNotSent": "আপনার রিপোর্ট পাঠানো যায়নি। আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।",
     "reportPointerMessage": "{courseName}-এ একটি মেসেজ রিপোর্ট করা হয়েছে — সেফটি দেখুন",
-    "learningObjective": "শেখার উদ্দেশ্য",
-    "learningObjectives": "শেখার উদ্দেশ্যগুলি",
-    "missionNofM": "{count}টির মধ্যে {index} নম্বর মিশন",
-    "xpTowardObjective": "এই উদ্দেশ্যের জন্য {threshold} XP-এর মধ্যে {xp} XP",
     "xpOfThreshold": "{threshold} XP-এর মধ্যে {xp} XP",
     "courseComplete": "কোর্স সম্পূর্ণ!",
-    "courseCompleteDesc": "আপনি এই কোর্সের সব {count}টি উদ্দেশ্য সম্পন্ন করেছেন। যা শিখেছেন, তা ধরে রাখতে অনুশীলন চালিয়ে যান।",
-    "practiceObjective": "এই উদ্দেশ্যটি অনুশীলন করুন",
     "otherActivities": "অন্যান্য কার্যকলাপ",
-    "objectiveCircleComplete": "মিশন {index}: সম্পূর্ণ",
-    "objectiveCircleUpNext": "মিশন {index}: এরপর",
     "useActivityImageAsChatBackground": "চ্যাট ব্যাকগ্রাউন্ড হিসেবে অ্যাক্টিভিটি ইমেজ ব্যবহার করুন",
     "andCertifyIMeetTheMinimumAge": " এবং প্রত্যয়ন করি যে আমার বয়স কমপক্ষে ১৩ বছর, অথবা আমার দেশে প্রয়োজনীয় ন্যূনতম বয়স যদি তার বেশি হয়।",
     "filteredNetworkBlockedTitle": "এই নেটওয়ার্কটি প্যানগিয়া চ্যাট ব্লক করছে",
@@ -10611,7 +10575,6 @@
     "offlinePracticeNote": "অফলাইন। আপনি ফিরে এলে আপনার উত্তর আপলোড হবে।",
     "offlinePracticeSavedNote": "এই ডিভাইসে সংরক্ষিত। আপনি অনলাইনে ফিরে এলে আপনার XP আপলোড হবে।",
     "offlinePracticeNothingSaved": "অফলাইনে অনুশীলন করার জন্য এই ডিভাইসে পর্যাপ্ত ডেটা সেভ করা নেই। আপনি যখন আবার অনলাইন হবেন তখন আবার চেষ্টা করুন।",
-    "missionNumber": "মিশন {index}",
     "xpToYourStar": "আপনার তারার জন্য {xp} XP",
     "missionStarEarned": "তারা অর্জিত হয়েছে!",
     "xpFromChats": "চ্যাট {xp}",
@@ -10620,8 +10583,6 @@
     "playMission": "খেলুন",
     "wordCount": "{count, plural, =1{1টি শব্দ} other{{count}টি শব্দ}}",
     "continueActivity": "চালিয়ে যান",
-    "noObjectiveActivitiesYet": "আপনি এখনও এই লক্ষ্যের জন্য কোনো কার্যকলাপ সম্পন্ন করেননি। আপনার কোর্স থেকে একটি শুরু করুন।",
-    "objectiveNotInYourCourses": "এই লক্ষ্য আপনার কোনো কোর্সে নেই।",
     "objectiveActivityCount": "{count, plural, =0{এখনও কোনো কার্যকলাপ নেই} =1{1টি কার্যকলাপ খেলা হয়েছে} other{{count}টি কার্যকলাপ খেলা হয়েছে}}",
     "activityCompleted": "সম্পন্ন হয়েছে",
     "completedTimes": "{count} বার সম্পন্ন হয়েছে",
@@ -10629,8 +10590,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "কথোপকথন {xp}",
     "xpIncludingGoals": "লক্ষ্য থেকে {xp} সহ",
-    "missionOtherLanguageNotice": "এই মিশনটি {language} ভাষার একটি কোর্স থেকে নেওয়া হয়েছে। এতে আপনার অগ্রগতি শুধুমাত্র তখনই গণনা করা হবে যখন আপনি {language} শিখছেন।",
-    "missionLanguageMismatchDesc": "এই মিশনটি {language} ভাষার একটি কোর্স থেকে নেওয়া হয়েছে। আপনার লক্ষ্য ভাষা কি {language}-এ পরিবর্তন করবেন?",
     "xpBySkillTitle": "দক্ষতা অনুসারে",
     "missionNextActivity": "পরবর্তী কার্যকলাপ",
     "missionContinueActivity": "কার্যকলাপ চালিয়ে যান",
@@ -10640,7 +10599,6 @@
     "otherCoursesSessions": "অন্যান্য কোর্স ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, {xp} XP অর্জিত হয়েছে",
-    "currentMission": "বর্তমান মিশন",
     "constructUseCorRADesc": "উচ্চস্বরে পড়া হয়েছে এবং শোনা গেছে",
     "constructUseIncRADesc": "উচ্চস্বরে পড়া হয়েছে, কিন্তু শোনা যায়নি",
     "hearItFirstToolName": "প্রথমে শুনুন",
@@ -10662,9 +10620,6 @@
     "readAloudTake": "নিন {number}",
     "videoWontPlayHere": "এই ভিডিওটি এখানে চলবে না।",
     "watchOnYoutube": "ইউটিউবে দেখুন",
-    "createMyOwnCourse": "আমার নিজের কোর্স তৈরি করুন",
-    "xpTowardMission": "এই মিশনে {xp} XP",
-    "centralCourseMembersSeeYou": "এই কোর্সের সদস্যরা আপনার নাম ও প্রোফাইল দেখতে পাবে।",
     "practiceStartWordCount": "{count, plural, =1{অনুশীলনের জন্য শব্দ} other{অনুশীলনের জন্য শব্দ}}",
     "practiceStartGrammarCount": "{count, plural, =1{অনুশীলনের জন্য ব্যাকরণ বিষয়} other{অনুশীলনের জন্য ব্যাকরণ বিষয়}}",
     "practiceStartExerciseTypes": "অনুশীলনের প্রকারভেদ",
@@ -10675,9 +10630,6 @@
     "sharedAnalyticsOthersTitle": "অন্যান্য যারা আপনার অগ্রগতি দেখতে পারে",
     "removeAnalyticsAccess": "অ্যাক্সেস সরান",
     "removeAnalyticsAccessDesc": "{name} আর আপনার শেখার অগ্রগতি দেখতে পারবে না।",
-    "centralCourseOfferBody": "এটি {language} শিক্ষার্থীদের জন্য প্যানজিয়ার কোর্স। এর সদস্যরা আপনার নাম ও প্রোফাইল দেখতে পাবে।",
-    "centralCourseOfferTitle": "{course}-এ যোগ দেবেন?",
-    "makeMyOwnCourseInstead": "এর বদলে আমার নিজের কোর্স তৈরি করি",
     "suggestMobileSignInSameAccount": "তারপর এই অ্যাকাউন্ট দিয়ে অ্যাপে সাইন ইন করুন।",
     "botJoinsIn": "{duration}-এর মধ্যে প্যানগিয়া বট যোগ দেবে",
     "botIsJoining": "প্যানগিয়া বট যোগ দিচ্ছে…",
@@ -10695,5 +10647,41 @@
     "yourTeacher": "আপনার শিক্ষক",
     "seatInviteNotLive": "এই আমন্ত্রণটি আর উপলব্ধ নেই। আপনি এখনও ক্লাস কোড ব্যবহার করতে পারেন।",
     "seatInviteAlreadyClaimed": "আপনি অন্য একটি আমন্ত্রণ ব্যবহার করে ইতিমধ্যেই এই কোর্সে যোগ দিয়েছেন।",
-    "seatInviteFailed": "আমরা আমন্ত্রণটি খুলতে পারিনি। অনুগ্রহ করে পরে আবার চেষ্টা করুন।"
+    "seatInviteFailed": "আমরা আমন্ত্রণটি খুলতে পারিনি। অনুগ্রহ করে পরে আবার চেষ্টা করুন।",
+    "subscriptionGracePeriodEndsOn": "পেমেন্ট ব্যর্থ হয়েছে। গ্রেস পিরিয়ড শেষ হবে {date}-এ",
+    "changeBaseLanguageTitle": "বেস ভাষা পরিবর্তন করবেন?",
+    "changeBaseLanguageDesc": "অ্যাপের মেনু এবং বোতামগুলি {language}-এ পরিবর্তিত হবে।",
+    "accountSetupFailedHelp": "আমরা আপনার অ্যাকাউন্ট সেট আপ করা শেষ করতে পারিনি। আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন, অথবা লগ আউট করুন এবং পরে সাইন ইন করুন।",
+    "onboardingOfflineError": "আপনি অফলাইন আছেন। অনলাইন হওয়ার পর আবার চেষ্টা করুন।",
+    "activitySavedTo": "অ্যাক্টিভিটি {page}-এ সেভ করা হয়েছে",
+    "joinWithYourCode": "আপনার কোড দিয়ে যোগ দিন",
+    "joinCodeJoinExplanation": "লগ ইন করুন অথবা সাইন আপ করুন, এবং আমরা আপনাকে স্বয়ংক্রিয়ভাবে যোগ করতে আপনার কোড ব্যবহার করব।",
+    "joinCodeLabel": "কোড",
+    "joinCodeSaved": "কোড {code} সংরক্ষিত হয়েছে",
+    "joinCodeSavedExplanation": "সাইন আপ করুন অথবা লগ ইন করুন এবং আমরা আপনাকে যোগ করব।",
+    "discussionLabel": "আলোচনা",
+    "discussionCardSemantics": "আলোচনা: {title}",
+    "discussionJoined": "যোগদান করেছেন",
+    "discussionAnswered": "উত্তর দেওয়া হয়েছে",
+    "joinTheDiscussion": "আলোচনায় যোগ দিন",
+    "discussionClassmatesInRoom": "{count, plural, =1{১ জন সহপাঠী এই আলোচনায় আছেন} other{{count} জন সহপাঠী এই আলোচনায় আছেন}}",
+    "discussionStartIt": "এই আলোচনা শুরু করার প্রথম ব্যক্তি হন",
+    "discussionRemoved": "আপনি এই আলোচনায় যোগ দিতে পারবেন না।",
+    "discussionJoinArriving": "আপনি যোগ দিয়েছেন! আলোচনাটি আসার সাথে সাথেই খুলে যাবে।",
+    "roleplayLabel": "ভূমিকাভিনয়",
+    "canDoAnalyticsTooltipBody": "প্রতিটি {canDo} তার কার্যকলাপ এবং অনুশীলন থেকে XP দিয়ে পূর্ণ হয়। একটি সম্পূর্ণ {canDo} একটি তারকা অর্জন করে।",
+    "canDoStarListLabel": "{canDos} এবং সংরক্ষিত কার্যকলাপ",
+    "canDoNofM": "{canDo} {count} এর মধ্যে {index}",
+    "xpOfThresholdTowardCanDo": "এই {canDo} এর জন্য {threshold} XP এর মধ্যে {xp} XP",
+    "courseCompleteCanDosDesc": "আপনি এই কোর্সের সমস্ত {count} {canDos} সম্পন্ন করেছেন। আপনি যা শিখেছেন তা ধরে রাখতে অনুশীলন চালিয়ে যান।",
+    "practiceCanDo": "এই {canDo} অনুশীলন করুন",
+    "canDoCircleComplete": "{canDo} {index}: সম্পূর্ণ",
+    "canDoCircleUpNext": "{canDo} {index}: এরপর",
+    "canDoNumber": "{canDo} {index}",
+    "canDoOtherLanguageNotice": "এই {canDo} {language} এর একটি কোর্স থেকে এসেছে। এটিতে আপনার অগ্রগতি শুধুমাত্র তখনই গণনা করা হবে যখন আপনি {language} শিখছেন।",
+    "canDoLanguageMismatchDesc": "এই {canDo} {language} এর একটি কোর্স থেকে এসেছে। আপনার লক্ষ্য ভাষা {language} এ পরিবর্তন করবেন?",
+    "noCanDoActivitiesYet": "আপনি এখনও এই {canDo} এর জন্য কোনো কার্যকলাপ সম্পন্ন করেননি। আপনার কোর্স থেকে একটি শুরু করুন।",
+    "canDoNotInYourCourses": "এই {canDo} আপনার কোনো কোর্সে নেই।",
+    "currentCanDo": "বর্তমান {canDo}",
+    "xpGainedTowardCanDo": "এই {canDo} এর জন্য {xp} XP"
 }
