@@ -30,7 +30,9 @@ void main() {
         sqfliteFactory: databaseFactoryFfi,
       ),
     );
-    client.homeserver = Uri.parse('http://localhost:8008');
+    // A homeserver URL with a path: the module routes sit at the server
+    // root, never under it.
+    client.homeserver = Uri.parse('http://localhost:8008/matrix/');
     client.accessToken = 'token';
     return client;
   }

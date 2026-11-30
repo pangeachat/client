@@ -45,7 +45,7 @@ extension on Api {
     Map<String, Object?>? body,
   ]) async {
     final requestUri = Uri(
-      path: '_synapse/client/pangea/v1/course_management/$route',
+      path: '/_synapse/client/pangea/v1/course_management/$route',
     );
     final request = Request(method, baseUri!.resolveUri(requestUri));
     request.headers['authorization'] = 'Bearer ${bearerToken!}';
