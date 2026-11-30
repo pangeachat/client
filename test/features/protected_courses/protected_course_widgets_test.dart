@@ -835,6 +835,26 @@ void main() {
       expect(find.text(notice), findsNothing);
     });
 
+    testWidgets('not told when chats are back on before it could open', (
+      tester,
+    ) async {
+      final tour = [TutorialEnum.appTour];
+      tutorials.requestSequence(tour);
+      server.mine = controls(courseChats: false);
+      await open(tester, const ProtectedCoursePrompt());
+
+      server.mine = controls(courseChats: true);
+      syncCourseChangeFor(course);
+      await settle(tester);
+      tutorials.releaseSequence(tour);
+      await settle(tester);
+      expect(find.text(notice), findsNothing);
+      expect(
+        await tester.runAsync(() => CourseChatsNoticeRepo.told(client.userID!)),
+        isFalse,
+      );
+    });
+
     testWidgets('not told again on the next launch', (tester) async {
       server.mine = controls(courseChats: false);
       await open(tester, const ProtectedCoursePrompt());

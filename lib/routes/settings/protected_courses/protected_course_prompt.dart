@@ -150,7 +150,13 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
     if (!mounted) return;
     _steps.add(() async {
       // Checked again as it opens: several reads can queue it before the
-      // first one is shown.
+      // first one is shown, and course chats may be back on by then.
+      final now = ProtectedCourseStatusStore.instance.statusOf(userId);
+      if (now == null ||
+          now.courseChatsAllowed != false ||
+          now.managedBy.isEmpty) {
+        return;
+      }
       if (!mounted || await CourseChatsNoticeRepo.told(userId)) return;
       await CourseChatsNoticeRepo.markTold(userId);
       if (!mounted) return;
