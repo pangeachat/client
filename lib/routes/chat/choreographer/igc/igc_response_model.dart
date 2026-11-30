@@ -1,8 +1,11 @@
+import 'package:characters/characters.dart';
+
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/utils/base_response.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_constants.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_model.dart';
+import 'package:fluffychat/routes/chat/choreographer/igc/replacement_type_enum.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/span_data_model.dart';
 import 'package:fluffychat/routes/chat/events/tokens/grapheme_offset_index.dart';
 
@@ -40,16 +43,18 @@ class IGCResponseModel extends BaseResponse {
     return IGCResponseModel(
       matches: json["matches"] != null
           ? _withoutOverlaps(
-              (json["matches"] as Iterable).map<PangeaMatch>((e) {
-                final serverMatch = PangeaMatch.fromJson(
-                  e as Map<String, dynamic>,
-                  fullText: originalInput,
-                );
-                return PangeaMatch(
-                  match: _codepointsToGraphemes(serverMatch.match),
-                  status: serverMatch.status,
-                );
-              }).toList(),
+              _withoutRewritesTypedAsAutomatic(
+                (json["matches"] as Iterable).map<PangeaMatch>((e) {
+                  final serverMatch = PangeaMatch.fromJson(
+                    e as Map<String, dynamic>,
+                    fullText: originalInput,
+                  );
+                  return PangeaMatch(
+                    match: _codepointsToGraphemes(serverMatch.match),
+                    status: serverMatch.status,
+                  );
+                }).toList(),
+              ),
             )
           : [],
       originalInput: originalInput,
@@ -75,6 +80,57 @@ class IGCResponseModel extends BaseResponse {
     ChoreoConstants.enableIT: enableIT,
     ChoreoConstants.enableIGC: enableIGC,
   };
+
+  /// Punctuation, capitalization and accent corrections are applied the moment
+  /// they arrive, without asking ([ReplacementTypeEnum.isAutoApply]), which is
+  /// safe only because those types leave the words alone. One of them that
+  /// adds or removes letters is a rewrite under the wrong label: a learner's
+  /// "Te gusta patinar?" went out as "Te gusta patinar¿Te gusta patinar?"
+  /// when a punctuation correction replaced the "?" with the whole question
+  /// (#9877). Such a span is dropped and reported, so a server that breaks
+  /// the contract costs the learner a suggestion rather than their words.
+  /// Letters are counted per character as drawn, so a change of accent or
+  /// case, in any script, keeps the count.
+  static List<PangeaMatch> _withoutRewritesTypedAsAutomatic(
+    List<PangeaMatch> matches,
+  ) {
+    final kept = <PangeaMatch>[];
+    final dropped = <Map<String, Object>>[];
+    for (final match in matches) {
+      final span = match.match;
+      final replacement = span.bestChoice?.value;
+      final named = _letterCount(span.errorSpan);
+      if (!span.type.isAutoApply ||
+          replacement == null ||
+          _letterCount(replacement) == named) {
+        kept.add(match);
+        continue;
+      }
+      // The counts and the type, never the text: learner content stays out
+      // of Sentry.
+      dropped.add({
+        'type': span.type.name,
+        'offset': span.offset,
+        'length': span.length,
+        'namedLetters': named,
+        'replacementLetters': _letterCount(replacement),
+      });
+    }
+    if (dropped.isNotEmpty) {
+      ErrorHandler.logError(
+        e: StateError(
+          'IGC response has automatic corrections that add or remove letters',
+        ),
+        data: {'dropped': dropped},
+      );
+    }
+    return kept;
+  }
+
+  static final _letterOrDigit = RegExp(r'[\p{L}\p{N}]', unicode: true);
+
+  static int _letterCount(String text) =>
+      text.characters.where(_letterOrDigit.hasMatch).length;
 
   /// Spans must never overlap: accepting a correction shifts every later span
   /// by the change in length, which walks a span nested inside it past its

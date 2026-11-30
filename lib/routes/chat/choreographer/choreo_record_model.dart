@@ -19,7 +19,12 @@ class ChoreoRecordModel {
   /// there is not a 1-to-1 map from steps to matches
   final List<ChoreoRecordStepModel> choreoSteps;
   final List<PangeaMatch> openMatches;
-  final String originalText;
+
+  /// What the learner typed, before any step changed it. The activity summary
+  /// reads it as the learner's own words, so it follows their edits after the
+  /// record begins ([addLearnerEdit]).
+  String get originalText => _originalText;
+  String _originalText;
 
   /// Texts the learner pasted into the composer. Their tokens are excluded
   /// from construct uses. Serialized with the record: the activity summary
@@ -38,8 +43,8 @@ class ChoreoRecordModel {
   ChoreoRecordModel({
     required this.choreoSteps,
     required this.openMatches,
-    required this.originalText,
-  });
+    required String originalText,
+  }) : _originalText = originalText;
 
   Set<String> get pastedStrings => _pastedStrings;
   Set<String> get suggestionStrings => _suggestionStrings;
@@ -258,7 +263,57 @@ class ChoreoRecordModel {
     );
   }
 
-  void addLearnerEdit({required String before, required String after}) {}
+  /// Records an edit the learner made to the composer, which held [before] and
+  /// now holds [after].
+  ///
+  /// A record begins when writing assistance first looks at the message, often
+  /// mid-sentence: a pause in typing starts a check. Without this, everything
+  /// typed after that moment reached the record only inside the next
+  /// correction's step, so [originalText] kept the few words typed before the
+  /// pause and the summary read the rest as writing assistance's (#9877).
+  ///
+  /// An edit that starts after every step's change joins [originalText], since
+  /// moving it ahead of those steps changes nothing they did; with no steps
+  /// yet, that is every edit. An edit that starts before or inside a step's
+  /// change is recorded as a step of its own, with no match, so each
+  /// correction's step still holds only what the correction changed.
+  void addLearnerEdit({required String before, required String after}) {
+    if (before == after) return;
+    // The record and the composer part ways only after a change the record
+    // does not model, such as an accepted orchestrator suggestion's insert.
+    // The record then keeps what it has, as it always did, rather than read
+    // that text as the learner's own (#9095).
+    // silent-ok: an edit to text the record does not hold is left out of it
+    if (stepText() != before) return;
+
+    final edit = ChoreoEditModel.fromText(
+      originalText: before,
+      editedText: after,
+    );
+    final inOriginal = _beforeAllSteps(edit);
+    if (inOriginal != null) {
+      _originalText = inOriginal.editedText(_originalText);
+    } else {
+      choreoSteps.add(ChoreoRecordStepModel(edits: edit));
+    }
+  }
+
+  /// [edit], made to the latest step's text, as the same edit to
+  /// [originalText]; null when it starts before or inside some step's change.
+  ChoreoEditModel? _beforeAllSteps(ChoreoEditModel edit) {
+    var offset = edit.offset;
+    for (final step in choreoSteps.reversed) {
+      final changed = step.edits;
+      if (changed == null) return null;
+      if (offset < changed.offset + changed.insert.length) return null;
+      offset -= changed.insert.length - changed.length;
+    }
+    return ChoreoEditModel(
+      offset: offset,
+      length: edit.length,
+      insert: edit.insert,
+    );
+  }
 
   void addPastedString(String value) => _pastedStrings.add(value);
   void addSuggestionString(String value) => _suggestionStrings.add(value);

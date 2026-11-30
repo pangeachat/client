@@ -10,6 +10,7 @@ import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/igc_repo.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/igc_request_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/igc_response_model.dart';
+import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_state_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_status_enum.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/span_data_model.dart';
@@ -20,7 +21,8 @@ class IgcController {
   final Function(Object) onError;
   final VoidCallback onFetch;
 
-  /// The composer's text as it is now.
+  /// The composer's text as it is now. A check's answer is loaded only while
+  /// the composer still holds the text it checked.
   final String Function() composerText;
 
   final Future<Result<IGCResponseModel>> Function(IGCRequestModel) _fetch;
@@ -402,21 +404,54 @@ class IgcController {
     onFetch();
 
     if (!_isFetching) return false;
-
-    loadResponse(res.result!, checkedText: request.fullText);
     _isFetching = false;
-    return true;
+
+    // A check's corrections are placed in the text it was asked about. If the
+    // learner typed on while it ran, they no longer describe the composer, and
+    // applying them would write that older text back over what was typed
+    // since (#9877). Drop it; the next pause or send checks the text as it is.
+    if (composerText() != request.fullText) return false;
+
+    return loadResponse(res.result!, checkedText: request.fullText);
   }
 
+  /// Loads [response]'s matches, placed in [checkedText] — the composer's text
+  /// as it was sent to be checked — when given. The server trims the text it
+  /// checks and answers with the trimmed copy, so the matches move onto the
+  /// learner's own text, and a correction leaves the spaces around their
+  /// message where they were. Returns false, loading nothing, when the
+  /// response is about some other text.
   @visibleForTesting
   bool loadResponse(IGCResponseModel response, {String? checkedText}) {
+    final checked = response.originalInput;
+    final text = checkedText ?? checked;
+    final start = text.indexOf(checked);
+    if (start < 0 ||
+        text.substring(0, start).trim().isNotEmpty ||
+        text.substring(start + checked.length).trim().isNotEmpty) {
+      ErrorHandler.logError(
+        e: StateError('IGC response is about other text than was checked'),
+        // The lengths, never the text: learner content stays out of Sentry.
+        data: {'sentLength': text.length, 'checkedLength': checked.length},
+      );
+      return false;
+    }
+    final lead = text.substring(0, start).characters.length;
+
     _lastResponse = response;
-    _currentText = response.originalInput;
+    _currentText = text;
     for (final match in response.matches) {
+      final placed = PangeaMatch(
+        match: match.match.copyWith(
+          offset: match.match.offset + lead,
+          fullText: text,
+        ),
+        status: match.status,
+      );
       final matchState = PangeaMatchState(
-        match: match.match,
+        match: placed.match,
         status: PangeaMatchStatusEnum.open,
-        original: match,
+        original: placed,
       );
       _matches.add(matchState);
     }

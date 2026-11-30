@@ -183,6 +183,8 @@ class Choreographer extends ChangeNotifier {
     if (_lastChecked != null && _lastChecked == textController.text) {
       return;
     }
+    // Read before the suggestion reset below, which relabels system edits.
+    final learnerEdit = textController.editType == EditTypeEnum.keyboard;
     // update assistance state from no message => not fetched and vice versa
     if (_lastChecked == null ||
         _lastChecked!.trim().isEmpty ||
@@ -202,6 +204,15 @@ class Choreographer extends ChangeNotifier {
         _lastChecked!.isNotEmpty &&
         textController.text.isEmpty) {
       clearWritingAssistance();
+    }
+
+    // _lastChecked is the composer's text before this change. The record takes
+    // every edit the learner makes once it exists, so its original text is
+    // what they typed rather than what the composer held when it began
+    // (#9877).
+    final before = _lastChecked;
+    if (learnerEdit && before != null) {
+      _choreoRecord?.addLearnerEdit(before: before, after: textController.text);
     }
 
     _lastChecked = textController.text;
@@ -296,6 +307,20 @@ class Choreographer extends ChangeNotifier {
   }
 
   Future<PangeaMessageContentModel> getMessageContent(String message) async {
+    // Taken now, from the text being sent: the send has already emptied the
+    // composer, so a record begun from it would say the learner wrote nothing,
+    // and the learner may start their next message while the tokens load. The
+    // matches left open (neither accepted nor applied automatically) go with
+    // it.
+    final record = _choreoRecord ??= ChoreoRecordModel(
+      originalText: message,
+      choreoSteps: [],
+      openMatches: [],
+    );
+    record.openMatches.addAll(
+      igcController.openMatches.map((m) => m.updatedMatch),
+    );
+
     TokensResponseModel? tokensResp;
     final l2LangCode =
         MatrixState.pangeaController.userController.userL2?.langCode;
@@ -330,16 +355,9 @@ class Choreographer extends ChangeNotifier {
       tokensResp = res.isValue ? res.result : null;
     }
 
-    // Snapshot any IGC matches that were detected but not resolved by the user
-    // (neither accepted nor automatically corrected).
-    final openMatchesList = igcController.openMatches
-        .map((m) => m.updatedMatch)
-        .toList();
-    _record.openMatches.addAll(openMatchesList);
-
     return PangeaMessageContentModel(
       message: message,
-      choreo: _record,
+      choreo: record,
       tokensSent: tokensResp != null
           ? PangeaMessageTokens(
               tokens: tokensResp.tokens,
