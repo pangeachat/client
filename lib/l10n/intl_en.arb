@@ -6486,6 +6486,10 @@
     "@protectedRefusedTheirCalls": {
         "description": "Shown to someone who is not a managed student when the person they tried to call is a managed student whose teacher turned calls off."
     },
+    "protectedRefusedTheirCourseChats": "This person's teacher has turned off course chats and sessions.",
+    "@protectedRefusedTheirCourseChats": {
+        "description": "Shown when the other person is a managed student whose teacher turned off taking part in the course's chats and activity sessions (the dashboard's 'Course chats and sessions' control)."
+    },
     "protectedRefusedTheirCourses": "This person's teacher has turned off joining other courses.",
     "@protectedRefusedTheirCourses": {
         "description": "Shown to someone who is not a managed student when a managed student's teacher refused joining them to another course."

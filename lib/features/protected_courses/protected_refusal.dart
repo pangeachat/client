@@ -68,19 +68,20 @@ class ProtectedRefusal {
       'you' => false,
       _ => ProtectedCourseStatusStore.instance.isManaged(viewer) == false,
     };
-    return switch (control) {
-      'outside.dms' ||
-      'in_course.dms' when outsider => l10n.protectedRefusedTheirMessages,
-      'outside.calls' ||
-      'in_course.calls' when outsider => l10n.protectedRefusedTheirCalls,
-      'outside.other_courses' || 'in_course.other_courses' when outsider =>
-        l10n.protectedRefusedTheirCourses,
-      'outside.dms' => l10n.protectedRefusedMessagesOutside,
-      'outside.calls' => l10n.protectedRefusedCallsOutside,
-      'outside.other_courses' => l10n.protectedRefusedCoursesOutside,
-      'in_course.dms' => l10n.protectedRefusedMessages,
-      'in_course.calls' => l10n.protectedRefusedCalls,
-      'in_course.other_courses' => l10n.protectedRefusedCourseChats,
+    return switch ((control, outsider)) {
+      ('outside.dms', false) => l10n.protectedRefusedMessagesOutside,
+      ('outside.calls', false) => l10n.protectedRefusedCallsOutside,
+      ('outside.other_courses', false) => l10n.protectedRefusedCoursesOutside,
+      ('in_course.dms', false) => l10n.protectedRefusedMessages,
+      ('in_course.calls', false) => l10n.protectedRefusedCalls,
+      ('in_course.other_courses', false) => l10n.protectedRefusedCourseChats,
+      ('outside.dms' || 'in_course.dms', true) =>
+        l10n.protectedRefusedTheirMessages,
+      ('outside.calls' || 'in_course.calls', true) =>
+        l10n.protectedRefusedTheirCalls,
+      ('outside.other_courses', true) => l10n.protectedRefusedTheirCourses,
+      ('in_course.other_courses', true) =>
+        l10n.protectedRefusedTheirCourseChats,
       _ => l10n.protectedUnavailable,
     };
   }

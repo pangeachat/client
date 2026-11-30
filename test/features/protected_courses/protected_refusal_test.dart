@@ -182,4 +182,48 @@ void main() {
       );
     });
   });
+
+  test('every control reads its own sentence, for you and for them', () {
+    const expected = {
+      ('outside.dms', 'you'):
+          'Your teacher has turned off messages outside this course.',
+      ('outside.calls', 'you'):
+          'Your teacher has turned off calls outside this course.',
+      ('outside.other_courses', 'you'):
+          'Your teacher has turned off joining other courses outside this '
+          'course.',
+      ('in_course.dms', 'you'): 'Your teacher has turned off messages.',
+      ('in_course.calls', 'you'): 'Your teacher has turned off calls.',
+      ('in_course.other_courses', 'you'):
+          'Your teacher has turned off course chats and sessions.',
+      ('outside.dms', 'them'): "This person's teacher has turned off messages.",
+      ('outside.calls', 'them'): "This person's teacher has turned off calls.",
+      ('outside.other_courses', 'them'):
+          "This person's teacher has turned off joining other courses.",
+      ('in_course.dms', 'them'):
+          "This person's teacher has turned off messages.",
+      ('in_course.calls', 'them'):
+          "This person's teacher has turned off calls.",
+      ('in_course.other_courses', 'them'):
+          "This person's teacher has turned off course chats and sessions.",
+      ('unavailable', 'you'):
+          "This isn't available right now, try again later.",
+      ('unavailable', 'them'):
+          "This isn't available right now, try again later.",
+    };
+    for (final MapEntry(key: (control, by), value: sentence)
+        in expected.entries) {
+      final error = MatrixException.fromJson({
+        'errcode': 'M_FORBIDDEN',
+        'error': 'Invites have been disabled on this server',
+        'org.pangea.control': control,
+        'org.pangea.control_by': by,
+      });
+      expect(
+        ProtectedRefusal.fromError(error)?.message(l10n, viewer: null),
+        sentence,
+        reason: '$control / $by',
+      );
+    }
+  });
 }
