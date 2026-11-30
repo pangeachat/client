@@ -3,6 +3,8 @@ import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
+import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 
@@ -24,7 +26,7 @@ void main() {
   });
 
   String? messageFor(Object error) =>
-      ProtectedRefusal.fromError(error)?.message(l10n);
+      ProtectedRefusal.fromError(error)?.message(l10n, viewer: null);
 
   group('ProtectedRefusal.fromError', () {
     test('reads the control from a refusal', () {
@@ -92,7 +94,7 @@ void main() {
       );
       expect(
         messageFor(refusal('in_course.other_courses')),
-        'Your teacher has turned off joining other courses.',
+        'Your teacher has turned off course chats and sessions.',
       );
     });
 
@@ -127,6 +129,57 @@ void main() {
       );
       expect(ProtectedRefusal.exceptionFromBody('<html>'), isNull);
       expect(ProtectedRefusal.exceptionFromBody('[1]'), isNull);
+    });
+  });
+
+  group('someone no course manages', () {
+    const outsider = '@outsider:x';
+    const student = '@student:x';
+
+    setUp(() {
+      ProtectedCourseStatusStore.instance
+        ..clear()
+        ..debugSet(outsider, const ProtectedCourseStatus())
+        ..debugSet(
+          student,
+          const ProtectedCourseStatus(managedBy: ['!course:x']),
+        );
+    });
+
+    tearDown(ProtectedCourseStatusStore.instance.clear);
+
+    String? to(String viewer, String control) => ProtectedRefusal.fromError(
+      refusal(control),
+    )?.message(l10n, viewer: viewer);
+
+    test("reads the other person's teacher's control", () {
+      expect(
+        to(outsider, 'outside.dms'),
+        "This person's teacher has turned off messages.",
+      );
+      expect(
+        to(outsider, 'in_course.dms'),
+        "This person's teacher has turned off messages.",
+      );
+      expect(
+        to(outsider, 'outside.calls'),
+        "This person's teacher has turned off calls.",
+      );
+      expect(
+        to(outsider, 'outside.other_courses'),
+        "This person's teacher has turned off joining other courses.",
+      );
+      expect(
+        to(outsider, 'unavailable'),
+        "This isn't available right now, try again later.",
+      );
+    });
+
+    test('the managed student reads their own teacher\'s', () {
+      expect(
+        to(student, 'outside.dms'),
+        'Your teacher has turned off messages outside this course.',
+      );
     });
   });
 }

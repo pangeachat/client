@@ -4,6 +4,7 @@ import 'package:http/http.dart' hide Client;
 import 'package:matrix/matrix.dart';
 import 'package:matrix/matrix_api_lite/generated/api.dart';
 
+import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 
 extension KnockWithCodeApiExtension on Api {
@@ -32,6 +33,9 @@ extension KnockWithCodeApiExtension on Api {
       // retry dialog.
       final banned = BannedFromRoomException.fromErrorBody(responseString);
       if (banned != null) throw banned;
+      // Refused by a Protected course: the refusal, so the join says why.
+      final refused = ProtectedRefusal.exceptionFromBody(responseString);
+      if (refused != null) throw refused;
       throw PangeaHttpException.fromStreamedResponse(
         request,
         response,

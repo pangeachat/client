@@ -68,7 +68,7 @@ extension ProtectedCoursesExtension on Client {
       ProtectedCourseStatus.fromJson(await _courseManagement('GET', 'mine'));
 
   /// Accepts or declines a Protected course's ask to manage the account.
-  /// Declining keeps the student in the course, unmanaged.
+  /// Declining takes the student out of the course.
   Future<void> answerManagement(String roomId, {required bool accept}) =>
       _courseManagement('POST', 'answer', {
         'room_id': roomId,

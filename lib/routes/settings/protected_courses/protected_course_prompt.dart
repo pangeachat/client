@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'package:go_router/go_router.dart';
@@ -5,6 +7,7 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/features/protected_courses/run_when_unblocked.dart';
 import 'package:fluffychat/features/tutorials/tutorial_seen_backfill.dart';
@@ -17,10 +20,12 @@ import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
-/// Headless shell resident that, when the app opens, tells a student about
-/// each unseen graduation and asks about each Protected course that asked to
-/// manage their account (managed-accounts.instructions.md). A dialog closed
-/// without an answer is asked again the next time the app opens.
+/// Headless shell resident that tells a student about each unseen graduation
+/// and asks about each Protected course that asked to manage their account
+/// (managed-accounts.instructions.md): when the app opens, and again whenever
+/// a sync may have changed it (a course turned Protected, a graduation, the
+/// student joining or leaving a course). Each one is shown once a session; a
+/// dialog closed without an answer is asked again the next time the app opens.
 class ProtectedCoursePrompt extends StatefulWidget {
   const ProtectedCoursePrompt({super.key});
 
@@ -30,6 +35,11 @@ class ProtectedCoursePrompt extends StatefulWidget {
 
 class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
   RunWhenUnblocked? _gate;
+  StreamSubscription<SyncUpdate>? _syncs;
+  Client? _client;
+
+  /// Graduations and asks already queued this session, by room.
+  final Set<String> _queued = {};
 
   @override
   void initState() {
@@ -40,6 +50,7 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
   @override
   void dispose() {
     _gate?.dispose();
+    _syncs?.cancel();
     super.dispose();
   }
 
@@ -56,31 +67,54 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
     // tutorial seen-flags are the account's.
     await TutorialSeenBackfill.instance.ensureResolved();
     if (!mounted) return;
-    final client = Matrix.of(context).client;
+    final client = _client = Matrix.of(context).client;
+    final userId = client.userID;
+    if (userId == null) return;
+    _syncs = client.onSync.stream
+        .where(
+          (update) => touchesProtectedStatus(
+            update,
+            userId,
+            (roomId) => client.getRoomById(roomId)?.isSpace,
+          ),
+        )
+        .listen((_) => _refresh());
+    await _refresh();
+  }
+
+  Future<void> _refresh() async {
+    final client = _client;
+    if (client == null || !mounted) return;
     final ProtectedCourseStatus status;
     try {
-      status = await client.protectedCourseStatus();
+      status = await ProtectedCourseStatusStore.instance.refresh(client);
     } catch (e, s) {
       ErrorHandler.logError(e: e, s: s, data: {});
       return;
     }
-    if (status.graduations.isEmpty && status.asked.isEmpty) return;
+    final graduations = status.graduations
+        .where((roomId) => _queued.add('graduated $roomId'))
+        .toList();
+    final asked = status.asked
+        .where((roomId) => _queued.add('asked $roomId'))
+        .toList();
+    if (graduations.isEmpty && asked.isEmpty) return;
     if (!mounted) return;
     final names = await protectedCourseNames(context, [
-      ...status.graduations,
-      ...status.asked,
+      ...graduations,
+      ...asked,
     ]);
     if (!mounted) return;
-    _steps = [
-      for (final roomId in status.graduations)
+    _steps.addAll([
+      for (final roomId in graduations)
         () => _graduated(client, roomId, names[roomId]!),
-      for (final roomId in status.asked)
-        () => _asked(client, roomId, names[roomId]!),
-    ];
-    _next();
+      for (final roomId in asked) () => _asked(client, roomId, names[roomId]!),
+    ]);
+    // A dialog already waiting or open takes the new ones in turn.
+    if (_gate == null) _next();
   }
 
-  List<Future<void> Function()> _steps = [];
+  final List<Future<void> Function()> _steps = [];
 
   /// Each dialog waits its own turn, decided when it would open: a tutorial
   /// that started during the reads or an earlier dialog is waited for, not

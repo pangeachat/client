@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart';
 import 'package:matrix/encryption.dart';
 import 'package:matrix/matrix.dart';
+import 'package:provider/provider.dart';
 
 import 'package:fluffychat/features/authentication/delete_account_exception.dart';
 import 'package:fluffychat/features/authentication/email_link_not_clicked.dart';
@@ -18,6 +19,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/analyti
 import 'package:fluffychat/routes/chat/recording_view_model.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_mismatch_popup.dart';
 import 'package:fluffychat/utils/other_party_can_receive.dart';
+import 'package:fluffychat/widgets/matrix.dart';
 import 'uia_request_manager.dart';
 
 extension LocalizedExceptionExtension on Object {
@@ -43,7 +45,14 @@ extension LocalizedExceptionExtension on Object {
     // server" on a refused invite.
     final protectedRefusal = ProtectedRefusal.fromError(this);
     if (protectedRefusal != null) {
-      return protectedRefusal.message(L10n.of(context));
+      String? viewer;
+      try {
+        viewer = Matrix.of(context).client.userID;
+      } on ProviderNotFoundException {
+        // silent-ok: no signed-in account above this context; the refusal
+        // reads in the managed student's words.
+      }
+      return protectedRefusal.message(L10n.of(context), viewer: viewer);
     }
     // #Pangea
     if (this is DiscussionRemovedException) {

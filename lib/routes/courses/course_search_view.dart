@@ -8,6 +8,7 @@ import 'package:fluffychat/routes/courses/add_course_error_message.dart';
 import 'package:fluffychat/routes/courses/add_course_tile_list.dart';
 import 'package:fluffychat/routes/courses/course_language_filter.dart';
 import 'package:fluffychat/routes/courses/course_search_controller.dart';
+import 'package:fluffychat/widgets/matrix.dart';
 import 'package:fluffychat/widgets/pangea_search_bar.dart';
 
 class CourseSearchView<T> extends StatelessWidget {
@@ -124,9 +125,10 @@ class CourseSearchView<T> extends StatelessWidget {
                     case AsyncError(:final error):
                       return AddCourseErrorMessage(
                         message:
-                            ProtectedRefusal.fromError(
-                              error,
-                            )?.message(L10n.of(context)) ??
+                            ProtectedRefusal.fromError(error)?.message(
+                              L10n.of(context),
+                              viewer: Matrix.of(context).client.userID,
+                            ) ??
                             L10n.of(context).oopsSomethingWentWrong,
                         buttonLabel: L10n.of(context).tryAgain,
                         onPressed: courseSearch.loadMore,

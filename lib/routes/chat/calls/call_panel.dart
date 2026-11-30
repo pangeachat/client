@@ -506,7 +506,13 @@ class _CallPanelState extends State<CallPanel> {
 /// One line saying what the call is doing. Shared by the panel and both tiles
 /// so no two surfaces can disagree about the same call.
 String callStatusLine(L10n l10n, CallSession session) {
-  if (session.isFailed) return callFailureLine(l10n, session.error);
+  if (session.isFailed) {
+    return callFailureLine(
+      l10n,
+      session.error,
+      viewer: session.room.client.userID,
+    );
+  }
   // Read off the outcome, not the stage: the stage only says so once teardown
   // has finished, and the screen is showing the reason while it runs.
   if (session.wasDeclined) return _declinedLine(l10n, session);
@@ -521,7 +527,11 @@ String callStatusLine(L10n l10n, CallSession session) {
     case CallStage.declined:
       return _declinedLine(l10n, session);
     case CallStage.failed:
-      return callFailureLine(l10n, session.error);
+      return callFailureLine(
+        l10n,
+        session.error,
+        viewer: session.room.client.userID,
+      );
     case CallStage.connecting:
     case CallStage.connected:
       break;
@@ -543,7 +553,11 @@ String callStatusLine(L10n l10n, CallSession session) {
       if (!session.hadPeer) return l10n.callRinging;
       return formatCallDuration(_elapsed(session));
     case CallStage.failed:
-      return callFailureLine(l10n, session.error);
+      return callFailureLine(
+        l10n,
+        session.error,
+        viewer: session.room.client.userID,
+      );
     case CallStage.ended:
       return l10n.callEnded;
     case CallStage.declined:
@@ -558,9 +572,9 @@ String _declinedLine(L10n l10n, CallSession session) => session.peerWasBusy
 /// What went wrong, specifically. One generic string for every failure made
 /// no-focus, a refused token, an unreachable SFU and being already in a call
 /// all indistinguishable — undiagnosable in the field and unhelpful on screen.
-String callFailureLine(L10n l10n, Object? error) {
+String callFailureLine(L10n l10n, Object? error, {String? viewer}) {
   final refusal = ProtectedRefusal.fromError(error);
-  if (refusal != null) return refusal.message(l10n);
+  if (refusal != null) return refusal.message(l10n, viewer: viewer);
   if (error is AlreadyInACall) return l10n.callFailedBusy;
   if (error is CallTokenException) {
     return l10n.callFailedService;

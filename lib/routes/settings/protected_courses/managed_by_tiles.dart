@@ -1,6 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
+import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/settings/protected_courses/protected_course_name.dart';
@@ -17,24 +18,48 @@ class ManagedByTiles extends StatefulWidget {
 }
 
 class _ManagedByTilesState extends State<ManagedByTiles> {
+  final _store = ProtectedCourseStatusStore.instance;
   Map<String, String> _managedBy = const {};
+  List<String> _shown = const [];
 
   @override
   void initState() {
     super.initState();
+    // Live: the shell's prompt refreshes the store when a sync may have
+    // changed it; opening settings reads it fresh too.
+    _store.addListener(_show);
+    _show();
     _load();
+  }
+
+  @override
+  void dispose() {
+    _store.removeListener(_show);
+    super.dispose();
   }
 
   Future<void> _load() async {
     try {
-      final status = await Matrix.of(context).client.protectedCourseStatus();
-      if (!mounted || status.managedBy.isEmpty) return;
-      final names = await protectedCourseNames(context, status.managedBy);
-      if (mounted) setState(() => _managedBy = names);
+      await _store.refresh(Matrix.of(context).client);
     } catch (e, s) {
       // The line is informational: without the read it is left out, and the
       // failure is reported.
       ErrorHandler.logError(e: e, s: s, data: {});
+    }
+  }
+
+  Future<void> _show() async {
+    if (!mounted) return;
+    final managedBy =
+        _store.statusOf(Matrix.of(context).client.userID)?.managedBy ??
+        const <String>[];
+    if (listEquals(managedBy, _shown)) return;
+    _shown = managedBy;
+    final names = managedBy.isEmpty
+        ? const <String, String>{}
+        : await protectedCourseNames(context, managedBy);
+    if (mounted && identical(_shown, managedBy)) {
+      setState(() => _managedBy = names);
     }
   }
 

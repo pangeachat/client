@@ -6470,9 +6470,21 @@
     "@protectedRefusedCalls": {
         "description": "Shown when a Protected course's teacher has turned off calls between members of the course."
     },
-    "protectedRefusedCourses": "Your teacher has turned off joining other courses.",
-    "@protectedRefusedCourses": {
-        "description": "Shown when a Protected course's teacher refuses joining a room inside the course."
+    "protectedRefusedCourseChats": "Your teacher has turned off course chats and sessions.",
+    "@protectedRefusedCourseChats": {
+        "description": "Shown when a Protected course's teacher has turned off taking part in the course's chats and activity sessions (the dashboard's 'Course chats and sessions' control)."
+    },
+    "protectedRefusedTheirMessages": "This person's teacher has turned off messages.",
+    "@protectedRefusedTheirMessages": {
+        "description": "Shown to someone who is not a managed student when the person they tried to message is a managed student whose teacher turned messages off."
+    },
+    "protectedRefusedTheirCalls": "This person's teacher has turned off calls.",
+    "@protectedRefusedTheirCalls": {
+        "description": "Shown to someone who is not a managed student when the person they tried to call is a managed student whose teacher turned calls off."
+    },
+    "protectedRefusedTheirCourses": "This person's teacher has turned off joining other courses.",
+    "@protectedRefusedTheirCourses": {
+        "description": "Shown to someone who is not a managed student when a managed student's teacher refused joining them to another course."
     },
     "protectedUnavailable": "This isn't available right now, try again later.",
     "@protectedUnavailable": {

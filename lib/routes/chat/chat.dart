@@ -1779,7 +1779,10 @@ class ChatController extends State<ChatPageWithRoom>
               showAdaptiveDialog(
                 context: context,
                 builder: (context) => SendRefusedDialog(
-                  message: protectedRefusal.message(L10n.of(context)),
+                  message: protectedRefusal.message(
+                    L10n.of(context),
+                    viewer: room.client.userID,
+                  ),
                 ),
               );
             }

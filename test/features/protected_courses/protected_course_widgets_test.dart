@@ -15,6 +15,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
 import 'package:fluffychat/features/join_codes/space_code_controller.dart';
+import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/features/tutorials/tutorial_enum.dart';
 import 'package:fluffychat/features/tutorials/tutorial_overlay_controller.dart';
 import 'package:fluffychat/features/tutorials/tutorial_seen_backfill.dart';
@@ -103,6 +104,10 @@ class _Progress extends TutorialProgressSource {
 class _Server extends http.BaseClient {
   final http.Client _matrix = FakeMatrixApi();
   Map<String, Object?> mine = {};
+  int mineReads = 0;
+
+  /// When set, a class-code join is refused with this control.
+  String? refuseCode;
   final List<(String, Object?)> posts = [];
 
   /// When set, every room join is refused with this control.
@@ -131,7 +136,24 @@ class _Server extends http.BaseClient {
         headers: {'content-type': 'application/json'},
       );
     }
+    final codeRefusal = refuseCode;
+    if (codeRefusal != null && path.endsWith('/knock_with_code')) {
+      return http.StreamedResponse(
+        Stream.value(
+          utf8.encode(
+            jsonEncode({
+              'errcode': 'M_FORBIDDEN',
+              'error': 'Not allowed by the course that manages this account',
+              'org.pangea.control': codeRefusal,
+            }),
+          ),
+        ),
+        403,
+        headers: {'content-type': 'application/json'},
+      );
+    }
     if (!path.startsWith(prefix)) return _matrix.send(request);
+    if (path.endsWith('/mine')) mineReads++;
     final route = path.substring(prefix.length);
     Object? body = route == 'mine' ? mine : <String, Object?>{};
     if (request.method == 'POST') {
@@ -198,10 +220,22 @@ void main() {
         room: room,
       ),
     );
+    room.setState(
+      Event(
+        type: EventTypes.RoomCreate,
+        content: {'type': 'm.space'},
+        stateKey: '',
+        senderId: '@teacher:fakeServer.notExisting',
+        eventId: '\$create$roomId',
+        originServerTs: DateTime.now(),
+        room: room,
+      ),
+    );
     client.rooms.add(room);
   }
 
   setUp(() async {
+    ProtectedCourseStatusStore.instance.clear();
     progress = _Progress({TutorialEnum.welcome, TutorialEnum.worldMap});
     tutorials = TutorialOverlayController(progress: progress);
     MatrixState.tutorialOverlayController = tutorials;
@@ -482,6 +516,134 @@ void main() {
         ),
       ),
     );
+  });
+
+  testWidgets('a refused class-code join says why, through the real call', (
+    tester,
+  ) async {
+    late BuildContext context;
+    await open(
+      tester,
+      Builder(
+        builder: (c) {
+          context = c;
+          return const SizedBox();
+        },
+      ),
+    );
+    server.refuseCode = 'outside.other_courses';
+    final result = (await tester.runAsync(
+      () => SpaceCodeController.joinSpaceWithCode(
+        'abc1234',
+        client: client,
+        showLoading: false,
+      ),
+    ))!;
+    expect(result.isError, isTrue);
+    expect(
+      SpaceCodeController.joinErrorMessage(context, result.asError!.error),
+      'Your teacher has turned off joining other courses outside this course.',
+    );
+  });
+
+  testWidgets('someone no course manages reads the other person\'s teacher', (
+    tester,
+  ) async {
+    late BuildContext context;
+    server.mine = {'courses': [], 'graduations': [], 'asked': []};
+    await open(
+      tester,
+      Builder(
+        builder: (c) {
+          context = c;
+          return const SizedBox();
+        },
+      ),
+    );
+    await tester.runAsync(
+      () => ProtectedCourseStatusStore.instance.refresh(client),
+    );
+    expect(
+      _refusal('outside.dms').toLocalizedString(context),
+      "This person's teacher has turned off messages.",
+    );
+    expect(
+      callFailureLine(
+        L10n.of(context),
+        _refusal('outside.calls'),
+        viewer: client.userID,
+      ),
+      "This person's teacher has turned off calls.",
+    );
+  });
+
+  group('live', () {
+    void syncCourseChange() => client.onSync.add(
+      SyncUpdate(
+        nextBatch: 'next',
+        rooms: RoomsUpdate(
+          join: {
+            course: JoinedRoomUpdate(
+              timeline: TimelineUpdate(
+                events: [
+                  MatrixEvent(
+                    type: 'pangea.course_management',
+                    content: const {'protected': true},
+                    senderId: '@teacher:fakeServer.notExisting',
+                    eventId: '\$protected',
+                    originServerTs: DateTime.now(),
+                    stateKey: '',
+                  ),
+                ],
+              ),
+            ),
+          },
+        ),
+      ),
+    );
+
+    testWidgets('a course turning Protected asks without reopening the app', (
+      tester,
+    ) async {
+      server.mine = {'courses': [], 'graduations': [], 'asked': []};
+      await open(tester, const ProtectedCoursePrompt());
+      expect(find.text(asked), findsNothing);
+
+      server.mine = {
+        'asked': [
+          {'room_id': course},
+        ],
+      };
+      syncCourseChange();
+      await settle(tester);
+      expect(find.text(asked), findsOneWidget);
+    });
+
+    testWidgets('an unrelated sync reads nothing', (tester) async {
+      server.mine = {'courses': [], 'graduations': [], 'asked': []};
+      await open(tester, const ProtectedCoursePrompt());
+      final reads = server.mineReads;
+      client.onSync.add(SyncUpdate(nextBatch: 'next'));
+      await settle(tester);
+      expect(server.mineReads, reads);
+    });
+
+    testWidgets('Managed by follows the latest read', (tester) async {
+      server.mine = {'courses': []};
+      await open(tester, const ManagedByTiles());
+      expect(find.textContaining('Managed by'), findsNothing);
+
+      server.mine = {
+        'courses': [
+          {'room_id': course, 'admin': false},
+        ],
+      };
+      await tester.runAsync(
+        () => ProtectedCourseStatusStore.instance.refresh(client),
+      );
+      await settle(tester);
+      expect(find.text('Managed by Spanish 2'), findsOneWidget);
+    });
   });
 
   testWidgets('a refusal reads as the teacher\'s control where it surfaces', (

@@ -527,7 +527,11 @@ class ChatListController extends State<ChatList>
           );
           if (refusal != null && mounted) {
             ScaffoldMessenger.of(context).showSnackBarAnnounced(
-              SnackBar(content: Text(refusal.message(L10n.of(context)))),
+              SnackBar(
+                content: Text(
+                  refusal.message(L10n.of(context), viewer: client.userID),
+                ),
+              ),
               assertive: true,
             );
           }
