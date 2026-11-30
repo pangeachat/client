@@ -15,6 +15,7 @@ import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/chat_details/invite/pangea_invitation_selection_view.dart';
+import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -494,7 +495,7 @@ class PangeaInvitationSelectionController
         );
       } else {
         ScaffoldMessenger.of(context).showSnackBarAnnounced(
-          SnackBar(content: Text(result.error.toString())),
+          SnackBar(content: Text(result.error!.toLocalizedString(context))),
           assertive: true,
         );
       }
