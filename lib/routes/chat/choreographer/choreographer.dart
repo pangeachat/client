@@ -7,6 +7,7 @@ import 'package:matrix/matrix.dart' hide Result;
 
 import 'package:fluffychat/features/journey_checklist/journey_moments.dart';
 import 'package:fluffychat/features/subscription/enums/subscription_paywall_status_enum.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/active_suggestion_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_controller.dart';
 import 'package:fluffychat/routes/chat/choreographer/assistance_state_enum.dart';
@@ -14,6 +15,7 @@ import 'package:fluffychat/routes/chat/choreographer/choreo_constants.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_record_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreographer_state_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/igc_controller.dart';
+import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_state_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_status_enum.dart';
 import 'package:fluffychat/routes/chat/choreographer/pangea_message_content_model.dart';
@@ -38,6 +40,12 @@ class Choreographer extends ChangeNotifier {
   late final ChoreographerErrorController errorService;
 
   ChoreoRecordModel? _choreoRecord;
+
+  /// The step each applied correction was recorded as, by the match's
+  /// original. Undoing a correction changes its match, so the step cannot be
+  /// found by comparing matches.
+  final Map<PangeaMatch, ChoreoRecordStepModel> _correctionSteps =
+      Map.identity();
 
   final ValueNotifier<bool> _isFetching = ValueNotifier(false);
 
@@ -125,6 +133,7 @@ class Choreographer extends ChangeNotifier {
     _lastChecked = null;
     _isFetching.value = false;
     _choreoRecord = null;
+    _correctionSteps.clear();
     igcController.clear();
     _resetDebounceTimer();
     errorService.unblockWritingAssistance();
@@ -384,13 +393,22 @@ class Choreographer extends ChangeNotifier {
     switch (match.updatedMatch.status) {
       case PangeaMatchStatusEnum.accepted:
       case PangeaMatchStatusEnum.automatic:
+        _record.addRecord(textController.text, match: match.updatedMatch);
+        _correctionSteps[match.originalMatch] = _record.choreoSteps.last;
       case PangeaMatchStatusEnum.viewed:
         _record.addRecord(textController.text, match: match.updatedMatch);
       case PangeaMatchStatusEnum.undo:
-        _record.choreoSteps.removeWhere(
-          (step) =>
-              step.acceptedOrIgnoredMatch?.match == match.updatedMatch.match,
-        );
+        final step = _correctionSteps.remove(match.originalMatch);
+        if (step == null ||
+            !_record.undoCorrection(step, textAfter: textController.text)) {
+          ErrorHandler.logError(
+            e: StateError('Undid a correction the choreo record does not hold'),
+            data: {
+              'hasStep': step != null,
+              'steps': _record.choreoSteps.length,
+            },
+          );
+        }
       default:
         throw Exception("Unhandled match status: ${match.updatedMatch.status}");
     }

@@ -100,6 +100,55 @@ void main() {
     expect(record.choreoSteps, isEmpty);
   });
 
+  test('an undone correction leaves the record', () {
+    final record = ChoreoRecordModel(
+      originalText: 'te gusta',
+      choreoSteps: [],
+      openMatches: [],
+    );
+    record.addRecord('¿Te gusta', match: _automatic('¿Te gusta', '¿Te'));
+
+    final undone = record.undoCorrection(
+      record.choreoSteps.last,
+      textAfter: 'te gusta',
+    );
+
+    expect(undone, isTrue);
+    expect(record.choreoSteps, isEmpty);
+    // And the record follows the learner again.
+    final composer = type(record, 'te gusta', ' patinar');
+    expect(record.originalText, 'te gusta patinar');
+    expect(record.stepText(), composer);
+  });
+
+  test('an undone correction under a later one stops claiming it', () {
+    final record = ChoreoRecordModel(
+      originalText: 'hola como estas',
+      choreoSteps: [],
+      openMatches: [],
+    );
+    record.addRecord(
+      'Hola como estas',
+      match: _automatic('Hola como estas', 'Hola'),
+    );
+    final capital = record.choreoSteps.last;
+    record.addRecord(
+      'Hola cómo estas',
+      match: _automatic('Hola cómo estas', 'cómo'),
+    );
+
+    record.undoCorrection(capital, textAfter: 'hola cómo estas');
+
+    expect(record.stepText(), 'hola cómo estas');
+    expect(
+      [
+        for (final step in record.choreoSteps)
+          if (step.acceptedOrIgnoredMatch != null) step.selectedChoice,
+      ],
+      ['cómo'],
+    );
+  });
+
   test('the saved record reads back the same', () {
     final record = ChoreoRecordModel(
       originalText: 'hola',

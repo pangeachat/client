@@ -298,6 +298,27 @@ class ChoreoRecordModel {
     }
   }
 
+  /// Takes back [step], a correction the learner has undone, which left the
+  /// composer holding [textAfter]. Returns false when [step] is not in this
+  /// record.
+  ///
+  /// The last step leaves the record, which then reads as it did before the
+  /// correction. An earlier one stays as a plain edit, since every later step
+  /// was measured against the text it made, but no longer claims the
+  /// correction; the undo follows as one more edit.
+  bool undoCorrection(ChoreoRecordStepModel step, {required String textAfter}) {
+    final index = choreoSteps.indexWhere((s) => identical(s, step));
+    if (index < 0) return false;
+    if (index == choreoSteps.length - 1 &&
+        stepText(stepIndex: index - 1) == textAfter) {
+      choreoSteps.removeAt(index);
+      return true;
+    }
+    choreoSteps[index] = ChoreoRecordStepModel(edits: step.edits);
+    addRecord(textAfter);
+    return true;
+  }
+
   /// [edit], made to the latest step's text, as the same edit to
   /// [originalText]; null when it starts before or inside some step's change.
   ChoreoEditModel? _beforeAllSteps(ChoreoEditModel edit) {
