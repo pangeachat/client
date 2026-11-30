@@ -81,9 +81,14 @@ class TutorialOverlayController {
 
   bool get hasActiveSequence => _activeSequence != null;
 
+  /// No sequence running and none queued: what a surface that gave way to
+  /// tutorials waits for. Checking [hasActiveSequence] alone lets it in
+  /// between a sequence that ends and the next queued one starting.
+  bool get isIdle => _activeSequence == null && _queue.isEmpty;
+
   /// Ticks after a sequence ends, once anything queued behind it has had its
-  /// turn to start, so a listener that gave way to a tutorial can check again
-  /// ([hasActiveSequence] is true if another one started).
+  /// turn to start, so a listener that gave way to a tutorial can check
+  /// [isIdle] again.
   ValueListenable<int> get sequenceEnded => _sequenceEnded;
   final ValueNotifier<int> _sequenceEnded = ValueNotifier(0);
 

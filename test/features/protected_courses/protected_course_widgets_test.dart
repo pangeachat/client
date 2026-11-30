@@ -1,0 +1,400 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:http/http.dart' as http;
+import 'package:matrix/matrix.dart' hide Profile;
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+import 'package:fluffychat/features/join_codes/space_code_controller.dart';
+import 'package:fluffychat/features/tutorials/tutorial_enum.dart';
+import 'package:fluffychat/features/tutorials/tutorial_overlay_controller.dart';
+import 'package:fluffychat/features/tutorials/tutorial_seen_backfill.dart';
+import 'package:fluffychat/features/tutorials/tutorial_sequences.dart';
+import 'package:fluffychat/features/user/user_controller.dart';
+import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
+import 'package:fluffychat/routes/chat/calls/call_panel.dart';
+import 'package:fluffychat/routes/settings/protected_courses/managed_by_tiles.dart';
+import 'package:fluffychat/routes/settings/protected_courses/protected_course_prompt.dart';
+import 'package:fluffychat/utils/localized_exception_extension.dart';
+import 'package:fluffychat/widgets/matrix.dart';
+import '../../pangea/get_test_client.dart';
+
+/// The student side of Protected courses (managed-accounts.instructions.md):
+/// the ask to manage the account, the graduation news, "Managed by", and the
+/// refusal sentence where a refusal surfaces.
+
+/// Skips `initMatrix()`: these widgets only need a client and a navigator.
+class _TestMatrixState extends MatrixState {
+  @override
+  // ignore: must_call_super
+  void initState() {}
+}
+
+class _TestMatrix extends Matrix {
+  const _TestMatrix({
+    required super.clients,
+    required super.store,
+    required super.child,
+  });
+
+  @override
+  MatrixState createState() => _TestMatrixState();
+}
+
+class _LoadedUserController implements UserController {
+  @override
+  Completer<void> initCompleter = Completer<void>()..complete();
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
+}
+
+class _ClientMatrixState extends MatrixState {
+  _ClientMatrixState(this._client);
+
+  final Client _client;
+
+  @override
+  Client get client => _client;
+}
+
+class _TestPangeaController implements PangeaController {
+  _TestPangeaController(Client client)
+    : matrixState = _ClientMatrixState(client);
+
+  @override
+  final MatrixState matrixState;
+
+  @override
+  final _LoadedUserController userController = _LoadedUserController();
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
+}
+
+/// The learner's tutorial progress, which a test can change mid-run.
+class _Progress extends TutorialProgressSource {
+  final Set<TutorialEnum> seen;
+  _Progress(this.seen);
+
+  @override
+  bool isEnabled(TutorialEnum tutorial) => !seen.contains(tutorial);
+
+  @override
+  int resumeStep(TutorialEnum tutorial) => 0;
+
+  @override
+  void saveProgress(TutorialEnum tutorial, int stepIndex) {}
+}
+
+/// The Synapse module's course_management routes; everything else goes to
+/// the SDK's fake server.
+class _Server extends http.BaseClient {
+  final http.Client _matrix = FakeMatrixApi();
+  Map<String, Object?> mine = {};
+  final List<(String, Object?)> posts = [];
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    const prefix = '/_synapse/client/pangea/v1/course_management/';
+    final path = request.url.path;
+    if (!path.startsWith(prefix)) return _matrix.send(request);
+    final route = path.substring(prefix.length);
+    Object? body = route == 'mine' ? mine : <String, Object?>{};
+    if (request.method == 'POST') {
+      posts.add((route, jsonDecode((request as http.Request).body)));
+      if (route == 'answer') body = {'status': 'managed'};
+    }
+    return http.StreamedResponse(
+      Stream.value(utf8.encode(jsonEncode(body))),
+      200,
+      headers: {'content-type': 'application/json'},
+    );
+  }
+}
+
+MatrixException _refusal(String control) => MatrixException.fromJson({
+  'errcode': 'M_FORBIDDEN',
+  'error': 'Invites have been disabled on this server',
+  'org.pangea.control': control,
+});
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  const course = '!spanish:fakeServer.notExisting';
+  const adminCourse = '!french:fakeServer.notExisting';
+  final appTutorials = MatrixState.tutorialOverlayController;
+
+  late Client client;
+  late _Server server;
+  late SharedPreferences store;
+  late _Progress progress;
+  late TutorialOverlayController tutorials;
+
+  setUpAll(() async {
+    final tempDir = await Directory.systemTemp.createTemp('protected_courses');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (methodCall) async => tempDir.path,
+        );
+    await GetStorage.init('env_override');
+    dotenv.testLoad(
+      mergeWith: {'SYNAPSE_URL': 'https://fakeServer.notExisting'},
+    );
+    SharedPreferences.setMockInitialValues({});
+    store = await SharedPreferences.getInstance();
+    await lookupL10n(const Locale('en'));
+    databaseFactory = databaseFactoryFfi;
+  });
+
+  void addCourse(String roomId, String name) {
+    final room = Room(id: roomId, client: client, membership: Membership.join);
+    room.setState(
+      Event(
+        type: EventTypes.RoomName,
+        content: {'name': name},
+        stateKey: '',
+        senderId: '@teacher:fakeServer.notExisting',
+        eventId: '\$name$roomId',
+        originServerTs: DateTime.now(),
+        room: room,
+      ),
+    );
+    client.rooms.add(room);
+  }
+
+  setUp(() async {
+    progress = _Progress({TutorialEnum.welcome, TutorialEnum.worldMap});
+    tutorials = TutorialOverlayController(progress: progress);
+    MatrixState.tutorialOverlayController = tutorials;
+    server = _Server();
+    client = await getTestClient(httpClient: server);
+    MatrixState.pangeaController = _TestPangeaController(client);
+    await TutorialSeenBackfill.instance.ensureResolved();
+    addCourse(course, 'Spanish 2');
+    addCourse(adminCourse, 'French 1');
+  });
+
+  tearDown(() async {
+    MatrixState.tutorialOverlayController = appTutorials;
+    await client.dispose();
+  });
+
+  Future<void> settle(WidgetTester tester) async {
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+    }
+    await tester.pump();
+  }
+
+  Future<void> open(WidgetTester tester, Widget child) async {
+    await tester.pumpWidget(
+      _TestMatrix(
+        clients: [client],
+        store: store,
+        child: MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: Scaffold(body: child),
+        ),
+      ),
+    );
+    await settle(tester);
+  }
+
+  Future<void> tap(WidgetTester tester, String text) async {
+    await tester.tap(find.text(text));
+    await settle(tester);
+  }
+
+  const asked = 'Your teacher asked to manage your account in Spanish 2';
+
+  group('ProtectedCoursePrompt', () {
+    testWidgets('Accept answers accept: true', (tester) async {
+      server.mine = {
+        'asked': [
+          {'room_id': course},
+        ],
+      };
+      await open(tester, const ProtectedCoursePrompt());
+      expect(find.text(asked), findsOneWidget);
+
+      await tap(tester, 'Accept');
+      expect(find.text(asked), findsNothing);
+      expect(server.posts.single.$1, 'answer');
+      expect(server.posts.single.$2, {'room_id': course, 'accept': true});
+    });
+
+    testWidgets('Decline answers accept: false', (tester) async {
+      server.mine = {
+        'asked': [
+          {'room_id': course},
+        ],
+      };
+      await open(tester, const ProtectedCoursePrompt());
+      await tap(tester, 'Decline');
+      expect(server.posts.single.$1, 'answer');
+      expect(server.posts.single.$2, {'room_id': course, 'accept': false});
+    });
+
+    testWidgets('Graduated names the course; Continue marks it seen', (
+      tester,
+    ) async {
+      server.mine = {
+        'graduations': [
+          {'room_id': course, 'graduated_by': '@t:x', 'graduated_at_ms': 1},
+        ],
+      };
+      await open(tester, const ProtectedCoursePrompt());
+      expect(find.text('Graduated'), findsOneWidget);
+      expect(find.text('Spanish 2'), findsOneWidget);
+
+      await tap(tester, 'Continue');
+      expect(find.text('Graduated'), findsNothing);
+      expect(server.posts.single.$1, 'graduation_seen');
+      expect(server.posts.single.$2, {'room_id': course});
+    });
+
+    testWidgets('closing without an answer records nothing', (tester) async {
+      server.mine = {
+        'graduations': [
+          {'room_id': course, 'graduated_by': '@t:x', 'graduated_at_ms': 1},
+        ],
+        'asked': [
+          {'room_id': course},
+        ],
+      };
+      await open(tester, const ProtectedCoursePrompt());
+      expect(find.text('Graduated'), findsOneWidget);
+      tester.state<NavigatorState>(find.byType(Navigator).last).pop();
+      await settle(tester);
+      expect(find.text(asked), findsOneWidget);
+      tester.state<NavigatorState>(find.byType(Navigator).last).pop();
+      await settle(tester);
+      expect(server.posts, isEmpty);
+    });
+
+    testWidgets('nothing asked or graduated shows nothing', (tester) async {
+      server.mine = {'courses': [], 'graduations': [], 'asked': []};
+      await open(tester, const ProtectedCoursePrompt());
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(server.posts, isEmpty);
+    });
+
+    testWidgets('waits for the world-map tour, then asks once it ends', (
+      tester,
+    ) async {
+      server.mine = {
+        'asked': [
+          {'room_id': course},
+        ],
+      };
+      progress.seen.clear();
+      tutorials.requestSequence(TutorialSequences.worldOrientationSequence);
+      await open(tester, const ProtectedCoursePrompt());
+      expect(find.text(asked), findsNothing);
+
+      progress.seen.addAll({TutorialEnum.welcome, TutorialEnum.worldMap});
+      tutorials.releaseSequence(TutorialSequences.worldOrientationSequence);
+      await settle(tester);
+      expect(find.text(asked), findsOneWidget);
+    });
+
+    testWidgets(
+      'a queued tour is waited for, even when the one before it ends at once',
+      (tester) async {
+        server.mine = {
+          'asked': [
+            {'room_id': course},
+          ],
+        };
+        final first = [TutorialEnum.coursePlan];
+        final instant = [TutorialEnum.appTour];
+        final last = [TutorialEnum.openSessions];
+        // A tutorial whose step is already done ends as it launches, which
+        // drains the rest of the queue only on the next frame.
+        tutorials.registerLauncher(TutorialEnum.appTour, () async {
+          tutorials.releaseSequence(instant);
+        });
+        tutorials.requestSequence(first);
+        tutorials.requestSequence(instant);
+        tutorials.requestSequence(last);
+        await open(tester, const ProtectedCoursePrompt());
+
+        tutorials.releaseSequence(first);
+        await settle(tester);
+        expect(tutorials.hasActiveSequence, isTrue);
+        expect(find.text(asked), findsNothing);
+
+        tutorials.releaseSequence(last);
+        await settle(tester);
+        expect(find.text(asked), findsOneWidget);
+      },
+    );
+  });
+
+  testWidgets('Managed by names each managing course, not one it admins', (
+    tester,
+  ) async {
+    server.mine = {
+      'courses': [
+        {'room_id': course, 'admin': false},
+        {'room_id': adminCourse, 'admin': true},
+      ],
+    };
+    await open(tester, const ManagedByTiles());
+    expect(find.text('Managed by Spanish 2'), findsOneWidget);
+    expect(find.textContaining('French 1'), findsNothing);
+  });
+
+  testWidgets('a refusal reads as the teacher\'s control where it surfaces', (
+    tester,
+  ) async {
+    late BuildContext context;
+    await open(
+      tester,
+      Builder(
+        builder: (c) {
+          context = c;
+          return const SizedBox();
+        },
+      ),
+    );
+    const courses =
+        'Your teacher has turned off joining other courses outside this course.';
+    expect(
+      SpaceCodeController.joinErrorMessage(
+        context,
+        _refusal('outside.other_courses'),
+      ),
+      courses,
+    );
+    expect(
+      _refusal('outside.dms').toLocalizedString(context),
+      'Your teacher has turned off messages outside this course.',
+    );
+    expect(
+      callFailureLine(L10n.of(context), _refusal('outside.calls')),
+      'Your teacher has turned off calls outside this course.',
+    );
+    expect(
+      _refusal('unavailable').toLocalizedString(context),
+      "This isn't available right now, try again later.",
+    );
+  });
+}

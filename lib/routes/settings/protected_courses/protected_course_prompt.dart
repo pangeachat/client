@@ -43,7 +43,7 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
   /// once it ends: a brand-new student is the one most likely to be in it.
   bool get _orientationRunningOrAboutToStart {
     final tutorials = MatrixState.tutorialOverlayController;
-    return tutorials.hasActiveSequence ||
+    return !tutorials.isIdle ||
         TutorialSequences.worldOrientationSequence.any(tutorials.isPending);
   }
 
