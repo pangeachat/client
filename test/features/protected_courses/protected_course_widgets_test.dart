@@ -108,6 +108,9 @@ class _Server extends http.BaseClient {
   /// When set, every room join is refused with this control.
   String? refuseJoins;
 
+  /// When set, `answer` fails with a server error.
+  bool failAnswer = false;
+
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) async {
     const prefix = '/_synapse/client/pangea/v1/course_management/';
@@ -135,9 +138,12 @@ class _Server extends http.BaseClient {
       posts.add((route, jsonDecode((request as http.Request).body)));
       if (route == 'answer') body = {'status': 'managed'};
     }
+    final failed = route == 'answer' && failAnswer;
     return http.StreamedResponse(
-      Stream.value(utf8.encode(jsonEncode(body))),
-      200,
+      Stream.value(
+        utf8.encode(jsonEncode(failed ? {'errcode': 'M_UNKNOWN'} : body)),
+      ),
+      failed ? 500 : 200,
       headers: {'content-type': 'application/json'},
     );
   }
@@ -291,6 +297,37 @@ void main() {
       expect(SpaceGoneGate.reasonFor(room), isNull);
       expect(server.posts.single.$1, 'answer');
       expect(server.posts.single.$2, {'room_id': course, 'accept': false});
+    });
+
+    testWidgets('a decline that fails still tells a later removal', (
+      tester,
+    ) async {
+      server.mine = {
+        'asked': [
+          {'room_id': course},
+        ],
+      };
+      server.failAnswer = true;
+      await open(tester, const ProtectedCoursePrompt());
+      await tap(tester, 'Decline');
+      // The loading dialog's error.
+      tester.state<NavigatorState>(find.byType(Navigator).last).pop();
+      await settle(tester);
+
+      final room = client.getRoomById(course)!;
+      room.membership = Membership.leave;
+      room.setState(
+        Event(
+          type: EventTypes.RoomMember,
+          content: {'membership': 'leave'},
+          stateKey: client.userID,
+          senderId: '@teacher:fakeServer.notExisting',
+          eventId: '\$kick',
+          originServerTs: DateTime.now(),
+          room: room,
+        ),
+      );
+      expect(SpaceGoneGate.reasonFor(room), SpaceGoneReason.removed);
     });
 
     testWidgets('Graduated names the course; Continue marks it seen', (

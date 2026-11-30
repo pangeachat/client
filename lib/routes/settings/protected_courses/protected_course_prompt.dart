@@ -128,12 +128,15 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
     if (result == null || !mounted) return;
     final accept = result == OkCancelResult.ok;
     // Declining takes the student out of the course. They chose to leave, so
-    // the "removed from this course" notice must not follow.
+    // the "removed from this course" notice must not follow. Set before the
+    // request, since the leave can sync before its answer arrives, and undone
+    // if the decline failed, so a real removal is still told.
     if (!accept) SpaceGoneGate.suppressFor(roomId);
     final answered = await showFutureLoadingDialog(
       context: context,
       future: () => client.answerManagement(roomId, accept: accept),
     );
+    if (!accept && answered.isError) SpaceGoneGate.unsuppressFor(roomId);
     if (accept || answered.isError || !mounted) return;
     // Off the course they just left, if it is the one on screen.
     final router = GoRouter.maybeOf(context);
