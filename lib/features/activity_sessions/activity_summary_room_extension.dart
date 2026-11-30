@@ -1,6 +1,7 @@
 import 'package:collection/collection.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_analytics_model.dart';
@@ -383,8 +384,10 @@ extension ActivitySummaryRoomExtension on Room {
 
   /// Whether this learner's own analytics are due: they have finished, and
   /// nothing written since covers that finish. A learner who resumes and ends
-  /// again is due again, since their messages changed.
+  /// again is due again, since their messages changed. A mode with no
+  /// summary (a discussion) is never due.
   bool get needsOwnActivityAnalytics {
+    if (!(activityMode?.showsSummary ?? true)) return false;
     final userId = client.userID;
     final finishedAt = ownRoleState?.finishedAt;
     if (userId == null || finishedAt == null) return false;

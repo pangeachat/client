@@ -46,7 +46,8 @@ class ActivityFinishedStatusMessage extends StatelessWidget {
                     child: _WaitSection(
                       // A discussion never waits for others: each student
                       // ends their own seat.
-                      waitsForOthers: !(room.activityMode?.endsPerSeat ?? false),
+                      waitsForOthers:
+                          !(room.activityMode?.endsPerSeat ?? false),
                       onContinue: () => showFutureLoadingDialog(
                         context: context,
                         future: room.continueActivity,

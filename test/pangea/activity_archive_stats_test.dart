@@ -198,7 +198,11 @@ void main() {
       Event(
         type: PangeaEventTypes.activitySummary,
         content: {
-          ownUserId: [construct('café', 'vocab'), construct('Tense', 'morph')],
+          ownUserId: [
+            construct('café', 'vocab'),
+            construct('leche', 'vocab'),
+            construct('Tense', 'morph'),
+          ],
         },
         stateKey: 'analytics:$ownUserId',
         senderId: ownUserId,
@@ -210,7 +214,9 @@ void main() {
     await pump(tester, room);
 
     expect(find.text('B1'), findsOneWidget);
-    expect(find.text('20 XP'), findsOneWidget);
+    // Two vocab items and one grammar item, from the learner's own slot.
+    expect(find.text('2'), findsOneWidget);
+    expect(find.text('1'), findsOneWidget);
   });
 
   testWidgets(

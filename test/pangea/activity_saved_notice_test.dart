@@ -41,23 +41,39 @@ import 'courses/course_missions_fixtures.dart';
 import 'fake_pangea_controller.dart';
 import 'get_test_client.dart';
 
-/// What the end card reads off the activity chat controller: the summary to
-/// show. The real controller recomputes it from room state; this one holds it.
+/// What the end card reads off the activity chat controller: its room, the
+/// learner's card to show and the picked participant. The real controller
+/// recomputes the card from room state; this one holds it.
 class _FakeActivityChatController implements ActivityChatController {
+  _FakeActivityChatController(this.room);
+
+  @override
+  final Room room;
+
   @override
   final ValueNotifier<ActivitySummaryView> summaryView = ValueNotifier(
     ActivitySummaryView(
-      summary: ActivitySummaryResponseModel(
-        participants: const [],
-        summary: 'Well played.',
-      ),
-      isLoading: false,
-      hasFailed: false,
-      updateFailed: false,
-      canRequest: false,
-      loadingDeadline: null,
+      cards: [
+        ActivitySummaryCardView(
+          userId: '@test:fakeServer.notExisting',
+          participant: ParticipantSummaryModel(
+            participantId: '@test:fakeServer.notExisting',
+            feedback: 'Well played.',
+            cefrLevel: 'A1',
+            superlatives: const [],
+          ),
+          isLoading: false,
+          hasFailed: false,
+          updateFailed: false,
+          canRequest: false,
+          loadingDeadline: null,
+        ),
+      ],
     ),
   );
+
+  @override
+  final ValueNotifier<ActivityRoleModel?> highlightedRole = ValueNotifier(null);
 
   @override
   dynamic noSuchMethod(Invocation invocation) => null;
@@ -72,8 +88,8 @@ class _FakeChatController implements ChatController {
   final Room room;
 
   @override
-  final ActivityChatController activityController =
-      _FakeActivityChatController();
+  late final ActivityChatController activityController =
+      _FakeActivityChatController(room);
 
   // `State` mixes in Diagnosticable, whose toString takes a named argument
   // that noSuchMethod can't cover.

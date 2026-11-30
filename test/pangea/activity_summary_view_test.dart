@@ -14,6 +14,7 @@ import 'package:fluffychat/features/activity_sessions/activity_summary_response_
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'fake_pangea_controller.dart';
 import 'get_test_client.dart';
@@ -910,6 +911,43 @@ void main() {
         sender: coursemate,
         at: DateTime.utc(2026).add(const Duration(minutes: 1)),
       );
+      expect(room.needsOwnActivityAnalytics, isFalse);
+    });
+
+    test('a discussion shows no summary, so ending a seat writes none', () {
+      final room = Room(
+        id: roomId,
+        client: client,
+        membership: Membership.join,
+      );
+      setState(
+        room,
+        EventTypes.RoomCreate,
+        '',
+        {
+          'type': '${PangeaRoomTypes.activitySession}:discussion-1',
+          'pangea.discussion': {'course_id': '!course:example.org'},
+        },
+        sender: bot,
+        at: DateTime.utc(2026),
+      );
+      setState(
+        room,
+        PangeaEventTypes.activityRole,
+        '',
+        ActivityRolesModel({
+          'participant:$learner': ActivityRoleModel(
+            id: 'participant',
+            userId: learner,
+            role: 'participant',
+            finishedAt: DateTime.utc(2026),
+          ),
+        }).toJson(),
+        sender: bot,
+        at: DateTime.utc(2026),
+      );
+
+      expect(room.hasCompletedRole, isTrue);
       expect(room.needsOwnActivityAnalytics, isFalse);
     });
   });
