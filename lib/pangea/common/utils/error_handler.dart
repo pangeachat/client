@@ -13,6 +13,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
+import 'package:fluffychat/pangea/common/utils/repeated_error_counter.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 
 class ErrorHandler {
@@ -77,21 +78,58 @@ class ErrorHandler {
   /// The sink for an error no caller handled: [PlatformDispatcher.onError]
   /// off web, the zone [runGuarded] opens on web.
   static void onUncaughtError(Object e, StackTrace s) =>
-      logError(e: e, s: s, data: {});
+      _logUnhandledError(e, s);
 
   /// The [FlutterError.onError] sink. Overriding the default sink must not
   /// drop [FlutterError.presentError]: without it a debug build discards
   /// every framework error — no console output, no `flutter run` log line —
   /// and a rendering bug thrown on every frame produces nothing anywhere a
   /// developer looks (#8677). Release builds skip it, so their surfacing is
-  /// exactly what it was: [logError] alone.
+  /// exactly what it was: the Sentry report alone.
+  ///
+  /// [report] is whether this build reports framework errors to Sentry. Tests
+  /// set it, because the suite runs as a debug desktop build, which does not.
   @visibleForTesting
-  static Future<void> onFlutterError(FlutterErrorDetails details) async {
+  static Future<void> onFlutterError(
+    FlutterErrorDetails details, {
+    @visibleForTesting bool? report,
+  }) async {
     if (kDebugMode) FlutterError.presentError(details);
-    if (!kDebugMode || PlatformInfos.isMobile) {
-      await logError(e: details.exception, s: details.stack, data: {});
+    if (report ?? (!kDebugMode || PlatformInfos.isMobile)) {
+      await _logUnhandledError(details.exception, details.stack);
     }
   }
+
+  /// How many times each error has reached [onUncaughtError] or
+  /// [onFlutterError] this session.
+  static final _unhandledErrorCounts = RepeatedErrorCounter();
+
+  static const String _repeatCountTag = 'repeat_count';
+
+  /// [logError] for an error no caller handled, capped for one that repeats.
+  /// A broken renderer throws the same error on every frame: one staging tab
+  /// sent 165,427 events in 3.5 days and used up the org's Sentry quota
+  /// (CLIENT-EZG, #9887). The first report carries the signal, so only the
+  /// 1st, 10th, 100th, … occurrence is reported, each repeat with its count.
+  static Future<void> _logUnhandledError(Object e, StackTrace? s) async {
+    // Checked before counting, so an occurrence that is never reported does
+    // not move a later one off its report.
+    if (!shouldReport(e)) return;
+    final occurrences = _unhandledErrorCounts.record(e, s);
+    // silent-ok: a repeat between powers of ten is counted, not reported; the
+    // next report carries the count.
+    if (!RepeatedErrorCounter.isReported(occurrences)) return;
+    await logError(
+      e: e,
+      s: s,
+      data: {},
+      tags: occurrences == 1 ? null : {_repeatCountTag: '$occurrences'},
+    );
+  }
+
+  @visibleForTesting
+  static void resetUnhandledErrorCountsForTest() =>
+      _unhandledErrorCounts.clear();
 
   /// Puts [Environment.sentryBuildTags] on the global scope, so every event
   /// says which build produced it — including the native crashes and app-start
