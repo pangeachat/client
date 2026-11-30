@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
+import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/settings/protected_courses/protected_course_name.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -16,7 +17,7 @@ class ManagedByTiles extends StatefulWidget {
 }
 
 class _ManagedByTilesState extends State<ManagedByTiles> {
-  List<String> _managedBy = const [];
+  Map<String, String> _managedBy = const {};
 
   @override
   void initState() {
@@ -27,7 +28,9 @@ class _ManagedByTilesState extends State<ManagedByTiles> {
   Future<void> _load() async {
     try {
       final status = await Matrix.of(context).client.protectedCourseStatus();
-      if (mounted) setState(() => _managedBy = status.managedBy);
+      if (!mounted || status.managedBy.isEmpty) return;
+      final names = await protectedCourseNames(context, status.managedBy);
+      if (mounted) setState(() => _managedBy = names);
     } catch (e, s) {
       // The line is informational: without the read it is left out, and the
       // failure is reported.
@@ -39,10 +42,10 @@ class _ManagedByTilesState extends State<ManagedByTiles> {
   Widget build(BuildContext context) => Column(
     mainAxisSize: MainAxisSize.min,
     children: [
-      for (final roomId in _managedBy)
+      for (final name in _managedBy.values)
         ListTile(
           leading: const Icon(Icons.shield_outlined),
-          title: Text(managedByLabel(context, roomId)),
+          title: Text(managedByLabel(L10n.of(context), name)),
         ),
     ],
   );

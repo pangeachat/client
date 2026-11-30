@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/features/tutorials/tutorial_seen_backfill.dart';
+import 'package:fluffychat/features/tutorials/tutorial_sequences.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/settings/protected_courses/protected_course_name.dart';
@@ -27,10 +28,18 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _show());
   }
 
+  /// Gives way to the world-map greeting, as the role prompt does; nothing
+  /// is lost, since the server keeps each ask and graduation until answered.
+  bool get _orientationRunningOrAboutToStart {
+    final tutorials = MatrixState.tutorialOverlayController;
+    return tutorials.hasActiveSequence ||
+        TutorialSequences.worldOrientationSequence.any(tutorials.isPending);
+  }
+
   Future<void> _show() async {
     // After the first sync, so course names are the rooms' own.
     await TutorialSeenBackfill.instance.ensureResolved();
-    if (!mounted) return;
+    if (!mounted || _orientationRunningOrAboutToStart) return;
     final client = Matrix.of(context).client;
     final ProtectedCourseStatus status;
     try {
@@ -39,6 +48,12 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
       ErrorHandler.logError(e: e, s: s, data: {});
       return;
     }
+    if (status.graduations.isEmpty && status.asked.isEmpty) return;
+    if (!mounted) return;
+    final names = await protectedCourseNames(context, [
+      ...status.graduations,
+      ...status.asked,
+    ]);
 
     for (final roomId in status.graduations) {
       if (!mounted) return;
@@ -46,7 +61,7 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
       final result = await showOkAlertDialog(
         context: context,
         title: l10n.graduatedTitle,
-        message: protectedCourseName(context, roomId),
+        message: names[roomId],
         okLabel: l10n.continueText,
       );
       if (result != OkCancelResult.ok || !mounted) continue;
@@ -61,9 +76,7 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
       final l10n = L10n.of(context);
       final result = await showOkCancelAlertDialog(
         context: context,
-        title: l10n.protectedAskedToManage(
-          protectedCourseName(context, roomId),
-        ),
+        title: l10n.protectedAskedToManage(names[roomId]!),
         okLabel: l10n.accept,
         cancelLabel: l10n.decline,
       );
