@@ -73,7 +73,7 @@ void main() {
 
   setUp(() {
     MatrixState.pangeaController = _FakePangeaController();
-    igc = IgcController((_) {}, () {});
+    igc = IgcController((_) {}, () {}, composerText: () => 'eins zwei');
   });
 
   tearDown(() => igc.dispose());
