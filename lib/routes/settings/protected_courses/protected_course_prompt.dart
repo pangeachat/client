@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:matrix/matrix.dart';
+
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/features/protected_courses/run_when_unblocked.dart';
 import 'package:fluffychat/features/tutorials/tutorial_seen_backfill.dart';
@@ -50,15 +52,6 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
     // tutorial seen-flags are the account's.
     await TutorialSeenBackfill.instance.ensureResolved();
     if (!mounted) return;
-    _gate = RunWhenUnblocked(
-      blocked: () => !mounted || _orientationRunningOrAboutToStart,
-      retry: MatrixState.tutorialOverlayController.sequenceEnded,
-      run: _show,
-    )..start();
-  }
-
-  Future<void> _show() async {
-    if (!mounted) return;
     final client = Matrix.of(context).client;
     final ProtectedCourseStatus status;
     try {
@@ -73,7 +66,21 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
       ...status.graduations,
       ...status.asked,
     ]);
+    if (!mounted) return;
+    // Decided after the reads, at the moment the first dialog would open, so
+    // a tutorial that started meanwhile is waited for, not covered.
+    _gate = RunWhenUnblocked(
+      blocked: () => !mounted || _orientationRunningOrAboutToStart,
+      retry: MatrixState.tutorialOverlayController.sequenceEnded,
+      run: () => _show(client, status, names),
+    )..start();
+  }
 
+  Future<void> _show(
+    Client client,
+    ProtectedCourseStatus status,
+    Map<String, String> names,
+  ) async {
     for (final roomId in status.graduations) {
       if (!mounted) return;
       final l10n = L10n.of(context);
