@@ -65,7 +65,9 @@ void _logError(Object e, StackTrace s) => ErrorHandler.logError(
 /// after sign-in: opens a stored seat invitation and shows what happened.
 /// Mounted by the workspace shell, so it runs exactly when signed in with the
 /// map up. Waits while a coded join is in progress on screen, and tries
-/// again on every workspace navigation. Renders nothing.
+/// again on every workspace navigation and whenever the `/` guard stores an
+/// invitation (PendingClaimsFlow.pendingSignal), since that landing can
+/// leave the URL unchanged. Renders nothing.
 ///
 /// No choreo call waits for it: the module already claims an invitation
 /// whose address the account has verified when the account signs in, and
@@ -84,6 +86,7 @@ class _PendingClaimsConsumerState extends State<PendingClaimsConsumer> {
   @override
   void initState() {
     super.initState();
+    PendingClaimsFlow.pendingSignal.addListener(_tryConsume);
     _tryConsume();
   }
 
@@ -93,8 +96,18 @@ class _PendingClaimsConsumerState extends State<PendingClaimsConsumer> {
     if (oldWidget.uri != widget.uri) _tryConsume();
   }
 
+  @override
+  void dispose() {
+    PendingClaimsFlow.pendingSignal.removeListener(_tryConsume);
+    super.dispose();
+  }
+
+  /// Post-frame, so the open runs against a built shell. The signal can
+  /// arrive on an idle app, where no frame is coming to run the callback, so
+  /// one is requested.
   void _tryConsume() {
     WidgetsBinding.instance.addPostFrameCallback((_) => _consume());
+    WidgetsBinding.instance.ensureVisualUpdate();
   }
 
   Future<void> _consume() async {

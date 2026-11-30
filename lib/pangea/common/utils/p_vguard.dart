@@ -10,6 +10,7 @@ import 'package:fluffychat/features/navigation/route_paths.dart';
 import 'package:fluffychat/features/navigation/user_id_url.dart';
 import 'package:fluffychat/features/shared_signin/shared_signin_web.dart';
 import 'package:fluffychat/features/student_invitations/pending_claims.dart';
+import 'package:fluffychat/features/student_invitations/pending_claims_flow.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../controllers/pangea_controller.dart';
 
@@ -67,13 +68,15 @@ class PAuthGaurd {
   /// Returns the location without `inv` (the redirect re-runs on it), or null
   /// when [uri] has none. A different invitation replaces a stored one; a
   /// malformed id is dropped. It is opened once after sign-in
-  /// (PendingClaimsConsumer).
+  /// (PendingClaimsConsumer), which the signal wakes when it is already
+  /// mounted and the landing changes nothing it watches.
   static Future<String?> stashInvitation(Uri uri) async {
     final location = PRoutes.locationWithoutInvitation(uri);
     if (location == null) return null;
     final id = PRoutes.invitationIdIn(uri);
     if (id != null) {
       await SpaceCodeRepo.setPendingInvitation(PendingInvitation(id));
+      PendingClaimsFlow.signalPending();
     }
     return location;
   }

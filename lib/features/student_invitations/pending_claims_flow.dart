@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/features/student_invitations/student_invitation_api.dart';
 
@@ -51,6 +53,14 @@ class PendingClaimsFlow {
   /// Whether a stored invitation is waiting to be opened.
   static bool get hasPendingClaim => SpaceCodeRepo.pendingInvitation != null;
 
+  /// Fires when the `/` guard has just stored an invitation, so a consumer
+  /// that is already mounted opens it even when the landing left the URL as
+  /// it was: `/?inv=<id>` opened while on `/` strips back to `/`, which no
+  /// navigation follows (the same trigger as DmInviteController's).
+  static final ChangeNotifier pendingSignal = _Signal();
+
+  static void signalPending() => (pendingSignal as _Signal).fire();
+
   /// The invitation a class link carried (`?inv=`), if one is waiting.
   Future<void> consumeInvitation() async {
     final pending = SpaceCodeRepo.pendingInvitation;
@@ -93,4 +103,8 @@ class PendingClaimsFlow {
       notify(const ClaimNotice(ClaimNoticeKind.failed));
     }
   }
+}
+
+class _Signal extends ChangeNotifier {
+  void fire() => notifyListeners();
 }

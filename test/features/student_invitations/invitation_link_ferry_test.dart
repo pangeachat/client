@@ -12,6 +12,7 @@ import 'package:fluffychat/features/navigation/legacy_redirects.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/route_paths.dart';
 import 'package:fluffychat/features/student_invitations/pending_claims.dart';
+import 'package:fluffychat/features/student_invitations/pending_claims_flow.dart';
 import 'package:fluffychat/pangea/common/constants/local.key.dart';
 import 'package:fluffychat/pangea/common/utils/p_vguard.dart';
 
@@ -127,6 +128,40 @@ void main() {
       );
       expect(SpaceCodeRepo.pendingInvitation, isNull);
     });
+
+    test(
+      'storing an invitation signals the consumer; nothing else does',
+      () async {
+        var fired = 0;
+        void count() => fired++;
+        PendingClaimsFlow.pendingSignal.addListener(count);
+        addTearDown(
+          () => PendingClaimsFlow.pendingSignal.removeListener(count),
+        );
+
+        await PAuthGaurd.stashInvitation(Uri.parse(PRoutes.joinWithCode(code)));
+        await PAuthGaurd.stashInvitation(Uri.parse('/?inv=not%20an%20id'));
+        expect(fired, 0, reason: 'no invitation was stored');
+
+        // `/?inv=<id>` strips back to `/`, so no navigation follows it.
+        expect(await PAuthGaurd.stashInvitation(Uri.parse('/?inv=$inv')), '/');
+        expect(fired, 1);
+        expect(SpaceCodeRepo.pendingInvitation?.invitationId, inv);
+      },
+    );
+
+    test(
+      'an encoded inv key is stripped and stored like a plain one',
+      () async {
+        // Uri normalizes `%69nv` to `inv` in the raw query, so stripping the
+        // key and reading the id agree on it.
+        final stripped = await PAuthGaurd.stashInvitation(
+          Uri.parse('/?%69nv=$inv&left=chats'),
+        );
+        expect(stripped, '/?left=chats');
+        expect(SpaceCodeRepo.pendingInvitation?.invitationId, inv);
+      },
+    );
 
     test('a different invitation replaces the stored one', () async {
       await SpaceCodeRepo.setPendingInvitation(const PendingInvitation(inv));
