@@ -72,16 +72,15 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
     final client = _client = Matrix.of(context).client;
     final userId = client.userID;
     if (userId == null) return;
-    _syncs = client.onSync.stream.listen((update) {
-      if (removedFromCourseChats(update, userId)) _courseChatsTurnedOff();
-      if (touchesProtectedStatus(
-        update,
-        userId,
-        (roomId) => client.getRoomById(roomId)?.isSpace,
-      )) {
-        _refresh();
-      }
-    });
+    _syncs = client.onSync.stream
+        .where(
+          (update) => touchesProtectedStatus(
+            update,
+            userId,
+            (roomId) => client.getRoomById(roomId)?.isSpace,
+          ),
+        )
+        .listen((_) => _refresh());
     // Every read lands in the store, whoever asked for it, so the prompt
     // queues from there: a read that ran behind another one is not lost.
     ProtectedCourseStatusStore.instance.addListener(_onStatus);
@@ -104,8 +103,11 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
     final userId = client.userID!;
     final status = ProtectedCourseStatusStore.instance.statusOf(userId);
     if (status == null) return;
-    if (status.courseChatsAllowed == true || status.managedBy.isEmpty) {
-      _courseChatsNoticeQueued = false;
+    // Read from the state, not from the leaves the turn-off made, so a turn-off
+    // that happened while the app was closed is told too.
+    if (status.courseChatsAllowed == false && status.managedBy.isNotEmpty) {
+      _courseChatsTurnedOff();
+    } else if (status.courseChatsAllowed == true || status.managedBy.isEmpty) {
       // Not awaited: the asks and graduations below never wait on storage.
       unawaited(
         CourseChatsNoticeRepo.clear(userId).catchError(
@@ -138,18 +140,19 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
 
   final List<Future<void> Function()> _steps = [];
 
-  bool _courseChatsNoticeQueued = false;
-
-  /// Once per turn-off: the teacher's turn-off takes the student out of each
-  /// course chat, one leave per room, and they are told once.
+  /// Once per turn-off: the teacher's turn-off takes the student out of the
+  /// course's chats, and they are told once. Marked told only as the dialog
+  /// opens, so an app closed while it waited tells them next time.
   Future<void> _courseChatsTurnedOff() async {
     final userId = _client?.userID;
-    if (userId == null || _courseChatsNoticeQueued) return;
-    _courseChatsNoticeQueued = true;
+    if (userId == null) return;
     if (await CourseChatsNoticeRepo.told(userId)) return;
-    await CourseChatsNoticeRepo.markTold(userId);
     if (!mounted) return;
     _steps.add(() async {
+      // Checked again as it opens: several reads can queue it before the
+      // first one is shown.
+      if (!mounted || await CourseChatsNoticeRepo.told(userId)) return;
+      await CourseChatsNoticeRepo.markTold(userId);
       if (!mounted) return;
       await showOkAlertDialog(
         context: context,

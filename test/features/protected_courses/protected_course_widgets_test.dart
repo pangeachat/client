@@ -15,6 +15,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
 import 'package:fluffychat/features/join_codes/space_code_controller.dart';
+import 'package:fluffychat/features/protected_courses/course_chats_notice_repo.dart';
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/features/tutorials/tutorial_enum.dart';
 import 'package:fluffychat/features/tutorials/tutorial_overlay_controller.dart';
@@ -795,6 +796,43 @@ void main() {
       takenOut(chatB);
       await settle(tester);
       expect(find.text(notice), findsOneWidget);
+    });
+
+    testWidgets('a turn-off while the app was closed is told on open', (
+      tester,
+    ) async {
+      server.mine = controls(courseChats: false);
+      await open(tester, const ProtectedCoursePrompt());
+      expect(find.text(notice), findsOneWidget);
+    });
+
+    testWidgets('not marked told while waiting behind a tutorial', (
+      tester,
+    ) async {
+      final tour = [TutorialEnum.appTour];
+      tutorials.requestSequence(tour);
+      server.mine = controls(courseChats: false);
+      await open(tester, const ProtectedCoursePrompt());
+      expect(find.text(notice), findsNothing);
+      expect(
+        await tester.runAsync(() => CourseChatsNoticeRepo.told(client.userID!)),
+        isFalse,
+      );
+    });
+
+    testWidgets('told once even when several reads queued it', (tester) async {
+      final tour = [TutorialEnum.appTour];
+      tutorials.requestSequence(tour);
+      server.mine = controls(courseChats: false);
+      await open(tester, const ProtectedCoursePrompt());
+      takenOut(chatA);
+      await settle(tester);
+
+      tutorials.releaseSequence(tour);
+      await settle(tester);
+      expect(find.text(notice), findsOneWidget);
+      await tap(tester, 'Close');
+      expect(find.text(notice), findsNothing);
     });
 
     testWidgets('not told again on the next launch', (tester) async {

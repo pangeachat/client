@@ -104,26 +104,3 @@ bool touchesProtectedStatus(
   }
   return false;
 }
-
-/// Whether [update] carries the account leaving a course room because its
-/// teacher turned off "Course chats and sessions": the controls' own leave,
-/// marked `org.pangea.removed_by`.
-bool removedFromCourseChats(SyncUpdate update, String userId) {
-  bool marked(Iterable<StrippedStateEvent> events) => events.any(
-    (e) =>
-        e.type == EventTypes.RoomMember &&
-        e.stateKey == userId &&
-        e.content['membership'] == 'leave' &&
-        e.content['org.pangea.removed_by'] == 'in_course.other_courses',
-  );
-
-  final rooms = update.rooms;
-  if (rooms == null) return false;
-  for (final room in (rooms.leave ?? {}).values) {
-    if (marked([...?room.state, ...?room.timeline?.events])) return true;
-  }
-  for (final room in (rooms.join ?? {}).values) {
-    if (marked([...?room.state, ...?room.timeline?.events])) return true;
-  }
-  return false;
-}
