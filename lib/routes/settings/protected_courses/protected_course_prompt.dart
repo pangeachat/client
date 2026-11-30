@@ -67,54 +67,65 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
       ...status.asked,
     ]);
     if (!mounted) return;
-    // Decided after the reads, at the moment the first dialog would open, so
-    // a tutorial that started meanwhile is waited for, not covered.
+    _steps = [
+      for (final roomId in status.graduations)
+        () => _graduated(client, roomId, names[roomId]!),
+      for (final roomId in status.asked)
+        () => _asked(client, roomId, names[roomId]!),
+    ];
+    _next();
+  }
+
+  List<Future<void> Function()> _steps = [];
+
+  /// Each dialog waits its own turn, decided when it would open: a tutorial
+  /// that started during the reads or an earlier dialog is waited for, not
+  /// covered.
+  void _next() {
+    _gate?.dispose();
+    _gate = null;
+    if (!mounted || _steps.isEmpty) return;
     _gate = RunWhenUnblocked(
       blocked: () => !mounted || _orientationRunningOrAboutToStart,
       retry: MatrixState.tutorialOverlayController.sequenceEnded,
-      run: () => _show(client, status, names),
+      run: () async {
+        await _steps.removeAt(0)();
+        _next();
+      },
     )..start();
   }
 
-  Future<void> _show(
-    Client client,
-    ProtectedCourseStatus status,
-    Map<String, String> names,
-  ) async {
-    for (final roomId in status.graduations) {
-      if (!mounted) return;
-      final l10n = L10n.of(context);
-      final result = await showOkAlertDialog(
-        context: context,
-        title: l10n.graduatedTitle,
-        message: names[roomId],
-        okLabel: l10n.continueText,
-      );
-      if (result != OkCancelResult.ok || !mounted) continue;
-      await showFutureLoadingDialog(
-        context: context,
-        future: () => client.markGraduationSeen(roomId),
-      );
-    }
+  Future<void> _graduated(Client client, String roomId, String name) async {
+    if (!mounted) return;
+    final l10n = L10n.of(context);
+    final result = await showOkAlertDialog(
+      context: context,
+      title: l10n.graduatedTitle,
+      message: name,
+      okLabel: l10n.continueText,
+    );
+    if (result != OkCancelResult.ok || !mounted) return;
+    await showFutureLoadingDialog(
+      context: context,
+      future: () => client.markGraduationSeen(roomId),
+    );
+  }
 
-    for (final roomId in status.asked) {
-      if (!mounted) return;
-      final l10n = L10n.of(context);
-      final result = await showOkCancelAlertDialog(
-        context: context,
-        title: l10n.protectedAskedToManage(names[roomId]!),
-        okLabel: l10n.accept,
-        cancelLabel: l10n.decline,
-      );
-      if (result == null || !mounted) continue;
-      await showFutureLoadingDialog(
-        context: context,
-        future: () => client.answerManagement(
-          roomId,
-          accept: result == OkCancelResult.ok,
-        ),
-      );
-    }
+  Future<void> _asked(Client client, String roomId, String name) async {
+    if (!mounted) return;
+    final l10n = L10n.of(context);
+    final result = await showOkCancelAlertDialog(
+      context: context,
+      title: l10n.protectedAskedToManage(name),
+      okLabel: l10n.accept,
+      cancelLabel: l10n.decline,
+    );
+    if (result == null || !mounted) return;
+    await showFutureLoadingDialog(
+      context: context,
+      future: () =>
+          client.answerManagement(roomId, accept: result == OkCancelResult.ok),
+    );
   }
 
   @override

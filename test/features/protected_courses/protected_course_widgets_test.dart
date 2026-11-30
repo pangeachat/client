@@ -289,6 +289,30 @@ void main() {
       expect(server.posts, isEmpty);
     });
 
+    testWidgets('a tutorial that starts between dialogs is waited for', (
+      tester,
+    ) async {
+      server.mine = {
+        'graduations': [
+          {'room_id': course, 'graduated_by': '@t:x', 'graduated_at_ms': 1},
+        ],
+        'asked': [
+          {'room_id': course},
+        ],
+      };
+      final tour = [TutorialEnum.appTour];
+      await open(tester, const ProtectedCoursePrompt());
+      expect(find.text('Graduated'), findsOneWidget);
+
+      tutorials.requestSequence(tour);
+      await tap(tester, 'Continue');
+      expect(find.text(asked), findsNothing);
+
+      tutorials.releaseSequence(tour);
+      await settle(tester);
+      expect(find.text(asked), findsOneWidget);
+    });
+
     testWidgets('nothing asked or graduated shows nothing', (tester) async {
       server.mine = {'courses': [], 'graduations': [], 'asked': []};
       await open(tester, const ProtectedCoursePrompt());
