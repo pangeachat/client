@@ -17,6 +17,7 @@ import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
 import 'package:fluffychat/features/join_codes/space_code_controller.dart';
 import 'package:fluffychat/features/protected_courses/course_chats_notice_repo.dart';
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
+import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/features/tutorials/tutorial_enum.dart';
 import 'package:fluffychat/features/tutorials/tutorial_overlay_controller.dart';
 import 'package:fluffychat/features/tutorials/tutorial_seen_backfill.dart';
@@ -113,6 +114,9 @@ class _Server extends http.BaseClient {
 
   /// When set, a class-code join is refused with this control.
   String? refuseCode;
+
+  /// When set, the refusal says whose teacher refused.
+  String? refuseCodeBy;
   final List<(String, Object?)> posts = [];
 
   /// When set, every room join is refused with this control.
@@ -150,6 +154,7 @@ class _Server extends http.BaseClient {
               'errcode': 'M_FORBIDDEN',
               'error': 'Not allowed by the course that manages this account',
               'org.pangea.control': codeRefusal,
+              if (refuseCodeBy != null) 'org.pangea.control_by': refuseCodeBy,
             }),
           ),
         ),
@@ -554,6 +559,70 @@ void main() {
       SpaceCodeController.joinErrorMessage(context, result.asError!.error),
       'Your teacher has turned off joining other courses outside this course.',
     );
+  });
+
+  group('whose teacher refused', () {
+    // A student managed by two courses, refused by the other person's.
+    setUp(() {
+      ProtectedCourseStatusStore.instance.debugSet(
+        client.userID!,
+        const ProtectedCourseStatus(managedBy: [course]),
+      );
+    });
+
+    Future<String> joinRefused(WidgetTester tester, String? by) async {
+      late BuildContext context;
+      await open(
+        tester,
+        Builder(
+          builder: (c) {
+            context = c;
+            return const SizedBox();
+          },
+        ),
+      );
+      server
+        ..refuseCode = 'outside.dms'
+        ..refuseCodeBy = by;
+      final result = (await tester.runAsync(
+        () => SpaceCodeController.joinSpaceWithCode(
+          'abc1234',
+          client: client,
+          showLoading: false,
+        ),
+      ))!;
+      return SpaceCodeController.joinErrorMessage(
+        context,
+        result.asError!.error,
+      );
+    }
+
+    testWidgets('them: the other person\'s teacher, though managed too', (
+      tester,
+    ) async {
+      expect(
+        await joinRefused(tester, 'them'),
+        "This person's teacher has turned off messages.",
+      );
+    });
+
+    testWidgets('you: their own teacher', (tester) async {
+      ProtectedCourseStatusStore.instance.debugSet(
+        client.userID!,
+        const ProtectedCourseStatus(),
+      );
+      expect(
+        await joinRefused(tester, 'you'),
+        'Your teacher has turned off messages outside this course.',
+      );
+    });
+
+    testWidgets('not said: their own management decides', (tester) async {
+      expect(
+        await joinRefused(tester, null),
+        'Your teacher has turned off messages outside this course.',
+      );
+    });
   });
 
   testWidgets('someone no course manages reads the other person\'s teacher', (

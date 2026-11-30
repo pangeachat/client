@@ -14,9 +14,15 @@ import 'package:fluffychat/l10n/l10n.dart';
 class ProtectedRefusal {
   static const String controlField = 'org.pangea.control';
 
+  static const String controlByField = 'org.pangea.control_by';
+
   final String control;
 
-  const ProtectedRefusal(this.control);
+  /// Whose teacher's control refused: `you` (the account that met it) or
+  /// `them` (the other person). Null when the server did not say.
+  final String? controlBy;
+
+  const ProtectedRefusal(this.control, {this.controlBy});
 
   /// A Synapse module route answered outside the SDK: its body as the
   /// [MatrixException] the rest of the app reads refusals from, when it is a
@@ -40,20 +46,28 @@ class ProtectedRefusal {
     }
     final control = error.raw[controlField];
     if (control is! String) return null;
-    return ProtectedRefusal(control);
+    final by = error.raw[controlByField];
+    return ProtectedRefusal(control, controlBy: by is String ? by : null);
   }
 
   /// The refusal in the app language, for the account [viewer] that met it.
-  /// The managed student reads their teacher's control: outside the course
-  /// names where, inside it ends at what is off (the dashboard's control
-  /// names). Someone no course manages was refused because the OTHER person
-  /// is managed, so they read that person's teacher's. Until `/mine` has been
-  /// read the student's wording is used. A control this client does not know
-  /// reads as unavailable rather than the server's text.
+  /// Whoever's teacher refused, as the server says ([controlBy]): `you` reads
+  /// "Your teacher has turned off ..." (outside the course naming where,
+  /// inside ending at what is off, as the dashboard names the controls);
+  /// `them` reads "This person's teacher has turned off ...". A student in
+  /// two courses can be refused by the other person's teacher though they are
+  /// managed too, so only when the server does not say does the viewer's own
+  /// management decide: someone no course manages reads the other person's
+  /// teacher, and until `/mine` has been read the student's wording is used.
+  /// A control this client does not know reads as unavailable rather than
+  /// the server's text.
   String message(L10n l10n, {required String? viewer}) {
     if (control == 'unavailable') return l10n.protectedUnavailable;
-    final outsider =
-        ProtectedCourseStatusStore.instance.isManaged(viewer) == false;
+    final outsider = switch (controlBy) {
+      'them' => true,
+      'you' => false,
+      _ => ProtectedCourseStatusStore.instance.isManaged(viewer) == false,
+    };
     return switch (control) {
       'outside.dms' ||
       'in_course.dms' when outsider => l10n.protectedRefusedTheirMessages,
