@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
+import 'package:fluffychat/features/protected_courses/run_when_unblocked.dart';
 import 'package:fluffychat/features/tutorials/tutorial_seen_backfill.dart';
 import 'package:fluffychat/features/tutorials/tutorial_sequences.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -22,24 +23,42 @@ class ProtectedCoursePrompt extends StatefulWidget {
 }
 
 class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
+  RunWhenUnblocked? _gate;
+
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _show());
+    WidgetsBinding.instance.addPostFrameCallback((_) => _start());
   }
 
-  /// Gives way to the world-map greeting, as the role prompt does; nothing
-  /// is lost, since the server keeps each ask and graduation until answered.
+  @override
+  void dispose() {
+    _gate?.dispose();
+    super.dispose();
+  }
+
+  /// Gives way to the world-map greeting and any tutorial running, then shows
+  /// once it ends: a brand-new student is the one most likely to be in it.
   bool get _orientationRunningOrAboutToStart {
     final tutorials = MatrixState.tutorialOverlayController;
     return tutorials.hasActiveSequence ||
         TutorialSequences.worldOrientationSequence.any(tutorials.isPending);
   }
 
-  Future<void> _show() async {
-    // After the first sync, so course names are the rooms' own.
+  Future<void> _start() async {
+    // After the first sync, so course names are the rooms' own and the
+    // tutorial seen-flags are the account's.
     await TutorialSeenBackfill.instance.ensureResolved();
-    if (!mounted || _orientationRunningOrAboutToStart) return;
+    if (!mounted) return;
+    _gate = RunWhenUnblocked(
+      blocked: () => !mounted || _orientationRunningOrAboutToStart,
+      retry: MatrixState.tutorialOverlayController.sequenceEnded,
+      run: _show,
+    )..start();
+  }
+
+  Future<void> _show() async {
+    if (!mounted) return;
     final client = Matrix.of(context).client;
     final ProtectedCourseStatus status;
     try {
