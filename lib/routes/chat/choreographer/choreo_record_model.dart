@@ -258,6 +258,8 @@ class ChoreoRecordModel {
     );
   }
 
+  void addLearnerEdit({required String before, required String after}) {}
+
   void addPastedString(String value) => _pastedStrings.add(value);
   void addSuggestionString(String value) => _suggestionStrings.add(value);
 }

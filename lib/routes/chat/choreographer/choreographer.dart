@@ -89,6 +89,7 @@ class Choreographer extends ChangeNotifier {
       () {
         _igcErrorBackoff = ChoreoConstants.defaultErrorBackoffSeconds;
       },
+      composerText: () => textController.text,
     );
 
     orchestratorController = OrchestratorController(room: room);

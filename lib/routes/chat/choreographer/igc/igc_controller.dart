@@ -19,7 +19,19 @@ import 'package:fluffychat/widgets/matrix.dart';
 class IgcController {
   final Function(Object) onError;
   final VoidCallback onFetch;
-  IgcController(this.onError, this.onFetch);
+
+  /// The composer's text as it is now.
+  final String Function() composerText;
+
+  final Future<Result<IGCResponseModel>> Function(IGCRequestModel) _fetch;
+
+  /// [fetch] stands in for the network in tests; the app leaves it unset.
+  IgcController(
+    this.onError,
+    this.onFetch, {
+    required this.composerText,
+    Future<Result<IGCResponseModel>> Function(IGCRequestModel)? fetch,
+  }) : _fetch = fetch ?? IgcRepo.instance.get;
 
   bool _isFetching = false;
   String? _currentText;
@@ -310,7 +322,7 @@ class IgcController {
     if (_isFetching) return;
 
     final request = _igcRequest(text, prevMessages);
-    await _fetchIGC(request);
+    await fetchIGC(request);
   }
 
   /// Re-runs IGC with user feedback about the previous response.
@@ -358,27 +370,26 @@ class IgcController {
     debugPrint('requestWithFeedback.hashCode: ${requestWithFeedback.hashCode}');
     debugPrint('_lastRequest.hashCode: ${lastRequest.hashCode}');
     debugPrint('Calling IgcRepo.get...');
-    return _fetchIGC(requestWithFeedback);
+    return fetchIGC(requestWithFeedback);
   }
 
-  Future<bool> _fetchIGC(IGCRequestModel request) async {
+  @visibleForTesting
+  Future<bool> fetchIGC(IGCRequestModel request) async {
     _isFetching = true;
     _lastRequest = request;
 
-    final res = await IgcRepo.instance
-        .get(request)
-        .timeout(
-          const Duration(seconds: 10),
-          onTimeout: () {
-            return Result.error(
-              TimeoutException(
-                request.feedback.isNotEmpty
-                    ? 'IGC feedback request timed out'
-                    : 'IGC request timed out',
-              ),
-            );
-          },
+    final res = await _fetch(request).timeout(
+      const Duration(seconds: 10),
+      onTimeout: () {
+        return Result.error(
+          TimeoutException(
+            request.feedback.isNotEmpty
+                ? 'IGC feedback request timed out'
+                : 'IGC request timed out',
+          ),
         );
+      },
+    );
 
     if (res.isError) {
       debugPrint('IgcRepo.get error: ${res.asError}');
@@ -392,13 +403,13 @@ class IgcController {
 
     if (!_isFetching) return false;
 
-    loadResponse(res.result!);
+    loadResponse(res.result!, checkedText: request.fullText);
     _isFetching = false;
     return true;
   }
 
   @visibleForTesting
-  void loadResponse(IGCResponseModel response) {
+  bool loadResponse(IGCResponseModel response, {String? checkedText}) {
     _lastResponse = response;
     _currentText = response.originalInput;
     for (final match in response.matches) {
@@ -409,5 +420,6 @@ class IgcController {
       );
       _matches.add(matchState);
     }
+    return true;
   }
 }

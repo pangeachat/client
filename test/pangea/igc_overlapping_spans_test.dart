@@ -81,7 +81,7 @@ void main() {
     // in the report: accepting it moved the nested span 14 places left, past
     // zero.
     const message = 'lunes martes miercoles y jueves, el martes trabajo';
-    final controller = IgcController((_) {}, () {})
+    final controller = IgcController((_) {}, () {}, composerText: () => message)
       ..loadResponse(
         IGCResponseModel.fromJson(
           _responseJson(message, [
