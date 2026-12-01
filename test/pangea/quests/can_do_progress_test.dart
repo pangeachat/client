@@ -4,6 +4,7 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/features/activity_sessions/activity_media_enum.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart';
+import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/quests/activity_family.dart';
 import 'package:fluffychat/features/quests/can_do_progress.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
@@ -160,6 +161,48 @@ void main() {
       },
     );
     expect(skills, {LearningSkillsEnum.writing: 30});
+    await client.dispose();
+  });
+
+  test('practice by use covers the same rooms and words as practice', () async {
+    final client = await getTestClient();
+    Room room(String id) => Room(id: id, client: client);
+    MissionXpCache.instance.seed(
+      practiceXpByLemma: {'casa': 12, 'perro': 50},
+      practiceXpByUseByLemma: {
+        'casa': {
+          ConstructUseTypeEnum.corLM: 14,
+          ConstructUseTypeEnum.incLM: -2,
+        },
+        'perro': {ConstructUseTypeEnum.corLA: 50},
+      },
+      practiceXpByUseByRoom: {
+        'copy': {ConstructUseTypeEnum.corGC: 5},
+        'other': {ConstructUseTypeEnum.corWL: 40},
+      },
+    );
+    final credited = QuestObjectiveGroup(
+      objective: LearningObjective(id: 'lo', objective: 'lo'),
+      activities: [QuestActivity(activityId: 'a1', plan: plan('a1', 'casa'))],
+      credit: const CourseCredit(family: {'copy': 'a1', 'a1': 'a1'}),
+    );
+    final byUse = client.missionPracticeXpByUse(
+      credited,
+      sessionsByActivity: {
+        'copy': [room('copy')],
+        'other': [room('other')],
+      },
+    );
+    expect(byUse, {
+      ConstructUseTypeEnum.corLM: 14,
+      ConstructUseTypeEnum.incLM: -2,
+      ConstructUseTypeEnum.corGC: 5,
+    });
+    expect(CanDoProgress.practiceByUseOf(byUse), {
+      'corLM': 14,
+      'incLM': -2,
+      'corGC': 5,
+    });
     await client.dispose();
   });
 

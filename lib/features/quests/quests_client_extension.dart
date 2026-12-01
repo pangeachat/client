@@ -5,6 +5,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
+import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/quests/can_do_progress.dart';
@@ -293,6 +294,9 @@ extension QuestsClientExtension on Client {
       skills: CanDoProgress.skillsOf(
         missionSkillXp(group, sessionsByActivity: sessionsByActivity),
       ),
+      practiceByUse: CanDoProgress.practiceByUseOf(
+        missionPracticeXpByUse(group, sessionsByActivity: sessionsByActivity),
+      ),
     );
   }
 
@@ -317,6 +321,31 @@ extension QuestsClientExtension on Client {
     }
     for (final lemma in group.creditedLemmas) {
       _addSkills(xp, cache.skillXpByLemma[lemma]);
+    }
+    return xp;
+  }
+
+  /// [group]'s practice XP by construct use type, over the same inputs as
+  /// [missionXpBreakdown]'s practice: the practice part of its activities'
+  /// saved sessions and practice outside any session on its words, so it adds
+  /// up to that figure. The teacher dashboard shows it by exercise type
+  /// (admin-dash#434). Pass [sessionsByActivity] as for [missionSkillXp].
+  Map<ConstructUseTypeEnum, int> missionPracticeXpByUse(
+    QuestObjectiveGroup group, {
+    Map<String, List<Room>>? sessionsByActivity,
+  }) {
+    final cache = MissionXpCache.instance;
+    final xp = <ConstructUseTypeEnum, int>{};
+    void add(Map<ConstructUseTypeEnum, int>? byUse) =>
+        byUse?.forEach((use, value) => xp[use] = (xp[use] ?? 0) + value);
+    final sessions = sessionsByActivity ?? savedSessionsByActivity;
+    for (final activityId in _creditedActivityIds(group, sessions.keys)) {
+      for (final room in sessions[activityId] ?? const <Room>[]) {
+        add(cache.practiceXpByUseByRoom[room.id]);
+      }
+    }
+    for (final lemma in group.creditedLemmas) {
+      add(cache.practiceXpByUseByLemma[lemma]);
     }
     return xp;
   }
