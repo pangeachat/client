@@ -2739,7 +2739,6 @@
     "defaultSubscription": "Pangea Chat Abonament",
     "freeTrial": "Período de prova gratuite",
     "total": "Total: ",
-    "noDataFound": "Nulle dato trovate",
     "bestCorrectionFeedback": "Qui es correct!",
     "distractorFeedback": "Qui non es totali correct!",
     "bestAnswerFeedback": "Qui es correct!",
@@ -2855,9 +2854,7 @@
     "excelFile": "Excel",
     "fileType": "Tip de file",
     "download": "Scaricar",
-    "analyticsNotAvailable": "Analiticas de usator non disponibile",
     "downloading": "Preta in cors...",
-    "failedFetchUserAnalytics": "Fali a descarregar analiticas del utente",
     "whatIsTheMorphTag": "Qual es la {morphologicalFeature} de '{wordForm}'?",
     "dataAvailable": "Disponibilitate de datos",
     "available": "Dispunibil",
@@ -2989,9 +2986,7 @@
     "check": "Verifica",
     "unableToFindRoom": "Nulle chat o curso trovate con iste codice. Per favor, tenta ancora.",
     "numCompletedActivities": "Numeru de activitates completate",
-    "viewingAnalytics": "Vider {visible}/{users} Analytic",
     "request": "Requestar",
-    "requestAll": "Requestar Tote",
     "confirmMessageUnpin": "Es tu secur que tu vole despinne iste message?",
     "pending": "Pending",
     "inactive": "Inactiv",
@@ -2999,10 +2994,6 @@
     "finishedTheActivity": "🎯 {username} ha finita iste activitate",
     "activitySummaryError": "Summarios de activitate non disponibile",
     "requestSummaries": "Requerer summarios",
-    "requestAccessTitle": "¿Solicitar acceso a la analítica?",
-    "requestAccessDesc": "Vole tu requerer accesso a vider le analytics de participantes?\n\nSi le participantes agree, le administratores de iste curso potera vider tu:\n    • total vocabulario\n    • total conceptos grammatical\n    • total sessiones de activitate complete\n    • le conceptos grammatical specific usate, correctemente e incorrectemente\n\nIlles non potera vider tu:\n    • messages in chat exterieur al curso\n    • lista de vocabulario",
-    "analyticsInactiveTitle": "Le requestas a usatores inactive non poteva esser inviate",
-    "analyticsInactiveDesc": "Usatores inactive que non ha login desde que iste function ha essite introducite non videra tu requesta.\n\nLe button 'Requerer' apparira una vice que illes returna. Tu pote resendar le requesta postea cliccando le button 'Requerer' sub lor nomine quando illo es disponibile.",
     "accessRequestedTitle": "Requesta de accesso a analytics",
     "accessRequestedDesc": "Solicitando admin(s): {admin} \n\nLos administradores de “{space}” están solicitando ver tu analítica de aprendizaje.\n\nSi estás de acuerdo, podrán ver tu:\n    • vocabulario total\n    • conceptos gramaticales totales\n    • sesiones de actividad totales completadas\n    • los conceptos gramaticales específicos utilizados, correctamente e incorrectamente\n\nNo podrán ver tu:\n    • mensajes en chats fuera del curso\n    • lista de vocabulario",
     "adminRequestedAccess": "L'aministratori ha demandat accesso a tuas analiticas.",
@@ -3080,7 +3071,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-11-27 17:51:35.457828",
+    "@@last_modified": "2026-12-01 13:30:49.009970",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -5337,10 +5328,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5831,15 +5818,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6398,22 +6377,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6446,22 +6410,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9471,16 +9419,11 @@
     },
     "chatDownloadDesc": "Baileann an stair iomlán teachtaireachtaí, lena n-áirítear an seoltóir, an dáta a sheoladh, an teachtaireacht bhunaidh, an teachtaireacht a sheoladh, agus an cineál úsáide.",
     "analyticsDownloadDesc": "Baileann anailísí pearsanta ar fhocail agus gramadach don teanga roghnaithe.",
-    "courseAnalyticsDownloadDesc": "Baileann an lemma agus úsáid gramadaí sa teanga roghnaithe do gach rannpháirtí sa chúrsa le hanailísí comhoibrithe.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10692,5 +10635,6 @@
     "endActivityGoalsLeftMessage": "Níl cuid de do spriocanna marcáilte mar atá déanta.",
     "endActivityFinishedAllGoals": "Chríochnaigh mé mo spriocanna go léir",
     "endActivityJustEnd": "Críochnaigh é",
-    "endActivityClaimFailed": "Níorbh fhéidir linn a sheoladh gur chríochnaigh tú do spriocanna."
+    "endActivityClaimFailed": "Níorbh fhéidir linn a sheoladh gur chríochnaigh tú do spriocanna.",
+    "emptyCoursePlan": "Níl aon ghníomhaíochtaí ag an gcúrsa seo fós"
 }

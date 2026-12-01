@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-11-27 17:51:34.794689",
+    "@@last_modified": "2026-12-01 13:30:48.480872",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -3098,7 +3098,6 @@
     "defaultSubscription": "Pangea Chat Előfizetés",
     "freeTrial": "Ingyenes próbaverzió",
     "total": "Összesen: ",
-    "noDataFound": "Nincs adat",
     "bestCorrectionFeedback": "Ez helyes!",
     "distractorFeedback": "Ez nem egészen helyes.",
     "bestAnswerFeedback": "Ez helyes!",
@@ -3214,9 +3213,7 @@
     "excelFile": "Excel",
     "fileType": "Fájltípus",
     "download": "Letöltés",
-    "analyticsNotAvailable": "Felhasználói elemzések nem érhetők el",
     "downloading": "Letöltés folyamatban...",
-    "failedFetchUserAnalytics": "Nem sikerült letölteni a felhasználói elemzéseket",
     "whatIsTheMorphTag": "Mi a {morphologicalFeature} '{wordForm}' esetében?",
     "dataAvailable": "Adat elérhetőség",
     "available": "Elérhető",
@@ -3348,9 +3345,7 @@
     "check": "Ellenőrizze",
     "unableToFindRoom": "Nem található csevegés vagy kurzus ezzel a kóddal. Kérjük, próbálja újra.",
     "numCompletedActivities": "Befejezett tevékenységek száma",
-    "viewingAnalytics": "{visible}/{users} elemzést néz",
     "request": "Kérés",
-    "requestAll": "Összes kérés",
     "confirmMessageUnpin": "Biztos benne, hogy fel szeretné oldani ezt az üzenetet?",
     "pending": "Függőben",
     "inactive": "Inaktív",
@@ -3358,10 +3353,6 @@
     "finishedTheActivity": "🎯 {username} befejezte ezt a tevékenységet",
     "activitySummaryError": "A tevékenység összegzések nem elérhetők",
     "requestSummaries": "Összegzések kérés",
-    "requestAccessTitle": "Kérjük az elemzési hozzáférést?",
-    "requestAccessDesc": "Szeretnél hozzáférést kérni a résztvevők elemzéseinek megtekintéséhez?\n\nHa a résztvevők egyetértenek, a kurzus adminjai megtekinthetik:\n    • az összes szókincset\n    • az összes nyelvtani fogalmat\n    • az elvégzett tevékenységi ülések összes számát\n    • a használt, helyes és helytelen nyelvtani fogalmakat\n\nNem fogják látni:\n    • az üzeneteket a kurzuson kívüli chatben\n    • a szókincs listát",
-    "analyticsInactiveTitle": "Az inaktív felhasználóknak nem küldhetők kérések",
-    "analyticsInactiveDesc": "Az inaktív felhasználók, akik nem jelentkeztek be azóta, hogy ez a funkció bevezetésre került, nem fogják látni a kérését.\n\nA Kérelem gomb akkor jelenik meg, amikor visszatérnek. Később újra küldheti a kérést a nevük alatt található Kérelem gombra kattintva, amikor az elérhetővé válik.",
     "accessRequestedTitle": "Elemzési hozzáférési kérés",
     "accessRequestedDesc": "Kérjük az adminisztrátor(ok): {admin} \n\nA „{space}” adminisztrátorai kérik, hogy megtekinthessék a tanulási elemzéseidet.\n\nHa egyetértesz, akkor meg tudják nézni a következőket:\n    • összes szókincs\n    • összes nyelvtani fogalom\n    • összes befejezett aktivitási ülés\n    • a használt nyelvtani fogalmak, helyesen és helytelenül\n\nNem fogják tudni megtekinteni a következőket:\n    • üzenetek a kurzuson kívüli csevegésekben\n    • szókincs lista",
     "adminRequestedAccess": "Az adminisztrátorok kérik, hogy tekintse meg az elemzéseit.",
@@ -4811,10 +4802,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5305,15 +5292,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5872,22 +5851,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -5920,22 +5884,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8945,16 +8893,11 @@
     },
     "chatDownloadDesc": "Letölti a teljes üzenet történetet, beleértve a feladót, a küldés dátumát, az eredeti üzenetet, a küldött üzenetet és a használati típust.",
     "analyticsDownloadDesc": "Letölti a személyes szókincs és nyelvtani elemzéseket a kiválasztott nyelvhez.",
-    "courseAnalyticsDownloadDesc": "Letölti a lemma és nyelvtani használatot a kiválasztott nyelven az összes kurzus résztvevő számára, megosztott elemzésekkel.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10166,5 +10109,6 @@
     "endActivityGoalsLeftMessage": "Néhány célod nincs késznek jelölve.",
     "endActivityFinishedAllGoals": "Minden célom kész",
     "endActivityJustEnd": "Csak fejezd be",
-    "endActivityClaimFailed": "Nem tudtuk elküldeni, hogy befejezted a céljaidat."
+    "endActivityClaimFailed": "Nem tudtuk elküldeni, hogy befejezted a céljaidat.",
+    "emptyCoursePlan": "Ez a kurzus még nem tartalmaz tevékenységeket"
 }

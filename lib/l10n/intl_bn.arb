@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:30.087814",
+    "@@last_modified": "2026-12-01 13:30:45.787258",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -2744,7 +2744,6 @@
     "defaultSubscription": "পাঞ্জিয়া চ্যাট সাবস্ক্রিপশন",
     "freeTrial": "ফ্রি ট্রায়াল",
     "total": "মোট: ",
-    "noDataFound": "কোন ডেটা পাওয়া যায়নি",
     "bestCorrectionFeedback": "এটাই সঠিক!",
     "distractorFeedback": "এটি পুরোপুরি সঠিক নয়।",
     "bestAnswerFeedback": "এটি সঠিক!",
@@ -2860,9 +2859,7 @@
     "excelFile": "এক্সেল",
     "fileType": "ফাইলের ধরন",
     "download": "ডাউনলোড করুন",
-    "analyticsNotAvailable": "ব্যবহারকারীর বিশ্লেষণ উপলব্ধ নয়",
     "downloading": "ডাউনলোড হচ্ছে...",
-    "failedFetchUserAnalytics": "ব্যবহারকারীর বিশ্লেষণ ডাউনলোড করতে ব্যর্থ হয়েছে",
     "whatIsTheMorphTag": "'{wordForm}' এর {morphologicalFeature} কী?",
     "dataAvailable": "ডেটা উপলব্ধতা",
     "available": "উপলব্ধ",
@@ -2993,9 +2990,7 @@
     "check": "পরীক্ষা করুন",
     "unableToFindRoom": "সেই কোডের সাথে কোনও চ্যাট বা কোর্স পাওয়া যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
     "numCompletedActivities": "সম্পন্ন ক্রিয়াকলাপের সংখ্যা",
-    "viewingAnalytics": "{visible}/{users} বিশ্লেষণ দেখছেন",
     "request": "অনুরোধ",
-    "requestAll": "সব অনুরোধ করুন",
     "confirmMessageUnpin": "আপনি কি নিশ্চিত যে আপনি এই বার্তা আনপিন করতে চান?",
     "pending": "বিচারাধীন",
     "inactive": "অচল",
@@ -3003,10 +2998,6 @@
     "finishedTheActivity": "🎯 {username} এই কার্যক্রম শেষ করেছেন",
     "activitySummaryError": "কার্যক্রমের সারাংশ উপলব্ধ নয়",
     "requestSummaries": "সারাংশের জন্য অনুরোধ করুন",
-    "requestAccessTitle": "বিশ্লেষণ অ্যাক্সেসের জন্য অনুরোধ করবেন?",
-    "requestAccessDesc": "আপনি কি অংশগ্রহণকারীদের বিশ্লেষণ দেখার জন্য অ্যাক্সেসের জন্য অনুরোধ করতে চান?\n\nযদি অংশগ্রহণকারীরা সম্মত হন, এই কোর্সের অ্যাডমিনরা দেখতে পারবেন:\n    • মোট শব্দভাণ্ডার\n    • মোট ব্যাকরণ ধারণা\n    • সম্পন্ন কার্যক্রমের মোট সেশন\n    • ব্যবহৃত নির্দিষ্ট ব্যাকরণ ধারণাগুলি, সঠিক ও ভুল\n\nতারা দেখতে পারবেন না:\n    • কোর্সের বাইরে চ্যাটে বার্তা\n    • শব্দভাণ্ডার তালিকা",
-    "analyticsInactiveTitle": "নিষ্ক্রিয় ব্যবহারকারীদের জন্য অনুরোধ পাঠানো যায়নি",
-    "analyticsInactiveDesc": "নিষ্ক্রিয় ব্যবহারকারীরা যারা এই বৈশিষ্ট্য চালু হওয়ার পর থেকে লগইন করেননি, তারা আপনার অনুরোধ দেখবে না।\n\nতাদের ফিরে আসার পরে 'অনুরোধ' বোতাম দেখা যাবে। আপনি পরে তাদের নামের নিচে থাকা 'অনুরোধ' বোতামে ক্লিক করে আবার পাঠাতে পারেন।",
     "accessRequestedTitle": "বিশ্লেষণ অ্যাক্সেস অনুরোধ",
     "accessRequestedDesc": "অ্যাডমিন(গুলি) অনুরোধ করছে: {admin} \n\n“{space}” থেকে অ্যাডমিনরা আপনার শেখার বিশ্লেষণ দেখতে অনুরোধ করছে।\n\nযদি আপনি সম্মত হন, তারা আপনার:\n    • মোট শব্দভাণ্ডার\n    • মোট ব্যাকরণ ধারণা\n    • মোট কার্যকলাপ সেশন সম্পন্ন\n    • সঠিক এবং ভুলভাবে ব্যবহৃত নির্দিষ্ট ব্যাকরণ ধারণাগুলি দেখতে সক্ষম হবে\n\nতারা আপনার দেখতে সক্ষম হবে না:\n    • কোর্সের বাইরে চ্যাটে বার্তা\n    • শব্দভাণ্ডার তালিকা",
     "adminRequestedAccess": "অ্যাডমিনরা আপনার বিশ্লেষণ দেখতে অনুরোধ করেছে।",
@@ -5333,10 +5324,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5827,15 +5814,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6394,22 +6373,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6442,22 +6406,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9467,16 +9415,11 @@
     },
     "chatDownloadDesc": "পূর্ণ বার্তা ইতিহাস ডাউনলোড করে, প্রেরক, পাঠানোর তারিখ, মূল বার্তা, পাঠানো বার্তা এবং ব্যবহার প্রকার সহ।",
     "analyticsDownloadDesc": "নির্বাচিত ভাষার জন্য ব্যক্তিগত শব্দভাণ্ডার এবং ব্যাকরণ বিশ্লেষণ ডাউনলোড করে।",
-    "courseAnalyticsDownloadDesc": "নির্বাচিত ভাষায় সমস্ত কোর্স অংশগ্রহণকারীদের জন্য শেয়ার করা বিশ্লেষণের সাথে লেমা এবং ব্যাকরণ ব্যবহারের ডাউনলোড করে।",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10688,5 +10631,6 @@
     "endActivityGoalsLeftMessage": "আপনার কিছু লক্ষ্য সম্পন্ন হিসাবে চিহ্নিত করা হয়নি।",
     "endActivityFinishedAllGoals": "আমি আমার সমস্ত লক্ষ্য শেষ করেছি",
     "endActivityJustEnd": "শুধু শেষ করুন",
-    "endActivityClaimFailed": "আমরা আপনার লক্ষ্যগুলি শেষ করার তথ্য পাঠাতে পারিনি।"
+    "endActivityClaimFailed": "আমরা আপনার লক্ষ্যগুলি শেষ করার তথ্য পাঠাতে পারিনি।",
+    "emptyCoursePlan": "এই কোর্সটিতে এখনও কোনো কার্যকলাপ নেই"
 }

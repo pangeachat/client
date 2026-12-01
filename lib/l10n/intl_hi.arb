@@ -2739,7 +2739,6 @@
     "defaultSubscription": "पैंजिया चैट सदस्यता",
     "freeTrial": "मुफ्त परीक्षण",
     "total": "कुल: ",
-    "noDataFound": "कोई डेटा नहीं मिला",
     "bestCorrectionFeedback": "यह सही है!",
     "distractorFeedback": "यह सही नहीं है।",
     "bestAnswerFeedback": "यह सही है!",
@@ -2855,9 +2854,7 @@
     "excelFile": "Excel",
     "fileType": "फ़ाइल प्रकार",
     "download": "डाउनलोड करें",
-    "analyticsNotAvailable": "उपयोगकर्ता विश्लेषण उपलब्ध नहीं है",
     "downloading": "डाउनलोड हो रहा है...",
-    "failedFetchUserAnalytics": "उपयोगकर्ता विश्लेषण डाउनलोड करने में विफल",
     "whatIsTheMorphTag": "'{wordForm}' का {morphologicalFeature} क्या है?",
     "dataAvailable": "डेटा उपलब्धता",
     "available": "उपलब्ध",
@@ -2989,9 +2986,7 @@
     "check": "जांचें",
     "unableToFindRoom": "उस कोड के साथ कोई चैट या कोर्स नहीं मिला। कृपया पुनः प्रयास करें।",
     "numCompletedActivities": "पूर्ण की गई गतिविधियों की संख्या",
-    "viewingAnalytics": "देख रहे हैं {visible}/{users} विश्लेषण",
     "request": "अनुरोध",
-    "requestAll": "सभी का अनुरोध करें",
     "confirmMessageUnpin": "क्या आप सुनिश्चित हैं कि आप इस संदेश को अनपिन करना चाहते हैं?",
     "pending": "लंबित",
     "inactive": "निष्क्रिय",
@@ -2999,10 +2994,6 @@
     "finishedTheActivity": "🎯 {username} ने इस गतिविधि को पूरा किया",
     "activitySummaryError": "गतिविधि सारांश उपलब्ध नहीं है",
     "requestSummaries": "सारांश अनुरोध करें",
-    "requestAccessTitle": "विश्लेषण पहुंच का अनुरोध करें?",
-    "requestAccessDesc": "क्या आप प्रतिभागियों के विश्लेषण देखने के लिए पहुंच का अनुरोध करना चाहेंगे?\n\nयदि प्रतिभागी सहमत हैं, तो इस कोर्स के व्यवस्थापक उनकी देख सकेंगे:\n    • कुल शब्दावली\n    • कुल व्याकरण अवधारणाएँ\n    • कुल गतिविधि सत्र पूरे किए गए\n    • उपयोग किए गए विशिष्ट व्याकरण अवधारणाएँ, सही और गलत\n\nवे अपनी देख नहीं सकेंगे:\n    • कोर्स के बाहर चैट में संदेश\n    • शब्दावली सूची",
-    "analyticsInactiveTitle": "निष्क्रिय उपयोगकर्ताओं को अनुरोध नहीं भेजा जा सका",
-    "analyticsInactiveDesc": "निष्क्रिय उपयोगकर्ता जिन्होंने इस सुविधा के शुरू होने के बाद लॉग इन नहीं किया है, वे आपका अनुरोध नहीं देखेंगे।\n\nजैसे ही वे वापस आएंगे, अनुरोध बटन दिखाई देगा। आप बाद में उनके नाम के नीचे अनुरोध बटन पर क्लिक करके पुनः अनुरोध भेज सकते हैं।",
     "accessRequestedTitle": "विश्लेषण पहुंच का अनुरोध",
     "accessRequestedDesc": "प्रशासक(ओं) का अनुरोध: {admin} \n\n“{space}” से प्रशासक आपके शिक्षण विश्लेषण को देखने का अनुरोध कर रहे हैं।\n\nयदि आप सहमत हैं, तो वे आपके:\n    • कुल शब्दावली\n    • कुल व्याकरण अवधारणाएँ\n    • कुल गतिविधि सत्र पूर्ण किए गए\n    • विशिष्ट व्याकरण अवधारणाएँ, सही और गलत दोनों, देख सकेंगे\n\nवे आपके:\n    • पाठ्यक्रम के बाहर चैट में संदेश\n    • शब्दावली सूची नहीं देख सकेंगे",
     "adminRequestedAccess": "व्यवस्थापकों ने आपकी विश्लेषण देखने का अनुरोध किया है।",
@@ -3080,7 +3071,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-11-27 17:51:33.707717",
+    "@@last_modified": "2026-12-01 13:30:48.116589",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -5337,10 +5328,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5831,15 +5818,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6398,22 +6377,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6446,22 +6410,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9471,7 +9419,6 @@
     },
     "chatDownloadDesc": "पूर्ण संदेश इतिहास को डाउनलोड करता है, जिसमें प्रेषक, भेजी गई तारीख, मूल संदेश, भेजा गया संदेश, और उपयोग प्रकार शामिल हैं।",
     "analyticsDownloadDesc": "चुने गए भाषा के लिए व्यक्तिगत शब्दावली और व्याकरण विश्लेषण डाउनलोड करता है।",
-    "courseAnalyticsDownloadDesc": "साझा विश्लेषण के साथ सभी पाठ्यक्रम प्रतिभागियों के लिए चुने गए भाषा में lemma और व्याकरण उपयोग डाउनलोड करता है।",
     "cefrLevelMatch": "यह पाठ्यक्रम आपके भाषा स्तर से मेल खाता है",
     "cefrLevelBelow": "यह पाठ्यक्रम आपके भाषा स्तर से नीचे है।",
     "cefrLevelAbove": "यह पाठ्यक्रम आपके भाषा स्तर से ऊपर है।",
@@ -9480,10 +9427,6 @@
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10692,5 +10635,6 @@
     "endActivityGoalsLeftMessage": "आपके कुछ लक्ष्य पूरे नहीं हुए हैं।",
     "endActivityFinishedAllGoals": "मैंने अपने सभी लक्ष्य पूरे कर लिए हैं",
     "endActivityJustEnd": "बस इसे समाप्त करें",
-    "endActivityClaimFailed": "हम यह नहीं भेज सके कि आपने अपने लक्ष्य पूरे कर लिए हैं।"
+    "endActivityClaimFailed": "हम यह नहीं भेज सके कि आपने अपने लक्ष्य पूरे कर लिए हैं।",
+    "emptyCoursePlan": "इस कोर्स में अभी तक कोई गतिविधि नहीं है"
 }

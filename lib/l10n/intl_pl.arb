@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-11-27 17:51:39.310698",
+    "@@last_modified": "2026-12-01 13:30:52.034076",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -3106,7 +3106,6 @@
     "defaultSubscription": "Subskrypcja Pangea Chat",
     "freeTrial": "Darmowa wersja próbna",
     "total": "Razem: ",
-    "noDataFound": "Nie znaleziono danych",
     "bestCorrectionFeedback": "To jest poprawne!",
     "distractorFeedback": "To nie jest do końca poprawne.",
     "bestAnswerFeedback": "To jest poprawne!",
@@ -3222,9 +3221,7 @@
     "excelFile": "Excel",
     "fileType": "Typ pliku",
     "download": "Pobierz",
-    "analyticsNotAvailable": "Analiza użytkownika niedostępna",
     "downloading": "Pobieranie...",
-    "failedFetchUserAnalytics": "Nie udało się pobrać analizy użytkownika",
     "whatIsTheMorphTag": "Czym jest {morphologicalFeature} w '{wordForm}'?",
     "dataAvailable": "Dostępność danych",
     "available": "Dostępne",
@@ -3356,9 +3353,7 @@
     "check": "Sprawdź",
     "unableToFindRoom": "Nie znaleziono czatu ani kursu z tym kodem. Spróbuj ponownie.",
     "numCompletedActivities": "Liczba ukończonych aktywności",
-    "viewingAnalytics": "Wyświetlanie {visible}/{users} Analiz",
     "request": "Żądanie",
-    "requestAll": "Zażądaj wszystkiego",
     "confirmMessageUnpin": "Czy na pewno chcesz odpiąć tę wiadomość?",
     "pending": "Oczekujące",
     "inactive": "Nieaktywne",
@@ -3366,10 +3361,6 @@
     "finishedTheActivity": "🎯 {username} zakończył tę aktywność",
     "activitySummaryError": "Podsumowania aktywności niedostępne",
     "requestSummaries": "Żądaj podsumowań",
-    "requestAccessTitle": "Czy chcesz poprosić o dostęp do analityki?",
-    "requestAccessDesc": "Czy chcesz poprosić o dostęp do analityki uczestników?\n\nJeśli uczestnicy się zgodzą, administratorzy tego kursu będą mogli zobaczyć ich:\n    • łączny słownik\n    • łączną gramatykę\n    • łączną liczbę ukończonych sesji aktywności\n    • konkretne użyte, poprawne i niepoprawne koncepty gramatyczne\n\nNie będą mogli zobaczyć ich:\n    • wiadomości w czatach spoza kursu\n    • listy słówek",
-    "analyticsInactiveTitle": "Wnioski do nieaktywnych użytkowników nie mogły zostać wysłane",
-    "analyticsInactiveDesc": "Nieaktywni użytkownicy, którzy nie zalogowali się od momentu wprowadzenia tej funkcji, nie zobaczą Twojego wniosku.\n\nPrzycisk „Poproś” pojawi się, gdy wrócą. Możesz ponownie wysłać wniosek, klikając przycisk „Poproś” pod ich nazwiskiem, gdy będzie dostępny.",
     "accessRequestedTitle": "Wniosek o dostęp do analityki",
     "accessRequestedDesc": "Proszący admin(i): {admin} \n\nAdministratorzy z „{space}” proszą o dostęp do Twojej analityki uczenia się.\n\nJeśli się zgodzisz, będą mogli zobaczyć Twoje:\n    • całkowite słownictwo\n    • całkowite pojęcia gramatyczne\n    • całkowitą liczbę zakończonych sesji aktywności\n    • konkretne pojęcia gramatyczne używane, poprawnie i niepoprawnie\n\nNie będą mogli zobaczyć Twoich:\n    • wiadomości w czatach poza kursem\n    • listy słownictwa",
     "adminRequestedAccess": "Administratorzy poprosili o dostęp do Twojej analityki.",
@@ -4803,10 +4794,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5297,15 +5284,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5864,22 +5843,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -5912,22 +5876,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8927,7 +8875,6 @@
     },
     "chatDownloadDesc": "Pobiera pełną historię wiadomości, w tym nadawcę, datę wysłania, oryginalną wiadomość, wysłaną wiadomość i typ użycia.",
     "analyticsDownloadDesc": "Pobiera osobiste analizy słownictwa i gramatyki dla wybranego języka.",
-    "courseAnalyticsDownloadDesc": "Pobiera lemat i użycie gramatyki w wybranym języku dla wszystkich uczestników kursu z udostępnionymi analizami.",
     "cefrLevelMatch": "Ten kurs odpowiada twojemu poziomowi językowemu",
     "cefrLevelBelow": "Ten kurs jest poniżej twojego poziomu językowego.",
     "cefrLevelAbove": "Ten kurs jest powyżej twojego poziomu językowego.",
@@ -8936,10 +8883,6 @@
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10148,5 +10091,6 @@
     "endActivityGoalsLeftMessage": "Niektóre z Twoich celów nie są oznaczone jako ukończone.",
     "endActivityFinishedAllGoals": "Ukończyłem wszystkie cele",
     "endActivityJustEnd": "Po prostu zakończ",
-    "endActivityClaimFailed": "Nie udało nam się wysłać informacji o ukończeniu Twoich celów."
+    "endActivityClaimFailed": "Nie udało nam się wysłać informacji o ukończeniu Twoich celów.",
+    "emptyCoursePlan": "Ten kurs nie ma jeszcze żadnych aktywności"
 }

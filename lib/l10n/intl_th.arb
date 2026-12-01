@@ -2739,7 +2739,6 @@
     "defaultSubscription": "การสมัครสมาชิก Pangea Chat",
     "freeTrial": "ทดลองใช้ฟรี",
     "total": "รวม: ",
-    "noDataFound": "ไม่พบข้อมูล",
     "bestCorrectionFeedback": "ถูกต้องแล้ว!",
     "distractorFeedback": "ไม่ค่อยถูกต้องเท่าไหร่",
     "bestAnswerFeedback": "ถูกต้องแล้ว!",
@@ -2856,9 +2855,7 @@
     "excelFile": "ไฟล์ Excel",
     "fileType": "ประเภทไฟล์",
     "download": "ดาวน์โหลด",
-    "analyticsNotAvailable": "ไม่สามารถให้ข้อมูลวิเคราะห์ผู้ใช้ได้",
     "downloading": "กำลังดาวน์โหลด...",
-    "failedFetchUserAnalytics": "ไม่สามารถดาวน์โหลดข้อมูลวิเคราะห์ผู้ใช้",
     "whatIsTheMorphTag": "อะไรคือ {morphologicalFeature} ของ '{wordForm}'?",
     "dataAvailable": "ข้อมูลพร้อมใช้งาน",
     "available": "พร้อมใช้งาน",
@@ -2989,9 +2986,7 @@
     "check": "ตรวจสอบ",
     "unableToFindRoom": "ไม่พบแชทหรือหลักสูตรที่มีรหัสนี้ กรุณาลองใหม่อีกครั้ง",
     "numCompletedActivities": "จำนวนกิจกรรมที่เสร็จสมบูรณ์",
-    "viewingAnalytics": "กำลังดูสถิติ {visible}/{users}",
     "request": "คำขอ",
-    "requestAll": "ขอทั้งหมด",
     "confirmMessageUnpin": "คุณแน่ใจหรือไม่ว่าต้องการยกเลิกการตรึงข้อความนี้?",
     "pending": "รอดำเนินการ",
     "inactive": "ไม่ทำงาน",
@@ -2999,10 +2994,6 @@
     "finishedTheActivity": "🎯 {username} สรุปกิจกรรมนี้",
     "activitySummaryError": "ไม่สามารถดูสรุปกิจกรรมได้",
     "requestSummaries": "ขอสรุปข้อมูล",
-    "requestAccessTitle": "ขอเข้าถึงการวิเคราะห์หรือไม่?",
-    "requestAccessDesc": "คุณต้องการขอเข้าถึงเพื่อดูข้อมูลวิเคราะห์ผู้เข้าร่วมใช่ไหม?\n\nถ้าผู้เข้าร่วมยอมรับ ผู้ดูแลหลักสูตรนี้จะสามารถดูข้อมูลของพวกเขาได้:\n    • คำศัพท์ทั้งหมด\n    • แนวคิดไวยากรณ์ทั้งหมด\n    • จำนวนเซสชันกิจกรรมที่ทำเสร็จ\n    • แนวคิดไวยากรณ์เฉพาะที่ใช้ ทั้งถูกต้องและผิด\n\nพวกเขาจะไม่สามารถดูได้:\n    • ข้อความในแชทนอกหลักสูตร\n    • รายการคำศัพท์",
-    "analyticsInactiveTitle": "ไม่สามารถส่งคำขอไปยังผู้ใช้ที่ไม่ใช้งานได้",
-    "analyticsInactiveDesc": "ผู้ใช้ที่ไม่ได้เข้าสู่ระบบตั้งแต่เปิดใช้งานคุณสมบัตินี้จะไม่เห็นคำขอของคุณ\n\nปุ่มขอจะปรากฏเมื่อพวกเขากลับมา คุณสามารถส่งคำขออีกครั้งได้โดยคลิกปุ่มขอภายใต้ชื่อของพวกเขาเมื่อพร้อมใช้งาน",
     "accessRequestedTitle": "คำขอเข้าถึงข้อมูลวิเคราะห์",
     "accessRequestedDesc": "ผู้ดูแลที่ขอ: {admin} \n\nผู้ดูแลจาก “{space}” กำลังขอให้ดูการวิเคราะห์การเรียนรู้ของคุณ。\n\nหากคุณเห็นด้วย พวกเขาจะสามารถดู:\n    • คำศัพท์ทั้งหมด\n    • แนวคิดไวยากรณ์ทั้งหมด\n    • จำนวนเซสชันกิจกรรมทั้งหมดที่เสร็จสิ้น\n    • แนวคิดไวยากรณ์เฉพาะที่ใช้ ทั้งที่ถูกต้องและไม่ถูกต้อง\n\nพวกเขาจะไม่สามารถดู:\n    • ข้อความในแชทนอกหลักสูตร\n    • รายการคำศัพท์",
     "adminRequestedAccess": "ผู้ดูแลขอเข้าดูข้อมูลวิเคราะห์ของคุณ",
@@ -3080,7 +3071,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-11-27 17:51:43.048451",
+    "@@last_modified": "2026-12-01 13:30:53.947602",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -5337,10 +5328,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5831,15 +5818,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6398,22 +6377,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6446,22 +6410,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9471,16 +9419,11 @@
     },
     "chatDownloadDesc": "ดาวน์โหลดประวัติข้อความทั้งหมด รวมถึงผู้ส่ง วันที่ส่ง ข้อความต้นฉบับ ข้อความที่ส่ง และประเภทการใช้งาน",
     "analyticsDownloadDesc": "ดาวน์โหลดการวิเคราะห์คำศัพท์และไวยากรณ์ส่วนบุคคลสำหรับภาษาที่เลือก",
-    "courseAnalyticsDownloadDesc": "ดาวน์โหลดเลมมาและการใช้งานไวยากรณ์ในภาษาที่เลือกสำหรับผู้เข้าร่วมหลักสูตรทั้งหมดที่มีการวิเคราะห์ร่วมกัน",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10692,5 +10635,6 @@
     "endActivityGoalsLeftMessage": "เป้าหมายบางส่วนของคุณยังไม่ได้ทำเครื่องหมายว่าเสร็จสิ้น",
     "endActivityFinishedAllGoals": "ฉันทำเป้าหมายทั้งหมดเสร็จแล้ว",
     "endActivityJustEnd": "แค่จบกิจกรรม",
-    "endActivityClaimFailed": "เราไม่สามารถส่งข้อมูลว่าคุณทำเป้าหมายเสร็จสิ้นได้"
+    "endActivityClaimFailed": "เราไม่สามารถส่งข้อมูลว่าคุณทำเป้าหมายเสร็จสิ้นได้",
+    "emptyCoursePlan": "หลักสูตรนี้ยังไม่มีกิจกรรม"
 }

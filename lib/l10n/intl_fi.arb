@@ -3173,7 +3173,6 @@
     "defaultSubscription": "Pangea Chat -tilaus",
     "freeTrial": "Ilmainen kokeilujakso",
     "total": "Yhteensä: ",
-    "noDataFound": "Tietoja ei löytynyt",
     "bestCorrectionFeedback": "Se on oikein!",
     "distractorFeedback": "Se ei ole aivan oikein.",
     "bestAnswerFeedback": "Se on oikein!",
@@ -3289,9 +3288,7 @@
     "excelFile": "Excel",
     "fileType": "Tiedostotyyppi",
     "download": "Lataa",
-    "analyticsNotAvailable": "Käyttäjäanalytiikka ei saatavilla",
     "downloading": "Ladataan...",
-    "failedFetchUserAnalytics": "Käyttäjäanalytiikan lataaminen epäonnistui",
     "whatIsTheMorphTag": "Mikä on '{wordForm}' {morphologicalFeature}?",
     "dataAvailable": "Tietojen saatavuus",
     "available": "Saatavilla",
@@ -3423,9 +3420,7 @@
     "check": "Tarkista",
     "unableToFindRoom": "Ei löydetty keskustelua tai kurssia tällä koodilla. Yritä uudelleen.",
     "numCompletedActivities": "Valmiiden aktiviteettien määrä",
-    "viewingAnalytics": "Näytetään {visible}/{users} analytiikkaa",
     "request": "Pyyntö",
-    "requestAll": "Pyydä kaikki",
     "confirmMessageUnpin": "Oletko varma, että haluat irrottaa tämän viestin?",
     "pending": "Odottaa",
     "inactive": "Ei aktiivinen",
@@ -3433,10 +3428,6 @@
     "finishedTheActivity": "🎯 {username} saatteli aktiviteetin päätökseen",
     "activitySummaryError": "Aktiviteettien yhteenvetoja ei saatavilla",
     "requestSummaries": "Pyydä yhteenvetoja",
-    "requestAccessTitle": "Pyydä analytiikkapääsyä?",
-    "requestAccessDesc": "Haluatko pyytää pääsyä nähdäksesi osallistujien analytiikan?\n\nJos osallistujat suostuvat, kurssin ylläpitäjät voivat nähdä heidän:\n    • kokonaissanaston\n    • kokonaiskielioppikonseptit\n    • kokonaisaktiviteettisessiot, jotka on suoritettu\n    • käytetyt, oikein ja väärin, kielioppikonseptit\n\nHe eivät voi nähdä heidän:\n    • viestejä keskusteluissa kurssin ulkopuolella\n    • sanastoluetteloa",
-    "analyticsInactiveTitle": "Ei voitu lähettää pyyntöjä inaktiivisille käyttäjille",
-    "analyticsInactiveDesc": "Inaktiiviset käyttäjät, jotka eivät ole kirjautuneet sisään tämän ominaisuuden käyttöönoton jälkeen, eivät näe pyyntöäsi.\n\nPyyntöpainike ilmestyy, kun he palaavat. Voit lähettää pyynnön uudelleen myöhemmin napsauttamalla Pyyntö-painiketta heidän nimensä alla, kun se on saatavilla.",
     "accessRequestedTitle": "Analytiikan pääsypyyntö",
     "accessRequestedDesc": "Pyydetään ylläpitäjää(t): {admin} \n\nYlläpitäjät tilasta “{space}” pyytävät päästäkseen tarkastelemaan oppimisanalyysejäsi.\n\nJos hyväksyt, he voivat tarkastella:\n    • koko sanavarastoasi\n    • kaikkia kielioppikäsitteitäsi\n    • kaikkia suorittamiasi aktiviteettisessioita\n    • käytettyjä kielioppikäsitteitä, oikein ja väärin\n\nHe eivät voi tarkastella:\n    • viestejä kursseja ulkopuolella olevissa keskusteluissa\n    • sanavarastoluetteloasi",
     "adminRequestedAccess": "Ylläpitäjät pyytävät katsomaan analytiikkaasi.",
@@ -3514,7 +3505,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-11-27 17:51:32.217649",
+    "@@last_modified": "2026-12-01 13:30:47.636615",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -4876,10 +4867,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5370,15 +5357,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5937,22 +5916,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -5985,22 +5949,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8879,16 +8827,11 @@
     },
     "chatDownloadDesc": "Lataa koko viestihistoria, mukaan lukien lähettäjä, lähetetty päivämäärä, alkuperäinen viesti, lähetetty viesti ja käyttötapa.",
     "analyticsDownloadDesc": "Lataa henkilökohtaiset sanasto- ja kielioppianalyysit valitulle kielelle.",
-    "courseAnalyticsDownloadDesc": "Lataa lemma ja kieliopin käyttö valitussa kielessä kaikille kurssin osallistujille, joilla on jaetut analyysit.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10100,5 +10043,6 @@
     "endActivityGoalsLeftMessage": "Kaikkia tavoitteita ei ole merkitty tehdyiksi.",
     "endActivityFinishedAllGoals": "Sain kaikki tavoitteet valmiiksi",
     "endActivityJustEnd": "Lopeta vain",
-    "endActivityClaimFailed": "Emme voineet lähettää tietoa tavoitteiden suorittamisesta."
+    "endActivityClaimFailed": "Emme voineet lähettää tietoa tavoitteiden suorittamisesta.",
+    "emptyCoursePlan": "Tällä kurssilla ei ole vielä tehtäviä"
 }

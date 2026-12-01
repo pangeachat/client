@@ -2857,7 +2857,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-11-27 17:51:42.728030",
+    "@@last_modified": "2026-12-01 13:30:54.350989",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -3199,7 +3199,6 @@
     "defaultSubscription": "Pangea Chat obunasi",
     "freeTrial": "Bepul sinov",
     "total": "Jami: ",
-    "noDataFound": "Ma'lumot topilmadi",
     "bestCorrectionFeedback": "To'g'ri!",
     "distractorFeedback": "Bu to'g'ri emas.",
     "bestAnswerFeedback": "To'g'ri!",
@@ -3315,9 +3314,7 @@
     "excelFile": "Excel",
     "fileType": "Fayl turi",
     "download": "Yuklab olish",
-    "analyticsNotAvailable": "Foydalanuvchi tahlili mavjud emas",
     "downloading": "Yuklanmoqda...",
-    "failedFetchUserAnalytics": "Foydalanuvchi tahlilini yuklab olish muvaffaqiyatsiz bo'ldi",
     "whatIsTheMorphTag": "'{wordForm}' ning {morphologicalFeature} nima?",
     "dataAvailable": "Ma'lumot mavjudligi",
     "available": "Mavjud",
@@ -3449,9 +3446,7 @@
     "check": "Tekshirish",
     "unableToFindRoom": "Ushbu kod bilan chat yoki kurs topilmadi. Iltimos, qayta urinib ko'ring.",
     "numCompletedActivities": "Bajarilgan faoliyatlar soni",
-    "viewingAnalytics": "{visible}/{users} Analytics-ni ko'rish",
     "request": "So'rov",
-    "requestAll": "Hammasini so'rash",
     "confirmMessageUnpin": "Ushbu xabarni pin qilishdan voz kechmoqchimisiz?",
     "pending": "Kutilmoqda",
     "inactive": "Faol emas",
@@ -3459,10 +3454,6 @@
     "finishedTheActivity": "🎯 {username} bu faoliyatni yakunladi",
     "activitySummaryError": "Faoliyatlar haqida ma'lumotlar mavjud emas",
     "requestSummaries": "So'rovlar xulosasi",
-    "requestAccessTitle": "Analitika kirish huquqini so'rash?",
-    "requestAccessDesc": "Ishtirokchilarning analitikasini ko'rish uchun kirish huquqini so'rashni xohlaysizmi?\n\nAgar ishtirokchilar rozilik bildirsa, siz ularning:\n    • umumiy lug'at\n    • umumiy grammatik tushunchalar\n    • bajarilgan faoliyat sessiyalari\n    • foydalanilgan, to'g'ri va noto'g'ri grammatik tushunchalarni ko'rishingiz mumkin.\n\nSiz ularning:\n    • kurs tashqarisidagi chatdagi xabarlarini\n    • lug'at ro'yxatini ko'rish imkoniyatiga ega bo'lmaysiz.",
-    "analyticsInactiveTitle": "Faol bo'lmagan foydalanuvchilarga so'rov yuborib bo'lmadi",
-    "analyticsInactiveDesc": "Bu funksiyani joriy etilganidan buyon tizimga kirmagan faol bo'lmagan foydalanuvchilar sizning so'rovingizni ko'rmaydi.\n\nSo'rov tugmasi ular qaytib kelgach paydo bo'ladi. Siz keyinchalik ularning ismi ostida joylashgan So'rov tugmasini bosib, so'rovni qayta yuborishingiz mumkin.",
     "accessRequestedTitle": "Analitika kirish so'rovi",
     "accessRequestedDesc": "Admin(lar)dan so'rov: {admin} \n\n\"{space}\" bo'limidan adminlar sizning o'qish analitikangizni ko'rishni so'rayapti.\n\nAgar rozilik bersangiz, ular sizning:\n    • umumiy lug'at\n    • umumiy grammatik tushunchalar\n    • bajarilgan faoliyat sessiyalari\n    • foydalanilgan, to'g'ri va noto'g'ri grammatik tushunchalarni ko'rish imkoniyatiga ega bo'ladi.\n\nUlar sizning:\n    • kurs tashqarisidagi chatdagi xabarlaringizni\n    • lug'at ro'yxatini ko'rish imkoniyatiga ega bo'lmaydi.",
     "adminRequestedAccess": "Adminlar sizning analitikangizni ko'rishni so'radi.",
@@ -5260,10 +5251,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5754,15 +5741,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6321,22 +6300,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6369,22 +6333,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8846,16 +8794,11 @@
     },
     "chatDownloadDesc": "To'liq xabar tarixini, jumladan jo'natuvchi, yuborilgan sana, asl xabar, yuborilgan xabar va foydalanish turini yuklab oladi.",
     "analyticsDownloadDesc": "Tanlangan til uchun shaxsiy leksika va grammatika tahlillarini yuklab oladi.",
-    "courseAnalyticsDownloadDesc": "Tanlangan til uchun barcha kurs ishtirokchilari uchun umumiy tahlillar bilan lemma va grammatika foydalanishini yuklab oladi.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10067,5 +10010,6 @@
     "endActivityGoalsLeftMessage": "Ba'zi maqsadlaringiz bajarilgan deb belgilanmagan.",
     "endActivityFinishedAllGoals": "Men barcha maqsadlarimni tugatdim",
     "endActivityJustEnd": "Shunchaki tugatish",
-    "endActivityClaimFailed": "Maqsadlaringizni tugatganingizni yubora olmadik."
+    "endActivityClaimFailed": "Maqsadlaringizni tugatganingizni yubora olmadik.",
+    "emptyCoursePlan": "Bu kursda hali hech qanday mashg'ulotlar yo'q"
 }

@@ -113,6 +113,11 @@ class CourseProgressWriter {
     if (analyticsRoom.partial) await analyticsRoom.postLoad();
     final xpByActivity = client.userXpByActivity(cache.creditedXpByRoom);
     final byActivity = client.cachedXpBreakdownByActivity;
+    // Read with [byActivity], before the awaits below: practice by use read
+    // after them could part from the breakdown's practice it splits. The
+    // cache replaces its maps rather than editing them, so these hold still.
+    final sessionsByActivity = client.savedSessionsByActivity;
+    final practiceXpByUseByRoom = cache.practiceXpByUseByRoom;
     final awaitingPlan = await _awaitingPlan(client);
     final appVersion = await _appVersion();
     MissionCompletionReplay? replay;
@@ -135,6 +140,8 @@ class CourseProgressWriter {
           xpByActivity: xpByActivity,
           byActivity: byActivity,
           recorded: stored?.canDos ?? const {},
+          sessionsByActivity: sessionsByActivity,
+          practiceXpByUseByRoom: practiceXpByUseByRoom,
         ),
         now: DateTime.now().toUtc(),
         appVersion: appVersion,

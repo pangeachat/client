@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:31.810324",
+    "@@last_modified": "2026-12-01 13:30:46.847320",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -2451,7 +2451,6 @@
     "defaultSubscription": "Pangea Babileco Abono",
     "freeTrial": "Libera Provo",
     "total": "Entute: ",
-    "noDataFound": "Neniu datumoj trovita",
     "bestCorrectionFeedback": "Tio estas ĝusta!",
     "distractorFeedback": "Tio ne estas tute ĝusta.",
     "bestAnswerFeedback": "Tio estas ĝusta!",
@@ -2567,9 +2566,7 @@
     "excelFile": "Excel",
     "fileType": "Tipo de dosiero",
     "download": "Elŝuti",
-    "analyticsNotAvailable": "Uzantaj analizoj ne disponeblas",
     "downloading": "Elŝutado...",
-    "failedFetchUserAnalytics": "Malsukcesis elŝuti uzantajn analizojn",
     "whatIsTheMorphTag": "Kio estas la {morphologicalFeature} de '{wordForm}'?",
     "dataAvailable": "Datumoj disponeblaj",
     "available": "Disponebla",
@@ -2701,9 +2698,7 @@
     "check": "Kontrolu",
     "unableToFindRoom": "Neniu babilado aŭ kurso trovita kun tiu kodo. Bonvolu provi denove.",
     "numCompletedActivities": "Nombro de kompletigitaj agadoj",
-    "viewingAnalytics": "Vidi {visible}/{users} Analitikojn",
     "request": "Petado",
-    "requestAll": "Petu Ĉiujn",
     "confirmMessageUnpin": "Ĉu vi certas, ke vi volas malfiksi ĉi tiun mesaĝon?",
     "pending": "Atendanta",
     "inactive": "Nekonata",
@@ -2711,10 +2706,6 @@
     "finishedTheActivity": "🎯 {username} finis ĉi tiun agadon",
     "activitySummaryError": "Aktivitatresumoj ne disponeblas",
     "requestSummaries": "Petaj resumoj",
-    "requestAccessTitle": "Petu aliron al analitiko?",
-    "requestAccessDesc": "Ĉu vi ŝatus peti aliron por vidi partoprenantajn analitikojn?\n\nSe partoprenantoj konsentas, administrantoj de ĉi tiu kurso povos vidi iliajn:\n    • totalan vortprovizon\n    • totalajn gramatikajn konceptojn\n    • totalajn kompletigitajn aktivadsesiojn\n    • specifajn gramatikajn konceptojn uzitajn, ĝuste kaj erare\n\nIli ne povos vidi iliajn:\n    • mesaĝojn en babiladoj ekster la kurso\n    • vortprovizoliston",
-    "analyticsInactiveTitle": "Petoj al neaktivaj uzantoj ne povis esti senditaj",
-    "analyticsInactiveDesc": "Neaktivaj uzantoj kiuj ne ensalutis ekde kiam ĉi tiu funkcio estis enkondukita, ne vidos vian peton.\n\nLa butono Peti aperos kiam ili revenos. Vi povas resendigi la peton poste klakante la butonon Peti sub ilia nomo kiam ĝi estos disponebla.",
     "accessRequestedTitle": "Petado pri Analitika Alirpermeso",
     "accessRequestedDesc": "Petante admin(oj): {admin} \n\nAdminoj el “{space}” petas vidi viajn lernan analitiko.\n\nSe vi konsentas, Ili povos vidi viajn:\n    • totalan vortaron\n    • totalajn gramatikajn konceptojn\n    • totalan aktivan sesiojn kompletigitajn\n    • la specifajn gramatikajn konceptojn uzitajn, ĝuste kaj malĝuste\n\nIli ne povos vidi viajn:\n    • mesaĝojn en konversacioj ekster la kurso\n    • vortaron",
     "adminRequestedAccess": "Administrantoj petis vidi viajn analitikojn.",
@@ -5650,10 +5641,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -6144,15 +6131,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6711,22 +6690,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6759,22 +6723,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9784,7 +9732,6 @@
     },
     "chatDownloadDesc": "Elŝutas la plenan mesaĝhistorion, inkluzive la sendanton, daton senditan, originalan mesaĝon, senditan mesaĝon, kaj uzotipon.",
     "analyticsDownloadDesc": "Elŝutas personajn vortaron kaj gramatikajn analitikojn por la elektita lingvo.",
-    "courseAnalyticsDownloadDesc": "Elŝutas la lema kaj gramatika uzado en la elektita lingvo por ĉiuj kurso-partoprenantoj kun dividitaj analitiko.",
     "cefrLevelMatch": "Ĉi tiu kurso kongruas kun via lingvonivelo",
     "cefrLevelBelow": "Ĉi tiu kurso estas sub via lingvonivelo.",
     "cefrLevelAbove": "Ĉi tiu kurso estas super via lingvonivelo.",
@@ -9793,10 +9740,6 @@
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -11005,5 +10948,6 @@
     "endActivityGoalsLeftMessage": "Kelkaj el viaj celoj ne estas markitaj kiel faritaj.",
     "endActivityFinishedAllGoals": "Mi finis ĉiujn miajn celojn",
     "endActivityJustEnd": "Nur finu ĝin",
-    "endActivityClaimFailed": "Ni ne povis sendi, ke vi finis viajn celojn."
+    "endActivityClaimFailed": "Ni ne povis sendi, ke vi finis viajn celojn.",
+    "emptyCoursePlan": "Ĉi tiu kurso ankoraŭ ne havas agadojn"
 }

@@ -3200,7 +3200,6 @@
     "defaultSubscription": "Clár síntiús Pangea Chat",
     "freeTrial": "Triail saor in aisce",
     "total": "Iomlán: ",
-    "noDataFound": "Níor aimsíodh aon sonraí",
     "bestCorrectionFeedback": "Tá sé sin ceart!",
     "distractorFeedback": "Níl sé sin go hiomlán ceart.",
     "bestAnswerFeedback": "Tá sé sin ceart!",
@@ -3316,9 +3315,7 @@
     "excelFile": "Excel",
     "fileType": "Cineál comhaid",
     "download": "Íoslódáil",
-    "analyticsNotAvailable": "Ní féidir anailís úsáideora a fháil",
     "downloading": "Ag íoslódáil...",
-    "failedFetchUserAnalytics": "Níor éirigh le híoslódáil anailís úsáideora",
     "whatIsTheMorphTag": "Cad é an {morphologicalFeature} de '{wordForm}'?",
     "dataAvailable": "Fáil ar shonraí",
     "available": "Ar fáil",
@@ -3450,9 +3447,7 @@
     "check": "Seiceáil",
     "unableToFindRoom": "Níor aimsíodh comhrá nó cúrsa leis an gcód sin. Déan iarracht arís le do thoil.",
     "numCompletedActivities": "Líon na ngníomhaíochtaí críochnaithe",
-    "viewingAnalytics": "Ag féachaint ar {visible}/{users} Anailísí",
     "request": "Iarratas",
-    "requestAll": "Iarr gach rud",
     "confirmMessageUnpin": "An bhfuil tú cinnte gur mhaith leat an teachtaireacht seo a bhaint den phin?",
     "pending": "Iontach",
     "inactive": "Neamhghníomhach",
@@ -3460,10 +3455,6 @@
     "finishedTheActivity": "🎯 {username} chríochnaigh an gníomhaíocht seo",
     "activitySummaryError": "Ní féidir achoimrigh gníomhaíochta a fháil",
     "requestSummaries": "Iarr achoimrigh",
-    "requestAccessTitle": "An bhfuil tú ag iarraidh rochtain ar an anailís?",
-    "requestAccessDesc": "Ar mhaith leat rochtain a fháil chun anailísíocht rannpháirtithe a fheiceáil?\n\nMura n-aontaíonn rannpháirtithe, beidh na riarthóirí den chúrsa seo in ann a fheiceáil:\n    • an t-uimhir fhoclóra iomlán\n    • na coincheapa gramadaí iomlána\n    • na seisiúin gníomhaíochta iomlána a chríochnaigh\n    • na coincheapa gramadaí sonracha a úsáid, i gceart agus i gceart mícheart\n\nNí bheidh siad in ann a fheiceáil:\n    • teachtaireachtaí i gcomhráite lasmuigh den chúrsa\n    • liosta fhoclóra",
-    "analyticsInactiveTitle": "Níor féidir iarratais ar úsáideoirí neamhghníomhacha a sheoladh",
-    "analyticsInactiveDesc": "Ní fheicfidh úsáideoirí neamhghníomhacha nach ndearna siad logáil isteach ó thús na gné seo do do iarratas.\n\nTiocfaidh an cnaipe Iarr ar ais nuair a bheidh siad ar ais. Is féidir leat an iarraidh a sheoladh arís níos déanaí trí chliceáil ar an gcnaipe Iarr ar ais faoi a n-ainm nuair a bheidh sé ar fáil.",
     "accessRequestedTitle": "Iarratas ar rochtain ar anailísí",
     "accessRequestedDesc": "Ag iarraidh admin(í): {admin} \n\nTá admin ó “{space}” ag iarraidh rochtain a fháil ar do thuarascálacha foghlama.\n\nMás aontaíonn tú, beidh siad in ann do:\n    • iomlán foclóra\n    • iomlán coincheapa gramadaí\n    • iomlán seisiúin gníomhaíochta a chríochnaigh\n    • na coincheapa gramadaí ar leith a úsáidtear, go ceart agus go mícheart\n\nNí bheidh siad in ann do:\n    • teachtaireachtaí i gcaibidlí lasmuigh den chúrsa\n    • liosta foclóra",
     "adminRequestedAccess": "D'iarr na riarthóirí rochtain ar do chuid anailísí.",
@@ -3541,7 +3532,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-11-27 17:51:33.641002",
+    "@@last_modified": "2026-12-01 13:30:47.897459",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -4895,10 +4886,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5389,15 +5376,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5956,22 +5935,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6004,22 +5968,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8853,7 +8801,6 @@
     },
     "chatDownloadDesc": "Íoslódálann an stair iomlán teachtaireachtaí, lena n-áirítear an seoltóir, an dáta a sheoladh, an teachtaireacht bhunaidh, an teachtaireacht a sheoladh, agus an cineál úsáide.",
     "analyticsDownloadDesc": "Íoslódálann anailísí pearsanta ar fhocail agus gramadach don teanga roghnaithe.",
-    "courseAnalyticsDownloadDesc": "Íoslódálann an lemma agus úsáid gramadaí sa teanga roghnaithe do gach rannpháirtí sa chúrsa le hanailísí comhoibrithe.",
     "cefrLevelMatch": "Comhoibríonn an cúrsa seo le do leibhéal teanga",
     "cefrLevelBelow": "Tá an cúrsa seo faoi do leibhéal teanga.",
     "cefrLevelAbove": "Tá an cúrsa seo os cionn do leibhéal teanga.",
@@ -8862,10 +8809,6 @@
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10074,5 +10017,6 @@
     "endActivityGoalsLeftMessage": "Níl cuid de do spriocanna marcáilte mar atá déanta.",
     "endActivityFinishedAllGoals": "Chríochnaigh mé mo spriocanna go léir",
     "endActivityJustEnd": "Críochnaigh é",
-    "endActivityClaimFailed": "Níorbh fhéidir linn a chur in iúl gur chríochnaigh tú do spriocanna."
+    "endActivityClaimFailed": "Níorbh fhéidir linn a chur in iúl gur chríochnaigh tú do spriocanna.",
+    "emptyCoursePlan": "Níl aon ghníomhaíochtaí sa chúrsa seo fós"
 }

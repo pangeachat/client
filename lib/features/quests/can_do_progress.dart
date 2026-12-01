@@ -1,3 +1,4 @@
+import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/construct_analytics_details/learning_skills_enum.dart';
 
@@ -31,6 +32,13 @@ class CanDoProgress {
   /// before the record carried it, which is not the same as no XP.
   final Map<String, int>? skills;
 
+  /// The Mission's practice XP by construct use type, by the type's name
+  /// ([ConstructUseTypeEnum.name]), so the teacher dashboard can show it by
+  /// exercise type (admin-dash#434). Covers the same rooms and words as
+  /// [MissionXpBreakdown.practice] and adds up to it; a type can net
+  /// negative. Null on an entry stored before the record carried it.
+  final Map<String, int>? practiceByUse;
+
   const CanDoProgress({
     required this.xp,
     required this.breakdown,
@@ -39,6 +47,7 @@ class CanDoProgress {
     this.completedBeforeTracking = false,
     this.xpToCompleteAtFirstCompletion,
     this.skills,
+    this.practiceByUse,
   });
 
   static const _xpKey = 'xp';
@@ -52,6 +61,7 @@ class CanDoProgress {
   static const _xpToCompleteAtFirstCompletionKey =
       'xp_to_complete_at_first_completion';
   static const _skillsKey = 'skills';
+  static const _practiceByUseKey = 'practice_by_use';
 
   /// The record's skills and their JSON names: goals are no skill, and XP no
   /// skill claims ([LearningSkillsEnum.other]) is not stored.
@@ -67,6 +77,13 @@ class CanDoProgress {
     for (final entry in _skillKeys.entries) entry.value: xp[entry.key] ?? 0,
   };
 
+  /// [xp] as an entry's [practiceByUse], types with no XP left out.
+  static Map<String, int> practiceByUseOf(Map<ConstructUseTypeEnum, int> xp) =>
+      {
+        for (final entry in xp.entries)
+          if (entry.value != 0) entry.key.name: entry.value,
+      };
+
   /// Null for anything that isn't an entry: the record is read from room
   /// state another device may have written.
   static CanDoProgress? fromJson(Object? json) {
@@ -75,6 +92,7 @@ class CanDoProgress {
     final xpToCompleteAtFirstCompletion =
         json[_xpToCompleteAtFirstCompletionKey];
     final skills = json[_skillsKey];
+    final practiceByUse = json[_practiceByUseKey];
     return CanDoProgress(
       xp: _intOf(json[_xpKey]),
       breakdown: MissionXpBreakdown(
@@ -94,6 +112,13 @@ class CanDoProgress {
       skills: skills is Map
           ? {for (final key in _skillKeys.values) key: _intOf(skills[key])}
           : null,
+      practiceByUse: practiceByUse is Map
+          ? {
+              for (final entry in practiceByUse.entries)
+                if (entry.key is String && entry.value is num)
+                  entry.key as String: (entry.value as num).toInt(),
+            }
+          : null,
     );
   }
 
@@ -111,6 +136,7 @@ class CanDoProgress {
     if (xpToCompleteAtFirstCompletion != null)
       _xpToCompleteAtFirstCompletionKey: xpToCompleteAtFirstCompletion,
     if (skills != null) _skillsKey: skills,
+    if (practiceByUse != null) _practiceByUseKey: practiceByUse,
   };
 
   /// This entry with its completion date carried over from [before], the
@@ -167,5 +193,6 @@ class CanDoProgress {
     completedBeforeTracking: completedBeforeTracking,
     xpToCompleteAtFirstCompletion: xpToCompleteAtFirstCompletion,
     skills: skills,
+    practiceByUse: practiceByUse,
   );
 }

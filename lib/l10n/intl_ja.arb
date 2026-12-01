@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-11-27 17:51:35.681091",
+    "@@last_modified": "2026-12-01 13:30:49.180167",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -2595,7 +2595,6 @@
     "defaultSubscription": "Pangeaチャットサブスクリプション",
     "freeTrial": "無料トライアル",
     "total": "合計：",
-    "noDataFound": "データが見つかりません",
     "bestCorrectionFeedback": "正解です！",
     "distractorFeedback": "ちょっと違います。",
     "bestAnswerFeedback": "それは正しいです！",
@@ -2711,9 +2710,7 @@
     "excelFile": "Excel",
     "fileType": "ファイルタイプ",
     "download": "ダウンロード",
-    "analyticsNotAvailable": "ユーザー分析は利用できません",
     "downloading": "ダウンロード中...",
-    "failedFetchUserAnalytics": "ユーザー分析のダウンロードに失敗しました",
     "whatIsTheMorphTag": "'{wordForm}'の{morphologicalFeature}は何ですか？",
     "dataAvailable": "データの利用可能性",
     "available": "利用可能",
@@ -2845,9 +2842,7 @@
     "check": "確認",
     "unableToFindRoom": "そのコードのチャットまたはコースが見つかりません。もう一度お試しください。",
     "numCompletedActivities": "完了したアクティビティの数",
-    "viewingAnalytics": "{visible}/{users} の分析を表示中",
     "request": "リクエスト",
-    "requestAll": "すべてリクエスト",
     "confirmMessageUnpin": "このメッセージのピン留めを解除してもよろしいですか？",
     "pending": "保留中",
     "inactive": "非アクティブ",
@@ -2855,10 +2850,6 @@
     "finishedTheActivity": "🏆 {username} がこの活動を終了しました",
     "activitySummaryError": "活動の概要を利用できません",
     "requestSummaries": "概要をリクエスト",
-    "requestAccessTitle": "分析アクセスをリクエストしますか？",
-    "requestAccessDesc": "参加者の分析を見るためのアクセスをリクエストしますか？\n\n参加者が同意すれば、このコースの管理者は以下を閲覧できます：\n    • 単語総数\n    • 文法概念の合計\n    • 完了した活動セッションの合計\n    • 正しく使われた、誤って使われた特定の文法概念\n\n閲覧できない情報は以下です：\n    • コース外のチャットのメッセージ\n    • 単語リスト",
-    "analyticsInactiveTitle": "非アクティブなユーザーへのリクエストは送信できませんでした",
-    "analyticsInactiveDesc": "この機能が導入されて以来ログインしていない非アクティブなユーザーはリクエストを見ることができません。\n\nユーザーが戻ったときにリクエストボタンが表示されます。後で、利用可能になったときにその名前の下のリクエストボタンをクリックして再送信できます。",
     "accessRequestedTitle": "分析アクセスリクエスト",
     "accessRequestedDesc": "リクエスト中の管理者: {admin} \n\n「{space}」の管理者があなたの学習分析を表示することをリクエストしています。\n\n同意する場合、彼らはあなたの以下を表示できるようになります:\n    • 総語彙\n    • 総文法概念\n    • 完了した総活動セッション\n    • 正しくおよび誤って使用された特定の文法概念\n\n彼らはあなたの以下を表示できません:\n    • コース外のチャットでのメッセージ\n    • 語彙リスト",
     "adminRequestedAccess": "管理者があなたの分析を閲覧するようリクエストしました。",
@@ -5474,10 +5465,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5968,15 +5955,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6535,22 +6514,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6583,22 +6547,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9608,7 +9556,6 @@
     },
     "chatDownloadDesc": "送信者、送信日時、元のメッセージ、送信されたメッセージ、使用タイプを含む完全なメッセージ履歴をダウンロードします。",
     "analyticsDownloadDesc": "選択した言語の個人の語彙と文法分析をダウンロードします。",
-    "courseAnalyticsDownloadDesc": "共有分析を持つすべてのコース参加者のために、選択した言語のレマと文法使用をダウンロードします。",
     "cefrLevelMatch": "このコースはあなたの言語レベルに合っています",
     "cefrLevelBelow": "このコースはあなたの言語レベルよりも低いです。",
     "cefrLevelAbove": "このコースはあなたの言語レベルよりも高いです。",
@@ -9617,10 +9564,6 @@
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10829,5 +10772,6 @@
     "endActivityGoalsLeftMessage": "まだ達成していない目標があります。",
     "endActivityFinishedAllGoals": "目標をすべて達成しました",
     "endActivityJustEnd": "終了する",
-    "endActivityClaimFailed": "目標達成の情報を送信できませんでした。"
+    "endActivityClaimFailed": "目標達成の情報を送信できませんでした。",
+    "emptyCoursePlan": "このコースにはまだアクティビティがありません"
 }

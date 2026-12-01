@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:41.779061",
+    "@@last_modified": "2026-12-01 13:30:53.100355",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -2384,7 +2384,6 @@
     "defaultSubscription": "Pangea Chat Pretplata",
     "freeTrial": "Besplatna probna verzija",
     "total": "Ukupno: ",
-    "noDataFound": "Nema pronađenih podataka",
     "bestCorrectionFeedback": "To je tačno!",
     "distractorFeedback": "Nije baš tako.",
     "bestAnswerFeedback": "To je tačno!",
@@ -2500,9 +2499,7 @@
     "excelFile": "Excel",
     "fileType": "Tip fajla",
     "download": "Preuzmi",
-    "analyticsNotAvailable": "Analitika korisnika nije dostupna",
     "downloading": "Preuzimanje...",
-    "failedFetchUserAnalytics": "Neuspešno preuzimanje analitike korisnika",
     "whatIsTheMorphTag": "Šta je {morphologicalFeature} od '{wordForm}'?",
     "dataAvailable": "Dostupnost podataka",
     "available": "Dostupno",
@@ -2634,9 +2631,7 @@
     "check": "Proveri",
     "unableToFindRoom": "Nije pronađen ni razgovor ni kurs sa tim kodom. Molimo pokušajte ponovo.",
     "numCompletedActivities": "Broj završenih aktivnosti",
-    "viewingAnalytics": "Pregled {visible}/{users} analitike",
     "request": "Zahtev",
-    "requestAll": "Zahtevaj sve",
     "confirmMessageUnpin": "Da li ste sigurni da želite da otpinjete ovu poruku?",
     "pending": "Na čekanju",
     "inactive": "Neaktivno",
@@ -2644,10 +2639,6 @@
     "finishedTheActivity": "🎯 {username} završio ovu aktivnost",
     "activitySummaryError": "Sažeci aktivnosti nisu dostupni",
     "requestSummaries": "Zatraži sažetke",
-    "requestAccessTitle": "Zatraži pristup analitici?",
-    "requestAccessDesc": "Želite li da zatražite pristup za pregled analitike učesnika?\n\nAko se učesnici slože, administratori ovog kursa će moći da vide:\n    • ukupni vokabular\n    • ukupne gramatičke koncepte\n    • ukupne sesije aktivnosti završene\n    • specifične gramatičke koncepte korišćene, tačno i netačno\n\nNeće moći da vide:\n    • poruke u čatovima izvan kursa\n    • listu vokabulara",
-    "analyticsInactiveTitle": "Zahtevi za neaktivne korisnike nisu mogli biti poslati",
-    "analyticsInactiveDesc": "Neaktivni korisnici koji se nisu prijavili od kada je ova funkcija uvedena neće videti vaš zahtev.\n\nDugme za zahtev će se pojaviti kada se vrate. Možete ponovo poslati zahtev kasnije klikom na dugme Zatraži pristup ispod njihovog imena kada bude dostupno.",
     "accessRequestedTitle": "Zahtev za pristup analitici",
     "accessRequestedDesc": "Zahtevaju admin(i): {admin} \n\nAdmini iz „{space}“ traže da vide tvoje analitike učenja.\n\nAko se slažeš, moći će da vide tvoje:\n    • ukupni rečnik\n    • ukupni gramatički koncepti\n    • ukupni završeni aktivnostni sesiji\n    • specifične gramatičke koncepte korišćene, ispravno i pogrešno\n\nNeće moći da vide tvoje:\n    • poruke u čatovima van kursa\n    • listu reči",
     "adminRequestedAccess": "Administratori su zatražili da vide vaše analitike.",
@@ -5654,10 +5645,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -6148,15 +6135,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6715,22 +6694,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6763,22 +6727,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9788,7 +9736,6 @@
     },
     "chatDownloadDesc": "Preuzima celu istoriju poruka, uključujući pošiljaoca, datum slanja, originalnu poruku, poslatu poruku i tip korišćenja.",
     "analyticsDownloadDesc": "Preuzima ličnu analitiku rečnika i gramatike za odabrani jezik.",
-    "courseAnalyticsDownloadDesc": "Preuzima lemu i upotrebu gramatike na odabranom jeziku za sve učesnike kursa sa deljenom analitikom.",
     "cefrLevelMatch": "Ovaj kurs odgovara vašem jezičkom nivou",
     "cefrLevelBelow": "Ovaj kurs je ispod vašeg jezičkog nivoa.",
     "cefrLevelAbove": "Ovaj kurs je iznad vašeg jezičkog nivoa.",
@@ -9797,10 +9744,6 @@
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -11009,5 +10952,6 @@
     "endActivityGoalsLeftMessage": "Neki od tvojih ciljeva nisu označeni kao završeni.",
     "endActivityFinishedAllGoals": "Završio/la sam sve ciljeve",
     "endActivityJustEnd": "Samo završi",
-    "endActivityClaimFailed": "Nismo mogli da pošaljemo da si završio/la svoje ciljeve."
+    "endActivityClaimFailed": "Nismo mogli da pošaljemo da si završio/la svoje ciljeve.",
+    "emptyCoursePlan": "Ovaj kurs još nema aktivnosti"
 }

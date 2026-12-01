@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:33.496599",
+    "@@last_modified": "2026-12-01 13:30:48.388034",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -2008,7 +2008,6 @@
     "defaultSubscription": "מנוי Pangea Chat",
     "freeTrial": "ניסיון חינם",
     "total": "סה\"כ: ",
-    "noDataFound": "לא נמצאו נתונים",
     "bestCorrectionFeedback": "זה נכון!",
     "distractorFeedback": "זה לא בדיוק נכון.",
     "bestAnswerFeedback": "זה נכון!",
@@ -2124,9 +2123,7 @@
     "excelFile": "Excel",
     "fileType": "סוג קובץ",
     "download": "הורדה",
-    "analyticsNotAvailable": "אנליטיקות משתמשים לא זמינות",
     "downloading": "הורדה...",
-    "failedFetchUserAnalytics": "נכשל בהורדת אנליטיקות משתמשים",
     "whatIsTheMorphTag": "מה ה-{morphologicalFeature} של '{wordForm}'?",
     "dataAvailable": "זמינות נתונים",
     "available": "זמין",
@@ -2258,9 +2255,7 @@
     "check": "בדוק",
     "unableToFindRoom": "לא נמצא שיחה או קורס עם קוד זה. אנא נסה שוב.",
     "numCompletedActivities": "מספר הפעילויות שהושלמו",
-    "viewingAnalytics": "צפייה ב-{visible}/{users} ניתוחים",
     "request": "בקשה",
-    "requestAll": "בקש את הכל",
     "confirmMessageUnpin": "האם אתה בטוח שברצונך להסיר את ההצמדה של הודעה זו?",
     "pending": "בהמתנה",
     "inactive": "לא פעיל",
@@ -2268,10 +2263,6 @@
     "finishedTheActivity": "🎯 {username} סיים את הפעילות הזו",
     "activitySummaryError": "סיכומי הפעילות אינם זמינים",
     "requestSummaries": "בקש סיכומים",
-    "requestAccessTitle": "לבקש גישה לניתוחי נתונים?",
-    "requestAccessDesc": "האם תרצה לבקש גישה לצפייה בנתוני המשתתפים?\n\nאם המשתתפים יסכימו, מנהלי הקורס יוכלו לצפות ב:\n    • אוצר מילים כולל\n    • מושגי דקדוק כוללים\n    • סך כל מפגשי הפעילות שהושלמו\n    • המושגים הדקדוקיים הספציפיים שהשתמשו בהם, נכון ולא נכון\n\nהם לא יוכלו לצפות ב:\n    • הודעות בצ'אט מחוץ לקורס\n    • רשימת אוצר מילים",
-    "analyticsInactiveTitle": "בקשות למשתמשים לא פעילים לא נשלחות",
-    "analyticsInactiveDesc": "משתמשים לא פעילים שלא התחברו מאז הוספת תכונה זו לא יראו את הבקשה שלך.\n\nכפתור הבקשה יופיע כאשר הם יחזרו. תוכל לשלוח את הבקשה מחדש מאוחר יותר על ידי לחיצה על כפתור הבקשה תחת שמם כאשר הוא זמין.",
     "accessRequestedTitle": "בקשת גישה לנתוני אנליטיקה",
     "accessRequestedDesc": "מבקשים מנהל(ים): {admin} \n\nמנהלים מ“{space}” מבקשים לראות את ניתוחי הלמידה שלך.\n\nאם אתה מסכים, הם יוכלו לראות את:\n    • אוצר המילים הכולל שלך\n    • מושגי הדקדוק הכוללים\n    • מספר המפגשים שהושלמו\n    • מושגי הדקדוק הספציפיים שהשתמשת בהם, נכון ולא נכון\n\nהם לא יוכלו לראות את:\n    • הודעות בצ'אטים מחוץ לקורס\n    • רשימת אוצר המילים",
     "adminRequestedAccess": "המנהלים ביקשו לצפות בנתוני האנליטיקה שלך.",
@@ -5619,10 +5610,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -6113,15 +6100,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6680,22 +6659,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6728,22 +6692,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9753,16 +9701,11 @@
     },
     "chatDownloadDesc": "מוריד את היסטוריית ההודעות המלאה, כולל שולח, תאריך שנשלח, הודעה מקורית, הודעה שנשלחה וסוג שימוש.",
     "analyticsDownloadDesc": "מוריד אנליטיקות של אוצר מילים ודקדוק אישיים עבור השפה הנבחרת.",
-    "courseAnalyticsDownloadDesc": "מוריד את השורש ושימוש הדקדוק בשפה הנבחרת עבור כל משתתפי הקורס עם אנליטיקות משותפות.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10974,5 +10917,6 @@
     "endActivityGoalsLeftMessage": "חלק מהיעדים שלך לא סומנו כהושלמו.",
     "endActivityFinishedAllGoals": "סיימתי את כל היעדים שלי",
     "endActivityJustEnd": "פשוט סיים",
-    "endActivityClaimFailed": "לא הצלחנו לשלוח שסיימת את היעדים שלך."
+    "endActivityClaimFailed": "לא הצלחנו לשלוח שסיימת את היעדים שלך.",
+    "emptyCoursePlan": "אין עדיין פעילויות בקורס זה"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:42.628724",
+    "@@last_modified": "2026-12-01 13:30:53.580146",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -3104,7 +3104,6 @@
     "defaultSubscription": "பாங்கியா உரையாடல் சந்தா",
     "freeTrial": "இலவச சோதனை",
     "total": "மொத்தம்: ",
-    "noDataFound": "தகவல் கிடைக்கவில்லை",
     "bestCorrectionFeedback": "அது சரியானது!",
     "distractorFeedback": "அது சரியானது அல்ல.",
     "bestAnswerFeedback": "அது சரியானது!",
@@ -3220,9 +3219,7 @@
     "excelFile": "எக்செல்",
     "fileType": "கோப்பு வகை",
     "download": "பதிவிறக்கம் செய்க",
-    "analyticsNotAvailable": "பயனர் பகுப்பாய்வு கிடைக்கவில்லை",
     "downloading": "பதிவிறக்கம் செய்கிறது...",
-    "failedFetchUserAnalytics": "பயனர் பகுப்பாய்வை பதிவிறக்கம் செய்ய முடியவில்லை",
     "whatIsTheMorphTag": "'{wordForm}' இன் {morphologicalFeature} என்ன?",
     "dataAvailable": "தகவல் கிடைக்கிறது",
     "available": "கிடைக்கிறது",
@@ -3354,9 +3351,7 @@
     "check": "சரிபார்க்கவும்",
     "unableToFindRoom": "அந்த குறியீட்டுடன் எந்த உரையாடலும் அல்லது பாடத்திட்டமும் கிடைக்கவில்லை. மீண்டும் முயற்சிக்கவும்.",
     "numCompletedActivities": "முடித்த செயல்பாடுகளின் எண்ணிக்கை",
-    "viewingAnalytics": "{visible}/{users} புள்ளிவிவரங்களை காண்க",
     "request": "விண்ணப்பிக்கவும்",
-    "requestAll": "அனைத்தையும் கோரவும்",
     "confirmMessageUnpin": "இந்த செய்தியை நீக்க விரும்புகிறீர்களா?",
     "pending": "காத்திருக்கிறது",
     "inactive": "செயலற்றது",
@@ -3364,10 +3359,6 @@
     "finishedTheActivity": "🎯 {username} இந்த செயல்பாட்டை முடித்தார்",
     "activitySummaryError": "செயல்பாட்டு சுருக்கங்கள் கிடைக்கவில்லை",
     "requestSummaries": "சுருக்கங்களை கோரவும்",
-    "requestAccessTitle": "அணுகல் பகுப்பாய்வு கோரிக்கையா?",
-    "requestAccessDesc": "பங்கேற்பாளர்களின் பகுப்பாய்வை காண விரும்புகிறீர்களா?\n\nபங்கேற்பாளர்கள் ஒப்புக்கொண்டால், இந்த பாடக்குறிப்பின் நிர்வாகிகள் அவர்களின்:\n    • மொத்த சொற்பொருள்\n    • மொத்த இலக்கண கருத்துக்கள்\n    • மொத்த செயல்பாட்டு அமர்வுகள் முடிக்கப்பட்டவை\n    • பயன்படுத்தப்பட்ட, சரியான மற்றும் தவறான இலக்கண கருத்துக்கள்\n\nஅவர்கள் பார்க்க முடியாது:\n    • பாடக்குறிப்பைத் தவிர மற்ற உரையாடல்களில் செய்திகள்\n    • சொற்பொருள் பட்டியல்",
-    "analyticsInactiveTitle": "செயல்பாட்டில் இல்லாத பயனர்களுக்கு கோரிக்கைகள் அனுப்ப முடியாது",
-    "analyticsInactiveDesc": "இந்த அம்சம் அறிமுகப்படுத்தப்பட்டதிலிருந்து உள்நுழையாத செயல்பாட்டில் இல்லாத பயனர்கள் உங்கள் கோரிக்கையை காண முடியாது.\n\nபயனர் திரும்பும்போது, கோரிக்கை பொத்தான் தோன்றும். அவர்கள் பெயரின் கீழ் உள்ள கோரிக்கை பொத்தானை கிளிக் செய்து பின்னர் மீண்டும் அனுப்பலாம்.",
     "accessRequestedTitle": "பகுப்பாய்வு அணுகல் கோரிக்கை",
     "accessRequestedDesc": "அணுகல் கோருகிற நிர்வாகி(கள்): {admin} \n\n“{space}” இல் இருந்து நிர்வாகிகள் உங்கள் கற்றல் பகுப்பாய்வுகளை காண கோரிக்கையிடுகிறார்கள்.\n\nநீங்கள் ஒப்புக்கொண்டால், அவர்கள் உங்கள்:\n    • மொத்த சொல்வழிகள்\n    • மொத்த இலக்கண கருத்துகள்\n    • மொத்த செயல்பாட்டு அமர்வுகள் முடிக்கப்பட்டது\n    • சரியாகவும் தவறாகவும் பயன்படுத்திய குறிப்பிட்ட இலக்கண கருத்துகள்\n\nஅவர்கள் உங்கள்:\n    • பாடத்திற்குப் புறமாக உள்ள உரையாடல்களில் உள்ள செய்திகளை காண முடியாது\n    • சொல்வழி பட்டியல்",
     "adminRequestedAccess": "நிர்வாகிகள் உங்கள் பகுப்பாய்வை காண கோரிக்கை வைத்துள்ளனர்.",
@@ -4810,10 +4801,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5304,15 +5291,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5871,22 +5850,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -5919,22 +5883,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8934,16 +8882,11 @@
     },
     "chatDownloadDesc": "முழு செய்தி வரலாற்றை, அனுப்புநர், அனுப்பிய தேதி, முதன்மை செய்தி, அனுப்பிய செய்தி மற்றும் பயன்பாட்டு வகையை உள்ளடக்கியது, பதிவிறக்கம் செய்கிறது.",
     "analyticsDownloadDesc": "தேர்ந்தெடுக்கப்பட்ட மொழிக்கான தனிப்பட்ட சொல்வழி மற்றும் இலக்கண பகுப்பாய்வுகளை பதிவிறக்கம் செய்கிறது.",
-    "courseAnalyticsDownloadDesc": "பங்கிடப்பட்ட பகுப்பாய்வுகளுடன் அனைத்து பாடநெறி பங்கேற்பாளர்களுக்கான தேர்ந்தெடுக்கப்பட்ட மொழியில் லெம்மா மற்றும் இலக்கண பயன்பாட்டைப் பதிவிறக்கம் செய்கிறது.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10155,5 +10098,6 @@
     "endActivityGoalsLeftMessage": "உங்கள் இலக்குகளில் சில முடிக்கப்பட்டதாகக் குறிக்கப்படவில்லை.",
     "endActivityFinishedAllGoals": "எனது இலக்குகள் அனைத்தையும் முடித்துவிட்டேன்",
     "endActivityJustEnd": "முடித்துவிடு",
-    "endActivityClaimFailed": "உங்கள் இலக்குகளை முடித்துவிட்டீர்கள் என்பதை எங்களால் அனுப்ப முடியவில்லை."
+    "endActivityClaimFailed": "உங்கள் இலக்குகளை முடித்துவிட்டீர்கள் என்பதை எங்களால் அனுப்ப முடியவில்லை.",
+    "emptyCoursePlan": "இந்த பாடத்திட்டத்தில் இன்னும் செயல்பாடுகள் இல்லை"
 }

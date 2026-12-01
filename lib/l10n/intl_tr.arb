@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-11-27 17:51:42.368809",
+    "@@last_modified": "2026-12-01 13:30:54.058335",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -3014,7 +3014,6 @@
     "defaultSubscription": "Pangea Sohbet Aboneliği",
     "freeTrial": "Ücretsiz Deneme",
     "total": "Toplam: ",
-    "noDataFound": "Veri bulunamadı",
     "bestCorrectionFeedback": "Doğru!",
     "distractorFeedback": "Bu pek doğru değil.",
     "bestAnswerFeedback": "Doğru!",
@@ -3130,9 +3129,7 @@
     "excelFile": "Excel",
     "fileType": "Dosya türü",
     "download": "İndir",
-    "analyticsNotAvailable": "Kullanıcı analitiği mevcut değil",
     "downloading": "İndiriliyor...",
-    "failedFetchUserAnalytics": "Kullanıcı analitiği indirilemedi",
     "whatIsTheMorphTag": "{wordForm}'un {morphologicalFeature} nedir?",
     "dataAvailable": "Veri kullanılabilirliği",
     "available": "Mevcut",
@@ -3264,9 +3261,7 @@
     "check": "Kontrol et",
     "unableToFindRoom": "Bu kodla eşleşen sohbet veya kurs bulunamadı. Lütfen tekrar deneyin.",
     "numCompletedActivities": "Tamamlanan etkinliklerin sayısı",
-    "viewingAnalytics": "{visible}/{users} Analitikleri Görüntüleme",
     "request": "İstek",
-    "requestAll": "Tümünü İste",
     "confirmMessageUnpin": "Bu mesajı sabitlemeyi kaldırmak istediğinizden emin misiniz?",
     "pending": "Beklemede",
     "inactive": "Pasif",
@@ -3274,10 +3269,6 @@
     "finishedTheActivity": "🎯 {username} bu etkinliği tamamladı",
     "activitySummaryError": "Etkinlik özetleri kullanılamıyor",
     "requestSummaries": "Özetleri talep et",
-    "requestAccessTitle": "Analitik erişimi talep edilsin mi?",
-    "requestAccessDesc": "Katılımcıların analitiklerini görüntüleme erişimi talep etmek ister misiniz?\n\nKatılımcılar kabul ederse, bu kursun yöneticileri:\n    • toplam kelime dağarcığını\n    • toplam dilbilgisi kavramlarını\n    • tamamlanan toplam etkinlik oturumlarını\n    • doğru ve yanlış kullanılan belirli dilbilgisi kavramlarını görebilecekler.\n\nGörme imkanları olmayacak:\n    • kurs dışındaki sohbetlerdeki mesajlar\n    • kelime listesi",
-    "analyticsInactiveTitle": "Etkin olmayan kullanıcılara yapılan istekler gönderilemedi",
-    "analyticsInactiveDesc": "Bu özellik tanıtıldıktan sonra giriş yapmamış etkin olmayan kullanıcılar isteğinizi görmeyecek.\n\nKullanıcı geri döndüğünde İstek düğmesi görünecek. Kullanıcı adlarının altındaki İstek düğmesine tıklayarak isteği daha sonra yeniden gönderebilirsiniz.",
     "accessRequestedTitle": "Analitik Erişim Talebi",
     "accessRequestedDesc": "Yönetici(ler) talep ediliyor: {admin} \n\n“{space}” alanından yöneticiler, öğrenme analitiklerinizi görüntülemek istiyor.\n\nKabul ederseniz, şunları görüntüleyebilecekler:\n    • toplam kelime dağarcığı\n    • toplam dilbilgisi kavramları\n    • tamamlanan toplam etkinlik oturumları\n    • doğru ve yanlış kullanılan belirli dilbilgisi kavramları\n\nŞunları görüntüleyemeyecekler:\n    • kurs dışındaki sohbetlerdeki mesajlar\n    • kelime listesi",
     "adminRequestedAccess": "Yöneticiler, analitiklerinizi görüntülemek istiyor.",
@@ -5006,10 +4997,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5500,15 +5487,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6067,22 +6046,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6115,22 +6079,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9140,16 +9088,11 @@
     },
     "chatDownloadDesc": "Gönderen, gönderim tarihi, orijinal mesaj, gönderilen mesaj ve kullanım türü dahil olmak üzere tam mesaj geçmişini indirir.",
     "analyticsDownloadDesc": "Seçilen dil için kişisel kelime dağarcığı ve dilbilgisi analitiklerini indirir.",
-    "courseAnalyticsDownloadDesc": "Paylaşılan analitiklerle birlikte tüm kurs katılımcıları için seçilen dilde lemma ve dilbilgisi kullanımını indirir.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10361,5 +10304,6 @@
     "endActivityGoalsLeftMessage": "Hedeflerinden bazıları tamamlandı olarak işaretlenmemiş.",
     "endActivityFinishedAllGoals": "Tüm hedeflerimi bitirdim",
     "endActivityJustEnd": "Sadece bitir",
-    "endActivityClaimFailed": "Hedeflerini bitirdiğini gönderemedik."
+    "endActivityClaimFailed": "Hedeflerini bitirdiğini gönderemedik.",
+    "emptyCoursePlan": "Bu kursta henüz hiç aktivite yok"
 }

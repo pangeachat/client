@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:40.433619",
+    "@@last_modified": "2026-12-01 13:30:52.181774",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -2669,7 +2669,6 @@
     "defaultSubscription": "Abonament Pangea Chat",
     "freeTrial": "Perioadă de probă gratuită",
     "total": "Total: ",
-    "noDataFound": "Nu s-au găsit date",
     "bestCorrectionFeedback": "Corect!",
     "distractorFeedback": "Nu este chiar corect.",
     "bestAnswerFeedback": "Corect!",
@@ -2785,9 +2784,7 @@
     "excelFile": "Excel",
     "fileType": "Tip fișier",
     "download": "Descarcă",
-    "analyticsNotAvailable": "Analiticele utilizatorului nu sunt disponibile",
     "downloading": "Se descarcă...",
-    "failedFetchUserAnalytics": "Nu s-a putut descărca analiticele utilizatorului",
     "whatIsTheMorphTag": "Ce este {morphologicalFeature} din '{wordForm}'?",
     "dataAvailable": "Disponibilitatea datelor",
     "available": "Disponibil",
@@ -2919,9 +2916,7 @@
     "check": "Verifică",
     "unableToFindRoom": "Niciun chat sau curs cu acest cod nu a fost găsit. Vă rugăm să încercați din nou.",
     "numCompletedActivities": "Numărul activităților finalizate",
-    "viewingAnalytics": "Vizualizare {visible}/{users} Analize",
     "request": "Cerere",
-    "requestAll": "Solicită tot",
     "confirmMessageUnpin": "Ești sigur că vrei să dezlipești acest mesaj?",
     "pending": "În așteptare",
     "inactive": "Inactiv",
@@ -2929,10 +2924,6 @@
     "finishedTheActivity": "🎯 {username} a încheiat această activitate",
     "activitySummaryError": "Rezumatul activităților indisponibil",
     "requestSummaries": "Solicită rezumate",
-    "requestAccessTitle": "Solicitați acces la analize?",
-    "requestAccessDesc": "Doriți să solicitați acces pentru a vizualiza analizele participanților?\n\nDacă participanții sunt de acord, administratorii acestui curs vor putea vizualiza:\n    • vocabularul total\n    • conceptele gramaticale totale\n    • sesiuni de activitate finalizate\n    • conceptele gramaticale specifice utilizate, corect și incorect\n\nEi nu vor putea vizualiza:\n    • mesajele din chat-urile din afara cursului\n    • lista de vocabular",
-    "analyticsInactiveTitle": "Solicitările către utilizatorii inactivi nu au putut fi trimise",
-    "analyticsInactiveDesc": "Utilizatorii inactivi care nu s-au autentificat de când a fost introdusă această funcție nu vor vedea solicitarea dvs.\n\nButonul de solicitare va apărea odată ce se vor întoarce. Puteți retrimite solicitarea mai târziu făcând clic pe butonul Solicitare sub numele lor când este disponibil.",
     "accessRequestedTitle": "Solicitare de acces la analize",
     "accessRequestedDesc": "Solicitând admin(i): {admin} \n\nAdminii din „{space}” solicită să vizualizeze analizele dumneavoastră de învățare.\n\nDacă sunteți de acord, ei vor putea să vizualizeze:\n    • vocabularul total\n    • conceptele gramaticale totale\n    • totalul sesiunilor de activitate finalizate\n    • conceptele gramaticale specifice utilizate, corect și incorect\n\nEi nu vor putea să vizualizeze:\n    • mesajele din chat-uri în afara cursului\n    • lista de vocabular",
     "adminRequestedAccess": "Administratorii au solicitat să vadă analizele dvs.",
@@ -5437,10 +5428,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5931,15 +5918,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6498,22 +6477,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6546,22 +6510,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9571,16 +9519,11 @@
     },
     "chatDownloadDesc": "Descarcă întreaga istorie a mesajelor, inclusiv expeditorul, data trimiterii, mesajul original, mesajul trimis și tipul de utilizare.",
     "analyticsDownloadDesc": "Descarcă analiza personală a vocabularului și gramaticii pentru limba selectată.",
-    "courseAnalyticsDownloadDesc": "Descarcă utilizarea lemei și gramaticii în limba selectată pentru toți participanții la curs cu analize partajate.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10792,5 +10735,6 @@
     "endActivityGoalsLeftMessage": "Unele dintre obiectivele tale nu sunt marcate ca fiind finalizate.",
     "endActivityFinishedAllGoals": "Am terminat toate obiectivele mele",
     "endActivityJustEnd": "Doar termină",
-    "endActivityClaimFailed": "Nu am putut trimite că ți-ai terminat obiectivele."
+    "endActivityClaimFailed": "Nu am putut trimite că ți-ai terminat obiectivele.",
+    "emptyCoursePlan": "Acest curs nu are încă activități"
 }
