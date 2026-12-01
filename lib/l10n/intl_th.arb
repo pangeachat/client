@@ -2286,7 +2286,6 @@
     "unreadChatsInApp": "{appname}: {unread} การสนทนาที่ไม่ได้อ่าน",
     "noDatabaseEncryption": "การเข้ารหัสฐานข้อมูลไม่ได้รับการสนับสนุนบนแพลตฟอร์มนี้",
     "thereAreCountUsersBlocked": "ขณะนี้มีผู้ใช้ที่ถูกบล็อกจำนวน {count}",
-    "restricted": "ถูกจำกัด",
     "knockRestricted": "การเคาะถูกจำกัด",
     "goToSpace": "ไปยังพื้นที่: {space}",
     "markAsUnread": "ทำเครื่องหมายว่าไม่ได้อ่าน",
@@ -2951,17 +2950,8 @@
     "introductions": "คำแนะนำ",
     "announcements": "ประกาศ",
     "activities": "กิจกรรม",
-    "access": "การเข้าถึง",
-    "howSpaceCanBeFound": "วิธีที่สามารถค้นหาห้องนี้ได้",
     "private": "ส่วนตัว",
-    "cannotBeFoundInSearch": "ไม่สามารถค้นหาได้ในผลการค้นหา",
     "public": "สาธารณะ",
-    "visibleToCommunity": "มองเห็นได้ในชุมชน Pangea Chat กว้างขึ้นผ่าน \"ค้นหาคอร์ส\"",
-    "howSpaceCanBeJoined": "วิธีการเข้าร่วมคอร์สนี้",
-    "canBeFoundVia": "สามารถค้นหาได้โดย:",
-    "canBeFoundViaInvitation": "• คำเชิญ",
-    "canBeFoundViaCodeOrLink": "• รหัสหรือลิงก์",
-    "canBeFoundViaKnock": "• คำขอเข้าร่วมและการอนุมัติจากผู้ดูแลระบบ",
     "sendActivities": "ส่งกิจกรรม",
     "directMessage": "ข้อความส่วนตัว",
     "newDirectMessage": "ข้อความส่วนตัวใหม่",
@@ -3018,7 +3008,6 @@
     "inviteDesc": "เชิญโดยชื่อผู้ใช้ โดยรหัส หรือ ลิงก์",
     "editCourseDesc": "ที่นี่คุณสามารถแก้ไขชื่อคำอธิบายของหลักสูตร ฯลฯ",
     "permissionsDesc": "ตั้งค่าสิทธิ์ เช่น ใครสามารถเชิญผู้ใช้ ส่งข้อความ สร้างแชท ฯลฯ",
-    "accessDesc": "คุณสามารถทำให้หลักสูตรของคุณเปิดสู่โลก หรือ ทำให้เป็นส่วนตัวและปลอดภัย",
     "deleteDesc": "เฉพาะผู้ดูแลระบบเท่านั้นที่สามารถลบหลักสูตรได้ นี่เป็นการดำเนินการที่ทำลายล้าง ซึ่งจะลบผู้ใช้ทั้งหมดและลบแชทที่เลือกภายในหลักสูตร โปรดดำเนินการด้วยความระมัดระวัง",
     "whatNow": "ตอนนี้ทำอะไรดี?",
     "chooseNextActivity": "เลือกกิจกรรมถัดไปของคุณ!",
@@ -3080,7 +3069,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-11-27 17:51:43.048451",
+    "@@last_modified": "2026-12-01 12:43:48.274758",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -3463,10 +3452,6 @@
     "@thereAreCountUsersBlocked": {
         "type": "String",
         "count": {}
-    },
-    "@restricted": {
-        "type": "String",
-        "placeholders": {}
     },
     "@knockRestricted": {
         "type": "String",
@@ -6230,47 +6215,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6537,10 +6486,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8323,11 +8268,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "ตามค่าเริ่มต้น หลักสูตรจะสามารถค้นหาได้สาธารณะและต้องการการอนุมัติจากผู้ดูแลระบบเพื่อเข้าร่วม คุณสามารถแก้ไขการตั้งค่าเหล่านี้ได้ตลอดเวลา",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "คุณกำลังเรียนภาษาอะไรอยู่?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -9202,11 +9142,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "อนุญาตให้ผู้อื่นค้นหาหลักสูตรของคุณ",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "ไม่พลาดการสนทนา!",
     "enableNotificationsDesc": "อนุญาตการแจ้งเตือนสำหรับ Pangea Chat และเชื่อมต่อกับเพื่อนที่พูดภาษาของคุณ!",
     "enableNotifications": "อนุญาตการแจ้งเตือน",
@@ -9299,7 +9234,6 @@
     },
     "readingAssistanceTutorialCollectToken": "เลือกคำเพื่อเรียนรู้เพิ่มเติมเกี่ยวกับพวกเขา",
     "requireAnalyticsAccessTitle": "ต้องการการเข้าถึงการวิเคราะห์เพื่อเข้าร่วม",
-    "requireAnalyticsAccessDesc": "ผู้เข้าร่วมต้องอนุญาตการเข้าถึงการวิเคราะห์การเรียนรู้ของตนเพื่อเข้าร่วมหลักสูตรนี้",
     "analyticsAccessNoticeTitle": "ต้องการการเข้าถึงการวิเคราะห์",
     "analyticsAccessNoticeDesc": "โดยการเข้าร่วมหลักสูตรนี้ คุณตกลงที่จะอนุญาตให้ผู้ดูแลระบบเข้าถึงการวิเคราะห์การเรียนรู้ของคุณ",
     "@readingAssistanceTutorialCollectToken": {
@@ -9307,10 +9241,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10692,5 +10622,14 @@
     "endActivityGoalsLeftMessage": "เป้าหมายบางส่วนของคุณยังไม่ได้ทำเครื่องหมายว่าเสร็จสิ้น",
     "endActivityFinishedAllGoals": "ฉันทำเป้าหมายทั้งหมดเสร็จแล้ว",
     "endActivityJustEnd": "แค่จบกิจกรรม",
-    "endActivityClaimFailed": "เราไม่สามารถส่งข้อมูลว่าคุณทำเป้าหมายเสร็จสิ้นได้"
+    "endActivityClaimFailed": "เราไม่สามารถส่งข้อมูลว่าคุณทำเป้าหมายเสร็จสิ้นได้",
+    "whoCanJoin": "ใครเข้าร่วมได้บ้าง?",
+    "approvalRequired": "ต้องได้รับการอนุมัติ",
+    "courseAccessCodeNote": "นักเรียนที่มีรหัสคอร์สหรือคำเชิญของคุณสามารถเข้าร่วมได้ทันที ไม่ว่าคุณจะเลือกอะไรก็ตาม",
+    "requireAnalyticsAccessSummary": "นักเรียนจะแชร์ความคืบหน้าในการเรียนรู้กับคุณเมื่อเข้าร่วม",
+    "courseAccessProtected": "มีการป้องกัน",
+    "courseAccessPublicDesc": "สำหรับผู้เรียนทั่วโลก ยินดีต้อนรับทุกคน มีอยู่ในรายการค้นหาคอร์ส ทุกคนสามารถเข้าร่วมได้",
+    "courseAccessApprovalRequiredDesc": "สำหรับผู้เรียนที่ต้องการพบปะกัน โดยผู้ดูแลระบบจะอนุมัติสมาชิกแต่ละคน มีอยู่ในรายการค้นหาคอร์ส ผู้ดูแลระบบจะอนุมัติคำขอเข้าร่วมแต่ละรายการ",
+    "courseAccessPrivateDesc": "สำหรับกลุ่มที่นำสมาชิกมาเอง ไม่มีอยู่ในรายการ ผู้คนเข้าร่วมด้วยรหัสคลาส ลิงก์คลาส หรือคำเชิญ",
+    "courseAccessProtectedDesc": "สำหรับนักเรียนของผู้สอนเอง โดยเฉพาะผู้เยาว์ ไม่มีอยู่ในรายการ นักเรียนเข้าร่วมด้วยรหัสคลาส ลิงก์คลาส หรือคำเชิญ ผู้สอนจะเป็นผู้ตัดสินใจว่านักเรียนแต่ละคนสามารถเข้าร่วมคอร์สอื่น ส่งข้อความส่วนตัว และโทรออกได้หรือไม่ เฉพาะผู้สอนที่ได้รับการยืนยันเท่านั้นที่สามารถสร้างคอร์สแบบ Protected ได้จากแดชบอร์ดของผู้สอน"
 }

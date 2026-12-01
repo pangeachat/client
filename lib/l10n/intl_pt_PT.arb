@@ -1747,7 +1747,6 @@
     "unreadChatsInApp": "{appname}: {unread} conversas não lidas",
     "noDatabaseEncryption": "Criptografia de banco de dados não suportada nesta plataforma",
     "thereAreCountUsersBlocked": "Neste momento há {count} utilizadores bloqueados.",
-    "restricted": "Restrito",
     "knockRestricted": "Acesso restrito",
     "goToSpace": "Ir para espaço: {space}",
     "markAsUnread": "Marcar como não lida",
@@ -2409,17 +2408,8 @@
     "introductions": "Apresentações",
     "announcements": "Anúncios",
     "activities": "Atividades",
-    "access": "Acesso",
-    "howSpaceCanBeFound": "Como este curso pode ser encontrado",
     "private": "Privado",
-    "cannotBeFoundInSearch": "Não pode ser encontrado na pesquisa",
     "public": "Público",
-    "visibleToCommunity": "Visível para a comunidade mais ampla do Pangea Chat através de \"Encontrar um curso\"",
-    "howSpaceCanBeJoined": "Como este curso pode ser unido",
-    "canBeFoundVia": "Pode ser encontrado através de:",
-    "canBeFoundViaInvitation": "• convite",
-    "canBeFoundViaCodeOrLink": "• código ou link",
-    "canBeFoundViaKnock": "• pedido para entrar e aprovação do administrador",
     "sendActivities": "Enviar atividades",
     "directMessage": "Mensagem Direta",
     "newDirectMessage": "Nova mensagem direta",
@@ -2477,7 +2467,6 @@
     "inviteDesc": "Por nome de utilizador, por código ou link",
     "editCourseDesc": "Aqui pode editar o título do curso, descrição, etc.",
     "permissionsDesc": "Defina permissões como quem pode convidar utilizadores, enviar mensagens, criar chats, etc.",
-    "accessDesc": "Pode tornar o seu curso aberto ao mundo! Ou, tornar o seu curso privado e seguro.",
     "deleteDesc": "Apenas administradores podem eliminar um curso. Esta é uma ação destrutiva que remove todos os utilizadores e elimina todos os chats selecionados dentro do curso. Proceda com cautela.",
     "whatNow": "E agora?",
     "chooseNextActivity": "Escolha a sua próxima atividade!",
@@ -2550,7 +2539,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-11-27 17:51:39.860872",
+    "@@last_modified": "2026-12-01 12:43:43.242841",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -3759,10 +3748,6 @@
     "@thereAreCountUsersBlocked": {
         "type": "String",
         "count": {}
-    },
-    "@restricted": {
-        "type": "String",
-        "placeholders": {}
     },
     "@knockRestricted": {
         "type": "String",
@@ -6526,47 +6511,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6833,10 +6782,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8603,11 +8548,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Por padrão, os cursos são pesquisáveis publicamente e requerem aprovação do administrador para ingressar. Você pode editar essas configurações a qualquer momento.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Qual idioma você está aprendendo?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -9487,11 +9427,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Permitir que outros pesquisem seu curso",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Nunca perca um chat!",
     "enableNotificationsDesc": "Permita notificações para o Pangea Chat e mantenha-se conectado com seus amigos de idioma!",
     "enableNotifications": "Permitir notificações",
@@ -9584,7 +9519,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Selecione palavras para saber mais sobre elas",
     "requireAnalyticsAccessTitle": "Requerer acesso à análise para participar",
-    "requireAnalyticsAccessDesc": "Os participantes devem conceder acesso às suas análises de aprendizado para participar deste curso",
     "analyticsAccessNoticeTitle": "Acesso à Análise Necessário",
     "analyticsAccessNoticeDesc": "Ao participar deste curso, você concorda em conceder acesso aos administradores às suas análises de aprendizado.",
     "@readingAssistanceTutorialCollectToken": {
@@ -9592,10 +9526,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10977,5 +10907,14 @@
     "endActivityGoalsLeftMessage": "Alguns dos seus objetivos não estão marcados como concluídos.",
     "endActivityFinishedAllGoals": "Concluí todos os meus objetivos",
     "endActivityJustEnd": "Terminar",
-    "endActivityClaimFailed": "Não foi possível enviar que concluiu os seus objetivos."
+    "endActivityClaimFailed": "Não foi possível enviar que concluiu os seus objetivos.",
+    "whoCanJoin": "Quem pode aderir?",
+    "approvalRequired": "Aprovação necessária",
+    "courseAccessCodeNote": "Os alunos com o seu código de curso ou um convite podem aderir de imediato, independentemente da sua escolha.",
+    "requireAnalyticsAccessSummary": "Os alunos partilham o seu progresso de aprendizagem consigo quando aderem.",
+    "courseAccessProtected": "Protegido",
+    "courseAccessPublicDesc": "Para alunos de todo o mundo. Todos são bem-vindos. Listado na pesquisa de cursos. Qualquer pessoa pode aderir.",
+    "courseAccessApprovalRequiredDesc": "Para alunos que se encontram, com o administrador a aprovar cada membro. Listado na pesquisa de cursos. O administrador aprova cada pedido de adesão.",
+    "courseAccessPrivateDesc": "Para um grupo que traz os seus próprios membros. Não listado. As pessoas aderem com o código da turma, o link da turma ou um convite.",
+    "courseAccessProtectedDesc": "Para os próprios alunos de um educador, especialmente menores. Não listado. Os alunos aderem com o código da turma, o link da turma ou um convite. O educador decide se cada aluno pode aderir a outros cursos, enviar mensagens diretas e fazer chamadas. Apenas um educador verificado pode tornar um curso Protegido, a partir do painel do educador."
 }

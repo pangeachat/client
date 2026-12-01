@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:42.628724",
+    "@@last_modified": "2026-12-01 12:43:48.134827",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -2247,8 +2247,6 @@
         "type": "String",
         "count": {}
     },
-    "restricted": "தடைசெய்யப்பட்டது",
-    "@restricted": {},
     "moderatorLevel": "{level} - மதிப்பீட்டாளர்",
     "@moderatorLevel": {
         "type": "String",
@@ -3315,17 +3313,8 @@
     "introductions": "அறிமுகங்கள்",
     "announcements": "அறிவிப்புகள்",
     "activities": "செயல்பாடுகள்",
-    "access": "அணுகல்",
-    "howSpaceCanBeFound": "இந்த பாடத்திட்டம் எப்படி கண்டுபிடிக்கலாம்",
     "private": "தனிப்பட்ட",
-    "cannotBeFoundInSearch": "தேடலில் கண்டுபிடிக்க முடியாது",
     "public": "பொது",
-    "visibleToCommunity": "\"பங்கேயா\" என்ற விரிவான பங்கேயா சமூகத்திற்கு காண்பிக்கப்படுகின்றது",
-    "howSpaceCanBeJoined": "இந்த பாடத்திட்டம் எப்படி சேர்க்கலாம்",
-    "canBeFoundVia": "கண்டுபிடிக்கப்படலாம்:",
-    "canBeFoundViaInvitation": "• அழைப்பு",
-    "canBeFoundViaCodeOrLink": "• குறியீடு அல்லது இணைப்பு",
-    "canBeFoundViaKnock": "• சேர்க்க கோரிக்கை மற்றும் நிர்வாக அனுமதி",
     "sendActivities": "செயல்பாடுகளை அனுப்பவும்",
     "directMessage": "நேரடி செய்தி",
     "newDirectMessage": "புதிய நேரடி செய்தி",
@@ -3383,7 +3372,6 @@
     "inviteDesc": "பயனர்பெயர், குறியீடு அல்லது இணைப்பு மூலம்",
     "editCourseDesc": "இங்கே நீங்கள் பாடத்தின் தலைப்பு, விளக்கம் ஆகியவற்றை திருத்தலாம்.",
     "permissionsDesc": "யார் பயனர்களை அழைக்கலாம், செய்திகள் அனுப்பலாம், உரையாடலை உருவாக்கலாம் போன்ற அனுமதிகளை அமைக்கவும்.",
-    "accessDesc": "உங்கள் பாடத்தைக் உலகிற்கு திறக்கலாம்! அல்லது, தனிப்பட்ட மற்றும் பாதுகாப்பானதாக மாற்றவும்.",
     "deleteDesc": "பாடத்தைக் நீக்குவதற்கு மட்டுமே நிர்வாகிகள் அனுமதிக்கின்றனர். இது அனைத்து பயனர்களையும் நீக்கி, தேர்ந்தெடுத்த அனைத்து உரையாடல்களையும் அழிக்கும் அழிப்பான நடவடிக்கை. கவனமாக செயல்படவும்.",
     "whatNow": "இப்போது என்ன?",
     "chooseNextActivity": "உங்கள் அடுத்த செயல்பாட்டை தேர்ந்தெடுக்கவும்!",
@@ -5703,47 +5691,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6010,10 +5962,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7796,11 +7744,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "இயல்பாக, பாடங்கள் பொதுவாக தேடக்கூடியவை மற்றும் சேர்வதற்கு நிர்வாகத்தின் அங்கீகாரம் தேவை. நீங்கள் எப்போது வேண்டுமானாலும் இந்த அமைப்புகளை திருத்தலாம்.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "நீங்கள் எது மொழி கற்றுக்கொள்கிறீர்கள்?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8665,11 +8608,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "மற்றவர்கள் உங்கள் பாடத்திற்காக தேட அனுமதிக்கவும்",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "ஒரு உரையாடலை தவறவிடாதீர்கள்!",
     "enableNotificationsDesc": "Pangea Chat க்கான அறிவிப்புகளை அனுமதிக்கவும் மற்றும் உங்கள் மொழி நண்பர்களுடன் இணைந்திருங்கள்!",
     "enableNotifications": "அறிவிப்புகளை அனுமதிக்கவும்",
@@ -8762,7 +8700,6 @@
     },
     "readingAssistanceTutorialCollectToken": "கற்றுக்கொள்ள மேலும் தகவலுக்கு வார்த்தைகளை தேர்ந்தெடுக்கவும்",
     "requireAnalyticsAccessTitle": "சேர்வதற்கு பகுப்பாய்வு அணுகல் தேவை",
-    "requireAnalyticsAccessDesc": "பங்கேற்பாளர்கள் இந்த பாடத்தில் சேர்வதற்கு தங்கள் கற்றல் பகுப்பாய்வுக்கு அணுகலை வழங்க வேண்டும்",
     "analyticsAccessNoticeTitle": "பகுப்பாய்வு அணுகல் தேவை",
     "analyticsAccessNoticeDesc": "இந்த பாடத்தில் சேர்வதன் மூலம், நீங்கள் நிர்வாகிகளுக்கு உங்கள் கற்றல் பகுப்பாய்வுக்கு அணுகலை வழங்க ஒப்புக்கொள்கிறீர்கள்.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8770,10 +8707,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10155,5 +10088,14 @@
     "endActivityGoalsLeftMessage": "உங்கள் இலக்குகளில் சில முடிக்கப்பட்டதாகக் குறிக்கப்படவில்லை.",
     "endActivityFinishedAllGoals": "எனது இலக்குகள் அனைத்தையும் முடித்துவிட்டேன்",
     "endActivityJustEnd": "முடித்துவிடு",
-    "endActivityClaimFailed": "உங்கள் இலக்குகளை முடித்துவிட்டீர்கள் என்பதை எங்களால் அனுப்ப முடியவில்லை."
+    "endActivityClaimFailed": "உங்கள் இலக்குகளை முடித்துவிட்டீர்கள் என்பதை எங்களால் அனுப்ப முடியவில்லை.",
+    "whoCanJoin": "யார் சேரலாம்?",
+    "approvalRequired": "அனுமதி தேவை",
+    "courseAccessCodeNote": "உங்கள் கோர்ஸ் குறியீடு அல்லது அழைப்பு உள்ள மாணவர்கள், நீங்கள் எதைத் தேர்ந்தெடுத்தாலும் உடனடியாகச் சேரலாம்.",
+    "requireAnalyticsAccessSummary": "மாணவர்கள் சேரும்போது அவர்களின் கற்றல் முன்னேற்றத்தை உங்களுடன் பகிர்ந்துகொள்வார்கள்.",
+    "courseAccessProtected": "பாதுகாக்கப்பட்டது",
+    "courseAccessPublicDesc": "உலகம் முழுவதிலுமிருந்து வரும் கற்பவர்களுக்காக. அனைவரும் வரவேற்கப்படுகிறார்கள். பாடத் தேடலில் பட்டியலிடப்பட்டுள்ளது. யார் வேண்டுமானாலும் சேரலாம்.",
+    "courseAccessApprovalRequiredDesc": "ஒருவருக்கொருவர் சந்திக்கும் கற்பவர்களுக்காக, நிர்வாகி ஒவ்வொரு உறுப்பினரையும் அங்கீகரிப்பார். பாடத் தேடலில் பட்டியலிடப்பட்டுள்ளது. சேருவதற்கான ஒவ்வொரு கோரிக்கையையும் நிர்வாகி அங்கீகரிப்பார்.",
+    "courseAccessPrivateDesc": "தங்கள் சொந்த உறுப்பினர்களைக் கொண்ட ஒரு குழுவிற்காக. பட்டியலிடப்படவில்லை. வகுப்பு குறியீடு, வகுப்பு இணைப்பு அல்லது அழைப்பின் மூலம் மக்கள் சேரலாம்.",
+    "courseAccessProtectedDesc": "ஒரு ஆசிரியரின் சொந்த மாணவர்களுக்காக, குறிப்பாக சிறார்களுக்காக. பட்டியலிடப்படவில்லை. வகுப்பு குறியீடு, வகுப்பு இணைப்பு அல்லது அழைப்பின் மூலம் மாணவர்கள் சேரலாம். ஒவ்வொரு மாணவரும் மற்ற படிப்புகளில் சேரலாமா, நேரடி செய்திகளை அனுப்பலாமா மற்றும் அழைப்புகளை மேற்கொள்ளலாமா என்பதை ஆசிரியர் தீர்மானிப்பார். சரிபார்க்கப்பட்ட ஆசிரியர் மட்டுமே, ஆசிரியர் டாஷ்போர்டில் இருந்து ஒரு பாடத்தைப் பாதுகாக்க முடியும்."
 }

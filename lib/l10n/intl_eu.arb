@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-11-27 17:51:32.369280",
+    "@@last_modified": "2026-12-01 12:43:27.234667",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -2411,8 +2411,6 @@
     },
     "searchMore": "Bilatu gehiago...",
     "@searchMore": {},
-    "restricted": "Mugatuta",
-    "@restricted": {},
     "knockRestricted": "Eskatu baimena sarrera mugatua duen txatean",
     "@knockRestricted": {},
     "swipeRightToLeftToReply": "Herrestatu eskuin-ezker erantzuteko",
@@ -3406,17 +3404,8 @@
     "introductions": "Aurkezpenak",
     "announcements": "Albisteak",
     "activities": "Jarduerak",
-    "access": "Sarrera",
-    "howSpaceCanBeFound": "Nola aurki daiteke ikastaro hau",
     "private": "Pribatua",
-    "cannotBeFoundInSearch": "Ez da bilaketetan aurki daiteke",
     "public": "Publikoa",
-    "visibleToCommunity": "Ikusgai Pangea Chat komunitate zabalagoaren bidez \"Ikusi ikastaroa\"",
-    "howSpaceCanBeJoined": "Nola elkartu ikastaro hau",
-    "canBeFoundVia": "Aurki daiteke bidez:",
-    "canBeFoundViaInvitation": "• gonbidapena",
-    "canBeFoundViaCodeOrLink": "• kodea edo esteka",
-    "canBeFoundViaKnock": "• eskatu elkartzeko eta administratzailearen onespena",
     "sendActivities": "Bidali ekintzak",
     "directMessage": "Mezu zuzena",
     "newDirectMessage": "Mezu zuzena berria",
@@ -3474,7 +3463,6 @@
     "inviteDesc": "Erabiltzaile-izena, kodea edo esteka bidez",
     "editCourseDesc": "Hemen ikastaroaren izena, deskribapena, eta abar editatu ditzakezu",
     "permissionsDesc": "Ezarri baimenak, hala nola nor gonbidatu dezakeen erabiltzaileak, mezularitza bidali, txateak sortu, eta abar",
-    "accessDesc": "Zure ikastaroa mundu osoari irekita egin dezakezu! Edo, ikastaroa pribatua eta segurua egin",
     "deleteDesc": "Administratzaileek bakarrik ezabatu dezakete ikastaroa. Hau ekintza suntsitzailea da, erabiltzaile guztiak ezabatzen ditu eta ikastaroaren barruan aukeratutako txat guztiak ezabatzen ditu. Kontuz ibili",
     "whatNow": "Zer orain?",
     "chooseNextActivity": "Hurrengo jarduera aukeratu!",
@@ -5781,47 +5769,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6088,10 +6040,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7874,11 +7822,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Lehenetsitako, ikastaroak publikoan bilatzeko modukoak dira eta administratzailearen onarpena behar dute bat egiteko. Ezarpen hauek edonon aldatu ditzakezu.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Zer hizkuntza ikasten ari zara?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8573,11 +8516,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Utzi besteek zure ikastaroa bilatzea",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Ez galdu txat bat ere!",
     "enableNotificationsDesc": "Baieztatu Pangea Chat-eko jakinarazpenak eta mantendu harremanetan zure hizkuntza lagunekin!",
     "enableNotifications": "Baieztatu jakinarazpenak",
@@ -8670,7 +8608,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Hitzak hautatu ikasteko gehiago jakiteko",
     "requireAnalyticsAccessTitle": "Analitika sarbidea beharrezkoa da bat egiteko",
-    "requireAnalyticsAccessDesc": "Parte-hartzaileek ikaskuntza analitikaren sarbidea eman behar dute ikastaro honetan parte hartzeko",
     "analyticsAccessNoticeTitle": "Analitika Sarbidea Beharrezkoa",
     "analyticsAccessNoticeDesc": "Ikastaro honetan parte hartuz, administratzaileei zure ikaskuntza analitikaren sarbidea emateko ados zaude.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8678,10 +8615,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10063,5 +9996,14 @@
     "endActivityGoalsLeftMessage": "Zure helburu batzuk ez daude egindakotzat markatuta.",
     "endActivityFinishedAllGoals": "Nire helburu guztiak amaitu ditut",
     "endActivityJustEnd": "Amaitu besterik ez",
-    "endActivityClaimFailed": "Ezin izan dugu bidali zure helburuak amaitu dituzula."
+    "endActivityClaimFailed": "Ezin izan dugu bidali zure helburuak amaitu dituzula.",
+    "whoCanJoin": "Nork har dezake parte?",
+    "approvalRequired": "Onarpena behar da",
+    "courseAccessCodeNote": "Zure ikastaro-kodea edo gonbidapena duten ikasleek berehala har dezakete parte, zuk aukeratzen duzuna edozein dela ere.",
+    "requireAnalyticsAccessSummary": "Ikasleek haien ikaskuntza-aurrerapena zurekin partekatzen dute bat egiten dutenean.",
+    "courseAccessProtected": "Babestua",
+    "courseAccessPublicDesc": "Mundu osoko ikasleentzat. Denak ongi etorriak dira. Ikastaroen bilaketan agertzen da. Edonork bat egin dezake.",
+    "courseAccessApprovalRequiredDesc": "Elkar ezagutzen duten ikasleentzat, administratzaileak kide bakoitza onartzen duela. Ikastaroen bilaketan agertzen da. Administratzaileak onartzen du bat egiteko eskaera bakoitza.",
+    "courseAccessPrivateDesc": "Bere kideak ekartzen dituen talde batentzat. Ez da agertzen. Jendea klase-kodearekin, klase-estekarekin edo gonbidapen batekin batzen da.",
+    "courseAccessProtectedDesc": "Hezitzaile baten ikasleentzat, adingabeentzat bereziki. Ez da agertzen. Ikasleak klase-kodearekin, klase-estekarekin edo gonbidapen batekin batzen dira. Hezitzaileak erabakitzen du ikasle bakoitzak beste ikastaro batzuetan parte har dezakeen, mezu zuzenak bidal ditzakeen eta deiak egin ditzakeen. Egiaztatutako hezitzaile batek bakarrik egin dezake ikastaro bat Babestua, hezitzailearen paneletik."
 }

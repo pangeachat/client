@@ -531,7 +531,6 @@
     "unreadChatsInApp": "{appname}: {unread} ulæste chats",
     "noDatabaseEncryption": "Databasekryptering understøttes ikke på denne platform",
     "thereAreCountUsersBlocked": "Lige nu er der {count} brugere blokeret.",
-    "restricted": "Begrænset",
     "knockRestricted": "Knock-begrænset",
     "goToSpace": "Gå til rum: {space}",
     "markAsUnread": "Marker som ulæst",
@@ -1195,17 +1194,8 @@
     "introductions": "Introduktioner",
     "announcements": "Meddelelser",
     "activities": "Aktiviteter",
-    "access": "Adgang",
-    "howSpaceCanBeFound": "Hvordan dette kursus kan findes",
     "private": "Privat",
-    "cannotBeFoundInSearch": "Kan ikke findes i søgning",
     "public": "Offentlig",
-    "visibleToCommunity": "Synlig for det bredere Pangea Chat-fællesskab via \"Find et kursus\"",
-    "howSpaceCanBeJoined": "Hvordan dette kursus kan tilsluttes",
-    "canBeFoundVia": "Kan findes via:",
-    "canBeFoundViaInvitation": "• invitation",
-    "canBeFoundViaCodeOrLink": "• kode eller link",
-    "canBeFoundViaKnock": "• anmodning om at deltage og godkendelse af administrator",
     "sendActivities": "Send aktiviteter",
     "directMessage": "Direkte besked",
     "newDirectMessage": "Ny direkte besked",
@@ -1263,7 +1253,6 @@
     "inviteDesc": "Efter brugernavn, kode eller link",
     "editCourseDesc": "Her kan du redigere kursustitel, beskrivelse osv.",
     "permissionsDesc": "Indstil tilladelser såsom hvem der kan invitere brugere, sende beskeder, oprette chats osv.",
-    "accessDesc": "Du kan gøre dit kursus åbent for alle! Eller gøre det privat og sikkert.",
     "deleteDesc": "Kun administratorer kan slette et kursus. Dette er en destruktiv handling, der fjerner alle brugere og sletter alle valgte chats inden for kurset. Vær forsigtig.",
     "whatNow": "Hvad nu?",
     "chooseNextActivity": "Vælg din næste aktivitet!",
@@ -1325,7 +1314,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-11-27 17:51:31.554243",
+    "@@last_modified": "2026-12-01 12:43:24.563192",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -3743,10 +3732,6 @@
     "@thereAreCountUsersBlocked": {
         "type": "String",
         "count": {}
-    },
-    "@restricted": {
-        "type": "String",
-        "placeholders": {}
     },
     "@knockRestricted": {
         "type": "String",
@@ -6518,47 +6503,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6825,10 +6774,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8611,11 +8556,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Som standard er kurser offentligt søgbare og kræver administratorgodkendelse for at deltage. Du kan redigere disse indstillinger når som helst.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Hvilket sprog lærer du?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -9490,11 +9430,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Tillad andre at søge efter dit kursus",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Gå ikke glip af en chat!",
     "enableNotificationsDesc": "Tillad notifikationer for Pangea Chat og forbliv forbundet med dine sprogvenner!",
     "enableNotifications": "Tillad notifikationer",
@@ -9587,7 +9522,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Vælg ord for at lære mere om dem",
     "requireAnalyticsAccessTitle": "Krav om adgang til analyser for at deltage",
-    "requireAnalyticsAccessDesc": "Deltagere skal give adgang til deres læringsanalyser for at deltage i dette kursus",
     "analyticsAccessNoticeTitle": "Adgang til analyser kræves",
     "analyticsAccessNoticeDesc": "Ved at deltage i dette kursus accepterer du at give administratorer adgang til dine læringsanalyser.",
     "@readingAssistanceTutorialCollectToken": {
@@ -9595,10 +9529,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10980,5 +10910,14 @@
     "endActivityGoalsLeftMessage": "Nogle af dine mål er ikke markeret som færdige.",
     "endActivityFinishedAllGoals": "Jeg har nået alle mine mål",
     "endActivityJustEnd": "Bare afslut den",
-    "endActivityClaimFailed": "Vi kunne ikke sende, at du har nået dine mål."
+    "endActivityClaimFailed": "Vi kunne ikke sende, at du har nået dine mål.",
+    "whoCanJoin": "Hvem kan deltage?",
+    "approvalRequired": "Godkendelse påkrævet",
+    "courseAccessCodeNote": "Studerende med din kursuskode eller en invitation kan deltage med det samme, uanset hvad du vælger.",
+    "requireAnalyticsAccessSummary": "Elever deler deres læringsfremskridt med dig, når de tilmelder sig.",
+    "courseAccessProtected": "Beskyttet",
+    "courseAccessPublicDesc": "For elever over hele verden. Alle er velkomne. Vises i kurssøgning. Alle kan deltage.",
+    "courseAccessApprovalRequiredDesc": "For elever, der mødes, hvor administratoren godkender hvert medlem. Vises i kurssøgning. Administratoren godkender hver anmodning om at deltage.",
+    "courseAccessPrivateDesc": "For en gruppe, der selv medbringer sine medlemmer. Ikke vist. Folk deltager med klassekoden, klasselinket eller en invitation.",
+    "courseAccessProtectedDesc": "For en undervisers egne elever, især mindreårige. Ikke vist. Elever deltager med klassekoden, klasselinket eller en invitation. Underviseren beslutter, om hver elev kan deltage i andre kurser, sende direkte beskeder og foretage opkald. Kun en verificeret underviser kan gøre et kursus beskyttet fra underviserens dashboard."
 }
