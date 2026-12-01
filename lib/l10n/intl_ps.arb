@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-11-27 17:51:39.791055",
+    "@@last_modified": "2026-12-01 13:30:51.960420",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "ستاسو ځینې موخې د بشپړ شوي په توګه نښه شوي ندي.",
     "endActivityFinishedAllGoals": "ما خپلې ټولې موخې بشپړې کړې",
     "endActivityJustEnd": "یوازې پای ته ورسوه",
-    "endActivityClaimFailed": "موږ نشو کولی چې تاسو خپلې موخې بشپړې کړې وي."
+    "endActivityClaimFailed": "موږ نشو کولی چې تاسو خپلې موخې بشپړې کړې وي.",
+    "emptyCoursePlan": "دا کورس تر اوسه هیڅ فعالیت نلري"
 }

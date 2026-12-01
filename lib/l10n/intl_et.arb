@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-11-27 17:51:32.341210",
+    "@@last_modified": "2026-12-01 13:30:46.979515",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10060,5 +10060,6 @@
     "endActivityGoalsLeftMessage": "Mõned sinu eesmärgid pole märgitud tehtuks.",
     "endActivityFinishedAllGoals": "Lõpetasin kõik oma eesmärgid",
     "endActivityJustEnd": "Lihtsalt lõpeta",
-    "endActivityClaimFailed": "Me ei saanud saata teadet, et oled oma eesmärgid täitnud."
+    "endActivityClaimFailed": "Me ei saanud saata teadet, et oled oma eesmärgid täitnud.",
+    "emptyCoursePlan": "Sellel kursusel pole veel tegevusi"
 }

@@ -1325,7 +1325,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-11-27 17:51:31.554243",
+    "@@last_modified": "2026-12-01 13:30:46.953841",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10980,5 +10980,6 @@
     "endActivityGoalsLeftMessage": "Nogle af dine mål er ikke markeret som færdige.",
     "endActivityFinishedAllGoals": "Jeg har nået alle mine mål",
     "endActivityJustEnd": "Bare afslut den",
-    "endActivityClaimFailed": "Vi kunne ikke sende, at du har nået dine mål."
+    "endActivityClaimFailed": "Vi kunne ikke sende, at du har nået dine mål.",
+    "emptyCoursePlan": "Dette kursus har ingen aktiviteter endnu"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:42.628724",
+    "@@last_modified": "2026-12-01 13:30:53.580146",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -10155,5 +10155,6 @@
     "endActivityGoalsLeftMessage": "உங்கள் இலக்குகளில் சில முடிக்கப்பட்டதாகக் குறிக்கப்படவில்லை.",
     "endActivityFinishedAllGoals": "எனது இலக்குகள் அனைத்தையும் முடித்துவிட்டேன்",
     "endActivityJustEnd": "முடித்துவிடு",
-    "endActivityClaimFailed": "உங்கள் இலக்குகளை முடித்துவிட்டீர்கள் என்பதை எங்களால் அனுப்ப முடியவில்லை."
+    "endActivityClaimFailed": "உங்கள் இலக்குகளை முடித்துவிட்டீர்கள் என்பதை எங்களால் அனுப்ப முடியவில்லை.",
+    "emptyCoursePlan": "இந்த பாடத்திட்டத்தில் இன்னும் செயல்பாடுகள் இல்லை"
 }

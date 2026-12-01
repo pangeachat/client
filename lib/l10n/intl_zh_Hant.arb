@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:43.363384",
+    "@@last_modified": "2026-12-01 13:30:54.645571",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10169,5 +10169,6 @@
     "endActivityGoalsLeftMessage": "您有些目標尚未標記為完成。",
     "endActivityFinishedAllGoals": "我已完成所有目標",
     "endActivityJustEnd": "就這樣結束",
-    "endActivityClaimFailed": "我們無法傳送您已完成目標的資訊。"
+    "endActivityClaimFailed": "我們無法傳送您已完成目標的資訊。",
+    "emptyCoursePlan": "此課程尚未有任何活動"
 }

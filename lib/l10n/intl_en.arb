@@ -5357,6 +5357,7 @@
     "missingCourseOutline": "This course is no longer available",
     "askTeacherForNewCourse": "Ask your teacher to choose a new course.",
     "pickNewCoursePlan": "Pick a new course plan.",
+    "emptyCoursePlan": "This course has no activities yet",
     "welcome": "Welcome",
     "courseRequest": "Course request",
     "onboarding": "Onboarding",

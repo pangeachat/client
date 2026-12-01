@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-11-27 17:51:41.574232",
+    "@@last_modified": "2026-12-01 13:30:53.306716",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "Baadhi ya malengo yako hayajawekwa alama kuwa yametimizwa.",
     "endActivityFinishedAllGoals": "Nimetimiza malengo yangu yote",
     "endActivityJustEnd": "Maliza tu",
-    "endActivityClaimFailed": "Hatukuweza kutuma kwamba umemaliza malengo yako."
+    "endActivityClaimFailed": "Hatukuweza kutuma kwamba umemaliza malengo yako.",
+    "emptyCoursePlan": "Kozi hii haina shughuli bado"
 }

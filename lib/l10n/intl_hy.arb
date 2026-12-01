@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-11-27 17:51:35.402703",
+    "@@last_modified": "2026-12-01 13:30:48.898068",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "Ձեր նպատակներից մի քանիսը նշված չեն որպես կատարված։",
     "endActivityFinishedAllGoals": "Ես ավարտեցի իմ բոլոր նպատակները",
     "endActivityJustEnd": "Պարզապես ավարտել",
-    "endActivityClaimFailed": "Մենք չկարողացանք ուղարկել, որ դուք ավարտել եք ձեր նպատակները։"
+    "endActivityClaimFailed": "Մենք չկարողացանք ուղարկել, որ դուք ավարտել եք ձեր նպատակները։",
+    "emptyCoursePlan": "Այս դասընթացը դեռևս ակտիվություն չունի"
 }

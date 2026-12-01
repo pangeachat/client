@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:36.294802",
+    "@@last_modified": "2026-12-01 13:30:49.379292",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10256,5 +10256,6 @@
     "endActivityGoalsLeftMessage": "일부 목표가 완료로 표시되지 않았습니다.",
     "endActivityFinishedAllGoals": "모든 목표를 완료했어요",
     "endActivityJustEnd": "그냥 종료하기",
-    "endActivityClaimFailed": "목표 완료 정보를 보낼 수 없었습니다."
+    "endActivityClaimFailed": "목표 완료 정보를 보낼 수 없었습니다.",
+    "emptyCoursePlan": "이 과정에는 아직 활동이 없습니다"
 }

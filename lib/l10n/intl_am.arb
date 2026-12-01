@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-11-27 17:51:30.366342",
+    "@@last_modified": "2026-12-01 13:30:45.969872",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "አንዳንድ ግቦችዎ እንደተጠናቀቁ ምልክት አልተደረገባቸውም።",
     "endActivityFinishedAllGoals": "ሁሉንም ግቦቼን ጨርሻለሁ",
     "endActivityJustEnd": "ዝም ብለህ ጨርሰው",
-    "endActivityClaimFailed": "ግቦችዎን እንደጨረሱ መላክ አልቻልንም።"
+    "endActivityClaimFailed": "ግቦችዎን እንደጨረሱ መላክ አልቻልንም።",
+    "emptyCoursePlan": "ይህ ኮርስ እስካሁን ምንም እንቅስቃሴዎች የሉትም"
 }

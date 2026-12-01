@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:39.607220",
+    "@@last_modified": "2026-12-01 13:30:52.175814",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -11004,5 +11004,6 @@
     "endActivityGoalsLeftMessage": "Alguns dos seus objetivos não estão marcados como concluídos.",
     "endActivityFinishedAllGoals": "Concluí todos os meus objetivos",
     "endActivityJustEnd": "Apenas terminar",
-    "endActivityClaimFailed": "Não foi possível enviar que você concluiu seus objetivos."
+    "endActivityClaimFailed": "Não foi possível enviar que você concluiu seus objetivos.",
+    "emptyCoursePlan": "Este curso ainda não tem atividades"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-11-27 17:51:33.561439",
+    "@@last_modified": "2026-12-01 13:30:48.070963",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "ʻAʻole i hoʻopaʻa ʻia kekahi o kāu mau pahuhopu ma ke ʻano he pau.",
     "endActivityFinishedAllGoals": "Ua hoʻopau au i kaʻu mau pahuhopu a pau",
     "endActivityJustEnd": "E hoʻopau wale",
-    "endActivityClaimFailed": "ʻAʻole hiki iā mākou ke hoʻouna ua hoʻopau ʻoe i kāu mau pahuhopu."
+    "endActivityClaimFailed": "ʻAʻole hiki iā mākou ke hoʻouna ua hoʻopau ʻoe i kāu mau pahuhopu.",
+    "emptyCoursePlan": "ʻAʻohe hana o kēia papa"
 }

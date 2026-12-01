@@ -1353,7 +1353,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-11-27 17:51:34.750356",
+    "@@last_modified": "2026-12-01 13:30:48.689017",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10996,5 +10996,6 @@
     "endActivityGoalsLeftMessage": "Alicun de tu scopos non es marcate como facite.",
     "endActivityFinishedAllGoals": "Io ha finite tote mi scopos",
     "endActivityJustEnd": "Justo fini lo",
-    "endActivityClaimFailed": "Nos non poteva inviar que tu ha finite tu scopos."
+    "endActivityClaimFailed": "Nos non poteva inviar que tu ha finite tu scopos.",
+    "emptyCoursePlan": "Iste curso non ha activitates ancora"
 }

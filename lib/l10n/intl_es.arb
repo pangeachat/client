@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-11-27 17:51:31.704003",
+    "@@last_modified": "2026-12-01 13:30:47.062505",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8292,5 +8292,6 @@
     "endActivityGoalsLeftMessage": "Algunas de tus metas no están marcadas como hechas.",
     "endActivityFinishedAllGoals": "Terminé todas mis metas",
     "endActivityJustEnd": "Solo terminar",
-    "endActivityClaimFailed": "No pudimos enviar que terminaste tus metas."
+    "endActivityClaimFailed": "No pudimos enviar que terminaste tus metas.",
+    "emptyCoursePlan": "Este curso aún no tiene actividades"
 }

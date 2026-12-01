@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-11-27 17:51:42.368809",
+    "@@last_modified": "2026-12-01 13:30:54.058335",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10361,5 +10361,6 @@
     "endActivityGoalsLeftMessage": "Hedeflerinden bazıları tamamlandı olarak işaretlenmemiş.",
     "endActivityFinishedAllGoals": "Tüm hedeflerimi bitirdim",
     "endActivityJustEnd": "Sadece bitir",
-    "endActivityClaimFailed": "Hedeflerini bitirdiğini gönderemedik."
+    "endActivityClaimFailed": "Hedeflerini bitirdiğini gönderemedik.",
+    "emptyCoursePlan": "Bu kursta henüz hiç aktivite yok"
 }

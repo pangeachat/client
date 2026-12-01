@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-11-27 17:51:38.137322",
+    "@@last_modified": "2026-12-01 13:30:51.193976",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "Таны зарим зорилго хийгдсэн гэж тэмдэглэгдээгүй байна.",
     "endActivityFinishedAllGoals": "Би бүх зорилгоо биелүүлсэн",
     "endActivityJustEnd": "Зүгээр л дуусгах",
-    "endActivityClaimFailed": "Таны зорилгоо биелүүлсэн гэдгийг бид илгээж чадсангүй."
+    "endActivityClaimFailed": "Таны зорилгоо биелүүлсэн гэдгийг бид илгээж чадсангүй.",
+    "emptyCoursePlan": "Энэ хичээлд одоогоор ямар ч үйл ажиллагаа алга байна"
 }

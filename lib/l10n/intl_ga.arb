@@ -3541,7 +3541,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-11-27 17:51:33.641002",
+    "@@last_modified": "2026-12-01 13:30:47.897459",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10074,5 +10074,6 @@
     "endActivityGoalsLeftMessage": "Níl cuid de do spriocanna marcáilte mar atá déanta.",
     "endActivityFinishedAllGoals": "Chríochnaigh mé mo spriocanna go léir",
     "endActivityJustEnd": "Críochnaigh é",
-    "endActivityClaimFailed": "Níorbh fhéidir linn a chur in iúl gur chríochnaigh tú do spriocanna."
+    "endActivityClaimFailed": "Níorbh fhéidir linn a chur in iúl gur chríochnaigh tú do spriocanna.",
+    "emptyCoursePlan": "Níl aon ghníomhaíochtaí sa chúrsa seo fós"
 }

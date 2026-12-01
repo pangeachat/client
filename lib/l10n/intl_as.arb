@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-11-27 17:51:31.032167",
+    "@@last_modified": "2026-12-01 13:30:46.107672",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "আপোনাৰ কিছুমান লক্ষ্য সম্পূৰ্ণ হোৱা নাই।",
     "endActivityFinishedAllGoals": "মই মোৰ সকলো লক্ষ্য সম্পূৰ্ণ কৰিলোঁ",
     "endActivityJustEnd": "কেৱল শেষ কৰক",
-    "endActivityClaimFailed": "আপুনি আপোনাৰ লক্ষ্যসমূহ সম্পূৰ্ণ কৰা বুলি আমি পঠিয়াব নোৱাৰিলোঁ।"
+    "endActivityClaimFailed": "আপুনি আপোনাৰ লক্ষ্যসমূহ সম্পূৰ্ণ কৰা বুলি আমি পঠিয়াব নোৱাৰিলোঁ।",
+    "emptyCoursePlan": "এই পাঠ্যক্ৰমত এতিয়ালৈকে কোনো কাৰ্য্যকলাপ নাই"
 }

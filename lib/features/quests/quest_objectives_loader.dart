@@ -482,6 +482,20 @@ class QuestObjectivesLoader {
     });
   }
 
+  /// Reports a quest that loaded with no activities to show, once per quest
+  /// per session: nothing else says how often a course opens on an empty plan
+  /// (#9902). True when this call sent the report.
+  @visibleForTesting
+  static Future<bool> reportEmptyQuest(String questId, {String? courseRoomId}) {
+    return ErrorHandler.logErrorOnce(
+      key: 'quest-plan-empty:$questId',
+      e: EmptyQuestException(),
+      s: StackTrace.current,
+      data: {'quest_id': questId, 'course_room_id': courseRoomId},
+      level: SentryLevel.warning,
+    );
+  }
+
   void _updateQuest(AsyncState<QuestOutline> value, int loadGen) {
     if (!_disposed && loadGen == _loadGeneration) {
       _questLoader.value = value;
@@ -553,6 +567,9 @@ class QuestObjectivesLoader {
       return;
     }
 
+    if (objectiveGroupsWithActivities(outline.groups).isEmpty) {
+      reportEmptyQuest(questId, courseRoomId: courseRoomId);
+    }
     _updateQuest(AsyncLoaded(outline), loadGen);
 
     try {

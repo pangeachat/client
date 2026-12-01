@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-11-27 17:51:30.995006",
+    "@@last_modified": "2026-12-01 13:30:46.535808",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10554,5 +10554,6 @@
     "endActivityGoalsLeftMessage": "Některé z vašich cílů nejsou označeny jako splněné.",
     "endActivityFinishedAllGoals": "Splnil(a) jsem všechny své cíle",
     "endActivityJustEnd": "Prostě to ukončit",
-    "endActivityClaimFailed": "Nepodařilo se odeslat, že jste splnil(a) své cíle."
+    "endActivityClaimFailed": "Nepodařilo se odeslat, že jste splnil(a) své cíle.",
+    "emptyCoursePlan": "Tento kurz zatím nemá žádné aktivity"
 }

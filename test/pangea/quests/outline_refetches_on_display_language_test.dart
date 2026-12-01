@@ -18,6 +18,8 @@ import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/features/user/user_model.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
+import 'package:fluffychat/pangea/common/utils/async_state.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../get_test_client.dart';
 
@@ -143,6 +145,34 @@ void main() {
 
   /// The stream hop is a microtask; the reload it starts is another.
   Future<void> settle() => Future<void>.delayed(Duration.zero);
+
+  test('an outline that loads with nothing to show is reported as empty, '
+      'never as missing (#9902)', () async {
+    ErrorHandler.resetReportedOnceKeysForTest();
+    final loader = QuestObjectivesLoader(client: client);
+    addTearDown(loader.dispose);
+    await loader.loadOutline(questId, courseRoomId: courseRoomId);
+
+    expect(loader.questLoader.value, isA<AsyncLoaded<QuestOutline>>());
+    expect(
+      ErrorHandler.reportedOnceKeysForTest,
+      contains('quest-plan-empty:$questId'),
+    );
+  });
+
+  test('a missing quest is not reported as empty', () async {
+    ErrorHandler.resetReportedOnceKeysForTest();
+    QuestRepo.debugBuildOutline = (id, {courseRoomId}) async =>
+        Result.error(MissingQuestException());
+    final loader = QuestObjectivesLoader(client: client);
+    addTearDown(loader.dispose);
+    await loader.loadOutline(questId, courseRoomId: courseRoomId);
+
+    expect(
+      ErrorHandler.reportedOnceKeysForTest,
+      isNot(contains('quest-plan-empty:$questId')),
+    );
+  });
 
   test(
     'a base-language change re-reads the outline in the new language',

@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-11-27 17:51:32.369280",
+    "@@last_modified": "2026-12-01 13:30:47.148642",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10063,5 +10063,6 @@
     "endActivityGoalsLeftMessage": "Zure helburu batzuk ez daude egindakotzat markatuta.",
     "endActivityFinishedAllGoals": "Nire helburu guztiak amaitu ditut",
     "endActivityJustEnd": "Amaitu besterik ez",
-    "endActivityClaimFailed": "Ezin izan dugu bidali zure helburuak amaitu dituzula."
+    "endActivityClaimFailed": "Ezin izan dugu bidali zure helburuak amaitu dituzula.",
+    "emptyCoursePlan": "Ikastaro honek ez du jarduerarik oraindik"
 }

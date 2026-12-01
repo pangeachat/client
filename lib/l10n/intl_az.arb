@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-11-27 17:51:29.263040",
+    "@@last_modified": "2026-12-01 13:30:46.093045",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "Bəzi məqsədləriniz tamamlanmayıb.",
     "endActivityFinishedAllGoals": "Bütün məqsədlərimi bitirdim",
     "endActivityJustEnd": "Sadəcə bitir",
-    "endActivityClaimFailed": "Məqsədlərinizi bitirdiyinizi göndərə bilmədik."
+    "endActivityClaimFailed": "Məqsədlərinizi bitirdiyinizi göndərə bilmədik.",
+    "emptyCoursePlan": "Bu kursda hələ heç bir fəaliyyət yoxdur"
 }

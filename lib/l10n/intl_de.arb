@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-11-27 17:51:31.278989",
+    "@@last_modified": "2026-12-01 13:30:46.445643",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10050,5 +10050,6 @@
     "endActivityGoalsLeftMessage": "Einige deiner Ziele sind noch nicht als erledigt markiert.",
     "endActivityFinishedAllGoals": "Ich habe alle meine Ziele erreicht",
     "endActivityJustEnd": "Einfach beenden",
-    "endActivityClaimFailed": "Wir konnten nicht übermitteln, dass du deine Ziele erreicht hast."
+    "endActivityClaimFailed": "Wir konnten nicht übermitteln, dass du deine Ziele erreicht hast.",
+    "emptyCoursePlan": "Dieser Kurs hat noch keine Aktivitäten"
 }

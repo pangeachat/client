@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-11-27 17:51:29.536950",
+    "@@last_modified": "2026-12-01 13:30:45.849634",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "Някои от целите ви не са отбелязани като изпълнени.",
     "endActivityFinishedAllGoals": "Изпълних всичките си цели",
     "endActivityJustEnd": "Просто прекрати",
-    "endActivityClaimFailed": "Не успяхме да изпратим, че сте изпълнили целите си."
+    "endActivityClaimFailed": "Не успяхме да изпратим, че сте изпълнили целите си.",
+    "emptyCoursePlan": "Този курс все още няма дейности"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:30.087814",
+    "@@last_modified": "2026-12-01 13:30:45.787258",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10688,5 +10688,6 @@
     "endActivityGoalsLeftMessage": "আপনার কিছু লক্ষ্য সম্পন্ন হিসাবে চিহ্নিত করা হয়নি।",
     "endActivityFinishedAllGoals": "আমি আমার সমস্ত লক্ষ্য শেষ করেছি",
     "endActivityJustEnd": "শুধু শেষ করুন",
-    "endActivityClaimFailed": "আমরা আপনার লক্ষ্যগুলি শেষ করার তথ্য পাঠাতে পারিনি।"
+    "endActivityClaimFailed": "আমরা আপনার লক্ষ্যগুলি শেষ করার তথ্য পাঠাতে পারিনি।",
+    "emptyCoursePlan": "এই কোর্সটিতে এখনও কোনো কার্যকলাপ নেই"
 }

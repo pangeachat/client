@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-11-27 17:51:33.837260",
+    "@@last_modified": "2026-12-01 13:30:48.811084",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "Kèk nan objektif ou yo pa make kòm fini.",
     "endActivityFinishedAllGoals": "Mwen fini tout objektif mwen yo",
     "endActivityJustEnd": "Jis fini li",
-    "endActivityClaimFailed": "Nou pa t' kapab voye ke ou te fini objektif ou yo."
+    "endActivityClaimFailed": "Nou pa t' kapab voye ke ou te fini objektif ou yo.",
+    "emptyCoursePlan": "Pa gen okenn aktivite nan kou sa a ankò"
 }

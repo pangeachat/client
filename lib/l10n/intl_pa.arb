@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-11-27 17:51:40.534823",
+    "@@last_modified": "2026-12-01 13:30:51.946515",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "ਤੁਹਾਡੇ ਕੁਝ ਟੀਚਿਆਂ ਨੂੰ ਪੂਰਾ ਹੋਇਆ ਵਜੋਂ ਚਿੰਨ੍ਹਿਤ ਨਹੀਂ ਕੀਤਾ ਗਿਆ ਹੈ।",
     "endActivityFinishedAllGoals": "ਮੈਂ ਆਪਣੇ ਸਾਰੇ ਟੀਚੇ ਪੂਰੇ ਕਰ ਲਏ ਹਨ",
     "endActivityJustEnd": "ਬੱਸ ਖਤਮ ਕਰੋ",
-    "endActivityClaimFailed": "ਅਸੀਂ ਇਹ ਨਹੀਂ ਭੇਜ ਸਕੇ ਕਿ ਤੁਸੀਂ ਆਪਣੇ ਟੀਚੇ ਪੂਰੇ ਕਰ ਲਏ ਹਨ।"
+    "endActivityClaimFailed": "ਅਸੀਂ ਇਹ ਨਹੀਂ ਭੇਜ ਸਕੇ ਕਿ ਤੁਸੀਂ ਆਪਣੇ ਟੀਚੇ ਪੂਰੇ ਕਰ ਲਏ ਹਨ।",
+    "emptyCoursePlan": "ਇਸ ਕੋਰਸ ਵਿੱਚ ਅਜੇ ਕੋਈ ਗਤੀਵਿਧੀਆਂ ਨਹੀਂ ਹਨ"
 }

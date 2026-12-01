@@ -3514,7 +3514,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-11-27 17:51:32.217649",
+    "@@last_modified": "2026-12-01 13:30:47.636615",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10100,5 +10100,6 @@
     "endActivityGoalsLeftMessage": "Kaikkia tavoitteita ei ole merkitty tehdyiksi.",
     "endActivityFinishedAllGoals": "Sain kaikki tavoitteet valmiiksi",
     "endActivityJustEnd": "Lopeta vain",
-    "endActivityClaimFailed": "Emme voineet lähettää tietoa tavoitteiden suorittamisesta."
+    "endActivityClaimFailed": "Emme voineet lähettää tietoa tavoitteiden suorittamisesta.",
+    "emptyCoursePlan": "Tällä kurssilla ei ole vielä tehtäviä"
 }

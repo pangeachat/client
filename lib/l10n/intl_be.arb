@@ -3526,7 +3526,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-11-27 17:51:30.068947",
+    "@@last_modified": "2026-12-01 13:30:46.227222",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10077,5 +10077,6 @@
     "endActivityGoalsLeftMessage": "Некаторыя з вашых мэтаў не пазначаны як выкананыя.",
     "endActivityFinishedAllGoals": "Я выканаў усе свае мэты",
     "endActivityJustEnd": "Проста завяршыць",
-    "endActivityClaimFailed": "Не атрымалася адправіць інфармацыю аб выкананні вашых мэтаў."
+    "endActivityClaimFailed": "Не атрымалася адправіць інфармацыю аб выкананні вашых мэтаў.",
+    "emptyCoursePlan": "У гэтым курсе пакуль няма заняткаў"
 }

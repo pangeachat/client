@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-11-27 17:51:32.816118",
+    "@@last_modified": "2026-12-01 13:30:47.593323",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "Guon fan dyn doelen binne net as foltôge markearre.",
     "endActivityFinishedAllGoals": "Ik haw al myn doelen foltôge",
     "endActivityJustEnd": "Gewoan beëinigje",
-    "endActivityClaimFailed": "Wy koene net ferstjoere datst dyn doelen foltôge hast."
+    "endActivityClaimFailed": "Wy koene net ferstjoere datst dyn doelen foltôge hast.",
+    "emptyCoursePlan": "Dizze kursus hat noch gjin aktiviteiten"
 }

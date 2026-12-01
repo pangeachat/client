@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:34.775811",
+    "@@last_modified": "2026-12-01 13:30:48.899595",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10136,5 +10136,6 @@
     "endActivityGoalsLeftMessage": "Alcuni dei tuoi obiettivi non sono stati contrassegnati come completati.",
     "endActivityFinishedAllGoals": "Ho completato tutti i miei obiettivi",
     "endActivityJustEnd": "Termina e basta",
-    "endActivityClaimFailed": "Non è stato possibile inviare il completamento dei tuoi obiettivi."
+    "endActivityClaimFailed": "Non è stato possibile inviare il completamento dei tuoi obiettivi.",
+    "emptyCoursePlan": "Questo corso non ha ancora attività"
 }

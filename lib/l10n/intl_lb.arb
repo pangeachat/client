@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-11-27 17:51:36.853957",
+    "@@last_modified": "2026-12-01 13:30:50.591931",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "Verschidde vun dengen Ziler sinn net als erfëllt markéiert.",
     "endActivityFinishedAllGoals": "Ech hunn all meng Ziler erreecht",
     "endActivityJustEnd": "Einfach ofschléissen",
-    "endActivityClaimFailed": "Mir konnten net schécken, datt Dir Är Ziler ofgeschloss hutt."
+    "endActivityClaimFailed": "Mir konnten net schécken, datt Dir Är Ziler ofgeschloss hutt.",
+    "emptyCoursePlan": "Dëse Cours huet nach keng Aktivitéiten"
 }

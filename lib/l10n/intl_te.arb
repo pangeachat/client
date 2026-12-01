@@ -1315,7 +1315,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-11-27 17:51:42.275746",
+    "@@last_modified": "2026-12-01 13:30:53.559095",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -11010,5 +11010,6 @@
     "endActivityGoalsLeftMessage": "మీ లక్ష్యాలలో కొన్ని పూర్తయ్యాయని గుర్తించబడలేదు.",
     "endActivityFinishedAllGoals": "నేను నా లక్ష్యాలన్నింటినీ పూర్తి చేశాను",
     "endActivityJustEnd": "ముగించండి",
-    "endActivityClaimFailed": "మీరు మీ లక్ష్యాలను పూర్తి చేశారని మేము పంపలేకపోయాము."
+    "endActivityClaimFailed": "మీరు మీ లక్ష్యాలను పూర్తి చేశారని మేము పంపలేకపోయాము.",
+    "emptyCoursePlan": "ఈ కోర్సులో ఇంకా కార్యకలాపాలు లేవు"
 }

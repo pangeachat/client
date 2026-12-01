@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-11-27 17:51:38.406790",
+    "@@last_modified": "2026-12-01 13:30:51.124357",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "নখোয়গী পান্থুং খরদি লোইশিনখিদ্রি হায়না থমদ্রি.",
     "endActivityFinishedAllGoals": "ঐহাক্কী পান্থুং পুম্নমক লোইশিনখ্রে",
     "endActivityJustEnd": "লোইশিনবীয়ু",
-    "endActivityClaimFailed": "নখোয়গী পান্থুং পুম্নমক লোইশিনখ্রে হায়বা থারকপা ঙমখিদ্রে."
+    "endActivityClaimFailed": "নখোয়গী পান্থুং পুম্নমক লোইশিনখ্রে হায়বা থারকপা ঙমখিদ্রে.",
+    "emptyCoursePlan": "Lamjing amasung thabak leitri"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-11-27 17:51:33.699373",
+    "@@last_modified": "2026-12-01 13:30:48.504676",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10496,5 +10496,6 @@
     "endActivityGoalsLeftMessage": "Neki od vaših ciljeva nisu označeni kao dovršeni.",
     "endActivityFinishedAllGoals": "Dovršio/la sam sve svoje ciljeve",
     "endActivityJustEnd": "Samo završi",
-    "endActivityClaimFailed": "Nismo mogli poslati da ste dovršili svoje ciljeve."
+    "endActivityClaimFailed": "Nismo mogli poslati da ste dovršili svoje ciljeve.",
+    "emptyCoursePlan": "Ovaj tečaj još nema aktivnosti"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-11-27 17:51:37.062689",
+    "@@last_modified": "2026-12-01 13:30:50.099723",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "Sɔm pan yu gol dɛn nɔ mak as dɔn yet.",
     "endActivityFinishedAllGoals": "A dɔn ɔl mi gol dɛn",
     "endActivityJustEnd": "Jɔs stɔp am",
-    "endActivityClaimFailed": "Wi nɔ ebul fɔ sɛn se yu dɔn yu gol dɛn."
+    "endActivityClaimFailed": "Wi nɔ ebul fɔ sɛn se yu dɔn yu gol dɛn.",
+    "emptyCoursePlan": "Dis kos nɔ gɛt ɛnitin yet fɔ du"
 }

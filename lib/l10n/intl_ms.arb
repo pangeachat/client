@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-11-27 17:51:37.753874",
+    "@@last_modified": "2026-12-01 13:30:50.920773",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "Beberapa matlamat anda belum ditandakan sebagai selesai.",
     "endActivityFinishedAllGoals": "Saya telah menyelesaikan semua matlamat saya",
     "endActivityJustEnd": "Tamatkan sahaja",
-    "endActivityClaimFailed": "Kami tidak dapat menghantar bahawa anda telah menyelesaikan matlamat anda."
+    "endActivityClaimFailed": "Kami tidak dapat menghantar bahawa anda telah menyelesaikan matlamat anda.",
+    "emptyCoursePlan": "Kursus ini belum mempunyai aktiviti"
 }

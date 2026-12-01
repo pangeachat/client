@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-11-27 17:51:30.626337",
+    "@@last_modified": "2026-12-01 13:30:45.806056",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "Sommige van jou doelwitte is nie as voltooi gemerk nie.",
     "endActivityFinishedAllGoals": "Ek het al my doelwitte voltooi",
     "endActivityJustEnd": "Beëindig dit net",
-    "endActivityClaimFailed": "Ons kon nie stuur dat jy jou doelwitte voltooi het nie."
+    "endActivityClaimFailed": "Ons kon nie stuur dat jy jou doelwitte voltooi het nie.",
+    "emptyCoursePlan": "Hierdie kursus het nog geen aktiwiteite nie"
 }

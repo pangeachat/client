@@ -2550,7 +2550,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-11-27 17:51:39.860872",
+    "@@last_modified": "2026-12-01 13:30:52.086421",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10977,5 +10977,6 @@
     "endActivityGoalsLeftMessage": "Alguns dos seus objetivos não estão marcados como concluídos.",
     "endActivityFinishedAllGoals": "Concluí todos os meus objetivos",
     "endActivityJustEnd": "Terminar",
-    "endActivityClaimFailed": "Não foi possível enviar que concluiu os seus objetivos."
+    "endActivityClaimFailed": "Não foi possível enviar que concluiu os seus objetivos.",
+    "emptyCoursePlan": "Este curso ainda não tem atividades"
 }

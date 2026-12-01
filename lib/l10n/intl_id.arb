@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:34.396979",
+    "@@last_modified": "2026-12-01 13:30:48.833898",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10136,5 +10136,6 @@
     "endActivityGoalsLeftMessage": "Beberapa tujuan Anda belum ditandai selesai.",
     "endActivityFinishedAllGoals": "Saya sudah menyelesaikan semua tujuan saya",
     "endActivityJustEnd": "Akhiri saja",
-    "endActivityClaimFailed": "Kami tidak dapat mengirimkan bahwa Anda telah menyelesaikan tujuan Anda."
+    "endActivityClaimFailed": "Kami tidak dapat mengirimkan bahwa Anda telah menyelesaikan tujuan Anda.",
+    "emptyCoursePlan": "Kursus ini belum memiliki aktivitas"
 }

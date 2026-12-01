@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-11-27 17:51:29.385514",
+    "@@last_modified": "2026-12-01 13:30:45.539702",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "Neki od vaših ciljeva nisu označeni kao završeni.",
     "endActivityFinishedAllGoals": "Završio/la sam sve svoje ciljeve",
     "endActivityJustEnd": "Samo završi",
-    "endActivityClaimFailed": "Nismo mogli poslati informaciju da ste završili svoje ciljeve."
+    "endActivityClaimFailed": "Nismo mogli poslati informaciju da ste završili svoje ciljeve.",
+    "emptyCoursePlan": "Ovaj kurs još nema aktivnosti"
 }

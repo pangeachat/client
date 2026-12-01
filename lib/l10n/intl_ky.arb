@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-11-27 17:51:36.679155",
+    "@@last_modified": "2026-12-01 13:30:50.042047",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "Кээ бир максаттарыңыз аткарылган жок.",
     "endActivityFinishedAllGoals": "Мен бардык максаттарымды аткардым",
     "endActivityJustEnd": "Жөн эле бүтүрүү",
-    "endActivityClaimFailed": "Максаттарыңызды аткарганыңызды жөнөтө алган жокпуз."
+    "endActivityClaimFailed": "Максаттарыңызды аткарганыңызды жөнөтө алган жокпуз.",
+    "emptyCoursePlan": "Бул курста азырынча иш-чаралар жок"
 }
