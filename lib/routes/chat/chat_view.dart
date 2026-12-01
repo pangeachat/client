@@ -470,7 +470,9 @@ class ChatView extends StatelessWidget {
                         // finished-status bar; manages its own visibility
                         // (finished role, not yet rated, not dismissed).
                         ActivityRatingCard(room: controller.room),
-                        ActivityFinishedStatusMessage(controller: controller),
+                        ActivityFinishedStatusMessage(
+                          activityController: controller.activityController,
+                        ),
                         // A student in a discussion room without a seat in
                         // it takes part only through Join.
                         if (controller.room.seatlessStudentInDiscussion &&

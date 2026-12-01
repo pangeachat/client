@@ -10,6 +10,7 @@ import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/igc_repo.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/igc_request_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/igc_response_model.dart';
+import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_state_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_status_enum.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/span_data_model.dart';
@@ -19,7 +20,20 @@ import 'package:fluffychat/widgets/matrix.dart';
 class IgcController {
   final Function(Object) onError;
   final VoidCallback onFetch;
-  IgcController(this.onError, this.onFetch);
+
+  /// The composer's text as it is now. A check's answer is loaded only while
+  /// the composer still holds the text it checked.
+  final String Function() composerText;
+
+  final Future<Result<IGCResponseModel>> Function(IGCRequestModel) _fetch;
+
+  /// [fetch] stands in for the network in tests; the app leaves it unset.
+  IgcController(
+    this.onError,
+    this.onFetch, {
+    required this.composerText,
+    Future<Result<IGCResponseModel>> Function(IGCRequestModel)? fetch,
+  }) : _fetch = fetch ?? IgcRepo.instance.get;
 
   bool _isFetching = false;
   String? _currentText;
@@ -310,7 +324,7 @@ class IgcController {
     if (_isFetching) return;
 
     final request = _igcRequest(text, prevMessages);
-    await _fetchIGC(request);
+    await fetchIGC(request);
   }
 
   /// Re-runs IGC with user feedback about the previous response.
@@ -358,27 +372,26 @@ class IgcController {
     debugPrint('requestWithFeedback.hashCode: ${requestWithFeedback.hashCode}');
     debugPrint('_lastRequest.hashCode: ${lastRequest.hashCode}');
     debugPrint('Calling IgcRepo.get...');
-    return _fetchIGC(requestWithFeedback);
+    return fetchIGC(requestWithFeedback);
   }
 
-  Future<bool> _fetchIGC(IGCRequestModel request) async {
+  @visibleForTesting
+  Future<bool> fetchIGC(IGCRequestModel request) async {
     _isFetching = true;
     _lastRequest = request;
 
-    final res = await IgcRepo.instance
-        .get(request)
-        .timeout(
-          const Duration(seconds: 10),
-          onTimeout: () {
-            return Result.error(
-              TimeoutException(
-                request.feedback.isNotEmpty
-                    ? 'IGC feedback request timed out'
-                    : 'IGC request timed out',
-              ),
-            );
-          },
+    final res = await _fetch(request).timeout(
+      const Duration(seconds: 10),
+      onTimeout: () {
+        return Result.error(
+          TimeoutException(
+            request.feedback.isNotEmpty
+                ? 'IGC feedback request timed out'
+                : 'IGC request timed out',
+          ),
         );
+      },
+    );
 
     if (res.isError) {
       debugPrint('IgcRepo.get error: ${res.asError}');
@@ -391,23 +404,53 @@ class IgcController {
     onFetch();
 
     if (!_isFetching) return false;
-
-    loadResponse(res.result!);
     _isFetching = false;
-    return true;
+
+    // Corrections are placed in the text that was checked. Applied after the
+    // learner typed on, they would write that text back over the new typing
+    // (#9877); the next pause or send checks the text as it is.
+    if (composerText() != request.fullText) return false;
+
+    return loadResponse(res.result!, checkedText: request.fullText);
   }
 
+  /// Loads [response]'s matches into [checkedText], the composer's text as
+  /// sent: the server answers with a trimmed copy, and a correction must keep
+  /// the learner's surrounding spaces. Returns false for other text.
   @visibleForTesting
-  void loadResponse(IGCResponseModel response) {
+  bool loadResponse(IGCResponseModel response, {String? checkedText}) {
+    final checked = response.originalInput;
+    final text = checkedText ?? checked;
+    final start = text.indexOf(checked);
+    if (start < 0 ||
+        text.substring(0, start).trim().isNotEmpty ||
+        text.substring(start + checked.length).trim().isNotEmpty) {
+      ErrorHandler.logError(
+        e: StateError('IGC response is about other text than was checked'),
+        // The lengths, never the text: learner content stays out of Sentry.
+        data: {'sentLength': text.length, 'checkedLength': checked.length},
+      );
+      return false;
+    }
+    final lead = text.substring(0, start).characters.length;
+
     _lastResponse = response;
-    _currentText = response.originalInput;
+    _currentText = text;
     for (final match in response.matches) {
+      final placed = PangeaMatch(
+        match: match.match.copyWith(
+          offset: match.match.offset + lead,
+          fullText: text,
+        ),
+        status: match.status,
+      );
       final matchState = PangeaMatchState(
-        match: match.match,
+        match: placed.match,
         status: PangeaMatchStatusEnum.open,
-        original: match,
+        original: placed,
       );
       _matches.add(matchState);
     }
+    return true;
   }
 }

@@ -19,7 +19,12 @@ class ChoreoRecordModel {
   /// there is not a 1-to-1 map from steps to matches
   final List<ChoreoRecordStepModel> choreoSteps;
   final List<PangeaMatch> openMatches;
-  final String originalText;
+
+  /// What the learner typed, before any step changed it. The activity summary
+  /// reads it as the learner's own words, so it follows their edits after the
+  /// record begins ([addLearnerEdit]).
+  String get originalText => _originalText;
+  String _originalText;
 
   /// Texts the learner pasted into the composer. Their tokens are excluded
   /// from construct uses. Serialized with the record: the activity summary
@@ -38,8 +43,8 @@ class ChoreoRecordModel {
   ChoreoRecordModel({
     required this.choreoSteps,
     required this.openMatches,
-    required this.originalText,
-  });
+    required String originalText,
+  }) : _originalText = originalText;
 
   Set<String> get pastedStrings => _pastedStrings;
   Set<String> get suggestionStrings => _suggestionStrings;
@@ -255,6 +260,65 @@ class ChoreoRecordModel {
         acceptedOrIgnoredMatch: match,
         itStep: step,
       ),
+    );
+  }
+
+  /// Records the learner's edit of the composer from [before] to [after]. A
+  /// record begins at the first check, often mid-sentence, and without this
+  /// kept only the words typed before it (#9877). An edit after every step's
+  /// change joins [originalText]; any other is a step with no match, so a
+  /// correction's step holds only what the correction changed.
+  void addLearnerEdit({required String before, required String after}) {
+    if (before == after) return;
+    // The record parts from the composer only after a change it does not
+    // model, such as an orchestrator suggestion's insert; reading on would
+    // score that text as the learner's own (#9095).
+    // silent-ok: the record keeps what it has
+    if (stepText() != before) return;
+
+    final edit = ChoreoEditModel.fromText(
+      originalText: before,
+      editedText: after,
+    );
+    final inOriginal = _beforeAllSteps(edit);
+    if (inOriginal != null) {
+      _originalText = inOriginal.editedText(_originalText);
+    } else {
+      choreoSteps.add(ChoreoRecordStepModel(edits: edit));
+    }
+  }
+
+  /// Takes back [step], a correction the learner undid, leaving the composer
+  /// at [textAfter]; false when [step] is not in this record. The last step
+  /// leaves the record. An earlier one, which later steps were measured
+  /// against, stays as a plain edit with the undo after it.
+  bool undoCorrection(ChoreoRecordStepModel step, {required String textAfter}) {
+    final index = choreoSteps.indexWhere((s) => identical(s, step));
+    if (index < 0) return false;
+    if (index == choreoSteps.length - 1 &&
+        stepText(stepIndex: index - 1) == textAfter) {
+      choreoSteps.removeAt(index);
+      return true;
+    }
+    choreoSteps[index] = ChoreoRecordStepModel(edits: step.edits);
+    addRecord(textAfter);
+    return true;
+  }
+
+  /// [edit], made to the latest step's text, as the same edit to
+  /// [originalText]; null when it starts before or inside some step's change.
+  ChoreoEditModel? _beforeAllSteps(ChoreoEditModel edit) {
+    var offset = edit.offset;
+    for (final step in choreoSteps.reversed) {
+      final changed = step.edits;
+      if (changed == null) return null;
+      if (offset < changed.offset + changed.insert.length) return null;
+      offset -= changed.insert.length - changed.length;
+    }
+    return ChoreoEditModel(
+      offset: offset,
+      length: edit.length,
+      insert: edit.insert,
     );
   }
 

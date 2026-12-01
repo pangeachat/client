@@ -240,6 +240,37 @@
     })();
   </script>
 
+  <!-- Keeps network images from turning black the second time they show
+       (#9891). Flutter 3.47's web engine empties an <img> it decoded
+       (src = '') once the last ui.Image made from it is disposed, but one
+       element can back several of them: cached_network_image decodes a cached
+       image again each time it is shown again, and Firefox and Safari decode
+       image bytes through an <img> too. The newer image then draws black
+       (flutter/flutter#191800). This leaves a loaded engine image alone, as
+       Flutter 3.41 did; the browser frees it once nothing holds it. Remove it
+       once the engine no longer empties a shared element. -->
+  <script>
+    (function () {
+      var src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+      Object.defineProperty(HTMLImageElement.prototype, 'src', {
+        configurable: true,
+        enumerable: src.enumerable,
+        get: src.get,
+        set: function (value) {
+          // The engine's own images: never in the page, loaded with CORS and
+          // decoded off the main thread. One still loading may be emptied,
+          // which cancels its download.
+          var loadedEngineImage = !this.isConnected &&
+            this.crossOrigin === 'anonymous' &&
+            this.decoding === 'async' &&
+            this.complete;
+          if (value === '' && loadedEngineImage) return;
+          src.set.call(this, value);
+        },
+      });
+    })();
+  </script>
+
   <!-- This script adds the flutter initialization JS code -->
   <script src="flutter.js" defer></script>
 </head>
