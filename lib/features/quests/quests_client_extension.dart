@@ -237,13 +237,19 @@ extension QuestsClientExtension on Client {
   /// [xpByActivity] ([userXpByActivity]) and [byActivity]
   /// ([cachedXpBreakdownByActivity]) are passed so several courses walk the
   /// rooms once. [recorded] is the course's stored record entries, whose
-  /// recorded completions stay complete.
+  /// recorded completions stay complete. A caller that read [byActivity]
+  /// before an await passes the [sessionsByActivity]
+  /// ([savedSessionsByActivity]) and [practiceXpByUseByRoom]
+  /// ([MissionXpCache.practiceXpByUseByRoom]) read with it, so each entry's
+  /// practice by use adds up to its breakdown's practice.
   Map<String, CanDoProgress> canDoProgress(
     QuestOutline outline, {
     required int xpToComplete,
     required Map<String, int> xpByActivity,
     required Map<String, MissionXpBreakdown> byActivity,
     Map<String, CanDoProgress> recorded = const {},
+    Map<String, List<Room>>? sessionsByActivity,
+    Map<String, Map<ConstructUseTypeEnum, int>>? practiceXpByUseByRoom,
   }) {
     final courseOutline = outline.toCourseLoOutline(xpToComplete: xpToComplete);
     final rollup =
@@ -254,7 +260,7 @@ extension QuestsClientExtension on Client {
           recordedByCourse: {courseOutline.courseId: recorded},
         ).quests.firstOrNull?.rollup ??
         const {};
-    final sessions = savedSessionsByActivity;
+    final sessions = sessionsByActivity ?? savedSessionsByActivity;
     return {
       for (final group in outline.groups)
         group.objective.id: _canDoProgress(
@@ -262,6 +268,7 @@ extension QuestsClientExtension on Client {
           rollup[group.objective.id],
           byActivity,
           sessions,
+          practiceXpByUseByRoom,
         ),
     };
   }
@@ -271,6 +278,7 @@ extension QuestsClientExtension on Client {
     MissionProgress? progress,
     Map<String, MissionXpBreakdown> byActivity,
     Map<String, List<Room>> sessionsByActivity,
+    Map<String, Map<ConstructUseTypeEnum, int>>? practiceXpByUseByRoom,
   ) {
     final breakdown = missionXpBreakdown(group, byActivity: byActivity);
     // The split reads the resolver's inputs, so they only part on a bug; the
@@ -295,7 +303,11 @@ extension QuestsClientExtension on Client {
         missionSkillXp(group, sessionsByActivity: sessionsByActivity),
       ),
       practiceByUse: CanDoProgress.practiceByUseOf(
-        missionPracticeXpByUse(group, sessionsByActivity: sessionsByActivity),
+        missionPracticeXpByUse(
+          group,
+          sessionsByActivity: sessionsByActivity,
+          practiceXpByUseByRoom: practiceXpByUseByRoom,
+        ),
       ),
     );
   }
@@ -329,10 +341,12 @@ extension QuestsClientExtension on Client {
   /// [missionXpBreakdown]'s practice: the practice part of its activities'
   /// saved sessions and practice outside any session on its words, so it adds
   /// up to that figure. The teacher dashboard shows it by exercise type
-  /// (admin-dash#434). Pass [sessionsByActivity] as for [missionSkillXp].
+  /// (admin-dash#434). Pass [sessionsByActivity] as for [missionSkillXp],
+  /// and [practiceXpByUseByRoom] as for [canDoProgress].
   Map<ConstructUseTypeEnum, int> missionPracticeXpByUse(
     QuestObjectiveGroup group, {
     Map<String, List<Room>>? sessionsByActivity,
+    Map<String, Map<ConstructUseTypeEnum, int>>? practiceXpByUseByRoom,
   }) {
     final cache = MissionXpCache.instance;
     final xp = <ConstructUseTypeEnum, int>{};
@@ -341,7 +355,7 @@ extension QuestsClientExtension on Client {
     final sessions = sessionsByActivity ?? savedSessionsByActivity;
     for (final activityId in _creditedActivityIds(group, sessions.keys)) {
       for (final room in sessions[activityId] ?? const <Room>[]) {
-        add(cache.practiceXpByUseByRoom[room.id]);
+        add((practiceXpByUseByRoom ?? cache.practiceXpByUseByRoom)[room.id]);
       }
     }
     for (final lemma in group.creditedLemmas) {

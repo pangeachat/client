@@ -271,6 +271,32 @@ void main() {
     await client.dispose();
   });
 
+  test('practice by use reads the same observation as the breakdown', () async {
+    final client = await getTestClient();
+    // The writer reads the breakdown, then awaits; the cache moving on
+    // meanwhile must not reach the split, or it would no longer add up.
+    MissionXpCache.instance.seed(
+      practiceXpByUseByRoom: {
+        'r1': {ConstructUseTypeEnum.corGC: 9},
+      },
+    );
+    final entry = client.canDoProgress(
+      outline,
+      xpToComplete: 1000,
+      xpByActivity: const {'a1': 5},
+      byActivity: const {'a1': MissionXpBreakdown(practice: 5)},
+      sessionsByActivity: {
+        'a1': [Room(id: 'r1', client: client)],
+      },
+      practiceXpByUseByRoom: const {
+        'r1': {ConstructUseTypeEnum.corGC: 5},
+      },
+    )['shown']!;
+    expect(entry.breakdown.practice, 5);
+    expect(entry.practiceByUse, {'corGC': 5});
+    await client.dispose();
+  });
+
   test('below the threshold is not complete', () async {
     final client = await getTestClient();
     final canDos = client.canDoProgress(
