@@ -2071,7 +2071,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-11-27 17:51:32.295633",
+    "@@last_modified": "2026-12-01 13:30:47.556848",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10920,5 +10920,6 @@
     "endActivityGoalsLeftMessage": "Ang ilan sa iyong mga layunin ay hindi pa namarkahang tapos.",
     "endActivityFinishedAllGoals": "Natapos ko na ang lahat ng aking layunin",
     "endActivityJustEnd": "Tapusin na lang",
-    "endActivityClaimFailed": "Hindi namin maipadala na natapos mo ang iyong mga layunin."
+    "endActivityClaimFailed": "Hindi namin maipadala na natapos mo ang iyong mga layunin.",
+    "emptyCoursePlan": "Wala pang aktibidad ang kursong ito"
 }

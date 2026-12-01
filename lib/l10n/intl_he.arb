@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:33.496599",
+    "@@last_modified": "2026-12-01 13:30:48.388034",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10974,5 +10974,6 @@
     "endActivityGoalsLeftMessage": "חלק מהיעדים שלך לא סומנו כהושלמו.",
     "endActivityFinishedAllGoals": "סיימתי את כל היעדים שלי",
     "endActivityJustEnd": "פשוט סיים",
-    "endActivityClaimFailed": "לא הצלחנו לשלוח שסיימת את היעדים שלך."
+    "endActivityClaimFailed": "לא הצלחנו לשלוח שסיימת את היעדים שלך.",
+    "emptyCoursePlan": "אין עדיין פעילויות בקורס זה"
 }

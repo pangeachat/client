@@ -2954,7 +2954,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-11-27 17:51:37.122351",
+    "@@last_modified": "2026-12-01 13:30:50.256829",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10841,5 +10841,6 @@
     "endActivityGoalsLeftMessage": "Kai kurie jūsų tikslai nepažymėti kaip atlikti.",
     "endActivityFinishedAllGoals": "Įvykdžiau visus savo tikslus",
     "endActivityJustEnd": "Tiesiog baigti",
-    "endActivityClaimFailed": "Nepavyko išsiųsti informacijos, kad įvykdėte savo tikslus."
+    "endActivityClaimFailed": "Nepavyko išsiųsti informacijos, kad įvykdėte savo tikslus.",
+    "emptyCoursePlan": "Šiame kurse dar nėra veiklų"
 }

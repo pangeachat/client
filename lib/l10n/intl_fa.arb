@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:32.405352",
+    "@@last_modified": "2026-12-01 13:30:47.353412",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10151,5 +10151,6 @@
     "endActivityGoalsLeftMessage": "بعضی از اهدافت هنوز انجام نشده‌اند.",
     "endActivityFinishedAllGoals": "همه اهدافم را انجام دادم",
     "endActivityJustEnd": "فقط تمامش کن",
-    "endActivityClaimFailed": "نتوانستیم ارسال کنیم که اهدافت را انجام دادی."
+    "endActivityClaimFailed": "نتوانستیم ارسال کنیم که اهدافت را انجام دادی.",
+    "emptyCoursePlan": "این دوره هنوز فعالیتی ندارد"
 }

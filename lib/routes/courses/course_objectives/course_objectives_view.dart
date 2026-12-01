@@ -42,6 +42,7 @@ import 'package:fluffychat/routes/courses/course_objectives/activity_carousel.da
 import 'package:fluffychat/routes/courses/course_objectives/activity_live_state_room_extension.dart';
 import 'package:fluffychat/routes/courses/course_objectives/course_objective_circles.dart';
 import 'package:fluffychat/routes/courses/course_objectives/discussion_card.dart';
+import 'package:fluffychat/routes/courses/course_objectives/empty_course_plan_view.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_card.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_section.dart';
 import 'package:fluffychat/routes/courses/course_objectives/suggested_activities.dart';
@@ -646,12 +647,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
               // rides above this list on the course page.)
               final groups = widget.objectivesProvider.filteredObjectiveGroups;
               final anchorId = widget.objectivesProvider.anchorMissionId;
-              if (groups.isEmpty) {
-                return QuestLoadErrorView(
-                  MissingQuestException(),
-                  showAddCourse: widget.room?.isRoomAdmin == true,
-                );
-              }
+              if (groups.isEmpty) return const EmptyCoursePlanView();
 
               // Also on the XP cache, whose loading flag the Mission header
               // shimmers on (#9559).

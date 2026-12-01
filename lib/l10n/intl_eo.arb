@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:31.810324",
+    "@@last_modified": "2026-12-01 13:30:46.847320",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -11005,5 +11005,6 @@
     "endActivityGoalsLeftMessage": "Kelkaj el viaj celoj ne estas markitaj kiel faritaj.",
     "endActivityFinishedAllGoals": "Mi finis ĉiujn miajn celojn",
     "endActivityJustEnd": "Nur finu ĝin",
-    "endActivityClaimFailed": "Ni ne povis sendi, ke vi finis viajn celojn."
+    "endActivityClaimFailed": "Ni ne povis sendi, ke vi finis viajn celojn.",
+    "emptyCoursePlan": "Ĉi tiu kurso ankoraŭ ne havas agadojn"
 }

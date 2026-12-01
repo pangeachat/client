@@ -1928,7 +1928,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-11-27 17:51:36.148539",
+    "@@last_modified": "2026-12-01 13:30:49.642547",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10960,5 +10960,6 @@
     "endActivityGoalsLeftMessage": "ზოგიერთი მიზანი არ არის მონიშნული, როგორც შესრულებული.",
     "endActivityFinishedAllGoals": "ყველა მიზანი შევასრულე",
     "endActivityJustEnd": "უბრალოდ დასრულება",
-    "endActivityClaimFailed": "ვერ გავაგზავნეთ ინფორმაცია, რომ თქვენი მიზნები შესრულებულია."
+    "endActivityClaimFailed": "ვერ გავაგზავნეთ ინფორმაცია, რომ თქვენი მიზნები შესრულებულია.",
+    "emptyCoursePlan": "ამ კურსს ჯერ არ აქვს აქტივობები"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-11-27 17:51:38.546481",
+    "@@last_modified": "2026-12-01 13:30:50.770757",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "तुमची काही उद्दिष्ट्ये पूर्ण झाली म्हणून चिन्हांकित केलेली नाहीत.",
     "endActivityFinishedAllGoals": "मी माझी सर्व उद्दिष्ट्ये पूर्ण केली",
     "endActivityJustEnd": "फक्त संपवा",
-    "endActivityClaimFailed": "तुम्ही तुमची उद्दिष्ट्ये पूर्ण केली हे आम्ही पाठवू शकलो नाही."
+    "endActivityClaimFailed": "तुम्ही तुमची उद्दिष्ट्ये पूर्ण केली हे आम्ही पाठवू शकलो नाही.",
+    "emptyCoursePlan": "या अभ्यासक्रमात अजून कोणतीही क्रियाकलाप नाहीत"
 }

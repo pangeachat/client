@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-11-27 17:51:42.450303",
+    "@@last_modified": "2026-12-01 13:30:53.983723",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10063,5 +10063,6 @@
     "endActivityGoalsLeftMessage": "Деякі з ваших цілей не позначені як виконані.",
     "endActivityFinishedAllGoals": "Я виконав усі свої цілі",
     "endActivityJustEnd": "Просто завершити",
-    "endActivityClaimFailed": "Нам не вдалося надіслати інформацію про те, що ви досягли своїх цілей."
+    "endActivityClaimFailed": "Нам не вдалося надіслати інформацію про те, що ви досягли своїх цілей.",
+    "emptyCoursePlan": "Цей курс ще не має завдань"
 }

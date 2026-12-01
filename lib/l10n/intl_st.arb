@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-11-27 17:51:41.860572",
+    "@@last_modified": "2026-12-01 13:30:53.447671",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "Tse ding tsa ditaelo tsa hao ha di a tlatswa.",
     "endActivityFinishedAllGoals": "Ke qetile ditaelo tsohle tsa ka",
     "endActivityJustEnd": "E emise feela",
-    "endActivityClaimFailed": "Re sitilwe ho romela hore o qetile ditaelo tsa hao."
+    "endActivityClaimFailed": "Re sitilwe ho romela hore o qetile ditaelo tsa hao.",
+    "emptyCoursePlan": "Thupelo ena ha e so be le mesebetsi"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-11-27 17:51:30.931503",
+    "@@last_modified": "2026-12-01 13:30:46.615397",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "Certi di i to scopi ùn sò micca marcati cum'è fatti.",
     "endActivityFinishedAllGoals": "Aghju finitu tutti i mo scopi",
     "endActivityJustEnd": "Finiscila solu",
-    "endActivityClaimFailed": "Ùn pudemu micca mandà chì avete finitu i vostri scopi."
+    "endActivityClaimFailed": "Ùn pudemu micca mandà chì avete finitu i vostri scopi.",
+    "emptyCoursePlan": "Stu corsu ùn hà ancu attività"
 }

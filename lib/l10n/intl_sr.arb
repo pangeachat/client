@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:41.779061",
+    "@@last_modified": "2026-12-01 13:30:53.100355",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -11009,5 +11009,6 @@
     "endActivityGoalsLeftMessage": "Neki od tvojih ciljeva nisu označeni kao završeni.",
     "endActivityFinishedAllGoals": "Završio/la sam sve ciljeve",
     "endActivityJustEnd": "Samo završi",
-    "endActivityClaimFailed": "Nismo mogli da pošaljemo da si završio/la svoje ciljeve."
+    "endActivityClaimFailed": "Nismo mogli da pošaljemo da si završio/la svoje ciljeve.",
+    "emptyCoursePlan": "Ovaj kurs još nema aktivnosti"
 }

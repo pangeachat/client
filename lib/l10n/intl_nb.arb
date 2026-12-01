@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:38.966977",
+    "@@last_modified": "2026-12-01 13:30:51.269252",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10120,5 +10120,6 @@
     "endActivityGoalsLeftMessage": "Noen av målene dine er ikke markert som fullført.",
     "endActivityFinishedAllGoals": "Jeg fullførte alle målene mine",
     "endActivityJustEnd": "Bare avslutt",
-    "endActivityClaimFailed": "Vi kunne ikke sende at du fullførte målene dine."
+    "endActivityClaimFailed": "Vi kunne ikke sende at du fullførte målene dine.",
+    "emptyCoursePlan": "Dette kurset har ingen aktiviteter ennå"
 }

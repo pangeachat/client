@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-11-27 17:51:35.887715",
+    "@@last_modified": "2026-12-01 13:30:49.377480",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "Мақсаттарыңыздың кейбірі орындалды деп белгіленбеген.",
     "endActivityFinishedAllGoals": "Мен барлық мақсаттарымды орындадым",
     "endActivityJustEnd": "Жай ғана аяқтаңыз",
-    "endActivityClaimFailed": "Мақсаттарыңызды орындағаныңызды жібере алмадық."
+    "endActivityClaimFailed": "Мақсаттарыңызды орындағаныңызды жібере алмадық.",
+    "emptyCoursePlan": "Бұл курста әлі әрекеттер жоқ"
 }

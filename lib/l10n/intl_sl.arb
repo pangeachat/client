@@ -1793,7 +1793,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-11-27 17:51:41.465528",
+    "@@last_modified": "2026-12-01 13:30:52.779748",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11005,5 +11005,6 @@
     "endActivityGoalsLeftMessage": "Nekateri vaši cilji niso označeni kot dokončani.",
     "endActivityFinishedAllGoals": "Vse cilje sem dokončal/a",
     "endActivityJustEnd": "Samo končaj",
-    "endActivityClaimFailed": "Ne moremo poslati, da ste dokončali svoje cilje."
+    "endActivityClaimFailed": "Ne moremo poslati, da ste dokončali svoje cilje.",
+    "emptyCoursePlan": "Ta tečaj še nima aktivnosti"
 }

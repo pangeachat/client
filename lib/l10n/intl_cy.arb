@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-11-27 17:51:31.071025",
+    "@@last_modified": "2026-12-01 13:30:47.001525",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "Nid yw rhai o'ch nodau wedi'u marcio fel rhai sydd wedi'u cwblhau.",
     "endActivityFinishedAllGoals": "Rwyf wedi cwblhau fy holl nodau",
     "endActivityJustEnd": "Gorffen nawr",
-    "endActivityClaimFailed": "Ni allem anfon eich bod wedi cwblhau eich nodau."
+    "endActivityClaimFailed": "Ni allem anfon eich bod wedi cwblhau eich nodau.",
+    "emptyCoursePlan": "Nid oes gan y cwrs hwn unrhyw weithgareddau eto"
 }

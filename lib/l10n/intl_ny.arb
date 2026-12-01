@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-11-27 17:51:39.806743",
+    "@@last_modified": "2026-12-01 13:30:51.872427",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "Zina mwa zolinga zanu sizinayikidwe ngati zatha.",
     "endActivityFinishedAllGoals": "Ndamaliza zolinga zanga zonse",
     "endActivityJustEnd": "Ingothetserani",
-    "endActivityClaimFailed": "Talephera kutumiza kuti mwamaliza zolinga zanu."
+    "endActivityClaimFailed": "Talephera kutumiza kuti mwamaliza zolinga zanu.",
+    "emptyCoursePlan": "Maphunzirowa alibe zochitika pakali pano"
 }

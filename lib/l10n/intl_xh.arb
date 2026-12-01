@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-11-27 17:51:43.429307",
+    "@@last_modified": "2026-12-01 13:30:54.216396",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "Ezinye zeenjongo zakho aziphawulwanga njengezigqityiweyo.",
     "endActivityFinishedAllGoals": "Ndizigqibile zonke iinjongo zam",
     "endActivityJustEnd": "Yiphelise nje",
-    "endActivityClaimFailed": "Asikwazanga ukuthumela ukuba uzigqibile iinjongo zakho."
+    "endActivityClaimFailed": "Asikwazanga ukuthumela ukuba uzigqibile iinjongo zakho.",
+    "emptyCoursePlan": "Le khosi ayinazo izinto ezenziwayo okwangoku"
 }

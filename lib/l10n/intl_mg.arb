@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-11-27 17:51:38.012341",
+    "@@last_modified": "2026-12-01 13:30:50.913259",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "Mbola misy tanjona tsy voamarika ho vita.",
     "endActivityFinishedAllGoals": "Vitako daholo ny tanjoko",
     "endActivityJustEnd": "Hamaranana fotsiny",
-    "endActivityClaimFailed": "Tsy afaka nandefa izahay fa vitanao ny tanjonao."
+    "endActivityClaimFailed": "Tsy afaka nandefa izahay fa vitanao ny tanjonao.",
+    "emptyCoursePlan": "Mbola tsy misy asa atao ity taranja ity"
 }

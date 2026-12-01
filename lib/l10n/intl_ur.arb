@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-11-27 17:51:42.525208",
+    "@@last_modified": "2026-12-01 13:30:54.110304",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "آپ کے کچھ اہداف مکمل کے بطور نشان زد نہیں ہیں۔",
     "endActivityFinishedAllGoals": "میں نے اپنے تمام اہداف مکمل کر لیے ہیں۔",
     "endActivityJustEnd": "بس ختم کریں",
-    "endActivityClaimFailed": "ہم یہ نہیں بھیج سکے کہ آپ نے اپنے اہداف مکمل کر لیے ہیں۔"
+    "endActivityClaimFailed": "ہم یہ نہیں بھیج سکے کہ آپ نے اپنے اہداف مکمل کر لیے ہیں۔",
+    "emptyCoursePlan": "اس کورس میں ابھی تک کوئی سرگرمی نہیں ہے"
 }

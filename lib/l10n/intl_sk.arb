@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-11-27 17:51:40.619668",
+    "@@last_modified": "2026-12-01 13:30:52.602629",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -11005,5 +11005,6 @@
     "endActivityGoalsLeftMessage": "Niektoré z vašich cieľov nie sú označené ako dokončené.",
     "endActivityFinishedAllGoals": "Dokončil(a) som všetky svoje ciele",
     "endActivityJustEnd": "Len to ukončiť",
-    "endActivityClaimFailed": "Nepodarilo sa nám odoslať informáciu, že ste dokončili svoje ciele."
+    "endActivityClaimFailed": "Nepodarilo sa nám odoslať informáciu, že ste dokončili svoje ciele.",
+    "emptyCoursePlan": "Tento kurz zatiaľ nemá žiadne aktivity"
 }

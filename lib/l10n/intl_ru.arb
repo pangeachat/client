@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-11-27 17:51:40.581624",
+    "@@last_modified": "2026-12-01 13:30:52.566336",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11035,5 +11035,6 @@
     "endActivityGoalsLeftMessage": "Некоторые из ваших целей не отмечены как выполненные.",
     "endActivityFinishedAllGoals": "Я выполнил все свои цели",
     "endActivityJustEnd": "Просто завершить",
-    "endActivityClaimFailed": "Не удалось отправить информацию о выполнении ваших целей."
+    "endActivityClaimFailed": "Не удалось отправить информацию о выполнении ваших целей.",
+    "emptyCoursePlan": "В этом курсе пока нет заданий"
 }

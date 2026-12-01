@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-11-27 17:51:35.986416",
+    "@@last_modified": "2026-12-01 13:30:49.865330",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "គោលដៅមួយចំនួនរបស់អ្នកមិនទាន់ត្រូវបានសម្គាល់ថាបានបញ្ចប់ទេ។",
     "endActivityFinishedAllGoals": "ខ្ញុំបានបញ្ចប់គោលដៅទាំងអស់របស់ខ្ញុំហើយ",
     "endActivityJustEnd": "គ្រាន់តែបញ្ចប់វា",
-    "endActivityClaimFailed": "យើងមិនអាចផ្ញើថាអ្នកបានបញ្ចប់គោលដៅរបស់អ្នកបានទេ។"
+    "endActivityClaimFailed": "យើងមិនអាចផ្ញើថាអ្នកបានបញ្ចប់គោលដៅរបស់អ្នកបានទេ។",
+    "emptyCoursePlan": "វគ្គសិក្សានេះមិនទាន់មានសកម្មភាពនៅឡើយទេ"
 }

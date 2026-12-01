@@ -1,6 +1,6 @@
 {
     "@@locale": "or",
-    "@@last_modified": "2026-11-27 17:51:39.637757",
+    "@@last_modified": "2026-12-01 13:30:51.934274",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ପାସୱାର୍ଡ ପୁନରାବୃତ୍ତି କରନ୍ତୁ",
     "notAnImage": "ଏକ ଛବି ଫାଇଲ୍ ନୁହେଁ।",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "ଆପଣଙ୍କର କିଛି ଲକ୍ଷ୍ୟ ସମାପ୍ତ ହୋଇନାହିଁ।",
     "endActivityFinishedAllGoals": "ମୁଁ ମୋର ସମସ୍ତ ଲକ୍ଷ୍ୟ ସମାପ୍ତ କରିଛି",
     "endActivityJustEnd": "କେବଳ ଶେଷ କରନ୍ତୁ",
-    "endActivityClaimFailed": "ଆପଣ ଆପଣଙ୍କର ଲକ୍ଷ୍ୟ ସମାପ୍ତ କରିଛନ୍ତି ବୋଲି ଆମେ ପଠାଇ ପାରିଲୁ ନାହିଁ।"
+    "endActivityClaimFailed": "ଆପଣ ଆପଣଙ୍କର ଲକ୍ଷ୍ୟ ସମାପ୍ତ କରିଛନ୍ତି ବୋଲି ଆମେ ପଠାଇ ପାରିଲୁ ନାହିଁ।",
+    "emptyCoursePlan": "ଏହି ପାଠ୍ୟକ୍ରମରେ ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି କାର୍ଯ୍ୟକଳାପ ନାହିଁ"
 }

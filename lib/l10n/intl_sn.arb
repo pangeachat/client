@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-11-27 17:51:40.796636",
+    "@@last_modified": "2026-12-01 13:30:53.215468",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "Zvimwe zvezvinangwa zvako hazvina kumakwa se zvapera.",
     "endActivityFinishedAllGoals": "Ndapedza zvinangwa zvangu zvese",
     "endActivityJustEnd": "Ingopedza",
-    "endActivityClaimFailed": "Hatina kukwanisa kutumira kuti wapedza zvinangwa zvako."
+    "endActivityClaimFailed": "Hatina kukwanisa kutumira kuti wapedza zvinangwa zvako.",
+    "emptyCoursePlan": "Kosi iyi haina zvokuita parizvino"
 }

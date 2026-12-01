@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-11-27 17:51:41.330755",
+    "@@last_modified": "2026-12-01 13:30:53.029578",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "Qaar ka mid ah yoolalkaaga lama calaamadin inay dhammaadeen.",
     "endActivityFinishedAllGoals": "Dhammaan yoolalkayga waan dhammeeyay",
     "endActivityJustEnd": "Kaliya jooji",
-    "endActivityClaimFailed": "Ma awoodin inaan dirno inaad dhammaysay yoolalkaaga."
+    "endActivityClaimFailed": "Ma awoodin inaan dirno inaad dhammaysay yoolalkaaga.",
+    "emptyCoursePlan": "Koorsadani wali wax hawlo ah ma laha"
 }

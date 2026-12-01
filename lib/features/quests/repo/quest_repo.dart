@@ -39,6 +39,15 @@ class MissingQuestException implements Exception {
       'MissingQuestException: quest plan not found in CMS (confirmed 404)';
 }
 
+/// A quest plan that loaded with no activities to show. The plan exists, so
+/// this is never a [MissingQuestException]; the course panel says the course
+/// has no activities yet (#9902).
+class EmptyQuestException implements Exception {
+  @override
+  String toString() =>
+      'EmptyQuestException: quest plan loaded with no activities to show';
+}
+
 /// Severity for a course outline that failed to resolve during the objective
 /// cache rebuild. [MissingQuestException] is a state this repo already
 /// classified benign — [quest] returns it without reporting, and the course

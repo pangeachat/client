@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:43.164620",
+    "@@last_modified": "2026-12-01 13:30:54.289805",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7370,5 +7370,6 @@
     "endActivityGoalsLeftMessage": "Một số mục tiêu của bạn chưa được đánh dấu là hoàn thành.",
     "endActivityFinishedAllGoals": "Tôi đã hoàn thành tất cả mục tiêu của mình",
     "endActivityJustEnd": "Chỉ cần kết thúc",
-    "endActivityClaimFailed": "Chúng tôi không thể gửi thông báo bạn đã hoàn thành mục tiêu của mình."
+    "endActivityClaimFailed": "Chúng tôi không thể gửi thông báo bạn đã hoàn thành mục tiêu của mình.",
+    "emptyCoursePlan": "Khóa học này chưa có hoạt động nào"
 }

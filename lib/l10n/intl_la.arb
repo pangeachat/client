@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-11-27 17:51:36.535212",
+    "@@last_modified": "2026-12-01 13:30:50.046726",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2541,5 +2541,6 @@
     "endActivityGoalsLeftMessage": "Nonnulla proposita tua non perfecta sunt.",
     "endActivityFinishedAllGoals": "Omnia proposita mea perfeci",
     "endActivityJustEnd": "Modo finire",
-    "endActivityClaimFailed": "Non potuimus nuntiare te proposita tua perfecisse."
+    "endActivityClaimFailed": "Non potuimus nuntiare te proposita tua perfecisse.",
+    "emptyCoursePlan": "Hic cursus nullas actiones adhuc habet"
 }
