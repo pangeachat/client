@@ -914,7 +914,7 @@ void main() {
       expect(room.needsOwnActivityAnalytics, isFalse);
     });
 
-    test('a discussion shows no summary, so ending a seat writes none', () {
+    test('a discussion student writes theirs when they end their seat', () {
       final room = Room(
         id: roomId,
         client: client,
@@ -948,7 +948,7 @@ void main() {
       );
 
       expect(room.hasCompletedRole, isTrue);
-      expect(room.needsOwnActivityAnalytics, isFalse);
+      expect(room.needsOwnActivityAnalytics, isTrue);
     });
   });
 }

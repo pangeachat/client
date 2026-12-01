@@ -128,18 +128,23 @@ extension ActivityRolesRoomExtension on Room {
     return userId == null ? null : activityRoles?.role(userId);
   }
 
-  /// The key the orchestrator files the learner's own awards (and any
-  /// per-seat output) under: their role id in a roleplay, and in a
-  /// discussion, where every student holds the same role, their seat's key
-  /// in `pangea.activity_roles` (`participant:<user id>`). Every reader of
-  /// the learner's own awards goes through it.
-  String? get ownAwardKey {
-    if (activityMode != ActivityMode.discussion) return ownRoleState?.id;
-    final userId = client.userID;
-    if (userId == null) return null;
-    return activityRoles?.roles.entries
+  /// The key the orchestrator files [userId]'s awards (and any per-seat
+  /// output) under: their role id in a roleplay, and in a discussion, where
+  /// every student holds the same role, their seat's key in
+  /// `pangea.activity_roles` (`participant:<user id>`). Every reader of one
+  /// learner's awards goes through it.
+  String? awardKeyFor(String userId) {
+    final roles = activityRoles;
+    if (activityMode != ActivityMode.discussion) return roles?.role(userId)?.id;
+    return roles?.roles.entries
         .firstWhereOrNull((e) => e.value.userId == userId)
         ?.key;
+  }
+
+  /// [awardKeyFor] the learner themselves; null for a signed-out account.
+  String? get ownAwardKey {
+    final userId = client.userID;
+    return userId == null ? null : awardKeyFor(userId);
   }
 
   ActivityRole? get ownRole {
