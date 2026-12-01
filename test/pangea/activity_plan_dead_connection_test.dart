@@ -13,6 +13,7 @@ import 'package:http/testing.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/connection_status/connection_status_controller.dart';
 import 'package:fluffychat/features/connection_status/device_offline_exception.dart';
+import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'fake_pangea_controller.dart';
@@ -193,6 +194,21 @@ void main() {
 
       expect(result.status, ActivityPlanLookupStatus.found);
       expect(result.plan?.activityId, 'cached-1');
+      expect(seen, isEmpty);
+    });
+
+    test('the activity panel\'s course lookup is not sent either', () async {
+      // The panel holds its spinner until this read settles, so it must not
+      // wait out a request no server can answer.
+      connection.status.value = ConnectionStatus.offline;
+      final seen = <http.Request>[];
+
+      final result = await http.runWithClient(
+        () => QuestRepo.activityLearningObjectiveRefs('offline-refs'),
+        () => deadConnection(seen),
+      );
+
+      expect(result.asError?.error, isA<DeviceOfflineException>());
       expect(seen, isEmpty);
     });
 
