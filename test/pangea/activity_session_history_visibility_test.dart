@@ -16,24 +16,15 @@
 // is still created private with a knock / knock-restricted join rule, so
 // membership remains the gate.
 
-import 'dart:convert';
-import 'dart:io';
-
-import 'package:flutter/services.dart';
-
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:get_storage/get_storage.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_media_enum.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/launch_activity_session.dart';
-import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
-import 'activity_session_launch_wait_test.dart' show seedActivityPlanState;
-import 'get_test_client.dart';
+import 'launch_activity_session_harness.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -62,49 +53,8 @@ void main() {
     roles: const {},
   );
 
-  /// The decoded body of the most recent createRoom request.
-  ///
-  /// FakeMatrixApi records the request body as the raw JSON string it received,
-  /// so this asserts against the bytes that would actually go to the homeserver
-  /// rather than against an in-memory object the SDK might reshape later.
-  Map<String, dynamic> createRoomBody() {
-    final calls = FakeMatrixApi.calledEndpoints['/client/v3/createRoom'];
-    expect(calls, isNotNull, reason: 'createRoom was never called');
-    expect(calls, isNotEmpty, reason: 'createRoom was never called');
-    final recorded = calls!.last;
-    return Map<String, dynamic>.from(
-      recorded is String ? jsonDecode(recorded) as Map : recorded as Map,
-    );
-  }
-
-  /// The `initial_state` array of the most recent createRoom request.
-  List<Map<String, dynamic>> initialState() => List<Map<String, dynamic>>.from(
-    (createRoomBody()['initial_state'] as List).map(
-      (e) => Map<String, dynamic>.from(e as Map),
-    ),
-  );
-
   setUp(() async {
-    // launchActivitySession invites the bot after createRoom, which reaches
-    // Environment.botName → dotenv + GetStorage. Both are stubbed per-test
-    // because flutter_test clears mock method-call handlers between tests, so a
-    // setUpAll-only stub would be gone by the time the first test runs and the
-    // call would throw before any assertion.
-    final tempDir = await Directory.systemTemp.createTemp('hist_vis_test');
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(
-          const MethodChannel('plugins.flutter.io/path_provider'),
-          (methodCall) async => tempDir.path,
-        );
-    await GetStorage.init('env_override');
-    dotenv.testLoad(mergeWith: {'BOT_NAME': 'pangeabot'});
-    client = await getTestClient(
-      importantStateEvents: {PangeaEventTypes.activityPlan},
-    );
-    // launchActivitySession waits for the new room's activity reference to
-    // sync; FakeMatrixApi's createRoom always answers this id.
-    await seedActivityPlanState(client, '!1234:fakeServer.notExisting');
-    FakeMatrixApi.calledEndpoints.clear();
+    client = await LaunchActivitySessionHarness.readyClient();
   });
 
   tearDown(() async {
@@ -115,7 +65,7 @@ void main() {
     test('is pinned to shared as an initial state event at creation', () async {
       await client.launchActivitySession(plan(), null);
 
-      final events = initialState();
+      final events = LaunchActivitySessionHarness.initialState();
       final pinned = events.where(
         (e) => e['type'] == EventTypes.HistoryVisibility,
       );
@@ -144,7 +94,7 @@ void main() {
       () async {
         await client.launchActivitySession(plan(), null);
 
-        final events = initialState();
+        final events = LaunchActivitySessionHarness.initialState();
         final joinRules = events.firstWhere(
           (e) => e['type'] == EventTypes.RoomJoinRules,
           orElse: () => throw StateError('no join_rules event at creation'),
@@ -163,7 +113,7 @@ void main() {
           isNot(JoinRules.public.text),
         );
         expect(
-          initialState().map((e) => e['type']),
+          LaunchActivitySessionHarness.initialState().map((e) => e['type']),
           contains(EventTypes.HistoryVisibility),
         );
       },
@@ -173,7 +123,7 @@ void main() {
       await client.launchActivitySession(plan(), null);
 
       expect(
-        createRoomBody()['visibility'],
+        LaunchActivitySessionHarness.createRoomBody()['visibility'],
         'private',
         reason:
             'shared history is only safe because membership is still the gate',
