@@ -143,8 +143,9 @@ class ActivityPlanModel {
   /// tiles, and map pins show this block standing in for the whole carousel,
   /// with a video tag when it is a video (#7543). Contrast [heroImage], which
   /// skips to the first *image* (used by the single-image paths: chat
-  /// background, room avatar). An audio first block is still the hero here and
-  /// no surface renders audio (see [ActivityMediaBlock.displayUrl]).
+  /// background, and [sessionAvatarURL] first). An audio first block is still
+  /// the hero here and no surface renders audio (see
+  /// [ActivityMediaBlock.displayUrl]).
   ActivityMediaBlock? get heroBlock => media.firstOrNull;
 
   /// First *visible* media block (image / video / youtube) — the lead the
@@ -157,11 +158,17 @@ class ActivityPlanModel {
   /// video/YouTube block resolves to its poster frame, so a video-first
   /// activity leads with its own frame instead of the generic placeholder),
   /// falling back to [imageURL] (legacy single image → deterministic
-  /// placeholder) when there is no visible block.
+  /// placeholder) when the lead has no still ([ActivityMediaBlock.posterUrl])
+  /// or there is no visible block.
   Uri? get heroDisplayUrl {
-    final url = visibleHeroBlock?.displayUrl();
+    final url = visibleHeroBlock?.posterUrl;
     return url != null ? Uri.tryParse(url) : imageURL;
   }
+
+  /// The session room's avatar, written once at launch and shown by its Chats
+  /// row and push notifications: the activity's own image, else its lead
+  /// video's poster, so a video-led session doesn't wear a placeholder.
+  Uri? get sessionAvatarURL => ownImageURL ?? heroDisplayUrl;
 
   /// Whether the start-page hero's lead block plays — a video or YouTube clip.
   /// Drives the hero's play badge and inline player. An image (or no media)
