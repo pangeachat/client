@@ -110,11 +110,16 @@ extension WorldMapClientExtension on Client {
   List<Room> get joinedCourseRooms => joinedCourseSpaces;
 
   /// The joined course space a course-scoped map is showing, or null on the
-  /// world map and under a course the learner has not joined (a preview). The
-  /// space the scope came from names it outright — two joined courses can
-  /// share a plan (#9026); a scope with no space falls back to the plan.
+  /// world map and in a preview. A preview names a plan, not a room, so it
+  /// never takes the list of a joined course built from the same quest
+  /// (client#9848). The space the scope came from names it outright — two
+  /// joined courses can share a plan (#9026); a scope with no space falls
+  /// back to the plan.
   Room? joinedCourseFor(MapContext mapContext) {
-    if (mapContext is! CourseMapContext) return null;
+    if (mapContext is! CourseMapContext ||
+        mapContext is CoursePreviewMapContext) {
+      return null;
+    }
     final spaceId = mapContext.spaceId;
     return joinedCourseRooms.firstWhereOrNull(
       (r) => spaceId != null
