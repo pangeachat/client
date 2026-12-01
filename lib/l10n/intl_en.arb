@@ -3409,7 +3409,6 @@
     "defaultSubscription": "Pangea Chat Subscription",
     "freeTrial": "Free Trial",
     "total": "Total: ",
-    "noDataFound": "No data found",
     "bestCorrectionFeedback": "That's correct!",
     "distractorFeedback": "That's not quite right.",
     "bestAnswerFeedback": "That's correct!",
@@ -3656,9 +3655,7 @@
     "excelFile": "Excel",
     "fileType": "File type",
     "download": "Download",
-    "analyticsNotAvailable": "User analytics not available",
     "downloading": "Downloading...",
-    "failedFetchUserAnalytics": "Failed to download user analytics",
     "whatIsTheMorphTag": "What is the {morphologicalFeature} of '{wordForm}'?",
     "@whatIsTheMorphTag": {
         "type": "String",
@@ -4130,20 +4127,7 @@
     "unableToFindRoom": "No chat or course found with that code. Please try again.",
     "unableToJoinCourseError": "We couldn't add you to this course right now. Please try again, or ask your teacher.",
     "numCompletedActivities": "Number of completed activities",
-    "viewingAnalytics": "Viewing {visible}/{users} Analytics",
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "request": "Request",
-    "requestAll": "Request All",
     "confirmMessageUnpin": "Are you sure you want to unpin this message?",
     "pending": "Pending",
     "inactive": "Inactive",
@@ -4169,10 +4153,6 @@
     "activitySummaryError": "Activity summaries unavailable",
     "activitySummaryUpdateFailed": "This summary could not be updated.",
     "requestSummaries": "Request summaries",
-    "requestAccessTitle": "Request analytics access?",
-    "requestAccessDesc": "Would you like to request access to view participant analytics?\n\nIf participants agree, you will be able to view their:\n    • total vocabulary\n    • total grammar concepts\n    • total activity sessions completed\n    • the specific grammar concepts used, correctly and incorrectly\n\nYou will not be able to view their:\n    • messages in chats outside the course\n    • vocabulary list",
-    "analyticsInactiveTitle": "Requests to inactive users couldn’t be sent",
-    "analyticsInactiveDesc": "Inactive users who haven't logged in since this feature was introduced won't see your request.\n\nThe Request button will appear once they return. You can resend the request later by clicking the Request button under their name when it's available.",
     "accessRequestedTitle": "Analytics Access Request",
     "accessRequestedDesc": "Requesting admin(s): {admin} \n\nAdmins from “{space}” are requesting to view your learning analytics.\n\nIf you agree, They will be able to view your:\n    • total vocabulary\n    • total grammar concepts\n    • total activity sessions completed\n    • the specific grammar concepts used, correctly and incorrectly\n\nThey will not be able to view your:\n    • messages in chats outside the course\n    • vocabulary list",
     "@accessRequestedDesc": {
@@ -5190,7 +5170,6 @@
     "gotIt": "Got it!",
     "chatDownloadDesc": "Downloads the full message history, including sender, date sent, original message, sent message, and use type.",
     "analyticsDownloadDesc": "Downloads personal vocab and grammar analytics for the selected language.",
-    "courseAnalyticsDownloadDesc": "Downloads the lemma and grammar usage in the selected language for all course participants with shared analytics.",
     "suggestMobileDesc": "Get the Pangea Chat app to receive notifications!",
     "suggestMobileSignInSameAccount": "Then sign in to the app with this account.",
     "cefrLevelMatch": "This course matches your language level",

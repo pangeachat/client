@@ -3046,7 +3046,6 @@
     "defaultSubscription": "Συνδρομή Pangea Chat",
     "freeTrial": "Δωρεάν Δοκιμή",
     "total": "Σύνολο: ",
-    "noDataFound": "Δεν βρέθηκαν δεδομένα",
     "bestCorrectionFeedback": "Αυτό είναι σωστό!",
     "distractorFeedback": "Δεν είναι ακριβώς σωστό.",
     "bestAnswerFeedback": "Αυτό είναι σωστό!",
@@ -3162,9 +3161,7 @@
     "excelFile": "Excel",
     "fileType": "Τύπος αρχείου",
     "download": "Λήψη",
-    "analyticsNotAvailable": "Ανάλυση χρήστη δεν διατίθεται",
     "downloading": "Λήψη σε εξέλιξη...",
-    "failedFetchUserAnalytics": "Αποτυχία λήψης ανάλυσης χρήστη",
     "whatIsTheMorphTag": "Τι είναι το {morphologicalFeature} του '{wordForm}'?",
     "dataAvailable": "Διαθεσιμότητα δεδομένων",
     "available": "Διαθέσιμο",
@@ -3296,9 +3293,7 @@
     "check": "Έλεγχος",
     "unableToFindRoom": "Δεν βρέθηκε συνομιλία ή μάθημα με αυτόν τον κωδικό. Παρακαλώ δοκιμάστε ξανά.",
     "numCompletedActivities": "Αριθμός ολοκληρωμένων δραστηριοτήτων",
-    "viewingAnalytics": "Προβολή {visible}/{users} Αναλύσεων",
     "request": "Αίτημα",
-    "requestAll": "Ζήτηση Όλα",
     "confirmMessageUnpin": "Είστε σίγουροι ότι θέλετε να αποσυνδέσετε αυτό το μήνυμα;",
     "pending": "Εκκρεμεί",
     "inactive": "Ανενεργό",
@@ -3306,10 +3301,6 @@
     "finishedTheActivity": "🎯 {username} ολοκλήρωσε αυτήν τη δραστηριότητα",
     "activitySummaryError": "Οι περιλήψεις δραστηριοτήτων δεν είναι διαθέσιμες",
     "requestSummaries": "Αιτήματα περιλήψεων",
-    "requestAccessTitle": "Ζητήστε πρόσβαση σε αναλύσεις;",
-    "requestAccessDesc": "Θα θέλατε να ζητήσετε πρόσβαση για να δείτε τα αναλυτικά στοιχεία των συμμετεχόντων;\n\nΑν οι συμμετέχοντες συμφωνήσουν, οι διαχειριστές αυτού του μαθήματος θα μπορούν να δουν:\n    • συνολικό λεξιλόγιο\n    • συνολικές γραμματικές έννοιες\n    • συνολικές συνεδρίες δραστηριότητας που ολοκληρώθηκαν\n    • τις συγκεκριμένες γραμματικές έννοιες που χρησιμοποιήθηκαν, σωστά και λανθασμένα\n\nΔεν θα μπορούν να δουν:\n    • μηνύματα σε συνομιλίες εκτός του μαθήματος\n    • λίστα λεξιλογίου",
-    "analyticsInactiveTitle": "Οι αιτήσεις σε ανενεργούς χρήστες δεν μπορούν να σταλούν",
-    "analyticsInactiveDesc": "Οι ανενεργοί χρήστες που δεν έχουν συνδεθεί από τότε που εισήχθη αυτή η λειτουργία δεν θα δουν το αίτημά σας.\n\nΤο κουμπί Αίτημα θα εμφανιστεί μόλις επιστρέψουν. Μπορείτε να ξαναστείλετε το αίτημα αργότερα κάνοντας κλικ στο κουμπί Αίτημα κάτω από το όνομά τους όταν είναι διαθέσιμο.",
     "accessRequestedTitle": "Αίτημα πρόσβασης στα αναλυτικά στοιχεία",
     "accessRequestedDesc": "Ζητώντας admin(s): {admin} \n\nΟι διαχειριστές από το «{space}» ζητούν να δουν τις αναλύσεις μάθησής σας.\n\nΑν συμφωνείτε, θα μπορούν να δουν:\n    • το συνολικό λεξιλόγιο\n    • τις συνολικές έννοιες γραμματικής\n    • τις συνολικές συνεδρίες δραστηριότητας που ολοκληρώθηκαν\n    • τις συγκεκριμένες έννοιες γραμματικής που χρησιμοποιήθηκαν, σωστά και λανθασμένα\n\nΔεν θα μπορούν να δουν:\n    • μηνύματα σε συνομιλίες εκτός του μαθήματος\n    • τη λίστα λεξιλογίου",
     "adminRequestedAccess": "Οι διαχειριστές ζήτησαν να δουν τα αναλυτικά σας στοιχεία.",
@@ -5580,10 +5571,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -6074,15 +6061,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6641,22 +6620,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6689,22 +6653,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9714,7 +9662,6 @@
     },
     "chatDownloadDesc": "Κατεβάζει το πλήρες ιστορικό μηνυμάτων, συμπεριλαμβανομένου του αποστολέα, της ημερομηνίας αποστολής, του αρχικού μηνύματος, του αποσταλμένου μηνύματος και του τύπου χρήσης.",
     "analyticsDownloadDesc": "Κατεβάζει προσωπικά λεξιλόγια και αναλύσεις γραμματικής για την επιλεγμένη γλώσσα.",
-    "courseAnalyticsDownloadDesc": "Κατεβάζει τη λέξη-ρίζα και τη χρήση γραμματικής στην επιλεγμένη γλώσσα για όλους τους συμμετέχοντες του μαθήματος με κοινές αναλύσεις.",
     "cefrLevelMatch": "Αυτό το μάθημα ταιριάζει με το επίπεδο γλώσσας σας",
     "cefrLevelBelow": "Αυτό το μάθημα είναι κάτω από το επίπεδο γλώσσας σας.",
     "cefrLevelAbove": "Αυτό το μάθημα είναι πάνω από το επίπεδο γλώσσας σας.",
@@ -9723,10 +9670,6 @@
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },

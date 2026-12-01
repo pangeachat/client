@@ -1452,7 +1452,6 @@
     "defaultSubscription": "Pangea Chat naročnina",
     "freeTrial": "Preizkusno obdobje",
     "total": "Skupaj: ",
-    "noDataFound": "Ni najdenih podatkov",
     "bestCorrectionFeedback": "To je pravilno!",
     "distractorFeedback": "Ni čisto prav.",
     "bestAnswerFeedback": "To je pravilno!",
@@ -1568,9 +1567,7 @@
     "excelFile": "Excel",
     "fileType": "Vrsta datoteke",
     "download": "Prenesi",
-    "analyticsNotAvailable": "Analitika uporabnika ni na voljo",
     "downloading": "Prenos...",
-    "failedFetchUserAnalytics": "Neuspešno prenašanje uporabniških analitik",
     "whatIsTheMorphTag": "Kaj je {morphologicalFeature} od '{wordForm}'?",
     "dataAvailable": "Razpoložljivost podatkov",
     "available": "Na voljo",
@@ -1702,9 +1699,7 @@
     "check": "Preveri",
     "unableToFindRoom": "Ni najdenega klepeta ali tečaja s tem kodo. Poskusite znova.",
     "numCompletedActivities": "Število zaključenih dejavnosti",
-    "viewingAnalytics": "Ogled {visible}/{users} analitike",
     "request": "Zahteva",
-    "requestAll": "Zahtevaj vse",
     "confirmMessageUnpin": "Ste prepričani, da želite odpeti to sporočilo?",
     "pending": "V obravnavi",
     "inactive": "Neaktivno",
@@ -1712,10 +1707,6 @@
     "finishedTheActivity": "🎯 {username} je zaključil to dejavnost",
     "activitySummaryError": "Povzetki dejavnosti niso na voljo",
     "requestSummaries": "Zahtevaj povzetke",
-    "requestAccessTitle": "Zahtevaj dostop do analitike?",
-    "requestAccessDesc": "Ali želite zaprositi za dostop do ogledanja analitike udeležencev?\n\nČe se udeleženci strinjajo, bodo skrbniki tega tečaja lahko videli:\n    • skupni slovar\n    • skupne gramatične koncepte\n    • število opravljenih dejavnosti\n    • specifične uporabljene gramatične koncepte, pravilno in nepravilno\n\nNe bodo mogli videti:\n    • sporočil v klepetih zunaj tečaja\n    • seznam slovarja",
-    "analyticsInactiveTitle": "Zahtevki za neaktivne uporabnike niso bili poslani",
-    "analyticsInactiveDesc": "Neaktivni uporabniki, ki se niso prijavili od uvedbe te funkcije, ne bodo videli vašega zahtevka.\n\nGumb Zaženi se bo pojavil, ko se vrnejo. Kasneje lahko ponovno pošljete zahtevo s klikom na gumb Zaženi pod njihovim imenom, ko bo na voljo.",
     "accessRequestedTitle": "Zahteva za dostop do analitike",
     "accessRequestedDesc": "Zahtevajo admini: {admin} \n\nAdmini iz “{space}” zahtevajo ogled vaših analitik učenja.\n\nČe se strinjate, bodo lahko videli vaše:\n    • skupno besedišče\n    • skupne slovnične koncepte\n    • skupno število zaključenih aktivnosti\n    • specifične slovnične koncepte, uporabljene pravilno in nepravilno\n\nNe bodo mogli videti vaših:\n    • sporočil v klepetih zunaj tečaja\n    • seznama besed",
     "adminRequestedAccess": "Administratorji so zaprosili za ogled vaših analiz.",
@@ -5650,10 +5641,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -6144,15 +6131,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6711,22 +6690,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6759,22 +6723,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9784,16 +9732,11 @@
     },
     "chatDownloadDesc": "Prenese celotno zgodovino sporočil, vključno s pošiljateljem, datumom pošiljanja, izvirnim sporočilom, poslanim sporočilom in vrsto uporabe.",
     "analyticsDownloadDesc": "Prenese osebne analize besedišča in slovnice za izbrani jezik.",
-    "courseAnalyticsDownloadDesc": "Prenese leme in uporabo slovnice v izbranem jeziku za vse udeležence tečaja z deljenimi analizami.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },

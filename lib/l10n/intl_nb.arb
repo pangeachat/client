@@ -3095,7 +3095,6 @@
     "defaultSubscription": "Pangea Chat-abonnement",
     "freeTrial": "Gratis prøveperiode",
     "total": "Totalt: ",
-    "noDataFound": "Ingen data funnet",
     "bestCorrectionFeedback": "Det stemmer!",
     "distractorFeedback": "Det er ikke helt riktig.",
     "bestAnswerFeedback": "Det stemmer!",
@@ -3211,9 +3210,7 @@
     "excelFile": "Excel",
     "fileType": "Filtype",
     "download": "Last ned",
-    "analyticsNotAvailable": "Brukeranalyse tilgjengelig ikke",
     "downloading": "Laster ned...",
-    "failedFetchUserAnalytics": "Mislyktes i å laste ned brukeranalyse",
     "whatIsTheMorphTag": "Hva er {morphologicalFeature} av '{wordForm}'?",
     "dataAvailable": "Data tilgjengelighet",
     "available": "Tilgjengelig",
@@ -3345,9 +3342,7 @@
     "check": "Sjekk",
     "unableToFindRoom": "Ingen chat eller kurs funnet med den koden. Vennligst prøv igjen.",
     "numCompletedActivities": "Antall fullførte aktiviteter",
-    "viewingAnalytics": "Viser {visible}/{users} analyser",
     "request": "Forespørsel",
-    "requestAll": "Forespør alle",
     "confirmMessageUnpin": "Er du sikker på at du vil fjerne festingen av denne meldingen?",
     "pending": "Venter",
     "inactive": "Inaktiv",
@@ -3355,10 +3350,6 @@
     "finishedTheActivity": "🎯 {username} avsluttet denne aktiviteten",
     "activitySummaryError": "Aktivitetsoppsummeringer er utilgjengelige",
     "requestSummaries": "Be om oppsummeringer",
-    "requestAccessTitle": "Be om tilgang til analyser?",
-    "requestAccessDesc": "Vil du be om tilgang til å se deltakeranalyser?\n\nHvis deltakerne godtar, vil administratorer av kurset kunne se deres:\n    • total vokabular\n    • totale grammatikkonsepter\n    • fullførte aktivitetsøkter\n    • de spesifikke grammatikkonseptene som er brukt, riktig og feil\n\nDe vil ikke kunne se deres:\n    • meldinger i chatter utenfor kurset\n    • vokabularlisten",
-    "analyticsInactiveTitle": "Forespørsler til inaktive brukere kunne ikke sendes",
-    "analyticsInactiveDesc": "Inaktive brukere som ikke har logget inn siden denne funksjonen ble introdusert, vil ikke se forespørselen din.\n\nForespørselsknappen vil vises når de kommer tilbake. Du kan sende forespørselen på nytt senere ved å klikke på Forespørselsknappen under navnet deres når den er tilgjengelig.",
     "accessRequestedTitle": "Forespørsel om tilgang til analyse",
     "accessRequestedDesc": "Be om admin(er): {admin} \n\nAdministratorer fra “{space}” ber om å få se dine læringsanalyser.\n\nHvis du godtar, vil de kunne se din:\n    • totale ordforråd\n    • totale grammatikkonsepter\n    • totale aktivitetssesjoner fullført\n    • de spesifikke grammatikkonseptene brukt, korrekt og feil\n\nDe vil ikke kunne se din:\n    • meldinger i chatter utenfor kurset\n    • ordliste",
     "adminRequestedAccess": "Administratorer har bedt om å se dine analyser.",
@@ -4944,10 +4935,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5438,15 +5425,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6005,22 +5984,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6053,22 +6017,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8899,16 +8847,11 @@
     },
     "chatDownloadDesc": "Laster ned hele meldingshistorikken, inkludert avsender, dato sendt, original melding, sendt melding og brukstype.",
     "analyticsDownloadDesc": "Laster ned personlig ordforråd og grammatikk-analyser for det valgte språket.",
-    "courseAnalyticsDownloadDesc": "Laster ned lemma og grammatikkbruk på det valgte språket for alle kursdeltakere med delte analyser.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },

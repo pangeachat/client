@@ -3011,7 +3011,6 @@
     "defaultSubscription": "اشتراك دردشة بانجيا",
     "freeTrial": "نسخة تجريبية مجانية",
     "total": "المجموع: ",
-    "noDataFound": "لم يتم العثور على بيانات",
     "bestCorrectionFeedback": "هذا صحيح!",
     "distractorFeedback": "ليس تمامًا صحيحًا.",
     "bestAnswerFeedback": "هذا صحيح!",
@@ -3127,9 +3126,7 @@
     "excelFile": "إكسل",
     "fileType": "نوع الملف",
     "download": "تحميل",
-    "analyticsNotAvailable": "تحليلات المستخدم غير متاحة",
     "downloading": "جارٍ التنزيل...",
-    "failedFetchUserAnalytics": "فشل في تحميل تحليلات المستخدم",
     "whatIsTheMorphTag": "ما هو {morphologicalFeature} لـ '{wordForm}'؟",
     "dataAvailable": "توفر البيانات",
     "available": "متاح",
@@ -3261,9 +3258,7 @@
     "check": "تحقق",
     "unableToFindRoom": "لم يتم العثور على دردشة أو دورة بهذا الرمز. يرجى المحاولة مرة أخرى.",
     "numCompletedActivities": "عدد الأنشطة المكتملة",
-    "viewingAnalytics": "عرض تحليلات {visible}/{users}",
     "request": "طلب",
-    "requestAll": "طلب الكل",
     "confirmMessageUnpin": "هل أنت متأكد من أنك تريد إلغاء تثبيت هذه الرسالة؟",
     "pending": "قيد الانتظار",
     "inactive": "غير نشط",
@@ -3271,10 +3266,6 @@
     "finishedTheActivity": "🎯 {username} أنهى هذا النشاط",
     "activitySummaryError": "ملخصات النشاط غير متوفرة",
     "requestSummaries": "طلب الملخصات",
-    "requestAccessTitle": "طلب الوصول إلى التحليلات؟",
-    "requestAccessDesc": "هل تود طلب الوصول لعرض تحليلات المشاركين؟\n\nإذا وافق المشاركون، سيتمكن مسؤولو هذه الدورة من عرض:\n    • إجمالي المفردات\n    • إجمالي مفاهيم القواعد\n    • إجمالي جلسات النشاط المكتملة\n    • المفاهيم النحوية المستخدمة، بشكل صحيح وخاطئ\n\nلن يتمكنوا من عرض:\n    • الرسائل في الدردشات خارج الدورة\n    • قائمة المفردات",
-    "analyticsInactiveTitle": "لم يمكن إرسال الطلبات للمستخدمين غير النشطين",
-    "analyticsInactiveDesc": "المستخدمون غير النشطين الذين لم يسجلوا الدخول منذ تقديم هذه الميزة لن يروا طلبك.\n\nسيظهر زر الطلب بمجرد عودتهم. يمكنك إعادة إرسال الطلب لاحقًا بالنقر على زر الطلب تحت اسمهم عندما يكون متاحًا.",
     "accessRequestedTitle": "طلب الوصول إلى التحليلات",
     "accessRequestedDesc": "المديرون المطلوبون: {admin} \n\nالمديرون من “{space}” يطلبون عرض تحليلات التعلم الخاصة بك.\n\nإذا كنت توافق، سيتمكنون من عرض:\n    • إجمالي المفردات\n    • إجمالي مفاهيم القواعد\n    • إجمالي جلسات النشاط المكتملة\n    • مفاهيم القواعد المحددة المستخدمة، بشكل صحيح وغير صحيح\n\nلن يتمكنوا من عرض:\n    • الرسائل في الدردشات خارج الدورة\n    • قائمة المفردات",
     "adminRequestedAccess": "طلب المسؤولون عرض تحليلاتك.",
@@ -5015,10 +5006,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5509,15 +5496,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6076,22 +6055,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6124,22 +6088,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9149,16 +9097,11 @@
     },
     "chatDownloadDesc": "يتم تنزيل سجل الرسائل الكامل، بما في ذلك المرسل، تاريخ الإرسال، الرسالة الأصلية، الرسالة المرسلة، ونوع الاستخدام.",
     "analyticsDownloadDesc": "يتم تنزيل تحليلات المفردات والقواعد الشخصية للغة المحددة.",
-    "courseAnalyticsDownloadDesc": "يتم تنزيل استخدام اللمّا والقواعد في اللغة المحددة لجميع المشاركين في الدورة مع تحليلات مشتركة.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },

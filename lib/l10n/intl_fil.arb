@@ -1719,7 +1719,6 @@
     "defaultSubscription": "Pangea Chat Subscription",
     "freeTrial": "Libreng Pagsubok",
     "total": "Kabuuan: ",
-    "noDataFound": "Walang nahanap na data",
     "bestCorrectionFeedback": "Tama iyan!",
     "distractorFeedback": "Hindi ito ganap na tama.",
     "bestAnswerFeedback": "Tama iyan!",
@@ -1835,9 +1834,7 @@
     "excelFile": "Excel",
     "fileType": "Uri ng file",
     "download": "I-download",
-    "analyticsNotAvailable": "Hindi available ang analytics ng gumagamit",
     "downloading": "Nagda-download...",
-    "failedFetchUserAnalytics": "Nabigo sa pag-download ng analytics ng gumagamit",
     "whatIsTheMorphTag": "Ano ang {morphologicalFeature} ng '{wordForm}'?",
     "dataAvailable": "Available ang datos",
     "available": "Available",
@@ -1969,9 +1966,7 @@
     "check": "Suriin",
     "unableToFindRoom": "Walang chat o kurso na nahanap gamit ang code na iyon. Pakisubukan muli.",
     "numCompletedActivities": "Bilang ng natapos na mga aktibidad",
-    "viewingAnalytics": "Tinitingnan ang {visible}/{users} na Analytics",
     "request": "Hilingin",
-    "requestAll": "Hilingin Lahat",
     "confirmMessageUnpin": "Sigurado ka bang nais mong alisin ang pindutan sa mensaheng ito?",
     "pending": "Naghihintay",
     "inactive": "Hindi Aktibo",
@@ -1979,10 +1974,6 @@
     "finishedTheActivity": "🎯 {username} ay nagtapos sa gawaing ito",
     "activitySummaryError": "Hindi magagamit ang mga buod ng gawain",
     "requestSummaries": "Humiling ng mga buod",
-    "requestAccessTitle": "Humiling ng access sa analytics?",
-    "requestAccessDesc": "Nais mo bang humiling ng access upang makita ang analytics ng kalahok?\n\nKung pumayag ang mga kalahok, magagawa ng mga admin ng kursong ito na makita ang kanilang:\n    • kabuuang bokabularyo\n    • kabuuang mga konsepto sa gramatika\n    • kabuuang mga sesyon ng gawain na natapos\n    • ang mga partikular na konsepto sa gramatika na ginamit, tama at mali\n\nHindi nila magagawang makita ang kanilang:\n    • mga mensahe sa mga chat sa labas ng kurso\n    • listahan ng bokabularyo",
-    "analyticsInactiveTitle": "Hindi maipapadala ang mga kahilingan sa hindi aktibong mga gumagamit",
-    "analyticsInactiveDesc": "Ang mga hindi aktibong gumagamit na hindi nag-login mula nang ipakilala ang tampok na ito ay hindi makakakita ng iyong kahilingan.\n\nAng pindutan ng Hiling ay lalabas kapag sila ay bumalik. Maaari mong muling ipadala ang kahilingan sa pamamagitan ng pag-click sa pindutan ng Hiling sa ilalim ng kanilang pangalan kapag available na ito.",
     "accessRequestedTitle": "Hiling sa Access sa Analytics",
     "accessRequestedDesc": "Humihiling na admin(s): {admin} \n\nAng mga admin mula sa “{space}” ay humihiling na makita ang iyong learning analytics.\n\nKung ikaw ay sumasang-ayon, makikita nila ang iyong:\n    • kabuuang bokabularyo\n    • kabuuang konsepto ng gramatika\n    • kabuuang bilang ng mga session ng aktibidad na natapos\n    • ang mga tiyak na konsepto ng gramatika na ginamit, tama at mali\n\nHindi nila makikita ang iyong:\n    • mga mensahe sa mga chat sa labas ng kurso\n    • listahan ng bokabularyo",
     "adminRequestedAccess": "Hiningi ng mga admin na makita ang iyong analytics.",
@@ -5576,10 +5567,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -6070,15 +6057,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6637,22 +6616,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6685,22 +6649,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9699,16 +9647,11 @@
     },
     "chatDownloadDesc": "I-download ang buong kasaysayan ng mensahe, kasama ang nagpadala, petsa ng pagpapadala, orihinal na mensahe, ipinadalang mensahe, at uri ng paggamit.",
     "analyticsDownloadDesc": "I-download ang personal na bokabularyo at pagsusuri ng gramatika para sa napiling wika.",
-    "courseAnalyticsDownloadDesc": "I-download ang lemma at paggamit ng gramatika sa napiling wika para sa lahat ng kalahok sa kurso na may ibinahaging pagsusuri.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },

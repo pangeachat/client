@@ -3194,7 +3194,6 @@
     "defaultSubscription": "Assinatura Pangea Chat",
     "freeTrial": "Período de teste gratuito",
     "total": "Total: ",
-    "noDataFound": "Dados não encontrados",
     "bestCorrectionFeedback": "Isso mesmo!",
     "distractorFeedback": "Não está exatamente certo.",
     "bestAnswerFeedback": "Isso mesmo!",
@@ -3310,9 +3309,7 @@
     "excelFile": "Excel",
     "fileType": "Tipo de arquivo",
     "download": "Baixar",
-    "analyticsNotAvailable": "Análises do usuário não disponíveis",
     "downloading": "Baixando...",
-    "failedFetchUserAnalytics": "Falha ao baixar análises do usuário",
     "whatIsTheMorphTag": "O que é {morphologicalFeature} de '{wordForm}'?",
     "dataAvailable": "Disponibilidade de dados",
     "available": "Disponível",
@@ -3444,9 +3441,7 @@
     "check": "Verificar",
     "unableToFindRoom": "Nenhum chat ou curso encontrado com esse código. Por favor, tente novamente.",
     "numCompletedActivities": "Número de atividades concluídas",
-    "viewingAnalytics": "Visualizando {visible}/{users} Análises",
     "request": "Solicitar",
-    "requestAll": "Solicitar Tudo",
     "confirmMessageUnpin": "Tem certeza de que deseja desfixar esta mensagem?",
     "pending": "Pendente",
     "inactive": "Inativo",
@@ -3454,10 +3449,6 @@
     "finishedTheActivity": "🎯 {username} encerrou esta atividade",
     "activitySummaryError": "Resumos de atividades indisponíveis",
     "requestSummaries": "Solicitar resumos",
-    "requestAccessTitle": "Solicitar acesso à análise?",
-    "requestAccessDesc": "Gostaria de solicitar acesso para visualizar as análises dos participantes?\n\nSe os participantes concordarem, os administradores deste curso poderão ver:\n    • vocabulário total\n    • conceitos gramaticais totais\n    • sessões de atividade concluídas\n    • os conceitos gramaticais específicos usados, corretamente e incorretamente\n\nEles não poderão ver:\n    • mensagens em chats fora do curso\n    • lista de vocabulário",
-    "analyticsInactiveTitle": "Solicitações para usuários inativos não puderam ser enviadas",
-    "analyticsInactiveDesc": "Usuários inativos que não fizeram login desde a introdução desta funcionalidade não verão sua solicitação.\n\nO botão Solicitar aparecerá assim que eles retornarem. Você pode reenviar a solicitação mais tarde clicando no botão Solicitar sob o nome deles quando estiver disponível.",
     "accessRequestedTitle": "Solicitação de acesso às análises",
     "accessRequestedDesc": "Solicitando admin(s): {admin} \n\nOs administradores de “{space}” estão solicitando visualizar suas análises de aprendizado.\n\nSe você concordar, eles poderão visualizar seu:\n    • vocabulário total\n    • total de conceitos gramaticais\n    • total de sessões de atividade concluídas\n    • os conceitos gramaticais específicos usados, corretamente e incorretamente\n\nEles não poderão visualizar seu:\n    • mensagens em chats fora do curso\n    • lista de vocabulário",
     "adminRequestedAccess": "Os administradores solicitaram acesso para visualizar suas análises.",
@@ -4899,10 +4890,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5393,15 +5380,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5960,22 +5939,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6008,22 +5972,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8842,16 +8790,11 @@
     },
     "chatDownloadDesc": "Baixa todo o histórico de mensagens, incluindo remetente, data de envio, mensagem original, mensagem enviada e tipo de uso.",
     "analyticsDownloadDesc": "Baixa vocabulário pessoal e análises gramaticais para o idioma selecionado.",
-    "courseAnalyticsDownloadDesc": "Baixa o lema e o uso da gramática no idioma selecionado para todos os participantes do curso com análises compartilhadas.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },

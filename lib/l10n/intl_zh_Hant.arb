@@ -3085,7 +3085,6 @@
     "defaultSubscription": "潘吉亚聊天订阅",
     "freeTrial": "免费试用",
     "total": "總計：",
-    "noDataFound": "未找到資料",
     "bestCorrectionFeedback": "沒錯！",
     "distractorFeedback": "不太對。",
     "bestAnswerFeedback": "沒錯！",
@@ -3201,9 +3200,7 @@
     "excelFile": "Excel",
     "fileType": "檔案類型",
     "download": "下載",
-    "analyticsNotAvailable": "用戶分析不可用",
     "downloading": "下載中...",
-    "failedFetchUserAnalytics": "下載用戶分析失敗",
     "whatIsTheMorphTag": "'{wordForm}'的{morphologicalFeature}是什麼？",
     "dataAvailable": "資料可用性",
     "available": "可用",
@@ -3335,9 +3332,7 @@
     "check": "檢查",
     "unableToFindRoom": "找不到該代碼的聊天或課程。請再試一次。",
     "numCompletedActivities": "已完成活動數量",
-    "viewingAnalytics": "正在查看 {visible}/{users} 的分析",
     "request": "請求",
-    "requestAll": "全部請求",
     "confirmMessageUnpin": "您確定要取消釘選此訊息嗎？",
     "pending": "待處理",
     "inactive": "未激活",
@@ -3345,10 +3340,6 @@
     "finishedTheActivity": "🎯 {username} 完成了此活動",
     "activitySummaryError": "無法取得活動摘要",
     "requestSummaries": "請求摘要",
-    "requestAccessTitle": "請求分析訪問權限？",
-    "requestAccessDesc": "你是否想請求查看參與者分析的權限？\n\n如果參與者同意，該課程的管理員將能夠查看他們的：\n    • 總詞彙量\n    • 總語法概念\n    • 完成的活動會話總數\n    • 使用的具體語法概念，正確與錯誤\n\n他們將無法查看他們的：\n    • 課程外的聊天訊息\n    • 詞彙清單",
-    "analyticsInactiveTitle": "無法向非活躍用戶發送請求",
-    "analyticsInactiveDesc": "自此功能推出以來未登入的非活躍用戶將看不到您的請求。\n\n當他們回來時，請求按鈕將會出現。您可以稍後再次點擊他們名字下的請求按鈕來重新發送請求。",
     "accessRequestedTitle": "分析存取請求",
     "accessRequestedDesc": "請求的管理員：{admin} \n\n來自「{space}」的管理員正在請求查看您的學習分析。\n\n如果您同意，他們將能夠查看您的：\n    • 總詞彙量\n    • 總語法概念\n    • 完成的總活動會話\n    • 使用的特定語法概念，包括正確和不正確的\n\n他們將無法查看您的：\n    • 課程外聊天中的消息\n    • 詞彙列表",
     "adminRequestedAccess": "管理員已請求查看您的分析。",
@@ -4825,10 +4816,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5319,15 +5306,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5886,22 +5865,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -5934,22 +5898,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8948,16 +8896,11 @@
     },
     "chatDownloadDesc": "下載完整的訊息歷史，包括發件人、發送日期、原始訊息、已發送訊息和使用類型。",
     "analyticsDownloadDesc": "下載所選語言的個人詞彙和語法分析。",
-    "courseAnalyticsDownloadDesc": "下載所有課程參與者在所選語言中的詞元和語法使用，並共享分析。",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
