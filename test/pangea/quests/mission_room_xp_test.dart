@@ -75,11 +75,34 @@ void main() {
     expect(skills[LearningSkillsEnum.writing], 40);
   });
 
+  test('practice by use covers the practice part, wrong answers kept', () {
+    final xp = MissionRoomXp.of([
+      use(ConstructUseTypeEnum.wa, 40),
+      use(ConstructUseTypeEnum.pvm, 20),
+      use(ConstructUseTypeEnum.corLM, 10),
+      use(ConstructUseTypeEnum.incLM, -4),
+      use(ConstructUseTypeEnum.corGC, 6),
+      use(ConstructUseTypeEnum.incLM, -10, roomId: 'r2'),
+    ]);
+    expect(xp.practiceByUse, {
+      'r1': {
+        ConstructUseTypeEnum.corLM: 10,
+        ConstructUseTypeEnum.incLM: -4,
+        ConstructUseTypeEnum.corGC: 6,
+      },
+    });
+    expect(
+      xp.practiceByUse['r1']!.values.fold<int>(0, (a, b) => a + b),
+      xp.practice['r1'],
+    );
+  });
+
   test('uses outside any room are not in-room XP', () {
     final xp = MissionRoomXp.of([
       use(ConstructUseTypeEnum.corLM, 10, roomId: null),
     ]);
     expect(xp.practice, isEmpty);
     expect(xp.skills, isEmpty);
+    expect(xp.practiceByUse, isEmpty);
   });
 }

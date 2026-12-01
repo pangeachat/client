@@ -1,3 +1,4 @@
+import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/construct_analytics_details/learning_skills_enum.dart';
 
@@ -9,6 +10,11 @@ class MissionRoomXp {
   final Map<String, int> speaking = {};
   final Map<String, int> practice = {};
   final Map<String, Map<LearningSkillsEnum, int>> skills = {};
+
+  /// Each room's [practice] split by use type, wrong answers included, so a
+  /// room's figures add up to its [practice] (admin-dash#434). A room whose
+  /// practice nets to zero or less has none.
+  final Map<String, Map<ConstructUseTypeEnum, int>> practiceByUse = {};
 
   /// [uses]' in-room XP, each part kept only where it nets above zero in a
   /// room: wrong answers in one part never take XP earned in another, and no
@@ -30,7 +36,10 @@ class MissionRoomXp {
     }
     for (final use in inRoom) {
       final roomId = use.metadata.roomId!;
-      if (partOf(use).containsKey(roomId)) addSkill(skills, roomId, use);
+      final part = partOf(use);
+      if (!part.containsKey(roomId)) continue;
+      addSkill(skills, roomId, use);
+      if (identical(part, practice)) addUse(practiceByUse, roomId, use);
     }
   }
 
@@ -62,5 +71,15 @@ class MissionRoomXp {
     final skills = into[key] ??= {};
     final skill = use.useType.skillsEnumType;
     skills[skill] = (skills[skill] ?? 0) + use.xp;
+  }
+
+  /// Adds [use]'s XP to its use type under [key] in [into].
+  static void addUse(
+    Map<String, Map<ConstructUseTypeEnum, int>> into,
+    String key,
+    OneConstructUse use,
+  ) {
+    final byUse = into[key] ??= {};
+    byUse[use.useType] = (byUse[use.useType] ?? 0) + use.xp;
   }
 }
