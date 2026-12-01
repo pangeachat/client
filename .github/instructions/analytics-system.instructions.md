@@ -164,15 +164,6 @@ Because analytics are stored in Matrix rooms, they sync across devices automatic
 
 These events are always anchored to a specific UI element (via a `targetID`) so the animation appears in context, not as a disconnected popup. Use the [`AnalyticsUpdater`](../../lib/features/analytics_data/analytics_updater_mixin.dart) mixin on any widget that triggers analytics and wants to show immediate XP/growth feedback.
 
-## Analytics for Teachers (Space Analytics)
-
-Teachers/space admins can view aggregate analytics for their students:
-- Download summaries per student or per space
-- See inactive student indicators
-- Request detailed analytics reports
-
-This data flows from each student's analytics room to the teacher view — the teacher never sees raw construct data, only aggregated summaries.
-
 ## Key Contracts
 
 - **Never fetch analytics from Synapse per-message.** The local database is the runtime source of truth.
