@@ -2613,7 +2613,6 @@
     "defaultSubscription": "Pangea pokalbių prenumerata",
     "freeTrial": "Nemokamas bandomasis laikotarpis",
     "total": "Iš viso: ",
-    "noDataFound": "Duomenų nerasta",
     "bestCorrectionFeedback": "Tai teisinga!",
     "distractorFeedback": "Tai nėra visiškai teisinga.",
     "bestAnswerFeedback": "Tai teisinga!",
@@ -2729,9 +2728,7 @@
     "excelFile": "Excel",
     "fileType": "Failo tipas",
     "download": "Parsisiųsti",
-    "analyticsNotAvailable": "Vartotojo analizė neprieinama",
     "downloading": "Vyksta parsisiuntimas...",
-    "failedFetchUserAnalytics": "Nepavyko parsisiųsti vartotojo analizės",
     "whatIsTheMorphTag": "Kokia yra '{wordForm}' {morphologicalFeature}?",
     "dataAvailable": "Duomenų prieinamumas",
     "available": "Prieinama",
@@ -2863,9 +2860,7 @@
     "check": "Patikrinti",
     "unableToFindRoom": "Su šiuo kodu nerasta pokalbio ar kurso. Bandykite dar kartą.",
     "numCompletedActivities": "Užbaigtų veiklų skaičius",
-    "viewingAnalytics": "Peržiūrite {visible}/{users} analizę",
     "request": "Prašymas",
-    "requestAll": "Prašyti viską",
     "confirmMessageUnpin": "Ar tikrai norite atjungti šią žinutę?",
     "pending": "Laukiama",
     "inactive": "Nekeičiama",
@@ -2873,10 +2868,6 @@
     "finishedTheActivity": "🎯 {username} užbaigė šią veiklą",
     "activitySummaryError": "Veiklos santraukų nėra",
     "requestSummaries": "Prašyti santraukų",
-    "requestAccessTitle": "Prašyti analizės prieigos?",
-    "requestAccessDesc": "Ar norėtumėte prašyti prieigos peržiūrėti dalyvių analitiką?\n\nJei dalyviai sutiks, šios kurso administratoriai galės matyti:\n    • bendrą žodyną\n    • bendrus gramatikos konceptus\n    • atliktų veiklos sesijų skaičių\n    • naudotus, teisingus ir neteisingus gramatikos konceptus\n\nJie negalės matyti:\n    • žinučių pokalbiuose už kurso ribų\n    • žodyno sąrašo",
-    "analyticsInactiveTitle": "Užklausų nebuvo galima siųsti neaktyviems vartotojams",
-    "analyticsInactiveDesc": "Neaktyvūs vartotojai, kurie nesiregistravo nuo šios funkcijos įdiegimo, nematys jūsų užklausos.\n\nUžklausos mygtukas pasirodys, kai jie sugrįš. Galite iš naujo siųsti užklausą vėliau paspausdami Užklausos mygtuką po jų vardu, kai jis bus prieinamas.",
     "accessRequestedTitle": "Prieigos prie analitikos užklausa",
     "accessRequestedDesc": "Prašomi administratoriai: {admin} \n\nAdministratoriai iš „{space}“ prašo peržiūrėti jūsų mokymosi analizę.\n\nJei sutinkate, jie galės peržiūrėti jūsų:\n    • bendrą žodyną\n    • bendras gramatikos sąvokas\n    • bendrą užsiėmimų skaičių\n    • konkrečias gramatikos sąvokas, naudojamas teisingai ir neteisingai\n\nJie negalės peržiūrėti jūsų:\n    • žinučių pokalbiuose už kurso ribų\n    • žodyno sąrašo",
     "adminRequestedAccess": "Administratoriai prašo peržiūrėti jūsų analitiką.",
@@ -5486,10 +5477,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5980,15 +5967,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6547,22 +6526,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6595,22 +6559,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9620,16 +9568,11 @@
     },
     "chatDownloadDesc": "Atsisiunčia visą žinučių istoriją, įskaitant siuntėją, siuntimo datą, originalią žinutę, išsiųstą žinutę ir naudojimo tipą.",
     "analyticsDownloadDesc": "Atsisiunčia asmeninius žodyno ir gramatikos analizės duomenis pasirinktam kalbai.",
-    "courseAnalyticsDownloadDesc": "Atsisiunčia lemą ir gramatikos naudojimą pasirinktam kalbai visiems kurso dalyviams su bendromis analizėmis.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },

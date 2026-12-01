@@ -2041,7 +2041,6 @@
     "defaultSubscription": "Pangea Chat Predplatné",
     "freeTrial": "Bezplatná skúška",
     "total": "Celkom: ",
-    "noDataFound": "Nenašli sa žiadne údaje",
     "bestCorrectionFeedback": "To je správne!",
     "distractorFeedback": "To nie je úplne správne.",
     "bestAnswerFeedback": "To je správne!",
@@ -2157,9 +2156,7 @@
     "excelFile": "Excel",
     "fileType": "Typ súboru",
     "download": "Stiahnuť",
-    "analyticsNotAvailable": "Analytika používateľa nie je k dispozícii",
     "downloading": "Stiahnutie...",
-    "failedFetchUserAnalytics": "Nepodarilo sa stiahnuť analytiku používateľa",
     "whatIsTheMorphTag": "Čo je {morphologicalFeature} z '{wordForm}'?",
     "dataAvailable": "Dostupnosť údajov",
     "available": "Dostupné",
@@ -2291,9 +2288,7 @@
     "check": "Skontrolovať",
     "unableToFindRoom": "Nenašiel sa žiadny chat alebo kurz s týmto kódom. Skúste to znova.",
     "numCompletedActivities": "Počet dokončených aktivít",
-    "viewingAnalytics": "Zobrazenie analytiky {visible}/{users}",
     "request": "Žiadosť",
-    "requestAll": "Požiadať o všetko",
     "confirmMessageUnpin": "Ste si istí, že chcete odopnúť túto správu?",
     "pending": "Čaká sa",
     "inactive": "Neaktívne",
@@ -2301,10 +2296,6 @@
     "finishedTheActivity": "🎯 {username} ukončil túto aktivitu",
     "activitySummaryError": "Prehľady aktivít nie sú dostupné",
     "requestSummaries": "Požiadať o prehľady",
-    "requestAccessTitle": "Požiadať o prístup k analytike?",
-    "requestAccessDesc": "Chceli by ste požiadať o prístup na zobrazenie analytiky účastníkov?\n\nAk účastníci súhlasia, administrátori tohto kurzu budú môcť vidieť ich:\n    • celkovú slovnú zásobu\n    • celkové gramatické koncepty\n    • počet dokončených aktivít\n    • špecifické gramatické koncepty použité, správne a nesprávne\n\nNebudú môcť vidieť ich:\n    • správy v chatoch mimo kurzu\n    • zoznam slovnej zásoby",
-    "analyticsInactiveTitle": "Žiadosti o prístup od neaktívnych používateľov nemohli byť odoslané",
-    "analyticsInactiveDesc": "Neaktívni používatelia, ktorí sa neprihlásili od zavedenia tejto funkcie, neuvidia vašu žiadosť.\n\nTlačidlo Požiadavka sa zobrazí, keď sa vrátia. Môžete žiadosť znova odoslať neskôr kliknutím na tlačidlo Požiadavka pod ich menom, keď bude dostupné.",
     "accessRequestedTitle": "Žiadosť o prístup k analytike",
     "accessRequestedDesc": "Žiadosť o prístup od admina(ov): {admin} \n\nAdmini z „{space}“ žiadajú o zobrazenie vašich analytických údajov o učení.\n\nAk súhlasíte, budú môcť zobraziť vaše:\n    • celkovú slovnú zásobu\n    • celkové gramatické koncepty\n    • celkový počet dokončených aktivít\n    • konkrétne gramatické koncepty použité, správne a nesprávne\n\nNebudú môcť zobraziť vaše:\n    • správy v chatoch mimo kurzu\n    • zoznam slovnej zásoby",
     "adminRequestedAccess": "Administrátori požiadali o zobrazenie vašej analytiky.",
@@ -5650,10 +5641,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -6144,15 +6131,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6711,22 +6690,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6759,22 +6723,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9784,16 +9732,11 @@
     },
     "chatDownloadDesc": "Stiahne celú históriu správ, vrátane odosielateľa, dátumu odoslania, pôvodnej správy, odoslanej správy a typu použitia.",
     "analyticsDownloadDesc": "Stiahne osobnú analýzu slovnej zásoby a gramatiky pre vybraný jazyk.",
-    "courseAnalyticsDownloadDesc": "Stiahne lemá a používanie gramatiky vo vybranom jazyku pre všetkých účastníkov kurzu so zdieľanou analýzou.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },

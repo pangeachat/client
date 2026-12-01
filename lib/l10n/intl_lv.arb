@@ -3185,7 +3185,6 @@
     "defaultSubscription": "Pangea Čata abonements",
     "freeTrial": "Bezmaksas izmēģinājums",
     "total": "Kopā: ",
-    "noDataFound": "Dati nav atrasti",
     "bestCorrectionFeedback": "Tas ir pareizi!",
     "distractorFeedback": "Tas nav pilnīgi pareizi.",
     "bestAnswerFeedback": "Tas ir pareizi!",
@@ -3301,9 +3300,7 @@
     "excelFile": "Excel",
     "fileType": "Faila tips",
     "download": "Lejupielādēt",
-    "analyticsNotAvailable": "Lietotāja analītika nav pieejama",
     "downloading": "Lejupielāde...",
-    "failedFetchUserAnalytics": "Neizdevās lejupielādēt lietotāja analītiku",
     "whatIsTheMorphTag": "Kas ir {morphologicalFeature} '{wordForm}'?",
     "dataAvailable": "Datu pieejamība",
     "available": "Pieejams",
@@ -3435,9 +3432,7 @@
     "check": "Pārbaudīt",
     "unableToFindRoom": "Nav atrasta sarakste vai kurss ar šo kodu. Lūdzu, mēģiniet vēlreiz.",
     "numCompletedActivities": "Pabeigto aktivitāšu skaits",
-    "viewingAnalytics": "Skatās {visible}/{users} analītiku",
     "request": "Pieprasīt",
-    "requestAll": "Pieprasīt visu",
     "confirmMessageUnpin": "Vai tiešām vēlaties noņemt šo ziņojumu no piestiprinājuma?",
     "pending": "Gaidāms",
     "inactive": "Neaktīvs",
@@ -3445,8 +3440,6 @@
     "finishedTheActivity": "🎯 {username} pabeidza šo aktivitāti",
     "activitySummaryError": "Aktivitātes kopsavilkumi nav pieejami",
     "requestSummaries": "Pieprasīt kopsavilkumus",
-    "requestAccessTitle": "Pieprasīt analītikas piekļuvi?",
-    "requestAccessDesc": "Vai vēlaties pieprasīt piekļuvi, lai skatītu dalībnieku analītiku?\n\nJa dalībnieki piekrīt, šīs kursa administratori varēs skatīt viņu:\n    • kopējo vārdu krājumu\n    • kopējo gramatikas jēdzienu skaitu\n    • kopējo aktivitāšu sesiju skaitu\n    • konkrētus izmantotos, pareizi un nepareizi, gramatikas jēdzienus\n\nViņi nevarēs skatīt viņu:\n    • ziņojumus ārpus kursa čatos\n    • vārdu krājuma sarakstu",
     "editCourse": "Rediģēt kursu",
     "inviteDesc": "Ar lietotājvārdu, ar kodu vai saiti",
     "editCourseDesc": "Šeit jūs varat rediģēt kursa nosaukumu, aprakstu utt.",
@@ -3514,8 +3507,6 @@
     "courseStartDesc": "Pangea bots ir gatavs jebkurā laikā!\n\n...bet mācīties ir labāk ar draugiem!",
     "@@locale": "lv",
     "@@last_modified": "2026-12-01 13:30:50.120228",
-    "analyticsInactiveTitle": "Pieprasījumi neaktīviem lietotājiem nevar tikt nosūtīti",
-    "analyticsInactiveDesc": "Neaktīvi lietotāji, kuri nav pieteikušies kopš šīs funkcijas ieviešanas, neredzēs jūsu pieprasījumu.\n\nPieprasījuma poga parādīsies, kad viņi atgriezīsies. Jūs varat atkārtoti nosūtīt pieprasījumu vēlāk, noklikšķinot uz pieprasījuma pogas viņu vārdā, kad tā būs pieejama.",
     "accessRequestedTitle": "Pieprasījums piekļūt analītikai",
     "accessRequestedDesc": "Pieprasītāji admin(i): {admin} \n\nAdmini no „{space}” pieprasa iespēju apskatīt jūsu mācību analītiku.\n\nJa jūs piekrītat, viņi varēs apskatīt jūsu:\n    • kopējais vārdu krājums\n    • kopējie gramatikas jēdzieni\n    • kopējās aktivitātes sesijas\n    • konkrētie gramatikas jēdzieni, kas izmantoti pareizi un nepareizi\n\nViņi nevarēs apskatīt jūsu:\n    • ziņojumi čatos ārpus kursa\n    • vārdu krājuma saraksts",
     "adminRequestedAccess": "Administratori ir pieprasījuši skatīt jūsu analītiku.",
@@ -4888,10 +4879,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5382,15 +5369,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5949,22 +5928,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -5997,22 +5961,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8842,16 +8790,11 @@
     },
     "chatDownloadDesc": "Lejupielādē pilnu ziņu vēsturi, tostarp sūtītāju, nosūtīšanas datumu, oriģinālo ziņu, nosūtīto ziņu un lietošanas veidu.",
     "analyticsDownloadDesc": "Lejupielādē personīgo vārdu krājumu un gramatikas analīzi izvēlētajā valodā.",
-    "courseAnalyticsDownloadDesc": "Lejupielādē lemmu un gramatikas lietojumu izvēlētajā valodā visiem kursa dalībniekiem ar kopīgu analīzi.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },

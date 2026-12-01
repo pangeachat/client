@@ -3103,7 +3103,6 @@
     "defaultSubscription": "اشتراک چت پنگئا",
     "freeTrial": "نسخه آزمایشی رایگان",
     "total": "مجموع: ",
-    "noDataFound": "داده‌ای یافت نشد",
     "bestCorrectionFeedback": "درست است!",
     "distractorFeedback": "این کمی درست نیست.",
     "bestAnswerFeedback": "درست است!",
@@ -3219,9 +3218,7 @@
     "excelFile": "فایل اکسل",
     "fileType": "نوع فایل",
     "download": "دانلود",
-    "analyticsNotAvailable": "تحلیل‌های کاربر در دسترس نیست",
     "downloading": "در حال دانلود...",
-    "failedFetchUserAnalytics": "دانلود تحلیل‌های کاربر ناموفق بود",
     "whatIsTheMorphTag": "مورد {morphologicalFeature} از '{wordForm}' چیست؟",
     "dataAvailable": "در دسترس بودن داده‌ها",
     "available": "در دسترس",
@@ -3353,9 +3350,7 @@
     "check": "بررسی",
     "unableToFindRoom": "چت یا دوره‌ای با این کد پیدا نشد. لطفاً دوباره تلاش کنید.",
     "numCompletedActivities": "تعداد فعالیت‌های انجام‌شده",
-    "viewingAnalytics": "در حال مشاهده تحلیل‌های {visible}/{users}",
     "request": "درخواست",
-    "requestAll": "درخواست همه",
     "confirmMessageUnpin": "آیا مطمئن هستید که می‌خواهید این پیام را از پین خارج کنید؟",
     "pending": "در انتظار",
     "inactive": "غیرفعال",
@@ -3363,10 +3358,6 @@
     "finishedTheActivity": "🎯 {username} این فعالیت را پایان داد",
     "activitySummaryError": "خلاصه فعالیت‌ها در دسترس نیست",
     "requestSummaries": "درخواست خلاصه‌ها",
-    "requestAccessTitle": "درخواست دسترسی به تجزیه و تحلیل؟",
-    "requestAccessDesc": "آیا مایلید درخواست دسترسی برای مشاهده تحلیل‌های شرکت‌کنندگان را بدهید؟\n\nاگر شرکت‌کنندگان موافقت کنند، مدیران این دوره قادر خواهند بود موارد زیر را مشاهده کنند:\n    • کل واژگان\n    • کل مفاهیم گرامری\n    • کل جلسات فعالیت انجام شده\n    • مفاهیم گرامری خاص استفاده شده، صحیح و نادرست\n\nآن‌ها قادر نخواهند بود موارد زیر را مشاهده کنند:\n    • پیام‌ها در چت‌های خارج از دوره\n    • فهرست واژگان",
-    "analyticsInactiveTitle": "درخواست‌ها برای کاربران غیرفعال ارسال نشدند",
-    "analyticsInactiveDesc": "کاربران غیرفعال که از زمان معرفی این ویژگی وارد نشده‌اند، درخواست شما را نخواهند دید.\n\nدکمه درخواست زمانی ظاهر می‌شود که آن‌ها برگردند. می‌توانید درخواست را بعداً با کلیک بر روی دکمه درخواست زیر نام آن‌ها مجدداً ارسال کنید زمانی که در دسترس باشد.",
     "accessRequestedTitle": "درخواست دسترسی به تحلیل‌ها",
     "accessRequestedDesc": "درخواست از مدیر(ان): {admin} \n\nمدیران از “{space}” در حال درخواست برای مشاهده تجزیه و تحلیل یادگیری شما هستند.\n\nاگر موافق باشید، آنها قادر خواهند بود به موارد زیر دسترسی داشته باشند:\n    • واژگان کل\n    • مفاهیم گرامری کل\n    • تعداد کل جلسات فعالیت انجام شده\n    • مفاهیم گرامری خاص استفاده شده، به درستی و نادرست\n\nآنها قادر نخواهند بود به موارد زیر دسترسی داشته باشند:\n    • پیام‌ها در چت‌ها خارج از دوره\n    • لیست واژگان",
     "adminRequestedAccess": "مدیران درخواست دیدن تحلیل‌های شما را داده‌اند.",
@@ -4801,10 +4792,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5295,15 +5282,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5862,22 +5841,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -5910,22 +5874,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8930,16 +8878,11 @@
     },
     "chatDownloadDesc": "تاریخچه کامل پیام‌ها را دانلود می‌کند، از جمله فرستنده، تاریخ ارسال، پیام اصلی، پیام ارسال شده و نوع استفاده.",
     "analyticsDownloadDesc": "تحلیل‌های شخصی واژگان و گرامر را برای زبان انتخاب شده دانلود می‌کند.",
-    "courseAnalyticsDownloadDesc": "استعمال لِمّا و گرامر را در زبان انتخاب شده برای تمام شرکت‌کنندگان دوره با تحلیل‌های مشترک دانلود می‌کند.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
