@@ -328,6 +328,15 @@ class MissionXpCache extends ChangeNotifier {
     }
     // The account changed while this read ran: it is the previous account's.
     if (!identical(analytics, _wiredAnalytics)) return false;
+    _readLanguage = language;
+    _recordRoom = recordRoom;
+    _publishUses(uses);
+    return true;
+  }
+
+  /// Publishes the maps read from [uses], the learner's cap-filtered uses in
+  /// the current language.
+  void _publishUses(List<OneConstructUse> uses) {
     final byRoom = MissionRoomXp.of(uses);
     final byLemma = practiceXpByLemmaOf(uses);
     final skillByLemma = <String, Map<LearningSkillsEnum, int>>{};
@@ -342,8 +351,6 @@ class MissionXpCache extends ChangeNotifier {
         MissionRoomXp.addUse(practiceByUseByLemma, lemma, use);
       }
     }
-    _readLanguage = language;
-    _recordRoom = recordRoom;
     _publish(
       byRoom.chat,
       byRoom.speaking,
@@ -354,7 +361,6 @@ class MissionXpCache extends ChangeNotifier {
       byRoom.practiceByUse,
       practiceByUseByLemma,
     );
-    return true;
   }
 
   /// [l2]'s analytics room with its full state loaded, since the progress
@@ -459,6 +465,14 @@ class MissionXpCache extends ChangeNotifier {
       practiceXpByUseByRoom,
       practiceXpByUseByLemma,
     );
+  }
+
+  /// Test seam: publish the maps a read of [uses] would, bypassing the
+  /// analytics read.
+  @visibleForTesting
+  void seedUses(List<OneConstructUse> uses) {
+    _loading = false;
+    _publishUses(uses);
   }
 
   @override
