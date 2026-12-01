@@ -11,6 +11,7 @@ import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.
 import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
 import 'package:fluffychat/features/bot/bot_client_extension.dart';
 import 'package:fluffychat/features/connection_status/network_help_repo.dart';
+import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/features/keyboards/keyboard_prompt_local_store.dart';
 import 'package:fluffychat/features/languages/locale_provider.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
@@ -128,6 +129,9 @@ class PangeaController {
     // And the help-request limit is one a day per account, so the next
     // account can ask for help with a filtered network (#9592).
     unawaited(NetworkHelpRepo.onSignOut());
+    // A seat approval the account logging out was waiting on would otherwise
+    // hide the next account's trial offer until it expires.
+    SpaceCodeRepo.setSeatApprovalPending(false);
     _languageSubscription?.cancel();
     _settingsSubscription?.cancel();
     _joinSpaceSubscription?.cancel();

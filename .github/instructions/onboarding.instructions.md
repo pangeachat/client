@@ -21,7 +21,7 @@ Onboarding is a series of pages:
 6. **Course:**
    - Someone who joined a course sees a welcome page for it.
    - A teacher in no course can request a course built on their textbook, or skip.
-7. **Trial.** For an account inside its [trial window](subscriptions.instructions.md#trial-window), a last page says their free trial is running and, at the top, that no credit card is required. It shows once, and its button just closes the page.
+7. **Trial.** For an account inside its [trial window](subscriptions.instructions.md#trial-window) with no seat and no seat invitation waiting, a last page says their free trial is running and needs no credit card. It shows once; its button closes it.
 
 They land in their course if they joined one; otherwise on the world map, where the first tutorial starts.
 
