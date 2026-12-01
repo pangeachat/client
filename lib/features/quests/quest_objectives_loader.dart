@@ -432,7 +432,11 @@ class QuestObjectivesLoader {
         request.displayL1 == QuestRepo.displayL1) {
       return;
     }
-    loadOutline(request.questId, courseRoomId: request.courseRoomId);
+    loadOutline(
+      request.questId,
+      courseRoomId: request.courseRoomId,
+      previewRules: request.previewRules,
+    );
   }
 
   /// Re-read when [roomId] is this loader's course and its copy revision no
@@ -507,10 +511,16 @@ class QuestObjectivesLoader {
   /// ([QuestOutlineForCourse.forCourse] — its own copy, else today's
   /// per-Mission pins), and it lets the read include the quest owner's
   /// private activities (membership is verified server-side, so passing it
-  /// for a non-member is harmless). Null (previews) is the shared quest,
-  /// unrestricted. Applied as a pure copy so the shared quest-outline cache
-  /// is untouched.
-  Future<void> loadOutline(String? questId, {String? courseRoomId}) async {
+  /// for a non-member is harmless). Without one, [previewRules] is the list
+  /// and pins of a course the learner has not joined, as its room preview
+  /// returns them (client#9848); with neither (a plan picked in "Start my
+  /// own") it is the shared quest with the plan's selections. Applied as a
+  /// pure copy so the shared quest-outline cache is untouched.
+  Future<void> loadOutline(
+    String? questId, {
+    String? courseRoomId,
+    CourseListRules? previewRules,
+  }) async {
     if (_disposed) return;
 
     _loadGeneration++;
@@ -521,12 +531,13 @@ class QuestObjectivesLoader {
     _rebuildSettled = false;
     _plansAwaited = null;
     final rules = courseRoomId == null
-        ? CourseListRules.none
+        ? previewRules ?? CourseListRules.none
         : client.getRoomById(courseRoomId)?.courseListRules ??
               CourseListRules.none;
     _request = _OutlineRequest(
       questId: questId,
       courseRoomId: courseRoomId,
+      previewRules: previewRules,
       displayL1: QuestRepo.displayL1,
       copyRevision: rules.revision,
     );
@@ -608,12 +619,16 @@ class _OutlineRequest {
   const _OutlineRequest({
     required this.questId,
     required this.courseRoomId,
+    required this.previewRules,
     required this.displayL1,
     required this.copyRevision,
   });
 
   final String? questId;
   final String? courseRoomId;
+
+  /// A preview's list and pins, read again with it after a language change.
+  final CourseListRules? previewRules;
   final String displayL1;
 
   /// The course Can-Do list's revision the outline was built with (0 = none).

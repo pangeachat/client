@@ -1232,22 +1232,27 @@ bool _tokenIsCoursePreview(PanelToken token) {
       param.isCoursePreview;
 }
 
-/// The plan uuid the map should PREVIEW-scope to, or null when no course
-/// preview is open (#7826) — own: from the token; browse: via
-/// [CoursePreviewPlans] once the room summary lands (null until then).
-String? _previewPlanIdFor(List<PanelToken> leftTokens) {
+/// The scope the map should PREVIEW, or null when no course preview is open
+/// (#7826) — own: the plan from the token; browse: the room and its plan via
+/// [CoursePreviewPlans] once the room summary lands (null until then). Built
+/// the way [CoursePreviewPlans.publish] builds it, so the two are equal.
+CoursePreviewMapContext? _previewMapContextFor(List<PanelToken> leftTokens) {
   for (final token in leftTokens) {
     if (!_tokenIsCoursePreview(token)) continue;
     final param = token.param;
     if (param is! AddCoursePageTokenParam) continue;
     switch (param.subpage) {
       case AddCourseSubpageEnum.own:
-        return param.createCourseId;
+        final planId = param.createCourseId;
+        return planId == null ? null : CoursePreviewMapContext(planId);
       case AddCourseSubpageEnum.browse:
         final roomId = param.previewRoomId;
-        return roomId == null
+        if (roomId == null) return null;
+        final previewRoomId = shortRoomId(roomId);
+        final planId = CoursePreviewPlans.planIdFor(previewRoomId);
+        return planId == null
             ? null
-            : CoursePreviewPlans.planIdFor(shortRoomId(roomId));
+            : CoursePreviewMapContext(planId, roomId: previewRoomId);
       case AddCourseSubpageEnum.private:
         return null;
     }
@@ -1713,21 +1718,21 @@ class _ShellLayout {
     // post-frame — the map listens and calls setState, which can't run now.
     // An open course PREVIEW outranks the `?c=` scope (#7826): it is the more
     // deliberate, more recent act, and popping it re-derives the usual scope.
-    final previewPlanId = _previewPlanIdFor(leftTokens);
+    final previewMapContext = _previewMapContextFor(leftTokens);
     final coursePlanId = activeSpaceId == null
         ? null
         : Matrix.of(
             context,
           ).client.getRoomById(activeSpaceId)?.coursePlan?.uuid;
-    final MapContext mapContext = previewPlanId != null
-        ? CoursePreviewMapContext(previewPlanId)
-        : coursePlanId == null
-        ? const WorldMapContext()
-        : CourseMapContext(
-            coursePlanId,
-            spaceId: activeSpaceId,
-            missionId: selectedMissionIdFor(state.uri),
-          );
+    final MapContext mapContext =
+        previewMapContext ??
+        (coursePlanId == null
+            ? const WorldMapContext()
+            : CourseMapContext(
+                coursePlanId,
+                spaceId: activeSpaceId,
+                missionId: selectedMissionIdFor(state.uri),
+              ));
     // A full-screen surface on a narrow screen (a focused panel or a
     // center-detail page) covers the map, so dismiss any lingering map-pin
     // preview — otherwise its [MapPinController] flag would keep the nav

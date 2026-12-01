@@ -30,6 +30,7 @@ import 'package:fluffychat/pangea/common/utils/trailing_throttle.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/courses/course_objectives/discussion_card.dart';
 import 'package:fluffychat/routes/world/joined_objective_cache.dart';
+import 'package:fluffychat/routes/world/map_context.dart';
 import 'package:fluffychat/routes/world/world_map_client_extension.dart';
 import 'package:fluffychat/routes/world/world_map_ranking.dart';
 import 'package:fluffychat/routes/world/world_map_signals.dart';
@@ -201,9 +202,11 @@ class WorldMapPinsManager {
   /// re-log) on every rate-limited sync (#8083).
   DateTime? _lastObjectiveCacheRebuildAt;
 
-  /// The course-plan id [_scopedCourseOutline] was resolved for, so a re-scope to
-  /// the same course doesn't re-fetch and a re-scope away clears it.
-  String? _scopedCourseOutlineId;
+  /// The scope [_scopedCourseOutline] was resolved for, so a re-scope to the
+  /// same course doesn't re-fetch and a re-scope away clears it. A scope, not
+  /// a plan id: two previewed courses built from one plan show their own
+  /// lists (client#9848).
+  CourseMapContext? _scopedCourseOutlineScope;
 
   /// The viewed course's outline when the map is scoped to a course the learner
   /// has NOT joined: a course-scoped map ranks toward that course's next Mission
@@ -325,9 +328,9 @@ class WorldMapPinsManager {
   };
 
   void resetScopedCourseOutline() {
-    if (_scopedCourseOutline != null || _scopedCourseOutlineId != null) {
+    if (_scopedCourseOutline != null || _scopedCourseOutlineScope != null) {
       _scopedCourseOutline = null;
-      _scopedCourseOutlineId = null;
+      _scopedCourseOutlineScope = null;
       resolveProgression();
     }
   }
@@ -729,21 +732,30 @@ class WorldMapPinsManager {
   /// ranks toward that course's next Mission even before the learner joins it
   /// (Will's decision). Skipped when the course is already a joined course (its
   /// outline is in the objective cache) or already resolved for this scope.
-  Future<void> ensureScopedCourseOutline(String coursePlanId) async {
-    if (_scopedCourseOutlineId == coursePlanId) return;
-    _scopedCourseOutlineId = coursePlanId;
+  /// [rules] is the course's own list and pins: a previewed course's, from its
+  /// room preview; none for a plan picked in "Start my own".
+  Future<void> ensureScopedCourseOutline(
+    CourseMapContext scope, {
+    CourseListRules rules = CourseListRules.none,
+  }) async {
+    if (_scopedCourseOutlineScope == scope) return;
+    _scopedCourseOutlineScope = scope;
     _scopedCourseOutline = null;
+    final coursePlanId = scope.coursePlanId;
     if (_objectiveCacheQuestIds.contains(coursePlanId)) {
       resolveProgression(); // joined: the cache already carries it
       return;
     }
     try {
-      // Not joined: the shared quest with the plan's selections.
+      // Not joined: the course's own list and pins, else the shared quest
+      // with the plan's selections.
       final outline = (await QuestRepo.outline(
         coursePlanId,
-      )).result?.forRules(CourseListRules.none).toCourseLoOutline();
+        courseLoIds: rules.missions?.allLoIds ?? const {},
+        copyRevision: rules.revision,
+      )).result?.forRules(rules).toCourseLoOutline();
       // A re-scope may have raced ahead; only apply if still the active scope.
-      if (_scopedCourseOutlineId != coursePlanId) return;
+      if (_scopedCourseOutlineScope != scope) return;
       _scopedCourseOutline = outline;
     } catch (_) {
       // Fail soft: the band falls back to the joined-quest resolution.

@@ -1,0 +1,108 @@
+import 'package:async/async.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
+import 'package:fluffychat/features/quests/mission_xp_cache.dart';
+import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
+import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
+import 'package:fluffychat/features/quests/repo/quest_repo.dart';
+import 'package:fluffychat/routes/world/map_context.dart';
+import 'package:fluffychat/routes/world/world_map_pins_manager.dart';
+import '../activity_session_fixtures.dart';
+import '../courses/course_missions_fixtures.dart';
+
+/// A previewed course's map ranks toward that course's next Can-Do, read from
+/// its own list where its room preview returns one (client#9848).
+void main() {
+  setUp(() {
+    QuestRepo.resetOutlineCacheForTest();
+    QuestRepo.debugDisplayL1 = 'en';
+    MissionXpCache.instance.seed();
+    QuestRepo.debugBuildOutline = (id, {courseRoomId}) async => Result.value(
+      QuestOutline(
+        quest: QuestPlan(
+          id: id,
+          name: '',
+          description: '',
+          targetLanguage: 'es',
+          sequence: const [
+            QuestObjectiveStep(
+              objective: LearningObjective(id: 'lo-1', objective: ''),
+              wasMinted: false,
+            ),
+            QuestObjectiveStep(
+              objective: LearningObjective(id: 'lo-2', objective: ''),
+              wasMinted: false,
+            ),
+          ],
+        ),
+        groups: [_group('lo-1', 'a1'), _group('lo-2', 'b1')],
+      ),
+    );
+  });
+  tearDown(() {
+    QuestRepo.debugBuildOutline = null;
+    QuestRepo.debugDisplayL1 = null;
+    QuestRepo.resetOutlineCacheForTest();
+    MissionXpCache.instance.seed();
+  });
+
+  final ownList = CourseListRules(
+    missions: CourseMissionsEvent.tryParse(
+      copyContent({
+        'lo-2': ['b1'],
+        'lo-1': ['a1'],
+      }),
+    ),
+  );
+
+  String? nextCanDo(WorldMapPinsManager manager) =>
+      manager.progression.forCourse('q1')?.anchorMissionId;
+
+  test('a plan picked in "Start my own" ranks toward the plan\'s first '
+      'Can-Do', () async {
+    final manager = WorldMapPinsManager();
+    await manager.ensureScopedCourseOutline(
+      const CoursePreviewMapContext('q1'),
+    );
+    expect(nextCanDo(manager), 'lo-1');
+  });
+
+  test(
+    'a previewed course ranks toward the first Can-Do of its own list',
+    () async {
+      final manager = WorldMapPinsManager();
+      await manager.ensureScopedCourseOutline(
+        const CoursePreviewMapContext('q1', roomId: '!a'),
+        rules: ownList,
+      );
+      expect(nextCanDo(manager), 'lo-2');
+    },
+  );
+
+  test(
+    'previewing another course on the same plan reads that course',
+    () async {
+      final manager = WorldMapPinsManager();
+      await manager.ensureScopedCourseOutline(
+        const CoursePreviewMapContext('q1', roomId: '!a'),
+        rules: ownList,
+      );
+      await manager.ensureScopedCourseOutline(
+        const CoursePreviewMapContext('q1', roomId: '!b'),
+      );
+      expect(nextCanDo(manager), 'lo-1');
+    },
+  );
+}
+
+QuestObjectiveGroup _group(String loId, String activityId) =>
+    QuestObjectiveGroup(
+      objective: LearningObjective(id: loId, objective: ''),
+      activities: [
+        QuestActivity(
+          activityId: activityId,
+          plan: twoRoleActivityPlan(activityId: activityId),
+        ),
+      ],
+    );

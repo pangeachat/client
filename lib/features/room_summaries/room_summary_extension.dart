@@ -15,10 +15,12 @@ import 'package:fluffychat/features/activity_sessions/activity_summary_analytics
 import 'package:fluffychat/features/activity_sessions/activity_summary_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
+import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/routes/chat/chat_details/teacher_mode_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
 extension RoomSummaryExtension on Api {
@@ -116,6 +118,14 @@ class RoomSummaryResponse {
   final ActivitySummaryAnalyticsModel? activitySummaryAnalytics;
   final CoursePlanEvent? coursePlan;
 
+  /// The course's own Can-Do list and activity pins, as the room preview
+  /// returns them to someone who has not joined: projected, and with an empty
+  /// list unless a course admin sent it, so the server has already applied
+  /// the check [CourseMissionsRoomExtension.courseMissions] makes for members
+  /// (synapse-pangea-chat room-preview.instructions.md). What a course
+  /// preview shows in place of the plan's selection (client#9848).
+  final CourseListRules courseListRules;
+
   final JoinRules? joinRule;
   final Map<String, int>? powerLevels;
   final Map<String, String> membershipSummary;
@@ -130,6 +140,7 @@ class RoomSummaryResponse {
     this.activitySummary,
     this.activitySummaryAnalytics,
     this.coursePlan,
+    this.courseListRules = CourseListRules.none,
     this.joinRule,
     this.powerLevels,
     this.displayName,
@@ -351,6 +362,19 @@ class RoomSummaryResponse {
       coursePlan = CoursePlanEvent.tryParse(coursePlanEntry);
     }
 
+    final teacherModeEntry =
+        json[PangeaEventTypes.teacherMode]?['default']?['content'];
+    final courseListRules = CourseListRules(
+      missions: CourseMissionsEvent.tryParse(
+        json[PangeaEventTypes.courseMissions]?['default']?['content'],
+      ),
+      pins: teacherModeEntry is Map<String, dynamic>
+          ? TeacherModeModel.fromJson(
+              teacherModeEntry,
+            ).pinnedActivitiesByObjective
+          : null,
+    );
+
     final powerLevelsEntry =
         json[EventTypes.RoomPowerLevels]?['default']?['content']?['users'];
     Map<String, int>? powerLevels;
@@ -385,6 +409,7 @@ class RoomSummaryResponse {
       activitySummary: summary,
       activitySummaryAnalytics: summaryAnalytics,
       coursePlan: coursePlan,
+      courseListRules: courseListRules,
       powerLevels: powerLevels,
       joinRule: joinRule,
       membershipSummary: Map<String, String>.from(

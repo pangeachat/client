@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
+import '../courses/course_missions_fixtures.dart';
 
 // The course preview's map scope (#7826): a CourseMapContext subtype the map
 // treats as course-scoped, distinguished for the preview-only behavior
@@ -60,14 +62,53 @@ void main() {
       expect(CoursePreviewPlans.planIdFor('!room'), 'plan-uuid');
       expect(
         MapContextController.notifier.value,
-        const CoursePreviewMapContext('plan-uuid'),
+        const CoursePreviewMapContext('plan-uuid', roomId: '!room'),
       );
     });
 
-    test('clear forgets the resolution', () {
-      CoursePreviewPlans.publish('!room', 'plan-uuid');
+    test("the live scope reads the course's own list (#9848)", () {
+      final rules = CourseListRules(
+        missions: CourseMissionsEvent.tryParse(
+          copyContent({
+            'lo-1': ['a1'],
+          }),
+        ),
+      );
+      CoursePreviewPlans.publish('!room', 'plan-uuid', rules: rules);
+      final scope = MapContextController.notifier.value;
+      expect(scope, isA<CoursePreviewMapContext>());
+      expect((scope as CoursePreviewMapContext).listRules, same(rules));
+    });
+
+    test('two courses on one plan are distinct previews; a plan picked in '
+        '"Start my own" reads no list', () {
+      expect(
+        const CoursePreviewMapContext('plan-uuid', roomId: '!a'),
+        isNot(const CoursePreviewMapContext('plan-uuid', roomId: '!b')),
+      );
+      expect(
+        const CoursePreviewMapContext('plan-uuid'),
+        isNot(const CoursePreviewMapContext('plan-uuid', roomId: '!a')),
+      );
+      expect(
+        const CoursePreviewMapContext('plan-uuid').listRules,
+        same(CourseListRules.none),
+      );
+    });
+
+    test('clear forgets the resolution and the list', () {
+      CoursePreviewPlans.publish(
+        '!room',
+        'plan-uuid',
+        rules: const CourseListRules(
+          pins: {
+            'lo-1': ['a1'],
+          },
+        ),
+      );
       CoursePreviewPlans.clear('!room');
       expect(CoursePreviewPlans.planIdFor('!room'), isNull);
+      expect(CoursePreviewPlans.rulesFor('!room'), isNull);
     });
 
     test('an unknown room resolves to null (map keeps its current scope)', () {

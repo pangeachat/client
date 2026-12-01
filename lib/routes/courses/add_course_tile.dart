@@ -72,6 +72,7 @@ class AddCourseTile extends StatelessWidget {
         ? CourseInfoChips(
             courseId,
             courseRoomId: content.courseRoomId,
+            listRules: content.courseListRules,
             members: members,
             fontSize: 12.0,
             iconSize: 12.0,
