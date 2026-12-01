@@ -69,6 +69,12 @@ class ConnectionStatusController {
       status.value.isLost ||
       FilteredNetworkController.instance.blocked.value.any((c) => c.stopsApp);
 
+  /// Whether the device is known to have no connection at all: it reports no
+  /// network, or the neutral addresses do not answer either. Narrower than
+  /// [cannotReachPangea], which also holds while only Pangea's servers are
+  /// down or blocked.
+  bool get deviceOffline => status.value == ConnectionStatus.offline;
+
   /// Notifies when [cannotReachPangea] may have changed.
   late final Listenable reachability = Listenable.merge([
     status,
