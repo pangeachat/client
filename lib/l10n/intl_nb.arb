@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:38.966977",
+    "@@last_modified": "2026-12-01 12:43:40.463265",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10056,11 +10056,11 @@
     "endActivityClaimFailed": "Vi kunne ikke sende at du fullførte målene dine.",
     "whoCanJoin": "Hvem kan bli med?",
     "approvalRequired": "Godkjenning kreves",
-    "courseAccessPublicDesc": "Alle kan finne og bli med på dette kurset.",
-    "courseAccessApprovalRequiredDesc": "Alle kan finne dette kurset og be om å bli med. Du godkjenner hver forespørsel.",
-    "courseAccessPrivateDesc": "Kurset vises ikke i søk. Folk blir med via invitasjon eller kurskode.",
     "courseAccessCodeNote": "Studenter med din kurskode eller en invitasjon kan bli med med en gang, uansett hva du velger.",
     "requireAnalyticsAccessSummary": "Elevene deler læringsfremgangen sin med deg når de blir med.",
     "courseAccessProtected": "Beskyttet",
-    "courseAccessProtectedDesc": "For en lærers egne elever. Kurset administrerer kontoene deres. Sett opp fra lærerens dashbord."
+    "courseAccessPublicDesc": "For elever over hele verden. Alle er velkomne. Oppført i kurssøk. Alle kan bli med.",
+    "courseAccessApprovalRequiredDesc": "For elever som møter hverandre, der administratoren godkjenner hvert medlem. Oppført i kurssøk. Administratoren godkjenner hver forespørsel om å bli med.",
+    "courseAccessPrivateDesc": "For en gruppe som tar med sine egne medlemmer. Ikke oppført. Folk blir med med klassekoden, klasselenken eller en invitasjon.",
+    "courseAccessProtectedDesc": "For en lærers egne elever, spesielt mindreårige. Ikke oppført. Elever blir med med klassekoden, klasselenken eller en invitasjon. Læreren bestemmer om hver elev kan bli med på andre kurs, sende direktemeldinger og ringe. Bare en bekreftet lærer kan gjøre et kurs beskyttet, fra lærerens dashbord."
 }

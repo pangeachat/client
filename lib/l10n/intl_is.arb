@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-11-27 17:51:35.422550",
+    "@@last_modified": "2026-12-01 12:43:32.849322",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Við gátum ekki sent að þú hafir klárað markmiðin þín.",
     "whoCanJoin": "Hverjir geta tekið þátt?",
     "approvalRequired": "Samþykki nauðsynlegt",
-    "courseAccessPublicDesc": "Allir geta fundið og tekið þátt í þessu námskeiði.",
-    "courseAccessApprovalRequiredDesc": "Allir geta fundið þetta námskeið og beðið um aðgang. Þú samþykkir hverja beiðni.",
-    "courseAccessPrivateDesc": "Námskeiðið birtist ekki í leit. Fólk gengur til liðs við það með boði eða námskeiðskóða.",
     "courseAccessCodeNote": "Nemendur með námskeiðskóðann þinn eða boð geta tekið þátt strax, sama hvað þú velur.",
     "requireAnalyticsAccessSummary": "Nemendur deila námsframvindu sinni með þér þegar þeir ganga til liðs.",
     "courseAccessProtected": "Verndað",
-    "courseAccessProtectedDesc": "Fyrir nemendur kennara. Námskeiðið sér um reikninga þeirra. Sett upp frá mælaborði kennara."
+    "courseAccessPublicDesc": "Fyrir nemendur um allan heim. Allir velkomnir. Skráð í námskeiðaleit. Allir geta tekið þátt.",
+    "courseAccessApprovalRequiredDesc": "Fyrir nemendur sem hittast, þar sem stjórnandi samþykkir hvern meðlim. Skráð í námskeiðaleit. Stjórnandi samþykkir hverja beiðni um þátttöku.",
+    "courseAccessPrivateDesc": "Fyrir hóp sem kemur með sína eigin meðlimi. Ekki skráð. Fólk tekur þátt með námskeiðskóða, námskeiðstengli eða boði.",
+    "courseAccessProtectedDesc": "Fyrir nemendur kennara, sérstaklega ólögráða. Ekki skráð. Nemendur taka þátt með námskeiðskóða, námskeiðstengli eða boði. Kennarinn ákveður hvort hver nemandi geti tekið þátt í öðrum námskeiðum, sent bein skilaboð og hringt. Aðeins staðfestur kennari getur gert námskeið varið, frá mælaborði kennarans."
 }

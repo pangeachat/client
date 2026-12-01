@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-11-27 17:51:32.369280",
+    "@@last_modified": "2026-12-01 12:43:27.234667",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -9999,11 +9999,11 @@
     "endActivityClaimFailed": "Ezin izan dugu bidali zure helburuak amaitu dituzula.",
     "whoCanJoin": "Nork har dezake parte?",
     "approvalRequired": "Onarpena behar da",
-    "courseAccessPublicDesc": "Edonork aurki dezake ikastaro hau eta parte hartu.",
-    "courseAccessApprovalRequiredDesc": "Edonork aurki dezake ikastaro hau eta parte hartzeko eskatu. Eskaera bakoitza zuk onartzen duzu.",
-    "courseAccessPrivateDesc": "Ikastaroa ez da bilaketan agertzen. Jendea zure gonbidapenarekin edo ikastaro-kodearekin sartzen da.",
     "courseAccessCodeNote": "Zure ikastaro-kodea edo gonbidapena duten ikasleek berehala har dezakete parte, zuk aukeratzen duzuna edozein dela ere.",
     "requireAnalyticsAccessSummary": "Ikasleek haien ikaskuntza-aurrerapena zurekin partekatzen dute bat egiten dutenean.",
     "courseAccessProtected": "Babestua",
-    "courseAccessProtectedDesc": "Hezitzaile baten ikasleentzat. Ikastaroak haien kontuak kudeatzen ditu. Hezitzailearen paneletik konfiguratu."
+    "courseAccessPublicDesc": "Mundu osoko ikasleentzat. Denak ongi etorriak dira. Ikastaroen bilaketan agertzen da. Edonork bat egin dezake.",
+    "courseAccessApprovalRequiredDesc": "Elkar ezagutzen duten ikasleentzat, administratzaileak kide bakoitza onartzen duela. Ikastaroen bilaketan agertzen da. Administratzaileak onartzen du bat egiteko eskaera bakoitza.",
+    "courseAccessPrivateDesc": "Bere kideak ekartzen dituen talde batentzat. Ez da agertzen. Jendea klase-kodearekin, klase-estekarekin edo gonbidapen batekin batzen da.",
+    "courseAccessProtectedDesc": "Hezitzaile baten ikasleentzat, adingabeentzat bereziki. Ez da agertzen. Ikasleak klase-kodearekin, klase-estekarekin edo gonbidapen batekin batzen dira. Hezitzaileak erabakitzen du ikasle bakoitzak beste ikastaro batzuetan parte har dezakeen, mezu zuzenak bidal ditzakeen eta deiak egin ditzakeen. Egiaztatutako hezitzaile batek bakarrik egin dezake ikastaro bat Babestua, hezitzailearen paneletik."
 }

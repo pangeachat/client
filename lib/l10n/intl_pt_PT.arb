@@ -2539,7 +2539,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-11-27 17:51:39.860872",
+    "@@last_modified": "2026-12-01 12:43:43.242841",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10910,11 +10910,11 @@
     "endActivityClaimFailed": "Não foi possível enviar que concluiu os seus objetivos.",
     "whoCanJoin": "Quem pode aderir?",
     "approvalRequired": "Aprovação necessária",
-    "courseAccessPublicDesc": "Qualquer pessoa pode encontrar e aderir a este curso.",
-    "courseAccessApprovalRequiredDesc": "Qualquer pessoa pode encontrar este curso e pedir para aderir. Irá aprovar cada pedido.",
-    "courseAccessPrivateDesc": "O curso não aparece na pesquisa. As pessoas entram com o seu convite ou código do curso.",
     "courseAccessCodeNote": "Os alunos com o seu código de curso ou um convite podem aderir de imediato, independentemente da sua escolha.",
     "requireAnalyticsAccessSummary": "Os alunos partilham o seu progresso de aprendizagem consigo quando aderem.",
     "courseAccessProtected": "Protegido",
-    "courseAccessProtectedDesc": "Para os próprios alunos de um educador. O curso gere as suas contas. Configurado a partir do painel do educador."
+    "courseAccessPublicDesc": "Para alunos de todo o mundo. Todos são bem-vindos. Listado na pesquisa de cursos. Qualquer pessoa pode aderir.",
+    "courseAccessApprovalRequiredDesc": "Para alunos que se encontram, com o administrador a aprovar cada membro. Listado na pesquisa de cursos. O administrador aprova cada pedido de adesão.",
+    "courseAccessPrivateDesc": "Para um grupo que traz os seus próprios membros. Não listado. As pessoas aderem com o código da turma, o link da turma ou um convite.",
+    "courseAccessProtectedDesc": "Para os próprios alunos de um educador, especialmente menores. Não listado. Os alunos aderem com o código da turma, o link da turma ou um convite. O educador decide se cada aluno pode aderir a outros cursos, enviar mensagens diretas e fazer chamadas. Apenas um educador verificado pode tornar um curso Protegido, a partir do painel do educador."
 }

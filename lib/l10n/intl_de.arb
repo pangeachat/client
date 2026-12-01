@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-11-27 17:51:31.278989",
+    "@@last_modified": "2026-12-01 12:43:35.475964",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -9986,11 +9986,11 @@
     "endActivityClaimFailed": "Wir konnten nicht übermitteln, dass du deine Ziele erreicht hast.",
     "whoCanJoin": "Wer kann beitreten?",
     "approvalRequired": "Genehmigung erforderlich",
-    "courseAccessPublicDesc": "Jeder kann diesen Kurs finden und beitreten.",
-    "courseAccessApprovalRequiredDesc": "Jeder kann diesen Kurs finden und eine Beitrittsanfrage senden. Du genehmigst jede Anfrage.",
-    "courseAccessPrivateDesc": "Der Kurs erscheint nicht in der Suche. Teilnehmer treten mit deiner Einladung oder deinem Kurscode bei.",
     "courseAccessCodeNote": "Schüler mit deinem Kurscode oder einer Einladung können sofort beitreten, egal was du wählst.",
     "requireAnalyticsAccessSummary": "Schüler teilen ihren Lernfortschritt mit dir, wenn sie beitreten.",
     "courseAccessProtected": "Geschützt",
-    "courseAccessProtectedDesc": "Für die eigenen Schüler eines Lehrers. Der Kurs verwaltet ihre Konten. Einrichtung über das Lehrer-Dashboard."
+    "courseAccessPublicDesc": "Für Lernende auf der ganzen Welt. Jeder ist willkommen. Wird in der Kurssuche aufgeführt. Jeder kann beitreten.",
+    "courseAccessApprovalRequiredDesc": "Für Lernende, die sich gegenseitig treffen, wobei der Administrator jedes Mitglied genehmigt. Wird in der Kurssuche aufgeführt. Der Administrator genehmigt jede Beitrittsanfrage.",
+    "courseAccessPrivateDesc": "Für eine Gruppe, die ihre eigenen Mitglieder mitbringt. Nicht aufgeführt. Personen treten mit dem Klassencode, dem Klassenlink oder einer Einladung bei.",
+    "courseAccessProtectedDesc": "Besonders für die eigenen Schüler eines Pädagogen, Minderjährige. Nicht aufgeführt. Schüler treten mit dem Klassencode, dem Klassenlink oder einer Einladung bei. Der Pädagoge entscheidet, ob jeder Schüler an anderen Kursen teilnehmen, Direktnachrichten senden und Anrufe tätigen kann. Nur ein verifizierter Pädagoge kann einen Kurs über das Pädagogen-Dashboard als „Geschützt“ festlegen."
 }

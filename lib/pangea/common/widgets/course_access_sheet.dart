@@ -34,89 +34,109 @@ class _CourseAccessSheetState extends State<CourseAccessSheet> {
     final theme = Theme.of(context);
     final selected = _selected;
 
+    // Done stays in view under the options, which scroll when their
+    // descriptions are taller than the sheet.
     return SafeArea(
-      child: SingleChildScrollView(
+      child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 8.0,
+          spacing: 16.0,
           children: [
-            Semantics(
-              header: true,
-              child: Text(l10n.whoCanJoin, style: theme.textTheme.titleLarge),
-            ),
-            RadioGroup<CourseAccess>(
-              groupValue: selected,
-              onChanged: (access) => setState(() => _selected = access),
-              child: Column(
-                spacing: 8.0,
-                children: [
-                  for (final access in CourseAccess.values)
-                    RadioListTile<CourseAccess>(
-                      value: access,
-                      controlAffinity: ListTileControlAffinity.trailing,
-                      secondary: CircleAvatar(
-                        backgroundColor: theme.colorScheme.secondaryContainer,
-                        foregroundColor: theme.colorScheme.onSecondaryContainer,
-                        child: Icon(access.icon),
-                      ),
-                      title: Text(
-                        access.label(l10n),
-                        style: theme.textTheme.titleMedium,
-                      ),
-                      subtitle: Text(access.description(l10n)),
-                      tileColor: access == selected
-                          ? theme.colorScheme.primaryFixedDim.withAlpha(50)
-                          : null,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(
-                          AppConfig.borderRadius / 2,
-                        ),
-                        side: BorderSide(
-                          width: 2.0,
-                          color: access == selected
-                              ? theme.colorScheme.primary
-                              : theme.colorScheme.outlineVariant,
-                        ),
+            Flexible(
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 8.0,
+                  children: [
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        l10n.whoCanJoin,
+                        style: theme.textTheme.titleLarge,
                       ),
                     ),
-                  // Protected is chosen on the educator dashboard, never here.
-                  // It has Private's listing and join rule, so it is not a
-                  // CourseAccess value.
-                  ListTile(
-                    enabled: false,
-                    leading: CircleAvatar(
-                      backgroundColor:
-                          theme.colorScheme.surfaceContainerHighest,
-                      foregroundColor: theme.colorScheme.onSurfaceVariant,
-                      child: const Icon(Icons.shield_outlined),
-                    ),
-                    title: Text(
-                      l10n.courseAccessProtected,
-                      style: theme.textTheme.titleMedium,
-                    ),
-                    subtitle: Text(l10n.courseAccessProtectedDesc),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(
-                        AppConfig.borderRadius / 2,
+                    RadioGroup<CourseAccess>(
+                      groupValue: selected,
+                      onChanged: (access) => setState(() => _selected = access),
+                      child: Column(
+                        spacing: 8.0,
+                        children: [
+                          for (final access in CourseAccess.values)
+                            RadioListTile<CourseAccess>(
+                              value: access,
+                              controlAffinity: ListTileControlAffinity.trailing,
+                              secondary: CircleAvatar(
+                                backgroundColor:
+                                    theme.colorScheme.secondaryContainer,
+                                foregroundColor:
+                                    theme.colorScheme.onSecondaryContainer,
+                                child: Icon(access.icon),
+                              ),
+                              title: Text(
+                                access.label(l10n),
+                                style: theme.textTheme.titleMedium,
+                              ),
+                              subtitle: Text(access.description(l10n)),
+                              tileColor: access == selected
+                                  ? theme.colorScheme.primaryFixedDim.withAlpha(
+                                      50,
+                                    )
+                                  : null,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(
+                                  AppConfig.borderRadius / 2,
+                                ),
+                                side: BorderSide(
+                                  width: 2.0,
+                                  color: access == selected
+                                      ? theme.colorScheme.primary
+                                      : theme.colorScheme.outlineVariant,
+                                ),
+                              ),
+                            ),
+                          // Protected is chosen on the educator dashboard, never here.
+                          // It has Private's listing and join rule, so it is not a
+                          // CourseAccess value.
+                          ListTile(
+                            enabled: false,
+                            leading: CircleAvatar(
+                              backgroundColor:
+                                  theme.colorScheme.surfaceContainerHighest,
+                              foregroundColor:
+                                  theme.colorScheme.onSurfaceVariant,
+                              child: const Icon(Icons.shield_outlined),
+                            ),
+                            title: Text(
+                              l10n.courseAccessProtected,
+                              style: theme.textTheme.titleMedium,
+                            ),
+                            subtitle: Text(l10n.courseAccessProtectedDesc),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(
+                                AppConfig.borderRadius / 2,
+                              ),
+                              side: BorderSide(
+                                width: 2.0,
+                                color: theme.colorScheme.outlineVariant,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                      side: BorderSide(
-                        width: 2.0,
-                        color: theme.colorScheme.outlineVariant,
+                    ),
+                    Text(
+                      l10n.courseAccessCodeNote,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-            Text(
-              l10n.courseAccessCodeNote,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-            const SizedBox(height: 8.0),
             FilledButton(
               onPressed: selected == null
                   ? null

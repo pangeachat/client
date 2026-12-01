@@ -3069,7 +3069,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-11-27 17:51:35.457828",
+    "@@last_modified": "2026-12-01 12:43:33.591739",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10625,11 +10625,11 @@
     "endActivityClaimFailed": "Níorbh fhéidir linn a sheoladh gur chríochnaigh tú do spriocanna.",
     "whoCanJoin": "Cé atá in ann a bheith páirteach?",
     "approvalRequired": "Ceadaítear é",
-    "courseAccessPublicDesc": "Is féidir le duine ar bith an cúrsa seo a aimsiú agus a bheith páirteach ann.",
-    "courseAccessApprovalRequiredDesc": "Is féidir le duine ar bith an cúrsa seo a aimsiú agus iarraidh a bheith páirteach ann. Ceadaíonn tú gach iarratas.",
-    "courseAccessPrivateDesc": "Ní thaispeántar an cúrsa i gcuardach. Tagann daoine isteach le do chuireadh nó le cód cúrsa.",
     "courseAccessCodeNote": "Is féidir le mic léinn a bhfuil do chód cúrsa nó cuireadh acu a bheith páirteach láithreach, cibé rud a roghnaíonn tú.",
     "requireAnalyticsAccessSummary": "Roinneann mic léinn a ndul chun cinn foghlama leat nuair a thagann siad isteach.",
     "courseAccessProtected": "Cosanta",
-    "courseAccessProtectedDesc": "Do mhic léinn an oideachasóra féin. Bainistíonn an cúrsa a gcuntais. Socraigh ón deais oideachasóra."
+    "courseAccessPublicDesc": "Do dhreamanna foghlama ar fud an domhain. Tá fáilte roimh chách. Liostáilte i gcuardach cúrsaí. Is féidir le duine ar bith páirt a ghlacadh.",
+    "courseAccessApprovalRequiredDesc": "Do dhreamanna foghlama a bhuaileann le chéile, agus an riarthóir ag ceadú gach ball. Liostáilte i gcuardach cúrsaí. Ceadaíonn an riarthóir gach iarratas ar bhallraíocht.",
+    "courseAccessPrivateDesc": "Do ghrúpa a thugann a bhaill féin. Níl sé liostáilte. Téann daoine isteach leis an gcód ranga, an nasc ranga nó cuireadh.",
+    "courseAccessProtectedDesc": "Do mhic léinn an oideachasóra féin, mionaoisigh go háirithe. Níl sé liostáilte. Téann mic léinn isteach leis an gcód ranga, an nasc ranga nó cuireadh. Cinneann an t-oideachasóir an féidir le gach mac léinn páirt a ghlacadh i gcúrsaí eile, teachtaireachtaí díreacha a sheoladh agus glaonna a dhéanamh. Ní féidir ach le hoideachasóir fíoraithe cúrsa a dhéanamh Cosanta, ón deais oideachasóra."
 }

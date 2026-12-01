@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-11-27 17:51:29.263040",
+    "@@last_modified": "2026-12-01 12:43:23.164230",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Məqsədlərinizi bitirdiyinizi göndərə bilmədik.",
     "whoCanJoin": "Kimlər qoşula bilər?",
     "approvalRequired": "Təsdiq tələb olunur",
-    "courseAccessPublicDesc": "Hər kəs bu kursu tapa və ona qoşula bilər.",
-    "courseAccessApprovalRequiredDesc": "Hər kəs bu kursu tapa və qoşulmaq üçün sorğu göndərə bilər. Hər bir sorğunu siz təsdiq edirsiniz.",
-    "courseAccessPrivateDesc": "Kurs axtarışda görünmür. İnsanlar sizin dəvətinizlə və ya kurs kodu ilə qoşulurlar.",
     "courseAccessCodeNote": "Kurs kodunuz və ya dəvətiniz olan tələbələr, nə seçməyinizdən asılı olmayaraq, dərhal qoşula bilərlər.",
     "requireAnalyticsAccessSummary": "Tələbələr qoşulduqda öyrənmə tərəqqilərini sizinlə bölüşürlər.",
     "courseAccessProtected": "Qorunur",
-    "courseAccessProtectedDesc": "Müəllimin öz tələbələri üçün. Kurs onların hesablarını idarə edir. Müəllim panelindən quraşdırın."
+    "courseAccessPublicDesc": "Dünyanın hər yerindən öyrənənlər üçün. Hər kəs xoş gəlmisiniz. Kurs axtarışında göstərilir. Hər kəs qoşula bilər.",
+    "courseAccessApprovalRequiredDesc": "Bir-biri ilə tanış olan tələbələr üçün, hər bir üzvü administrator təsdiqləyir. Kurs axtarışında göstərilir. Administrator hər qoşulma tələbini təsdiqləyir.",
+    "courseAccessPrivateDesc": "Öz üzvlərini gətirən bir qrup üçün. Siyahıda yoxdur. İnsanlar sinif kodu, sinif linki və ya dəvətnamə ilə qoşulurlar.",
+    "courseAccessProtectedDesc": "Müəllimin öz tələbələri, xüsusilə də yetkinlik yaşına çatmayanlar üçün. Siyahıda yoxdur. Tələbələr sinif kodu, sinif linki və ya dəvətnamə ilə qoşulurlar. Müəllim hər bir tələbənin digər kurslara qoşulub-qoşulmayacağına, birbaşa mesaj göndərib-göndərməyəcəyinə və zəng edib-etməyəcəyinə qərar verir. Yalnız təsdiqlənmiş müəllim müəllim panelindən kursu Qorunan edə bilər."
 }

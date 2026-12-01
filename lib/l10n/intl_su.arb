@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-11-27 17:51:41.875639",
+    "@@last_modified": "2026-12-01 12:43:47.397954",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Kami teu tiasa ngirim yén anjeun parantos ngaréngsékeun tujuan anjeun.",
     "whoCanJoin": "Saha nu tiasa ngagabung?",
     "approvalRequired": "Persetujuan diperyogikeun",
-    "courseAccessPublicDesc": "Saha waé tiasa milarian sareng ngagabung kana kursus ieu.",
-    "courseAccessApprovalRequiredDesc": "Saha waé tiasa milarian kursus ieu sareng nyuhunkeun ngagabung. Anjeun nyatujuan unggal paménta.",
-    "courseAccessPrivateDesc": "Kursus ieu moal muncul dina pamilarian. Jalma-jalma ngagabung nganggo uleman anjeun atanapi kode kursus.",
     "courseAccessCodeNote": "Murid anu gaduh kode kursus anjeun atanapi uleman tiasa langsung ngagabung, naon waé anu anjeun pilih.",
     "requireAnalyticsAccessSummary": "Murid ngabagikeun kamajuan diajarna ka anjeun nalika aranjeunna ngagabung.",
     "courseAccessProtected": "Ditangtayungan",
-    "courseAccessProtectedDesc": "Pikeun murid-murid pangajar. Kursus ieu ngatur akun maranéhanana. Atur ti dasbor pangajar."
+    "courseAccessPublicDesc": "Pikeun siswa di sakuliah dunya. Sadayana wilujeng sumping. Didaptarkeun dina pamilarian kursus. Saha waé tiasa ngiringan.",
+    "courseAccessApprovalRequiredDesc": "Pikeun siswa anu silih tepang, kalayan admin nyatujuan unggal anggota. Didaptarkeun dina pamilarian kursus. Admin nyatujuan unggal paménta pikeun ngiringan.",
+    "courseAccessPrivateDesc": "Pikeun grup anu mawa anggotana sorangan. Henteu didaptarkeun. Jalma-jalma ngiringan nganggo kode kelas, tautan kelas atanapi uleman.",
+    "courseAccessProtectedDesc": "Pikeun siswa pendidik sorangan, khususna barudak di handapeun umur. Henteu didaptarkeun. Siswa ngiringan nganggo kode kelas, tautan kelas atanapi uleman. Pendidik mutuskeun naha unggal siswa tiasa ngiringan kursus sanés, ngirim pesen langsung sareng nelepon. Ngan ukur pendidik anu diverifikasi anu tiasa ngadamel kursus anu Dijaga, tina dasbor pendidik."
 }

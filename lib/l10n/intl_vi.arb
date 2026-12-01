@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:43.164620",
+    "@@last_modified": "2026-12-01 12:43:49.214135",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7306,11 +7306,11 @@
     "endActivityClaimFailed": "Chúng tôi không thể gửi thông báo bạn đã hoàn thành mục tiêu của mình.",
     "whoCanJoin": "Ai có thể tham gia?",
     "approvalRequired": "Cần phê duyệt",
-    "courseAccessPublicDesc": "Bất kỳ ai cũng có thể tìm và tham gia khóa học này.",
-    "courseAccessApprovalRequiredDesc": "Bất kỳ ai cũng có thể tìm khóa học này và yêu cầu tham gia. Bạn sẽ phê duyệt từng yêu cầu.",
-    "courseAccessPrivateDesc": "Khóa học không xuất hiện trong tìm kiếm. Mọi người tham gia bằng lời mời hoặc mã khóa học của bạn.",
     "courseAccessCodeNote": "Học viên có mã khóa học hoặc lời mời của bạn có thể tham gia ngay lập tức, bất kể bạn chọn cài đặt nào.",
     "requireAnalyticsAccessSummary": "Học viên chia sẻ tiến độ học tập với bạn khi họ tham gia.",
     "courseAccessProtected": "Được bảo vệ",
-    "courseAccessProtectedDesc": "Dành cho học sinh của chính nhà giáo dục. Khóa học quản lý tài khoản của họ. Thiết lập từ bảng điều khiển của nhà giáo dục."
+    "courseAccessPublicDesc": "Dành cho người học trên toàn thế giới. Mọi người đều được chào đón. Được liệt kê trong tìm kiếm khóa học. Bất kỳ ai cũng có thể tham gia.",
+    "courseAccessApprovalRequiredDesc": "Dành cho người học gặp gỡ nhau, với quản trị viên phê duyệt từng thành viên. Được liệt kê trong tìm kiếm khóa học. Quản trị viên phê duyệt từng yêu cầu tham gia.",
+    "courseAccessPrivateDesc": "Dành cho một nhóm tự mời thành viên. Không được liệt kê. Mọi người tham gia bằng mã lớp học, liên kết lớp học hoặc lời mời.",
+    "courseAccessProtectedDesc": "Dành cho học sinh của nhà giáo dục, đặc biệt là trẻ vị thành niên. Không được liệt kê. Học sinh tham gia bằng mã lớp học, liên kết lớp học hoặc lời mời. Nhà giáo dục quyết định liệu mỗi học sinh có thể tham gia các khóa học khác, gửi tin nhắn trực tiếp và thực hiện cuộc gọi hay không. Chỉ một nhà giáo dục đã được xác minh mới có thể tạo một khóa học được Bảo vệ, từ bảng điều khiển của nhà giáo dục."
 }

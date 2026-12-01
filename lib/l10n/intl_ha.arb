@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-11-27 17:51:33.624946",
+    "@@last_modified": "2026-12-01 12:43:30.010074",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Ba mu iya aika cewa ka gama burin ka ba.",
     "whoCanJoin": "Wa zai iya shiga?",
     "approvalRequired": "Ana buƙatar amincewa",
-    "courseAccessPublicDesc": "Kowa zai iya samu kuma ya shiga wannan kwas ɗin.",
-    "courseAccessApprovalRequiredDesc": "Kowa zai iya samun wannan kwas ɗin kuma ya nemi shiga. Kai ne za ka amince da kowace buƙata.",
-    "courseAccessPrivateDesc": "Kwas ɗin baya bayyana a bincike. Mutane suna shiga da gayyatarka ko lambar kwas.",
     "courseAccessCodeNote": "Ɗalibai masu lambar kwas ɗinka ko gayyata za su iya shiga nan da nan, duk abin da ka zaɓa.",
     "requireAnalyticsAccessSummary": "Ɗalibai suna raba ci gaban karatunsu da kai idan suka shiga.",
     "courseAccessProtected": "Kare",
-    "courseAccessProtectedDesc": "Ga ɗaliban malami. Kwas ɗin yana sarrafa asusunsu. An saita shi daga dashboard na malami."
+    "courseAccessPublicDesc": "Ga masu koyo a duk faɗin duniya. Kowa yana maraba. An jera shi a binciken kwas. Kowa zai iya shiga.",
+    "courseAccessApprovalRequiredDesc": "Ga masu koyo da ke haɗuwa da juna, tare da mai gudanarwa yana amincewa da kowane memba. An jera shi a binciken kwas. Mai gudanarwa yana amincewa da kowane buƙatar shiga.",
+    "courseAccessPrivateDesc": "Ga rukuni da ke kawo membobinsa. Ba a jera shi ba. Mutane suna shiga da lambar aji, hanyar haɗin aji ko gayyata.",
+    "courseAccessProtectedDesc": "Ga ɗaliban malami, musamman yara ƙanana. Ba a jera shi ba. Ɗalibai suna shiga da lambar aji, hanyar haɗin aji ko gayyata. Malami ne ke yanke shawara ko kowane ɗalibi zai iya shiga wasu kwasa-kwasai, aika saƙonnin kai tsaye da yin kira. Malami da aka tabbatar ne kawai zai iya sanya kwas a matsayin Kare, daga dashboard ɗin malami."
 }

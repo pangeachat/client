@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-11-27 17:51:30.914894",
+    "@@last_modified": "2026-12-01 12:43:25.139253",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Dili namo mapadala nga nahuman nimo ang imong mga tumong.",
     "whoCanJoin": "Kinsa ang makaapil?",
     "approvalRequired": "Kinahanglan ang pag-uyon",
-    "courseAccessPublicDesc": "Bisan kinsa makakita ug makaapil niini nga kurso.",
-    "courseAccessApprovalRequiredDesc": "Bisan kinsa makakita niini nga kurso ug makapangayo nga moapil. Ikaw ang mo-aprubar sa matag hangyo.",
-    "courseAccessPrivateDesc": "Ang kurso dili makita sa pagpangita. Ang mga tawo moapil gamit ang imong imbitasyon o code sa kurso.",
     "courseAccessCodeNote": "Ang mga estudyante nga adunay imong course code o imbitasyon makaapil dayon, bisan unsa pa ang imong pilion.",
     "requireAnalyticsAccessSummary": "Ang mga estudyante mopaambit sa ilang pag-uswag sa pagkat-on kanimo kon sila moapil.",
     "courseAccessProtected": "Giprotektahan",
-    "courseAccessProtectedDesc": "Para sa kaugalingong mga estudyante sa usa ka magtutudlo. Ang kurso nagdumala sa ilang mga account. I-set up gikan sa dashboard sa magtutudlo."
+    "courseAccessPublicDesc": "Para sa mga nagkat-on sa tibuok kalibutan. Giabi-abi ang tanan. Gilista sa pagpangita sa kurso. Bisan kinsa makasulod.",
+    "courseAccessApprovalRequiredDesc": "Para sa mga nagkat-on nga nagkaila, uban sa admin nga nag-aprobar sa matag miyembro. Gilista sa pagpangita sa kurso. Ang admin mo-aprobar sa matag hangyo nga mosulod.",
+    "courseAccessPrivateDesc": "Para sa usa ka grupo nga nagdala sa kaugalingon nilang miyembro. Wala gilista. Ang mga tawo mosulod gamit ang class code, ang class link o usa ka imbitasyon.",
+    "courseAccessProtectedDesc": "Para sa kaugalingong mga estudyante sa usa ka magtutudlo, ilabi na ang mga menor de edad. Wala gilista. Ang mga estudyante mosulod gamit ang class code, ang class link o usa ka imbitasyon. Ang magtutudlo ang modesisyon kon ang matag estudyante makasulod ba sa ubang kurso, makapadala og direktang mensahe ug makatawag. Usa lamang ka beripikadong magtutudlo ang makahimo og Protected nga kurso, gikan sa educator dashboard."
 }

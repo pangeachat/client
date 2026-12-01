@@ -3501,7 +3501,7 @@
     "playWithAI": "Tagad spēlējiet ar AI",
     "courseStartDesc": "Pangea bots ir gatavs jebkurā laikā!\n\n...bet mācīties ir labāk ar draugiem!",
     "@@locale": "lv",
-    "@@last_modified": "2026-11-27 17:51:37.370093",
+    "@@last_modified": "2026-12-01 12:43:37.447004",
     "analyticsInactiveTitle": "Pieprasījumi neaktīviem lietotājiem nevar tikt nosūtīti",
     "analyticsInactiveDesc": "Neaktīvi lietotāji, kuri nav pieteikušies kopš šīs funkcijas ieviešanas, neredzēs jūsu pieprasījumu.\n\nPieprasījuma poga parādīsies, kad viņi atgriezīsies. Jūs varat atkārtoti nosūtīt pieprasījumu vēlāk, noklikšķinot uz pieprasījuma pogas viņu vārdā, kad tā būs pieejama.",
     "accessRequestedTitle": "Pieprasījums piekļūt analītikai",
@@ -9999,11 +9999,11 @@
     "endActivityClaimFailed": "Mēs nevarējām nosūtīt informāciju par jūsu mērķu pabeigšanu.",
     "whoCanJoin": "Kas var pievienoties?",
     "approvalRequired": "Nepieciešams apstiprinājums",
-    "courseAccessPublicDesc": "Ikviens var atrast un pievienoties šim kursam.",
-    "courseAccessApprovalRequiredDesc": "Ikviens var atrast šo kursu un lūgt pievienoties. Jūs apstiprināt katru pieprasījumu.",
-    "courseAccessPrivateDesc": "Kurss neparādās meklēšanā. Cilvēki pievienojas ar jūsu ielūgumu vai kursa kodu.",
     "courseAccessCodeNote": "Studenti ar jūsu kursa kodu vai ielūgumu var pievienoties nekavējoties, neatkarīgi no jūsu izvēles.",
     "requireAnalyticsAccessSummary": "Studenti kopīgo ar jums savu mācību progresu, kad viņi pievienojas.",
     "courseAccessProtected": "Aizsargāts",
-    "courseAccessProtectedDesc": "Pedagoga paša studentiem. Kurss pārvalda viņu kontus. Iestatāms no pedagoga informācijas paneļa."
+    "courseAccessPublicDesc": "Mācību dalībniekiem visā pasaulē. Ikviens ir laipni gaidīts. Uzskaitīts kursu meklēšanā. Ikviens var pievienoties.",
+    "courseAccessApprovalRequiredDesc": "Mācību dalībniekiem, kas satiekas savā starpā, administratoram apstiprinot katru dalībnieku. Uzskaitīts kursu meklēšanā. Administrators apstiprina katru pievienošanās pieprasījumu.",
+    "courseAccessPrivateDesc": "Grupai, kas piesaista savus dalībniekus. Nav uzskaitīts. Cilvēki pievienojas ar klases kodu, klases saiti vai ielūgumu.",
+    "courseAccessProtectedDesc": "Pedagoga paša studentiem, īpaši nepilngadīgajiem. Nav uzskaitīts. Studenti pievienojas ar klases kodu, klases saiti vai ielūgumu. Pedagogs izlemj, vai katrs students var pievienoties citiem kursiem, sūtīt tiešās ziņas un veikt zvanus. Tikai verificēts pedagogs var izveidot aizsargātu kursu no pedagoga informācijas paneļa."
 }

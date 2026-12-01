@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-11-27 17:51:31.071025",
+    "@@last_modified": "2026-12-01 12:43:25.863058",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Ni allem anfon eich bod wedi cwblhau eich nodau.",
     "whoCanJoin": "Pwy all ymuno?",
     "approvalRequired": "Cymeradwyaeth yn ofynnol",
-    "courseAccessPublicDesc": "Gall unrhyw un ddod o hyd i'r cwrs hwn ac ymuno ag ef.",
-    "courseAccessApprovalRequiredDesc": "Gall unrhyw un ddod o hyd i'r cwrs hwn a gofyn i ymuno. Rydych chi'n cymeradwyo pob cais.",
-    "courseAccessPrivateDesc": "Nid yw'r cwrs yn ymddangos mewn chwiliadau. Mae pobl yn ymuno â'ch gwahoddiad neu god cwrs.",
     "courseAccessCodeNote": "Gall myfyrwyr sydd â'ch cod cwrs neu wahoddiad ymuno ar unwaith, beth bynnag a ddewiswch.",
     "requireAnalyticsAccessSummary": "Mae myfyrwyr yn rhannu eu cynnydd dysgu gyda chi pan fyddant yn ymuno.",
     "courseAccessProtected": "Wedi'i Ddiogelu",
-    "courseAccessProtectedDesc": "Ar gyfer myfyrwyr addysgwr ei hun. Mae'r cwrs yn rheoli eu cyfrifon. Sefydlwch o ddangosfwrdd yr addysgwr."
+    "courseAccessPublicDesc": "I ddysgwyr ledled y byd. Mae croeso i bawb. Wedi'i restru yn y chwiliad cwrs. Gall unrhyw un ymuno.",
+    "courseAccessApprovalRequiredDesc": "I ddysgwyr sy'n cwrdd â'i gilydd, gyda'r gweinyddwr yn cymeradwyo pob aelod. Wedi'i restru yn y chwiliad cwrs. Mae'r gweinyddwr yn cymeradwyo pob cais i ymuno.",
+    "courseAccessPrivateDesc": "Ar gyfer grŵp sy'n dod â'i aelodau ei hun. Heb ei restru. Mae pobl yn ymuno â'r cod dosbarth, y ddolen dosbarth neu wahoddiad.",
+    "courseAccessProtectedDesc": "Ar gyfer myfyrwyr addysgwr ei hun, plant dan oed yn enwedig. Heb ei restru. Mae myfyrwyr yn ymuno â'r cod dosbarth, y ddolen dosbarth neu wahoddiad. Mae'r addysgwr yn penderfynu a all pob myfyriwr ymuno â chyrsiau eraill, anfon negeseuon uniongyrchol a gwneud galwadau. Dim ond addysgwr wedi'i ddilysu all wneud cwrs yn Warchodedig, o ddangosfwrdd yr addysgwr."
 }

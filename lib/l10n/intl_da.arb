@@ -1314,7 +1314,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-11-27 17:51:31.554243",
+    "@@last_modified": "2026-12-01 12:43:24.563192",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10913,11 +10913,11 @@
     "endActivityClaimFailed": "Vi kunne ikke sende, at du har nået dine mål.",
     "whoCanJoin": "Hvem kan deltage?",
     "approvalRequired": "Godkendelse påkrævet",
-    "courseAccessPublicDesc": "Alle kan finde og deltage i dette kursus.",
-    "courseAccessApprovalRequiredDesc": "Alle kan finde dette kursus og anmode om at deltage. Du godkender hver anmodning.",
-    "courseAccessPrivateDesc": "Kurset vises ikke i søgeresultater. Folk tilmelder sig med din invitation eller kursuskode.",
     "courseAccessCodeNote": "Studerende med din kursuskode eller en invitation kan deltage med det samme, uanset hvad du vælger.",
     "requireAnalyticsAccessSummary": "Elever deler deres læringsfremskridt med dig, når de tilmelder sig.",
     "courseAccessProtected": "Beskyttet",
-    "courseAccessProtectedDesc": "For en undervisers egne elever. Kurset administrerer deres konti. Opsætning sker fra underviserens dashboard."
+    "courseAccessPublicDesc": "For elever over hele verden. Alle er velkomne. Vises i kurssøgning. Alle kan deltage.",
+    "courseAccessApprovalRequiredDesc": "For elever, der mødes, hvor administratoren godkender hvert medlem. Vises i kurssøgning. Administratoren godkender hver anmodning om at deltage.",
+    "courseAccessPrivateDesc": "For en gruppe, der selv medbringer sine medlemmer. Ikke vist. Folk deltager med klassekoden, klasselinket eller en invitation.",
+    "courseAccessProtectedDesc": "For en undervisers egne elever, især mindreårige. Ikke vist. Elever deltager med klassekoden, klasselinket eller en invitation. Underviseren beslutter, om hver elev kan deltage i andre kurser, sende direkte beskeder og foretage opkald. Kun en verificeret underviser kan gøre et kursus beskyttet fra underviserens dashboard."
 }

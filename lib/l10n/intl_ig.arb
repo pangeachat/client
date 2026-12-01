@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-11-27 17:51:35.097064",
+    "@@last_modified": "2026-12-01 12:43:33.403481",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Anyị enweghị ike izipu na ị mechara ihe mgbaru ọsọ gị.",
     "whoCanJoin": "Ònye nwere ike isonye?",
     "approvalRequired": "Achọrọ nkwado",
-    "courseAccessPublicDesc": "Onye ọ bụla nwere ike ịchọta ma sonye na nkuzi a.",
-    "courseAccessApprovalRequiredDesc": "Onye ọ bụla nwere ike ịchọta nkuzi a ma rịọ ka ọ sonye. Ị na-akwado arịrịọ ọ bụla.",
-    "courseAccessPrivateDesc": "Usoro ahụ anaghị apụta na nchọta. Ndị mmadụ na-esonyere site na òkù gị ma ọ bụ koodu usoro.",
     "courseAccessCodeNote": "Ụmụ akwụkwọ nwere koodu nkuzi gị ma ọ bụ òkù nwere ike isonye ozugbo, n'agbanyeghị ihe ị họọrọ.",
     "requireAnalyticsAccessSummary": "Ụmụ akwụkwọ na-ekerịta ọganihu mmụta ha na gị mgbe ha sonyeere.",
     "courseAccessProtected": "Echekwara",
-    "courseAccessProtectedDesc": "Maka ụmụ akwụkwọ onye nkuzi. Usoro ahụ na-achịkwa akaụntụ ha. Hazie site na dashboard onye nkuzi."
+    "courseAccessPublicDesc": "Maka ndị mmụta gburugburu ụwa. Onye ọ bụla nwere ike isonye. Edepụtara ya na nchọta ọmụmụ ihe. Onye ọ bụla nwere ike isonye.",
+    "courseAccessApprovalRequiredDesc": "Maka ndị mmụta na-ezukọta, ebe onye nchịkwa na-akwado onye otu ọ bụla. Edepụtara ya na nchọta ọmụmụ ihe. Onye nchịkwa na-akwado arịrịọ ọ bụla maka isonye.",
+    "courseAccessPrivateDesc": "Maka otu na-eweta ndị otu ya. Edepụtaghị ya. Ndị mmadụ na-esonye site na koodu klaasị, njikọ klaasị ma ọ bụ akwụkwọ ịkpọ òkù.",
+    "courseAccessProtectedDesc": "Maka ụmụ akwụkwọ onye nkuzi, ọkachasị ụmụaka. Edepụtaghị ya. Ụmụ akwụkwọ na-esonye site na koodu klaasị, njikọ klaasị ma ọ bụ akwụkwọ ịkpọ òkù. Onye nkuzi na-ekpebi ma nwa akwụkwọ ọ bụla nwere ike isonye na ọmụmụ ihe ndị ọzọ, ziga ozi ozugbo ma kpọọ oku. Naanị onye nkuzi akwadoro nwere ike ime ka ọmụmụ ihe bụrụ Nchekwa, site na dashboard onye nkuzi."
 }

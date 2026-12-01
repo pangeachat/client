@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-11-27 17:51:33.699373",
+    "@@last_modified": "2026-12-01 12:43:30.636084",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10432,11 +10432,11 @@
     "endActivityClaimFailed": "Nismo mogli poslati da ste dovršili svoje ciljeve.",
     "whoCanJoin": "Tko se može pridružiti?",
     "approvalRequired": "Potrebno odobrenje",
-    "courseAccessPublicDesc": "Svatko može pronaći i pridružiti se ovom tečaju.",
-    "courseAccessApprovalRequiredDesc": "Svatko može pronaći ovaj tečaj i zatražiti pridruživanje. Vi odobravate svaki zahtjev.",
-    "courseAccessPrivateDesc": "Tečaj se ne prikazuje u pretraživanju. Ljudi se pridružuju putem vaše pozivnice ili koda tečaja.",
     "courseAccessCodeNote": "Studenti s vašim kodom tečaja ili pozivnicom mogu se odmah pridružiti, bez obzira na vaš odabir.",
     "requireAnalyticsAccessSummary": "Učenici dijele svoj napredak u učenju s vama kada se pridruže.",
     "courseAccessProtected": "Zaštićeno",
-    "courseAccessProtectedDesc": "Za učenike edukatora. Tečaj upravlja njihovim računima. Postavlja se s nadzorne ploče edukatora."
+    "courseAccessPublicDesc": "Za učenike diljem svijeta. Svi su dobrodošli. Navedeno u pretraživanju tečajeva. Svatko se može pridružiti.",
+    "courseAccessApprovalRequiredDesc": "Za učenike koji se međusobno upoznaju, uz odobrenje administratora za svakog člana. Navedeno u pretraživanju tečajeva. Administrator odobrava svaki zahtjev za pridruživanje.",
+    "courseAccessPrivateDesc": "Za grupu koja dovodi vlastite članove. Nije navedeno. Ljudi se pridružuju pomoću koda razreda, poveznice razreda ili pozivnice.",
+    "courseAccessProtectedDesc": "Za vlastite učenike edukatora, posebno maloljetnike. Nije navedeno. Učenici se pridružuju pomoću koda razreda, poveznice razreda ili pozivnice. Edukator odlučuje može li se svaki učenik pridružiti drugim tečajevima, slati izravne poruke i upućivati pozive. Samo provjereni edukator može učiniti tečaj zaštićenim, s nadzorne ploče edukatora."
 }

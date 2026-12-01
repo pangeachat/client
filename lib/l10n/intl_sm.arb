@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-11-27 17:51:41.594411",
+    "@@last_modified": "2026-12-01 12:43:46.954959",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "E le'i mafai ona matou auina atu ua e fa'amae'aina au sini.",
     "whoCanJoin": "O ai e mafai ona auai?",
     "approvalRequired": "E mana'omia le fa'atagaga",
-    "courseAccessPublicDesc": "E mafai e so'o se tasi ona su'e ma auai i lenei kosi.",
-    "courseAccessApprovalRequiredDesc": "E mafai e so'o se tasi ona su'e lenei kosi ma talosaga e auai. E te fa'atagaina talosaga ta'itasi.",
-    "courseAccessPrivateDesc": "E lē o aliali mai le kosi i le su'esu'ega. E auai tagata i lau valaaulia po'o le code o le kosi.",
     "courseAccessCodeNote": "E mafai e tamaiti a'oga e iai lau code o le kosi po'o se vala'aulia ona auai loa, po'o le a lava lau filifiliga.",
     "requireAnalyticsAccessSummary": "E faʻasoa e tamaiti aʻoga a latou alualu i luma aʻoaʻoga ia te oe pe a latou auai.",
     "courseAccessProtected": "Puipuia",
-    "courseAccessProtectedDesc": "Mo tamaiti a'oga a se faia'oga. E pulea e le kosi a latou teugatupe. Fa'atulaga mai le dashboard a le faia'oga."
+    "courseAccessPublicDesc": "Mo tagata aʻoga i le lalolagi atoa. E talia tagata uma. O loʻo lisiina i le suʻesuʻega o aʻoaʻoga. E mafai e soʻo se tasi ona auai.",
+    "courseAccessApprovalRequiredDesc": "Mo tagata aʻoga e feiloaʻi, faʻatasi ai ma le pule o loʻo faʻamaonia sui taʻitasi. O loʻo lisiina i le suʻesuʻega o aʻoaʻoga. E faʻamaonia e le pule talosaga taʻitasi e auai.",
+    "courseAccessPrivateDesc": "Mo se vaega e aumai ai ona lava sui. E le o lisiina. E auai tagata i le code o le vasega, le soʻotaga o le vasega poʻo se valaaulia.",
+    "courseAccessProtectedDesc": "Mo tamaiti aʻoga a se faiaoga, aemaise lava tamaiti laiti. E le o lisiina. E auai tamaiti aʻoga i le code o le vasega, le soʻotaga o le vasega poʻo se valaaulia. E filifili le faiaoga pe mafai e tamaiti aʻoga taʻitasi ona auai i isi aʻoaʻoga, lafo feʻau tuusaʻo ma fai telefoni. E naʻo se faiaoga faʻamaonia e mafai ona faia se aʻoaʻoga Puipuia, mai le dashboard a le faiaoga."
 }

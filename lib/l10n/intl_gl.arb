@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-11-27 17:51:32.730588",
+    "@@last_modified": "2026-12-01 12:43:28.268032",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -9999,11 +9999,11 @@
     "endActivityClaimFailed": "Non puidemos enviar que remataches os teus obxectivos.",
     "whoCanJoin": "Quen pode unirse?",
     "approvalRequired": "Aprobación requirida",
-    "courseAccessPublicDesc": "Calquera pode atopar e unirse a este curso.",
-    "courseAccessApprovalRequiredDesc": "Calquera pode atopar este curso e solicitar unirse. Ti aprobas cada solicitude.",
-    "courseAccessPrivateDesc": "O curso non aparece na busca. A xente únese coa túa invitación ou código de curso.",
     "courseAccessCodeNote": "Os estudantes co teu código de curso ou unha invitación poden unirse de inmediato, elixas o que elixas.",
     "requireAnalyticsAccessSummary": "Os estudantes comparten o seu progreso de aprendizaxe contigo cando se unen.",
     "courseAccessProtected": "Protexido",
-    "courseAccessProtectedDesc": "Para os propios estudantes dun educador. O curso xestiona as súas contas. Configúrase desde o panel do educador."
+    "courseAccessPublicDesc": "Para estudantes de todo o mundo. Todo o mundo é benvido. Listado na busca de cursos. Calquera pode unirse.",
+    "courseAccessApprovalRequiredDesc": "Para estudantes que se coñecen, co administrador aprobando cada membro. Listado na busca de cursos. O administrador aproba cada solicitude para unirse.",
+    "courseAccessPrivateDesc": "Para un grupo que trae os seus propios membros. Non listado. A xente únese co código da clase, a ligazón da clase ou unha invitación.",
+    "courseAccessProtectedDesc": "Para os propios estudantes dun educador, especialmente menores. Non listado. Os estudantes únense co código da clase, a ligazón da clase ou unha invitación. O educador decide se cada estudante pode unirse a outros cursos, enviar mensaxes directas e facer chamadas. Só un educador verificado pode facer un curso protexido, desde o panel do educador."
 }

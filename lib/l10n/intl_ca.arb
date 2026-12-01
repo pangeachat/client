@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:30.576033",
+    "@@last_modified": "2026-12-01 12:43:23.956428",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10126,11 +10126,11 @@
     "endActivityClaimFailed": "No hem pogut enviar que has acabat els teus objectius.",
     "whoCanJoin": "Qui es pot unir?",
     "approvalRequired": "Aprovació necessària",
-    "courseAccessPublicDesc": "Qualsevol pot trobar i unir-se a aquest curs.",
-    "courseAccessApprovalRequiredDesc": "Qualsevol pot trobar aquest curs i demanar unir-s'hi. Tu aproves cada sol·licitud.",
-    "courseAccessPrivateDesc": "El curs no apareix a la cerca. La gent s'hi uneix amb la teva invitació o codi de curs.",
     "courseAccessCodeNote": "Els estudiants amb el teu codi de curs o una invitació es poden unir de seguida, sigui quina sigui la teva elecció.",
     "requireAnalyticsAccessSummary": "Els estudiants comparteixen el seu progrés d'aprenentatge amb tu quan s'uneixen.",
     "courseAccessProtected": "Protegit",
-    "courseAccessProtectedDesc": "Per als estudiants d'un educador. El curs gestiona els seus comptes. Es configura des del panell de control de l'educador."
+    "courseAccessPublicDesc": "Per a estudiants de tot el món. Tothom és benvingut. Llistat a la cerca de cursos. Qualsevol s'hi pot unir.",
+    "courseAccessApprovalRequiredDesc": "Per a estudiants que es coneixen, amb l'administrador aprovant cada membre. Llistat a la cerca de cursos. L'administrador aprova cada sol·licitud per unir-se.",
+    "courseAccessPrivateDesc": "Per a un grup que porta els seus propis membres. No llistat. La gent s'uneix amb el codi de la classe, l'enllaç de la classe o una invitació.",
+    "courseAccessProtectedDesc": "Per als propis estudiants d'un educador, especialment menors. No llistat. Els estudiants s'uneixen amb el codi de la classe, l'enllaç de la classe o una invitació. L'educador decideix si cada estudiant pot unir-se a altres cursos, enviar missatges directes i fer trucades. Només un educador verificat pot fer que un curs sigui Protegit, des del tauler de control de l'educador."
 }

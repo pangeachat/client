@@ -1243,7 +1243,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-11-27 17:51:43.523644",
+    "@@last_modified": "2026-12-01 12:43:50.007522",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -10950,11 +10950,11 @@
     "endActivityClaimFailed": "我哋未能發送你已完成目標嘅訊息。",
     "whoCanJoin": "誰可以加入？",
     "approvalRequired": "需要批准",
-    "courseAccessPublicDesc": "任何人都可以找到並加入此課程。",
-    "courseAccessApprovalRequiredDesc": "任何人都可以找到此課程並請求加入。您需要批准每個請求。",
-    "courseAccessPrivateDesc": "課程不會喺搜尋結果中顯示。其他人可以透過你嘅邀請或課程代碼加入。",
     "courseAccessCodeNote": "無論您選擇哪種方式，擁有您的課程代碼或邀請的學生都可以立即加入。",
     "requireAnalyticsAccessSummary": "學生加入時會同你分享佢哋嘅學習進度。",
     "courseAccessProtected": "受保護",
-    "courseAccessProtectedDesc": "適用於教育工作者嘅學生。課程會管理佢哋嘅帳戶。請喺教育工作者儀表板設定。"
+    "courseAccessPublicDesc": "適合世界各地的學習者。歡迎所有人。會在課程搜尋中列出。任何人都可以加入。",
+    "courseAccessApprovalRequiredDesc": "適合互相認識的學習者，管理員會批准每位成員。會在課程搜尋中列出。管理員會批准每個加入請求。",
+    "courseAccessPrivateDesc": "適合自帶成員的群組。不會列出。人們可以使用課程代碼、課程連結或邀請加入。",
+    "courseAccessProtectedDesc": "適合教育工作者自己的學生，尤其是未成年人。不會列出。學生可以使用課程代碼、課程連結或邀請加入。教育工作者決定每位學生是否可以加入其他課程、發送直接訊息和撥打電話。只有經過驗證的教育工作者才能從教育工作者儀表板建立受保護的課程。"
 }

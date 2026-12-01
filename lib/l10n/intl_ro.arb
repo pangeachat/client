@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:40.433619",
+    "@@last_modified": "2026-12-01 12:43:43.840552",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10725,11 +10725,11 @@
     "endActivityClaimFailed": "Nu am putut trimite că ți-ai terminat obiectivele.",
     "whoCanJoin": "Cine se poate alătura?",
     "approvalRequired": "Este necesară aprobarea",
-    "courseAccessPublicDesc": "Oricine poate găsi și se poate alătura acestui curs.",
-    "courseAccessApprovalRequiredDesc": "Oricine poate găsi acest curs și poate cere să se alăture. Tu aprobi fiecare cerere.",
-    "courseAccessPrivateDesc": "Cursul nu apare în căutări. Oamenii se alătură cu invitația sau codul tău de curs.",
     "courseAccessCodeNote": "Studenții cu codul cursului tău sau o invitație se pot alătura imediat, indiferent ce alegi.",
     "requireAnalyticsAccessSummary": "Elevii îți partajează progresul lor de învățare atunci când se alătură.",
     "courseAccessProtected": "Protejat",
-    "courseAccessProtectedDesc": "Pentru studenții proprii ai unui educator. Cursul le gestionează conturile. Se configurează din tabloul de bord al educatorului."
+    "courseAccessPublicDesc": "Pentru cursanți din întreaga lume. Toată lumea este binevenită. Listat în căutarea de cursuri. Oricine se poate alătura.",
+    "courseAccessApprovalRequiredDesc": "Pentru cursanții care se întâlnesc, cu administratorul care aprobă fiecare membru. Listat în căutarea de cursuri. Administratorul aprobă fiecare cerere de înscriere.",
+    "courseAccessPrivateDesc": "Pentru un grup care își aduce proprii membri. Nu este listat. Persoanele se alătură cu codul clasei, linkul clasei sau o invitație.",
+    "courseAccessProtectedDesc": "Pentru studenții proprii ai unui educator, în special minori. Nu este listat. Studenții se alătură cu codul clasei, linkul clasei sau o invitație. Educatorul decide dacă fiecare student se poate alătura altor cursuri, poate trimite mesaje directe și poate efectua apeluri. Doar un educator verificat poate crea un curs Protejat, din tabloul de bord al educatorului."
 }

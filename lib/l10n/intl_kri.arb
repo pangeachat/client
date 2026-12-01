@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-11-27 17:51:37.062689",
+    "@@last_modified": "2026-12-01 12:43:37.069774",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Wi nɔ ebul fɔ sɛn se yu dɔn yu gol dɛn.",
     "whoCanJoin": "Uda go jɔyn?",
     "approvalRequired": "Fɔs dɛn fɔ agri",
-    "courseAccessPublicDesc": "Ɛnibɔdi kin fɛn ɛn jɔyn dis kos.",
-    "courseAccessApprovalRequiredDesc": "Ɛnibɔdi kin fɛn dis kos ɛn aks fɔ jɔyn. Yu go agri ɔl di rɛkwɛst dɛn.",
-    "courseAccessPrivateDesc": "Di kos nɔ de sho insaid di saych. Pipo de jɔyn wit yu invayt ɔ kos kod.",
     "courseAccessCodeNote": "Student dɛn we gɛt yu kos kod ɔ invayt kin jɔyn wantɛm, ilɛk wetin yu pik.",
     "requireAnalyticsAccessSummary": "Di studɛnt dɛn kin shɛb dɛn lanin prɔgrɛs wit yu we dɛn jɔyn.",
     "courseAccessProtected": "Protektɛd",
-    "courseAccessProtectedDesc": "Fɔ wan ticha in yon studɛnt dɛn. Di kos de manej dɛn akaunt dɛn. Sɛt-ɔp frɔm di ticha in dashbod."
+    "courseAccessPublicDesc": "Fɔ lɔna dɛn ɔlsay na di wɔl. Ɛnibɔdi gɛt welkɔm. Dɛn de sho am insay di kos fɛn. Ɛnibɔdi kin jɔyn.",
+    "courseAccessApprovalRequiredDesc": "Fɔ lɔna dɛn we de mit dɛnsɛf, wit di admin we de apruv ɛvri mɛmba. Dɛn de sho am insay di kos fɛn. Di admin de apruv ɛvri rikɛst fɔ jɔyn.",
+    "courseAccessPrivateDesc": "Fɔ wan grup we de bring in in yon mɛmba dɛn. Dɛn nɔ de sho am. Pipul dɛn de jɔyn wit di klas kod, di klas link ɔ invitɛshɔn.",
+    "courseAccessProtectedDesc": "Fɔ wan ɛdyuketa in yon studɛnt dɛn, mɔ fɔ smɔl pikin dɛn. Dɛn nɔ de sho am. Studɛnt dɛn de jɔyn wit di klas kod, di klas link ɔ invitɛshɔn. Di ɛdyuketa de disayd if ɛvri studɛnt kin jɔyn ɔda kos dɛn, sɛn dayrɛkt mɛsej dɛn ɛn mek kɔl dɛn. Na ɔnli wan vɛrifay ɛdyuketa kin mek wan kos Prɔtɛktɛd, frɔm di ɛdyuketa dashbod."
 }

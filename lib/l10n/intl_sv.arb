@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:41.353366",
+    "@@last_modified": "2026-12-01 12:43:46.599747",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10511,11 +10511,11 @@
     "endActivityClaimFailed": "Vi kunde inte skicka att du klarade dina mål.",
     "whoCanJoin": "Vem kan gå med?",
     "approvalRequired": "Godkännande krävs",
-    "courseAccessPublicDesc": "Vem som helst kan hitta och gå med i den här kursen.",
-    "courseAccessApprovalRequiredDesc": "Vem som helst kan hitta den här kursen och be om att få gå med. Du godkänner varje förfrågan.",
-    "courseAccessPrivateDesc": "Kursen visas inte i sökresultat. Användare går med via din inbjudan eller kurskod.",
     "courseAccessCodeNote": "Elever med din kurskod eller en inbjudan kan gå med direkt, oavsett vad du väljer.",
     "requireAnalyticsAccessSummary": "Elever delar sina framsteg med dig när de går med.",
     "courseAccessProtected": "Skyddad",
-    "courseAccessProtectedDesc": "För en lärares egna elever. Kursen hanterar deras konton. Ställ in från lärarens kontrollpanel."
+    "courseAccessPublicDesc": "För inlärare världen över. Alla är välkomna. Listas i kurssökning. Vem som helst kan gå med.",
+    "courseAccessApprovalRequiredDesc": "För inlärare som träffar varandra, där administratören godkänner varje medlem. Listas i kurssökning. Administratören godkänner varje förfrågan om att gå med.",
+    "courseAccessPrivateDesc": "För en grupp som tar med sina egna medlemmar. Listas inte. Folk går med med klasskoden, klasslänken eller en inbjudan.",
+    "courseAccessProtectedDesc": "För en lärares egna elever, särskilt minderåriga. Listas inte. Elever går med med klasskoden, klasslänken eller en inbjudan. Läraren bestämmer om varje elev kan gå med i andra kurser, skicka direktmeddelanden och ringa samtal. Endast en verifierad lärare kan göra en kurs skyddad, från lärarens instrumentpanel."
 }

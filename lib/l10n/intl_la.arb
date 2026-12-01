@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-11-27 17:51:36.535212",
+    "@@last_modified": "2026-12-01 12:43:35.952676",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Non potuimus nuntiare te proposita tua perfecisse.",
     "whoCanJoin": "Quis iungere potest?",
     "approvalRequired": "Approbatione opus est",
-    "courseAccessPublicDesc": "Quilibet hunc cursum invenire et iungere potest.",
-    "courseAccessApprovalRequiredDesc": "Quilibet hunc cursum invenire et iungere petere potest. Tuam approbationem cuique petitioni dabis.",
-    "courseAccessPrivateDesc": "Cursus in quaestionibus non apparet. Homines per invitationem tuam vel codicem cursūs iungunt.",
     "courseAccessCodeNote": "Discipuli cum codice cursus tui vel invitatione statim iungere possunt, quidquid elegeris.",
     "requireAnalyticsAccessSummary": "Discipuli suum profectum discendi tecum communicant cum iungunt.",
     "courseAccessProtected": "Munitus",
-    "courseAccessProtectedDesc": "Discipulis educatoris propriis. Cursus eorum rationes administrat. Ex tabula educatoris constituitur."
+    "courseAccessPublicDesc": "Discipulis per orbem terrarum. Omnes grati sunt. In investigatione cursus enumeratur. Quilibet iungere potest.",
+    "courseAccessApprovalRequiredDesc": "Discipulis inter se occurrentibus, administratore singulos sodales probante. In investigatione cursus enumeratur. Administrator singulas petitiones iungendi probat.",
+    "courseAccessPrivateDesc": "Pro coetu qui suos sodales adducit. Non enumeratur. Homines codice classis, nexu classis vel invitatione iungunt.",
+    "courseAccessProtectedDesc": "Propter discipulos educatoris proprios, praesertim minores. Non enumeratur. Discipuli codice classis, nexu classis vel invitatione iungunt. Educator decernit utrum singuli discipuli alios cursus iungere, nuntios directos mittere et vocare possint. Solus educator verificatus cursum Protectum facere potest, ex tabula educatoris."
 }

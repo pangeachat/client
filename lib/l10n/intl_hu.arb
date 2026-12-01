@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-11-27 17:51:34.794689",
+    "@@last_modified": "2026-12-01 12:43:31.212001",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10102,11 +10102,11 @@
     "endActivityClaimFailed": "Nem tudtuk elküldeni, hogy befejezted a céljaidat.",
     "whoCanJoin": "Ki csatlakozhat?",
     "approvalRequired": "Jóváhagyás szükséges",
-    "courseAccessPublicDesc": "Bárki megtalálhatja és csatlakozhat ehhez a kurzushoz.",
-    "courseAccessApprovalRequiredDesc": "Bárki megtalálhatja ezt a kurzust, és kérheti a csatlakozást. Ön hagyja jóvá az egyes kéréseket.",
-    "courseAccessPrivateDesc": "A kurzus nem jelenik meg a keresésben. Az emberek a meghívóddal vagy a kurzuskódoddal csatlakoznak.",
     "courseAccessCodeNote": "A kurzuskóddal vagy meghívóval rendelkező diákok azonnal csatlakozhatnak, bármit is választ.",
     "requireAnalyticsAccessSummary": "A diákok megosztják veled a tanulási folyamatukat, amikor csatlakoznak.",
     "courseAccessProtected": "Védett",
-    "courseAccessProtectedDesc": "Oktató saját diákjai számára. A kurzus kezeli a fiókjaikat. Beállítás az oktatói irányítópultról."
+    "courseAccessPublicDesc": "Tanulóknak a világ minden tájáról. Mindenkit szívesen látunk. Megjelenik a kurzuskeresőben. Bárki csatlakozhat.",
+    "courseAccessApprovalRequiredDesc": "Tanulóknak, akik találkoznak egymással, az adminisztrátor minden tagot jóváhagy. Megjelenik a kurzuskeresőben. Az adminisztrátor minden csatlakozási kérelmet jóváhagy.",
+    "courseAccessPrivateDesc": "Egy csoportnak, amely saját tagokat hoz. Nem szerepel a listán. Az emberek az osztálykóddal, az osztálylinkkel vagy meghívóval csatlakoznak.",
+    "courseAccessProtectedDesc": "Egy oktató saját diákjainak, különösen kiskorúaknak. Nem szerepel a listán. A diákok az osztálykóddal, az osztálylinkkel vagy meghívóval csatlakoznak. Az oktató dönti el, hogy minden diák csatlakozhat-e más kurzusokhoz, küldhet-e közvetlen üzeneteket és kezdeményezhet-e hívásokat. Csak ellenőrzött oktató hozhat létre védett kurzust az oktatói irányítópultról."
 }

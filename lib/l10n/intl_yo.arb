@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-11-27 17:51:44.055333",
+    "@@last_modified": "2026-12-01 12:43:53.370419",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "A kò lè fi ìsọfúnni ránṣẹ́ pé o ti parí àwọn àfojúsùn rẹ.",
     "whoCanJoin": "Tani ó lè darapọ̀?",
     "approvalRequired": "Ìfọwọ́sí nílò",
-    "courseAccessPublicDesc": "Ẹnikẹ́ni lè rí, kí ó sì darapọ̀ mọ́ ìkẹ́kọ̀ọ́ yìí.",
-    "courseAccessApprovalRequiredDesc": "Ẹnikẹ́ni lè rí ìkẹ́kọ̀ọ́ yìí, kí ó sì béèrè láti darapọ̀. Ìwọ yóò fọwọ́sí gbogbo ìbéèrè.",
-    "courseAccessPrivateDesc": "Ẹkọ naa ko han ninu wiwa. Awọn eniyan darapọ pẹlu ifiwepe rẹ tabi koodu ẹkọ.",
     "courseAccessCodeNote": "Àwọn akẹ́kọ̀ọ́ tí ó ní koodu ìkẹ́kọ̀ọ́ rẹ tàbí ìwé ìkésíni lè darapọ̀ lẹ́sẹ̀kẹsẹ̀, ohunkóhun tí o bá yàn.",
     "requireAnalyticsAccessSummary": "Àwọn akẹ́kọ̀ọ́ máa ń pín ìtẹ̀síwájú ẹ̀kọ́ wọn pẹ̀lú rẹ nígbà tí wọ́n bá darapọ̀.",
     "courseAccessProtected": "Dabobo",
-    "courseAccessProtectedDesc": "Fun awọn ọmọ ile-iwe olukọni. Ẹkọ naa n ṣakoso awọn akọọlẹ wọn. Ṣeto lati dasibodu olukọni."
+    "courseAccessPublicDesc": "Fún àwọn akẹ́kọ̀ọ́ káàkiri àgbáyé. Gbogbo ènìyàn kàábọ̀. Wọ́n tò ó sí àwárí ìkẹ́kọ̀ọ́. Ẹnikẹ́ni lè darapọ̀.",
+    "courseAccessApprovalRequiredDesc": "Fún àwọn akẹ́kọ̀ọ́ tí wọ́n ń pàdé ara wọn, pẹ̀lú olùdarí tí ó fọwọ́ sí ọmọ ẹgbẹ́ kọ̀ọ̀kan. Wọ́n tò ó sí àwárí ìkẹ́kọ̀ọ́. Olùdarí náà fọwọ́ sí ìbéèrè kọ̀ọ̀kan láti darapọ̀.",
+    "courseAccessPrivateDesc": "Fún ẹgbẹ́ kan tí ó mú àwọn ọmọ ẹgbẹ́ tirẹ̀ wá. Kò sí nínú àtòjọ. Àwọn ènìyàn darapọ̀ pẹ̀lú koodu kíláàsì, ọ̀nà àjọkà kíláàsì tàbí ìkésíni.",
+    "courseAccessProtectedDesc": "Fún àwọn akẹ́kọ̀ọ́ olùkọ́ fúnra rẹ̀, àwọn ọmọdé pàápàá. Kò sí nínú àtòjọ. Àwọn akẹ́kọ̀ọ́ darapọ̀ pẹ̀lú koodu kíláàsì, ọ̀nà àjọkà kíláàsì tàbí ìkésíni. Olùkọ́ náà pinnu bóyá akẹ́kọ̀ọ́ kọ̀ọ̀kan lè darapọ̀ mọ́ àwọn ìkẹ́kọ̀ọ́ mìíràn, fi ìránṣẹ́ tààrà ránṣẹ́ àti pè. Olùkọ́ tí a ti fìdí rẹ̀ múlẹ̀ nìkan ló lè sọ ìkẹ́kọ̀ọ́ di Ààbò, láti ibi ìdarí olùkọ́."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-11-27 17:51:41.376931",
+    "@@last_modified": "2026-12-01 12:43:46.068881",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Nuk mundëm të dërgonim që i përfundove qëllimet e tua.",
     "whoCanJoin": "Kush mund të bashkohet?",
     "approvalRequired": "Kërkohet miratim",
-    "courseAccessPublicDesc": "Kushdo mund ta gjejë dhe t'i bashkohet këtij kursi.",
-    "courseAccessApprovalRequiredDesc": "Kushdo mund ta gjejë këtë kurs dhe të kërkojë të bashkohet. Ju miratoni çdo kërkesë.",
-    "courseAccessPrivateDesc": "Kursi nuk shfaqet në kërkim. Njerëzit bashkohen me ftesën ose kodin tuaj të kursit.",
     "courseAccessCodeNote": "Studentët me kodin e kursit ose një ftesë mund të bashkohen menjëherë, pavarësisht se çfarë zgjidhni.",
     "requireAnalyticsAccessSummary": "Studentët ndajnë progresin e tyre të të nxënit me ju kur bashkohen.",
     "courseAccessProtected": "Mbrojtur",
-    "courseAccessProtectedDesc": "Për studentët e vetë edukatorit. Kursi menaxhon llogaritë e tyre. Konfigurohet nga paneli i edukatorit."
+    "courseAccessPublicDesc": "Për nxënësit në mbarë botën. Të gjithë janë të mirëpritur. Shfaqet në kërkimin e kurseve. Kushdo mund të bashkohet.",
+    "courseAccessApprovalRequiredDesc": "Për nxënësit që takohen me njëri-tjetrin, me administratorin që miraton çdo anëtar. Shfaqet në kërkimin e kurseve. Administratori miraton çdo kërkesë për t'u bashkuar.",
+    "courseAccessPrivateDesc": "Për një grup që sjell anëtarët e vet. Nuk shfaqet. Njerëzit bashkohen me kodin e klasës, lidhjen e klasës ose një ftesë.",
+    "courseAccessProtectedDesc": "Për studentët e vetë edukatorit, veçanërisht të miturit. Nuk shfaqet. Studentët bashkohen me kodin e klasës, lidhjen e klasës ose një ftesë. Edukatori vendos nëse çdo student mund të bashkohet me kurse të tjera, të dërgojë mesazhe direkte dhe të bëjë thirrje. Vetëm një edukator i verifikuar mund të krijojë një kurs të Mbrojtur, nga paneli i edukatorit."
 }

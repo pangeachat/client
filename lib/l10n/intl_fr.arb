@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-11-27 17:51:32.567407",
+    "@@last_modified": "2026-12-01 12:43:27.138098",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10351,11 +10351,11 @@
     "endActivityClaimFailed": "Nous n'avons pas pu envoyer que vous avez terminé vos objectifs.",
     "whoCanJoin": "Qui peut s'inscrire ?",
     "approvalRequired": "Approbation requise",
-    "courseAccessPublicDesc": "Tout le monde peut trouver et rejoindre ce cours.",
-    "courseAccessApprovalRequiredDesc": "Tout le monde peut trouver ce cours et demander à le rejoindre. Vous approuvez chaque demande.",
-    "courseAccessPrivateDesc": "Le cours n'apparaît pas dans les recherches. Les gens le rejoignent avec votre invitation ou votre code de cours.",
     "courseAccessCodeNote": "Les étudiants disposant de votre code de cours ou d'une invitation peuvent s'inscrire immédiatement, quel que soit votre choix.",
     "requireAnalyticsAccessSummary": "Les élèves partagent leurs progrès d'apprentissage avec vous lorsqu'ils rejoignent.",
     "courseAccessProtected": "Protégé",
-    "courseAccessProtectedDesc": "Pour les propres élèves d'un éducateur. Le cours gère leurs comptes. À configurer depuis le tableau de bord de l'éducateur."
+    "courseAccessPublicDesc": "Pour les apprenants du monde entier. Tout le monde est bienvenu. Répertorié dans la recherche de cours. Tout le monde peut s'inscrire.",
+    "courseAccessApprovalRequiredDesc": "Pour les apprenants qui se rencontrent, l'administrateur approuvant chaque membre. Répertorié dans la recherche de cours. L'administrateur approuve chaque demande d'inscription.",
+    "courseAccessPrivateDesc": "Pour un groupe qui apporte ses propres membres. Non répertorié. Les gens s'inscrivent avec le code de cours, le lien de cours ou une invitation.",
+    "courseAccessProtectedDesc": "Pour les propres élèves d'un éducateur, les mineurs en particulier. Non répertorié. Les élèves s'inscrivent avec le code de cours, le lien de cours ou une invitation. L'éducateur décide si chaque élève peut s'inscrire à d'autres cours, envoyer des messages directs et passer des appels. Seul un éducateur vérifié peut rendre un cours protégé, depuis le tableau de bord de l'éducateur."
 }

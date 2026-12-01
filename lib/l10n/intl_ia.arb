@@ -1342,7 +1342,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-11-27 17:51:34.750356",
+    "@@last_modified": "2026-12-01 12:43:31.585866",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10929,11 +10929,11 @@
     "endActivityClaimFailed": "Nos non poteva inviar que tu ha finite tu scopos.",
     "whoCanJoin": "Qui pote adherer?",
     "approvalRequired": "Approbation requirite",
-    "courseAccessPublicDesc": "Qualcunque persona pote trovar e adherer a iste curso.",
-    "courseAccessApprovalRequiredDesc": "Qualcunque persona pote trovar iste curso e demandar de adherer. Tu approba cata requesta.",
-    "courseAccessPrivateDesc": "Le curso non appare in le recerca. Le gente se junge con tu invitation o codice de curso.",
     "courseAccessCodeNote": "Studentes con tu codice de curso o un invitation pote adherer immediatemente, non importa lo que tu selige.",
     "requireAnalyticsAccessSummary": "Le studentes condivide lor progresso de apprender con vos quando illos se junge.",
     "courseAccessProtected": "Protegite",
-    "courseAccessProtectedDesc": "Pro le proprie studentes de un educator. Le curso gere lor contos. Configurate del tableau de bordo del educator."
+    "courseAccessPublicDesc": "Pro appredentes de tote le mundo. Tote le mundo es benvenite. Listate in le cerca de cursos. Tote le mundo pote adherer.",
+    "courseAccessApprovalRequiredDesc": "Pro appredentes qui se incontra, con le administrator approbante cata membro. Listate in le cerca de cursos. Le administrator approba cata requesta de adhesion.",
+    "courseAccessPrivateDesc": "Pro un gruppo que apporta su proprie membros. Non listate. Le gente adhere con le codice del classe, le ligamine del classe o un invitation.",
+    "courseAccessProtectedDesc": "Pro le proprie studentes de un educator, specialmente minores. Non listate. Le studentes adhere con le codice del classe, le ligamine del classe o un invitation. Le educator decide si cata studente pote adherer a altere cursos, inviar messages directe e facer appellos. Solmente un educator verificate pote facer un curso Protegite, del tableau de bordo del educator."
 }

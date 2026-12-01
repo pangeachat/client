@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:43.363384",
+    "@@last_modified": "2026-12-01 12:43:50.721227",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10105,11 +10105,11 @@
     "endActivityClaimFailed": "我們無法傳送您已完成目標的資訊。",
     "whoCanJoin": "誰可以加入？",
     "approvalRequired": "需要核准",
-    "courseAccessPublicDesc": "任何人都可以找到並加入此課程。",
-    "courseAccessApprovalRequiredDesc": "任何人都可以找到此課程並請求加入。您需要核准每個請求。",
-    "courseAccessPrivateDesc": "此課程不會顯示在搜尋結果中。人們可透過您的邀請或課程代碼加入。",
     "courseAccessCodeNote": "無論您選擇哪種方式，擁有您的課程代碼或邀請的學生都可以立即加入。",
     "requireAnalyticsAccessSummary": "學生加入時會與您分享他們的學習進度。",
     "courseAccessProtected": "受保護",
-    "courseAccessProtectedDesc": "供教育者自己的學生使用。課程會管理他們的帳戶。從教育者儀表板設定。"
+    "courseAccessPublicDesc": "為世界各地的學習者而設。歡迎所有人。在課程搜尋中列出。任何人都可以加入。",
+    "courseAccessApprovalRequiredDesc": "為互相認識的學習者而設，管理員會批准每位成員。在課程搜尋中列出。管理員會批准每個加入請求。",
+    "courseAccessPrivateDesc": "為自帶成員的群組而設。不列出。人們透過課程代碼、課程連結或邀請加入。",
+    "courseAccessProtectedDesc": "為教育者自己的學生而設，特別是未成年人。不列出。學生透過課程代碼、課程連結或邀請加入。教育者決定每位學生是否可以加入其他課程、發送直接訊息和撥打電話。只有經過驗證的教育者才能從教育者儀表板建立受保護的課程。"
 }

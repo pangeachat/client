@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:39.607220",
+    "@@last_modified": "2026-12-01 12:43:42.647828",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -10937,11 +10937,11 @@
     "endActivityClaimFailed": "Não foi possível enviar que você concluiu seus objetivos.",
     "whoCanJoin": "Quem pode entrar?",
     "approvalRequired": "Aprovação necessária",
-    "courseAccessPublicDesc": "Qualquer pessoa pode encontrar e entrar neste curso.",
-    "courseAccessApprovalRequiredDesc": "Qualquer pessoa pode encontrar este curso e pedir para entrar. Você aprova cada pedido.",
-    "courseAccessPrivateDesc": "O curso não aparece na pesquisa. As pessoas entram com seu convite ou código do curso.",
     "courseAccessCodeNote": "Alunos com seu código do curso ou um convite podem entrar imediatamente, independentemente da sua escolha.",
     "requireAnalyticsAccessSummary": "Os alunos partilham o seu progresso de aprendizagem consigo quando aderem.",
     "courseAccessProtected": "Protegido",
-    "courseAccessProtectedDesc": "Para os próprios alunos de um educador. O curso gerencia suas contas. Configure a partir do painel do educador."
+    "courseAccessPublicDesc": "Para alunos de todo o mundo. Todos são bem-vindos. Listado na pesquisa de cursos. Qualquer um pode entrar.",
+    "courseAccessApprovalRequiredDesc": "Para alunos que se encontram, com o administrador aprovando cada membro. Listado na pesquisa de cursos. O administrador aprova cada pedido para entrar.",
+    "courseAccessPrivateDesc": "Para um grupo que traz seus próprios membros. Não listado. As pessoas entram com o código da turma, o link da turma ou um convite.",
+    "courseAccessProtectedDesc": "Para os próprios alunos de um educador, especialmente menores. Não listado. Os alunos entram com o código da turma, o link da turma ou um convite. O educador decide se cada aluno pode participar de outros cursos, enviar mensagens diretas e fazer chamadas. Somente um educador verificado pode tornar um curso Protegido, a partir do painel do educador."
 }

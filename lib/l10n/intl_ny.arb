@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-11-27 17:51:39.806743",
+    "@@last_modified": "2026-12-01 12:43:42.131282",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Talephera kutumiza kuti mwamaliza zolinga zanu.",
     "whoCanJoin": "Ndani angalowe?",
     "approvalRequired": "Kuvomerezedwa kofunikira",
-    "courseAccessPublicDesc": "Aliyense angapeze ndi kulowa maphunzirowa.",
-    "courseAccessApprovalRequiredDesc": "Aliyense angapeze maphunzirowa ndikupempha kulowa. Inu mumavomereza pempho lililonse.",
-    "courseAccessPrivateDesc": "Maphunzirowa sapezeka mukafufuza. Anthu amalowa ndi kuitana kwanu kapena nambala ya maphunziro.",
     "courseAccessCodeNote": "Ophunzira omwe ali ndi nambala yanu ya maphunziro kapena kuitana angalowe nthawi yomweyo, ziribe kanthu zomwe mwasankha.",
     "requireAnalyticsAccessSummary": "Ophunzira amagawana nanu momwe akupitira patsogolo pakuphunzira akalowa nawo.",
     "courseAccessProtected": "Otetezedwa",
-    "courseAccessProtectedDesc": "Kwa ophunzira a mphunzitsi. Maphunzirowa amayang'anira maakaunti awo. Konzani kuchokera pa dashboard ya mphunzitsi."
+    "courseAccessPublicDesc": "Kwa ophunzira padziko lonse lapansi. Aliyense ndi wolandiridwa. Yalembedwa pakusaka maphunziro. Aliyense akhoza kulowa.",
+    "courseAccessApprovalRequiredDesc": "Kwa ophunzira omwe akukumana, ndi woyang'anira akuvomereza membala aliyense. Yalembedwa pakusaka maphunziro. Woyang'anira amavomereza pempho lililonse lolowa.",
+    "courseAccessPrivateDesc": "Kwa gulu lomwe limabweretsa mamembala ake. Osati yolembedwa. Anthu amalowa ndi nambala ya kalasi, ulalo wa kalasi kapena kuitana.",
+    "courseAccessProtectedDesc": "Kwa ophunzira a mphunzitsi, makamaka ana. Osati yolembedwa. Ophunzira amalowa ndi nambala ya kalasi, ulalo wa kalasi kapena kuitana. Mphunzitsi amasankha ngati wophunzira aliyense angathe kulowa maphunziro ena, kutumiza mauthenga achindunji ndi kuyimba. Mphunzitsi wotsimikiziridwa yekha ndi amene angapange maphunziro kukhala Otetezedwa, kuchokera pa dashboard ya mphunzitsi."
 }

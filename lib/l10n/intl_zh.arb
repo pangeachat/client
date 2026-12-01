@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-11-27 17:51:43.717299",
+    "@@last_modified": "2026-12-01 12:43:50.847484",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -9999,11 +9999,11 @@
     "endActivityClaimFailed": "我们无法发送您已完成目标的消息。",
     "whoCanJoin": "谁可以加入？",
     "approvalRequired": "需要批准",
-    "courseAccessPublicDesc": "任何人都可以找到并加入此课程。",
-    "courseAccessApprovalRequiredDesc": "任何人都可以找到此课程并申请加入。您需要批准每个请求。",
-    "courseAccessPrivateDesc": "课程不会出现在搜索结果中。人们通过您的邀请或课程代码加入。",
     "courseAccessCodeNote": "无论您选择什么，拥有您的课程代码或邀请的学生都可以立即加入。",
     "requireAnalyticsAccessSummary": "学生加入时会与您分享他们的学习进度。",
     "courseAccessProtected": "受保护",
-    "courseAccessProtectedDesc": "供教育工作者自己的学生使用。课程管理他们的帐户。从教育工作者仪表板设置。"
+    "courseAccessPublicDesc": "面向全球学习者。欢迎所有人。可在课程搜索中找到。任何人都可以加入。",
+    "courseAccessApprovalRequiredDesc": "面向互相认识的学习者，管理员需批准每位成员。可在课程搜索中找到。管理员批准每项加入请求。",
+    "courseAccessPrivateDesc": "面向自带成员的群组。不公开列出。人们可通过班级代码、班级链接或邀请加入。",
+    "courseAccessProtectedDesc": "面向教育者自己的学生，尤其是未成年人。不公开列出。学生可通过班级代码、班级链接或邀请加入。教育者决定每位学生是否可以加入其他课程、发送私信和拨打电话。只有经过验证的教育者才能从教育者仪表板将课程设为受保护。"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-11-27 17:51:43.429307",
+    "@@last_modified": "2026-12-01 12:43:50.716940",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Asikwazanga ukuthumela ukuba uzigqibile iinjongo zakho.",
     "whoCanJoin": "Ngubani onokujoyina?",
     "approvalRequired": "Imvume iyafuneka",
-    "courseAccessPublicDesc": "Nabani na unokufumana aze ajoyine le khosi.",
-    "courseAccessApprovalRequiredDesc": "Nabani na unokuyifumana le khosi aze acele ukujoyina. Uyamvuma isicelo ngasinye.",
-    "courseAccessPrivateDesc": "Ikhosi ayibonakali kwi-search. Abantu bajoyina ngesimemo sakho okanye ikhowudi yekhosi.",
     "courseAccessCodeNote": "Abafundi abanekhowudi yekhosi yakho okanye isimemo banokujoyina kwangoko, nokuba ukhetha ntoni na.",
     "requireAnalyticsAccessSummary": "Abafundi babelana ngenkqubela phambili yabo yokufunda nawe xa bejoyina.",
     "courseAccessProtected": "Ikhuselwe",
-    "courseAccessProtectedDesc": "Yeyabafundi bomfundisi. Ikhosi ilawula ii-akhawunti zabo. Cwangcisa kwideshibhodi yomfundisi."
+    "courseAccessPublicDesc": "Kubafundi kwihlabathi jikelele. Wonke umntu wamkelekile. Ifakwe kuluhlu lokukhangela ikhosi. Nabani na angajoyina.",
+    "courseAccessApprovalRequiredDesc": "Kubafundi abahlangana omnye nomnye, kunye nomlawuli ovumayo ilungu ngalinye. Ifakwe kuluhlu lokukhangela ikhosi. Umlawuli uvuma isicelo ngasinye sokujoyina.",
+    "courseAccessPrivateDesc": "Kwiqela elizisa amalungu alo. Ayifakwanga kuluhlu. Abantu bajoyina ngekhowudi yeklasi, ikhonkco leklasi okanye isimemo.",
+    "courseAccessProtectedDesc": "Kubafundi bomfundisi, ngakumbi abancinci. Ayifakwanga kuluhlu. Abafundi bajoyina ngekhowudi yeklasi, ikhonkco leklasi okanye isimemo. Umfundisi ugqiba ekubeni umfundi ngamnye angajoyina ezinye iikhosi, athumele imiyalezo ethe ngqo kwaye enze iifowuni. Ngumfundisi oqinisekisiweyo kuphela onokwenza ikhosi ikhuseleke, kwideshibhodi yomfundisi."
 }

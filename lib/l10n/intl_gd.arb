@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-11-27 17:51:33.973626",
+    "@@last_modified": "2026-12-01 12:43:29.975349",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Cha b’ urrainn dhuinn innse gun do chrìochnaich thu na h-amasan agad.",
     "whoCanJoin": "Cò as urrainn tighinn a-steach?",
     "approvalRequired": "Feumar cead",
-    "courseAccessPublicDesc": "Faodaidh duine sam bith an cùrsa seo a lorg is tighinn a-steach.",
-    "courseAccessApprovalRequiredDesc": "Faodaidh duine sam bith an cùrsa seo a lorg is iarraidh tighinn a-steach. Feumaidh tu gach iarrtas a cheadachadh.",
-    "courseAccessPrivateDesc": "Chan eil an cùrsa a' nochdadh ann an rannsachadh. Bidh daoine a' tighinn a-steach le do chuireadh no còd cùrsa.",
     "courseAccessCodeNote": "Faodaidh oileanaich aig a bheil an còd-cùrsa no cuireadh agad tighinn a-steach sa bhad, ge b' e dè a thaghas tu.",
     "requireAnalyticsAccessSummary": "Bidh oileanaich a’ roinn an adhartais ionnsachaidh leat nuair a thèid iad a-steach.",
     "courseAccessProtected": "Dìonta",
-    "courseAccessProtectedDesc": "Airson oileanaich an fhoghlamaiche fhèin. Bidh an cùrsa a' stiùireadh an cunntasan. Suidhich bho deas-bhòrd an fhoghlamaiche."
+    "courseAccessPublicDesc": "Do luchd-ionnsachaidh air feadh an t-saoghail. Tha fàilte air a h-uile duine. Air a liostadh ann an rannsachadh chùrsaichean. Faodaidh duine sam bith a dhol a-steach.",
+    "courseAccessApprovalRequiredDesc": "Do luchd-ionnsachaidh a tha a' coinneachadh ri chèile, leis an rianaire a' ceadachadh gach ball. Air a liostadh ann an rannsachadh chùrsaichean. Bidh an rianaire a' ceadachadh gach iarrtas airson a dhol a-steach.",
+    "courseAccessPrivateDesc": "Do bhuidheann a bheir a buill fhèin. Gun a bhith air a liostadh. Bidh daoine a' tighinn a-steach leis a' chòd clas, an ceangal clas no cuireadh.",
+    "courseAccessProtectedDesc": "Do dh'oileanaich tidsear fhèin, gu h-àraidh clann bheag. Gun a bhith air a liostadh. Bidh oileanaich a' tighinn a-steach leis a' chòd clas, an ceangal clas no cuireadh. Bidh an tidsear a' co-dhùnadh am faod gach oileanach a dhol a-steach do chùrsaichean eile, teachdaireachdan dìreach a chur agus gairmean a dhèanamh. Chan urrainn ach tidsear dearbhte cùrsa a dhèanamh Dìonta, bhon deas-bhòrd tidsear."
 }

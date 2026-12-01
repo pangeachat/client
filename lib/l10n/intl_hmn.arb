@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-11-27 17:51:34.427744",
+    "@@last_modified": "2026-12-01 12:43:32.054172",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Peb tsis tuaj yeem xa tias koj ua tiav koj lub hom phiaj.",
     "whoCanJoin": "Leej twg koom tau?",
     "approvalRequired": "Yuav tsum tau kev tso cai",
-    "courseAccessPublicDesc": "Leej twg los nrhiav tau thiab koom tau qhov kev kawm no.",
-    "courseAccessApprovalRequiredDesc": "Leej twg los nrhiav tau qhov kev kawm no thiab thov koom tau. Koj yuav tsum tso cai rau txhua tus thov.",
-    "courseAccessPrivateDesc": "Cov hoob kawm tsis tshwm sim hauv kev tshawb nrhiav. Tib neeg koom nrog koj qhov kev caw lossis tus lej hoob kawm.",
     "courseAccessCodeNote": "Cov tub ntxhais kawm uas muaj koj tus lej kawm lossis daim ntawv caw tuaj yeem koom tau tam sim ntawd, txawm koj xaiv dab tsi los xij.",
     "requireAnalyticsAccessSummary": "Cov tub kawm ntawv qhia lawv txoj kev kawm rau koj thaum lawv koom nrog.",
     "courseAccessProtected": "Tiv Thaiv",
-    "courseAccessProtectedDesc": "Rau tus kws qhia ntawv cov tub ntxhais kawm. Cov hoob kawm tswj hwm lawv cov nyiaj. Teem los ntawm tus kws qhia ntawv lub dashboard."
+    "courseAccessPublicDesc": "Rau cov tub kawm thoob ntiaj teb. Txais tos txhua tus. Muaj nyob rau hauv kev tshawb nrhiav kawm. Txhua tus tuaj yeem koom tau.",
+    "courseAccessApprovalRequiredDesc": "Rau cov tub kawm sib ntsib, nrog tus thawj tswj hwm pom zoo txhua tus tswv cuab. Muaj nyob rau hauv kev tshawb nrhiav kawm. Tus thawj tswj hwm pom zoo txhua qhov kev thov koom.",
+    "courseAccessPrivateDesc": "Rau ib pab pawg uas coj nws tus kheej cov tswv cuab. Tsis muaj nyob rau hauv daim ntawv. Cov neeg koom nrog tus lej kawm, qhov txuas kawm lossis kev caw.",
+    "courseAccessProtectedDesc": "Rau tus kws qhia ntawv cov tub kawm, tshwj xeeb tshaj yog cov menyuam yaus. Tsis muaj nyob rau hauv daim ntawv. Cov tub kawm koom nrog tus lej kawm, qhov txuas kawm lossis kev caw. Tus kws qhia ntawv txiav txim siab seb puas txhua tus tub kawm tuaj yeem koom lwm cov chav kawm, xa lus ncaj qha thiab hu. Tsuas yog tus kws qhia ntawv uas tau lees paub thiaj tuaj yeem ua rau chav kawm muaj kev tiv thaiv, los ntawm tus kws qhia ntawv lub dashboard."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-11-27 17:51:33.837260",
+    "@@last_modified": "2026-12-01 12:43:30.999908",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Nou pa t' kapab voye ke ou te fini objektif ou yo.",
     "whoCanJoin": "Ki moun ki ka antre?",
     "approvalRequired": "Apwobasyon obligatwa",
-    "courseAccessPublicDesc": "Nenpòt moun ka jwenn epi antre nan kou sa a.",
-    "courseAccessApprovalRequiredDesc": "Nenpòt moun ka jwenn kou sa a epi mande pou antre. Ou apwouve chak demann.",
-    "courseAccessPrivateDesc": "Kou a pa parèt nan rechèch. Moun yo antre ak envitasyon w oswa kòd kou a.",
     "courseAccessCodeNote": "Elèv ki gen kòd kou w la oswa yon envitasyon ka antre touswit, kèlkeswa sa w chwazi.",
     "requireAnalyticsAccessSummary": "Elèv yo pataje pwogrè aprantisaj yo avèk ou lè yo rantre.",
     "courseAccessProtected": "Pwoteje",
-    "courseAccessProtectedDesc": "Pou pwòp elèv yon edikatè. Kou a jere kont yo. Mete sou pye nan tablodbò edikatè a."
+    "courseAccessPublicDesc": "Pou aprann atravè mond lan. Tout moun byenveni. Li nan lis nan rechèch kou. Nenpòt moun ka rantre.",
+    "courseAccessApprovalRequiredDesc": "Pou aprann ki rankontre youn ak lòt, ak administratè a ki apwouve chak manm. Li nan lis nan rechèch kou. Administratè a apwouve chak demann pou rantre.",
+    "courseAccessPrivateDesc": "Pou yon gwoup ki pote pwòp manm li yo. Pa nan lis. Moun rantre ak kòd klas la, lyen klas la oswa yon envitasyon.",
+    "courseAccessProtectedDesc": "Pou pwòp elèv yon edikatè, sitou minè. Pa nan lis. Elèv yo rantre ak kòd klas la, lyen klas la oswa yon envitasyon. Edikatè a deside si chak elèv ka rantre nan lòt kou, voye mesaj dirèk epi fè apèl. Se sèlman yon edikatè verifye ki ka fè yon kou Pwoteje, apati tablodbò edikatè a."
 }

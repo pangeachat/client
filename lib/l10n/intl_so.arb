@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-11-27 17:51:41.330755",
+    "@@last_modified": "2026-12-01 12:43:47.195838",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Ma awoodin inaan dirno inaad dhammaysay yoolalkaaga.",
     "whoCanJoin": "Yaa ku soo biiri kara?",
     "approvalRequired": "Oggolaansho ayaa loo baahan yahay",
-    "courseAccessPublicDesc": "Qof kastaa wuu heli karaa oo ku soo biiri karaa koorsadan.",
-    "courseAccessApprovalRequiredDesc": "Qof kastaa wuu heli karaa koorsadan oo wuxuu codsan karaa inuu ku soo biiro. Adiga ayaa ansixinaya codsi kasta.",
-    "courseAccessPrivateDesc": "Koorsada kama soo muuqato raadinta. Dadku waxay ku soo biiraan martiqaadkaaga ama koodhka koorsada.",
     "courseAccessCodeNote": "Ardayda leh koodhka koorsadaada ama martiqaadku waxay isla markiiba ku soo biiri karaan, wax kasta oo aad doorato.",
     "requireAnalyticsAccessSummary": "Ardaydu waxay kula wadaagaan horumarkooda waxbarasho marka ay ku soo biiraan.",
     "courseAccessProtected": "La ilaaliyay",
-    "courseAccessProtectedDesc": "Ardayda macallinka. Koorsadu waxay maamushaa xisaabaadkooda. Ka samee dashboardka macallinka."
+    "courseAccessPublicDesc": "Ardayda adduunka oo dhan. Qof walba waa soo dhawayn yahay. Waxaa lagu qoray raadinta koorsada. Qof walba wuu ku biiri karaa.",
+    "courseAccessApprovalRequiredDesc": "Ardayda isbaraneysa, iyadoo maamuluhu uu ansixinayo xubin kasta. Waxaa lagu qoray raadinta koorsada. Maamuluhu wuxuu ansixiyaa codsi kasta oo lagu soo biirayo.",
+    "courseAccessPrivateDesc": "Kooxda keensata xubnaheeda. Lama qorin. Dadku waxay ku soo biiraan koodka fasalka, isku xirka fasalka ama martiqaad.",
+    "courseAccessProtectedDesc": "Ardayda macallinka, gaar ahaan kuwa yaryar. Lama qorin. Ardaydu waxay ku soo biiraan koodka fasalka, isku xirka fasalka ama martiqaad. Macallinku wuxuu go'aansadaa in arday kasta uu ku biiri karo koorsooyin kale, uu diri karo fariimo toos ah oo uu wici karo. Kaliya macallin la xaqiijiyay ayaa koorsada ka dhigi kara mid la ilaaliyo, laga bilaabo dashboardka macallinka."
 }

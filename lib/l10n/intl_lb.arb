@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-11-27 17:51:36.853957",
+    "@@last_modified": "2026-12-01 12:43:37.207519",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Mir konnten net schécken, datt Dir Är Ziler ofgeschloss hutt.",
     "whoCanJoin": "Wie kann derbäi sinn?",
     "approvalRequired": "Zoustëmmung néideg",
-    "courseAccessPublicDesc": "Jidderee kann dëse Cours fannen a matmaachen.",
-    "courseAccessApprovalRequiredDesc": "Jidderee kann dëse Cours fannen a froen, fir matzemaachen. Dir stëmmt all Ufro zou.",
-    "courseAccessPrivateDesc": "De Cours erschéngt net an der Sich. D'Leit trieden iwwer Är Invitatioun oder de Cours-Code bäi.",
     "courseAccessCodeNote": "Studente mat Ärem Cours-Code oder enger Invitatioun kënne direkt matmaachen, egal wat Dir wielt.",
     "requireAnalyticsAccessSummary": "D'Studente deelen hire Léierfortschrëtt mat Iech, wann se bäitrieden.",
     "courseAccessProtected": "Geschützt",
-    "courseAccessProtectedDesc": "Fir d'Studente vun engem Educateur. De Cours geréiert hir Konten. Ariichten iwwer den Educateur-Dashboard."
+    "courseAccessPublicDesc": "Fir Schüler ronderëm d'Welt. Jiddereen ass wëllkomm. An der Cours-Sich opgelëscht. Jidderee kann derbäi kommen.",
+    "courseAccessApprovalRequiredDesc": "Fir Schüler, déi sech begéinen, wou den Admin all Member guttkennt. An der Cours-Sich opgelëscht. Den Admin stëmmt all Ufro zou, fir derbäi ze kommen.",
+    "courseAccessPrivateDesc": "Fir eng Grupp, déi hir eege Memberen matbréngt. Net opgelëscht. D'Leit komme mat dem Cours-Code, dem Cours-Link oder enger Invitatioun derbäi.",
+    "courseAccessProtectedDesc": "Fir d'Studente vun engem Educateur, besonnesch Mannerjäreger. Net opgelëscht. D'Studente komme mat dem Cours-Code, dem Cours-Link oder enger Invitatioun derbäi. Den Educateur entscheet, ob all Student aner Coursen derbäi kënnt, direkt Messagen schécken a riffe kann. Nëmmen e verifizéierten Educateur kann e Cours als geschützt markéieren, vum Educateur-Dashboard aus."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:31.810324",
+    "@@last_modified": "2026-12-01 12:43:25.703574",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10938,11 +10938,11 @@
     "endActivityClaimFailed": "Ni ne povis sendi, ke vi finis viajn celojn.",
     "whoCanJoin": "Kiu povas aliĝi?",
     "approvalRequired": "Aprobo necesa",
-    "courseAccessPublicDesc": "Ĉiu povas trovi kaj aliĝi al ĉi tiu kurso.",
-    "courseAccessApprovalRequiredDesc": "Ĉiu povas trovi ĉi tiun kurson kaj peti aliĝon. Vi aprobas ĉiun peton.",
-    "courseAccessPrivateDesc": "La kurso ne aperas en serĉo. Homoj aliĝas per via invito aŭ kurskodo.",
     "courseAccessCodeNote": "Studentoj kun via kurskodo aŭ invito povas aliĝi tuj, kion ajn vi elektas.",
     "requireAnalyticsAccessSummary": "Studentoj kunhavigas sian lernan progreson kun vi kiam ili aliĝas.",
     "courseAccessProtected": "Protektita",
-    "courseAccessProtectedDesc": "Por la propraj studentoj de edukisto. La kurso administras iliajn kontojn. Agordu el la edukista panelo."
+    "courseAccessPublicDesc": "Por lernantoj tra la mondo. Ĉiuj estas bonvenaj. Listigita en kursoserĉo. Ĉiu povas aliĝi.",
+    "courseAccessApprovalRequiredDesc": "Por lernantoj renkontiĝantaj, kun la administranto aprobanta ĉiun membron. Listigita en kursoserĉo. La administranto aprobas ĉiun aliĝpeton.",
+    "courseAccessPrivateDesc": "Por grupo kiu alportas siajn proprajn membrojn. Ne listigita. Homoj aliĝas per la klasokodo, la klasoligo aŭ invito.",
+    "courseAccessProtectedDesc": "Por la propraj studentoj de edukisto, precipe neplenaĝuloj. Ne listigita. Studentoj aliĝas per la klasokodo, la klasoligo aŭ invito. La edukisto decidas ĉu ĉiu studento povas aliĝi al aliaj kursoj, sendi rektajn mesaĝojn kaj fari vokojn. Nur kontrolita edukisto povas krei Protektitan kurson, el la edukista panelo."
 }

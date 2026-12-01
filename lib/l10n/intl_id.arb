@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:34.396979",
+    "@@last_modified": "2026-12-01 12:43:31.646806",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10072,11 +10072,11 @@
     "endActivityClaimFailed": "Kami tidak dapat mengirimkan bahwa Anda telah menyelesaikan tujuan Anda.",
     "whoCanJoin": "Siapa yang bisa bergabung?",
     "approvalRequired": "Persetujuan diperlukan",
-    "courseAccessPublicDesc": "Siapa pun dapat menemukan dan bergabung dengan kursus ini.",
-    "courseAccessApprovalRequiredDesc": "Siapa pun dapat menemukan kursus ini dan meminta untuk bergabung. Anda menyetujui setiap permintaan.",
-    "courseAccessPrivateDesc": "Kursus tidak muncul di pencarian. Orang-orang bergabung dengan undangan atau kode kursus Anda.",
     "courseAccessCodeNote": "Siswa dengan kode kursus atau undangan Anda dapat langsung bergabung, apa pun pilihan Anda.",
     "requireAnalyticsAccessSummary": "Siswa membagikan progres belajar mereka kepada Anda saat mereka bergabung.",
     "courseAccessProtected": "Terlindungi",
-    "courseAccessProtectedDesc": "Untuk siswa pengajar sendiri. Kursus mengelola akun mereka. Atur dari dasbor pengajar."
+    "courseAccessPublicDesc": "Untuk pelajar di seluruh dunia. Semua orang diterima. Terdaftar dalam pencarian kursus. Siapa pun bisa bergabung.",
+    "courseAccessApprovalRequiredDesc": "Untuk pelajar yang saling bertemu, dengan admin menyetujui setiap anggota. Terdaftar dalam pencarian kursus. Admin menyetujui setiap permintaan untuk bergabung.",
+    "courseAccessPrivateDesc": "Untuk grup yang membawa anggotanya sendiri. Tidak terdaftar. Orang-orang bergabung dengan kode kelas, tautan kelas, atau undangan.",
+    "courseAccessProtectedDesc": "Untuk siswa pendidik sendiri, terutama anak di bawah umur. Tidak terdaftar. Siswa bergabung dengan kode kelas, tautan kelas, atau undangan. Pendidik memutuskan apakah setiap siswa dapat bergabung dengan kursus lain, mengirim pesan langsung, dan melakukan panggilan. Hanya pendidik terverifikasi yang dapat membuat kursus Dilindungi, dari dasbor pendidik."
 }

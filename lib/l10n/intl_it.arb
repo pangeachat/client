@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:34.775811",
+    "@@last_modified": "2026-12-01 12:43:32.680515",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10072,11 +10072,11 @@
     "endActivityClaimFailed": "Non è stato possibile inviare il completamento dei tuoi obiettivi.",
     "whoCanJoin": "Chi può partecipare?",
     "approvalRequired": "Approvazione richiesta",
-    "courseAccessPublicDesc": "Chiunque può trovare e unirsi a questo corso.",
-    "courseAccessApprovalRequiredDesc": "Chiunque può trovare questo corso e chiedere di partecipare. Tu approvi ogni richiesta.",
-    "courseAccessPrivateDesc": "Il corso non appare nella ricerca. Le persone si uniscono con il tuo invito o codice corso.",
     "courseAccessCodeNote": "Gli studenti con il tuo codice corso o un invito possono partecipare immediatamente, qualunque sia la tua scelta.",
     "requireAnalyticsAccessSummary": "Gli studenti condividono i loro progressi di apprendimento con te quando si uniscono.",
     "courseAccessProtected": "Protetto",
-    "courseAccessProtectedDesc": "Per gli studenti di un educatore. Il corso gestisce i loro account. Configura dalla dashboard dell'educatore."
+    "courseAccessPublicDesc": "Per studenti di tutto il mondo. Tutti sono i benvenuti. Elencato nella ricerca dei corsi. Chiunque può partecipare.",
+    "courseAccessApprovalRequiredDesc": "Per studenti che si incontrano, con l'amministratore che approva ogni membro. Elencato nella ricerca dei corsi. L'amministratore approva ogni richiesta di partecipazione.",
+    "courseAccessPrivateDesc": "Per un gruppo che porta i propri membri. Non elencato. Le persone si uniscono con il codice della classe, il link della classe o un invito.",
+    "courseAccessProtectedDesc": "Per gli studenti di un educatore, in particolare i minori. Non elencato. Gli studenti si uniscono con il codice della classe, il link della classe o un invito. L'educatore decide se ogni studente può partecipare ad altri corsi, inviare messaggi diretti ed effettuare chiamate. Solo un educatore verificato può rendere un corso protetto, dalla dashboard dell'educatore."
 }

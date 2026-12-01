@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-11-27 17:51:41.860572",
+    "@@last_modified": "2026-12-01 12:43:47.904720",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Re sitilwe ho romela hore o qetile ditaelo tsa hao.",
     "whoCanJoin": "Ke bo-mang ba ka kenelang?",
     "approvalRequired": "Ho hlokahala tumello",
-    "courseAccessPublicDesc": "Mang kapa mang a ka fumana le ho kenela thupelo ena.",
-    "courseAccessApprovalRequiredDesc": "Mang kapa mang a ka fumana thupelo ena mme a kopa ho kenela. O amohela kopo ka 'ngoe.",
-    "courseAccessPrivateDesc": "Thupelo ha e hlahe lipatlisisong. Batho ba kenela ka memo ea hau kapa khoutu ea thupelo.",
     "courseAccessCodeNote": "Baithuti ba nang le khoutu ea thupelo ea hau kapa memo ba ka kenela hang-hang, ho sa tsotellehe hore na u khetha eng.",
     "requireAnalyticsAccessSummary": "Baithuti ba arolelana tsoelo-pele ea bona ea ho ithuta le uena ha ba kena.",
     "courseAccessProtected": "E Sirelelitsoe",
-    "courseAccessProtectedDesc": "Bakeng sa baithuti ba mosuoe. Thupelo e laola liakhaonto tsa bona. E hlophisoa ho tsoa ho dashboard ea mosuoe."
+    "courseAccessPublicDesc": "Bakeng sa baithuti lefatšeng ka bophara. E mong le e mong o amohelehile. E thathamisitsoe ho patlo ea lithuto. Mang kapa mang a ka ikopanya.",
+    "courseAccessApprovalRequiredDesc": "Bakeng sa baithuti ba kopanang, 'me motsamaisi a amohela setho ka seng. E thathamisitsoe ho patlo ea lithuto. Motsamaisi o amohela kopo e 'ngoe le e 'ngoe ea ho ikopanya.",
+    "courseAccessPrivateDesc": "Bakeng sa sehlopha se tlisang litho tsa sona. Ha e thathamisitsoe. Batho ba ikopanya ka khoutu ea sehlopha, sehokelo sa sehlopha kapa memo.",
+    "courseAccessProtectedDesc": "Bakeng sa baithuti ba mosuoe, haholo-holo bana ba banyenyane. Ha e thathamisitsoe. Baithuti ba ikopanya ka khoutu ea sehlopha, sehokelo sa sehlopha kapa memo. Mosuoe o etsa qeto ea hore na moithuti e mong le e mong a ka ikopanya le lithuto tse ling, a romelle melaetsa e tobileng le ho letsa. Ke mosuoe ea netefalitsoeng feela ea ka etsang hore thuto e sireletsoe, ho tsoa ho dashboard ea mosuoe."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-11-27 17:51:38.098299",
+    "@@last_modified": "2026-12-01 12:43:39.876822",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Kāore i taea te tuku i tō otinga i ō whāinga.",
     "whoCanJoin": "Ko wai ka uru mai?",
     "approvalRequired": "Me whakaae",
-    "courseAccessPublicDesc": "Ka taea e te tangata te kimi me te uru mai ki tēnei akoranga.",
-    "courseAccessApprovalRequiredDesc": "Ka taea e te tangata te kimi i tēnei akoranga me te tono kia uru mai. Māu e whakaae ia tono.",
-    "courseAccessPrivateDesc": "Kāore te akoranga e puta i te rapu. Ka uru mai ngā tāngata mā tō pōwhiri, mā te waehere akoranga rānei.",
     "courseAccessCodeNote": "Ka taea e ngā ākonga kei a rātou tō waehere akoranga, tō pōwhiri rānei te uru mai tonu, ahakoa te mea ka kōwhiria e koe.",
     "requireAnalyticsAccessSummary": "Ka tohatoha ngā ākonga i ō rātou tūnga ako ki a koe ina uru mai rātou.",
     "courseAccessProtected": "Tiakina",
-    "courseAccessProtectedDesc": "Mō ngā ākonga a te kaiwhakaako ake. Mā te akoranga e whakahaere ā rātou pūkete. Whakaritea mai i te papatohu kaiwhakaako."
+    "courseAccessPublicDesc": "Mō ngā ākonga huri noa i te ao. E pōwhiritia ana te katoa. Kua rārangihia ki te rapu akoranga. Ka taea e te tangata te uru mai.",
+    "courseAccessApprovalRequiredDesc": "Mō ngā ākonga e tūtaki ana ki a rātou anō, me te kaiwhakahaere e whakaae ana ki ia mema. Kua rārangihia ki te rapu akoranga. Ka whakaae te kaiwhakahaere ki ia tono kia uru mai.",
+    "courseAccessPrivateDesc": "Mō tētahi rōpū e kawe mai ana i ōna ake mema. Kāore i te rārangihia. Ka uru mai ngā tāngata mā te waehere akomanga, te hononga akomanga, te pōwhiri rānei.",
+    "courseAccessProtectedDesc": "Mō ngā ākonga ake a te kaiwhakaako, ngā tamariki nohinohi rawa. Kāore i te rārangihia. Ka uru mai ngā ākonga mā te waehere akomanga, te hononga akomanga, te pōwhiri rānei. Ka whakatau te kaiwhakaako mena ka taea e ia ākonga te uru atu ki ētahi atu akoranga, te tuku karere tūmataiti me te waea. Ko te kaiwhakaako kua whakamanahia anake ka taea te hanga i tētahi akoranga kia Tiakina, mai i te papatohu kaiwhakaako."
 }

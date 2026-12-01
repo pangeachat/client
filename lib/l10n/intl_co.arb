@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-11-27 17:51:30.931503",
+    "@@last_modified": "2026-12-01 12:43:24.043019",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Ùn pudemu micca mandà chì avete finitu i vostri scopi.",
     "whoCanJoin": "Quale pò unisce?",
     "approvalRequired": "Appruvazione necessaria",
-    "courseAccessPublicDesc": "Qualsiasi persona pò truvà è unisce à stu corsu.",
-    "courseAccessApprovalRequiredDesc": "Qualsiasi persona pò truvà stu corsu è dumandà d'unisce. Voi appruvate ogni dumanda.",
-    "courseAccessPrivateDesc": "U corsu ùn cumparisce micca in a ricerca. A ghjente si unisce cù u vostru invitu o codice di corsu.",
     "courseAccessCodeNote": "I studienti cù u vostru codice di corsu o un invitu ponu unisce subitu, qualunque sia a vostra scelta.",
     "requireAnalyticsAccessSummary": "I studienti sparteranu i so prugressi d'apprendimentu cun voi quandu si uniscenu.",
     "courseAccessProtected": "Prutettu",
-    "courseAccessProtectedDesc": "Per i studienti di un educatore. U corsu gestisce i so conti. Cunfigurate da u dashboard di l'educatore."
+    "courseAccessPublicDesc": "Per i studienti di u mondu sanu. Tutti sò benvenuti. Listatu in a ricerca di corsi. Qualsiasi pò unisce.",
+    "courseAccessApprovalRequiredDesc": "Per i studienti chì si scontranu, cù l'amministratore chì appruva ogni membru. Listatu in a ricerca di corsi. L'amministratore appruva ogni dumanda di unisce.",
+    "courseAccessPrivateDesc": "Per un gruppu chì porta i so membri. Micca listatu. A ghjente si unisce cù u codice di a classa, u ligame di a classa o un invitu.",
+    "courseAccessProtectedDesc": "Per i studienti di un educatore, in particulare i minori. Micca listatu. I studienti si uniscenu cù u codice di a classa, u ligame di a classa o un invitu. L'educatore decide se ogni studiente pò unisce à altri corsi, mandà messaghji diretti è fà chjamate. Solu un educatore verificatu pò fà un corsu Prutettu, da u dashboard di l'educatore."
 }

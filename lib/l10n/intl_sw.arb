@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-11-27 17:51:41.574232",
+    "@@last_modified": "2026-12-01 12:43:47.213238",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Hatukuweza kutuma kwamba umemaliza malengo yako.",
     "whoCanJoin": "Nani anaweza kujiunga?",
     "approvalRequired": "Idhini inahitajika",
-    "courseAccessPublicDesc": "Mtu yeyote anaweza kupata na kujiunga na kozi hii.",
-    "courseAccessApprovalRequiredDesc": "Mtu yeyote anaweza kupata kozi hii na kuomba kujiunga. Unaidhinisha kila ombi.",
-    "courseAccessPrivateDesc": "Kozi haionekani kwenye utafutaji. Watu hujiunga kwa mwaliko wako au msimbo wa kozi.",
     "courseAccessCodeNote": "Wanafunzi walio na msimbo wako wa kozi au mwaliko wanaweza kujiunga mara moja, bila kujali unachochagua.",
     "requireAnalyticsAccessSummary": "Wanafunzi hushiriki maendeleo yao ya kujifunza nawe wanapojiunga.",
     "courseAccessProtected": "Imelindwa",
-    "courseAccessProtectedDesc": "Kwa wanafunzi wa mwalimu mwenyewe. Kozi inasimamia akaunti zao. Weka kutoka kwenye dashibodi ya mwalimu."
+    "courseAccessPublicDesc": "Kwa wanafunzi kote ulimwenguni. Kila mtu anakaribishwa. Imeorodheshwa katika utafutaji wa kozi. Mtu yeyote anaweza kujiunga.",
+    "courseAccessApprovalRequiredDesc": "Kwa wanafunzi wanaokutana, huku msimamizi akiidhinisha kila mwanachama. Imeorodheshwa katika utafutaji wa kozi. Msimamizi anaidhinisha kila ombi la kujiunga.",
+    "courseAccessPrivateDesc": "Kwa kikundi kinacholeta wanachama wake. Haijaorodheshwa. Watu hujiunga na msimbo wa darasa, kiungo cha darasa au mwaliko.",
+    "courseAccessProtectedDesc": "Kwa wanafunzi wa mwalimu mwenyewe, hasa watoto wadogo. Haijaorodheshwa. Wanafunzi hujiunga na msimbo wa darasa, kiungo cha darasa au mwaliko. Mwalimu anaamua kama kila mwanafunzi anaweza kujiunga na kozi zingine, kutuma ujumbe wa moja kwa moja na kupiga simu. Ni mwalimu aliyethibitishwa tu ndiye anayeweza kufanya kozi kuwa Imelindwa, kutoka kwenye dashibodi ya mwalimu."
 }

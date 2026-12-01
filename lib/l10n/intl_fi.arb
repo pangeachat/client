@@ -3502,7 +3502,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-11-27 17:51:32.217649",
+    "@@last_modified": "2026-12-01 12:43:26.675070",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10036,11 +10036,11 @@
     "endActivityClaimFailed": "Emme voineet lähettää tietoa tavoitteiden suorittamisesta.",
     "whoCanJoin": "Kuka voi liittyä?",
     "approvalRequired": "Hyväksyntä vaaditaan",
-    "courseAccessPublicDesc": "Kuka tahansa voi löytää ja liittyä tälle kurssille.",
-    "courseAccessApprovalRequiredDesc": "Kuka tahansa voi löytää tämän kurssin ja pyytää liittymistä. Hyväksyt jokaisen pyynnön.",
-    "courseAccessPrivateDesc": "Kurssi ei näy haussa. Ihmiset liittyvät kutsullasi tai kurssikoodillasi.",
     "courseAccessCodeNote": "Opiskelijat, joilla on kurssikoodisi tai kutsu, voivat liittyä heti, riippumatta valinnastasi.",
     "requireAnalyticsAccessSummary": "Oppilaat jakavat oppimisen edistymisensä kanssasi liittyessään.",
     "courseAccessProtected": "Suojattu",
-    "courseAccessProtectedDesc": "Opettajan omille opiskelijoille. Kurssi hallinnoi heidän tilejään. Määritä opettajan hallintapaneelista."
+    "courseAccessPublicDesc": "Oppijoille ympäri maailmaa. Kaikki ovat tervetulleita. Listattu kurssihaussa. Kuka tahansa voi liittyä.",
+    "courseAccessApprovalRequiredDesc": "Oppijoille, jotka tapaavat toisiaan, ja järjestelmänvalvoja hyväksyy jokaisen jäsenen. Listattu kurssihaussa. Järjestelmänvalvoja hyväksyy jokaisen liittymispyynnön.",
+    "courseAccessPrivateDesc": "Ryhmälle, joka tuo omat jäsenensä. Ei listattu. Ihmiset liittyvät luokkakoodilla, luokkalinkillä tai kutsulla.",
+    "courseAccessProtectedDesc": "Opettajan omille opiskelijoille, erityisesti alaikäisille. Ei listattu. Opiskelijat liittyvät luokkakoodilla, luokkalinkillä tai kutsulla. Opettaja päättää, voiko jokainen opiskelija liittyä muille kursseille, lähettää suoria viestejä ja soittaa puheluita. Vain vahvistettu opettaja voi tehdä kurssista suojatun opettajan hallintapaneelista."
 }

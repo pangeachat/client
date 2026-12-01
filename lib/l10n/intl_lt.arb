@@ -2943,7 +2943,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-11-27 17:51:37.122351",
+    "@@last_modified": "2026-12-01 12:43:36.942979",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10774,11 +10774,11 @@
     "endActivityClaimFailed": "Nepavyko išsiųsti informacijos, kad įvykdėte savo tikslus.",
     "whoCanJoin": "Kas gali prisijungti?",
     "approvalRequired": "Reikalingas patvirtinimas",
-    "courseAccessPublicDesc": "Kiekvienas gali rasti ir prisijungti prie šio kurso.",
-    "courseAccessApprovalRequiredDesc": "Kiekvienas gali rasti šį kursą ir paprašyti prisijungti. Jūs patvirtinate kiekvieną užklausą.",
-    "courseAccessPrivateDesc": "Kursas nerodomas paieškoje. Žmonės prisijungia naudodami jūsų kvietimą arba kurso kodą.",
     "courseAccessCodeNote": "Studentai, turintys jūsų kurso kodą arba kvietimą, gali prisijungti iš karto, kad ir ką pasirinktumėte.",
     "requireAnalyticsAccessSummary": "Mokiniai prisijungę dalijasi su jumis savo mokymosi pažanga.",
     "courseAccessProtected": "Apsaugotas",
-    "courseAccessProtectedDesc": "Skirta pedagogo studentams. Kursas tvarko jų paskyras. Nustatoma pedagogo prietaisų skydelyje."
+    "courseAccessPublicDesc": "Mokiniams visame pasaulyje. Visi laukiami. Įtraukta į kursų paiešką. Prisijungti gali bet kas.",
+    "courseAccessApprovalRequiredDesc": "Mokiniams, kurie susitinka vieni su kitais, o administratorius patvirtina kiekvieną narį. Įtraukta į kursų paiešką. Administratorius patvirtina kiekvieną prisijungimo užklausą.",
+    "courseAccessPrivateDesc": "Grupei, kuri atsiveda savo narius. Neįtraukta į sąrašą. Žmonės prisijungia naudodami klasės kodą, klasės nuorodą arba kvietimą.",
+    "courseAccessProtectedDesc": "Skirta paties pedagogo mokiniams, ypač nepilnamečiams. Neįtraukta į sąrašą. Mokiniai prisijungia naudodami klasės kodą, klasės nuorodą arba kvietimą. Pedagogas sprendžia, ar kiekvienas mokinys gali prisijungti prie kitų kursų, siųsti tiesiogines žinutes ir skambinti. Tik patvirtintas pedagogas gali sukurti apsaugotą kursą iš pedagogo prietaisų skydelio."
 }

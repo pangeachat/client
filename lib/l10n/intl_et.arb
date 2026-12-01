@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-11-27 17:51:32.341210",
+    "@@last_modified": "2026-12-01 12:43:26.617038",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -9996,11 +9996,11 @@
     "endActivityClaimFailed": "Me ei saanud saata teadet, et oled oma eesmärgid täitnud.",
     "whoCanJoin": "Kes saab liituda?",
     "approvalRequired": "Vajalik on heakskiit",
-    "courseAccessPublicDesc": "Igaüks saab selle kursuse leida ja sellega liituda.",
-    "courseAccessApprovalRequiredDesc": "Igaüks saab selle kursuse leida ja liitumist paluda. Teie kinnitate iga taotluse.",
-    "courseAccessPrivateDesc": "Kursus ei ilmu otsingus. Inimesed liituvad sinu kutse või kursuse koodiga.",
     "courseAccessCodeNote": "Õpilased, kellel on teie kursuse kood või kutse, saavad kohe liituda, olenemata teie valikust.",
     "requireAnalyticsAccessSummary": "Õpilased jagavad sinuga oma õppimise edenemist, kui nad liituvad.",
     "courseAccessProtected": "Kaitstud",
-    "courseAccessProtectedDesc": "Õpetaja enda õpilastele. Kursus haldab nende kontosid. Seadistatakse õpetaja juhtpaneelilt."
+    "courseAccessPublicDesc": "Õppijatele üle maailma. Kõik on teretulnud. Kursuseotsingus nähtav. Igaüks saab liituda.",
+    "courseAccessApprovalRequiredDesc": "Õppijatele, kes kohtuvad üksteisega, administraator kinnitab iga liikme. Kursuseotsingus nähtav. Administraator kinnitab iga liitumistaotluse.",
+    "courseAccessPrivateDesc": "Grupile, mis toob kaasa oma liikmed. Ei ole nimekirjas. Inimesed liituvad klassikoodi, klassilingi või kutsega.",
+    "courseAccessProtectedDesc": "Õpetaja enda õpilastele, eriti alaealistele. Ei ole nimekirjas. Õpilased liituvad klassikoodi, klassilingi või kutsega. Õpetaja otsustab, kas iga õpilane saab liituda teiste kursustega, saata otsesõnumeid ja helistada. Ainult kinnitatud õpetaja saab õpetaja juhtpaneelilt kursuse kaitstuks muuta."
 }

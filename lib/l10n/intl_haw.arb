@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-11-27 17:51:33.561439",
+    "@@last_modified": "2026-12-01 12:43:30.446439",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "ʻAʻole hiki iā mākou ke hoʻouna ua hoʻopau ʻoe i kāu mau pahuhopu.",
     "whoCanJoin": "ʻO wai ka mea hiki ke komo?",
     "approvalRequired": "Pono ka ʻae ʻana",
-    "courseAccessPublicDesc": "Hiki i kekahi ke loaʻa a komo i kēia papa.",
-    "courseAccessApprovalRequiredDesc": "Hiki i kekahi ke loaʻa i kēia papa a noi e komo. Nāu e ʻae i kēlā me kēia noi.",
-    "courseAccessPrivateDesc": "ʻAʻole ʻike ʻia ka papa ma ka huli. Hoʻohui ka poʻe me kāu kono a i ʻole code papa.",
     "courseAccessCodeNote": "Hiki i nā haumāna me kāu code papa a i ʻole he kono ke komo koke, ʻoiai ke koho āu.",
     "requireAnalyticsAccessSummary": "Kaʻana like nā haumāna i ko lākou holomua aʻo me ʻoe ke komo lākou.",
     "courseAccessProtected": "Mālama ʻia",
-    "courseAccessProtectedDesc": "No nā haumāna ponoʻī o ke kumu aʻo. Hoʻokele ka papa i kā lākou moʻokāki. Hoʻonohonoho mai ka dashboard o ke kumu aʻo."
+    "courseAccessPublicDesc": "No nā haumāna a puni ka honua. Hoʻokipa ʻia nā mea a pau. Hoʻopaʻa inoa ʻia ma ka huli papa. Hiki i kekahi ke komo.",
+    "courseAccessApprovalRequiredDesc": "No nā haumāna e hui ana kekahi i kekahi, me ka luna hoʻomalu e ʻae ana i kēlā me kēia lālā. Hoʻopaʻa inoa ʻia ma ka huli papa. Na ka luna hoʻomalu e ʻae i kēlā me kēia noi e komo.",
+    "courseAccessPrivateDesc": "No kahi hui e lawe mai ana i kona mau lālā ponoʻī. ʻAʻole i hoʻopaʻa inoa ʻia. Komo nā kānaka me ke code papa, ka loulou papa, a i ʻole he kono.",
+    "courseAccessProtectedDesc": "No nā haumāna ponoʻī o ke kumu aʻo, ʻoi aku ka poʻe ʻōpio. ʻAʻole i hoʻopaʻa inoa ʻia. Komo nā haumāna me ke code papa, ka loulou papa, a i ʻole he kono. Na ke kumu aʻo e hoʻoholo inā hiki i kēlā me kēia haumāna ke komo i nā papa ʻē aʻe, hoʻouna i nā leka pololei, a kelepona. Hiki i ke kumu aʻo i hōʻoia ʻia ke hana i kahi papa i pale ʻia, mai ka papa hoʻokele kumu aʻo."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-11-27 17:51:44.291969",
+    "@@last_modified": "2026-12-01 12:43:51.652765",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Asikwazanga ukuthumela ukuthi usuqedile imigomo yakho.",
     "whoCanJoin": "Obani abangajoyina?",
     "approvalRequired": "Kudingeka imvume",
-    "courseAccessPublicDesc": "Noma ubani angathola futhi ajoyine le khosi.",
-    "courseAccessApprovalRequiredDesc": "Noma ubani angathola le khosi futhi acele ukuyijoyina. Uvumela isicelo ngasinye.",
-    "courseAccessPrivateDesc": "Le khosi ayiveli ekusesheni. Abantu bajoyina ngesimemo sakho noma ikhodi yekhosi.",
     "courseAccessCodeNote": "Abafundi abanekhodi yekhosi yakho noma isimemo bangajoyina ngokushesha, noma ngabe ukhetha ini.",
     "requireAnalyticsAccessSummary": "Abafundi babelana ngenqubekelaphambili yabo yokufunda nawe uma bejoyina.",
     "courseAccessProtected": "Ivikeliwe",
-    "courseAccessProtectedDesc": "Okwabafundi bomfundisi. Ikhosi iphethe ama-akhawunti abo. Setha kusuka kudeshibhodi yomfundisi."
+    "courseAccessPublicDesc": "Okwabafundi emhlabeni wonke. Wonke umuntu wamukelekile. Kubalwe ekusesheni kwezifundo. Noma ubani angajoyina.",
+    "courseAccessApprovalRequiredDesc": "Okwabafundi abahlangana bodwa, nomphathi ogunyaza ilungu ngalinye. Kubalwe ekusesheni kwezifundo. Umphathi ugunyaza isicelo ngasinye sokujoyina.",
+    "courseAccessPrivateDesc": "Oweqembu eliletha amalungu alo. Akubalwe. Abantu bajoyina ngekhodi yekilasi, isixhumanisi sekilasi noma isimemo.",
+    "courseAccessProtectedDesc": "Okwabafundi bomfundisi, ikakhulukazi abancane. Akubalwe. Abafundi bajoyina ngekhodi yekilasi, isixhumanisi sekilasi noma isimemo. Umfundisi unquma ukuthi umfundi ngamunye angajoyina yini ezinye izifundo, athumele imilayezo eqondile futhi enze izingcingo. Umfundisi oqinisekisiwe kuphela ongenza isifundo Sivikelekile, kusuka kudeshibhodi yomfundisi."
 }

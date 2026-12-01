@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-11-27 17:51:37.753874",
+    "@@last_modified": "2026-12-01 12:43:39.253522",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Kami tidak dapat menghantar bahawa anda telah menyelesaikan matlamat anda.",
     "whoCanJoin": "Siapa yang boleh sertai?",
     "approvalRequired": "Kelulusan diperlukan",
-    "courseAccessPublicDesc": "Sesiapa sahaja boleh mencari dan menyertai kursus ini.",
-    "courseAccessApprovalRequiredDesc": "Sesiapa sahaja boleh mencari kursus ini dan meminta untuk menyertai. Anda meluluskan setiap permintaan.",
-    "courseAccessPrivateDesc": "Kursus ini tidak muncul dalam carian. Orang ramai menyertai dengan jemputan atau kod kursus anda.",
     "courseAccessCodeNote": "Pelajar dengan kod kursus anda atau jemputan boleh menyertai serta-merta, walau apa pun yang anda pilih.",
     "requireAnalyticsAccessSummary": "Pelajar berkongsi kemajuan pembelajaran mereka dengan anda apabila mereka menyertai.",
     "courseAccessProtected": "Dilindungi",
-    "courseAccessProtectedDesc": "Untuk pelajar pendidik sendiri. Kursus ini menguruskan akaun mereka. Sediakan dari papan pemuka pendidik."
+    "courseAccessPublicDesc": "Untuk pelajar di seluruh dunia. Semua dialu-alukan. Disenaraikan dalam carian kursus. Sesiapa sahaja boleh menyertai.",
+    "courseAccessApprovalRequiredDesc": "Untuk pelajar yang bertemu antara satu sama lain, dengan pentadbir meluluskan setiap ahli. Disenaraikan dalam carian kursus. Pentadbir meluluskan setiap permintaan untuk menyertai.",
+    "courseAccessPrivateDesc": "Untuk kumpulan yang membawa ahlinya sendiri. Tidak disenaraikan. Orang ramai menyertai dengan kod kelas, pautan kelas atau jemputan.",
+    "courseAccessProtectedDesc": "Untuk pelajar pendidik sendiri, terutamanya kanak-kanak di bawah umur. Tidak disenaraikan. Pelajar menyertai dengan kod kelas, pautan kelas atau jemputan. Pendidik memutuskan sama ada setiap pelajar boleh menyertai kursus lain, menghantar mesej langsung dan membuat panggilan. Hanya pendidik yang disahkan boleh menjadikan kursus Dilindungi, daripada papan pemuka pendidik."
 }

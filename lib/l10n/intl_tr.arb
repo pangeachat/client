@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-11-27 17:51:42.368809",
+    "@@last_modified": "2026-12-01 12:43:48.168223",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10297,11 +10297,11 @@
     "endActivityClaimFailed": "Hedeflerini bitirdiğini gönderemedik.",
     "whoCanJoin": "Kimler katılabilir?",
     "approvalRequired": "Onay gerekli",
-    "courseAccessPublicDesc": "Herkes bu kursu bulabilir ve katılabilir.",
-    "courseAccessApprovalRequiredDesc": "Herkes bu kursu bulabilir ve katılma isteği gönderebilir. Her isteği siz onaylarsınız.",
-    "courseAccessPrivateDesc": "Kurs aramalarda görünmez. Kişiler davetiyenizle veya kurs kodunuzla katılır.",
     "courseAccessCodeNote": "Kurs kodunuz veya davetiyeniz olan öğrenciler, ne seçerseniz seçin, hemen katılabilirler.",
     "requireAnalyticsAccessSummary": "Öğrenciler katıldıklarında öğrenme ilerlemelerini sizinle paylaşır.",
     "courseAccessProtected": "Korumalı",
-    "courseAccessProtectedDesc": "Bir eğitimcinin kendi öğrencileri için. Kurs, hesaplarını yönetir. Eğitimci panosundan ayarlanır."
+    "courseAccessPublicDesc": "Dünyanın dört bir yanındaki öğrenciler için. Herkes hoş geldi. Kurs aramasında listelenir. Herkes katılabilir.",
+    "courseAccessApprovalRequiredDesc": "Birbirleriyle tanışan öğrenciler için, yönetici her üyeyi onaylar. Kurs aramasında listelenir. Yönetici her katılım isteğini onaylar.",
+    "courseAccessPrivateDesc": "Kendi üyelerini getiren bir grup için. Listelenmez. Kişiler sınıf kodu, sınıf bağlantısı veya davetle katılır.",
+    "courseAccessProtectedDesc": "Bir eğitimcinin kendi öğrencileri için, özellikle reşit olmayanlar. Listelenmez. Öğrenciler sınıf kodu, sınıf bağlantısı veya davetle katılır. Eğitimci, her öğrencinin diğer kurslara katılıp katılamayacağına, doğrudan mesaj gönderip gönderemeyeceğine ve arama yapıp yapamayacağına karar verir. Yalnızca doğrulanmış bir eğitimci, eğitimci panosundan Korumalı bir kurs oluşturabilir."
 }

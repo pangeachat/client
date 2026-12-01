@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-27 17:51:41.779061",
+    "@@last_modified": "2026-12-01 12:43:46.419500",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -10942,11 +10942,11 @@
     "endActivityClaimFailed": "Nismo mogli da pošaljemo da si završio/la svoje ciljeve.",
     "whoCanJoin": "Ko se može pridružiti?",
     "approvalRequired": "Potrebno odobrenje",
-    "courseAccessPublicDesc": "Svako može pronaći i pridružiti se ovom kursu.",
-    "courseAccessApprovalRequiredDesc": "Svako može pronaći ovaj kurs i zatražiti pridruživanje. Vi odobravate svaki zahtev.",
-    "courseAccessPrivateDesc": "Kurs se ne pojavljuje u pretrazi. Ljudi se pridružuju putem vaše pozivnice ili koda kursa.",
     "courseAccessCodeNote": "Studenti sa vašim kodom kursa ili pozivnicom mogu se odmah pridružiti, bez obzira na vaš izbor.",
     "requireAnalyticsAccessSummary": "Učenici dele svoj napredak u učenju sa vama kada se pridruže.",
     "courseAccessProtected": "Zaštićeno",
-    "courseAccessProtectedDesc": "Za učenike edukatora. Kurs upravlja njihovim nalozima. Podešava se sa kontrolne table edukatora."
+    "courseAccessPublicDesc": "Za učenike širom sveta. Svi su dobrodošli. Navedeno u pretrazi kurseva. Svako se može pridružiti.",
+    "courseAccessApprovalRequiredDesc": "Za učenike koji se međusobno upoznaju, uz odobrenje administratora za svakog člana. Navedeno u pretrazi kurseva. Administrator odobrava svaki zahtev za pridruživanje.",
+    "courseAccessPrivateDesc": "Za grupu koja dovodi sopstvene članove. Nije navedeno. Ljudi se pridružuju pomoću koda za kurs, linka za kurs ili pozivnice.",
+    "courseAccessProtectedDesc": "Za učenike samog edukatora, posebno maloletnike. Nije navedeno. Učenici se pridružuju pomoću koda za kurs, linka za kurs ili pozivnice. Edukator odlučuje da li svaki učenik može da se pridruži drugim kursevima, šalje direktne poruke i obavlja pozive. Samo verifikovani edukator može da napravi zaštićeni kurs, sa kontrolne table edukatora."
 }

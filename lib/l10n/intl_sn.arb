@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-11-27 17:51:40.796636",
+    "@@last_modified": "2026-12-01 12:43:45.754466",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Hatina kukwanisa kutumira kuti wapedza zvinangwa zvako.",
     "whoCanJoin": "Ndiani anogona kujoina?",
     "approvalRequired": "Kubvumidzwa kunodiwa",
-    "courseAccessPublicDesc": "Chero ani zvake anogona kuwana nekujoina kosi iyi.",
-    "courseAccessApprovalRequiredDesc": "Chero ani zvake anogona kuwana kosi iyi uye kukumbira kujoina. Iwe unobvumidza chikumbiro chimwe nechimwe.",
-    "courseAccessPrivateDesc": "Kosi yacho haiwanikwe pakutsvaga. Vanhu vanobatana nekukoka kwako kana kodhi yekosi.",
     "courseAccessCodeNote": "Vadzidzi vane kodhi yako yekosi kana kokero vanogona kujoina ipapo ipapo, chero chaunosarudza.",
     "requireAnalyticsAccessSummary": "Vadzidzi vanogovana newe kufambira mberi kwavo pakudzidza pavanopinda.",
     "courseAccessProtected": "Yakachengetedzwa",
-    "courseAccessProtectedDesc": "Yevadzidzi vemudzidzisi. Kosi inotonga maakaunti avo. Gadza kubva kudeshibhodhi remudzidzisi."
+    "courseAccessPublicDesc": "Kune vadzidzi pasi rese. Wese anogamuchirwa. Yakanyorwa mukutsvaga kwekosi. Chero ani anogona kujoina.",
+    "courseAccessApprovalRequiredDesc": "Kune vadzidzi vanosangana, nemutungamiriri achibvumidza nhengo imwe neimwe. Yakanyorwa mukutsvaga kwekosi. Mutungamiriri anobvumidza chikumbiro chega chega chekujoina.",
+    "courseAccessPrivateDesc": "Kune boka rinounza nhengo dzaro. Haina kunyorwa. Vanhu vanojoina nekodhi yekirasi, link yekirasi kana kukoka.",
+    "courseAccessProtectedDesc": "Kune vadzidzi vemudzidzisi, kunyanya vana vadiki. Haina kunyorwa. Vadzidzi vanojoina nekodhi yekirasi, link yekirasi kana kukoka. Mudzidzisi anosarudza kana mudzidzi wega wega achigona kujoina dzimwe kosi, kutumira mameseji akananga uye kufona. Mudzidzisi akasimbiswa chete ndiye anogona kugadzira kosi yakachengetedzwa, kubva padashboard remudzidzisi."
 }

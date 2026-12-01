@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-11-27 17:51:31.704003",
+    "@@last_modified": "2026-12-01 12:43:25.690890",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8228,11 +8228,11 @@
     "endActivityClaimFailed": "No pudimos enviar que terminaste tus metas.",
     "whoCanJoin": "¿Quién puede unirse?",
     "approvalRequired": "Se requiere aprobación",
-    "courseAccessPublicDesc": "Cualquiera puede encontrar y unirse a este curso.",
-    "courseAccessApprovalRequiredDesc": "Cualquiera puede encontrar este curso y solicitar unirse. Tú apruebas cada solicitud.",
-    "courseAccessPrivateDesc": "El curso no aparece en las búsquedas. Los usuarios se unen con tu invitación o código de curso.",
     "courseAccessCodeNote": "Los estudiantes con tu código de curso o una invitación pueden unirse de inmediato, elijas lo que elijas.",
     "requireAnalyticsAccessSummary": "Los estudiantes comparten su progreso de aprendizaje contigo cuando se unen.",
     "courseAccessProtected": "Protegido",
-    "courseAccessProtectedDesc": "Para los propios estudiantes de un educador. El curso gestiona sus cuentas. Se configura desde el panel del educador."
+    "courseAccessPublicDesc": "Para estudiantes de todo el mundo. Todos son bienvenidos. Aparece en la búsqueda de cursos. Cualquiera puede unirse.",
+    "courseAccessApprovalRequiredDesc": "Para estudiantes que se conocen, con el administrador aprobando a cada miembro. Aparece en la búsqueda de cursos. El administrador aprueba cada solicitud para unirse.",
+    "courseAccessPrivateDesc": "Para un grupo que trae a sus propios miembros. No aparece en la lista. Las personas se unen con el código de clase, el enlace de clase o una invitación.",
+    "courseAccessProtectedDesc": "Para los propios estudiantes de un educador, especialmente menores. No aparece en la lista. Los estudiantes se unen con el código de clase, el enlace de clase o una invitación. El educador decide si cada estudiante puede unirse a otros cursos, enviar mensajes directos y hacer llamadas. Solo un educador verificado puede hacer que un curso sea Protegido, desde el panel del educador."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-11-27 17:51:39.310698",
+    "@@last_modified": "2026-12-01 12:43:42.429025",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10084,11 +10084,11 @@
     "endActivityClaimFailed": "Nie udało nam się wysłać informacji o ukończeniu Twoich celów.",
     "whoCanJoin": "Kto może dołączyć?",
     "approvalRequired": "Wymagana zgoda",
-    "courseAccessPublicDesc": "Każdy może znaleźć ten kurs i dołączyć do niego.",
-    "courseAccessApprovalRequiredDesc": "Każdy może znaleźć ten kurs i poprosić o dołączenie. Ty zatwierdzasz każde zgłoszenie.",
-    "courseAccessPrivateDesc": "Kurs nie pojawia się w wyszukiwarce. Użytkownicy dołączają za pomocą Twojego zaproszenia lub kodu kursu.",
     "courseAccessCodeNote": "Uczniowie z Twoim kodem kursu lub zaproszeniem mogą dołączyć od razu, niezależnie od Twojego wyboru.",
     "requireAnalyticsAccessSummary": "Uczniowie udostępniają Ci swoje postępy w nauce, gdy dołączają.",
     "courseAccessProtected": "Chroniony",
-    "courseAccessProtectedDesc": "Dla uczniów danego nauczyciela. Kurs zarządza ich kontami. Konfiguracja z panelu nauczyciela."
+    "courseAccessPublicDesc": "Dla uczących się z całego świata. Wszyscy są mile widziani. Widoczny w wyszukiwarce kursów. Każdy może dołączyć.",
+    "courseAccessApprovalRequiredDesc": "Dla uczących się, którzy chcą się poznać, z administratorem zatwierdzającym każdego członka. Widoczny w wyszukiwarce kursów. Administrator zatwierdza każde prośby o dołączenie.",
+    "courseAccessPrivateDesc": "Dla grupy, która sama zaprasza swoich członków. Niewidoczny. Ludzie dołączają za pomocą kodu klasy, linku do klasy lub zaproszenia.",
+    "courseAccessProtectedDesc": "Dla własnych uczniów nauczyciela, zwłaszcza nieletnich. Niewidoczny. Uczniowie dołączają za pomocą kodu klasy, linku do klasy lub zaproszenia. Nauczyciel decyduje, czy każdy uczeń może dołączyć do innych kursów, wysyłać bezpośrednie wiadomości i wykonywać połączenia. Tylko zweryfikowany nauczyciel może utworzyć kurs chroniony z panelu nauczyciela."
 }

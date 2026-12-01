@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-11-27 17:51:30.626337",
+    "@@last_modified": "2026-12-01 12:43:22.399445",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Ons kon nie stuur dat jy jou doelwitte voltooi het nie.",
     "whoCanJoin": "Wie kan aansluit?",
     "approvalRequired": "Goedkeuring benodig",
-    "courseAccessPublicDesc": "Enigeen kan hierdie kursus vind en aansluit.",
-    "courseAccessApprovalRequiredDesc": "Enigeen kan hierdie kursus vind en vra om aan te sluit. Jy keur elke versoek goed.",
-    "courseAccessPrivateDesc": "Die kursus verskyn nie in soektogte nie. Mense sluit aan met jou uitnodiging of kursuskode.",
     "courseAccessCodeNote": "Studente met jou kursuskode of 'n uitnodiging kan dadelik aansluit, wat jy ook al kies.",
     "requireAnalyticsAccessSummary": "Studente deel hul leervordering met jou wanneer hulle aansluit.",
     "courseAccessProtected": "Beskermd",
-    "courseAccessProtectedDesc": "Vir 'n opvoeder se eie studente. Die kursus bestuur hul rekeninge. Stel op vanaf die opvoeder-kontroleskerm."
+    "courseAccessPublicDesc": "Vir leerders regoor die wêreld. Almal is welkom. Gelys in kursussoektog. Enigiemand kan aansluit.",
+    "courseAccessApprovalRequiredDesc": "Vir leerders wat mekaar ontmoet, met die administrateur wat elke lid goedkeur. Gelys in kursussoektog. Die administrateur keur elke versoek om aan te sluit goed.",
+    "courseAccessPrivateDesc": "Vir 'n groep wat sy eie lede saambring. Nie gelys nie. Mense sluit aan met die klaskode, die klas-skakel of 'n uitnodiging.",
+    "courseAccessProtectedDesc": "Vir 'n opvoeder se eie studente, veral minderjariges. Nie gelys nie. Studente sluit aan met die klaskode, die klas-skakel of 'n uitnodiging. Die opvoeder besluit of elke student by ander kursusse kan aansluit, direkte boodskappe kan stuur en oproepe kan maak. Slegs 'n geverifieerde opvoeder kan 'n kursus Beskerm maak, vanaf die opvoeder-kontroleskerm."
 }

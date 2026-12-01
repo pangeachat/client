@@ -95,6 +95,27 @@ void main() {
       expect(result, CourseAccess.private);
     });
 
+    testWidgets('on a phone, Done stays in view and the options scroll', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await openSheet(tester, CourseAccess.approvalRequired);
+
+      final done = tester.getRect(find.widgetWithText(FilledButton, 'Done'));
+      expect(done.bottom, lessThanOrEqualTo(640));
+      expect(tester.takeException(), isNull);
+
+      // The options are taller than the sheet: the last one is scrolled to.
+      await tester.ensureVisible(find.text('Protected'));
+      await tester.pumpAndSettle();
+      expect(
+        tester.getRect(find.text('Protected')).bottom,
+        lessThanOrEqualTo(done.top),
+      );
+    });
+
     testWidgets('dismissing the sheet changes nothing', (tester) async {
       await openSheet(tester, CourseAccess.approvalRequired);
 
@@ -130,8 +151,12 @@ void main() {
       expect(tester.widget<ListTile>(protected).enabled, isFalse);
       expect(
         find.text(
-          "For an educator's own students. The course manages their "
-          'accounts. Set up from the educator dashboard.',
+          "For an educator's own students, minors especially. Not listed. "
+          'Students join with the class code, the class link or an '
+          'invitation. The educator decides whether each student can join '
+          'other courses, send direct messages and make calls. Only a '
+          'verified educator can make a course Protected, from the educator '
+          'dashboard.',
         ),
         findsOneWidget,
       );

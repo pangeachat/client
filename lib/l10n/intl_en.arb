@@ -6503,15 +6503,15 @@
     "@approvalRequired": {
         "description": "Name of the course access setting where anyone can find the course and ask to join, and an admin approves each request. Also the tooltip on the lock icon of such courses and the browse filter for them."
     },
-    "courseAccessPublicDesc": "Anyone can find and join this course.",
+    "courseAccessPublicDesc": "For learners around the world. Everyone is welcome. Listed in course search. Anyone can join.",
     "@courseAccessPublicDesc": {
         "description": "Description of the Public course access setting, shown to the teacher choosing it."
     },
-    "courseAccessApprovalRequiredDesc": "Anyone can find this course and ask to join. You approve each request.",
+    "courseAccessApprovalRequiredDesc": "For learners meeting each other, with the admin approving each member. Listed in course search. The admin approves each request to join.",
     "@courseAccessApprovalRequiredDesc": {
         "description": "Description of the Approval required course access setting, shown to the teacher choosing it."
     },
-    "courseAccessPrivateDesc": "The course doesn't appear in search. People join with your invite or course code.",
+    "courseAccessPrivateDesc": "For a group that brings its own members. Not listed. People join with the class code, the class link or an invitation.",
     "@courseAccessPrivateDesc": {
         "description": "Description of the Private course access setting, shown to the teacher choosing it."
     },
@@ -6527,7 +6527,7 @@
     "@courseAccessProtected": {
         "description": "Name of the course access setting for an educator's own students, whose accounts the course manages. Shown in the Who can join? sheet but not selectable there: it is set from the educator dashboard."
     },
-    "courseAccessProtectedDesc": "For an educator's own students. The course manages their accounts. Set up from the educator dashboard.",
+    "courseAccessProtectedDesc": "For an educator's own students, minors especially. Not listed. Students join with the class code, the class link or an invitation. The educator decides whether each student can join other courses, send direct messages and make calls. Only a verified educator can make a course Protected, from the educator dashboard.",
     "@courseAccessProtectedDesc": {
         "description": "Description of the Protected course access setting, shown under its name in the Who can join? sheet, where it cannot be selected."
     }

@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-11-27 17:51:30.995006",
+    "@@last_modified": "2026-12-01 12:43:24.201281",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10487,11 +10487,11 @@
     "endActivityClaimFailed": "Nepodařilo se odeslat, že jste splnil(a) své cíle.",
     "whoCanJoin": "Kdo se může připojit?",
     "approvalRequired": "Vyžadováno schválení",
-    "courseAccessPublicDesc": "Kdokoli může tento kurz najít a připojit se k němu.",
-    "courseAccessApprovalRequiredDesc": "Kdokoli může tento kurz najít a požádat o připojení. Každou žádost schválíte.",
-    "courseAccessPrivateDesc": "Kurz se nezobrazuje ve vyhledávání. Lidé se připojí pomocí vaší pozvánky nebo kódu kurzu.",
     "courseAccessCodeNote": "Studenti s kódem kurzu nebo pozvánkou se mohou připojit okamžitě, bez ohledu na to, co si vyberete.",
     "requireAnalyticsAccessSummary": "Studenti s vámi sdílí svůj pokrok v učení, když se připojí.",
     "courseAccessProtected": "Chráněno",
-    "courseAccessProtectedDesc": "Pro vlastní studenty pedagoga. Kurz spravuje jejich účty. Nastavte z panelu pedagoga."
+    "courseAccessPublicDesc": "Pro studenty z celého světa. Všichni jsou vítáni. Uvedeno ve vyhledávání kurzů. Kdokoli se může připojit.",
+    "courseAccessApprovalRequiredDesc": "Pro studenty, kteří se navzájem poznávají, přičemž administrátor schvaluje každého člena. Uvedeno ve vyhledávání kurzů. Administrátor schvaluje každou žádost o připojení.",
+    "courseAccessPrivateDesc": "Pro skupinu, která si přivádí vlastní členy. Není uvedeno. Lidé se připojují pomocí kódu kurzu, odkazu na kurz nebo pozvánky.",
+    "courseAccessProtectedDesc": "Pro vlastní studenty pedagoga, zejména nezletilé. Není uvedeno. Studenti se připojují pomocí kódu kurzu, odkazu na kurz nebo pozvánky. Pedagog rozhoduje, zda se každý student může připojit k jiným kurzům, posílat přímé zprávy a volat. Pouze ověřený pedagog může vytvořit chráněný kurz z panelu pedagoga."
 }

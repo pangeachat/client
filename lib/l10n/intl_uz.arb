@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-11-27 17:51:42.728030",
+    "@@last_modified": "2026-12-01 12:43:49.728847",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10003,11 +10003,11 @@
     "endActivityClaimFailed": "Maqsadlaringizni tugatganingizni yubora olmadik.",
     "whoCanJoin": "Kimlar qoʻshila oladi?",
     "approvalRequired": "Tasdiqlash talab qilinadi",
-    "courseAccessPublicDesc": "Har kim bu kursni topishi va unga qoʻshilishi mumkin.",
-    "courseAccessApprovalRequiredDesc": "Har kim bu kursni topishi va qoʻshilishni soʻrashi mumkin. Har bir soʻrovni siz tasdiqlaysiz.",
-    "courseAccessPrivateDesc": "Kurs qidiruvda ko‘rinmaydi. Odamlar sizning taklifnomangiz yoki kurs kodi orqali qo‘shiladi.",
     "courseAccessCodeNote": "Kurs kodingiz yoki taklifnomangizga ega boʻlgan talabalar, nima tanlashingizdan qatʼi nazar, darhol qoʻshila oladilar.",
     "requireAnalyticsAccessSummary": "O‘quvchilar qo‘shilganlarida o‘rganish jarayonlarini siz bilan bo‘lishadilar.",
     "courseAccessProtected": "Himoyalangan",
-    "courseAccessProtectedDesc": "O‘qituvchining o‘z o‘quvchilari uchun. Kurs ularning hisoblarini boshqaradi. O‘qituvchi boshqaruv panelidan sozlanadi."
+    "courseAccessPublicDesc": "Butun dunyo boʻylab oʻrganuvchilar uchun. Hammaga xush kelibsiz. Kurs qidiruvida roʻyxatga olingan. Har kim qoʻshilishi mumkin.",
+    "courseAccessApprovalRequiredDesc": "Bir-biri bilan uchrashadigan oʻrganuvchilar uchun, har bir aʼzoni administrator tasdiqlaydi. Kurs qidiruvida roʻyxatga olingan. Administrator har bir qoʻshilish soʻrovini tasdiqlaydi.",
+    "courseAccessPrivateDesc": "Oʻz aʼzolarini olib keladigan guruh uchun. Roʻyxatga olinmagan. Odamlar sinf kodi, sinf havolasi yoki taklifnoma bilan qoʻshiladi.",
+    "courseAccessProtectedDesc": "Oʻqituvchining oʻz oʻquvchilari uchun, ayniqsa voyaga yetmaganlar. Roʻyxatga olinmagan. Oʻquvchilar sinf kodi, sinf havolasi yoki taklifnoma bilan qoʻshiladi. Oʻqituvchi har bir oʻquvchi boshqa kurslarga qoʻshilishi, toʻgʻridan-toʻgʻri xabarlar yuborishi va qoʻngʻiroq qilishi mumkinligini hal qiladi. Faqat tasdiqlangan oʻqituvchi oʻqituvchi boshqaruv panelidan kursni himoyalangan qila oladi."
 }

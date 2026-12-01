@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-11-27 17:51:38.012341",
+    "@@last_modified": "2026-12-01 12:43:39.323676",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Tsy afaka nandefa izahay fa vitanao ny tanjonao.",
     "whoCanJoin": "Iza no afaka miditra?",
     "approvalRequired": "Ilaina ny fankatoavana",
-    "courseAccessPublicDesc": "Afaka mahita sy miditra amin'ity taranja ity ny rehetra.",
-    "courseAccessApprovalRequiredDesc": "Afaka mahita ity taranja ity ny rehetra ary mangataka hiditra. Ianao no mankatoa ny fangatahana tsirairay.",
-    "courseAccessPrivateDesc": "Tsy miseho amin'ny fikarohana ilay taranja. Miditra amin'ny alalan'ny fanasanao na kaody taranja ny olona.",
     "courseAccessCodeNote": "Afaka miditra avy hatrany ny mpianatra manana ny kaody taranjao na fanasana, na inona na inona safidinao.",
     "requireAnalyticsAccessSummary": "Mizara ny fivoaran'ny fianarany aminao ny mpianatra rehefa miditra.",
     "courseAccessProtected": "Voaaro",
-    "courseAccessProtectedDesc": "Ho an'ny mpianatry ny mpampianatra manokana. Ny taranja no mitantana ny kaontiny. Apetraka avy amin'ny dashboard an'ny mpampianatra."
+    "courseAccessPublicDesc": "Ho an'ireo mpianatra manerana izao tontolo izao. Tonga soa daholo. Hita ao amin'ny fikarohana taranja. Afaka miditra ny rehetra.",
+    "courseAccessApprovalRequiredDesc": "Ho an'ireo mpianatra mifankahita, miaraka amin'ny mpitantana manaiky ny mpikambana tsirairay. Hita ao amin'ny fikarohana taranja. Ny mpitantana no manaiky ny fangatahana hiditra tsirairay.",
+    "courseAccessPrivateDesc": "Ho an'ny vondrona mitondra ny mpikambana ao aminy manokana. Tsy voatanisa. Miditra amin'ny alalan'ny kaody kilasy, rohy kilasy na fanasana ny olona.",
+    "courseAccessProtectedDesc": "Ho an'ny mpianatry ny mpampianatra manokana, indrindra fa ny zaza tsy ampy taona. Tsy voatanisa. Miditra amin'ny alalan'ny kaody kilasy, rohy kilasy na fanasana ny mpianatra. Ny mpampianatra no manapa-kevitra raha afaka miditra amin'ny taranja hafa, mandefa hafatra mivantana ary manao antso ny mpianatra tsirairay. Ny mpampianatra voamarina ihany no afaka manao taranja arovana, avy amin'ny dashboard an'ny mpampianatra."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-11-27 17:51:29.385514",
+    "@@last_modified": "2026-12-01 12:43:22.350251",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2530,11 +2530,11 @@
     "endActivityClaimFailed": "Nismo mogli poslati informaciju da ste završili svoje ciljeve.",
     "whoCanJoin": "Ko se može pridružiti?",
     "approvalRequired": "Potrebno odobrenje",
-    "courseAccessPublicDesc": "Svako može pronaći i pridružiti se ovom kursu.",
-    "courseAccessApprovalRequiredDesc": "Svako može pronaći ovaj kurs i zatražiti pridruživanje. Vi odobravate svaki zahtjev.",
-    "courseAccessPrivateDesc": "Kurs se ne pojavljuje u pretrazi. Ljudi se pridružuju putem vaše pozivnice ili koda kursa.",
     "courseAccessCodeNote": "Studenti s vašim kodom kursa ili pozivnicom mogu se odmah pridružiti, bez obzira na vaš izbor.",
     "requireAnalyticsAccessSummary": "Učenici dijele svoj napredak u učenju s vama kada se pridruže.",
     "courseAccessProtected": "Zaštićeno",
-    "courseAccessProtectedDesc": "Za vlastite učenike edukatora. Kurs upravlja njihovim računima. Postavlja se sa kontrolne table edukatora."
+    "courseAccessPublicDesc": "Za učenike širom svijeta. Svi su dobrodošli. Navedeno u pretrazi kurseva. Svako se može pridružiti.",
+    "courseAccessApprovalRequiredDesc": "Za učenike koji se međusobno upoznaju, uz odobrenje administratora za svakog člana. Navedeno u pretrazi kurseva. Administrator odobrava svaki zahtjev za pridruživanje.",
+    "courseAccessPrivateDesc": "Za grupu koja dovodi svoje članove. Nije navedeno. Ljudi se pridružuju pomoću koda za kurs, linka za kurs ili pozivnice.",
+    "courseAccessProtectedDesc": "Za vlastite učenike edukatora, posebno maloljetnike. Nije navedeno. Učenici se pridružuju pomoću koda za kurs, linka za kurs ili pozivnice. Edukator odlučuje da li se svaki učenik može pridružiti drugim kursevima, slati direktne poruke i obavljati pozive. Samo provjereni edukator može napraviti zaštićeni kurs, sa edukatorske kontrolne table."
 }

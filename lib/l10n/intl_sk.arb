@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-11-27 17:51:40.619668",
+    "@@last_modified": "2026-12-01 12:43:44.694803",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -10938,11 +10938,11 @@
     "endActivityClaimFailed": "Nepodarilo sa nám odoslať informáciu, že ste dokončili svoje ciele.",
     "whoCanJoin": "Kto sa môže pripojiť?",
     "approvalRequired": "Vyžaduje sa schválenie",
-    "courseAccessPublicDesc": "Ktokoľvek môže nájsť a pripojiť sa k tomuto kurzu.",
-    "courseAccessApprovalRequiredDesc": "Ktokoľvek môže nájsť tento kurz a požiadať o pripojenie. Každú žiadosť schvaľujete vy.",
-    "courseAccessPrivateDesc": "Kurz sa nezobrazuje vo vyhľadávaní. Ľudia sa pripoja pomocou vašej pozvánky alebo kódu kurzu.",
     "courseAccessCodeNote": "Študenti s kódom kurzu alebo pozvánkou sa môžu pripojiť okamžite, bez ohľadu na to, čo si vyberiete.",
     "requireAnalyticsAccessSummary": "Študenti s vami zdieľajú svoj pokrok v učení, keď sa pripoja.",
     "courseAccessProtected": "Chránené",
-    "courseAccessProtectedDesc": "Pre vlastných študentov pedagóga. Kurz spravuje ich účty. Nastavte z panela pedagóga."
+    "courseAccessPublicDesc": "Pre študentov z celého sveta. Každý je vítaný. Uvedené vo vyhľadávaní kurzov. Ktokoľvek sa môže pripojiť.",
+    "courseAccessApprovalRequiredDesc": "Pre študentov, ktorí sa navzájom spoznávajú, pričom administrátor schvaľuje každého člena. Uvedené vo vyhľadávaní kurzov. Administrátor schvaľuje každú žiadosť o pripojenie.",
+    "courseAccessPrivateDesc": "Pre skupinu, ktorá si privádza vlastných členov. Nie je uvedené. Ľudia sa pripájajú pomocou kódu triedy, odkazu na triedu alebo pozvánky.",
+    "courseAccessProtectedDesc": "Pre vlastných študentov pedagóga, najmä pre maloletých. Nie je uvedené. Študenti sa pripájajú pomocou kódu triedy, odkazu na triedu alebo pozvánky. Pedagóg rozhoduje, či sa každý študent môže pripojiť k iným kurzom, posielať priame správy a uskutočňovať hovory. Iba overený pedagóg môže vytvoriť chránený kurz z panelu pedagóga."
 }
