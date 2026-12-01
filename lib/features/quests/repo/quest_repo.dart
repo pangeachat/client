@@ -9,6 +9,8 @@ import 'package:fluffychat/features/activity_sessions/activity_media_block.dart'
 import 'package:fluffychat/features/activity_sessions/activity_media_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
+import 'package:fluffychat/features/connection_status/connection_status_controller.dart';
+import 'package:fluffychat/features/connection_status/device_offline_exception.dart';
 import 'package:fluffychat/features/course_plans/payload_client/payload_client.dart';
 import 'package:fluffychat/features/quests/activity_family.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
@@ -638,6 +640,12 @@ class QuestRepo {
     // 404 this method maps to "no refs" below (CLIENT-EB0, #8691).
     if (await ActivityPlanRepo.instance.isConfirmedRemoved(activityId)) {
       return Result.value(const []);
+    }
+    // Known offline, so no server can answer: callers treat a failure as
+    // "eligibility unknown", and the activity panel would otherwise hold its
+    // spinner for this read's whole wait (#9883).
+    if (ConnectionStatusController.instance.deviceOffline) {
+      return Result.error(const DeviceOfflineException());
     }
     try {
       final response = await Requests(
