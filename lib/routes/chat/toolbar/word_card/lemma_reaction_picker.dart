@@ -29,6 +29,12 @@ class LemmaReactionPicker extends StatefulWidget {
   final bool enableSelection;
   final bool enableReactions;
 
+  /// The messenger that shows the emoji notice, resolved from the context
+  /// that opened the card rather than from the card's own. A card in the root
+  /// overlay sits above the workspace's messenger, so its own context reaches
+  /// no Scaffold (`workspace_shell.dart`). Null uses the page the card is in.
+  final ScaffoldMessengerState? messenger;
+
   const LemmaReactionPicker({
     super.key,
     required this.controller,
@@ -38,6 +44,7 @@ class LemmaReactionPicker extends StatefulWidget {
     required this.enableReactions,
     this.event,
     this.form,
+    this.messenger,
   });
 
   @override
@@ -49,7 +56,7 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
   String? _selectedEmoji;
   Map<String, Event> _userReactionEvents = {};
 
-  ScaffoldMessengerState? messenger;
+  ScaffoldMessengerState? _noticeMessenger;
   StreamSubscription? _lemmaEmojiUpdateSubscription;
   ReactionListener? _reactionSubscription;
 
@@ -79,8 +86,12 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
 
   @override
   void dispose() {
-    messenger?.hideCurrentSnackBar();
-    messenger = null;
+    // A card in the root overlay can outlive the page it was opened from, and
+    // with it the messenger that page handed in.
+    if (_noticeMessenger?.mounted ?? false) {
+      _noticeMessenger!.hideCurrentSnackBar();
+    }
+    _noticeMessenger = null;
     _lemmaEmojiUpdateSubscription?.cancel();
     _reactionSubscription?.dispose();
     super.dispose();
@@ -150,13 +161,19 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
       widget.form,
     );
 
+    if (!mounted) return;
     _showLemmaEmojiSnackbar();
   }
 
   void _showLemmaEmojiSnackbar() {
-    messenger ??= ScaffoldMessenger.of(context);
+    final messenger = widget.messenger ?? _enclosingScaffoldMessenger;
+    // silent-ok: a card with no Scaffold to show the notice in (one over a
+    // modal, such as the tutorial's, or one whose page has gone) leaves it
+    // unspent for a card that can.
+    if (messenger == null || !messenger.mounted) return;
+    _noticeMessenger = messenger;
     showLemmaEmojiSnackbar(
-      messenger!,
+      messenger,
       context,
       widget.constructId,
       widget.langCode,
@@ -169,6 +186,16 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
         );
       },
     );
+  }
+
+  /// The messenger the Scaffold around this card presents for, or null where
+  /// none encloses it: in the root overlay, whose nearest messenger (the app
+  /// root's) has no Scaffold to show anything in.
+  ScaffoldMessengerState? get _enclosingScaffoldMessenger {
+    final scaffold = Scaffold.maybeOf(context);
+    return scaffold == null
+        ? null
+        : ScaffoldMessenger.maybeOf(scaffold.context);
   }
 
   Future<void> _sendOrRedactReaction(String emoji) async {
