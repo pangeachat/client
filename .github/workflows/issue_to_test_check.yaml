@@ -11,7 +11,7 @@ jobs:
   # injects; every unclear case resolves to all four. Its header has the full
   # mapping. Design: .github/instructions/qa-labeling.instructions.md
   process:
-    uses: pangeachat/workflows/.github/workflows/reusable-issue-to-test-check.yaml@c17ffe6fc46d5ba618712b461c63423d1966658d # ci/qa-agent-verification; re-pin to the merge commit on main before merging
+    uses: pangeachat/workflows/.github/workflows/reusable-issue-to-test-check.yaml@213f9f60bb418db5583a337d5f69fa45aece289b # ci/qa-agent-verification; re-pin to the merge commit on main before merging
     permissions:
       issues: write
     with:
