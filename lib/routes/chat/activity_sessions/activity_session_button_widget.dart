@@ -328,7 +328,7 @@ class _NotStartedSessionCTAButtons extends StatelessWidget {
                   playWithBot: expandThen(controller.playWithBot),
                   playWithOthers: expandThen(controller.playWithHuman),
                   // Only a member list that loaded gives a true count.
-                  coursemates: snapshot.hasData
+                  coursemates: availableParticipants is AsyncLoaded<int>
                       ? controller.coursemates
                       : const [],
                 )

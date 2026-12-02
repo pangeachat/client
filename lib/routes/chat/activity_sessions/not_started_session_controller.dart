@@ -307,8 +307,8 @@ class NotStartedSessionController extends State<NotStartedSession>
     return needed > 0 ? needed : 0;
   }
 
-  /// The coursemates Play with others shows, from the course members that
-  /// [neededCourseParticipants] loads.
+  /// The coursemates Play with others shows, from the course members read
+  /// for [availableParticipants].
   List<User> get coursemates => widget.course?.loadedCoursemates ?? const [];
 
   void goToJoinedActivity() {

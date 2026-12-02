@@ -20,6 +20,8 @@ import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/coursemate_avatar_stack_widget.dart';
+import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'fake_pangea_controller.dart';
 import 'get_test_client.dart';
@@ -27,7 +29,8 @@ import 'get_test_client.dart';
 /// The start page counts the course's members once, to tell whether the course
 /// can fill the activity's roles (activity-start-page.instructions.md, "The
 /// CTA row"). It used to start the count again on every rebuild, flashing the
-/// loading bar each time, and a count that failed went unreported.
+/// loading bar each time, and a count that failed went unreported. Play with
+/// others shows the coursemates that count read, and none from a failed one.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -43,6 +46,10 @@ void main() {
   const courseId = '!course:fakeServer.notExisting';
   const twoSeatActivityId = 'two-seat-activity';
   const threeSeatActivityId = 'three-seat-activity';
+  const coursemateIds = [
+    '@amy:fakeServer.notExisting',
+    '@ben:fakeServer.notExisting',
+  ];
 
   late Client client;
   late SharedPreferences store;
@@ -114,6 +121,24 @@ void main() {
     final course = _CountedCourse(client, courseId, membership);
     client.rooms.add(course);
     return course;
+  }
+
+  /// Lists [coursemateIds] among [course]'s joined members, as a sync does
+  /// before the count reads the whole list.
+  void addCoursemates(_CountedCourse course) {
+    for (final userId in coursemateIds) {
+      course.setState(
+        Event(
+          type: EventTypes.RoomMember,
+          content: {'membership': Membership.join.name},
+          stateKey: userId,
+          senderId: userId,
+          eventId: '\$join_$userId',
+          originServerTs: DateTime.utc(2026, 12, 1),
+          room: course,
+        ),
+      );
+    }
   }
 
   /// Opens [activityId]'s start page from the course and waits for its plan.
@@ -288,6 +313,36 @@ void main() {
 
     expect(course.reads, 1);
     expect(find.text(l10n(tester).activityNeedsOneMember), findsOneWidget);
+  });
+
+  testWidgets('Play with others shows the coursemates the count read', (
+    tester,
+  ) async {
+    final course = addCourse()..members = coursemateIds.length;
+    addCoursemates(course);
+    await openStartPage(tester, twoSeatActivityId);
+
+    expect(course.reads, 1);
+    expect(
+      find.descendant(
+        of: find.byType(CoursemateAvatarStack),
+        matching: find.byType(Avatar),
+      ),
+      findsNWidgets(coursemateIds.length),
+    );
+  });
+
+  testWidgets('a count that fails shows no coursemates on Play with others', (
+    tester,
+  ) async {
+    // The members a sync listed are not the whole course, so showing them
+    // would give a short count.
+    final course = addCourse()..failure = const _MembersUnreadable();
+    addCoursemates(course);
+    await openStartPage(tester, twoSeatActivityId);
+
+    expect(find.text(l10n(tester).playWithOthers), findsOneWidget);
+    expect(find.byType(CoursemateAvatarStack), findsNothing);
   });
 }
 
