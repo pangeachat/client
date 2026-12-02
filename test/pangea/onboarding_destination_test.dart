@@ -15,6 +15,7 @@ import 'package:fluffychat/features/navigation/legacy_redirects.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/pangea/common/utils/p_vguard.dart';
+import 'package:fluffychat/routes/registration/create_pangea_account_page.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 class FakeClient implements Client {
@@ -28,6 +29,8 @@ class FakeClient implements Client {
 
 class FakeUser implements UserController {
   bool finished = false;
+  @override
+  DateTime? createdAt;
   @override
   Future<bool> get finishedOnboarding async => finished;
   @override
@@ -52,6 +55,16 @@ class FakeMatrix implements MatrixState {
       'FakeMatrix';
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+/// Runs [action] at the end of the first frame in which [shown] finds a widget:
+/// where a class link's `router.go` from app_links lands when it opened the app.
+void runAfterFirstFrameShowing(Finder shown, VoidCallback action) {
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (shown.evaluate().isNotEmpty) return action();
+    WidgetsBinding.instance.scheduleFrame();
+    runAfterFirstFrameShowing(shown, action);
+  });
 }
 
 void main() {
@@ -130,4 +143,104 @@ void main() {
       expect(SpaceCodeRepo.destination, isNull);
     });
   }
+
+  group('account set-up page', () {
+    late FakeController controller;
+    late FakeMatrix matrix;
+
+    setUp(() {
+      controller = FakeController()..user.createdAt = DateTime(2026, 11, 1);
+      PAuthGaurd.pController = controller;
+      MatrixState.pangeaController = controller;
+      matrix = FakeMatrix(Matrix(clients: [FakeClient()], store: prefs));
+    });
+
+    GoRouter routerFrom(String initial, {required Widget setUpPage}) =>
+        GoRouter(
+          initialLocation: initial,
+          redirect: (_, state) => LegacyRedirects.handle(state.uri),
+          routes: [
+            GoRoute(
+              path: '/',
+              redirect: PAuthGaurd.roomsRedirect,
+              builder: (_, _) => const Text('World'),
+            ),
+            GoRoute(
+              path: '/registration',
+              redirect: PAuthGaurd.registrationRedirect,
+              pageBuilder: (_, state) =>
+                  NoTransitionPage(key: state.pageKey, child: setUpPage),
+            ),
+            GoRoute(
+              path: '/onboarding',
+              redirect: PAuthGaurd.onboardingRedirect,
+              pageBuilder: (_, state) => NoTransitionPage(
+                key: state.pageKey,
+                child: const Text('Onboarding'),
+              ),
+            ),
+          ],
+        );
+
+    Future<void> pumpApp(WidgetTester tester, GoRouter router) async {
+      addTearDown(router.dispose);
+      await tester.pumpWidget(
+        Provider<MatrixState>.value(
+          value: matrix,
+          child: MaterialApp.router(routerConfig: router),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('a class link that opens the app lands on onboarding', (
+      tester,
+    ) async {
+      await tester.runAsync(() => SpaceCodeRepo.clearDestination());
+      final router = routerFrom(
+        '/',
+        setUpPage: const CreatePangeaAccountPage(),
+      );
+      runAfterFirstFrameShowing(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is CreatePangeaAccountPage ||
+              (widget is Text && widget.data == 'Onboarding'),
+        ),
+        () => router.go('/vj3pc8b'),
+      );
+      await pumpApp(tester, router);
+      expect(
+        router.routerDelegate.currentConfiguration.uri.path,
+        '/onboarding',
+      );
+      expect(find.text('Onboarding'), findsOneWidget);
+      expect(SpaceCodeRepo.pendingJoinCode, 'vj3pc8b');
+    });
+
+    testWidgets('an account with a creation date skips the set-up page', (
+      tester,
+    ) async {
+      final router = routerFrom(
+        '/registration',
+        setUpPage: const Text('Set-up'),
+      );
+      await pumpApp(tester, router);
+      expect(find.text('Onboarding'), findsOneWidget);
+      expect(find.text('Set-up'), findsNothing);
+    });
+
+    testWidgets('an account without a creation date gets the set-up page', (
+      tester,
+    ) async {
+      controller.user.createdAt = null;
+      final router = routerFrom(
+        '/registration',
+        setUpPage: const Text('Set-up'),
+      );
+      await pumpApp(tester, router);
+      expect(find.text('Set-up'), findsOneWidget);
+      expect(find.text('Onboarding'), findsNothing);
+    });
+  });
 }

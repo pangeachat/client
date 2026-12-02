@@ -245,4 +245,18 @@ class PAuthGaurd {
 
     return null;
   }
+
+  /// Redirect for the account set-up page: an account that already has its
+  /// creation date has nothing to set up, so it goes straight to onboarding.
+  /// The page used to forward itself from initState, and a class link that
+  /// opened the app ran its own `go` in that same frame: the link landed back
+  /// on `/registration`, the router kept the page, and it stayed empty.
+  static FutureOr<String?> registrationRedirect(
+    BuildContext context,
+    GoRouterState state,
+  ) async {
+    final signedOut = await onboardingRedirect(context, state);
+    if (signedOut != null) return signedOut;
+    return pController?.userController.createdAt != null ? '/onboarding' : null;
+  }
 }
