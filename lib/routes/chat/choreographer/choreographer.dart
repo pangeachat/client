@@ -290,6 +290,12 @@ class Choreographer extends ChangeNotifier {
 
   /// Re-runs IGC with user feedback and updates the UI.
   Future<void> rerunWithFeedback(String feedbackText) async {
+    // The feedback is about the last check's answer, whose edits fit only the
+    // text that check was made for. Take back the corrections already applied
+    // so the re-run asks about that text, and its new edits replace them. Sent
+    // with the corrections in, the model was shown edits that no longer fit
+    // the text and patched only what was left (#9898).
+    await igcController.undoAppliedMatches();
     igcController.clearMatches();
     igcController.clearCurrentText();
     MatrixState.pAnyState.closeAllOverlays();
