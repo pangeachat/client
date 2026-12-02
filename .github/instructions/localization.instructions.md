@@ -26,7 +26,7 @@ CMS language codes are BCP-47 with `-` (`es-MX`, `zh-TW`). [`LocaleProvider.setL
 
 ## L1 coverage principle
 
-Every L1 — every language in the CMS `languages` collection — should get a UI translation. A language is offered as an L1 only if an LLM we route to supports it (the L1 gate in the language-list doc), so offering it while showing English UI is the mismatch we're closing. Until a locale is translated it falls back to English; the backfill tooling below exists to drive that gap to zero.
+Every L1 — every supported language in the CMS `languages` collection — should get a UI translation. A language is offered as an L1 only if an LLM we route to supports it (the L1 gate in the language-list doc), so offering it while showing English UI is the mismatch we're closing. Until a locale is translated it falls back to English; the backfill tooling below exists to drive that gap to zero.
 
 ## Translation tooling
 
