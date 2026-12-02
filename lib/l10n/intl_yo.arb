@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-01 13:30:54.330447",
+    "@@last_modified": "2026-12-02 11:48:58.524217",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "Mo ti parí gbogbo àwọn àfojúsùn mi",
     "endActivityJustEnd": "Kòkàn fòpin sí i",
     "endActivityClaimFailed": "A kò lè fi ìsọfúnni ránṣẹ́ pé o ti parí àwọn àfojúsùn rẹ.",
-    "emptyCoursePlan": "Ẹkọ yii ko ni awọn iṣẹ-ṣiṣe sibẹsibẹ"
+    "emptyCoursePlan": "Ẹkọ yii ko ni awọn iṣẹ-ṣiṣe sibẹsibẹ",
+    "practiceChooseAType": "Yan irú ìdánilẹ́kọ̀ọ́ láti bẹ̀rẹ̀"
 }

@@ -4388,6 +4388,10 @@
     "grammarFeedbackSubmittedDesc": "Thanks! The explanation has been updated based on your feedback.",
     "practiceTapABlank": "Tap a blank to fill it",
     "@practiceTapABlank": {},
+    "practiceChooseAType": "Choose a practice type to start",
+    "@practiceChooseAType": {
+        "description": "Under the barbell in message practice, before the learner has tapped one of the practice type buttons (listen, grammar, meaning, image) above the message."
+    },
     "practiceListeningPrompt": "Which one says ‘{word}’?",
     "@practiceListeningPrompt": {
         "placeholders": {

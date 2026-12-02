@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-01 13:30:54.573001",
+    "@@last_modified": "2026-12-02 11:48:58.606472",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10007,5 +10007,6 @@
     "endActivityFinishedAllGoals": "我已完成所有目标",
     "endActivityJustEnd": "直接结束",
     "endActivityClaimFailed": "我们无法发送您已完成目标的消息。",
-    "emptyCoursePlan": "此课程暂无活动"
+    "emptyCoursePlan": "此课程暂无活动",
+    "practiceChooseAType": "选择一种练习类型开始"
 }

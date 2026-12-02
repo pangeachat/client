@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-01 13:30:53.859661",
+    "@@last_modified": "2026-12-02 11:48:57.759161",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "مەن بارلىق نىشانلىرىمنى تاماملىدىم",
     "endActivityJustEnd": "شۇنداق ئاخىرلاشتۇرۇڭ",
     "endActivityClaimFailed": "نىشانلىرىڭىزنى تاماملىغانلىقىڭىزنى ئەۋەتەلمىدۇق.",
-    "emptyCoursePlan": "بۇ دەرسلىكتە تېخىچە پائالىيەت يوق"
+    "emptyCoursePlan": "بۇ دەرسلىكتە تېخىچە پائالىيەت يوق",
+    "practiceChooseAType": "باشلاش ئۈچۈن مەشىق تۈرىنى تاللاڭ"
 }

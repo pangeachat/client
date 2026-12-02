@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-01 13:30:48.765173",
+    "@@last_modified": "2026-12-02 11:48:51.412855",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "Kuv ua tiav tag nrho kuv lub hom phiaj lawm",
     "endActivityJustEnd": "Cia li xaus nws",
     "endActivityClaimFailed": "Peb tsis tuaj yeem xa tias koj ua tiav koj lub hom phiaj.",
-    "emptyCoursePlan": "Txoj kev kawm no tseem tsis muaj kev ua si"
+    "emptyCoursePlan": "Txoj kev kawm no tseem tsis muaj kev ua si",
+    "practiceChooseAType": "Xaiv hom kev xyaum los pib"
 }

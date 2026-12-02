@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-01 13:30:47.593323",
+    "@@last_modified": "2026-12-02 11:48:50.895934",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "Ik haw al myn doelen foltôge",
     "endActivityJustEnd": "Gewoan beëinigje",
     "endActivityClaimFailed": "Wy koene net ferstjoere datst dyn doelen foltôge hast.",
-    "emptyCoursePlan": "Dizze kursus hat noch gjin aktiviteiten"
+    "emptyCoursePlan": "Dizze kursus hat noch gjin aktiviteiten",
+    "practiceChooseAType": "Kies in oefentype om te begjinnen"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-01 13:30:48.899595",
+    "@@last_modified": "2026-12-02 11:48:52.089277",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10080,5 +10080,6 @@
     "endActivityFinishedAllGoals": "Ho completato tutti i miei obiettivi",
     "endActivityJustEnd": "Termina e basta",
     "endActivityClaimFailed": "Non è stato possibile inviare il completamento dei tuoi obiettivi.",
-    "emptyCoursePlan": "Questo corso non ha ancora attività"
+    "emptyCoursePlan": "Questo corso non ha ancora attività",
+    "practiceChooseAType": "Scegli un tipo di esercizio per iniziare"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-01 13:30:52.034076",
+    "@@last_modified": "2026-12-02 11:48:55.819741",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10092,5 +10092,6 @@
     "endActivityFinishedAllGoals": "Ukończyłem wszystkie cele",
     "endActivityJustEnd": "Po prostu zakończ",
     "endActivityClaimFailed": "Nie udało nam się wysłać informacji o ukończeniu Twoich celów.",
-    "emptyCoursePlan": "Ten kurs nie ma jeszcze żadnych aktywności"
+    "emptyCoursePlan": "Ten kurs nie ma jeszcze żadnych aktywności",
+    "practiceChooseAType": "Wybierz rodzaj ćwiczenia, aby rozpocząć"
 }

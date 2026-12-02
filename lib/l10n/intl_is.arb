@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-01 13:30:49.151351",
+    "@@last_modified": "2026-12-02 11:48:52.396643",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "Ég kláraði öll markmiðin mín",
     "endActivityJustEnd": "Bara klára",
     "endActivityClaimFailed": "Við gátum ekki sent að þú hafir klárað markmiðin þín.",
-    "emptyCoursePlan": "Þetta námskeið hefur engar athafnir ennþá"
+    "emptyCoursePlan": "Þetta námskeið hefur engar athafnir ennþá",
+    "practiceChooseAType": "Veldu æfingategund til að byrja"
 }

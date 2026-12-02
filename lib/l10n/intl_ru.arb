@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-01 13:30:52.566336",
+    "@@last_modified": "2026-12-02 11:48:55.918907",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -10979,5 +10979,6 @@
     "endActivityFinishedAllGoals": "Я выполнил все свои цели",
     "endActivityJustEnd": "Просто завершить",
     "endActivityClaimFailed": "Не удалось отправить информацию о выполнении ваших целей.",
-    "emptyCoursePlan": "В этом курсе пока нет заданий"
+    "emptyCoursePlan": "В этом курсе пока нет заданий",
+    "practiceChooseAType": "Выберите тип тренировки, чтобы начать"
 }

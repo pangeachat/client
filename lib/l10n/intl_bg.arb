@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-01 13:30:45.849634",
+    "@@last_modified": "2026-12-02 11:48:48.793275",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "Изпълних всичките си цели",
     "endActivityJustEnd": "Просто прекрати",
     "endActivityClaimFailed": "Не успяхме да изпратим, че сте изпълнили целите си.",
-    "emptyCoursePlan": "Този курс все още няма дейности"
+    "emptyCoursePlan": "Този курс все още няма дейности",
+    "practiceChooseAType": "Изберете тип упражнение, за да започнете"
 }

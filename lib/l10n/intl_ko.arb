@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-01 13:30:49.379292",
+    "@@last_modified": "2026-12-02 11:48:53.050873",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10200,5 +10200,6 @@
     "endActivityFinishedAllGoals": "모든 목표를 완료했어요",
     "endActivityJustEnd": "그냥 종료하기",
     "endActivityClaimFailed": "목표 완료 정보를 보낼 수 없었습니다.",
-    "emptyCoursePlan": "이 과정에는 아직 활동이 없습니다"
+    "emptyCoursePlan": "이 과정에는 아직 활동이 없습니다",
+    "practiceChooseAType": "시작할 연습 유형을 선택하세요"
 }

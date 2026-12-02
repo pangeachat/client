@@ -3071,7 +3071,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-01 13:30:53.947602",
+    "@@last_modified": "2026-12-02 11:48:57.689443",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10636,5 +10636,6 @@
     "endActivityFinishedAllGoals": "ฉันทำเป้าหมายทั้งหมดเสร็จแล้ว",
     "endActivityJustEnd": "แค่จบกิจกรรม",
     "endActivityClaimFailed": "เราไม่สามารถส่งข้อมูลว่าคุณทำเป้าหมายเสร็จสิ้นได้",
-    "emptyCoursePlan": "หลักสูตรนี้ยังไม่มีกิจกรรม"
+    "emptyCoursePlan": "หลักสูตรนี้ยังไม่มีกิจกรรม",
+    "practiceChooseAType": "เลือกประเภทการฝึกเพื่อเริ่มต้น"
 }

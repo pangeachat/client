@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-01 13:30:48.147403",
+    "@@last_modified": "2026-12-02 11:48:51.161225",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "Na gama dukkan burina",
     "endActivityJustEnd": "Ka dakatar da shi kawai",
     "endActivityClaimFailed": "Ba mu iya aika cewa ka gama burin ka ba.",
-    "emptyCoursePlan": "Wannan kwas ɗin bashi da ayyuka tukuna"
+    "emptyCoursePlan": "Wannan kwas ɗin bashi da ayyuka tukuna",
+    "practiceChooseAType": "Zaɓi nau'in aiki don farawa"
 }

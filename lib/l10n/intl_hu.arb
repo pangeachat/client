@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-01 13:30:48.480872",
+    "@@last_modified": "2026-12-02 11:48:51.841331",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10110,5 +10110,6 @@
     "endActivityFinishedAllGoals": "Minden célom kész",
     "endActivityJustEnd": "Csak fejezd be",
     "endActivityClaimFailed": "Nem tudtuk elküldeni, hogy befejezted a céljaidat.",
-    "emptyCoursePlan": "Ez a kurzus még nem tartalmaz tevékenységeket"
+    "emptyCoursePlan": "Ez a kurzus még nem tartalmaz tevékenységeket",
+    "practiceChooseAType": "Válassz gyakorlási típust a kezdéshez"
 }

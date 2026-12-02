@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-01 13:30:50.219302",
+    "@@last_modified": "2026-12-02 11:48:53.638698",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "ຂ້ອຍສຳເລັດທຸກເປົ້າໝາຍຂອງຂ້ອຍແລ້ວ",
     "endActivityJustEnd": "ພຽງແຕ່ສິ້ນສຸດມັນ",
     "endActivityClaimFailed": "ພວກເຮົາບໍ່ສາມາດສົ່ງໄດ້ວ່າທ່ານສຳເລັດເປົ້າໝາຍຂອງທ່ານແລ້ວ.",
-    "emptyCoursePlan": "ຫຼັກສູດນີ້ຍັງບໍ່ມີກິດຈະກຳເທື່ອ"
+    "emptyCoursePlan": "ຫຼັກສູດນີ້ຍັງບໍ່ມີກິດຈະກຳເທື່ອ",
+    "practiceChooseAType": "ເລືອກປະເພດການຝຶກເພື່ອເລີ່ມຕົ້ນ"
 }

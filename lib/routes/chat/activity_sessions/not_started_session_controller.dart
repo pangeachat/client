@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:collection/collection.dart';
@@ -22,11 +23,13 @@ import 'package:fluffychat/features/room_summaries/activity_summary_status_enum.
 import 'package:fluffychat/features/room_summaries/room_summaries_model.dart';
 import 'package:fluffychat/features/room_summaries/room_summary_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_state_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_sessions_start_view.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/available_participants_loader.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/session_presence_tracker.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -90,11 +93,13 @@ class NotStartedSessionController extends State<NotStartedSession>
     implements ActivitySessionStateController {
   NotStartedSubPage _subPage = NotStartedSubPage.main;
   final _goalsHandler = GoalsSubscriptionHandler();
+  final _participants = AvailableParticipantsLoader();
   bool _openedJoinedSession = false;
 
   @override
   void initState() {
     super.initState();
+    _participants.watch(_courseToCount);
     // The client is read through context, which isn't available yet.
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => _openJoinedSessionIfFull(),
@@ -104,6 +109,7 @@ class NotStartedSessionController extends State<NotStartedSession>
   @override
   void didUpdateWidget(NotStartedSession oldWidget) {
     super.didUpdateWidget(oldWidget);
+    _participants.watch(_courseToCount);
     _openJoinedSessionIfFull();
   }
 
@@ -131,6 +137,7 @@ class NotStartedSessionController extends State<NotStartedSession>
   @override
   void dispose() {
     _goalsHandler.cancel();
+    _participants.dispose();
     super.dispose();
   }
 
@@ -270,15 +277,34 @@ class NotStartedSessionController extends State<NotStartedSession>
         _completedSessions.values.any((s) => s.isCompleteByUserId(userId));
   }
 
-  Future<int> get neededCourseParticipants async {
-    // No course: the session launches standalone (the bot fills in), so no
-    // extra course participants are required.
-    final course = widget.course;
-    if (course == null) return 0;
-    final availableParticipants = await course.availableActivityParticipants();
-    final numParticipants = widget.activity?.req.numberOfParticipants ?? 0;
-    if (availableParticipants >= numParticipants) return 0;
-    return numParticipants - availableParticipants;
+  /// The course whose members [neededCourseParticipants] counts: none until
+  /// the activity is known, and none for a discussion, which has no
+  /// too-few-members notice.
+  Room? get _courseToCount {
+    final activity = widget.activity;
+    if (activity == null || activity.activityMode.opensSharedRoom) return null;
+    return widget.course;
+  }
+
+  /// How many course members can fill the activity's roles: read once for
+  /// the page and again when the course's members change, never on a build.
+  ValueListenable<AsyncState<int>> get availableParticipants =>
+      _participants.state;
+
+  /// How many more members the course needs before the activity can start.
+  /// A session with no course needs none: it launches standalone and the
+  /// bot fills in.
+  int get neededCourseParticipants {
+    final available = _participants.state.value;
+    // A count that wasn't read counts as enough, as on the map and the course
+    // plan (#9707): without it the notice can't say how many members are
+    // missing, and the learner can still start and invite from the waiting
+    // room.
+    // silent-ok: a failed read shows the choice; the loader reported it.
+    if (available is! AsyncLoaded<int>) return 0;
+    final needed =
+        (widget.activity?.req.numberOfParticipants ?? 0) - available.value;
+    return needed > 0 ? needed : 0;
   }
 
   /// The coursemates Play with others shows, from the course members that

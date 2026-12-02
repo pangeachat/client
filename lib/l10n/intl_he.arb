@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-01 13:30:48.388034",
+    "@@last_modified": "2026-12-02 11:48:51.110127",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10918,5 +10918,6 @@
     "endActivityFinishedAllGoals": "סיימתי את כל היעדים שלי",
     "endActivityJustEnd": "פשוט סיים",
     "endActivityClaimFailed": "לא הצלחנו לשלוח שסיימת את היעדים שלך.",
-    "emptyCoursePlan": "אין עדיין פעילויות בקורס זה"
+    "emptyCoursePlan": "אין עדיין פעילויות בקורס זה",
+    "practiceChooseAType": "בחר סוג תרגול כדי להתחיל"
 }

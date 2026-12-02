@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-01 13:30:45.959146",
+    "@@last_modified": "2026-12-02 11:48:48.806185",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10310,5 +10310,6 @@
     "endActivityFinishedAllGoals": "لقد أنجزت جميع أهدافي",
     "endActivityJustEnd": "انهِه فحسب",
     "endActivityClaimFailed": "تعذر علينا إرسال أنك أنجزت أهدافك.",
-    "emptyCoursePlan": "لا توجد أنشطة في هذه الدورة بعد"
+    "emptyCoursePlan": "لا توجد أنشطة في هذه الدورة بعد",
+    "practiceChooseAType": "اختر نوع التدريب لتبدأ"
 }

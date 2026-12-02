@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-01 13:30:53.983723",
+    "@@last_modified": "2026-12-02 11:48:57.600160",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10007,5 +10007,6 @@
     "endActivityFinishedAllGoals": "Я виконав усі свої цілі",
     "endActivityJustEnd": "Просто завершити",
     "endActivityClaimFailed": "Нам не вдалося надіслати інформацію про те, що ви досягли своїх цілей.",
-    "emptyCoursePlan": "Цей курс ще не має завдань"
+    "emptyCoursePlan": "Цей курс ще не має завдань",
+    "practiceChooseAType": "Виберіть тип практики, щоб почати"
 }

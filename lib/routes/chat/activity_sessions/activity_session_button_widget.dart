@@ -8,6 +8,7 @@ import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/bot/widgets/bot_face_svg.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_state_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/archived_session_controller.dart';
@@ -249,17 +250,17 @@ class _NotStartedSessionCTAButtons extends StatelessWidget {
       );
     }
 
-    return FutureBuilder(
-      future: controller.neededCourseParticipants,
-      builder: (context, snapshot) {
+    return ValueListenableBuilder(
+      valueListenable: controller.availableParticipants,
+      builder: (context, availableParticipants, _) {
         // Wait on the participant count AND the open-session summaries, so the
         // join/start choice never flashes "Start" before the sessions land.
-        if (snapshot.connectionState == ConnectionState.waiting ||
+        if (availableParticipants is AsyncLoading<int> ||
             controller.summariesLoading) {
           return const LinearProgressIndicator();
         }
 
-        final int neededParticipants = snapshot.data ?? 0;
+        final int neededParticipants = controller.neededCourseParticipants;
         final bool hasEnoughParticipants = neededParticipants <= 0;
 
         // Not enough course participants yet — a blocking notice with its own
@@ -560,7 +561,7 @@ class _BotAvatarGlyph extends StatelessWidget {
 /// Tells the shell how tall the minimized sheet's CTA area is on a phone
 /// ([ActivitySheetCtaHeight]), so the sheet grows to fit buttons that stack or
 /// wrap. It reports after every layout rather than every build: the buttons
-/// arrive in a FutureBuilder below it, which rebuilds without rebuilding this.
+/// arrive in a builder below it, which rebuilds without rebuilding this.
 class _ReportsCtaHeight extends SingleChildRenderObjectWidget {
   const _ReportsCtaHeight({required super.child});
 
@@ -585,9 +586,9 @@ class _RenderReportsCtaHeight extends RenderProxyBox {
   void performLayout() {
     super.performLayout();
     final height = size.height;
-    // The loading bar is shorter than any real set of buttons. Reporting it
-    // would shrink the sheet, and the resize rebuilds the page, which starts
-    // the participant check (and the bar) over — so it is never reported.
+    // The loading bar is shorter than any real set of buttons, and shows only
+    // until they land. Reporting it would shrink the sheet just to grow it
+    // back, so it is never reported.
     if (height < ActivitySheetCtaHeight.defaultHeight) return;
     if (!reports || height == _reported) return;
     _reported = height;

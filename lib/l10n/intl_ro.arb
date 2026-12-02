@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-01 13:30:52.181774",
+    "@@last_modified": "2026-12-02 11:48:56.032427",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10736,5 +10736,6 @@
     "endActivityFinishedAllGoals": "Am terminat toate obiectivele mele",
     "endActivityJustEnd": "Doar termină",
     "endActivityClaimFailed": "Nu am putut trimite că ți-ai terminat obiectivele.",
-    "emptyCoursePlan": "Acest curs nu are încă activități"
+    "emptyCoursePlan": "Acest curs nu are încă activități",
+    "practiceChooseAType": "Alege un tip de exercițiu pentru a începe"
 }

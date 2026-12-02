@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-01 13:30:52.827281",
+    "@@last_modified": "2026-12-02 11:48:55.799373",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "මම මගේ සියලු ඉලක්ක සම්පූර්ණ කළා",
     "endActivityJustEnd": "නිකම්ම අවසන් කරන්න",
     "endActivityClaimFailed": "ඔබ ඔබේ ඉලක්ක සම්පූර්ණ කළ බව අපට යැවීමට නොහැකි විය.",
-    "emptyCoursePlan": "මෙම පාඨමාලාවේ තවමත් ක්‍රියාකාරකම් නොමැත"
+    "emptyCoursePlan": "මෙම පාඨමාලාවේ තවමත් ක්‍රියාකාරකම් නොමැත",
+    "practiceChooseAType": "ආරම්භ කිරීමට පුහුණු වර්ගයක් තෝරන්න"
 }

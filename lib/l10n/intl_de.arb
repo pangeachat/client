@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-01 13:30:46.445643",
+    "@@last_modified": "2026-12-02 11:48:49.664018",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -9994,5 +9994,6 @@
     "endActivityFinishedAllGoals": "Ich habe alle meine Ziele erreicht",
     "endActivityJustEnd": "Einfach beenden",
     "endActivityClaimFailed": "Wir konnten nicht übermitteln, dass du deine Ziele erreicht hast.",
-    "emptyCoursePlan": "Dieser Kurs hat noch keine Aktivitäten"
+    "emptyCoursePlan": "Dieser Kurs hat noch keine Aktivitäten",
+    "practiceChooseAType": "Wähle eine Übungsart, um zu beginnen"
 }

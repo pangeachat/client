@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-01 13:30:46.847320",
+    "@@last_modified": "2026-12-02 11:48:49.905609",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10949,5 +10949,6 @@
     "endActivityFinishedAllGoals": "Mi finis ĉiujn miajn celojn",
     "endActivityJustEnd": "Nur finu ĝin",
     "endActivityClaimFailed": "Ni ne povis sendi, ke vi finis viajn celojn.",
-    "emptyCoursePlan": "Ĉi tiu kurso ankoraŭ ne havas agadojn"
+    "emptyCoursePlan": "Ĉi tiu kurso ankoraŭ ne havas agadojn",
+    "practiceChooseAType": "Elektu ekzerctipon por komenci"
 }

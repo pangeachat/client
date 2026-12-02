@@ -3071,7 +3071,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-12-01 13:30:48.116589",
+    "@@last_modified": "2026-12-02 11:48:51.213749",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10636,5 +10636,6 @@
     "endActivityFinishedAllGoals": "मैंने अपने सभी लक्ष्य पूरे कर लिए हैं",
     "endActivityJustEnd": "बस इसे समाप्त करें",
     "endActivityClaimFailed": "हम यह नहीं भेज सके कि आपने अपने लक्ष्य पूरे कर लिए हैं।",
-    "emptyCoursePlan": "इस कोर्स में अभी तक कोई गतिविधि नहीं है"
+    "emptyCoursePlan": "इस कोर्स में अभी तक कोई गतिविधि नहीं है",
+    "practiceChooseAType": "शुरू करने के लिए अभ्यास का प्रकार चुनें"
 }

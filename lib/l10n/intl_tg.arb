@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-01 13:30:53.755589",
+    "@@last_modified": "2026-12-02 11:48:57.617624",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "Ман ҳамаи ҳадафҳоямро иҷро кардам",
     "endActivityJustEnd": "Танҳо ба охир расонед",
     "endActivityClaimFailed": "Мо натавонистем, ки шумо ҳадафҳои худро иҷро кардед, ирсол кунем.",
-    "emptyCoursePlan": "Ин курс ҳанӯз ягон фаъолият надорад"
+    "emptyCoursePlan": "Ин курс ҳанӯз ягон фаъолият надорад",
+    "practiceChooseAType": "Намуди машқро барои оғоз интихоб кунед"
 }

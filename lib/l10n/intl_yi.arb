@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-01 13:30:54.670578",
+    "@@last_modified": "2026-12-02 11:48:59.053844",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "איך האָב געענדיקט אַלע מיינע צילן",
     "endActivityJustEnd": "ענדיקן סתּם",
     "endActivityClaimFailed": "מיר האָבן נישט געקענט שיקן אַז דו האָסט געענדיקט דיינע צילן.",
-    "emptyCoursePlan": "דער קורס האט נאך נישט קיין אקטיוויטעטן"
+    "emptyCoursePlan": "דער קורס האט נאך נישט קיין אקטיוויטעטן",
+    "practiceChooseAType": "קלויבט אויס אַ פּראַקטישער טיפּ צו אָנהייבן"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-01 13:30:51.193976",
+    "@@last_modified": "2026-12-02 11:48:54.409284",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "Би бүх зорилгоо биелүүлсэн",
     "endActivityJustEnd": "Зүгээр л дуусгах",
     "endActivityClaimFailed": "Таны зорилгоо биелүүлсэн гэдгийг бид илгээж чадсангүй.",
-    "emptyCoursePlan": "Энэ хичээлд одоогоор ямар ч үйл ажиллагаа алга байна"
+    "emptyCoursePlan": "Энэ хичээлд одоогоор ямар ч үйл ажиллагаа алга байна",
+    "practiceChooseAType": "Эхлэхийн тулд дасгалын төрлийг сонгоно уу"
 }
