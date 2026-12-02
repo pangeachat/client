@@ -39,6 +39,16 @@ extension KnockRoomExtension on Room {
   }
 }
 
+/// Records each room the user knocked on, in account data
+/// (`org.pangea.knocked_rooms`), so the invite that approves the knock is
+/// joined without asking (joining-courses.instructions.md, Invites the app
+/// accepts without asking). A `/sync` invite carries only stripped state, with
+/// no `unsigned` / `prev_content`, so the invite alone cannot show that the
+/// user knocked. Account data survives reinstall and logout and syncs across
+/// devices. Only the user can send their own knock, so an invite to a recorded
+/// room is always a real approval. This replaced the server-side
+/// `auto_accept_invite` module, removed because it crashed Synapse
+/// (synapse-pangea-chat PR #21).
 extension KnockClientExtension on Client {
   KnockedRoomsModel get _knockedRooms {
     final data = accountData[PangeaEventTypes.knockedRooms];
