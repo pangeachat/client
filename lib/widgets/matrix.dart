@@ -43,6 +43,7 @@ import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/p_vguard.dart';
+import 'package:fluffychat/pangea/common/utils/suspension_gate.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_provider.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_pending_store.dart';
 import 'package:fluffychat/routes/chat/calls/call_notification.dart';
@@ -57,6 +58,7 @@ import 'package:fluffychat/routes/chat/events/utils/pending_reports.dart';
 import 'package:fluffychat/utils/client_manager.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:fluffychat/utils/push_helper.dart';
+import 'package:fluffychat/utils/reconnecting_http_client.dart';
 import 'package:fluffychat/utils/uia_request_manager.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/screen_size_warning_dialog.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
@@ -978,6 +980,11 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    // Ahead of this state's own observer, so the connections drop before the
+    // sync restarts on return to the foreground.
+    SuspensionGate.instance.open.addListener(
+      ReconnectingHttpClient.dropAllConnections,
+    );
     WidgetsBinding.instance.addObserver(this);
     activeCall.addListener(_guardLeaving);
     callAudioWaitingToSend.addListener(_guardLeaving);
@@ -1528,6 +1535,9 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    SuspensionGate.instance.open.removeListener(
+      ReconnectingHttpClient.dropAllConnections,
+    );
     activeCall.removeListener(_guardLeaving);
     callAudioWaitingToSend.removeListener(_guardLeaving);
     setCallLeaveGuard(false);

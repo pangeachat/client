@@ -161,6 +161,11 @@ class PangeaHttpException implements Exception {
     return null;
   }
 
+  /// Whether [error] is a request that got no answer at all: it timed out, or
+  /// never reached a server.
+  static bool gotNoAnswer(Object? error) =>
+      error is TimeoutException || error is http.ClientException;
+
   /// `detail` is the choreo (FastAPI) shape; `errcode` is the Matrix shape the
   /// Synapse modules answer with. Both are short, server-generated identifiers.
   /// Matrix's sibling `error` field is deliberately never read — it is

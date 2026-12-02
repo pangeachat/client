@@ -153,14 +153,15 @@ class DosageAudioBuffer {
 
   /// The longest interval one seal may declare as CONTINUOUS OBSERVATION.
   ///
-  /// A flush fires on the analytics heartbeat every five minutes, on any move off
-  /// `resumed`, and at teardown — so while this buffer is genuinely running, the
-  /// stretch between two seals is minutes. A far longer one means no flush
-  /// happened, which means the timer was not ticking, which means the process was
-  /// suspended: a mobile app the OS froze, a laptop closed, a browser tab
-  /// discarded. Nothing was observed then, and coverage says the instrument was
-  /// RUNNING, so such a stretch is declared not in part but NOT AT ALL — the
-  /// counter withholds for it and the next seal opens a fresh period after it.
+  /// A flush fires on the analytics heartbeat every five minutes while the OS
+  /// cannot suspend the app, on the move off `resumed`, and at teardown — so
+  /// while this buffer is genuinely running, the stretch between two seals is
+  /// minutes. A far longer one means no flush happened, which means the process
+  /// was suspended or could be: a mobile app in the background, a laptop
+  /// closed, a browser tab discarded. Nothing was observed then, and coverage
+  /// says the instrument was RUNNING, so such a stretch is declared not in part
+  /// but NOT AT ALL — the counter withholds for it and the next seal opens a
+  /// fresh period after it.
   ///
   /// Six heartbeats: generous against timer drift, a slow drain and a brief
   /// device sleep, and far under any real suspension.
