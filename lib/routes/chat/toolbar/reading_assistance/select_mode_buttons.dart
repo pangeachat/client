@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 
 import 'package:collection/collection.dart';
 import 'package:just_audio/just_audio.dart';
@@ -33,6 +32,7 @@ import 'package:fluffychat/routes/chat/toolbar/message_selection_overlay.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_toolbar_host.dart';
 import 'package:fluffychat/routes/chat/toolbar/reading_assistance/message_language_dialog.dart';
 import 'package:fluffychat/routes/chat/toolbar/reading_assistance/select_mode_controller.dart';
+import 'package:fluffychat/utils/frame_phase.dart';
 import 'package:fluffychat/utils/multi_platform_audio_player.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -442,14 +442,7 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
     final snackBar = _modeDisabledSnackBar;
     if (snackBar == null) return;
     _modeDisabledSnackBar = null;
-
-    final phase = SchedulerBinding.instance.schedulerPhase;
-    if (phase == SchedulerPhase.idle ||
-        phase == SchedulerPhase.postFrameCallbacks) {
-      snackBar.close();
-      return;
-    }
-    WidgetsBinding.instance.addPostFrameCallback((_) => snackBar.close());
+    FramePhase.runOutsideFrame(snackBar.close);
   }
 
   /// Explains why a mode is greyed out, names the language the message is

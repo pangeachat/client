@@ -233,9 +233,42 @@ void main() {
           reason: 'the notice shows in the page the chips sit in',
         );
         expect(noticeSpent(), isTrue, reason: 'and is not offered again');
+
+        // Closing the card takes its notice with it, as in the chat.
+        MatrixState.pAnyState.closeOverlay('activity-start-vocab-globo');
+        await tester.pumpAndSettle();
+        expect(find.byType(SnackBar), findsNothing);
       }, backend);
     },
   );
+
+  testWidgets('with accessible navigation on, closing the card hides the '
+      'notice too', (tester) async {
+    // A screen reader, or web with the semantics tree on: the messenger then
+    // hides a snackbar at once rather than animating it out, so a hide made
+    // while the card is being unmounted rebuilds the messenger mid-frame.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(accessibleNavigation: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await runWithClient(() async {
+      await tester.pumpWidget(workspace(const SizedBox.expand()));
+      await tester.pumpAndSettle();
+      final page = tester.element(find.byType(SizedBox));
+      openInRootOverlay(
+        page,
+        card('silla', messenger: ScaffoldMessenger.of(page)),
+      );
+      await tester.pump();
+      await waitForEmojiChoices(tester);
+      await chooseEmoji(tester);
+      expect(find.byType(SnackBar), findsOneWidget);
+
+      MatrixState.pAnyState.closeOverlay(cardOverlayKey);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(SnackBar), findsNothing);
+    }, backend);
+  });
 
   group('a card that outlives the page that opened it', () {
     // The page, and the messenger it handed the card, can go away while the

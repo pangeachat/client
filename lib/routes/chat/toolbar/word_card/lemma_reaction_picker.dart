@@ -16,6 +16,7 @@ import 'package:fluffychat/pangea/lemmas/lemma_meaning_builder.dart';
 import 'package:fluffychat/routes/analytics/analytics_navigation_util.dart';
 import 'package:fluffychat/routes/chat/reaction_listener.dart';
 import 'package:fluffychat/routes/chat/toolbar/word_card/lemma_emoji_setter_mixin.dart';
+import 'package:fluffychat/utils/frame_phase.dart';
 import 'package:fluffychat/widgets/hover_builder.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -86,12 +87,7 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
 
   @override
   void dispose() {
-    // A card in the root overlay can outlive the page it was opened from, and
-    // with it the messenger that page handed in.
-    if (_noticeMessenger?.mounted ?? false) {
-      _noticeMessenger!.hideCurrentSnackBar();
-    }
-    _noticeMessenger = null;
+    _hideNotice();
     _lemmaEmojiUpdateSubscription?.cancel();
     _reactionSubscription?.dispose();
     super.dispose();
@@ -186,6 +182,20 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
         );
       },
     );
+  }
+
+  /// Hides the notice this card showed, as the card goes away. With accessible
+  /// navigation on, a hide removes the notice at once, so one made during the
+  /// unmount would rebuild the messenger mid-frame, which throws and strands
+  /// the notice on screen. By the time it runs, the messenger may be gone too:
+  /// a card in the root overlay can outlive the page that handed it in.
+  void _hideNotice() {
+    final messenger = _noticeMessenger;
+    _noticeMessenger = null;
+    if (messenger == null) return;
+    FramePhase.runOutsideFrame(() {
+      if (messenger.mounted) messenger.hideCurrentSnackBar();
+    });
   }
 
   /// The messenger the Scaffold around this card presents for, or null where
