@@ -281,6 +281,10 @@ class NotStartedSessionController extends State<NotStartedSession>
     return numParticipants - availableParticipants;
   }
 
+  /// The coursemates Play with others shows, from the course members that
+  /// [neededCourseParticipants] loads.
+  List<User> get coursemates => widget.course?.loadedCoursemates ?? const [];
+
   void goToJoinedActivity() {
     if (joinedActivityRoomId == null) return;
     NavigationUtil.goToSpaceRoute(joinedActivityRoomId!, [], context);
