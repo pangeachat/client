@@ -253,6 +253,10 @@ class _VocabChipsState extends State<_VocabChips> with CollectableTokensMixin {
           v: vocab,
           langCode: widget.langCode,
           target: target,
+          // From the chips, not the card: on a page with no Navigator of its
+          // own, such as the start page over the map, the card opens in the
+          // root overlay, where it reaches no Scaffold (#9873).
+          messenger: ScaffoldMessenger.of(context),
           onClose: () {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               // When closed as a side effect of opening another chip's card,
@@ -437,12 +441,14 @@ class _WordCardWrapper extends StatefulWidget {
   final Vocab v;
   final String langCode;
   final String target;
+  final ScaffoldMessengerState messenger;
   final VoidCallback onClose;
 
   const _WordCardWrapper({
     required this.v,
     required this.langCode,
     required this.target,
+    required this.messenger,
     required this.onClose,
   });
 
@@ -480,6 +486,7 @@ class _WordCardWrapperState extends State<_WordCardWrapper> {
       enableAnalyticsNavigation: true,
       enableEmojiSelection: true,
       enableEmojiReactions: false,
+      messenger: widget.messenger,
     );
   }
 }

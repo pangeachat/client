@@ -60,6 +60,9 @@ class WordZoomWidget extends StatelessWidget {
   final ValueNotifier<int>? reloadNotifier;
   final double? maxWidth;
 
+  /// See [LemmaReactionPicker.messenger].
+  final ScaffoldMessengerState? messenger;
+
   const WordZoomWidget({
     super.key,
     required this.token,
@@ -76,6 +79,7 @@ class WordZoomWidget extends StatelessWidget {
     this.onFlagTokenInfo,
     this.reloadNotifier,
     this.maxWidth,
+    this.messenger,
   });
 
   void _showNewWordOverlay(BuildContext context) {
@@ -197,6 +201,7 @@ class WordZoomWidget extends StatelessWidget {
                               enableSelection: enableEmojiSelection,
                               enableReactions: enableEmojiReactions,
                               form: token.content,
+                              messenger: messenger,
                             ),
                             LemmaMeaningDisplay(
                               controller: lemma,
