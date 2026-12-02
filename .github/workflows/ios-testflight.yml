@@ -36,7 +36,10 @@ permissions:
 
 jobs:
   build_ios_testflight:
-    runs-on: macos-15
+    # Intel for the same reason as build_debug_ios in integrate.yaml: GitHub
+    # mostly fails to find an arm64 macOS runner (none of the 6 dispatches on
+    # 30 November 2026 got one). Move back to arm64 together with that job.
+    runs-on: macos-15-intel
     environment: ${{ inputs.environment }}
     permissions:
       id-token: write # OIDC token for AWS Secrets Manager
@@ -61,7 +64,8 @@ jobs:
       # issue"), so this must track a current Xcode, unlike the debug CI build.
       - name: Use Xcode 26.3
         run: sudo xcode-select --switch /Applications/Xcode_26.3.app
-      - run: brew install sqlcipher
+      # No `brew install sqlcipher`, as in integrate.yaml: the app gets
+      # SQLCipher from its CocoaPod, and Homebrew has no Intel macOS bottle.
       - uses: moonrepo/setup-rust@ede6de059f8046a5e236c94046823e2af11ca670 # v1
         with:
           cache: false
