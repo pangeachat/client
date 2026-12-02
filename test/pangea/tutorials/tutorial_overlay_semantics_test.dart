@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fluffychat/features/tutorials/tutorial_constants.dart';
 import 'package:fluffychat/features/tutorials/tutorial_copy.dart';
 import 'package:fluffychat/features/tutorials/tutorial_enum.dart';
 import 'package:fluffychat/features/tutorials/tutorial_model.dart';
@@ -133,6 +134,10 @@ void main() {
   Future<void> pumpTransition(WidgetTester tester) =>
       tester.pump(const Duration(milliseconds: 400));
 
+  /// A card answers nothing in its first moment on screen (#9872).
+  Future<void> pumpPastFirstMoment(WidgetTester tester) =>
+      tester.pump(TutorialConstants.minimumCardTime);
+
   SemanticsNode messageNode(WidgetTester tester) =>
       tester.getSemantics(find.byKey(messageKey));
 
@@ -166,6 +171,7 @@ void main() {
         expect(data.hasAction(SemanticsAction.tap), isTrue);
         expect(focusedLabel(), 'tutorial message');
 
+        await pumpPastFirstMoment(tester);
         node.owner!.performAction(node.id, SemanticsAction.tap);
         await pumpTransition(tester);
         expect(forwards, 1);
@@ -207,6 +213,7 @@ void main() {
         );
         await pumpFrames(tester);
         expect(focusedLabel(), 'tutorial message');
+        await pumpPastFirstMoment(tester);
 
         await tester.sendKeyEvent(LogicalKeyboardKey.tab);
         await pumpFrames(tester, 2);
@@ -371,6 +378,7 @@ void main() {
         final node = messageNode(tester);
         expect(node.hint, l10n.dismiss);
         expect(node.flagsCollection.isButton, isTrue);
+        await pumpPastFirstMoment(tester);
         node.owner!.performAction(node.id, SemanticsAction.tap);
         await pumpFrames(tester, 2);
         expect(forwards, 1);
