@@ -4,10 +4,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/routes/chat/typing_indicators.dart';
 
-/// #9928: the typing indicator is a row of the reversed message list. Its
-/// height used to follow the typing state, so every message moved each time
-/// someone started or stopped typing. The slot must keep one height, and the
-/// messages above it must stay where they are.
+/// #9928: the typing indicator used to be a row of the reversed message list
+/// whose height followed the typing state, so every message moved each time
+/// someone started or stopped typing. The chat now draws the slot over the
+/// foot of the timeline, and only while the timeline is at its bottom.
 Widget _host({required bool typing}) {
   return MaterialApp(
     home: ListView(
@@ -49,5 +49,33 @@ void main() {
     expect(find.byKey(const Key('dots')), findsNothing);
     expect(tester.getSize(find.byType(TypingIndicatorSlot)).height, slotHeight);
     expect(tester.getTopLeft(find.text('latest message')).dy, messageTop);
+  });
+
+  testWidgets('the timeline counts as at the bottom only when not scrolled', (
+    tester,
+  ) async {
+    final scrollController = ScrollController();
+    addTearDown(scrollController.dispose);
+    expect(TypingIndicatorSlot.isScrolledToBottom(scrollController), isTrue);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ListView(
+          reverse: true,
+          controller: scrollController,
+          children: [
+            for (var i = 0; i < 40; i++)
+              SizedBox(height: 40, child: Text('message $i')),
+          ],
+        ),
+      ),
+    );
+    expect(TypingIndicatorSlot.isScrolledToBottom(scrollController), isTrue);
+
+    scrollController.jumpTo(1);
+    expect(TypingIndicatorSlot.isScrolledToBottom(scrollController), isFalse);
+
+    scrollController.jumpTo(0);
+    expect(TypingIndicatorSlot.isScrolledToBottom(scrollController), isTrue);
   });
 }
