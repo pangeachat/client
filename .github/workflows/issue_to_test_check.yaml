@@ -11,7 +11,7 @@ jobs:
   # injects; every unclear case resolves to all four. Its header has the full
   # mapping. Design: .github/instructions/qa-labeling.instructions.md
   process:
-    uses: pangeachat/workflows/.github/workflows/reusable-issue-to-test-check.yaml@e3b36548ac299c80852bd8a6ff38f2bbbc9ce9ea # main
+    uses: pangeachat/workflows/.github/workflows/reusable-issue-to-test-check.yaml@42751b947fa089a5b5b8059bf2100bbf1ac58727 # main
     permissions:
       issues: write
     with:
