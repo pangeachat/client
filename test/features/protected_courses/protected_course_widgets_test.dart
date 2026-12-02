@@ -19,9 +19,11 @@ import 'package:fluffychat/features/protected_courses/course_chats_notice_repo.d
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/features/tutorials/tutorial_enum.dart';
+import 'package:fluffychat/features/tutorials/tutorial_model.dart';
 import 'package:fluffychat/features/tutorials/tutorial_overlay_controller.dart';
 import 'package:fluffychat/features/tutorials/tutorial_seen_backfill.dart';
 import 'package:fluffychat/features/tutorials/tutorial_sequences.dart';
+import 'package:fluffychat/features/tutorials/tutorial_step_model.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
@@ -464,6 +466,45 @@ void main() {
       tutorials.releaseSequence(TutorialSequences.worldOrientationSequence);
       await settle(tester);
       expect(find.text(asked), findsOneWidget);
+    });
+
+    testWidgets('a world-map tour not yet seen but not running does not wait', (
+      tester,
+    ) async {
+      // The tour starts only on the bare map; a student who stays in their
+      // course never gets it, and must still be asked.
+      server.mine = {
+        'asked': [
+          {'room_id': course},
+        ],
+      };
+      progress.seen.remove(TutorialEnum.worldMap);
+      await open(tester, const ProtectedCoursePrompt());
+      expect(tutorials.hasActiveSequence, isFalse);
+      expect(find.text(asked), findsOneWidget);
+
+      // The tour coming due while the ask is open does not cover it: the
+      // launch is refused under the dialog, which stays answerable.
+      final under = tester.element(find.byType(ProtectedCoursePrompt));
+      tutorials.registerLauncher(TutorialEnum.worldMap, () async {
+        tutorials.launchTutorial(
+          context: under,
+          tutorial: TutorialModel(
+            tutorialType: TutorialEnum.worldMap,
+            stepsData: List.generate(
+              TutorialEnum.worldMap.stepCount,
+              (_) => TutorialStepData(canShowNextStep: () => true),
+            ),
+          ),
+          isFocused: true,
+        );
+      });
+      tutorials.requestSequence([TutorialEnum.worldMap]);
+      await settle(tester);
+      expect(tutorials.state.model.activeTutorial, isNull);
+      expect(find.text(asked), findsOneWidget);
+      await tap(tester, 'Accept');
+      expect(server.posts.single.$2, {'room_id': course, 'accept': true});
     });
 
     testWidgets(

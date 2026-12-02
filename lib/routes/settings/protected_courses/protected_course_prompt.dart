@@ -12,7 +12,6 @@ import 'package:fluffychat/features/protected_courses/protected_course_status_st
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/features/protected_courses/run_when_unblocked.dart';
 import 'package:fluffychat/features/tutorials/tutorial_seen_backfill.dart';
-import 'package:fluffychat/features/tutorials/tutorial_sequences.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/spaces/space_gone_gate.dart';
@@ -56,13 +55,12 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
     super.dispose();
   }
 
-  /// Gives way to the world-map greeting and any tutorial running, then shows
-  /// once it ends: a brand-new student is the one most likely to be in it.
-  bool get _orientationRunningOrAboutToStart {
-    final tutorials = MatrixState.tutorialOverlayController;
-    return !tutorials.isIdle ||
-        TutorialSequences.worldOrientationSequence.any(tutorials.isPending);
-  }
+  /// Gives way to a tutorial that is running or queued, then shows once it
+  /// ends. Not to one merely unseen: the world-map tour starts only on the
+  /// bare map, so a student who stays in their course would never be asked.
+  /// A tutorial due while a dialog is open does not start over it (the
+  /// overlay controller refuses a launch under a modal).
+  bool get _tutorialRunning => !MatrixState.tutorialOverlayController.isIdle;
 
   Future<void> _start() async {
     // After the first sync, so course names are the rooms' own and the
@@ -158,7 +156,7 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
     // Everything below runs without a wait up to the dialog, so what it
     // checks is still true when it opens. A tutorial that started during the
     // read above sends it back to wait its turn.
-    if (_orientationRunningOrAboutToStart) {
+    if (_tutorialRunning) {
       _steps.insert(0, () => _courseChatsNotice(userId));
       return;
     }
@@ -188,7 +186,7 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
     _gate = null;
     if (!mounted || _steps.isEmpty) return;
     _gate = RunWhenUnblocked(
-      blocked: () => !mounted || _orientationRunningOrAboutToStart,
+      blocked: () => !mounted || _tutorialRunning,
       retry: MatrixState.tutorialOverlayController.sequenceEnded,
       run: () async {
         try {
