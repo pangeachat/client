@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-01 13:30:48.811084",
+    "@@last_modified": "2026-12-02 11:48:51.651645",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "Mwen fini tout objektif mwen yo",
     "endActivityJustEnd": "Jis fini li",
     "endActivityClaimFailed": "Nou pa t' kapab voye ke ou te fini objektif ou yo.",
-    "emptyCoursePlan": "Pa gen okenn aktivite nan kou sa a ankò"
+    "emptyCoursePlan": "Pa gen okenn aktivite nan kou sa a ankò",
+    "practiceChooseAType": "Chwazi yon kalite pratik pou kòmanse"
 }

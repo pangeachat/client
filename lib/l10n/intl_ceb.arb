@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-01 13:30:46.733911",
+    "@@last_modified": "2026-12-02 11:48:49.547971",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "Nahuman nako tanan nakong mga tumong",
     "endActivityJustEnd": "Tapuson na lang",
     "endActivityClaimFailed": "Dili namo mapadala nga nahuman nimo ang imong mga tumong.",
-    "emptyCoursePlan": "Wala pay kalihokan kining kursoha"
+    "emptyCoursePlan": "Wala pay kalihokan kining kursoha",
+    "practiceChooseAType": "Pagpili og klase sa praktis aron magsugod"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-01 13:30:49.881678",
+    "@@last_modified": "2026-12-02 11:48:52.882299",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "ನಾನು ನನ್ನ ಎಲ್ಲಾ ಗುರಿಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿದ್ದೇನೆ",
     "endActivityJustEnd": "ಕೇವಲ ಕೊನೆಗೊಳಿಸಿ",
     "endActivityClaimFailed": "ನಿಮ್ಮ ಗುರಿಗಳನ್ನು ನೀವು ಪೂರ್ಣಗೊಳಿಸಿದ್ದೀರಿ ಎಂದು ನಾವು ಕಳುಹಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
-    "emptyCoursePlan": "ಈ ಕೋರ್ಸ್‌ನಲ್ಲಿ ಇನ್ನೂ ಯಾವುದೇ ಚಟುವಟಿಕೆಗಳಿಲ್ಲ"
+    "emptyCoursePlan": "ಈ ಕೋರ್ಸ್‌ನಲ್ಲಿ ಇನ್ನೂ ಯಾವುದೇ ಚಟುವಟಿಕೆಗಳಿಲ್ಲ",
+    "practiceChooseAType": "ಪ್ರಾರಂಭಿಸಲು ಅಭ್ಯಾಸದ ಪ್ರಕಾರವನ್ನು ಆರಿಸಿ"
 }

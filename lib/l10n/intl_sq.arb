@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-01 13:30:52.883607",
+    "@@last_modified": "2026-12-02 11:48:56.760700",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "I përfundova të gjitha qëllimet e mia",
     "endActivityJustEnd": "Thjesht përfundoje",
     "endActivityClaimFailed": "Nuk mundëm të dërgonim që i përfundove qëllimet e tua.",
-    "emptyCoursePlan": "Ky kurs nuk ka ende aktivitete"
+    "emptyCoursePlan": "Ky kurs nuk ka ende aktivitete",
+    "practiceChooseAType": "Zgjidhni një lloj praktike për të filluar"
 }

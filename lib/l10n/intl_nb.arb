@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-01 13:30:51.269252",
+    "@@last_modified": "2026-12-02 11:48:55.095532",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10064,5 +10064,6 @@
     "endActivityFinishedAllGoals": "Jeg fullførte alle målene mine",
     "endActivityJustEnd": "Bare avslutt",
     "endActivityClaimFailed": "Vi kunne ikke sende at du fullførte målene dine.",
-    "emptyCoursePlan": "Dette kurset har ingen aktiviteter ennå"
+    "emptyCoursePlan": "Dette kurset har ingen aktiviteter ennå",
+    "practiceChooseAType": "Velg en øvelsestype for å starte"
 }

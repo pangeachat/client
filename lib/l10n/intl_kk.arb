@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-01 13:30:49.377480",
+    "@@last_modified": "2026-12-02 11:48:52.982296",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "Мен барлық мақсаттарымды орындадым",
     "endActivityJustEnd": "Жай ғана аяқтаңыз",
     "endActivityClaimFailed": "Мақсаттарыңызды орындағаныңызды жібере алмадық.",
-    "emptyCoursePlan": "Бұл курста әлі әрекеттер жоқ"
+    "emptyCoursePlan": "Бұл курста әлі әрекеттер жоқ",
+    "practiceChooseAType": "Бастау үшін жаттығу түрін таңдаңыз"
 }

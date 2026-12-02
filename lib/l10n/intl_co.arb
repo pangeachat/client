@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-01 13:30:46.615397",
+    "@@last_modified": "2026-12-02 11:48:49.541007",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "Aghju finitu tutti i mo scopi",
     "endActivityJustEnd": "Finiscila solu",
     "endActivityClaimFailed": "Ùn pudemu micca mandà chì avete finitu i vostri scopi.",
-    "emptyCoursePlan": "Stu corsu ùn hà ancu attività"
+    "emptyCoursePlan": "Stu corsu ùn hà ancu attività",
+    "practiceChooseAType": "Sceglite un tipu di pratica per principià"
 }

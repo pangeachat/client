@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-01 13:30:50.046726",
+    "@@last_modified": "2026-12-02 11:48:53.220504",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "Omnia proposita mea perfeci",
     "endActivityJustEnd": "Modo finire",
     "endActivityClaimFailed": "Non potuimus nuntiare te proposita tua perfecisse.",
-    "emptyCoursePlan": "Hic cursus nullas actiones adhuc habet"
+    "emptyCoursePlan": "Hic cursus nullas actiones adhuc habet",
+    "practiceChooseAType": "Elige genus exercitationis ut incipias"
 }

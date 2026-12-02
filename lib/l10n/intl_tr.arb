@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-01 13:30:54.058335",
+    "@@last_modified": "2026-12-02 11:48:57.560970",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10305,5 +10305,6 @@
     "endActivityFinishedAllGoals": "Tüm hedeflerimi bitirdim",
     "endActivityJustEnd": "Sadece bitir",
     "endActivityClaimFailed": "Hedeflerini bitirdiğini gönderemedik.",
-    "emptyCoursePlan": "Bu kursta henüz hiç aktivite yok"
+    "emptyCoursePlan": "Bu kursta henüz hiç aktivite yok",
+    "practiceChooseAType": "Başlamak için bir alıştırma türü seçin"
 }

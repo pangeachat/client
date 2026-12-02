@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-01 13:30:50.913259",
+    "@@last_modified": "2026-12-02 11:48:54.212720",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "Vitako daholo ny tanjoko",
     "endActivityJustEnd": "Hamaranana fotsiny",
     "endActivityClaimFailed": "Tsy afaka nandefa izahay fa vitanao ny tanjonao.",
-    "emptyCoursePlan": "Mbola tsy misy asa atao ity taranja ity"
+    "emptyCoursePlan": "Mbola tsy misy asa atao ity taranja ity",
+    "practiceChooseAType": "Fidio karazana fanazaran-tena hanombohana"
 }

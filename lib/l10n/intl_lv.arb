@@ -3506,7 +3506,7 @@
     "playWithAI": "Tagad spēlējiet ar AI",
     "courseStartDesc": "Pangea bots ir gatavs jebkurā laikā!\n\n...bet mācīties ir labāk ar draugiem!",
     "@@locale": "lv",
-    "@@last_modified": "2026-12-01 13:30:50.120228",
+    "@@last_modified": "2026-12-02 11:48:53.870257",
     "accessRequestedTitle": "Pieprasījums piekļūt analītikai",
     "accessRequestedDesc": "Pieprasītāji admin(i): {admin} \n\nAdmini no „{space}” pieprasa iespēju apskatīt jūsu mācību analītiku.\n\nJa jūs piekrītat, viņi varēs apskatīt jūsu:\n    • kopējais vārdu krājums\n    • kopējie gramatikas jēdzieni\n    • kopējās aktivitātes sesijas\n    • konkrētie gramatikas jēdzieni, kas izmantoti pareizi un nepareizi\n\nViņi nevarēs apskatīt jūsu:\n    • ziņojumi čatos ārpus kursa\n    • vārdu krājuma saraksts",
     "adminRequestedAccess": "Administratori ir pieprasījuši skatīt jūsu analītiku.",
@@ -10007,5 +10007,6 @@
     "endActivityFinishedAllGoals": "Es pabeidzu visus savus mērķus",
     "endActivityJustEnd": "Vienkārši beigt",
     "endActivityClaimFailed": "Mēs nevarējām nosūtīt informāciju par jūsu mērķu pabeigšanu.",
-    "emptyCoursePlan": "Šim kursam vēl nav aktivitāšu"
+    "emptyCoursePlan": "Šim kursam vēl nav aktivitāšu",
+    "practiceChooseAType": "Izvēlieties prakses veidu, lai sāktu"
 }

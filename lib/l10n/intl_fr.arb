@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-01 13:30:47.732889",
+    "@@last_modified": "2026-12-02 11:48:50.466532",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10359,5 +10359,6 @@
     "endActivityFinishedAllGoals": "J'ai terminé tous mes objectifs",
     "endActivityJustEnd": "Juste terminer",
     "endActivityClaimFailed": "Nous n'avons pas pu envoyer que vous avez terminé vos objectifs.",
-    "emptyCoursePlan": "Ce cours n'a pas encore d'activités"
+    "emptyCoursePlan": "Ce cours n'a pas encore d'activités",
+    "practiceChooseAType": "Choisissez un type de pratique pour commencer"
 }

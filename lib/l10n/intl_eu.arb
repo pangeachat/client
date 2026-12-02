@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-01 13:30:47.148642",
+    "@@last_modified": "2026-12-02 11:48:50.446038",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10007,5 +10007,6 @@
     "endActivityFinishedAllGoals": "Nire helburu guztiak amaitu ditut",
     "endActivityJustEnd": "Amaitu besterik ez",
     "endActivityClaimFailed": "Ezin izan dugu bidali zure helburuak amaitu dituzula.",
-    "emptyCoursePlan": "Ikastaro honek ez du jarduerarik oraindik"
+    "emptyCoursePlan": "Ikastaro honek ez du jarduerarik oraindik",
+    "practiceChooseAType": "Aukeratu praktika mota bat hasteko"
 }

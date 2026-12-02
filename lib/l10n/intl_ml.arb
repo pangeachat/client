@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-01 13:30:50.776846",
+    "@@last_modified": "2026-12-02 11:48:54.207386",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "എൻ്റെ എല്ലാ ലക്ഷ്യങ്ങളും ഞാൻ പൂർത്തിയാക്കി",
     "endActivityJustEnd": "അവസാനിപ്പിക്കുക",
     "endActivityClaimFailed": "നിങ്ങളുടെ ലക്ഷ്യങ്ങൾ പൂർത്തിയാക്കിയെന്ന് ഞങ്ങൾക്ക് അയയ്ക്കാൻ കഴിഞ്ഞില്ല.",
-    "emptyCoursePlan": "ഈ കോഴ്സിന് ഇതുവരെ പ്രവർത്തനങ്ങളൊന്നുമില്ല"
+    "emptyCoursePlan": "ഈ കോഴ്സിന് ഇതുവരെ പ്രവർത്തനങ്ങളൊന്നുമില്ല",
+    "practiceChooseAType": "തുടങ്ങാൻ ഒരു പരിശീലന തരം തിരഞ്ഞെടുക്കുക"
 }

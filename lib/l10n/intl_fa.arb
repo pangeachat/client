@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-01 13:30:47.353412",
+    "@@last_modified": "2026-12-02 11:48:50.278765",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10095,5 +10095,6 @@
     "endActivityFinishedAllGoals": "همه اهدافم را انجام دادم",
     "endActivityJustEnd": "فقط تمامش کن",
     "endActivityClaimFailed": "نتوانستیم ارسال کنیم که اهدافت را انجام دادی.",
-    "emptyCoursePlan": "این دوره هنوز فعالیتی ندارد"
+    "emptyCoursePlan": "این دوره هنوز فعالیتی ندارد",
+    "practiceChooseAType": "برای شروع، یک نوع تمرین را انتخاب کنید"
 }
