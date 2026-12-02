@@ -27,8 +27,12 @@ import 'package:fluffychat/features/tutorials/tutorial_step_model.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
+import 'package:fluffychat/pangea/common/utils/open_dialogs.dart';
 import 'package:fluffychat/pangea/spaces/space_gone_gate.dart';
 import 'package:fluffychat/routes/chat/calls/call_panel.dart';
+import 'package:fluffychat/routes/chat/chat_details/space_details.dart';
+import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/settings/protected_courses/managed_by_tiles.dart';
 import 'package:fluffychat/routes/settings/protected_courses/protected_course_prompt.dart';
 import 'package:fluffychat/utils/localized_exception_extension.dart';
@@ -253,6 +257,8 @@ void main() {
 
   setUp(() async {
     ProtectedCourseStatusStore.instance.clear();
+    // A test's tree is torn down with dialogs still open, which never pop.
+    OpenDialogs.instance.reset();
     progress = _Progress({TutorialEnum.welcome, TutorialEnum.worldMap});
     tutorials = TutorialOverlayController(progress: progress);
     MatrixState.tutorialOverlayController = tutorials;
@@ -279,12 +285,17 @@ void main() {
     await tester.pump();
   }
 
-  Future<void> open(WidgetTester tester, Widget child) async {
+  Future<void> open(
+    WidgetTester tester,
+    Widget child, {
+    List<NavigatorObserver> observers = const [],
+  }) async {
     await tester.pumpWidget(
       _TestMatrix(
         clients: [client],
         store: store,
         child: MaterialApp(
+          navigatorObservers: observers,
           locale: const Locale('en'),
           localizationsDelegates: L10n.localizationsDelegates,
           supportedLocales: L10n.supportedLocales,
@@ -507,6 +518,48 @@ void main() {
       expect(server.posts.single.$2, {'room_id': course, 'accept': true});
     });
 
+    testWidgets('waits for another open dialog, then asks once it closes', (
+      tester,
+    ) async {
+      server.mine = {
+        'asked': [
+          {'room_id': course},
+        ],
+      };
+      // Another dialog the app opened on its own, before the ask was ready
+      // (the app-download suggestion, say).
+      final other = Builder(
+        builder: (context) {
+          WidgetsBinding.instance.addPostFrameCallback(
+            (_) => showDialog<void>(
+              context: context,
+              builder: (context) => AlertDialog(
+                title: const Text('Never miss a chat!'),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    child: const Text('Got it'),
+                  ),
+                ],
+              ),
+            ),
+          );
+          return const SizedBox.shrink();
+        },
+      );
+      await open(
+        tester,
+        Column(children: [other, const ProtectedCoursePrompt()]),
+        observers: [OpenDialogs.instance],
+      );
+      expect(find.text('Never miss a chat!'), findsOneWidget);
+      expect(find.text(asked), findsNothing);
+
+      await tap(tester, 'Got it');
+      expect(find.text('Never miss a chat!'), findsNothing);
+      expect(find.text(asked), findsOneWidget);
+    });
+
     testWidgets(
       'a queued tour is waited for, even when the one before it ends at once',
       (tester) async {
@@ -538,6 +591,46 @@ void main() {
         expect(find.text(asked), findsOneWidget);
       },
     );
+  });
+
+  // The server forces analytics access on for a Protected course and refuses
+  // turning it off, so its settings list offers no switch for it.
+  testWidgets('the require-analytics row is only for a regular course', (
+    tester,
+  ) async {
+    client
+        .getRoomById(adminCourse)!
+        .setState(
+          Event(
+            type: PangeaEventTypes.courseManagement,
+            content: {'protected': true},
+            stateKey: '',
+            senderId: '@teacher:fakeServer.notExisting',
+            eventId: '\$management',
+            originServerTs: DateTime.now(),
+            room: client.getRoomById(adminCourse)!,
+          ),
+        );
+    late List<String> regular, protected;
+    await open(
+      tester,
+      Builder(
+        builder: (context) {
+          List<String> titles(String roomId) => courseSettingsButtons(
+            context,
+            SpaceDetailsController(),
+            client.getRoomById(roomId)!,
+          ).map((b) => b.title).toList();
+          regular = titles(course);
+          protected = titles(adminCourse);
+          return const SizedBox.shrink();
+        },
+      ),
+    );
+    const row = 'Require analytics access to join';
+    expect(regular, contains(row));
+    expect(protected, isNot(contains(row)));
+    expect(protected.length, regular.length - 1);
   });
 
   testWidgets('Managed by names each managing course, not one it admins', (

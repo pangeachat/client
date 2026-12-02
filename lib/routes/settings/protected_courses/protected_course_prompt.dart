@@ -14,6 +14,7 @@ import 'package:fluffychat/features/protected_courses/run_when_unblocked.dart';
 import 'package:fluffychat/features/tutorials/tutorial_seen_backfill.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/open_dialogs.dart';
 import 'package:fluffychat/pangea/spaces/space_gone_gate.dart';
 import 'package:fluffychat/routes/settings/protected_courses/protected_course_name.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
@@ -61,6 +62,10 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
   /// A tutorial due while a dialog is open does not start over it (the
   /// overlay controller refuses a launch under a modal).
   bool get _tutorialRunning => !MatrixState.tutorialOverlayController.isIdle;
+
+  /// One dialog at a time: a tutorial running, or another dialog open (the
+  /// app-download suggestion, a course's own notice), is waited for.
+  bool get _mustWait => _tutorialRunning || OpenDialogs.instance.any;
 
   Future<void> _start() async {
     // After the first sync, so course names are the rooms' own and the
@@ -154,9 +159,9 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
     if (!mounted || await CourseChatsNoticeRepo.told(userId)) return;
     if (!mounted) return;
     // Everything below runs without a wait up to the dialog, so what it
-    // checks is still true when it opens. A tutorial that started during the
-    // read above sends it back to wait its turn.
-    if (_tutorialRunning) {
+    // checks is still true when it opens. A tutorial or dialog that started
+    // during the read above sends it back to wait its turn.
+    if (_mustWait) {
       _steps.insert(0, () => _courseChatsNotice(userId));
       return;
     }
@@ -186,8 +191,11 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
     _gate = null;
     if (!mounted || _steps.isEmpty) return;
     _gate = RunWhenUnblocked(
-      blocked: () => !mounted || _tutorialRunning,
-      retry: MatrixState.tutorialOverlayController.sequenceEnded,
+      blocked: () => !mounted || _mustWait,
+      retry: Listenable.merge([
+        MatrixState.tutorialOverlayController.sequenceEnded,
+        OpenDialogs.instance,
+      ]),
       run: () async {
         try {
           await _steps.removeAt(0)();

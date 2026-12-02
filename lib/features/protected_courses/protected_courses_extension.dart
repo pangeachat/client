@@ -5,6 +5,7 @@ import 'package:matrix/matrix.dart';
 import 'package:matrix/matrix_api_lite/generated/api.dart';
 
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
 /// What `course_management/mine` says about the signed-in account
 /// (managed-accounts.instructions.md): the courses managing it, its unseen
@@ -87,4 +88,10 @@ extension ProtectedCoursesExtension on Client {
 
   Future<void> markGraduationSeen(String roomId) =>
       _courseManagement('POST', 'graduation_seen', {'room_id': roomId});
+}
+
+extension ProtectedCourseRoom on Room {
+  /// Whether this course is Protected, from its own state.
+  bool get isProtectedCourse =>
+      getState(PangeaEventTypes.courseManagement)?.content['protected'] == true;
 }

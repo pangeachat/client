@@ -104,8 +104,21 @@ void main() {
 
   /// The created space, already carrying both state events `getSpaceId`
   /// would otherwise wait on, so the lookup resolves without a sync.
-  void buildCourseSpace() {
+  void buildCourseSpace({bool protected = false}) {
     final room = Room(id: roomId, client: client, membership: Membership.join);
+    if (protected) {
+      room.setState(
+        Event(
+          type: PangeaEventTypes.courseManagement,
+          content: {'protected': true},
+          stateKey: '',
+          senderId: userId,
+          eventId: '\$courseManagement',
+          originServerTs: DateTime.now(),
+          room: room,
+        ),
+      );
+    }
     room.setState(
       Event(
         type: PangeaEventTypes.coursePlan,
@@ -199,4 +212,59 @@ void main() {
       );
     },
   );
+
+  // A Protected course always shares analytics with its admins: the server
+  // forces it on and refuses turning it off, so the page offers no switch.
+  for (final protected in [false, true]) {
+    testWidgets(
+      'the require-analytics switch is ${protected ? 'hidden' : 'shown'} '
+      'for a ${protected ? 'Protected' : 'regular'} course',
+      (tester) async {
+        buildCourseSpace(protected: protected);
+        final creation = Completer<String>()..complete(roomId);
+        await http.runWithClient(
+          () async {
+            await tester.pumpWidget(
+              _TestMatrix(
+                clients: [client],
+                store: store,
+                child: MaterialApp(
+                  theme: ThemeData(
+                    extensions: [PangeaColors.of(Brightness.light)],
+                  ),
+                  locale: const Locale('en'),
+                  localizationsDelegates: L10n.localizationsDelegates,
+                  supportedLocales: L10n.supportedLocales,
+                  home: CourseInvitePage(
+                    courseId,
+                    courseCreationCompleter: creation,
+                  ),
+                ),
+              ),
+            );
+            // Never shown for a Protected course, not even while loading.
+            for (var i = 0; i < 5; i++) {
+              if (protected) {
+                expect(
+                  find.text('Require analytics access to join'),
+                  findsNothing,
+                );
+              }
+              await tester.pump(const Duration(milliseconds: 100));
+            }
+            expect(
+              find.text('Require analytics access to join'),
+              protected ? findsNothing : findsOneWidget,
+            );
+            await tester.pumpWidget(const SizedBox());
+            await tester.pump(const Duration(seconds: 31));
+          },
+          () => MockClient(
+            (_) async =>
+                http.Response('{"errors":[{"message":"Not Found"}]}', 404),
+          ),
+        );
+      },
+    );
+  }
 }

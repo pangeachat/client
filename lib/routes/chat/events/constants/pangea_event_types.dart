@@ -76,6 +76,10 @@ class PangeaEventTypes {
   static const courseChatList = "pangea.course_chat_list";
   static const courseSettings = "pangea.course_settings";
 
+  /// A Protected course's management state: `protected` and its controls
+  /// (managed-accounts.instructions.md).
+  static const courseManagement = "pangea.course_management";
+
   static const analyticsSettings = "pangea.analytics_settings";
 
   /// One course's Mission figures as the learner's app shows them, in their

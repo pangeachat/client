@@ -121,4 +121,28 @@ void main() {
       );
     });
   });
+
+  test('a course is Protected only when its own state says so', () async {
+    sent = [];
+    final client = await clientAnswering(200, {});
+    Room course(Map<String, Object?>? management) {
+      final room = Room(id: '!c:x', client: client);
+      if (management != null) {
+        room.setState(
+          StrippedStateEvent(
+            type: 'pangea.course_management',
+            content: management,
+            stateKey: '',
+            senderId: '@t:x',
+          ),
+        );
+      }
+      return room;
+    }
+
+    expect(course({'protected': true}).isProtectedCourse, isTrue);
+    expect(course({'protected': false}).isProtectedCourse, isFalse);
+    expect(course(null).isProtectedCourse, isFalse);
+    await client.dispose(closeDatabase: true);
+  });
 }

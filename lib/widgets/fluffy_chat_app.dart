@@ -16,6 +16,7 @@ import 'package:fluffychat/features/navigation/legacy_redirects.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
+import 'package:fluffychat/pangea/common/utils/open_dialogs.dart';
 import 'package:fluffychat/pangea/common/widgets/environment_banner.dart';
 import 'package:fluffychat/routes/chat/calls/global_call_tile.dart';
 import 'package:fluffychat/routes/chat/calls/incoming_call_banner.dart';
@@ -46,7 +47,9 @@ class FluffyChatApp extends StatelessWidget {
     // #Pangea
     // Null-aware element: the analytics observer is absent when Firebase init
     // was skipped (no env config, e.g. local dev).
-    observers: [?GoogleAnalytics.getAnalyticsObserver()],
+    // OpenDialogs: lets a prompt that arrives on its own wait for an open
+    // dialog instead of covering it.
+    observers: [?GoogleAnalytics.getAnalyticsObserver(), OpenDialogs.instance],
     redirect: (context, state) {
       // Fold external links first (the redirect re-run handles panels).
       // Otherwise keep open `?right=`/`?left=`
