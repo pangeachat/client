@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-01 13:30:52.599553",
+    "@@last_modified": "2026-12-02 11:48:56.937213",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "Ua ou fa'amae'aina uma a'u sini",
     "endActivityJustEnd": "Fa'amuta lava",
     "endActivityClaimFailed": "E le'i mafai ona matou auina atu ua e fa'amae'aina au sini.",
-    "emptyCoursePlan": "E leai ni gaioiga o lenei kosi"
+    "emptyCoursePlan": "E leai ni gaioiga o lenei kosi",
+    "practiceChooseAType": "Filifili se ituaiga fa'ata'ita'iga e amata ai"
 }

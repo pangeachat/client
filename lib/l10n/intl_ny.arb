@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-01 13:30:51.872427",
+    "@@last_modified": "2026-12-02 11:48:55.022416",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "Ndamaliza zolinga zanga zonse",
     "endActivityJustEnd": "Ingothetserani",
     "endActivityClaimFailed": "Talephera kutumiza kuti mwamaliza zolinga zanu.",
-    "emptyCoursePlan": "Maphunzirowa alibe zochitika pakali pano"
+    "emptyCoursePlan": "Maphunzirowa alibe zochitika pakali pano",
+    "practiceChooseAType": "Sankhani mtundu wochita kuti muyambe"
 }

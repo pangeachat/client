@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-01 13:30:49.114578",
+    "@@last_modified": "2026-12-02 11:48:52.362979",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "Emechara m ihe mgbaru ọsọ m niile",
     "endActivityJustEnd": "Naanị kwụsị ya",
     "endActivityClaimFailed": "Anyị enweghị ike izipu na ị mechara ihe mgbaru ọsọ gị.",
-    "emptyCoursePlan": "Mụta ihe a enweghị ihe omume ọ bụla ugbu a"
+    "emptyCoursePlan": "Mụta ihe a enweghị ihe omume ọ bụla ugbu a",
+    "practiceChooseAType": "Họrọ ụdị omume ị ga-amalite"
 }

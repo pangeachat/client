@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-01 13:30:53.215468",
+    "@@last_modified": "2026-12-02 11:48:56.678148",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "Ndapedza zvinangwa zvangu zvese",
     "endActivityJustEnd": "Ingopedza",
     "endActivityClaimFailed": "Hatina kukwanisa kutumira kuti wapedza zvinangwa zvako.",
-    "emptyCoursePlan": "Kosi iyi haina zvokuita parizvino"
+    "emptyCoursePlan": "Kosi iyi haina zvokuita parizvino",
+    "practiceChooseAType": "Sarudza rudzi rwekuita kuti utange"
 }

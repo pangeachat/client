@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-01 13:30:53.100355",
+    "@@last_modified": "2026-12-02 11:48:56.713482",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -10953,5 +10953,6 @@
     "endActivityFinishedAllGoals": "Završio/la sam sve ciljeve",
     "endActivityJustEnd": "Samo završi",
     "endActivityClaimFailed": "Nismo mogli da pošaljemo da si završio/la svoje ciljeve.",
-    "emptyCoursePlan": "Ovaj kurs još nema aktivnosti"
+    "emptyCoursePlan": "Ovaj kurs još nema aktivnosti",
+    "practiceChooseAType": "Izaberite vrstu vežbe za početak"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-01 13:30:51.082958",
+    "@@last_modified": "2026-12-02 11:48:54.746964",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "Lestejt il-miri kollha tiegħi",
     "endActivityJustEnd": "Temmha biss",
     "endActivityClaimFailed": "Ma stajniex nibagħtu li lestejt il-miri tiegħek.",
-    "emptyCoursePlan": "Dan il-kors għad m'għandux attivitajiet"
+    "emptyCoursePlan": "Dan il-kors għad m'għandux attivitajiet",
+    "practiceChooseAType": "Agħżel tip ta' prattika biex tibda"
 }

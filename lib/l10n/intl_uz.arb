@@ -2857,7 +2857,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-01 13:30:54.350989",
+    "@@last_modified": "2026-12-02 11:48:58.071550",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10011,5 +10011,6 @@
     "endActivityFinishedAllGoals": "Men barcha maqsadlarimni tugatdim",
     "endActivityJustEnd": "Shunchaki tugatish",
     "endActivityClaimFailed": "Maqsadlaringizni tugatganingizni yubora olmadik.",
-    "emptyCoursePlan": "Bu kursda hali hech qanday mashg'ulotlar yo'q"
+    "emptyCoursePlan": "Bu kursda hali hech qanday mashg'ulotlar yo'q",
+    "practiceChooseAType": "Boshlash uchun mashq turini tanlang"
 }

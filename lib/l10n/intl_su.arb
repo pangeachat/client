@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-01 13:30:53.201881",
+    "@@last_modified": "2026-12-02 11:48:56.973190",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "Kuring geus ngaréngsékeun sakabéh tujuan kuring",
     "endActivityJustEnd": "Réngsékeun waé",
     "endActivityClaimFailed": "Kami teu tiasa ngirim yén anjeun parantos ngaréngsékeun tujuan anjeun.",
-    "emptyCoursePlan": "Kursus ieu teu acan gaduh kagiatan"
+    "emptyCoursePlan": "Kursus ieu teu acan gaduh kagiatan",
+    "practiceChooseAType": "Pilih jinis latihan pikeun ngamimitian"
 }

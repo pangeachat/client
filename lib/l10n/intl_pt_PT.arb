@@ -2541,7 +2541,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-01 13:30:52.086421",
+    "@@last_modified": "2026-12-02 11:48:56.047208",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10921,5 +10921,6 @@
     "endActivityFinishedAllGoals": "Concluí todos os meus objetivos",
     "endActivityJustEnd": "Terminar",
     "endActivityClaimFailed": "Não foi possível enviar que concluiu os seus objetivos.",
-    "emptyCoursePlan": "Este curso ainda não tem atividades"
+    "emptyCoursePlan": "Este curso ainda não tem atividades",
+    "practiceChooseAType": "Escolha um tipo de prática para começar"
 }

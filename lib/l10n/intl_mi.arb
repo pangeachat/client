@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-01 13:30:50.697244",
+    "@@last_modified": "2026-12-02 11:48:54.122578",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "Kua oti katoa aku whāinga",
     "endActivityJustEnd": "Whakamutua noa",
     "endActivityClaimFailed": "Kāore i taea te tuku i tō otinga i ō whāinga.",
-    "emptyCoursePlan": "Kāore anō kia whai mahi tēnei akoranga"
+    "emptyCoursePlan": "Kāore anō kia whai mahi tēnei akoranga",
+    "practiceChooseAType": "Kōwhiria he momo mahi hei tīmata"
 }

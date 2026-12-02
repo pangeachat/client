@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-01 13:30:52.602629",
+    "@@last_modified": "2026-12-02 11:48:56.457270",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -10949,5 +10949,6 @@
     "endActivityFinishedAllGoals": "Dokončil(a) som všetky svoje ciele",
     "endActivityJustEnd": "Len to ukončiť",
     "endActivityClaimFailed": "Nepodarilo sa nám odoslať informáciu, že ste dokončili svoje ciele.",
-    "emptyCoursePlan": "Tento kurz zatiaľ nemá žiadne aktivity"
+    "emptyCoursePlan": "Tento kurz zatiaľ nemá žiadne aktivity",
+    "practiceChooseAType": "Vyberte typ cvičenia, ktorým chcete začať"
 }

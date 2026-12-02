@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-01 13:30:46.093045",
+    "@@last_modified": "2026-12-02 11:48:48.791013",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "Bütün məqsədlərimi bitirdim",
     "endActivityJustEnd": "Sadəcə bitir",
     "endActivityClaimFailed": "Məqsədlərinizi bitirdiyinizi göndərə bilmədik.",
-    "emptyCoursePlan": "Bu kursda hələ heç bir fəaliyyət yoxdur"
+    "emptyCoursePlan": "Bu kursda hələ heç bir fəaliyyət yoxdur",
+    "practiceChooseAType": "Başlamaq üçün məşq növü seçin"
 }

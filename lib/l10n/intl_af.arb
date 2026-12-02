@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-01 13:30:45.806056",
+    "@@last_modified": "2026-12-02 11:48:48.782235",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "Ek het al my doelwitte voltooi",
     "endActivityJustEnd": "Beëindig dit net",
     "endActivityClaimFailed": "Ons kon nie stuur dat jy jou doelwitte voltooi het nie.",
-    "emptyCoursePlan": "Hierdie kursus het nog geen aktiwiteite nie"
+    "emptyCoursePlan": "Hierdie kursus het nog geen aktiwiteite nie",
+    "practiceChooseAType": "Kies 'n oefentipe om te begin"
 }

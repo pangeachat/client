@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-01 13:30:46.979515",
+    "@@last_modified": "2026-12-02 11:48:50.518720",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10004,5 +10004,6 @@
     "endActivityFinishedAllGoals": "Lõpetasin kõik oma eesmärgid",
     "endActivityJustEnd": "Lihtsalt lõpeta",
     "endActivityClaimFailed": "Me ei saanud saata teadet, et oled oma eesmärgid täitnud.",
-    "emptyCoursePlan": "Sellel kursusel pole veel tegevusi"
+    "emptyCoursePlan": "Sellel kursusel pole veel tegevusi",
+    "practiceChooseAType": "Vali harjutuse tüüp, et alustada"
 }

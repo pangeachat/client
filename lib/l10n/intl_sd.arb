@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-01 13:30:52.815785",
+    "@@last_modified": "2026-12-02 11:48:55.898392",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "مون پنهنجا سڀ مقصد پورا ڪيا",
     "endActivityJustEnd": "بس ختم ڪريو",
     "endActivityClaimFailed": "اسان اهو موڪلي نه سگهياسين ته توهان پنهنجا مقصد پورا ڪيا.",
-    "emptyCoursePlan": "هن ڪورس ۾ اڃا تائين ڪا به سرگرمي ناهي"
+    "emptyCoursePlan": "هن ڪورس ۾ اڃا تائين ڪا به سرگرمي ناهي",
+    "practiceChooseAType": "شروع ڪرڻ لاءِ مشق جو قسم چونڊيو"
 }

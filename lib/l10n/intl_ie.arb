@@ -3071,7 +3071,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-01 13:30:49.009970",
+    "@@last_modified": "2026-12-02 11:48:51.992143",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10636,5 +10636,6 @@
     "endActivityFinishedAllGoals": "Chríochnaigh mé mo spriocanna go léir",
     "endActivityJustEnd": "Críochnaigh é",
     "endActivityClaimFailed": "Níorbh fhéidir linn a sheoladh gur chríochnaigh tú do spriocanna.",
-    "emptyCoursePlan": "Níl aon ghníomhaíochtaí ag an gcúrsa seo fós"
+    "emptyCoursePlan": "Níl aon ghníomhaíochtaí ag an gcúrsa seo fós",
+    "practiceChooseAType": "Chosi un tip de practica por comensar"
 }

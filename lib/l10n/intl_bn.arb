@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-01 13:30:45.787258",
+    "@@last_modified": "2026-12-02 11:48:48.902708",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10632,5 +10632,6 @@
     "endActivityFinishedAllGoals": "আমি আমার সমস্ত লক্ষ্য শেষ করেছি",
     "endActivityJustEnd": "শুধু শেষ করুন",
     "endActivityClaimFailed": "আমরা আপনার লক্ষ্যগুলি শেষ করার তথ্য পাঠাতে পারিনি।",
-    "emptyCoursePlan": "এই কোর্সটিতে এখনও কোনো কার্যকলাপ নেই"
+    "emptyCoursePlan": "এই কোর্সটিতে এখনও কোনো কার্যকলাপ নেই",
+    "practiceChooseAType": "শুরু করতে একটি অনুশীলনের ধরন বেছে নিন"
 }

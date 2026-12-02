@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-01 13:30:50.099723",
+    "@@last_modified": "2026-12-02 11:48:52.781634",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2532,5 +2532,6 @@
     "endActivityFinishedAllGoals": "A dɔn ɔl mi gol dɛn",
     "endActivityJustEnd": "Jɔs stɔp am",
     "endActivityClaimFailed": "Wi nɔ ebul fɔ sɛn se yu dɔn yu gol dɛn.",
-    "emptyCoursePlan": "Dis kos nɔ gɛt ɛnitin yet fɔ du"
+    "emptyCoursePlan": "Dis kos nɔ gɛt ɛnitin yet fɔ du",
+    "practiceChooseAType": "Pik wan kayn praktis fɔ stat"
 }

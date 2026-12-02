@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-01 13:30:54.289805",
+    "@@last_modified": "2026-12-02 11:48:58.321212",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7326,5 +7326,6 @@
     "endActivityFinishedAllGoals": "Tôi đã hoàn thành tất cả mục tiêu của mình",
     "endActivityJustEnd": "Chỉ cần kết thúc",
     "endActivityClaimFailed": "Chúng tôi không thể gửi thông báo bạn đã hoàn thành mục tiêu của mình.",
-    "emptyCoursePlan": "Khóa học này chưa có hoạt động nào"
+    "emptyCoursePlan": "Khóa học này chưa có hoạt động nào",
+    "practiceChooseAType": "Chọn một kiểu luyện tập để bắt đầu"
 }
