@@ -1,11 +1,10 @@
-import 'dart:convert';
-
 import 'package:http/http.dart' hide Client;
 import 'package:matrix/matrix.dart';
 import 'package:matrix/matrix_api_lite/generated/api.dart';
 
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
 
 extension PublicCourseExtension on Api {
   Future<PublicCoursesResponse> getPublicCourses({
@@ -26,7 +25,6 @@ extension PublicCourseExtension on Api {
     request.headers['authorization'] = 'Bearer ${bearerToken!}';
     final response = await httpClient.send(request);
     final responseBody = await response.stream.toBytes();
-    final responseString = utf8.decode(responseBody);
     if (response.statusCode != 200) {
       throw PangeaHttpException.fromStreamedResponse(
         request,
@@ -34,7 +32,11 @@ extension PublicCourseExtension on Api {
         responseBody,
       );
     }
-    final json = jsonDecode(responseString);
+    final json = UndecodableResponseException.decodeJson(
+      request,
+      response,
+      responseBody,
+    );
     return PublicCoursesResponse.fromJson(json);
   }
 }
