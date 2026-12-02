@@ -14,6 +14,10 @@ class ProtectedCourseStatus {
   /// The courses managing the account. A course the student admins keeps its
   /// record, but its controls do not apply, so it is not shown as managing.
   final List<String> managedBy;
+
+  /// Every course with a managed record for the account, those it admins
+  /// included: their own controls, which the call button reads.
+  final List<ManagingCourse> courses;
   final List<String> graduations;
   final List<String> asked;
 
@@ -24,6 +28,7 @@ class ProtectedCourseStatus {
 
   const ProtectedCourseStatus({
     this.managedBy = const [],
+    this.courses = const [],
     this.graduations = const [],
     this.asked = const [],
     this.courseChatsAllowed,
@@ -40,6 +45,11 @@ class ProtectedCourseStatus {
         managedBy: _roomIds(
           _entries(json['courses']).where((c) => c['admin'] != true),
         ),
+        courses: [
+          for (final c in _entries(json['courses']))
+            if (c['room_id'] case final String roomId)
+              ManagingCourse.fromJson(roomId, c),
+        ],
         graduations: _roomIds(_entries(json['graduations'])),
         asked: _roomIds(_entries(json['asked'])),
         courseChatsAllowed: switch (json['controls']) {
@@ -47,6 +57,44 @@ class ProtectedCourseStatus {
           _ => null,
         },
       );
+}
+
+/// One course managing the account, as `/mine` lists it.
+class ManagingCourse {
+  final String roomId;
+
+  /// Whether the account admins this course, so its controls do not apply.
+  final bool isAdmin;
+
+  /// The course's `calls` control inside it and outside it; null when
+  /// `/mine` did not say.
+  final bool? inCourseCalls;
+  final bool? outsideCalls;
+
+  const ManagingCourse(
+    this.roomId, {
+    this.isAdmin = false,
+    this.inCourseCalls,
+    this.outsideCalls,
+  });
+
+  factory ManagingCourse.fromJson(String roomId, Map json) {
+    final management = json['management'];
+    bool? calls(String group) {
+      if (management is! Map) return null;
+      final controls = management[group];
+      if (controls is! Map) return null;
+      final allowed = controls['calls'];
+      return allowed is bool ? allowed : null;
+    }
+
+    return ManagingCourse(
+      roomId,
+      isAdmin: json['admin'] == true,
+      inCourseCalls: calls('in_course'),
+      outsideCalls: calls('outside'),
+    );
+  }
 }
 
 extension on Api {
