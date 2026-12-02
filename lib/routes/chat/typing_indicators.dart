@@ -18,8 +18,6 @@ class TypingIndicators extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    const avatarSize = Avatar.defaultSize / 2;
-
     return StreamBuilder<Object>(
       stream: controller.room.client.onSync.stream.where(
         (syncUpdate) =>
@@ -35,80 +33,104 @@ class TypingIndicators extends StatelessWidget {
         return Container(
           width: double.infinity,
           alignment: Alignment.center,
-          child: AnimatedContainer(
+          child: ConstrainedBox(
             constraints: const BoxConstraints(
               maxWidth: FluffyThemes.maxTimelineWidth,
             ),
-            height: typingUsers.isEmpty ? 0 : avatarSize + 8,
-            duration: FluffyThemes.animationDuration,
-            curve: FluffyThemes.animationCurve,
-            alignment:
-                controller.timeline!.events.isNotEmpty &&
-                    controller.timeline!.events.first.senderId ==
-                        Matrix.of(context).client.userID
-                ? Alignment.topRight
-                : Alignment.topLeft,
-            clipBehavior: Clip.hardEdge,
-            decoration: const BoxDecoration(),
-            padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
-            child: Row(
-              children: [
-                Container(
-                  alignment: Alignment.center,
-                  height: avatarSize,
-                  width: Avatar.defaultSize,
-                  child: Stack(
-                    children: [
-                      if (typingUsers.isNotEmpty)
-                        Avatar(
-                          size: avatarSize,
-                          mxContent: typingUsers.first.avatarUrl,
-                          // #Pangea
-                          userId: typingUsers.first.id,
-                          // Pangea#
-                          name: typingUsers.first.localizedDisplayname(
-                            L10n.of(context),
+            child: TypingIndicatorSlot(
+              indicator: typingUsers.isEmpty
+                  ? null
+                  : Row(
+                      children: [
+                        Container(
+                          alignment: Alignment.center,
+                          height: TypingIndicatorSlot.avatarSize,
+                          width: Avatar.defaultSize,
+                          child: Stack(
+                            children: [
+                              Avatar(
+                                size: TypingIndicatorSlot.avatarSize,
+                                mxContent: typingUsers.first.avatarUrl,
+                                userId: typingUsers.first.id,
+                                name: typingUsers.first.localizedDisplayname(
+                                  L10n.of(context),
+                                ),
+                              ),
+                              if (typingUsers.length == 2)
+                                Padding(
+                                  padding: const EdgeInsets.only(left: 16),
+                                  child: Avatar(
+                                    size: TypingIndicatorSlot.avatarSize,
+                                    mxContent: typingUsers.last.avatarUrl,
+                                    userId: typingUsers.last.id,
+                                    name: typingUsers.last.localizedDisplayname(
+                                      L10n.of(context),
+                                    ),
+                                  ),
+                                ),
+                            ],
                           ),
                         ),
-                      if (typingUsers.length == 2)
-                        Padding(
-                          padding: const EdgeInsets.only(left: 16),
-                          child: Avatar(
-                            size: avatarSize,
-                            mxContent: typingUsers.length == 2
-                                ? typingUsers.last.avatarUrl
-                                : null,
-                            // #Pangea
-                            userId: typingUsers.length == 2
-                                ? typingUsers.last.id
-                                : null,
-                            // Pangea#
-                            name: typingUsers.length == 2
-                                ? typingUsers.last.localizedDisplayname(
-                                    L10n.of(context),
-                                  )
-                                : '+${typingUsers.length - 1}',
+                        const SizedBox(width: 8),
+                        Material(
+                          color: theme.colorScheme.surfaceContainerHigh,
+                          borderRadius: const BorderRadius.all(
+                            Radius.circular(AppConfig.borderRadius),
+                          ),
+                          child: const Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 8),
+                            child: _TypingDots(),
                           ),
                         ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Material(
-                  color: theme.colorScheme.surfaceContainerHigh,
-                  borderRadius: const BorderRadius.all(
-                    Radius.circular(AppConfig.borderRadius),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: typingUsers.isEmpty ? null : const _TypingDots(),
-                  ),
-                ),
-              ],
+                      ],
+                    ),
             ),
           ),
         );
       },
+    );
+  }
+}
+
+/// The space the typing indicator occupies at the foot of the timeline.
+///
+/// The slot keeps one height whether or not anyone is typing, and the
+/// indicator fades in and out inside it. The slot is a row of the reversed
+/// message list, so a height that followed the typing state moved every
+/// message each time someone started or stopped typing, at the bottom of the
+/// chat and scrolled up alike (#9928).
+class TypingIndicatorSlot extends StatelessWidget {
+  /// The indicator to show, or null while nobody is typing.
+  final Widget? indicator;
+
+  const TypingIndicatorSlot({required this.indicator, super.key});
+
+  static const double avatarSize = Avatar.defaultSize / 2;
+  static const double _verticalPadding = 4;
+  static const double height = avatarSize + 2 * _verticalPadding;
+
+  @override
+  Widget build(BuildContext context) {
+    final indicator = this.indicator;
+    return SizedBox(
+      height: height,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: 8,
+          vertical: _verticalPadding,
+        ),
+        child: AnimatedSwitcher(
+          duration: FluffyThemes.animationDuration,
+          switchInCurve: FluffyThemes.animationCurve,
+          switchOutCurve: FluffyThemes.animationCurve,
+          child: indicator == null
+              ? const SizedBox.expand()
+              : KeyedSubtree(
+                  key: const ValueKey('typing-indicator'),
+                  child: indicator,
+                ),
+        ),
+      ),
     );
   }
 }
