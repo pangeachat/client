@@ -14,6 +14,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
+import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
 import 'package:fluffychat/pangea/common/utils/repeated_error_counter.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 
@@ -336,8 +337,13 @@ class ErrorHandler {
 
     debugPrint("error message: $e");
 
-    Sentry.addBreadcrumb(Breadcrumb(data: data));
-    debugPrint(data.toString());
+    // An undecodable response describes itself: its status and lengths are
+    // the report, and no call site has them to pass.
+    final reported = e is UndecodableResponseException
+        ? {...data, ...e.reportData}
+        : data;
+    Sentry.addBreadcrumb(Breadcrumb(data: reported));
+    debugPrint(reported.toString());
 
     Sentry.captureException(
       e,

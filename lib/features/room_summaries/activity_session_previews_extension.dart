@@ -1,11 +1,10 @@
-import 'dart:convert';
-
 import 'package:http/http.dart' hide Client;
 import 'package:matrix/matrix.dart';
 import 'package:matrix/matrix_api_lite/generated/api.dart';
 
 import 'package:fluffychat/features/room_summaries/room_summary_extension.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
 
 /// Consumer of the Synapse `activity_session_previews` module — space-scoped
 /// activity-session discovery. Given course-space ids, the server enumerates
@@ -34,7 +33,6 @@ extension ActivitySessionPreviewsApi on Api {
     request.headers['authorization'] = 'Bearer ${bearerToken!}';
     final response = await httpClient.send(request);
     final responseBody = await response.stream.toBytes();
-    final responseString = utf8.decode(responseBody);
     if (response.statusCode != 200) {
       throw PangeaHttpException.fromStreamedResponse(
         request,
@@ -42,7 +40,11 @@ extension ActivitySessionPreviewsApi on Api {
         responseBody,
       );
     }
-    final json = jsonDecode(responseString);
+    final json = UndecodableResponseException.decodeJson(
+      request,
+      response,
+      responseBody,
+    );
     return RoomSummariesResponse.fromJson(json, l1Code: l1Code);
   }
 }
