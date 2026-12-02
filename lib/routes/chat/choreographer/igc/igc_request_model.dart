@@ -64,6 +64,9 @@ class IGCRequestModel extends BaseRequest with BaseRequestModel {
     prevMessages: prevMessages,
     feedback: newFeedback,
     mock: mock,
+    cefr: cefr,
+    l1: l1,
+    l2: l2,
   );
 
   /// Content-based cache key mirroring the fields that distinguish requests

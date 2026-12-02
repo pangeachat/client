@@ -243,10 +243,35 @@ class IgcController {
     matchUpdateStream.add(match);
   }
 
-  Future<void> acceptNormalizationMatches() async {
-    if (isDisposed) return;
+  Future<void> acceptNormalizationMatches() =>
+      _updateAndWait(openNormalizationMatches, (match) {
+        match.selectBestChoice();
+        updateMatchStatus(match, PangeaMatchStatusEnum.automatic);
+      });
 
-    final matches = openNormalizationMatches;
+  /// Takes back every correction applied to the checked text, accepted or
+  /// automatic, so the text is again the one the last check was made for.
+  /// A feedback re-run asks about that text: its feedback carries the last
+  /// answer, and that answer's edits only fit the text it was made for
+  /// (#9898).
+  Future<void> undoAppliedMatches() => _updateAndWait(
+    _matches
+        .where(
+          (m) =>
+              m.updatedMatch.status == PangeaMatchStatusEnum.accepted ||
+              m.updatedMatch.status == PangeaMatchStatusEnum.automatic,
+        )
+        .toList(),
+    (match) => updateMatchStatus(match, PangeaMatchStatusEnum.undo),
+  );
+
+  /// Runs [update] on each of [matches] and waits until the choreographer has
+  /// heard about every one, so the composer holds the result on return.
+  Future<void> _updateAndWait(
+    List<PangeaMatchState> matches,
+    void Function(PangeaMatchState) update,
+  ) async {
+    if (isDisposed) return;
     if (matches.isEmpty) return;
 
     final expectedSpans = matches.map((m) => m.originalMatch).toSet();
@@ -266,10 +291,7 @@ class IgcController {
     });
 
     try {
-      for (final match in matches) {
-        match.selectBestChoice();
-        updateMatchStatus(match, PangeaMatchStatusEnum.automatic);
-      }
+      matches.forEach(update);
 
       // If no updates arrive (edge case), auto-timeout after a short delay
       Future.delayed(const Duration(seconds: 1), () {
