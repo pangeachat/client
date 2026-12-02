@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fluffychat/features/navigation/panel_types_enum.dart';
 import 'package:fluffychat/features/navigation/token_params/analytics_practice_token.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/open_dialogs.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_page.dart';
 import 'package:fluffychat/routes/world/panel_card.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -39,6 +40,10 @@ class RightPanelAnalyticsPracticeSubpage extends StatelessWidget {
         key: MatrixState.pAnyState
             .layerLinkAndKey("${type.name}_analytics_practice_page")
             .key,
+        // Dialogs and sheets opened on this panel's own navigator
+        // (OpenDialogs). A fresh observer per build is safe: the navigator
+        // swaps observers on update, and the open set lives in OpenDialogs.
+        observers: [OpenDialogs.instance.observer()],
         onGenerateRoute: (_) => MaterialPageRoute(
           // Name the route's own scopesRoute semantics node (see the room
           // subpage, #8729) — same name source as the panel group.

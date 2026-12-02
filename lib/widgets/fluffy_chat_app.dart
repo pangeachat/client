@@ -49,7 +49,10 @@ class FluffyChatApp extends StatelessWidget {
     // was skipped (no env config, e.g. local dev).
     // OpenDialogs: lets a prompt that arrives on its own wait for an open
     // dialog instead of covering it.
-    observers: [?GoogleAnalytics.getAnalyticsObserver(), OpenDialogs.instance],
+    observers: [
+      ?GoogleAnalytics.getAnalyticsObserver(),
+      OpenDialogs.instance.observer(),
+    ],
     redirect: (context, state) {
       // Fold external links first (the redirect re-run handles panels).
       // Otherwise keep open `?right=`/`?left=`

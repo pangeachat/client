@@ -550,7 +550,7 @@ void main() {
       await open(
         tester,
         Column(children: [other, const ProtectedCoursePrompt()]),
-        observers: [OpenDialogs.instance],
+        observers: [OpenDialogs.instance.observer()],
       );
       expect(find.text('Never miss a chat!'), findsOneWidget);
       expect(find.text(asked), findsNothing);
@@ -559,6 +559,99 @@ void main() {
       expect(find.text('Never miss a chat!'), findsNothing);
       expect(find.text(asked), findsOneWidget);
     });
+
+    testWidgets('waits for a sheet open on a panel\'s own navigator', (
+      tester,
+    ) async {
+      server.mine = {
+        'asked': [
+          {'room_id': course},
+        ],
+      };
+      // A panel's nested navigator, where a bottom sheet opens by default
+      // (nearest navigator, not the root).
+      final panel = SizedBox(
+        height: 300,
+        child: Navigator(
+          observers: [OpenDialogs.instance.observer()],
+          onGenerateRoute: (_) => MaterialPageRoute<void>(
+            builder: (context) {
+              WidgetsBinding.instance.addPostFrameCallback(
+                (_) => showModalBottomSheet<void>(
+                  context: context,
+                  builder: (context) => TextButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    child: const Text('Close sheet'),
+                  ),
+                ),
+              );
+              return const SizedBox.shrink();
+            },
+          ),
+        ),
+      );
+      await open(
+        tester,
+        Column(children: [panel, const ProtectedCoursePrompt()]),
+        observers: [OpenDialogs.instance.observer()],
+      );
+      expect(find.text('Close sheet'), findsOneWidget);
+      expect(find.text(asked), findsNothing);
+
+      await tap(tester, 'Close sheet');
+      expect(find.text('Close sheet'), findsNothing);
+      expect(find.text(asked), findsOneWidget);
+    });
+
+    testWidgets(
+      'a navigator torn down with a sheet open does not hold the ask',
+      (tester) async {
+        server.mine = {
+          'asked': [
+            {'room_id': course},
+          ],
+        };
+        final showPanel = ValueNotifier(true);
+        final panel = SizedBox(
+          height: 300,
+          child: Navigator(
+            observers: [OpenDialogs.instance.observer()],
+            onGenerateRoute: (_) => MaterialPageRoute<void>(
+              builder: (context) {
+                WidgetsBinding.instance.addPostFrameCallback(
+                  (_) => showModalBottomSheet<void>(
+                    context: context,
+                    builder: (context) => const Text('Sheet'),
+                  ),
+                );
+                return const SizedBox.shrink();
+              },
+            ),
+          ),
+        );
+        await open(
+          tester,
+          ValueListenableBuilder<bool>(
+            valueListenable: showPanel,
+            builder: (context, show, _) => Column(
+              children: [
+                if (show) panel,
+                const ProtectedCoursePrompt(key: ValueKey('prompt')),
+              ],
+            ),
+          ),
+          observers: [OpenDialogs.instance.observer()],
+        );
+        expect(find.text('Sheet'), findsOneWidget);
+        expect(find.text(asked), findsNothing);
+
+        // The panel closes with its sheet still up: the sheet never pops.
+        showPanel.value = false;
+        await settle(tester);
+        expect(find.text('Sheet'), findsNothing);
+        expect(find.text(asked), findsOneWidget);
+      },
+    );
 
     testWidgets(
       'a queued tour is waited for, even when the one before it ends at once',
