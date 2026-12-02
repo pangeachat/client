@@ -32,11 +32,20 @@ class CourseProgressWriter {
   /// completion date has to be replayed.
   final Future<List<OneConstructUse>> Function(String language) _readUses;
 
+  /// Completes once no analytics upload is in flight. An upload holds its
+  /// uses on the device twice until it ends, and the Mission XP read meanwhile
+  /// counts them twice (#9932).
+  final Future<void> Function() _uploadEnded;
+
   CourseProgressWriter({
     required Future<List<OneConstructUse>> Function(String language) readUses,
+    Future<void> Function() uploadEnded = _noUpload,
     Duration outlineReadTimeout = _defaultOutlineReadTimeout,
   }) : _readUses = readUses,
+       _uploadEnded = uploadEnded,
        _outlineReadTimeout = outlineReadTimeout;
+
+  static Future<void> _noUpload() async {}
 
   Future<void>? _inflight;
   Room? _queuedRoom;
@@ -98,6 +107,7 @@ class CourseProgressWriter {
   }
 
   Future<void> _check(Room analyticsRoom, String language) async {
+    await _uploadEnded();
     final cache = MissionXpCache.instance..ensureWired();
     // Before the learner's XP has been read every Mission reads as zero, and
     // writing that would be wrong. The next upload checks again.

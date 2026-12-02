@@ -214,8 +214,13 @@ class MissionXpCache extends ChangeNotifier {
     scheduleMicrotask(notifyListeners);
   }
 
+  /// Whether the maps are read from [analytics]' store.
+  bool isWiredTo(AnalyticsDataService analytics) =>
+      _wired && identical(analytics, _wiredAnalytics);
+
   /// Re-read the learner's uses and regroup. A refresh asked for while one is
-  /// in flight runs once more after it, so the last update is never lost.
+  /// in flight runs once more after it, so the last update is never lost, and
+  /// the returned future completes with that later read.
   Future<void> refresh() {
     final inflight = _inflight;
     if (inflight != null) {
@@ -226,21 +231,27 @@ class MissionXpCache extends ChangeNotifier {
   }
 
   Future<void> _runRefresh() async {
-    var settled = true;
     try {
-      settled = await _refresh();
-    } catch (e, s) {
-      // The previous maps stand and the meters stop waiting; the failure is
-      // reported rather than left to wedge the cache in flight.
-      ErrorHandler.logError(e: e, s: s, data: {}, level: SentryLevel.warning);
+      var settled = true;
+      do {
+        _dirty = false;
+        settled = true;
+        try {
+          settled = await _refresh();
+        } catch (e, s) {
+          // The previous maps stand and the meters stop waiting; the failure
+          // is reported rather than left to wedge the cache in flight.
+          ErrorHandler.logError(
+            e: e,
+            s: s,
+            data: {},
+            level: SentryLevel.warning,
+          );
+        }
+      } while (_dirty);
+      if (settled) _setLoading(false);
     } finally {
       _inflight = null;
-      if (_dirty) {
-        _dirty = false;
-        refresh();
-      } else if (settled) {
-        _setLoading(false);
-      }
     }
   }
 
