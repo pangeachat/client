@@ -58,6 +58,11 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
   Map<String, Event> _userReactionEvents = {};
 
   ScaffoldMessengerState? _noticeMessenger;
+
+  /// How many emojis the learner has chosen on this card, to tell a choice from
+  /// a later one made while it was saving.
+  int _choices = 0;
+
   StreamSubscription? _lemmaEmojiUpdateSubscription;
   ReactionListener? _reactionSubscription;
 
@@ -147,6 +152,7 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
   }
 
   Future<void> _setLemmaEmoji(String emoji, String targetId) async {
+    final choice = ++_choices;
     await setLemmaEmoji(
       widget.constructId,
       widget.langCode,
@@ -157,11 +163,13 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
       widget.form,
     );
 
-    if (!mounted) return;
-    _showLemmaEmojiSnackbar();
+    // One sync echo can finish several choices at once, before the notice's
+    // one-time flag is set. Only the last one brings up the notice.
+    if (!mounted || choice != _choices) return;
+    _showLemmaEmojiSnackbar(emoji);
   }
 
-  void _showLemmaEmojiSnackbar() {
+  void _showLemmaEmojiSnackbar(String emoji) {
     final messenger = widget.messenger ?? _enclosingScaffoldMessenger;
     // silent-ok: a card with no Scaffold to show the notice in (one over a
     // modal, such as the tutorial's, or one whose page has gone) leaves it
@@ -173,6 +181,7 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
       context,
       widget.constructId,
       widget.langCode,
+      emoji,
       () {
         if (!mounted) return;
         AnalyticsNavigationUtil.navigateToAnalytics(
