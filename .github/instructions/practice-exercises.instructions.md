@@ -277,7 +277,6 @@ Token priority within each message uses the scoring formula described in [Target
 ### Controller
 
 [`PracticeController`](../../lib/pangea/toolbar/message_practice/practice_controller.dart) manages per-message practice state:
-- Fetches `PracticeSelection` on construction
 - Generates activities on demand via [`PracticeRepo`](../../lib/pangea/practice_activities/practice_generation_repo.dart)
 - Records answers via [`PracticeRecordController`](../../lib/pangea/toolbar/message_practice/practice_record_controller.dart)
 - Plays TTS on correct answers for audio reinforcement (gated by the **Choices** audio setting)
@@ -311,7 +310,7 @@ All expose a `multipleChoiceContent` (choices + answers) and produce a `Practice
 
 - **Practice targets are deterministic per message.** For a given eventId + language + token set, the same targets are generated and cached. Don't introduce randomness that would change targets on re-render.
 - **An exercise the learner can return to doesn't change under them.** Inside one open toolbar, revisiting a word shows the exercise already generated for it. Closing the toolbar ends that guarantee: the next open generates fresh exercises, with freshly shuffled choices.
-- **Message practice never blocks on network.** Selection is local from cached token data; content fetches from choreo behind shimmer placeholders, never a blocking spinner.
+- **Message practice opens at once.** A practice type whose data is still loading shows a loading indicator, then its exercise.
 - **Standalone practice gates the UI only on selection, and on the first exercise if Start comes before it is ready.** Every exercise is prefetched behind the start page; the UI never waits on the full set (see [Loading & Generation Sequencing](#loading--generation-sequencing)).
 - **Emoji and meaning choices persist beyond the practice session.** They become the user's personal annotation on that lemma, visible in word cards and analytics.
 - **All practice produces construct uses.** Whether from the toolbar or the standalone page, every answer is recorded as a `ConstructUseModel` that feeds into the analytics system.
