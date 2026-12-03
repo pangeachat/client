@@ -7,7 +7,9 @@ import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_event.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
+import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
 import '../get_test_client.dart';
 
 /// Deterministic fixture builders for the analytics data layer tests and the
@@ -103,6 +105,27 @@ Future<AnalyticsDatabase> freshDatabase({
     database: sqlite,
     sqfliteFactory: databaseFactoryFfi,
   );
+}
+
+/// [client]'s own analytics room for [lang], as it looks once it has synced.
+Room ownAnalyticsRoom(Client client, {String lang = testLang}) {
+  final room = Room(
+    id: '!$lang-analytics:fakeServer.notExisting',
+    client: client,
+    membership: Membership.join,
+  );
+  room.setState(
+    Event(
+      type: EventTypes.RoomCreate,
+      content: {'type': PangeaRoomTypes.analytics, ModelKey.langCode: lang},
+      senderId: client.userID!,
+      eventId: '\$create',
+      originServerTs: t0,
+      stateKey: '',
+      room: room,
+    ),
+  );
+  return room;
 }
 
 class ServerEventFactory {

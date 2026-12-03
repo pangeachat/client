@@ -176,8 +176,18 @@ class AnalyticsDataService {
   Room? getAnalyticsRoomLocal(LanguageModel lang) =>
       _accountClient.ownAnalyticsRoomLocal(lang: lang);
 
-  Future<Room?> getAnalyticsRoom(LanguageModel lang) =>
-      _accountClient.getMyAnalyticsRoom(lang);
+  Future<Room?> getAnalyticsRoom(LanguageModel lang) {
+    final language = lang.langCodeShort;
+    return _analyticsRoomLookups[language] ??= _accountClient
+        .getMyAnalyticsRoom(lang)
+        .whenComplete(() {
+          _analyticsRoomLookups.remove(language);
+        });
+  }
+
+  /// The [getAnalyticsRoom] lookups under way. Callers that ask for a language
+  /// at once share one, or each would make the room it lacks.
+  final Map<String, Future<Room?>> _analyticsRoomLookups = {};
 
   Future<void> dispose() async {
     _syncController?.dispose();
@@ -265,7 +275,12 @@ class AnalyticsDataService {
         // If user ID doesn't match, this means that a different user has logged in since the last time the database was initialized,
         // so clear it to avoid showing another user's analytics.
         _clearLocalCaches();
-        await _hardRefreshDatabase(lang: l2, analyticsRoomId: analyticsRoomId);
+        await _hardRefreshDatabase(
+          lang: l2,
+          analyticsRoomId: analyticsRoomId,
+          keepPendingUses:
+              analyticsUserId == client.userID && storedLanguage != null,
+        );
       } else if (l2 != null && storedLanguage != l2.langCodeShort) {
         // If the current language doesn't match the language in the database, this means that
         // the user has switched their L2 since the last time the database was initialized.
@@ -284,7 +299,11 @@ class AnalyticsDataService {
         // Stored language matches L2, but analytics roomIDs do not match.
         // The data in the database has diverged from the canonical analytics room, and must be fully refreshed.
         _clearLocalCaches();
-        await _hardRefreshDatabase(lang: l2, analyticsRoomId: analyticsRoomId);
+        await _hardRefreshDatabase(
+          lang: l2,
+          analyticsRoomId: analyticsRoomId,
+          keepPendingUses: true,
+        );
       }
 
       _syncController?.dispose();
@@ -375,26 +394,29 @@ class AnalyticsDataService {
     _mergeTable.clear();
   }
 
+  /// Empties the store so that it fills again from the analytics room.
+  /// [keepPendingUses] keeps the uses the server doesn't have yet. It must be
+  /// false for a store that may hold another account's, or that dates from
+  /// before uses were filed by language.
   Future<void> _hardRefreshDatabase({
     required LanguageModel? lang,
     required String? analyticsRoomId,
+    required bool keepPendingUses,
   }) async {
-    await _analyticsClientGetter.database.clear();
+    final database = _analyticsClientGetter.database;
+    await (keepPendingUses ? database.clearServerData() : database.clear());
 
-    await _analyticsClientGetter.database.updateUserID(
-      _analyticsClientGetter.client.userID!,
-    );
+    await database.updateUserID(_analyticsClientGetter.client.userID!);
 
     if (lang == null) return;
-    await _analyticsClientGetter.database.updateCurrentLanguage(
-      lang.langCodeShort,
-    );
+    await database.updateCurrentLanguage(lang.langCodeShort);
 
     if (analyticsRoomId != null) {
-      await _analyticsClientGetter.database.updateAnalyticsRoomId(
-        analyticsRoomId,
-      );
+      await database.updateAnalyticsRoomId(analyticsRoomId);
     }
+
+    // The catch-up after this settles the total only if the room has new uses.
+    if (keepPendingUses) await _storeTotalXP(lang.langCodeShort);
   }
 
   Future<void> _closeDatabase() async {
@@ -883,14 +905,47 @@ class AnalyticsDataService {
     await _recomputeTotalXP(language);
   }
 
-  /// Recomputes the language's XP total and level from the current aggregate.
+  /// Recomputes the language's XP total from the current aggregate, and
+  /// publishes the level it gives.
+  Future<void> _recomputeTotalXP(String language) async {
+    // Store first, then publish the level the STORE now reports. The mirror
+    // has to agree with the analytics bar, and the bar renders
+    // DerivedAnalyticsDataModel.level — which is computed over totalXP PLUS the
+    // language's XP offset. Publishing calculateLevelWithXp(totalXP) here
+    // dropped that offset, so every learner carrying one (any learner whose
+    // level protection has ever engaged) had a mirror sitting below their own
+    // bar, re-published on every sync round-trip (#8582).
+    await _storeTotalXP(language);
+
+    // Read the stored stats STRAIGHT from the database rather than through
+    // derivedData(). This runs inside analytics init — _initDatabase awaits
+    // bulkUpdate, which lands here whenever the analytics room has events since
+    // the last local sync — and derivedData() waits on the very init completer
+    // that only completes after that call returns. Routing through it hangs
+    // analytics initialization, and with it every read that awaits the same
+    // completer. Nothing else on this path is init-gated, which is why it was
+    // safe before.
+    final stats = await _analyticsClientGetter.database.getDerivedStats(
+      language,
+    );
+
+    await MatrixState.pangeaController.userController.updateAnalyticsProfile(
+      languageCode: language,
+      // Includes the language's XP offset, exactly as the analytics bar's
+      // DerivedAnalyticsDataModel.level does.
+      level: stats.level,
+    );
+  }
+
+  /// Recomputes the language's XP total from the current aggregate, without
+  /// publishing a level: start-up must not wait on a profile write (#8592).
   ///
   /// Reads per-row uncapped xp sums straight from the aggregate JSON
   /// ([AnalyticsDatabase.getAggregateXPSums]) and folds them with
   /// [foldTotalXP] — the same grouping, blocked/invalid filter and per-construct
   /// cap that [getAggregatedConstructs] applies, without deserializing every
   /// stored use (#8418).
-  Future<void> _recomputeTotalXP(String language) async {
+  Future<void> _storeTotalXP(String language) async {
     final db = _analyticsClientGetter.database;
     final sums = await Future.wait([
       db.getAggregateXPSums(ConstructTypeEnum.vocab, language),
@@ -901,33 +956,8 @@ class AnalyticsDataService {
       resolve: _mergeTable.resolve,
       blocked: blockedConstructs,
     );
-
-    // Store first, then publish the level the STORE now reports. The mirror
-    // has to agree with the analytics bar, and the bar renders
-    // DerivedAnalyticsDataModel.level — which is computed over totalXP PLUS the
-    // language's XP offset. Publishing calculateLevelWithXp(totalXP) here
-    // dropped that offset, so every learner carrying one (any learner whose
-    // level protection has ever engaged) had a mirror sitting below their own
-    // bar, re-published on every sync round-trip (#8582).
     await db.updateTotalXP(totalXP, language);
     _invalidateCaches();
-
-    // Read the stored stats STRAIGHT from the database rather than through
-    // derivedData(). This runs inside analytics init — _initDatabase awaits
-    // bulkUpdate, which lands here whenever the analytics room has events since
-    // the last local sync — and derivedData() waits on the very init completer
-    // that only completes after that call returns. Routing through it hangs
-    // analytics initialization, and with it every read that awaits the same
-    // completer. Nothing else on this path is init-gated, which is why it was
-    // safe before.
-    final stats = await db.getDerivedStats(language);
-
-    await MatrixState.pangeaController.userController.updateAnalyticsProfile(
-      languageCode: language,
-      // Includes the language's XP offset, exactly as the analytics bar's
-      // DerivedAnalyticsDataModel.level does.
-      level: stats.level,
-    );
   }
 
   /// Total XP over per-row uncapped xp [sums]: rows are grouped by their

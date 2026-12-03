@@ -676,7 +676,25 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     );
   }
 
+  /// Saves the learner's [emoji] or [meaning] for a word. A save waits for the
+  /// one before it for that word, so that the last choice is the one kept.
   Future<void> setLemmaInfo(
+    ConstructIdentifier constructId, {
+    String? emoji,
+    String? meaning,
+  }) {
+    final save = (_lemmaInfoSaves[constructId] ?? Future.value()).then(
+      (_) => _setLemmaInfo(constructId, emoji: emoji, meaning: meaning),
+    );
+    // silent-ok: a failed save reaches its own caller, and must not stop the
+    // next one for the word.
+    _lemmaInfoSaves[constructId] = save.catchError((_) {});
+    return save;
+  }
+
+  final Map<ConstructIdentifier, Future<void>> _lemmaInfoSaves = {};
+
+  Future<void> _setLemmaInfo(
     ConstructIdentifier constructId, {
     String? emoji,
     String? meaning,
