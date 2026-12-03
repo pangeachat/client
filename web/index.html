@@ -13,9 +13,8 @@
        argument is ignored, and an installed app still gets the link through
        the Universal Links banner Safari shows on its own. "View" goes to the
        App Store. Safari-only by Apple's design: Chrome, Firefox and in-app
-       browsers on iOS never render it, and Safari hides it in Private
-       Browsing, so the "Open in app" bar at the end of <body> shows on iOS
-       too (joining-courses.instructions.md, Deep Linking). -->
+       browsers on iOS never render it, so the bar at the end of <body> shows
+       there instead (joining-courses.instructions.md, Deep Linking). -->
   <meta name="apple-itunes-app" content="app-id=1445118630">
   <script>
     (function () {
@@ -309,10 +308,12 @@
        iOS: the tap is a plain App Store link. iOS has no intent:// (a
        pangea:// link with no app installed is a Safari error, with no
        fallback), and a same-domain link does not fire Universal Links, so
-       the bar installs and the route is not carried. The bar is here
-       because the Smart App Banner (the meta in <head>) is Safari-only and
-       Safari hides it in Private Browsing and after one dismissal; in
-       normal Safari both show. -->
+       the bar installs and the route is not carried. It shows only outside
+       Safari: Safari has its own banner, and a page cannot tell whether that
+       banner is showing, so both would show at once (#9937). Dropping the
+       apple-itunes-app tag would not fix that, because Safari also shows a
+       Universal Links banner to people who have the app. The cost: Safari
+       shows no prompt where it hides its own banner. -->
   <script>
     (function () {
       const ua = navigator.userAgent || '';
@@ -321,6 +322,11 @@
       const isIOS = !isAndroid && (/iphone|ipad|ipod/i.test(ua) ||
         (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1));
       if (!isAndroid && !isIOS) return;
+      // Other iOS browsers add their own token (CriOS, FxiOS, EdgiOS) or, in
+      // an in-app browser, leave out Version/ or Safari/.
+      const isIOSSafari = isIOS &&
+        /like gecko\) version\/[\d.]+ (mobile\/\w+ )?safari\/[\d.]+$/i.test(ua);
+      if (isIOSSafari) return;
       // One key for both platforms: renaming it would re-show the bar to
       // everyone on Android who dismissed it.
       const KEY = 'pangea-play-banner-dismissed-at';
