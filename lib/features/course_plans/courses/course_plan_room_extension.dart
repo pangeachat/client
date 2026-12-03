@@ -39,12 +39,12 @@ extension CoursePlanRoomExtension on Room {
     return participants.length + (hasBot ? 0 : 1);
   }
 
-  /// The course's joined members other than this user and the bot, in the
-  /// order its Participants list shows them. It reads the members already
-  /// loaded, which [availableActivityParticipants] loads in full.
+  /// The course's joined members other than this user, its admins and the bot,
+  /// in the order its Participants list shows them. It reads the members
+  /// already loaded, which [availableActivityParticipants] loads in full.
   List<User> get loadedCoursemates => CourseParticipants.from(
     getParticipants([Membership.join]),
-  ).joined.where((member) => member.id != client.userID).toList();
+  ).members.where((member) => member.id != client.userID).toList();
 
   String? activeActivityRoomId(String activityId) {
     for (final child in spaceChildren) {

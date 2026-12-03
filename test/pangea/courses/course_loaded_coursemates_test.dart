@@ -12,7 +12,7 @@ import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import '../get_test_client.dart';
 
 /// The coursemates Play with others shows (#9916): the course's other joined
-/// members, in the order the course page lists them.
+/// members, without its admins, in the order the course page lists them.
 void main() {
   late Client client;
   late Room course;
@@ -86,7 +86,7 @@ void main() {
   List<String> coursemateIds() =>
       course.loadedCoursemates.map((member) => member.id).toList();
 
-  test('lists the other joined members, admins first, then by name', () {
+  test('lists the other joined members by name, without the admins', () {
     addMember('test', name: 'Aaron');
     addMember('bot', name: 'Pangea Bot');
     addMember('zoe', name: 'Zoe');
@@ -95,7 +95,15 @@ void main() {
     makeAdmins(['zoe']);
 
     expect(client.userID, idOf('test'));
-    expect(coursemateIds(), [idOf('zoe'), idOf('amy'), idOf('bob')]);
+    expect(coursemateIds(), [idOf('amy'), idOf('bob')]);
+  });
+
+  test('is empty when everyone else is an admin', () {
+    addMember('test');
+    addMember('zoe');
+    makeAdmins(['zoe']);
+
+    expect(coursemateIds(), isEmpty);
   });
 
   test('leaves out invited, knocking and departed members', () {

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -31,6 +32,7 @@ import 'get_test_client.dart';
 /// CTA row"). It used to start the count again on every rebuild, flashing the
 /// loading bar each time, and a count that failed went unreported. Play with
 /// others shows the coursemates that count read, and none from a failed one.
+/// Its label shows in full even when it takes three lines.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -50,6 +52,9 @@ void main() {
     '@amy:fakeServer.notExisting',
     '@ben:fakeServer.notExisting',
   ];
+
+  /// The course's creator, so its admin.
+  const adminId = '@teacher:fakeServer.notExisting';
 
   late Client client;
   late SharedPreferences store;
@@ -123,10 +128,10 @@ void main() {
     return course;
   }
 
-  /// Lists [coursemateIds] among [course]'s joined members, as a sync does
-  /// before the count reads the whole list.
-  void addCoursemates(_CountedCourse course) {
-    for (final userId in coursemateIds) {
+  /// Lists [userIds] among [course]'s joined members, as a sync does before the
+  /// count reads the whole list.
+  void addMembers(_CountedCourse course, List<String> userIds) {
+    for (final userId in userIds) {
       course.setState(
         Event(
           type: EventTypes.RoomMember,
@@ -319,7 +324,7 @@ void main() {
     tester,
   ) async {
     final course = addCourse()..members = coursemateIds.length;
-    addCoursemates(course);
+    addMembers(course, coursemateIds);
     await openStartPage(tester, twoSeatActivityId);
 
     expect(course.reads, 1);
@@ -338,11 +343,53 @@ void main() {
     // The members a sync listed are not the whole course, so showing them
     // would give a short count.
     final course = addCourse()..failure = const _MembersUnreadable();
-    addCoursemates(course);
+    addMembers(course, coursemateIds);
     await openStartPage(tester, twoSeatActivityId);
 
     expect(find.text(l10n(tester).playWithOthers), findsOneWidget);
     expect(find.byType(CoursemateAvatarStack), findsNothing);
+  });
+
+  testWidgets(
+    'Play with others keeps its icon when everyone else is an admin',
+    (tester) async {
+      final course = addCourse();
+      addMembers(course, [adminId]);
+      await openStartPage(tester, twoSeatActivityId);
+
+      expect(course.reads, 1);
+      expect(
+        find.widgetWithIcon(ElevatedButton, Icons.group_outlined),
+        findsOneWidget,
+      );
+      expect(find.byType(CoursemateAvatarStack), findsNothing);
+    },
+  );
+
+  testWidgets('a Play with others label three lines long shows in full', (
+    tester,
+  ) async {
+    // The test font is wide enough to need three lines at the default text
+    // size, where the app's font needs them at twice it.
+    tester.view
+      ..physicalSize = const Size(320.0, 640.0)
+      ..devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    addCourse();
+    await openStartPage(tester, twoSeatActivityId);
+
+    final label = l10n(tester).playWithOthers;
+    final paragraph = tester.renderObject<RenderParagraph>(
+      find.descendant(of: find.text(label), matching: find.byType(RichText)),
+    );
+    final lines = {
+      for (final box in paragraph.getBoxesForSelection(
+        TextSelection(baseOffset: 0, extentOffset: label.length),
+      ))
+        box.top,
+    };
+    expect(lines, hasLength(3));
+    expect(paragraph.didExceedMaxLines, isFalse);
   });
 }
 

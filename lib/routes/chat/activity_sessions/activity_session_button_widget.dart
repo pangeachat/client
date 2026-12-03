@@ -508,7 +508,9 @@ class _PlayChoiceTiles extends StatelessWidget {
                       Text(
                         label,
                         textAlign: TextAlign.center,
-                        maxLines: 2,
+                        // "Play with others" takes three at twice the text
+                        // size on a narrow phone.
+                        maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.titleSmall?.copyWith(
                           color: scheme.onPrimary,

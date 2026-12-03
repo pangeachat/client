@@ -23,11 +23,6 @@ class CoursemateAvatarStack extends StatelessWidget {
   /// Keeps the badge's count off the circle's edge.
   static const double _countInset = 4.0;
 
-  /// The most an initial or the count grows with the device's text size: at
-  /// twice its size an initial still fits its circle, and past it, it spills
-  /// out.
-  static const double _maxTextScale = 2.0;
-
   final List<User> coursemates;
   final double avatarSize;
 
@@ -57,53 +52,50 @@ class CoursemateAvatarStack extends StatelessWidget {
     // face beside them does, so both tiles' labels stay level; the text inside
     // them grows only as far as they hold it.
     return ExcludeSemantics(
-      child: MediaQuery.withClampedTextScaling(
-        maxScaleFactor: _maxTextScale,
-        child: SizedBox(
-          width: avatarSize + step * (circleCount - 1),
-          height: avatarSize,
-          child: Stack(
-            children: [
-              for (final (index, coursemate) in shown.indexed)
-                PositionedDirectional(
-                  start: step * index,
-                  child: Avatar(
-                    mxContent: coursemate.avatarUrl,
-                    name: coursemate.localizedDisplayname(l10n),
-                    userId: coursemate.id,
-                    size: avatarSize,
-                    border: ring,
-                  ),
+      child: SizedBox(
+        width: avatarSize + step * (circleCount - 1),
+        height: avatarSize,
+        child: Stack(
+          children: [
+            for (final (index, coursemate) in shown.indexed)
+              PositionedDirectional(
+                start: step * index,
+                child: Avatar(
+                  mxContent: coursemate.avatarUrl,
+                  name: coursemate.localizedDisplayname(l10n),
+                  userId: coursemate.id,
+                  size: avatarSize,
+                  border: ring,
                 ),
-              if (hiddenCount > 0)
-                PositionedDirectional(
-                  start: step * shown.length,
-                  child: Container(
-                    width: avatarSize,
-                    height: avatarSize,
-                    padding: const EdgeInsets.all(_countInset),
-                    alignment: Alignment.center,
-                    // A count's fill (design-tokens.instructions.md).
-                    decoration: ShapeDecoration(
-                      color: scheme.secondaryContainer,
-                      shape: CircleBorder(side: ring),
-                    ),
-                    // A long count, or one at a large text size, shrinks to
-                    // fit its circle.
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        '+$hiddenCount',
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          color: scheme.onSecondaryContainer,
-                          fontWeight: FontWeight.bold,
-                        ),
+              ),
+            if (hiddenCount > 0)
+              PositionedDirectional(
+                start: step * shown.length,
+                child: Container(
+                  width: avatarSize,
+                  height: avatarSize,
+                  padding: const EdgeInsets.all(_countInset),
+                  alignment: Alignment.center,
+                  // A count's fill (design-tokens.instructions.md).
+                  decoration: ShapeDecoration(
+                    color: scheme.secondaryContainer,
+                    shape: CircleBorder(side: ring),
+                  ),
+                  // A long count, or one at a large text size, shrinks to
+                  // fit its circle.
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      '+$hiddenCount',
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: scheme.onSecondaryContainer,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
                 ),
-            ],
-          ),
+              ),
+          ],
         ),
       ),
     );
