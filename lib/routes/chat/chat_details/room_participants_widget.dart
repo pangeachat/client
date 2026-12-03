@@ -28,11 +28,9 @@ class RoomParticipantsSection extends StatelessWidget {
       container: true,
       child: LoadParticipantsBuilder(
         room: room,
-        loadProfiles: true,
         builder: (context, participantsLoader) {
-          final participants = participantsLoader.sortedParticipants;
-          final originalLeaders = participants.take(3).toList();
-          participants.sort(ParticipantCard.displayCompare);
+          final participants = participantsLoader.participants
+            ..sort(ParticipantCard.displayCompare);
 
           if (room.showActivityChatUI) {
             participants.removeWhere((u) => u.id == BotName.byEnvironment);
@@ -52,16 +50,6 @@ class RoomParticipantsSection extends StatelessWidget {
                     user: user,
                     room: room,
                     rovingId: user.id,
-                    gradient: ParticipantCard.leaderboardGradientFor(
-                      context,
-                      user,
-                      originalLeaders,
-                      hasLevel:
-                          participantsLoader
-                              .getAnalyticsProfile(user.id)
-                              ?.level !=
-                          null,
-                    ),
                   ),
                 ),
                 ParticipantsInviteTile(room: room),

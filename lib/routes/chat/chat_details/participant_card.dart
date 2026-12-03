@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:matrix/matrix.dart';
 
-import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -15,24 +14,20 @@ import 'package:fluffychat/widgets/users/course_member_stats.dart';
 import 'package:fluffychat/widgets/users/level_display_name.dart';
 import 'package:fluffychat/widgets/users/member_actions_popup_menu_button.dart';
 
-/// One participant's member card: avatar (with a chat's top-3 ring),
-/// the permission/membership badge across the avatar's top edge, name, and —
-/// unless [showStats] is off — the member's stars and level in the course's
-/// language. A space with no course language recorded — anything created
-/// before it was written to room state — falls back to the learner chip
-/// ([LevelDisplayName]), which shows their own language pair. Tapping the
-/// avatar opens the member actions menu. Shared by a chat's full participant
-/// list (RoomParticipantsSection) and the course's Participants section
-/// (course-participants.instructions.md), where the stats are off.
+/// One participant's member card: avatar, the permission/membership badge
+/// across the avatar's top edge, name, and — unless [showStats] is off — the
+/// member's stars and level in the course's language. A space with no course
+/// language recorded — anything created before it was written to room state —
+/// falls back to the learner chip ([LevelDisplayName]), which shows their own
+/// language pair. Tapping the avatar opens the member actions menu. Shared by a
+/// chat's full participant list (RoomParticipantsSection) and the course's
+/// Participants section (course-participants.instructions.md), where the stats
+/// are off.
 class ParticipantCard extends StatelessWidget {
   static const double width = 100.0;
 
   final User user;
   final Room room;
-
-  /// A chat's top-3 ring, resolved by the surrounding list via
-  /// [leaderboardGradientFor].
-  final LinearGradient? gradient;
 
   /// This card's id in the enclosing [RovingFocusGroup]: a member list is one
   /// Tab stop, with the arrow keys moving between its cards
@@ -45,7 +40,6 @@ class ParticipantCard extends StatelessWidget {
   const ParticipantCard({
     required this.user,
     required this.room,
-    this.gradient,
     this.rovingId,
     this.showStats = true,
     super.key,
@@ -74,36 +68,9 @@ class ParticipantCard extends StatelessWidget {
       }
     }
 
-    // Deterministic within a rank: List.sort is not stable, and callers hand
-    // in a level-sorted list whose order the tie-break must not scramble.
+    // Deterministic within a rank: List.sort is not stable.
     final byRank = rankOf(a).compareTo(rankOf(b));
     return byRank != 0 ? byRank : a.id.compareTo(b.id);
-  }
-
-  /// The ring for [user]: its position among [leaders] (the level-sorted top
-  /// three), unless the user is the bot or has no level to rank by.
-  static LinearGradient? leaderboardGradientFor(
-    BuildContext context,
-    User user,
-    List<User> leaders, {
-    required bool hasLevel,
-  }) {
-    final leaderIndex = leaders.indexOf(user);
-    if (leaderIndex == -1) return null;
-    if (user.id == BotName.byEnvironment || !hasLevel) return null;
-    final theme = Theme.of(context);
-    final color = switch (leaderIndex) {
-      0 => theme.pangea.goldFixedDim,
-      1 => Colors.grey[400]!,
-      2 => Colors.brown[400]!,
-      _ => null,
-    };
-    if (color == null) return null;
-    return LinearGradient(
-      colors: [color, Colors.white, color],
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
-    );
   }
 
   @override
@@ -133,26 +100,12 @@ class ParticipantCard extends StatelessWidget {
                   alignment: Alignment.center,
                   clipBehavior: Clip.none,
                   children: [
-                    if (gradient != null)
-                      ExcludeSemantics(
-                        child: CircleAvatar(
-                          radius: width / 2,
-                          child: Container(
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              gradient: gradient,
-                            ),
-                          ),
-                        ),
-                      )
-                    else
-                      SizedBox(height: width, width: width),
+                    const SizedBox(height: width, width: width),
                     Builder(
                       builder: (context) {
                         // Focusable and Enter/Space-activatable, where a bare
                         // GestureDetector took a mouse only (#9154). The ring
-                        // hugs the avatar. Over a top-3 ring it is
-                        // two-tone, because gold cannot show against gold.
+                        // hugs the avatar.
                         return FocusRingTapTarget(
                           onTap: () => showMemberActionsPopupMenu(
                             context: context,
@@ -163,7 +116,6 @@ class ParticipantCard extends StatelessWidget {
                               ? null
                               : RovingFocusGroup.nodeOf(context, rovingId),
                           shape: const CircleBorder(),
-                          twoToneRing: gradient != null,
                           child: ExcludeSemantics(
                             child: Avatar(
                               mxContent: user.avatarUrl,

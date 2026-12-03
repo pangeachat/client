@@ -185,8 +185,8 @@ class _FakeUserController implements UserController {
   @override
   Future<PublicProfileModel?> getPublicProfile(String userId) async => null;
 
-  /// The real controller answers an empty profile for a user with none, and
-  /// the member loader stores the result, so this must never be null.
+  /// The real controller answers an empty profile for a user with none, so
+  /// this must never be null.
   @override
   Future<AnalyticsProfileModel> getPublicAnalyticsProfile(
     String userId,
