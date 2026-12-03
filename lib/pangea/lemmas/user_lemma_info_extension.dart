@@ -8,9 +8,10 @@ import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart'
 
 extension UserLemmaInfoExtension on Room {
   UserSetLemmaInfo getUserSetLemmaInfo(ConstructIdentifier cId) {
+    // Choices saved before June 2026 are under the plain key (#6962).
     final state =
-        getState(PangeaEventTypes.userSetLemmaInfo, cId.string) ??
-        getState(PangeaEventTypes.userSetLemmaInfo, cId.escapedString);
+        getState(PangeaEventTypes.userSetLemmaInfo, cId.escapedString) ??
+        getState(PangeaEventTypes.userSetLemmaInfo, cId.string);
 
     if (state == null) return UserSetLemmaInfo();
     try {

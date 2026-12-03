@@ -55,7 +55,7 @@ void main() {
   late Client client;
   late SharedPreferences store;
   late _Learner learner;
-  Future<void> Function()? emojiSaved;
+  Future<bool> Function()? emojiSaved;
 
   setUpAll(() async {
     final tempDir = await Directory.systemTemp.createTemp('lemma_emoji_notice');
@@ -371,7 +371,7 @@ void main() {
       'for the last', (tester) async {
     // One sync echo can finish both saves at once, before the notice's one-time
     // flag is set.
-    final saved = Completer<void>();
+    final saved = Completer<bool>();
     emojiSaved = () => saved.future;
     await runWithClient(() async {
       await tester.pumpWidget(workspace(card('pluma')));
@@ -381,7 +381,7 @@ void main() {
 
       await tester.tap(find.text(emoji));
       await tester.tap(find.text(otherEmoji));
-      saved.complete();
+      saved.complete(true);
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
 
@@ -393,6 +393,25 @@ void main() {
         await tester.pump(const Duration(seconds: 1));
       }
       expect(find.byType(SnackBar), findsNothing);
+    }, backend);
+  });
+
+  testWidgets('a choice that was not saved does not bring up the notice', (
+    tester,
+  ) async {
+    emojiSaved = () async => false;
+    await runWithClient(() async {
+      await tester.pumpWidget(workspace(card('lampara')));
+      await waitForEmojiChoices(tester);
+
+      await chooseEmoji(tester);
+
+      expect(find.byType(SnackBar), findsNothing);
+      expect(
+        noticeSpent(),
+        isFalse,
+        reason: 'the next choice that is saved brings it up',
+      );
     }, backend);
   });
 

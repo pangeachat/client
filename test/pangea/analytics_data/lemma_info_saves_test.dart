@@ -105,6 +105,15 @@ void main() {
     expect(saved, isTrue);
   });
 
+  test('a new choice replaces one saved before June 2026', () async {
+    // Those were saved under the word's plain key (#6962).
+    server._store(word.string, UserSetLemmaInfo(emojis: ['🏫']).toJson());
+
+    await room.setUserSetLemmaInfo(word, UserSetLemmaInfo(emojis: ['📚']));
+
+    expect(room.getUserSetLemmaInfo(word).emojis, ['📚']);
+  });
+
   test(
     'a refused save fails at once, so the next choice is not held up',
     () async {

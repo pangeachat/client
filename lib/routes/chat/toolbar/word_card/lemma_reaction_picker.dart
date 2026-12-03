@@ -153,7 +153,7 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
 
   Future<void> _setLemmaEmoji(String emoji, String targetId) async {
     final choice = ++_choices;
-    await setLemmaEmoji(
+    final saved = await setLemmaEmoji(
       widget.constructId,
       widget.langCode,
       emoji,
@@ -163,9 +163,9 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
       widget.form,
     );
 
-    // A choice replaced while it was saving doesn't bring up the notice, which
-    // would name an emoji the word no longer has.
-    if (!mounted || choice != _choices) return;
+    // A choice that wasn't saved, or was replaced while it was saving, doesn't
+    // bring up the notice, which would name an emoji the word doesn't have.
+    if (!mounted || !saved || choice != _choices) return;
     _showLemmaEmojiSnackbar(emoji);
   }
 
