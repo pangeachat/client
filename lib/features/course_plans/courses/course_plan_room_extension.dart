@@ -12,6 +12,7 @@ import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
+import 'package:fluffychat/pangea/spaces/course_participants.dart';
 import 'package:fluffychat/routes/chat/chat_details/teacher_mode_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
@@ -37,6 +38,13 @@ extension CoursePlanRoomExtension on Room {
     final hasBot = participants.any((p) => p.id == BotName.byEnvironment);
     return participants.length + (hasBot ? 0 : 1);
   }
+
+  /// The course's joined members other than this user, its admins and the bot,
+  /// in the order its Participants list shows them. It reads the members
+  /// already loaded, which [availableActivityParticipants] loads in full.
+  List<User> get loadedCoursemates => CourseParticipants.from(
+    getParticipants([Membership.join]),
+  ).members.where((member) => member.id != client.userID).toList();
 
   String? activeActivityRoomId(String activityId) {
     for (final child in spaceChildren) {

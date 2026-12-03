@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
+import 'package:matrix/matrix.dart';
+
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
@@ -11,6 +13,7 @@ import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_state_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/archived_session_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/confirmed_role_session_controller.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/coursemate_avatar_stack_widget.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/full_session_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/not_started_session_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/select_role_session_controller.dart';
@@ -324,6 +327,10 @@ class _NotStartedSessionCTAButtons extends StatelessWidget {
                 _PlayChoiceTiles(
                   playWithBot: expandThen(controller.playWithBot),
                   playWithOthers: expandThen(controller.playWithHuman),
+                  // Only a member list that loaded gives a true count.
+                  coursemates: availableParticipants is AsyncLoaded<int>
+                      ? controller.coursemates
+                      : const [],
                 )
               // A larger activity's single button joins a waiting session when
               // there is one, so it says so; otherwise it starts a new one.
@@ -425,9 +432,14 @@ class _PlayChoiceTiles extends StatelessWidget {
   final VoidCallback playWithBot;
   final VoidCallback playWithOthers;
 
+  /// Shown on Play with others in place of its group glyph, so the learner
+  /// sees who they could play with; with none, the glyph stays.
+  final List<User> coursemates;
+
   const _PlayChoiceTiles({
     required this.playWithBot,
     required this.playWithOthers,
+    required this.coursemates,
   });
 
   /// The least a tile takes; it grows (both tiles together) when a label
@@ -443,8 +455,9 @@ class _PlayChoiceTiles extends StatelessWidget {
     final wide = FluffyThemes.isColumnMode(context);
     // Both glyphs sit in the same height of slot, so the two labels line up.
     final glyphSlot = wide ? 32.0 : 28.0;
+    final fill = scheme.primary;
     final style = ElevatedButton.styleFrom(
-      backgroundColor: scheme.primary,
+      backgroundColor: fill,
       foregroundColor: scheme.onPrimary,
       padding: wide
           ? const EdgeInsets.all(12.0)
@@ -461,7 +474,13 @@ class _PlayChoiceTiles extends StatelessWidget {
         l10n.playWithOthers,
         SizedBox(
               height: glyphSlot,
-              child: Icon(Icons.group_outlined, size: wide ? 28.0 : 24.0),
+              child: coursemates.isEmpty
+                  ? Icon(Icons.group_outlined, size: wide ? 28.0 : 24.0)
+                  : CoursemateAvatarStack(
+                      coursemates: coursemates,
+                      avatarSize: glyphSlot,
+                      ringColor: fill,
+                    ),
             )
             as Widget,
         playWithOthers,
@@ -489,7 +508,9 @@ class _PlayChoiceTiles extends StatelessWidget {
                       Text(
                         label,
                         textAlign: TextAlign.center,
-                        maxLines: 2,
+                        // "Play with others" takes three at twice the text
+                        // size on a narrow phone.
+                        maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.titleSmall?.copyWith(
                           color: scheme.onPrimary,
