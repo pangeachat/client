@@ -6,6 +6,7 @@ import 'package:matrix/matrix.dart';
 import 'package:mime/mime.dart';
 
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/features/moderation/moderation_refusal.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_file_extension.dart';
@@ -57,6 +58,7 @@ class SendFileDialogState extends State<SendFileDialog> {
       final clientConfig = await widget.room.client.getConfig();
       final maxUploadSize = clientConfig.mUploadSize ?? 100 * 1000 * 1000;
 
+      var allSent = true;
       for (final xfile in widget.files) {
         final MatrixFile file;
         MatrixImageFile? thumbnail;
@@ -115,7 +117,7 @@ class SendFileDialogState extends State<SendFileDialog> {
         );
 
         try {
-          await sendFile();
+          allSent &= await sendFile() != null;
         } on MatrixException catch (e) {
           final retryAfterMs = e.retryAfterMs;
           if (e.error != MatrixError.M_LIMIT_EXCEEDED || retryAfterMs == null) {
@@ -139,20 +141,26 @@ class SendFileDialogState extends State<SendFileDialog> {
 
           scaffoldMessenger.showLoadingSnackBar(l10n.sendingAttachment);
 
-          await sendFile();
+          allSent &= await sendFile() != null;
         }
       }
+      // The SDK gives up on a message by returning no event ID, not an error.
+      if (!allSent) throw Exception('The SDK gave up on sending an attachment');
       scaffoldMessenger.clearSnackBars();
     } catch (e) {
+      // The dialog has closed by now and the learner may have left the chat.
+      // The messenger outlives both, until they sign out.
+      if (!scaffoldMessenger.mounted) rethrow;
       scaffoldMessenger.clearSnackBars();
-      final theme = Theme.of(context);
+      final theme = Theme.of(scaffoldMessenger.context);
       // #Pangea
       scaffoldMessenger.showSnackBarAnnounced(
         SnackBar(
           backgroundColor: theme.colorScheme.errorContainer,
           closeIconColor: theme.colorScheme.onErrorContainer,
           content: Text(
-            e.toLocalizedString(widget.outerContext),
+            ModerationRefusal.fromError(e)?.message(l10n) ??
+                e.toLocalizedString(scaffoldMessenger.context),
             style: TextStyle(color: theme.colorScheme.onErrorContainer),
           ),
           duration: const Duration(seconds: 30),
