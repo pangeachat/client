@@ -204,13 +204,19 @@ class RepresentationEvent {
     _tokens = messageTokens;
     final event = _event;
     if (event != null && event.room.canSendEvent(PangeaEventTypes.tokens)) {
-      event.room.sendPangeaEvent(
-        content: messageTokens.toJson(),
-        parentEventId: event.eventId,
-        type: PangeaEventTypes.tokens,
-      );
+      _postTokens(event, messageTokens);
     }
 
     return Result.value(res.result!.tokens);
+  }
+
+  Future<void> _postTokens(Event event, PangeaMessageTokens tokens) async {
+    final posted = await event.room.sendPangeaEvent(
+      content: tokens.toJson(),
+      parentEventId: event.eventId,
+      type: PangeaEventTypes.tokens,
+    );
+    // After a jump to an older message, the timeline takes in no new events.
+    if (posted != null) timeline.addAggregatedEvent(posted);
   }
 }

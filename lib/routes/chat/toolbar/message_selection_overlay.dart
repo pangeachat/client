@@ -145,12 +145,15 @@ class MessageOverlayController extends State<MessageSelectionOverlay>
   }
 
   Future<void> _initializeTokensAndMode() async {
+    Object? tokensError;
     try {
       if (pangeaMessageEvent.event.messageType != MessageTypes.Text) {
         return;
       }
-      await pangeaMessageEvent.requestDisplayTokens();
+      final result = await pangeaMessageEvent.requestDisplayTokens();
+      tokensError = result?.asError?.error;
     } catch (e, s) {
+      tokensError = e;
       debugger(when: kDebugMode);
       ErrorHandler.logError(
         e: e,
@@ -161,7 +164,7 @@ class MessageOverlayController extends State<MessageSelectionOverlay>
       _initializeSelectedToken();
       if (mounted) {
         // Practice is made from the tokens, so it waits for them.
-        practiceController.loadSelection();
+        practiceController.loadSelection(error: tokensError);
         setState(() {});
       }
     }

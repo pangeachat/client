@@ -80,6 +80,10 @@ class PracticeController with ChangeNotifier {
   bool get isSelectionLoading => _isSelectionLoading;
   bool _isSelectionLoading = true;
 
+  /// Why the message has no word data, when the toolbar's request for it failed.
+  Object? get selectionError => _selectionError;
+  Object? _selectionError;
+
   MessagePracticeMode get practiceMode => _practiceMode;
   MorphSelection? get selectedMorph => _selectedMorph;
   PracticeExerciseChoice? get selectedChoice => _selectedChoice;
@@ -255,6 +259,9 @@ class PracticeController with ChangeNotifier {
     _practiceMode = mode;
     _selectFirstOpenSlot();
     notifyListeners();
+    // After the toolbar's request failed, something else can have brought the
+    // word data, such as playing the message's audio.
+    if (practiceSelection == null && !_isSelectionLoading) loadSelection();
   }
 
   void updatePracticeMorph(MorphSelection newMorph) {
@@ -463,8 +470,11 @@ class PracticeController with ChangeNotifier {
 
   /// Works out what to practise from the message's word data. The toolbar calls
   /// this once that data is there: a message can be sent without any, and gets
-  /// it only when the toolbar opens.
-  Future<void> loadSelection() async {
+  /// it only when the toolbar opens. [error] is why it is not there, if it
+  /// could not be had.
+  Future<void> loadSelection({Object? error}) async {
+    _selectionError = error ?? _selectionError;
+    _isSelectionLoading = true;
     try {
       final tokens = pangeaMessageEvent.messageDisplayRepresentation?.tokens;
       if (tokens != null) {

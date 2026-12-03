@@ -141,12 +141,18 @@ class _ReadingAssistanceBarContent extends StatelessWidget {
     }
 
     // A type can be chosen before the word data its exercises are made from
-    // has arrived.
+    // has arrived. A live region, because focus stays on the type's button.
     if (mode != MessagePracticeMode.noneSelected &&
         controller.practiceSelection == null) {
-      return controller.isSelectionLoading
-          ? const ContentLoadingIndicator(height: 40)
-          : CardErrorWidget(L10n.of(context).errorFetchingExercise);
+      return Semantics(
+        liveRegion: true,
+        child: controller.isSelectionLoading
+            ? const ContentLoadingIndicator(height: 40)
+            : CardErrorWidget(
+                L10n.of(context).errorFetchingExercise,
+                cause: controller.selectionError,
+              ),
+      );
     }
 
     final target = controller.currentTarget;
