@@ -226,31 +226,38 @@ void main() {
     api.gate!.complete();
   });
 
-  test('the first start after the analytics room is made keeps the words that '
-      'have not uploaded', () async {
+  for (final (start, storedRoomId) in [
     // A new learner's room is made in their first session, so the store has no
-    // room id on the next start. The store was rebuilt from the server then,
-    // which held none of these words yet.
-    final (service, _, db) = await loggedInService(
-      seed: (client, db) async {
-        client.rooms.add(ownAnalyticsRoom(client));
-        await db.updateLocalAnalytics([
-          use(lemma: 'casa', ts: at(0)),
-        ], testLang);
-      },
-    );
-    await service.initCompleter.future.timeout(const Duration(seconds: 10));
+    // room id on the next start.
+    ('the first start after the analytics room is made', null),
+    ('the first start in a second language', '!other:fakeServer.notExisting'),
+  ]) {
+    test('$start keeps the words that have not uploaded', () async {
+      // The store is rebuilt from the server then, which doesn't have them yet.
+      final (service, _, db) = await loggedInService(
+        seed: (client, db) async {
+          client.rooms.add(ownAnalyticsRoom(client));
+          if (storedRoomId != null) {
+            await db.updateAnalyticsRoomId(storedRoomId);
+          }
+          await db.updateLocalAnalytics([
+            use(lemma: 'casa', ts: at(0)),
+          ], testLang);
+        },
+      );
+      await service.initCompleter.future.timeout(const Duration(seconds: 10));
 
-    expect(service.initError, isNull);
-    expect((await service.getLocalUses(testLang)).map((use) => use.lemma), [
-      'casa',
-    ]);
-    expect(
-      (await db.getDerivedStats(testLang)).totalXP,
-      ConstructUseTypeEnum.corPA.pointValue,
-      reason: 'and they still count toward the XP total',
-    );
-  });
+      expect(service.initError, isNull);
+      expect((await service.getLocalUses(testLang)).map((use) => use.lemma), [
+        'casa',
+      ]);
+      expect(
+        (await db.getDerivedStats(testLang)).totalXP,
+        ConstructUseTypeEnum.corPA.pointValue,
+        reason: 'and they still count toward the XP total',
+      );
+    });
+  }
 
   test('a start on another account keeps none of the words that have not '
       'uploaded', () async {

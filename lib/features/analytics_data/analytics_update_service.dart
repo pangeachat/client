@@ -682,24 +682,38 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     ConstructIdentifier constructId, {
     String? emoji,
     String? meaning,
-  }) {
-    final save = (_lemmaInfoSaves[constructId] ?? Future.value()).then(
-      (_) => _setLemmaInfo(constructId, emoji: emoji, meaning: meaning),
-    );
-    // silent-ok: a failed save reaches its own caller, and must not stop the
-    // next one for the word.
-    _lemmaInfoSaves[constructId] = save.catchError((_) {});
-    return save;
+  }) async {
+    // The word is in the language being learned now, whatever it is by the time
+    // its turn comes.
+    final language = _l2;
+    if (language == null) return;
+
+    final previous = _lemmaInfoSaves[constructId];
+    final ended = Completer<void>();
+    _lemmaInfoSaves[constructId] = ended.future;
+    try {
+      await previous;
+      await _setLemmaInfo(
+        constructId,
+        language,
+        emoji: emoji,
+        meaning: meaning,
+      );
+    } finally {
+      ended.complete();
+    }
   }
 
+  /// When the latest save for each word ends, whether or not it failed.
   final Map<ConstructIdentifier, Future<void>> _lemmaInfoSaves = {};
 
   Future<void> _setLemmaInfo(
-    ConstructIdentifier constructId, {
+    ConstructIdentifier constructId,
+    LanguageModel language, {
     String? emoji,
     String? meaning,
   }) async {
-    final analyticsRoom = await _getAnalyticsRoom();
+    final analyticsRoom = await _getAnalyticsRoom(l2Override: language);
     if (analyticsRoom == null) return;
 
     final userLemmaInfo = analyticsRoom.getUserSetLemmaInfo(constructId);

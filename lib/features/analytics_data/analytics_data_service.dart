@@ -938,7 +938,7 @@ class AnalyticsDataService {
   }
 
   /// Recomputes the language's XP total from the current aggregate, without
-  /// publishing a level: start-up must not wait on a profile write (#8592).
+  /// publishing a level: while the store refills, it lacks the server's uses.
   ///
   /// Reads per-row uncapped xp sums straight from the aggregate JSON
   /// ([AnalyticsDatabase.getAggregateXPSums]) and folds them with

@@ -163,8 +163,8 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
       widget.form,
     );
 
-    // One sync echo can finish several choices at once, before the notice's
-    // one-time flag is set. Only the last one brings up the notice.
+    // A choice replaced while it was saving doesn't bring up the notice, which
+    // would name an emoji the word no longer has.
     if (!mounted || choice != _choices) return;
     _showLemmaEmojiSnackbar(emoji);
   }

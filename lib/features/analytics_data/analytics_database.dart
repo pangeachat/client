@@ -233,7 +233,13 @@ class AnalyticsDatabase with DatabaseFileStorage {
     await _aggregatedServerVocabConstructsBox.clear();
     await _aggregatedServerMorphConstructsBox.clear();
     await _derivedStatsBox.clear();
-    await _lastEventTimestampBox.clear();
+    // Whose store it is, and in which language, still holds. Without them the
+    // next start would take its words for another account's.
+    final keys = await _lastEventTimestampBox.getAllKeys();
+    await _lastEventTimestampBox.deleteAll([
+      for (final key in keys)
+        if (key != ModelKey.userId && key != 'current_language') key,
+    ]);
   });
 
   /// Drop the boxes' in-memory decoded-value caches without touching stored
