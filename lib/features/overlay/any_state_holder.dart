@@ -12,12 +12,14 @@ class _OverlayListEntry {
   final String? key;
   final bool canPop;
   final bool blockOverlay;
+  final VoidCallback? onBack;
 
   _OverlayListEntry(
     this.entry, {
     this.key,
     this.canPop = true,
     this.blockOverlay = false,
+    this.onBack,
   });
 }
 
@@ -51,6 +53,7 @@ class PangeaAnyState {
     bool blockOverlay = false,
     bool rootOverlay = false,
     bool bypassBlockingOverlays = false,
+    VoidCallback? onBack,
   }) {
     final blockingOverlays = _entries.where((e) => e.blockOverlay).toList();
     if (blockingOverlays.isNotEmpty && !bypassBlockingOverlays) {
@@ -73,6 +76,7 @@ class PangeaAnyState {
         key: overlayKey,
         canPop: canPop,
         blockOverlay: blockOverlay,
+        onBack: onBack,
       ),
     );
 
@@ -95,6 +99,16 @@ class PangeaAnyState {
       }
       _entries.remove(entry);
     }
+  }
+
+  /// Closes the top overlay that Android's Back can close. False when there is
+  /// none.
+  bool dismissOverlay() {
+    final overlay = _entries.lastWhereOrNull(
+      (element) => element.onBack != null && element.entry.mounted,
+    );
+    overlay?.onBack?.call();
+    return overlay != null;
   }
 
   void closeAllOverlays({RegExp? filter, force = false}) {

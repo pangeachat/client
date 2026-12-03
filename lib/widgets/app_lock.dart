@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:matrix/matrix.dart';
@@ -41,6 +42,12 @@ class AppLock extends State<AppLockWidget> with WidgetsBindingObserver {
     WidgetsBinding.instance.addPostFrameCallback(_checkLoggedIn);
   }
 
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
   void _checkLoggedIn(dynamic _) async {
     if (widget.clients.any((client) => client.isLogged())) return;
 
@@ -58,6 +65,14 @@ class AppLock extends State<AppLockWidget> with WidgetsBindingObserver {
         isActive) {
       showLockScreen();
     }
+  }
+
+  /// From the lock screen, Back leaves the app instead of moving about behind
+  /// it.
+  @override
+  Future<bool> didPopRoute() async {
+    if (_isLocked) await SystemNavigator.pop();
+    return _isLocked;
   }
 
   bool get isLocked => _isLocked;

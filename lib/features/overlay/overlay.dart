@@ -55,10 +55,7 @@ class OverlayUtil {
       // Escape already does its job for the keyboard.
       final Widget positionedChild = displayDetails.keyboardModal
           ? OverlayKeyboardModal(
-              onDismiss: () {
-                displayDetails.onDismiss?.call();
-                MatrixState.pAnyState.closeOverlay(displayDetails.overlayKey);
-              },
+              onDismiss: () => _dismiss(displayDetails),
               child: pointerChild,
             )
           : pointerChild;
@@ -130,12 +127,22 @@ class OverlayUtil {
         canPop: displayDetails.canPop,
         rootOverlay: displayDetails.rootOverlay,
         bypassBlockingOverlays: displayDetails.bypassBlockingOverlays,
+        // Back closes what a tap outside closes.
+        onBack:
+            displayDetails.backDropToDismiss && !displayDetails.ignorePointer
+            ? () => _dismiss(displayDetails)
+            : null,
       );
     } catch (err, stack) {
       debugger(when: kDebugMode);
       ErrorHandler.logError(e: err, s: stack, data: {});
       return false;
     }
+  }
+
+  static void _dismiss(OverlayDisplayDetails displayDetails) {
+    displayDetails.onDismiss?.call();
+    MatrixState.pAnyState.closeOverlay(displayDetails.overlayKey);
   }
 
   /// Whether an overlay entry was actually inserted. Every exit below is a

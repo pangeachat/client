@@ -13,6 +13,7 @@ import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/connection_status/widgets/connection_banner.dart';
 import 'package:fluffychat/features/languages/locale_provider.dart';
 import 'package:fluffychat/features/navigation/legacy_redirects.dart';
+import 'package:fluffychat/features/navigation/workspace_back_button_dispatcher.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
@@ -66,6 +67,8 @@ class FluffyChatApp extends StatelessWidget {
     debugLogDiagnostics: true,
   );
 
+  static final _backButtonDispatcher = WorkspaceBackButtonDispatcher(router);
+
   @override
   Widget build(BuildContext context) {
     return ThemeBuilder(
@@ -91,7 +94,12 @@ class FluffyChatApp extends StatelessWidget {
         ],
         // Pangea#
         supportedLocales: L10n.supportedLocales,
-        routerConfig: router,
+        routeInformationProvider: router.routeInformationProvider,
+        routeInformationParser: router.routeInformationParser,
+        routerDelegate: router.routerDelegate,
+        backButtonDispatcher: _backButtonDispatcher,
+        onNavigationNotification:
+            _backButtonDispatcher.onNavigationNotification,
         // #Pangea
         // builder: (context, child) => AppLockWidget(
         builder: (context, child) => Directionality(
