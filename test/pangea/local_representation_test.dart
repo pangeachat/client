@@ -144,6 +144,13 @@ void main() {
     );
   }
 
+  /// The toolbar does not wait for the tokens to be posted.
+  Future<void> tokensPosted() async {
+    for (var i = 0; i < 100 && homeserver.posts.length < 2; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
+  }
+
   List<String>? words(PangeaMessageEvent message) => message
       .messageDisplayRepresentation
       ?.tokens
@@ -264,15 +271,34 @@ void main() {
     );
 
     await message.requestDisplayTokens();
-    // The tokens post is not awaited by the toolbar.
-    for (var i = 0; i < 100 && homeserver.posts.length < 2; i++) {
-      await Future<void>.delayed(const Duration(milliseconds: 10));
-    }
+    await tokensPosted();
 
     expect(homeserver.posts, [
       PangeaEventTypes.representation,
       PangeaEventTypes.tokens,
     ]);
+  });
+
+  test('the message has its words as soon as the request for them ends, even '
+      'if the toolbar rebuilt while it ran', () async {
+    final message = await announcement(
+      room(_chatId, RoomDefaults.defaultPowerLevelsContent()),
+    );
+
+    var done = false;
+    final request = message.requestDisplayTokens().whenComplete(
+      () => done = true,
+    );
+    while (!done) {
+      // What a rebuild reads, here from before the representation exists.
+      expect(message.messageDisplayLangCode, isNotEmpty);
+      await Future<void>.delayed(Duration.zero);
+    }
+    await request;
+
+    expect(message.messageDisplayLangCode, 'es');
+    expect(words(message), ['Hola', 'a', 'todos']);
+    await tokensPosted();
   });
 }
 

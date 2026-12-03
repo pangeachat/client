@@ -159,7 +159,11 @@ class MessageOverlayController extends State<MessageSelectionOverlay>
       );
     } finally {
       _initializeSelectedToken();
-      if (mounted) setState(() {});
+      if (mounted) {
+        // Practice is made from the tokens, so it waits for them.
+        practiceController.loadSelection();
+        setState(() {});
+      }
     }
   }
 

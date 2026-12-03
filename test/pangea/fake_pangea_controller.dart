@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 
 import 'package:matrix/matrix.dart' show Client;
 
+import 'package:fluffychat/features/analytics/construct_identifier.dart';
+import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
@@ -104,6 +106,13 @@ class _FakeAnalyticsDataService implements AnalyticsDataService {
   final AnalyticsUpdateDispatcher updateDispatcher =
       _FakeAnalyticsUpdateDispatcher();
 
+  /// A learner who has used no words yet.
+  @override
+  Future<Map<ConstructIdentifier, ConstructUses>> getConstructUses(
+    List<ConstructIdentifier> ids,
+    String language,
+  ) async => {};
+
   @override
   dynamic noSuchMethod(Invocation invocation) => null;
 }
@@ -112,6 +121,10 @@ class _FakeAnalyticsUpdateDispatcher implements AnalyticsUpdateDispatcher {
   @override
   final StreamController<AnalyticsStreamUpdate> constructUpdateStream =
       StreamController<AnalyticsStreamUpdate>.broadcast();
+
+  @override
+  final StreamController<ConstructLevelUpdate> constructLevelUpdateStream =
+      StreamController<ConstructLevelUpdate>.broadcast();
 
   @override
   dynamic noSuchMethod(Invocation invocation) => null;

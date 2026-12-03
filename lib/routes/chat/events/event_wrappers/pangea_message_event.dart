@@ -856,10 +856,16 @@ class PangeaMessageEvent {
 
   /// Gets tokens for the toolbar: for [messageDisplayRepresentation], or for
   /// a new representation in the message's detected language when it has none.
+  /// Any it gets can be read from [messageDisplayRepresentation] once it ends.
   Future<void> requestDisplayTokens() async {
-    final representation =
-        messageDisplayRepresentation ??
-        await _requestRepresentationByDetectedLanguage();
+    var representation = messageDisplayRepresentation;
+    if (representation == null) {
+      final created = await _requestRepresentationByDetectedLanguage();
+      // A rebuild while the representation was being made re-caches the list
+      // without it, so drop that list before looking again.
+      _representations = null;
+      representation = messageDisplayRepresentation ?? created;
+    }
     await representation?.requestTokens();
   }
 

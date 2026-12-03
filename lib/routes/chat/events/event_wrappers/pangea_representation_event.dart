@@ -199,6 +199,9 @@ class RepresentationEvent {
       tokens: res.result!.tokens,
       detections: res.result!.detections,
     );
+    // Kept here as well as posted: the posted copy takes a moment to come back
+    // from the room, and some rooms refuse it from the learner (#9833).
+    _tokens = messageTokens;
     final event = _event;
     if (event != null && event.room.canSendEvent(PangeaEventTypes.tokens)) {
       event.room.sendPangeaEvent(
@@ -206,9 +209,6 @@ class RepresentationEvent {
         parentEventId: event.eventId,
         type: PangeaEventTypes.tokens,
       );
-    } else {
-      // Tokens that cannot be posted stay with this representation (#9833).
-      _tokens = messageTokens;
     }
 
     return Result.value(res.result!.tokens);
