@@ -77,14 +77,18 @@ void main() {
   Future<void> closeToolbar() async =>
       MatrixState.pAnyState.closeOverlay(toolbarKey);
 
-  void host(TutorialEnum tutorial, List<TutorialStepData> stepsData) =>
-      controller.registerLauncher(tutorial, () async {
-        controller.launchTutorial(
-          context: chatContext,
-          tutorial: TutorialModel(tutorialType: tutorial, stepsData: stepsData),
-          isFocused: true,
-        );
-      });
+  void host(
+    TutorialEnum tutorial,
+    List<TutorialStepData> stepsData, {
+    Duration? prepares,
+  }) => controller.registerLauncher(tutorial, () async {
+    if (prepares != null) await Future.delayed(prepares);
+    controller.launchTutorial(
+      context: chatContext,
+      tutorial: TutorialModel(tutorialType: tutorial, stepsData: stepsData),
+      isFocused: true,
+    );
+  });
 
   /// As in the app: a router, whose root navigator holds the tutorial card,
   /// and the chat and its toolbar in a navigator of their own behind it.
@@ -140,7 +144,12 @@ void main() {
   bool isFocused(WidgetTester tester, String label) =>
       Focus.of(tester.element(find.text(label))).hasPrimaryFocus;
 
-  Future<void> startWalkthrough(WidgetTester tester) async {
+  /// With [cardRebuilt], the second tutorial's host is not ready when the first
+  /// one ends, so the card is gone for a moment and a new one comes up.
+  Future<void> startWalkthrough(
+    WidgetTester tester, {
+    bool cardRebuilt = false,
+  }) async {
     final step = TutorialStepData(canShowNextStep: () => true);
     host(TutorialEnum.readingAssistance, [
       TutorialStepData(onTap: openToolbar, canShowNextStep: toolbarOpen),
@@ -150,7 +159,7 @@ void main() {
       step,
       step,
       TutorialStepData(onTap: closeToolbar, canShowNextStep: () => true),
-    ]);
+    ], prepares: cardRebuilt ? const Duration(milliseconds: 250) : null);
     host(TutorialEnum.writingAssistance, [
       TutorialStepData(
         onTap: () async => composer.requestFocus(),
@@ -207,24 +216,27 @@ void main() {
     expect(focused(), 'chat button');
   });
 
-  testWidgets('a card closed after the toolbar hands focus back to the chat', (
-    tester,
-  ) async {
-    await tester.pumpWidget(app());
-    await settle(tester);
-    chatButton.requestFocus();
-    await settle(tester);
-    await startWalkthrough(tester);
-    for (var card = 1; card <= 5; card++) {
-      await press(tester, LogicalKeyboardKey.enter);
-    }
-    expect(find.text('6 / 6'), findsOneWidget);
-    expect(toolbarOpen(), isFalse);
+  for (final cardRebuilt in [false, true]) {
+    testWidgets('a card closed after the toolbar hands focus back to the chat'
+        '${cardRebuilt ? ', even one rebuilt over the toolbar' : ''}', (
+      tester,
+    ) async {
+      await tester.pumpWidget(app());
+      await settle(tester);
+      chatButton.requestFocus();
+      await settle(tester);
+      await startWalkthrough(tester, cardRebuilt: cardRebuilt);
+      for (var card = 1; card <= 5; card++) {
+        await press(tester, LogicalKeyboardKey.enter);
+      }
+      expect(find.text('6 / 6'), findsOneWidget);
+      expect(toolbarOpen(), isFalse);
 
-    await press(tester, LogicalKeyboardKey.escape);
-    expect(controller.hasActiveSequence, isFalse);
-    expect(focused(), 'chat button');
-  });
+      await press(tester, LogicalKeyboardKey.escape);
+      expect(controller.hasActiveSequence, isFalse);
+      expect(focused(), 'chat button');
+    });
+  }
 
   /// What the browser reports as the app loses or regains focus. Answering a
   /// regained one, the framework focuses the page.

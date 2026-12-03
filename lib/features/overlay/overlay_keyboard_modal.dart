@@ -45,8 +45,8 @@ class _OverlayKeyboardModalState extends State<OverlayKeyboardModal>
   );
   FocusNode? _focusBeforeOpen;
 
-  /// Whether focus comes back here when the app regains it.
-  bool _regainsFocus = false;
+  /// Whether focus was here when the app last lost it.
+  bool _hadFocus = false;
 
   @override
   void initState() {
@@ -60,22 +60,25 @@ class _OverlayKeyboardModalState extends State<OverlayKeyboardModal>
     // overlay. Focus lands on the scope, not a control, so no ring shows
     // until the learner presses Tab.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || _open.last != this) return;
-      _regainsFocus = true;
-      _scopeNode.requestFocus();
+      if (mounted && _open.last == this) _scopeNode.requestFocus();
     });
   }
 
   /// On web the app loses focus with its browser tab, and a modal can open
   /// while it has none. When the app regains focus, the framework gives it to
-  /// the page behind the modal, so the modal that had it takes it back.
+  /// the page behind the modal. So the modal takes it back if it has it, or had
+  /// it and nothing else has claimed it since.
   @override
   void didChangeViewFocus(ViewFocusEvent event) {
     switch (event.state) {
       case ViewFocusState.unfocused:
-        _regainsFocus = _scopeNode.hasFocus;
+        _hadFocus = _scopeNode.hasFocus;
       case ViewFocusState.focused:
-        if (_regainsFocus) _scopeNode.requestFocus();
+        final manager = FocusManager.instance;
+        final unclaimed = manager.primaryFocus == manager.rootScope;
+        if (_scopeNode.hasFocus || (_hadFocus && unclaimed)) {
+          _scopeNode.requestFocus();
+        }
     }
   }
 
@@ -86,7 +89,10 @@ class _OverlayKeyboardModalState extends State<OverlayKeyboardModal>
   void _handFocusBack() {
     final behind = _open.lastWhereOrNull((modal) => modal != this);
     final next = behind?._scopeNode ?? _focusBeforeOpen;
-    if (_scopeNode.hasFocus && next?.context != null) next!.requestFocus();
+    // Not a toolbar that has closed since: its scope would take the keyboard
+    // and leave it nowhere.
+    final isOnScreen = next?.context?.mounted ?? false;
+    if (_scopeNode.hasFocus && isOnScreen) next!.requestFocus();
   }
 
   /// Escape hands focus back before the entry goes rather than after, so the
