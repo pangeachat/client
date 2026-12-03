@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-02 11:48:58.606472",
+    "@@last_modified": "2026-12-03 15:28:58.102466",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10008,5 +10008,21 @@
     "endActivityJustEnd": "直接结束",
     "endActivityClaimFailed": "我们无法发送您已完成目标的消息。",
     "emptyCoursePlan": "此课程暂无活动",
-    "practiceChooseAType": "选择一种练习类型开始"
+    "practiceChooseAType": "选择一种练习类型开始",
+    "protectedRefusedMessagesOutside": "您的老师已关闭此课程以外的消息。",
+    "protectedRefusedCallsOutside": "您的老师已关闭此课程以外的通话。",
+    "protectedRefusedCoursesOutside": "您的老师已关闭加入其他课程的功能。",
+    "protectedRefusedMessages": "您的老师已关闭消息。",
+    "protectedRefusedCalls": "您的老师已关闭通话。",
+    "protectedRefusedCourseChats": "您的老师已关闭课程聊天和会话。",
+    "courseChatsTurnedOff": "您的老师暂时关闭了课程聊天。当您的老师开启或您毕业后，它们将恢复。",
+    "protectedRefusedTheirMessages": "此人的老师已关闭消息。",
+    "protectedRefusedTheirCalls": "此人的老师已关闭通话。",
+    "protectedRefusedTheirCourseChats": "此人的老师已关闭课程聊天和会话。",
+    "protectedRefusedTheirCourses": "此人的老师已关闭加入其他课程的功能。",
+    "protectedUnavailable": "此功能暂时不可用，请稍后再试。",
+    "protectedAskedToManage": "您的老师请求管理您在 {course} 中的帐户",
+    "protectedDeclineLeaves": "如果您拒绝，您将离开 {course}。",
+    "managedByCourse": "由 {course} 管理",
+    "graduatedTitle": "已毕业"
 }

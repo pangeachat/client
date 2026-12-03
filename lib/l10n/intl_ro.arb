@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-02 11:48:56.032427",
+    "@@last_modified": "2026-12-03 15:28:50.581494",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10737,5 +10737,21 @@
     "endActivityJustEnd": "Doar termină",
     "endActivityClaimFailed": "Nu am putut trimite că ți-ai terminat obiectivele.",
     "emptyCoursePlan": "Acest curs nu are încă activități",
-    "practiceChooseAType": "Alege un tip de exercițiu pentru a începe"
+    "practiceChooseAType": "Alege un tip de exercițiu pentru a începe",
+    "protectedRefusedMessagesOutside": "Profesorul tău a dezactivat mesajele în afara acestui curs.",
+    "protectedRefusedCallsOutside": "Profesorul tău a dezactivat apelurile în afara acestui curs.",
+    "protectedRefusedCoursesOutside": "Profesorul tău a dezactivat înscrierea la alte cursuri.",
+    "protectedRefusedMessages": "Profesorul tău a dezactivat mesajele.",
+    "protectedRefusedCalls": "Profesorul tău a dezactivat apelurile.",
+    "protectedRefusedCourseChats": "Profesorul tău a dezactivat conversațiile și sesiunile de curs.",
+    "courseChatsTurnedOff": "Profesorul tău a dezactivat conversațiile de curs pentru moment. Vor reveni când profesorul tău le va activa sau când vei absolvi.",
+    "protectedRefusedTheirMessages": "Profesorul acestei persoane a dezactivat mesajele.",
+    "protectedRefusedTheirCalls": "Profesorul acestei persoane a dezactivat apelurile.",
+    "protectedRefusedTheirCourseChats": "Profesorul acestei persoane a dezactivat conversațiile și sesiunile de curs.",
+    "protectedRefusedTheirCourses": "Profesorul acestei persoane a dezactivat înscrierea la alte cursuri.",
+    "protectedUnavailable": "Aceasta nu este disponibilă momentan, încearcă din nou mai târziu.",
+    "protectedAskedToManage": "Profesorul tău a cerut să-ți gestioneze contul în {course}",
+    "protectedDeclineLeaves": "Dacă refuzi, vei părăsi {course}.",
+    "managedByCourse": "Gestionat de {course}",
+    "graduatedTitle": "Absolvit"
 }

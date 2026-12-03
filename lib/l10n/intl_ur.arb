@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-02 11:48:57.917381",
+    "@@last_modified": "2026-12-03 15:28:56.816178",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "بس ختم کریں",
     "endActivityClaimFailed": "ہم یہ نہیں بھیج سکے کہ آپ نے اپنے اہداف مکمل کر لیے ہیں۔",
     "emptyCoursePlan": "اس کورس میں ابھی تک کوئی سرگرمی نہیں ہے",
-    "practiceChooseAType": "شروع کرنے کے لیے مشق کی قسم منتخب کریں"
+    "practiceChooseAType": "شروع کرنے کے لیے مشق کی قسم منتخب کریں",
+    "protectedRefusedMessagesOutside": "آپ کے استاد نے اس کورس سے باہر پیغامات بند کر دیے ہیں۔",
+    "protectedRefusedCallsOutside": "آپ کے استاد نے اس کورس سے باہر کالز بند کر دی ہیں۔",
+    "protectedRefusedCoursesOutside": "آپ کے استاد نے دوسرے کورسز میں شامل ہونا بند کر دیا ہے۔",
+    "protectedRefusedMessages": "آپ کے استاد نے پیغامات بند کر دیے ہیں۔",
+    "protectedRefusedCalls": "آپ کے استاد نے کالز بند کر دی ہیں۔",
+    "protectedRefusedCourseChats": "آپ کے استاد نے کورس چیٹس اور سیشنز بند کر دیے ہیں۔",
+    "courseChatsTurnedOff": "آپ کے استاد نے فی الحال کورس چیٹس بند کر دی ہیں۔ جب آپ کے استاد انہیں آن کریں گے یا آپ گریجویٹ ہو جائیں گے تو وہ واپس آ جائیں گے۔",
+    "protectedRefusedTheirMessages": "اس شخص کے استاد نے پیغامات بند کر دیے ہیں۔",
+    "protectedRefusedTheirCalls": "اس شخص کے استاد نے کالز بند کر دی ہیں۔",
+    "protectedRefusedTheirCourseChats": "اس شخص کے استاد نے کورس چیٹس اور سیشنز بند کر دیے ہیں۔",
+    "protectedRefusedTheirCourses": "اس شخص کے استاد نے دوسرے کورسز میں شامل ہونا بند کر دیا ہے۔",
+    "protectedUnavailable": "یہ ابھی دستیاب نہیں ہے، بعد میں دوبارہ کوشش کریں۔",
+    "protectedAskedToManage": "آپ کے استاد نے {course} میں آپ کا اکاؤنٹ منظم کرنے کو کہا ہے۔",
+    "protectedDeclineLeaves": "اگر آپ انکار کرتے ہیں، تو آپ {course} چھوڑ دیں گے۔",
+    "managedByCourse": "{course} کے ذریعے منظم",
+    "graduatedTitle": "گریجویٹ ہو گئے"
 }

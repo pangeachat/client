@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-02 11:48:50.278765",
+    "@@last_modified": "2026-12-03 15:28:32.497079",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10096,5 +10096,21 @@
     "endActivityJustEnd": "فقط تمامش کن",
     "endActivityClaimFailed": "نتوانستیم ارسال کنیم که اهدافت را انجام دادی.",
     "emptyCoursePlan": "این دوره هنوز فعالیتی ندارد",
-    "practiceChooseAType": "برای شروع، یک نوع تمرین را انتخاب کنید"
+    "practiceChooseAType": "برای شروع، یک نوع تمرین را انتخاب کنید",
+    "protectedRefusedMessagesOutside": "معلم شما پیام‌های خارج از این دوره را غیرفعال کرده است.",
+    "protectedRefusedCallsOutside": "معلم شما تماس‌های خارج از این دوره را غیرفعال کرده است.",
+    "protectedRefusedCoursesOutside": "معلم شما پیوستن به دوره‌های دیگر را غیرفعال کرده است.",
+    "protectedRefusedMessages": "معلم شما پیام‌ها را غیرفعال کرده است.",
+    "protectedRefusedCalls": "معلم شما تماس‌ها را غیرفعال کرده است.",
+    "protectedRefusedCourseChats": "معلم شما چت‌ها و جلسات دوره را غیرفعال کرده است.",
+    "courseChatsTurnedOff": "معلم شما فعلاً چت‌های دوره را غیرفعال کرده است. وقتی معلم آن‌ها را فعال کند یا شما فارغ‌التحصیل شوید، دوباره فعال خواهند شد.",
+    "protectedRefusedTheirMessages": "معلم این شخص پیام‌ها را غیرفعال کرده است.",
+    "protectedRefusedTheirCalls": "معلم این شخص تماس‌ها را غیرفعال کرده است.",
+    "protectedRefusedTheirCourseChats": "معلم این شخص چت‌ها و جلسات دوره را غیرفعال کرده است.",
+    "protectedRefusedTheirCourses": "معلم این شخص پیوستن به دوره‌های دیگر را غیرفعال کرده است.",
+    "protectedUnavailable": "این مورد در حال حاضر در دسترس نیست، بعداً دوباره امتحان کنید.",
+    "protectedAskedToManage": "معلم شما درخواست کرده است که حساب شما را در {course} مدیریت کند",
+    "protectedDeclineLeaves": "اگر رد کنید، {course} را ترک خواهید کرد.",
+    "managedByCourse": "مدیریت شده توسط {course}",
+    "graduatedTitle": "فارغ‌التحصیل شده"
 }

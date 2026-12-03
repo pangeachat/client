@@ -1784,7 +1784,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-02 11:48:56.444121",
+    "@@last_modified": "2026-12-03 15:28:53.942967",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10950,5 +10950,21 @@
     "endActivityJustEnd": "Samo končaj",
     "endActivityClaimFailed": "Ne moremo poslati, da ste dokončali svoje cilje.",
     "emptyCoursePlan": "Ta tečaj še nima aktivnosti",
-    "practiceChooseAType": "Izberite vrsto vaje za začetek"
+    "practiceChooseAType": "Izberite vrsto vaje za začetek",
+    "protectedRefusedMessagesOutside": "Vaš učitelj je izklopil sporočila zunaj tega tečaja.",
+    "protectedRefusedCallsOutside": "Vaš učitelj je izklopil klice zunaj tega tečaja.",
+    "protectedRefusedCoursesOutside": "Vaš učitelj je izklopil pridruževanje drugim tečajem.",
+    "protectedRefusedMessages": "Vaš učitelj je izklopil sporočila.",
+    "protectedRefusedCalls": "Vaš učitelj je izklopil klice.",
+    "protectedRefusedCourseChats": "Vaš učitelj je izklopil klepete in seje tečaja.",
+    "courseChatsTurnedOff": "Vaš učitelj je za zdaj izklopil klepete tečaja. Ponovno bodo na voljo, ko jih bo učitelj vklopil ali ko boste diplomirali.",
+    "protectedRefusedTheirMessages": "Učitelj te osebe je izklopil sporočila.",
+    "protectedRefusedTheirCalls": "Učitelj te osebe je izklopil klice.",
+    "protectedRefusedTheirCourseChats": "Učitelj te osebe je izklopil klepete in seje tečaja.",
+    "protectedRefusedTheirCourses": "Učitelj te osebe je izklopil pridruževanje drugim tečajem.",
+    "protectedUnavailable": "To trenutno ni na voljo, poskusite znova pozneje.",
+    "protectedAskedToManage": "Vaš učitelj je zahteval upravljanje vašega računa v {course}",
+    "protectedDeclineLeaves": "Če zavrnete, boste zapustili {course}.",
+    "managedByCourse": "Upravlja {course}",
+    "graduatedTitle": "Diplomiral"
 }

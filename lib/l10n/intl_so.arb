@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-02 11:48:56.723297",
+    "@@last_modified": "2026-12-03 15:28:52.381435",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Kaliya jooji",
     "endActivityClaimFailed": "Ma awoodin inaan dirno inaad dhammaysay yoolalkaaga.",
     "emptyCoursePlan": "Koorsadani wali wax hawlo ah ma laha",
-    "practiceChooseAType": "Dooro nooc tababar ah si aad u bilowdo"
+    "practiceChooseAType": "Dooro nooc tababar ah si aad u bilowdo",
+    "protectedRefusedMessagesOutside": "Macallinkaagu waxa uu damiyay fariimaha ka baxsan koorsadan.",
+    "protectedRefusedCallsOutside": "Macallinkaagu waxa uu damiyay wicitaanada ka baxsan koorsadan.",
+    "protectedRefusedCoursesOutside": "Macallinkaagu waxa uu damiyay ku biirista koorsooyinka kale.",
+    "protectedRefusedMessages": "Macallinkaagu waxa uu damiyay fariimaha.",
+    "protectedRefusedCalls": "Macallinkaagu waxa uu damiyay wicitaanada.",
+    "protectedRefusedCourseChats": "Macallinkaagu waxa uu damiyay sheekaysiga koorsada iyo fadhiyada.",
+    "courseChatsTurnedOff": "Macallinkaagu waxa uu damiyay sheekaysiga koorsada hadda. Waxay soo laaban doonaan marka macallinkaagu shido ama aad qalinjabiso.",
+    "protectedRefusedTheirMessages": "Macallinka qofkan waxa uu damiyay fariimaha.",
+    "protectedRefusedTheirCalls": "Macallinka qofkan waxa uu damiyay wicitaanada.",
+    "protectedRefusedTheirCourseChats": "Macallinka qofkan waxa uu damiyay sheekaysiga koorsada iyo fadhiyada.",
+    "protectedRefusedTheirCourses": "Macallinka qofkan waxa uu damiyay ku biirista koorsooyinka kale.",
+    "protectedUnavailable": "Haddda lama heli karo, isku day mar dambe.",
+    "protectedAskedToManage": "Macallinkaagu waxa uu codsaday inuu maamulo akoonkaaga {course}",
+    "protectedDeclineLeaves": "Haddii aad diido, waxaad ka bixi doontaa {course}.",
+    "managedByCourse": "Waxaa maamula {course}",
+    "graduatedTitle": "Qalinjabiyay"
 }

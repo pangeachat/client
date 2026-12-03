@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-02 11:48:57.600160",
+    "@@last_modified": "2026-12-03 15:28:56.628185",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10008,5 +10008,21 @@
     "endActivityJustEnd": "Просто завершити",
     "endActivityClaimFailed": "Нам не вдалося надіслати інформацію про те, що ви досягли своїх цілей.",
     "emptyCoursePlan": "Цей курс ще не має завдань",
-    "practiceChooseAType": "Виберіть тип практики, щоб почати"
+    "practiceChooseAType": "Виберіть тип практики, щоб почати",
+    "protectedRefusedMessagesOutside": "Ваш викладач вимкнув повідомлення поза цим курсом.",
+    "protectedRefusedCallsOutside": "Ваш викладач вимкнув дзвінки поза цим курсом.",
+    "protectedRefusedCoursesOutside": "Ваш викладач вимкнув приєднання до інших курсів.",
+    "protectedRefusedMessages": "Ваш викладач вимкнув повідомлення.",
+    "protectedRefusedCalls": "Ваш викладач вимкнув дзвінки.",
+    "protectedRefusedCourseChats": "Ваш викладач вимкнув чати та сесії курсу.",
+    "courseChatsTurnedOff": "Ваш викладач тимчасово вимкнув чати курсу. Вони знову з’являться, коли викладач увімкне їх або ви закінчите курс.",
+    "protectedRefusedTheirMessages": "Викладач цієї особи вимкнув повідомлення.",
+    "protectedRefusedTheirCalls": "Викладач цієї особи вимкнув дзвінки.",
+    "protectedRefusedTheirCourseChats": "Викладач цієї особи вимкнув чати та сесії курсу.",
+    "protectedRefusedTheirCourses": "Викладач цієї особи вимкнув приєднання до інших курсів.",
+    "protectedUnavailable": "Зараз це недоступно, спробуйте пізніше.",
+    "protectedAskedToManage": "Ваш викладач попросив керувати вашим обліковим записом у {course}",
+    "protectedDeclineLeaves": "Якщо ви відмовитеся, ви покинете {course}.",
+    "managedByCourse": "Керується {course}",
+    "graduatedTitle": "Випускник"
 }

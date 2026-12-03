@@ -1344,7 +1344,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-02 11:48:52.038375",
+    "@@last_modified": "2026-12-03 15:28:37.921822",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10941,5 +10941,21 @@
     "endActivityJustEnd": "Justo fini lo",
     "endActivityClaimFailed": "Nos non poteva inviar que tu ha finite tu scopos.",
     "emptyCoursePlan": "Iste curso non ha activitates ancora",
-    "practiceChooseAType": "Selige un typo de practica pro comenciar"
+    "practiceChooseAType": "Selige un typo de practica pro comenciar",
+    "protectedRefusedMessagesOutside": "Tu maestro ha disactivate messages foras de iste curso.",
+    "protectedRefusedCallsOutside": "Tu maestro ha disactivate appellos foras de iste curso.",
+    "protectedRefusedCoursesOutside": "Tu maestro ha disactivate le participation a altere cursos.",
+    "protectedRefusedMessages": "Tu maestro ha disactivate messages.",
+    "protectedRefusedCalls": "Tu maestro ha disactivate appellos.",
+    "protectedRefusedCourseChats": "Tu maestro ha disactivate le chats e sessiones del curso.",
+    "courseChatsTurnedOff": "Tu maestro ha disactivate le chats del curso pro le momento. Illos retornara quando tu maestro los reactiva o quando tu gradua.",
+    "protectedRefusedTheirMessages": "Le maestro de iste persona ha disactivate messages.",
+    "protectedRefusedTheirCalls": "Le maestro de iste persona ha disactivate appellos.",
+    "protectedRefusedTheirCourseChats": "Le maestro de iste persona ha disactivate le chats e sessiones del curso.",
+    "protectedRefusedTheirCourses": "Le maestro de iste persona ha disactivate le participation a altere cursos.",
+    "protectedUnavailable": "Isto non es disponibile nunc, reprova plus tarde.",
+    "protectedAskedToManage": "Tu maestro ha demandate de gerer tu conto in {course}",
+    "protectedDeclineLeaves": "Si tu declina, tu quitara {course}.",
+    "managedByCourse": "Gerite per {course}",
+    "graduatedTitle": "Graduate"
 }

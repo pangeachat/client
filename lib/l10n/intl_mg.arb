@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-02 11:48:54.212720",
+    "@@last_modified": "2026-12-03 15:28:44.918172",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Hamaranana fotsiny",
     "endActivityClaimFailed": "Tsy afaka nandefa izahay fa vitanao ny tanjonao.",
     "emptyCoursePlan": "Mbola tsy misy asa atao ity taranja ity",
-    "practiceChooseAType": "Fidio karazana fanazaran-tena hanombohana"
+    "practiceChooseAType": "Fidio karazana fanazaran-tena hanombohana",
+    "protectedRefusedMessagesOutside": "Nofaranan'ny mpampianatra anao ny hafatra ivelan'ity taranja ity.",
+    "protectedRefusedCallsOutside": "Nofaranan'ny mpampianatra anao ny antso ivelan'ity taranja ity.",
+    "protectedRefusedCoursesOutside": "Nofaranan'ny mpampianatra anao ny fidirana amin'ny taranja hafa.",
+    "protectedRefusedMessages": "Nofaranan'ny mpampianatra anao ny hafatra.",
+    "protectedRefusedCalls": "Nofaranan'ny mpampianatra anao ny antso.",
+    "protectedRefusedCourseChats": "Nofaranan'ny mpampianatra anao ny resaka sy ny fotoam-pianarana.",
+    "courseChatsTurnedOff": "Nofaranan'ny mpampianatra anao ny resaka amin'izao fotoana izao. Hiverina izany rehefa velomin'ny mpampianatra anao na rehefa mahazo diplaoma ianao.",
+    "protectedRefusedTheirMessages": "Nofaranan'ny mpampianatry ity olona ity ny hafatra.",
+    "protectedRefusedTheirCalls": "Nofaranan'ny mpampianatry ity olona ity ny antso.",
+    "protectedRefusedTheirCourseChats": "Nofaranan'ny mpampianatry ity olona ity ny resaka sy ny fotoam-pianarana.",
+    "protectedRefusedTheirCourses": "Nofaranan'ny mpampianatry ity olona ity ny fidirana amin'ny taranja hafa.",
+    "protectedUnavailable": "Tsy misy izany amin'izao fotoana izao, andramo indray any aoriana.",
+    "protectedAskedToManage": "Nangataka ny hitantana ny kaontinao ao amin'ny {course} ny mpampianatra anao",
+    "protectedDeclineLeaves": "Raha mandà ianao dia hiala amin'ny {course}.",
+    "managedByCourse": "Tantanan'ny {course}",
+    "graduatedTitle": "Nahazo diplaoma"
 }

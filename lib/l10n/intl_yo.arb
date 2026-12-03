@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-02 11:48:58.524217",
+    "@@last_modified": "2026-12-03 15:28:59.226045",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Kòkàn fòpin sí i",
     "endActivityClaimFailed": "A kò lè fi ìsọfúnni ránṣẹ́ pé o ti parí àwọn àfojúsùn rẹ.",
     "emptyCoursePlan": "Ẹkọ yii ko ni awọn iṣẹ-ṣiṣe sibẹsibẹ",
-    "practiceChooseAType": "Yan irú ìdánilẹ́kọ̀ọ́ láti bẹ̀rẹ̀"
+    "practiceChooseAType": "Yan irú ìdánilẹ́kọ̀ọ́ láti bẹ̀rẹ̀",
+    "protectedRefusedMessagesOutside": "Olùkọ́ rẹ ti pa àwọn ìránṣẹ́ tí kò sí nínú ẹ̀kọ́ yìí.",
+    "protectedRefusedCallsOutside": "Olùkọ́ rẹ ti pa àwọn ìpe tí kò sí nínú ẹ̀kọ́ yìí.",
+    "protectedRefusedCoursesOutside": "Olùkọ́ rẹ ti pa mímú àwọn ẹ̀kọ́ mìíràn.",
+    "protectedRefusedMessages": "Olùkọ́ rẹ ti pa àwọn ìránṣẹ́.",
+    "protectedRefusedCalls": "Olùkọ́ rẹ ti pa àwọn ìpe.",
+    "protectedRefusedCourseChats": "Olùkọ́ rẹ ti pa àwọn ìjíròrò àti àwọn ìpàdé ẹ̀kọ́.",
+    "courseChatsTurnedOff": "Olùkọ́ rẹ ti pa àwọn ìjíròrò ẹ̀kọ́ fún ìgbà díẹ̀. Wọn yóò padà wá nígbà tí olùkọ́ rẹ bá tan wọ́n tàbí tí o bá kẹ́kọ̀ọ́ yege.",
+    "protectedRefusedTheirMessages": "Olùkọ́ ẹni yìí ti pa àwọn ìránṣẹ́.",
+    "protectedRefusedTheirCalls": "Olùkọ́ ẹni yìí ti pa àwọn ìpe.",
+    "protectedRefusedTheirCourseChats": "Olùkọ́ ẹni yìí ti pa àwọn ìjíròrò àti àwọn ìpàdé ẹ̀kọ́.",
+    "protectedRefusedTheirCourses": "Olùkọ́ ẹni yìí ti pa mímú àwọn ẹ̀kọ́ mìíràn.",
+    "protectedUnavailable": "Èyí kò sí nílò báyìí, gbìyànjú lẹ́ẹ̀kan sí nígbà tó yá.",
+    "protectedAskedToManage": "Olùkọ́ rẹ béèrè láti ṣakoso àkọọlẹ rẹ ní {course}",
+    "protectedDeclineLeaves": "Tí o bá kọ̀, o óò fi {course} sílẹ̀.",
+    "managedByCourse": "Ti {course} n ṣakoso",
+    "graduatedTitle": "Kẹ́kọ̀ọ́ Yege"
 }

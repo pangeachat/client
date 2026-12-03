@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-02 11:48:55.067335",
+    "@@last_modified": "2026-12-03 15:28:49.423205",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "ਬੱਸ ਖਤਮ ਕਰੋ",
     "endActivityClaimFailed": "ਅਸੀਂ ਇਹ ਨਹੀਂ ਭੇਜ ਸਕੇ ਕਿ ਤੁਸੀਂ ਆਪਣੇ ਟੀਚੇ ਪੂਰੇ ਕਰ ਲਏ ਹਨ।",
     "emptyCoursePlan": "ਇਸ ਕੋਰਸ ਵਿੱਚ ਅਜੇ ਕੋਈ ਗਤੀਵਿਧੀਆਂ ਨਹੀਂ ਹਨ",
-    "practiceChooseAType": "ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਇੱਕ ਅਭਿਆਸ ਕਿਸਮ ਚੁਣੋ"
+    "practiceChooseAType": "ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਇੱਕ ਅਭਿਆਸ ਕਿਸਮ ਚੁਣੋ",
+    "protectedRefusedMessagesOutside": "ਤੁਹਾਡੇ ਅਧਿਆਪਕ ਨੇ ਇਸ ਕੋਰਸ ਤੋਂ ਬਾਹਰ ਸੁਨੇਹੇ ਬੰਦ ਕਰ ਦਿੱਤੇ ਹਨ।",
+    "protectedRefusedCallsOutside": "ਤੁਹਾਡੇ ਅਧਿਆਪਕ ਨੇ ਇਸ ਕੋਰਸ ਤੋਂ ਬਾਹਰ ਕਾਲਾਂ ਬੰਦ ਕਰ ਦਿੱਤੀਆਂ ਹਨ।",
+    "protectedRefusedCoursesOutside": "ਤੁਹਾਡੇ ਅਧਿਆਪਕ ਨੇ ਹੋਰ ਕੋਰਸਾਂ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣਾ ਬੰਦ ਕਰ ਦਿੱਤਾ ਹੈ।",
+    "protectedRefusedMessages": "ਤੁਹਾਡੇ ਅਧਿਆਪਕ ਨੇ ਸੁਨੇਹੇ ਬੰਦ ਕਰ ਦਿੱਤੇ ਹਨ।",
+    "protectedRefusedCalls": "ਤੁਹਾਡੇ ਅਧਿਆਪਕ ਨੇ ਕਾਲਾਂ ਬੰਦ ਕਰ ਦਿੱਤੀਆਂ ਹਨ।",
+    "protectedRefusedCourseChats": "ਤੁਹਾਡੇ ਅਧਿਆਪਕ ਨੇ ਕੋਰਸ ਚੈਟਾਂ ਅਤੇ ਸੈਸ਼ਨ ਬੰਦ ਕਰ ਦਿੱਤੇ ਹਨ।",
+    "courseChatsTurnedOff": "ਤੁਹਾਡੇ ਅਧਿਆਪਕ ਨੇ ਫਿਲਹਾਲ ਕੋਰਸ ਚੈਟਾਂ ਬੰਦ ਕਰ ਦਿੱਤੀਆਂ ਹਨ। ਉਹ ਉਦੋਂ ਵਾਪਸ ਆਉਣਗੀਆਂ ਜਦੋਂ ਤੁਹਾਡਾ ਅਧਿਆਪਕ ਉਹਨਾਂ ਨੂੰ ਚਾਲੂ ਕਰੇਗਾ ਜਾਂ ਤੁਸੀਂ ਗ੍ਰੈਜੂਏਟ ਹੋਵੋਗੇ।",
+    "protectedRefusedTheirMessages": "ਇਸ ਵਿਅਕਤੀ ਦੇ ਅਧਿਆਪਕ ਨੇ ਸੁਨੇਹੇ ਬੰਦ ਕਰ ਦਿੱਤੇ ਹਨ।",
+    "protectedRefusedTheirCalls": "ਇਸ ਵਿਅਕਤੀ ਦੇ ਅਧਿਆਪਕ ਨੇ ਕਾਲਾਂ ਬੰਦ ਕਰ ਦਿੱਤੀਆਂ ਹਨ।",
+    "protectedRefusedTheirCourseChats": "ਇਸ ਵਿਅਕਤੀ ਦੇ ਅਧਿਆਪਕ ਨੇ ਕੋਰਸ ਚੈਟਾਂ ਅਤੇ ਸੈਸ਼ਨ ਬੰਦ ਕਰ ਦਿੱਤੇ ਹਨ।",
+    "protectedRefusedTheirCourses": "ਇਸ ਵਿਅਕਤੀ ਦੇ ਅਧਿਆਪਕ ਨੇ ਹੋਰ ਕੋਰਸਾਂ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣਾ ਬੰਦ ਕਰ ਦਿੱਤਾ ਹੈ।",
+    "protectedUnavailable": "ਇਹ ਇਸ ਸਮੇਂ ਉਪਲਬਧ ਨਹੀਂ ਹੈ, ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    "protectedAskedToManage": "ਤੁਹਾਡੇ ਅਧਿਆਪਕ ਨੇ {course} ਵਿੱਚ ਤੁਹਾਡੇ ਖਾਤੇ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰਨ ਲਈ ਕਿਹਾ ਹੈ",
+    "protectedDeclineLeaves": "ਜੇਕਰ ਤੁਸੀਂ ਅਸਵੀਕਾਰ ਕਰਦੇ ਹੋ, ਤਾਂ ਤੁਸੀਂ {course} ਛੱਡ ਦਿਓਗੇ।",
+    "managedByCourse": "{course} ਦੁਆਰਾ ਪ੍ਰਬੰਧਿਤ",
+    "graduatedTitle": "ਗ੍ਰੈਜੂਏਟ ਹੋਏ"
 }

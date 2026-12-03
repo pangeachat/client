@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-02 11:48:51.161225",
+    "@@last_modified": "2026-12-03 15:28:36.596644",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Ka dakatar da shi kawai",
     "endActivityClaimFailed": "Ba mu iya aika cewa ka gama burin ka ba.",
     "emptyCoursePlan": "Wannan kwas ɗin bashi da ayyuka tukuna",
-    "practiceChooseAType": "Zaɓi nau'in aiki don farawa"
+    "practiceChooseAType": "Zaɓi nau'in aiki don farawa",
+    "protectedRefusedMessagesOutside": "Malaminka/Malaminka ya/ta kashe saƙonni a wajen wannan kwas.",
+    "protectedRefusedCallsOutside": "Malaminka/Malaminka ya/ta kashe kira a wajen wannan kwas.",
+    "protectedRefusedCoursesOutside": "Malaminka/Malaminka ya/ta kashe shiga wasu kwas-kwas.",
+    "protectedRefusedMessages": "Malaminka/Malaminka ya/ta kashe saƙonni.",
+    "protectedRefusedCalls": "Malaminka/Malaminka ya/ta kashe kira.",
+    "protectedRefusedCourseChats": "Malaminka/Malaminka ya/ta kashe taɗi da zaman kwas.",
+    "courseChatsTurnedOff": "Malaminka/Malaminka ya/ta kashe taɗi na kwas a yanzu. Za su dawo idan malaminka/malaminka ya/ta kunna su ko kuma ka/ki kammala karatunka/karatunki.",
+    "protectedRefusedTheirMessages": "Malamin wannan mutumin/mutumiyar ya/ta kashe saƙonni.",
+    "protectedRefusedTheirCalls": "Malamin wannan mutumin/mutumiyar ya/ta kashe kira.",
+    "protectedRefusedTheirCourseChats": "Malamin wannan mutumin/mutumiyar ya/ta kashe taɗi da zaman kwas.",
+    "protectedRefusedTheirCourses": "Malamin wannan mutumin/mutumiyar ya/ta kashe shiga wasu kwas-kwas.",
+    "protectedUnavailable": "Wannan baya samuwa a yanzu, gwada daga baya.",
+    "protectedAskedToManage": "Malaminka/Malaminka ya/ta nemi ya/ta sarrafa asusunka/asusunki a {course}",
+    "protectedDeclineLeaves": "Idan ka/ki ƙi, za ka/ki bar {course}.",
+    "managedByCourse": "An sarrafa shi ta {course}",
+    "graduatedTitle": "An kammala karatu"
 }

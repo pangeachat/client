@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-02 11:48:50.518720",
+    "@@last_modified": "2026-12-03 15:28:31.927099",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10005,5 +10005,21 @@
     "endActivityJustEnd": "Lihtsalt lõpeta",
     "endActivityClaimFailed": "Me ei saanud saata teadet, et oled oma eesmärgid täitnud.",
     "emptyCoursePlan": "Sellel kursusel pole veel tegevusi",
-    "practiceChooseAType": "Vali harjutuse tüüp, et alustada"
+    "practiceChooseAType": "Vali harjutuse tüüp, et alustada",
+    "protectedRefusedMessagesOutside": "Sinu õpetaja on väljaspool seda kursust sõnumid välja lülitanud.",
+    "protectedRefusedCallsOutside": "Sinu õpetaja on väljaspool seda kursust kõned välja lülitanud.",
+    "protectedRefusedCoursesOutside": "Sinu õpetaja on teiste kursustega liitumise välja lülitanud.",
+    "protectedRefusedMessages": "Sinu õpetaja on sõnumid välja lülitanud.",
+    "protectedRefusedCalls": "Sinu õpetaja on kõned välja lülitanud.",
+    "protectedRefusedCourseChats": "Sinu õpetaja on kursuse vestlused ja sessioonid välja lülitanud.",
+    "courseChatsTurnedOff": "Sinu õpetaja on kursuse vestlused praegu välja lülitanud. Need tulevad tagasi, kui õpetaja need sisse lülitab või sa lõpetad kursuse.",
+    "protectedRefusedTheirMessages": "Selle inimese õpetaja on sõnumid välja lülitanud.",
+    "protectedRefusedTheirCalls": "Selle inimese õpetaja on kõned välja lülitanud.",
+    "protectedRefusedTheirCourseChats": "Selle inimese õpetaja on kursuse vestlused ja sessioonid välja lülitanud.",
+    "protectedRefusedTheirCourses": "Selle inimese õpetaja on teiste kursustega liitumise välja lülitanud.",
+    "protectedUnavailable": "See pole praegu saadaval, proovi hiljem uuesti.",
+    "protectedAskedToManage": "Sinu õpetaja palus hallata sinu kontot kursusel {course}",
+    "protectedDeclineLeaves": "Kui keeldud, lahkud kursuselt {course}.",
+    "managedByCourse": "Haldab {course}",
+    "graduatedTitle": "Lõpetanud"
 }

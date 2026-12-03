@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-02 11:48:55.093442",
+    "@@last_modified": "2026-12-03 15:28:47.582187",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Bare avslutt",
     "endActivityClaimFailed": "Vi kunne ikke sende at du fullførte målene dine.",
     "emptyCoursePlan": "Dette kurset har ingen aktiviteter ennå",
-    "practiceChooseAType": "Velg en øvelsestype for å starte"
+    "practiceChooseAType": "Velg en øvelsestype for å starte",
+    "protectedRefusedMessagesOutside": "Læreren din har slått av meldinger utenfor dette kurset.",
+    "protectedRefusedCallsOutside": "Læreren din har slått av samtaler utenfor dette kurset.",
+    "protectedRefusedCoursesOutside": "Læreren din har slått av muligheten til å bli med i andre kurs.",
+    "protectedRefusedMessages": "Læreren din har slått av meldinger.",
+    "protectedRefusedCalls": "Læreren din har slått av samtaler.",
+    "protectedRefusedCourseChats": "Læreren din har slått av kurschatter og -økter.",
+    "courseChatsTurnedOff": "Læreren din har slått av kurschatter for nå. De kommer tilbake når læreren din slår dem på eller du er ferdig med kurset.",
+    "protectedRefusedTheirMessages": "Denne personens lærer har slått av meldinger.",
+    "protectedRefusedTheirCalls": "Denne personens lærer har slått av samtaler.",
+    "protectedRefusedTheirCourseChats": "Denne personens lærer har slått av kurschatter og -økter.",
+    "protectedRefusedTheirCourses": "Denne personens lærer har slått av muligheten til å bli med i andre kurs.",
+    "protectedUnavailable": "Dette er ikke tilgjengelig akkurat nå, prøv igjen senere.",
+    "protectedAskedToManage": "Læreren din ba om å administrere kontoen din i {course}",
+    "protectedDeclineLeaves": "Hvis du avslår, forlater du {course}.",
+    "managedByCourse": "Administrert av {course}",
+    "graduatedTitle": "Fullført"
 }

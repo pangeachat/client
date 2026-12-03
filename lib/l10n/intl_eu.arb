@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-02 11:48:50.446038",
+    "@@last_modified": "2026-12-03 15:28:33.017507",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10008,5 +10008,21 @@
     "endActivityJustEnd": "Amaitu besterik ez",
     "endActivityClaimFailed": "Ezin izan dugu bidali zure helburuak amaitu dituzula.",
     "emptyCoursePlan": "Ikastaro honek ez du jarduerarik oraindik",
-    "practiceChooseAType": "Aukeratu praktika mota bat hasteko"
+    "practiceChooseAType": "Aukeratu praktika mota bat hasteko",
+    "protectedRefusedMessagesOutside": "Zure irakasleak mezuak desgaitu ditu ikastaro honetatik kanpo.",
+    "protectedRefusedCallsOutside": "Zure irakasleak deiak desgaitu ditu ikastaro honetatik kanpo.",
+    "protectedRefusedCoursesOutside": "Zure irakasleak beste ikastaro batzuetan sartzea desgaitu du.",
+    "protectedRefusedMessages": "Zure irakasleak mezuak desgaitu ditu.",
+    "protectedRefusedCalls": "Zure irakasleak deiak desgaitu ditu.",
+    "protectedRefusedCourseChats": "Zure irakasleak ikastaro-txatak eta saioak desgaitu ditu.",
+    "courseChatsTurnedOff": "Zure irakasleak ikastaro-txatak desgaitu ditu oraingoz. Itzuli egingo dira zure irakasleak aktibatzen dituenean edo zuk graduatzen zarenean.",
+    "protectedRefusedTheirMessages": "Pertsona honen irakasleak mezuak desgaitu ditu.",
+    "protectedRefusedTheirCalls": "Pertsona honen irakasleak deiak desgaitu ditu.",
+    "protectedRefusedTheirCourseChats": "Pertsona honen irakasleak ikastaro-txatak eta saioak desgaitu ditu.",
+    "protectedRefusedTheirCourses": "Pertsona honen irakasleak beste ikastaro batzuetan sartzea desgaitu du.",
+    "protectedUnavailable": "Hau ez dago erabilgarri orain, saiatu berriro geroago.",
+    "protectedAskedToManage": "Zure irakasleak zure kontua kudeatzeko eskatu du {course} ikastaroan",
+    "protectedDeclineLeaves": "Uko egiten baduzu, {course} ikastarotik aterako zara.",
+    "managedByCourse": "{course} ikastaroak kudeatua",
+    "graduatedTitle": "Graduatua"
 }

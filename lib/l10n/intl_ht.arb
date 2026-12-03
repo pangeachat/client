@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-02 11:48:51.651645",
+    "@@last_modified": "2026-12-03 15:28:36.779206",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Jis fini li",
     "endActivityClaimFailed": "Nou pa t' kapab voye ke ou te fini objektif ou yo.",
     "emptyCoursePlan": "Pa gen okenn aktivite nan kou sa a ankò",
-    "practiceChooseAType": "Chwazi yon kalite pratik pou kòmanse"
+    "practiceChooseAType": "Chwazi yon kalite pratik pou kòmanse",
+    "protectedRefusedMessagesOutside": "Pwofesè w la enfim mesaj andeyò kou sa a.",
+    "protectedRefusedCallsOutside": "Pwofesè w la enfim apèl andeyò kou sa a.",
+    "protectedRefusedCoursesOutside": "Pwofesè w la enfim pou w rantre nan lòt kou.",
+    "protectedRefusedMessages": "Pwofesè w la enfim mesaj.",
+    "protectedRefusedCalls": "Pwofesè w la enfim apèl.",
+    "protectedRefusedCourseChats": "Pwofesè w la enfim chat ak sesyon kou yo.",
+    "courseChatsTurnedOff": "Pwofesè w la enfim chat kou yo pou kounye a. Y ap retounen lè pwofesè w la re-aktive yo oswa lè w gradye.",
+    "protectedRefusedTheirMessages": "Pwofesè moun sa a enfim mesaj.",
+    "protectedRefusedTheirCalls": "Pwofesè moun sa a enfim apèl.",
+    "protectedRefusedTheirCourseChats": "Pwofesè moun sa a enfim chat ak sesyon kou yo.",
+    "protectedRefusedTheirCourses": "Pwofesè moun sa a enfim pou w rantre nan lòt kou.",
+    "protectedUnavailable": "Sa pa disponib kounye a, eseye ankò pita.",
+    "protectedAskedToManage": "Pwofesè w la mande pou jere kont ou nan {course}",
+    "protectedDeclineLeaves": "Si w refize, w ap kite {course}.",
+    "managedByCourse": "Jere pa {course}",
+    "graduatedTitle": "Gradye"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-02 11:48:55.091605",
+    "@@last_modified": "2026-12-03 15:28:46.557487",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "লোইশিনবীয়ু",
     "endActivityClaimFailed": "নখোয়গী পান্থুং পুম্নমক লোইশিনখ্রে হায়বা থারকপা ঙমখিদ্রে.",
     "emptyCoursePlan": "Lamjing amasung thabak leitri",
-    "practiceChooseAType": "হৌরক্নবা প্রেকটিসকী খুদম অমা খল্লু"
+    "practiceChooseAType": "হৌরক্নবা প্রেকটিসকী খুদম অমা খল্লু",
+    "protectedRefusedMessagesOutside": "നം빌্লোয়না হায়রিবা কোর্স অসিগী মপানদা মেসেজ থাদোকপা থিংখ্রে।",
+    "protectedRefusedCallsOutside": "নংবিল্লোয়না হায়রিবা কোর্স অসিগী মপানদা কল তৌবা থিংখ্রে।",
+    "protectedRefusedCoursesOutside": "নংবিল্লোয়না অতোপ্পা কোর্সশিংদা শরুক য়াবা থিংখ্রে।",
+    "protectedRefusedMessages": "নংবিল্লোয়না মেসেজশিং থিংখ্রে।",
+    "protectedRefusedCalls": "নংবিল্লোয়না কলশিং থিংখ্রে।",
+    "protectedRefusedCourseChats": "নংবিল্লোয়না কোর্স চ্যাট অমসুং সেশনশিং থিংখ্রে।",
+    "courseChatsTurnedOff": "নংবিল্লোয়না হৌজিক্কী ওইনা কোর্স চ্যাটশিং থিংখ্রে। নংবিল্লোয়না অন তৌরকপা নত্ত্রগা নখোয় গ্রাজুয়েট ওইরকপা মতমদা অমুক হন্না লাক্কনি।",
+    "protectedRefusedTheirMessages": "মসিগী মীওই অসিগী নংবিল্লোয়না মেসেজশিং থিংখ্রে।",
+    "protectedRefusedTheirCalls": "মসিগী মীওই অসিগী নংবিল্লোয়না কলশিং থিংখ্রে।",
+    "protectedRefusedTheirCourseChats": "মসিগী মীওই অসিগী নংবিল্লোয়না কোর্স চ্যাট অমসুং সেশনশিং থিংখ্রে।",
+    "protectedRefusedTheirCourses": "মসিগী মীওই অসিগী নংবিল্লোয়না অতোপ্পা কোর্সশিংদা শরুক য়াবা থিংখ্রে।",
+    "protectedUnavailable": "মসি হৌজিক ফংদে, তুংদা অমুক হন্না ট্রাই তৌবীয়ু।",
+    "protectedAskedToManage": "নংবিল্লোয়না {course} দা নখোয়গী একাউন্ট মেনেজ তৌনবা হায়খ্রে।",
+    "protectedDeclineLeaves": "নখোয়না ডিক্লাইন তৌরবদি, নখোয়না {course} থাদোক্কনি।",
+    "managedByCourse": "{course} না মেনেজ তৌরি",
+    "graduatedTitle": "গ্রাজুয়েট ওইখ্রে"
 }

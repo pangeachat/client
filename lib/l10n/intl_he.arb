@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-02 11:48:51.110127",
+    "@@last_modified": "2026-12-03 15:28:35.763747",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10919,5 +10919,21 @@
     "endActivityJustEnd": "פשוט סיים",
     "endActivityClaimFailed": "לא הצלחנו לשלוח שסיימת את היעדים שלך.",
     "emptyCoursePlan": "אין עדיין פעילויות בקורס זה",
-    "practiceChooseAType": "בחר סוג תרגול כדי להתחיל"
+    "practiceChooseAType": "בחר סוג תרגול כדי להתחיל",
+    "protectedRefusedMessagesOutside": "המורה שלך כיבה/כיבתה הודעות מחוץ לקורס הזה.",
+    "protectedRefusedCallsOutside": "המורה שלך כיבה/כיבתה שיחות מחוץ לקורס הזה.",
+    "protectedRefusedCoursesOutside": "המורה שלך כיבה/כיבתה הצטרפות לקורסים אחרים.",
+    "protectedRefusedMessages": "המורה שלך כיבה/כיבתה הודעות.",
+    "protectedRefusedCalls": "המורה שלך כיבה/כיבתה שיחות.",
+    "protectedRefusedCourseChats": "המורה שלך כיבה/כיבתה צ'אטים ושיעורים בקורס.",
+    "courseChatsTurnedOff": "המורה שלך כיבה/כיבתה את הצ'אטים בקורס לעת עתה. הם יחזרו כשהמורה שלך יפעיל/תפעיל אותם או כשתסיים/תסיימי את הקורס.",
+    "protectedRefusedTheirMessages": "המורה של אדם זה כיבה/כיבתה הודעות.",
+    "protectedRefusedTheirCalls": "המורה של אדם זה כיבה/כיבתה שיחות.",
+    "protectedRefusedTheirCourseChats": "המורה של אדם זה כיבה/כיבתה צ'אטים ושיעורים בקורס.",
+    "protectedRefusedTheirCourses": "המורה של אדם זה כיבה/כיבתה הצטרפות לקורסים אחרים.",
+    "protectedUnavailable": "זה לא זמין כרגע, נסה/נסי שוב מאוחר יותר.",
+    "protectedAskedToManage": "המורה שלך ביקש/ה לנהל את חשבונך ב-{course}",
+    "protectedDeclineLeaves": "אם תסרב/תסרבי, תעזוב/תעזבי את {course}.",
+    "managedByCourse": "מנוהל על ידי {course}",
+    "graduatedTitle": "סיים/סיימה את הקורס"
 }

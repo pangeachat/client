@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-02 11:48:51.144622",
+    "@@last_modified": "2026-12-03 15:28:34.593993",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "બસ સમાપ્ત કરો",
     "endActivityClaimFailed": "તમે તમારા લક્ષ્યો પૂરા કર્યા છે તે અમે મોકલી શક્યા નથી.",
     "emptyCoursePlan": "આ કોર્સમાં હજી કોઈ પ્રવૃત્તિઓ નથી",
-    "practiceChooseAType": "શરૂ કરવા માટે પ્રેક્ટિસનો પ્રકાર પસંદ કરો"
+    "practiceChooseAType": "શરૂ કરવા માટે પ્રેક્ટિસનો પ્રકાર પસંદ કરો",
+    "protectedRefusedMessagesOutside": "તમારા શિક્ષકે આ કોર્સની બહારના મેસેજ બંધ કર્યા છે.",
+    "protectedRefusedCallsOutside": "તમારા શિક્ષકે આ કોર્સની બહારના કૉલ બંધ કર્યા છે.",
+    "protectedRefusedCoursesOutside": "તમારા શિક્ષકે અન્ય કોર્સમાં જોડાવાનું બંધ કર્યું છે.",
+    "protectedRefusedMessages": "તમારા શિક્ષકે મેસેજ બંધ કર્યા છે.",
+    "protectedRefusedCalls": "તમારા શિક્ષકે કૉલ બંધ કર્યા છે.",
+    "protectedRefusedCourseChats": "તમારા શિક્ષકે કોર્સ ચેટ્સ અને સત્રો બંધ કર્યા છે.",
+    "courseChatsTurnedOff": "તમારા શિક્ષકે હાલ પૂરતી કોર્સ ચેટ્સ બંધ કરી દીધી છે. જ્યારે તમારા શિક્ષક તેને ચાલુ કરશે અથવા તમે ગ્રેજ્યુએટ થશો ત્યારે તે પાછી આવશે.",
+    "protectedRefusedTheirMessages": "આ વ્યક્તિના શિક્ષકે મેસેજ બંધ કર્યા છે.",
+    "protectedRefusedTheirCalls": "આ વ્યક્તિના શિક્ષકે કૉલ બંધ કર્યા છે.",
+    "protectedRefusedTheirCourseChats": "આ વ્યક્તિના શિક્ષકે કોર્સ ચેટ્સ અને સત્રો બંધ કર્યા છે.",
+    "protectedRefusedTheirCourses": "આ વ્યક્તિના શિક્ષકે અન્ય કોર્સમાં જોડાવાનું બંધ કર્યું છે.",
+    "protectedUnavailable": "આ અત્યારે ઉપલબ્ધ નથી, પછીથી ફરી પ્રયાસ કરો.",
+    "protectedAskedToManage": "તમારા શિક્ષકે {course} માં તમારું એકાઉન્ટ મેનેજ કરવા કહ્યું છે",
+    "protectedDeclineLeaves": "જો તમે ના પાડશો, તો તમે {course} છોડી દેશો.",
+    "managedByCourse": "{course} દ્વારા સંચાલિત",
+    "graduatedTitle": "ગ્રેજ્યુએટ થયા"
 }

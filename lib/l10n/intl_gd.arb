@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-02 11:48:50.738184",
+    "@@last_modified": "2026-12-03 15:28:36.593866",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Dìreach cuir crìoch air",
     "endActivityClaimFailed": "Cha b’ urrainn dhuinn innse gun do chrìochnaich thu na h-amasan agad.",
     "emptyCoursePlan": "Chan eil gnìomhachd sam bith aig a’ chùrsa seo fhathast",
-    "practiceChooseAType": "Tagh seòrsa cleachdaidh airson tòiseachadh"
+    "practiceChooseAType": "Tagh seòrsa cleachdaidh airson tòiseachadh",
+    "protectedRefusedMessagesOutside": "Tha do thidsear air teachdaireachdan a chur dheth taobh a-muigh a’ chùrsa seo.",
+    "protectedRefusedCallsOutside": "Tha do thidsear air gairmean a chur dheth taobh a-muigh a’ chùrsa seo.",
+    "protectedRefusedCoursesOutside": "Tha do thidsear air casg a chur air a bhith a’ tighinn a-steach do chùrsaichean eile.",
+    "protectedRefusedMessages": "Tha do thidsear air teachdaireachdan a chur dheth.",
+    "protectedRefusedCalls": "Tha do thidsear air gairmean a chur dheth.",
+    "protectedRefusedCourseChats": "Tha do thidsear air cabadaich is seiseanan cùrsa a chur dheth.",
+    "courseChatsTurnedOff": "Tha do thidsear air cabadaich cùrsa a chur dheth an-dràsta. Thig iad air ais nuair a thionndaidheas do thidsear air iad no nuair a cheumnaicheas tu.",
+    "protectedRefusedTheirMessages": "Tha tidsear an neach seo air teachdaireachdan a chur dheth.",
+    "protectedRefusedTheirCalls": "Tha tidsear an neach seo air gairmean a chur dheth.",
+    "protectedRefusedTheirCourseChats": "Tha tidsear an neach seo air cabadaich is seiseanan cùrsa a chur dheth.",
+    "protectedRefusedTheirCourses": "Tha tidsear an neach seo air casg a chur air a bhith a’ tighinn a-steach do chùrsaichean eile.",
+    "protectedUnavailable": "Chan eil seo ri fhaighinn an-dràsta, feuch ris a-rithist nas fhaide air adhart.",
+    "protectedAskedToManage": "Dh’iarr do thidsear air do chunntas a riaghladh ann an {course}",
+    "protectedDeclineLeaves": "Ma dhiùltas tu, fàgaidh tu {course}.",
+    "managedByCourse": "Air a riaghladh le {course}",
+    "graduatedTitle": "Ceumnaichte"
 }

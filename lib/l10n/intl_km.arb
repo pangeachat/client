@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-12-02 11:48:53.081662",
+    "@@last_modified": "2026-12-03 15:28:40.001549",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "គ្រាន់តែបញ្ចប់វា",
     "endActivityClaimFailed": "យើងមិនអាចផ្ញើថាអ្នកបានបញ្ចប់គោលដៅរបស់អ្នកបានទេ។",
     "emptyCoursePlan": "វគ្គសិក្សានេះមិនទាន់មានសកម្មភាពនៅឡើយទេ",
-    "practiceChooseAType": "ជ្រើសរើសប្រភេទនៃការអនុវត្តដើម្បីចាប់ផ្តើម"
+    "practiceChooseAType": "ជ្រើសរើសប្រភេទនៃការអនុវត្តដើម្បីចាប់ផ្តើម",
+    "protectedRefusedMessagesOutside": "គ្រូរបស់អ្នកបានបិទសារនៅខាងក្រៅវគ្គសិក្សានេះ។",
+    "protectedRefusedCallsOutside": "គ្រូរបស់អ្នកបានបិទការហៅទូរសព្ទនៅខាងក្រៅវគ្គសិក្សានេះ។",
+    "protectedRefusedCoursesOutside": "គ្រូរបស់អ្នកបានបិទការចូលរួមវគ្គសិក្សាផ្សេងទៀត។",
+    "protectedRefusedMessages": "គ្រូរបស់អ្នកបានបិទសារ។",
+    "protectedRefusedCalls": "គ្រូរបស់អ្នកបានបិទការហៅទូរសព្ទ។",
+    "protectedRefusedCourseChats": "គ្រូរបស់អ្នកបានបិទការជជែក និងវគ្គសិក្សា។",
+    "courseChatsTurnedOff": "គ្រូរបស់អ្នកបានបិទការជជែកវគ្គសិក្សាសម្រាប់ពេលនេះ។ ពួកវានឹងត្រលប់មកវិញនៅពេលដែលគ្រូរបស់អ្នកបើកពួកវា ឬអ្នកបញ្ចប់ការសិក្សា។",
+    "protectedRefusedTheirMessages": "គ្រូរបស់បុគ្គលនេះបានបិទសារ។",
+    "protectedRefusedTheirCalls": "គ្រូរបស់បុគ្គលនេះបានបិទការហៅទូរសព្ទ។",
+    "protectedRefusedTheirCourseChats": "គ្រូរបស់បុគ្គលនេះបានបិទការជជែក និងវគ្គសិក្សា។",
+    "protectedRefusedTheirCourses": "គ្រូរបស់បុគ្គលនេះបានបិទការចូលរួមវគ្គសិក្សាផ្សេងទៀត។",
+    "protectedUnavailable": "នេះមិនមាននៅពេលនេះទេ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។",
+    "protectedAskedToManage": "គ្រូរបស់អ្នកបានស្នើសុំគ្រប់គ្រងគណនីរបស់អ្នកនៅក្នុង {course}",
+    "protectedDeclineLeaves": "ប្រសិនបើអ្នកបដិសេធ អ្នកនឹងចាកចេញពី {course}។",
+    "managedByCourse": "គ្រប់គ្រងដោយ {course}",
+    "graduatedTitle": "បានបញ្ចប់ការសិក្សា"
 }

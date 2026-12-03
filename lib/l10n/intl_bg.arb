@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-02 11:48:48.793275",
+    "@@last_modified": "2026-12-03 15:28:27.742949",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Просто прекрати",
     "endActivityClaimFailed": "Не успяхме да изпратим, че сте изпълнили целите си.",
     "emptyCoursePlan": "Този курс все още няма дейности",
-    "practiceChooseAType": "Изберете тип упражнение, за да започнете"
+    "practiceChooseAType": "Изберете тип упражнение, за да започнете",
+    "protectedRefusedMessagesOutside": "Вашият учител е изключил съобщенията извън този курс.",
+    "protectedRefusedCallsOutside": "Вашият учител е изключил обажданията извън този курс.",
+    "protectedRefusedCoursesOutside": "Вашият учител е изключил присъединяването към други курсове.",
+    "protectedRefusedMessages": "Вашият учител е изключил съобщенията.",
+    "protectedRefusedCalls": "Вашият учител е изключил обажданията.",
+    "protectedRefusedCourseChats": "Вашият учител е изключил чатовете и сесиите на курса.",
+    "courseChatsTurnedOff": "Вашият учител е изключил чатовете на курса за момента. Те ще се върнат, когато учителят ви ги включи или завършите.",
+    "protectedRefusedTheirMessages": "Учителят на този човек е изключил съобщенията.",
+    "protectedRefusedTheirCalls": "Учителят на този човек е изключил обажданията.",
+    "protectedRefusedTheirCourseChats": "Учителят на този човек е изключил чатовете и сесиите на курса.",
+    "protectedRefusedTheirCourses": "Учителят на този човек е изключил присъединяването към други курсове.",
+    "protectedUnavailable": "Това не е налично в момента, опитайте отново по-късно.",
+    "protectedAskedToManage": "Вашият учител поиска да управлява акаунта ви в {course}",
+    "protectedDeclineLeaves": "Ако откажете, ще напуснете {course}.",
+    "managedByCourse": "Управлявано от {course}",
+    "graduatedTitle": "Завършил"
 }

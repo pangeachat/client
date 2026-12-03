@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-02 11:48:52.362979",
+    "@@last_modified": "2026-12-03 15:28:40.558750",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Naanị kwụsị ya",
     "endActivityClaimFailed": "Anyị enweghị ike izipu na ị mechara ihe mgbaru ọsọ gị.",
     "emptyCoursePlan": "Mụta ihe a enweghị ihe omume ọ bụla ugbu a",
-    "practiceChooseAType": "Họrọ ụdị omume ị ga-amalite"
+    "practiceChooseAType": "Họrọ ụdị omume ị ga-amalite",
+    "protectedRefusedMessagesOutside": "Onye nkuzi gị agbanyụọla ozi na mpụga ọmụmụ ihe a.",
+    "protectedRefusedCallsOutside": "Onye nkuzi gị agbanyụọla oku na mpụga ọmụmụ ihe a.",
+    "protectedRefusedCoursesOutside": "Onye nkuzi gị agbanyụọla isonye na ọmụmụ ihe ndị ọzọ.",
+    "protectedRefusedMessages": "Onye nkuzi gị agbanyụọla ozi.",
+    "protectedRefusedCalls": "Onye nkuzi gị agbanyụọla oku.",
+    "protectedRefusedCourseChats": "Onye nkuzi gị agbanyụọla nkata na nnọkọ ọmụmụ ihe.",
+    "courseChatsTurnedOff": "Onye nkuzi gị agbanyụọla nkata ọmụmụ ihe ugbu a. Ha ga-alọghachi mgbe onye nkuzi gị gbanyere ha ma ọ bụ mgbe ị gụchara akwụkwọ.",
+    "protectedRefusedTheirMessages": "Onye nkuzi onye a agbanyụọla ozi.",
+    "protectedRefusedTheirCalls": "Onye nkuzi onye a agbanyụọla oku.",
+    "protectedRefusedTheirCourseChats": "Onye nkuzi onye a agbanyụọla nkata na nnọkọ ọmụmụ ihe.",
+    "protectedRefusedTheirCourses": "Onye nkuzi onye a agbanyụọla isonye na ọmụmụ ihe ndị ọzọ.",
+    "protectedUnavailable": "Nke a adịghị ugbu a, nwaa ọzọ ma emechaa.",
+    "protectedAskedToManage": "Onye nkuzi gị rịọrọ ka ọ jikwaa akaụntụ gị na {course}",
+    "protectedDeclineLeaves": "Ọ bụrụ na ị jụ, ị ga-ahapụ {course}.",
+    "managedByCourse": "{course} na-elekọta ya",
+    "graduatedTitle": "Gụsịrị akwụkwọ"
 }

@@ -1919,7 +1919,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-02 11:48:52.987277",
+    "@@last_modified": "2026-12-03 15:28:40.223501",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10905,5 +10905,21 @@
     "endActivityJustEnd": "უბრალოდ დასრულება",
     "endActivityClaimFailed": "ვერ გავაგზავნეთ ინფორმაცია, რომ თქვენი მიზნები შესრულებულია.",
     "emptyCoursePlan": "ამ კურსს ჯერ არ აქვს აქტივობები",
-    "practiceChooseAType": "პრაქტიკის დასაწყებად აირჩიეთ ტიპი"
+    "practiceChooseAType": "პრაქტიკის დასაწყებად აირჩიეთ ტიპი",
+    "protectedRefusedMessagesOutside": "თქვენმა მასწავლებელმა გამორთო შეტყობინებები ამ კურსის გარეთ.",
+    "protectedRefusedCallsOutside": "თქვენმა მასწავლებელმა გამორთო ზარები ამ კურსის გარეთ.",
+    "protectedRefusedCoursesOutside": "თქვენმა მასწავლებელმა გამორთო სხვა კურსებზე გაწევრიანება.",
+    "protectedRefusedMessages": "თქვენმა მასწავლებელმა გამორთო შეტყობინებები.",
+    "protectedRefusedCalls": "თქვენმა მასწავლებელმა გამორთო ზარები.",
+    "protectedRefusedCourseChats": "თქვენმა მასწავლებელმა გამორთო კურსის ჩეთები და სესიები.",
+    "courseChatsTurnedOff": "თქვენმა მასწავლებელმა დროებით გამორთო კურსის ჩეთები. ისინი ხელმისაწვდომი გახდება, როცა თქვენი მასწავლებელი ჩართავს მათ ან თქვენ დაამთავრებთ კურსს.",
+    "protectedRefusedTheirMessages": "ამ ადამიანის მასწავლებელმა გამორთო შეტყობინებები.",
+    "protectedRefusedTheirCalls": "ამ ადამიანის მასწავლებელმა გამორთო ზარები.",
+    "protectedRefusedTheirCourseChats": "ამ ადამიანის მასწავლებელმა გამორთო კურსის ჩეთები და სესიები.",
+    "protectedRefusedTheirCourses": "ამ ადამიანის მასწავლებელმა გამორთო სხვა კურსებზე გაწევრიანება.",
+    "protectedUnavailable": "ეს ამჟამად მიუწვდომელია, სცადეთ მოგვიანებით.",
+    "protectedAskedToManage": "თქვენმა მასწავლებელმა მოითხოვა თქვენი ანგარიშის მართვა {course}-ში",
+    "protectedDeclineLeaves": "თუ უარს იტყვით, დატოვებთ {course}-ს.",
+    "managedByCourse": "იმართება {course}-ის მიერ",
+    "graduatedTitle": "კურსდამთავრებული"
 }

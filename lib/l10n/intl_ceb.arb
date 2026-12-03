@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-02 11:48:49.547971",
+    "@@last_modified": "2026-12-03 15:28:31.799045",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Tapuson na lang",
     "endActivityClaimFailed": "Dili namo mapadala nga nahuman nimo ang imong mga tumong.",
     "emptyCoursePlan": "Wala pay kalihokan kining kursoha",
-    "practiceChooseAType": "Pagpili og klase sa praktis aron magsugod"
+    "practiceChooseAType": "Pagpili og klase sa praktis aron magsugod",
+    "protectedRefusedMessagesOutside": "Gipalong sa imong magtutudlo ang mga mensahe gawas niini nga kurso.",
+    "protectedRefusedCallsOutside": "Gipalong sa imong magtutudlo ang mga tawag gawas niini nga kurso.",
+    "protectedRefusedCoursesOutside": "Gipalong sa imong magtutudlo ang pag-apil sa ubang kurso.",
+    "protectedRefusedMessages": "Gipalong sa imong magtutudlo ang mga mensahe.",
+    "protectedRefusedCalls": "Gipalong sa imong magtutudlo ang mga tawag.",
+    "protectedRefusedCourseChats": "Gipalong sa imong magtutudlo ang mga chat ug sesyon sa kurso.",
+    "courseChatsTurnedOff": "Gipalong sa imong magtutudlo ang mga chat sa kurso sa pagkakaron. Mobalik ra kini kung i-on kini sa imong magtutudlo o kung makagradwar ka.",
+    "protectedRefusedTheirMessages": "Gipalong sa magtutudlo niining tawhana ang mga mensahe.",
+    "protectedRefusedTheirCalls": "Gipalong sa magtutudlo niining tawhana ang mga tawag.",
+    "protectedRefusedTheirCourseChats": "Gipalong sa magtutudlo niining tawhana ang mga chat ug sesyon sa kurso.",
+    "protectedRefusedTheirCourses": "Gipalong sa magtutudlo niining tawhana ang pag-apil sa ubang kurso.",
+    "protectedUnavailable": "Dili kini magamit karon, sulayi pag-usab unya.",
+    "protectedAskedToManage": "Gihangyo sa imong magtutudlo nga dumalahon ang imong account sa {course}",
+    "protectedDeclineLeaves": "Kung imong isalikway, mobiya ka sa {course}.",
+    "managedByCourse": "Gidumala sa {course}",
+    "graduatedTitle": "Nakamatuod"
 }

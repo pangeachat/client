@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-02 11:48:52.781634",
+    "@@last_modified": "2026-12-03 15:28:42.700018",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Jɔs stɔp am",
     "endActivityClaimFailed": "Wi nɔ ebul fɔ sɛn se yu dɔn yu gol dɛn.",
     "emptyCoursePlan": "Dis kos nɔ gɛt ɛnitin yet fɔ du",
-    "practiceChooseAType": "Pik wan kayn praktis fɔ stat"
+    "practiceChooseAType": "Pik wan kayn praktis fɔ stat",
+    "protectedRefusedMessagesOutside": "Yu ticha dɔn tɔn ɔf mɛsej dɛn na dis kos.",
+    "protectedRefusedCallsOutside": "Yu ticha dɔn tɔn ɔf kɔl dɛn na dis kos.",
+    "protectedRefusedCoursesOutside": "Yu ticha dɔn tɔn ɔf fɔ jɔyn ɔda kos dɛn.",
+    "protectedRefusedMessages": "Yu ticha dɔn tɔn ɔf mɛsej dɛn.",
+    "protectedRefusedCalls": "Yu ticha dɔn tɔn ɔf kɔl dɛn.",
+    "protectedRefusedCourseChats": "Yu ticha dɔn tɔn ɔf kos chat ɛn seshɔn dɛn.",
+    "courseChatsTurnedOff": "Yu ticha dɔn tɔn ɔf kos chat dɛn fɔ naw. Dɛn go kɔmɔt bak we yu ticha tɔn dɛn ɔn ɔ yu go dɔn skul.",
+    "protectedRefusedTheirMessages": "Dis pɔsin in ticha dɔn tɔn ɔf mɛsej dɛn.",
+    "protectedRefusedTheirCalls": "Dis pɔsin in ticha dɔn tɔn ɔf kɔl dɛn.",
+    "protectedRefusedTheirCourseChats": "Dis pɔsin in ticha dɔn tɔn ɔf kos chat ɛn seshɔn dɛn.",
+    "protectedRefusedTheirCourses": "Dis pɔsin in ticha dɔn tɔn ɔf fɔ jɔyn ɔda kos dɛn.",
+    "protectedUnavailable": "Dis nɔ de naw, tray bak leta.",
+    "protectedAskedToManage": "Yu ticha aks fɔ manej yu akaunt na {course}",
+    "protectedDeclineLeaves": "If yu nɔ agɔri, yu go lɛf {course}.",
+    "managedByCourse": "Manej bay {course}",
+    "graduatedTitle": "Dɔn skul"
 }

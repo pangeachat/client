@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-02 11:48:56.678148",
+    "@@last_modified": "2026-12-03 15:28:52.100749",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Ingopedza",
     "endActivityClaimFailed": "Hatina kukwanisa kutumira kuti wapedza zvinangwa zvako.",
     "emptyCoursePlan": "Kosi iyi haina zvokuita parizvino",
-    "practiceChooseAType": "Sarudza rudzi rwekuita kuti utange"
+    "practiceChooseAType": "Sarudza rudzi rwekuita kuti utange",
+    "protectedRefusedMessagesOutside": "Mudzidzisi wako akadzima mameseji kunze kweiyi kosi.",
+    "protectedRefusedCallsOutside": "Mudzidzisi wako akadzima kufona kunze kweiyi kosi.",
+    "protectedRefusedCoursesOutside": "Mudzidzisi wako akadzima kujoina dzimwe kosi.",
+    "protectedRefusedMessages": "Mudzidzisi wako akadzima mameseji.",
+    "protectedRefusedCalls": "Mudzidzisi wako akadzima kufona.",
+    "protectedRefusedCourseChats": "Mudzidzisi wako akadzima ma chats ekosi nemasesheni.",
+    "courseChatsTurnedOff": "Mudzidzisi wako akadzima ma chats ekosi parizvino. Achadzoka kana mudzidzisi wako aabatanidza kana iwe wapasa.",
+    "protectedRefusedTheirMessages": "Mudzidzisi wemunhu uyu akadzima mameseji.",
+    "protectedRefusedTheirCalls": "Mudzidzisi wemunhu uyu akadzima kufona.",
+    "protectedRefusedTheirCourseChats": "Mudzidzisi wemunhu uyu akadzima ma chats ekosi nemasesheni.",
+    "protectedRefusedTheirCourses": "Mudzidzisi wemunhu uyu akadzima kujoina dzimwe kosi.",
+    "protectedUnavailable": "Izvi hazviwanikwe parizvino, edza zvakare gare gare.",
+    "protectedAskedToManage": "Mudzidzisi wako akakumbira kubata account yako mu {course}",
+    "protectedDeclineLeaves": "Kana ukaramba, unobva mu {course}.",
+    "managedByCourse": "Inobatwa ne {course}",
+    "graduatedTitle": "Wapasa"
 }

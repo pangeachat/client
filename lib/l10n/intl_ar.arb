@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-02 11:48:48.806185",
+    "@@last_modified": "2026-12-03 15:28:27.274976",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10311,5 +10311,21 @@
     "endActivityJustEnd": "انهِه فحسب",
     "endActivityClaimFailed": "تعذر علينا إرسال أنك أنجزت أهدافك.",
     "emptyCoursePlan": "لا توجد أنشطة في هذه الدورة بعد",
-    "practiceChooseAType": "اختر نوع التدريب لتبدأ"
+    "practiceChooseAType": "اختر نوع التدريب لتبدأ",
+    "protectedRefusedMessagesOutside": "لقد أوقف معلمك الرسائل خارج هذه الدورة التدريبية.",
+    "protectedRefusedCallsOutside": "لقد أوقف معلمك المكالمات خارج هذه الدورة التدريبية.",
+    "protectedRefusedCoursesOutside": "لقد أوقف معلمك الانضمام إلى دورات تدريبية أخرى.",
+    "protectedRefusedMessages": "لقد أوقف معلمك الرسائل.",
+    "protectedRefusedCalls": "لقد أوقف معلمك المكالمات.",
+    "protectedRefusedCourseChats": "لقد أوقف معلمك محادثات وجلسات الدورة التدريبية.",
+    "courseChatsTurnedOff": "لقد أوقف معلمك محادثات الدورة التدريبية مؤقتًا. ستعود عندما يقوم معلمك بتشغيلها أو عند تخرجك.",
+    "protectedRefusedTheirMessages": "لقد أوقف معلم هذا الشخص الرسائل.",
+    "protectedRefusedTheirCalls": "لقد أوقف معلم هذا الشخص المكالمات.",
+    "protectedRefusedTheirCourseChats": "لقد أوقف معلم هذا الشخص محادثات وجلسات الدورة التدريبية.",
+    "protectedRefusedTheirCourses": "لقد أوقف معلم هذا الشخص الانضمام إلى دورات تدريبية أخرى.",
+    "protectedUnavailable": "هذا غير متاح حاليًا، حاول مرة أخرى لاحقًا.",
+    "protectedAskedToManage": "طلب معلمك إدارة حسابك في {course}",
+    "protectedDeclineLeaves": "إذا رفضت، ستغادر {course}.",
+    "managedByCourse": "تتم إدارته بواسطة {course}",
+    "graduatedTitle": "تخرجت"
 }

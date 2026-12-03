@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-02 11:48:54.409284",
+    "@@last_modified": "2026-12-03 15:28:45.943173",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Зүгээр л дуусгах",
     "endActivityClaimFailed": "Таны зорилгоо биелүүлсэн гэдгийг бид илгээж чадсангүй.",
     "emptyCoursePlan": "Энэ хичээлд одоогоор ямар ч үйл ажиллагаа алга байна",
-    "practiceChooseAType": "Эхлэхийн тулд дасгалын төрлийг сонгоно уу"
+    "practiceChooseAType": "Эхлэхийн тулд дасгалын төрлийг сонгоно уу",
+    "protectedRefusedMessagesOutside": "Таны багш энэ хичээлээс гадуурх мессежийг идэвхгүй болгосон байна.",
+    "protectedRefusedCallsOutside": "Таны багш энэ хичээлээс гадуурх дуудлагыг идэвхгүй болгосон байна.",
+    "protectedRefusedCoursesOutside": "Таны багш бусад хичээлд нэгдэхийг идэвхгүй болгосон байна.",
+    "protectedRefusedMessages": "Таны багш мессежийг идэвхгүй болгосон байна.",
+    "protectedRefusedCalls": "Таны багш дуудлагыг идэвхгүй болгосон байна.",
+    "protectedRefusedCourseChats": "Таны багш хичээлийн чат болон хичээлүүдийг идэвхгүй болгосон байна.",
+    "courseChatsTurnedOff": "Таны багш хичээлийн чатыг түр идэвхгүй болгосон байна. Багш тань идэвхжүүлэх эсвэл та төгсөхөд эргэн идэвхжинэ.",
+    "protectedRefusedTheirMessages": "Энэ хүний багш мессежийг идэвхгүй болгосон байна.",
+    "protectedRefusedTheirCalls": "Энэ хүний багш дуудлагыг идэвхгүй болгосон байна.",
+    "protectedRefusedTheirCourseChats": "Энэ хүний багш хичээлийн чат болон хичээлүүдийг идэвхгүй болгосон байна.",
+    "protectedRefusedTheirCourses": "Энэ хүний багш бусад хичээлд нэгдэхийг идэвхгүй болгосон байна.",
+    "protectedUnavailable": "Одоогоор боломжгүй байна, дараа дахин оролдоно уу.",
+    "protectedAskedToManage": "Таны багш таны бүртгэлийг {course} дотор удирдахыг хүссэн байна",
+    "protectedDeclineLeaves": "Хэрэв та татгалзвал, та {course}-ийг орхих болно.",
+    "managedByCourse": "{course}-ээр удирдуулсан",
+    "graduatedTitle": "Төгссөн"
 }

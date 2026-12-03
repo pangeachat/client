@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-02 11:48:53.530164",
+    "@@last_modified": "2026-12-03 15:28:43.095962",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Жөн эле бүтүрүү",
     "endActivityClaimFailed": "Максаттарыңызды аткарганыңызды жөнөтө алган жокпуз.",
     "emptyCoursePlan": "Бул курста азырынча иш-чаралар жок",
-    "practiceChooseAType": "Баштоо үчүн машыгуунун түрүн тандаңыз"
+    "practiceChooseAType": "Баштоо үчүн машыгуунун түрүн тандаңыз",
+    "protectedRefusedMessagesOutside": "Мугалимиңиз бул курстан тышкары билдирүүлөрдү өчүрдү.",
+    "protectedRefusedCallsOutside": "Мугалимиңиз бул курстан тышкары чалууларды өчүрдү.",
+    "protectedRefusedCoursesOutside": "Мугалимиңиз башка курстарга кошулууну өчүрдү.",
+    "protectedRefusedMessages": "Мугалимиңиз билдирүүлөрдү өчүрдү.",
+    "protectedRefusedCalls": "Мугалимиңиз чалууларды өчүрдү.",
+    "protectedRefusedCourseChats": "Мугалимиңиз курс чаттарын жана сессияларын өчүрдү.",
+    "courseChatsTurnedOff": "Мугалимиңиз азырынча курс чаттарын өчүрдү. Алар мугалимиңиз күйгүзгөндө же сиз бүтүргөндө кайра келет.",
+    "protectedRefusedTheirMessages": "Бул адамдын мугалими билдирүүлөрдү өчүрдү.",
+    "protectedRefusedTheirCalls": "Бул адамдын мугалими чалууларды өчүрдү.",
+    "protectedRefusedTheirCourseChats": "Бул адамдын мугалими курс чаттарын жана сессияларын өчүрдү.",
+    "protectedRefusedTheirCourses": "Бул адамдын мугалими башка курстарга кошулууну өчүрдү.",
+    "protectedUnavailable": "Бул азыр жеткиликтүү эмес, кийинчерээк кайра аракет кылыңыз.",
+    "protectedAskedToManage": "Мугалимиңиз сиздин аккаунтуңузду {course} курсунда башкарууну суранды",
+    "protectedDeclineLeaves": "Эгер баш тартсаңыз, {course} курсунан чыгасыз.",
+    "managedByCourse": "{course} тарабынан башкарылат",
+    "graduatedTitle": "Бүттү"
 }

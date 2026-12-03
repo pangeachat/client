@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-02 11:48:58.495615",
+    "@@last_modified": "2026-12-03 15:28:57.993501",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Yiphelise nje",
     "endActivityClaimFailed": "Asikwazanga ukuthumela ukuba uzigqibile iinjongo zakho.",
     "emptyCoursePlan": "Le khosi ayinazo izinto ezenziwayo okwangoku",
-    "practiceChooseAType": "Khetha uhlobo loqeqesho ukuze uqalise"
+    "practiceChooseAType": "Khetha uhlobo loqeqesho ukuze uqalise",
+    "protectedRefusedMessagesOutside": "Utitshala wakho uvale imiyalezo engaphandle kwesi sifundo.",
+    "protectedRefusedCallsOutside": "Utitshala wakho uvale iifowuni ezingaphandle kwesi sifundo.",
+    "protectedRefusedCoursesOutside": "Utitshala wakho uvale ukujoyina ezinye izifundo.",
+    "protectedRefusedMessages": "Utitshala wakho uvale imiyalezo.",
+    "protectedRefusedCalls": "Utitshala wakho uvale iifowuni.",
+    "protectedRefusedCourseChats": "Utitshala wakho uvale iincoko zesifundo kunye neeseshoni.",
+    "courseChatsTurnedOff": "Utitshala wakho uvale iincoko zesifundo okwangoku. Ziya kubuya xa utitshala wakho ezivula okanye xa ugqiba isifundo.",
+    "protectedRefusedTheirMessages": "Utitshala walo mntu uvale imiyalezo.",
+    "protectedRefusedTheirCalls": "Utitshala walo mntu uvale iifowuni.",
+    "protectedRefusedTheirCourseChats": "Utitshala walo mntu uvale iincoko zesifundo kunye neeseshoni.",
+    "protectedRefusedTheirCourses": "Utitshala walo mntu uvale ukujoyina ezinye izifundo.",
+    "protectedUnavailable": "Oku akukho ngoku, zama kwakhona kamva.",
+    "protectedAskedToManage": "Utitshala wakho ucele ukulawula iakhawunti yakho kwi-{course}",
+    "protectedDeclineLeaves": "Ukuba uyala, uya kuphuma kwi-{course}.",
+    "managedByCourse": "Ilawulwa yi-{course}",
+    "graduatedTitle": "Uphumelele"
 }

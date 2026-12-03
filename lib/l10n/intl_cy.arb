@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-02 11:48:49.544158",
+    "@@last_modified": "2026-12-03 15:28:30.349824",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Gorffen nawr",
     "endActivityClaimFailed": "Ni allem anfon eich bod wedi cwblhau eich nodau.",
     "emptyCoursePlan": "Nid oes gan y cwrs hwn unrhyw weithgareddau eto",
-    "practiceChooseAType": "Dewiswch fath o ymarfer i ddechrau"
+    "practiceChooseAType": "Dewiswch fath o ymarfer i ddechrau",
+    "protectedRefusedMessagesOutside": "Mae eich athro wedi diffodd negeseuon y tu allan i'r cwrs hwn.",
+    "protectedRefusedCallsOutside": "Mae eich athro wedi diffodd galwadau y tu allan i'r cwrs hwn.",
+    "protectedRefusedCoursesOutside": "Mae eich athro wedi diffodd ymuno â chyrsiau eraill.",
+    "protectedRefusedMessages": "Mae eich athro wedi diffodd negeseuon.",
+    "protectedRefusedCalls": "Mae eich athro wedi diffodd galwadau.",
+    "protectedRefusedCourseChats": "Mae eich athro wedi diffodd sgyrsiau a sesiynau cwrs.",
+    "courseChatsTurnedOff": "Mae eich athro wedi diffodd sgyrsiau cwrs am y tro. Byddant yn dod yn ôl pan fydd eich athro yn eu troi ymlaen neu pan fyddwch chi'n graddio.",
+    "protectedRefusedTheirMessages": "Mae athro'r person hwn wedi diffodd negeseuon.",
+    "protectedRefusedTheirCalls": "Mae athro'r person hwn wedi diffodd galwadau.",
+    "protectedRefusedTheirCourseChats": "Mae athro'r person hwn wedi diffodd sgyrsiau a sesiynau cwrs.",
+    "protectedRefusedTheirCourses": "Mae athro'r person hwn wedi diffodd ymuno â chyrsiau eraill.",
+    "protectedUnavailable": "Nid yw hyn ar gael ar hyn o bryd, ceisiwch eto yn nes ymlaen.",
+    "protectedAskedToManage": "Gofynnodd eich athro i reoli eich cyfrif yn {course}",
+    "protectedDeclineLeaves": "Os byddwch chi'n gwrthod, byddwch chi'n gadael {course}.",
+    "managedByCourse": "Wedi'i reoli gan {course}",
+    "graduatedTitle": "Wedi Graddio"
 }

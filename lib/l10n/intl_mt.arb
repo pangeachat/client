@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-02 11:48:54.746964",
+    "@@last_modified": "2026-12-03 15:28:46.607614",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Temmha biss",
     "endActivityClaimFailed": "Ma stajniex nibagħtu li lestejt il-miri tiegħek.",
     "emptyCoursePlan": "Dan il-kors għad m'għandux attivitajiet",
-    "practiceChooseAType": "Agħżel tip ta' prattika biex tibda"
+    "practiceChooseAType": "Agħżel tip ta' prattika biex tibda",
+    "protectedRefusedMessagesOutside": "L-għalliem tiegħek iddiżattiva l-messaġġi barra minn dan il-kors.",
+    "protectedRefusedCallsOutside": "L-għalliem tiegħek iddiżattiva s-sejħiet barra minn dan il-kors.",
+    "protectedRefusedCoursesOutside": "L-għalliem tiegħek iddiżattiva l-parteċipazzjoni f'korsijiet oħra.",
+    "protectedRefusedMessages": "L-għalliem tiegħek iddiżattiva l-messaġġi.",
+    "protectedRefusedCalls": "L-għalliem tiegħek iddiżattiva s-sejħiet.",
+    "protectedRefusedCourseChats": "L-għalliem tiegħek iddiżattiva ċ-chats u s-sessjonijiet tal-kors.",
+    "courseChatsTurnedOff": "L-għalliem tiegħek iddiżattiva ċ-chats tal-kors għalissa. Dawn jerġgħu jidhru meta l-għalliem tiegħek jerġa' jattivahom jew meta tiggradwa.",
+    "protectedRefusedTheirMessages": "L-għalliem ta' din il-persuna iddiżattiva l-messaġġi.",
+    "protectedRefusedTheirCalls": "L-għalliem ta' din il-persuna iddiżattiva s-sejħiet.",
+    "protectedRefusedTheirCourseChats": "L-għalliem ta' din il-persuna iddiżattiva ċ-chats u s-sessjonijiet tal-kors.",
+    "protectedRefusedTheirCourses": "L-għalliem ta' din il-persuna iddiżattiva l-parteċipazzjoni f'korsijiet oħra.",
+    "protectedUnavailable": "Dan mhux disponibbli bħalissa, erġa' pprova aktar tard.",
+    "protectedAskedToManage": "L-għalliem tiegħek talab biex jimmaniġġja l-kont tiegħek f'{course}",
+    "protectedDeclineLeaves": "Jekk tirrifjuta, titlaq minn {course}.",
+    "managedByCourse": "Immaniġġjat minn {course}",
+    "graduatedTitle": "Ggradwat"
 }

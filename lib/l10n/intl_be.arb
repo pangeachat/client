@@ -3517,7 +3517,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-02 11:48:48.625906",
+    "@@last_modified": "2026-12-03 15:28:27.820743",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10022,5 +10022,21 @@
     "endActivityJustEnd": "Проста завяршыць",
     "endActivityClaimFailed": "Не атрымалася адправіць інфармацыю аб выкананні вашых мэтаў.",
     "emptyCoursePlan": "У гэтым курсе пакуль няма заняткаў",
-    "practiceChooseAType": "Выберыце тып практыкавання, каб пачаць"
+    "practiceChooseAType": "Выберыце тып практыкавання, каб пачаць",
+    "protectedRefusedMessagesOutside": "Ваш настаўнік адключыў паведамленні па-за гэтым курсам.",
+    "protectedRefusedCallsOutside": "Ваш настаўнік адключыў званкі па-за гэтым курсам.",
+    "protectedRefusedCoursesOutside": "Ваш настаўнік адключыў далучэнне да іншых курсаў.",
+    "protectedRefusedMessages": "Ваш настаўнік адключыў паведамленні.",
+    "protectedRefusedCalls": "Ваш настаўнік адключыў званкі.",
+    "protectedRefusedCourseChats": "Ваш настаўнік адключыў чаты і сесіі курса.",
+    "courseChatsTurnedOff": "Ваш настаўнік часова адключыў чаты курса. Яны зноў будуць даступныя, калі ваш настаўнік уключыць іх ці вы скончыце курс.",
+    "protectedRefusedTheirMessages": "Настаўнік гэтага чалавека адключыў паведамленні.",
+    "protectedRefusedTheirCalls": "Настаўнік гэтага чалавека адключыў званкі.",
+    "protectedRefusedTheirCourseChats": "Настаўнік гэтага чалавека адключыў чаты і сесіі курса.",
+    "protectedRefusedTheirCourses": "Настаўнік гэтага чалавека адключыў далучэнне да іншых курсаў.",
+    "protectedUnavailable": "Зараз гэта недаступна, паспрабуйце пазней.",
+    "protectedAskedToManage": "Ваш настаўнік папрасіў кіраваць вашым уліковым запісам у {course}",
+    "protectedDeclineLeaves": "Калі вы адмовіцеся, вы пакінеце {course}.",
+    "managedByCourse": "Кіруецца {course}",
+    "graduatedTitle": "Скончыў"
 }

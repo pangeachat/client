@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-02 11:48:52.375169",
+    "@@last_modified": "2026-12-03 15:28:40.297955",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Pungkasi wae",
     "endActivityClaimFailed": "Kita ora bisa ngirim yen sampeyan wis ngrampungake tujuanmu.",
     "emptyCoursePlan": "Kursus iki durung ana kegiyatan",
-    "practiceChooseAType": "Pilih jinis gladhen kanggo miwiti"
+    "practiceChooseAType": "Pilih jinis gladhen kanggo miwiti",
+    "protectedRefusedMessagesOutside": "Gurumu wis matèni pesen ing njaba kursus iki.",
+    "protectedRefusedCallsOutside": "Gurumu wis matèni telpon ing njaba kursus iki.",
+    "protectedRefusedCoursesOutside": "Gurumu wis matèni gabung kursus liyane.",
+    "protectedRefusedMessages": "Gurumu wis matèni pesen.",
+    "protectedRefusedCalls": "Gurumu wis matèni telpon.",
+    "protectedRefusedCourseChats": "Gurumu wis matèni obrolan lan sesi kursus.",
+    "courseChatsTurnedOff": "Gurumu wis matèni obrolan kursus saiki. Bakal bali maneh nalika gurumu nguripake utawa kowe lulus.",
+    "protectedRefusedTheirMessages": "Gurune wong iki wis matèni pesen.",
+    "protectedRefusedTheirCalls": "Gurune wong iki wis matèni telpon.",
+    "protectedRefusedTheirCourseChats": "Gurune wong iki wis matèni obrolan lan sesi kursus.",
+    "protectedRefusedTheirCourses": "Gurune wong iki wis matèni gabung kursus liyane.",
+    "protectedUnavailable": "Iki ora kasedhiya saiki, coba maneh mengko.",
+    "protectedAskedToManage": "Gurumu njaluk ngatur akunmu ing {course}",
+    "protectedDeclineLeaves": "Yen kowe nolak, kowe bakal ninggalake {course}.",
+    "managedByCourse": "Dikelola dening {course}",
+    "graduatedTitle": "Lulus"
 }

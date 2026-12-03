@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-02 11:48:55.862599",
+    "@@last_modified": "2026-12-03 15:28:49.600742",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -10008,5 +10008,21 @@
     "endActivityJustEnd": "Apenas terminar",
     "endActivityClaimFailed": "Não foi possível enviar que você concluiu seus objetivos.",
     "emptyCoursePlan": "Este curso ainda não tem atividades",
-    "practiceChooseAType": "Escolha um tipo de prática para começar"
+    "practiceChooseAType": "Escolha um tipo de prática para começar",
+    "protectedRefusedMessagesOutside": "Seu professor desativou as mensagens fora deste curso.",
+    "protectedRefusedCallsOutside": "Seu professor desativou as chamadas fora deste curso.",
+    "protectedRefusedCoursesOutside": "Seu professor desativou a participação em outros cursos.",
+    "protectedRefusedMessages": "Seu professor desativou as mensagens.",
+    "protectedRefusedCalls": "Seu professor desativou as chamadas.",
+    "protectedRefusedCourseChats": "Seu professor desativou os chats e sessões do curso.",
+    "courseChatsTurnedOff": "Seu professor desativou os chats do curso por enquanto. Eles voltarão quando seu professor os ativar ou quando você se formar.",
+    "protectedRefusedTheirMessages": "O professor desta pessoa desativou as mensagens.",
+    "protectedRefusedTheirCalls": "O professor desta pessoa desativou as chamadas.",
+    "protectedRefusedTheirCourseChats": "O professor desta pessoa desativou os chats e sessões do curso.",
+    "protectedRefusedTheirCourses": "O professor desta pessoa desativou a participação em outros cursos.",
+    "protectedUnavailable": "Isso não está disponível agora, tente novamente mais tarde.",
+    "protectedAskedToManage": "Seu professor pediu para gerenciar sua conta em {course}",
+    "protectedDeclineLeaves": "Se você recusar, você sairá de {course}.",
+    "managedByCourse": "Gerenciado por {course}",
+    "graduatedTitle": "Formado"
 }

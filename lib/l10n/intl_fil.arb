@@ -2062,7 +2062,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-02 11:48:50.363761",
+    "@@last_modified": "2026-12-03 15:28:34.266195",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10865,5 +10865,21 @@
     "endActivityJustEnd": "Tapusin na lang",
     "endActivityClaimFailed": "Hindi namin maipadala na natapos mo ang iyong mga layunin.",
     "emptyCoursePlan": "Wala pang aktibidad ang kursong ito",
-    "practiceChooseAType": "Pumili ng uri ng pagsasanay para magsimula"
+    "practiceChooseAType": "Pumili ng uri ng pagsasanay para magsimula",
+    "protectedRefusedMessagesOutside": "Pinatay ng iyong guro ang mga mensahe sa labas ng kursong ito.",
+    "protectedRefusedCallsOutside": "Pinatay ng iyong guro ang mga tawag sa labas ng kursong ito.",
+    "protectedRefusedCoursesOutside": "Pinatay ng iyong guro ang pagsali sa ibang kurso.",
+    "protectedRefusedMessages": "Pinatay ng iyong guro ang mga mensahe.",
+    "protectedRefusedCalls": "Pinatay ng iyong guro ang mga tawag.",
+    "protectedRefusedCourseChats": "Pinatay ng iyong guro ang mga chat at sesyon ng kurso.",
+    "courseChatsTurnedOff": "Pinatay ng iyong guro ang mga chat ng kurso sa ngayon. Babalik ang mga ito kapag binuksan ng iyong guro o kapag nagtapos ka.",
+    "protectedRefusedTheirMessages": "Pinatay ng guro ng taong ito ang mga mensahe.",
+    "protectedRefusedTheirCalls": "Pinatay ng guro ng taong ito ang mga tawag.",
+    "protectedRefusedTheirCourseChats": "Pinatay ng guro ng taong ito ang mga chat at sesyon ng kurso.",
+    "protectedRefusedTheirCourses": "Pinatay ng guro ng taong ito ang pagsali sa ibang kurso.",
+    "protectedUnavailable": "Hindi ito available sa ngayon, subukang muli mamaya.",
+    "protectedAskedToManage": "Hiniling ng iyong guro na pamahalaan ang iyong account sa {course}",
+    "protectedDeclineLeaves": "Kung tatanggihan mo, aalis ka sa {course}.",
+    "managedByCourse": "Pinamamahalaan ng {course}",
+    "graduatedTitle": "Nagtapos"
 }

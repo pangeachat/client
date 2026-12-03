@@ -2945,7 +2945,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-02 11:48:54.076289",
+    "@@last_modified": "2026-12-03 15:28:42.994908",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10786,5 +10786,21 @@
     "endActivityJustEnd": "Tiesiog baigti",
     "endActivityClaimFailed": "Nepavyko išsiųsti informacijos, kad įvykdėte savo tikslus.",
     "emptyCoursePlan": "Šiame kurse dar nėra veiklų",
-    "practiceChooseAType": "Pasirinkite praktikos tipą, kad pradėtumėte"
+    "practiceChooseAType": "Pasirinkite praktikos tipą, kad pradėtumėte",
+    "protectedRefusedMessagesOutside": "Jūsų mokytojas išjungė pranešimus už šio kurso ribų.",
+    "protectedRefusedCallsOutside": "Jūsų mokytojas išjungė skambučius už šio kurso ribų.",
+    "protectedRefusedCoursesOutside": "Jūsų mokytojas išjungė prisijungimą prie kitų kursų.",
+    "protectedRefusedMessages": "Jūsų mokytojas išjungė pranešimus.",
+    "protectedRefusedCalls": "Jūsų mokytojas išjungė skambučius.",
+    "protectedRefusedCourseChats": "Jūsų mokytojas išjungė kurso pokalbius ir sesijas.",
+    "courseChatsTurnedOff": "Jūsų mokytojas kol kas išjungė kurso pokalbius. Jie vėl bus pasiekiami, kai mokytojas juos įjungs arba baigsite kursą.",
+    "protectedRefusedTheirMessages": "Šio asmens mokytojas išjungė pranešimus.",
+    "protectedRefusedTheirCalls": "Šio asmens mokytojas išjungė skambučius.",
+    "protectedRefusedTheirCourseChats": "Šio asmens mokytojas išjungė kurso pokalbius ir sesijas.",
+    "protectedRefusedTheirCourses": "Šio asmens mokytojas išjungė prisijungimą prie kitų kursų.",
+    "protectedUnavailable": "Šiuo metu tai nepasiekiama, bandykite dar kartą vėliau.",
+    "protectedAskedToManage": "Jūsų mokytojas paprašė valdyti jūsų paskyrą {course} kurse",
+    "protectedDeclineLeaves": "Jei atsisakysite, paliksite {course} kursą.",
+    "managedByCourse": "Valdo {course}",
+    "graduatedTitle": "Baigėte"
 }

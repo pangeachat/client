@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-02 11:48:56.937213",
+    "@@last_modified": "2026-12-03 15:28:52.322540",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Fa'amuta lava",
     "endActivityClaimFailed": "E le'i mafai ona matou auina atu ua e fa'amae'aina au sini.",
     "emptyCoursePlan": "E leai ni gaioiga o lenei kosi",
-    "practiceChooseAType": "Filifili se ituaiga fa'ata'ita'iga e amata ai"
+    "practiceChooseAType": "Filifili se ituaiga fa'ata'ita'iga e amata ai",
+    "protectedRefusedMessagesOutside": "Ua tape e lau faiaoga feʻau i fafo atu o lenei kosi.",
+    "protectedRefusedCallsOutside": "Ua tape e lau faiaoga valaau i fafo atu o lenei kosi.",
+    "protectedRefusedCoursesOutside": "Ua tape e lau faiaoga le auai i isi kosi.",
+    "protectedRefusedMessages": "Ua tape e lau faiaoga feʻau.",
+    "protectedRefusedCalls": "Ua tape e lau faiaoga valaau.",
+    "protectedRefusedCourseChats": "Ua tape e lau faiaoga talanoaga ma vasega o le kosi.",
+    "courseChatsTurnedOff": "Ua tape e lau faiaoga talanoaga o le kosi mo le taimi nei. O le a toe maua pe a ki e lau faiaoga pe a e faauu.",
+    "protectedRefusedTheirMessages": "Ua tape e le faiaoga o lenei tagata feʻau.",
+    "protectedRefusedTheirCalls": "Ua tape e le faiaoga o lenei tagata valaau.",
+    "protectedRefusedTheirCourseChats": "Ua tape e le faiaoga o lenei tagata talanoaga ma vasega o le kosi.",
+    "protectedRefusedTheirCourses": "Ua tape e le faiaoga o lenei tagata le auai i isi kosi.",
+    "protectedUnavailable": "E le o maua lenei mea i le taimi nei, toe taumafai mulimuli ane.",
+    "protectedAskedToManage": "Na talosaga lau faiaoga e pulea lau teugatupe i le {course}",
+    "protectedDeclineLeaves": "Afai e te teena, o le a e tuua le {course}.",
+    "managedByCourse": "Pulea e le {course}",
+    "graduatedTitle": "Faauu"
 }

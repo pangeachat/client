@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-02 11:48:57.560970",
+    "@@last_modified": "2026-12-03 15:28:54.931082",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10306,5 +10306,21 @@
     "endActivityJustEnd": "Sadece bitir",
     "endActivityClaimFailed": "Hedeflerini bitirdiğini gönderemedik.",
     "emptyCoursePlan": "Bu kursta henüz hiç aktivite yok",
-    "practiceChooseAType": "Başlamak için bir alıştırma türü seçin"
+    "practiceChooseAType": "Başlamak için bir alıştırma türü seçin",
+    "protectedRefusedMessagesOutside": "Öğretmeniniz bu kurs dışındaki mesajları kapattı.",
+    "protectedRefusedCallsOutside": "Öğretmeniniz bu kurs dışındaki aramaları kapattı.",
+    "protectedRefusedCoursesOutside": "Öğretmeniniz başka kurslara katılmayı kapattı.",
+    "protectedRefusedMessages": "Öğretmeniniz mesajları kapattı.",
+    "protectedRefusedCalls": "Öğretmeniniz aramaları kapattı.",
+    "protectedRefusedCourseChats": "Öğretmeniniz kurs sohbetlerini ve oturumlarını kapattı.",
+    "courseChatsTurnedOff": "Öğretmeniniz şimdilik kurs sohbetlerini kapattı. Öğretmeniniz açtığında veya mezun olduğunuzda geri gelecekler.",
+    "protectedRefusedTheirMessages": "Bu kişinin öğretmeni mesajları kapattı.",
+    "protectedRefusedTheirCalls": "Bu kişinin öğretmeni aramaları kapattı.",
+    "protectedRefusedTheirCourseChats": "Bu kişinin öğretmeni kurs sohbetlerini ve oturumlarını kapattı.",
+    "protectedRefusedTheirCourses": "Bu kişinin öğretmeni başka kurslara katılmayı kapattı.",
+    "protectedUnavailable": "Bu şu anda mevcut değil, daha sonra tekrar deneyin.",
+    "protectedAskedToManage": "Öğretmeniniz {course} içindeki hesabınızı yönetmenizi istedi",
+    "protectedDeclineLeaves": "Reddederseniz, {course} kursundan ayrılırsınız.",
+    "managedByCourse": "{course} tarafından yönetiliyor",
+    "graduatedTitle": "Mezun Oldu"
 }

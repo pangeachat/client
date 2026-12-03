@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-02 11:48:55.799373",
+    "@@last_modified": "2026-12-03 15:28:52.657552",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "නිකම්ම අවසන් කරන්න",
     "endActivityClaimFailed": "ඔබ ඔබේ ඉලක්ක සම්පූර්ණ කළ බව අපට යැවීමට නොහැකි විය.",
     "emptyCoursePlan": "මෙම පාඨමාලාවේ තවමත් ක්‍රියාකාරකම් නොමැත",
-    "practiceChooseAType": "ආරම්භ කිරීමට පුහුණු වර්ගයක් තෝරන්න"
+    "practiceChooseAType": "ආරම්භ කිරීමට පුහුණු වර්ගයක් තෝරන්න",
+    "protectedRefusedMessagesOutside": "ඔබේ ගුරුවරයා මෙම පාඨමාලාවෙන් පිටත පණිවිඩ අක්‍රිය කර ඇත.",
+    "protectedRefusedCallsOutside": "ඔබේ ගුරුවරයා මෙම පාඨමාලාවෙන් පිටත ඇමතුම් අක්‍රිය කර ඇත.",
+    "protectedRefusedCoursesOutside": "ඔබේ ගුරුවරයා වෙනත් පාඨමාලා වලට සම්බන්ධ වීම අක්‍රිය කර ඇත.",
+    "protectedRefusedMessages": "ඔබේ ගුරුවරයා පණිවිඩ අක්‍රිය කර ඇත.",
+    "protectedRefusedCalls": "ඔබේ ගුරුවරයා ඇමතුම් අක්‍රිය කර ඇත.",
+    "protectedRefusedCourseChats": "ඔබේ ගුරුවරයා පාඨමාලා කතාබස් සහ සැසි අක්‍රිය කර ඇත.",
+    "courseChatsTurnedOff": "ඔබේ ගුරුවරයා දැනට පාඨමාලා කතාබස් අක්‍රිය කර ඇත. ඔබේ ගුරුවරයා ඒවා ක්‍රියාත්මක කළ විට හෝ ඔබ උපාධිය ලැබූ විට ඒවා නැවත පැමිණෙනු ඇත.",
+    "protectedRefusedTheirMessages": "මෙම පුද්ගලයාගේ ගුරුවරයා පණිවිඩ අක්‍රිය කර ඇත.",
+    "protectedRefusedTheirCalls": "මෙම පුද්ගලයාගේ ගුරුවරයා ඇමතුම් අක්‍රිය කර ඇත.",
+    "protectedRefusedTheirCourseChats": "මෙම පුද්ගලයාගේ ගුරුවරයා පාඨමාලා කතාබස් සහ සැසි අක්‍රිය කර ඇත.",
+    "protectedRefusedTheirCourses": "මෙම පුද්ගලයාගේ ගුරුවරයා වෙනත් පාඨමාලා වලට සම්බන්ධ වීම අක්‍රිය කර ඇත.",
+    "protectedUnavailable": "මෙය දැනට ලබා ගත නොහැක, පසුව නැවත උත්සාහ කරන්න.",
+    "protectedAskedToManage": "ඔබේ ගුරුවරයා {course} හි ඔබේ ගිණුම කළමනාකරණය කිරීමට ඉල්ලා ඇත",
+    "protectedDeclineLeaves": "ඔබ ප්‍රතික්ෂේප කළහොත්, ඔබ {course} හැර යනු ඇත.",
+    "managedByCourse": "{course} විසින් කළමනාකරණය කරනු ලැබේ",
+    "graduatedTitle": "උපාධිය ලබා ඇත"
 }

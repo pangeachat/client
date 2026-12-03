@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-02 11:48:57.252700",
+    "@@last_modified": "2026-12-03 15:28:54.529886",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Maliza tu",
     "endActivityClaimFailed": "Hatukuweza kutuma kwamba umemaliza malengo yako.",
     "emptyCoursePlan": "Kozi hii haina shughuli bado",
-    "practiceChooseAType": "Chagua aina ya mazoezi ya kuanza"
+    "practiceChooseAType": "Chagua aina ya mazoezi ya kuanza",
+    "protectedRefusedMessagesOutside": "Mwalimu wako amezima ujumbe nje ya kozi hii.",
+    "protectedRefusedCallsOutside": "Mwalimu wako amezima simu nje ya kozi hii.",
+    "protectedRefusedCoursesOutside": "Mwalimu wako amezima kujiunga na kozi zingine.",
+    "protectedRefusedMessages": "Mwalimu wako amezima ujumbe.",
+    "protectedRefusedCalls": "Mwalimu wako amezima simu.",
+    "protectedRefusedCourseChats": "Mwalimu wako amezima gumzo na vipindi vya kozi.",
+    "courseChatsTurnedOff": "Mwalimu wako amezima gumzo za kozi kwa sasa. Zitarudi wakati mwalimu wako ataziwasha au utakapohitimu.",
+    "protectedRefusedTheirMessages": "Mwalimu wa mtu huyu amezima ujumbe.",
+    "protectedRefusedTheirCalls": "Mwalimu wa mtu huyu amezima simu.",
+    "protectedRefusedTheirCourseChats": "Mwalimu wa mtu huyu amezima gumzo na vipindi vya kozi.",
+    "protectedRefusedTheirCourses": "Mwalimu wa mtu huyu amezima kujiunga na kozi zingine.",
+    "protectedUnavailable": "Hii haipatikani kwa sasa, jaribu tena baadaye.",
+    "protectedAskedToManage": "Mwalimu wako aliomba kudhibiti akaunti yako katika {course}",
+    "protectedDeclineLeaves": "Ukikataa, utaondoka {course}.",
+    "managedByCourse": "Inasimamiwa na {course}",
+    "graduatedTitle": "Umehitimu"
 }

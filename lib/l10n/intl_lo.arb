@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-02 11:48:53.638698",
+    "@@last_modified": "2026-12-03 15:28:43.835008",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "ພຽງແຕ່ສິ້ນສຸດມັນ",
     "endActivityClaimFailed": "ພວກເຮົາບໍ່ສາມາດສົ່ງໄດ້ວ່າທ່ານສຳເລັດເປົ້າໝາຍຂອງທ່ານແລ້ວ.",
     "emptyCoursePlan": "ຫຼັກສູດນີ້ຍັງບໍ່ມີກິດຈະກຳເທື່ອ",
-    "practiceChooseAType": "ເລືອກປະເພດການຝຶກເພື່ອເລີ່ມຕົ້ນ"
+    "practiceChooseAType": "ເລືອກປະເພດການຝຶກເພື່ອເລີ່ມຕົ້ນ",
+    "protectedRefusedMessagesOutside": "ຄູສອນຂອງທ່ານໄດ້ປິດຂໍ້ຄວາມນອກຫຼັກສູດນີ້.",
+    "protectedRefusedCallsOutside": "ຄູສອນຂອງທ່ານໄດ້ປິດການໂທນອກຫຼັກສູດນີ້.",
+    "protectedRefusedCoursesOutside": "ຄູສອນຂອງທ່ານໄດ້ປິດການເຂົ້າຮ່ວມຫຼັກສູດອື່ນໆ.",
+    "protectedRefusedMessages": "ຄູສອນຂອງທ່ານໄດ້ປິດຂໍ້ຄວາມ.",
+    "protectedRefusedCalls": "ຄູສອນຂອງທ່ານໄດ້ປິດການໂທ.",
+    "protectedRefusedCourseChats": "ຄູສອນຂອງທ່ານໄດ້ປິດການສົນທະນາ ແລະ ການຮຽນໃນຫຼັກສູດ.",
+    "courseChatsTurnedOff": "ຄູສອນຂອງທ່ານໄດ້ປິດການສົນທະນາໃນຫຼັກສູດໄວ້ຊົ່ວຄາວ. ມັນຈະກັບມາໃຊ້ໄດ້ເມື່ອຄູສອນຂອງທ່ານເປີດ ຫຼື ທ່ານຮຽນຈົບ.",
+    "protectedRefusedTheirMessages": "ຄູສອນຂອງບຸກຄົນນີ້ໄດ້ປິດຂໍ້ຄວາມ.",
+    "protectedRefusedTheirCalls": "ຄູສອນຂອງບຸກຄົນນີ້ໄດ້ປິດການໂທ.",
+    "protectedRefusedTheirCourseChats": "ຄູສອນຂອງບຸກຄົນນີ້ໄດ້ປິດການສົນທະນາ ແລະ ການຮຽນໃນຫຼັກສູດ.",
+    "protectedRefusedTheirCourses": "ຄູສອນຂອງບຸກຄົນນີ້ໄດ້ປິດການເຂົ້າຮ່ວມຫຼັກສູດອື່ນໆ.",
+    "protectedUnavailable": "ບໍ່ສາມາດໃຊ້ໄດ້ໃນຕອນນີ້, ລອງໃໝ່ອີກຄັ້ງພາຍຫຼັງ.",
+    "protectedAskedToManage": "ຄູສອນຂອງທ່ານຂໍຈັດການບັນຊີຂອງທ່ານໃນ {course}",
+    "protectedDeclineLeaves": "ຖ້າທ່ານປະຕິເສດ, ທ່ານຈະອອກຈາກ {course}.",
+    "managedByCourse": "ຈັດການໂດຍ {course}",
+    "graduatedTitle": "ຮຽນຈົບແລ້ວ"
 }

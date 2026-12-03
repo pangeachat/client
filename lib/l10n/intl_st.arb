@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-02 11:48:56.774536",
+    "@@last_modified": "2026-12-03 15:28:54.359080",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "E emise feela",
     "endActivityClaimFailed": "Re sitilwe ho romela hore o qetile ditaelo tsa hao.",
     "emptyCoursePlan": "Thupelo ena ha e so be le mesebetsi",
-    "practiceChooseAType": "Khetha mofuta oa boikoetliso ho qala"
+    "practiceChooseAType": "Khetha mofuta oa boikoetliso ho qala",
+    "protectedRefusedMessagesOutside": "Mosuoe oa hau o tima melaetsa ka ntle ho thupelo ena.",
+    "protectedRefusedCallsOutside": "Mosuoe oa hau o tima mehala ka ntle ho thupelo ena.",
+    "protectedRefusedCoursesOutside": "Mosuoe oa hau o tima ho kenela lithupelo tse ling.",
+    "protectedRefusedMessages": "Mosuoe oa hau o tima melaetsa.",
+    "protectedRefusedCalls": "Mosuoe oa hau o tima mehala.",
+    "protectedRefusedCourseChats": "Mosuoe oa hau o tima lipuisano tsa thupelo le linako tsa thupelo.",
+    "courseChatsTurnedOff": "Mosuoe oa hau o tima lipuisano tsa thupelo hajoale. Li tla khutla ha mosuoe oa hau a li bulela kapa ha u qeta.",
+    "protectedRefusedTheirMessages": "Mosuoe oa motho enoa o tima melaetsa.",
+    "protectedRefusedTheirCalls": "Mosuoe oa motho enoa o tima mehala.",
+    "protectedRefusedTheirCourseChats": "Mosuoe oa motho enoa o tima lipuisano tsa thupelo le linako tsa thupelo.",
+    "protectedRefusedTheirCourses": "Mosuoe oa motho enoa o tima ho kenela lithupelo tse ling.",
+    "protectedUnavailable": "Sena ha se fumanehe hajoale, leka hape hamorao.",
+    "protectedAskedToManage": "Mosuoe oa hau o kopile ho laola ak'haonte ea hau ho {course}",
+    "protectedDeclineLeaves": "Haeba u hana, u tla tloha {course}.",
+    "managedByCourse": "E laoloa ke {course}",
+    "graduatedTitle": "O qetile"
 }

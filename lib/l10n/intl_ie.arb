@@ -3071,7 +3071,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-02 11:48:51.992143",
+    "@@last_modified": "2026-12-03 15:28:38.708947",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10637,5 +10637,21 @@
     "endActivityJustEnd": "Críochnaigh é",
     "endActivityClaimFailed": "Níorbh fhéidir linn a sheoladh gur chríochnaigh tú do spriocanna.",
     "emptyCoursePlan": "Níl aon ghníomhaíochtaí ag an gcúrsa seo fós",
-    "practiceChooseAType": "Chosi un tip de practica por comensar"
+    "practiceChooseAType": "Chosi un tip de practica por comensar",
+    "protectedRefusedMessagesOutside": "Tá do mhúinteoir tar éis teachtaireachtaí lasmuigh den chúrsa seo a mhúchadh.",
+    "protectedRefusedCallsOutside": "Tá do mhúinteoir tar éis glaonna lasmuigh den chúrsa seo a mhúchadh.",
+    "protectedRefusedCoursesOutside": "Tá do mhúinteoir tar éis cur isteach ar chúrsaí eile a mhúchadh.",
+    "protectedRefusedMessages": "Tá do mhúinteoir tar éis teachtaireachtaí a mhúchadh.",
+    "protectedRefusedCalls": "Tá do mhúinteoir tar éis glaonna a mhúchadh.",
+    "protectedRefusedCourseChats": "Tá do mhúinteoir tar éis comhráite agus seisiúin chúrsa a mhúchadh.",
+    "courseChatsTurnedOff": "Tá do mhúinteoir tar éis comhráite cúrsa a mhúchadh faoi láthair. Tiocfaidh siad ar ais nuair a chuirfidh do mhúinteoir ar siúl iad nó nuair a bhainfidh tú céim amach.",
+    "protectedRefusedTheirMessages": "Tá múinteoir an duine seo tar éis teachtaireachtaí a mhúchadh.",
+    "protectedRefusedTheirCalls": "Tá múinteoir an duine seo tar éis glaonna a mhúchadh.",
+    "protectedRefusedTheirCourseChats": "Tá múinteoir an duine seo tar éis comhráite agus seisiúin chúrsa a mhúchadh.",
+    "protectedRefusedTheirCourses": "Tá múinteoir an duine seo tar éis cur isteach ar chúrsaí eile a mhúchadh.",
+    "protectedUnavailable": "Níl sé seo ar fáil faoi láthair, bain triail as arís níos déanaí.",
+    "protectedAskedToManage": "D'iarr do mhúinteoir do chuntas a bhainistiú i {course}",
+    "protectedDeclineLeaves": "Má dhiúltaíonn tú, fágfaidh tú {course}.",
+    "managedByCourse": "Bainistithe ag {course}",
+    "graduatedTitle": "Céimnithe"
 }

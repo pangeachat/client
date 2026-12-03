@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-02 11:48:55.558988",
+    "@@last_modified": "2026-12-03 15:28:49.611125",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "یوازې پای ته ورسوه",
     "endActivityClaimFailed": "موږ نشو کولی چې تاسو خپلې موخې بشپړې کړې وي.",
     "emptyCoursePlan": "دا کورس تر اوسه هیڅ فعالیت نلري",
-    "practiceChooseAType": "د پیل کولو لپاره د تمرین ډول وټاکئ"
+    "practiceChooseAType": "د پیل کولو لپاره د تمرین ډول وټاکئ",
+    "protectedRefusedMessagesOutside": "ستاسو ښوونکي د دې کورس څخه بهر پیغامونه بند کړي دي.",
+    "protectedRefusedCallsOutside": "ستاسو ښوونکي د دې کورس څخه بهر زنګونه بند کړي دي.",
+    "protectedRefusedCoursesOutside": "ستاسو ښوونکي په نورو کورسونو کې ګډون بند کړی دی.",
+    "protectedRefusedMessages": "ستاسو ښوونکي پیغامونه بند کړي دي.",
+    "protectedRefusedCalls": "ستاسو ښوونکي زنګونه بند کړي دي.",
+    "protectedRefusedCourseChats": "ستاسو ښوونکي د کورس چټونه او سیشنونه بند کړي دي.",
+    "courseChatsTurnedOff": "ستاسو ښوونکي د اوس لپاره د کورس چټونه بند کړي دي. دا به هغه وخت بیرته راشي کله چې ستاسو ښوونکی یې فعال کړي یا تاسو فارغ شئ.",
+    "protectedRefusedTheirMessages": "د دې کس ښوونکي پیغامونه بند کړي دي.",
+    "protectedRefusedTheirCalls": "د دې کس ښوونکي زنګونه بند کړي دي.",
+    "protectedRefusedTheirCourseChats": "د دې کس ښوونکي د کورس چټونه او سیشنونه بند کړي دي.",
+    "protectedRefusedTheirCourses": "د دې کس ښوونکي په نورو کورسونو کې ګډون بند کړی دی.",
+    "protectedUnavailable": "دا اوس مهال شتون نلري، وروسته بیا هڅه وکړئ.",
+    "protectedAskedToManage": "ستاسو ښوونکي په {course} کې ستاسو د حساب مدیریت غوښتنه کړې ده.",
+    "protectedDeclineLeaves": "که تاسو رد کړئ، نو تاسو به {course} پریږدئ.",
+    "managedByCourse": "د {course} لخوا اداره کیږي",
+    "graduatedTitle": "فارغ شوی"
 }

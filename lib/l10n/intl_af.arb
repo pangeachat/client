@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-02 11:48:48.782235",
+    "@@last_modified": "2026-12-03 15:28:27.575725",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Beëindig dit net",
     "endActivityClaimFailed": "Ons kon nie stuur dat jy jou doelwitte voltooi het nie.",
     "emptyCoursePlan": "Hierdie kursus het nog geen aktiwiteite nie",
-    "practiceChooseAType": "Kies 'n oefentipe om te begin"
+    "practiceChooseAType": "Kies 'n oefentipe om te begin",
+    "protectedRefusedMessagesOutside": "Jou onderwyser het boodskappe buite hierdie kursus afgeskakel.",
+    "protectedRefusedCallsOutside": "Jou onderwyser het oproepe buite hierdie kursus afgeskakel.",
+    "protectedRefusedCoursesOutside": "Jou onderwyser het die aansluiting by ander kursusse afgeskakel.",
+    "protectedRefusedMessages": "Jou onderwyser het boodskappe afgeskakel.",
+    "protectedRefusedCalls": "Jou onderwyser het oproepe afgeskakel.",
+    "protectedRefusedCourseChats": "Jou onderwyser het kursuskletse en -sessies afgeskakel.",
+    "courseChatsTurnedOff": "Jou onderwyser het kursuskletse vir eers afgeskakel. Dit sal terug wees wanneer jou onderwyser dit aanskakel of jy gradueer.",
+    "protectedRefusedTheirMessages": "Hierdie persoon se onderwyser het boodskappe afgeskakel.",
+    "protectedRefusedTheirCalls": "Hierdie persoon se onderwyser het oproepe afgeskakel.",
+    "protectedRefusedTheirCourseChats": "Hierdie persoon se onderwyser het kursuskletse en -sessies afgeskakel.",
+    "protectedRefusedTheirCourses": "Hierdie persoon se onderwyser het die aansluiting by ander kursusse afgeskakel.",
+    "protectedUnavailable": "Dit is tans nie beskikbaar nie, probeer later weer.",
+    "protectedAskedToManage": "Jou onderwyser het gevra om jou rekening in {course} te bestuur",
+    "protectedDeclineLeaves": "As jy weier, sal jy {course} verlaat.",
+    "managedByCourse": "Bestuur deur {course}",
+    "graduatedTitle": "Gegradueer"
 }

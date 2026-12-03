@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-02 11:48:53.215609",
+    "@@last_modified": "2026-12-03 15:28:43.020979",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Einfach ofschléissen",
     "endActivityClaimFailed": "Mir konnten net schécken, datt Dir Är Ziler ofgeschloss hutt.",
     "emptyCoursePlan": "Dëse Cours huet nach keng Aktivitéiten",
-    "practiceChooseAType": "Wielt eng Übungsart fir unzefänken"
+    "practiceChooseAType": "Wielt eng Übungsart fir unzefänken",
+    "protectedRefusedMessagesOutside": "Äre Léierpersonal huet Messagen ausserhalb vun dësem Cours ausgeschalt.",
+    "protectedRefusedCallsOutside": "Äre Léierpersonal huet Uriff ausserhalb vun dësem Cours ausgeschalt.",
+    "protectedRefusedCoursesOutside": "Äre Léierpersonal huet d'Bäitrëtt zu anere Coursen ausgeschalt.",
+    "protectedRefusedMessages": "Äre Léierpersonal huet Messagen ausgeschalt.",
+    "protectedRefusedCalls": "Äre Léierpersonal huet Uriff ausgeschalt.",
+    "protectedRefusedCourseChats": "Äre Léierpersonal huet Cours-Chats a Sessiounen ausgeschalt.",
+    "courseChatsTurnedOff": "Äre Léierpersonal huet d'Cours-Chats fir de Moment ausgeschalt. Si kommen erëm, wann Äre Léierpersonal se aschalt oder Dir Äre Cours ofgeschloss hutt.",
+    "protectedRefusedTheirMessages": "De Léierpersonal vun dëser Persoun huet Messagen ausgeschalt.",
+    "protectedRefusedTheirCalls": "De Léierpersonal vun dëser Persoun huet Uriff ausgeschalt.",
+    "protectedRefusedTheirCourseChats": "De Léierpersonal vun dëser Persoun huet Cours-Chats a Sessiounen ausgeschalt.",
+    "protectedRefusedTheirCourses": "De Léierpersonal vun dëser Persoun huet d'Bäitrëtt zu anere Coursen ausgeschalt.",
+    "protectedUnavailable": "Dëst ass elo net verfügbar, probéiert et méi spéit nach eng Kéier.",
+    "protectedAskedToManage": "Äre Léierpersonal huet gefrot, Äre Kont am {course} ze verwalten",
+    "protectedDeclineLeaves": "Wann Dir ofleet, verloosst Dir {course}.",
+    "managedByCourse": "Verwaltet vum {course}",
+    "graduatedTitle": "Ofgeschloss"
 }
