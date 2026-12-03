@@ -347,6 +347,7 @@ class _TutorialOverlayWidgetState extends State<TutorialOverlayWidget> {
     // is the trap this avoids. See tutorials.instructions.md § Accessibility.
     return OverlayKeyboardModal(
       onDismiss: showsSkip || step.style.isBranch ? widget.skipSequence : null,
+      staysInFront: true,
       child: BlockSemantics(
         blocking: !data.isArmed,
         child: Stack(
