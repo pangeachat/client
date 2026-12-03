@@ -123,9 +123,22 @@ class CourseSearchView<T> extends StatelessWidget {
                         ),
                       );
                     case AsyncError(:final error):
+                      final refusal = ProtectedRefusal.fromError(error);
+                      // A control refusal stays refused until the teacher
+                      // changes it, so retrying offers nothing; a transient
+                      // failure, the server's `unavailable` included, keeps
+                      // its Try again.
+                      if (refusal != null && refusal.control != 'unavailable') {
+                        return AddCourseErrorMessage(
+                          message: refusal.message(
+                            L10n.of(context),
+                            viewer: Matrix.of(context).client.userID,
+                          ),
+                        );
+                      }
                       return AddCourseErrorMessage(
                         message:
-                            ProtectedRefusal.fromError(error)?.message(
+                            refusal?.message(
                               L10n.of(context),
                               viewer: Matrix.of(context).client.userID,
                             ) ??

@@ -6502,7 +6502,7 @@
     "@protectedRefusedCallsOutside": {
         "description": "Shown when a Protected course's teacher has turned off calls with people outside the course."
     },
-    "protectedRefusedCoursesOutside": "Your teacher has turned off joining other courses outside this course.",
+    "protectedRefusedCoursesOutside": "Your teacher has turned off joining other courses.",
     "@protectedRefusedCoursesOutside": {
         "description": "Shown when a Protected course's teacher has turned off joining other courses."
     },

@@ -784,7 +784,7 @@ void main() {
     expect(result.isError, isTrue);
     expect(
       SpaceCodeController.joinErrorMessage(context, result.asError!.error),
-      'Your teacher has turned off joining other courses outside this course.',
+      'Your teacher has turned off joining other courses.',
     );
   });
 
@@ -1236,8 +1236,7 @@ void main() {
         },
       ),
     );
-    const courses =
-        'Your teacher has turned off joining other courses outside this course.';
+    const courses = 'Your teacher has turned off joining other courses.';
     expect(
       SpaceCodeController.joinErrorMessage(
         context,

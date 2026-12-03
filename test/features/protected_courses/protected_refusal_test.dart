@@ -79,7 +79,7 @@ void main() {
       );
       expect(
         messageFor(refusal('outside.other_courses')),
-        'Your teacher has turned off joining other courses outside this course.',
+        'Your teacher has turned off joining other courses.',
       );
     });
 
@@ -205,8 +205,7 @@ void main() {
       ('outside.calls', 'you'):
           'Your teacher has turned off calls outside this course.',
       ('outside.other_courses', 'you'):
-          'Your teacher has turned off joining other courses outside this '
-          'course.',
+          'Your teacher has turned off joining other courses.',
       ('in_course.dms', 'you'): 'Your teacher has turned off messages.',
       ('in_course.calls', 'you'): 'Your teacher has turned off calls.',
       ('in_course.other_courses', 'you'):
