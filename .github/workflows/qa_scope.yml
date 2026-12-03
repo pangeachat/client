@@ -1,6 +1,7 @@
 name: QA scope
 
-# Warns when a PR's linked issue hasn't had its testing platforms evaluated.
+# Warns when a PR's linked issue has TO TEST items for a person and its
+# testing platforms haven't been evaluated.
 #
 # NON-BLOCKING BY DESIGN — do not add to branch protection without reading
 # .github/instructions/qa-labeling.instructions.md first. Merging past this
@@ -43,6 +44,19 @@ jobs:
           MISSING=""
           for i in $ISSUES; do
             BODY=$(gh issue view "$i" --json body -q .body | tr -d '\r')
+            # The checklist matters only when a person has TO TEST items. An
+            # issue whose testing is all Agent verifies steps gets no labels at
+            # close, so it needs no evaluation. Approximation for an advisory
+            # check: comments stripped, a reason-tagged checkbox means a person
+            # has work; no `Agent verifies` text means an older body, which
+            # still gets labels. The reusable workflow's classifier decides
+            # the real labels.
+            VISIBLE=$(printf '%s' "$BODY" | perl -0pe 's/<!--.*?-->//gs')
+            if ! printf '%s' "$VISIBLE" | grep -qiE '^[[:space:]]*[-*][[:space:]]+\[[ xX]\][[:space:]]*\[(device|visual|experience|other:)' \
+              && printf '%s' "$VISIBLE" | grep -qi 'agent verifies'; then
+              echo "#$i — testing is all Agent verifies steps; no platforms needed."
+              continue
+            fi
             if printf '%s' "$BODY" \
               | grep -qE '^[[:space:]]*-[[:space:]]*\[[xX]\][[:space:]]*\*\*Evaluated\*\*'; then
               echo "#$i — evaluated."

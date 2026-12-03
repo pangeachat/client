@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-12 09:04:28.421906",
+    "@@last_modified": "2026-12-02 11:48:58.321212",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -1797,7 +1797,6 @@
     "defaultSubscription": "Gói Pangea Chat",
     "freeTrial": "Dùng thử miễn phí",
     "total": "Tổng: ",
-    "noDataFound": "Không tìm thấy dữ liệu",
     "bestCorrectionFeedback": "Đúng rồi!",
     "distractorFeedback": "Chưa chính xác lắm.",
     "bestAnswerFeedback": "Chính xác!",
@@ -2167,9 +2166,7 @@
     "excelFile": "Excel",
     "fileType": "Loại tệp",
     "download": "Tải xuống",
-    "analyticsNotAvailable": "Dữ liệu phân tích không khả dụng",
     "downloading": "Đang tải xuống...",
-    "failedFetchUserAnalytics": "Không thể tải dữ liệu phân tích người dùng",
     "whatIsTheMorphTag": "Đặc điểm ngữ pháp \"{morphologicalFeature}\" của '{wordForm}' là gì?",
     "@whatIsTheMorphTag": {
         "type": "String",
@@ -2859,9 +2856,7 @@
     "inviteAllInSpace": "Mời tất cả trong khóa học này",
     "spaceParticipantsHaveBeenInvitedToTheChat": "Tất cả thành viên trong khóa học đã được mời vào trò chuyện",
     "numCompletedActivities": "Số hoạt động đã hoàn thành",
-    "viewingAnalytics": "Đang xem {visible}/{users} Thống kê",
     "request": "Yêu cầu",
-    "requestAll": "Yêu cầu tất cả",
     "confirmMessageUnpin": "Bạn có chắc chắn muốn bỏ ghim tin nhắn này không?",
     "pending": "Đang chờ",
     "inactive": "Không hoạt động",
@@ -2869,10 +2864,6 @@
     "finishedTheActivity": "🎯 {username} đã kết thúc hoạt động này",
     "activitySummaryError": "Không thể lấy tóm tắt hoạt động",
     "requestSummaries": "Yêu cầu tóm tắt",
-    "requestAccessTitle": "Yêu cầu quyền truy cập phân tích?",
-    "requestAccessDesc": "Bạn có muốn yêu cầu quyền truy cập để xem phân tích người tham gia?\n\nNếu các người tham gia đồng ý, quản trị viên của khóa học này sẽ có thể xem:\n    • tổng số từ vựng\n    • tổng số khái niệm ngữ pháp\n    • tổng số phiên hoạt động đã hoàn thành\n    • các khái niệm ngữ pháp cụ thể đã sử dụng, đúng và sai\n\nHọ sẽ không thể xem:\n    • tin nhắn trong các cuộc trò chuyện ngoài khóa học\n    • danh sách từ vựng",
-    "analyticsInactiveTitle": "Không thể gửi yêu cầu tới người dùng không hoạt động",
-    "analyticsInactiveDesc": "Người dùng không hoạt động kể từ khi tính năng này được giới thiệu sẽ không thấy yêu cầu của bạn.\n\nNút Yêu cầu sẽ xuất hiện khi họ trở lại. Bạn có thể gửi lại yêu cầu sau bằng cách nhấn nút Yêu cầu dưới tên của họ khi nó khả dụng.",
     "accessRequestedTitle": "Yêu cầu truy cập phân tích",
     "accessRequestedDesc": "Yêu cầu quản trị viên: {admin} \n\nCác quản trị viên từ “{space}” đang yêu cầu xem phân tích học tập của bạn.\n\nNếu bạn đồng ý, họ sẽ có thể xem:\n    • tổng số từ vựng\n    • tổng số khái niệm ngữ pháp\n    • tổng số phiên hoạt động đã hoàn thành\n    • các khái niệm ngữ pháp cụ thể đã sử dụng, đúng và sai\n\nHọ sẽ không thể xem:\n    • tin nhắn trong các cuộc trò chuyện bên ngoài khóa học\n    • danh sách từ vựng",
     "adminRequestedAccess": "Quản trị viên yêu cầu xem phân tích của bạn.",
@@ -3052,22 +3043,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -3100,22 +3076,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6153,16 +6113,11 @@
     },
     "chatDownloadDesc": "Tải xuống toàn bộ lịch sử tin nhắn, bao gồm người gửi, ngày gửi, tin nhắn gốc, tin nhắn đã gửi và loại sử dụng.",
     "analyticsDownloadDesc": "Tải xuống phân tích từ vựng và ngữ pháp cá nhân cho ngôn ngữ đã chọn.",
-    "courseAnalyticsDownloadDesc": "Tải xuống các từ gốc và cách sử dụng ngữ pháp trong ngôn ngữ đã chọn cho tất cả người tham gia khóa học với phân tích chung.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7320,6 +7275,16 @@
     "keepWaiting": "Tiếp tục chờ đợi",
     "botTookSeatAfterAnHour": "Phiên này đã mở được một giờ, vì vậy Pangea Bot đã nhận chỗ trống.",
     "botTookSeatAfterADay": "Phiên này đã mở hơn một ngày, vì vậy Pangea Bot đã nhận chỗ trống. Gửi tin nhắn để bắt đầu.",
+    "seatInviteTitle": "Tham gia {course}",
+    "seatInviteYourCourse": "khóa học của bạn",
+    "seatInviteEmailHint": "Sử dụng {email} để lớp học của bạn tìm thấy bạn.",
+    "seatInviteClaimed": "Bạn đã tham gia {course}.",
+    "seatInvitePendingApproval": "Đang chờ giáo viên của bạn phê duyệt.",
+    "seatInviteDenied": "Giáo viên của bạn không chấp thuận tài khoản này cho khóa học. Bạn vẫn có thể sử dụng mã lớp học.",
+    "yourTeacher": "Giáo viên của bạn",
+    "seatInviteNotLive": "Lời mời này không còn khả dụng. Bạn vẫn có thể sử dụng mã lớp học.",
+    "seatInviteAlreadyClaimed": "Bạn đã tham gia khóa học này bằng một lời mời khác.",
+    "seatInviteFailed": "Chúng tôi không thể mở lời mời. Vui lòng thử lại sau.",
     "subscriptionGracePeriodEndsOn": "Thanh toán không thành công. Thời gian gia hạn kết thúc vào {date}",
     "changeBaseLanguageTitle": "Đổi ngôn ngữ cơ sở?",
     "changeBaseLanguageDesc": "Các menu và nút của ứng dụng sẽ chuyển sang tiếng {language}.",
@@ -7355,5 +7320,12 @@
     "noCanDoActivitiesYet": "Bạn chưa hoàn thành hoạt động nào cho {canDo} này. Hãy bắt đầu một hoạt động từ khóa học của bạn.",
     "canDoNotInYourCourses": "{canDo} này không có trong bất kỳ khóa học nào của bạn.",
     "currentCanDo": "{canDo} hiện tại",
-    "xpGainedTowardCanDo": "{xp} XP cho {canDo} này"
+    "xpGainedTowardCanDo": "{xp} XP cho {canDo} này",
+    "endActivityGoalsLeftTitle": "Kết thúc hoạt động?",
+    "endActivityGoalsLeftMessage": "Một số mục tiêu của bạn chưa được đánh dấu là hoàn thành.",
+    "endActivityFinishedAllGoals": "Tôi đã hoàn thành tất cả mục tiêu của mình",
+    "endActivityJustEnd": "Chỉ cần kết thúc",
+    "endActivityClaimFailed": "Chúng tôi không thể gửi thông báo bạn đã hoàn thành mục tiêu của mình.",
+    "emptyCoursePlan": "Khóa học này chưa có hoạt động nào",
+    "practiceChooseAType": "Chọn một kiểu luyện tập để bắt đầu"
 }

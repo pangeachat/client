@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-12 09:04:17.863976",
+    "@@last_modified": "2026-12-02 11:48:55.037314",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -3194,7 +3194,6 @@
     "defaultSubscription": "Pangea Chat Abonnement",
     "freeTrial": "Gratis proefperiode",
     "total": "Totaal: ",
-    "noDataFound": "Geen gegevens gevonden",
     "bestCorrectionFeedback": "Dat klopt!",
     "distractorFeedback": "Dat is niet helemaal correct.",
     "bestAnswerFeedback": "Dat klopt!",
@@ -3310,9 +3309,7 @@
     "excelFile": "Excel",
     "fileType": "Bestandstype",
     "download": "Downloaden",
-    "analyticsNotAvailable": "Gebruikersanalyse niet beschikbaar",
     "downloading": "Bezig met downloaden...",
-    "failedFetchUserAnalytics": "Het downloaden van gebruikersanalyse is mislukt",
     "whatIsTheMorphTag": "Wat is de {morphologicalFeature} van '{wordForm}'?",
     "dataAvailable": "Beschikbare gegevens",
     "available": "Beschikbaar",
@@ -3444,9 +3441,7 @@
     "check": "Controleren",
     "unableToFindRoom": "Geen chat of cursus gevonden met die code. Probeer het opnieuw.",
     "numCompletedActivities": "Aantal voltooide activiteiten",
-    "viewingAnalytics": "Bekijkt {visible}/{users} Analytics",
     "request": "Verzoek",
-    "requestAll": "Alles aanvragen",
     "confirmMessageUnpin": "Weet u zeker dat u dit bericht wilt losmaken?",
     "pending": "In afwachting",
     "inactive": "Inactief",
@@ -3454,10 +3449,6 @@
     "finishedTheActivity": "🎯 {username} heeft deze activiteit afgerond",
     "activitySummaryError": "Samenvattingen van activiteiten niet beschikbaar",
     "requestSummaries": "Vraag samenvattingen aan",
-    "requestAccessTitle": "Toegang tot analyses aanvragen?",
-    "requestAccessDesc": "Wil je toegang aanvragen om deelnemeranalyses te bekijken?\n\nAls deelnemers akkoord gaan, kunnen beheerders van deze cursus hun bekijken:\n    • totaal vocabulaire\n    • totaal grammaticaconcepten\n    • totaal voltooide activiteitensessies\n    • de specifieke grammaticaconcepten die correct en incorrect worden gebruikt\n\nZe kunnen niet bekijken:\n    • berichten in chats buiten de cursus\n    • vocabulairelijst",
-    "analyticsInactiveTitle": "Verzoeken aan inactieve gebruikers konden niet worden verzonden",
-    "analyticsInactiveDesc": "Inactieve gebruikers die zich sinds de introductie van deze functie niet hebben aangemeld, zien uw verzoek niet.\n\nDe knop Verzoek verschijnt zodra ze terugkeren. U kunt het verzoek later opnieuw verzenden door op de knop Verzoek onder hun naam te klikken wanneer deze beschikbaar is.",
     "accessRequestedTitle": "Verzoek om toegang tot analytics",
     "accessRequestedDesc": "Aanvragende admin(s): {admin} \n\nAdmins van “{space}” vragen om uw leeranalyses te bekijken.\n\nAls u akkoord gaat, kunnen zij uw:\n    • totale woordenschat\n    • totale grammatica concepten\n    • totale voltooide activiteitssessies\n    • de specifieke grammatica concepten die correct en incorrect zijn gebruikt\n\nZij zullen uw niet kunnen bekijken:\n    • berichten in chats buiten de cursus\n    • woordenlijst",
     "adminRequestedAccess": "Beheerders hebben gevraagd om uw analytics te bekijken.",
@@ -4888,10 +4879,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5382,15 +5369,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5949,22 +5928,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -5997,22 +5961,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8842,16 +8790,11 @@
     },
     "chatDownloadDesc": "Download de volledige berichtgeschiedenis, inclusief afzender, verzenddatum, origineel bericht, verzonden bericht en gebruikstype.",
     "analyticsDownloadDesc": "Download persoonlijke vocabulaire- en grammatica-analyse voor de geselecteerde taal.",
-    "courseAnalyticsDownloadDesc": "Download het lemma en het grammaticaal gebruik in de geselecteerde taal voor alle cursusdeelnemers met gedeelde analyses.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10013,6 +9956,16 @@
     "keepWaiting": "Blijven wachten",
     "botTookSeatAfterAnHour": "Deze sessie was een uur open, dus Pangea Bot heeft de open plek ingenomen.",
     "botTookSeatAfterADay": "Deze sessie was langer dan een dag open, dus Pangea Bot heeft de open plek ingenomen. Stuur een bericht om te beginnen.",
+    "seatInviteTitle": "Word lid van {course}",
+    "seatInviteYourCourse": "jouw cursus",
+    "seatInviteEmailHint": "Gebruik {email} zodat je klas je kan vinden.",
+    "seatInviteClaimed": "Je zit in {course}.",
+    "seatInvitePendingApproval": "Wachten op goedkeuring van je docent.",
+    "seatInviteDenied": "Je docent heeft dit account niet goedgekeurd voor de cursus. Je kunt nog steeds de klascode gebruiken.",
+    "yourTeacher": "Je docent",
+    "seatInviteNotLive": "Deze uitnodiging is niet langer beschikbaar. Je kunt nog steeds de klascode gebruiken.",
+    "seatInviteAlreadyClaimed": "Je bent al lid geworden van deze cursus met een andere uitnodiging.",
+    "seatInviteFailed": "We konden de uitnodiging niet openen. Probeer het later opnieuw.",
     "subscriptionGracePeriodEndsOn": "Betaling mislukt. Respijtperiode eindigt op {date}",
     "changeBaseLanguageTitle": "Basistaal wijzigen?",
     "changeBaseLanguageDesc": "De menu's en knoppen van de app worden gewijzigd naar {language}.",
@@ -10048,5 +10001,12 @@
     "noCanDoActivitiesYet": "Je hebt nog geen activiteit voor deze {canDo} voltooid. Start er een vanuit je cursus.",
     "canDoNotInYourCourses": "Deze {canDo} zit niet in een van je cursussen.",
     "currentCanDo": "Huidige {canDo}",
-    "xpGainedTowardCanDo": "{xp} XP voor deze {canDo}"
+    "xpGainedTowardCanDo": "{xp} XP voor deze {canDo}",
+    "endActivityGoalsLeftTitle": "Activiteit beëindigen?",
+    "endActivityGoalsLeftMessage": "Sommige van je doelen zijn niet gemarkeerd als voltooid.",
+    "endActivityFinishedAllGoals": "Ik heb al mijn doelen voltooid",
+    "endActivityJustEnd": "Gewoon beëindigen",
+    "endActivityClaimFailed": "We konden niet versturen dat je je doelen hebt voltooid.",
+    "emptyCoursePlan": "Deze cursus heeft nog geen activiteiten",
+    "practiceChooseAType": "Kies een oefentype om te beginnen"
 }

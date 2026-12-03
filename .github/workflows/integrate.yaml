@@ -247,7 +247,14 @@ jobs:
 
   build_debug_ios:
     environment: staging
-    runs-on: macos-15
+    # Intel, not the arm64 `macos-15`. In November 2026 GitHub mostly failed to
+    # find an arm64 macOS runner for this job ("not acquired by Runner of type
+    # hosted", beside a notice about macOS arm64 capacity), so it ended
+    # cancelled after 15 minutes with no steps run. Standard Intel runners are
+    # free for this public repo and carry the same Xcode 26.3. GitHub keeps
+    # `macos-15-intel` until August 2027; move back to arm64 before then, once
+    # its capacity recovers.
+    runs-on: macos-15-intel
     # Native builds run on main pushes or an explicit validation dispatch,
     # not on every PR push. See ci.instructions.md.
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
@@ -264,7 +271,10 @@ jobs:
       # passed every PR and only broke on merge.
       - name: Use Xcode 26.3
         run: sudo xcode-select --switch /Applications/Xcode_26.3.app
-      - run: brew install sqlcipher
+      # No `brew install sqlcipher`. The app gets SQLCipher from the CocoaPod
+      # that sqlcipher_flutter_libs depends on, never from Homebrew, and
+      # Homebrew has no Intel macOS bottle for it or for its OpenSSL, so the
+      # install would compile both from source for nothing.
       - uses: moonrepo/setup-rust@ede6de059f8046a5e236c94046823e2af11ca670 # v1
         with:
           cache: false

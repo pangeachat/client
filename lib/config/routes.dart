@@ -104,7 +104,7 @@ abstract class AppRoutes {
       path: '/registration',
       pageBuilder: (context, state) =>
           defaultPageBuilder(context, state, const CreatePangeaAccountPage()),
-      redirect: PAuthGaurd.onboardingRedirect,
+      redirect: PAuthGaurd.registrationRedirect,
     ),
     // world_v2: the inbound course join link is the bare short code
     // `app.pangea.chat/<code>` (served by the SPA on web and delivered as a

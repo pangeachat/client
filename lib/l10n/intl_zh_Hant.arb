@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-12 09:04:30.567738",
+    "@@last_modified": "2026-12-02 11:48:58.218422",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -3085,7 +3085,6 @@
     "defaultSubscription": "潘吉亚聊天订阅",
     "freeTrial": "免费试用",
     "total": "總計：",
-    "noDataFound": "未找到資料",
     "bestCorrectionFeedback": "沒錯！",
     "distractorFeedback": "不太對。",
     "bestAnswerFeedback": "沒錯！",
@@ -3201,9 +3200,7 @@
     "excelFile": "Excel",
     "fileType": "檔案類型",
     "download": "下載",
-    "analyticsNotAvailable": "用戶分析不可用",
     "downloading": "下載中...",
-    "failedFetchUserAnalytics": "下載用戶分析失敗",
     "whatIsTheMorphTag": "'{wordForm}'的{morphologicalFeature}是什麼？",
     "dataAvailable": "資料可用性",
     "available": "可用",
@@ -3335,9 +3332,7 @@
     "check": "檢查",
     "unableToFindRoom": "找不到該代碼的聊天或課程。請再試一次。",
     "numCompletedActivities": "已完成活動數量",
-    "viewingAnalytics": "正在查看 {visible}/{users} 的分析",
     "request": "請求",
-    "requestAll": "全部請求",
     "confirmMessageUnpin": "您確定要取消釘選此訊息嗎？",
     "pending": "待處理",
     "inactive": "未激活",
@@ -3345,10 +3340,6 @@
     "finishedTheActivity": "🎯 {username} 完成了此活動",
     "activitySummaryError": "無法取得活動摘要",
     "requestSummaries": "請求摘要",
-    "requestAccessTitle": "請求分析訪問權限？",
-    "requestAccessDesc": "你是否想請求查看參與者分析的權限？\n\n如果參與者同意，該課程的管理員將能夠查看他們的：\n    • 總詞彙量\n    • 總語法概念\n    • 完成的活動會話總數\n    • 使用的具體語法概念，正確與錯誤\n\n他們將無法查看他們的：\n    • 課程外的聊天訊息\n    • 詞彙清單",
-    "analyticsInactiveTitle": "無法向非活躍用戶發送請求",
-    "analyticsInactiveDesc": "自此功能推出以來未登入的非活躍用戶將看不到您的請求。\n\n當他們回來時，請求按鈕將會出現。您可以稍後再次點擊他們名字下的請求按鈕來重新發送請求。",
     "accessRequestedTitle": "分析存取請求",
     "accessRequestedDesc": "請求的管理員：{admin} \n\n來自「{space}」的管理員正在請求查看您的學習分析。\n\n如果您同意，他們將能夠查看您的：\n    • 總詞彙量\n    • 總語法概念\n    • 完成的總活動會話\n    • 使用的特定語法概念，包括正確和不正確的\n\n他們將無法查看您的：\n    • 課程外聊天中的消息\n    • 詞彙列表",
     "adminRequestedAccess": "管理員已請求查看您的分析。",
@@ -4825,10 +4816,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5319,15 +5306,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5886,22 +5865,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -5934,22 +5898,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8948,16 +8896,11 @@
     },
     "chatDownloadDesc": "下載完整的訊息歷史，包括發件人、發送日期、原始訊息、已發送訊息和使用類型。",
     "analyticsDownloadDesc": "下載所選語言的個人詞彙和語法分析。",
-    "courseAnalyticsDownloadDesc": "下載所有課程參與者在所選語言中的詞元和語法使用，並共享分析。",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10119,6 +10062,16 @@
     "keepWaiting": "繼續等待",
     "botTookSeatAfterAnHour": "此會話已開放一小時，Pangea Bot 已加入。",
     "botTookSeatAfterADay": "此會話已開放超過一天，Pangea Bot 已加入。發送訊息即可開始。",
+    "seatInviteTitle": "加入 {course}",
+    "seatInviteYourCourse": "你的課程",
+    "seatInviteEmailHint": "使用 {email} 讓你的班級找到你。",
+    "seatInviteClaimed": "你已加入 {course}。",
+    "seatInvitePendingApproval": "等待老師批准。",
+    "seatInviteDenied": "你的老師未批准此帳號加入課程。你仍可使用班級代碼。",
+    "yourTeacher": "你的老師",
+    "seatInviteNotLive": "此邀請已失效。你仍可使用班級代碼。",
+    "seatInviteAlreadyClaimed": "你已使用其他邀請加入此課程。",
+    "seatInviteFailed": "我們無法開啟邀請。請稍後再試。",
     "subscriptionGracePeriodEndsOn": "付款失敗。寬限期於 {date} 結束",
     "changeBaseLanguageTitle": "更改基礎語言？",
     "changeBaseLanguageDesc": "應用程式的選單和按鈕將切換為{language}。",
@@ -10154,5 +10107,12 @@
     "noCanDoActivitiesYet": "您尚未完成此{canDo}的活動。請從您的課程中開始一個。",
     "canDoNotInYourCourses": "此{canDo}不在您的任何課程中。",
     "currentCanDo": "目前的{canDo}",
-    "xpGainedTowardCanDo": "此{canDo}已獲得{xp}經驗值"
+    "xpGainedTowardCanDo": "此{canDo}已獲得{xp}經驗值",
+    "endActivityGoalsLeftTitle": "結束活動？",
+    "endActivityGoalsLeftMessage": "您有些目標尚未標記為完成。",
+    "endActivityFinishedAllGoals": "我已完成所有目標",
+    "endActivityJustEnd": "就這樣結束",
+    "endActivityClaimFailed": "我們無法傳送您已完成目標的資訊。",
+    "emptyCoursePlan": "此課程尚未有任何活動",
+    "practiceChooseAType": "選擇練習類型以開始"
 }

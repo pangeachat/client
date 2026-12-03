@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-12 09:04:25.281743",
+    "@@last_modified": "2026-12-02 11:48:56.654254",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -2838,7 +2838,6 @@
     "defaultSubscription": "Pangea Chat-prenumeration",
     "freeTrial": "Gratis provperiod",
     "total": "Totalt: ",
-    "noDataFound": "Inga data hittades",
     "bestCorrectionFeedback": "Det stämmer!",
     "distractorFeedback": "Det är inte helt rätt.",
     "bestAnswerFeedback": "Det stämmer!",
@@ -2954,9 +2953,7 @@
     "excelFile": "Excel",
     "fileType": "Filtyp",
     "download": "Ladda ner",
-    "analyticsNotAvailable": "Användaranalys tillgänglig inte",
     "downloading": "Laddar ner...",
-    "failedFetchUserAnalytics": "Misslyckades med att hämta användaranalys",
     "whatIsTheMorphTag": "Vad är {morphologicalFeature} för '{wordForm}'?",
     "dataAvailable": "Data tillgänglig",
     "available": "Tillgänglig",
@@ -3088,9 +3085,7 @@
     "check": "Kontrollera",
     "unableToFindRoom": "Ingen chatt eller kurs hittades med den koden. Vänligen försök igen.",
     "numCompletedActivities": "Antal slutförda aktiviteter",
-    "viewingAnalytics": "Visar {visible}/{users} analys",
     "request": "Begäran",
-    "requestAll": "Begär alla",
     "confirmMessageUnpin": "Är du säker på att du vill avfästa detta meddelande?",
     "pending": "Väntar",
     "inactive": "Inaktiv",
@@ -3098,10 +3093,6 @@
     "finishedTheActivity": "🎯 {username} avslutade denna aktivitet",
     "activitySummaryError": "Sammanfattningar av aktivitet är otillgängliga",
     "requestSummaries": "Begär sammanfattningar",
-    "requestAccessTitle": "Begär åtkomst till analys?",
-    "requestAccessDesc": "Vill du begära tillgång för att se deltagaranalys?\n\nOm deltagarna samtycker, kommer administratörer av denna kurs att kunna se deras:\n    • totala ordförråd\n    • totala grammatikbegrepp\n    • totala genomförda aktivitetsessioner\n    • specifika grammatikbegrepp som används, korrekt och felaktigt\n\nDe kommer inte att kunna se deras:\n    • meddelanden i chattar utanför kursen\n    • ordförrådslista",
-    "analyticsInactiveTitle": "Förfrågningar till inaktiva användare kunde inte skickas",
-    "analyticsInactiveDesc": "Inaktiva användare som inte har loggat in sedan denna funktion infördes kommer inte att se din förfrågan.\n\nKnappen Begär kommer att visas när de återvänder. Du kan skicka om förfrågan senare genom att klicka på knappen Begär under deras namn när den är tillgänglig.",
     "accessRequestedTitle": "Begäran om tillgång till analys",
     "accessRequestedDesc": "Begärande admin(s): {admin} \n\nAdministratörer från “{space}” begär att få se din lärandeanalys.\n\nOm du går med på det, kommer de att kunna se din:\n    • totala ordförråd\n    • totala grammatiska koncept\n    • totala genomförda aktivitetstillfällen\n    • de specifika grammatiska koncept som använts, korrekt och inkorrekt\n\nDe kommer inte att kunna se din:\n    • meddelanden i chattar utanför kursen\n    • ordförrådslista",
     "adminRequestedAccess": "Administratörer har begärt att få se dina analyser.",
@@ -5223,10 +5214,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5717,15 +5704,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6284,22 +6263,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6332,22 +6296,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9357,7 +9305,6 @@
     },
     "chatDownloadDesc": "Laddar ner hela meddelandehistoriken, inklusive avsändare, datum som skickades, originalmeddelande, skickat meddelande och användartyp.",
     "analyticsDownloadDesc": "Laddar ner personlig vokabulär och grammatikanalys för det valda språket.",
-    "courseAnalyticsDownloadDesc": "Laddar ner lemma och grammatikanvändning på det valda språket för alla kursdeltagare med delad analys.",
     "cefrLevelMatch": "Denna kurs matchar din språknivå",
     "cefrLevelBelow": "Denna kurs ligger under din språknivå.",
     "cefrLevelAbove": "Denna kurs ligger över din språknivå.",
@@ -9366,10 +9313,6 @@
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10528,6 +10471,16 @@
     "keepWaiting": "Fortsätt vänta",
     "botTookSeatAfterAnHour": "Den här sessionen var öppen i en timme, så Pangea Bot tog den lediga platsen.",
     "botTookSeatAfterADay": "Den här sessionen var öppen i över ett dygn, så Pangea Bot tog den lediga platsen. Skicka ett meddelande för att börja.",
+    "seatInviteTitle": "Gå med i {course}",
+    "seatInviteYourCourse": "din kurs",
+    "seatInviteEmailHint": "Använd {email} så att din klass hittar dig.",
+    "seatInviteClaimed": "Du är med i {course}.",
+    "seatInvitePendingApproval": "Väntar på att din lärare ska godkänna.",
+    "seatInviteDenied": "Din lärare godkände inte detta konto för kursen. Du kan fortfarande använda klasskoden.",
+    "yourTeacher": "Din lärare",
+    "seatInviteNotLive": "Denna inbjudan är inte längre tillgänglig. Du kan fortfarande använda klasskoden.",
+    "seatInviteAlreadyClaimed": "Du har redan gått med i den här kursen med en annan inbjudan.",
+    "seatInviteFailed": "Vi kunde inte öppna inbjudan. Försök igen senare.",
     "subscriptionGracePeriodEndsOn": "Betalningen misslyckades. Anståndsperioden slutar {date}",
     "changeBaseLanguageTitle": "Byta basspråk?",
     "changeBaseLanguageDesc": "Appens menyer och knappar kommer att byta till {language}.",
@@ -10563,5 +10516,12 @@
     "noCanDoActivitiesYet": "Du har inte slutfört någon aktivitet för detta {canDo} än. Starta en från din kurs.",
     "canDoNotInYourCourses": "Detta {canDo} finns inte i någon av dina kurser.",
     "currentCanDo": "Aktuellt {canDo}",
-    "xpGainedTowardCanDo": "{xp} XP mot detta {canDo}"
+    "xpGainedTowardCanDo": "{xp} XP mot detta {canDo}",
+    "endActivityGoalsLeftTitle": "Avsluta aktiviteten?",
+    "endActivityGoalsLeftMessage": "Vissa av dina mål är inte markerade som klara.",
+    "endActivityFinishedAllGoals": "Jag klarade alla mina mål",
+    "endActivityJustEnd": "Avsluta bara",
+    "endActivityClaimFailed": "Vi kunde inte skicka att du klarade dina mål.",
+    "emptyCoursePlan": "Den här kursen har inga aktiviteter än",
+    "practiceChooseAType": "Välj en övningstyp att börja med"
 }

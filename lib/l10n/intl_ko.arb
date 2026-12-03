@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-11-12 09:04:11.286372",
+    "@@last_modified": "2026-12-02 11:48:53.050873",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -3048,7 +3048,6 @@
     "defaultSubscription": "판게아 채팅 구독",
     "freeTrial": "무료 체험",
     "total": "총계: ",
-    "noDataFound": "데이터를 찾을 수 없습니다",
     "bestCorrectionFeedback": "맞습니다!",
     "distractorFeedback": "그건 조금 틀렸어요.",
     "bestAnswerFeedback": "맞습니다!",
@@ -3164,9 +3163,7 @@
     "excelFile": "엑셀",
     "fileType": "파일 유형",
     "download": "다운로드",
-    "analyticsNotAvailable": "사용자 분석을 사용할 수 없습니다",
     "downloading": "다운로드 중...",
-    "failedFetchUserAnalytics": "사용자 분석 다운로드 실패",
     "whatIsTheMorphTag": "'{wordForm}'의 {morphologicalFeature}는 무엇입니까?",
     "dataAvailable": "데이터 가용성",
     "available": "이용 가능",
@@ -3298,9 +3295,7 @@
     "check": "확인",
     "unableToFindRoom": "해당 코드로 채팅 또는 과정을 찾을 수 없습니다. 다시 시도하세요.",
     "numCompletedActivities": "완료된 활동 수",
-    "viewingAnalytics": "{visible}/{users} 분석 보기",
     "request": "요청",
-    "requestAll": "모든 요청",
     "confirmMessageUnpin": "이 메시지의 고정을 해제하시겠습니까?",
     "pending": "보류 중",
     "inactive": "비활성",
@@ -3308,10 +3303,6 @@
     "finishedTheActivity": "🎯 {username}님이 이 활동을 마무리하셨습니다",
     "activitySummaryError": "활동 요약을 사용할 수 없습니다",
     "requestSummaries": "요약 요청",
-    "requestAccessTitle": "분석 접근 요청?",
-    "requestAccessDesc": "참가자 분석 보기 권한을 요청하시겠습니까?\n\n참가자가 동의하면, 이 강좌의 관리자는 다음을 볼 수 있습니다:\n    • 총 어휘 수\n    • 총 문법 개념\n    • 완료된 활동 세션 수\n    • 사용된 문법 개념, 맞게 또는 틀리게\n\n그들은 다음을 볼 수 없습니다:\n    • 강좌 외 채팅 메시지\n    • 어휘 목록",
-    "analyticsInactiveTitle": "비활성 사용자에게 요청을 보낼 수 없습니다",
-    "analyticsInactiveDesc": "이 기능이 도입된 이후로 로그인하지 않은 비활성 사용자는 요청을 볼 수 없습니다.\n\n사용자가 돌아오면 요청 버튼이 표시됩니다. 요청 버튼을 클릭하여 나중에 다시 요청할 수 있습니다.",
     "accessRequestedTitle": "분석 액세스 요청",
     "accessRequestedDesc": "요청한 관리자: {admin} \n\n“{space}”의 관리자가 귀하의 학습 분석을 보기를 요청하고 있습니다.\n\n동의하시면, 그들은 귀하의:\n    • 총 어휘\n    • 총 문법 개념\n    • 완료된 총 활동 세션\n    • 사용된 특정 문법 개념(정확하게 및 부정확하게)\n\n을 볼 수 있습니다.\n\n그들은 귀하의:\n    • 과정 외의 채팅 메시지\n    • 어휘 목록\n\n을 볼 수 없습니다.",
     "adminRequestedAccess": "관리자가 귀하의 분석 정보를 보기를 요청했습니다.",
@@ -4901,10 +4892,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5395,15 +5382,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5962,22 +5941,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6010,22 +5974,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9035,16 +8983,11 @@
     },
     "chatDownloadDesc": "보낸 사람, 발송 날짜, 원본 메시지, 발송된 메시지 및 사용 유형을 포함하여 전체 메시지 기록을 다운로드합니다.",
     "analyticsDownloadDesc": "선택한 언어에 대한 개인 어휘 및 문법 분석을 다운로드합니다.",
-    "courseAnalyticsDownloadDesc": "공유된 분석이 있는 모든 과정 참가자에 대해 선택한 언어의 표제어 및 문법 사용을 다운로드합니다.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10206,6 +10149,16 @@
     "keepWaiting": "계속 기다리기",
     "botTookSeatAfterAnHour": "이 세션은 한 시간 동안 열려 있었으므로 판게아 봇이 빈자리에 참여했습니다.",
     "botTookSeatAfterADay": "이 세션은 하루 이상 열려 있었으므로 판게아 봇이 빈자리에 참여했습니다. 메시지를 보내 시작하세요.",
+    "seatInviteTitle": "{course}에 참여하기",
+    "seatInviteYourCourse": "회원님의 코스",
+    "seatInviteEmailHint": "수업에서 회원님을 찾을 수 있도록 {email}을(를) 사용하세요.",
+    "seatInviteClaimed": "{course}에 참여하셨습니다.",
+    "seatInvitePendingApproval": "선생님의 승인을 기다리는 중입니다.",
+    "seatInviteDenied": "선생님이 이 계정의 코스 참여를 승인하지 않았습니다. 수업 코드를 계속 사용할 수 있습니다.",
+    "yourTeacher": "선생님",
+    "seatInviteNotLive": "이 초대장은 더 이상 유효하지 않습니다. 수업 코드를 계속 사용할 수 있습니다.",
+    "seatInviteAlreadyClaimed": "다른 초대장으로 이미 이 코스에 참여했습니다.",
+    "seatInviteFailed": "초대장을 열 수 없습니다. 나중에 다시 시도해 주세요.",
     "subscriptionGracePeriodEndsOn": "결제에 실패했습니다. 유예 기간은 {date}에 종료됩니다.",
     "changeBaseLanguageTitle": "기본 언어를 변경하시겠습니까?",
     "changeBaseLanguageDesc": "앱 메뉴와 버튼이 {language}로 변경됩니다.",
@@ -10241,5 +10194,12 @@
     "noCanDoActivitiesYet": "이 {canDo}에 대한 활동을 아직 완료하지 않았습니다. 코스에서 시작하세요.",
     "canDoNotInYourCourses": "이 {canDo}는 회원님의 코스에 없습니다.",
     "currentCanDo": "현재 {canDo}",
-    "xpGainedTowardCanDo": "이 {canDo}를 위한 {xp} XP"
+    "xpGainedTowardCanDo": "이 {canDo}를 위한 {xp} XP",
+    "endActivityGoalsLeftTitle": "활동을 종료할까요?",
+    "endActivityGoalsLeftMessage": "일부 목표가 완료로 표시되지 않았습니다.",
+    "endActivityFinishedAllGoals": "모든 목표를 완료했어요",
+    "endActivityJustEnd": "그냥 종료하기",
+    "endActivityClaimFailed": "목표 완료 정보를 보낼 수 없었습니다.",
+    "emptyCoursePlan": "이 과정에는 아직 활동이 없습니다",
+    "practiceChooseAType": "시작할 연습 유형을 선택하세요"
 }

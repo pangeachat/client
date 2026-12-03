@@ -1012,7 +1012,6 @@
     "defaultSubscription": "Subscription de Pangea Chat",
     "freeTrial": "Pericia gratuite",
     "total": "Total: ",
-    "noDataFound": "Nulle datos trovate",
     "bestCorrectionFeedback": "Isto es correct!",
     "distractorFeedback": "Isto non es justo correct.",
     "bestAnswerFeedback": "Isto es correct!",
@@ -1128,9 +1127,7 @@
     "excelFile": "Excel",
     "fileType": "Tip de file",
     "download": "Scaricar",
-    "analyticsNotAvailable": "Analyticas de usator non disponibile",
     "downloading": "In le processo de scaricamento...",
-    "failedFetchUserAnalytics": "Fallite a reciper analyticas de usator",
     "whatIsTheMorphTag": "Qual es le {morphologicalFeature} de '{wordForm}'?",
     "dataAvailable": "Disponibilitate de datos",
     "available": "Disponibile",
@@ -1262,9 +1259,7 @@
     "check": "Verificar",
     "unableToFindRoom": "Nulle chat o curso trovate con iste codice. Per favor, tenta de novo.",
     "numCompletedActivities": "Numeru de activities completate",
-    "viewingAnalytics": "Visualisante {visible}/{users} Analytics",
     "request": "Requesta",
-    "requestAll": "Requesta Tote",
     "confirmMessageUnpin": "Es tu secur que tu vole desunpinir iste message?",
     "pending": "Pending",
     "inactive": "Inactiv",
@@ -1272,10 +1267,6 @@
     "finishedTheActivity": "🎯 {username} ha completate iste activitate",
     "activitySummaryError": "Summarios de activitate non disponibile",
     "requestSummaries": "Requerer summarios",
-    "requestAccessTitle": "Demanar accès a l'analítica?",
-    "requestAccessDesc": "Vole tu requestar accesso a vider le analytics de participantes?\n\nSi le participantes agree, le administratores de iste curso potera vider lor:\n    • total vocabulario\n    • total conceptos de grammatica\n    • total sessiones de activitate complete\n    • le conceptos de grammatica specificate, correctemente e incorrectemente\n\nIlles non potera vider lor:\n    • messages in chats extra le curso\n    • lista de vocabulario",
-    "analyticsInactiveTitle": "Le requestes a usatores inactive non pote esser inviate",
-    "analyticsInactiveDesc": "Usatores inactive que non ha login ab le introduccione de iste caracteristica non vide tu requesta.\n\nLe button Requesta apparira una vice illes returna. Tu pote renvocar le requesta postea cliccando le button Requesta sub lor nomine quando illo es disponibile.",
     "accessRequestedTitle": "Requesta de accesso a analytics",
     "accessRequestedDesc": "Demanant admin(s): {admin} \n\nEls administradors de “{space}” estan demanant veure la teva analítica d'aprenentatge.\n\nSi estàs d'acord, podran veure el teu:\n    • vocabulari total\n    • conceptes gramaticals totals\n    • sessions d'activitat totals completades\n    • els conceptes gramaticals específics utilitzats, correctament i incorrectament\n\nNo podran veure el teu:\n    • missatges en xats fora del curs\n    • llista de vocabulari",
     "adminRequestedAccess": "Le administratores requestava vider tu analytics.",
@@ -1353,7 +1344,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-11-12 09:04:06.834717",
+    "@@last_modified": "2026-12-02 11:48:52.038375",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -5641,10 +5632,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -6135,15 +6122,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6702,22 +6681,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6750,22 +6714,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9775,16 +9723,11 @@
     },
     "chatDownloadDesc": "Descarca la istoria completa de mesaje, inclusiv expeditor, data trimisă, mesajul original, mesajul trimis și tipul de utilizare.",
     "analyticsDownloadDesc": "Descarcă analiza personală a vocabularului și gramaticii pentru limba selectată.",
-    "courseAnalyticsDownloadDesc": "Descarcă utilizarea lemei și gramaticii în limba selectată pentru toți participanții la curs cu analize partajate.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10946,6 +10889,16 @@
     "keepWaiting": "Continuar a attender",
     "botTookSeatAfterAnHour": "Iste session esseva aperte pro un hora, dunque Pangea Bot prendeva le sede vacante.",
     "botTookSeatAfterADay": "Iste session esseva aperte pro plus de un die, dunque Pangea Bot prendeva le sede vacante. Invia un message pro initiar.",
+    "seatInviteTitle": "Junge a {course}",
+    "seatInviteYourCourse": "tu curso",
+    "seatInviteEmailHint": "Usa {email} pro que tu classe te trova.",
+    "seatInviteClaimed": "Tu es in {course}.",
+    "seatInvitePendingApproval": "Expectante que tu inseniator approba.",
+    "seatInviteDenied": "Tu inseniator non approbava iste conto pro le curso. Tu pote ancora usar le codice de classe.",
+    "yourTeacher": "Tu inseniator",
+    "seatInviteNotLive": "Iste invitation non es plus disponibile. Tu pote ancora usar le codice de classe.",
+    "seatInviteAlreadyClaimed": "Tu ha ja juncte iste curso con un altere invitation.",
+    "seatInviteFailed": "Nos non poteva aperir le invitation. Per favor reprova plus tarde.",
     "subscriptionGracePeriodEndsOn": "Pagamento fallite. Periodo de gratia fini le {date}",
     "changeBaseLanguageTitle": "Cambiar lingua de base?",
     "changeBaseLanguageDesc": "Le menus e buttones del app cambiara a {language}.",
@@ -10981,5 +10934,12 @@
     "noCanDoActivitiesYet": "Tu non ha ancora completate un activitate pro iste {canDo}. Comencia un de tu curso.",
     "canDoNotInYourCourses": "Iste {canDo} non es in ulle de tu cursos.",
     "currentCanDo": "{canDo} actual",
-    "xpGainedTowardCanDo": "{xp} XP verso iste {canDo}"
+    "xpGainedTowardCanDo": "{xp} XP verso iste {canDo}",
+    "endActivityGoalsLeftTitle": "Fini le activitate?",
+    "endActivityGoalsLeftMessage": "Alicun de tu scopos non es marcate como facite.",
+    "endActivityFinishedAllGoals": "Io ha finite tote mi scopos",
+    "endActivityJustEnd": "Justo fini lo",
+    "endActivityClaimFailed": "Nos non poteva inviar que tu ha finite tu scopos.",
+    "emptyCoursePlan": "Iste curso non ha activitates ancora",
+    "practiceChooseAType": "Selige un typo de practica pro comenciar"
 }

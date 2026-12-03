@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-11-12 09:04:03.499834",
+    "@@last_modified": "2026-12-02 11:48:50.654154",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -3195,7 +3195,6 @@
     "defaultSubscription": "Suscripción a Pangea Chat",
     "freeTrial": "Proba gratuíta",
     "total": "Total: ",
-    "noDataFound": "Non se atoparon datos",
     "bestCorrectionFeedback": "¡Eso é correcto!",
     "distractorFeedback": "Non é del todo correcto.",
     "bestAnswerFeedback": "¡Eso é correcto!",
@@ -3311,9 +3310,7 @@
     "excelFile": "Excel",
     "fileType": "Tipo de ficheiro",
     "download": "Descargar",
-    "analyticsNotAvailable": "Analíticas de usuario non dispoñibles",
     "downloading": "Descargando...",
-    "failedFetchUserAnalytics": "Fallou ao descargar as analíticas de usuario",
     "whatIsTheMorphTag": "Cal é o {morphologicalFeature} de '{wordForm}'?",
     "dataAvailable": "Dispoñibilidade de datos",
     "available": "Dispoñible",
@@ -3445,9 +3442,7 @@
     "check": "Comprobar",
     "unableToFindRoom": "Non se atopou ningún chat ou curso con ese código. Por favor, inténteo de novo.",
     "numCompletedActivities": "Número de actividades completadas",
-    "viewingAnalytics": "Vendo {visible}/{users} Análise",
     "request": "Solicitude",
-    "requestAll": "Solicitar todo",
     "confirmMessageUnpin": "¿Estás seguro de que queres desanclar esta mensaxe?",
     "pending": "Pendiente",
     "inactive": "Inactivo",
@@ -3455,10 +3450,6 @@
     "finishedTheActivity": "🎯 {username} rematou esta actividade",
     "activitySummaryError": "Resúmenes de actividade non dispoñibles",
     "requestSummaries": "Solicitar resúmenes",
-    "requestAccessTitle": "Solicitar acceso á analítica?",
-    "requestAccessDesc": "¿Queres solicitar acceso para ver as análises dos participantes?\n\nSe os participantes están de acordo, os administradores deste curso poderán ver:\n    • vocabulario total\n    • conceptos gramaticais totais\n    • sesións de actividade completadas\n    • os conceptos gramaticais específicos utilizados, correctos e incorrectos\n\nNon poderán ver:\n    • mensaxes en chats fóra do curso\n    • lista de vocabulario",
-    "analyticsInactiveTitle": "As solicitudes a usuarios inactivos non se puideron enviar",
-    "analyticsInactiveDesc": "Os usuarios inactivos que non iniciaron sesión desde que se introduciu esta función non verán a túa solicitude.\n\nO botón de Solicitar aparecerá unha vez que regresen. Podes reenviar a solicitude máis tarde facendo clic no botón de Solicitar baixo o seu nome cando estea dispoñible.",
     "accessRequestedTitle": "Solicitude de acceso a análises",
     "accessRequestedDesc": "Solicitando admin(s): {admin} \n\nOs administradores de “{space}” están solicitando ver a túa analítica de aprendizaxe.\n\nSe estás de acordo, poderán ver o teu:\n    • vocabulario total\n    • conceptos gramaticais totais\n    • total de sesións de actividade completadas\n    • os conceptos gramaticais específicos utilizados, correctamente e incorrectamente\n\nNon poderán ver o teu:\n    • mensaxes en chats fóra do curso\n    • lista de vocabulario",
     "adminRequestedAccess": "Os administradores solicitaron ver as túas análises.",
@@ -4888,10 +4879,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5382,15 +5369,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5949,22 +5928,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -5997,22 +5961,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8842,16 +8790,11 @@
     },
     "chatDownloadDesc": "Descarga o historial completo de mensaxes, incluíndo o remitente, a data de envío, a mensaxe orixinal, a mensaxe enviada e o tipo de uso.",
     "analyticsDownloadDesc": "Descarga a analítica de vocabulario e gramática persoal para a lingua seleccionada.",
-    "courseAnalyticsDownloadDesc": "Descarga o lema e o uso da gramática na lingua seleccionada para todos os participantes do curso con analíticas compartidas.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10013,6 +9956,16 @@
     "keepWaiting": "Seguir esperando",
     "botTookSeatAfterAnHour": "Esta sesión estivo aberta durante unha hora, así que o Pangea Bot ocupou o asento libre.",
     "botTookSeatAfterADay": "Esta sesión estivo aberta durante máis dun día, así que o Pangea Bot ocupou o asento libre. Envía unha mensaxe para comezar.",
+    "seatInviteTitle": "Unirse a {course}",
+    "seatInviteYourCourse": "o teu curso",
+    "seatInviteEmailHint": "Usa {email} para que a túa clase te atope.",
+    "seatInviteClaimed": "Estás en {course}.",
+    "seatInvitePendingApproval": "Agardando a aprobación do teu profesor.",
+    "seatInviteDenied": "O teu profesor non aprobou esta conta para o curso. Aínda podes usar o código da clase.",
+    "yourTeacher": "O teu profesor",
+    "seatInviteNotLive": "Esta invitación xa non está dispoñible. Aínda podes usar o código da clase.",
+    "seatInviteAlreadyClaimed": "Xa te uniches a este curso con outra invitación.",
+    "seatInviteFailed": "Non puidemos abrir a invitación. Téntao de novo máis tarde.",
     "subscriptionGracePeriodEndsOn": "O pago fallou. O período de gracia remata o {date}",
     "changeBaseLanguageTitle": "Cambiar idioma base?",
     "changeBaseLanguageDesc": "Os menús e botóns da aplicación cambiarán a {language}.",
@@ -10048,5 +10001,12 @@
     "noCanDoActivitiesYet": "Aínda non completaches ningunha actividade para este {canDo}. Comeza unha desde o teu curso.",
     "canDoNotInYourCourses": "Este {canDo} non está en ningún dos teus cursos.",
     "currentCanDo": "{canDo} actual",
-    "xpGainedTowardCanDo": "{xp} XP para este {canDo}"
+    "xpGainedTowardCanDo": "{xp} XP para este {canDo}",
+    "endActivityGoalsLeftTitle": "Rematar a actividade?",
+    "endActivityGoalsLeftMessage": "Algúns dos teus obxectivos non están marcados como feitos.",
+    "endActivityFinishedAllGoals": "Rematei todos os meus obxectivos",
+    "endActivityJustEnd": "Rematar sen máis",
+    "endActivityClaimFailed": "Non puidemos enviar que remataches os teus obxectivos.",
+    "emptyCoursePlan": "Este curso aínda non ten actividades",
+    "practiceChooseAType": "Escolle un tipo de práctica para comezar"
 }

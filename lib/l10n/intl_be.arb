@@ -3185,7 +3185,6 @@
     "defaultSubscription": "Падпіска Pangea Chat",
     "freeTrial": "Бясплатны пробны перыяд",
     "total": "Усяго: ",
-    "noDataFound": "Дадзеныя не знойдзены",
     "bestCorrectionFeedback": "Гэта правільна!",
     "distractorFeedback": "Гэта не зусім правільна.",
     "bestAnswerFeedback": "Гэта правільна!",
@@ -3301,9 +3300,7 @@
     "excelFile": "Excel",
     "fileType": "Тып файла",
     "download": "Загрузіць",
-    "analyticsNotAvailable": "Аналітыка карыстальніка недаступная",
     "downloading": "Загрузка...",
-    "failedFetchUserAnalytics": "Не ўдалося загрузіць аналітыку карыстальніка",
     "whatIsTheMorphTag": "Што такое {morphologicalFeature} у '{wordForm}'?",
     "dataAvailable": "Даступнасць дадзеных",
     "available": "Даступна",
@@ -3435,9 +3432,7 @@
     "check": "Праверыць",
     "unableToFindRoom": "Чат або курс з гэтым кодам не знойдзены. Калі ласка, паспрабуйце зноў.",
     "numCompletedActivities": "Колькасць завершаных дзейнасцей",
-    "viewingAnalytics": "Прагляд {visible}/{users} аналітыкі",
     "request": "Запыт",
-    "requestAll": "Запытаць усё",
     "confirmMessageUnpin": "Вы ўпэўнены, што хочаце скасаваць фіксацыю гэтага паведамлення?",
     "pending": "Чакае",
     "inactive": "Неактыўны",
@@ -3445,10 +3440,6 @@
     "finishedTheActivity": "🎯 {username} завяршыў гэтую дзейнасць",
     "activitySummaryError": "Зводкі дзейнасці недаступныя",
     "requestSummaries": "Запытаць зводкі",
-    "requestAccessTitle": "Запытаць доступ да аналітыкі?",
-    "requestAccessDesc": "Ці хацелі б вы папрасіць доступ да прагляду аналітыкі ўдзельнікаў?\n\nКалі ўдзельнікі пагодзяцца, адміністратара гэтага курса змогуць праглядаць іх:\n    • агульны слоўнік\n    • агульныя граматычныя канцэпцыі\n    • агульную колькасць завершаных сесій дзейнасці\n    • канкрэтныя граматычныя канцэпцыі, выкарыстаныя правільна і няправільна\n\nЯны не змогуць праглядаць іх:\n    • паведамленні ў чатах за межамі курса\n    • спіс слоўніка",
-    "analyticsInactiveTitle": "Запыты да неактыўных карыстальнікаў не маглі быць адпраўлены",
-    "analyticsInactiveDesc": "Неактыўныя карыстальнікі, якія не ўвайшлі з моманту ўвядзення гэтай функцыі, не ўбачаць ваш запыт.\n\nКнопка Запытаць з'явіцца, калі яны вернуцца. Вы можаце паўторна адпраўляць запыты пазней, націснуўшы кнопку Запытаць пад іх імем, калі яна будзе даступная.",
     "accessRequestedTitle": "Запыт доступу да аналітыкі",
     "accessRequestedDesc": "Запыт на доступ ад адміністратара(аў): {admin} \n\nАдміністратары з “{space}” запытваюць доступ да вашай аналітыкі навучання.\n\nКалі вы згодны, яны змогуць убачыць вашу:\n    • агульную лексіку\n    • агульныя граматычныя канцэпцыі\n    • агульную колькасць завершаных заняткаў\n    • канкрэтныя граматычныя канцэпцыі, якія выкарыстоўваліся, правільна і няправільна\n\nЯны не змогуць убачыць вашу:\n    • паведамленні ў чатах за межамі курса\n    • спіс лексікі",
     "adminRequestedAccess": "Адміністратары папрасілі прагляд вашай аналітыкі.",
@@ -3526,7 +3517,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-11-12 09:03:57.392189",
+    "@@last_modified": "2026-12-02 11:48:48.625906",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -4888,10 +4879,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5382,15 +5369,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5949,22 +5928,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -5997,22 +5961,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8856,16 +8804,11 @@
     },
     "chatDownloadDesc": "Загружае поўную гісторыю паведамленняў, уключаючы адпраўніка, дату адпраўкі, арыгінальнае паведамленне, адпраўленае паведамленне і тып выкарыстання.",
     "analyticsDownloadDesc": "Загружае асабістыя аналітыкі лексікі і граматыкі для абранай мовы.",
-    "courseAnalyticsDownloadDesc": "Загружае лемы і выкарыстанне граматыкі ў абранай мове для ўсіх удзельнікаў курса з агульнай аналітыкай.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10027,6 +9970,16 @@
     "keepWaiting": "Працягнуць чакаць",
     "botTookSeatAfterAnHour": "Гэтая сесія была адкрыта гадзіну, таму бот Pangea заняў свабоднае месца.",
     "botTookSeatAfterADay": "Гэтая сесія была адкрыта больш за дзень, таму бот Pangea заняў свабоднае месца. Адпраўце паведамленне, каб пачаць.",
+    "seatInviteTitle": "Далучыцца да {course}",
+    "seatInviteYourCourse": "ваш курс",
+    "seatInviteEmailHint": "Выкарыстоўвайце {email}, каб ваш клас вас знайшоў.",
+    "seatInviteClaimed": "Вы ў {course}.",
+    "seatInvitePendingApproval": "Чакаем адабрэння вашага настаўніка.",
+    "seatInviteDenied": "Ваш настаўнік не ўхваліў гэты ўліковы запіс для курса. Вы ўсё яшчэ можаце выкарыстоўваць код класа.",
+    "yourTeacher": "Ваш настаўнік",
+    "seatInviteNotLive": "Гэтае запрашэнне больш недаступнае. Вы ўсё яшчэ можаце выкарыстоўваць код класа.",
+    "seatInviteAlreadyClaimed": "Вы ўжо далучыліся да гэтага курса з іншым запрашэннем.",
+    "seatInviteFailed": "Нам не ўдалося адкрыць запрашэнне. Калі ласка, паспрабуйце яшчэ раз пазней.",
     "subscriptionGracePeriodEndsOn": "Аплата не прайшла. Льготны перыяд заканчваецца {date}",
     "changeBaseLanguageTitle": "Змяніць асноўную мову?",
     "changeBaseLanguageDesc": "Меню і кнопкі праграмы пераключацца на {language}.",
@@ -10062,5 +10015,12 @@
     "noCanDoActivitiesYet": "Вы яшчэ не выканалі заданне для гэтага {canDo}. Пачніце адно са свайго курса.",
     "canDoNotInYourCourses": "Гэтага {canDo} няма ні ў адным з вашых курсаў.",
     "currentCanDo": "Бягучы {canDo}",
-    "xpGainedTowardCanDo": "{xp} XP да гэтага {canDo}"
+    "xpGainedTowardCanDo": "{xp} XP да гэтага {canDo}",
+    "endActivityGoalsLeftTitle": "Завяршыць занятак?",
+    "endActivityGoalsLeftMessage": "Некаторыя з вашых мэтаў не пазначаны як выкананыя.",
+    "endActivityFinishedAllGoals": "Я выканаў усе свае мэты",
+    "endActivityJustEnd": "Проста завяршыць",
+    "endActivityClaimFailed": "Не атрымалася адправіць інфармацыю аб выкананні вашых мэтаў.",
+    "emptyCoursePlan": "У гэтым курсе пакуль няма заняткаў",
+    "practiceChooseAType": "Выберыце тып практыкавання, каб пачаць"
 }

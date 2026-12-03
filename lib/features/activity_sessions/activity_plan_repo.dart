@@ -13,6 +13,8 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_batch.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_fetch_request.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_fetch_response.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
+import 'package:fluffychat/features/connection_status/connection_status_controller.dart';
+import 'package:fluffychat/features/connection_status/device_offline_exception.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
@@ -89,17 +91,39 @@ class ActivityPlanLookup {
 class ActivityPlanRepo
     extends BaseRepo<ActivityPlanFetchRequest, ActivityPlanFetchResponse>
     with ChangeNotifier {
-  ActivityPlanRepo._internal()
+  ActivityPlanRepo._internal({super.timeout = planReadTimeout})
     : super(
         cache: PersistentRepoCache<ActivityPlanFetchResponse>(_storageBoxName),
         responseFromJson: ActivityPlanFetchResponse.fromJson,
         cacheDuration: const Duration(hours: 1),
       );
 
+  /// How long a caller waits on one plan before the read fails. The start
+  /// page shows its spinner for exactly this long on a dead or half-open
+  /// connection, so a minute of it read as a hang with no way out (#9883).
+  /// Twenty seconds, the upper end of the range the issue proposed, to leave
+  /// room for a cold read that the server must translate first.
+  ///
+  /// Bounds the caller's WAIT, whichever request carries the plan: a [lookup]
+  /// that joins a batch already fetching its key is held to it too.
+  // A learner-visible budget; may deserve a line in
+  // activity-start-page.instructions.md, "When the activity can't be fetched".
+  static const Duration planReadTimeout = Duration(seconds: 20);
+
+  /// The batch request's own deadline, longer than [planReadTimeout]: one
+  /// request carries up to [_maxBatchSize] reads, which the backend answers a
+  /// few at a time. A batch cut short loses every key in it, and a caller
+  /// waiting on one of them is held to [planReadTimeout] regardless.
+  static const Duration _batchTimeout = Duration(seconds: 60);
+
   /// A fresh instance over the same persisted storage — the next app session,
-  /// for tests. Production code uses [instance] only.
+  /// for tests. Production code uses [instance] only. [planReadTimeout]
+  /// stands in for [ActivityPlanRepo.planReadTimeout], so a test can wait it
+  /// out on real time.
   @visibleForTesting
-  ActivityPlanRepo.forTesting() : this._internal();
+  ActivityPlanRepo.forTesting({
+    Duration planReadTimeout = ActivityPlanRepo.planReadTimeout,
+  }) : this._internal(timeout: planReadTimeout);
 
   static final ActivityPlanRepo _instance = ActivityPlanRepo._internal();
   static ActivityPlanRepo get instance => _instance;
@@ -491,6 +515,17 @@ class ActivityPlanRepo
       return _servedFromCache(activityId, request, forceRefresh);
     }
 
+    // Known offline, so no request can answer: the caller hears it now rather
+    // than after [planReadTimeout] (#9883). After the cache, which still
+    // serves a plan read within its TTL.
+    if (ConnectionStatusController.instance.deviceOffline) {
+      return const ActivityPlanLookup(
+        ActivityPlanLookupStatus.failed,
+        null,
+        DeviceOfflineException(),
+      );
+    }
+
     // Join a batch already carrying this key instead of racing it with a second
     // request for the same plan.
     final inFlight = _batchInFlight[request.storageKey];
@@ -500,7 +535,19 @@ class ActivityPlanRepo
       // response could land last and overwrite the fresher content the refresh
       // was asked for. A refresh still refetches afterwards — it only stops
       // being concurrent with the read it supersedes.
-      await inFlight;
+      //
+      // Bounded by [planReadTimeout], not the batch's longer deadline: the
+      // caller waits on ONE plan. The batch itself runs on, and its plans still
+      // land in the cache for the next read.
+      try {
+        await inFlight.timeout(timeout);
+      } on TimeoutException {
+        return ActivityPlanLookup(
+          ActivityPlanLookupStatus.failed,
+          null,
+          TimeoutException('POST /choreo/v2/activity/batch', timeout),
+        );
+      }
     }
     if (!forceRefresh) {
       if (inFlight != null) {
@@ -1030,7 +1077,7 @@ class ActivityPlanRepo
               // the backend ignoring fields it does not model.
               enrichBody: false,
             )
-            .timeout(timeout);
+            .timeout(_batchTimeout);
         final result = ActivityPlanBatchResponse.fromJson(
           jsonDecode(res.body) as Map<String, dynamic>,
         );

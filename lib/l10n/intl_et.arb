@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-11-12 09:04:02.649389",
+    "@@last_modified": "2026-12-02 11:48:50.518720",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -3205,7 +3205,6 @@
     "defaultSubscription": "Pangea vestluse tellimus",
     "freeTrial": "Tasuta prooviperiood",
     "total": "Kokku: ",
-    "noDataFound": "Andmeid ei leitud",
     "bestCorrectionFeedback": "See on õige!",
     "distractorFeedback": "See ei ole päris õige.",
     "bestAnswerFeedback": "See on õige!",
@@ -3321,9 +3320,7 @@
     "excelFile": "Excel",
     "fileType": "Failitüüp",
     "download": "Laadi alla",
-    "analyticsNotAvailable": "Kasutaja analüütikat ei ole saadaval",
     "downloading": "Laadimine...",
-    "failedFetchUserAnalytics": "Kasutaja analüütika allalaadimine ebaõnnestus",
     "whatIsTheMorphTag": "Mis on '{wordForm}' {morphologicalFeature}?",
     "dataAvailable": "Andmete saadavus",
     "available": "Saadaval",
@@ -4803,10 +4800,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5297,15 +5290,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5862,9 +5847,7 @@
     },
     "participants": "Osalejad",
     "numCompletedActivities": "Lõpetatud tegevuste arv",
-    "viewingAnalytics": "Vaadatakse {visible}/{users} analüütikat",
     "request": "Päring",
-    "requestAll": "Pärida kõiki",
     "confirmMessageUnpin": "Oled sa kindel, et soovid selle sõnumi lahti ühendada?",
     "pending": "Ootel",
     "inactive": "Mitteaktiivne",
@@ -5872,10 +5855,6 @@
     "finishedTheActivity": "🎯 {username} lõpetas selle tegevuse",
     "activitySummaryError": "Tegevuste kokkuvõtteid pole saadaval",
     "requestSummaries": "Paluda kokkuvõtteid",
-    "requestAccessTitle": "Küsi analüütika ligipääsu?",
-    "requestAccessDesc": "Kas soovite taotleda juurdepääsu osalejate analüütikate vaatamiseks?\n\nKui osalejad nõustuvad, saavad selle kursuse administraatorid näha nende:\n    • kogu sõnavara\n    • kogu grammatikakontseptsioone\n    • kogu tehtud tegevussessioone\n    • kasutatud, õigesti ja valesti grammatikakontseptsioone\n\nNad ei näe:\n    • sõnumeid väljaspool kursust vestlustes\n    • sõnavara nimekirja",
-    "analyticsInactiveTitle": "Päringuid mitteaktiivsete kasutajate jaoks ei saadetud",
-    "analyticsInactiveDesc": "Mitteaktiivsed kasutajad, kes pole sellest funktsioonist alates sisse loginud, ei näe teie taotlust.\n\nPäringu nupp ilmub, kui nad naasevad. Saate taotluse uuesti saata, klõpsates nupul 'Päring' nende nime all, kui see on saadaval.",
     "accessRequestedTitle": "Juurdepääsu analüütikatele taotlus",
     "accessRequestedDesc": "Küsimine admin(ide)lt: {admin} \n\n„{space}” adminid küsivad, et näha teie õppeanalüüse.\n\nKui nõustute, saavad nad vaadata teie:\n    • kogusõnavara\n    • kogugrammatika mõisted\n    • lõpetatud tegevuste seansid\n    • spetsiifilised grammatika mõisted, mida on kasutatud, õigesti ja valesti\n\nNad ei saa vaadata teie:\n    • sõnumeid kursusest väljaspool vestlustes\n    • sõnavara loendit",
     "adminRequestedAccess": "Administraatorid palusid näha teie analüütikat.",
@@ -5960,22 +5939,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6008,22 +5972,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8839,16 +8787,11 @@
     },
     "chatDownloadDesc": "Laeb alla kogu sõnumite ajalugu, sealhulgas saatja, saatmise kuupäev, algne sõnum, saadetud sõnum ja kasutustüüp.",
     "analyticsDownloadDesc": "Laeb alla isiklikud sõnavara ja grammatika analüüsid valitud keele jaoks.",
-    "courseAnalyticsDownloadDesc": "Laeb alla lemma ja grammatika kasutuse valitud keeles kõigi kursuse osalejate jaoks, kellel on jagatud analüüsid.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10010,6 +9953,16 @@
     "keepWaiting": "Jätka ootamist",
     "botTookSeatAfterAnHour": "See seanss oli tund aega avatud, nii et Pangea Bot võttis vaba koha.",
     "botTookSeatAfterADay": "See seanss oli avatud üle päeva, nii et Pangea Bot võttis vaba koha. Alustamiseks saatke sõnum.",
+    "seatInviteTitle": "Liitu kursusega {course}",
+    "seatInviteYourCourse": "sinu kursus",
+    "seatInviteEmailHint": "Kasuta e-posti aadressi {email}, et klass sind leiaks.",
+    "seatInviteClaimed": "Oled kursusel {course}.",
+    "seatInvitePendingApproval": "Ootab õpetaja heakskiitu.",
+    "seatInviteDenied": "Sinu õpetaja ei kinnitanud seda kontot kursusele. Saad siiski kasutada klassikoodi.",
+    "yourTeacher": "Sinu õpetaja",
+    "seatInviteNotLive": "See kutse pole enam saadaval. Saad siiski kasutada klassikoodi.",
+    "seatInviteAlreadyClaimed": "Oled juba selle kursusega liitunud teise kutsega.",
+    "seatInviteFailed": "Kutset ei õnnestunud avada. Palun proovi hiljem uuesti.",
     "subscriptionGracePeriodEndsOn": "Makse ebaõnnestus. Ajapikendus lõpeb {date}",
     "changeBaseLanguageTitle": "Muuda baaskeelt?",
     "changeBaseLanguageDesc": "Rakenduse menüüd ja nupud lülituvad keelele {language}.",
@@ -10045,5 +9998,12 @@
     "noCanDoActivitiesYet": "Te pole selle {canDo} jaoks veel ühtegi tegevust lõpetanud. Alustage ühte oma kursuselt.",
     "canDoNotInYourCourses": "See {canDo} ei kuulu ühtegi teie kursusesse.",
     "currentCanDo": "Praegune {canDo}",
-    "xpGainedTowardCanDo": "{xp} XP selle {canDo} suunas"
+    "xpGainedTowardCanDo": "{xp} XP selle {canDo} suunas",
+    "endActivityGoalsLeftTitle": "Lõpeta tegevus?",
+    "endActivityGoalsLeftMessage": "Mõned sinu eesmärgid pole märgitud tehtuks.",
+    "endActivityFinishedAllGoals": "Lõpetasin kõik oma eesmärgid",
+    "endActivityJustEnd": "Lihtsalt lõpeta",
+    "endActivityClaimFailed": "Me ei saanud saata teadet, et oled oma eesmärgid täitnud.",
+    "emptyCoursePlan": "Sellel kursusel pole veel tegevusi",
+    "practiceChooseAType": "Vali harjutuse tüüp, et alustada"
 }

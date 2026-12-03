@@ -4,6 +4,9 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/features/activity_sessions/activity_media_enum.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart';
+import 'package:fluffychat/features/analytics/construct_type_enum.dart';
+import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
+import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/quests/activity_family.dart';
 import 'package:fluffychat/features/quests/can_do_progress.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
@@ -160,6 +163,137 @@ void main() {
       },
     );
     expect(skills, {LearningSkillsEnum.writing: 30});
+    await client.dispose();
+  });
+
+  test('practice by use covers the same rooms and words as practice', () async {
+    final client = await getTestClient();
+    Room room(String id) => Room(id: id, client: client);
+    MissionXpCache.instance.seed(
+      practiceXpByLemma: {'casa': 12, 'perro': 50},
+      practiceXpByUseByLemma: {
+        'casa': {
+          ConstructUseTypeEnum.corLM: 14,
+          ConstructUseTypeEnum.incLM: -2,
+        },
+        'perro': {ConstructUseTypeEnum.corLA: 50},
+      },
+      practiceXpByUseByRoom: {
+        'copy': {ConstructUseTypeEnum.corGC: 5},
+        'other': {ConstructUseTypeEnum.corWL: 40},
+      },
+    );
+    final credited = QuestObjectiveGroup(
+      objective: LearningObjective(id: 'lo', objective: 'lo'),
+      activities: [QuestActivity(activityId: 'a1', plan: plan('a1', 'casa'))],
+      credit: const CourseCredit(family: {'copy': 'a1', 'a1': 'a1'}),
+    );
+    final byUse = client.missionPracticeXpByUse(
+      credited,
+      sessionsByActivity: {
+        'copy': [room('copy')],
+        'other': [room('other')],
+      },
+    );
+    expect(byUse, {
+      ConstructUseTypeEnum.corLM: 14,
+      ConstructUseTypeEnum.incLM: -2,
+      ConstructUseTypeEnum.corGC: 5,
+    });
+    expect(CanDoProgress.practiceByUseOf(byUse), {
+      'corLM': 14,
+      'incLM': -2,
+      'corGC': 5,
+    });
+    await client.dispose();
+  });
+
+  test('a posted entry\'s practice by use adds up to its practice', () async {
+    final client = await getTestClient();
+    OneConstructUse use(
+      ConstructUseTypeEnum type,
+      int xp,
+      String lemma, {
+      String? roomId,
+    }) => OneConstructUse(
+      useType: type,
+      lemma: lemma,
+      constructType: ConstructTypeEnum.vocab,
+      metadata: ConstructUseMetaData(
+        roomId: roomId,
+        timeStamp: DateTime(2026, 11, 30),
+      ),
+      category: 'NOUN',
+      form: lemma,
+      xp: xp,
+    );
+    // Through the cache's own read: 'perro' nets below zero, so it credits
+    // neither the practice nor its split; an in-room use outside any saved
+    // session credits neither either.
+    MissionXpCache.instance.seedUses([
+      use(ConstructUseTypeEnum.corLM, 10, 'casa'),
+      use(ConstructUseTypeEnum.incLM, -2, 'casa'),
+      use(ConstructUseTypeEnum.corRA, 4, 'casa'),
+      use(ConstructUseTypeEnum.pvm, 3, 'casa'),
+      use(ConstructUseTypeEnum.corLM, 2, 'perro'),
+      use(ConstructUseTypeEnum.incLM, -5, 'perro'),
+      use(ConstructUseTypeEnum.corGC, 7, 'casa', roomId: 'unsaved'),
+    ]);
+    final twoWords = QuestOutline(
+      quest: outline.quest,
+      groups: [
+        group(
+          'shown',
+          activities: [
+            QuestActivity(activityId: 'a1', plan: plan('a1', 'casa')),
+            QuestActivity(activityId: 'a2', plan: plan('a2', 'perro')),
+          ],
+        ),
+      ],
+    );
+    final entry = client.canDoProgress(
+      twoWords,
+      xpToComplete: 1000,
+      xpByActivity: const {},
+      byActivity: const {},
+    )['shown']!;
+    expect(entry.breakdown.practice, 15);
+    expect(entry.practiceByUse, {
+      'corLM': 10,
+      'incLM': -2,
+      'corRA': 4,
+      'pvm': 3,
+    });
+    expect(
+      entry.practiceByUse!.values.fold<int>(0, (a, b) => a + b),
+      entry.breakdown.practice,
+    );
+    await client.dispose();
+  });
+
+  test('practice by use reads the same observation as the breakdown', () async {
+    final client = await getTestClient();
+    // The writer reads the breakdown, then awaits; the cache moving on
+    // meanwhile must not reach the split, or it would no longer add up.
+    MissionXpCache.instance.seed(
+      practiceXpByUseByRoom: {
+        'r1': {ConstructUseTypeEnum.corGC: 9},
+      },
+    );
+    final entry = client.canDoProgress(
+      outline,
+      xpToComplete: 1000,
+      xpByActivity: const {'a1': 5},
+      byActivity: const {'a1': MissionXpBreakdown(practice: 5)},
+      sessionsByActivity: {
+        'a1': [Room(id: 'r1', client: client)],
+      },
+      practiceXpByUseByRoom: const {
+        'r1': {ConstructUseTypeEnum.corGC: 5},
+      },
+    )['shown']!;
+    expect(entry.breakdown.practice, 5);
+    expect(entry.practiceByUse, {'corGC': 5});
     await client.dispose();
   });
 

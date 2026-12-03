@@ -98,6 +98,15 @@ class ActivityMediaBlock {
     return resolvedMediumUrl ?? resolvedUrl;
   }
 
+  /// The still image that stands for this block — an image, a YouTube clip's
+  /// poster frame, or a size variant of an uploaded video — else null. Never
+  /// the video or audio file itself, which is what [displayUrl] returns.
+  String? get posterUrl {
+    if (isImage || isYoutube) return displayUrl();
+    if (isVideo) return resolvedMediumUrl ?? resolvedThumbnailUrl;
+    return null;
+  }
+
   ActivityMediaBlock copyWithResolved({
     required String resolvedUrl,
     String? resolvedThumbnailUrl,

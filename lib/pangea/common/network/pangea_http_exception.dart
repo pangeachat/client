@@ -6,6 +6,7 @@ import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/subscription/repo_v2/checkout_exceptions.dart';
+import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
 
 /// A failed HTTP call, typed. Thrown by [Requests] (and [PayloadClient]) for
 /// any response ≥ 400 — never the raw [http.Response], whose missing
@@ -186,8 +187,9 @@ class PangeaHttpException implements Exception {
 
   /// The Sentry grouping key for [error]: status, method, and normalized path
   /// for a [PangeaHttpException]; the operation for a [TimeoutException] that
-  /// names one (`timeoutNamed`); null for anything else, which keeps Sentry's
-  /// default grouping.
+  /// names one (`timeoutNamed`); method and path for an
+  /// [UndecodableResponseException]; null for anything else, which keeps
+  /// Sentry's default grouping.
   ///
   /// Sentry groups by stack trace, and every [PangeaHttpException] is raised
   /// through the same frame in `Requests`, so grouping collapsed every failure
@@ -215,6 +217,7 @@ class PangeaHttpException implements Exception {
           ? null
           : [timeoutFingerprintNamespace, operation];
     }
+    if (error is UndecodableResponseException) return error.fingerprint;
     if (error is! PangeaHttpException) return null;
     return [
       fingerprintNamespace,

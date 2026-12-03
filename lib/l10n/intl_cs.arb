@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-11-12 09:03:59.370695",
+    "@@last_modified": "2026-12-02 11:48:49.624778",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -2809,7 +2809,6 @@
     "defaultSubscription": "Pangea Chat Předplatné",
     "freeTrial": "Zkušební verze zdarma",
     "total": "Celkem: ",
-    "noDataFound": "Nebyly nalezeny žádné údaje",
     "bestCorrectionFeedback": "To je správně!",
     "distractorFeedback": "To není úplně správné.",
     "bestAnswerFeedback": "To je správně!",
@@ -2925,9 +2924,7 @@
     "excelFile": "Excel",
     "fileType": "Typ souboru",
     "download": "Stáhnout",
-    "analyticsNotAvailable": "Analytika uživatele není k dispozici",
     "downloading": "Stahování...",
-    "failedFetchUserAnalytics": "Nepodařilo se stáhnout analytiku uživatele",
     "whatIsTheMorphTag": "Co je {morphologicalFeature} u '{wordForm}'?",
     "dataAvailable": "Dostupnost dat",
     "available": "Dostupné",
@@ -3059,9 +3056,7 @@
     "check": "Zkontrolovat",
     "unableToFindRoom": "Nebyly nalezeny žádné chaty nebo kurzy s tímto kódem. Zkuste to prosím znovu.",
     "numCompletedActivities": "Počet dokončených aktivit",
-    "viewingAnalytics": "Prohlížení analytiky {visible}/{users}",
     "request": "Žádost",
-    "requestAll": "Žádat vše",
     "confirmMessageUnpin": "Jste si jistí, že chcete odpojit tuto zprávu?",
     "pending": "Čeká se",
     "inactive": "Neaktivní",
@@ -3069,10 +3064,6 @@
     "finishedTheActivity": "🎯 {username} ukončil tuto aktivitu",
     "activitySummaryError": "Souhrny aktivit nejsou k dispozici",
     "requestSummaries": "Požádat o souhrny",
-    "requestAccessTitle": "Požádat o přístup k analýzám?",
-    "requestAccessDesc": "Chcete požádat o přístup k zobrazení analytiky účastníků?\n\nPokud se účastníci shodnou, správci tohoto kurzu budou moci vidět:\n    • celkovou slovní zásobu\n    • celkové gramatické koncepty\n    • počet dokončených aktivit\n    • konkrétní gramatické koncepty použité správně a nesprávně\n\nNebudou moci vidět:\n    • zprávy v chatech mimo kurz\n    • seznam slovní zásoby",
-    "analyticsInactiveTitle": "Žádosti o přístup od neaktivních uživatelů nemohly být odeslány",
-    "analyticsInactiveDesc": "Neaktivní uživatelé, kteří se od té doby, co byla tato funkce představena, nepřihlásili, neuvidí vaši žádost.\n\nTlačítko Žádost se zobrazí, jakmile se vrátí. Můžete požadavek znovu odeslat později kliknutím na tlačítko Žádost pod jejich jménem, když bude dostupné.",
     "accessRequestedTitle": "Žádost o přístup k analytice",
     "accessRequestedDesc": "Žádající admin(i): {admin} \n\nAdmini z „{space}“ žádají o zobrazení vašich analytických údajů o učení.\n\nPokud souhlasíte, budou moci zobrazit vaše:\n    • celkovou slovní zásobu\n    • celkové gramatické koncepty\n    • celkový počet dokončených aktivit\n    • konkrétní gramatické koncepty použité, správně a nesprávně\n\nNebudou moci zobrazit vaše:\n    • zprávy v chatech mimo kurz\n    • seznam slovní zásoby",
     "adminRequestedAccess": "Správci požádali o zobrazení vašich analytik.",
@@ -5213,10 +5204,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5707,15 +5694,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6274,22 +6253,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6322,22 +6286,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9333,16 +9281,11 @@
     },
     "chatDownloadDesc": "Stáhne celou historii zpráv, včetně odesílatele, data odeslání, původní zprávy, odeslané zprávy a typu použití.",
     "analyticsDownloadDesc": "Stáhne osobní analýzu slovní zásoby a gramatiky pro vybraný jazyk.",
-    "courseAnalyticsDownloadDesc": "Stáhne lemata a použití gramatiky ve vybraném jazyce pro všechny účastníky kurzu se sdílenou analýzou.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10504,6 +10447,16 @@
     "keepWaiting": "Pokračovat v čekání",
     "botTookSeatAfterAnHour": "Tato relace byla otevřená hodinu, takže Pangea Bot obsadil volné místo.",
     "botTookSeatAfterADay": "Tato relace byla otevřená déle než den, takže Pangea Bot obsadil volné místo. Pošlete zprávu pro zahájení.",
+    "seatInviteTitle": "Připojte se k {course}",
+    "seatInviteYourCourse": "váš kurz",
+    "seatInviteEmailHint": "Použijte {email}, aby vás vaše třída našla.",
+    "seatInviteClaimed": "Jste v kurzu {course}.",
+    "seatInvitePendingApproval": "Čeká se na schválení vaším učitelem.",
+    "seatInviteDenied": "Váš učitel tento účet pro kurz neschválil. Stále můžete použít kód třídy.",
+    "yourTeacher": "Váš učitel",
+    "seatInviteNotLive": "Tato pozvánka již není k dispozici. Stále můžete použít kód třídy.",
+    "seatInviteAlreadyClaimed": "K tomuto kurzu jste se již připojili s jinou pozvánkou.",
+    "seatInviteFailed": "Pozvánku se nepodařilo otevřít. Zkuste to prosím později.",
     "subscriptionGracePeriodEndsOn": "Platba se nezdařila. Ochranná lhůta končí {date}",
     "changeBaseLanguageTitle": "Změnit základní jazyk?",
     "changeBaseLanguageDesc": "Nabídky a tlačítka aplikace se přepnou do jazyka {language}.",
@@ -10539,5 +10492,12 @@
     "noCanDoActivitiesYet": "Zatím jste pro toto {canDo} nedokončili žádnou aktivitu. Spusťte ji z vašeho kurzu.",
     "canDoNotInYourCourses": "Toto {canDo} není v žádném z vašich kurzů.",
     "currentCanDo": "Aktuální {canDo}",
-    "xpGainedTowardCanDo": "{xp} XP k tomuto {canDo}"
+    "xpGainedTowardCanDo": "{xp} XP k tomuto {canDo}",
+    "endActivityGoalsLeftTitle": "Ukončit aktivitu?",
+    "endActivityGoalsLeftMessage": "Některé z vašich cílů nejsou označeny jako splněné.",
+    "endActivityFinishedAllGoals": "Splnil(a) jsem všechny své cíle",
+    "endActivityJustEnd": "Prostě to ukončit",
+    "endActivityClaimFailed": "Nepodařilo se odeslat, že jste splnil(a) své cíle.",
+    "emptyCoursePlan": "Tento kurz zatím nemá žádné aktivity",
+    "practiceChooseAType": "Vyberte typ cvičení, kterým chcete začít"
 }

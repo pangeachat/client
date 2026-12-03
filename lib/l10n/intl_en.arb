@@ -3409,7 +3409,6 @@
     "defaultSubscription": "Pangea Chat Subscription",
     "freeTrial": "Free Trial",
     "total": "Total: ",
-    "noDataFound": "No data found",
     "bestCorrectionFeedback": "That's correct!",
     "distractorFeedback": "That's not quite right.",
     "bestAnswerFeedback": "That's correct!",
@@ -3656,9 +3655,7 @@
     "excelFile": "Excel",
     "fileType": "File type",
     "download": "Download",
-    "analyticsNotAvailable": "User analytics not available",
     "downloading": "Downloading...",
-    "failedFetchUserAnalytics": "Failed to download user analytics",
     "whatIsTheMorphTag": "What is the {morphologicalFeature} of '{wordForm}'?",
     "@whatIsTheMorphTag": {
         "type": "String",
@@ -4130,20 +4127,7 @@
     "unableToFindRoom": "No chat or course found with that code. Please try again.",
     "unableToJoinCourseError": "We couldn't add you to this course right now. Please try again, or ask your teacher.",
     "numCompletedActivities": "Number of completed activities",
-    "viewingAnalytics": "Viewing {visible}/{users} Analytics",
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "request": "Request",
-    "requestAll": "Request All",
     "confirmMessageUnpin": "Are you sure you want to unpin this message?",
     "pending": "Pending",
     "inactive": "Inactive",
@@ -4169,10 +4153,6 @@
     "activitySummaryError": "Activity summaries unavailable",
     "activitySummaryUpdateFailed": "This summary could not be updated.",
     "requestSummaries": "Request summaries",
-    "requestAccessTitle": "Request analytics access?",
-    "requestAccessDesc": "Would you like to request access to view participant analytics?\n\nIf participants agree, you will be able to view their:\n    • total vocabulary\n    • total grammar concepts\n    • total activity sessions completed\n    • the specific grammar concepts used, correctly and incorrectly\n\nYou will not be able to view their:\n    • messages in chats outside the course\n    • vocabulary list",
-    "analyticsInactiveTitle": "Requests to inactive users couldn’t be sent",
-    "analyticsInactiveDesc": "Inactive users who haven't logged in since this feature was introduced won't see your request.\n\nThe Request button will appear once they return. You can resend the request later by clicking the Request button under their name when it's available.",
     "accessRequestedTitle": "Analytics Access Request",
     "accessRequestedDesc": "Requesting admin(s): {admin} \n\nAdmins from “{space}” are requesting to view your learning analytics.\n\nIf you agree, They will be able to view your:\n    • total vocabulary\n    • total grammar concepts\n    • total activity sessions completed\n    • the specific grammar concepts used, correctly and incorrectly\n\nThey will not be able to view your:\n    • messages in chats outside the course\n    • vocabulary list",
     "@accessRequestedDesc": {
@@ -4408,6 +4388,10 @@
     "grammarFeedbackSubmittedDesc": "Thanks! The explanation has been updated based on your feedback.",
     "practiceTapABlank": "Tap a blank to fill it",
     "@practiceTapABlank": {},
+    "practiceChooseAType": "Choose a practice type to start",
+    "@practiceChooseAType": {
+        "description": "Under the barbell in message practice, before the learner has tapped one of the practice type buttons (listen, grammar, meaning, image) above the message."
+    },
     "practiceListeningPrompt": "Which one says ‘{word}’?",
     "@practiceListeningPrompt": {
         "placeholders": {
@@ -5176,6 +5160,11 @@
     },
     "suggestion": "Pick the best Suggestion",
     "completeActivityButton": "I'm done!",
+    "endActivityGoalsLeftTitle": "End the activity?",
+    "endActivityGoalsLeftMessage": "Some of your goals aren't marked as done.",
+    "endActivityFinishedAllGoals": "I finished all my goals",
+    "endActivityJustEnd": "Just end it",
+    "endActivityClaimFailed": "We couldn't send that you finished your goals.",
     "activityActions": "Activity actions",
     "shorterName": "Please limit name length to 50 characters or fewer.",
     "enterAName": "Please enter a name.",
@@ -5185,7 +5174,6 @@
     "gotIt": "Got it!",
     "chatDownloadDesc": "Downloads the full message history, including sender, date sent, original message, sent message, and use type.",
     "analyticsDownloadDesc": "Downloads personal vocab and grammar analytics for the selected language.",
-    "courseAnalyticsDownloadDesc": "Downloads the lemma and grammar usage in the selected language for all course participants with shared analytics.",
     "suggestMobileDesc": "Get the Pangea Chat app to receive notifications!",
     "suggestMobileSignInSameAccount": "Then sign in to the app with this account.",
     "cefrLevelMatch": "This course matches your language level",
@@ -5352,6 +5340,7 @@
     "missingCourseOutline": "This course is no longer available",
     "askTeacherForNewCourse": "Ask your teacher to choose a new course.",
     "pickNewCoursePlan": "Pick a new course plan.",
+    "emptyCoursePlan": "This course has no activities yet",
     "welcome": "Welcome",
     "courseRequest": "Course request",
     "onboarding": "Onboarding",
@@ -6339,6 +6328,61 @@
                 "type": "String"
             }
         }
+    },
+    "seatInviteTitle": "Join {course}",
+    "@seatInviteTitle": {
+        "description": "Heading of the seat invitation card on the sign-up and login pages and of the confirmation, naming the course the student was invited to.",
+        "placeholders": {
+            "course": {
+                "type": "String"
+            }
+        }
+    },
+    "seatInviteYourCourse": "your course",
+    "@seatInviteYourCourse": {
+        "description": "Stands in for the course name in seat invitation messages when the name is unknown."
+    },
+    "seatInviteEmailHint": "Use {email} so your class finds you.",
+    "@seatInviteEmailHint": {
+        "description": "Line on the seat invitation card. The placeholder is a masked email address such as a***@school.edu, never the full address.",
+        "placeholders": {
+            "email": {
+                "type": "String"
+            }
+        }
+    },
+    "seatInviteClaimed": "You're in {course}.",
+    "@seatInviteClaimed": {
+        "description": "Shown after a student opens their course invitation and it is claimed.",
+        "placeholders": {
+            "course": {
+                "type": "String"
+            }
+        }
+    },
+    "seatInvitePendingApproval": "Waiting for your teacher to approve.",
+    "@seatInvitePendingApproval": {
+        "description": "Shown after a student opens a course invitation with an account whose email does not match it, so the teacher must approve."
+    },
+    "seatInviteDenied": "Your teacher didn't approve this account for the course. You can still use the class code.",
+    "@seatInviteDenied": {
+        "description": "Shown when a student confirms an invitation their teacher has declined for this account."
+    },
+    "yourTeacher": "Your teacher",
+    "@yourTeacher": {
+        "description": "On the onboarding page after joining a course, the card for the course's teacher. It names no one, because the course may have several teachers and the app cannot tell which one invited the student."
+    },
+    "seatInviteNotLive": "This invitation is no longer available. You can still use the class code.",
+    "@seatInviteNotLive": {
+        "description": "Shown when a course invitation was withdrawn or already used."
+    },
+    "seatInviteAlreadyClaimed": "You already joined this course with another invitation.",
+    "@seatInviteAlreadyClaimed": {
+        "description": "Shown when the account already holds an invitation in that course."
+    },
+    "seatInviteFailed": "We couldn't open the invitation. Please try again later.",
+    "@seatInviteFailed": {
+        "description": "Shown when opening a course invitation fails unexpectedly."
     },
     "analyticsSharedOnJoin": "Your teachers in {course} can now see your learning progress.",
     "@analyticsSharedOnJoin": {

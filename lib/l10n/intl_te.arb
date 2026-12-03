@@ -974,7 +974,6 @@
     "defaultSubscription": "పాంజియా చాట్ సబ్‌స్క్రిప్షన్",
     "freeTrial": "ఉచిత ట్రయల్",
     "total": "మొత్తం: ",
-    "noDataFound": "డేటా కనుగొనబడలేదు",
     "bestCorrectionFeedback": "అది సరిగ్గా ఉంది!",
     "distractorFeedback": "అది సరిగ్గా కాదు.",
     "bestAnswerFeedback": "అది సరైనది!",
@@ -1090,9 +1089,7 @@
     "excelFile": "ఎక్సెల్",
     "fileType": "ఫైల్ రకం",
     "download": "డౌన్లోడ్ చేయండి",
-    "analyticsNotAvailable": "వినియోగదారు విశ్లేషణలు అందుబాటులో లేవు",
     "downloading": "డౌన్లోడ్ అవుతోంది...",
-    "failedFetchUserAnalytics": "వినియోగదారుల విశ్లేషణలను డౌన్లోడ్ చేయడంలో విఫలమైంది",
     "whatIsTheMorphTag": "'{wordForm}' యొక్క {morphologicalFeature} ఏమిటి?",
     "dataAvailable": "డేటా అందుబాటులో ఉంది",
     "available": "అందుబాటులో ఉంది",
@@ -1224,9 +1221,7 @@
     "check": "తనిఖీ చేయండి",
     "unableToFindRoom": "ఆ కోడ్‌తో చాట్ లేదా కోర్సు కనుగొనబడలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.",
     "numCompletedActivities": "పూర్తయిన క్రియల సంఖ్య",
-    "viewingAnalytics": "{visible}/{users} విశ్లేషణలను చూస్తున్నది",
     "request": "అభ్యర్థన",
-    "requestAll": "అన్ని అభ్యర్థనలు",
     "confirmMessageUnpin": "మీరు ఈ సందేశాన్ని అన్‌పిన్ చేయాలనుకుంటున్నారా?",
     "pending": "వేచి ఉంది",
     "inactive": "చురుకైనది కాదు",
@@ -1234,10 +1229,6 @@
     "finishedTheActivity": "🎯 {username} ఈ కార్యకలాపాన్ని ముగించారు",
     "activitySummaryError": "కార్యకలాప సారాంశాలు అందుబాటులో లేవు",
     "requestSummaries": "సారాంశాలను అభ్యర్థించండి",
-    "requestAccessTitle": "విశ్లేషణ యాక్సెస్‌ను అభ్యర్థించాలా?",
-    "requestAccessDesc": "పాల్గొనేవారి విశ్లేషణలను చూడటానికి యాక్సెస్ కోరాలనుకుంటున్నారా?\n\nపాల్గొనేవారు అంగీకరిస్తే, ఈ కోర్సు అడ్మిన్స్ వారి వీక్షణ సాధ్యమవుతుంది:\n    • మొత్తం పదజాలం\n    • మొత్తం వ్యాకరణ భావనలు\n    • మొత్తం కార్యకలాప సెషన్లు పూర్తి చేయబడినవి\n    • ఉపయోగించిన, సరిగా మరియు తప్పుగా ఉన్న ప్రత్యేక వ్యాకరణ భావనలు\n\nఅవి వీక్షించలేవు:\n    • కోర్సు వెలుపల చాట్ సందేశాలు\n    • పదజాల జాబితా",
-    "analyticsInactiveTitle": "చర్యలేని వినియోగదారులకు అభ్యర్థనలు పంపలేరు",
-    "analyticsInactiveDesc": "ఈ ఫీచర్ ప్రవేశపెట్టినప్పటి నుండి లాగిన్ కాలేదని చర్యలేని వినియోగదారులు మీ అభ్యర్థనను చూడలేరు.\n\nవారు తిరిగి వచ్చినప్పుడు, రిక్వెస్ట్ బటన్ కనిపిస్తుంది. అందుబాటులో ఉన్నప్పుడు వారి పేరుపై క్లిక్ చేసి మీరు తర్వాత కూడా అభ్యర్థనను పంపవచ్చు.",
     "accessRequestedTitle": "విశ్లేషణ యాక్సెస్ అభ్యర్థన",
     "accessRequestedDesc": "అభ్యర్థిస్తున్న యాజమాన్యాలు: {admin} \n\n“{space}” నుండి యాజమాన్యాలు మీ అభ్యాస విశ్లేషణలను చూడటానికి అభ్యర్థిస్తున్నారు.\n\nమీరు అంగీకరిస్తే, వారు మీ:\n    • మొత్తం పదకోశం\n    • మొత్తం వ్యాకరణ భావనలు\n    • పూర్తి చేసిన మొత్తం కార్యకలాప సెషన్లు\n    • సరైన మరియు తప్పు గా ఉపయోగించిన ప్రత్యేక వ్యాకరణ భావనలు చూడగలరు\n\nవారు మీ:\n    • కోర్సు వెలుపల చాట్లలో సందేశాలను చూడలేరు\n    • పదకోశ జాబితా",
     "adminRequestedAccess": "అడ్మిన్లు మీ విశ్లేషణలను చూడాలని కోరారు.",
@@ -1315,7 +1306,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-11-12 09:04:27.241095",
+    "@@last_modified": "2026-12-02 11:48:57.676485",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -5655,10 +5646,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -6149,15 +6136,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6716,22 +6695,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6764,22 +6728,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9789,16 +9737,11 @@
     },
     "chatDownloadDesc": "సంపూర్ణ సందేశ చరిత్రను డౌన్‌లోడ్ చేస్తుంది, పంపినవాడు, పంపిన తేదీ, అసలు సందేశం, పంపిన సందేశం మరియు ఉపయోగం రకం సహా.",
     "analyticsDownloadDesc": "ఎంచుకున్న భాష కోసం వ్యక్తిగత పదకోశ మరియు వ్యాకరణ విశ్లేషణలను డౌన్‌లోడ్ చేస్తుంది.",
-    "courseAnalyticsDownloadDesc": "సाझా విశ్లేషణలతో అన్ని కోర్సు పాల్గొనేవారికి ఎంచుకున్న భాషలో లెమ్మా మరియు వ్యాకరణ వినియోగాన్ని డౌన్‌లోడ్ చేస్తుంది.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10960,6 +10903,16 @@
     "keepWaiting": "వేచి ఉండండి",
     "botTookSeatAfterAnHour": "ఈ సెషన్ ఒక గంట పాటు తెరిచి ఉంది, కాబట్టి పాంగియా బాట్ ఖాళీ స్థానాన్ని తీసుకుంది.",
     "botTookSeatAfterADay": "ఈ సెషన్ ఒక రోజుకు పైగా తెరిచి ఉంది, కాబట్టి పాంగియా బాట్ ఖాళీ స్థానాన్ని తీసుకుంది. ప్రారంభించడానికి సందేశం పంపండి.",
+    "seatInviteTitle": "{course}లో చేరండి",
+    "seatInviteYourCourse": "మీ కోర్సు",
+    "seatInviteEmailHint": "మీ తరగతి మిమ్మల్ని కనుగొనడానికి {email}ని ఉపయోగించండి.",
+    "seatInviteClaimed": "మీరు {course}లో ఉన్నారు.",
+    "seatInvitePendingApproval": "మీ ఉపాధ్యాయుడు ఆమోదించడానికి వేచి ఉంది.",
+    "seatInviteDenied": "మీ ఉపాధ్యాయుడు ఈ ఖాతాను కోర్సు కోసం ఆమోదించలేదు. మీరు ఇప్పటికీ క్లాస్ కోడ్‌ను ఉపయోగించవచ్చు.",
+    "yourTeacher": "మీ ఉపాధ్యాయుడు",
+    "seatInviteNotLive": "ఈ ఆహ్వానం ఇకపై అందుబాటులో లేదు. మీరు ఇప్పటికీ క్లాస్ కోడ్‌ను ఉపయోగించవచ్చు.",
+    "seatInviteAlreadyClaimed": "మీరు ఇప్పటికే మరొక ఆహ్వానంతో ఈ కోర్సులో చేరారు.",
+    "seatInviteFailed": "మేము ఆహ్వానాన్ని తెరవలేకపోయాము. దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి.",
     "subscriptionGracePeriodEndsOn": "చెల్లింపు విఫలమైంది. గ్రేస్ పీరియడ్ {date}న ముగుస్తుంది",
     "changeBaseLanguageTitle": "ప్రాథమిక భాషను మార్చాలా?",
     "changeBaseLanguageDesc": "యాప్ మెనూలు మరియు బటన్‌లు {language}కి మారుతాయి.",
@@ -10995,5 +10948,12 @@
     "noCanDoActivitiesYet": "మీరు ఇంకా ఈ {canDo} కోసం ఒక కార్యాచరణను పూర్తి చేయలేదు. మీ కోర్సు నుండి ఒకదాన్ని ప్రారంభించండి.",
     "canDoNotInYourCourses": "ఈ {canDo} మీ కోర్సులలో దేనిలోనూ లేదు.",
     "currentCanDo": "ప్రస్తుత {canDo}",
-    "xpGainedTowardCanDo": "ఈ {canDo} కోసం {xp} XP"
+    "xpGainedTowardCanDo": "ఈ {canDo} కోసం {xp} XP",
+    "endActivityGoalsLeftTitle": "కార్యకలాపాన్ని ముగించాలా?",
+    "endActivityGoalsLeftMessage": "మీ లక్ష్యాలలో కొన్ని పూర్తయ్యాయని గుర్తించబడలేదు.",
+    "endActivityFinishedAllGoals": "నేను నా లక్ష్యాలన్నింటినీ పూర్తి చేశాను",
+    "endActivityJustEnd": "ముగించండి",
+    "endActivityClaimFailed": "మీరు మీ లక్ష్యాలను పూర్తి చేశారని మేము పంపలేకపోయాము.",
+    "emptyCoursePlan": "ఈ కోర్సులో ఇంకా కార్యకలాపాలు లేవు",
+    "practiceChooseAType": "ప్రారంభించడానికి ఒక అభ్యాస రకాన్ని ఎంచుకోండి"
 }

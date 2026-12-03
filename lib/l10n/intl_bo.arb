@@ -2629,7 +2629,6 @@
     "defaultSubscription": "پانجیا چیٹ سبسکرپشن",
     "freeTrial": "مفت آزمائش",
     "total": "کل: ",
-    "noDataFound": "کوئی ڈیٹا نہیں ملا",
     "reportToTeacher": "ཁྱེད་ཀྱང་འདི་ལ་འགྱོ་སྤྱོད་འདི་ལ་གནང་བ་སྤྱོད་ཀྱི་རེད།",
     "trialExpiration": "ཁྱེད་ཀྱང་གནང་བའི་སྤྱི་ཚེས {expiration} ལ་སྟེང་འགྱོའི་ཡོད།",
     "freeTrialDesc": "གསར་བའི་རོགས་མིང་ཚོས་སྤྱི་ཚེས་དུས་སུ་གནང་བའི་སྤྱི་ཚེས་གཅིག་ལ་སྤྱོད་ཚུལ།",
@@ -2722,9 +2721,7 @@
     "excelFile": "Excel",
     "fileType": "ཡིག་ཆ།",
     "download": "རེལ་འཁོད།",
-    "analyticsNotAvailable": "བཀོད་རིམ་ལས་བརྗེ་མི་འདུག",
     "downloading": "རེལ་འཁོད་ནས་ལེན་པ།...",
-    "failedFetchUserAnalytics": "བཀོད་རིམ་ལས་བརྗེ་མི་འབད་ནས་བརྗེ་འབྱེད་མི་འདུག",
     "whatIsTheMorphTag": "‘{wordForm}’གི {morphologicalFeature}་ག་རེ་ཡོད།",
     "dataAvailable": "དོན་ཚན་ལས་བརྗེ་འབད་ཡོད།",
     "available": "ཡོད།",
@@ -2835,9 +2832,7 @@
     "check": "བརྟེན་འབད།",
     "unableToFindRoom": "དེ་ལ་ལོག་འཇུག་གི་ཁོངས་སུ་མེད། ཁྱེད་རང་ལ་ལོག་འཇུག་འབད་དེ་ལས་འགྱོ་གི་ཡོད།",
     "numCompletedActivities": "ལེན་འབད་ཡོད་པའི་ལས་ཀ་གྲངས།",
-    "viewingAnalytics": "ལག་ལེན་ {visible}/{users} རྣམ་པར་སྟོན།",
     "request": "རྒྱུན་རིམ།",
-    "requestAll": "ཚོད་རྒྱུན་རིམ།",
     "confirmMessageUnpin": "ཁྱེད་རང་ཚེས་བརྗེ་བརྗོད་འབད་དེ་ལ་མི་འདུག་གི་ཡོད་པས།",
     "pending": "དབྱར་བ",
     "inactive": "མིན་ལུས་",
@@ -2845,10 +2840,6 @@
     "finishedTheActivity": "🎯 {username} འདི་ལ་སྤྱོད་འདུག",
     "activitySummaryError": "ལས་ཀ་རྒྱབ་སྤྱོད་འབད་མི་ཚུལ།",
     "requestSummaries": "ལོག་ལ་དབྱར་བ་འདི་ལ་བཀོད་རོགས།",
-    "requestAccessTitle": "Bisa minta akses analitik?",
-    "requestAccessDesc": "ཁྱེད་ཀྱིས་སྤྱོད་ལམ་གཟིགས་སྤྱོད་འདུག་ལ་ལོག་འགྱོ་བའི་ལས་ཀ་ལ་བཀོད་རོགས་འདི་ལ་དབྱར་བ་འདི་ལ་བཀོད་རོགས།\n\nལོག་ལ་སྤྱོད་ལམ་གཟིགས་སྤྱོད་འདུག་ན་ལོག་འགྱོ་བར་བརྗེ་བ་ཡིན། ཁྱེད་ཀྱིས་ལོག་འགྱོ་བར་བརྗེ་བ་འབད་ན་ལོག་འགྱོ་བར་བརྗེ་བ་ལ་ལོག་འགྱོ།",
-    "analyticsInactiveTitle": "ལོག་འགྱོ་བའི་ལས་ཀ་མེད་པའི་ལོག་ལ་འབད་མི་ཚུལ།",
-    "analyticsInactiveDesc": "ལོག་འགྱོ་བའི་ལས་ཀ་མེད་པའི་ལོག་ལ་ལོག་འགྱོ་བར་བརྗེ་བ་མེད་པས།\n\nལོག་འགྱོ་འབད་འདི་ལ་ལོག་འགྱོ་བར་བརྗེ་བ་ལ་ལོག་འགྱོ། ཁྱེད་ཀྱིས་ལོག་འགྱོ་བར་བརྗེ་བ་འབད་ན་ལོག་འགྱོ་བར་བརྗེ་བ་ལ་ལོག་འགྱོ།",
     "accessRequestedTitle": "ᠪᠠᠢᠯᠠᠭᠤᠯᠤ ᠪᠠᠢᠯᠠᠭᠤᠯᠤ ᠪᠠᠢᠯᠠᠭᠤᠯᠤ ᠪᠠᠢᠯᠠᠭᠤᠯᠤ",
     "accessRequestedDesc": "Meminta admin(s): {admin} \n\nAdmin dari “{space}” meminta untuk melihat analitik pembelajaran Anda.\n\nJika Anda setuju, mereka akan dapat melihat:\n    • total kosakata\n    • total konsep tata bahasa\n    • total sesi aktivitas yang diselesaikan\n    • konsep tata bahasa spesifik yang digunakan, dengan benar dan salah\n\nMereka tidak akan dapat melihat:\n    • pesan di obrolan di luar kursus\n    • daftar kosakata",
     "adminRequestedAccess": "ᠪᠠᠢᠯᠠᠭᠤᠯᠤ ᠪᠠᠢᠯᠠᠭᠤᠯᠤ ᠪᠠᠢᠯᠠᠭᠤᠯᠤ ᠪᠠᠢᠯᠠᠭᠤᠯᠤ ᠪᠠᠢᠯᠠᠭᠤᠯᠤ ᠪᠠᠢᠯᠠᠭᠤᠯᠤ ᠪᠠᠢᠯᠠᠭᠤᠯᠤ ᠪᠠᠢᠯᠠᠭᠤᠯᠤ",
@@ -2906,7 +2897,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-11-12 09:03:56.737365",
+    "@@last_modified": "2026-12-02 11:48:48.896361",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -4908,10 +4899,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@reportToTeacher": {
         "type": "String",
         "placeholders": {}
@@ -5306,15 +5293,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5785,22 +5764,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -5833,22 +5797,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8454,16 +8402,11 @@
     },
     "chatDownloadDesc": "Downloads the full message history, including sender, date sent, original message, sent message, and use type.",
     "analyticsDownloadDesc": "Downloads personal vocab and grammar analytics for the selected language.",
-    "courseAnalyticsDownloadDesc": "Downloads the lemma and grammar usage in the selected language for all course participants with shared analytics.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9625,6 +9568,16 @@
     "keepWaiting": "མུ་མཐུད་ནས་སྒུག་པ།",
     "botTookSeatAfterAnHour": "འདིའི་ལས་དུས་ཆུ་ཚོད་གཅིག་རིང་ཁ་ཕྱེ་ནས་ཡོད་པས་ Pangea Bot གྱིས་སྟོང་པ་ཡོད་པའི་གནས་དེ་བླངས་སོང་།",
     "botTookSeatAfterADay": "འདིའི་ལས་དུས་ཉིན་གཅིག་ལྷག་རིང་ཁ་ཕྱེ་ནས་ཡོད་པས་ Pangea Bot གྱིས་སྟོང་པ་ཡོད་པའི་གནས་དེ་བླངས་སོང་། འགོ་འཛུགས་ཆེད་འཕྲིན་ཐུང་ཞིག་བསྐུར་རོགས།",
+    "seatInviteTitle": "{course} ནང་མཉམ་ཞུགས་བྱེད་པ།",
+    "seatInviteYourCourse": "ཁྱེད་ཀྱི་སློབ་ཚན།",
+    "seatInviteEmailHint": "ཁྱེད་ཀྱི་འཛིན་གྲྭས་ཁྱེད་རང་རྙེད་པ་ཡོང་ཆེད་ {email} བེད་སྤྱོད་གནང་།",
+    "seatInviteClaimed": "ཁྱེད་རང་ {course} ནང་ཡོད།",
+    "seatInvitePendingApproval": "ཁྱེད་ཀྱི་དགེ་རྒན་གྱིས་ཆོག་མཆན་སྒུག་བཞིན་ཡོད།",
+    "seatInviteDenied": "ཁྱེད་ཀྱི་དགེ་རྒན་གྱིས་སློབ་ཚན་འདིའི་ཆེད་དུ་རྩིས་འཛིན་འདིར་ཆོག་མཆན་མ་གནང་། ཁྱེད་ཀྱིས་ད་དུང་འཛིན་གྲྭའི་ཨང་གྲངས་བེད་སྤྱོད་བྱེད་ཆོག",
+    "yourTeacher": "ཁྱེད་ཀྱི་དགེ་རྒན།",
+    "seatInviteNotLive": "མགྲོན་ཤོག་འདི་ད་ཆ་མེད། ཁྱེད་ཀྱིས་ད་དུང་འཛིན་གྲྭའི་ཨང་གྲངས་བེད་སྤྱོད་བྱེད་ཆོག",
+    "seatInviteAlreadyClaimed": "ཁྱེད་ཀྱིས་མགྲོན་ཤོག་གཞན་ཞིག་བརྒྱུད་ནས་སློབ་ཚན་འདིར་མཉམ་ཞུགས་ཟིན་པ་རེད།",
+    "seatInviteFailed": "ང་ཚོས་མགྲོན་ཤོག་འདི་ཁ་ཕྱེ་མ་ཐུབ། རྗེས་སུ་བསྐྱར་དུ་ཚོད་ལྟ་གནང་རོགས།",
     "subscriptionGracePeriodEndsOn": "གློག་འཕྲིན་གྱི་དངུལ་འབབ་མ་འབྱོར། བར་བརྒལ་གྱི་དུས་ཡུན་ཚར་བའི་ཉིན་གྲངས་ནི་ {date} ཡིན།",
     "changeBaseLanguageTitle": "གཞི་རྩའི་སྐད་ཡིག་བསྒྱུར་རམ།",
     "changeBaseLanguageDesc": "མཉེན་ཆས་ཀྱི་འདེམས་ཐོ་དང་ බොར་མར་ {language} ལ་བསྒྱུར་ངེས།",
@@ -9660,5 +9613,12 @@
     "noCanDoActivitiesYet": "You haven't completed an activity for this {canDo} yet. Start one from your course.",
     "canDoNotInYourCourses": "This {canDo} isn't in any of your courses.",
     "currentCanDo": "Current {canDo}",
-    "xpGainedTowardCanDo": "{xp} XP toward this {canDo}"
+    "xpGainedTowardCanDo": "{xp} XP toward this {canDo}",
+    "endActivityGoalsLeftTitle": "བྱ་བ་མཇུག་བསྒྲིལ་ལམ།",
+    "endActivityGoalsLeftMessage": "ཁྱེད་ཀྱི་དམིགས་ཡུལ་འགའ་ཞིག་ད་དུང་མཇུག་མ་བསྒྲིལ་འདུག",
+    "endActivityFinishedAllGoals": "ངའི་དམིགས་ཡུལ་ཚང་མ་མཇུག་བསྒྲིལ་ཚར།",
+    "endActivityJustEnd": "མཇུག་བསྒྲིལ་ཙམ་བྱོས།",
+    "endActivityClaimFailed": "ཁྱེད་ཀྱིས་དམིགས་ཡུལ་ཚང་མ་མཇུག་བསྒྲིལ་བའི་གནས་ཚུལ་དེ་ང་ཚོས་བསྐུར་མ་ཐུབ།",
+    "emptyCoursePlan": "སློབ་ཚན་འདིར་ད་དུང་བྱེད་སྒོ་གང་ཡང་མི་འདུག",
+    "practiceChooseAType": "སྦྱོང་བརྡར་གྱི་རིགས་ཤིག་འདེམས་ནས་འགོ་འཛུགས་བྱེད་དགོས།"
 }

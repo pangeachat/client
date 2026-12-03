@@ -1587,7 +1587,6 @@
     "defaultSubscription": "Pangea Chat გამოწერა",
     "freeTrial": "უფასო საცდელი პერიოდი",
     "total": "სულ: ",
-    "noDataFound": "მონაცემები არ მოიძებნა",
     "bestCorrectionFeedback": "ეს სწორია!",
     "distractorFeedback": "ეს არ არის ზუსტად სწორი.",
     "bestAnswerFeedback": "ეს სწორია!",
@@ -1703,9 +1702,7 @@
     "excelFile": "Excel",
     "fileType": "ფაილის ტიპი",
     "download": "ჩამოტვირთვა",
-    "analyticsNotAvailable": "მომხმარებლის ანალიტიკა ხელმისაწვდომი არაა",
     "downloading": "ჩამოტვირთვა...",
-    "failedFetchUserAnalytics": "მომხმარებლის ანალიტიკის ჩამოტვირთვა ვერ მოხერხდა",
     "whatIsTheMorphTag": "რა არის {morphologicalFeature} '{wordForm}'-ის?",
     "dataAvailable": "მონაცემების ხელმისაწვდომობა",
     "available": "ხელმისაწვდომია",
@@ -1837,9 +1834,7 @@
     "check": "შემოწმება",
     "unableToFindRoom": "ამ კოდით ვერ მოიძებნა ჩატი ან კურსი. სცადეთ თავიდან.",
     "numCompletedActivities": "შესრულებული აქტივობების რაოდენობა",
-    "viewingAnalytics": "დათვალიერება {visible}/{users} ანალიტიკის",
     "request": "მოთხოვნა",
-    "requestAll": "მოთხოვნა ყველა",
     "confirmMessageUnpin": "დარწმუნებული ხართ, რომ გსურთ ამ შეტყობინების განთავსების გაუქმება?",
     "pending": "მოლოდინში",
     "inactive": "არაქტიული",
@@ -1847,10 +1842,6 @@
     "finishedTheActivity": "🎯 {username} დასრულდა ეს აქტივობა",
     "activitySummaryError": "აქტივობის მიმოხილვები ხელმისაწვდომი არაა",
     "requestSummaries": "მოთხოვნა მიმოხილვებისთვის",
-    "requestAccessTitle": "ანალიტიკის წვდომის მოთხოვნა?",
-    "requestAccessDesc": "გსურთ მიიღოთ დაშვება მონაწილეთა ანალიტიკის სანახავად?\n\nთუ მონაწილეები თანხმდებიან, ამ კურსის ადმინისტრატორები შეძლებენ ნახონ მათ:\n    • საერთო ლექსიკონი\n    • საერთო გრამატიკის კონცეპტები\n    • დასრულებული აქტივობის სესიონები\n    • გამოყენებული, სწორად და არასწორად გრამატიკის კონცეპტები\n\nისინი ვერ შეძლებენ ნახონ:\n    • შეტყობინებები ჩატებში კურსის გარეთ\n    • ლექსიკონის სია",
-    "analyticsInactiveTitle": "მოთხოვნები არაქტიურ მომხმარებლებს ვერ გაიგზავნება",
-    "analyticsInactiveDesc": "არაქტიური მომხმარებლები, რომლებიც ამ ფუნქციის გამოჩენის შემდეგ არ შესულან, თქვენი მოთხოვნა ვერ იხილავენ.\n\nმოთხოვნის ღილაკი გამოჩნდება, როდესაც ისინი დაბრუნდებიან. შეგიძლიათ მოგვიანებით ისევ გამოაგზავნოთ მოთხოვნა მათი სახელის ქვეშ არსებული ღილაკის დაჭერით, როდესაც ის ხელმისაწვდომია.",
     "accessRequestedTitle": "ანალიტიკის დაშვების მოთხოვნა",
     "accessRequestedDesc": "მოთხოვნა ადმინისტრატორ(ებ)ისთვის: {admin} \n\n„{space}“-დან ადმინისტრატორები ითხოვენ თქვენი სასწავლო ანალიტიკის ნახვას.\n\nთუ თანახმა ხართ, ისინი შეძლებენ თქვენი:\n    • საერთო ლექსიკის\n    • საერთო გრამატიკული კონცეფციების\n    • დასრულებული აქტივობის სესიების\n    • გამოყენებული კონკრეტული გრამატიკული კონცეფციების, სწორად და არასწორად\n\nისინი ვერ შეძლებენ თქვენი:\n    • შეტყობინებების ნახვას კურსის გარეთ\n    • ლექსიკის სიას",
     "adminRequestedAccess": "ადმინისტრატორებმა მოითხოვეს თქვენი ანალიტიკის ნახვა.",
@@ -1928,7 +1919,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-11-12 09:04:09.799060",
+    "@@last_modified": "2026-12-02 11:48:52.987277",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -5605,10 +5596,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -6099,15 +6086,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6666,22 +6645,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6714,22 +6678,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9739,7 +9687,6 @@
     },
     "chatDownloadDesc": "წერს სრულ შეტყობინების ისტორიას, მათ შორის გამგზავნს, გაგზავნის თარიღს, ორიგინალურ შეტყობინებას, გაგზავნილ შეტყობინებას და გამოყენების ტიპს.",
     "analyticsDownloadDesc": "წერს პირად ლექსიკასა და გრამატიკის ანალიტიკას არჩეული ენისთვის.",
-    "courseAnalyticsDownloadDesc": "წერს ლემას და გრამატიკის გამოყენებას არჩეული ენისთვის ყველა კურსის მონაწილისთვის გაზიარებული ანალიტიკით.",
     "cefrLevelMatch": "ეს კურსი შეესაბამება თქვენს ენობრივ დონეს",
     "cefrLevelBelow": "ეს კურსი არის თქვენი ენობრივი დონის ქვემოთ.",
     "cefrLevelAbove": "ეს კურსი არის თქვენი ენობრივი დონის ზემოთ.",
@@ -9748,10 +9695,6 @@
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10910,6 +10853,16 @@
     "keepWaiting": "გააგრძელეთ ლოდინი",
     "botTookSeatAfterAnHour": "ეს სესია ერთი საათის განმავლობაში ღია იყო, ამიტომ Pangea Bot-მა დაიკავა თავისუფალი ადგილი.",
     "botTookSeatAfterADay": "ეს სესია ერთ დღეზე მეტხანს იყო ღია, ამიტომ Pangea Bot-მა დაიკავა თავისუფალი ადგილი. გასააქტიურებლად გაგზავნეთ შეტყობინება.",
+    "seatInviteTitle": "შემოუერთდით {course}-ს",
+    "seatInviteYourCourse": "თქვენს კურსს",
+    "seatInviteEmailHint": "გამოიყენეთ {email}, რათა თქვენმა კლასმა გიპოვოთ.",
+    "seatInviteClaimed": "თქვენ ხართ {course}-ში.",
+    "seatInvitePendingApproval": "თქვენი მასწავლებლის თანხმობას ელოდება.",
+    "seatInviteDenied": "თქვენმა მასწავლებელმა არ დაამტკიცა ეს ანგარიში კურსისთვის. თქვენ კვლავ შეგიძლიათ გამოიყენოთ კლასის კოდი.",
+    "yourTeacher": "თქვენი მასწავლებელი",
+    "seatInviteNotLive": "ეს მოწვევა აღარ არის ხელმისაწვდომი. თქვენ კვლავ შეგიძლიათ გამოიყენოთ კლასის კოდი.",
+    "seatInviteAlreadyClaimed": "თქვენ უკვე შეუერთდით ამ კურსს სხვა მოწვევით.",
+    "seatInviteFailed": "მოწვევის გახსნა ვერ მოხერხდა. გთხოვთ, სცადოთ მოგვიანებით.",
     "subscriptionGracePeriodEndsOn": "გადახდა ვერ განხორციელდა. საშეღავათო პერიოდი სრულდება {date}-ზე",
     "changeBaseLanguageTitle": "ძირითადი ენის შეცვლა?",
     "changeBaseLanguageDesc": "აპლიკაციის მენიუები და ღილაკები შეიცვლება {language}-ზე.",
@@ -10945,5 +10898,12 @@
     "noCanDoActivitiesYet": "თქვენ ჯერ არ დაგისრულებიათ აქტივობა ამ {canDo}-სთვის. დაიწყეთ ერთი თქვენი კურსიდან.",
     "canDoNotInYourCourses": "ეს {canDo} არ არის თქვენს არცერთ კურსში.",
     "currentCanDo": "მიმდინარე {canDo}",
-    "xpGainedTowardCanDo": "{xp} XP ამ {canDo}-სკენ"
+    "xpGainedTowardCanDo": "{xp} XP ამ {canDo}-სკენ",
+    "endActivityGoalsLeftTitle": "აქტივობის დასრულება?",
+    "endActivityGoalsLeftMessage": "ზოგიერთი მიზანი არ არის მონიშნული, როგორც შესრულებული.",
+    "endActivityFinishedAllGoals": "ყველა მიზანი შევასრულე",
+    "endActivityJustEnd": "უბრალოდ დასრულება",
+    "endActivityClaimFailed": "ვერ გავაგზავნეთ ინფორმაცია, რომ თქვენი მიზნები შესრულებულია.",
+    "emptyCoursePlan": "ამ კურსს ჯერ არ აქვს აქტივობები",
+    "practiceChooseAType": "პრაქტიკის დასაწყებად აირჩიეთ ტიპი"
 }

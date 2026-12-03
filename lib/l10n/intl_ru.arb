@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-11-12 09:04:22.102416",
+    "@@last_modified": "2026-12-02 11:48:55.918907",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -3769,7 +3769,6 @@
     "defaultSubscription": "Подписка Pangea Chat",
     "freeTrial": "Бесплатный пробный период",
     "total": "Итого: ",
-    "noDataFound": "Данные не найдены",
     "blurMeansTranslateTitle": "Почему сообщение размыто?",
     "blurMeansTranslateBody": "Когда включен режим погружения, сообщения, отправленные на вашем основном языке, будут размыты, пока Pangea Bot переводит их на ваш целевой язык. Режим погружения можно включать и выключать в настройках отдельного курса и профиля.",
     "bestCorrectionFeedback": "Это правильно!",
@@ -3906,9 +3905,7 @@
     "excelFile": "Excel",
     "fileType": "Тип файла",
     "download": "Скачать",
-    "analyticsNotAvailable": "Аналитика пользователя недоступна",
     "downloading": "Загрузка...",
-    "failedFetchUserAnalytics": "Не удалось загрузить аналитику пользователя",
     "downloadComplete": "Загрузка завершена!",
     "whatIsTheMorphTag": "Что такое {morphologicalFeature} для '{wordForm}'?",
     "dataAvailable": "Доступность данных",
@@ -4051,9 +4048,7 @@
     "check": "Проверить",
     "unableToFindRoom": "Чат или курс с этим кодом не найден. Пожалуйста, попробуйте снова.",
     "numCompletedActivities": "Количество завершённых активностей",
-    "viewingAnalytics": "Просмотр аналитики {visible}/{users}",
     "request": "Запрос",
-    "requestAll": "Запросить всё",
     "confirmMessageUnpin": "Вы уверены, что хотите открепить это сообщение?",
     "pending": "В ожидании",
     "inactive": "Неактивно",
@@ -4062,10 +4057,6 @@
     "archiveToAnalytics": "Добавить в мои завершённые активности",
     "activitySummaryError": "Сводки по активности недоступны",
     "requestSummaries": "Запросить сводки",
-    "requestAccessTitle": "Запросить доступ к аналитике?",
-    "requestAccessDesc": "Хотите запросить доступ к просмотру аналитики участников?\n\nЕсли участники согласятся, администраторы этого курса смогут видеть:\n    • общий словарный запас\n    • общие грамматические концепции\n    • общее количество завершённых сессий\n    • конкретные грамматические концепции, использованные правильно и неправильно\n\nОни не смогут видеть:\n    • сообщения в чатах вне курса\n    • список словарных запасов",
-    "analyticsInactiveTitle": "Запросы не могут быть отправлены неактивным пользователям",
-    "analyticsInactiveDesc": "Неактивные пользователи, которые не входили в систему с момента внедрения этой функции, не увидят вашу заявку.\n\nКнопка «Запрос» появится, когда они вернутся. Вы можете повторно отправить запрос позже, нажав кнопку «Запрос» под их именем, когда она станет доступна.",
     "accessRequestedTitle": "Запрос доступа к аналитике",
     "accessRequestedDesc": "Запрашивающие администраторы: {admin} \n\nАдминистраторы из “{space}” запрашивают доступ к вашим учебным аналитическим данным.\n\nЕсли вы согласны, они смогут видеть ваши:\n    • общий словарный запас\n    • общие грамматические концепции\n    • общее количество завершенных сессий активности\n    • конкретные грамматические концепции, использованные правильно и неправильно\n\nОни не смогут видеть ваши:\n    • сообщения в чатах вне курса\n    • список словарного запаса",
     "adminRequestedAccess": "Администраторы запросили доступ к вашей аналитике.",
@@ -5575,10 +5566,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@blurMeansTranslateTitle": {
         "type": "String",
         "placeholders": {}
@@ -6169,15 +6156,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6788,22 +6767,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6840,22 +6804,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9814,7 +9762,6 @@
     },
     "chatDownloadDesc": "Скачивает полную историю сообщений, включая отправителя, дату отправки, оригинальное сообщение, отправленное сообщение и тип использования.",
     "analyticsDownloadDesc": "Скачивает личную лексику и грамматическую аналитику для выбранного языка.",
-    "courseAnalyticsDownloadDesc": "Скачивает леммы и использование грамматики на выбранном языке для всех участников курса с общей аналитикой.",
     "cefrLevelMatch": "Этот курс соответствует вашему уровню языка",
     "cefrLevelBelow": "Этот курс ниже вашего уровня языка.",
     "cefrLevelAbove": "Этот курс выше вашего уровня языка.",
@@ -9823,10 +9770,6 @@
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10985,6 +10928,16 @@
     "keepWaiting": "Продолжить ждать",
     "botTookSeatAfterAnHour": "Эта сессия была открыта в течение часа, поэтому бот Pangea занял свободное место.",
     "botTookSeatAfterADay": "Эта сессия была открыта более суток, поэтому бот Pangea занял свободное место. Отправьте сообщение, чтобы начать.",
+    "seatInviteTitle": "Присоединяйтесь к курсу «{course}»",
+    "seatInviteYourCourse": "ваш курс",
+    "seatInviteEmailHint": "Используйте {email}, чтобы ваш класс вас нашел.",
+    "seatInviteClaimed": "Вы на курсе «{course}».",
+    "seatInvitePendingApproval": "Ожидание одобрения учителя.",
+    "seatInviteDenied": "Ваш учитель не одобрил эту учетную запись для курса. Вы все еще можете использовать код класса.",
+    "yourTeacher": "Ваш учитель",
+    "seatInviteNotLive": "Это приглашение больше недействительно. Вы все еще можете использовать код класса.",
+    "seatInviteAlreadyClaimed": "Вы уже присоединились к этому курсу по другому приглашению.",
+    "seatInviteFailed": "Не удалось открыть приглашение. Пожалуйста, попробуйте еще раз позже.",
     "subscriptionGracePeriodEndsOn": "Платёж не прошёл. Льготный период заканчивается {date}",
     "changeBaseLanguageTitle": "Изменить базовый язык?",
     "changeBaseLanguageDesc": "Меню и кнопки приложения переключатся на {language}.",
@@ -11020,5 +10973,12 @@
     "noCanDoActivitiesYet": "Вы еще не выполнили ни одного действия для этого {canDo}. Начните одно из вашего курса.",
     "canDoNotInYourCourses": "Этот {canDo} не входит ни в один из ваших курсов.",
     "currentCanDo": "Текущий {canDo}",
-    "xpGainedTowardCanDo": "{xp} XP для этого {canDo}"
+    "xpGainedTowardCanDo": "{xp} XP для этого {canDo}",
+    "endActivityGoalsLeftTitle": "Завершить занятие?",
+    "endActivityGoalsLeftMessage": "Некоторые из ваших целей не отмечены как выполненные.",
+    "endActivityFinishedAllGoals": "Я выполнил все свои цели",
+    "endActivityJustEnd": "Просто завершить",
+    "endActivityClaimFailed": "Не удалось отправить информацию о выполнении ваших целей.",
+    "emptyCoursePlan": "В этом курсе пока нет заданий",
+    "practiceChooseAType": "Выберите тип тренировки, чтобы начать"
 }
