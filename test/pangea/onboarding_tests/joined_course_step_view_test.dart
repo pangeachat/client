@@ -47,7 +47,7 @@ class _FakeMatrixState extends MatrixState {
 
 /// #8593 — the joined-course page is where a link join now finishes even when
 /// the course's quest doesn't resolve, so it has to say what was joined from
-/// the space alone. See `joining-courses.instructions.md`.
+/// the space alone. See `onboarding.instructions.md`.
 ///
 /// #8949 — the card's language / level / count chips are now the shared
 /// [CourseInfoChips], so the count is the course's activities (from the quest
@@ -236,5 +236,47 @@ void main() {
     expect(find.text('DE'), findsOneWidget);
     expect(find.text('3 activities'), findsOneWidget);
     expect(find.textContaining('module'), findsNothing);
+  });
+
+  // Owner decision 2026-10-28 (hand test): the page names no inviter. It
+  // picked an arbitrary course admin, so a student invited by one teacher
+  // was greeted with another's name. It now just says "Your teacher".
+  testWidgets('a course teacher is shown as "Your teacher", not by name', (
+    tester,
+  ) async {
+    seedOutline();
+    final space = client.getRoomById(spaceId)!;
+    Event state(String type, String stateKey, Map<String, Object?> content) =>
+        Event(
+          type: type,
+          content: content,
+          stateKey: stateKey,
+          senderId: '@coteacher:fakeServer.notExisting',
+          eventId: '\$$type$stateKey',
+          originServerTs: DateTime.utc(2026, 1, 1),
+          room: space,
+        );
+    space.setState(
+      state('m.room.member', '@coteacher:fakeServer.notExisting', {
+        'membership': 'join',
+        'displayname': 'Coteacher Chen',
+      }),
+    );
+    space.setState(
+      state('m.room.power_levels', '', {
+        'users': {'@coteacher:fakeServer.notExisting': 100},
+      }),
+    );
+    addTearDown(() {
+      space.states.remove('m.room.power_levels');
+      space.states['m.room.member']?.remove(
+        '@coteacher:fakeServer.notExisting',
+      );
+    });
+
+    await pumpPage(tester, course: quest());
+
+    expect(find.text('Your teacher'), findsOneWidget);
+    expect(find.text('Coteacher Chen'), findsNothing);
   });
 }

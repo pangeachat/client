@@ -121,10 +121,10 @@ extension LaunchActivitySession on Client {
                 ActivitySessionConstants.sourceCourseId: primarySpace.id,
             },
           ),
-          if (activity.imageURL != null)
+          if (activity.sessionAvatarURL case final avatarURL?)
             StateEvent(
               type: EventTypes.RoomAvatar,
-              content: {'url': activity.imageURL!.toString()},
+              content: {'url': avatarURL.toString()},
             ),
           if (role != null)
             StateEvent(

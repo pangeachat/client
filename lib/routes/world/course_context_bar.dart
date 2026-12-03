@@ -87,11 +87,12 @@ class _CourseContextBarState extends State<CourseContextBar> {
 
   Room? get _room => Matrix.of(context).client.getRoomById(widget.spaceId);
 
-  /// The course + quest the loaded outline belongs to. Re-derived on every
-  /// build rather than loaded once in `initState`, because both inputs can
-  /// arrive late: switching courses keeps this bar mounted (it is chrome, not
-  /// a panel), and a cold link resolves `?c=` before the sync that brings the
-  /// room and its course plan.
+  /// The course the loaded outline belongs to. Re-derived on every build
+  /// rather than loaded once in `initState`, because it can arrive late:
+  /// switching courses keeps this bar mounted (it is chrome, not a panel), and
+  /// a cold link resolves `?c=` before the sync that brings the room. A plan
+  /// that arrives after its room, or is replaced, the loader reloads on its
+  /// own (#9875).
   String? _loadedFor;
 
   @override
@@ -113,9 +114,8 @@ class _CourseContextBarState extends State<CourseContextBar> {
   /// mid-build is a setState-during-build. The course scope cannot wait that
   /// long — this very build reads the progress — so it is set here, now.
   void _ensureOutline(Room room) {
-    final key = '${room.id}:${room.coursePlan?.uuid}';
-    if (_loadedFor == key) return;
-    _loadedFor = key;
+    if (_loadedFor == room.id) return;
+    _loadedFor = room.id;
     _objectivesProvider.scopeToCourse(room.id);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;

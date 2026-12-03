@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-10-27 14:57:19.974451",
+    "@@last_modified": "2026-12-02 11:48:55.037314",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -3194,7 +3194,6 @@
     "defaultSubscription": "Pangea Chat Abonnement",
     "freeTrial": "Gratis proefperiode",
     "total": "Totaal: ",
-    "noDataFound": "Geen gegevens gevonden",
     "bestCorrectionFeedback": "Dat klopt!",
     "distractorFeedback": "Dat is niet helemaal correct.",
     "bestAnswerFeedback": "Dat klopt!",
@@ -3310,9 +3309,7 @@
     "excelFile": "Excel",
     "fileType": "Bestandstype",
     "download": "Downloaden",
-    "analyticsNotAvailable": "Gebruikersanalyse niet beschikbaar",
     "downloading": "Bezig met downloaden...",
-    "failedFetchUserAnalytics": "Het downloaden van gebruikersanalyse is mislukt",
     "whatIsTheMorphTag": "Wat is de {morphologicalFeature} van '{wordForm}'?",
     "dataAvailable": "Beschikbare gegevens",
     "available": "Beschikbaar",
@@ -3444,9 +3441,7 @@
     "check": "Controleren",
     "unableToFindRoom": "Geen chat of cursus gevonden met die code. Probeer het opnieuw.",
     "numCompletedActivities": "Aantal voltooide activiteiten",
-    "viewingAnalytics": "Bekijkt {visible}/{users} Analytics",
     "request": "Verzoek",
-    "requestAll": "Alles aanvragen",
     "confirmMessageUnpin": "Weet u zeker dat u dit bericht wilt losmaken?",
     "pending": "In afwachting",
     "inactive": "Inactief",
@@ -3454,10 +3449,6 @@
     "finishedTheActivity": "🎯 {username} heeft deze activiteit afgerond",
     "activitySummaryError": "Samenvattingen van activiteiten niet beschikbaar",
     "requestSummaries": "Vraag samenvattingen aan",
-    "requestAccessTitle": "Toegang tot analyses aanvragen?",
-    "requestAccessDesc": "Wil je toegang aanvragen om deelnemeranalyses te bekijken?\n\nAls deelnemers akkoord gaan, kunnen beheerders van deze cursus hun bekijken:\n    • totaal vocabulaire\n    • totaal grammaticaconcepten\n    • totaal voltooide activiteitensessies\n    • de specifieke grammaticaconcepten die correct en incorrect worden gebruikt\n\nZe kunnen niet bekijken:\n    • berichten in chats buiten de cursus\n    • vocabulairelijst",
-    "analyticsInactiveTitle": "Verzoeken aan inactieve gebruikers konden niet worden verzonden",
-    "analyticsInactiveDesc": "Inactieve gebruikers die zich sinds de introductie van deze functie niet hebben aangemeld, zien uw verzoek niet.\n\nDe knop Verzoek verschijnt zodra ze terugkeren. U kunt het verzoek later opnieuw verzenden door op de knop Verzoek onder hun naam te klikken wanneer deze beschikbaar is.",
     "accessRequestedTitle": "Verzoek om toegang tot analytics",
     "accessRequestedDesc": "Aanvragende admin(s): {admin} \n\nAdmins van “{space}” vragen om uw leeranalyses te bekijken.\n\nAls u akkoord gaat, kunnen zij uw:\n    • totale woordenschat\n    • totale grammatica concepten\n    • totale voltooide activiteitssessies\n    • de specifieke grammatica concepten die correct en incorrect zijn gebruikt\n\nZij zullen uw niet kunnen bekijken:\n    • berichten in chats buiten de cursus\n    • woordenlijst",
     "adminRequestedAccess": "Beheerders hebben gevraagd om uw analytics te bekijken.",
@@ -4888,10 +4879,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5382,15 +5369,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5949,22 +5928,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -5997,22 +5961,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6442,7 +6390,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "Geen DM's of chats gevonden. Zorg ervoor dat je zoekopdracht correct is gespeld.",
-    "activityAnalyticsTooltipBody": "Dit zijn je opgeslagen activiteiten voor beoordeling en oefening.",
     "numSavedActivities": "Aantal opgeslagen activiteiten",
     "saveActivityTitle": "Activiteit opslaan",
     "saveActivityDesc": "Goed gedaan! Sla deze activiteit op voor latere beoordeling en oefening",
@@ -6677,10 +6624,6 @@
     "zhTWDisplayName": "Chinees (Traditioneel)",
     "zuDisplayName": "Zulu",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -8847,16 +8790,11 @@
     },
     "chatDownloadDesc": "Download de volledige berichtgeschiedenis, inclusief afzender, verzenddatum, origineel bericht, verzonden bericht en gebruikstype.",
     "analyticsDownloadDesc": "Download persoonlijke vocabulaire- en grammatica-analyse voor de geselecteerde taal.",
-    "courseAnalyticsDownloadDesc": "Download het lemma en het grammaticaal gebruik in de geselecteerde taal voor alle cursusdeelnemers met gedeelde analyses.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9278,7 +9216,6 @@
     },
     "pageLabel": "{title} pagina",
     "closeHint": "Sluit hint",
-    "starListLabel": "Opgeslagen activiteiten en sterren",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -9288,10 +9225,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -9608,7 +9541,6 @@
     "selectImageLabel": "Afbeelding selecteren",
     "userSearchTagsLabel": "Zoeken in...",
     "courseDetails": "Cursusdetails",
-    "objective": "Doelstelling",
     "pingedLabel": "Gepingd",
     "mapFilterPlayerCount": "{count} spelers",
     "practiceFeedbackButtonTooltip": "Meld een probleem met deze oefening",
@@ -9870,9 +9802,7 @@
     "practiceMeaningPrompt": "Wat betekent ‘{word}’?",
     "practiceEmojiPrompt": "Kies een emoji voor ‘{word}’",
     "practiceStepProgress": "{done} van {total}",
-    "leaderboard": "Scorebord",
-    "leaderboardRank": "Rang {rank}",
-    "courseLeaderboardTooltip": "Iedereen in deze cursus, gerangschikt op hun sterren in de betreffende taal. Tik op een lid en kies “Start gesprek” om ze een DM te sturen.",
+    "courseParticipantTooltip": "Dit zijn alle deelnemers aan deze cursus. Klik op het avatar van een gebruiker en \"start gesprek\" om een DM te sturen.",
     "goalReportTitle": "Meld deze ster",
     "goalReportOverAwardPrompt": "Als je deze ster niet had moeten krijgen, leg dan uit waarom.",
     "goalReportUnderAwardPrompt": "Als je denkt dat je deze ster wel had moeten krijgen, waarom?",
@@ -9891,11 +9821,6 @@
     "callTranscriptPreparingRecording": "De volledige opname wordt voorbereid…",
     "callTranscriptNoRecording": "Geen opname van het volledige gesprek.",
     "callTranscriptNotSubscribed": "{name} had geen abonnement tijdens dit gesprek, dus wat er werd gezegd, is niet getranscribeerd.",
-    "joinYourCourse": "Deelnemen aan je cursus",
-    "courseCodeJoinExplanation": "Log in of meld je aan, en we gebruiken je cursuscode om je automatisch aan je cursus toe te voegen.",
-    "courseCodeLabel": "Cursuscode",
-    "courseCodeSaved": "Cursuscode {code} opgeslagen",
-    "courseCodeSavedExplanation": "Meld je aan of log in en we voegen je toe aan je cursus.",
     "moderationRefusedContactDetails": "Je bericht is niet verzonden. Een automatisch filter heeft contactgegevens, zoals een telefoonnummer, gedetecteerd. Verwijder deze en probeer het opnieuw.",
     "moderationRefusedProfanity": "Je bericht is niet verzonden. Een automatisch filter heeft een woord gedetecteerd dat we niet toestaan in de chat. Wijzig dit en probeer het opnieuw.",
     "callTranscriptTranscribeButton": "Transcripteren",
@@ -9916,17 +9841,9 @@
     "reportSent": "Rapport verzonden",
     "reportNotSent": "Je rapport kon niet worden verzonden. Controleer je verbinding en probeer het opnieuw.",
     "reportPointerMessage": "Er is een bericht gerapporteerd in {courseName} — zie Veiligheid",
-    "learningObjective": "Leerdoel",
-    "learningObjectives": "Leerdoelen",
-    "missionNofM": "Missie {index} van {count}",
-    "xpTowardObjective": "{xp} van {threshold} XP voor dit doel",
     "xpOfThreshold": "{xp} / {threshold} XP",
     "courseComplete": "Cursus voltooid!",
-    "courseCompleteDesc": "Je hebt alle {count} doelen in deze cursus voltooid. Blijf oefenen om te onthouden wat je hebt geleerd.",
-    "practiceObjective": "Oefen dit doel",
     "otherActivities": "Andere activiteiten",
-    "objectiveCircleComplete": "Missie {index}: voltooid",
-    "objectiveCircleUpNext": "Missie {index}: hierna",
     "useActivityImageAsChatBackground": "Gebruik activiteitsafbeelding als chatachtergrond",
     "andCertifyIMeetTheMinimumAge": " en bevestig dat ik ten minste 13 jaar oud ben, of de minimumleeftijd die in mijn land is vereist als die hoger is.",
     "filteredNetworkBlockedTitle": "Dit netwerk blokkeert Pangea Chat",
@@ -9976,7 +9893,6 @@
     "offlinePracticeNote": "Offline. Je antwoorden worden geüpload wanneer je weer online bent.",
     "offlinePracticeSavedNote": "Opgeslagen op dit apparaat. Je XP wordt geüpload wanneer je weer online bent.",
     "offlinePracticeNothingSaved": "Er is niet genoeg opgeslagen op dit apparaat om offline te oefenen. Probeer het opnieuw wanneer je weer online bent.",
-    "missionNumber": "Missie {index}",
     "xpToYourStar": "{xp} XP voor je ster",
     "missionStarEarned": "Ster verdiend!",
     "xpFromChats": "Chats {xp}",
@@ -9985,8 +9901,6 @@
     "playMission": "Spelen",
     "wordCount": "{count, plural, =1{1 woord} other{{count} woorden}}",
     "continueActivity": "Doorgaan",
-    "noObjectiveActivitiesYet": "Je hebt nog geen activiteit voor dit doel voltooid. Start er een vanuit je cursus.",
-    "objectiveNotInYourCourses": "Dit doel zit niet in een van je cursussen.",
     "objectiveActivityCount": "{count, plural, =0{Nog geen activiteiten} =1{1 activiteit gespeeld} other{{count} activiteiten gespeeld}}",
     "activityCompleted": "Voltooid",
     "completedTimes": "{count} keer voltooid",
@@ -9994,8 +9908,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "Gesprek {xp}",
     "xpIncludingGoals": "inclusief {xp} van doelen",
-    "missionOtherLanguageNotice": "Deze missie komt uit een cursus in {language}. Je voortgang telt alleen mee als je {language} leert.",
-    "missionLanguageMismatchDesc": "Deze missie komt uit een cursus in {language}. Je doeltaal wijzigen naar {language}?",
     "xpBySkillTitle": "Per vaardigheid",
     "missionNextActivity": "Volgende activiteit",
     "missionContinueActivity": "Activiteit voortzetten",
@@ -10005,7 +9917,6 @@
     "otherCoursesSessions": "Andere cursussen ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, {xp} XP verdiend",
-    "currentMission": "Huidige missie",
     "constructUseCorRADesc": "Hardop gelezen en gehoord",
     "constructUseIncRADesc": "Hardop gelezen, niet gehoord",
     "hearItFirstToolName": "Hoor het eerst",
@@ -10027,7 +9938,6 @@
     "readAloudTake": "Poging {number}",
     "videoWontPlayHere": "Deze video kan hier niet worden afgespeeld.",
     "watchOnYoutube": "Bekijk op YouTube",
-    "xpTowardMission": "{xp} XP voor deze missie",
     "practiceStartWordCount": "{count, plural, =1{woord om te oefenen} other{woorden om te oefenen}}",
     "practiceStartGrammarCount": "{count, plural, =1{grammaticapunt om te oefenen} other{grammaticapunten om te oefenen}}",
     "practiceStartExerciseTypes": "Oefeningstypes",
@@ -10045,5 +9955,58 @@
     "playWithBotNowMessage": "Niemand heeft zich nog aangesloten. Pangea Bot kan nu de open plek innemen, of je kunt blijven wachten.",
     "keepWaiting": "Blijven wachten",
     "botTookSeatAfterAnHour": "Deze sessie was een uur open, dus Pangea Bot heeft de open plek ingenomen.",
-    "botTookSeatAfterADay": "Deze sessie was langer dan een dag open, dus Pangea Bot heeft de open plek ingenomen. Stuur een bericht om te beginnen."
+    "botTookSeatAfterADay": "Deze sessie was langer dan een dag open, dus Pangea Bot heeft de open plek ingenomen. Stuur een bericht om te beginnen.",
+    "seatInviteTitle": "Word lid van {course}",
+    "seatInviteYourCourse": "jouw cursus",
+    "seatInviteEmailHint": "Gebruik {email} zodat je klas je kan vinden.",
+    "seatInviteClaimed": "Je zit in {course}.",
+    "seatInvitePendingApproval": "Wachten op goedkeuring van je docent.",
+    "seatInviteDenied": "Je docent heeft dit account niet goedgekeurd voor de cursus. Je kunt nog steeds de klascode gebruiken.",
+    "yourTeacher": "Je docent",
+    "seatInviteNotLive": "Deze uitnodiging is niet langer beschikbaar. Je kunt nog steeds de klascode gebruiken.",
+    "seatInviteAlreadyClaimed": "Je bent al lid geworden van deze cursus met een andere uitnodiging.",
+    "seatInviteFailed": "We konden de uitnodiging niet openen. Probeer het later opnieuw.",
+    "subscriptionGracePeriodEndsOn": "Betaling mislukt. Respijtperiode eindigt op {date}",
+    "changeBaseLanguageTitle": "Basistaal wijzigen?",
+    "changeBaseLanguageDesc": "De menu's en knoppen van de app worden gewijzigd naar {language}.",
+    "accountSetupFailedHelp": "We konden je account niet instellen. Controleer je verbinding en probeer het opnieuw, of log uit en meld je later aan.",
+    "onboardingOfflineError": "Je bent offline. Probeer het opnieuw zodra je weer online bent.",
+    "activitySavedTo": "Activiteit opgeslagen in {page}",
+    "joinWithYourCode": "Deelnemen met je code",
+    "joinCodeJoinExplanation": "Log in of meld je aan, en we gebruiken je code om je automatisch toe te voegen.",
+    "joinCodeLabel": "Code",
+    "joinCodeSaved": "Code {code} opgeslagen",
+    "joinCodeSavedExplanation": "Meld je aan of log in en we voegen je toe.",
+    "discussionLabel": "Discussie",
+    "discussionCardSemantics": "Discussie: {title}",
+    "discussionJoined": "Deelgenomen",
+    "discussionAnswered": "Beantwoord",
+    "joinTheDiscussion": "Neem deel aan de discussie",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 klasgenoot neemt deel aan deze discussie} other{{count} klasgenoten nemen deel aan deze discussie}}",
+    "discussionStartIt": "Wees de eerste die deze discussie start",
+    "discussionRemoved": "Je kunt niet deelnemen aan deze discussie.",
+    "discussionJoinArriving": "Je bent erbij! De discussie begint zodra deze arriveert.",
+    "roleplayLabel": "Rollenspel",
+    "canDoAnalyticsTooltipBody": "Elke {canDo} vult zich met XP van de activiteiten en oefeningen. Een volle {canDo} levert een ster op.",
+    "canDoStarListLabel": "{canDos} en opgeslagen activiteiten",
+    "canDoNofM": "{canDo} {index} van {count}",
+    "xpOfThresholdTowardCanDo": "{xp} van {threshold} XP voor deze {canDo}",
+    "courseCompleteCanDosDesc": "Je hebt alle {count} {canDos} in deze cursus voltooid. Blijf oefenen om te onthouden wat je hebt geleerd.",
+    "practiceCanDo": "Oefen deze {canDo}",
+    "canDoCircleComplete": "{canDo} {index}: voltooid",
+    "canDoCircleUpNext": "{canDo} {index}: hierna",
+    "canDoNumber": "{canDo} {index}",
+    "canDoOtherLanguageNotice": "Deze {canDo} komt uit een cursus in {language}. Je voortgang telt alleen mee als je {language} leert.",
+    "canDoLanguageMismatchDesc": "Deze {canDo} komt uit een cursus in {language}. Je doeltaal wijzigen naar {language}?",
+    "noCanDoActivitiesYet": "Je hebt nog geen activiteit voor deze {canDo} voltooid. Start er een vanuit je cursus.",
+    "canDoNotInYourCourses": "Deze {canDo} zit niet in een van je cursussen.",
+    "currentCanDo": "Huidige {canDo}",
+    "xpGainedTowardCanDo": "{xp} XP voor deze {canDo}",
+    "endActivityGoalsLeftTitle": "Activiteit beëindigen?",
+    "endActivityGoalsLeftMessage": "Sommige van je doelen zijn niet gemarkeerd als voltooid.",
+    "endActivityFinishedAllGoals": "Ik heb al mijn doelen voltooid",
+    "endActivityJustEnd": "Gewoon beëindigen",
+    "endActivityClaimFailed": "We konden niet versturen dat je je doelen hebt voltooid.",
+    "emptyCoursePlan": "Deze cursus heeft nog geen activiteiten",
+    "practiceChooseAType": "Kies een oefentype om te beginnen"
 }

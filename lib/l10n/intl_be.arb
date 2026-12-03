@@ -3185,7 +3185,6 @@
     "defaultSubscription": "Падпіска Pangea Chat",
     "freeTrial": "Бясплатны пробны перыяд",
     "total": "Усяго: ",
-    "noDataFound": "Дадзеныя не знойдзены",
     "bestCorrectionFeedback": "Гэта правільна!",
     "distractorFeedback": "Гэта не зусім правільна.",
     "bestAnswerFeedback": "Гэта правільна!",
@@ -3301,9 +3300,7 @@
     "excelFile": "Excel",
     "fileType": "Тып файла",
     "download": "Загрузіць",
-    "analyticsNotAvailable": "Аналітыка карыстальніка недаступная",
     "downloading": "Загрузка...",
-    "failedFetchUserAnalytics": "Не ўдалося загрузіць аналітыку карыстальніка",
     "whatIsTheMorphTag": "Што такое {morphologicalFeature} у '{wordForm}'?",
     "dataAvailable": "Даступнасць дадзеных",
     "available": "Даступна",
@@ -3435,9 +3432,7 @@
     "check": "Праверыць",
     "unableToFindRoom": "Чат або курс з гэтым кодам не знойдзены. Калі ласка, паспрабуйце зноў.",
     "numCompletedActivities": "Колькасць завершаных дзейнасцей",
-    "viewingAnalytics": "Прагляд {visible}/{users} аналітыкі",
     "request": "Запыт",
-    "requestAll": "Запытаць усё",
     "confirmMessageUnpin": "Вы ўпэўнены, што хочаце скасаваць фіксацыю гэтага паведамлення?",
     "pending": "Чакае",
     "inactive": "Неактыўны",
@@ -3445,10 +3440,6 @@
     "finishedTheActivity": "🎯 {username} завяршыў гэтую дзейнасць",
     "activitySummaryError": "Зводкі дзейнасці недаступныя",
     "requestSummaries": "Запытаць зводкі",
-    "requestAccessTitle": "Запытаць доступ да аналітыкі?",
-    "requestAccessDesc": "Ці хацелі б вы папрасіць доступ да прагляду аналітыкі ўдзельнікаў?\n\nКалі ўдзельнікі пагодзяцца, адміністратара гэтага курса змогуць праглядаць іх:\n    • агульны слоўнік\n    • агульныя граматычныя канцэпцыі\n    • агульную колькасць завершаных сесій дзейнасці\n    • канкрэтныя граматычныя канцэпцыі, выкарыстаныя правільна і няправільна\n\nЯны не змогуць праглядаць іх:\n    • паведамленні ў чатах за межамі курса\n    • спіс слоўніка",
-    "analyticsInactiveTitle": "Запыты да неактыўных карыстальнікаў не маглі быць адпраўлены",
-    "analyticsInactiveDesc": "Неактыўныя карыстальнікі, якія не ўвайшлі з моманту ўвядзення гэтай функцыі, не ўбачаць ваш запыт.\n\nКнопка Запытаць з'явіцца, калі яны вернуцца. Вы можаце паўторна адпраўляць запыты пазней, націснуўшы кнопку Запытаць пад іх імем, калі яна будзе даступная.",
     "accessRequestedTitle": "Запыт доступу да аналітыкі",
     "accessRequestedDesc": "Запыт на доступ ад адміністратара(аў): {admin} \n\nАдміністратары з “{space}” запытваюць доступ да вашай аналітыкі навучання.\n\nКалі вы згодны, яны змогуць убачыць вашу:\n    • агульную лексіку\n    • агульныя граматычныя канцэпцыі\n    • агульную колькасць завершаных заняткаў\n    • канкрэтныя граматычныя канцэпцыі, якія выкарыстоўваліся, правільна і няправільна\n\nЯны не змогуць убачыць вашу:\n    • паведамленні ў чатах за межамі курса\n    • спіс лексікі",
     "adminRequestedAccess": "Адміністратары папрасілі прагляд вашай аналітыкі.",
@@ -3526,7 +3517,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-10-27 14:57:13.039284",
+    "@@last_modified": "2026-12-02 11:48:48.625906",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -4888,10 +4879,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5382,15 +5369,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5949,22 +5928,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -5997,22 +5961,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6442,7 +6390,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "Не знойдзена асабістых паведамленняў або чатаў. Пераканайцеся, што ваш пошук напісаны правільна.",
-    "activityAnalyticsTooltipBody": "Гэта вашы захаваныя актыўнасці для агляду і практыкі.",
     "numSavedActivities": "Колькасць захаваных актыўнасцяў",
     "saveActivityTitle": "Захаваць актыўнасць",
     "saveActivityDesc": "Малайчына! Захавайце гэтую актыўнасць для далейшага агляду і практыкі",
@@ -6677,10 +6624,6 @@
     "zhTWDisplayName": "Кітайская (Традыцыйная)",
     "zuDisplayName": "Зулу",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -8861,16 +8804,11 @@
     },
     "chatDownloadDesc": "Загружае поўную гісторыю паведамленняў, уключаючы адпраўніка, дату адпраўкі, арыгінальнае паведамленне, адпраўленае паведамленне і тып выкарыстання.",
     "analyticsDownloadDesc": "Загружае асабістыя аналітыкі лексікі і граматыкі для абранай мовы.",
-    "courseAnalyticsDownloadDesc": "Загружае лемы і выкарыстанне граматыкі ў абранай мове для ўсіх удзельнікаў курса з агульнай аналітыкай.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9292,7 +9230,6 @@
     },
     "pageLabel": "{title} старонка",
     "closeHint": "Зачыніць падказку",
-    "starListLabel": "Захаваныя дзейнасці і зоркі",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -9302,10 +9239,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -9622,7 +9555,6 @@
     "selectImageLabel": "Выбраць выяву",
     "userSearchTagsLabel": "Шукаць у...",
     "courseDetails": "Дэталі курса",
-    "objective": "Мэта",
     "pingedLabel": "Пінг",
     "mapFilterPlayerCount": "{count} гульцоў",
     "practiceFeedbackButtonTooltip": "Паведаміць пра праблему з гэтым практыкаваннем",
@@ -9884,9 +9816,7 @@
     "practiceMeaningPrompt": "Што азначае «{word}»?",
     "practiceEmojiPrompt": "Выберыце эмодзі для «{word}»",
     "practiceStepProgress": "{done} з {total}",
-    "leaderboard": "Табліца лідараў",
-    "leaderboardRank": "Месца {rank}",
-    "courseLeaderboardTooltip": "Усе ўдзельнікі гэтага курса, ранжыраваныя па колькасці зорак у вывучаемай мове. Націсніце на ўдзельніка і выберыце «Пачаць размову», каб адправіць яму асабістае паведамленне.",
+    "courseParticipantTooltip": "Гэта ўсе ўдзельнікі гэтага курса. Націсніце на аватар любога карыстальніка і выберыце «пачаць размову», каб адправіць асабістае паведамленне.",
     "goalReportTitle": "Паведаміць пра гэтую зорку",
     "goalReportOverAwardPrompt": "Калі вы не павінны былі атрымаць гэтую зорку, калі ласка, растлумачце, чаму.",
     "goalReportUnderAwardPrompt": "Калі вы лічыце, што павінны былі атрымаць гэтую зорку, чаму?",
@@ -9905,11 +9835,6 @@
     "callTranscriptPreparingRecording": "Падрыхтоўка поўнага запісу…",
     "callTranscriptNoRecording": "Няма запісу поўнага званка.",
     "callTranscriptNotSubscribed": "У {name} не было падпіскі падчас гэтага званка, таму сказанае не было расшыфравана.",
-    "joinYourCourse": "Далучайцеся да свайго курса",
-    "courseCodeJoinExplanation": "Увайдзіце або зарэгіструйцеся, і мы выкарыстаем ваш код курса, каб аўтаматычна дадаць вас да яго.",
-    "courseCodeLabel": "Код курса",
-    "courseCodeSaved": "Код курса {code} захаваны",
-    "courseCodeSavedExplanation": "Зарэгіструйцеся або ўвайдзіце, і мы дададзім вас да вашага курса.",
     "moderationRefusedContactDetails": "Вашае паведамленне не было адпраўлена. Аўтаматычны фільтр знайшоў кантактныя дадзеныя, напрыклад, нумар тэлефона. Калі ласка, выдаліце іх і паспрабуйце яшчэ раз.",
     "moderationRefusedProfanity": "Вашае паведамленне не было адпраўлена. Аўтаматычны фільтр знайшоў слова, якое мы не дазваляем у чаце. Калі ласка, змяніце яго і паспрабуйце яшчэ раз.",
     "callTranscriptTranscribeButton": "Транскрыбаваць",
@@ -9930,17 +9855,9 @@
     "reportSent": "Справаздача адпраўлена",
     "reportNotSent": "Ваша справаздача не можа быць адпраўлена. Праверце злучэнне і паспрабуйце зноў.",
     "reportPointerMessage": "Паведамленне было паведамлена ў {courseName} — глядзіце Бяспека",
-    "learningObjective": "Мэта навучання",
-    "learningObjectives": "Мэты навучання",
-    "missionNofM": "Місія {index} з {count}",
-    "xpTowardObjective": "{xp} з {threshold} XP да гэтай мэты",
     "xpOfThreshold": "{xp} / {threshold} XP",
     "courseComplete": "Курс завершаны!",
-    "courseCompleteDesc": "Вы выканалі ўсе {count} мэты ў гэтым курсе. Працягвайце практыкавацца, каб захаваць тое, што вы вывучылі.",
-    "practiceObjective": "Практыкаваць гэтую мэту",
     "otherActivities": "Іншыя заняткі",
-    "objectiveCircleComplete": "Місія {index}: выканана",
-    "objectiveCircleUpNext": "Місія {index}: наступная",
     "useActivityImageAsChatBackground": "Выкарыстоўваць выяву актыўнасці як фон чата",
     "andCertifyIMeetTheMinimumAge": " і пацвярджаю, што мне не менш за 13 гадоў або мінімальны ўзрост, неабходны ў маёй краіне, калі ён вышэйшы.",
     "filteredNetworkBlockedTitle": "Гэтая сетка блакуе Pangea Chat",
@@ -9990,7 +9907,6 @@
     "offlinePracticeNote": "Па-за сеткай. Вашы адказы загрузяцца, калі вы вернецеся ў сетку.",
     "offlinePracticeSavedNote": "Захавана на гэтай прыладзе. Ваш XP загрузіцца, калі вы вернецеся ў сетку.",
     "offlinePracticeNothingSaved": "На гэтай прыладзе недастаткова захавана для практыкі ў аўтаномным рэжыме. Паспрабуйце яшчэ раз, калі вы будзеце ў сетцы.",
-    "missionNumber": "Місія {index}",
     "xpToYourStar": "{xp} XP да вашай зоркі",
     "missionStarEarned": "Зорка зароблена!",
     "xpFromChats": "Чаты {xp}",
@@ -9999,8 +9915,6 @@
     "playMission": "Гуляць",
     "wordCount": "{count, plural, =1{1 слова} other{{count} слоў}}",
     "continueActivity": "Працягнуць",
-    "noObjectiveActivitiesYet": "Вы яшчэ не выканалі заданне для гэтай мэты. Пачніце адно з вашага курсу.",
-    "objectiveNotInYourCourses": "Гэтая мэта адсутнічае ў вашых курсах.",
     "objectiveActivityCount": "{count, plural, =0{Пакуль няма заданняў} =1{1 заданне выканана} other{{count} заданняў выканана}}",
     "activityCompleted": "Выканана",
     "completedTimes": "Выканана {count} разоў",
@@ -10008,8 +9922,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "Размова {xp}",
     "xpIncludingGoals": "уключаючы {xp} з мэтаў",
-    "missionOtherLanguageNotice": "Гэтая місія з курса на {language}. Ваш прагрэс па ёй залічваецца толькі падчас вывучэння {language}.",
-    "missionLanguageMismatchDesc": "Гэтая місія з курса на {language}. Пераключыць мэтавую мову на {language}?",
     "xpBySkillTitle": "Па навыках",
     "missionNextActivity": "Наступнае заданне",
     "missionContinueActivity": "Працягнуць заданне",
@@ -10019,7 +9931,6 @@
     "otherCoursesSessions": "Іншыя курсы ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, атрымана {xp} XP",
-    "currentMission": "Бягучая місія",
     "constructUseCorRADesc": "Прачытана ўслых і пачута",
     "constructUseIncRADesc": "Прачытана ўслых, не пачута",
     "hearItFirstToolName": "Спачатку паслухайце",
@@ -10041,7 +9952,6 @@
     "readAloudTake": "Спроба {number}",
     "videoWontPlayHere": "Гэта відэа тут не прайграецца.",
     "watchOnYoutube": "Глядзець на YouTube",
-    "xpTowardMission": "{xp} XP да гэтай місіі",
     "practiceStartWordCount": "{count, plural, =1{слова для практыкі} other{слоў для практыкі}}",
     "practiceStartGrammarCount": "{count, plural, =1{граматычны пункт для практыкі} other{граматычных пунктаў для практыкі}}",
     "practiceStartExerciseTypes": "Тыпы практыкаванняў",
@@ -10059,5 +9969,58 @@
     "playWithBotNowMessage": "Пакуль ніхто не далучыўся. Бот Pangea можа заняць свабоднае месца зараз, або вы можаце працягнуць чакаць.",
     "keepWaiting": "Працягнуць чакаць",
     "botTookSeatAfterAnHour": "Гэтая сесія была адкрыта гадзіну, таму бот Pangea заняў свабоднае месца.",
-    "botTookSeatAfterADay": "Гэтая сесія была адкрыта больш за дзень, таму бот Pangea заняў свабоднае месца. Адпраўце паведамленне, каб пачаць."
+    "botTookSeatAfterADay": "Гэтая сесія была адкрыта больш за дзень, таму бот Pangea заняў свабоднае месца. Адпраўце паведамленне, каб пачаць.",
+    "seatInviteTitle": "Далучыцца да {course}",
+    "seatInviteYourCourse": "ваш курс",
+    "seatInviteEmailHint": "Выкарыстоўвайце {email}, каб ваш клас вас знайшоў.",
+    "seatInviteClaimed": "Вы ў {course}.",
+    "seatInvitePendingApproval": "Чакаем адабрэння вашага настаўніка.",
+    "seatInviteDenied": "Ваш настаўнік не ўхваліў гэты ўліковы запіс для курса. Вы ўсё яшчэ можаце выкарыстоўваць код класа.",
+    "yourTeacher": "Ваш настаўнік",
+    "seatInviteNotLive": "Гэтае запрашэнне больш недаступнае. Вы ўсё яшчэ можаце выкарыстоўваць код класа.",
+    "seatInviteAlreadyClaimed": "Вы ўжо далучыліся да гэтага курса з іншым запрашэннем.",
+    "seatInviteFailed": "Нам не ўдалося адкрыць запрашэнне. Калі ласка, паспрабуйце яшчэ раз пазней.",
+    "subscriptionGracePeriodEndsOn": "Аплата не прайшла. Льготны перыяд заканчваецца {date}",
+    "changeBaseLanguageTitle": "Змяніць асноўную мову?",
+    "changeBaseLanguageDesc": "Меню і кнопкі праграмы пераключацца на {language}.",
+    "accountSetupFailedHelp": "Нам не ўдалося завяршыць наладжванне вашага ўліковага запісу. Праверце злучэнне і паспрабуйце яшчэ раз, або выйдзіце і ўвайдзіце пазней.",
+    "onboardingOfflineError": "Вы па-за сеткай. Паспрабуйце яшчэ раз, калі зноў будзеце ў сетцы.",
+    "activitySavedTo": "Дзейнасць захавана ў {page}",
+    "joinWithYourCode": "Далучыцца па вашым кодзе",
+    "joinCodeJoinExplanation": "Увайдзіце або зарэгіструйцеся, і мы выкарыстаем ваш код, каб аўтаматычна дадаць вас.",
+    "joinCodeLabel": "Код",
+    "joinCodeSaved": "Код {code} захаваны",
+    "joinCodeSavedExplanation": "Зарэгіструйцеся або ўвайдзіце, і мы дададзім вас.",
+    "discussionLabel": "Абмеркаванне",
+    "discussionCardSemantics": "Абмеркаванне: {title}",
+    "discussionJoined": "Далучыліся",
+    "discussionAnswered": "Адказалі",
+    "joinTheDiscussion": "Далучыцца да абмеркавання",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 аднакласнік у гэтым абмеркаванні} other{{count} аднакласнікаў у гэтым абмеркаванні}}",
+    "discussionStartIt": "Будзьце першым, хто пачне гэтае абмеркаванне",
+    "discussionRemoved": "Вы не можаце далучыцца да гэтага абмеркавання.",
+    "discussionJoinArriving": "Вы ўдзельнічаеце! Абмеркаванне пачнецца, як толькі яно з'явіцца.",
+    "roleplayLabel": "Ролевая гульня",
+    "canDoAnalyticsTooltipBody": "Кожны {canDo} запаўняецца XP з яго дзейнасці і практыкі. Поўны {canDo} прыносіць зорку.",
+    "canDoStarListLabel": "{canDos} і захаваныя заняткі",
+    "canDoNofM": "{canDo} {index} з {count}",
+    "xpOfThresholdTowardCanDo": "{xp} з {threshold} XP да гэтага {canDo}",
+    "courseCompleteCanDosDesc": "Вы выканалі ўсе {count} {canDos} у гэтым курсе. Працягвайце практыкавацца, каб захаваць тое, што вы вывучылі.",
+    "practiceCanDo": "Практыкуйце гэты {canDo}",
+    "canDoCircleComplete": "{canDo} {index}: завершана",
+    "canDoCircleUpNext": "{canDo} {index}: наступны",
+    "canDoNumber": "{canDo} {index}",
+    "canDoOtherLanguageNotice": "Гэты {canDo} з курса на {language}. Ваш прагрэс па ім залічваецца толькі падчас вывучэння {language}.",
+    "canDoLanguageMismatchDesc": "Гэты {canDo} з курса на {language}. Пераключыць мэтавую мову на {language}?",
+    "noCanDoActivitiesYet": "Вы яшчэ не выканалі заданне для гэтага {canDo}. Пачніце адно са свайго курса.",
+    "canDoNotInYourCourses": "Гэтага {canDo} няма ні ў адным з вашых курсаў.",
+    "currentCanDo": "Бягучы {canDo}",
+    "xpGainedTowardCanDo": "{xp} XP да гэтага {canDo}",
+    "endActivityGoalsLeftTitle": "Завяршыць занятак?",
+    "endActivityGoalsLeftMessage": "Некаторыя з вашых мэтаў не пазначаны як выкананыя.",
+    "endActivityFinishedAllGoals": "Я выканаў усе свае мэты",
+    "endActivityJustEnd": "Проста завяршыць",
+    "endActivityClaimFailed": "Не атрымалася адправіць інфармацыю аб выкананні вашых мэтаў.",
+    "emptyCoursePlan": "У гэтым курсе пакуль няма заняткаў",
+    "practiceChooseAType": "Выберыце тып практыкавання, каб пачаць"
 }

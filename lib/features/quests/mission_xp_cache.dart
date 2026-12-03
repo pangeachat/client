@@ -7,6 +7,7 @@ import 'package:collection/collection.dart';
 import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
@@ -44,6 +45,9 @@ class MissionXpCache extends ChangeNotifier {
   Map<String, int> _practiceXpByLemma = const {};
   Map<String, Map<LearningSkillsEnum, int>> _skillXpByRoom = const {};
   Map<String, Map<LearningSkillsEnum, int>> _skillXpByLemma = const {};
+  Map<String, Map<ConstructUseTypeEnum, int>> _practiceXpByUseByRoom = const {};
+  Map<String, Map<ConstructUseTypeEnum, int>> _practiceXpByUseByLemma =
+      const {};
 
   /// XP credited to each room: everything the learner earned there.
   Map<String, int> get creditedXpByRoom => _creditedXpByRoom;
@@ -74,6 +78,15 @@ class MissionXpCache extends ChangeNotifier {
   /// [practiceXpByLemma] split the same way.
   Map<String, Map<LearningSkillsEnum, int>> get skillXpByLemma =>
       _skillXpByLemma;
+
+  /// [practiceXpByRoom] split by use type, for the teacher dashboard's
+  /// practice by exercise type (admin-dash#434).
+  Map<String, Map<ConstructUseTypeEnum, int>> get practiceXpByUseByRoom =>
+      _practiceXpByUseByRoom;
+
+  /// [practiceXpByLemma] split by use type, the same way.
+  Map<String, Map<ConstructUseTypeEnum, int>> get practiceXpByUseByLemma =>
+      _practiceXpByUseByLemma;
 
   /// The analytics room the learner's progress records were read from, with
   /// its full state loaded.
@@ -196,11 +209,18 @@ class MissionXpCache extends ChangeNotifier {
     _practiceXpByLemma = const {};
     _skillXpByRoom = const {};
     _skillXpByLemma = const {};
+    _practiceXpByUseByRoom = const {};
+    _practiceXpByUseByLemma = const {};
     scheduleMicrotask(notifyListeners);
   }
 
+  /// Whether the maps are read from [analytics]' store.
+  bool isWiredTo(AnalyticsDataService analytics) =>
+      _wired && identical(analytics, _wiredAnalytics);
+
   /// Re-read the learner's uses and regroup. A refresh asked for while one is
-  /// in flight runs once more after it, so the last update is never lost.
+  /// in flight runs once more after it, so the last update is never lost, and
+  /// the returned future completes with that later read.
   Future<void> refresh() {
     final inflight = _inflight;
     if (inflight != null) {
@@ -211,21 +231,27 @@ class MissionXpCache extends ChangeNotifier {
   }
 
   Future<void> _runRefresh() async {
-    var settled = true;
     try {
-      settled = await _refresh();
-    } catch (e, s) {
-      // The previous maps stand and the meters stop waiting; the failure is
-      // reported rather than left to wedge the cache in flight.
-      ErrorHandler.logError(e: e, s: s, data: {}, level: SentryLevel.warning);
+      var settled = true;
+      do {
+        _dirty = false;
+        settled = true;
+        try {
+          settled = await _refresh();
+        } catch (e, s) {
+          // The previous maps stand and the meters stop waiting; the failure
+          // is reported rather than left to wedge the cache in flight.
+          ErrorHandler.logError(
+            e: e,
+            s: s,
+            data: {},
+            level: SentryLevel.warning,
+          );
+        }
+      } while (_dirty);
+      if (settled) _setLoading(false);
     } finally {
       _inflight = null;
-      if (_dirty) {
-        _dirty = false;
-        refresh();
-      } else if (settled) {
-        _setLoading(false);
-      }
     }
   }
 
@@ -241,7 +267,16 @@ class MissionXpCache extends ChangeNotifier {
     if (l2 == null || language == null) {
       _readLanguage = null;
       _recordRoom = null;
-      _publish(const {}, const {}, const {}, const {}, const {}, const {});
+      _publish(
+        const {},
+        const {},
+        const {},
+        const {},
+        const {},
+        const {},
+        const {},
+        const {},
+      );
       return true;
     }
     final analytics = controller.matrixState.analyticsServiceIfExists;
@@ -256,7 +291,16 @@ class MissionXpCache extends ChangeNotifier {
       if (_readLanguage != language) {
         _readLanguage = null;
         _recordRoom = null;
-        _publish(const {}, const {}, const {}, const {}, const {}, const {});
+        _publish(
+          const {},
+          const {},
+          const {},
+          const {},
+          const {},
+          const {},
+          const {},
+          const {},
+        );
       }
       return true;
     }
@@ -295,9 +339,19 @@ class MissionXpCache extends ChangeNotifier {
     }
     // The account changed while this read ran: it is the previous account's.
     if (!identical(analytics, _wiredAnalytics)) return false;
+    _readLanguage = language;
+    _recordRoom = recordRoom;
+    _publishUses(uses);
+    return true;
+  }
+
+  /// Publishes the maps read from [uses], the learner's cap-filtered uses in
+  /// the current language.
+  void _publishUses(List<OneConstructUse> uses) {
     final byRoom = MissionRoomXp.of(uses);
     final byLemma = practiceXpByLemmaOf(uses);
     final skillByLemma = <String, Map<LearningSkillsEnum, int>>{};
+    final practiceByUseByLemma = <String, Map<ConstructUseTypeEnum, int>>{};
     for (final use in uses) {
       if (use.xp == 0 || use.metadata.roomId != null) continue;
       final lemma = QuestObjectiveGroup.lemmaKey(use.lemma);
@@ -305,10 +359,9 @@ class MissionXpCache extends ChangeNotifier {
       // detail page's tiles still sum to its Practice share.
       if (byLemma.containsKey(lemma)) {
         MissionRoomXp.addSkill(skillByLemma, lemma, use);
+        MissionRoomXp.addUse(practiceByUseByLemma, lemma, use);
       }
     }
-    _readLanguage = language;
-    _recordRoom = recordRoom;
     _publish(
       byRoom.chat,
       byRoom.speaking,
@@ -316,8 +369,9 @@ class MissionXpCache extends ChangeNotifier {
       byLemma,
       byRoom.skills,
       skillByLemma,
+      byRoom.practiceByUse,
+      practiceByUseByLemma,
     );
-    return true;
   }
 
   /// [l2]'s analytics room with its full state loaded, since the progress
@@ -364,6 +418,8 @@ class MissionXpCache extends ChangeNotifier {
     Map<String, int> byLemma,
     Map<String, Map<LearningSkillsEnum, int>> skillByRoom,
     Map<String, Map<LearningSkillsEnum, int>> skillByLemma,
+    Map<String, Map<ConstructUseTypeEnum, int>> practiceByUseByRoom,
+    Map<String, Map<ConstructUseTypeEnum, int>> practiceByUseByLemma,
   ) {
     final credited = MissionRoomXp.sumOf([chat, speaking, practice]);
     if (mapEquals(chat, _chatXpByRoom) &&
@@ -371,7 +427,15 @@ class MissionXpCache extends ChangeNotifier {
         mapEquals(practice, _practiceXpByRoom) &&
         mapEquals(byLemma, _practiceXpByLemma) &&
         const DeepCollectionEquality().equals(skillByRoom, _skillXpByRoom) &&
-        const DeepCollectionEquality().equals(skillByLemma, _skillXpByLemma)) {
+        const DeepCollectionEquality().equals(skillByLemma, _skillXpByLemma) &&
+        const DeepCollectionEquality().equals(
+          practiceByUseByRoom,
+          _practiceXpByUseByRoom,
+        ) &&
+        const DeepCollectionEquality().equals(
+          practiceByUseByLemma,
+          _practiceXpByUseByLemma,
+        )) {
       return;
     }
     _creditedXpByRoom = credited;
@@ -381,6 +445,8 @@ class MissionXpCache extends ChangeNotifier {
     _practiceXpByLemma = byLemma;
     _skillXpByRoom = skillByRoom;
     _skillXpByLemma = skillByLemma;
+    _practiceXpByUseByRoom = practiceByUseByRoom;
+    _practiceXpByUseByLemma = practiceByUseByLemma;
     // A loader wires this cache from its constructor, which a context bar
     // runs inside a build; notifying there would mark its builders dirty
     // mid-build. The microtask runs once the build has unwound.
@@ -393,6 +459,10 @@ class MissionXpCache extends ChangeNotifier {
     Map<String, int> xpByRoom = const {},
     Map<String, int> practiceXpByLemma = const {},
     Map<String, Map<LearningSkillsEnum, int>> skillXpByRoom = const {},
+    Map<String, Map<ConstructUseTypeEnum, int>> practiceXpByUseByRoom =
+        const {},
+    Map<String, Map<ConstructUseTypeEnum, int>> practiceXpByUseByLemma =
+        const {},
   }) {
     // Seeded maps are the whole read: nothing is loading.
     _loading = false;
@@ -403,7 +473,17 @@ class MissionXpCache extends ChangeNotifier {
       practiceXpByLemma,
       skillXpByRoom,
       const {},
+      practiceXpByUseByRoom,
+      practiceXpByUseByLemma,
     );
+  }
+
+  /// Test seam: publish the maps a read of [uses] would, bypassing the
+  /// analytics read.
+  @visibleForTesting
+  void seedUses(List<OneConstructUse> uses) {
+    _loading = false;
+    _publishUses(uses);
   }
 
   @override

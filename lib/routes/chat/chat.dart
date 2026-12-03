@@ -103,6 +103,7 @@ import 'package:fluffychat/routes/chat/events/speech_to_text/speech_to_text_resp
 import 'package:fluffychat/routes/chat/events/speech_to_text/stt_token_enrichment.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/streamed_stt_embed.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_provenance.dart';
+import 'package:fluffychat/routes/chat/events/streaming_stt/wav_writer.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/message_read_aloud_controller.dart';
 import 'package:fluffychat/routes/chat/events/token_info_feedback/show_token_feedback_dialog.dart';
 import 'package:fluffychat/routes/chat/events/token_info_feedback/token_info_feedback_request.dart';
@@ -110,6 +111,7 @@ import 'package:fluffychat/routes/chat/events/tokens/tokens_util.dart';
 import 'package:fluffychat/routes/chat/growth_animation.dart';
 import 'package:fluffychat/routes/chat/message_analytics_feedback.dart';
 import 'package:fluffychat/routes/chat/recording_view_model.dart';
+import 'package:fluffychat/routes/chat/scroll_target_move.dart';
 import 'package:fluffychat/routes/chat/send_refused_dialog.dart';
 import 'package:fluffychat/routes/chat/start_poll_bottom_sheet.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/message_practice_mode_enum.dart';
@@ -1349,6 +1351,13 @@ class ChatController extends State<ChatPageWithRoom>
 
   Future<void>? _setReadMarkerFuture;
 
+  /// Whether opening the chat has anything for a read receipt to mark.
+  @visibleForTesting
+  static bool needsReadMarker(Room room, Iterable<Event> events) =>
+      room.hasNewMessages ||
+      room.notificationCount != 0 ||
+      events.any((event) => event.isUnreadRealizedNotice);
+
   void setReadMarker({String? eventId}) {
     // #Pangea
     if (room.client.userID == null ||
@@ -1365,8 +1374,7 @@ class ChatController extends State<ChatPageWithRoom>
     if (scrollUpBannerEventId != null) return;
 
     if (eventId == null &&
-        !room.hasNewMessages &&
-        room.notificationCount == 0) {
+        !needsReadMarker(room, this.timeline?.events ?? const [])) {
       return;
     }
 
@@ -1965,6 +1973,11 @@ class ChatController extends State<ChatPageWithRoom>
     );
     final bytes = bytesResult.result;
     if (bytes == null) return;
+    // #Pangea
+    // Every voice message carries its length, so speaking minutes can count it:
+    // when the recorder reported none, it is read from the recorded WAV itself.
+    final lengthMs = voiceMessageDurationMs(reported: duration, bytes: bytes);
+    // Pangea#
 
     final file = MatrixAudioFile(
       bytes: bytes,
@@ -2039,10 +2052,10 @@ class ChatController extends State<ChatPageWithRoom>
           // Pangea#
           threadRootEventId: activeThreadId,
           extraContent: {
-            'info': {...file.info, 'duration': duration},
+            'info': {...file.info, 'duration': lengthMs},
             'org.matrix.msc3245.voice': {},
             'org.matrix.msc1767.audio': {
-              'duration': duration,
+              'duration': lengthMs,
               'waveform': waveform,
             },
             // #Pangea
@@ -2133,7 +2146,7 @@ class ChatController extends State<ChatPageWithRoom>
     // The DURATION half of speaking (admin-dash-api#150 / #104). For a DM / 1:1 /
     // bot room the server's OTHER populate path — a teacher-token read of the
     // course session room's `m.audio` — cannot see this message, so the
-    // `content.info.duration` the client holds right here (`duration`, the same
+    // `content.info.duration` the client holds right here (`lengthMs`, the same
     // value embedded in `info` above) is the ONLY place that magnitude exists.
     // Reported on the SAME audio-signals lane as a `voice_messages` row keyed by
     // the SAME `m.audio` event id ([eventId]) the envelope above and the `pvm`
@@ -2146,7 +2159,7 @@ class ChatController extends State<ChatPageWithRoom>
     DosageAudioSignals.recordVoiceMessage(
       msgId: eventId,
       roomId: capturedRoomId,
-      durationMs: duration,
+      durationMs: lengthMs,
       userId: capturedClientUserId,
       accessToken: capturedRoom.client.accessToken,
     );
@@ -2510,7 +2523,8 @@ class ChatController extends State<ChatPageWithRoom>
       // Resend the failed send AND emit the dosage envelope for it once it
       // lands: emitForResend resends, then counts the learner's own text (reply
       // fallback stripped) under the RESOLVED event id — skipping file/media
-      // resends and edit replacements. Fire-and-forget, never blocks the retry.
+      // resends and edit replacements, except a voice message, which records its
+      // speaking duration. Fire-and-forget, never blocks the retry.
       unawaited(DosageMessageSignals.emitForResend(event).catchError((_) {}));
     }
     final allEditEvents = event
@@ -2575,6 +2589,35 @@ class ChatController extends State<ChatPageWithRoom>
               )
               .indexOf(foundEvent);
 
+    // #Pangea
+    // The event is loaded but filtered out of this view. Reloading around it
+    // cannot change that (it only reloaded three times and reported): open the
+    // view it belongs in, or stop when it is a kind the app never shows.
+    if (eventIndex == -1 && foundEvent != null) {
+      switch (scrollTargetMove(foundEvent, activeThreadId)) {
+        case ScrollTargetMove.none:
+          // Not shown by this app (isVisibleInPangeaGui): nothing to scroll to.
+          Sentry.addBreadcrumb(
+            Breadcrumb(
+              message: 'Scroll target is an event the chat never shows',
+            ),
+          );
+          return false;
+        case ScrollTargetMove.enterThread:
+          enterThread(foundEvent.threadRootId!);
+        case ScrollTargetMove.closeThread:
+          closeThread();
+      }
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        scrollToEventId(
+          eventId,
+          calls: calls + 1,
+          highlightEvent: highlightEvent,
+        );
+      });
+      return true;
+    }
+    // Pangea#
     if (eventIndex == -1) {
       setState(() {
         timeline = null;

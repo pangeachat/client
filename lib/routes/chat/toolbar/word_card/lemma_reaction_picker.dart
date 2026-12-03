@@ -16,6 +16,7 @@ import 'package:fluffychat/pangea/lemmas/lemma_meaning_builder.dart';
 import 'package:fluffychat/routes/analytics/analytics_navigation_util.dart';
 import 'package:fluffychat/routes/chat/reaction_listener.dart';
 import 'package:fluffychat/routes/chat/toolbar/word_card/lemma_emoji_setter_mixin.dart';
+import 'package:fluffychat/utils/frame_phase.dart';
 import 'package:fluffychat/widgets/hover_builder.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -29,6 +30,12 @@ class LemmaReactionPicker extends StatefulWidget {
   final bool enableSelection;
   final bool enableReactions;
 
+  /// The messenger that shows the emoji notice, resolved from the context
+  /// that opened the card rather than from the card's own. A card in the root
+  /// overlay sits above the workspace's messenger, so its own context reaches
+  /// no Scaffold (`workspace_shell.dart`). Null uses the page the card is in.
+  final ScaffoldMessengerState? messenger;
+
   const LemmaReactionPicker({
     super.key,
     required this.controller,
@@ -38,6 +45,7 @@ class LemmaReactionPicker extends StatefulWidget {
     required this.enableReactions,
     this.event,
     this.form,
+    this.messenger,
   });
 
   @override
@@ -49,7 +57,12 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
   String? _selectedEmoji;
   Map<String, Event> _userReactionEvents = {};
 
-  ScaffoldMessengerState? messenger;
+  ScaffoldMessengerState? _noticeMessenger;
+
+  /// How many emojis the learner has chosen on this card, to tell a choice from
+  /// a later one made while it was saving.
+  int _choices = 0;
+
   StreamSubscription? _lemmaEmojiUpdateSubscription;
   ReactionListener? _reactionSubscription;
 
@@ -79,8 +92,7 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
 
   @override
   void dispose() {
-    messenger?.hideCurrentSnackBar();
-    messenger = null;
+    _hideNotice();
     _lemmaEmojiUpdateSubscription?.cancel();
     _reactionSubscription?.dispose();
     super.dispose();
@@ -140,6 +152,7 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
   }
 
   Future<void> _setLemmaEmoji(String emoji, String targetId) async {
+    final choice = ++_choices;
     await setLemmaEmoji(
       widget.constructId,
       widget.langCode,
@@ -150,16 +163,25 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
       widget.form,
     );
 
-    _showLemmaEmojiSnackbar();
+    // One sync echo can finish several choices at once, before the notice's
+    // one-time flag is set. Only the last one brings up the notice.
+    if (!mounted || choice != _choices) return;
+    _showLemmaEmojiSnackbar(emoji);
   }
 
-  void _showLemmaEmojiSnackbar() {
-    messenger ??= ScaffoldMessenger.of(context);
+  void _showLemmaEmojiSnackbar(String emoji) {
+    final messenger = widget.messenger ?? _enclosingScaffoldMessenger;
+    // silent-ok: a card with no Scaffold to show the notice in (one over a
+    // modal, such as the tutorial's, or one whose page has gone) leaves it
+    // unspent for a card that can.
+    if (messenger == null || !messenger.mounted) return;
+    _noticeMessenger = messenger;
     showLemmaEmojiSnackbar(
-      messenger!,
+      messenger,
       context,
       widget.constructId,
       widget.langCode,
+      emoji,
       () {
         if (!mounted) return;
         AnalyticsNavigationUtil.navigateToAnalytics(
@@ -169,6 +191,30 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
         );
       },
     );
+  }
+
+  /// Hides the notice this card showed, as the card goes away. With accessible
+  /// navigation on, a hide removes the notice at once, so one made during the
+  /// unmount would rebuild the messenger mid-frame, which throws and strands
+  /// the notice on screen. By the time it runs, the messenger may be gone too:
+  /// a card in the root overlay can outlive the page that handed it in.
+  void _hideNotice() {
+    final messenger = _noticeMessenger;
+    _noticeMessenger = null;
+    if (messenger == null) return;
+    FramePhase.runOutsideFrame(() {
+      if (messenger.mounted) messenger.hideCurrentSnackBar();
+    });
+  }
+
+  /// The messenger the Scaffold around this card presents for, or null where
+  /// none encloses it: in the root overlay, whose nearest messenger (the app
+  /// root's) has no Scaffold to show anything in.
+  ScaffoldMessengerState? get _enclosingScaffoldMessenger {
+    final scaffold = Scaffold.maybeOf(context);
+    return scaffold == null
+        ? null
+        : ScaffoldMessenger.maybeOf(scaffold.context);
   }
 
   Future<void> _sendOrRedactReaction(String emoji) async {

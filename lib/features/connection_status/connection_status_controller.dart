@@ -14,7 +14,7 @@ import 'package:fluffychat/features/connection_status/network_verdict.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 
 /// What the connection banner says. See connection-status.instructions.md,
-/// "Losing the connection".
+/// "What the user sees" and "Reconnecting".
 enum ConnectionStatus {
   connected,
 
@@ -36,9 +36,10 @@ enum ConnectionStatus {
 /// The chat server sync is the signal: it runs the whole time the app is
 /// open and retries every few seconds. The connection counts as lost after
 /// [failuresBeforeLost] failed attempts in a row, or at once when the device
-/// reports no network. A filtered chat server is [FilteredNetworkController]'s
-/// to decide; the observer client already starts that check on every failed
-/// sync request.
+/// reports no network. That report is the faster signal: a dead connection
+/// can otherwise take up to the request timeout, about 35 seconds, to fail.
+/// A filtered chat server is [FilteredNetworkController]'s to decide; the
+/// observer client already starts that check on every failed sync request.
 class ConnectionStatusController {
   ConnectionStatusController._();
 
@@ -68,6 +69,12 @@ class ConnectionStatusController {
       status.value.isLost ||
       FilteredNetworkController.instance.blocked.value.any((c) => c.stopsApp);
 
+  /// Whether the device is known to have no connection at all: it reports no
+  /// network, or the neutral addresses do not answer either. Narrower than
+  /// [cannotReachPangea], which also holds while only Pangea's servers are
+  /// down or blocked.
+  bool get deviceOffline => status.value == ConnectionStatus.offline;
+
   /// Notifies when [cannotReachPangea] may have changed.
   late final Listenable reachability = Listenable.merge([
     status,
@@ -75,6 +82,10 @@ class ConnectionStatusController {
   ]);
 
   int _consecutiveFailures = 0;
+
+  /// Whether failed syncs are counted toward a loss, which an answer from
+  /// the chat server cancels.
+  bool get hasFailedSyncs => _consecutiveFailures > 0;
   bool _deviceReportsNoNetwork = false;
 
   /// Whether an account's sync loop is reporting in. Before sign-in none is,
@@ -152,10 +163,11 @@ class ConnectionStatusController {
     }
   }
 
-  /// A request to the chat server got an answer before sign-in: the
-  /// connection is back.
+  /// A request to the chat server got an answer: the connection is back.
+  /// Signed in, this is not left to the next sync alone, which may be stuck
+  /// and never report again (#9851).
   void onChatServerAnswered() {
-    if (_syncReporting) return;
+    _consecutiveFailures = 0;
     _onConnected();
   }
 

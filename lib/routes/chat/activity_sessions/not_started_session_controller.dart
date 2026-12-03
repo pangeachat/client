@@ -1,17 +1,21 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:collection/collection.dart';
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_preview_repo.dart';
 import 'package:fluffychat/features/activity_sessions/play_with_bot_intent.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
+import 'package:fluffychat/features/discussions/discussion_extensions.dart';
+import 'package:fluffychat/features/discussions/discussion_standing.dart';
 import 'package:fluffychat/features/navigation/token_params/room_subpage_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/room_summaries/activity_sessions_status_model.dart';
@@ -19,11 +23,13 @@ import 'package:fluffychat/features/room_summaries/activity_summary_status_enum.
 import 'package:fluffychat/features/room_summaries/room_summaries_model.dart';
 import 'package:fluffychat/features/room_summaries/room_summary_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_state_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_sessions_start_view.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/available_participants_loader.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/session_presence_tracker.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -87,11 +93,13 @@ class NotStartedSessionController extends State<NotStartedSession>
     implements ActivitySessionStateController {
   NotStartedSubPage _subPage = NotStartedSubPage.main;
   final _goalsHandler = GoalsSubscriptionHandler();
+  final _participants = AvailableParticipantsLoader();
   bool _openedJoinedSession = false;
 
   @override
   void initState() {
     super.initState();
+    _participants.watch(_courseToCount);
     // The client is read through context, which isn't available yet.
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => _openJoinedSessionIfFull(),
@@ -101,6 +109,7 @@ class NotStartedSessionController extends State<NotStartedSession>
   @override
   void didUpdateWidget(NotStartedSession oldWidget) {
     super.didUpdateWidget(oldWidget);
+    _participants.watch(_courseToCount);
     _openJoinedSessionIfFull();
   }
 
@@ -128,6 +137,7 @@ class NotStartedSessionController extends State<NotStartedSession>
   @override
   void dispose() {
     _goalsHandler.cancel();
+    _participants.dispose();
     super.dispose();
   }
 
@@ -146,8 +156,16 @@ class NotStartedSessionController extends State<NotStartedSession>
     widget.controller.onTutorialSurfaceChanged();
   }
 
-  String? get joinedActivityRoomId =>
-      widget.course?.activeActivityRoomId(widget.activityId);
+  /// The learner's room for this activity: their discussion seat, ended or
+  /// not, in the course (in any course, with none), else a live roleplay.
+  String? get joinedActivityRoomId {
+    final course = widget.course;
+    final client = Matrix.of(context).client;
+    final standing = course == null
+        ? client.discussionStandingInAnyCourse(widget.activityId)
+        : client.discussionStandingFor(widget.activityId, courseId: course.id);
+    return standing.room?.id ?? course?.activeActivityRoomId(widget.activityId);
+  }
 
   Room? get course => widget.course;
 
@@ -185,13 +203,20 @@ class NotStartedSessionController extends State<NotStartedSession>
   );
 
   @override
-  bool get showRoleCards => _subPage == NotStartedSubPage.main;
+  bool get showRoleCards =>
+      _subPage == NotStartedSubPage.main &&
+      (widget.activity?.activityMode.showsRoleCards ?? true);
 
   @override
   bool get showDescriptionSection => _subPage == NotStartedSubPage.main;
 
+  /// A discussion has no role to pick, so its questions fill the goal header
+  /// from the start.
   @override
-  List<ActivityRoleGoal>? get selectedRoleGoals => null;
+  List<ActivityRoleGoal>? get selectedRoleGoals =>
+      (widget.activity?.activityMode.listsQuestions ?? false)
+      ? widget.activity!.discussionGoals
+      : null;
 
   @override
   Set<String> get selectedRoleCompletedGoalIds => {};
@@ -252,15 +277,34 @@ class NotStartedSessionController extends State<NotStartedSession>
         _completedSessions.values.any((s) => s.isCompleteByUserId(userId));
   }
 
-  Future<int> get neededCourseParticipants async {
-    // No course: the session launches standalone (the bot fills in), so no
-    // extra course participants are required.
-    final course = widget.course;
-    if (course == null) return 0;
-    final availableParticipants = await course.availableActivityParticipants();
-    final numParticipants = widget.activity?.req.numberOfParticipants ?? 0;
-    if (availableParticipants >= numParticipants) return 0;
-    return numParticipants - availableParticipants;
+  /// The course whose members [neededCourseParticipants] counts: none until
+  /// the activity is known, and none for a discussion, which has no
+  /// too-few-members notice.
+  Room? get _courseToCount {
+    final activity = widget.activity;
+    if (activity == null || activity.activityMode.opensSharedRoom) return null;
+    return widget.course;
+  }
+
+  /// How many course members can fill the activity's roles: read once for
+  /// the page and again when the course's members change, never on a build.
+  ValueListenable<AsyncState<int>> get availableParticipants =>
+      _participants.state;
+
+  /// How many more members the course needs before the activity can start.
+  /// A session with no course needs none: it launches standalone and the
+  /// bot fills in.
+  int get neededCourseParticipants {
+    final available = _participants.state.value;
+    // A count that wasn't read counts as enough, as on the map and the course
+    // plan (#9707): without it the notice can't say how many members are
+    // missing, and the learner can still start and invite from the waiting
+    // room.
+    // silent-ok: a failed read shows the choice; the loader reported it.
+    if (available is! AsyncLoaded<int>) return 0;
+    final needed =
+        (widget.activity?.req.numberOfParticipants ?? 0) - available.value;
+    return needed > 0 ? needed : 0;
   }
 
   void goToJoinedActivity() {

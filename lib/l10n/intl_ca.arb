@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-10-27 14:57:13.560671",
+    "@@last_modified": "2026-12-02 11:48:49.491874",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -3078,7 +3078,6 @@
     "defaultSubscription": "Subscripció a Pangea Chat",
     "freeTrial": "Prova gratuïta",
     "total": "Total: ",
-    "noDataFound": "No s'han trobat dades",
     "bestCorrectionFeedback": "És correcte!",
     "distractorFeedback": "No és del tot correcte.",
     "bestAnswerFeedback": "És correcte!",
@@ -3194,9 +3193,7 @@
     "excelFile": "Excel",
     "fileType": "Tipus de fitxer",
     "download": "Descarregar",
-    "analyticsNotAvailable": "Anàlisi d'usuari no disponible",
     "downloading": "Descarregant...",
-    "failedFetchUserAnalytics": "Error en descarregar l'anàlisi d'usuari",
     "whatIsTheMorphTag": "Què és el {morphologicalFeature} de '{wordForm}'?",
     "dataAvailable": "Disponibilitat de dades",
     "available": "Disponible",
@@ -3328,9 +3325,7 @@
     "check": "Comprovar",
     "unableToFindRoom": "No s'ha trobat cap xat o curs amb aquest codi. Torna-ho a provar.",
     "numCompletedActivities": "Nombre d'activitats completades",
-    "viewingAnalytics": "Visualitzant {visible}/{users} d'Analytics",
     "request": "Sol·licitar",
-    "requestAll": "Sol·licitar Tot",
     "confirmMessageUnpin": "Estàs segur que vols desfixar aquest missatge?",
     "pending": "Pendent",
     "inactive": "Inactiu",
@@ -3338,10 +3333,6 @@
     "finishedTheActivity": "🎯 {username} ha finalitzat aquesta activitat",
     "activitySummaryError": "Resum d'activitats no disponible",
     "requestSummaries": "Sol·licitar resums",
-    "requestAccessTitle": "Sol·licitar accés a l'analítica?",
-    "requestAccessDesc": "Vols sol·licitar accés per veure les analítiques dels participants?\n\nSi els participants hi estan d'acord, els administradors d'aquest curs podran veure:\n    • vocabulari total\n    • conceptes gramaticals totals\n    • sessions d'activitat completes\n    • els conceptes gramaticals específics utilitzats, correctament i incorrectament\n\nNo podran veure:\n    • missatges en converses fora del curs\n    • llistat de vocabulari",
-    "analyticsInactiveTitle": "Les sol·licituds a usuaris inactius no es van poder enviar",
-    "analyticsInactiveDesc": "Els usuaris inactius que no han iniciat sessió des de la introducció d'aquesta funció no veuran la teva sol·licitud.\n\nEl botó de Sol·licitar apareixerà quan tornin. Pots reenviar la sol·licitud més tard fent clic al botó de Sol·licitar sota el seu nom quan estigui disponible.",
     "accessRequestedTitle": "Sol·licitud d'accés a analítiques",
     "accessRequestedDesc": "Sol·licitant admin(s): {admin} \n\nEls administradors de “{space}” estan sol·licitant veure la teva analítica d'aprenentatge.\n\nSi estàs d'acord, podran veure el teu:\n    • vocabulari total\n    • conceptes gramaticals totals\n    • sessions d'activitat completes\n    • els conceptes gramaticals específics utilitzats, correctament i incorrectament\n\nNo podran veure el teu:\n    • missatges en xats fora del curs\n    • llista de vocabulari",
     "adminRequestedAccess": "Els administradors han sol·licitat veure les teves analítiques.",
@@ -4835,10 +4826,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5329,15 +5316,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5896,22 +5875,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -5944,22 +5908,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6389,7 +6337,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "No s'han trobat DMs ni xats. Assegura't que la teva cerca estigui escrita correctament.",
-    "activityAnalyticsTooltipBody": "Aquestes són les teves activitats desades per a revisió i pràctica.",
     "numSavedActivities": "Nombre d'activitats desades",
     "saveActivityTitle": "Desa l'activitat",
     "saveActivityDesc": "Bona feina! Desa aquesta activitat per a una revisió i pràctica posteriors",
@@ -6624,10 +6571,6 @@
     "zhTWDisplayName": "Xinès (Tradicional)",
     "zuDisplayName": "Zulu",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -8974,16 +8917,11 @@
     },
     "chatDownloadDesc": "Descarrega l'historial complet de missatges, incloent l'emissor, la data d'enviament, el missatge original, el missatge enviat i el tipus d'ús.",
     "analyticsDownloadDesc": "Descarrega l'analítica personal de vocabulari i gramàtica per a l'idioma seleccionat.",
-    "courseAnalyticsDownloadDesc": "Descarrega l'ús de lemmas i gramàtica en l'idioma seleccionat per a tots els participants del curs amb analítiques compartides.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9405,7 +9343,6 @@
     },
     "pageLabel": "{title} pàgina",
     "closeHint": "Tanca la pista",
-    "starListLabel": "Activitats i estrelles desades",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -9415,10 +9352,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -9735,7 +9668,6 @@
     "selectImageLabel": "Selecciona una imatge",
     "userSearchTagsLabel": "Cerca a...",
     "courseDetails": "Detalls del curs",
-    "objective": "Objectiu",
     "pingedLabel": "Fet ping",
     "mapFilterPlayerCount": "{count} jugadors",
     "practiceFeedbackButtonTooltip": "Informar d'un problema amb aquest exercici",
@@ -9997,9 +9929,7 @@
     "practiceMeaningPrompt": "Què significa «{word}»?",
     "practiceEmojiPrompt": "Tria un emoji per a «{word}»",
     "practiceStepProgress": "{done} de {total}",
-    "leaderboard": "Classificació",
-    "leaderboardRank": "Posició {rank}",
-    "courseLeaderboardTooltip": "Tots els participants d'aquest curs, classificats per les estrelles que tenen en el seu idioma. Toca un membre i tria \"Inicia una conversa\" per enviar-li un missatge directe.",
+    "courseParticipantTooltip": "Això és tothom en aquest curs. Feu clic a l'avatar de qualsevol usuari i \"comenceu la conversa\" per enviar un DM.",
     "goalReportTitle": "Informar d'aquesta estrella",
     "goalReportOverAwardPrompt": "Si se suposava que no havies de rebre aquesta estrella, explica per què.",
     "goalReportUnderAwardPrompt": "Si creus que hauries d'haver rebut aquesta estrella, per què?",
@@ -10018,11 +9948,6 @@
     "callTranscriptPreparingRecording": "S'està preparant l'enregistrament complet…",
     "callTranscriptNoRecording": "No hi ha enregistrament de la trucada completa.",
     "callTranscriptNotSubscribed": "{name} no tenia una subscripció durant aquesta trucada, així que el que es va dir no es va transcriure.",
-    "joinYourCourse": "Uneix-te al teu curs",
-    "courseCodeJoinExplanation": "Inicia sessió o registra't, i utilitzarem el teu codi de curs per afegir-te al teu curs automàticament.",
-    "courseCodeLabel": "Codi de curs",
-    "courseCodeSaved": "Codi de curs {code} desat",
-    "courseCodeSavedExplanation": "Registra't o inicia sessió i t'afegirem al teu curs.",
     "moderationRefusedContactDetails": "El teu missatge no s'ha enviat. Un filtre automàtic ha detectat dades de contacte, com ara un número de telèfon. Si us plau, elimina-les i torna-ho a provar.",
     "moderationRefusedProfanity": "El teu missatge no s'ha enviat. Un filtre automàtic ha detectat una paraula que no permetem al xat. Si us plau, canvia-la i torna-ho a provar.",
     "callTranscriptTranscribeButton": "Transcriure",
@@ -10043,17 +9968,9 @@
     "reportSent": "Informe enviat",
     "reportNotSent": "No s'ha pogut enviar l'informe. Comprova la connexió i torna-ho a provar.",
     "reportPointerMessage": "S'ha informat d'un missatge a {courseName}; consulta Seguretat",
-    "learningObjective": "Objectiu d'aprenentatge",
-    "learningObjectives": "Objectius d'aprenentatge",
-    "missionNofM": "Missió {index} de {count}",
-    "xpTowardObjective": "{xp} de {threshold} XP per a aquest objectiu",
     "xpOfThreshold": "{xp} / {threshold} XP",
     "courseComplete": "Curs completat!",
-    "courseCompleteDesc": "Has completat els {count} objectius d'aquest curs. Continua practicant per retenir el que has après.",
-    "practiceObjective": "Practica aquest objectiu",
     "otherActivities": "Altres activitats",
-    "objectiveCircleComplete": "Missió {index}: completada",
-    "objectiveCircleUpNext": "Missió {index}: següent",
     "useActivityImageAsChatBackground": "Utilitza la imatge de l'activitat com a fons del xat",
     "andCertifyIMeetTheMinimumAge": " i certifico que tinc almenys 13 anys, o l'edat mínima requerida al meu país si és superior.",
     "filteredNetworkBlockedTitle": "Aquesta xarxa està bloquejant Pangea Chat",
@@ -10103,7 +10020,6 @@
     "offlinePracticeNote": "Fora de línia. Les teves respostes es pujaran quan tornis a estar connectat.",
     "offlinePracticeSavedNote": "Guardat en aquest dispositiu. La teva XP es pujarà quan tornis a estar en línia.",
     "offlinePracticeNothingSaved": "No s'ha desat prou contingut en aquest dispositiu per practicar sense connexió. Torna-ho a provar quan tinguis connexió.",
-    "missionNumber": "Missió {index}",
     "xpToYourStar": "{xp} XP per a la teva estrella",
     "missionStarEarned": "Estrella aconseguida!",
     "xpFromChats": "Xats {xp}",
@@ -10112,8 +10028,6 @@
     "playMission": "Jugar",
     "wordCount": "{count, plural, =1{1 paraula} other{{count} paraules}}",
     "continueActivity": "Continuar",
-    "noObjectiveActivitiesYet": "Encara no has completat cap activitat per a aquest objectiu. Comença'n una des del teu curs.",
-    "objectiveNotInYourCourses": "Aquest objectiu no es troba en cap dels teus cursos.",
     "objectiveActivityCount": "{count, plural, =0{Encara no hi ha activitats} =1{1 activitat feta} other{{count} activitats fetes}}",
     "activityCompleted": "Completada",
     "completedTimes": "Completada {count} vegades",
@@ -10121,8 +10035,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "Conversa {xp}",
     "xpIncludingGoals": "incloent {xp} d'objectius",
-    "missionOtherLanguageNotice": "Aquesta missió és d'un curs de {language}. El teu progrés només compta mentre aprens {language}.",
-    "missionLanguageMismatchDesc": "Aquesta missió és d'un curs de {language}. Vols canviar el teu idioma objectiu a {language}?",
     "xpBySkillTitle": "Per habilitat",
     "missionNextActivity": "Següent activitat",
     "missionContinueActivity": "Continuar activitat",
@@ -10132,7 +10044,6 @@
     "otherCoursesSessions": "Altres cursos ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, {xp} XP guanyats",
-    "currentMission": "Missió actual",
     "constructUseCorRADesc": "Llegit en veu alta i escoltat",
     "constructUseIncRADesc": "Llegit en veu alta, no escoltat",
     "hearItFirstToolName": "Escolta-ho primer",
@@ -10154,7 +10065,6 @@
     "readAloudTake": "Presa {number}",
     "videoWontPlayHere": "Aquest vídeo no es pot reproduir aquí.",
     "watchOnYoutube": "Mira'l a YouTube",
-    "xpTowardMission": "{xp} XP per a aquesta missió",
     "practiceStartWordCount": "{count, plural, =1{paraula per practicar} other{paraules per practicar}}",
     "practiceStartGrammarCount": "{count, plural, =1{punt gramatical per practicar} other{punts gramaticals per practicar}}",
     "practiceStartExerciseTypes": "Tipus d'exercici",
@@ -10172,5 +10082,58 @@
     "playWithBotNowMessage": "Encara no s'ha unit ningú. El bot Pangea pot ocupar el seient lliure ara, o pots seguir esperant.",
     "keepWaiting": "Seguir esperant",
     "botTookSeatAfterAnHour": "Aquesta sessió ha estat oberta durant una hora, així que el bot Pangea ha ocupat el seient lliure.",
-    "botTookSeatAfterADay": "Aquesta sessió ha estat oberta durant més d'un dia, així que el bot Pangea ha ocupat el seient lliure. Envia un missatge per començar."
+    "botTookSeatAfterADay": "Aquesta sessió ha estat oberta durant més d'un dia, així que el bot Pangea ha ocupat el seient lliure. Envia un missatge per començar.",
+    "seatInviteTitle": "Uneix-te a {course}",
+    "seatInviteYourCourse": "el teu curs",
+    "seatInviteEmailHint": "Fes servir {email} perquè la teva classe et trobi.",
+    "seatInviteClaimed": "Ja ets a {course}.",
+    "seatInvitePendingApproval": "Esperant l'aprovació del teu professor.",
+    "seatInviteDenied": "El teu professor no ha aprovat aquest compte per al curs. Encara pots utilitzar el codi de la classe.",
+    "yourTeacher": "El teu professor",
+    "seatInviteNotLive": "Aquesta invitació ja no està disponible. Encara pots utilitzar el codi de la classe.",
+    "seatInviteAlreadyClaimed": "Ja t'has unit a aquest curs amb una altra invitació.",
+    "seatInviteFailed": "No hem pogut obrir la invitació. Torna-ho a provar més tard.",
+    "subscriptionGracePeriodEndsOn": "El pagament ha fallat. El període de gràcia finalitza el {date}",
+    "changeBaseLanguageTitle": "Canviar idioma base?",
+    "changeBaseLanguageDesc": "Els menús i botons de l'aplicació canviaran a {language}.",
+    "accountSetupFailedHelp": "No hem pogut acabar de configurar el teu compte. Comprova la teva connexió i torna-ho a provar, o tanca la sessió i torna a iniciar-la més tard.",
+    "onboardingOfflineError": "No tens connexió. Torna-ho a provar quan estiguis en línia.",
+    "activitySavedTo": "Activitat desada a {page}",
+    "joinWithYourCode": "Uneix-te amb el teu codi",
+    "joinCodeJoinExplanation": "Inicia sessió o registra't, i utilitzarem el teu codi per afegir-te automàticament.",
+    "joinCodeLabel": "Codi",
+    "joinCodeSaved": "Codi {code} desat",
+    "joinCodeSavedExplanation": "Registra't o inicia sessió i t'afegirem.",
+    "discussionLabel": "Discussió",
+    "discussionCardSemantics": "Discussió: {title}",
+    "discussionJoined": "Unit",
+    "discussionAnswered": "Respost",
+    "joinTheDiscussion": "Uneix-te a la discussió",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 company està en aquesta discussió} other{{count} companys estan en aquesta discussió}}",
+    "discussionStartIt": "Sigues el primer a iniciar aquesta discussió",
+    "discussionRemoved": "No pots unir-te a aquesta discussió.",
+    "discussionJoinArriving": "Ja hi ets! La discussió s'obrirà tan aviat com arribi.",
+    "roleplayLabel": "Joc de rol",
+    "canDoAnalyticsTooltipBody": "Cada {canDo} s'omple amb XP de les seves activitats i pràctiques. Un {canDo} complet guanya una estrella.",
+    "canDoStarListLabel": "{canDos} i activitats guardades",
+    "canDoNofM": "{canDo} {index} de {count}",
+    "xpOfThresholdTowardCanDo": "{xp} de {threshold} XP per a aquest {canDo}",
+    "courseCompleteCanDosDesc": "Has completat els {count} {canDos} d'aquest curs. Continua practicant per mantenir el que has après.",
+    "practiceCanDo": "Practica aquest {canDo}",
+    "canDoCircleComplete": "{canDo} {index}: completat",
+    "canDoCircleUpNext": "{canDo} {index}: següent",
+    "canDoNumber": "{canDo} {index}",
+    "canDoOtherLanguageNotice": "Aquest {canDo} és d'un curs en {language}. El teu progrés només compta mentre aprens {language}.",
+    "canDoLanguageMismatchDesc": "Aquest {canDo} és d'un curs en {language}. Vols canviar el teu idioma objectiu a {language}?",
+    "noCanDoActivitiesYet": "Encara no has completat cap activitat per a aquest {canDo}. Comença'n una des del teu curs.",
+    "canDoNotInYourCourses": "Aquest {canDo} no es troba en cap dels teus cursos.",
+    "currentCanDo": "{canDo} actual",
+    "xpGainedTowardCanDo": "{xp} XP per a aquest {canDo}",
+    "endActivityGoalsLeftTitle": "Vols acabar l'activitat?",
+    "endActivityGoalsLeftMessage": "Alguns dels teus objectius no estan marcats com a fets.",
+    "endActivityFinishedAllGoals": "He acabat tots els meus objectius",
+    "endActivityJustEnd": "Acabar i prou",
+    "endActivityClaimFailed": "No hem pogut enviar que has acabat els teus objectius.",
+    "emptyCoursePlan": "Aquest curs encara no té activitats",
+    "practiceChooseAType": "Tria un tipus de pràctica per començar"
 }

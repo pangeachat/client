@@ -6,6 +6,7 @@ import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/error_indicator.dart';
 import 'package:fluffychat/routes/courses/course_objectives/course_objectives_view.dart';
+import 'package:fluffychat/routes/courses/course_objectives/empty_course_plan_view.dart';
 import 'package:fluffychat/routes/courses/own/selected_course_view.dart';
 
 /// A course space whose quest plan is confirmed gone (404) is a known state,
@@ -59,6 +60,25 @@ void main() {
 
       expect(find.byType(ErrorIndicator), findsOneWidget);
       expect(find.text('Add a course plan'), findsNothing);
+    });
+  });
+
+  // A plan that loads with no activities still exists, so nobody is sent to
+  // replace it (#9902). The view takes no role: admin and member see the same.
+  group('empty course plan', () {
+    testWidgets('says the course has no activities yet, with no re-select', (
+      tester,
+    ) async {
+      await pump(tester, const EmptyCoursePlanView());
+
+      expect(find.text('This course has no activities yet'), findsOneWidget);
+      expect(find.text('This course is no longer available'), findsNothing);
+      expect(find.text('Add a course plan'), findsNothing);
+      expect(find.text('Pick a new course plan.'), findsNothing);
+      expect(
+        find.text('Ask your teacher to choose a new course.'),
+        findsNothing,
+      );
     });
   });
 

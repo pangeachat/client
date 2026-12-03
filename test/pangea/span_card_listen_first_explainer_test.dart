@@ -40,7 +40,7 @@ void main() {
   setUp(() {
     user = _FakeUserController();
     MatrixState.pangeaController = _FakePangeaController(user);
-    igc = IgcController((_) {}, () {});
+    igc = IgcController((_) {}, () {}, composerText: () => '');
   });
 
   tearDown(() => igc.dispose());

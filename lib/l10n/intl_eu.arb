@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-10-27 14:57:14.663799",
+    "@@last_modified": "2026-12-02 11:48:50.446038",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -3195,7 +3195,6 @@
     "defaultSubscription": "Pangea Chat Harpidetza",
     "freeTrial": "Aukerazko Probaldia",
     "total": "Guztira: ",
-    "noDataFound": "Ez da datu aurkitu",
     "bestCorrectionFeedback": "Hori zuzena da!",
     "distractorFeedback": "Hori ez da oso zuzena.",
     "bestAnswerFeedback": "Hori zuzena da!",
@@ -3311,9 +3310,7 @@
     "excelFile": "Excel",
     "fileType": "Fitxategi mota",
     "download": "Deskarga",
-    "analyticsNotAvailable": "Erabiltzailearen analitikak ez daude eskuragarri",
     "downloading": "Deskargatzen...",
-    "failedFetchUserAnalytics": "Ezin izan da erabiltzailearen analitikak deskargatu",
     "whatIsTheMorphTag": "Zer da '{wordForm}'-ren {morphologicalFeature}?",
     "dataAvailable": "Datuen eskuragarritasuna",
     "available": "Eskuragarri",
@@ -3445,9 +3442,7 @@
     "check": "Egiaztatu",
     "unableToFindRoom": "Ez da txata edo ikastaroa aurkitu kode horrekin. Saiatu berriro.",
     "numCompletedActivities": "Amaitutako jardueren kopurua",
-    "viewingAnalytics": "{visible}/{users} Analytics ikusten",
     "request": "Eskatu",
-    "requestAll": "Eskatu Guztiak",
     "confirmMessageUnpin": "Ziur zaude mezu hau pinik ez jartzeko?",
     "pending": "Zain",
     "inactive": "Erlaxia",
@@ -3455,10 +3450,6 @@
     "finishedTheActivity": "🎯 {username} jarduera hau amaitu du",
     "activitySummaryError": "Jarduera laburpenak ez daude eskuragarri",
     "requestSummaries": "Eskatu laburpenak",
-    "requestAccessTitle": "Eskaera analitika sarbidea?",
-    "requestAccessDesc": "Zerbait nahi al duzu parte-hartzailearen analytics ikusteko sarbidea eskatu?\n\nParte-hartzaileek ados badaude, ikastaroaren administratzaileek haien:\n    • hizkuntza-berritasun osoa\n    • gramatika kontzeptu guztiak\n    • jarduera saio guztiak amaituak\n    • erabiltzen diren gramatika kontzeptu zehatzak, zuzen eta oker\n\nIkusi ahal izango dute haien:\n    • mezua ikastaroaren kanpoan dauden txatetan\n    • hiztegi zerrenda",
-    "analyticsInactiveTitle": "Ezingo da eskaerarik bidali erabiltzaile inactiveentzat",
-    "analyticsInactiveDesc": "Ez aktibo diren erabiltzaileek, ez baitute sartu funtzio hau sartu denetik, ez dute zure eskaeraren berri izango.\n\nEskatzeko botoia agertuko da berriro itzultzen direnean. Geroago berriro bidali dezakezu eskaera botoia sakatuz haien izenaren azpian, eskuragarri dagoenean.",
     "accessRequestedTitle": "Analytics Sarbide Eskaera",
     "accessRequestedDesc": "Eskaerak egiten ari diren admin(ak): {admin} \n\n„{space}“-ko adminak zure ikaskuntza analitikak ikusteko eskaera egiten ari dira.\n\nOnartzen baduzu, hauek zure:\n    • hiztegi osoa\n    • gramatika kontzeptu osoak\n    • amaitutako jarduera saio guztien kopurua\n    • erabilitako gramatika kontzeptu zehatzak, ondo eta oker\n\nEz dute ikusi ahal izango zure:\n    • ikastaroaren kanpoko txatetan mezuak\n    • hiztegi zerrenda",
     "adminRequestedAccess": "Administratzaileek zure analitikak ikusi nahi dituzte.",
@@ -4888,10 +4879,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5382,15 +5369,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5949,22 +5928,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -5997,22 +5961,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6442,7 +6390,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "Ez da DM edo txatirik aurkitu. Ziurtatu zure bilaketa ondo idatzita dagoela.",
-    "activityAnalyticsTooltipBody": "Hau zure gordeetako jarduerak dira berrikusteko eta praktikatzeko.",
     "numSavedActivities": "Gordetako jardueren kopurua",
     "saveActivityTitle": "Gorde jarduera",
     "saveActivityDesc": "Oso ondo! Gorde jarduera hau etorkizuneko berrikusteko eta praktikatzeko",
@@ -6677,10 +6624,6 @@
     "zhTWDisplayName": "Txinera (Tradizionala)",
     "zuDisplayName": "Zulu",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -8847,16 +8790,11 @@
     },
     "chatDownloadDesc": "Mezua historial osoa deskargatzen du, bidaltzailea, bidali den data, jatorrizko mezua, bidalitako mezua eta erabilera mota barne.",
     "analyticsDownloadDesc": "Hautatutako hizkuntzarako pertsonalizatutako hiztegi eta gramatika analitikak deskargatzen ditu.",
-    "courseAnalyticsDownloadDesc": "Hautatutako hizkuntzan, parte-hartzaile guztientzat partekatutako analitikekin, lema eta gramatika erabilera deskargatzen ditu.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9278,7 +9216,6 @@
     },
     "pageLabel": "{title} orria",
     "closeHint": "Itxi iradokizuna",
-    "starListLabel": "Gordetako jarduerak eta izarrak",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -9288,10 +9225,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -9608,7 +9541,6 @@
     "selectImageLabel": "Hautatu irudia",
     "userSearchTagsLabel": "Bilatu hemen...",
     "courseDetails": "Ikastaroaren xehetasunak",
-    "objective": "Helburua",
     "pingedLabel": "Pingatuta",
     "mapFilterPlayerCount": "{count} jokalari",
     "practiceFeedbackButtonTooltip": "Ariketa honekin arazo bat dagoela jakinarazi",
@@ -9870,9 +9802,7 @@
     "practiceMeaningPrompt": "Zer esan nahi du ‘{word}’ hitzak?",
     "practiceEmojiPrompt": "Aukeratu emoji bat ‘{word}’ hitzarentzat",
     "practiceStepProgress": "{done}/{total}",
-    "leaderboard": "Sailkapena",
-    "leaderboardRank": "{rank}. postua",
-    "courseLeaderboardTooltip": "Ikastaro honetako guztiak, hizkuntza horretan lortutako izarren arabera sailkatuta. Sakatu kide bat eta aukeratu \"Hasi elkarrizketa\" mezu zuzen bat bidaltzeko.",
+    "courseParticipantTooltip": "Hau ikastaro honetan dauden guztiak dira. Egin klik edozein erabiltzaileen irudian eta \"hasieratu elkarrizketa\" DM bat bidaltzeko.",
     "goalReportTitle": "Izartxo honen berri eman",
     "goalReportOverAwardPrompt": "Izartxo hau jaso behar ez bazenuen, azaldu zergatik.",
     "goalReportUnderAwardPrompt": "Izartxo hau jaso behar zenuela uste baduzu, zergatik?",
@@ -9891,11 +9821,6 @@
     "callTranscriptPreparingRecording": "Grabazio osoa prestatzen…",
     "callTranscriptNoRecording": "Dei osoaren grabaziorik ez.",
     "callTranscriptNotSubscribed": "{name} erabiltzaileak ez zuen harpidetzarik dei honetan, beraz, esandakoa ez zen transkribatu.",
-    "joinYourCourse": "Sartu zure ikastaroan",
-    "courseCodeJoinExplanation": "Hasi saioa edo eman izena, eta zure ikastaro-kodea erabiliko dugu automatikoki zure ikastarora gehitzeko.",
-    "courseCodeLabel": "Ikastaro-kodea",
-    "courseCodeSaved": "{code} ikastaro-kodea gordeta",
-    "courseCodeSavedExplanation": "Eman izena edo hasi saioa eta zure ikastarora gehituko zaitugu.",
     "moderationRefusedContactDetails": "Zure mezua ez da bidali. Iragazki automatiko batek harremanetarako datuak aurkitu ditu, hala nola telefono-zenbaki bat. Mesedez, kendu itzazu eta saiatu berriro.",
     "moderationRefusedProfanity": "Zure mezua ez da bidali. Iragazki automatiko batek txatean onartzen ez dugun hitz bat aurkitu du. Mesedez, aldatu eta saiatu berriro.",
     "callTranscriptTranscribeButton": "Transkribatu",
@@ -9916,17 +9841,9 @@
     "reportSent": "Txostena bidali da",
     "reportNotSent": "Ezin izan da zure txostena bidali. Egiaztatu konexioa eta saiatu berriro.",
     "reportPointerMessage": "Mezu bat salatu da {courseName} ikastaroan — ikusi Segurtasuna",
-    "learningObjective": "Ikaskuntza-helburua",
-    "learningObjectives": "Ikaskuntza-helburuak",
-    "missionNofM": "{count} misiotik {index}. misioa",
-    "xpTowardObjective": "{threshold}eko helburu honetarako {xp} puntu",
     "xpOfThreshold": "{xp} / {threshold} puntu",
     "courseComplete": "Ikastaroa osatuta!",
-    "courseCompleteDesc": "Ikastaro honetako {count} helburu guztiak osatu dituzu. Jarraitu praktikatzen ikasitakoari eusteko.",
-    "practiceObjective": "Helburu hau praktikatu",
     "otherActivities": "Beste jarduera batzuk",
-    "objectiveCircleComplete": "Misioa {index}: osatuta",
-    "objectiveCircleUpNext": "Misioa {index}: hurrengoa",
     "useActivityImageAsChatBackground": "Erabili jardueraren irudia txataren atzeko plano gisa",
     "andCertifyIMeetTheMinimumAge": " eta ziurtatzen dut gutxienez 13 urte ditudala, edo nire herrialdean eskatzen den gutxieneko adina, hori handiagoa bada.",
     "filteredNetworkBlockedTitle": "Sare honek Pangea Chat blokeatzen du",
@@ -9976,7 +9893,6 @@
     "offlinePracticeNote": "Lineaz kanpo. Zure erantzunak igoko dira berriro konektatzen zarenean.",
     "offlinePracticeSavedNote": "Gailu honetan gordeta. Zure XP igoko da berriro konektatzen zarenean.",
     "offlinePracticeNothingSaved": "Ez dago nahikoa gordeta gailu honetan lineaz kanpo praktikatzeko. Saiatu berriro konektatuta zaudenean.",
-    "missionNumber": "Misioa {index}",
     "xpToYourStar": "{xp} XP zure izarrerako",
     "missionStarEarned": "Izarra irabazi da!",
     "xpFromChats": "Txatak {xp}",
@@ -9985,8 +9901,6 @@
     "playMission": "Jolastu",
     "wordCount": "{count, plural, =1{hitz 1} other{{count} hitz}}",
     "continueActivity": "Jarraitu",
-    "noObjectiveActivitiesYet": "Oraindik ez duzu helburu honetarako jarduerarik osatu. Hasi bat zure ikastaroan.",
-    "objectiveNotInYourCourses": "Helburu hau ez dago zure ikastaroetako batean ere.",
     "objectiveActivityCount": "{count, plural, =0{Oraindik jarduerarik ez} =1{jarduera 1 jokatu da} other{{count} jarduera jokatu dira}}",
     "activityCompleted": "Osatuta",
     "completedTimes": "{count} aldiz osatuta",
@@ -9994,8 +9908,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "Elkarrizketa {xp}",
     "xpIncludingGoals": "helburuetatik {xp} barne",
-    "missionOtherLanguageNotice": "Misio hau {language} ikastaro batekoa da. Bertan egindako aurrerapenak {language} ikasten ari zaren bitartean bakarrik zenbatuko dira.",
-    "missionLanguageMismatchDesc": "Misio hau {language} ikastaro batekoa da. Aldatu zure xede-hizkuntza {language} hizkuntzara?",
     "xpBySkillTitle": "Trebetasunaren arabera",
     "missionNextActivity": "Hurrengo jarduera",
     "missionContinueActivity": "Jarraitu jarduerarekin",
@@ -10005,7 +9917,6 @@
     "otherCoursesSessions": "Beste ikastaro batzuk ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, {xp} XP irabazi dira",
-    "currentMission": "Uneko misioa",
     "constructUseCorRADesc": "Ozenki irakurri eta entzun da",
     "constructUseIncRADesc": "Ozenki irakurri, ez da entzun",
     "hearItFirstToolName": "Entzun lehenik",
@@ -10027,7 +9938,6 @@
     "readAloudTake": "{number}. saiakera",
     "videoWontPlayHere": "Bideo hau ez da hemen erreproduzituko.",
     "watchOnYoutube": "Ikusi YouTuben",
-    "xpTowardMission": "{xp} esperientzia puntu misio honetarako",
     "practiceStartWordCount": "{count, plural, =1{praktikatzeko hitza} other{praktikatzeko hitzak}}",
     "practiceStartGrammarCount": "{count, plural, =1{praktikatzeko gramatika-puntua} other{praktikatzeko gramatika-puntuak}}",
     "practiceStartExerciseTypes": "Ariketa motak",
@@ -10045,5 +9955,58 @@
     "playWithBotNowMessage": "Oraindik inor ez da elkartu. Pangea Bot-ek libre dagoen lekua har dezake orain, edo zuk itxaroten jarrai dezakezu.",
     "keepWaiting": "Itxaroten jarraitu",
     "botTookSeatAfterAnHour": "Saio hau ordubetez egon da irekita, beraz, Pangea Bot-ek libre zegoen lekua hartu du.",
-    "botTookSeatAfterADay": "Saio hau egun bat baino gehiagoz egon da irekita, beraz, Pangea Bot-ek libre zegoen lekua hartu du. Bidali mezu bat hasteko."
+    "botTookSeatAfterADay": "Saio hau egun bat baino gehiagoz egon da irekita, beraz, Pangea Bot-ek libre zegoen lekua hartu du. Bidali mezu bat hasteko.",
+    "seatInviteTitle": "{course} ikastaroan sartu",
+    "seatInviteYourCourse": "zure ikastaroa",
+    "seatInviteEmailHint": "Erabili {email} zure klaseak aurki zaitzan.",
+    "seatInviteClaimed": "{course} ikastaroan zaude.",
+    "seatInvitePendingApproval": "Zure irakasleak onartu zain.",
+    "seatInviteDenied": "Zure irakasleak ez du kontu hau ikastarorako onartu. Klase-kodea erabil dezakezu oraindik.",
+    "yourTeacher": "Zure irakaslea",
+    "seatInviteNotLive": "Gonbidapen hau ez dago erabilgarri jada. Klase-kodea erabil dezakezu oraindik.",
+    "seatInviteAlreadyClaimed": "Dagoeneko sartu zara ikastaro honetan beste gonbidapen batekin.",
+    "seatInviteFailed": "Ezin izan dugu gonbidapena ireki. Saiatu berriro geroago.",
+    "subscriptionGracePeriodEndsOn": "Ordainketak huts egin du. Tolerantzia-epea {date}an amaituko da",
+    "changeBaseLanguageTitle": "Oinarrizko hizkuntza aldatu?",
+    "changeBaseLanguageDesc": "Aplikazioaren menuak eta botoiak {language} hizkuntzara aldatuko dira.",
+    "accountSetupFailedHelp": "Ezin izan dugu zure kontua konfiguratzen amaitu. Egiaztatu konexioa eta saiatu berriro, edo itxi saioa eta hasi geroago.",
+    "onboardingOfflineError": "Lineaz kanpo zaude. Saiatu berriro konektatuta zaudenean.",
+    "activitySavedTo": "Jarduera {page} honetan gorde da",
+    "joinWithYourCode": "Sartu zure kodearekin",
+    "joinCodeJoinExplanation": "Hasi saioa edo eman izena, eta zure kodea erabiliko dugu automatikoki gehitzeko.",
+    "joinCodeLabel": "Kodea",
+    "joinCodeSaved": "{code} kodea gordeta",
+    "joinCodeSavedExplanation": "Eman izena edo hasi saioa eta gehituko zaitugu.",
+    "discussionLabel": "Eztabaida",
+    "discussionCardSemantics": "Eztabaida: {title}",
+    "discussionJoined": "Sartuta",
+    "discussionAnswered": "Erantzunda",
+    "joinTheDiscussion": "Sartu eztabaidan",
+    "discussionClassmatesInRoom": "{count, plural, =1{ikasle 1 dago eztabaida honetan} other{{count} ikasle daude eztabaida honetan}}",
+    "discussionStartIt": "Izan zaitez eztabaida hau hasten lehena",
+    "discussionRemoved": "Ezin zara eztabaida honetan sartu.",
+    "discussionJoinArriving": "Barruan zaude! Eztabaida iritsi bezain laster irekiko da.",
+    "roleplayLabel": "Rol-jokoa",
+    "canDoAnalyticsTooltipBody": "«{canDo}» bakoitza XPz betetzen da bere jardueretatik eta praktikaldietatik. «{canDo}» oso batek izar bat irabazten du.",
+    "canDoStarListLabel": "{canDos} eta gordetako jarduerak",
+    "canDoNofM": "{canDo} {index}/{count}",
+    "xpOfThresholdTowardCanDo": "{xp}/{threshold} XP «{canDo}» honetarako",
+    "courseCompleteCanDosDesc": "Ikastaro honetako {count} {canDos} guztiak osatu dituzu. Jarraitu praktikatzen ikasitakoa mantentzeko.",
+    "practiceCanDo": "Praktikatu {canDo} hau",
+    "canDoCircleComplete": "{canDo} {index}: osatuta",
+    "canDoCircleUpNext": "{canDo} {index}: hurrengoa",
+    "canDoNumber": "{canDo} {index}",
+    "canDoOtherLanguageNotice": "{canDo} hau {language} ikastaro batekoa da. Bertan egindako aurrerapena {language} ikasten ari zaren bitartean bakarrik zenbatzen da.",
+    "canDoLanguageMismatchDesc": "{canDo} hau {language} ikastaro batekoa da. Aldatu zure xede-hizkuntza {language}ra?",
+    "noCanDoActivitiesYet": "Oraindik ez duzu jarduerarik osatu {canDo} honetarako. Hasi bat zure ikastarotik.",
+    "canDoNotInYourCourses": "{canDo} hau ez dago zure ikastaroetako batean ere.",
+    "currentCanDo": "Uneko {canDo}",
+    "xpGainedTowardCanDo": "{xp} XP «{canDo}» honetarako",
+    "endActivityGoalsLeftTitle": "Jarduera amaitu?",
+    "endActivityGoalsLeftMessage": "Zure helburu batzuk ez daude egindakotzat markatuta.",
+    "endActivityFinishedAllGoals": "Nire helburu guztiak amaitu ditut",
+    "endActivityJustEnd": "Amaitu besterik ez",
+    "endActivityClaimFailed": "Ezin izan dugu bidali zure helburuak amaitu dituzula.",
+    "emptyCoursePlan": "Ikastaro honek ez du jarduerarik oraindik",
+    "practiceChooseAType": "Aukeratu praktika mota bat hasteko"
 }

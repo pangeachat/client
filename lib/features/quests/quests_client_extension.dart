@@ -5,6 +5,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
+import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/quests/can_do_progress.dart';
@@ -104,6 +105,17 @@ extension QuestsClientExtension on Client {
     return awaiting;
   }
 
+  /// The activities of the learner's saved sessions whose plan is on its way
+  /// ([ActivityRoomExtension.activityPlanLoading]). Unlike
+  /// [savedSessionActivitiesAwaitingPlan], a plan whose read failed or whose
+  /// activity was removed is not listed, so a surface that shows a loading
+  /// state until these land can't show it for good.
+  Set<String> get savedSessionActivitiesLoadingPlan => {
+    for (final room in rooms)
+      if (room.hasArchivedActivity && room.activityPlanLoading)
+        ?room.activityId,
+  };
+
   /// The learner's activity XP per activity: every saved session of it
   /// ([savedSessionsByActivity]), each counting the XP credited to its room
   /// ([creditedXpByRoom] — the chat XP earned there plus practice credited
@@ -194,9 +206,9 @@ extension QuestsClientExtension on Client {
   }
 
   /// The activities out of [activityIds] whose XP counts toward [group]: its
-  /// own, or with a course copy every member of an activity's family, which
-  /// counts toward the member the course shows, hidden activities included
-  /// (activity_family.dart).
+  /// own, or with a course Can-Do list every member of an activity's family,
+  /// which counts toward the member the course shows, hidden activities
+  /// included (activity_family.dart).
   static Set<String> _creditedActivityIds(
     QuestObjectiveGroup group,
     Iterable<String> activityIds,
@@ -225,13 +237,19 @@ extension QuestsClientExtension on Client {
   /// [xpByActivity] ([userXpByActivity]) and [byActivity]
   /// ([cachedXpBreakdownByActivity]) are passed so several courses walk the
   /// rooms once. [recorded] is the course's stored record entries, whose
-  /// recorded completions stay complete.
+  /// recorded completions stay complete. A caller that read [byActivity]
+  /// before an await passes the [sessionsByActivity]
+  /// ([savedSessionsByActivity]) and [practiceXpByUseByRoom]
+  /// ([MissionXpCache.practiceXpByUseByRoom]) read with it, so each entry's
+  /// practice by use adds up to its breakdown's practice.
   Map<String, CanDoProgress> canDoProgress(
     QuestOutline outline, {
     required int xpToComplete,
     required Map<String, int> xpByActivity,
     required Map<String, MissionXpBreakdown> byActivity,
     Map<String, CanDoProgress> recorded = const {},
+    Map<String, List<Room>>? sessionsByActivity,
+    Map<String, Map<ConstructUseTypeEnum, int>>? practiceXpByUseByRoom,
   }) {
     final courseOutline = outline.toCourseLoOutline(xpToComplete: xpToComplete);
     final rollup =
@@ -242,7 +260,7 @@ extension QuestsClientExtension on Client {
           recordedByCourse: {courseOutline.courseId: recorded},
         ).quests.firstOrNull?.rollup ??
         const {};
-    final sessions = savedSessionsByActivity;
+    final sessions = sessionsByActivity ?? savedSessionsByActivity;
     return {
       for (final group in outline.groups)
         group.objective.id: _canDoProgress(
@@ -250,6 +268,7 @@ extension QuestsClientExtension on Client {
           rollup[group.objective.id],
           byActivity,
           sessions,
+          practiceXpByUseByRoom,
         ),
     };
   }
@@ -259,6 +278,7 @@ extension QuestsClientExtension on Client {
     MissionProgress? progress,
     Map<String, MissionXpBreakdown> byActivity,
     Map<String, List<Room>> sessionsByActivity,
+    Map<String, Map<ConstructUseTypeEnum, int>>? practiceXpByUseByRoom,
   ) {
     final breakdown = missionXpBreakdown(group, byActivity: byActivity);
     // The split reads the resolver's inputs, so they only part on a bug; the
@@ -281,6 +301,13 @@ extension QuestsClientExtension on Client {
       completed: progress?.satisfied ?? false,
       skills: CanDoProgress.skillsOf(
         missionSkillXp(group, sessionsByActivity: sessionsByActivity),
+      ),
+      practiceByUse: CanDoProgress.practiceByUseOf(
+        missionPracticeXpByUse(
+          group,
+          sessionsByActivity: sessionsByActivity,
+          practiceXpByUseByRoom: practiceXpByUseByRoom,
+        ),
       ),
     );
   }
@@ -306,6 +333,33 @@ extension QuestsClientExtension on Client {
     }
     for (final lemma in group.creditedLemmas) {
       _addSkills(xp, cache.skillXpByLemma[lemma]);
+    }
+    return xp;
+  }
+
+  /// [group]'s practice XP by construct use type, over the same inputs as
+  /// [missionXpBreakdown]'s practice: the practice part of its activities'
+  /// saved sessions and practice outside any session on its words, so it adds
+  /// up to that figure. The teacher dashboard shows it by exercise type
+  /// (admin-dash#434). Pass [sessionsByActivity] as for [missionSkillXp],
+  /// and [practiceXpByUseByRoom] as for [canDoProgress].
+  Map<ConstructUseTypeEnum, int> missionPracticeXpByUse(
+    QuestObjectiveGroup group, {
+    Map<String, List<Room>>? sessionsByActivity,
+    Map<String, Map<ConstructUseTypeEnum, int>>? practiceXpByUseByRoom,
+  }) {
+    final cache = MissionXpCache.instance;
+    final xp = <ConstructUseTypeEnum, int>{};
+    void add(Map<ConstructUseTypeEnum, int>? byUse) =>
+        byUse?.forEach((use, value) => xp[use] = (xp[use] ?? 0) + value);
+    final sessions = sessionsByActivity ?? savedSessionsByActivity;
+    for (final activityId in _creditedActivityIds(group, sessions.keys)) {
+      for (final room in sessions[activityId] ?? const <Room>[]) {
+        add((practiceXpByUseByRoom ?? cache.practiceXpByUseByRoom)[room.id]);
+      }
+    }
+    for (final lemma in group.creditedLemmas) {
+      add(cache.practiceXpByUseByLemma[lemma]);
     }
     return xp;
   }

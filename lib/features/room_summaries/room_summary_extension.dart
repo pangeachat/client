@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/foundation.dart';
 
 import 'package:collection/collection.dart';
@@ -7,6 +5,7 @@ import 'package:http/http.dart' hide Client;
 import 'package:matrix/matrix.dart';
 import 'package:matrix/matrix_api_lite/generated/api.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
@@ -18,6 +17,7 @@ import 'package:fluffychat/features/activity_sessions/activity_summary_room_exte
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
@@ -35,7 +35,6 @@ extension RoomSummaryExtension on Api {
     request.headers['authorization'] = 'Bearer ${bearerToken!}';
     final response = await httpClient.send(request);
     final responseBody = await response.stream.toBytes();
-    final responseString = utf8.decode(responseBody);
     if (response.statusCode != 200) {
       throw PangeaHttpException.fromStreamedResponse(
         request,
@@ -43,7 +42,11 @@ extension RoomSummaryExtension on Api {
         responseBody,
       );
     }
-    final json = jsonDecode(responseString);
+    final json = UndecodableResponseException.decodeJson(
+      request,
+      response,
+      responseBody,
+    );
     return RoomSummariesResponse.fromJson(json, l1Code: l1Code);
   }
 }
@@ -252,8 +255,20 @@ class RoomSummaryResponse {
     // attempting it errors. The preview's membership summary keeps role-holders
     // who left (value "leave"), so presence — not map emptiness — is the test.
     if (!hasPresentNonBotMember) return false;
+    if (isDiscussionRoom) return false;
+    if (resolvedActivityPlan?.activityMode.listsOpenSessions == false) {
+      return false;
+    }
     return !isStarted;
   }
+
+  /// A discussion's room, known from its seats before its plan loads: the
+  /// preview carries no create event, but every discussion room holds a
+  /// student's seat from its creation, keyed by student
+  /// ([ActivityMode.isDiscussionSeatKey]). A discussion lists no open
+  /// sessions, so its room is never one to join from the map.
+  bool get isDiscussionRoom =>
+      activityRoles?.roles.keys.any(ActivityMode.isDiscussionSeatKey) ?? false;
 
   bool isCompleteByUserId(String userID) =>
       activityRoles?.roles.values.any(
@@ -283,8 +298,9 @@ class RoomSummaryResponse {
       roles = ActivityRolesModel.fromJson(rolesEntry);
     }
 
-    // The same slots, in the same order, as ActivitySummaryRoomExtension:
-    // the bot's summary, else one an older client wrote.
+    // The room-wide slots, in the same order, as ActivitySummaryRoomExtension:
+    // the bot's summary (once the whole activity has finished, its copy of
+    // every card), else one an older client wrote.
     final summaryEntries = json[PangeaEventTypes.activitySummary];
     Map<String, dynamic>? summaryContent(
       String? stateKey, {
@@ -305,9 +321,28 @@ class RoomSummaryResponse {
         ? null
         : ActivitySummaryModel.fromJson(summaryJson);
     final analyticsJson = summaryContent(ActivitySummaryStateKeys.analytics);
-    final summaryAnalytics = analyticsJson == null
+    var summaryAnalytics = analyticsJson == null
         ? summary?.analytics
         : ActivitySummaryAnalyticsModel.fromJson(analyticsJson);
+    // Each learner's own slot wins over the room's.
+    if (summaryEntries is Map) {
+      for (final MapEntry(:key, :value) in summaryEntries.entries) {
+        final owner = key is String
+            ? ActivitySummaryStateKeys.analyticsOwner(key)
+            : null;
+        final content = value is Map ? value['content'] : null;
+        if (owner == null || content is! Map<String, dynamic>) continue;
+        final own = learnerAnalyticsFromSlot(
+          owner: owner,
+          sender: value['sender'] as String?,
+          content: content,
+        );
+        if (own == null) continue;
+        (summaryAnalytics ??= ActivitySummaryAnalyticsModel())
+                .constructs[owner] =
+            own;
+      }
+    }
 
     final coursePlanEntry =
         json[PangeaEventTypes.coursePlan]?["default"]?["content"];

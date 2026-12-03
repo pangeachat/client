@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-10-27 14:57:16.335972",
+    "@@last_modified": "2026-12-02 11:48:51.986243",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -3113,7 +3113,6 @@
     "defaultSubscription": "Langganan Pangea Chat",
     "freeTrial": "Percobaan Gratis",
     "total": "Total: ",
-    "noDataFound": "Data tidak ditemukan",
     "bestCorrectionFeedback": "Itu benar!",
     "distractorFeedback": "Itu tidak sepenuhnya benar.",
     "bestAnswerFeedback": "Itu benar!",
@@ -3229,9 +3228,7 @@
     "excelFile": "Excel",
     "fileType": "Jenis file",
     "download": "Unduh",
-    "analyticsNotAvailable": "Analitik pengguna tidak tersedia",
     "downloading": "Mengunduh...",
-    "failedFetchUserAnalytics": "Gagal mengunduh analitik pengguna",
     "whatIsTheMorphTag": "Apa {morphologicalFeature} dari '{wordForm}'?",
     "dataAvailable": "Ketersediaan data",
     "available": "Tersedia",
@@ -3363,9 +3360,7 @@
     "check": "Periksa",
     "unableToFindRoom": "Tidak ditemukan obrolan atau kursus dengan kode tersebut. Silakan coba lagi.",
     "numCompletedActivities": "Jumlah aktivitas yang telah diselesaikan",
-    "viewingAnalytics": "Melihat {visible}/{users} Analitik",
     "request": "Permintaan",
-    "requestAll": "Permintaan Semua",
     "confirmMessageUnpin": "Apakah Anda yakin ingin melepas pin pesan ini?",
     "pending": "Menunggu",
     "inactive": "Tidak aktif",
@@ -3373,10 +3368,6 @@
     "finishedTheActivity": "🎯 {username} menyelesaikan aktivitas ini",
     "activitySummaryError": "Ringkasan aktivitas tidak tersedia",
     "requestSummaries": "Minta ringkasan",
-    "requestAccessTitle": "Minta akses analitik?",
-    "requestAccessDesc": "Apakah Anda ingin meminta akses untuk melihat analitik peserta?\n\nJika peserta setuju, admin kursus ini akan dapat melihat:\n    • total kosakata\n    • total konsep tata bahasa\n    • total sesi aktivitas yang diselesaikan\n    • konsep tata bahasa tertentu yang digunakan, dengan benar dan salah\n\nMereka tidak akan dapat melihat:\n    • pesan dalam obrolan di luar kursus\n    • daftar kosakata",
-    "analyticsInactiveTitle": "Permintaan ke pengguna tidak aktif tidak dapat dikirim",
-    "analyticsInactiveDesc": "Pengguna tidak aktif yang belum masuk sejak fitur ini diperkenalkan tidak akan melihat permintaan Anda.\n\nTombol Permintaan akan muncul setelah mereka kembali. Anda dapat mengirim ulang permintaan nanti dengan mengklik tombol Permintaan di bawah nama mereka saat tersedia.",
     "accessRequestedTitle": "Permintaan Akses Analitik",
     "accessRequestedDesc": "Meminta admin(s): {admin} \n\nAdmin dari “{space}” meminta untuk melihat analitik pembelajaran Anda.\n\nJika Anda setuju, mereka akan dapat melihat:\n    • total kosakata\n    • total konsep tata bahasa\n    • total sesi aktivitas yang diselesaikan\n    • konsep tata bahasa spesifik yang digunakan, dengan benar dan salah\n\nMereka tidak akan dapat melihat:\n    • pesan di obrolan di luar kursus\n    • daftar kosakata",
     "adminRequestedAccess": "Admin meminta untuk melihat analitik Anda.",
@@ -4811,10 +4802,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5305,15 +5292,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5872,22 +5851,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -5920,22 +5884,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6365,7 +6313,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "Tidak ada DM atau obrolan yang ditemukan. Pastikan pencarian Anda dieja dengan benar.",
-    "activityAnalyticsTooltipBody": "Ini adalah aktivitas yang Anda simpan untuk ditinjau dan dipraktikkan.",
     "numSavedActivities": "Jumlah aktivitas yang disimpan",
     "saveActivityTitle": "Simpan aktivitas",
     "saveActivityDesc": "Kerja bagus! Simpan aktivitas ini untuk ditinjau dan dipraktikkan nanti",
@@ -6600,10 +6547,6 @@
     "zhTWDisplayName": "Cina (Tradisional)",
     "zuDisplayName": "Zulu",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -8920,16 +8863,11 @@
     },
     "chatDownloadDesc": "Mengunduh seluruh riwayat pesan, termasuk pengirim, tanggal dikirim, pesan asli, pesan yang dikirim, dan jenis penggunaan.",
     "analyticsDownloadDesc": "Mengunduh analitik kosakata dan tata bahasa pribadi untuk bahasa yang dipilih.",
-    "courseAnalyticsDownloadDesc": "Mengunduh lema dan penggunaan tata bahasa dalam bahasa yang dipilih untuk semua peserta kursus dengan analitik yang dibagikan.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9351,7 +9289,6 @@
     },
     "pageLabel": "halaman {title}",
     "closeHint": "Tutup petunjuk",
-    "starListLabel": "Aktivitas dan bintang yang disimpan",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -9361,10 +9298,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -9681,7 +9614,6 @@
     "selectImageLabel": "Pilih gambar",
     "userSearchTagsLabel": "Cari di...",
     "courseDetails": "Detail kursus",
-    "objective": "Tujuan",
     "pingedLabel": "Di-ping",
     "mapFilterPlayerCount": "{count} pemain",
     "practiceFeedbackButtonTooltip": "Laporkan masalah dengan latihan ini",
@@ -9943,9 +9875,7 @@
     "practiceMeaningPrompt": "Apa arti '{word}'?",
     "practiceEmojiPrompt": "Pilih emoji untuk '{word}'",
     "practiceStepProgress": "{done} dari {total}",
-    "leaderboard": "Papan Peringkat",
-    "leaderboardRank": "Peringkat {rank}",
-    "courseLeaderboardTooltip": "Semua orang di kursus ini, diberi peringkat berdasarkan bintang mereka dalam bahasa tersebut. Ketuk anggota dan pilih “Mulai percakapan” untuk mengirimi mereka DM.",
+    "courseParticipantTooltip": "Ini adalah semua orang di kursus ini. Klik pada avatar pengguna mana pun dan \"mulai percakapan\" untuk mengirim DM.",
     "goalReportTitle": "Laporkan bintang ini",
     "goalReportOverAwardPrompt": "Jika Anda tidak seharusnya mendapatkan bintang ini, mohon jelaskan alasannya.",
     "goalReportUnderAwardPrompt": "Jika menurut Anda seharusnya mendapatkan bintang ini, mengapa?",
@@ -9964,11 +9894,6 @@
     "callTranscriptPreparingRecording": "Mempersiapkan rekaman lengkap...",
     "callTranscriptNoRecording": "Tidak ada rekaman panggilan lengkap.",
     "callTranscriptNotSubscribed": "{name} tidak memiliki langganan selama panggilan ini, jadi apa yang dikatakan tidak ditranskripsikan.",
-    "joinYourCourse": "Gabung kursus Anda",
-    "courseCodeJoinExplanation": "Masuk atau daftar, dan kami akan menggunakan kode kursus Anda untuk menambahkan Anda ke kursus secara otomatis.",
-    "courseCodeLabel": "Kode kursus",
-    "courseCodeSaved": "Kode kursus {code} tersimpan",
-    "courseCodeSavedExplanation": "Daftar atau masuk dan kami akan menambahkan Anda ke kursus Anda.",
     "moderationRefusedContactDetails": "Pesan Anda tidak terkirim. Filter otomatis menemukan detail kontak, seperti nomor telepon. Harap hapus dan coba lagi.",
     "moderationRefusedProfanity": "Pesan Anda tidak terkirim. Filter otomatis menemukan kata yang tidak kami izinkan dalam obrolan. Harap ubah dan coba lagi.",
     "callTranscriptTranscribeButton": "Transkripsikan",
@@ -9989,17 +9914,9 @@
     "reportSent": "Laporan terkirim",
     "reportNotSent": "Laporan Anda tidak dapat dikirim. Periksa koneksi Anda dan coba lagi.",
     "reportPointerMessage": "Sebuah pesan dilaporkan di {courseName} — lihat Keamanan",
-    "learningObjective": "Tujuan Pembelajaran",
-    "learningObjectives": "Tujuan Pembelajaran",
-    "missionNofM": "Misi {index} dari {count}",
-    "xpTowardObjective": "{xp} dari {threshold} XP untuk tujuan ini",
     "xpOfThreshold": "{xp} / {threshold} XP",
     "courseComplete": "Kursus selesai!",
-    "courseCompleteDesc": "Anda telah menyelesaikan semua {count} tujuan dalam kursus ini. Teruslah berlatih untuk mempertahankan apa yang telah Anda pelajari.",
-    "practiceObjective": "Latih tujuan ini",
     "otherActivities": "Aktivitas lain",
-    "objectiveCircleComplete": "Misi {index}: selesai",
-    "objectiveCircleUpNext": "Misi {index}: selanjutnya",
     "useActivityImageAsChatBackground": "Gunakan gambar aktivitas sebagai latar belakang obrolan",
     "andCertifyIMeetTheMinimumAge": " dan menyatakan bahwa saya berusia minimal 13 tahun, atau usia minimum yang disyaratkan di negara saya jika lebih tinggi.",
     "filteredNetworkBlockedTitle": "Jaringan ini memblokir Pangea Chat",
@@ -10049,7 +9966,6 @@
     "offlinePracticeNote": "Offline. Jawaban Anda akan diunggah saat Anda kembali online.",
     "offlinePracticeSavedNote": "Tersimpan di perangkat ini. XP Anda akan diunggah saat Anda kembali online.",
     "offlinePracticeNothingSaved": "Tidak cukup data tersimpan di perangkat ini untuk berlatih secara offline. Coba lagi saat Anda kembali online.",
-    "missionNumber": "Misi {index}",
     "xpToYourStar": "{xp} XP untuk bintangmu",
     "missionStarEarned": "Bintang didapatkan!",
     "xpFromChats": "Obrolan {xp}",
@@ -10058,8 +9974,6 @@
     "playMission": "Main",
     "wordCount": "{count, plural, =1{1 kata} other{{count} kata}}",
     "continueActivity": "Lanjutkan",
-    "noObjectiveActivitiesYet": "Kamu belum menyelesaikan aktivitas untuk tujuan ini. Mulai salah satu dari kursusmu.",
-    "objectiveNotInYourCourses": "Tujuan ini tidak ada di kursusmu.",
     "objectiveActivityCount": "{count, plural, =0{Belum ada aktivitas} =1{1 aktivitas dimainkan} other{{count} aktivitas dimainkan}}",
     "activityCompleted": "Selesai",
     "completedTimes": "Selesai {count} kali",
@@ -10067,8 +9981,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "Percakapan {xp}",
     "xpIncludingGoals": "termasuk {xp} dari sasaran",
-    "missionOtherLanguageNotice": "Misi ini berasal dari kursus dalam bahasa {language}. Kemajuan Anda hanya dihitung saat Anda mempelajari bahasa {language}.",
-    "missionLanguageMismatchDesc": "Misi ini berasal dari kursus dalam bahasa {language}. Ganti bahasa target Anda ke bahasa {language}?",
     "xpBySkillTitle": "Berdasarkan keahlian",
     "missionNextActivity": "Aktivitas berikutnya",
     "missionContinueActivity": "Lanjutkan aktivitas",
@@ -10078,7 +9990,6 @@
     "otherCoursesSessions": "Kursus lain ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, {xp} XP diperoleh",
-    "currentMission": "Misi saat ini",
     "constructUseCorRADesc": "Dibaca nyaring dan terdengar",
     "constructUseIncRADesc": "Dibaca nyaring, tidak terdengar",
     "hearItFirstToolName": "Dengar dulu",
@@ -10100,7 +10011,6 @@
     "readAloudTake": "Ambil {number}",
     "videoWontPlayHere": "Video ini tidak dapat diputar di sini.",
     "watchOnYoutube": "Tonton di YouTube",
-    "xpTowardMission": "{xp} XP untuk Misi ini",
     "practiceStartWordCount": "{count, plural, =1{kata untuk dilatih} other{kata untuk dilatih}}",
     "practiceStartGrammarCount": "{count, plural, =1{poin tata bahasa untuk dilatih} other{poin tata bahasa untuk dilatih}}",
     "practiceStartExerciseTypes": "Jenis latihan",
@@ -10118,5 +10028,58 @@
     "playWithBotNowMessage": "Belum ada yang bergabung. Pangea Bot bisa mengisi kursi kosong sekarang, atau Anda bisa terus menunggu.",
     "keepWaiting": "Terus menunggu",
     "botTookSeatAfterAnHour": "Sesi ini terbuka selama satu jam, jadi Pangea Bot mengambil kursi kosong.",
-    "botTookSeatAfterADay": "Sesi ini terbuka selama lebih dari sehari, jadi Pangea Bot mengambil kursi kosong. Kirim pesan untuk memulai."
+    "botTookSeatAfterADay": "Sesi ini terbuka selama lebih dari sehari, jadi Pangea Bot mengambil kursi kosong. Kirim pesan untuk memulai.",
+    "seatInviteTitle": "Gabung {course}",
+    "seatInviteYourCourse": "kursus Anda",
+    "seatInviteEmailHint": "Gunakan {email} agar kelas Anda menemukan Anda.",
+    "seatInviteClaimed": "Anda sudah masuk {course}.",
+    "seatInvitePendingApproval": "Menunggu persetujuan guru Anda.",
+    "seatInviteDenied": "Guru Anda tidak menyetujui akun ini untuk kursus. Anda masih bisa menggunakan kode kelas.",
+    "yourTeacher": "Guru Anda",
+    "seatInviteNotLive": "Undangan ini tidak lagi tersedia. Anda masih bisa menggunakan kode kelas.",
+    "seatInviteAlreadyClaimed": "Anda sudah bergabung dengan kursus ini dengan undangan lain.",
+    "seatInviteFailed": "Kami tidak dapat membuka undangan. Silakan coba lagi nanti.",
+    "subscriptionGracePeriodEndsOn": "Pembayaran gagal. Masa tenggang berakhir pada {date}",
+    "changeBaseLanguageTitle": "Ganti bahasa dasar?",
+    "changeBaseLanguageDesc": "Menu dan tombol aplikasi akan beralih ke {language}.",
+    "accountSetupFailedHelp": "Kami tidak dapat menyelesaikan penyiapan akun Anda. Periksa koneksi Anda dan coba lagi, atau keluar dan masuk nanti.",
+    "onboardingOfflineError": "Anda sedang offline. Coba lagi setelah Anda online.",
+    "activitySavedTo": "Aktivitas disimpan ke {page}",
+    "joinWithYourCode": "Gabung dengan kode Anda",
+    "joinCodeJoinExplanation": "Masuk atau daftar, dan kami akan menggunakan kode Anda untuk menambahkan Anda secara otomatis.",
+    "joinCodeLabel": "Kode",
+    "joinCodeSaved": "Kode {code} tersimpan",
+    "joinCodeSavedExplanation": "Daftar atau masuk dan kami akan menambahkan Anda.",
+    "discussionLabel": "Diskusi",
+    "discussionCardSemantics": "Diskusi: {title}",
+    "discussionJoined": "Bergabung",
+    "discussionAnswered": "Terjawab",
+    "joinTheDiscussion": "Gabung diskusi",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 teman sekelas ada di diskusi ini} other{{count} teman sekelas ada di diskusi ini}}",
+    "discussionStartIt": "Jadilah yang pertama memulai diskusi ini",
+    "discussionRemoved": "Anda tidak dapat bergabung dengan diskusi ini.",
+    "discussionJoinArriving": "Anda masuk! Diskusi akan dibuka segera setelah tiba.",
+    "roleplayLabel": "Permainan Peran",
+    "canDoAnalyticsTooltipBody": "Setiap {canDo} terisi dengan XP dari aktivitas dan latihan. {canDo} yang penuh akan mendapatkan bintang.",
+    "canDoStarListLabel": "{canDos} dan aktivitas tersimpan",
+    "canDoNofM": "{canDo} {index} dari {count}",
+    "xpOfThresholdTowardCanDo": "{xp} dari {threshold} XP untuk {canDo} ini",
+    "courseCompleteCanDosDesc": "Kamu telah menyelesaikan semua {count} {canDos} di kursus ini. Teruslah berlatih untuk mempertahankan apa yang telah kamu pelajari.",
+    "practiceCanDo": "Latih {canDo} ini",
+    "canDoCircleComplete": "{canDo} {index}: selesai",
+    "canDoCircleUpNext": "{canDo} {index}: berikutnya",
+    "canDoNumber": "{canDo} {index}",
+    "canDoOtherLanguageNotice": "{canDo} ini berasal dari kursus dalam bahasa {language}. Kemajuanmu hanya akan dihitung saat kamu belajar bahasa {language}.",
+    "canDoLanguageMismatchDesc": "{canDo} ini berasal dari kursus dalam bahasa {language}. Ganti bahasa targetmu ke bahasa {language}?",
+    "noCanDoActivitiesYet": "Kamu belum menyelesaikan aktivitas untuk {canDo} ini. Mulai satu dari kursusmu.",
+    "canDoNotInYourCourses": "{canDo} ini tidak ada di kursusmu.",
+    "currentCanDo": "{canDo} saat ini",
+    "xpGainedTowardCanDo": "{xp} XP untuk {canDo} ini",
+    "endActivityGoalsLeftTitle": "Akhiri aktivitas?",
+    "endActivityGoalsLeftMessage": "Beberapa tujuan Anda belum ditandai selesai.",
+    "endActivityFinishedAllGoals": "Saya sudah menyelesaikan semua tujuan saya",
+    "endActivityJustEnd": "Akhiri saja",
+    "endActivityClaimFailed": "Kami tidak dapat mengirimkan bahwa Anda telah menyelesaikan tujuan Anda.",
+    "emptyCoursePlan": "Kursus ini belum memiliki aktivitas",
+    "practiceChooseAType": "Pilih jenis latihan untuk memulai"
 }

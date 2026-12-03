@@ -143,9 +143,22 @@ class _ReadingAssistanceBarContent extends StatelessWidget {
 
     switch (mode) {
       case MessagePracticeMode.noneSelected:
-        return controller.isTotallyDone
-            ? _AllDoneWidget(onClose: onClose)
-            : const Icon(Symbols.fitness_center, size: 60.0);
+        if (controller.isTotallyDone) {
+          return _AllDoneWidget(onClose: onClose);
+        }
+        // The type buttons shimmer, but that alone did not tell a playtester
+        // to tap one (#9871).
+        return Column(
+          spacing: 8.0,
+          children: [
+            const Icon(Symbols.fitness_center, size: 60.0),
+            Text(
+              L10n.of(context).practiceChooseAType,
+              style: Theme.of(context).textTheme.bodyMedium,
+              textAlign: TextAlign.center,
+            ),
+          ],
+        );
 
       case MessagePracticeMode.wordEmoji:
       case MessagePracticeMode.wordMeaning:

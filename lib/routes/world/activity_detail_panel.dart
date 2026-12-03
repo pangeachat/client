@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'package:go_router/go_router.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/navigation/panel_types_enum.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/token_params/activity_token.dart';
@@ -89,6 +92,13 @@ class _LeftPanelActivityDetailsSubpageState
         _loading = false;
       });
       return;
+    }
+    // Read the plan now rather than once the start page mounts, so the read
+    // and the resolve below wait out a dead connection together instead of
+    // one after the other (#9883). The start page's own read joins this one:
+    // with no session room it asks for the same unpinned plan.
+    if (widget.param.roomId == null) {
+      unawaited(ActivityPlanRepo.instance.lookup(activityId));
     }
     // No course selected (e.g. opened from World): find a joined course that
     // includes this activity. Null L2 skips the language filter.

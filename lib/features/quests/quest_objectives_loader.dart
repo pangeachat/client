@@ -7,6 +7,7 @@ import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
+import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/quests/course_language_scope.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
@@ -83,6 +84,14 @@ class QuestObjectivesLoader {
         .where((u) => u.state.type == PangeaEventTypes.courseMissions)
         .listen((u) => _reloadOnCourseMissionsChange(u.roomId));
 
+    // Synapse delivers a just-created course as joined before the rest of its
+    // state, so a course page opened on it — a claim link's — can load with
+    // no plan id yet (#9875). Load again when the plan arrives, or when an
+    // admin replaces it, whichever surface opened the loader.
+    _coursePlanSub = client.onRoomState.stream
+        .where((u) => u.state.type == PangeaEventTypes.coursePlan)
+        .listen((u) => _reloadOnCoursePlanChange(u.roomId));
+
     if (MatrixState.isPangeaControllerInitialized) {
       final user = MatrixState.pangeaController.userController;
       _displayLanguageSub =
@@ -124,6 +133,17 @@ class QuestObjectivesLoader {
   StreamSubscription? _starsSub;
   StreamSubscription? _displayLanguageSub;
   StreamSubscription? _courseMissionsSub;
+  StreamSubscription? _coursePlanSub;
+
+  /// Ends the wait for a joined course's plan state ([planArrivalWait]).
+  Timer? _planArrivalTimer;
+
+  /// How long a joined course with no plan state shows loading before the
+  /// missing-course state (#9875). The plan of a just-created course reached
+  /// the app about a second after the room did; this is long enough that the
+  /// missing-course state, and its "Add a course plan" for an admin, mean the
+  /// plan is not coming rather than not here yet.
+  static const planArrivalWait = Duration(seconds: 10);
 
   /// The last [loadOutline] call, kept so a display-language change can re-run
   /// exactly the read that is now stale. Null until the first load.
@@ -146,6 +166,9 @@ class QuestObjectivesLoader {
     _displayLanguageSub?.cancel();
     MissionXpCache.instance.removeListener(_onXpChanged);
     _courseMissionsSub?.cancel();
+    _coursePlanSub?.cancel();
+    _planArrivalTimer?.cancel();
+    _planRecheck?.cancel();
     _questLoader.dispose();
     // _progression is shared across loaders — never disposed with one of them.
     _disposed = true;
@@ -208,15 +231,17 @@ class QuestObjectivesLoader {
   bool get hasResolvedProgress => _scopedQuest != null;
 
   /// This course's progress is on its way (#9559): a joined course in the
-  /// learner's language whose resolution hasn't landed, or whose language's
-  /// XP is still being read (start-up, a language switch). Its circles and
-  /// Mission header shimmer meanwhile rather than show a meter that is about
-  /// to jump. False for a preview or a course in another language, which
-  /// show no progress at all.
+  /// learner's language whose resolution hasn't landed, whose language's XP
+  /// is still being read (start-up, a language switch), or whose resolution
+  /// was taken while the plan of a saved session it counts was still loading
+  /// (#9606). Its circles and Mission header shimmer meanwhile rather than
+  /// show a meter that is about to jump. False for a preview or a course in
+  /// another language, which show no progress at all.
   ///
   /// Never stuck: once this course's rebuild has finished, a course the
   /// resolution left out (its outline failed, it wasn't joined in time)
-  /// shows its empty meter rather than shimmering on.
+  /// shows its empty meter rather than shimmering on, and a plan whose read
+  /// fails stops being waited for.
   bool get progressLoading {
     final courseId = _courseId;
     final room = courseId == null ? null : client.getRoomById(courseId);
@@ -226,11 +251,40 @@ class QuestObjectivesLoader {
       return false;
     }
     if (MissionXpCache.instance.loading) return true;
-    return _scopedQuest == null && !_rebuildSettled;
+    if (_scopedQuest == null) return !_rebuildSettled;
+    // Until this loader resolves, the resolution it shows came from another
+    // loader or the map (the card and the context bar swap loaders, #8938),
+    // so the plans are asked directly.
+    return _plansAwaited ?? _countedPlanLoading;
   }
 
   /// This load's joined-course rebuild has finished, whatever it found.
   bool _rebuildSettled = false;
+
+  /// Whether this loader's last resolution was taken while a plan this course
+  /// counts was still loading ([_countedPlanLoading]): it lacks that plan's
+  /// XP. Set with each resolution it publishes, so the shimmer ends with the
+  /// publish that carries the XP. Null until this load's first.
+  bool? _plansAwaited;
+
+  /// A plan this course's rings count is on its way: a saved session of one
+  /// of its activities — or, with a course Can-Do list, of any member of
+  /// their families — whose plan read is queued or in flight. A session's
+  /// goals come from its plan, and so does whether one saved before saves
+  /// were filed by language counts at all, so a ring drawn without it grows
+  /// once it lands.
+  bool get _countedPlanLoading {
+    final loading = client.savedSessionActivitiesLoadingPlan;
+    return loading.isNotEmpty &&
+        filteredObjectiveGroups.any(
+          (group) =>
+              group.activities.any((a) => loading.contains(a.activityId)) ||
+              group.credit.family.keys.any(loading.contains),
+        );
+  }
+
+  /// Re-checks a plan wait while it lasts ([_recheckPlans]).
+  Timer? _planRecheck;
 
   /// The "Up next" Mission — the shared resolver's anchor — or null when there
   /// is no next step: before the resolution lands, and once every Mission in
@@ -326,22 +380,37 @@ class QuestObjectivesLoader {
   /// showing a denominator resolved from another course's cache.
   void _resolveProgression(int loadGen) {
     if (_disposed || _objectiveCache.outlines.isEmpty) return;
-    _updateProgression(
-      _objectiveCache.resolution(
-        client.userXpByActivity(MissionXpCache.instance.creditedXpByRoom),
-        practiceXpByLemma: MissionXpCache.instance.practiceXpByLemma,
-        recordedByCourse: MissionXpCache.instance.recordedByCourse,
-        inScope: (courseId) => CourseLanguageScope.courseInTargetLanguage(
-          client.getRoomById(courseId),
-        ),
+    final resolution = _objectiveCache.resolution(
+      client.userXpByActivity(MissionXpCache.instance.creditedXpByRoom),
+      practiceXpByLemma: MissionXpCache.instance.practiceXpByLemma,
+      recordedByCourse: MissionXpCache.instance.recordedByCourse,
+      inScope: (courseId) => CourseLanguageScope.courseInTargetLanguage(
+        client.getRoomById(courseId),
       ),
-      loadGen,
     );
+    if (loadGen != _loadGeneration) return;
+    // Checked after the resolution, whose reads are what start reloading a
+    // plan that has just expired from the cache.
+    final plansAwaited = _countedPlanLoading;
+    _plansAwaited = plansAwaited;
+    if (plansAwaited) _recheckPlans();
+    _setShared(resolution);
   }
 
-  void _updateProgression(ProgressionResolution value, int loadGen) {
-    if (!_disposed && loadGen == _loadGeneration) _setShared(value);
+  /// While a plan this course counts is loading, checks every
+  /// [_planRecheckInterval] and re-resolves once none is (#9606). A read that
+  /// fails or is dropped notifies no listener, so the loader looks rather
+  /// than waits for a notice that may never come.
+  void _recheckPlans() {
+    _planRecheck ??= Timer.periodic(_planRecheckInterval, (timer) {
+      if (_countedPlanLoading) return;
+      timer.cancel();
+      _planRecheck = null;
+      _resolveProgression(_loadGeneration);
+    });
   }
+
+  static const _planRecheckInterval = Duration(milliseconds: 250);
 
   /// Re-read the outline when the resolved display language no longer matches
   /// the one the current outline was read in (#9151).
@@ -382,6 +451,51 @@ class QuestObjectivesLoader {
     loadOutline(request.questId, courseRoomId: roomId);
   }
 
+  /// Re-read when [roomId] is this loader's course and its plan id is no
+  /// longer the one the shown outline was read for. A removed plan (no id)
+  /// reloads nothing: what is shown stays until the page is reopened.
+  void _reloadOnCoursePlanChange(String roomId) {
+    final request = _request;
+    if (_disposed || request == null || request.courseRoomId != roomId) {
+      return;
+    }
+    final questId = client.getRoomById(roomId)?.coursePlan?.uuid;
+    if (questId == null || questId == request.questId) return;
+    loadOutline(questId, courseRoomId: roomId);
+  }
+
+  /// A joined course whose plan state has not arrived: loading while it may
+  /// still be on its way, then the missing-course state, reported — a joined
+  /// course with no plan is broken state, and nothing else would say so.
+  void _awaitCoursePlan(String courseRoomId, int loadGen) {
+    _updateQuest(AsyncLoading(), loadGen);
+    _planArrivalTimer = Timer(planArrivalWait, () {
+      _planArrivalTimer = null;
+      if (_disposed || loadGen != _loadGeneration) return;
+      _rebuildSettled = true;
+      _updateQuest(AsyncError(MissingQuestException()), loadGen);
+      ErrorHandler.logErrorOnce(
+        key: 'course-plan-not-arrived:$courseRoomId',
+        e: CoursePlanNotArrivedException(planArrivalWait),
+        data: {'course_room_id': courseRoomId},
+      );
+    });
+  }
+
+  /// Reports a quest that loaded with no activities to show, once per quest
+  /// per session: nothing else says how often a course opens on an empty plan
+  /// (#9902). True when this call sent the report.
+  @visibleForTesting
+  static Future<bool> reportEmptyQuest(String questId, {String? courseRoomId}) {
+    return ErrorHandler.logErrorOnce(
+      key: 'quest-plan-empty:$questId',
+      e: EmptyQuestException(),
+      s: StackTrace.current,
+      data: {'quest_id': questId, 'course_room_id': courseRoomId},
+      level: SentryLevel.warning,
+    );
+  }
+
   void _updateQuest(AsyncState<QuestOutline> value, int loadGen) {
     if (!_disposed && loadGen == _loadGeneration) {
       _questLoader.value = value;
@@ -401,8 +515,11 @@ class QuestObjectivesLoader {
 
     _loadGeneration++;
     final loadGen = _loadGeneration;
+    _planArrivalTimer?.cancel();
+    _planArrivalTimer = null;
     _courseId = courseRoomId ?? questId;
     _rebuildSettled = false;
+    _plansAwaited = null;
     final rules = courseRoomId == null
         ? CourseListRules.none
         : client.getRoomById(courseRoomId)?.courseListRules ??
@@ -419,7 +536,12 @@ class QuestObjectivesLoader {
     // activities) comes from the v3 quest read layer; the v1
     // course-plans/topics fan-out is retired.
     if (questId == null) {
-      if (!_disposed && loadGen == _loadGeneration) {
+      final room = courseRoomId == null
+          ? null
+          : client.getRoomById(courseRoomId);
+      if (room != null && room.membership == Membership.join) {
+        _awaitCoursePlan(room.id, loadGen);
+      } else {
         _updateQuest(AsyncError(MissingQuestException()), loadGen);
       }
       return;
@@ -445,6 +567,9 @@ class QuestObjectivesLoader {
       return;
     }
 
+    if (objectiveGroupsWithActivities(outline.groups).isEmpty) {
+      reportEmptyQuest(questId, courseRoomId: courseRoomId);
+    }
     _updateQuest(AsyncLoaded(outline), loadGen);
 
     try {
@@ -462,6 +587,20 @@ class QuestObjectivesLoader {
   }
 }
 
+/// A joined course room still had no `pangea.course_plan` state
+/// [QuestObjectivesLoader.planArrivalWait] after its page asked for it, so
+/// the page shows the missing-course state (#9875).
+class CoursePlanNotArrivedException implements Exception {
+  const CoursePlanNotArrivedException(this.waited);
+
+  final Duration waited;
+
+  @override
+  String toString() =>
+      'CoursePlanNotArrivedException: joined course has no course plan state '
+      'after ${waited.inSeconds}s';
+}
+
 /// The arguments of one [QuestObjectivesLoader.loadOutline], with the display
 /// language it resolved under — what a profile change is compared against
 /// before the outline is re-read (#9151).
@@ -477,7 +616,7 @@ class _OutlineRequest {
   final String? courseRoomId;
   final String displayL1;
 
-  /// The course copy's revision the outline was built with (0 = no copy).
+  /// The course Can-Do list's revision the outline was built with (0 = none).
   final int copyRevision;
 }
 

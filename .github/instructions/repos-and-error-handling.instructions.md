@@ -28,9 +28,12 @@ This is not a style preference. A thrown `http.Response` has no `toString()` ove
 - **Never put a response body in the exception.** Only the `detail` field, length-capped. Bodies carry learner content; Sentry is not where that belongs.
 - Paths are normalized (opaque id segments → `{id}`) so titles group and read cleanly.
 - `UnsubscribedException` keeps its own type — it is control flow, not an error, and is never reported.
-- A request built after the learner has logged out has no access token, and fails with `NotLoggedInException` before it is sent. It is not reported: a read still running when the learner logs out fails this way, and nothing in code can prevent that. The caller still receives the error.
+- Synapse's 401 for an emailed link the learner has not clicked yet ("Unable to get validated threepid") is not reported, and the dialog tells them to click the link: they tapped "I have clicked on the link" too early, which no code can prevent.
+- A request built after the learner has logged out has no access token, and fails with `NotLoggedInException` before it is sent. It is not reported: a read still running when the learner logs out fails this way, and nothing in code can prevent that. The same holds for a read of the on-device analytics store that logging out deletes while the read runs. A store closed by anything else, such as another tab or the browser, is still reported. The caller still receives the error.
 
 The rule lives in `Requests` alone. A second copy of it anywhere else drifts.
+
+Background work that is still running when the learner logs out, and does not go through `Requests`, stops without a report when it finds the learner logged out.
 
 ## Build identity on every event
 
@@ -60,6 +63,7 @@ Severity is a property of the failure, not of the author's judgment at the call 
 | 429                        | warning | Expected under load                                                       |
 | No response — the request never reached a server (offline, DNS, CORS, a blocked request; a `ClientException`) | warning | Nothing in code to fix. Reported once per session: a dead connection fails every surface at once, so the first report carries the signal and every repeat is volume |
 | Rejected input — Matrix `M_THREEPID_NOT_FOUND`, `M_INVALID_USERNAME`, `M_USER_IN_USE`, `M_THREEPID_IN_USE`; a join code the server refused: one that matches nothing (`ORG.PANGEA.CODE_NOT_FOUND`) or text that isn't a code (`M_INVALID_PARAM`); a chat message the server's moderation refused (`M_FORBIDDEN` carrying `chat.pangea.moderation.rule`) | info | The learner typed something the server refused — expected, and only the learner can act on it |
+| A discussion refused to a learner removed or banned from its room (403 `PANGEA_DISCUSSION_REMOVED`) | info | An answer about the learner, not a code bug: the start page tells them they can't join. Its preview is an answer and not reported at all |
 | Checkout refused because the account already has a paid subscription (409 `already_subscribed`) | info | Not a code bug: the app offered checkout from an out-of-date status, a case the subscription flow already expects |
 | A user's profile resolves empty — no display name and no avatar | info | Data, not code: a stored user ID with no account on this homeserver, or an account that never set a name. Nothing in the client to fix, but the ID is worth seeing |
 | 403                        | error   | We asked for something we should not have — a code bug                    |

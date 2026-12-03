@@ -362,6 +362,81 @@ void main() {
       );
     });
 
+    test('practice by use reads back as written; an old entry has none', () {
+      const byUse = {'corLM': 30, 'incLM': -2, 'corRA': 20};
+      CanDoProgress entry(Map<String, int>? byUse) => CanDoProgress(
+        xp: 48,
+        breakdown: const MissionXpBreakdown(practice: 48),
+        completed: false,
+        practiceByUse: byUse,
+      );
+      final record = write(null, {'lo1': entry(byUse)}, now: t0)!;
+      expect(record.toJson()['can_dos'], {
+        'lo1': containsPair('practice_by_use', byUse),
+      });
+      final read = CourseProgressEvent.fromJson(record.toJson())!;
+      expect(read.canDos['lo1']!.practiceByUse, byUse);
+      expect(write(read, {'lo1': entry(byUse)}, now: t1), isNull);
+      expect(
+        write(read, {
+          'lo1': entry({...byUse, 'corLM': 20, 'corGC': 10}),
+        }, now: t1),
+        isNotNull,
+      );
+
+      final old = write(null, {'lo1': canDo(300)}, now: t0)!;
+      expect(
+        (old.toJson()['can_dos'] as Map)['lo1'],
+        isNot(contains('practice_by_use')),
+      );
+      expect(
+        CourseProgressEvent.fromJson(
+          old.toJson(),
+        )!.canDos['lo1']!.practiceByUse,
+        isNull,
+      );
+    });
+
+    test('practice by use keeps only whole figures by name', () {
+      final read = CanDoProgress.fromJson({
+        'xp': 10,
+        'practice': 10,
+        'completed': false,
+        'practice_by_use': {'corLM': 10, 'corGC': 'x', 'incLM': 1.0},
+      })!;
+      expect(read.practiceByUse, {'corLM': 10, 'incLM': 1});
+      expect(
+        CanDoProgress.fromJson({
+          'xp': 10,
+          'completed': false,
+          'practice_by_use': 'nope',
+        })!.practiceByUse,
+        isNull,
+      );
+    });
+
+    test('a completion date carries the practice by use along', () {
+      const byUse = {'corLM': 30};
+      final first = write(null, {
+        'lo1': const CanDoProgress(
+          xp: 30,
+          breakdown: MissionXpBreakdown(practice: 30),
+          completed: false,
+          practiceByUse: byUse,
+        ),
+      }, now: t0)!;
+      final done = write(first, {
+        'lo1': const CanDoProgress(
+          xp: 1030,
+          breakdown: MissionXpBreakdown(chat: 1000, practice: 30),
+          completed: true,
+          practiceByUse: byUse,
+        ),
+      }, now: t1)!;
+      expect(done.canDos['lo1']!.firstCompletedAt, t1);
+      expect(done.canDos['lo1']!.practiceByUse, byUse);
+    });
+
     test('a record that is not one reads as none', () {
       expect(CourseProgressEvent.fromJson({'can_dos': 'nope'}), isNull);
       expect(CourseProgressEvent.fromJson({}), isNull);

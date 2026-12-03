@@ -13,8 +13,9 @@
        argument is ignored, and an installed app still gets the link through
        the Universal Links banner Safari shows on its own. "View" goes to the
        App Store. Safari-only by Apple's design: Chrome, Firefox and in-app
-       browsers on iOS never render it (joining-courses.instructions.md,
-       Deep Linking). -->
+       browsers on iOS never render it, and Safari hides it in Private
+       Browsing, so the "Open in app" bar at the end of <body> shows on iOS
+       too (joining-courses.instructions.md, Deep Linking). -->
   <meta name="apple-itunes-app" content="app-id=1445118630">
   <script>
     (function () {
@@ -240,6 +241,37 @@
     })();
   </script>
 
+  <!-- Keeps network images from turning black the second time they show
+       (#9891). Flutter 3.47's web engine empties an <img> it decoded
+       (src = '') once the last ui.Image made from it is disposed, but one
+       element can back several of them: cached_network_image decodes a cached
+       image again each time it is shown again, and Firefox and Safari decode
+       image bytes through an <img> too. The newer image then draws black
+       (flutter/flutter#191800). This leaves a loaded engine image alone, as
+       Flutter 3.41 did; the browser frees it once nothing holds it. Remove it
+       once the engine no longer empties a shared element. -->
+  <script>
+    (function () {
+      var src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+      Object.defineProperty(HTMLImageElement.prototype, 'src', {
+        configurable: true,
+        enumerable: src.enumerable,
+        get: src.get,
+        set: function (value) {
+          // The engine's own images: never in the page, loaded with CORS and
+          // decoded off the main thread. One still loading may be emptied,
+          // which cancels its download.
+          var loadedEngineImage = !this.isConnected &&
+            this.crossOrigin === 'anonymous' &&
+            this.decoding === 'async' &&
+            this.complete;
+          if (value === '' && loadedEngineImage) return;
+          src.set.call(this, value);
+        },
+      });
+    })();
+  </script>
+
   <!-- This script adds the flutter initialization JS code -->
   <script src="flutter.js" defer></script>
 </head>
@@ -261,25 +293,36 @@
   </script>
 
   <!-- #Pangea -->
-  <!-- Android "Open in app" banner. There is deliberately NO automatic
+  <!-- "Open in app" bar, Android and iOS. There is deliberately NO automatic
        store/scheme bounce from the page: browsers block JS navigations to
        app schemes (including intent://) without a user tap, so the old
        `pangea://` + timer pattern failed silently (#7830). The automatic
-       leg is OS-level Android App Links instead (AndroidManifest, #8031):
-       links tapped OUTSIDE the browser open the installed app directly.
-       This bar covers browser landings: the tap is an intent:// URL for the
-       pangea:// scheme, which the app accepts on every path (App Links leave
-       the sign-in pages to the browser, #9441), so it opens the installed
-       app at the current route and falls back to the
-       Play Store natively in Chromium browsers; non-Chromium (Firefox)
-       gets a plain Play Store link. Shown on every path — the tap carries
-       the route, so a deep link no longer costs its payload
-       (joining-courses.instructions.md, Deep Linking). iOS gets the native
-       Smart App Banner (the meta in <head>). -->
+       leg is OS-level instead (Android App Links, #8031; iOS Universal
+       Links): links tapped OUTSIDE the browser open the installed app
+       directly. This bar covers browser landings, on every path
+       (joining-courses.instructions.md, Deep Linking).
+       Android: the tap is an intent:// URL for the pangea:// scheme, which
+       the app accepts on every path (App Links leave the sign-in pages to
+       the browser, #9441), so it opens the installed app at the current
+       route and falls back to the Play Store natively in Chromium browsers;
+       non-Chromium (Firefox) gets a plain Play Store link.
+       iOS: the tap is a plain App Store link. iOS has no intent:// (a
+       pangea:// link with no app installed is a Safari error, with no
+       fallback), and a same-domain link does not fire Universal Links, so
+       the bar installs and the route is not carried. The bar is here
+       because the Smart App Banner (the meta in <head>) is Safari-only and
+       Safari hides it in Private Browsing and after one dismissal; in
+       normal Safari both show. -->
   <script>
     (function () {
       const ua = navigator.userAgent || '';
-      if (!/android/i.test(ua)) return;
+      const isAndroid = /android/i.test(ua);
+      // iPadOS Safari reports itself as a Mac; touch points tell them apart.
+      const isIOS = !isAndroid && (/iphone|ipad|ipod/i.test(ua) ||
+        (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1));
+      if (!isAndroid && !isIOS) return;
+      // One key for both platforms: renaming it would re-show the bar to
+      // everyone on Android who dismissed it.
       const KEY = 'pangea-play-banner-dismissed-at';
       try {
         const dismissedAt = parseInt(localStorage.getItem(KEY) || '0', 10);
@@ -288,16 +331,22 @@
 
       const playUrl =
         'https://play.google.com/store/apps/details?id=com.talktolearn.chat';
+      const appStoreUrl = 'https://apps.apple.com/app/id1445118630';
       // intent:// is a Chromium-ism; Firefox et al get the store link.
       const isChromium = /chrome\/\d/i.test(ua);
-      const href = isChromium
-        ? 'intent://' + window.location.host + window.location.pathname +
-          window.location.search + '#Intent;scheme=pangea;' +
-          'package=com.talktolearn.chat;S.browser_fallback_url=' +
-          encodeURIComponent(playUrl) + ';end'
-        : playUrl;
+      const href = isIOS
+        ? appStoreUrl
+        : isChromium
+          ? 'intent://' + window.location.host + window.location.pathname +
+            window.location.search + '#Intent;scheme=pangea;' +
+            'package=com.talktolearn.chat;S.browser_fallback_url=' +
+            encodeURIComponent(playUrl) + ';end'
+          : playUrl;
+      // The label says what the tap does: on iOS it only reaches the store.
+      const label = isIOS ? 'Get the app' : 'Open in app';
 
       const bar = document.createElement('div');
+      bar.id = 'pangea-app-bar';
       bar.setAttribute('style',
         'position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;' +
         'align-items:center;gap:12px;padding:10px 12px;background:#1f1a2e;' +
@@ -306,10 +355,12 @@
       bar.innerHTML =
         '<span style="flex:1">Pangea Chat is better in the app</span>' +
         '<a style="background:#7761d6;color:#fff;text-decoration:none;' +
-        'padding:8px 14px;border-radius:20px;font-weight:600">Open in app</a>' +
+        'padding:8px 14px;border-radius:20px;font-weight:600"></a>' +
         '<button aria-label="Dismiss" style="background:none;border:none;' +
         'color:#fff;font-size:18px;padding:4px 8px;cursor:pointer">×</button>';
-      bar.querySelector('a').setAttribute('href', href);
+      const link = bar.querySelector('a');
+      link.setAttribute('href', href);
+      link.textContent = label;
       bar.querySelector('button').addEventListener('click', function () {
         try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
         bar.remove();

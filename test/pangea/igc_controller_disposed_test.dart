@@ -44,7 +44,8 @@ void main() {
     return state;
   }
 
-  IgcController buildController() => IgcController((_) {}, () {});
+  IgcController buildController() =>
+      IgcController((_) {}, () {}, composerText: () => 'hola mundo');
 
   group('after the chat closes mid-run', () {
     test('updateMatchStatus declines instead of throwing', () {

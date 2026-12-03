@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-10-27 14:57:15.481767",
+    "@@last_modified": "2026-12-02 11:48:51.110127",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -2008,7 +2008,6 @@
     "defaultSubscription": "מנוי Pangea Chat",
     "freeTrial": "ניסיון חינם",
     "total": "סה\"כ: ",
-    "noDataFound": "לא נמצאו נתונים",
     "bestCorrectionFeedback": "זה נכון!",
     "distractorFeedback": "זה לא בדיוק נכון.",
     "bestAnswerFeedback": "זה נכון!",
@@ -2124,9 +2123,7 @@
     "excelFile": "Excel",
     "fileType": "סוג קובץ",
     "download": "הורדה",
-    "analyticsNotAvailable": "אנליטיקות משתמשים לא זמינות",
     "downloading": "הורדה...",
-    "failedFetchUserAnalytics": "נכשל בהורדת אנליטיקות משתמשים",
     "whatIsTheMorphTag": "מה ה-{morphologicalFeature} של '{wordForm}'?",
     "dataAvailable": "זמינות נתונים",
     "available": "זמין",
@@ -2258,9 +2255,7 @@
     "check": "בדוק",
     "unableToFindRoom": "לא נמצא שיחה או קורס עם קוד זה. אנא נסה שוב.",
     "numCompletedActivities": "מספר הפעילויות שהושלמו",
-    "viewingAnalytics": "צפייה ב-{visible}/{users} ניתוחים",
     "request": "בקשה",
-    "requestAll": "בקש את הכל",
     "confirmMessageUnpin": "האם אתה בטוח שברצונך להסיר את ההצמדה של הודעה זו?",
     "pending": "בהמתנה",
     "inactive": "לא פעיל",
@@ -2268,10 +2263,6 @@
     "finishedTheActivity": "🎯 {username} סיים את הפעילות הזו",
     "activitySummaryError": "סיכומי הפעילות אינם זמינים",
     "requestSummaries": "בקש סיכומים",
-    "requestAccessTitle": "לבקש גישה לניתוחי נתונים?",
-    "requestAccessDesc": "האם תרצה לבקש גישה לצפייה בנתוני המשתתפים?\n\nאם המשתתפים יסכימו, מנהלי הקורס יוכלו לצפות ב:\n    • אוצר מילים כולל\n    • מושגי דקדוק כוללים\n    • סך כל מפגשי הפעילות שהושלמו\n    • המושגים הדקדוקיים הספציפיים שהשתמשו בהם, נכון ולא נכון\n\nהם לא יוכלו לצפות ב:\n    • הודעות בצ'אט מחוץ לקורס\n    • רשימת אוצר מילים",
-    "analyticsInactiveTitle": "בקשות למשתמשים לא פעילים לא נשלחות",
-    "analyticsInactiveDesc": "משתמשים לא פעילים שלא התחברו מאז הוספת תכונה זו לא יראו את הבקשה שלך.\n\nכפתור הבקשה יופיע כאשר הם יחזרו. תוכל לשלוח את הבקשה מחדש מאוחר יותר על ידי לחיצה על כפתור הבקשה תחת שמם כאשר הוא זמין.",
     "accessRequestedTitle": "בקשת גישה לנתוני אנליטיקה",
     "accessRequestedDesc": "מבקשים מנהל(ים): {admin} \n\nמנהלים מ“{space}” מבקשים לראות את ניתוחי הלמידה שלך.\n\nאם אתה מסכים, הם יוכלו לראות את:\n    • אוצר המילים הכולל שלך\n    • מושגי הדקדוק הכוללים\n    • מספר המפגשים שהושלמו\n    • מושגי הדקדוק הספציפיים שהשתמשת בהם, נכון ולא נכון\n\nהם לא יוכלו לראות את:\n    • הודעות בצ'אטים מחוץ לקורס\n    • רשימת אוצר המילים",
     "adminRequestedAccess": "המנהלים ביקשו לצפות בנתוני האנליטיקה שלך.",
@@ -5619,10 +5610,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -6113,15 +6100,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6680,22 +6659,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6728,22 +6692,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7173,7 +7121,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "לא נמצאו הודעות ישירות או צ'אטים. ודא שהחיפוש שלך כתוב נכון.",
-    "activityAnalyticsTooltipBody": "אלה הפעילויות ששמרת לצורך סקירה ותרגול.",
     "numSavedActivities": "מספר הפעילויות השמורות",
     "saveActivityTitle": "שמור פעילות",
     "saveActivityDesc": "עבודה טובה! שמור את הפעילות הזו לסקירה ותרגול מאוחר יותר",
@@ -7408,10 +7355,6 @@
     "zhTWDisplayName": "סינית (מסורתית)",
     "zuDisplayName": "זולו",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -9758,16 +9701,11 @@
     },
     "chatDownloadDesc": "מוריד את היסטוריית ההודעות המלאה, כולל שולח, תאריך שנשלח, הודעה מקורית, הודעה שנשלחה וסוג שימוש.",
     "analyticsDownloadDesc": "מוריד אנליטיקות של אוצר מילים ודקדוק אישיים עבור השפה הנבחרת.",
-    "courseAnalyticsDownloadDesc": "מוריד את השורש ושימוש הדקדוק בשפה הנבחרת עבור כל משתתפי הקורס עם אנליטיקות משותפות.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10189,7 +10127,6 @@
     },
     "pageLabel": "{title} עמוד",
     "closeHint": "סגור רמז",
-    "starListLabel": "פעילויות ושמות כוכבים שנשמרו",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -10199,10 +10136,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -10519,7 +10452,6 @@
     "selectImageLabel": "בחר תמונה",
     "userSearchTagsLabel": "חפש ב...",
     "courseDetails": "פרטי הקורס",
-    "objective": "מטרה",
     "pingedLabel": "תויג",
     "mapFilterPlayerCount": "{count} שחקנים",
     "practiceFeedbackButtonTooltip": "דווח על בעיה בתרגיל זה",
@@ -10781,9 +10713,7 @@
     "practiceMeaningPrompt": "מה פירוש '{word}'?",
     "practiceEmojiPrompt": "בחר אימוג'י עבור '{word}'",
     "practiceStepProgress": "{done} מתוך {total}",
-    "leaderboard": "טבלת הישגים",
-    "leaderboardRank": "דירוג {rank}",
-    "courseLeaderboardTooltip": "כל המשתתפים בקורס זה, מדורגים לפי כוכביהם בשפה. הקש על משתמש ובחר ״התחל שיחה״ כדי לשלוח לו הודעה פרטית.",
+    "courseParticipantTooltip": "אלה כולם בקורס הזה. לחץ על התמונה של כל משתמש ו\"התחל שיחה\" כדי לשלוח הודעה פרטית.",
     "goalReportTitle": "דווח על כוכב זה",
     "goalReportOverAwardPrompt": "אם לא היית אמור לקבל את הכוכב הזה, אנא הסבר מדוע.",
     "goalReportUnderAwardPrompt": "אם לדעתך היית אמור לקבל את הכוכב הזה, מדוע?",
@@ -10802,11 +10732,6 @@
     "callTranscriptPreparingRecording": "מכין את ההקלטה המלאה…",
     "callTranscriptNoRecording": "אין הקלטה של השיחה המלאה.",
     "callTranscriptNotSubscribed": "{name} לא היה מנוי במהלך השיחה הזו, ולכן מה שנאמר לא תומלל.",
-    "joinYourCourse": "הצטרף לקורס שלך",
-    "courseCodeJoinExplanation": "התחבר או הירשם, ואנו נשתמש בקוד הקורס שלך כדי להוסיף אותך לקורס באופן אוטומטי.",
-    "courseCodeLabel": "קוד קורס",
-    "courseCodeSaved": "קוד קורס {code} נשמר",
-    "courseCodeSavedExplanation": "הירשם או התחבר ואנו נוסיף אותך לקורס שלך.",
     "moderationRefusedContactDetails": "ההודעה שלך לא נשלחה. מסנן אוטומטי זיהה פרטי התקשרות, כמו מספר טלפון. אנא הסר אותם ונסה שוב.",
     "moderationRefusedProfanity": "ההודעה שלך לא נשלחה. מסנן אוטומטי זיהה מילה שאנו לא מאפשרים בצ'אט. אנא שנה אותה ונסה שוב.",
     "callTranscriptTranscribeButton": "תמלול",
@@ -10827,17 +10752,9 @@
     "reportSent": "הדיווח נשלח",
     "reportNotSent": "הדיווח שלך לא נשלח. בדוק את החיבור שלך ונסה שוב.",
     "reportPointerMessage": "הודעה דווחה ב{courseName} — ראה בטיחות",
-    "learningObjective": "מטרת למידה",
-    "learningObjectives": "מטרות למידה",
-    "missionNofM": "משימה {index} מתוך {count}",
-    "xpTowardObjective": "{xp} מתוך {threshold} נקודות ניסיון למטרה זו",
     "xpOfThreshold": "{xp} / {threshold} נקודות ניסיון",
     "courseComplete": "הקורס הושלם!",
-    "courseCompleteDesc": "השלמת את כל {count} המטרות בקורס זה. המשך לתרגל כדי לשמר את מה שלמדת.",
-    "practiceObjective": "תרגל מטרה זו",
     "otherActivities": "פעילויות אחרות",
-    "objectiveCircleComplete": "משימה {index}: הושלמה",
-    "objectiveCircleUpNext": "משימה {index}: הבאה בתור",
     "useActivityImageAsChatBackground": "השתמש בתמונת הפעילות כרקע לצ'אט",
     "andCertifyIMeetTheMinimumAge": "ומאשר/ת שאני בן/בת 13 לפחות, או בגיל המינימלי הנדרש במדינתי אם הוא גבוה יותר.",
     "filteredNetworkBlockedTitle": "רשת זו חוסמת את Pangea Chat",
@@ -10887,7 +10804,6 @@
     "offlinePracticeNote": "לא מקוון. התשובות שלך יעלו כשתחזור.",
     "offlinePracticeSavedNote": "נשמר במכשיר זה. ה-XP שלך יעלה כשתחזור למצב מקוון.",
     "offlinePracticeNothingSaved": "לא נשמר מספיק ביישום זה כדי לתרגל במצב לא מקוון. נסה שוב כשתהיה מחובר.",
-    "missionNumber": "משימה {index}",
     "xpToYourStar": "{xp} נקודות ניסיון לכוכב שלך",
     "missionStarEarned": "הכוכב הושג!",
     "xpFromChats": "צ׳אטים {xp}",
@@ -10896,8 +10812,6 @@
     "playMission": "שחק",
     "wordCount": "{count, plural, =1{מילה אחת} other{{count} מילים}}",
     "continueActivity": "המשך",
-    "noObjectiveActivitiesYet": "עוד לא השלמת פעילות עבור יעד זה. התחל אחת מהקורס שלך.",
-    "objectiveNotInYourCourses": "יעד זה אינו נמצא באף אחד מהקורסים שלך.",
     "objectiveActivityCount": "{count, plural, =0{אין עדיין פעילויות} =1{פעילות אחת ששוחקה} other{{count} פעילויות ששוחקו}}",
     "activityCompleted": "הושלם",
     "completedTimes": "הושלם {count} פעמים",
@@ -10905,8 +10819,6 @@
     "xpThresholdSuffix": "/ {threshold} נקודות ניסיון",
     "xpFromConversation": "שיחה {xp}",
     "xpIncludingGoals": "כולל {xp} מיעדים",
-    "missionOtherLanguageNotice": "המשימה הזו היא מקורס ב{language}. ההתקדמות שלך בה נספרת רק כשאתה לומד {language}.",
-    "missionLanguageMismatchDesc": "המשימה הזו היא מקורס ב{language}. לשנות את שפת היעד שלך ל{language}?",
     "xpBySkillTitle": "לפי מיומנות",
     "missionNextActivity": "הפעילות הבאה",
     "missionContinueActivity": "המשך פעילות",
@@ -10916,7 +10828,6 @@
     "otherCoursesSessions": "קורסים אחרים ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, {xp} XP נצברו",
-    "currentMission": "המשימה הנוכחית",
     "constructUseCorRADesc": "נקרא בקול ונשמע",
     "constructUseIncRADesc": "נקרא בקול, לא נשמע",
     "hearItFirstToolName": "שמע קודם",
@@ -10938,7 +10849,6 @@
     "readAloudTake": "טייק {number}",
     "videoWontPlayHere": "הסרטון הזה לא יופעל כאן.",
     "watchOnYoutube": "צפה ב-YouTube",
-    "xpTowardMission": "{xp} XP בדרך למשימה זו",
     "practiceStartWordCount": "{count, plural, =1{מילה לתרגול} other{מילים לתרגול}}",
     "practiceStartGrammarCount": "{count, plural, =1{נקודת דקדוק לתרגול} other{נקודות דקדוק לתרגול}}",
     "practiceStartExerciseTypes": "סוגי תרגילים",
@@ -10956,5 +10866,58 @@
     "playWithBotNowMessage": "אף אחד עוד לא הצטרף. בוט Pangea יכול לתפוס את המקום הפנוי עכשיו, או שאתה יכול להמשיך לחכות.",
     "keepWaiting": "המשך לחכות",
     "botTookSeatAfterAnHour": "השיחה הזו הייתה פתוחה במשך שעה, אז בוט Pangea תפס את המקום הפנוי.",
-    "botTookSeatAfterADay": "השיחה הזו הייתה פתוחה למעלה מיום, אז בוט Pangea תפס את המקום הפנוי. שלח הודעה כדי להתחיל."
+    "botTookSeatAfterADay": "השיחה הזו הייתה פתוחה למעלה מיום, אז בוט Pangea תפס את המקום הפנוי. שלח הודעה כדי להתחיל.",
+    "seatInviteTitle": "הצטרף/הצטרפי ל-{course}",
+    "seatInviteYourCourse": "הקורס שלך",
+    "seatInviteEmailHint": "השתמש/י ב-{email} כדי שהכיתה שלך תמצא אותך.",
+    "seatInviteClaimed": "את/ה בתוך {course}.",
+    "seatInvitePendingApproval": "ממתין/ה לאישור המורה שלך.",
+    "seatInviteDenied": "המורה שלך לא אישר/ה את החשבון הזה לקורס. עדיין באפשרותך להשתמש בקוד הכיתה.",
+    "yourTeacher": "המורה שלך",
+    "seatInviteNotLive": "ההזמנה הזו אינה זמינה עוד. עדיין באפשרותך להשתמש בקוד הכיתה.",
+    "seatInviteAlreadyClaimed": "כבר הצטרפת לקורס זה עם הזמנה אחרת.",
+    "seatInviteFailed": "לא הצלחנו לפתוח את ההזמנה. אנא נסה/י שוב מאוחר יותר.",
+    "subscriptionGracePeriodEndsOn": "התשלום נכשל. תקופת החסד מסתיימת ב-{date}",
+    "changeBaseLanguageTitle": "לשנות שפת בסיס?",
+    "changeBaseLanguageDesc": "התפריטים והלחצנים של האפליקציה יעברו ל{language}.",
+    "accountSetupFailedHelp": "לא הצלחנו לסיים את הגדרת החשבון שלך. בדוק את החיבור שלך ונסה שוב, או התנתק והתחבר מאוחר יותר.",
+    "onboardingOfflineError": "אתה במצב לא מקוון. נסה שוב כשתהיה מחובר.",
+    "activitySavedTo": "הפעילות נשמרה ב{page}",
+    "joinWithYourCode": "הצטרף עם הקוד שלך",
+    "joinCodeJoinExplanation": "התחבר או הירשם, ואנו נשתמש בקוד שלך כדי להוסיף אותך אוטומטית.",
+    "joinCodeLabel": "קוד",
+    "joinCodeSaved": "הקוד {code} נשמר",
+    "joinCodeSavedExplanation": "הירשם או התחבר ואנו נוסיף אותך.",
+    "discussionLabel": "דיון",
+    "discussionCardSemantics": "דיון: {title}",
+    "discussionJoined": "הצטרפת",
+    "discussionAnswered": "נענה",
+    "joinTheDiscussion": "הצטרף לדיון",
+    "discussionClassmatesInRoom": "{count, plural, =1{חבר לכיתה אחד נמצא בדיון הזה} other{{count} חברים לכיתה נמצאים בדיון הזה}}",
+    "discussionStartIt": "היה הראשון להתחיל את הדיון הזה",
+    "discussionRemoved": "אינך יכול/ה להצטרף לדיון זה.",
+    "discussionJoinArriving": "אתה בפנים! הדיון ייפתח ברגע שהוא יגיע.",
+    "roleplayLabel": "משחק תפקידים",
+    "canDoAnalyticsTooltipBody": "כל {canDo} מתמלא בנקודות XP מהפעילויות והתרגול שלו. {canDo} מלא מזכה בכוכב.",
+    "canDoStarListLabel": "{canDos} ופעילויות שמורות",
+    "canDoNofM": "{canDo} {index} מתוך {count}",
+    "xpOfThresholdTowardCanDo": "{xp} מתוך {threshold} נקודות XP לקראת {canDo} זה",
+    "courseCompleteCanDosDesc": "השלמת את כל {count} ה-{canDos} בקורס זה. המשך לתרגל כדי לשמר את מה שלמדת.",
+    "practiceCanDo": "תרגל {canDo} זה",
+    "canDoCircleComplete": "{canDo} {index}: הושלם",
+    "canDoCircleUpNext": "{canDo} {index}: הבא בתור",
+    "canDoNumber": "{canDo} {index}",
+    "canDoOtherLanguageNotice": "{canDo} זה הוא מקורס ב-{language}. ההתקדמות שלך בו נספרת רק כשאתה לומד {language}.",
+    "canDoLanguageMismatchDesc": "{canDo} זה הוא מקורס ב-{language}. לשנות את שפת היעד שלך ל-{language}?",
+    "noCanDoActivitiesYet": "עדיין לא השלמת פעילות עבור {canDo} זה. התחל אחת מהקורס שלך.",
+    "canDoNotInYourCourses": "{canDo} זה אינו נמצא באף אחד מהקורסים שלך.",
+    "currentCanDo": "{canDo} נוכחי",
+    "xpGainedTowardCanDo": "{xp} נקודות XP לקראת {canDo} זה",
+    "endActivityGoalsLeftTitle": "לסיים את הפעילות?",
+    "endActivityGoalsLeftMessage": "חלק מהיעדים שלך לא סומנו כהושלמו.",
+    "endActivityFinishedAllGoals": "סיימתי את כל היעדים שלי",
+    "endActivityJustEnd": "פשוט סיים",
+    "endActivityClaimFailed": "לא הצלחנו לשלוח שסיימת את היעדים שלך.",
+    "emptyCoursePlan": "אין עדיין פעילויות בקורס זה",
+    "practiceChooseAType": "בחר סוג תרגול כדי להתחיל"
 }

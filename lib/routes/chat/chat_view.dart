@@ -8,6 +8,7 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/themes.dart';
+import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
@@ -28,7 +29,9 @@ import 'package:fluffychat/routes/chat/chat_details/chat_context_menu_action.dar
 import 'package:fluffychat/routes/chat/chat_event_list.dart';
 import 'package:fluffychat/routes/chat/chat_floating_action_button.dart';
 import 'package:fluffychat/routes/chat/chat_input_bar.dart';
+import 'package:fluffychat/routes/chat/discussions/discussion_join_cta.dart';
 import 'package:fluffychat/routes/chat/pinned_events.dart';
+import 'package:fluffychat/routes/chat/typing_indicators.dart';
 import 'package:fluffychat/routes/chat_list/chat_list.dart';
 import 'package:fluffychat/routes/world/analytics_header_avatar.dart';
 import 'package:fluffychat/utils/account_config.dart';
@@ -356,6 +359,18 @@ class ChatView extends StatelessWidget {
                               ),
                               // Pangea#
                             ),
+                            // Drawn over the timeline, not in it, so that
+                            // someone typing never moves the messages
+                            // (#9928). Taps pass through to the message
+                            // underneath.
+                            Positioned(
+                              left: 0,
+                              right: 0,
+                              bottom: 0,
+                              child: IgnorePointer(
+                                child: TypingIndicators(controller),
+                              ),
+                            ),
                             Positioned(
                               right: 8,
                               bottom: 8,
@@ -452,23 +467,39 @@ class ChatView extends StatelessWidget {
                       //             ),
                       //     ),
                       //   ),
-                      else if (controller.room.canSendDefaultMessages &&
+                      else if (controller.room.canSendMessages &&
                           controller.room.membership == Membership.join &&
                           (controller.room.activityPlan == null ||
                               !controller.room.showActivityChatUI ||
-                              controller.room.isActiveInActivity))
+                              controller.room.writesInActivity))
                         ChatInputBar(
                           controller: controller,
                           padding: bottomSheetPadding,
                         )
                       else if (controller.room.activityPlan != null &&
                           controller.room.showActivityChatUI &&
-                          !controller.room.isActiveInActivity) ...[
+                          !controller.room.writesInActivity) ...[
                         // Post-play rating prompt (#7194) — pinned above the
                         // finished-status bar; manages its own visibility
                         // (finished role, not yet rated, not dismissed).
                         ActivityRatingCard(room: controller.room),
-                        ActivityFinishedStatusMessage(controller: controller),
+                        ActivityFinishedStatusMessage(
+                          activityController: controller.activityController,
+                        ),
+                        // A student in a discussion room without a seat in
+                        // it takes part only through Join.
+                        if (controller.room.seatlessStudentInDiscussion &&
+                            controller.room.activityId != null)
+                          Padding(
+                            padding: const EdgeInsets.all(12.0),
+                            child: DiscussionJoinCta(
+                              course: controller.room.client.getRoomById(
+                                controller.room.discussionCourseId ?? '',
+                              ),
+                              activityId: controller.room.activityId!,
+                              activity: controller.room.activityPlan,
+                            ),
+                          ),
                       ],
                       // Pangea#
                     ],

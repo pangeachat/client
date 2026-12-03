@@ -3,6 +3,8 @@ name: Pull Request Workflow
 on:
   pull_request:
   merge_group:
+  # Explicit pre-merge native validation for toolchain changes.
+  workflow_dispatch:
   # Native builds (APK, iOS) run here on merge, not on every PR push. This also
   # warms the default-branch cache scope that PR web builds restore the Rust
   # target/debug from. See ci.instructions.md.
@@ -46,6 +48,10 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
       - run: flutter pub get
+      - name: CanvasKit native memory regression
+        run: |
+          flutter precache --web
+          node test/web/canvaskit_memory_test.cjs "$FLUTTER_ROOT"
       - run: flutter gen-l10n
       - name: Check formatting
         run: dart format lib/ test/ --set-exit-if-changed
@@ -165,10 +171,9 @@ jobs:
   build_debug_apk:
     environment: staging
     runs-on: ubuntu-latest
-    # Native build: runs on merge to main, not on every PR push. See
-    # ci.instructions.md. If this is a required status check, drop it
-    # from branch protection first, or PRs will wait on a check that never runs.
-    if: github.event_name == 'push'
+    # Native builds run on main pushes or an explicit validation dispatch,
+    # not on every PR push. See ci.instructions.md.
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
       - run: cat .github/workflows/versions.env >> $GITHUB_ENV
@@ -242,11 +247,17 @@ jobs:
 
   build_debug_ios:
     environment: staging
-    runs-on: macos-15
-    # Native build: runs on merge to main, not on every PR push. See
-    # ci.instructions.md. If this is a required status check, drop it
-    # from branch protection first, or PRs will wait on a check that never runs.
-    if: github.event_name == 'push'
+    # Intel, not the arm64 `macos-15`. In November 2026 GitHub mostly failed to
+    # find an arm64 macOS runner for this job ("not acquired by Runner of type
+    # hosted", beside a notice about macOS arm64 capacity), so it ended
+    # cancelled after 15 minutes with no steps run. Standard Intel runners are
+    # free for this public repo and carry the same Xcode 26.3. GitHub keeps
+    # `macos-15-intel` until August 2027; move back to arm64 before then, once
+    # its capacity recovers.
+    runs-on: macos-15-intel
+    # Native builds run on main pushes or an explicit validation dispatch,
+    # not on every PR push. See ci.instructions.md.
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
       - run: cat .github/workflows/versions.env >> $GITHUB_ENV
@@ -260,7 +271,10 @@ jobs:
       # passed every PR and only broke on merge.
       - name: Use Xcode 26.3
         run: sudo xcode-select --switch /Applications/Xcode_26.3.app
-      - run: brew install sqlcipher
+      # No `brew install sqlcipher`. The app gets SQLCipher from the CocoaPod
+      # that sqlcipher_flutter_libs depends on, never from Homebrew, and
+      # Homebrew has no Intel macOS bottle for it or for its OpenSSL, so the
+      # install would compile both from source for nothing.
       - uses: moonrepo/setup-rust@ede6de059f8046a5e236c94046823e2af11ca670 # v1
         with:
           cache: false

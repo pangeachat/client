@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-10-27 14:57:23.785091",
+    "@@last_modified": "2026-12-02 11:48:58.321212",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -1797,7 +1797,6 @@
     "defaultSubscription": "Gói Pangea Chat",
     "freeTrial": "Dùng thử miễn phí",
     "total": "Tổng: ",
-    "noDataFound": "Không tìm thấy dữ liệu",
     "bestCorrectionFeedback": "Đúng rồi!",
     "distractorFeedback": "Chưa chính xác lắm.",
     "bestAnswerFeedback": "Chính xác!",
@@ -2167,9 +2166,7 @@
     "excelFile": "Excel",
     "fileType": "Loại tệp",
     "download": "Tải xuống",
-    "analyticsNotAvailable": "Dữ liệu phân tích không khả dụng",
     "downloading": "Đang tải xuống...",
-    "failedFetchUserAnalytics": "Không thể tải dữ liệu phân tích người dùng",
     "whatIsTheMorphTag": "Đặc điểm ngữ pháp \"{morphologicalFeature}\" của '{wordForm}' là gì?",
     "@whatIsTheMorphTag": {
         "type": "String",
@@ -2859,9 +2856,7 @@
     "inviteAllInSpace": "Mời tất cả trong khóa học này",
     "spaceParticipantsHaveBeenInvitedToTheChat": "Tất cả thành viên trong khóa học đã được mời vào trò chuyện",
     "numCompletedActivities": "Số hoạt động đã hoàn thành",
-    "viewingAnalytics": "Đang xem {visible}/{users} Thống kê",
     "request": "Yêu cầu",
-    "requestAll": "Yêu cầu tất cả",
     "confirmMessageUnpin": "Bạn có chắc chắn muốn bỏ ghim tin nhắn này không?",
     "pending": "Đang chờ",
     "inactive": "Không hoạt động",
@@ -2869,10 +2864,6 @@
     "finishedTheActivity": "🎯 {username} đã kết thúc hoạt động này",
     "activitySummaryError": "Không thể lấy tóm tắt hoạt động",
     "requestSummaries": "Yêu cầu tóm tắt",
-    "requestAccessTitle": "Yêu cầu quyền truy cập phân tích?",
-    "requestAccessDesc": "Bạn có muốn yêu cầu quyền truy cập để xem phân tích người tham gia?\n\nNếu các người tham gia đồng ý, quản trị viên của khóa học này sẽ có thể xem:\n    • tổng số từ vựng\n    • tổng số khái niệm ngữ pháp\n    • tổng số phiên hoạt động đã hoàn thành\n    • các khái niệm ngữ pháp cụ thể đã sử dụng, đúng và sai\n\nHọ sẽ không thể xem:\n    • tin nhắn trong các cuộc trò chuyện ngoài khóa học\n    • danh sách từ vựng",
-    "analyticsInactiveTitle": "Không thể gửi yêu cầu tới người dùng không hoạt động",
-    "analyticsInactiveDesc": "Người dùng không hoạt động kể từ khi tính năng này được giới thiệu sẽ không thấy yêu cầu của bạn.\n\nNút Yêu cầu sẽ xuất hiện khi họ trở lại. Bạn có thể gửi lại yêu cầu sau bằng cách nhấn nút Yêu cầu dưới tên của họ khi nó khả dụng.",
     "accessRequestedTitle": "Yêu cầu truy cập phân tích",
     "accessRequestedDesc": "Yêu cầu quản trị viên: {admin} \n\nCác quản trị viên từ “{space}” đang yêu cầu xem phân tích học tập của bạn.\n\nNếu bạn đồng ý, họ sẽ có thể xem:\n    • tổng số từ vựng\n    • tổng số khái niệm ngữ pháp\n    • tổng số phiên hoạt động đã hoàn thành\n    • các khái niệm ngữ pháp cụ thể đã sử dụng, đúng và sai\n\nHọ sẽ không thể xem:\n    • tin nhắn trong các cuộc trò chuyện bên ngoài khóa học\n    • danh sách từ vựng",
     "adminRequestedAccess": "Quản trị viên yêu cầu xem phân tích của bạn.",
@@ -3052,22 +3043,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -3100,22 +3076,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -3573,7 +3533,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "Không tìm thấy tin nhắn trực tiếp hoặc trò chuyện nào. Hãy chắc chắn rằng bạn đã đánh vần đúng tìm kiếm.",
-    "activityAnalyticsTooltipBody": "Đây là các hoạt động đã lưu của bạn để xem xét và thực hành.",
     "numSavedActivities": "Số lượng hoạt động đã lưu",
     "saveActivityTitle": "Lưu hoạt động",
     "saveActivityDesc": "Làm tốt lắm! Lưu hoạt động này để xem xét và thực hành sau.",
@@ -3808,10 +3767,6 @@
     "zhTWDisplayName": "Tiếng Trung (Phồn thể)",
     "zuDisplayName": "Tiếng Zulu",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -6158,16 +6113,11 @@
     },
     "chatDownloadDesc": "Tải xuống toàn bộ lịch sử tin nhắn, bao gồm người gửi, ngày gửi, tin nhắn gốc, tin nhắn đã gửi và loại sử dụng.",
     "analyticsDownloadDesc": "Tải xuống phân tích từ vựng và ngữ pháp cá nhân cho ngôn ngữ đã chọn.",
-    "courseAnalyticsDownloadDesc": "Tải xuống các từ gốc và cách sử dụng ngữ pháp trong ngôn ngữ đã chọn cho tất cả người tham gia khóa học với phân tích chung.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6589,7 +6539,6 @@
     },
     "pageLabel": "Trang {title}",
     "closeHint": "Đóng gợi ý",
-    "starListLabel": "Các hoạt động và sao đã lưu",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -6599,10 +6548,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -6919,7 +6864,6 @@
     "selectImageLabel": "Chọn hình ảnh",
     "userSearchTagsLabel": "Tìm kiếm trong...",
     "courseDetails": "Chi tiết khóa học",
-    "objective": "Mục tiêu",
     "pingedLabel": "Đã được nhắc đến",
     "mapFilterPlayerCount": "{count} người chơi",
     "practiceFeedbackButtonTooltip": "Báo cáo sự cố với bài tập này",
@@ -7177,9 +7121,7 @@
     "practiceMeaningPrompt": "‘{word}’ nghĩa là gì?",
     "practiceEmojiPrompt": "Chọn một biểu tượng cảm xúc cho ‘{word}’",
     "practiceStepProgress": "{done} trên {total}",
-    "leaderboard": "Bảng xếp hạng",
-    "leaderboardRank": "Hạng {rank}",
-    "courseLeaderboardTooltip": "Tất cả mọi người trong khóa học này, được xếp hạng theo số sao của họ trong ngôn ngữ đó. Nhấn vào một thành viên và chọn “Bắt đầu cuộc trò chuyện” để gửi tin nhắn trực tiếp cho họ.",
+    "courseParticipantTooltip": "Đây là tất cả mọi người trong khóa học này. Nhấp vào avatar của bất kỳ người dùng nào và \"bắt đầu cuộc trò chuyện\" để gửi tin nhắn trực tiếp.",
     "goalReportTitle": "Báo cáo sao này",
     "goalReportOverAwardPrompt": "Nếu bạn không đáng nhận sao này, vui lòng giải thích lý do.",
     "goalReportUnderAwardPrompt": "Nếu bạn nghĩ mình đáng nhận sao này, tại sao?",
@@ -7198,11 +7140,6 @@
     "callTranscriptPreparingRecording": "Đang chuẩn bị bản ghi âm đầy đủ…",
     "callTranscriptNoRecording": "Không có bản ghi âm toàn bộ cuộc gọi.",
     "callTranscriptNotSubscribed": "{name} không có gói đăng ký trong cuộc gọi này, vì vậy những gì đã nói không được phiên âm.",
-    "joinYourCourse": "Tham gia khóa học của bạn",
-    "courseCodeJoinExplanation": "Đăng nhập hoặc đăng ký, chúng tôi sẽ sử dụng mã khóa học của bạn để tự động thêm bạn vào khóa học.",
-    "courseCodeLabel": "Mã khóa học",
-    "courseCodeSaved": "Đã lưu mã khóa học {code}",
-    "courseCodeSavedExplanation": "Đăng ký hoặc đăng nhập và chúng tôi sẽ thêm bạn vào khóa học.",
     "moderationRefusedContactDetails": "Tin nhắn của bạn chưa được gửi. Bộ lọc tự động đã phát hiện thông tin liên hệ, như số điện thoại. Vui lòng xóa và thử lại.",
     "moderationRefusedProfanity": "Tin nhắn của bạn chưa được gửi. Bộ lọc tự động đã phát hiện một từ mà chúng tôi không cho phép trong cuộc trò chuyện. Vui lòng thay đổi và thử lại.",
     "callTranscriptTranscribeButton": "Chép lại",
@@ -7223,17 +7160,9 @@
     "reportSent": "Đã gửi báo cáo",
     "reportNotSent": "Không thể gửi báo cáo của bạn. Vui lòng kiểm tra kết nối và thử lại.",
     "reportPointerMessage": "Một tin nhắn đã được báo cáo trong {courseName} — xem mục An toàn",
-    "learningObjective": "Mục tiêu học tập",
-    "learningObjectives": "Các mục tiêu học tập",
-    "missionNofM": "Nhiệm vụ {index} trên {count}",
-    "xpTowardObjective": "{xp} trên {threshold} XP cho mục tiêu này",
     "xpOfThreshold": "{xp} / {threshold} XP",
     "courseComplete": "Hoàn thành khóa học!",
-    "courseCompleteDesc": "Bạn đã hoàn thành tất cả {count} mục tiêu trong khóa học này. Hãy tiếp tục luyện tập để giữ vững những gì bạn đã học.",
-    "practiceObjective": "Luyện tập mục tiêu này",
     "otherActivities": "Các hoạt động khác",
-    "objectiveCircleComplete": "Nhiệm vụ {index}: hoàn thành",
-    "objectiveCircleUpNext": "Nhiệm vụ {index}: tiếp theo",
     "useActivityImageAsChatBackground": "Sử dụng hình ảnh hoạt động làm nền trò chuyện",
     "andCertifyIMeetTheMinimumAge": " và xác nhận tôi ít nhất 13 tuổi, hoặc độ tuổi tối thiểu được yêu cầu ở quốc gia của tôi nếu cao hơn.",
     "filteredNetworkBlockedTitle": "Mạng này đang chặn Pangea Chat",
@@ -7283,7 +7212,6 @@
     "offlinePracticeNote": "Ngoại tuyến. Câu trả lời của bạn sẽ được tải lên khi bạn trực tuyến trở lại.",
     "offlinePracticeSavedNote": "Đã lưu trên thiết bị này. XP của bạn sẽ được tải lên khi bạn trực tuyến trở lại.",
     "offlinePracticeNothingSaved": "Không có đủ dữ liệu được lưu trên thiết bị này để luyện tập ngoại tuyến. Hãy thử lại khi bạn có kết nối mạng.",
-    "missionNumber": "Nhiệm vụ {index}",
     "xpToYourStar": "{xp} XP để đạt sao",
     "missionStarEarned": "Đã đạt sao!",
     "xpFromChats": "Trò chuyện {xp}",
@@ -7292,8 +7220,6 @@
     "playMission": "Chơi",
     "wordCount": "{count, plural, =1{1 từ} other{{count} từ}}",
     "continueActivity": "Tiếp tục",
-    "noObjectiveActivitiesYet": "Bạn chưa hoàn thành hoạt động nào cho mục tiêu này. Hãy bắt đầu một hoạt động từ khóa học của bạn.",
-    "objectiveNotInYourCourses": "Mục tiêu này không có trong bất kỳ khóa học nào của bạn.",
     "objectiveActivityCount": "{count, plural, =0{Chưa có hoạt động nào} =1{Đã chơi 1 hoạt động} other{Đã chơi {count} hoạt động}}",
     "activityCompleted": "Đã hoàn thành",
     "completedTimes": "Đã hoàn thành {count} lần",
@@ -7301,8 +7227,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "Trò chuyện {xp}",
     "xpIncludingGoals": "bao gồm {xp} từ mục tiêu",
-    "missionOtherLanguageNotice": "Nhiệm vụ này thuộc khóa học {language}. Tiến độ của bạn chỉ được tính khi bạn đang học {language}.",
-    "missionLanguageMismatchDesc": "Nhiệm vụ này thuộc khóa học {language}. Chuyển ngôn ngữ mục tiêu của bạn sang {language}?",
     "xpBySkillTitle": "Theo kỹ năng",
     "missionNextActivity": "Hoạt động tiếp theo",
     "missionContinueActivity": "Tiếp tục hoạt động",
@@ -7312,7 +7236,6 @@
     "otherCoursesSessions": "Các khóa học khác ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, kiếm được {xp} XP",
-    "currentMission": "Nhiệm vụ hiện tại",
     "constructUseCorRADesc": "Đọc to và đã nghe",
     "constructUseIncRADesc": "Đọc to, chưa nghe",
     "hearItFirstToolName": "Nghe trước",
@@ -7334,7 +7257,6 @@
     "readAloudTake": "Lượt {number}",
     "videoWontPlayHere": "Video này sẽ không phát ở đây.",
     "watchOnYoutube": "Xem trên YouTube",
-    "xpTowardMission": "{xp} XP cho Nhiệm vụ này",
     "practiceStartWordCount": "{count, plural, =1{từ để luyện tập} other{từ để luyện tập}}",
     "practiceStartGrammarCount": "{count, plural, =1{điểm ngữ pháp để luyện tập} other{điểm ngữ pháp để luyện tập}}",
     "practiceStartExerciseTypes": "Các dạng bài tập",
@@ -7352,5 +7274,58 @@
     "playWithBotNowMessage": "Chưa có ai tham gia. Pangea Bot có thể nhận chỗ trống ngay bây giờ, hoặc bạn có thể tiếp tục chờ đợi.",
     "keepWaiting": "Tiếp tục chờ đợi",
     "botTookSeatAfterAnHour": "Phiên này đã mở được một giờ, vì vậy Pangea Bot đã nhận chỗ trống.",
-    "botTookSeatAfterADay": "Phiên này đã mở hơn một ngày, vì vậy Pangea Bot đã nhận chỗ trống. Gửi tin nhắn để bắt đầu."
+    "botTookSeatAfterADay": "Phiên này đã mở hơn một ngày, vì vậy Pangea Bot đã nhận chỗ trống. Gửi tin nhắn để bắt đầu.",
+    "seatInviteTitle": "Tham gia {course}",
+    "seatInviteYourCourse": "khóa học của bạn",
+    "seatInviteEmailHint": "Sử dụng {email} để lớp học của bạn tìm thấy bạn.",
+    "seatInviteClaimed": "Bạn đã tham gia {course}.",
+    "seatInvitePendingApproval": "Đang chờ giáo viên của bạn phê duyệt.",
+    "seatInviteDenied": "Giáo viên của bạn không chấp thuận tài khoản này cho khóa học. Bạn vẫn có thể sử dụng mã lớp học.",
+    "yourTeacher": "Giáo viên của bạn",
+    "seatInviteNotLive": "Lời mời này không còn khả dụng. Bạn vẫn có thể sử dụng mã lớp học.",
+    "seatInviteAlreadyClaimed": "Bạn đã tham gia khóa học này bằng một lời mời khác.",
+    "seatInviteFailed": "Chúng tôi không thể mở lời mời. Vui lòng thử lại sau.",
+    "subscriptionGracePeriodEndsOn": "Thanh toán không thành công. Thời gian gia hạn kết thúc vào {date}",
+    "changeBaseLanguageTitle": "Đổi ngôn ngữ cơ sở?",
+    "changeBaseLanguageDesc": "Các menu và nút của ứng dụng sẽ chuyển sang tiếng {language}.",
+    "accountSetupFailedHelp": "Chúng tôi không thể hoàn tất việc thiết lập tài khoản của bạn. Vui lòng kiểm tra kết nối và thử lại, hoặc đăng xuất và đăng nhập sau.",
+    "onboardingOfflineError": "Bạn đang ngoại tuyến. Hãy thử lại khi bạn có kết nối mạng.",
+    "activitySavedTo": "Hoạt động đã lưu vào {page}",
+    "joinWithYourCode": "Tham gia bằng mã của bạn",
+    "joinCodeJoinExplanation": "Đăng nhập hoặc đăng ký, chúng tôi sẽ dùng mã của bạn để tự động thêm bạn vào.",
+    "joinCodeLabel": "Mã",
+    "joinCodeSaved": "Đã lưu mã {code}",
+    "joinCodeSavedExplanation": "Đăng ký hoặc đăng nhập và chúng tôi sẽ thêm bạn vào.",
+    "discussionLabel": "Thảo luận",
+    "discussionCardSemantics": "Thảo luận: {title}",
+    "discussionJoined": "Đã tham gia",
+    "discussionAnswered": "Đã trả lời",
+    "joinTheDiscussion": "Tham gia thảo luận",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 bạn học đang trong cuộc thảo luận này} other{{count} bạn học đang trong cuộc thảo luận này}}",
+    "discussionStartIt": "Hãy là người đầu tiên bắt đầu cuộc thảo luận này",
+    "discussionRemoved": "Bạn không thể tham gia cuộc thảo luận này.",
+    "discussionJoinArriving": "Bạn đã vào! Cuộc thảo luận sẽ mở ngay khi đến.",
+    "roleplayLabel": "Nhập vai",
+    "canDoAnalyticsTooltipBody": "Mỗi {canDo} được lấp đầy bằng XP từ các hoạt động và bài luyện tập. Một {canDo} đầy đủ sẽ kiếm được một ngôi sao.",
+    "canDoStarListLabel": "{canDos} và các hoạt động đã lưu",
+    "canDoNofM": "{canDo} {index} trên {count}",
+    "xpOfThresholdTowardCanDo": "{xp} trên {threshold} XP cho {canDo} này",
+    "courseCompleteCanDosDesc": "Bạn đã hoàn thành tất cả {count} {canDos} trong khóa học này. Hãy tiếp tục luyện tập để ghi nhớ những gì bạn đã học.",
+    "practiceCanDo": "Luyện tập {canDo} này",
+    "canDoCircleComplete": "{canDo} {index}: hoàn thành",
+    "canDoCircleUpNext": "{canDo} {index}: tiếp theo",
+    "canDoNumber": "{canDo} {index}",
+    "canDoOtherLanguageNotice": "{canDo} này thuộc khóa học tiếng {language}. Tiến độ của bạn chỉ được tính khi bạn đang học tiếng {language}.",
+    "canDoLanguageMismatchDesc": "{canDo} này thuộc khóa học tiếng {language}. Chuyển ngôn ngữ mục tiêu của bạn sang tiếng {language}?",
+    "noCanDoActivitiesYet": "Bạn chưa hoàn thành hoạt động nào cho {canDo} này. Hãy bắt đầu một hoạt động từ khóa học của bạn.",
+    "canDoNotInYourCourses": "{canDo} này không có trong bất kỳ khóa học nào của bạn.",
+    "currentCanDo": "{canDo} hiện tại",
+    "xpGainedTowardCanDo": "{xp} XP cho {canDo} này",
+    "endActivityGoalsLeftTitle": "Kết thúc hoạt động?",
+    "endActivityGoalsLeftMessage": "Một số mục tiêu của bạn chưa được đánh dấu là hoàn thành.",
+    "endActivityFinishedAllGoals": "Tôi đã hoàn thành tất cả mục tiêu của mình",
+    "endActivityJustEnd": "Chỉ cần kết thúc",
+    "endActivityClaimFailed": "Chúng tôi không thể gửi thông báo bạn đã hoàn thành mục tiêu của mình.",
+    "emptyCoursePlan": "Khóa học này chưa có hoạt động nào",
+    "practiceChooseAType": "Chọn một kiểu luyện tập để bắt đầu"
 }

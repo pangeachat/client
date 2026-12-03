@@ -1587,7 +1587,6 @@
     "defaultSubscription": "Pangea Chat გამოწერა",
     "freeTrial": "უფასო საცდელი პერიოდი",
     "total": "სულ: ",
-    "noDataFound": "მონაცემები არ მოიძებნა",
     "bestCorrectionFeedback": "ეს სწორია!",
     "distractorFeedback": "ეს არ არის ზუსტად სწორი.",
     "bestAnswerFeedback": "ეს სწორია!",
@@ -1703,9 +1702,7 @@
     "excelFile": "Excel",
     "fileType": "ფაილის ტიპი",
     "download": "ჩამოტვირთვა",
-    "analyticsNotAvailable": "მომხმარებლის ანალიტიკა ხელმისაწვდომი არაა",
     "downloading": "ჩამოტვირთვა...",
-    "failedFetchUserAnalytics": "მომხმარებლის ანალიტიკის ჩამოტვირთვა ვერ მოხერხდა",
     "whatIsTheMorphTag": "რა არის {morphologicalFeature} '{wordForm}'-ის?",
     "dataAvailable": "მონაცემების ხელმისაწვდომობა",
     "available": "ხელმისაწვდომია",
@@ -1837,9 +1834,7 @@
     "check": "შემოწმება",
     "unableToFindRoom": "ამ კოდით ვერ მოიძებნა ჩატი ან კურსი. სცადეთ თავიდან.",
     "numCompletedActivities": "შესრულებული აქტივობების რაოდენობა",
-    "viewingAnalytics": "დათვალიერება {visible}/{users} ანალიტიკის",
     "request": "მოთხოვნა",
-    "requestAll": "მოთხოვნა ყველა",
     "confirmMessageUnpin": "დარწმუნებული ხართ, რომ გსურთ ამ შეტყობინების განთავსების გაუქმება?",
     "pending": "მოლოდინში",
     "inactive": "არაქტიული",
@@ -1847,10 +1842,6 @@
     "finishedTheActivity": "🎯 {username} დასრულდა ეს აქტივობა",
     "activitySummaryError": "აქტივობის მიმოხილვები ხელმისაწვდომი არაა",
     "requestSummaries": "მოთხოვნა მიმოხილვებისთვის",
-    "requestAccessTitle": "ანალიტიკის წვდომის მოთხოვნა?",
-    "requestAccessDesc": "გსურთ მიიღოთ დაშვება მონაწილეთა ანალიტიკის სანახავად?\n\nთუ მონაწილეები თანხმდებიან, ამ კურსის ადმინისტრატორები შეძლებენ ნახონ მათ:\n    • საერთო ლექსიკონი\n    • საერთო გრამატიკის კონცეპტები\n    • დასრულებული აქტივობის სესიონები\n    • გამოყენებული, სწორად და არასწორად გრამატიკის კონცეპტები\n\nისინი ვერ შეძლებენ ნახონ:\n    • შეტყობინებები ჩატებში კურსის გარეთ\n    • ლექსიკონის სია",
-    "analyticsInactiveTitle": "მოთხოვნები არაქტიურ მომხმარებლებს ვერ გაიგზავნება",
-    "analyticsInactiveDesc": "არაქტიური მომხმარებლები, რომლებიც ამ ფუნქციის გამოჩენის შემდეგ არ შესულან, თქვენი მოთხოვნა ვერ იხილავენ.\n\nმოთხოვნის ღილაკი გამოჩნდება, როდესაც ისინი დაბრუნდებიან. შეგიძლიათ მოგვიანებით ისევ გამოაგზავნოთ მოთხოვნა მათი სახელის ქვეშ არსებული ღილაკის დაჭერით, როდესაც ის ხელმისაწვდომია.",
     "accessRequestedTitle": "ანალიტიკის დაშვების მოთხოვნა",
     "accessRequestedDesc": "მოთხოვნა ადმინისტრატორ(ებ)ისთვის: {admin} \n\n„{space}“-დან ადმინისტრატორები ითხოვენ თქვენი სასწავლო ანალიტიკის ნახვას.\n\nთუ თანახმა ხართ, ისინი შეძლებენ თქვენი:\n    • საერთო ლექსიკის\n    • საერთო გრამატიკული კონცეფციების\n    • დასრულებული აქტივობის სესიების\n    • გამოყენებული კონკრეტული გრამატიკული კონცეფციების, სწორად და არასწორად\n\nისინი ვერ შეძლებენ თქვენი:\n    • შეტყობინებების ნახვას კურსის გარეთ\n    • ლექსიკის სიას",
     "adminRequestedAccess": "ადმინისტრატორებმა მოითხოვეს თქვენი ანალიტიკის ნახვა.",
@@ -1928,7 +1919,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-10-27 14:57:17.251683",
+    "@@last_modified": "2026-12-02 11:48:52.987277",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -5605,10 +5596,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -6099,15 +6086,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6666,22 +6645,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6714,22 +6678,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7159,7 +7107,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "არ არის პირადი შეტყობინებები ან ჩეთები. დარწმუნდით, რომ თქვენი ძიება სწორად არის დაწერილი.",
-    "activityAnalyticsTooltipBody": "ეს არის თქვენი შენახული აქტივობები განხილვისა და პრაქტიკისთვის.",
     "numSavedActivities": "შენახული აქტივობების რაოდენობა",
     "saveActivityTitle": "აქტივობის შენახვა",
     "saveActivityDesc": "კარგი სამუშაო! შეინახეთ ეს აქტივობა შემდგომი განხილვისა და პრაქტიკისთვის",
@@ -7394,10 +7341,6 @@
     "zhTWDisplayName": "ჩინური (ტრადიციული)",
     "zuDisplayName": "ზულუ",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -9744,7 +9687,6 @@
     },
     "chatDownloadDesc": "წერს სრულ შეტყობინების ისტორიას, მათ შორის გამგზავნს, გაგზავნის თარიღს, ორიგინალურ შეტყობინებას, გაგზავნილ შეტყობინებას და გამოყენების ტიპს.",
     "analyticsDownloadDesc": "წერს პირად ლექსიკასა და გრამატიკის ანალიტიკას არჩეული ენისთვის.",
-    "courseAnalyticsDownloadDesc": "წერს ლემას და გრამატიკის გამოყენებას არჩეული ენისთვის ყველა კურსის მონაწილისთვის გაზიარებული ანალიტიკით.",
     "cefrLevelMatch": "ეს კურსი შეესაბამება თქვენს ენობრივ დონეს",
     "cefrLevelBelow": "ეს კურსი არის თქვენი ენობრივი დონის ქვემოთ.",
     "cefrLevelAbove": "ეს კურსი არის თქვენი ენობრივი დონის ზემოთ.",
@@ -9753,10 +9695,6 @@
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10175,7 +10113,6 @@
     },
     "pageLabel": "{title} გვერდი",
     "closeHint": "დახურვის რჩევა",
-    "starListLabel": "შენახული აქტივობები და ვარსკვლავები",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -10185,10 +10122,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -10505,7 +10438,6 @@
     "selectImageLabel": "სურათის არჩევა",
     "userSearchTagsLabel": "ძიება...",
     "courseDetails": "კურსის დეტალები",
-    "objective": "მიზანი",
     "pingedLabel": "დაპინგულია",
     "mapFilterPlayerCount": "{count} მოთამაშე",
     "practiceFeedbackButtonTooltip": "შეატყობინეთ პრობლემის შესახებ ამ სავარჯიშოში",
@@ -10767,9 +10699,7 @@
     "practiceMeaningPrompt": "რას ნიშნავს „{word}“?",
     "practiceEmojiPrompt": "აირჩიეთ ემოჯი „{word}“-ისთვის",
     "practiceStepProgress": "{done} / {total}",
-    "leaderboard": "ლიდერბორდი",
-    "leaderboardRank": "ადგილი {rank}",
-    "courseLeaderboardTooltip": "ამ კურსის ყველა წევრი, რანჟირებული მათი ვარსკვლავების მიხედვით ამ ენაში. შეეხეთ წევრს და აირჩიეთ „საუბრის დაწყება“, რათა გაუგზავნოთ პირადი შეტყობინება.",
+    "courseParticipantTooltip": "ეს არის ყველა ადამიანი ამ კურსში. დააწკაპუნეთ ნებისმიერი მომხმარებლის ავატარზე და „დაიწყეთ საუბარი“, რომ მოიგზავნოთ პირადი შეტყობინება.",
     "goalReportTitle": "ამ ვარსკვლავის მოხსენება",
     "goalReportOverAwardPrompt": "თუ არ უნდა მიგეღოთ ეს ვარსკვლავი, გთხოვთ, აგვიხსნათ რატომ.",
     "goalReportUnderAwardPrompt": "თუ ფიქრობთ, რომ უნდა მიგეღოთ ეს ვარსკვლავი, რატომ?",
@@ -10788,11 +10718,6 @@
     "callTranscriptPreparingRecording": "მთლიანი ჩანაწერის მომზადება…",
     "callTranscriptNoRecording": "მთლიანი ზარის ჩანაწერი არ არის.",
     "callTranscriptNotSubscribed": "{name}-ს ამ ზარის განმავლობაში არ ჰქონდა გამოწერა, ამიტომ ნათქვამი არ ჩაიწერა.",
-    "joinYourCourse": "შეუერთდი შენს კურსს",
-    "courseCodeJoinExplanation": "შედი ან დარეგისტრირდი და ჩვენ გამოვიყენებთ შენს კურსის კოდს, რათა ავტომატურად დაგამატოთ კურსზე.",
-    "courseCodeLabel": "კურსის კოდი",
-    "courseCodeSaved": "კურსის კოდი {code} შენახულია",
-    "courseCodeSavedExplanation": "დარეგისტრირდი ან შედით სისტემაში და ჩვენ დაგამატებთ თქვენს კურსზე.",
     "moderationRefusedContactDetails": "თქვენი შეტყობინება არ გაიგზავნა. ავტომატურმა ფილტრმა აღმოაჩინა საკონტაქტო მონაცემები, მაგალითად, ტელეფონის ნომერი. გთხოვთ, წაშალოთ ისინი და სცადოთ ხელახლა.",
     "moderationRefusedProfanity": "თქვენი შეტყობინება არ გაიგზავნა. ავტომატურმა ფილტრმა აღმოაჩინა სიტყვა, რომლის გამოყენებაც ჩატში დაუშვებელია. გთხოვთ, შეცვალოთ ის და სცადოთ ხელახლა.",
     "callTranscriptTranscribeButton": "ტრანსკრიფცია",
@@ -10813,17 +10738,9 @@
     "reportSent": "მოხსენება გაგზავნილია",
     "reportNotSent": "თქვენი მოხსენების გაგზავნა ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.",
     "reportPointerMessage": "შეტყობინება მოხსენებულია {courseName}-ში — იხილეთ უსაფრთხოება",
-    "learningObjective": "სწავლის მიზანი",
-    "learningObjectives": "სწავლის მიზნები",
-    "missionNofM": "მისია {index} / {count}",
-    "xpTowardObjective": "{xp} / {threshold} XP ამ მიზნისკენ",
     "xpOfThreshold": "{xp} / {threshold} XP",
     "courseComplete": "კურსი დასრულებულია!",
-    "courseCompleteDesc": "თქვენ დაასრულეთ ყველა {count} მიზანი ამ კურსში. განაგრძეთ ვარჯიში, რათა შეინარჩუნოთ ნასწავლი.",
-    "practiceObjective": "ივარჯიშეთ ამ მიზანზე",
     "otherActivities": "სხვა აქტივობები",
-    "objectiveCircleComplete": "მისია {index}: დასრულებულია",
-    "objectiveCircleUpNext": "მისია {index}: შემდეგი",
     "useActivityImageAsChatBackground": "აქტივობის სურათის გამოყენება ჩეთის ფონად",
     "andCertifyIMeetTheMinimumAge": " და ვადასტურებ, რომ ვარ მინიმუმ 13 წლის, ან ჩემს ქვეყანაში მოთხოვნილი მინიმალური ასაკის, თუ ის უფრო მაღალია.",
     "filteredNetworkBlockedTitle": "ეს ქსელი ბლოკავს Pangea Chat-ს",
@@ -10873,7 +10790,6 @@
     "offlinePracticeNote": "ხაზგარეშე რეჟიმში ხარ. შენი პასუხები აიტვირთება, როცა დაბრუნდები.",
     "offlinePracticeSavedNote": "შენახულია ამ მოწყობილობაზე. შენი XP აიტვირთება, როცა ონლაინ რეჟიმში დაბრუნდები.",
     "offlinePracticeNothingSaved": "ამ მოწყობილობაზე საკმარისი არ არის შენახული ოფლაინ პრაქტიკისთვის. სცადეთ ხელახლა, როცა ონლაინ იქნებით.",
-    "missionNumber": "მისია {index}",
     "xpToYourStar": "{xp} XP თქვენს ვარსკვლავამდე",
     "missionStarEarned": "ვარსკვლავი მოპოვებულია!",
     "xpFromChats": "ჩეთები {xp}",
@@ -10882,8 +10798,6 @@
     "playMission": "თამაში",
     "wordCount": "{count, plural, =1{1 სიტყვა} other{{count} სიტყვა}}",
     "continueActivity": "გაგრძელება",
-    "noObjectiveActivitiesYet": "ამ მიზნისთვის აქტივობა ჯერ არ დაგისრულებიათ. დაიწყეთ თქვენი კურსიდან.",
-    "objectiveNotInYourCourses": "ეს მიზანი არ არის თქვენს არცერთ კურსში.",
     "objectiveActivityCount": "{count, plural, =0{აქტივობები ჯერ არ არის} =1{1 აქტივობა შესრულებულია} other{{count} აქტივობა შესრულებულია}}",
     "activityCompleted": "დასრულებულია",
     "completedTimes": "დასრულებულია {count} ჯერ",
@@ -10891,8 +10805,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "საუბარი {xp}",
     "xpIncludingGoals": "მათ შორის {xp} მიზნებიდან",
-    "missionOtherLanguageNotice": "ეს მისია {language} კურსიდანაა. მასზე თქვენი პროგრესი მხოლოდ მაშინ ჩაითვლება, თუ {language}-ს სწავლობთ.",
-    "missionLanguageMismatchDesc": "ეს მისია {language} კურსიდანაა. გსურთ, სამიზნე ენა {language}-ზე შეცვალოთ?",
     "xpBySkillTitle": "უნარების მიხედვით",
     "missionNextActivity": "შემდეგი აქტივობა",
     "missionContinueActivity": "აქტივობის გაგრძელება",
@@ -10902,7 +10814,6 @@
     "otherCoursesSessions": "სხვა კურსები ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, მიღებულია {xp} XP",
-    "currentMission": "მიმდინარე მისია",
     "constructUseCorRADesc": "ხმამაღლა წაკითხული და მოსმენილი",
     "constructUseIncRADesc": "ხმამაღლა წაკითხული, არ მოსმენილი",
     "hearItFirstToolName": "ჯერ მოუსმინე",
@@ -10924,7 +10835,6 @@
     "readAloudTake": "მიღება {number}",
     "videoWontPlayHere": "ეს ვიდეო აქ არ იმუშავებს.",
     "watchOnYoutube": "უყურეთ YouTube-ზე",
-    "xpTowardMission": "{xp} XP ამ მისიისთვის",
     "practiceStartWordCount": "{count, plural, =1{სავარჯიშო სიტყვა} other{სავარჯიშო სიტყვა}}",
     "practiceStartGrammarCount": "{count, plural, =1{სავარჯიშო გრამატიკის საკითხი} other{სავარჯიშო გრამატიკის საკითხი}}",
     "practiceStartExerciseTypes": "სავარჯიშოების ტიპები",
@@ -10942,5 +10852,58 @@
     "playWithBotNowMessage": "ჯერ არავინ შემოგვიერთდა. Pangea Bot-ს შეუძლია დაიკავოს თავისუფალი ადგილი ახლავე, ან შეგიძლიათ გააგრძელოთ ლოდინი.",
     "keepWaiting": "გააგრძელეთ ლოდინი",
     "botTookSeatAfterAnHour": "ეს სესია ერთი საათის განმავლობაში ღია იყო, ამიტომ Pangea Bot-მა დაიკავა თავისუფალი ადგილი.",
-    "botTookSeatAfterADay": "ეს სესია ერთ დღეზე მეტხანს იყო ღია, ამიტომ Pangea Bot-მა დაიკავა თავისუფალი ადგილი. გასააქტიურებლად გაგზავნეთ შეტყობინება."
+    "botTookSeatAfterADay": "ეს სესია ერთ დღეზე მეტხანს იყო ღია, ამიტომ Pangea Bot-მა დაიკავა თავისუფალი ადგილი. გასააქტიურებლად გაგზავნეთ შეტყობინება.",
+    "seatInviteTitle": "შემოუერთდით {course}-ს",
+    "seatInviteYourCourse": "თქვენს კურსს",
+    "seatInviteEmailHint": "გამოიყენეთ {email}, რათა თქვენმა კლასმა გიპოვოთ.",
+    "seatInviteClaimed": "თქვენ ხართ {course}-ში.",
+    "seatInvitePendingApproval": "თქვენი მასწავლებლის თანხმობას ელოდება.",
+    "seatInviteDenied": "თქვენმა მასწავლებელმა არ დაამტკიცა ეს ანგარიში კურსისთვის. თქვენ კვლავ შეგიძლიათ გამოიყენოთ კლასის კოდი.",
+    "yourTeacher": "თქვენი მასწავლებელი",
+    "seatInviteNotLive": "ეს მოწვევა აღარ არის ხელმისაწვდომი. თქვენ კვლავ შეგიძლიათ გამოიყენოთ კლასის კოდი.",
+    "seatInviteAlreadyClaimed": "თქვენ უკვე შეუერთდით ამ კურსს სხვა მოწვევით.",
+    "seatInviteFailed": "მოწვევის გახსნა ვერ მოხერხდა. გთხოვთ, სცადოთ მოგვიანებით.",
+    "subscriptionGracePeriodEndsOn": "გადახდა ვერ განხორციელდა. საშეღავათო პერიოდი სრულდება {date}-ზე",
+    "changeBaseLanguageTitle": "ძირითადი ენის შეცვლა?",
+    "changeBaseLanguageDesc": "აპლიკაციის მენიუები და ღილაკები შეიცვლება {language}-ზე.",
+    "accountSetupFailedHelp": "თქვენი ანგარიშის დაყენება ვერ დავასრულეთ. შეამოწმეთ კავშირი და სცადეთ ხელახლა, ან გამოდით სისტემიდან და მოგვიანებით შეხვიდეთ.",
+    "onboardingOfflineError": "თქვენ ხართ ხაზგარეშე. სცადეთ ხელახლა, როდესაც ონლაინ იქნებით.",
+    "activitySavedTo": "აქტივობა შენახულია: {page}",
+    "joinWithYourCode": "შემოუერთდით თქვენი კოდით",
+    "joinCodeJoinExplanation": "შედით ან დარეგისტრირდით და ჩვენ გამოვიყენებთ თქვენს კოდს, რათა ავტომატურად დაგამატოთ.",
+    "joinCodeLabel": "კოდი",
+    "joinCodeSaved": "კოდი {code} შენახულია",
+    "joinCodeSavedExplanation": "დარეგისტრირდით ან შედით სისტემაში და ჩვენ დაგამატებთ.",
+    "discussionLabel": "დისკუსია",
+    "discussionCardSemantics": "დისკუსია: {title}",
+    "discussionJoined": "შემოუერთდა",
+    "discussionAnswered": "უპასუხა",
+    "joinTheDiscussion": "შემოუერთდით დისკუსიას",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 თანაკლასელი ამ დისკუსიაშია} other{{count} თანაკლასელი ამ დისკუსიაშია}}",
+    "discussionStartIt": "იყავით პირველი, ვინც დაიწყებს ამ დისკუსიას",
+    "discussionRemoved": "თქვენ არ შეგიძლიათ ამ დისკუსიაში გაწევრიანება.",
+    "discussionJoinArriving": "თქვენ შიგნით ხართ! დისკუსია გაიხსნება, როგორც კი მოვა.",
+    "roleplayLabel": "როლური თამაში",
+    "canDoAnalyticsTooltipBody": "თითოეული {canDo} ივსება XP-ით თავისი აქტივობებიდან და პრაქტიკიდან. სრული {canDo} ვარსკვლავს იღებს.",
+    "canDoStarListLabel": "{canDos} და შენახული აქტივობები",
+    "canDoNofM": "{canDo} {index} {count}-დან",
+    "xpOfThresholdTowardCanDo": "{xp} {threshold} XP-დან ამ {canDo}-სკენ",
+    "courseCompleteCanDosDesc": "თქვენ დაასრულეთ ყველა {count} {canDos} ამ კურსში. გააგრძელეთ ვარჯიში, რათა შეინარჩუნოთ ის, რაც ისწავლეთ.",
+    "practiceCanDo": "ივარჯიშეთ ეს {canDo}",
+    "canDoCircleComplete": "{canDo} {index}: დასრულებულია",
+    "canDoCircleUpNext": "{canDo} {index}: შემდეგი",
+    "canDoNumber": "{canDo} {index}",
+    "canDoOtherLanguageNotice": "ეს {canDo} არის კურსიდან {language} ენაზე. თქვენი პროგრესი მასზე მხოლოდ მაშინ ითვლება, როცა {language} ენას სწავლობთ.",
+    "canDoLanguageMismatchDesc": "ეს {canDo} არის კურსიდან {language} ენაზე. გადართოთ თქვენი სამიზნე ენა {language}-ზე?",
+    "noCanDoActivitiesYet": "თქვენ ჯერ არ დაგისრულებიათ აქტივობა ამ {canDo}-სთვის. დაიწყეთ ერთი თქვენი კურსიდან.",
+    "canDoNotInYourCourses": "ეს {canDo} არ არის თქვენს არცერთ კურსში.",
+    "currentCanDo": "მიმდინარე {canDo}",
+    "xpGainedTowardCanDo": "{xp} XP ამ {canDo}-სკენ",
+    "endActivityGoalsLeftTitle": "აქტივობის დასრულება?",
+    "endActivityGoalsLeftMessage": "ზოგიერთი მიზანი არ არის მონიშნული, როგორც შესრულებული.",
+    "endActivityFinishedAllGoals": "ყველა მიზანი შევასრულე",
+    "endActivityJustEnd": "უბრალოდ დასრულება",
+    "endActivityClaimFailed": "ვერ გავაგზავნეთ ინფორმაცია, რომ თქვენი მიზნები შესრულებულია.",
+    "emptyCoursePlan": "ამ კურსს ჯერ არ აქვს აქტივობები",
+    "practiceChooseAType": "პრაქტიკის დასაწყებად აირჩიეთ ტიპი"
 }

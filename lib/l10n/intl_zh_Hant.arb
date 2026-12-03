@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-10-27 14:57:24.391341",
+    "@@last_modified": "2026-12-02 11:48:58.218422",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -3085,7 +3085,6 @@
     "defaultSubscription": "潘吉亚聊天订阅",
     "freeTrial": "免费试用",
     "total": "總計：",
-    "noDataFound": "未找到資料",
     "bestCorrectionFeedback": "沒錯！",
     "distractorFeedback": "不太對。",
     "bestAnswerFeedback": "沒錯！",
@@ -3201,9 +3200,7 @@
     "excelFile": "Excel",
     "fileType": "檔案類型",
     "download": "下載",
-    "analyticsNotAvailable": "用戶分析不可用",
     "downloading": "下載中...",
-    "failedFetchUserAnalytics": "下載用戶分析失敗",
     "whatIsTheMorphTag": "'{wordForm}'的{morphologicalFeature}是什麼？",
     "dataAvailable": "資料可用性",
     "available": "可用",
@@ -3335,9 +3332,7 @@
     "check": "檢查",
     "unableToFindRoom": "找不到該代碼的聊天或課程。請再試一次。",
     "numCompletedActivities": "已完成活動數量",
-    "viewingAnalytics": "正在查看 {visible}/{users} 的分析",
     "request": "請求",
-    "requestAll": "全部請求",
     "confirmMessageUnpin": "您確定要取消釘選此訊息嗎？",
     "pending": "待處理",
     "inactive": "未激活",
@@ -3345,10 +3340,6 @@
     "finishedTheActivity": "🎯 {username} 完成了此活動",
     "activitySummaryError": "無法取得活動摘要",
     "requestSummaries": "請求摘要",
-    "requestAccessTitle": "請求分析訪問權限？",
-    "requestAccessDesc": "你是否想請求查看參與者分析的權限？\n\n如果參與者同意，該課程的管理員將能夠查看他們的：\n    • 總詞彙量\n    • 總語法概念\n    • 完成的活動會話總數\n    • 使用的具體語法概念，正確與錯誤\n\n他們將無法查看他們的：\n    • 課程外的聊天訊息\n    • 詞彙清單",
-    "analyticsInactiveTitle": "無法向非活躍用戶發送請求",
-    "analyticsInactiveDesc": "自此功能推出以來未登入的非活躍用戶將看不到您的請求。\n\n當他們回來時，請求按鈕將會出現。您可以稍後再次點擊他們名字下的請求按鈕來重新發送請求。",
     "accessRequestedTitle": "分析存取請求",
     "accessRequestedDesc": "請求的管理員：{admin} \n\n來自「{space}」的管理員正在請求查看您的學習分析。\n\n如果您同意，他們將能夠查看您的：\n    • 總詞彙量\n    • 總語法概念\n    • 完成的總活動會話\n    • 使用的特定語法概念，包括正確和不正確的\n\n他們將無法查看您的：\n    • 課程外聊天中的消息\n    • 詞彙列表",
     "adminRequestedAccess": "管理員已請求查看您的分析。",
@@ -4825,10 +4816,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -5319,15 +5306,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -5886,22 +5865,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -5934,22 +5898,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -6363,7 +6311,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "未找到私訊或聊天。請確保您的搜尋拼寫正確。",
-    "activityAnalyticsTooltipBody": "這些是您保存的活動，供回顧和練習使用。",
     "numSavedActivities": "保存的活動數量",
     "saveActivityTitle": "保存活動",
     "saveActivityDesc": "做得好！保存此活動以便稍後回顧和練習",
@@ -6598,10 +6545,6 @@
     "zhTWDisplayName": "中文（繁體）",
     "zuDisplayName": "祖魯語",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -8953,16 +8896,11 @@
     },
     "chatDownloadDesc": "下載完整的訊息歷史，包括發件人、發送日期、原始訊息、已發送訊息和使用類型。",
     "analyticsDownloadDesc": "下載所選語言的個人詞彙和語法分析。",
-    "courseAnalyticsDownloadDesc": "下載所有課程參與者在所選語言中的詞元和語法使用，並共享分析。",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9384,7 +9322,6 @@
     },
     "pageLabel": "{title} 頁面",
     "closeHint": "關閉提示",
-    "starListLabel": "已儲存的活動和星星",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -9394,10 +9331,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -9714,7 +9647,6 @@
     "selectImageLabel": "選擇圖片",
     "userSearchTagsLabel": "搜尋範圍...",
     "courseDetails": "課程詳情",
-    "objective": "目標",
     "pingedLabel": "已收到通知",
     "mapFilterPlayerCount": "{count} 位玩家",
     "practiceFeedbackButtonTooltip": "回報此練習的問題",
@@ -9976,9 +9908,7 @@
     "practiceMeaningPrompt": "「{word}」是什麼意思？",
     "practiceEmojiPrompt": "為「{word}」選擇一個表情符號",
     "practiceStepProgress": "{done}/{total}",
-    "leaderboard": "排行榜",
-    "leaderboardRank": "排名 {rank}",
-    "courseLeaderboardTooltip": "本課程的所有成員，依據他們在該語言中獲得的星星數進行排名。點擊成員並選擇「開始對話」即可向他們發送私訊。",
+    "courseParticipantTooltip": "這是這門課程中的所有人。點擊任何用戶的頭像並選擇「開始對話」以發送私信。",
     "goalReportTitle": "舉報此星",
     "goalReportOverAwardPrompt": "如果您不應該獲得此星，請解釋原因。",
     "goalReportUnderAwardPrompt": "如果您認為您應該獲得此星，請說明原因。",
@@ -9997,11 +9927,6 @@
     "callTranscriptPreparingRecording": "正在準備完整錄音…",
     "callTranscriptNoRecording": "沒有完整通話的錄音。",
     "callTranscriptNotSubscribed": "{name} 在通話期間沒有訂閱，因此通話內容沒有轉錄。",
-    "joinYourCourse": "加入您的課程",
-    "courseCodeJoinExplanation": "登入或註冊，我們將使用您的課程代碼自動將您加入課程。",
-    "courseCodeLabel": "課程代碼",
-    "courseCodeSaved": "課程代碼 {code} 已儲存",
-    "courseCodeSavedExplanation": "註冊或登入，我們將把您加入課程。",
     "moderationRefusedContactDetails": "您的訊息沒有送出。自動篩選器偵測到聯絡方式，例如電話號碼。請移除後再試一次。",
     "moderationRefusedProfanity": "您的訊息沒有送出。自動篩選器偵測到聊天中不允許的字詞。請修改後再試一次。",
     "callTranscriptTranscribeButton": "轉錄",
@@ -10022,17 +9947,9 @@
     "reportSent": "檢舉已送出",
     "reportNotSent": "您的檢舉無法送出。請檢查您的連線並再試一次。",
     "reportPointerMessage": "在「{courseName}」中有一則訊息被檢舉了 — 請查看「安全」",
-    "learningObjective": "學習目標",
-    "learningObjectives": "學習目標",
-    "missionNofM": "任務 {index} / {count}",
-    "xpTowardObjective": "此目標的 {xp} / {threshold} 經驗值",
     "xpOfThreshold": "{xp} / {threshold} 經驗值",
     "courseComplete": "課程完成！",
-    "courseCompleteDesc": "您已完成本課程的所有 {count} 個目標。請繼續練習以鞏固所學。",
-    "practiceObjective": "練習此目標",
     "otherActivities": "其他活動",
-    "objectiveCircleComplete": "任務 {index}：已完成",
-    "objectiveCircleUpNext": "任務 {index}：即將進行",
     "useActivityImageAsChatBackground": "使用活動圖片作為聊天背景",
     "andCertifyIMeetTheMinimumAge": " 並證明我已年滿 13 歲，或達到我的國家/地區規定的最低年齡（如果該年齡較高）。",
     "filteredNetworkBlockedTitle": "此網路正在封鎖 Pangea Chat",
@@ -10082,7 +9999,6 @@
     "offlinePracticeNote": "離線。上線後將上傳您的答案。",
     "offlinePracticeSavedNote": "已儲存至此裝置。上線後將上傳您的經驗值。",
     "offlinePracticeNothingSaved": "此裝置上儲存的內容不足，無法離線練習。請在連線後再試一次。",
-    "missionNumber": "任務 {index}",
     "xpToYourStar": "距離獲得星星還差 {xp} 經驗值",
     "missionStarEarned": "獲得星星！",
     "xpFromChats": "聊天 {xp}",
@@ -10091,8 +10007,6 @@
     "playMission": "開始",
     "wordCount": "{count, plural, =1{1 個單字} other{{count} 個單字}}",
     "continueActivity": "繼續",
-    "noObjectiveActivitiesYet": "您尚未完成此目標的任何活動。請從您的課程中開始一個活動。",
-    "objectiveNotInYourCourses": "此目標不在您的任何課程中。",
     "objectiveActivityCount": "{count, plural, =0{尚未有任何活動} =1{已進行 1 個活動} other{已進行 {count} 個活動}}",
     "activityCompleted": "已完成",
     "completedTimes": "已完成 {count} 次",
@@ -10100,8 +10014,6 @@
     "xpThresholdSuffix": "/ {threshold} 經驗值",
     "xpFromConversation": "對話 {xp}",
     "xpIncludingGoals": "包含來自目標的 {xp}",
-    "missionOtherLanguageNotice": "此任務來自 {language} 課程。只有在您學習 {language} 時，您的進度才算數。",
-    "missionLanguageMismatchDesc": "此任務來自 {language} 課程。要將您的目標語言切換為 {language} 嗎？",
     "xpBySkillTitle": "依技能",
     "missionNextActivity": "下一個活動",
     "missionContinueActivity": "繼續活動",
@@ -10111,7 +10023,6 @@
     "otherCoursesSessions": "其他課程 ({num})",
     "activityXpStamp": "{xp} 經驗值",
     "activityCompletedWithXp": "{completed}，獲得 {xp} 經驗值",
-    "currentMission": "目前任務",
     "constructUseCorRADesc": "朗讀並聽到",
     "constructUseIncRADesc": "朗讀但未聽到",
     "hearItFirstToolName": "先聽為快",
@@ -10133,7 +10044,6 @@
     "readAloudTake": "第 {number} 次錄音",
     "videoWontPlayHere": "此處無法播放此影片。",
     "watchOnYoutube": "在 YouTube 上觀看",
-    "xpTowardMission": "此任務的 {xp} 經驗值",
     "practiceStartWordCount": "{count, plural, =1{個單字要練習} other{個單字要練習}}",
     "practiceStartGrammarCount": "{count, plural, =1{個文法點要練習} other{個文法點要練習}}",
     "practiceStartExerciseTypes": "練習類型",
@@ -10151,5 +10061,58 @@
     "playWithBotNowMessage": "還沒有人加入。Pangea Bot 現在可以加入，或者您可以繼續等待。",
     "keepWaiting": "繼續等待",
     "botTookSeatAfterAnHour": "此會話已開放一小時，Pangea Bot 已加入。",
-    "botTookSeatAfterADay": "此會話已開放超過一天，Pangea Bot 已加入。發送訊息即可開始。"
+    "botTookSeatAfterADay": "此會話已開放超過一天，Pangea Bot 已加入。發送訊息即可開始。",
+    "seatInviteTitle": "加入 {course}",
+    "seatInviteYourCourse": "你的課程",
+    "seatInviteEmailHint": "使用 {email} 讓你的班級找到你。",
+    "seatInviteClaimed": "你已加入 {course}。",
+    "seatInvitePendingApproval": "等待老師批准。",
+    "seatInviteDenied": "你的老師未批准此帳號加入課程。你仍可使用班級代碼。",
+    "yourTeacher": "你的老師",
+    "seatInviteNotLive": "此邀請已失效。你仍可使用班級代碼。",
+    "seatInviteAlreadyClaimed": "你已使用其他邀請加入此課程。",
+    "seatInviteFailed": "我們無法開啟邀請。請稍後再試。",
+    "subscriptionGracePeriodEndsOn": "付款失敗。寬限期於 {date} 結束",
+    "changeBaseLanguageTitle": "更改基礎語言？",
+    "changeBaseLanguageDesc": "應用程式的選單和按鈕將切換為{language}。",
+    "accountSetupFailedHelp": "我們無法完成您的帳號設定。請檢查您的連線並再試一次，或登出並稍後再登入。",
+    "onboardingOfflineError": "您已離線。請在連線後再試一次。",
+    "activitySavedTo": "活動已儲存至{page}",
+    "joinWithYourCode": "使用您的代碼加入",
+    "joinCodeJoinExplanation": "登入或註冊，我們將使用您的代碼自動將您加入。",
+    "joinCodeLabel": "代碼",
+    "joinCodeSaved": "代碼 {code} 已儲存",
+    "joinCodeSavedExplanation": "註冊或登入，我們將會將您加入。",
+    "discussionLabel": "討論",
+    "discussionCardSemantics": "討論：{title}",
+    "discussionJoined": "已加入",
+    "discussionAnswered": "已回答",
+    "joinTheDiscussion": "加入討論",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 位同學正在參與此討論} other{{count} 位同學正在參與此討論}}",
+    "discussionStartIt": "成為第一個開始此討論的人",
+    "discussionRemoved": "您無法加入此討論。",
+    "discussionJoinArriving": "您已加入！討論一開始就會開放。",
+    "roleplayLabel": "角色扮演",
+    "canDoAnalyticsTooltipBody": "每個{canDo}都會從其活動和練習中獲得經驗值。一個完整的{canDo}可獲得一顆星。",
+    "canDoStarListLabel": "{canDos}和已儲存的活動",
+    "canDoNofM": "{canDo} {count}之{index}",
+    "xpOfThresholdTowardCanDo": "此{canDo}的{threshold}經驗值中已獲得{xp}經驗值",
+    "courseCompleteCanDosDesc": "您已完成本課程中的所有{count}個{canDos}。請繼續練習以鞏固所學。",
+    "practiceCanDo": "練習此{canDo}",
+    "canDoCircleComplete": "{canDo} {index}：已完成",
+    "canDoCircleUpNext": "{canDo} {index}：即將進行",
+    "canDoNumber": "{canDo} {index}",
+    "canDoOtherLanguageNotice": "此{canDo}來自{language}課程。您在其中取得的進度僅在您學習{language}時才算數。",
+    "canDoLanguageMismatchDesc": "此{canDo}來自{language}課程。要將您的目標語言切換為{language}嗎？",
+    "noCanDoActivitiesYet": "您尚未完成此{canDo}的活動。請從您的課程中開始一個。",
+    "canDoNotInYourCourses": "此{canDo}不在您的任何課程中。",
+    "currentCanDo": "目前的{canDo}",
+    "xpGainedTowardCanDo": "此{canDo}已獲得{xp}經驗值",
+    "endActivityGoalsLeftTitle": "結束活動？",
+    "endActivityGoalsLeftMessage": "您有些目標尚未標記為完成。",
+    "endActivityFinishedAllGoals": "我已完成所有目標",
+    "endActivityJustEnd": "就這樣結束",
+    "endActivityClaimFailed": "我們無法傳送您已完成目標的資訊。",
+    "emptyCoursePlan": "此課程尚未有任何活動",
+    "practiceChooseAType": "選擇練習類型以開始"
 }

@@ -201,6 +201,18 @@ class WorldMapView extends StatefulWidget {
 
   const WorldMapView(this.controller, {super.key});
 
+  /// Whether an open activity takes the world search out of the wide map's
+  /// top-left slot: one does while its plan or its session chat is open, which
+  /// is what [WorldMapController.focusedActivityId] resolves. The learner is
+  /// working with that activity, and the search's pills read as settings for
+  /// it (world-map.instructions.md, "An open activity hides the search").
+  /// The query and pills stay set on the map, so the search comes back as it
+  /// was when the activity closes. Pure so the rule is unit-testable without
+  /// pumping the map.
+  @visibleForTesting
+  static bool activityHidesSearch(String? focusedActivityId) =>
+      focusedActivityId != null;
+
   @override
   State<WorldMapView> createState() => _WorldMapViewState();
 }
@@ -848,9 +860,7 @@ class _WorldMapViewState extends State<WorldMapView>
               0,
         );
       case ActivityPinState.ongoingPending:
-        final room =
-            liveRoom ??
-            widget.controller.client?.activeActivityInstance(activityId);
+        final room = liveRoom ?? widget.controller.ownLiveRoom(activityId);
         return (
           participants: room?.largeCardParticipantIds ?? const <String>[],
           openSlots: room?.numRemainingRoles ?? 0,
@@ -900,7 +910,7 @@ class _WorldMapViewState extends State<WorldMapView>
     // preview (world-map.instructions.md, "Pin state"). Resolved once here and
     // handed to [_sessionParticipants] so the pending row doesn't re-scan.
     final liveRoom = state.isOngoing
-        ? widget.controller.client?.activeActivityInstance(card.activityId)
+        ? widget.controller.ownLiveRoom(card.activityId)
         : null;
 
     // Participants + open seats from the shared resolver (the joinable lookup
@@ -1052,8 +1062,7 @@ class _WorldMapViewState extends State<WorldMapView>
               tierOf: render.tierOf,
               starLevelOf: render.starLevelOf,
               pingedOf: render.pingedOf,
-              activeActivityInstance:
-                  widget.controller.client?.activeActivityInstance,
+              activeActivityInstance: widget.controller.ownLiveRoom,
               markerBox: _markerBox,
               markerAlignment: _markerAlignment,
               sessionParticipants: (a, b) => _sessionParticipants(a, b),
@@ -1490,6 +1499,8 @@ class _WorldMapViewState extends State<WorldMapView>
                   // without it an emptied course map has no visible lever back
                   // (#8401's dead end). Naming the course is the course
                   // panel's own job now, in either of its states (#9037).
+                  // On the world map an open activity takes the search away
+                  // too (#9402); the map keeps its query and pills meanwhile.
                   child: courseScopeSpaceId != null
                       ? SafeArea(
                           top: courseBarRect == null,
@@ -1505,6 +1516,10 @@ class _WorldMapViewState extends State<WorldMapView>
                                   onZoomOut: widget.controller.resetToWorld,
                                 ),
                         )
+                      : WorldMapView.activityHidesSearch(
+                          widget.controller.focusedActivityId,
+                        )
+                      ? const SizedBox.shrink()
                       : WorldMapSearchOverlay(
                           filter: widget.controller.filter,
                           updateQuery: widget.controller.setQuery,

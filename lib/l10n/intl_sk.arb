@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-10-27 14:57:21.504594",
+    "@@last_modified": "2026-12-02 11:48:56.457270",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -2041,7 +2041,6 @@
     "defaultSubscription": "Pangea Chat Predplatné",
     "freeTrial": "Bezplatná skúška",
     "total": "Celkom: ",
-    "noDataFound": "Nenašli sa žiadne údaje",
     "bestCorrectionFeedback": "To je správne!",
     "distractorFeedback": "To nie je úplne správne.",
     "bestAnswerFeedback": "To je správne!",
@@ -2157,9 +2156,7 @@
     "excelFile": "Excel",
     "fileType": "Typ súboru",
     "download": "Stiahnuť",
-    "analyticsNotAvailable": "Analytika používateľa nie je k dispozícii",
     "downloading": "Stiahnutie...",
-    "failedFetchUserAnalytics": "Nepodarilo sa stiahnuť analytiku používateľa",
     "whatIsTheMorphTag": "Čo je {morphologicalFeature} z '{wordForm}'?",
     "dataAvailable": "Dostupnosť údajov",
     "available": "Dostupné",
@@ -2291,9 +2288,7 @@
     "check": "Skontrolovať",
     "unableToFindRoom": "Nenašiel sa žiadny chat alebo kurz s týmto kódom. Skúste to znova.",
     "numCompletedActivities": "Počet dokončených aktivít",
-    "viewingAnalytics": "Zobrazenie analytiky {visible}/{users}",
     "request": "Žiadosť",
-    "requestAll": "Požiadať o všetko",
     "confirmMessageUnpin": "Ste si istí, že chcete odopnúť túto správu?",
     "pending": "Čaká sa",
     "inactive": "Neaktívne",
@@ -2301,10 +2296,6 @@
     "finishedTheActivity": "🎯 {username} ukončil túto aktivitu",
     "activitySummaryError": "Prehľady aktivít nie sú dostupné",
     "requestSummaries": "Požiadať o prehľady",
-    "requestAccessTitle": "Požiadať o prístup k analytike?",
-    "requestAccessDesc": "Chceli by ste požiadať o prístup na zobrazenie analytiky účastníkov?\n\nAk účastníci súhlasia, administrátori tohto kurzu budú môcť vidieť ich:\n    • celkovú slovnú zásobu\n    • celkové gramatické koncepty\n    • počet dokončených aktivít\n    • špecifické gramatické koncepty použité, správne a nesprávne\n\nNebudú môcť vidieť ich:\n    • správy v chatoch mimo kurzu\n    • zoznam slovnej zásoby",
-    "analyticsInactiveTitle": "Žiadosti o prístup od neaktívnych používateľov nemohli byť odoslané",
-    "analyticsInactiveDesc": "Neaktívni používatelia, ktorí sa neprihlásili od zavedenia tejto funkcie, neuvidia vašu žiadosť.\n\nTlačidlo Požiadavka sa zobrazí, keď sa vrátia. Môžete žiadosť znova odoslať neskôr kliknutím na tlačidlo Požiadavka pod ich menom, keď bude dostupné.",
     "accessRequestedTitle": "Žiadosť o prístup k analytike",
     "accessRequestedDesc": "Žiadosť o prístup od admina(ov): {admin} \n\nAdmini z „{space}“ žiadajú o zobrazenie vašich analytických údajov o učení.\n\nAk súhlasíte, budú môcť zobraziť vaše:\n    • celkovú slovnú zásobu\n    • celkové gramatické koncepty\n    • celkový počet dokončených aktivít\n    • konkrétne gramatické koncepty použité, správne a nesprávne\n\nNebudú môcť zobraziť vaše:\n    • správy v chatoch mimo kurzu\n    • zoznam slovnej zásoby",
     "adminRequestedAccess": "Administrátori požiadali o zobrazenie vašej analytiky.",
@@ -5650,10 +5641,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@noDataFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@bestCorrectionFeedback": {
         "type": "String",
         "placeholders": {}
@@ -6144,15 +6131,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@analyticsNotAvailable": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@downloading": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@failedFetchUserAnalytics": {
         "type": "String",
         "placeholders": {}
     },
@@ -6711,22 +6690,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "@viewingAnalytics": {
-        "type": "String",
-        "placeholders": {
-            "visible": {
-                "type": "int"
-            },
-            "users": {
-                "type": "int"
-            }
-        }
-    },
     "@request": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAll": {
         "type": "String",
         "placeholders": {}
     },
@@ -6759,22 +6723,6 @@
         "placeholders": {}
     },
     "@requestSummaries": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requestAccessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@analyticsInactiveDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7204,7 +7152,6 @@
         "placeholders": {}
     },
     "emptyChatSearch": "Žiadne priame správy ani chaty nenájdené. Uistite sa, že je váš vyhľadávanie správne napísané.",
-    "activityAnalyticsTooltipBody": "Toto sú vaše uložené aktivity na preskúmanie a cvičenie.",
     "numSavedActivities": "Počet uložených aktivít",
     "saveActivityTitle": "Uložiť aktivitu",
     "saveActivityDesc": "Dobrá práca! Uložte túto aktivitu na neskoršie preskúmanie a cvičenie",
@@ -7439,10 +7386,6 @@
     "zhTWDisplayName": "Čínština (tradičná)",
     "zuDisplayName": "Zulu",
     "@emptyChatSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@activityAnalyticsTooltipBody": {
         "type": "String",
         "placeholders": {}
     },
@@ -9789,16 +9732,11 @@
     },
     "chatDownloadDesc": "Stiahne celú históriu správ, vrátane odosielateľa, dátumu odoslania, pôvodnej správy, odoslanej správy a typu použitia.",
     "analyticsDownloadDesc": "Stiahne osobnú analýzu slovnej zásoby a gramatiky pre vybraný jazyk.",
-    "courseAnalyticsDownloadDesc": "Stiahne lemá a používanie gramatiky vo vybranom jazyku pre všetkých účastníkov kurzu so zdieľanou analýzou.",
     "@chatDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
     "@analyticsDownloadDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@courseAnalyticsDownloadDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10220,7 +10158,6 @@
     },
     "pageLabel": "{title} stránka",
     "closeHint": "Zavrieť nápovedu",
-    "starListLabel": "Uložené aktivity a hviezdy",
     "@pageLabel": {
         "type": "String",
         "placeholders": {
@@ -10230,10 +10167,6 @@
         }
     },
     "@closeHint": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@starListLabel": {
         "type": "String",
         "placeholders": {}
     },
@@ -10550,7 +10483,6 @@
     "selectImageLabel": "Vybrať obrázok",
     "userSearchTagsLabel": "Hľadať v...",
     "courseDetails": "Podrobnosti kurzu",
-    "objective": "Cieľ",
     "pingedLabel": "Pingnuté",
     "mapFilterPlayerCount": "{count} hráčov",
     "practiceFeedbackButtonTooltip": "Nahlásiť problém s týmto cvičením",
@@ -10812,9 +10744,7 @@
     "practiceMeaningPrompt": "Čo znamená „{word}“?",
     "practiceEmojiPrompt": "Vyberte emoji pre „{word}“",
     "practiceStepProgress": "{done} z {total}",
-    "leaderboard": "Rebríček",
-    "leaderboardRank": "Umiestnenie {rank}",
-    "courseLeaderboardTooltip": "Všetci v tomto kurze, zoradení podľa ich hviezdičiek v danom jazyku. Klepnite na člena a vyberte „Začať konverzáciu“, aby ste mu poslali správu.",
+    "courseParticipantTooltip": "Toto sú všetci účastníci tohto kurzu. Kliknite na avatar akéhokoľvek používateľa a „začať konverzáciu“, aby ste poslali súkromnú správu.",
     "goalReportTitle": "Nahlásiť túto hviezdu",
     "goalReportOverAwardPrompt": "Ak ste nemali dostať túto hviezdu, vysvetlite prečo.",
     "goalReportUnderAwardPrompt": "Ak si myslíte, že ste mali dostať túto hviezdu, prečo?",
@@ -10833,11 +10763,6 @@
     "callTranscriptPreparingRecording": "Pripravujem celú nahrávku…",
     "callTranscriptNoRecording": "Žiadna nahrávka celého hovoru.",
     "callTranscriptNotSubscribed": "{name} nemal počas tohto hovoru predplatné, takže to, čo bolo povedané, nebolo prepísané.",
-    "joinYourCourse": "Pripojte sa k svojmu kurzu",
-    "courseCodeJoinExplanation": "Prihláste sa alebo sa zaregistrujte a my použijeme váš kód kurzu na automatické pridanie do kurzu.",
-    "courseCodeLabel": "Kód kurzu",
-    "courseCodeSaved": "Kód kurzu {code} uložený",
-    "courseCodeSavedExplanation": "Zaregistrujte sa alebo sa prihláste a my vás pridáme do vášho kurzu.",
     "moderationRefusedContactDetails": "Vaša správa nebola odoslaná. Automatický filter našiel kontaktné údaje, napríklad telefónne číslo. Odstráňte ich a skúste to znova.",
     "moderationRefusedProfanity": "Vaša správa nebola odoslaná. Automatický filter našiel slovo, ktoré v chate nepovoľujeme. Zmeňte ho a skúste to znova.",
     "callTranscriptTranscribeButton": "Prepis",
@@ -10858,17 +10783,9 @@
     "reportSent": "Nahlásenie odoslané",
     "reportNotSent": "Vaše nahlásenie sa nepodarilo odoslať. Skontrolujte pripojenie a skúste to znova.",
     "reportPointerMessage": "V kurze {courseName} bola nahlásená správa – pozrite si Bezpečnosť",
-    "learningObjective": "Vzdelávací cieľ",
-    "learningObjectives": "Vzdelávacie ciele",
-    "missionNofM": "Misia {index} z {count}",
-    "xpTowardObjective": "{xp} z {threshold} XP k tomuto cieľu",
     "xpOfThreshold": "{xp} / {threshold} XP",
     "courseComplete": "Kurz dokončený!",
-    "courseCompleteDesc": "Dokončili ste všetkých {count} cieľov v tomto kurze. Pokračujte v precvičovaní, aby ste si udržali to, čo ste sa naučili.",
-    "practiceObjective": "Precvičte si tento cieľ",
     "otherActivities": "Ďalšie aktivity",
-    "objectiveCircleComplete": "Misia {index}: dokončená",
-    "objectiveCircleUpNext": "Misia {index}: ďalšia v poradí",
     "useActivityImageAsChatBackground": "Použiť obrázok aktivity ako pozadie chatu",
     "andCertifyIMeetTheMinimumAge": " a potvrdzujem, že mám aspoň 13 rokov, alebo minimálny vek požadovaný v mojej krajine, ak je vyšší.",
     "filteredNetworkBlockedTitle": "Táto sieť blokuje Pangea Chat",
@@ -10918,7 +10835,6 @@
     "offlinePracticeNote": "Offline. Vaše odpovede sa nahrajú, keď budete späť online.",
     "offlinePracticeSavedNote": "Uložené v tomto zariadení. Vaše XP sa nahrá, keď budete opäť online.",
     "offlinePracticeNothingSaved": "Na tomto zariadení nie je uložené dostatočné množstvo obsahu na precvičovanie offline. Skúste to znova, keď budete online.",
-    "missionNumber": "Misia {index}",
     "xpToYourStar": "{xp} XP k tvojej hviezde",
     "missionStarEarned": "Hviezda získaná!",
     "xpFromChats": "Chaty {xp}",
@@ -10927,8 +10843,6 @@
     "playMission": "Hrať",
     "wordCount": "{count, plural, =1{1 slovo} other{{count} slov}}",
     "continueActivity": "Pokračovať",
-    "noObjectiveActivitiesYet": "Zatiaľ si nedokončil(a) žiadnu aktivitu pre tento cieľ. Začni jednu zo svojho kurzu.",
-    "objectiveNotInYourCourses": "Tento cieľ nie je v žiadnom z tvojich kurzov.",
     "objectiveActivityCount": "{count, plural, =0{Zatiaľ žiadne aktivity} =1{1 aktivita odohraná} other{{count} aktivít odohraných}}",
     "activityCompleted": "Dokončené",
     "completedTimes": "Dokončené {count}-krát",
@@ -10936,8 +10850,6 @@
     "xpThresholdSuffix": "/ {threshold} XP",
     "xpFromConversation": "Konverzácia {xp}",
     "xpIncludingGoals": "vrátane {xp} z cieľov",
-    "missionOtherLanguageNotice": "Táto misia je z kurzu v jazyku {language}. Váš pokrok sa do nej započítava iba vtedy, keď sa učíte jazyk {language}.",
-    "missionLanguageMismatchDesc": "Táto misia je z kurzu v jazyku {language}. Prepnúť cieľový jazyk na {language}?",
     "xpBySkillTitle": "Podľa zručnosti",
     "missionNextActivity": "Ďalšia aktivita",
     "missionContinueActivity": "Pokračovať v aktivite",
@@ -10947,7 +10859,6 @@
     "otherCoursesSessions": "Iné kurzy ({num})",
     "activityXpStamp": "{xp} XP",
     "activityCompletedWithXp": "{completed}, získaných {xp} XP",
-    "currentMission": "Aktuálna misia",
     "constructUseCorRADesc": "Prečítané nahlas a vypočuté",
     "constructUseIncRADesc": "Prečítané nahlas, ale nepočuté",
     "hearItFirstToolName": "Najprv si to vypočujte",
@@ -10969,7 +10880,6 @@
     "readAloudTake": "Zobrať {number}",
     "videoWontPlayHere": "Toto video sa tu neprehrá.",
     "watchOnYoutube": "Pozrieť na YouTube",
-    "xpTowardMission": "{xp} XP k tejto misii",
     "practiceStartWordCount": "{count, plural, =1{slovo na precvičenie} other{slov na precvičenie}}",
     "practiceStartGrammarCount": "{count, plural, =1{gramatický bod na precvičenie} other{gramatické body na precvičenie}}",
     "practiceStartExerciseTypes": "Typy cvičení",
@@ -10987,5 +10897,58 @@
     "playWithBotNowMessage": "Zatiaľ sa nikto nepripojil. Pangea Bot si môže teraz sadnúť na voľné miesto, alebo môžete naďalej čakať.",
     "keepWaiting": "Pokračovať v čakaní",
     "botTookSeatAfterAnHour": "Táto relácia bola otvorená hodinu, takže Pangea Bot si sadol na voľné miesto.",
-    "botTookSeatAfterADay": "Táto relácia bola otvorená viac ako deň, takže Pangea Bot si sadol na voľné miesto. Pošlite správu pre začatie."
+    "botTookSeatAfterADay": "Táto relácia bola otvorená viac ako deň, takže Pangea Bot si sadol na voľné miesto. Pošlite správu pre začatie.",
+    "seatInviteTitle": "Pripojte sa k {course}",
+    "seatInviteYourCourse": "váš kurz",
+    "seatInviteEmailHint": "Použite {email}, aby vás vaša trieda našla.",
+    "seatInviteClaimed": "Ste v kurze {course}.",
+    "seatInvitePendingApproval": "Čaká sa na schválenie učiteľom.",
+    "seatInviteDenied": "Váš učiteľ neschválil tento účet pre kurz. Stále môžete použiť kód triedy.",
+    "yourTeacher": "Váš učiteľ",
+    "seatInviteNotLive": "Táto pozvánka už nie je k dispozícii. Stále môžete použiť kód triedy.",
+    "seatInviteAlreadyClaimed": "Už ste sa pripojili k tomuto kurzu s inou pozvánkou.",
+    "seatInviteFailed": "Pozvánku sa nepodarilo otvoriť. Skúste to prosím neskôr.",
+    "subscriptionGracePeriodEndsOn": "Platba zlyhala. Tolerančné obdobie končí {date}",
+    "changeBaseLanguageTitle": "Zmeniť základný jazyk?",
+    "changeBaseLanguageDesc": "Ponuky a tlačidlá aplikácie sa prepnú na jazyk {language}.",
+    "accountSetupFailedHelp": "Nepodarilo sa nám dokončiť nastavenie vášho účtu. Skontrolujte pripojenie a skúste to znova, alebo sa odhláste a prihláste sa neskôr.",
+    "onboardingOfflineError": "Ste offline. Skúste to znova, keď budete online.",
+    "activitySavedTo": "Aktivita uložená do {page}",
+    "joinWithYourCode": "Pripojiť sa pomocou kódu",
+    "joinCodeJoinExplanation": "Prihláste sa alebo sa zaregistrujte a my použijeme váš kód na automatické pridanie.",
+    "joinCodeLabel": "Kód",
+    "joinCodeSaved": "Kód {code} uložený",
+    "joinCodeSavedExplanation": "Zaregistrujte sa alebo sa prihláste a my vás pridáme.",
+    "discussionLabel": "Diskusia",
+    "discussionCardSemantics": "Diskusia: {title}",
+    "discussionJoined": "Pripojené",
+    "discussionAnswered": "Zodpovedané",
+    "joinTheDiscussion": "Zapojte sa do diskusie",
+    "discussionClassmatesInRoom": "{count, plural, =1{1 spolužiak je v tejto diskusii} other{{count} spolužiaci sú v tejto diskusii}}",
+    "discussionStartIt": "Buďte prvý, kto začne túto diskusiu",
+    "discussionRemoved": "Nemôžete sa zapojiť do tejto diskusie.",
+    "discussionJoinArriving": "Ste dnu! Diskusia sa otvorí hneď, ako dorazí.",
+    "roleplayLabel": "Hranie rolí",
+    "canDoAnalyticsTooltipBody": "Každé {canDo} sa naplní XP z jeho aktivít a cvičenia. Plné {canDo} získa hviezdu.",
+    "canDoStarListLabel": "{canDos} a uložené aktivity",
+    "canDoNofM": "{canDo} {index} z {count}",
+    "xpOfThresholdTowardCanDo": "{xp} z {threshold} XP k tomuto {canDo}",
+    "courseCompleteCanDosDesc": "Dokončili ste všetky {count} {canDos} v tomto kurze. Pokračujte v cvičení, aby ste si udržali to, čo ste sa naučili.",
+    "practiceCanDo": "Precvičte si toto {canDo}",
+    "canDoCircleComplete": "{canDo} {index}: dokončené",
+    "canDoCircleUpNext": "{canDo} {index}: ďalšie v poradí",
+    "canDoNumber": "{canDo} {index}",
+    "canDoOtherLanguageNotice": "Toto {canDo} je z kurzu v jazyku {language}. Váš pokrok sa počíta iba vtedy, keď sa učíte {language}.",
+    "canDoLanguageMismatchDesc": "Toto {canDo} je z kurzu v jazyku {language}. Prepnúť cieľový jazyk na {language}?",
+    "noCanDoActivitiesYet": "Zatiaľ ste nedokončili žiadnu aktivitu pre toto {canDo}. Spustite ju z vášho kurzu.",
+    "canDoNotInYourCourses": "Toto {canDo} nie je v žiadnom z vašich kurzov.",
+    "currentCanDo": "Aktuálne {canDo}",
+    "xpGainedTowardCanDo": "{xp} XP k tomuto {canDo}",
+    "endActivityGoalsLeftTitle": "Ukončiť aktivitu?",
+    "endActivityGoalsLeftMessage": "Niektoré z vašich cieľov nie sú označené ako dokončené.",
+    "endActivityFinishedAllGoals": "Dokončil(a) som všetky svoje ciele",
+    "endActivityJustEnd": "Len to ukončiť",
+    "endActivityClaimFailed": "Nepodarilo sa nám odoslať informáciu, že ste dokončili svoje ciele.",
+    "emptyCoursePlan": "Tento kurz zatiaľ nemá žiadne aktivity",
+    "practiceChooseAType": "Vyberte typ cvičenia, ktorým chcete začať"
 }
