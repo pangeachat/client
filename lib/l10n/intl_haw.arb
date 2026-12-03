@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-02 11:48:51.473422",
+    "@@last_modified": "2026-12-03 15:28:35.784009",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "E hoʻopau wale",
     "endActivityClaimFailed": "ʻAʻole hiki iā mākou ke hoʻouna ua hoʻopau ʻoe i kāu mau pahuhopu.",
     "emptyCoursePlan": "ʻAʻohe hana o kēia papa",
-    "practiceChooseAType": "E koho i ke ʻano hoʻomaʻamaʻa e hoʻomaka ai"
+    "practiceChooseAType": "E koho i ke ʻano hoʻomaʻamaʻa e hoʻomaka ai",
+    "protectedRefusedMessagesOutside": "Ua hoʻopau kāu kumu i nā leka ma waho o kēia papa.",
+    "protectedRefusedCallsOutside": "Ua hoʻopau kāu kumu i nā kelepona ma waho o kēia papa.",
+    "protectedRefusedCoursesOutside": "Ua hoʻopau kāu kumu i ke komo ʻana i nā papa ʻē aʻe.",
+    "protectedRefusedMessages": "Ua hoʻopau kāu kumu i nā leka.",
+    "protectedRefusedCalls": "Ua hoʻopau kāu kumu i nā kelepona.",
+    "protectedRefusedCourseChats": "Ua hoʻopau kāu kumu i nā kamaʻilio papa a me nā kau.",
+    "courseChatsTurnedOff": "Ua hoʻopau kāu kumu i nā kamaʻilio papa no kēia manawa. E hoʻi mai ana lākou ke hoʻā kāu kumu iā lākou a i ʻole ʻoe e puka.",
+    "protectedRefusedTheirMessages": "Ua hoʻopau ke kumu o kēia kanaka i nā leka.",
+    "protectedRefusedTheirCalls": "Ua hoʻopau ke kumu o kēia kanaka i nā kelepona.",
+    "protectedRefusedTheirCourseChats": "Ua hoʻopau ke kumu o kēia kanaka i nā kamaʻilio papa a me nā kau.",
+    "protectedRefusedTheirCourses": "Ua hoʻopau ke kumu o kēia kanaka i ke komo ʻana i nā papa ʻē aʻe.",
+    "protectedUnavailable": "ʻAʻole loaʻa kēia i kēia manawa, e hoʻāʻo hou ma hope.",
+    "protectedAskedToManage": "Ua noi kāu kumu e hoʻokele i kāu moʻokāki ma {course}",
+    "protectedDeclineLeaves": "Inā ʻoe e hōʻole, e haʻalele ʻoe iā {course}.",
+    "managedByCourse": "Hoʻokele ʻia e {course}",
+    "graduatedTitle": "Puka"
 }

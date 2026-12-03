@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-02 11:48:57.617624",
+    "@@last_modified": "2026-12-03 15:28:56.164892",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Танҳо ба охир расонед",
     "endActivityClaimFailed": "Мо натавонистем, ки шумо ҳадафҳои худро иҷро кардед, ирсол кунем.",
     "emptyCoursePlan": "Ин курс ҳанӯз ягон фаъолият надорад",
-    "practiceChooseAType": "Намуди машқро барои оғоз интихоб кунед"
+    "practiceChooseAType": "Намуди машқро барои оғоз интихоб кунед",
+    "protectedRefusedMessagesOutside": "Муаллими шумо паёмҳоро берун аз ин курс хомӯш кардааст.",
+    "protectedRefusedCallsOutside": "Муаллими шумо зангҳоро берун аз ин курс хомӯш кардааст.",
+    "protectedRefusedCoursesOutside": "Муаллими шумо ҳамроҳ шудан ба курсҳои дигарро хомӯш кардааст.",
+    "protectedRefusedMessages": "Муаллими шумо паёмҳоро хомӯш кардааст.",
+    "protectedRefusedCalls": "Муаллими шумо зангҳоро хомӯш кардааст.",
+    "protectedRefusedCourseChats": "Муаллими шумо чатҳо ва дарсҳои курсиро хомӯш кардааст.",
+    "courseChatsTurnedOff": "Муаллими шумо чатҳои курсиро ҳоло хомӯш кардааст. Онҳо вақте бармегарданд, ки муаллими шумо онҳоро фаъол созад ё шумо курсро хатм кунед.",
+    "protectedRefusedTheirMessages": "Муаллими ин шахс паёмҳоро хомӯш кардааст.",
+    "protectedRefusedTheirCalls": "Муаллими ин шахс зангҳоро хомӯш кардааст.",
+    "protectedRefusedTheirCourseChats": "Муаллими ин шахс чатҳо ва дарсҳои курсиро хомӯш кардааст.",
+    "protectedRefusedTheirCourses": "Муаллими ин шахс ҳамроҳ шудан ба курсҳои дигарро хомӯш кардааст.",
+    "protectedUnavailable": "Ин ҳоло дастрас нест, баъдтар кӯшиш кунед.",
+    "protectedAskedToManage": "Муаллими шумо хоҳиш кард, ки ҳисоби шуморо дар {course} идора кунад",
+    "protectedDeclineLeaves": "Агар шумо рад кунед, шумо {course}-ро тарк мекунед.",
+    "managedByCourse": "Аз ҷониби {course} идора карда мешавад",
+    "graduatedTitle": "Хатм карда шуд"
 }

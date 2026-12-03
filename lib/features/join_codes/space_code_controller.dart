@@ -20,6 +20,7 @@ import 'package:fluffychat/features/navigation/panel_token.dart';
 import 'package:fluffychat/features/navigation/route_paths.dart';
 import 'package:fluffychat/features/navigation/token_params/room_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
@@ -27,6 +28,7 @@ import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
 import 'package:fluffychat/utils/navigation_util.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
+import 'package:fluffychat/widgets/matrix.dart';
 
 /// The join code resolved to no room or course: the learner's typo, not a
 /// fault, so reported at info — and named, so Sentry titles it (#8836).
@@ -141,6 +143,13 @@ class SpaceCodeController {
     Object error, {
     String? notFoundError,
   }) {
+    final refusal = ProtectedRefusal.fromError(error);
+    if (refusal != null) {
+      return refusal.message(
+        L10n.of(context),
+        viewer: Matrix.of(context).client.userID,
+      );
+    }
     if (error is BannedFromRoomException) {
       return L10n.of(context).removedFromCourseError;
     }

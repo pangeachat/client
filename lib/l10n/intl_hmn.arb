@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-02 11:48:51.412855",
+    "@@last_modified": "2026-12-03 15:28:37.600252",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Cia li xaus nws",
     "endActivityClaimFailed": "Peb tsis tuaj yeem xa tias koj ua tiav koj lub hom phiaj.",
     "emptyCoursePlan": "Txoj kev kawm no tseem tsis muaj kev ua si",
-    "practiceChooseAType": "Xaiv hom kev xyaum los pib"
+    "practiceChooseAType": "Xaiv hom kev xyaum los pib",
+    "protectedRefusedMessagesOutside": "Koj tus xibfwb tau kaw kev xa xov sab nraum chav kawm no lawm.",
+    "protectedRefusedCallsOutside": "Koj tus xibfwb tau kaw kev hu sab nraum chav kawm no lawm.",
+    "protectedRefusedCoursesOutside": "Koj tus xibfwb tau kaw kev koom nrog lwm chav kawm lawm.",
+    "protectedRefusedMessages": "Koj tus xibfwb tau kaw kev xa xov lawm.",
+    "protectedRefusedCalls": "Koj tus xibfwb tau kaw kev hu lawm.",
+    "protectedRefusedCourseChats": "Koj tus xibfwb tau kaw kev sib tham hauv chav kawm thiab kev sib tham lawm.",
+    "courseChatsTurnedOff": "Koj tus xibfwb tau kaw kev sib tham hauv chav kawm ib ntus. Lawv yuav rov qab los thaum koj tus xibfwb qhib dua los yog koj kawm tiav.",
+    "protectedRefusedTheirMessages": "Tus neeg no tus xibfwb tau kaw kev xa xov lawm.",
+    "protectedRefusedTheirCalls": "Tus neeg no tus xibfwb tau kaw kev hu lawm.",
+    "protectedRefusedTheirCourseChats": "Tus neeg no tus xibfwb tau kaw kev sib tham hauv chav kawm thiab kev sib tham lawm.",
+    "protectedRefusedTheirCourses": "Tus neeg no tus xibfwb tau kaw kev koom nrog lwm chav kawm lawm.",
+    "protectedUnavailable": "Qhov no tsis muaj tam sim no, sim dua tom qab.",
+    "protectedAskedToManage": "Koj tus xibfwb thov tswj koj tus account hauv {course}",
+    "protectedDeclineLeaves": "Yog koj tsis kam, koj yuav tawm ntawm {course}.",
+    "managedByCourse": "Tswj los ntawm {course}",
+    "graduatedTitle": "Kawm tiav"
 }

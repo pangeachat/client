@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-02 11:48:58.863032",
+    "@@last_modified": "2026-12-03 15:28:59.186436",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Vele uyiqede",
     "endActivityClaimFailed": "Asikwazanga ukuthumela ukuthi usuqedile imigomo yakho.",
     "emptyCoursePlan": "Le nkambo ayikabi nayo imisebenzi okwamanje",
-    "practiceChooseAType": "Khetha uhlobo lokuzijwayeza ukuze uqale"
+    "practiceChooseAType": "Khetha uhlobo lokuzijwayeza ukuze uqale",
+    "protectedRefusedMessagesOutside": "Uthisha wakho uvale imilayezo engaphandle kwalesi sifundo.",
+    "protectedRefusedCallsOutside": "Uthisha wakho uvale izingcingo ezingaphandle kwalesi sifundo.",
+    "protectedRefusedCoursesOutside": "Uthisha wakho uvale ukujoyina ezinye izifundo.",
+    "protectedRefusedMessages": "Uthisha wakho uvale imilayezo.",
+    "protectedRefusedCalls": "Uthisha wakho uvale izingcingo.",
+    "protectedRefusedCourseChats": "Uthisha wakho uvale izingxoxo zesifundo namaseshini.",
+    "courseChatsTurnedOff": "Uthisha wakho uvale izingxoxo zesifundo okwamanje. Zizobuya lapho uthisha wakho ezivula noma lapho uqeda izifundo zakho.",
+    "protectedRefusedTheirMessages": "Uthisha walo muntu uvale imilayezo.",
+    "protectedRefusedTheirCalls": "Uthisha walo muntu uvale izingcingo.",
+    "protectedRefusedTheirCourseChats": "Uthisha walo muntu uvale izingxoxo zesifundo namaseshini.",
+    "protectedRefusedTheirCourses": "Uthisha walo muntu uvale ukujoyina ezinye izifundo.",
+    "protectedUnavailable": "Lokhu akutholakali okwamanje, zama futhi kamuva.",
+    "protectedAskedToManage": "Uthisha wakho ucele ukuphatha i-akhawunti yakho ku-{course}",
+    "protectedDeclineLeaves": "Uma wenqaba, uzoshiya i-{course}.",
+    "managedByCourse": "Iphathwa yi-{course}",
+    "graduatedTitle": "Uqedile izifundo"
 }

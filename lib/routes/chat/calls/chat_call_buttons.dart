@@ -5,7 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/bot/bot_room_extension.dart';
+import 'package:fluffychat/features/bot/utils/bot_name.dart';
+import 'package:fluffychat/features/protected_courses/call_controls.dart';
+import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/config/environment.dart';
+import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/chat/calls/call_service.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -50,6 +55,57 @@ import 'package:fluffychat/widgets/matrix.dart';
 ///   bot which never answers, the same no-op this gate exists to remove.
 ///   Nothing is dropped or misrouted.
 bool _offersCalls(Room room) => room.isDirectChat && !room.isBotDM;
+
+/// Whether this account's own Protected course controls would refuse a call
+/// with the other person in [room] (managed-accounts.instructions.md), so the
+/// button is not offered for a call the server will turn down. Read from the
+/// last `course_management/mine` and the course rooms this client has; the
+/// server stays the authority, and anything this cannot tell keeps the
+/// button, whose refusal then says why.
+///
+/// Only this account's controls: the other person's are not the client's to
+/// read, so a call to a managed student whose calls are off is still offered
+/// and refused with that reason.
+bool _refusedByOwnControls(Room room) {
+  final other = room.directChatMatrixID;
+  if (other == null) return false;
+  final client = room.client;
+  final status = ProtectedCourseStatusStore.instance.statusOf(client.userID);
+  String? membershipIn(Room course) => course
+      .getState(EventTypes.RoomMember, other)
+      ?.content
+      .tryGet<String>('membership');
+  return callRefusedByControls(
+    status,
+    other,
+    alwaysReachable: {BotName.byEnvironment, Environment.supportUserId},
+    isMember: (courseId) {
+      final course = client.getRoomById(courseId);
+      if (course == null) return null;
+      final membership = membershipIn(course);
+      if (membership != null) return membership == Membership.join.name;
+      return course.participantListComplete ? false : null;
+    },
+    isAdmin: (courseId) {
+      final course = client.getRoomById(courseId);
+      if (course == null) return null;
+      if (course.getPowerLevelByUserId(other) <
+          SpaceConstants.powerLevelOfAdmin) {
+        // A room creator is an admin by the server's reading in room versions
+        // the SDK may not give creator power to, and with no create event
+        // loaded the creators are unknown: cannot tell either way.
+        if (course.getState(EventTypes.RoomCreate) == null ||
+            course.creatorUserIds.contains(other)) {
+          return null;
+        }
+        return false;
+      }
+      final membership = membershipIn(course);
+      if (membership != null) return membership == Membership.join.name;
+      return null;
+    },
+  );
+}
 
 /// Starts a voice call from the room's own header.
 ///
@@ -159,6 +215,7 @@ class _ChatCallButtonsState extends State<ChatCallButtons> {
   void initState() {
     super.initState();
     _listenForSync();
+    ProtectedCourseStatusStore.instance.addListener(_onControls);
   }
 
   @override
@@ -173,6 +230,12 @@ class _ChatCallButtonsState extends State<ChatCallButtons> {
     }
   }
 
+  /// The account's Protected course controls, which [_refusedByOwnControls]
+  /// reads, change on their own read of `/mine`, not on a sync.
+  void _onControls() {
+    if (mounted) setState(() {});
+  }
+
   void _listenForSync() {
     _sync?.cancel();
     _sync = widget.room.client.onSync.stream.listen((_) {
@@ -183,6 +246,7 @@ class _ChatCallButtonsState extends State<ChatCallButtons> {
   @override
   void dispose() {
     _sync?.cancel();
+    ProtectedCourseStatusStore.instance.removeListener(_onControls);
     super.dispose();
   }
 
@@ -190,6 +254,9 @@ class _ChatCallButtonsState extends State<ChatCallButtons> {
   Widget build(BuildContext context) {
     final room = widget.room;
     if (!_offersCalls(room)) return const SizedBox.shrink();
+    // Hidden, not greyed: a call this account's teacher has turned off is not
+    // one that becomes possible by waiting.
+    if (_refusedByOwnControls(room)) return const SizedBox.shrink();
 
     // Only where the homeserver advertises an RTC focus -- offering a button
     // that cannot work is worse than not offering one. Group calls are the same

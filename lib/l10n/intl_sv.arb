@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-02 11:48:56.654254",
+    "@@last_modified": "2026-12-03 15:28:54.405979",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10523,5 +10523,21 @@
     "endActivityJustEnd": "Avsluta bara",
     "endActivityClaimFailed": "Vi kunde inte skicka att du klarade dina mål.",
     "emptyCoursePlan": "Den här kursen har inga aktiviteter än",
-    "practiceChooseAType": "Välj en övningstyp att börja med"
+    "practiceChooseAType": "Välj en övningstyp att börja med",
+    "protectedRefusedMessagesOutside": "Din lärare har stängt av meddelanden utanför den här kursen.",
+    "protectedRefusedCallsOutside": "Din lärare har stängt av samtal utanför den här kursen.",
+    "protectedRefusedCoursesOutside": "Din lärare har stängt av möjligheten att gå med i andra kurser.",
+    "protectedRefusedMessages": "Din lärare har stängt av meddelanden.",
+    "protectedRefusedCalls": "Din lärare har stängt av samtal.",
+    "protectedRefusedCourseChats": "Din lärare har stängt av kurschattar och sessioner.",
+    "courseChatsTurnedOff": "Din lärare har stängt av kurschattar tills vidare. De kommer tillbaka när din lärare slår på dem eller när du tar examen.",
+    "protectedRefusedTheirMessages": "Den här personens lärare har stängt av meddelanden.",
+    "protectedRefusedTheirCalls": "Den här personens lärare har stängt av samtal.",
+    "protectedRefusedTheirCourseChats": "Den här personens lärare har stängt av kurschattar och sessioner.",
+    "protectedRefusedTheirCourses": "Den här personens lärare har stängt av möjligheten att gå med i andra kurser.",
+    "protectedUnavailable": "Det här är inte tillgängligt just nu, försök igen senare.",
+    "protectedAskedToManage": "Din lärare bad om att få hantera ditt konto i {course}",
+    "protectedDeclineLeaves": "Om du tackar nej lämnar du {course}.",
+    "managedByCourse": "Hanteras av {course}",
+    "graduatedTitle": "Utexaminerad"
 }

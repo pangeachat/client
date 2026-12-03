@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/themes.dart';
+import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/routes/courses/add_course_error_message.dart';
 import 'package:fluffychat/routes/courses/add_course_tile_list.dart';
 import 'package:fluffychat/routes/courses/course_language_filter.dart';
 import 'package:fluffychat/routes/courses/course_search_controller.dart';
+import 'package:fluffychat/widgets/matrix.dart';
 import 'package:fluffychat/widgets/pangea_search_bar.dart';
 
 class CourseSearchView<T> extends StatelessWidget {
@@ -120,9 +122,23 @@ class CourseSearchView<T> extends StatelessWidget {
                           child: CircularProgressIndicator.adaptive(),
                         ),
                       );
-                    case AsyncError():
+                    case AsyncError(:final error):
+                      final refusal = ProtectedRefusal.fromError(error);
+                      if (!courseSearchOffersRetry(error)) {
+                        return AddCourseErrorMessage(
+                          message: refusal!.message(
+                            L10n.of(context),
+                            viewer: Matrix.of(context).client.userID,
+                          ),
+                        );
+                      }
                       return AddCourseErrorMessage(
-                        message: L10n.of(context).oopsSomethingWentWrong,
+                        message:
+                            refusal?.message(
+                              L10n.of(context),
+                              viewer: Matrix.of(context).client.userID,
+                            ) ??
+                            L10n.of(context).oopsSomethingWentWrong,
                         buttonLabel: L10n.of(context).tryAgain,
                         onPressed: courseSearch.loadMore,
                       );
@@ -183,4 +199,13 @@ class CourseSearchView<T> extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Whether a failed course search offers Try again. A Protected course's
+/// control refusal stays refused until the teacher changes it, so retrying
+/// offers nothing; a transient failure, the server's `unavailable` included,
+/// keeps it.
+bool courseSearchOffersRetry(Object? error) {
+  final refusal = ProtectedRefusal.fromError(error);
+  return refusal == null || refusal.control == 'unavailable';
 }

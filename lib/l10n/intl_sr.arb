@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-02 11:48:56.713482",
+    "@@last_modified": "2026-12-03 15:28:52.958592",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -10954,5 +10954,21 @@
     "endActivityJustEnd": "Samo završi",
     "endActivityClaimFailed": "Nismo mogli da pošaljemo da si završio/la svoje ciljeve.",
     "emptyCoursePlan": "Ovaj kurs još nema aktivnosti",
-    "practiceChooseAType": "Izaberite vrstu vežbe za početak"
+    "practiceChooseAType": "Izaberite vrstu vežbe za početak",
+    "protectedRefusedMessagesOutside": "Vaš nastavnik je isključio poruke van ovog kursa.",
+    "protectedRefusedCallsOutside": "Vaš nastavnik je isključio pozive van ovog kursa.",
+    "protectedRefusedCoursesOutside": "Vaš nastavnik je isključio pridruživanje drugim kursevima.",
+    "protectedRefusedMessages": "Vaš nastavnik je isključio poruke.",
+    "protectedRefusedCalls": "Vaš nastavnik je isključio pozive.",
+    "protectedRefusedCourseChats": "Vaš nastavnik je isključio ćaskanja i sesije kursa.",
+    "courseChatsTurnedOff": "Vaš nastavnik je za sada isključio ćaskanja kursa. Biće ponovo dostupni kada ih vaš nastavnik uključi ili kada diplomirate.",
+    "protectedRefusedTheirMessages": "Nastavnik ove osobe je isključio poruke.",
+    "protectedRefusedTheirCalls": "Nastavnik ove osobe je isključio pozive.",
+    "protectedRefusedTheirCourseChats": "Nastavnik ove osobe je isključio ćaskanja i sesije kursa.",
+    "protectedRefusedTheirCourses": "Nastavnik ove osobe je isključio pridruživanje drugim kursevima.",
+    "protectedUnavailable": "Ovo trenutno nije dostupno, pokušajte ponovo kasnije.",
+    "protectedAskedToManage": "Vaš nastavnik je zatražio da upravlja vašim nalogom u {course}",
+    "protectedDeclineLeaves": "Ako odbijete, napustićete {course}.",
+    "managedByCourse": "Upravlja {course}",
+    "graduatedTitle": "Diplomirali"
 }

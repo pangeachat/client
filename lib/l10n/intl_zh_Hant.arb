@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-02 11:48:58.218422",
+    "@@last_modified": "2026-12-03 15:28:58.407648",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10114,5 +10114,21 @@
     "endActivityJustEnd": "就這樣結束",
     "endActivityClaimFailed": "我們無法傳送您已完成目標的資訊。",
     "emptyCoursePlan": "此課程尚未有任何活動",
-    "practiceChooseAType": "選擇練習類型以開始"
+    "practiceChooseAType": "選擇練習類型以開始",
+    "protectedRefusedMessagesOutside": "您的老師已關閉此課程以外的訊息。",
+    "protectedRefusedCallsOutside": "您的老師已關閉此課程以外的通話。",
+    "protectedRefusedCoursesOutside": "您的老師已關閉加入其他課程的功能。",
+    "protectedRefusedMessages": "您的老師已關閉訊息。",
+    "protectedRefusedCalls": "您的老師已關閉通話。",
+    "protectedRefusedCourseChats": "您的老師已關閉課程聊天和課程。",
+    "courseChatsTurnedOff": "您的老師已暫時關閉課程聊天。當您的老師開啟或您畢業時，它們將會恢復。",
+    "protectedRefusedTheirMessages": "此人的老師已關閉訊息。",
+    "protectedRefusedTheirCalls": "此人的老師已關閉通話。",
+    "protectedRefusedTheirCourseChats": "此人的老師已關閉課程聊天和課程。",
+    "protectedRefusedTheirCourses": "此人的老師已關閉加入其他課程的功能。",
+    "protectedUnavailable": "此功能目前無法使用，請稍後再試。",
+    "protectedAskedToManage": "您的老師要求在「{course}」中管理您的帳戶",
+    "protectedDeclineLeaves": "如果您拒絕，您將離開「{course}」。",
+    "managedByCourse": "由「{course}」管理",
+    "graduatedTitle": "已畢業"
 }

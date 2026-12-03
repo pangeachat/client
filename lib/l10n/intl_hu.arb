@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-02 11:48:51.841331",
+    "@@last_modified": "2026-12-03 15:28:37.756949",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10111,5 +10111,21 @@
     "endActivityJustEnd": "Csak fejezd be",
     "endActivityClaimFailed": "Nem tudtuk elküldeni, hogy befejezted a céljaidat.",
     "emptyCoursePlan": "Ez a kurzus még nem tartalmaz tevékenységeket",
-    "practiceChooseAType": "Válassz gyakorlási típust a kezdéshez"
+    "practiceChooseAType": "Válassz gyakorlási típust a kezdéshez",
+    "protectedRefusedMessagesOutside": "A tanárod kikapcsolta az üzeneteket ezen a kurzuson kívül.",
+    "protectedRefusedCallsOutside": "A tanárod kikapcsolta a hívásokat ezen a kurzuson kívül.",
+    "protectedRefusedCoursesOutside": "A tanárod kikapcsolta a más kurzusokhoz való csatlakozást.",
+    "protectedRefusedMessages": "A tanárod kikapcsolta az üzeneteket.",
+    "protectedRefusedCalls": "A tanárod kikapcsolta a hívásokat.",
+    "protectedRefusedCourseChats": "A tanárod kikapcsolta a kurzusbeszélgetéseket és a foglalkozásokat.",
+    "courseChatsTurnedOff": "A tanárod kikapcsolta a kurzusbeszélgetéseket. Akkor lesznek újra elérhetők, ha a tanárod bekapcsolja őket, vagy ha elvégzed a kurzust.",
+    "protectedRefusedTheirMessages": "Ennek a személynek a tanára kikapcsolta az üzeneteket.",
+    "protectedRefusedTheirCalls": "Ennek a személynek a tanára kikapcsolta a hívásokat.",
+    "protectedRefusedTheirCourseChats": "Ennek a személynek a tanára kikapcsolta a kurzusbeszélgetéseket és a foglalkozásokat.",
+    "protectedRefusedTheirCourses": "Ennek a személynek a tanára kikapcsolta a más kurzusokhoz való csatlakozást.",
+    "protectedUnavailable": "Ez most nem érhető el, próbáld újra később.",
+    "protectedAskedToManage": "A tanárod kérte, hogy kezelhesse a fiókodat a(z) {course} kurzuson",
+    "protectedDeclineLeaves": "Ha elutasítod, elhagyod a(z) {course} kurzust.",
+    "managedByCourse": "Kezeli: {course}",
+    "graduatedTitle": "Végzett"
 }

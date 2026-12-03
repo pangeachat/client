@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-02 11:48:48.791013",
+    "@@last_modified": "2026-12-03 15:28:28.307526",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Sadəcə bitir",
     "endActivityClaimFailed": "Məqsədlərinizi bitirdiyinizi göndərə bilmədik.",
     "emptyCoursePlan": "Bu kursda hələ heç bir fəaliyyət yoxdur",
-    "practiceChooseAType": "Başlamaq üçün məşq növü seçin"
+    "practiceChooseAType": "Başlamaq üçün məşq növü seçin",
+    "protectedRefusedMessagesOutside": "Müəlliminiz bu kursdan kənar mesajları söndürüb.",
+    "protectedRefusedCallsOutside": "Müəlliminiz bu kursdan kənar zəngləri söndürüb.",
+    "protectedRefusedCoursesOutside": "Müəlliminiz digər kurslara qoşulmağı söndürüb.",
+    "protectedRefusedMessages": "Müəlliminiz mesajları söndürüb.",
+    "protectedRefusedCalls": "Müəlliminiz zəngləri söndürüb.",
+    "protectedRefusedCourseChats": "Müəlliminiz kurs söhbətlərini və sessiyalarını söndürüb.",
+    "courseChatsTurnedOff": "Müəlliminiz kurs söhbətlərini müvəqqəti olaraq söndürüb. Müəlliminiz onları açdıqda və ya siz məzun olduqda geri qayıdacaqlar.",
+    "protectedRefusedTheirMessages": "Bu şəxsin müəllimi mesajları söndürüb.",
+    "protectedRefusedTheirCalls": "Bu şəxsin müəllimi zəngləri söndürüb.",
+    "protectedRefusedTheirCourseChats": "Bu şəxsin müəllimi kurs söhbətlərini və sessiyalarını söndürüb.",
+    "protectedRefusedTheirCourses": "Bu şəxsin müəllimi digər kurslara qoşulmağı söndürüb.",
+    "protectedUnavailable": "Bu, hazırda mövcud deyil, daha sonra yenidən cəhd edin.",
+    "protectedAskedToManage": "Müəlliminiz {course} kursunda hesabınızı idarə etməyi xahiş etdi",
+    "protectedDeclineLeaves": "Rədd etsəniz, {course} kursundan ayrılacaqsınız.",
+    "managedByCourse": "{course} tərəfindən idarə olunur",
+    "graduatedTitle": "Məzun olundu"
 }

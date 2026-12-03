@@ -12,6 +12,7 @@ import 'package:fluffychat/features/instructions/instructions_inline_tooltip.dar
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/token_params/room_subpage_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
@@ -280,7 +281,7 @@ class _CourseCardBody extends StatelessWidget {
       child: CourseOverview(
         controller: controller,
         room: room,
-        moreButtons: _courseSettingsButtons(context, controller, room),
+        moreButtons: courseSettingsButtons(context, controller, room),
         onInvite: controller.openInvite,
         initialSection: controller.widget.activeTab,
       ),
@@ -291,7 +292,8 @@ class _CourseCardBody extends StatelessWidget {
 /// The More section's settings rows. The course page shows only the rows
 /// enabled for this user; the All settings subpage shows every row, with
 /// admin-only ones disabled (not hidden) for non-admins (#8578).
-List<ButtonDetails> _courseSettingsButtons(
+@visibleForTesting
+List<ButtonDetails> courseSettingsButtons(
   BuildContext context,
   SpaceDetailsController controller,
   Room room,
@@ -314,18 +316,21 @@ List<ButtonDetails> _courseSettingsButtons(
     ),
     // XP per objective is set in the admin dashboard, from presets; the
     // client only reads the course's setting (org admin-dash doc).
-    ButtonDetails(
-      title: l10n.requireAnalyticsAccessTitle,
-      description: l10n.requireAnalyticsAccessDesc,
-      icon: const Icon(Symbols.bar_chart_4_bars, size: 30.0),
-      onPressed: () => showFutureLoadingDialog(
-        context: context,
-        future: () => room.toggleRequireAnalyticsAccess(),
+    // A Protected course always shares analytics with its admins: the server
+    // forces it on and refuses turning it off, so there is no switch.
+    if (!room.isProtectedCourse)
+      ButtonDetails(
+        title: l10n.requireAnalyticsAccessTitle,
+        description: l10n.requireAnalyticsAccessDesc,
+        icon: const Icon(Symbols.bar_chart_4_bars, size: 30.0),
+        onPressed: () => showFutureLoadingDialog(
+          context: context,
+          future: () => room.toggleRequireAnalyticsAccess(),
+        ),
+        enabled: room.isRoomAdmin,
+        isToggle: true,
+        value: room.requireAnalyticsAccess,
       ),
-      enabled: room.isRoomAdmin,
-      isToggle: true,
-      value: room.requireAnalyticsAccess,
-    ),
     ButtonDetails(
       title: l10n.permissions,
       description: l10n.permissionsDesc,
@@ -402,7 +407,7 @@ class _CourseSectionSubpage extends StatelessWidget {
         ),
         SpaceSettingsTabs.more => SingleChildScrollView(
           child: CourseSettingsButtonList(
-            buttons: _courseSettingsButtons(context, controller, room),
+            buttons: courseSettingsButtons(context, controller, room),
           ),
         ),
         _ => SingleChildScrollView(

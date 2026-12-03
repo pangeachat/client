@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-02 11:48:50.895934",
+    "@@last_modified": "2026-12-03 15:28:35.919088",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Gewoan beëinigje",
     "endActivityClaimFailed": "Wy koene net ferstjoere datst dyn doelen foltôge hast.",
     "emptyCoursePlan": "Dizze kursus hat noch gjin aktiviteiten",
-    "practiceChooseAType": "Kies in oefentype om te begjinnen"
+    "practiceChooseAType": "Kies in oefentype om te begjinnen",
+    "protectedRefusedMessagesOutside": "Jo learaar hat berjochten bûten dizze kursus útskeakele.",
+    "protectedRefusedCallsOutside": "Jo learaar hat oproppen bûten dizze kursus útskeakele.",
+    "protectedRefusedCoursesOutside": "Jo learaar hat it dielnimmen oan oare kursussen útskeakele.",
+    "protectedRefusedMessages": "Jo learaar hat berjochten útskeakele.",
+    "protectedRefusedCalls": "Jo learaar hat oproppen útskeakele.",
+    "protectedRefusedCourseChats": "Jo learaar hat kursuschats en sesjes útskeakele.",
+    "courseChatsTurnedOff": "Jo learaar hat kursuschats foar no útskeakele. Se komme werom as jo learaar se ynskeakelet of as jo ôfstudearje.",
+    "protectedRefusedTheirMessages": "De learaar fan dizze persoan hat berjochten útskeakele.",
+    "protectedRefusedTheirCalls": "De learaar fan dizze persoan hat oproppen útskeakele.",
+    "protectedRefusedTheirCourseChats": "De learaar fan dizze persoan hat kursuschats en sesjes útskeakele.",
+    "protectedRefusedTheirCourses": "De learaar fan dizze persoan hat it dielnimmen oan oare kursussen útskeakele.",
+    "protectedUnavailable": "Dit is no net beskikber, besykje it letter nochris.",
+    "protectedAskedToManage": "Jo learaar frege om jo akkount te behearen yn {course}",
+    "protectedDeclineLeaves": "As jo wegerje, ferlitte jo {course}.",
+    "managedByCourse": "Beheard troch {course}",
+    "graduatedTitle": "Ofstudearre"
 }

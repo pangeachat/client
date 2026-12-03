@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-02 11:48:54.122578",
+    "@@last_modified": "2026-12-03 15:28:44.410302",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Whakamutua noa",
     "endActivityClaimFailed": "Kāore i taea te tuku i tō otinga i ō whāinga.",
     "emptyCoursePlan": "Kāore anō kia whai mahi tēnei akoranga",
-    "practiceChooseAType": "Kōwhiria he momo mahi hei tīmata"
+    "practiceChooseAType": "Kōwhiria he momo mahi hei tīmata",
+    "protectedRefusedMessagesOutside": "Kua whakawetohia e tō kaiako ngā karere i waho o tēnei akoranga.",
+    "protectedRefusedCallsOutside": "Kua whakawetohia e tō kaiako ngā waea i waho o tēnei akoranga.",
+    "protectedRefusedCoursesOutside": "Kua whakawetohia e tō kaiako te uru atu ki ētahi atu akoranga.",
+    "protectedRefusedMessages": "Kua whakawetohia e tō kaiako ngā karere.",
+    "protectedRefusedCalls": "Kua whakawetohia e tō kaiako ngā waea.",
+    "protectedRefusedCourseChats": "Kua whakawetohia e tō kaiako ngā kōrerorero akoranga me ngā wāhanga.",
+    "courseChatsTurnedOff": "Kua whakawetohia e tō kaiako ngā kōrerorero akoranga mō nāianei. Ka hoki mai anō ina whakakāhia e tō kaiako, ka puta rānei koe.",
+    "protectedRefusedTheirMessages": "Kua whakawetohia e te kaiako o tēnei tangata ngā karere.",
+    "protectedRefusedTheirCalls": "Kua whakawetohia e te kaiako o tēnei tangata ngā waea.",
+    "protectedRefusedTheirCourseChats": "Kua whakawetohia e te kaiako o tēnei tangata ngā kōrerorero akoranga me ngā wāhanga.",
+    "protectedRefusedTheirCourses": "Kua whakawetohia e te kaiako o tēnei tangata te uru atu ki ētahi atu akoranga.",
+    "protectedUnavailable": "Kāore tēnei i te wātea i nāianei, me ngana anō ā muri ake.",
+    "protectedAskedToManage": "I tono tō kaiako kia whakahaere i tō pūkete i roto i te {course}",
+    "protectedDeclineLeaves": "Ki te whakakore koe, ka wehe koe i te {course}.",
+    "managedByCourse": "E whakahaeretia ana e te {course}",
+    "graduatedTitle": "Kua puta"
 }

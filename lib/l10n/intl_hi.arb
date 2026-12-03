@@ -3071,7 +3071,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-12-02 11:48:51.213749",
+    "@@last_modified": "2026-12-03 15:28:34.859836",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10637,5 +10637,21 @@
     "endActivityJustEnd": "बस इसे समाप्त करें",
     "endActivityClaimFailed": "हम यह नहीं भेज सके कि आपने अपने लक्ष्य पूरे कर लिए हैं।",
     "emptyCoursePlan": "इस कोर्स में अभी तक कोई गतिविधि नहीं है",
-    "practiceChooseAType": "शुरू करने के लिए अभ्यास का प्रकार चुनें"
+    "practiceChooseAType": "शुरू करने के लिए अभ्यास का प्रकार चुनें",
+    "protectedRefusedMessagesOutside": "आपके शिक्षक ने इस कोर्स के बाहर के मैसेज बंद कर दिए हैं।",
+    "protectedRefusedCallsOutside": "आपके शिक्षक ने इस कोर्स के बाहर की कॉल बंद कर दी हैं।",
+    "protectedRefusedCoursesOutside": "आपके शिक्षक ने अन्य कोर्स में शामिल होना बंद कर दिया है।",
+    "protectedRefusedMessages": "आपके शिक्षक ने मैसेज बंद कर दिए हैं।",
+    "protectedRefusedCalls": "आपके शिक्षक ने कॉल बंद कर दी हैं।",
+    "protectedRefusedCourseChats": "आपके शिक्षक ने कोर्स चैट और सेशन बंद कर दिए हैं।",
+    "courseChatsTurnedOff": "आपके शिक्षक ने अभी के लिए कोर्स चैट बंद कर दी हैं। जब आपके शिक्षक उन्हें चालू करेंगे या आप ग्रेजुएट हो जाएंगे, तो वे वापस आ जाएंगे।",
+    "protectedRefusedTheirMessages": "इस व्यक्ति के शिक्षक ने मैसेज बंद कर दिए हैं।",
+    "protectedRefusedTheirCalls": "इस व्यक्ति के शिक्षक ने कॉल बंद कर दी हैं।",
+    "protectedRefusedTheirCourseChats": "इस व्यक्ति के शिक्षक ने कोर्स चैट और सेशन बंद कर दिए हैं।",
+    "protectedRefusedTheirCourses": "इस व्यक्ति के शिक्षक ने अन्य कोर्स में शामिल होना बंद कर दिया है।",
+    "protectedUnavailable": "यह अभी उपलब्ध नहीं है, बाद में फिर से कोशिश करें।",
+    "protectedAskedToManage": "आपके शिक्षक ने {course} में आपके खाते को मैनेज करने के लिए कहा है",
+    "protectedDeclineLeaves": "यदि आप मना करते हैं, तो आप {course} छोड़ देंगे।",
+    "managedByCourse": "{course} द्वारा मैनेज किया गया",
+    "graduatedTitle": "ग्रेजुएट हो गए"
 }

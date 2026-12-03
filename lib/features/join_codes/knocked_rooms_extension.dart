@@ -5,6 +5,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/analytics_access/join_room_analytics_access_extension.dart';
 import 'package:fluffychat/features/join_codes/knocked_rooms_model.dart';
+import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -29,6 +30,9 @@ extension KnockRoomExtension on Room {
       await client.onJoinKnockedRoom(id);
       return resp;
     } catch (e, s) {
+      // A Protected course's refusal is the learner's to read: the caller's
+      // loading dialog shows it.
+      if (ProtectedRefusal.fromError(e) != null) rethrow;
       ErrorHandler.logError(e: e, s: s, data: {'roomId': id});
       return null;
     }

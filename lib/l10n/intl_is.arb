@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-02 11:48:52.396643",
+    "@@last_modified": "2026-12-03 15:28:40.333247",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Bara klára",
     "endActivityClaimFailed": "Við gátum ekki sent að þú hafir klárað markmiðin þín.",
     "emptyCoursePlan": "Þetta námskeið hefur engar athafnir ennþá",
-    "practiceChooseAType": "Veldu æfingategund til að byrja"
+    "practiceChooseAType": "Veldu æfingategund til að byrja",
+    "protectedRefusedMessagesOutside": "Kennarinn þinn hefur slökkt á skilaboðum utan þessa námskeiðs.",
+    "protectedRefusedCallsOutside": "Kennarinn þinn hefur slökkt á símtölum utan þessa námskeiðs.",
+    "protectedRefusedCoursesOutside": "Kennarinn þinn hefur slökkt á því að taka þátt í öðrum námskeiðum.",
+    "protectedRefusedMessages": "Kennarinn þinn hefur slökkt á skilaboðum.",
+    "protectedRefusedCalls": "Kennarinn þinn hefur slökkt á símtölum.",
+    "protectedRefusedCourseChats": "Kennarinn þinn hefur slökkt á spjalli og tímum námskeiðsins.",
+    "courseChatsTurnedOff": "Kennarinn þinn hefur slökkt á spjalli námskeiðsins í bili. Það verður aftur í boði þegar kennarinn þinn kveikir á því eða þú útskrifast.",
+    "protectedRefusedTheirMessages": "Kennari þessarar persónu hefur slökkt á skilaboðum.",
+    "protectedRefusedTheirCalls": "Kennari þessarar persónu hefur slökkt á símtölum.",
+    "protectedRefusedTheirCourseChats": "Kennari þessarar persónu hefur slökkt á spjalli og tímum námskeiðsins.",
+    "protectedRefusedTheirCourses": "Kennari þessarar persónu hefur slökkt á því að taka þátt í öðrum námskeiðum.",
+    "protectedUnavailable": "Þetta er ekki í boði núna, reyndu aftur síðar.",
+    "protectedAskedToManage": "Kennarinn þinn bað um að stjórna reikningnum þínum í {course}",
+    "protectedDeclineLeaves": "Ef þú hafnar, muntu yfirgefa {course}.",
+    "managedByCourse": "Stjórnað af {course}",
+    "graduatedTitle": "Útskrifaður"
 }

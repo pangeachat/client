@@ -3505,7 +3505,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-02 11:48:50.351515",
+    "@@last_modified": "2026-12-03 15:28:32.557251",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10045,5 +10045,21 @@
     "endActivityJustEnd": "Lopeta vain",
     "endActivityClaimFailed": "Emme voineet lähettää tietoa tavoitteiden suorittamisesta.",
     "emptyCoursePlan": "Tällä kurssilla ei ole vielä tehtäviä",
-    "practiceChooseAType": "Valitse harjoitustyyppi aloittaaksesi"
+    "practiceChooseAType": "Valitse harjoitustyyppi aloittaaksesi",
+    "protectedRefusedMessagesOutside": "Opettajasi on poistanut käytöstä viestit tämän kurssin ulkopuolella.",
+    "protectedRefusedCallsOutside": "Opettajasi on poistanut käytöstä puhelut tämän kurssin ulkopuolella.",
+    "protectedRefusedCoursesOutside": "Opettajasi on poistanut käytöstä muihin kursseihin liittymisen.",
+    "protectedRefusedMessages": "Opettajasi on poistanut käytöstä viestit.",
+    "protectedRefusedCalls": "Opettajasi on poistanut käytöstä puhelut.",
+    "protectedRefusedCourseChats": "Opettajasi on poistanut käytöstä kurssikeskustelut ja -istunnot.",
+    "courseChatsTurnedOff": "Opettajasi on poistanut kurssikeskustelut käytöstä toistaiseksi. Ne palaavat, kun opettajasi ottaa ne käyttöön tai valmistut.",
+    "protectedRefusedTheirMessages": "Tämän henkilön opettaja on poistanut viestit käytöstä.",
+    "protectedRefusedTheirCalls": "Tämän henkilön opettaja on poistanut puhelut käytöstä.",
+    "protectedRefusedTheirCourseChats": "Tämän henkilön opettaja on poistanut kurssikeskustelut ja -istunnot käytöstä.",
+    "protectedRefusedTheirCourses": "Tämän henkilön opettaja on poistanut muihin kursseihin liittymisen käytöstä.",
+    "protectedUnavailable": "Tämä ei ole juuri nyt saatavilla, yritä myöhemmin uudelleen.",
+    "protectedAskedToManage": "Opettajasi pyysi hallinnoimaan tiliäsi kurssilla {course}",
+    "protectedDeclineLeaves": "Jos kieltäydyt, poistut kurssilta {course}.",
+    "managedByCourse": "Hallinnoi {course}",
+    "graduatedTitle": "Valmistunut"
 }

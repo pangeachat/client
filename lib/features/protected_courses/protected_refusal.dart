@@ -1,0 +1,93 @@
+import 'dart:convert';
+
+import 'package:matrix/matrix.dart';
+
+import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
+import 'package:fluffychat/l10n/l10n.dart';
+
+/// An action a Protected course's controls refused: an `M_FORBIDDEN` that
+/// names the refusing control, as `<group>.<control>` or `unavailable`
+/// (managed-accounts.instructions.md; synapse-pangea-chat
+/// student_invitations/controls.py). The server's own `error` text is never
+/// shown: on a refused invite it is Synapse core's "Invites have been
+/// disabled on this server", which is not what happened.
+class ProtectedRefusal {
+  static const String controlField = 'org.pangea.control';
+
+  static const String controlByField = 'org.pangea.control_by';
+
+  final String control;
+
+  /// Whose teacher's control refused: `you` (the account that met it) or
+  /// `them` (the other person). Null when the server did not say.
+  final String? controlBy;
+
+  const ProtectedRefusal(this.control, {this.controlBy});
+
+  /// A Synapse module route answered outside the SDK: its body as the
+  /// [MatrixException] the rest of the app reads refusals from, when it is a
+  /// refusal; null otherwise, and the caller raises its own failure.
+  static MatrixException? exceptionFromBody(String body) {
+    try {
+      final json = jsonDecode(body);
+      if (json is! Map<String, Object?>) return null;
+      // Checked on the raw body first, so a body whose fields have other
+      // types is no refusal and falls to the caller's typed failure.
+      if (json['errcode'] != 'M_FORBIDDEN' || json[controlField] is! String) {
+        return null;
+      }
+      final error = MatrixException.fromJson(json);
+      return fromError(error) == null ? null : error;
+    } on FormatException {
+      // silent-ok: a body that is not JSON is no refusal; the caller raises
+      // its own failure for it.
+      return null;
+    }
+  }
+
+  static ProtectedRefusal? fromError(Object? error) {
+    if (error is! MatrixException || error.error != MatrixError.M_FORBIDDEN) {
+      return null;
+    }
+    final control = error.raw[controlField];
+    if (control is! String) return null;
+    final by = error.raw[controlByField];
+    return ProtectedRefusal(control, controlBy: by is String ? by : null);
+  }
+
+  /// The refusal in the app language, for the account [viewer] that met it.
+  /// Whoever's teacher refused, as the server says ([controlBy]): `you` reads
+  /// "Your teacher has turned off ..." (outside the course naming where,
+  /// inside ending at what is off, as the dashboard names the controls);
+  /// `them` reads "This person's teacher has turned off ...". A student in
+  /// two courses can be refused by the other person's teacher though they are
+  /// managed too, so only when the server does not say does the viewer's own
+  /// management decide: someone no course manages reads the other person's
+  /// teacher, and until `/mine` has been read the student's wording is used.
+  /// A control this client does not know reads as unavailable rather than
+  /// the server's text.
+  String message(L10n l10n, {required String? viewer}) {
+    if (control == 'unavailable') return l10n.protectedUnavailable;
+    final outsider = switch (controlBy) {
+      'them' => true,
+      'you' => false,
+      _ => ProtectedCourseStatusStore.instance.isManaged(viewer) == false,
+    };
+    return switch ((control, outsider)) {
+      ('outside.dms', false) => l10n.protectedRefusedMessagesOutside,
+      ('outside.calls', false) => l10n.protectedRefusedCallsOutside,
+      ('outside.other_courses', false) => l10n.protectedRefusedCoursesOutside,
+      ('in_course.dms', false) => l10n.protectedRefusedMessages,
+      ('in_course.calls', false) => l10n.protectedRefusedCalls,
+      ('in_course.other_courses', false) => l10n.protectedRefusedCourseChats,
+      ('outside.dms' || 'in_course.dms', true) =>
+        l10n.protectedRefusedTheirMessages,
+      ('outside.calls' || 'in_course.calls', true) =>
+        l10n.protectedRefusedTheirCalls,
+      ('outside.other_courses', true) => l10n.protectedRefusedTheirCourses,
+      ('in_course.other_courses', true) =>
+        l10n.protectedRefusedTheirCourseChats,
+      _ => l10n.protectedUnavailable,
+    };
+  }
+}

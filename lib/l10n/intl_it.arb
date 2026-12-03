@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-02 11:48:52.089277",
+    "@@last_modified": "2026-12-03 15:28:39.311341",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10081,5 +10081,21 @@
     "endActivityJustEnd": "Termina e basta",
     "endActivityClaimFailed": "Non è stato possibile inviare il completamento dei tuoi obiettivi.",
     "emptyCoursePlan": "Questo corso non ha ancora attività",
-    "practiceChooseAType": "Scegli un tipo di esercizio per iniziare"
+    "practiceChooseAType": "Scegli un tipo di esercizio per iniziare",
+    "protectedRefusedMessagesOutside": "Il tuo insegnante ha disattivato i messaggi al di fuori di questo corso.",
+    "protectedRefusedCallsOutside": "Il tuo insegnante ha disattivato le chiamate al di fuori di questo corso.",
+    "protectedRefusedCoursesOutside": "Il tuo insegnante ha disattivato la possibilità di partecipare ad altri corsi.",
+    "protectedRefusedMessages": "Il tuo insegnante ha disattivato i messaggi.",
+    "protectedRefusedCalls": "Il tuo insegnante ha disattivato le chiamate.",
+    "protectedRefusedCourseChats": "Il tuo insegnante ha disattivato le chat e le sessioni del corso.",
+    "courseChatsTurnedOff": "Il tuo insegnante ha disattivato le chat del corso per ora. Saranno riattivate quando il tuo insegnante le riattiverà o quando ti diplomerai.",
+    "protectedRefusedTheirMessages": "L'insegnante di questa persona ha disattivato i messaggi.",
+    "protectedRefusedTheirCalls": "L'insegnante di questa persona ha disattivato le chiamate.",
+    "protectedRefusedTheirCourseChats": "L'insegnante di questa persona ha disattivato le chat e le sessioni del corso.",
+    "protectedRefusedTheirCourses": "L'insegnante di questa persona ha disattivato la possibilità di partecipare ad altri corsi.",
+    "protectedUnavailable": "Questo non è disponibile al momento, riprova più tardi.",
+    "protectedAskedToManage": "Il tuo insegnante ha chiesto di gestire il tuo account in {course}",
+    "protectedDeclineLeaves": "Se rifiuti, lascerai {course}.",
+    "managedByCourse": "Gestito da {course}",
+    "graduatedTitle": "Diplomato"
 }

@@ -6493,5 +6493,84 @@
     "onboardingOfflineError": "You're offline. Try again once you're back online.",
     "@onboardingOfflineError": {
         "description": "Shown above the forward button in onboarding when saving a page fails because the device is offline."
+    },
+    "protectedRefusedMessagesOutside": "Your teacher has turned off messages outside this course.",
+    "@protectedRefusedMessagesOutside": {
+        "description": "Shown when a Protected course's teacher has turned off direct messages with people outside the course."
+    },
+    "protectedRefusedCallsOutside": "Your teacher has turned off calls outside this course.",
+    "@protectedRefusedCallsOutside": {
+        "description": "Shown when a Protected course's teacher has turned off calls with people outside the course."
+    },
+    "protectedRefusedCoursesOutside": "Your teacher has turned off joining other courses.",
+    "@protectedRefusedCoursesOutside": {
+        "description": "Shown when a Protected course's teacher has turned off joining other courses."
+    },
+    "protectedRefusedMessages": "Your teacher has turned off messages.",
+    "@protectedRefusedMessages": {
+        "description": "Shown when a Protected course's teacher has turned off direct messages between members of the course."
+    },
+    "protectedRefusedCalls": "Your teacher has turned off calls.",
+    "@protectedRefusedCalls": {
+        "description": "Shown when a Protected course's teacher has turned off calls between members of the course."
+    },
+    "protectedRefusedCourseChats": "Your teacher has turned off course chats and sessions.",
+    "@protectedRefusedCourseChats": {
+        "description": "Shown when a Protected course's teacher has turned off taking part in the course's chats and activity sessions (the dashboard's 'Course chats and sessions' control)."
+    },
+    "courseChatsTurnedOff": "Your teacher has turned off course chats for now. They'll come back when your teacher turns them on or you graduate.",
+    "@courseChatsTurnedOff": {
+        "description": "Shown once when a managed student is taken out of their course's chats because the teacher turned off 'Course chats and sessions'."
+    },
+    "protectedRefusedTheirMessages": "This person's teacher has turned off messages.",
+    "@protectedRefusedTheirMessages": {
+        "description": "Shown to someone who is not a managed student when the person they tried to message is a managed student whose teacher turned messages off."
+    },
+    "protectedRefusedTheirCalls": "This person's teacher has turned off calls.",
+    "@protectedRefusedTheirCalls": {
+        "description": "Shown to someone who is not a managed student when the person they tried to call is a managed student whose teacher turned calls off."
+    },
+    "protectedRefusedTheirCourseChats": "This person's teacher has turned off course chats and sessions.",
+    "@protectedRefusedTheirCourseChats": {
+        "description": "Shown when the other person is a managed student whose teacher turned off taking part in the course's chats and activity sessions (the dashboard's 'Course chats and sessions' control)."
+    },
+    "protectedRefusedTheirCourses": "This person's teacher has turned off joining other courses.",
+    "@protectedRefusedTheirCourses": {
+        "description": "Shown to someone who is not a managed student when a managed student's teacher refused joining them to another course."
+    },
+    "protectedUnavailable": "This isn't available right now, try again later.",
+    "@protectedUnavailable": {
+        "description": "Shown when the server cannot confirm a Protected course allows an action."
+    },
+    "protectedAskedToManage": "Your teacher asked to manage your account in {course}",
+    "protectedDeclineLeaves": "If you decline, you'll leave {course}.",
+    "@protectedDeclineLeaves": {
+        "description": "Under the ask to manage a student's account: declining removes the student from the course.",
+        "placeholders": {
+            "course": {
+                "type": "String"
+            }
+        }
+    },
+    "@protectedAskedToManage": {
+        "description": "Asks a student whether a Protected course may manage their account; Accept and Decline follow.",
+        "placeholders": {
+            "course": {
+                "type": "String"
+            }
+        }
+    },
+    "managedByCourse": "Managed by {course}",
+    "@managedByCourse": {
+        "description": "Settings line naming the Protected course that manages the account.",
+        "placeholders": {
+            "course": {
+                "type": "String"
+            }
+        }
+    },
+    "graduatedTitle": "Graduated",
+    "@graduatedTitle": {
+        "description": "Title of the dialog telling a student they graduated from a Protected course."
     }
 }

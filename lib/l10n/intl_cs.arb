@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-02 11:48:49.624778",
+    "@@last_modified": "2026-12-03 15:28:29.574158",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10499,5 +10499,21 @@
     "endActivityJustEnd": "Prostě to ukončit",
     "endActivityClaimFailed": "Nepodařilo se odeslat, že jste splnil(a) své cíle.",
     "emptyCoursePlan": "Tento kurz zatím nemá žádné aktivity",
-    "practiceChooseAType": "Vyberte typ cvičení, kterým chcete začít"
+    "practiceChooseAType": "Vyberte typ cvičení, kterým chcete začít",
+    "protectedRefusedMessagesOutside": "Váš učitel vypnul zprávy mimo tento kurz.",
+    "protectedRefusedCallsOutside": "Váš učitel vypnul hovory mimo tento kurz.",
+    "protectedRefusedCoursesOutside": "Váš učitel vypnul připojování k jiným kurzům.",
+    "protectedRefusedMessages": "Váš učitel vypnul zprávy.",
+    "protectedRefusedCalls": "Váš učitel vypnul hovory.",
+    "protectedRefusedCourseChats": "Váš učitel vypnul chaty a lekce kurzu.",
+    "courseChatsTurnedOff": "Váš učitel prozatím vypnul chaty kurzu. Znovu se objeví, až je učitel zapne nebo až kurz dokončíte.",
+    "protectedRefusedTheirMessages": "Učitel této osoby vypnul zprávy.",
+    "protectedRefusedTheirCalls": "Učitel této osoby vypnul hovory.",
+    "protectedRefusedTheirCourseChats": "Učitel této osoby vypnul chaty a lekce kurzu.",
+    "protectedRefusedTheirCourses": "Učitel této osoby vypnul připojování k jiným kurzům.",
+    "protectedUnavailable": "Toto momentálně není k dispozici, zkuste to prosím později.",
+    "protectedAskedToManage": "Váš učitel požádal o správu vašeho účtu v kurzu {course}",
+    "protectedDeclineLeaves": "Pokud odmítnete, opustíte kurz {course}.",
+    "managedByCourse": "Spravováno kurzem {course}",
+    "graduatedTitle": "Absolvováno"
 }

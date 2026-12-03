@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-02 11:48:55.819741",
+    "@@last_modified": "2026-12-03 15:28:48.747057",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10093,5 +10093,21 @@
     "endActivityJustEnd": "Po prostu zakończ",
     "endActivityClaimFailed": "Nie udało nam się wysłać informacji o ukończeniu Twoich celów.",
     "emptyCoursePlan": "Ten kurs nie ma jeszcze żadnych aktywności",
-    "practiceChooseAType": "Wybierz rodzaj ćwiczenia, aby rozpocząć"
+    "practiceChooseAType": "Wybierz rodzaj ćwiczenia, aby rozpocząć",
+    "protectedRefusedMessagesOutside": "Twój nauczyciel wyłączył wiadomości spoza tego kursu.",
+    "protectedRefusedCallsOutside": "Twój nauczyciel wyłączył połączenia spoza tego kursu.",
+    "protectedRefusedCoursesOutside": "Twój nauczyciel wyłączył możliwość dołączania do innych kursów.",
+    "protectedRefusedMessages": "Twój nauczyciel wyłączył wiadomości.",
+    "protectedRefusedCalls": "Twój nauczyciel wyłączył połączenia.",
+    "protectedRefusedCourseChats": "Twój nauczyciel wyłączył czaty i sesje kursowe.",
+    "courseChatsTurnedOff": "Twój nauczyciel wyłączył czaty kursowe. Zostaną one ponownie włączone, gdy nauczyciel je aktywuje lub gdy ukończysz kurs.",
+    "protectedRefusedTheirMessages": "Nauczyciel tej osoby wyłączył wiadomości.",
+    "protectedRefusedTheirCalls": "Nauczyciel tej osoby wyłączył połączenia.",
+    "protectedRefusedTheirCourseChats": "Nauczyciel tej osoby wyłączył czaty i sesje kursowe.",
+    "protectedRefusedTheirCourses": "Nauczyciel tej osoby wyłączył możliwość dołączania do innych kursów.",
+    "protectedUnavailable": "Ta funkcja jest obecnie niedostępna. Spróbuj ponownie później.",
+    "protectedAskedToManage": "Twój nauczyciel poprosił o zarządzanie Twoim kontem w kursie {course}",
+    "protectedDeclineLeaves": "Jeśli odrzucisz, opuścisz kurs {course}.",
+    "managedByCourse": "Zarządzane przez kurs {course}",
+    "graduatedTitle": "Ukończono"
 }

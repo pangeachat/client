@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-02 11:48:53.915895",
+    "@@last_modified": "2026-12-03 15:28:45.192810",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Само заврши ја",
     "endActivityClaimFailed": "Не можевме да испратиме дека сте ги завршиле целите.",
     "emptyCoursePlan": "Овој курс сè уште нема активности",
-    "practiceChooseAType": "Изберете тип вежба за почеток"
+    "practiceChooseAType": "Изберете тип вежба за почеток",
+    "protectedRefusedMessagesOutside": "Вашиот наставник ги исклучи пораките надвор од овој курс.",
+    "protectedRefusedCallsOutside": "Вашиот наставник ги исклучи повиците надвор од овој курс.",
+    "protectedRefusedCoursesOutside": "Вашиот наставник го исклучи приклучувањето кон други курсеви.",
+    "protectedRefusedMessages": "Вашиот наставник ги исклучи пораките.",
+    "protectedRefusedCalls": "Вашиот наставник ги исклучи повиците.",
+    "protectedRefusedCourseChats": "Вашиот наставник ги исклучи разговорите и сесиите на курсот.",
+    "courseChatsTurnedOff": "Вашиот наставник засега ги исклучи разговорите на курсот. Тие ќе се вратат кога вашиот наставник ќе ги вклучи или кога ќе дипломирате.",
+    "protectedRefusedTheirMessages": "Наставникот на ова лице ги исклучи пораките.",
+    "protectedRefusedTheirCalls": "Наставникот на ова лице ги исклучи повиците.",
+    "protectedRefusedTheirCourseChats": "Наставникот на ова лице ги исклучи разговорите и сесиите на курсот.",
+    "protectedRefusedTheirCourses": "Наставникот на ова лице го исклучи приклучувањето кон други курсеви.",
+    "protectedUnavailable": "Ова не е достапно во моментов, обидете се повторно подоцна.",
+    "protectedAskedToManage": "Вашиот наставник побара да управува со вашата сметка во {course}",
+    "protectedDeclineLeaves": "Ако одбиете, ќе го напуштите {course}.",
+    "managedByCourse": "Управувано од {course}",
+    "graduatedTitle": "Дипломиран"
 }

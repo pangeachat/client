@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-02 11:48:49.491874",
+    "@@last_modified": "2026-12-03 15:28:29.527380",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10135,5 +10135,21 @@
     "endActivityJustEnd": "Acabar i prou",
     "endActivityClaimFailed": "No hem pogut enviar que has acabat els teus objectius.",
     "emptyCoursePlan": "Aquest curs encara no té activitats",
-    "practiceChooseAType": "Tria un tipus de pràctica per començar"
+    "practiceChooseAType": "Tria un tipus de pràctica per començar",
+    "protectedRefusedMessagesOutside": "El teu professor ha desactivat els missatges fora d'aquest curs.",
+    "protectedRefusedCallsOutside": "El teu professor ha desactivat les trucades fora d'aquest curs.",
+    "protectedRefusedCoursesOutside": "El teu professor ha desactivat la unió a altres cursos.",
+    "protectedRefusedMessages": "El teu professor ha desactivat els missatges.",
+    "protectedRefusedCalls": "El teu professor ha desactivat les trucades.",
+    "protectedRefusedCourseChats": "El teu professor ha desactivat els xats i les sessions del curs.",
+    "courseChatsTurnedOff": "El teu professor ha desactivat els xats del curs per ara. Tornaran a estar disponibles quan el teu professor els activi o quan et graduïs.",
+    "protectedRefusedTheirMessages": "El professor d'aquesta persona ha desactivat els missatges.",
+    "protectedRefusedTheirCalls": "El professor d'aquesta persona ha desactivat les trucades.",
+    "protectedRefusedTheirCourseChats": "El professor d'aquesta persona ha desactivat els xats i les sessions del curs.",
+    "protectedRefusedTheirCourses": "El professor d'aquesta persona ha desactivat la unió a altres cursos.",
+    "protectedUnavailable": "Això no està disponible ara mateix, torna-ho a provar més tard.",
+    "protectedAskedToManage": "El teu professor ha demanat gestionar el teu compte a {course}",
+    "protectedDeclineLeaves": "Si ho rebutges, deixaràs {course}.",
+    "managedByCourse": "Gestionat per {course}",
+    "graduatedTitle": "Graduat"
 }

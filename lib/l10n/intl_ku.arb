@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-02 11:48:53.332984",
+    "@@last_modified": "2026-12-03 15:28:43.648760",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "تەنها کۆتایی پێ بهێنە",
     "endActivityClaimFailed": "نەمانتوانی بنێرین کە تۆ ئامانجەکانت تەواو کردووە.",
     "emptyCoursePlan": "ئەم خولە هێشتا هیچ چالاکییەکی نییە",
-    "practiceChooseAType": "جۆرێکی ڕاهێنان هەڵبژێرە بۆ دەستپێکردن"
+    "practiceChooseAType": "جۆرێکی ڕاهێنان هەڵبژێرە بۆ دەستپێکردن",
+    "protectedRefusedMessagesOutside": "مامۆستاکەت نامەکانی دەرەوەی ئەم خولەی ناچالاک کردووە.",
+    "protectedRefusedCallsOutside": "مامۆستاکەت پەیوەندییەکانی دەرەوەی ئەم خولەی ناچالاک کردووە.",
+    "protectedRefusedCoursesOutside": "مامۆستاکەت بەشداریکردنی خولەکانی تری ناچالاک کردووە.",
+    "protectedRefusedMessages": "مامۆستاکەت نامەکانی ناچالاک کردووە.",
+    "protectedRefusedCalls": "مامۆستاکەت پەیوەندییەکانی ناچالاک کردووە.",
+    "protectedRefusedCourseChats": "مامۆستاکەت چات و دانیشتنەکانی خولەکەی ناچالاک کردووە.",
+    "courseChatsTurnedOff": "مامۆستاکەت چاتەکانی خولەکەی بۆ ئێستا ناچالاک کردووە. کاتێک مامۆستاکەت چالاکیان دەکاتەوە یان تۆ دەردەچیت، دەگەڕێنەوە.",
+    "protectedRefusedTheirMessages": "مامۆستای ئەم کەسە نامەکانی ناچالاک کردووە.",
+    "protectedRefusedTheirCalls": "مامۆستای ئەم کەسە پەیوەندییەکانی ناچالاک کردووە.",
+    "protectedRefusedTheirCourseChats": "مامۆستای ئەم کەسە چات و دانیشتنەکانی خولەکەی ناچالاک کردووە.",
+    "protectedRefusedTheirCourses": "مامۆستای ئەم کەسە بەشداریکردنی خولەکانی تری ناچالاک کردووە.",
+    "protectedUnavailable": "ئەمە ئێستا بەردەست نییە، دواتر هەوڵ بدەوە.",
+    "protectedAskedToManage": "مامۆستاکەت داوای کردووە هەژمارەکەت لە {course} بەڕێوەببات",
+    "protectedDeclineLeaves": "ئەگەر ڕەتی بکەیتەوە، {course} جێدەهێڵیت.",
+    "managedByCourse": "لە لایەن {course} بەڕێوەدەبرێت",
+    "graduatedTitle": "دەرچوو"
 }

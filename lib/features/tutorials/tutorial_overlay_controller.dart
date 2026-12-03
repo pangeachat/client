@@ -81,6 +81,17 @@ class TutorialOverlayController {
 
   bool get hasActiveSequence => _activeSequence != null;
 
+  /// No sequence running and none queued: what a surface that gave way to
+  /// tutorials waits for. Checking [hasActiveSequence] alone lets it in
+  /// between a sequence that ends and the next queued one starting.
+  bool get isIdle => _activeSequence == null && _queue.isEmpty;
+
+  /// Ticks after a sequence ends, once anything queued behind it has had its
+  /// turn to start, so a listener that gave way to a tutorial can check
+  /// [isIdle] again.
+  ValueListenable<int> get sequenceEnded => _sequenceEnded;
+  final ValueNotifier<int> _sequenceEnded = ValueNotifier(0);
+
   /// The catalog identity of the running sequence — what the card reads for
   /// its title and Skip control. Null while nothing runs, or for a sequence
   /// the catalog does not know (a test's).
@@ -476,13 +487,18 @@ class TutorialOverlayController {
     _state = TutorialOverlayStateMachine(const []);
     _activeSequence = null;
 
-    if (_queue.isEmpty) return;
-    // Post-frame, so it runs AFTER the close above: [_closeOverlay] defers
-    // removal to a post-frame callback, and they run in registration order.
-    // Draining synchronously here let the next sequence find the still-present
-    // entry, "reuse" it, insert nothing, and then have it removed underneath —
-    // leaving the machine certain a tutorial was showing while nothing was.
-    WidgetsBinding.instance.addPostFrameCallback((_) => _drainQueue());
+    if (_queue.isNotEmpty) {
+      // Post-frame, so it runs AFTER the close above: [_closeOverlay] defers
+      // removal to a post-frame callback, and they run in registration order.
+      // Draining synchronously here let the next sequence find the
+      // still-present entry, "reuse" it, insert nothing, and then have it
+      // removed underneath — leaving the machine certain a tutorial was
+      // showing while nothing was.
+      WidgetsBinding.instance.addPostFrameCallback((_) => _drainQueue());
+    }
+    // Registered after the drain, so listeners see a queued sequence that
+    // started as running.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _sequenceEnded.value++);
   }
 
   void _drainQueue() {

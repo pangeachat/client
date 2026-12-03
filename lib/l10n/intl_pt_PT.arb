@@ -2541,7 +2541,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-02 11:48:56.047208",
+    "@@last_modified": "2026-12-03 15:28:49.631384",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10922,5 +10922,21 @@
     "endActivityJustEnd": "Terminar",
     "endActivityClaimFailed": "Não foi possível enviar que concluiu os seus objetivos.",
     "emptyCoursePlan": "Este curso ainda não tem atividades",
-    "practiceChooseAType": "Escolha um tipo de prática para começar"
+    "practiceChooseAType": "Escolha um tipo de prática para começar",
+    "protectedRefusedMessagesOutside": "O seu professor desativou as mensagens fora deste curso.",
+    "protectedRefusedCallsOutside": "O seu professor desativou as chamadas fora deste curso.",
+    "protectedRefusedCoursesOutside": "O seu professor desativou a participação noutros cursos.",
+    "protectedRefusedMessages": "O seu professor desativou as mensagens.",
+    "protectedRefusedCalls": "O seu professor desativou as chamadas.",
+    "protectedRefusedCourseChats": "O seu professor desativou os chats e sessões do curso.",
+    "courseChatsTurnedOff": "O seu professor desativou os chats do curso por agora. Voltarão a estar disponíveis quando o seu professor os ativar ou quando terminar o curso.",
+    "protectedRefusedTheirMessages": "O professor desta pessoa desativou as mensagens.",
+    "protectedRefusedTheirCalls": "O professor desta pessoa desativou as chamadas.",
+    "protectedRefusedTheirCourseChats": "O professor desta pessoa desativou os chats e sessões do curso.",
+    "protectedRefusedTheirCourses": "O professor desta pessoa desativou a participação noutros cursos.",
+    "protectedUnavailable": "Isto não está disponível agora, tente novamente mais tarde.",
+    "protectedAskedToManage": "O seu professor pediu para gerir a sua conta em {course}",
+    "protectedDeclineLeaves": "Se recusar, sairá de {course}.",
+    "managedByCourse": "Gerido por {course}",
+    "graduatedTitle": "Concluído"
 }

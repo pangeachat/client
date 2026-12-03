@@ -34,6 +34,7 @@ import 'package:fluffychat/pangea/spaces/knocking_users_badge.dart';
 import 'package:fluffychat/pangea/spaces/knocking_users_builder.dart';
 import 'package:fluffychat/routes/chat_list/dm_list_tile.dart';
 import 'package:fluffychat/routes/chat_list/friend_dm_prompt.dart';
+import 'package:fluffychat/routes/settings/protected_courses/protected_course_prompt.dart';
 import 'package:fluffychat/routes/settings/settings_learning/user_type_prompt.dart';
 import 'package:fluffychat/routes/world/course_context_bar.dart';
 import 'package:fluffychat/routes/world/left_panel/left_panel_courses_list_view.dart';
@@ -409,6 +410,10 @@ class WorkspaceShell extends StatelessWidget {
                 /// Headless: asks an account with no role for one, once the
                 /// shell is up, so never during onboarding.
                 const UserTypePrompt(),
+
+                /// Headless: a Protected course's graduation news and its ask
+                /// to manage the account, once the shell is up.
+                const ProtectedCoursePrompt(),
 
                 /// Under a narrow full-screen surface (a live room / session,
                 /// the DM picker) the only map left showing is the safe-area

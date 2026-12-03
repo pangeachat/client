@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-02 11:48:49.808107",
+    "@@last_modified": "2026-12-03 15:28:31.847242",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8249,5 +8249,21 @@
     "endActivityJustEnd": "Solo terminar",
     "endActivityClaimFailed": "No pudimos enviar que terminaste tus metas.",
     "emptyCoursePlan": "Este curso aún no tiene actividades",
-    "practiceChooseAType": "Elige un tipo de práctica para empezar"
+    "practiceChooseAType": "Elige un tipo de práctica para empezar",
+    "protectedRefusedMessagesOutside": "Tu profesor ha desactivado los mensajes fuera de este curso.",
+    "protectedRefusedCallsOutside": "Tu profesor ha desactivado las llamadas fuera de este curso.",
+    "protectedRefusedCoursesOutside": "Tu profesor ha desactivado la opción de unirse a otros cursos.",
+    "protectedRefusedMessages": "Tu profesor ha desactivado los mensajes.",
+    "protectedRefusedCalls": "Tu profesor ha desactivado las llamadas.",
+    "protectedRefusedCourseChats": "Tu profesor ha desactivado los chats y sesiones del curso.",
+    "courseChatsTurnedOff": "Tu profesor ha desactivado los chats del curso por ahora. Volverán cuando tu profesor los active o cuando te gradúes.",
+    "protectedRefusedTheirMessages": "El profesor de esta persona ha desactivado los mensajes.",
+    "protectedRefusedTheirCalls": "El profesor de esta persona ha desactivado las llamadas.",
+    "protectedRefusedTheirCourseChats": "El profesor de esta persona ha desactivado los chats y sesiones del curso.",
+    "protectedRefusedTheirCourses": "El profesor de esta persona ha desactivado la opción de unirse a otros cursos.",
+    "protectedUnavailable": "Esto no está disponible ahora mismo, inténtalo de nuevo más tarde.",
+    "protectedAskedToManage": "Tu profesor pidió gestionar tu cuenta en {course}",
+    "protectedDeclineLeaves": "Si rechazas, abandonarás {course}.",
+    "managedByCourse": "Gestionado por {course}",
+    "graduatedTitle": "Graduado"
 }

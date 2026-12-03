@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-02 11:48:57.759161",
+    "@@last_modified": "2026-12-03 15:28:57.663636",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "شۇنداق ئاخىرلاشتۇرۇڭ",
     "endActivityClaimFailed": "نىشانلىرىڭىزنى تاماملىغانلىقىڭىزنى ئەۋەتەلمىدۇق.",
     "emptyCoursePlan": "بۇ دەرسلىكتە تېخىچە پائالىيەت يوق",
-    "practiceChooseAType": "باشلاش ئۈچۈن مەشىق تۈرىنى تاللاڭ"
+    "practiceChooseAType": "باشلاش ئۈچۈن مەشىق تۈرىنى تاللاڭ",
+    "protectedRefusedMessagesOutside": "ئوقۇتقۇچىڭىز بۇ دەرس سىرتىدىكى ئۇچۇرلارنى تاقىۋەتتى.",
+    "protectedRefusedCallsOutside": "ئوقۇتقۇچىڭىز بۇ دەرس سىرتىدىكى تېلېفونلارنى تاقىۋەتتى.",
+    "protectedRefusedCoursesOutside": "ئوقۇتقۇچىڭىز باشقا دەرسلەرگە قاتنىشىشنى تاقىۋەتتى.",
+    "protectedRefusedMessages": "ئوقۇتقۇچىڭىز ئۇچۇرلارنى تاقىۋەتتى.",
+    "protectedRefusedCalls": "ئوقۇتقۇچىڭىز تېلېفونلارنى تاقىۋەتتى.",
+    "protectedRefusedCourseChats": "ئوقۇتقۇچىڭىز دەرس پاراڭلىرى ۋە دەرسلەرنى تاقىۋەتتى.",
+    "courseChatsTurnedOff": "ئوقۇتقۇچىڭىز ھازىرچە دەرس پاراڭلىرىنى تاقىۋەتتى. ئۇلار ئوقۇتقۇچىڭىز ئاچقاندا ياكى سىز ئوقۇش پۈتتۈرگەندە قايتىپ كېلىدۇ.",
+    "protectedRefusedTheirMessages": "بۇ ئادەمنىڭ ئوقۇتقۇچىسى ئۇچۇرلارنى تاقىۋەتتى.",
+    "protectedRefusedTheirCalls": "بۇ ئادەمنىڭ ئوقۇتقۇچىسى تېلېفونلارنى تاقىۋەتتى.",
+    "protectedRefusedTheirCourseChats": "بۇ ئادەمنىڭ ئوقۇتقۇچىسى دەرس پاراڭلىرى ۋە دەرسلەرنى تاقىۋەتتى.",
+    "protectedRefusedTheirCourses": "بۇ ئادەمنىڭ ئوقۇتقۇچىسى باشقا دەرسلەرگە قاتنىشىشنى تاقىۋەتتى.",
+    "protectedUnavailable": "بۇ ھازىر يوق، كېيىنرەك قايتا سىناپ بېقىڭ.",
+    "protectedAskedToManage": "ئوقۇتقۇچىڭىز {course} دە ھېساباتىڭىزنى باشقۇرۇشنى تەلەپ قىلدى",
+    "protectedDeclineLeaves": "رەت قىلسىڭىز، {course} دىن ئايرىلىسىز.",
+    "managedByCourse": "{course} تەرىپىدىن باشقۇرۇلىدۇ",
+    "graduatedTitle": "ئوقۇش پۈتتۈردى"
 }

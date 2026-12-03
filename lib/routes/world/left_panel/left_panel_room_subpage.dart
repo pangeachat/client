@@ -12,6 +12,7 @@ import 'package:fluffychat/features/navigation/space_room_token_extension.dart';
 import 'package:fluffychat/features/navigation/token_params/room_subpage_token.dart';
 import 'package:fluffychat/features/navigation/token_params/room_token.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/open_dialogs.dart';
 import 'package:fluffychat/pangea/common/widgets/room_unavailable_panel.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
@@ -56,6 +57,9 @@ class LeftPanelRoomSubpage extends StatefulWidget {
 }
 
 class _LeftPanelRoomSubpageState extends State<LeftPanelRoomSubpage> {
+  /// Dialogs and sheets opened on this panel's own navigator (OpenDialogs).
+  final NavigatorObserver _dialogs = OpenDialogs.instance.observer();
+
   /// How long a panel naming a room the client does not have yet waits for it
   /// to arrive in sync before showing the unavailable state. The panel can
   /// open before its room syncs: a new activity session opens as soon as the
@@ -238,6 +242,7 @@ class _LeftPanelRoomSubpageState extends State<LeftPanelRoomSubpage> {
       key: MatrixState.pAnyState
           .layerLinkAndKey(chatPanelNavigatorId(widget.tokenType, roomId))
           .key,
+      observers: [_dialogs],
       onGenerateRoute: (_) => MaterialPageRoute(
         // Every route publishes an unremovable scopesRoute semantics node —
         // an unnamed screen-reader stop between the panel's named group and

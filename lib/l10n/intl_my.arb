@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-02 11:48:55.034708",
+    "@@last_modified": "2026-12-03 15:28:47.075303",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "အဆုံးသတ်လိုက်ပါ",
     "endActivityClaimFailed": "သင့်ပန်းတိုင်များ ပြီးစီးကြောင်း ကျွန်ုပ်တို့ ပေးပို့နိုင်ခြင်း မရှိပါ။",
     "emptyCoursePlan": "ဤသင်တန်းတွင် လှုပ်ရှားမှုများ မရှိသေးပါ",
-    "practiceChooseAType": "စတင်ရန် လေ့ကျင့်မှုအမျိုးအစားတစ်ခုကို ရွေးချယ်ပါ"
+    "practiceChooseAType": "စတင်ရန် လေ့ကျင့်မှုအမျိုးအစားတစ်ခုကို ရွေးချယ်ပါ",
+    "protectedRefusedMessagesOutside": "သင့်ဆရာက ဒီသင်တန်းပြင်ပ မက်ဆေ့ချ်ပို့ခြင်းကို ပိတ်ထားပါတယ်။",
+    "protectedRefusedCallsOutside": "သင့်ဆရာက ဒီသင်တန်းပြင်ပ ဖုန်းခေါ်ဆိုခြင်းကို ပိတ်ထားပါတယ်။",
+    "protectedRefusedCoursesOutside": "သင့်ဆရာက အခြားသင်တန်းများသို့ ဝင်ရောက်ခြင်းကို ပိတ်ထားပါတယ်။",
+    "protectedRefusedMessages": "သင့်ဆရာက မက်ဆေ့ချ်ပို့ခြင်းကို ပိတ်ထားပါတယ်။",
+    "protectedRefusedCalls": "သင့်ဆရာက ဖုန်းခေါ်ဆိုခြင်းကို ပိတ်ထားပါတယ်။",
+    "protectedRefusedCourseChats": "သင့်ဆရာက သင်တန်းချတ်များနှင့် စက်ရှင်များကို ပိတ်ထားပါတယ်။",
+    "courseChatsTurnedOff": "သင့်ဆရာက သင်တန်းချတ်များကို ခဏပိတ်ထားပါတယ်။ သင့်ဆရာက ပြန်ဖွင့်လိုက်တာနဲ့ ဒါမှမဟုတ် သင်ဘွဲ့ရသွားတာနဲ့ ပြန်ပေါ်လာပါလိမ့်မယ်။",
+    "protectedRefusedTheirMessages": "ဒီလူရဲ့ဆရာက မက်ဆေ့ချ်ပို့ခြင်းကို ပိတ်ထားပါတယ်။",
+    "protectedRefusedTheirCalls": "ဒီလူရဲ့ဆရာက ဖုန်းခေါ်ဆိုခြင်းကို ပိတ်ထားပါတယ်။",
+    "protectedRefusedTheirCourseChats": "ဒီလူရဲ့ဆရာက သင်တန်းချတ်များနှင့် စက်ရှင်များကို ပိတ်ထားပါတယ်။",
+    "protectedRefusedTheirCourses": "ဒီလူရဲ့ဆရာက အခြားသင်တန်းများသို့ ဝင်ရောက်ခြင်းကို ပိတ်ထားပါတယ်။",
+    "protectedUnavailable": "ဒါကို အခုရရှိနိုင်ခြင်းမရှိပါဘူး၊ နောက်မှ ထပ်ကြိုးစားကြည့်ပါ။",
+    "protectedAskedToManage": "သင့်ဆရာက {course} မှာ သင့်အကောင့်ကို စီမံခန့်ခွဲဖို့ တောင်းဆိုထားပါတယ်။",
+    "protectedDeclineLeaves": "သင်ငြင်းပယ်ပါက {course} မှ ထွက်ခွာရပါလိမ့်မယ်။",
+    "managedByCourse": "{course} မှ စီမံခန့်ခွဲသည်",
+    "graduatedTitle": "ဘွဲ့ရပြီး"
 }

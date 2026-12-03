@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-02 11:48:52.982296",
+    "@@last_modified": "2026-12-03 15:28:40.538052",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Жай ғана аяқтаңыз",
     "endActivityClaimFailed": "Мақсаттарыңызды орындағаныңызды жібере алмадық.",
     "emptyCoursePlan": "Бұл курста әлі әрекеттер жоқ",
-    "practiceChooseAType": "Бастау үшін жаттығу түрін таңдаңыз"
+    "practiceChooseAType": "Бастау үшін жаттығу түрін таңдаңыз",
+    "protectedRefusedMessagesOutside": "Мұғаліміңіз осы курстан тыс хабарламаларды өшірді.",
+    "protectedRefusedCallsOutside": "Мұғаліміңіз осы курстан тыс қоңырауларды өшірді.",
+    "protectedRefusedCoursesOutside": "Мұғаліміңіз басқа курстарға қосылуды өшірді.",
+    "protectedRefusedMessages": "Мұғаліміңіз хабарламаларды өшірді.",
+    "protectedRefusedCalls": "Мұғаліміңіз қоңырауларды өшірді.",
+    "protectedRefusedCourseChats": "Мұғаліміңіз курс чаттары мен сессияларын өшірді.",
+    "courseChatsTurnedOff": "Мұғаліміңіз курс чаттарын уақытша өшірді. Олар мұғаліміңіз қосқанда немесе сіз оқуды бітіргенде қайта қосылады.",
+    "protectedRefusedTheirMessages": "Бұл адамның мұғалімі хабарламаларды өшірді.",
+    "protectedRefusedTheirCalls": "Бұл адамның мұғалімі қоңырауларды өшірді.",
+    "protectedRefusedTheirCourseChats": "Бұл адамның мұғалімі курс чаттары мен сессияларын өшірді.",
+    "protectedRefusedTheirCourses": "Бұл адамның мұғалімі басқа курстарға қосылуды өшірді.",
+    "protectedUnavailable": "Бұл қазір қолжетімді емес, кейінірек қайталап көріңіз.",
+    "protectedAskedToManage": "Мұғаліміңіз {course} курсында сіздің аккаунтыңызды басқаруды сұрады",
+    "protectedDeclineLeaves": "Егер бас тартсаңыз, {course} курсынан шығасыз.",
+    "managedByCourse": "{course} арқылы басқарылады",
+    "graduatedTitle": "Бітірді"
 }

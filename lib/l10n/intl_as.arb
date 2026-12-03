@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-02 11:48:48.872903",
+    "@@last_modified": "2026-12-03 15:28:28.197662",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "কেৱল শেষ কৰক",
     "endActivityClaimFailed": "আপুনি আপোনাৰ লক্ষ্যসমূহ সম্পূৰ্ণ কৰা বুলি আমি পঠিয়াব নোৱাৰিলোঁ।",
     "emptyCoursePlan": "এই পাঠ্যক্ৰমত এতিয়ালৈকে কোনো কাৰ্য্যকলাপ নাই",
-    "practiceChooseAType": "আৰম্ভ কৰিবলৈ এটা অনুশীলনৰ প্ৰকাৰ বাছনি কৰক"
+    "practiceChooseAType": "আৰম্ভ কৰিবলৈ এটা অনুশীলনৰ প্ৰকাৰ বাছনি কৰক",
+    "protectedRefusedMessagesOutside": "আপোনাৰ শিক্ষকে এই পাঠ্যক্ৰমৰ বাহিৰৰ বাৰ্তাবোৰ বন্ধ কৰি দিছে।",
+    "protectedRefusedCallsOutside": "আপোনাৰ শিক্ষকে এই পাঠ্যক্ৰমৰ বাহিৰৰ কলবোৰ বন্ধ কৰি দিছে।",
+    "protectedRefusedCoursesOutside": "আপোনাৰ শিক্ষকে আন পাঠ্যক্ৰমত যোগদান কৰাটো বন্ধ কৰি দিছে।",
+    "protectedRefusedMessages": "আপোনাৰ শিক্ষকে বাৰ্তাবোৰ বন্ধ কৰি দিছে।",
+    "protectedRefusedCalls": "আপোনাৰ শিক্ষকে কলবোৰ বন্ধ কৰি দিছে।",
+    "protectedRefusedCourseChats": "আপোনাৰ শিক্ষকে পাঠ্যক্ৰমৰ চাট আৰু ছেচনবোৰ বন্ধ কৰি দিছে।",
+    "courseChatsTurnedOff": "আপোনাৰ শিক্ষকে বৰ্তমানৰ বাবে পাঠ্যক্ৰমৰ চাটবোৰ বন্ধ কৰি দিছে। আপোনাৰ শিক্ষকে সেইবোৰ অন কৰিলে বা আপুনি স্নাতক হ'লে সেইবোৰ পুনৰ ঘূৰি আহিব।",
+    "protectedRefusedTheirMessages": "এই ব্যক্তিৰ শিক্ষকে বাৰ্তাবোৰ বন্ধ কৰি দিছে।",
+    "protectedRefusedTheirCalls": "এই ব্যক্তিৰ শিক্ষকে কলবোৰ বন্ধ কৰি দিছে।",
+    "protectedRefusedTheirCourseChats": "এই ব্যক্তিৰ শিক্ষকে পাঠ্যক্ৰমৰ চাট আৰু ছেচনবোৰ বন্ধ কৰি দিছে।",
+    "protectedRefusedTheirCourses": "এই ব্যক্তিৰ শিক্ষকে আন পাঠ্যক্ৰমত যোগদান কৰাটো বন্ধ কৰি দিছে।",
+    "protectedUnavailable": "এইটো বৰ্তমান উপলব্ধ নহয়, পিছত পুনৰ চেষ্টা কৰক।",
+    "protectedAskedToManage": "আপোনাৰ শিক্ষকে {course} ত আপোনাৰ একাউণ্ট পৰিচালনা কৰিবলৈ কৈছে",
+    "protectedDeclineLeaves": "যদি আপুনি অস্বীকাৰ কৰে, তেন্তে আপুনি {course} এৰি যাব।",
+    "managedByCourse": "{course} দ্বাৰা পৰিচালিত",
+    "graduatedTitle": "স্নাতক"
 }

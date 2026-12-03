@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-02 11:48:51.881686",
+    "@@last_modified": "2026-12-03 15:28:39.018104",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Պարզապես ավարտել",
     "endActivityClaimFailed": "Մենք չկարողացանք ուղարկել, որ դուք ավարտել եք ձեր նպատակները։",
     "emptyCoursePlan": "Այս դասընթացը դեռևս ակտիվություն չունի",
-    "practiceChooseAType": "Ընտրեք մարզման տեսակը՝ սկսելու համար"
+    "practiceChooseAType": "Ընտրեք մարզման տեսակը՝ սկսելու համար",
+    "protectedRefusedMessagesOutside": "Ձեր ուսուցիչն անջատել է հաղորդագրություններն այս դասընթացից դուրս։",
+    "protectedRefusedCallsOutside": "Ձեր ուսուցիչն անջատել է զանգերն այս դասընթացից դուրս։",
+    "protectedRefusedCoursesOutside": "Ձեր ուսուցիչն անջատել է այլ դասընթացներին միանալու հնարավորությունը։",
+    "protectedRefusedMessages": "Ձեր ուսուցիչն անջատել է հաղորդագրությունները։",
+    "protectedRefusedCalls": "Ձեր ուսուցիչն անջատել է զանգերը։",
+    "protectedRefusedCourseChats": "Ձեր ուսուցիչն անջատել է դասընթացի չաթերն ու դասերը։",
+    "courseChatsTurnedOff": "Ձեր ուսուցիչն առայժմ անջատել է դասընթացի չաթերը։ Դրանք կվերականգնվեն, երբ ուսուցիչը միացնի դրանք կամ դուք ավարտեք դասընթացը։",
+    "protectedRefusedTheirMessages": "Այս անձի ուսուցիչն անջատել է հաղորդագրությունները։",
+    "protectedRefusedTheirCalls": "Այս անձի ուսուցիչն անջատել է զանգերը։",
+    "protectedRefusedTheirCourseChats": "Այս անձի ուսուցիչն անջատել է դասընթացի չաթերն ու դասերը։",
+    "protectedRefusedTheirCourses": "Այս անձի ուսուցիչն անջատել է այլ դասընթացներին միանալու հնարավորությունը։",
+    "protectedUnavailable": "Սա այս պահին հասանելի չէ, փորձեք կրկին ավելի ուշ։",
+    "protectedAskedToManage": "Ձեր ուսուցիչը խնդրել է կառավարել Ձեր հաշիվը {course} դասընթացում։",
+    "protectedDeclineLeaves": "Եթե մերժեք, դուք կլքեք {course} դասընթացը։",
+    "managedByCourse": "Կառավարվում է {course} դասընթացի կողմից",
+    "graduatedTitle": "Ավարտված է"
 }

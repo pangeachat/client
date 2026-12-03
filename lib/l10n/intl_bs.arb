@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-02 11:48:48.993097",
+    "@@last_modified": "2026-12-03 15:28:27.572389",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Samo završi",
     "endActivityClaimFailed": "Nismo mogli poslati informaciju da ste završili svoje ciljeve.",
     "emptyCoursePlan": "Ovaj kurs još nema aktivnosti",
-    "practiceChooseAType": "Odaberite vrstu vježbe za početak"
+    "practiceChooseAType": "Odaberite vrstu vježbe za početak",
+    "protectedRefusedMessagesOutside": "Vaš nastavnik je isključio poruke izvan ovog kursa.",
+    "protectedRefusedCallsOutside": "Vaš nastavnik je isključio pozive izvan ovog kursa.",
+    "protectedRefusedCoursesOutside": "Vaš nastavnik je isključio pridruživanje drugim kursevima.",
+    "protectedRefusedMessages": "Vaš nastavnik je isključio poruke.",
+    "protectedRefusedCalls": "Vaš nastavnik je isključio pozive.",
+    "protectedRefusedCourseChats": "Vaš nastavnik je isključio razgovore i sesije kursa.",
+    "courseChatsTurnedOff": "Vaš nastavnik je za sada isključio razgovore kursa. Oni će se vratiti kada ih vaš nastavnik uključi ili kada diplomirate.",
+    "protectedRefusedTheirMessages": "Nastavnik ove osobe je isključio poruke.",
+    "protectedRefusedTheirCalls": "Nastavnik ove osobe je isključio pozive.",
+    "protectedRefusedTheirCourseChats": "Nastavnik ove osobe je isključio razgovore i sesije kursa.",
+    "protectedRefusedTheirCourses": "Nastavnik ove osobe je isključio pridruživanje drugim kursevima.",
+    "protectedUnavailable": "Ovo trenutno nije dostupno, pokušajte ponovo kasnije.",
+    "protectedAskedToManage": "Vaš nastavnik je zatražio da upravlja vašim nalogom u {course}",
+    "protectedDeclineLeaves": "Ako odbijete, napustit ćete {course}.",
+    "managedByCourse": "Upravlja {course}",
+    "graduatedTitle": "Diplomirao"
 }

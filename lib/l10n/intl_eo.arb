@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-02 11:48:49.905609",
+    "@@last_modified": "2026-12-03 15:28:31.312468",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10950,5 +10950,21 @@
     "endActivityJustEnd": "Nur finu ĝin",
     "endActivityClaimFailed": "Ni ne povis sendi, ke vi finis viajn celojn.",
     "emptyCoursePlan": "Ĉi tiu kurso ankoraŭ ne havas agadojn",
-    "practiceChooseAType": "Elektu ekzerctipon por komenci"
+    "practiceChooseAType": "Elektu ekzerctipon por komenci",
+    "protectedRefusedMessagesOutside": "Via instruisto malŝaltis mesaĝojn ekster ĉi tiu kurso.",
+    "protectedRefusedCallsOutside": "Via instruisto malŝaltis vokojn ekster ĉi tiu kurso.",
+    "protectedRefusedCoursesOutside": "Via instruisto malŝaltis aliĝon al aliaj kursoj.",
+    "protectedRefusedMessages": "Via instruisto malŝaltis mesaĝojn.",
+    "protectedRefusedCalls": "Via instruisto malŝaltis vokojn.",
+    "protectedRefusedCourseChats": "Via instruisto malŝaltis kursajn babilojn kaj sesiojn.",
+    "courseChatsTurnedOff": "Via instruisto malŝaltis kursajn babilojn nuntempe. Ili revenos kiam via instruisto reŝaltos ilin aŭ vi diplomiĝos.",
+    "protectedRefusedTheirMessages": "La instruisto de ĉi tiu persono malŝaltis mesaĝojn.",
+    "protectedRefusedTheirCalls": "La instruisto de ĉi tiu persono malŝaltis vokojn.",
+    "protectedRefusedTheirCourseChats": "La instruisto de ĉi tiu persono malŝaltis kursajn babilojn kaj sesiojn.",
+    "protectedRefusedTheirCourses": "La instruisto de ĉi tiu persono malŝaltis aliĝon al aliaj kursoj.",
+    "protectedUnavailable": "Ĉi tio ne disponeblas nun, provu denove poste.",
+    "protectedAskedToManage": "Via instruisto petis administri vian konton en {course}",
+    "protectedDeclineLeaves": "Se vi rifuzas, vi forlasos {course}.",
+    "managedByCourse": "Administrita de {course}",
+    "graduatedTitle": "Diplomiĝis"
 }

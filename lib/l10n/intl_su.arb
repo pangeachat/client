@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-02 11:48:56.973190",
+    "@@last_modified": "2026-12-03 15:28:54.033042",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Réngsékeun waé",
     "endActivityClaimFailed": "Kami teu tiasa ngirim yén anjeun parantos ngaréngsékeun tujuan anjeun.",
     "emptyCoursePlan": "Kursus ieu teu acan gaduh kagiatan",
-    "practiceChooseAType": "Pilih jinis latihan pikeun ngamimitian"
+    "practiceChooseAType": "Pilih jinis latihan pikeun ngamimitian",
+    "protectedRefusedMessagesOutside": "Guru anjeun mareuman pesen di luar kursus ieu.",
+    "protectedRefusedCallsOutside": "Guru anjeun mareuman telepon di luar kursus ieu.",
+    "protectedRefusedCoursesOutside": "Guru anjeun mareuman gabung kursus séjén.",
+    "protectedRefusedMessages": "Guru anjeun mareuman pesen.",
+    "protectedRefusedCalls": "Guru anjeun mareuman telepon.",
+    "protectedRefusedCourseChats": "Guru anjeun mareuman obrolan jeung sési kursus.",
+    "courseChatsTurnedOff": "Guru anjeun mareuman obrolan kursus ayeuna. Bakal hurung deui lamun guru anjeun ngahurungkeunana atawa anjeun lulus.",
+    "protectedRefusedTheirMessages": "Guru jalma ieu mareuman pesen.",
+    "protectedRefusedTheirCalls": "Guru jalma ieu mareuman telepon.",
+    "protectedRefusedTheirCourseChats": "Guru jalma ieu mareuman obrolan jeung sési kursus.",
+    "protectedRefusedTheirCourses": "Guru jalma ieu mareuman gabung kursus séjén.",
+    "protectedUnavailable": "Ieu teu sayogi ayeuna, cobian deui engké.",
+    "protectedAskedToManage": "Guru anjeun ménta pikeun ngatur akun anjeun di {course}",
+    "protectedDeclineLeaves": "Lamun anjeun nolak, anjeun bakal ninggalkeun {course}.",
+    "managedByCourse": "Diatur ku {course}",
+    "graduatedTitle": "Lulus"
 }

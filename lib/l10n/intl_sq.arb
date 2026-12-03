@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-02 11:48:56.760700",
+    "@@last_modified": "2026-12-03 15:28:52.998434",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "Thjesht përfundoje",
     "endActivityClaimFailed": "Nuk mundëm të dërgonim që i përfundove qëllimet e tua.",
     "emptyCoursePlan": "Ky kurs nuk ka ende aktivitete",
-    "practiceChooseAType": "Zgjidhni një lloj praktike për të filluar"
+    "practiceChooseAType": "Zgjidhni një lloj praktike për të filluar",
+    "protectedRefusedMessagesOutside": "Mësuesi/ja juaj i ka çaktivizuar mesazhet jashtë këtij kursi.",
+    "protectedRefusedCallsOutside": "Mësuesi/ja juaj i ka çaktivizuar thirrjet jashtë këtij kursi.",
+    "protectedRefusedCoursesOutside": "Mësuesi/ja juaj e ka çaktivizuar bashkimin në kurse të tjera.",
+    "protectedRefusedMessages": "Mësuesi/ja juaj i ka çaktivizuar mesazhet.",
+    "protectedRefusedCalls": "Mësuesi/ja juaj i ka çaktivizuar thirrjet.",
+    "protectedRefusedCourseChats": "Mësuesi/ja juaj i ka çaktivizuar bisedat dhe sesionet e kursit.",
+    "courseChatsTurnedOff": "Mësuesi/ja juaj i ka çaktivizuar bisedat e kursit për momentin. Ato do të rikthehen kur mësuesi/ja juaj t'i aktivizojë ose kur ju të diplomoheni.",
+    "protectedRefusedTheirMessages": "Mësuesi/ja i/e këtij personi i ka çaktivizuar mesazhet.",
+    "protectedRefusedTheirCalls": "Mësuesi/ja i/e këtij personi i ka çaktivizuar thirrjet.",
+    "protectedRefusedTheirCourseChats": "Mësuesi/ja i/e këtij personi i ka çaktivizuar bisedat dhe sesionet e kursit.",
+    "protectedRefusedTheirCourses": "Mësuesi/ja i/e këtij personi e ka çaktivizuar bashkimin në kurse të tjera.",
+    "protectedUnavailable": "Kjo nuk është e disponueshme tani, provoni sërish më vonë.",
+    "protectedAskedToManage": "Mësuesi/ja juaj kërkoi të menaxhojë llogarinë tuaj në {course}",
+    "protectedDeclineLeaves": "Nëse refuzoni, do të largoheni nga {course}.",
+    "managedByCourse": "Menaxhohet nga {course}",
+    "graduatedTitle": "I/e diplomuar"
 }

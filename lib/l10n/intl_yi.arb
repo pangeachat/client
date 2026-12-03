@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-02 11:48:59.053844",
+    "@@last_modified": "2026-12-03 15:28:58.429382",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2533,5 +2533,21 @@
     "endActivityJustEnd": "ענדיקן סתּם",
     "endActivityClaimFailed": "מיר האָבן נישט געקענט שיקן אַז דו האָסט געענדיקט דיינע צילן.",
     "emptyCoursePlan": "דער קורס האט נאך נישט קיין אקטיוויטעטן",
-    "practiceChooseAType": "קלויבט אויס אַ פּראַקטישער טיפּ צו אָנהייבן"
+    "practiceChooseAType": "קלויבט אויס אַ פּראַקטישער טיפּ צו אָנהייבן",
+    "protectedRefusedMessagesOutside": "אײַער לערער האָט אָפּגעשאַלטן מעסעדזשעס אַרויס פֿון דעם קורס.",
+    "protectedRefusedCallsOutside": "אײַער לערער האָט אָפּגעשאַלטן רופֿן אַרויס פֿון דעם קורס.",
+    "protectedRefusedCoursesOutside": "אײַער לערער האָט אָפּגעשאַלטן זיך צו פֿאַרבינדן מיט אַנדערע קורסן.",
+    "protectedRefusedMessages": "אײַער לערער האָט אָפּגעשאַלטן מעסעדזשעס.",
+    "protectedRefusedCalls": "אײַער לערער האָט אָפּגעשאַלטן רופֿן.",
+    "protectedRefusedCourseChats": "אײַער לערער האָט אָפּגעשאַלטן קורס טשאַץ און סעסיעס.",
+    "courseChatsTurnedOff": "אײַער לערער האָט אָפּגעשאַלטן קורס טשאַץ פֿאַר איצט. זיי וועלן צוריקקומען ווען אײַער לערער וועט זיי אײַנשאַלטן אָדער איר וועט גראַדויִרן.",
+    "protectedRefusedTheirMessages": "דער לערער פֿון דעם מענטש האָט אָפּגעשאַלטן מעסעדזשעס.",
+    "protectedRefusedTheirCalls": "דער לערער פֿון דעם מענטש האָט אָפּגעשאַלטן רופֿן.",
+    "protectedRefusedTheirCourseChats": "דער לערער פֿון דעם מענטש האָט אָפּגעשאַלטן קורס טשאַץ און סעסיעס.",
+    "protectedRefusedTheirCourses": "דער לערער פֿון דעם מענטש האָט אָפּגעשאַלטן זיך צו פֿאַרבינדן מיט אַנדערע קורסן.",
+    "protectedUnavailable": "דאָס איז איצט נישט פֿאַראַן, פּרוּווט ווידער שפּעטער.",
+    "protectedAskedToManage": "אײַער לערער האָט געבעטן צו פֿירן אײַער קאָנטע אין {course}",
+    "protectedDeclineLeaves": "אויב איר וועט אָפּזאָגן, וועט איר פֿאַרלאָזן {course}.",
+    "managedByCourse": "געפֿירט פֿון {course}",
+    "graduatedTitle": "גראַדויִרט"
 }

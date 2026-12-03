@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-02 11:48:58.321212",
+    "@@last_modified": "2026-12-03 15:28:56.531629",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7327,5 +7327,21 @@
     "endActivityJustEnd": "Chỉ cần kết thúc",
     "endActivityClaimFailed": "Chúng tôi không thể gửi thông báo bạn đã hoàn thành mục tiêu của mình.",
     "emptyCoursePlan": "Khóa học này chưa có hoạt động nào",
-    "practiceChooseAType": "Chọn một kiểu luyện tập để bắt đầu"
+    "practiceChooseAType": "Chọn một kiểu luyện tập để bắt đầu",
+    "protectedRefusedMessagesOutside": "Giáo viên của bạn đã tắt tin nhắn bên ngoài khóa học này.",
+    "protectedRefusedCallsOutside": "Giáo viên của bạn đã tắt cuộc gọi bên ngoài khóa học này.",
+    "protectedRefusedCoursesOutside": "Giáo viên của bạn đã tắt tính năng tham gia các khóa học khác.",
+    "protectedRefusedMessages": "Giáo viên của bạn đã tắt tin nhắn.",
+    "protectedRefusedCalls": "Giáo viên của bạn đã tắt cuộc gọi.",
+    "protectedRefusedCourseChats": "Giáo viên của bạn đã tắt trò chuyện và phiên học của khóa học.",
+    "courseChatsTurnedOff": "Giáo viên của bạn đã tắt trò chuyện khóa học. Chúng sẽ hoạt động lại khi giáo viên của bạn bật chúng lên hoặc bạn tốt nghiệp.",
+    "protectedRefusedTheirMessages": "Giáo viên của người này đã tắt tin nhắn.",
+    "protectedRefusedTheirCalls": "Giáo viên của người này đã tắt cuộc gọi.",
+    "protectedRefusedTheirCourseChats": "Giáo viên của người này đã tắt trò chuyện và phiên học của khóa học.",
+    "protectedRefusedTheirCourses": "Giáo viên của người này đã tắt tính năng tham gia các khóa học khác.",
+    "protectedUnavailable": "Tính năng này hiện không khả dụng, vui lòng thử lại sau.",
+    "protectedAskedToManage": "Giáo viên của bạn đã yêu cầu quản lý tài khoản của bạn trong {course}",
+    "protectedDeclineLeaves": "Nếu bạn từ chối, bạn sẽ rời khỏi {course}.",
+    "managedByCourse": "Được quản lý bởi {course}",
+    "graduatedTitle": "Đã tốt nghiệp"
 }

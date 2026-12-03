@@ -14,6 +14,7 @@ import 'package:fluffychat/features/course_plans/courses/course_plan_client_exte
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/navigation/token_params/room_subpage_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
@@ -135,7 +136,10 @@ class CourseInvitePageController extends State<CourseInvitePage>
     }
   }
 
-  Future<bool> get _requireAnalyticsAccess async {
+  /// The course's require-analytics setting, or null for a Protected course,
+  /// which always shares analytics with its admins (the server forces it on
+  /// and refuses turning it off), so the page offers no switch.
+  Future<bool?> get _requireAnalyticsAccess async {
     final client = Matrix.of(context).client;
     String spaceId;
     try {
@@ -151,6 +155,7 @@ class CourseInvitePageController extends State<CourseInvitePage>
 
     final room = client.getRoomById(spaceId);
     if (room == null) return true;
+    if (room.isProtectedCourse) return null;
     return room.requireAnalyticsAccess;
   }
 
@@ -398,22 +403,30 @@ class CourseInvitePageController extends State<CourseInvitePage>
                               ),
                             ],
                           ),
-                          Row(
-                            spacing: 8.0,
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Flexible(
-                                child: Text(
-                                  L10n.of(context).requireAnalyticsAccessTitle,
-                                  style: theme.textTheme.bodyMedium,
-                                  textAlign: TextAlign.center,
-                                ),
-                              ),
-                              FutureBuilder(
-                                future: _requireAnalyticsAccess,
-                                builder: (context, snapshot) {
-                                  final value = snapshot.data ?? true;
-                                  return Switch(
+                          FutureBuilder(
+                            future: _requireAnalyticsAccess,
+                            builder: (context, snapshot) {
+                              // Shown only once the setting is known: a
+                              // Protected course (null) never flashes it.
+                              final value = snapshot.data;
+                              if (value == null) {
+                                return const SizedBox.shrink();
+                              }
+                              return Row(
+                                spacing: 8.0,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Flexible(
+                                    child: Text(
+                                      L10n.of(
+                                        context,
+                                      ).requireAnalyticsAccessTitle,
+                                      style: theme.textTheme.bodyMedium,
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                  Switch(
                                     value: value,
                                     onChanged: (v) => showFutureLoadingDialog(
                                       context: context,
@@ -423,10 +436,10 @@ class CourseInvitePageController extends State<CourseInvitePage>
                                     activeThumbColor: Theme.of(
                                       context,
                                     ).pangea.successFixedDim,
-                                  );
-                                },
-                              ),
-                            ],
+                                  ),
+                                ],
+                              );
+                            },
                           ),
                         ],
                       ),

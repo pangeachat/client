@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-02 11:48:49.664018",
+    "@@last_modified": "2026-12-03 15:28:30.277635",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -9995,5 +9995,21 @@
     "endActivityJustEnd": "Einfach beenden",
     "endActivityClaimFailed": "Wir konnten nicht übermitteln, dass du deine Ziele erreicht hast.",
     "emptyCoursePlan": "Dieser Kurs hat noch keine Aktivitäten",
-    "practiceChooseAType": "Wähle eine Übungsart, um zu beginnen"
+    "practiceChooseAType": "Wähle eine Übungsart, um zu beginnen",
+    "protectedRefusedMessagesOutside": "Dein Lehrer hat Nachrichten außerhalb dieses Kurses deaktiviert.",
+    "protectedRefusedCallsOutside": "Dein Lehrer hat Anrufe außerhalb dieses Kurses deaktiviert.",
+    "protectedRefusedCoursesOutside": "Dein Lehrer hat das Beitreten zu anderen Kursen deaktiviert.",
+    "protectedRefusedMessages": "Dein Lehrer hat Nachrichten deaktiviert.",
+    "protectedRefusedCalls": "Dein Lehrer hat Anrufe deaktiviert.",
+    "protectedRefusedCourseChats": "Dein Lehrer hat Kurs-Chats und -Sitzungen deaktiviert.",
+    "courseChatsTurnedOff": "Dein Lehrer hat die Kurs-Chats vorübergehend deaktiviert. Sie werden wieder verfügbar sein, wenn dein Lehrer sie aktiviert oder du den Kurs abgeschlossen hast.",
+    "protectedRefusedTheirMessages": "Der Lehrer dieser Person hat Nachrichten deaktiviert.",
+    "protectedRefusedTheirCalls": "Der Lehrer dieser Person hat Anrufe deaktiviert.",
+    "protectedRefusedTheirCourseChats": "Der Lehrer dieser Person hat Kurs-Chats und -Sitzungen deaktiviert.",
+    "protectedRefusedTheirCourses": "Der Lehrer dieser Person hat das Beitreten zu anderen Kursen deaktiviert.",
+    "protectedUnavailable": "Dies ist im Moment nicht verfügbar, versuche es später noch einmal.",
+    "protectedAskedToManage": "Dein Lehrer hat angefragt, dein Konto in {course} zu verwalten.",
+    "protectedDeclineLeaves": "Wenn du ablehnst, verlässt du {course}.",
+    "managedByCourse": "Verwaltet von {course}",
+    "graduatedTitle": "Abgeschlossen"
 }
