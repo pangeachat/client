@@ -6,8 +6,9 @@ import 'package:fluffychat/widgets/avatar.dart';
 class AddCourseErrorMessage extends StatelessWidget {
   final String message;
 
-  /// Null shows no button: a refusal no retry can change (a Protected
-  /// course's control) offers nothing to press.
+  /// Both null shows no button: a refusal no retry can change (a Protected
+  /// course's control) offers nothing to press. One without the other is a
+  /// caller mistake, not a way to hide the button.
   final String? buttonLabel;
   final VoidCallback? onPressed;
 
@@ -16,7 +17,10 @@ class AddCourseErrorMessage extends StatelessWidget {
     required this.message,
     this.buttonLabel,
     this.onPressed,
-  });
+  }) : assert(
+         (buttonLabel == null) == (onPressed == null),
+         'buttonLabel and onPressed are given together or not at all',
+       );
 
   @override
   Widget build(BuildContext context) {
