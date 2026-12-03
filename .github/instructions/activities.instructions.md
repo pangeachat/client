@@ -36,7 +36,7 @@ How learners find and start activities, and the record they leave. What an activ
 - Admins joined to watch can read and post. A student in a room without a seat gets Join in place of the composer.
 - Its card shows "Joined" while the learner takes part, ranked as ongoing, and "Answered" once they have ended. It never takes the completed stamp; its XP shows once it is saved.
 - In the chat, students' arrivals show, since they come over hours or days, but not admins' or the bot's; names carry no role. There are no suggestions.
-- "I'm done" ends only the learner's own seat, and "Wait, I'm not done" undoes it, the saved record on the Can-Dos page included. It gives back the notification setting the learner had before ending, so a room they had muted stays muted. There is no "End for all" and no summary yet; the summary waits on the per-learner summary.
+- "I'm done" ends only the learner's own seat, and "Wait, I'm not done" undoes it, the saved record on the Can-Dos page included. It gives back the notification setting the learner had before ending, so a room they had muted stays muted. There is no "End for all"; the learner's own summary appears when they end.
 
 ## Activity session chat list rows
 

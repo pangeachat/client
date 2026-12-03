@@ -35,9 +35,10 @@ class ActivityUserSummaries extends StatelessWidget {
 }
 
 /// The activity's summary in the chat: one card per learner who has finished.
-/// A learner sees their own card as soon as they finish, and the others' join
-/// as each of them finishes (activity-session.instructions.md, "The summary";
-/// org doc activity-summary.instructions.md, "The experience").
+/// A learner sees their own card as soon as they finish, and in a roleplay
+/// the others' join as each of them finishes; a discussion's student sees
+/// only their own (activity-session.instructions.md, "The summary"; org doc
+/// activity-summary.instructions.md, "The experience").
 class ActivitySummaryCards extends StatelessWidget {
   final ActivityChatController activityController;
 
@@ -48,8 +49,10 @@ class ActivitySummaryCards extends StatelessWidget {
   /// How many picker circles the subscription gate draws: one per learner who
   /// actually took a role, falling back to the plan's designed role count
   /// while the room holds no assignments yet. Both are room state the gate can
-  /// read without the summary it will never receive (#8860).
+  /// read without the summary it will never receive (#8860). None in a mode
+  /// that shows a learner only their own card, which has no picker.
   int get _skeletonRoleCount {
+    if (!(room.activityMode?.sharesSummaryCards ?? true)) return 0;
     final assigned = room.assignedRoles?.length ?? 0;
     if (assigned > 0) return assigned;
     return room.activityPlan?.roles.length ?? 0;
@@ -57,9 +60,6 @@ class ActivitySummaryCards extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!(room.activityMode?.showsSummary ?? true)) {
-      return const SizedBox.shrink();
-    }
     // The subscription gate stands HERE, in the summary's own place, rather
     // than as a line in the finished-status bar — a gate that fills the space
     // the feature would have filled is the pattern every other one follows
@@ -420,6 +420,10 @@ class _ParticipantSummaryCard extends StatelessWidget {
         user?.localizedDisplayname(L10n.of(context)) ??
         participant.participantId.localpart ??
         participant.participantId;
+    // A discussion's students all hold the same role, so it names nobody.
+    final heading = (room.activityMode?.namesRoles ?? true)
+        ? "${role?.role ?? L10n.of(context).participant} | $displayName"
+        : displayName;
     // A "1st" ranks the learner against the room, which only means something
     // once everyone's use is in.
     final superlatives = room.isActivityFinished
@@ -449,7 +453,7 @@ class _ParticipantSummaryCard extends StatelessWidget {
               ),
               Flexible(
                 child: Text(
-                  "${role?.role ?? L10n.of(context).participant} | $displayName",
+                  heading,
                   style: TextStyle(
                     fontSize: 14.0,
                     color: Theme.of(context).pangea.onGoldFixed,
