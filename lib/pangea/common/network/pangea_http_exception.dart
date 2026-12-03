@@ -8,6 +8,9 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:fluffychat/features/subscription/repo_v2/checkout_exceptions.dart';
 import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
 
+import 'package:fluffychat/features/connection_status/tls_failure/tls_failure_stub.dart'
+    if (dart.library.io) 'package:fluffychat/features/connection_status/tls_failure/tls_failure_io.dart';
+
 /// A failed HTTP call, typed. Thrown by [Requests] (and [PayloadClient]) for
 /// any response ≥ 400 — never the raw [http.Response], whose missing
 /// `toString()` collapsed every failure across every endpoint into one Sentry
@@ -164,7 +167,9 @@ class PangeaHttpException implements Exception {
   /// Whether [error] is a request that got no answer at all: it timed out, or
   /// never reached a server.
   static bool gotNoAnswer(Object? error) =>
-      error is TimeoutException || error is http.ClientException;
+      error is TimeoutException ||
+      error is http.ClientException ||
+      (error != null && isTlsFailure(error));
 
   /// `detail` is the choreo (FastAPI) shape; `errcode` is the Matrix shape the
   /// Synapse modules answer with. Both are short, server-generated identifiers.
