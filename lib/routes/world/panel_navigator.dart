@@ -8,24 +8,28 @@ import 'package:fluffychat/pangea/common/utils/open_dialogs.dart';
 /// The router offers Android's Back key to its own navigators only, so
 /// [NavigatorPopHandler] hands it on to this one. Without that, Back left the
 /// app while a message's toolbar was open.
-class PanelNavigator extends StatelessWidget {
-  final GlobalKey navigatorKey;
+class PanelNavigator extends StatefulWidget {
   final WidgetBuilder builder;
 
-  const PanelNavigator({
-    super.key,
-    required this.navigatorKey,
-    required this.builder,
-  });
+  /// [key] is global, so the layout can move the panel with what it has open.
+  /// It belongs here, not on the [Navigator], so that the handler moves too.
+  const PanelNavigator({required GlobalKey super.key, required this.builder});
+
+  @override
+  State<PanelNavigator> createState() => _PanelNavigatorState();
+}
+
+class _PanelNavigatorState extends State<PanelNavigator> {
+  final _navigatorKey = GlobalKey<NavigatorState>();
+  final _dialogs = OpenDialogs.instance.observer();
 
   @override
   Widget build(BuildContext context) => NavigatorPopHandler(
-    onPopWithResult: (_) => Navigator.maybePop(navigatorKey.currentContext!),
+    onPopWithResult: (_) => _navigatorKey.currentState!.maybePop(),
     child: Navigator(
-      key: navigatorKey,
-      // A fresh one per build is safe: the navigator swaps its observers.
-      observers: [OpenDialogs.instance.observer()],
-      onGenerateRoute: (_) => MaterialPageRoute(builder: builder),
+      key: _navigatorKey,
+      observers: [_dialogs],
+      onGenerateRoute: (_) => MaterialPageRoute(builder: widget.builder),
     ),
   );
 }

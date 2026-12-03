@@ -37,7 +37,7 @@ class RightPanelAnalyticsPracticeSubpage extends StatelessWidget {
     // duplicated the identical "Practice page" group inside it.
     return PanelCard(
       child: PanelNavigator(
-        navigatorKey: MatrixState.pAnyState
+        key: MatrixState.pAnyState
             .layerLinkAndKey("${type.name}_analytics_practice_page")
             .key,
         // Name the route's own scopesRoute semantics node (see the room

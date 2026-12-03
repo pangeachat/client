@@ -4,15 +4,30 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:fluffychat/config/routes.dart';
+import 'package:fluffychat/routes/world/panel_card.dart';
 import 'package:fluffychat/routes/world/panel_navigator.dart';
 
 /// Android's Back key inside a panel. The router offers the key to its own
 /// navigators only, so a panel's nested one has to be handed it: without that,
 /// Back left the app with a message's toolbar open.
 void main() {
-  /// [page] in a panel, drawn by the shell route as the app's panels are.
+  late ValueNotifier<bool> toolbarOpen;
+  late ValueNotifier<bool> inCard;
+
+  setUp(() {
+    toolbarOpen = ValueNotifier(false);
+    inCard = ValueNotifier(false);
+  });
+
+  tearDown(() {
+    toolbarOpen.dispose();
+    inCard.dispose();
+  });
+
+  /// [page] in a panel, drawn by the shell route as the app's panels are: bare
+  /// on a phone, in a card beside another panel.
   Future<void> pumpPanel(WidgetTester tester, Widget page) async {
-    final navigatorKey = GlobalKey();
+    final panelKey = GlobalKey();
     final router = GoRouter(
       routes: [
         ShellRoute(
@@ -24,9 +39,15 @@ void main() {
                   children: [
                     Offstage(child: child),
                     Positioned.fill(
-                      child: PanelNavigator(
-                        navigatorKey: navigatorKey,
-                        builder: (_) => page,
+                      child: ValueListenableBuilder(
+                        valueListenable: inCard,
+                        builder: (_, inCard, _) {
+                          final panel = PanelNavigator(
+                            key: panelKey,
+                            builder: (_) => page,
+                          );
+                          return inCard ? PanelCard(child: panel) : panel;
+                        },
                       ),
                     ),
                   ],
@@ -50,6 +71,18 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  /// A chat that closes its toolbar on Back, as ChatView does.
+  Widget chat() => ValueListenableBuilder(
+    valueListenable: toolbarOpen,
+    builder: (_, open, _) => PopScope(
+      canPop: !open,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) toolbarOpen.value = false;
+      },
+      child: Text(open ? 'toolbar' : 'chat'),
+    ),
+  );
+
   /// Presses Back. False means nothing in the app took it, and Android leaves
   /// the app.
   Future<bool> pressBack(WidgetTester tester) async {
@@ -61,23 +94,7 @@ void main() {
   testWidgets('Back goes to a page that has something to close', (
     tester,
   ) async {
-    final toolbarOpen = ValueNotifier(false);
-    addTearDown(toolbarOpen.dispose);
-    await pumpPanel(
-      tester,
-      ValueListenableBuilder(
-        valueListenable: toolbarOpen,
-        // What ChatView does with its selected message.
-        builder: (_, open, _) => PopScope(
-          canPop: !open,
-          onPopInvokedWithResult: (didPop, _) {
-            if (!didPop) toolbarOpen.value = false;
-          },
-          child: Text(open ? 'toolbar' : 'chat'),
-        ),
-      ),
-    );
-
+    await pumpPanel(tester, chat());
     toolbarOpen.value = true;
     await tester.pumpAndSettle();
     expect(find.text('toolbar'), findsOneWidget);
@@ -87,6 +104,21 @@ void main() {
 
     // Nothing left to close: Back is the app's again.
     expect(await pressBack(tester), isFalse);
+  });
+
+  testWidgets('Back still goes to the page after the layout changes', (
+    tester,
+  ) async {
+    await pumpPanel(tester, chat());
+    toolbarOpen.value = true;
+    await tester.pumpAndSettle();
+
+    inCard.value = true;
+    await tester.pumpAndSettle();
+    expect(find.text('toolbar'), findsOneWidget);
+
+    expect(await pressBack(tester), isTrue);
+    expect(find.text('chat'), findsOneWidget);
   });
 
   testWidgets('Back closes a dialog opened inside the panel', (tester) async {

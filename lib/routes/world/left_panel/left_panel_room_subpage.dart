@@ -236,7 +236,7 @@ class _LeftPanelRoomSubpageState extends State<LeftPanelRoomSubpage> {
     // it as a nameless group directly inside the named one, describing the
     // whole chat by its children instead of announcing "Chat page".
     return PanelNavigator(
-      navigatorKey: MatrixState.pAnyState
+      key: MatrixState.pAnyState
           .layerLinkAndKey(chatPanelNavigatorId(widget.tokenType, roomId))
           .key,
       // Every route publishes an unremovable scopesRoute semantics node —
