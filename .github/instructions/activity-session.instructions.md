@@ -41,6 +41,7 @@ What a learner sees while playing a conversation activity and when it ends. Find
 
 - Each learner's summary is made when they finish, in either mode, with no group blurb ([activity summary](../../../.github/.github/instructions/activity-summary.instructions.md)).
 - Once the whole session has ended, the summary replaces the header, showing the picked participant's goals, the viewer's own by default. Only the viewer's own card keeps the header's session XP.
+- A discussion never ends as a whole, so its header stays. A student sees only their own card, listing the questions they answered; "Wait, I'm not done!" takes it away.
 - The "1st" marks compare learners, so they show only once everyone has finished.
 - A failed summary can be retried, and a learner can flag one to be regenerated. A failed regeneration keeps the old summary; a failed translation shows it as written.
 
@@ -71,6 +72,5 @@ What a learner sees while playing a conversation activity and when it ends. Find
 
 ## Open questions
 
-- A discussion has no summary yet, though the summary design covers both modes.
 - Should research-study or minor-heavy rooms restrict exporting everyone's messages?
 - Should an archived session show its timeline and saved summary?

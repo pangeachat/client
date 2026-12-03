@@ -672,14 +672,19 @@ class WorldMapPinsManager {
     _objectiveCacheRebuilding = true;
     try {
       final rooms = client.joinedCourseRooms;
+      // Read before the rebuild, which reads each course's list at this same
+      // moment: a list that moves while the outlines are being read, as one
+      // can on a course just joined, must still count as changed, or the
+      // outlines built from the older list are kept (#9932).
+      final copyRevisions = {
+        for (final r in rooms) r.id: r.courseListRules.revision,
+      };
       await _objectiveCache.rebuildFromJoinedCourses(
         client,
         onError: reportCourseOutlineFailure,
       );
       _objectiveCacheRoomIds = rooms.map((r) => r.id).toSet();
-      _objectiveCacheCopyRevisions = {
-        for (final r in rooms) r.id: r.courseListRules.revision,
-      };
+      _objectiveCacheCopyRevisions = copyRevisions;
       _objectiveCacheQuestIds = rooms.map((r) => r.coursePlan!.uuid).toSet();
       _objectiveCacheBuilt = true;
       resolveProgression(); // re-resolve the band with the loaded outlines

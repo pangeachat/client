@@ -134,10 +134,11 @@ enum ActivityMode {
     discussion => false,
   };
 
-  /// A finished session shows the per-learner summary cards. A discussion's
-  /// come with the per-learner summary every mode is getting (org
-  /// activity-summary.instructions.md, "One card per learner").
-  bool get showsSummary => switch (this) {
+  /// A learner who has finished sees the other finished learners' summary
+  /// cards beside their own, with a picker between them. A discussion's
+  /// student sees only their own card (org activity-summary.instructions.md,
+  /// "One card per learner").
+  bool get sharesSummaryCards => switch (this) {
     roleplay => true,
     discussion => false,
   };

@@ -1,5 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:matrix/matrix.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
@@ -58,6 +59,8 @@ abstract final class ActivitySummaryStateKeys {
 
 /// How long the bot keeps serving requests after it last updates a finished
 /// activity's cards. It leaves the room after that, so nothing would answer.
+/// A discussion never finishes as a whole, so there it runs from the
+/// learner's own finish.
 const Duration activitySummaryServiceWindow = Duration(hours: 24);
 
 /// [owner]'s use from the `analytics:<owner>` slot that [sender] wrote. Only
@@ -257,6 +260,23 @@ extension ActivitySummaryRoomExtension on Room {
   /// The summary of a room from before per-learner cards: the bot's, else
   /// one an older client wrote under the viewer's L1 or the unkeyed slot.
   _SummarySlot? get _roomWideSlot {
+    // A discussion never ends as a whole, so nothing in these slots is its
+    // summary, and no card waits on one.
+    if (activityMode?.endsPerSeat ?? false) {
+      if (getState(
+            PangeaEventTypes.activitySummary,
+            ActivitySummaryStateKeys.canonical,
+          ) !=
+          null) {
+        ErrorHandler.logErrorOnce(
+          key: 'activity_summary_per_seat_canonical:$id',
+          e: 'Canonical activity summary in a room that never ends as a whole',
+          data: {'roomID': id},
+          level: SentryLevel.warning,
+        );
+      }
+      return null;
+    }
     final canonical = _botSlot(ActivitySummaryStateKeys.canonical);
     final canonicalModel = _parseSummary(canonical);
     if (canonical != null && canonicalModel != null) {
@@ -297,9 +317,17 @@ extension ActivitySummaryRoomExtension on Room {
         (role) => role.userId != BotName.byEnvironment,
       );
 
-  /// The learners who have finished, whose cards are due.
+  /// The learners whose cards this viewer is shown: every learner's, or only
+  /// the viewer's own in a mode that keeps each card to its learner
+  /// ([ActivityMode.sharesSummaryCards]).
+  Iterable<ActivityRoleModel> get _cardRoles =>
+      (activityMode?.sharesSummaryCards ?? true)
+      ? _learnerRoles
+      : _learnerRoles.where((role) => role.userId == client.userID);
+
+  /// The learners who have finished, whose cards are due to this viewer.
   Iterable<ActivityRoleModel> get finishedLearnerRoles =>
-      _learnerRoles.where((role) => role.isFinished);
+      _cardRoles.where((role) => role.isFinished);
 
   /// True once the whole activity has finished and a card is in the room.
   /// The cards carry the learners' goals from then on, so the goal header
@@ -384,10 +412,8 @@ extension ActivitySummaryRoomExtension on Room {
 
   /// Whether this learner's own analytics are due: they have finished, and
   /// nothing written since covers that finish. A learner who resumes and ends
-  /// again is due again, since their messages changed. A mode with no
-  /// summary (a discussion) is never due.
+  /// again is due again, since their messages changed.
   bool get needsOwnActivityAnalytics {
-    if (!(activityMode?.showsSummary ?? true)) return false;
     final userId = client.userID;
     final finishedAt = ownRoleState?.finishedAt;
     if (userId == null || finishedAt == null) return false;
@@ -491,9 +517,24 @@ extension ActivitySummaryRoomExtension on Room {
         request.originServerTs.millisecondsSinceEpoch > handledUntil;
   }
 
+  /// When the bot stops answering requests for [role]'s card; null while
+  /// nothing has started the [activitySummaryServiceWindow]. A roleplay's
+  /// runs from the bot's last write once the whole activity has finished. A
+  /// discussion never finishes as a whole, so its window runs from the
+  /// learner's own finish, the one their card is made for.
+  DateTime? _summaryServiceEnd(ActivityRoleModel role, DateTime now) {
+    final DateTime? start;
+    if (activityMode?.endsPerSeat ?? false) {
+      start = role.finishedAt;
+    } else {
+      start = isActivityFinished ? _lastBotSummaryWrite ?? now : null;
+    }
+    return start?.add(activitySummaryServiceWindow);
+  }
+
   /// What the room shows where its summary goes. Each learner's card appears
-  /// once they finish, to them at once and to the others once those have
-  /// finished too.
+  /// once they finish, to them at once and, in a mode that shares cards, to
+  /// the others once those have finished too.
   ///
   /// [waits] holds the learners whose finish this client saw with no card
   /// made for it; the bot gets [ActivitySummaryModel.requestTimeout] from
@@ -512,10 +553,10 @@ extension ActivitySummaryRoomExtension on Room {
       PangeaEventTypes.activitySummary,
       ActivitySummaryStateKeys.request,
     );
-    final lastBotWrite = _lastBotSummaryWrite;
+    final endsPerSeat = activityMode?.endsPerSeat ?? false;
 
     final cards = <ActivitySummaryCardView>[];
-    for (final role in _learnerRoles) {
+    for (final role in _cardRoles) {
       final userId = role.userId;
       final slot = _cardSlot(userId) ?? roomWide;
       final model = slot?.model;
@@ -553,18 +594,26 @@ extension ActivitySummaryRoomExtension on Room {
       // membership can, and members load lazily, so it decides nothing else.
       // A summary an older client wrote gets no feedback: the bot has none
       // of its own to regenerate.
+      final serviceEnd = _summaryServiceEnd(role, now);
+      final inServiceWindow = serviceEnd == null || serviceEnd.isAfter(now);
+      if (endsPerSeat && !inServiceWindow && slot == null) {
+        // The bot makes no card for a finish past the window (a student who
+        // ended before discussion cards existed, reopening the room), so
+        // there is nothing to wait for or retry: show no card rather than a
+        // failed one.
+        continue;
+      }
       final bool canRequest;
-      if (slot == null) {
+      if (endsPerSeat && !inServiceWindow) {
+        // The bot stays in a room that ends per seat, so only the window says
+        // it has stopped serving this card.
+        canRequest = false;
+      } else if (slot == null) {
         canRequest = _botIsJoined;
       } else if (!slot.fromBot) {
         canRequest = model?.summary == null && _botIsJoined;
       } else {
-        canRequest =
-            model?.summary == null ||
-            !finished ||
-            (lastBotWrite ?? now)
-                .add(activitySummaryServiceWindow)
-                .isAfter(now);
+        canRequest = model?.summary == null || inServiceWindow;
       }
 
       cards.add(

@@ -106,6 +106,7 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
   Timer? _periodicTimer;
   late final CourseProgressWriter _courseProgress = CourseProgressWriter(
     readUses: dataService.getUses,
+    uploadEnded: () async => _updateCompleter?.future,
   );
 
   /// What the connection banner says. Uploads pause while it says the
@@ -578,6 +579,12 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
       acceptedKeys,
       trimmedBatches: trimmedBatches,
     );
+    // From when the server's copy was stored until now, the store held the
+    // accepted uses twice, and a Mission XP read in between counted them
+    // twice. Read again before the upload ends, so neither the Can-Do meters
+    // nor the course progress check after it keep that figure (#9932).
+    final missionXp = MissionXpCache.instance;
+    if (missionXp.isWiredTo(dataService)) await missionXp.refresh();
   }
 
   void _reportRefusedUpload(ConstructsUploadResult upload) {

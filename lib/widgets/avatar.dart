@@ -75,6 +75,11 @@ class Avatar extends StatelessWidget {
     final fallbackLetters = name == null || name.isEmpty
         ? '@'
         : name.substring(0, 1);
+    final fallbackFill =
+        backgroundColor ??
+        (theme.brightness == Brightness.light
+            ? name?.avatarColorLight
+            : name?.avatarColorDark);
 
     final noPic =
         mxContent == null ||
@@ -105,25 +110,11 @@ class Avatar extends StatelessWidget {
                   )
                 // #Pangea
                 : noPic
-                ? Container(
-                    decoration: BoxDecoration(
-                      color:
-                          backgroundColor ??
-                          (theme.brightness == Brightness.light
-                              ? name?.avatarColorLight
-                              : name?.avatarColorDark),
-                    ),
-                    alignment: Alignment.center,
-                    child: Text(
-                      fallbackLetters,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: 'RobotoMono',
-                        color: textColor ?? Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: (size / 2.5).roundToDouble(),
-                      ),
-                    ),
+                ? _AvatarInitial(
+                    letter: fallbackLetters,
+                    avatarSize: size,
+                    fill: fallbackFill,
+                    textColor: textColor,
                   )
                 : !(mxContent.toString().startsWith('mxc://'))
                 ? ImageByUrl(
@@ -150,25 +141,11 @@ class Avatar extends StatelessWidget {
                     width: size,
                     height: size,
                     placeholder: (_) => noPic
-                        ? Container(
-                            decoration: BoxDecoration(
-                              color:
-                                  backgroundColor ??
-                                  (theme.brightness == Brightness.light
-                                      ? name?.avatarColorLight
-                                      : name?.avatarColorDark),
-                            ),
-                            alignment: Alignment.center,
-                            child: Text(
-                              fallbackLetters,
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontFamily: 'RobotoMono',
-                                color: textColor ?? Colors.white,
-                                fontWeight: FontWeight.bold,
-                                fontSize: (size / 2.5).roundToDouble(),
-                              ),
-                            ),
+                        ? _AvatarInitial(
+                            letter: fallbackLetters,
+                            avatarSize: size,
+                            fill: fallbackFill,
+                            textColor: textColor,
                           )
                         : Center(
                             child: Icon(
@@ -276,6 +253,59 @@ class Avatar extends StatelessWidget {
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       child: GestureDetector(onTap: onTap, child: semanticContainer),
+    );
+  }
+}
+
+/// The letter a photo-less avatar shows on its name's colour.
+class _AvatarInitial extends StatelessWidget {
+  /// How far the letter grows with the device's text size. This is an
+  /// exception to the accessibility doc's rule that a fixed box grows with
+  /// its text (#9921): the circle keeps its size at every text size, like
+  /// the photo it stands in for, so rows and stacks of avatars keep their
+  /// layout, and the letter stops at twice its size, which still fits the
+  /// circle. Screen readers read the avatar's full name, never the letter,
+  /// and a name shown beside an avatar keeps growing.
+  static const double maxTextScale = 2.0;
+
+  final String letter;
+  final double avatarSize;
+  final Color? fill;
+  final Color? textColor;
+
+  const _AvatarInitial({
+    required this.letter,
+    required this.avatarSize,
+    required this.fill,
+    required this.textColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(color: fill),
+      alignment: Alignment.center,
+      // At large text sizes the letter's line box, which carries the theme's
+      // line height, is taller than the circle. Overflowing evenly keeps the
+      // letter centred, as at 1x; hung from the circle's top, the letter sank
+      // and its foot was cut off.
+      child: OverflowBox(
+        maxHeight: double.infinity,
+        child: Text(
+          letter,
+          textAlign: TextAlign.center,
+          textScaler: MediaQuery.textScalerOf(
+            context,
+          ).clamp(maxScaleFactor: maxTextScale),
+          style: TextStyle(
+            fontFamily: 'RobotoMono',
+            // The name colours are tuned for white ink (string_color.dart).
+            color: textColor ?? Colors.white,
+            fontWeight: FontWeight.bold,
+            fontSize: (avatarSize / 2.5).roundToDouble(),
+          ),
+        ),
+      ),
     );
   }
 }

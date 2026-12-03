@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
+import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_session_xp.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_status_widget.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
@@ -28,6 +29,9 @@ class ActivitySummaryGoals extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final awarded = room.orchestratorAwardedGoals;
+    // A discussion's students share one role, so their awards are told apart
+    // by seat, not by the role's id.
+    final awardKey = room.awardKeyFor(participantId);
     return Column(
       spacing: 8.0,
       mainAxisSize: MainAxisSize.min,
@@ -39,11 +43,13 @@ class ActivitySummaryGoals extends StatelessWidget {
         for (final goal in role.allGoals)
           GoalStatusWidget(
             goal: goal,
-            complete: awarded.isGoalCompletedForRole(
-              role.id,
-              goal.id,
-              goalSlug: goal.goalSlug,
-            ),
+            complete:
+                awardKey != null &&
+                awarded.isGoalCompletedForRole(
+                  awardKey,
+                  goal.id,
+                  goalSlug: goal.goalSlug,
+                ),
           ),
       ],
     );
