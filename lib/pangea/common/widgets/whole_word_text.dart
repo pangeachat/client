@@ -17,7 +17,9 @@ class WholeWordText extends StatelessWidget {
       builder: (context, constraints) {
         final painter = TextPainter(
           text: TextSpan(
-            text: text,
+            // Without a space in it, text such as a Chinese headline would be
+            // measured as one long word.
+            text: ' $text',
             // Resolved the way Text resolves it.
             style: DefaultTextStyle.of(context).style
                 .merge(style)
@@ -25,6 +27,9 @@ class WholeWordText extends StatelessWidget {
                   fontWeight: MediaQuery.boldTextOf(context)
                       ? FontWeight.bold
                       : null,
+                  letterSpacing: MediaQuery.maybeLetterSpacingOverrideOf(
+                    context,
+                  ),
                 ),
           ),
           textDirection: Directionality.of(context),

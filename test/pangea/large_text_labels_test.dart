@@ -231,47 +231,58 @@ void main() {
     }
   });
 
-  testWidgets('the welcome page on a phone', (tester) async {
-    tester.view.physicalSize = const Size(390.0, 844.0);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.reset);
+  group('the welcome page', () {
+    const windows = {
+      'on a phone': Size(390.0, 844.0),
+      'in a short, wide window': Size(800.0, 500.0),
+    };
+    for (final MapEntry(key: name, value: window) in windows.entries) {
+      testWidgets(name, (tester) async {
+        tester.view.physicalSize = window;
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
 
-    for (final textSize in textSizes) {
-      await tester.pumpWidget(app(textSize, const LoginOrSignupView()));
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+        for (final textSize in [0.85, ...textSizes]) {
+          await tester.pumpWidget(app(textSize, const LoginOrSignupView()));
+          await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
-      for (final label in ['Get started', 'Login to my account']) {
-        expectWhole(
-          tester,
-          find.text(label),
-          inside: find.widgetWithText(ElevatedButton, label),
-          textSize: textSize,
-        );
-      }
-      for (final headline in [
-        'Explore, play and learn',
-        'Conversation from Day One',
-        'Built for connection',
-        'AI when you need it',
-        'Practice tailored for you',
-      ]) {
-        // The next slide comes in by itself after eight seconds.
-        await tester.pump(const Duration(seconds: 8));
-        await tester.pumpAndSettle(const Duration(milliseconds: 100));
-        expectWhole(
-          tester,
-          find.text(headline),
-          inside: find.byType(CarouselSlider),
-          textSize: textSize,
-        );
-      }
-      // Its autoplay timer may not outlive the test.
-      await tester.pumpWidget(const SizedBox());
+          for (final label in ['Get started', 'Login to my account']) {
+            final button = find.widgetWithText(ElevatedButton, label);
+            expectWhole(
+              tester,
+              find.text(label),
+              inside: button,
+              textSize: textSize,
+            );
+            expect(tester.getSize(button).width, greaterThanOrEqualTo(252.0));
+          }
+          for (final headline in [
+            'Explore, play and learn',
+            'Conversation from Day One',
+            'Built for connection',
+            'AI when you need it',
+            'Practice tailored for you',
+          ]) {
+            // The next slide comes in by itself after eight seconds.
+            await tester.pump(const Duration(seconds: 8));
+            await tester.pumpAndSettle(const Duration(milliseconds: 100));
+            expectWhole(
+              tester,
+              find.text(headline),
+              inside: find.byType(CarouselSlider),
+              textSize: textSize,
+            );
+          }
+          // Its autoplay timer may not outlive the test.
+          await tester.pumpWidget(const SizedBox());
+        }
+      });
     }
   });
 
   testWidgets('a chat\'s member list', (tester) async {
     const userId = '@test:fakeServer.notExisting';
+    const newcomerId = '@newcomer:fakeServer.notExisting';
     SharedPreferences.setMockInitialValues({});
     final store = await SharedPreferences.getInstance();
     final client = (await tester.runAsync(getTestClient))!;
@@ -308,10 +319,12 @@ void main() {
       ...RoomDefaults.defaultPowerLevelsContent(),
       'users': {userId: SpaceConstants.powerLevelOfAdmin},
     }, '');
-    setState(EventTypes.RoomMember, {
-      'membership': 'join',
-      'displayname': 'Testy',
-    }, userId);
+    for (final (id, name) in [(userId, 'Testy'), (newcomerId, 'Robin')]) {
+      setState(EventTypes.RoomMember, {
+        'membership': 'join',
+        'displayname': name,
+      }, id);
+    }
     cacheMemberPresence(room);
 
     for (final textSize in textSizes) {
@@ -324,10 +337,12 @@ void main() {
             Scaffold(
               body: Wrap(
                 children: [
-                  ParticipantCard(
-                    user: room.getParticipants().single,
-                    room: room,
-                  ),
+                  for (final user in room.getParticipants())
+                    ParticipantCard(
+                      key: ValueKey(user.id),
+                      user: user,
+                      room: room,
+                    ),
                   ParticipantsInviteTile(room: room),
                 ],
               ),
@@ -335,16 +350,22 @@ void main() {
           ),
         ),
       );
-      await settle(tester, find.byType(ParticipantCard));
+      await settle(tester, find.byKey(const ValueKey(userId)));
 
       for (final label in ['Admin', 'EN', 'ES', '16']) {
         expectWhole(
           tester,
           find.text(label),
-          inside: find.byType(ParticipantCard),
+          inside: find.byKey(const ValueKey(userId)),
           textSize: textSize,
         );
       }
+      // A member with no level yet, and one whose level is still loading, has
+      // a card of the same height, so the list doesn't move.
+      expect(
+        tester.getSize(find.byKey(const ValueKey(newcomerId))).height,
+        tester.getSize(find.byKey(const ValueKey(userId))).height,
+      );
       expectWhole(
         tester,
         find.text('Invite'),

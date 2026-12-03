@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import 'package:cached_network_image/cached_network_image.dart';
@@ -103,17 +105,20 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView> {
                   // height is left after the buttons, which are laid out at
                   // their natural size so they can never be pushed off screen.
                   Expanded(
-                    child: _LoginCarousel(
-                      isMobile: isMobile,
-                      imageUrls: imageUrls,
-                      labels: _labels,
-                      brandLine: L10n.of(context).learnLanguageWhileTexting,
-                      onPageChange: (index) {
-                        if (mounted) {
-                          setState(() => _currentIndex = index);
-                        }
-                      },
-                      controller: _carouselController,
+                    child: LayoutBuilder(
+                      builder: (context, constraints) => _LoginCarousel(
+                        isMobile: isMobile,
+                        maxHeight: constraints.maxHeight,
+                        imageUrls: imageUrls,
+                        labels: _labels,
+                        brandLine: L10n.of(context).learnLanguageWhileTexting,
+                        onPageChange: (index) {
+                          if (mounted) {
+                            setState(() => _currentIndex = index);
+                          }
+                        },
+                        controller: _carouselController,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 24.0),
@@ -143,9 +148,12 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView> {
                       constraints: BoxConstraints(
                         maxWidth:
                             300 *
-                            MediaQuery.textScalerOf(
-                              context,
-                            ).factorAt(_buttonFontSize),
+                            math.max(
+                              1.0,
+                              MediaQuery.textScalerOf(
+                                context,
+                              ).factorAt(_buttonFontSize),
+                            ),
                       ),
                       child: Padding(
                         padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
@@ -202,12 +210,21 @@ class _LoginCarousel extends StatelessWidget {
   /// The strip grows past this when scaled text needs it, rather than clipping.
   static const double _headlineStripHeight = 64.0;
 
+  /// The wide layout's headline: one line, and the gap between it and the
+  /// image above.
+  static const double _wideHeadlineHeight = 30.0;
+  static const double _wideHeadlineGap = 24.0;
+
   /// Wide slides cap at the width where FluffyThemes switches to column mode,
   /// so this screen changes character at the same width as the rest of the app.
   static const double _wideSlideMaxWidth =
       FluffyThemes.columnWidth * 2 + FluffyThemes.navRailWidth;
 
   final bool isMobile;
+
+  /// The height there is for a slide. A headline that would need more of it
+  /// shrinks, rather than be cut off.
+  final double maxHeight;
   final List<String> imageUrls;
   final List<String?> labels;
 
@@ -219,6 +236,7 @@ class _LoginCarousel extends StatelessWidget {
 
   const _LoginCarousel({
     required this.isMobile,
+    required this.maxHeight,
     required this.imageUrls,
     required this.labels,
     required this.brandLine,
@@ -244,36 +262,36 @@ class _LoginCarousel extends StatelessWidget {
             child: CarouselSlider(
               items: imageUrls
                   .mapIndexed(
-                    (index, imageUrl) => LayoutBuilder(
-                      builder: (context, slide) => Column(
-                        children: [
-                          ConstrainedBox(
-                            // At most the slide's height: a headline with no
-                            // room left gets smaller rather than cut off.
-                            constraints: const BoxConstraints(
-                              minHeight: _headlineStripHeight,
-                            ).enforce(slide.loosen()),
-                            child: Padding(
-                              padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-                              child: labels[index] == null
-                                  ? const SizedBox.shrink()
-                                  : _SlideHeadline(labels[index]!),
+                    (index, imageUrl) => Column(
+                      children: [
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minHeight: _headlineStripHeight,
+                            maxHeight: math.max(
+                              _headlineStripHeight,
+                              maxHeight,
                             ),
                           ),
-                          Expanded(
-                            child: Semantics(
-                              label: labels[index] == null ? brandLine : null,
-                              child: CachedNetworkImage(
-                                imageUrl: imageUrl,
-                                width: double.infinity,
-                                fit: BoxFit.contain,
-                                errorWidget: (context, url, error) =>
-                                    Center(child: PangeaLogoSvg(width: 128.0)),
-                              ),
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+                            child: labels[index] == null
+                                ? const SizedBox.shrink()
+                                : _SlideHeadline(labels[index]!),
+                          ),
+                        ),
+                        Expanded(
+                          child: Semantics(
+                            label: labels[index] == null ? brandLine : null,
+                            child: CachedNetworkImage(
+                              imageUrl: imageUrl,
+                              width: double.infinity,
+                              fit: BoxFit.contain,
+                              errorWidget: (context, url, error) =>
+                                  Center(child: PangeaLogoSvg(width: 128.0)),
                             ),
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   )
                   .toList(),
@@ -312,11 +330,17 @@ class _LoginCarousel extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 24.0),
+                  const SizedBox(height: _wideHeadlineGap),
                   // Reserve roughly one headline line so slide 1, which has
                   // no headline, keeps its image aligned with the others.
                   ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: 30.0),
+                    constraints: BoxConstraints(
+                      minHeight: _wideHeadlineHeight,
+                      maxHeight: math.max(
+                        _wideHeadlineHeight,
+                        maxHeight - _wideHeadlineGap,
+                      ),
+                    ),
                     child: labels[index] == null
                         ? const SizedBox.shrink()
                         : _SlideHeadline(labels[index]!),

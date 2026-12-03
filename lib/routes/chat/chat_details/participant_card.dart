@@ -10,6 +10,7 @@ import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/pangea/common/widgets/role_badge.dart';
 import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
 import 'package:fluffychat/pangea/extensions/localized_display_name_extension.dart';
+import 'package:fluffychat/utils/text_scaler_extension.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/users/course_member_stats.dart';
 import 'package:fluffychat/widgets/users/level_display_name.dart';
@@ -26,6 +27,10 @@ import 'package:fluffychat/widgets/users/member_actions_popup_menu_button.dart';
 /// (course-participants.instructions.md), where the stats are off.
 class ParticipantCard extends StatelessWidget {
   static const double width = 100.0;
+
+  /// The stats line grows with the text until it is as wide as the card, at
+  /// about this scale (#9948). Larger text would only shrink its icons.
+  static const double _maxStatsTextScale = 1.5;
 
   final User user;
   final Room room;
@@ -113,6 +118,13 @@ class ParticipantCard extends StatelessWidget {
     final courseLanguage = room.coursePlan?.l2;
 
     final badgeType = RoleBadgeType.forMember(user);
+
+    final statsStyle = theme.textTheme.labelSmall;
+    final statsHeight =
+        20.0 *
+        MediaQuery.textScalerOf(context)
+            .clamp(maxScaleFactor: _maxStatsTextScale)
+            .factorAt(statsStyle?.fontSize ?? 11.0);
 
     final rovingId = this.rovingId;
     // One node for the card: its name, badge and stats, with the avatar's
@@ -211,23 +223,21 @@ class ParticipantCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 if (showStats)
-                  // The line grows with the text until it is as wide as the
-                  // card, at about 1.5x. Larger text would shrink its icons.
                   MediaQuery.withClampedTextScaling(
-                    maxScaleFactor: 1.5,
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(minHeight: 20.0),
+                    maxScaleFactor: _maxStatsTextScale,
+                    child: SizedBox(
+                      height: statsHeight,
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: courseLanguage != null
                             ? CourseMemberStats(
                                 userId: user.id,
                                 langCode: courseLanguage,
-                                textStyle: theme.textTheme.labelSmall,
+                                textStyle: statsStyle,
                               )
                             : LevelDisplayName(
                                 userId: user.id,
-                                textStyle: theme.textTheme.labelSmall,
+                                textStyle: statsStyle,
                                 showFlags: false,
                               ),
                       ),
