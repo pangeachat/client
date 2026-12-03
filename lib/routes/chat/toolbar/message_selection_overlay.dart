@@ -113,7 +113,10 @@ class MessageOverlayController extends State<MessageSelectionOverlay>
   void initState() {
     super.initState();
     selectModeController = SelectModeController(pangeaMessageEvent);
-    practiceController = PracticeController(pangeaMessageEvent);
+    practiceController = PracticeController(
+      pangeaMessageEvent,
+      requestWordData: () async => _useTokens(await _requestTokens()),
+    );
     _initializeTokensAndMode();
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => widget.host.setSelectedEvent(event),
@@ -145,29 +148,35 @@ class MessageOverlayController extends State<MessageSelectionOverlay>
   }
 
   Future<void> _initializeTokensAndMode() async {
-    Object? tokensError;
+    final error = await _requestTokens();
+    _initializeSelectedToken();
+    _useTokens(error);
+  }
+
+  /// Gets the message's tokens. Returns why it could not, or null.
+  Future<Object?> _requestTokens() async {
     try {
       if (pangeaMessageEvent.event.messageType != MessageTypes.Text) {
-        return;
+        return null;
       }
       final result = await pangeaMessageEvent.requestDisplayTokens();
-      tokensError = result?.asError?.error;
+      return result?.asError?.error;
     } catch (e, s) {
-      tokensError = e;
       debugger(when: kDebugMode);
       ErrorHandler.logError(
         e: e,
         s: s,
         data: {"eventID": pangeaMessageEvent.eventId},
       );
-    } finally {
-      _initializeSelectedToken();
-      if (mounted) {
-        // Practice is made from the tokens, so it waits for them.
-        practiceController.loadSelection(error: tokensError);
-        setState(() {});
-      }
+      return e;
     }
+  }
+
+  /// Practice is made from the tokens, and the message is drawn with them.
+  void _useTokens(Object? error) {
+    if (!mounted) return;
+    practiceController.loadSelection(error: error);
+    setState(() {});
   }
 
   void _initializeSelectedToken() => widget._initialSelectedToken != null

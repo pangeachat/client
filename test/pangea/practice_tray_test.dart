@@ -39,6 +39,7 @@ void main() {
   late Timeline timeline;
   late PangeaMessageEvent message;
   late PracticeController practice;
+  late int requests;
 
   setUpAll(() async {
     MatrixState.pangeaController = FakePangeaController(
@@ -69,7 +70,8 @@ void main() {
       timeline: timeline,
       ownMessage: false,
     );
-    practice = PracticeController(message);
+    requests = 0;
+    practice = PracticeController(message, requestWordData: () => requests++);
   });
 
   tearDown(() async {
@@ -163,17 +165,16 @@ void main() {
     expect(find.text(l10n.errorRateLimited), findsOneWidget);
   });
 
-  test('finds word data that came after the request for it failed', () async {
-    await practice.loadSelection();
-    expect(practice.practiceSelection, isNull);
-
-    addWordData();
+  test('has the toolbar ask again when a type is chosen after its request '
+      'failed', () async {
     practice.updateToolbarMode(MessagePracticeMode.wordMeaning);
-    while (practice.isSelectionLoading) {
-      await Future<void>.delayed(const Duration(milliseconds: 1));
-    }
+    expect(requests, 0, reason: 'the first request is still running');
 
-    expect(practice.selectedSlotToken?.text.content, 'Gato');
+    await practice.loadSelection();
+    practice.updateToolbarMode(MessagePracticeMode.listening);
+
+    expect(requests, 1);
+    expect(practice.isSelectionLoading, isTrue);
   });
 
   testWidgets('says all done when no type has anything left', (tester) async {

@@ -39,7 +39,11 @@ import 'package:fluffychat/widgets/matrix.dart';
 class PracticeController with ChangeNotifier {
   final PangeaMessageEvent pangeaMessageEvent;
 
-  PracticeController(this.pangeaMessageEvent);
+  /// Has the toolbar ask for the message's word data again. It calls
+  /// [loadSelection] when that ends.
+  final VoidCallback requestWordData;
+
+  PracticeController(this.pangeaMessageEvent, {required this.requestWordData});
 
   PracticeExerciseModel? _activity;
 
@@ -259,9 +263,11 @@ class PracticeController with ChangeNotifier {
     _practiceMode = mode;
     _selectFirstOpenSlot();
     notifyListeners();
-    // After the toolbar's request failed, something else can have brought the
-    // word data, such as playing the message's audio.
-    if (practiceSelection == null && !_isSelectionLoading) loadSelection();
+    // The toolbar's request failed, so try it again.
+    if (practiceSelection == null && !_isSelectionLoading) {
+      _isSelectionLoading = true;
+      requestWordData();
+    }
   }
 
   void updatePracticeMorph(MorphSelection newMorph) {
