@@ -10,8 +10,10 @@ import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/whole_word_text.dart';
 import 'package:fluffychat/routes/home/class_code_dialog.dart';
 import 'package:fluffychat/routes/home/pangea_logo_svg.dart';
+import 'package:fluffychat/utils/text_scaler_extension.dart';
 
 class LoginOrSignupView extends StatefulWidget {
   const LoginOrSignupView({super.key});
@@ -22,6 +24,9 @@ class LoginOrSignupView extends StatefulWidget {
 
 class _LoginOrSignupViewState extends State<LoginOrSignupView> {
   static const _mobileRatioBreakpoint = 1.75;
+
+  /// The font size the app theme gives an [ElevatedButton].
+  static const _buttonFontSize = 16.0;
 
   final CarouselSliderController _carouselController =
       CarouselSliderController();
@@ -133,11 +138,20 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView> {
                   const SizedBox(height: 24.0),
                   Center(
                     child: Container(
-                      constraints: const BoxConstraints(maxWidth: 300),
+                      // Grows with the buttons' text, so their labels keep to
+                      // one line for as long as the screen has room.
+                      constraints: BoxConstraints(
+                        maxWidth:
+                            300 *
+                            MediaQuery.textScalerOf(
+                              context,
+                            ).factorAt(_buttonFontSize),
+                      ),
                       child: Padding(
                         padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
                           spacing: 8.0,
                           children: [
                             ElevatedButton(
@@ -146,16 +160,11 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView> {
                                 backgroundColor: theme.colorScheme.primary,
                                 foregroundColor: theme.colorScheme.onPrimary,
                               ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    L10n.of(context).getStarted,
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ],
+                              child: WholeWordText(
+                                L10n.of(context).getStarted,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
                             ),
                             ElevatedButton(
@@ -165,16 +174,11 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView> {
                                     .withValues(alpha: 0.4),
                               ),
                               onPressed: () => context.go('/home/login'),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    L10n.of(context).loginToAccount,
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                ],
+                              child: WholeWordText(
+                                L10n.of(context).loginToAccount,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                           ],
@@ -240,32 +244,36 @@ class _LoginCarousel extends StatelessWidget {
             child: CarouselSlider(
               items: imageUrls
                   .mapIndexed(
-                    (index, imageUrl) => Column(
-                      children: [
-                        ConstrainedBox(
-                          constraints: const BoxConstraints(
-                            minHeight: _headlineStripHeight,
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-                            child: labels[index] == null
-                                ? const SizedBox.shrink()
-                                : _SlideHeadline(labels[index]!),
-                          ),
-                        ),
-                        Expanded(
-                          child: Semantics(
-                            label: labels[index] == null ? brandLine : null,
-                            child: CachedNetworkImage(
-                              imageUrl: imageUrl,
-                              width: double.infinity,
-                              fit: BoxFit.contain,
-                              errorWidget: (context, url, error) =>
-                                  Center(child: PangeaLogoSvg(width: 128.0)),
+                    (index, imageUrl) => LayoutBuilder(
+                      builder: (context, slide) => Column(
+                        children: [
+                          ConstrainedBox(
+                            // At most the slide's height: a headline with no
+                            // room left gets smaller rather than cut off.
+                            constraints: const BoxConstraints(
+                              minHeight: _headlineStripHeight,
+                            ).enforce(slide.loosen()),
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+                              child: labels[index] == null
+                                  ? const SizedBox.shrink()
+                                  : _SlideHeadline(labels[index]!),
                             ),
                           ),
-                        ),
-                      ],
+                          Expanded(
+                            child: Semantics(
+                              label: labels[index] == null ? brandLine : null,
+                              child: CachedNetworkImage(
+                                imageUrl: imageUrl,
+                                width: double.infinity,
+                                fit: BoxFit.contain,
+                                errorWidget: (context, url, error) =>
+                                    Center(child: PangeaLogoSvg(width: 128.0)),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   )
                   .toList(),
@@ -352,11 +360,8 @@ class _SlideHeadline extends StatelessWidget {
       alignment: Alignment.center,
       children: [
         ExcludeSemantics(
-          child: Text(
+          child: WholeWordText(
             text,
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
             style: _style.copyWith(
               foreground: Paint()
                 ..style = PaintingStyle.stroke
@@ -366,13 +371,7 @@ class _SlideHeadline extends StatelessWidget {
             ),
           ),
         ),
-        Text(
-          text,
-          textAlign: TextAlign.center,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: _style.copyWith(color: colorScheme.primary),
-        ),
+        WholeWordText(text, style: _style.copyWith(color: colorScheme.primary)),
       ],
     );
   }

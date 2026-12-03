@@ -39,7 +39,7 @@ class CourseSectionButton extends StatelessWidget {
     final l10n = L10n.of(context);
     // The label alone, with no trailing chevron (#8898), in the bold
     // pressable style of the page's other secondary actions (#9420). A long
-    // localization ellipsizes inside the width the header allows it.
+    // localization shrinks to the width the header allows it.
     return BoldTonalButton(
       label: l10n.seeAll,
       semanticsLabel: l10n.seeAllSection(section),

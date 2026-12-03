@@ -72,14 +72,20 @@ class _HexLevelBadgeState extends State<HexLevelBadge> {
         child: CustomPaint(
           size: Size(widget.width, widget.height),
           painter: HexBadgePainter(fill: fill, border: border),
-          child: SizedBox(
+          child: Container(
             width: widget.width,
             height: widget.height,
-            child: Center(
+            // Clear of the hexagon's slanted sides.
+            padding: EdgeInsets.symmetric(horizontal: widget.width * 0.15),
+            // The badge keeps its size at every text size (#9948): the number
+            // grows until it fills the badge, then stops.
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
               child: Text(
                 '${widget.level}',
                 style: TextStyle(
                   fontSize: widget.fontSize,
+                  height: 1.0,
                   fontWeight: FontWeight.bold,
                   color: Theme.of(context).pangea.onGoldFixed,
                 ),

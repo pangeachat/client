@@ -189,7 +189,14 @@ class ParticipantCard extends StatelessWidget {
                         child: FractionalTranslation(
                           translation: const Offset(0, -0.5),
                           child: Center(
-                            child: IgnorePointer(child: RoleBadge(badgeType)),
+                            child: IgnorePointer(
+                              // Grows with the text until it is as wide as the
+                              // card.
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: RoleBadge(badgeType),
+                              ),
+                            ),
                           ),
                         ),
                       ),
@@ -204,20 +211,27 @@ class ParticipantCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 if (showStats)
-                  Container(
-                    height: 20.0,
-                    alignment: Alignment.center,
-                    child: courseLanguage != null
-                        ? CourseMemberStats(
-                            userId: user.id,
-                            langCode: courseLanguage,
-                            textStyle: theme.textTheme.labelSmall,
-                          )
-                        : LevelDisplayName(
-                            userId: user.id,
-                            textStyle: theme.textTheme.labelSmall,
-                            showFlags: false,
-                          ),
+                  // The line grows with the text until it is as wide as the
+                  // card, at about 1.5x. Larger text would shrink its icons.
+                  MediaQuery.withClampedTextScaling(
+                    maxScaleFactor: 1.5,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 20.0),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: courseLanguage != null
+                            ? CourseMemberStats(
+                                userId: user.id,
+                                langCode: courseLanguage,
+                                textStyle: theme.textTheme.labelSmall,
+                              )
+                            : LevelDisplayName(
+                                userId: user.id,
+                                textStyle: theme.textTheme.labelSmall,
+                                showFlags: false,
+                              ),
+                      ),
+                    ),
                   ),
               ],
             ),
