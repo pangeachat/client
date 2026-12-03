@@ -1,10 +1,12 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 
 import 'package:cross_file/cross_file.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' show ClientException;
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/moderation/moderation_refusal.dart';
@@ -42,13 +44,14 @@ void main() {
     await client.dispose();
   });
 
-  /// Sends an attachment from a chat, then fails the send with [error], or
-  /// with none, the way the SDK gives up. [whileSending] runs in between, with
-  /// the dialog already closed. Returns the error that reached the app's
-  /// uncaught-error handler, which is the one Sentry gets.
+  /// Sends [fileCount] attachments from a chat and fails the first one with
+  /// [error], or with none, the way the SDK gives up. [whileSending] runs in
+  /// between, with the dialog already closed. Returns the error that reached the
+  /// app's uncaught-error handler, which is the one Sentry gets.
   Future<Object?> sendAndFail(
     WidgetTester tester,
     Object? error, {
+    int fileCount = 1,
     Future<void> Function()? whileSending,
   }) async {
     await tester.pumpWidget(
@@ -66,12 +69,13 @@ void main() {
                         context: chatContext,
                         builder: (_) => SendFileDialog(
                           room: room,
-                          files: [
-                            XFile.fromData(
+                          files: List.generate(
+                            fileCount,
+                            (_) => XFile.fromData(
                               utf8.encode('notes'),
                               mimeType: 'application/pdf',
                             ),
-                          ],
+                          ),
                           outerContext: chatContext,
                           threadLastEventId: null,
                           threadRootEventId: null,
@@ -138,29 +142,45 @@ void main() {
     expect(uncaught, same(permissionDenied));
   });
 
-  testWidgets('a send the SDK gives up on without an error still shows one', (
-    tester,
-  ) async {
-    final uncaught = await sendAndFail(tester, null);
+  testWidgets('a file the SDK gives up on shows an error, though the next one '
+      'is sent', (tester) async {
+    final uncaught = await sendAndFail(tester, null, fileCount: 2);
 
     expect(find.text(l10n.oopsSomethingWentWrong), findsOneWidget);
     expect(uncaught, isA<Exception>());
   });
 
-  testWidgets('signing out during the upload keeps the real error', (
-    tester,
-  ) async {
+  testWidgets('signing out during the upload reports nothing', (tester) async {
     final uncaught = await sendAndFail(
       tester,
       permissionDenied,
-      whileSending: () => tester.pumpWidget(const SizedBox()),
+      whileSending: client.logout,
     );
 
-    expect(uncaught, same(permissionDenied));
+    expect(find.text(l10n.noPermission), findsNothing);
+    expect(uncaught, isNull);
   });
+
+  // An upload's URL and a file's path both hold the file's name.
+  const fileName = '6175551234.jpg';
+  for (final error in [
+    ClientException('Failed to fetch', Uri.parse('/upload?filename=$fileName')),
+    const FileSystemException('Cannot open file', '/cache/$fileName'),
+  ]) {
+    testWidgets('a ${error.runtimeType} is reported without the file name', (
+      tester,
+    ) async {
+      final uncaught = await sendAndFail(tester, error);
+
+      expect(find.text(l10n.noConnectionToTheServer), findsOneWidget);
+      expect(uncaught.runtimeType, error.runtimeType);
+      expect('$uncaught', isNot(contains(fileName)));
+    });
+  }
 }
 
-/// A room where a file send runs until the test completes [failure].
+/// A room where the first file send runs until the test completes [failure].
+/// Later ones succeed.
 class _UnsentFileRoom extends Room {
   _UnsentFileRoom({required super.id, required super.client});
 
@@ -180,6 +200,7 @@ class _UnsentFileRoom extends Room {
     String? threadLastEventId,
     bool displayPendingEvent = true,
   }) async {
+    if (sendStarted.isCompleted) return r'$sent';
     sendStarted.complete();
     final error = await failure.future;
     if (error != null) throw error;

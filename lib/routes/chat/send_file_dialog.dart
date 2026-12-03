@@ -1,7 +1,10 @@
+import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import 'package:cross_file/cross_file.dart';
+import 'package:http/http.dart' show ClientException;
 import 'package:matrix/matrix.dart';
 import 'package:mime/mime.dart';
 
@@ -148,10 +151,11 @@ class SendFileDialogState extends State<SendFileDialog> {
       if (!allSent) throw Exception('The SDK gave up on sending an attachment');
       scaffoldMessenger.clearSnackBars();
     } catch (e) {
-      // The dialog has closed by now and the learner may have left the chat.
-      // The messenger outlives both, until they sign out.
-      if (!scaffoldMessenger.mounted) rethrow;
+      // silent-ok: the learner signed out during the upload.
+      if (!widget.room.client.isLogged()) return;
       scaffoldMessenger.clearSnackBars();
+      // The dialog has closed by now and the learner may have left the chat. The
+      // messenger outlives both.
       final theme = Theme.of(scaffoldMessenger.context);
       // #Pangea
       scaffoldMessenger.showSnackBarAnnounced(
@@ -169,6 +173,12 @@ class SendFileDialogState extends State<SendFileDialog> {
         assertive: true,
       );
       // Pangea#
+      // An upload's URL and a file's path hold the file's name, which is learner
+      // content, so neither is reported.
+      if (e is ClientException) throw ClientException(e.message);
+      if (e is FileSystemException) {
+        throw FileSystemException(e.message, null, e.osError);
+      }
       rethrow;
     }
 
