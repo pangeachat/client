@@ -84,7 +84,7 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
 
   /// This account's audio-signal buffer. It rides the SAME three hooks as the
   /// engagement tracker — the 5-minute heartbeat while [SuspensionGate] is
-  /// open, the move off `resumed`, and teardown — rather than owning a timer
+  /// open, the moves off `resumed`, and teardown — rather than owning a timer
   /// of its own. One lifecycle means the coverage period, which must be
   /// declared whether or not audio occurred, can never drift out of step with
   /// the events it covers.
@@ -125,6 +125,7 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     WidgetsBinding.instance
       ..removeObserver(this)
       ..addObserver(this);
+    _lifecycleState = WidgetsBinding.instance.lifecycleState;
     _lastConnectionStatus = _connectionStatus.value;
     _connectionStatus
       ..removeListener(_onConnectionStatusChanged)
@@ -207,21 +208,20 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     ListeningExposureBuffer.disposeAccount(_accountUserId);
   }
 
-  /// The lifecycle state last seen, so the flush below runs on the move off
-  /// `resumed` and not again on each later change outside it: a phone woken in
-  /// the background passes through those, and a POST sent then freezes until
-  /// the next wake (CLIENT-EE8, #9885). Unknown counts as `resumed`.
-  AppLifecycleState? _lifecycleState = WidgetsBinding.instance.lifecycleState;
+  /// The lifecycle state last seen while this service was listening.
+  AppLifecycleState? _lifecycleState;
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    final wasResumed =
-        _lifecycleState == null || _lifecycleState == AppLifecycleState.resumed;
+    // A phone woken in the background passes through more states, and a POST
+    // sent from one the OS may suspend freezes until the next wake
+    // (CLIENT-EE8, #9885). So a flush only follows a state where it can finish.
+    final canFinish = SuspensionGate.instance.opensIn(_lifecycleState);
     _lifecycleState = state;
-    // A span represents FOREGROUND engagement, so the move off `resumed`
-    // (to inactive/paused/detached/hidden) closes and flushes it; it reopens
-    // on the next learner activity.
-    if (wasResumed && state != AppLifecycleState.resumed) {
+    // A span represents FOREGROUND engagement, so any move off `resumed`
+    // (inactive/paused/detached/hidden) closes and flushes it; it reopens on
+    // the next learner activity.
+    if (canFinish && state != AppLifecycleState.resumed) {
       unawaited(_tracker?.flushOpenSpan() ?? Future.value());
       // Backgrounding is where a session most often ends without a teardown, so
       // it is the audio lane's best chance to land the period it just observed.

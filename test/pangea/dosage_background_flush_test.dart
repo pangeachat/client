@@ -171,4 +171,72 @@ void main() {
       expect(posts, hasLength(2), reason: 'the next move off resumed flushes');
     },
   );
+
+  test('the first departure flushes when the app came to the front after the '
+      'service was built', () async {
+    final posts = <http.Request>[];
+    final buffer = DosageAudioBuffer(httpClient: countPosts(posts));
+    binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    final service = AnalyticsUpdateService(
+      _SignedInDataService(mxid, token),
+      tracker: DosageEngagementTracker(),
+      audioBuffer: buffer,
+    );
+    binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    service.start();
+    addTearDown(service.dispose);
+    buffer.record(playback(), accessToken: token);
+
+    binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    await pumpEventQueue();
+
+    expect(posts, hasLength(1));
+  });
+
+  group('where the OS does not suspend the app yet', () {
+    /// How many flushes were sent after each of [states], from `resumed`.
+    Future<List<int>> flushesAfter(List<AppLifecycleState> states) async {
+      final posts = <http.Request>[];
+      final buffer = DosageAudioBuffer(httpClient: countPosts(posts));
+      final service = AnalyticsUpdateService(
+        _SignedInDataService(mxid, token),
+        audioBuffer: buffer,
+      );
+      buffer.start();
+      final counts = <int>[];
+      for (final state in states) {
+        buffer.record(playback(), accessToken: token);
+        service.didChangeAppLifecycleState(state);
+        await pumpEventQueue();
+        counts.add(posts.length);
+      }
+      return counts;
+    }
+
+    test('the web flushes when the window loses focus and again when the tab '
+        'is hidden', () async {
+      gate.opensIn = (state) =>
+          SuspensionGate.isOpenIn(state, iOS: false, android: false);
+      expect(
+        await flushesAfter([
+          AppLifecycleState.inactive,
+          AppLifecycleState.hidden,
+        ]),
+        [1, 2],
+      );
+    });
+
+    test('Android flushes until the app is stopped', () async {
+      gate.opensIn = (state) =>
+          SuspensionGate.isOpenIn(state, iOS: false, android: true);
+      expect(
+        await flushesAfter([
+          AppLifecycleState.inactive,
+          AppLifecycleState.hidden,
+          AppLifecycleState.paused,
+        ]),
+        [1, 2, 2],
+      );
+    });
+  });
 }

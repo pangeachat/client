@@ -51,12 +51,10 @@ class ReconnectingHttpClient extends http.BaseClient {
     }
   }
 
-  /// New requests go out on new connections. One in flight finishes on its own.
-  void dropConnections() {
-    final dropped = _connections;
-    _connections = _newConnections();
-    dropped.close();
-  }
+  /// New requests go out on new connections. The old ones are left to finish
+  /// and time out: closing them would cancel a request that is still
+  /// connecting, such as a message sent just before leaving the app.
+  void dropConnections() => _connections = _newConnections();
 
   static bool isDeadConnection(Object error) =>
       error is http.ClientException || error is SocketException;

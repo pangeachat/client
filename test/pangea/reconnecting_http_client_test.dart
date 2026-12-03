@@ -135,6 +135,34 @@ void main() {
       expect(response.body, 'ok');
     });
 
+    // A learner who taps send and leaves the app at once: the message's
+    // connection may still be opening when the app leaves the foreground.
+    test('lets a write that is still connecting go through', () async {
+      final dialled = Completer<void>();
+      final connected = Completer<void>();
+      final sender = ReconnectingHttpClient(
+        () => HttpClient()
+          ..connectionFactory = (uri, _, _) async {
+            dialled.complete();
+            return ConnectionTask.fromSocket(
+              connected.future.then((_) => Socket.connect(uri.host, uri.port)),
+              () => connected.completeError(
+                const SocketException('Connection attempt cancelled'),
+              ),
+            );
+          },
+      );
+      addTearDown(sender.close);
+
+      final sent = sender.put(server.url, body: 'hola');
+      await dialled.future;
+      await pumpEventQueue();
+      ReconnectingHttpClient.dropAllConnections();
+      if (!connected.isCompleted) connected.complete();
+
+      expect((await sent).statusCode, 200);
+    });
+
     test('leaves a closed client alone', () async {
       final closed = ReconnectingHttpClient(HttpClient.new)..close();
 

@@ -26,8 +26,8 @@ class SuspensionGate with WidgetsBindingObserver {
 
   Completer<void>? _opening;
 
-  /// The rule for this platform. Replaced in tests, which run on a computer.
-  @visibleForTesting
+  /// Whether the gate is open in a state, by this platform's rule. Replaced in
+  /// tests, which run on a computer.
   bool Function(AppLifecycleState? state) opensIn = _opensOnThisPlatform;
 
   /// Completes at once while the gate is open, else when it next opens.

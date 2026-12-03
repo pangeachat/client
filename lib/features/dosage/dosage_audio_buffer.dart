@@ -154,7 +154,7 @@ class DosageAudioBuffer {
   /// The longest interval one seal may declare as CONTINUOUS OBSERVATION.
   ///
   /// A flush fires on the analytics heartbeat every five minutes while the OS
-  /// cannot suspend the app, on the move off `resumed`, and at teardown — so
+  /// cannot suspend the app, on the moves off `resumed`, and at teardown — so
   /// while this buffer is genuinely running, the stretch between two seals is
   /// minutes. A far longer one means no flush happened, which means the process
   /// was suspended or could be: a mobile app in the background, a laptop
