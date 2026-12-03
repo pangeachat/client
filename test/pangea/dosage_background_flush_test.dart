@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -100,7 +101,7 @@ void main() {
       });
 
   test('the heartbeat sends no audio while the app is in the background, '
-      'and sends it once the app is back', () {
+      'and what it held goes out as the app comes back', () {
     fakeAsync((async) {
       final posts = <http.Request>[];
       final buffer = DosageAudioBuffer(httpClient: countPosts(posts));
@@ -123,7 +124,7 @@ void main() {
       expect(posts, hasLength(1), reason: 'nothing is sent to freeze');
 
       binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-      async.elapse(heartbeat);
+      async.flushMicrotasks();
       expect(posts, hasLength(2), reason: 'the held batch goes out');
 
       unawaited(service.dispose());
@@ -166,11 +167,73 @@ void main() {
       );
 
       service.didChangeAppLifecycleState(AppLifecycleState.resumed);
+      await pumpEventQueue();
+      expect(posts, hasLength(2), reason: 'the return sends what was held');
+
+      buffer.record(playback(), accessToken: token);
       service.didChangeAppLifecycleState(AppLifecycleState.inactive);
       await pumpEventQueue();
-      expect(posts, hasLength(2), reason: 'the next move off resumed flushes');
+      expect(posts, hasLength(3), reason: 'the next move off resumed flushes');
     },
   );
+
+  // A stretch over [DosageAudioBuffer.maxObservedGap] declares no coverage, so
+  // the time away must not be sealed together with the visit after it.
+  for (final (platform, iOS) in [('iOS', true), ('Android', false)]) {
+    test('a short visit after a day away declares its own coverage on '
+        '$platform', () async {
+      gate.opensIn = (state) =>
+          SuspensionGate.isOpenIn(state, iOS: iOS, android: !iOS);
+      const leaving = [
+        AppLifecycleState.inactive,
+        AppLifecycleState.hidden,
+        AppLifecycleState.paused,
+      ];
+      const returning = [
+        AppLifecycleState.hidden,
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ];
+      var clock = DateTime.utc(2026, 1, 1, 12);
+      final posts = <http.Request>[];
+      final buffer = DosageAudioBuffer(
+        now: () => clock,
+        httpClient: countPosts(posts),
+      );
+      final service = AnalyticsUpdateService(
+        _SignedInDataService(mxid, token),
+        audioBuffer: buffer,
+      );
+      buffer.start();
+      clock = clock.add(const Duration(minutes: 2));
+      leaving.forEach(service.didChangeAppLifecycleState);
+      await pumpEventQueue();
+
+      clock = clock.add(const Duration(days: 1));
+      final cameBack = clock;
+      returning.forEach(service.didChangeAppLifecycleState);
+      await pumpEventQueue();
+
+      // Gone again before a heartbeat.
+      clock = clock.add(const Duration(minutes: 2));
+      buffer.record(playback(), accessToken: token);
+      leaving.forEach(service.didChangeAppLifecycleState);
+      await pumpEventQueue();
+
+      final visit = jsonDecode(posts.last.body) as Map<String, dynamic>;
+      expect(visit['events'], hasLength(1));
+      expect(
+        visit['coverage'],
+        contains(
+          allOf(
+            containsPair('category', 'peer'),
+            containsPair('period_start', cameBack.toIso8601String()),
+            containsPair('period_end', clock.toIso8601String()),
+          ),
+        ),
+      );
+    });
+  }
 
   test('the first departure flushes when the app came to the front after the '
       'service was built', () async {
