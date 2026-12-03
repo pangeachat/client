@@ -100,13 +100,15 @@ void main() {
 
   /// The test font's glyphs fill their em square, so the box round a word is
   /// its ink. A word that wraps has two boxes, and one cut to "…" has none.
-  void expectWhole(
+  /// Returns the size the label's letters are drawn at.
+  double expectWhole(
     WidgetTester tester,
     Finder label, {
     required Finder inside,
     required double textSize,
   }) {
     final box = tester.getRect(inside).inflate(0.5);
+    var letterSize = 0.0;
     expect(label, findsWidgets);
     for (final text in tester.renderObjectList<RenderParagraph>(label)) {
       for (final word in RegExp(r'\S+').allMatches(text.text.toPlainText())) {
@@ -120,8 +122,10 @@ void main() {
           lines.single.toRect(),
         );
         expect(box.intersect(ink), ink, reason: '$where leaves $box');
+        letterSize = ink.height;
       }
     }
+    return letterSize;
   }
 
   group('keeps its size, and its text whole:', () {
@@ -327,7 +331,7 @@ void main() {
     }
     cacheMemberPresence(room);
 
-    for (final textSize in textSizes) {
+    for (final textSize in [0.85, ...textSizes]) {
       await tester.pumpWidget(
         _TestMatrix(
           clients: [client],
@@ -353,12 +357,14 @@ void main() {
       await settle(tester, find.byKey(const ValueKey(userId)));
 
       for (final label in ['Admin', 'EN', 'ES', '16']) {
-        expectWhole(
+        final letterSize = expectWhole(
           tester,
           find.text(label),
           inside: find.byKey(const ValueKey(userId)),
           textSize: textSize,
         );
+        // Small text is its own size: nothing has to shrink to fit.
+        if (textSize < 1.0) expect(letterSize, closeTo(11.0 * textSize, 0.1));
       }
       // A member with no level yet, and one whose level is still loading, has
       // a card of the same height, so the list doesn't move.

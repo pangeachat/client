@@ -123,7 +123,7 @@ class ParticipantCard extends StatelessWidget {
     final statsHeight =
         20.0 *
         MediaQuery.textScalerOf(context)
-            .clamp(maxScaleFactor: _maxStatsTextScale)
+            .clamp(minScaleFactor: 1.0, maxScaleFactor: _maxStatsTextScale)
             .factorAt(statsStyle?.fontSize ?? 11.0);
 
     final rovingId = this.rovingId;
