@@ -63,6 +63,53 @@ sealed class PanelToken<T extends TokenParam> {
 
   PanelToken? get popped => null;
 
+  /// The stable recency identity of an open panel — its *family instance*, not its
+  /// current page. Navigating WITHIN a panel changes the token string but must NOT
+  /// change which panel is the recency focus (a within-panel move is a push on the
+  /// panel's own stack, not a fresh open; see `routing.instructions.md`), so the
+  /// key deliberately ignores the parts of the token that a within-panel
+  /// navigation rewrites:
+  ///
+  ///  - The family is the **root of the navigation tree** ([PanelDef.parent]
+  ///    chain): a `settingspage` detail keys as its `settings` master, a
+  ///    `vocab`/`grammar` construct as its `analytics` summary, a `coursepage` as
+  ///    its `course` card — so opening/paging a detail off a master keeps the
+  ///    master's recency slot instead of demoting an unrelated open popup.
+  ///  - The instance is the family root's **identity**: a `room`/`session` is
+  ///    keyed by its bare room id (the `<id>/subpage` push is stripped, mirroring
+  ///    the URL parser's dedup), so two different rooms stay distinct while a
+  ///    room → members push keeps one slot. A singleton family (settings,
+  ///    analytics, course — whose live identity is the `?m=` filter, not the tab
+  ///    param) keys on the root type alone, so a tab/page switch reuses its slot.
+  ///
+  /// This is the one fix point for #7104 ("open tabs switching places"): the
+  /// allocator's Tier-2 collapse and narrow-mode focus both read the recency-derived
+  /// `focusHint`, so keying recency on stable identity stops a within-panel
+  /// navigation from stealing focus and evicting the other column's popup.
+  String get panelKey {
+    // Walk to the navigation-tree root so a detail inherits its master's slot.
+    var def = type.def;
+    var rootType = type;
+    // Bounded by the registry depth (two generations today); guard against a
+    // malformed cyclic/self parent just in case.
+    final seen = <PanelTypesEnum>{rootType};
+    while (def.parent != null && seen.add(def.parent!)) {
+      rootType = def.parent!;
+      def = rootType.def;
+    }
+    // A room/session instance is its bare room id; the rest is a pushed sub-page.
+    // A `room` keeps its OWN type as the root (its parent `chats` is the list, a
+    // separate panel), so this branch is reached with the original type.
+    final param = this.param;
+    if (type.isRoomPanel && param is RoomTokenParam) {
+      return '${type.name}:${param.id}';
+    }
+    // Every other family (settings/analytics/course/chats/addcourse/practice/
+    // review) is a singleton per column: key on the root type, so paging or
+    // tab-switching within it reuses the one slot.
+    return rootType.name;
+  }
+
   String get screenName {
     final param = this.param;
     if (param == null || param.build().isEmpty) return type.name;

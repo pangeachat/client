@@ -3318,6 +3318,7 @@ class ChatController extends State<ChatPageWithRoom>
             maxWidth: slot.maxWidth,
             transformTargetId: ChoreoConstants.inputTransformTargetKey,
             ignorePointer: true,
+            onDismiss: _spanCardOverlayController.close,
             // Taps outside the card still reach the input field and other
             // highlights, but taps on the card stop there (#8181).
             blockPointerThrough: true,
@@ -3356,6 +3357,7 @@ class ChatController extends State<ChatPageWithRoom>
           maxWidth: slot.maxWidth,
           transformTargetId: ChoreoConstants.inputTransformTargetKey,
           ignorePointer: true,
+          onDismiss: _spanCardOverlayController.close,
           // Taps outside the card still reach the input field, but taps on the
           // card stop there (#8181).
           blockPointerThrough: true,

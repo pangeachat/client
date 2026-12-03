@@ -285,7 +285,14 @@ class _FilterDropdownPillState extends State<_FilterDropdownPill> {
             ),
           ),
       ],
-      builder: (context, controller, child) => FocusRingTapTarget(
+      builder: (context, controller, child) => PopScope(
+        canPop: !controller.isOpen,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) controller.close();
+        },
+        child: child!,
+      ),
+      child: FocusRingTapTarget(
         onTap: _toggleMenu,
         focusNode: _buttonFocusNode,
         shape: const StadiumBorder(),

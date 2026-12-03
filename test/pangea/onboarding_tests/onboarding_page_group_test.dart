@@ -15,6 +15,7 @@ void main() {
     required int step,
     required FocusNode choose,
     bool scrollable = false,
+    VoidCallback? onBack,
   }) => MaterialApp(
     locale: const Locale('en'),
     localizationsDelegates: L10n.localizationsDelegates,
@@ -28,7 +29,7 @@ void main() {
           progress: 0.4,
           step: step,
           totalSteps: 5,
-          onBack: () {},
+          onBack: onBack ?? () {},
         ),
         body: Column(
           children: [
@@ -173,5 +174,22 @@ void main() {
     expect(tester.getSemantics(find.text('Choose')).parent, content);
 
     semantics.dispose();
+  });
+
+  testWidgets('Android\'s Back goes back a step, like the button', (
+    tester,
+  ) async {
+    final choose = FocusNode();
+    addTearDown(choose.dispose);
+    var wentBack = false;
+    await pumpPage(
+      tester,
+      page(step: 2, choose: choose, onBack: () => wentBack = true),
+    );
+
+    expect(await tester.binding.handlePopRoute(), isTrue);
+    expect(wentBack, isTrue);
+
+    await tester.pump(const Duration(milliseconds: 300));
   });
 }

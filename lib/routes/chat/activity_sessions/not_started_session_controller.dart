@@ -567,8 +567,13 @@ class NotStartedSessionController extends State<NotStartedSession>
   }
 
   @override
-  Widget build(BuildContext context) =>
-      ActivitySessionStartView(widget.controller, sessionController: this);
+  Widget build(BuildContext context) => PopScope(
+    canPop: _subPage == NotStartedSubPage.main,
+    onPopInvokedWithResult: (didPop, _) {
+      if (!didPop) goBackFromSubPage();
+    },
+    child: ActivitySessionStartView(widget.controller, sessionController: this),
+  );
 }
 
 /// Where a learner stands in a session after trying for its seat.

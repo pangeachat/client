@@ -164,6 +164,14 @@ void main() {
         ActivityPinState.available,
       ], reason: 'Escape must close without selecting');
       expectRingOn(tester, l10n.mapFilterAllStatuses);
+
+      // So does Android's Back, before it goes anywhere.
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      expect(await tester.binding.handlePopRoute(), isTrue);
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.mapStatusOpenToJoin), findsNothing);
+      expect(await tester.binding.handlePopRoute(), isFalse);
     },
   );
 

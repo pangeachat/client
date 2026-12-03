@@ -127,9 +127,11 @@ class OverlayUtil {
         canPop: displayDetails.canPop,
         rootOverlay: displayDetails.rootOverlay,
         bypassBlockingOverlays: displayDetails.bypassBlockingOverlays,
-        // Back closes what a tap outside closes.
+        // Back closes what a tap outside closes, and a card that takes taps.
         onBack:
-            displayDetails.backDropToDismiss && !displayDetails.ignorePointer
+            displayDetails.blockPointerThrough ||
+                displayDetails.backDropToDismiss &&
+                    !displayDetails.ignorePointer
             ? () => _dismiss(displayDetails)
             : null,
       );

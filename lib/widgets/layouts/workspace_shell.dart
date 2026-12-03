@@ -8,18 +8,18 @@ import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/themes.dart';
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/dm_invite/dm_invite_ferry_consumer.dart';
 import 'package:fluffychat/features/navigation/app_section.dart';
+import 'package:fluffychat/features/navigation/back_steps.dart';
 import 'package:fluffychat/features/navigation/panel_focus.dart';
-import 'package:fluffychat/features/navigation/panel_registry.dart';
 import 'package:fluffychat/features/navigation/panel_token.dart';
 import 'package:fluffychat/features/navigation/panel_types_enum.dart';
 import 'package:fluffychat/features/navigation/room_id_url.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/token_params/activity_token.dart';
 import 'package:fluffychat/features/navigation/token_params/add_course_token.dart';
-import 'package:fluffychat/features/navigation/token_params/room_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/student_invitations/pending_claims_consumer.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -102,7 +102,7 @@ GlobalKey _roomKeyFor(String roomId) => _leftRoomKeys.putIfAbsent(
 /// deliberately OUTSIDE the URL: a width change must not reshuffle panes or add
 /// history. Module-level so it survives shell rebuilds. Synced once per build by
 /// [_ShellLayout.resolve]. See `routing.instructions.md`.
-final List<String> _paneRecency = <String>[];
+final List<String> _paneRecency = BackSteps.instance.paneRecency;
 
 /// The course panel's slot height at its floor: the context bar inside its
 /// [PanelCard] margins. The slot is drawn at exactly this height, and the map
@@ -118,54 +118,6 @@ final double _courseFloorSlotHeight =
 /// grow. Ephemeral view state like [_paneRecency], synced once per build by
 /// [_ShellLayout.resolve].
 bool _courseBarWasShowing = false;
-
-/// The stable recency identity of an open panel — its *family instance*, not its
-/// current page. Navigating WITHIN a panel changes the token string but must NOT
-/// change which panel is the recency focus (a within-panel move is a push on the
-/// panel's own stack, not a fresh open; see `routing.instructions.md`), so the
-/// key deliberately ignores the parts of the token that a within-panel
-/// navigation rewrites:
-///
-///  - The family is the **root of the navigation tree** ([PanelDef.parent]
-///    chain): a `settingspage` detail keys as its `settings` master, a
-///    `vocab`/`grammar` construct as its `analytics` summary, a `coursepage` as
-///    its `course` card — so opening/paging a detail off a master keeps the
-///    master's recency slot instead of demoting an unrelated open popup.
-///  - The instance is the family root's **identity**: a `room`/`session` is
-///    keyed by its bare room id (the `<id>/subpage` push is stripped, mirroring
-///    the URL parser's dedup), so two different rooms stay distinct while a
-///    room → members push keeps one slot. A singleton family (settings,
-///    analytics, course — whose live identity is the `?m=` filter, not the tab
-///    param) keys on the root type alone, so a tab/page switch reuses its slot.
-///
-/// This is the one fix point for #7104 ("open tabs switching places"): the
-/// allocator's Tier-2 collapse and narrow-mode focus both read the recency-derived
-/// `focusHint`, so keying recency on stable identity stops a within-panel
-/// navigation from stealing focus and evicting the other column's popup.
-String _recencyKey(PanelToken token) {
-  // Walk to the navigation-tree root so a detail inherits its master's slot.
-  var def = token.type.def;
-  var rootType = token.type;
-  // Bounded by the registry depth (two generations today); guard against a
-  // malformed cyclic/self parent just in case.
-  final seen = <PanelTypesEnum>{rootType};
-  while (def.parent != null && seen.add(def.parent!)) {
-    rootType = def.parent!;
-    def = rootType.def;
-  }
-  // A room/session instance is its bare room id; the rest is a pushed sub-page.
-  // A `room` keeps its OWN type as the root (its parent `chats` is the list, a
-  // separate panel), so this branch is reached with the original type.
-  final type = token.type;
-  final param = token.param;
-  if (type.isRoomPanel && param is RoomTokenParam) {
-    return '${type.name}:${param.id}';
-  }
-  // Every other family (settings/analytics/course/chats/addcourse/practice/
-  // review) is a singleton per column: key on the root type, so paging or
-  // tab-switching within it reuses the one slot.
-  return rootType.name;
-}
 
 /// Whether the narrow rail's 4th slot — the course shortcut — is showing the
 /// surface the cavity currently hosts, which makes its tap the
@@ -203,7 +155,7 @@ bool courseShortcutHostsCavity({
 /// `[left…, right…]`, the allocator's entry order) and return the allocator
 /// `focusHint` index, or null when nothing is open.
 ///
-/// Recency is keyed on STABLE panel identity ([_recencyKey]) — the panel-family
+/// Recency is keyed on STABLE panel identity ([PanelToken.panelKey]) — the panel-family
 /// instance, not the per-page token string — so navigating WITHIN a panel (a
 /// settings menu → page, a room → members, a course tab switch, a vocab detail
 /// off the analytics summary) reuses the panel's existing slot instead of
@@ -222,7 +174,7 @@ bool courseShortcutHostsCavity({
 /// allocator-free so it is unit-tested directly. See `routing.instructions.md`.
 @visibleForTesting
 int? recencyFocusHint(List<PanelToken> allTokens, List<String> recency) {
-  final paneKeys = [for (final t in allTokens) _recencyKey(t)];
+  final paneKeys = [for (final t in allTokens) t.panelKey];
   recency.removeWhere((id) => !paneKeys.contains(id));
   for (final id in paneKeys) {
     if (!recency.contains(id)) recency.add(id);
@@ -1445,6 +1397,11 @@ class _ShellLayout {
   final String? focusedLeftToken;
   final bool mapCoveredByPanel;
 
+  // What the learner sees, for Android's Back ([BackSteps.show]).
+  final Uri location;
+  final List<PanelToken> shownTokens;
+  final String? sessionOf;
+
   const _ShellLayout({
     required this.navRail,
     required this.leftTokens,
@@ -1467,6 +1424,9 @@ class _ShellLayout {
     required this.mapContext,
     required this.focusedLeftToken,
     required this.mapCoveredByPanel,
+    required this.location,
+    required this.shownTokens,
+    required this.sessionOf,
   });
 
   factory _ShellLayout.resolve(
@@ -1519,6 +1479,12 @@ class _ShellLayout {
         break;
       }
     }
+    final openRoom = leftTokens.whereType<RoomPanelToken>().firstOrNull?.param;
+    final sessionOf = openRoom == null
+        ? null
+        : Matrix.of(
+            context,
+          ).client.getRoomById(fullRoomId(openRoom.id))?.activityId;
 
     // world_v2: the rail is vertical-left in column mode and a bottom bar in
     // narrow mode, so it only offsets the canvas in column mode. The left inset
@@ -1548,7 +1514,7 @@ class _ShellLayout {
     // in column mode (the just-opened pane is protected from a left↔right parity
     // collapse, #7088). See `routing.instructions.md`.
     //
-    // The whole rule — STABLE-identity keying ([_recencyKey]) plus leaf
+    // The whole rule — STABLE-identity keying ([PanelToken.panelKey]) plus leaf
     // resolution of the recency-top key — lives in [recencyFocusHint], extracted
     // so it is unit-tested against real allocator input (#7104). It mutates
     // [_paneRecency] in place (the shared back-stack) and returns the focus index.
@@ -1567,13 +1533,17 @@ class _ShellLayout {
       focusHint: focusHint,
     );
 
-    // The course CARD is drawn: a course panel survived and is not the
-    // collapsed one seated above.
-    final courseCardVisible = [
+    // The panels in view, without the collapsed course seated above.
+    final shownTokens = [
       for (var i = 0; i < leftTokens.length; i++)
         if (layout.left[i].vis != PanelVis.hidden && !(courseAtFloor && i == 0))
-          leftTokens[i].type,
-    ].any((type) => type.isCoursePanel);
+          leftTokens[i],
+      for (var i = 0; i < rightTokens.length; i++)
+        if (layout.right[i].vis != PanelVis.hidden) rightTokens[i],
+    ];
+
+    // The course CARD is drawn.
+    final courseCardVisible = shownTokens.any((t) => t.type.isCoursePanel);
 
     // A card drawn where the bar just was grows out of it (#8866).
     final revealCoursePanel = courseCardVisible && _courseBarWasShowing;
@@ -1764,6 +1734,9 @@ class _ShellLayout {
       mapContext: mapContext,
       focusedLeftToken: focusedLeftToken,
       mapCoveredByPanel: mapCoveredByPanel,
+      location: state.uri,
+      shownTokens: shownTokens,
+      sessionOf: sessionOf,
     );
   }
 
@@ -1776,6 +1749,7 @@ class _ShellLayout {
       MapContextController.set(mapContext);
       PanelFocusController.instance.set(focusedLeftToken);
       if (mapCoveredByPanel) WorldMapPinsManager.set(false);
+      BackSteps.instance.show(location, shownTokens, sessionOf: sessionOf);
     });
   }
 }

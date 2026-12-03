@@ -22,6 +22,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/coursemate_avatar_stack_widget.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/not_started_session_controller.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'fake_pangea_controller.dart';
@@ -390,6 +391,21 @@ void main() {
     };
     expect(lines, hasLength(3));
     expect(paragraph.didExceedMaxLines, isFalse);
+  });
+
+  testWidgets('Android\'s Back leaves the Completed list, not the activity', (
+    tester,
+  ) async {
+    addCourse();
+    await openStartPage(tester, twoSeatActivityId);
+    final session = tester.state<NotStartedSessionController>(
+      find.byType(NotStartedSession),
+    );
+    session.goToViewPage();
+    await tester.pump();
+
+    expect(await tester.binding.handlePopRoute(), isTrue);
+    expect(session.subPage, NotStartedSubPage.main);
   });
 }
 

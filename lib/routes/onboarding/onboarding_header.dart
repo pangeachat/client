@@ -48,7 +48,16 @@ class OnboardingHeader extends StatelessWidget implements PreferredSizeWidget {
                   // pressed then leaves the tree like any other, so it cannot
                   // keep a stale view of the step from the button it sat on.
                   hasPrevStep
-                      ? BackButton(key: ValueKey(step), onPressed: onBack)
+                      ? PopScope(
+                          canPop: false,
+                          onPopInvokedWithResult: (didPop, _) {
+                            if (!didPop) onBack();
+                          },
+                          child: BackButton(
+                            key: ValueKey(step),
+                            onPressed: onBack,
+                          ),
+                        )
                       : const SizedBox(width: 40.0),
                   Expanded(
                     child: Semantics(
