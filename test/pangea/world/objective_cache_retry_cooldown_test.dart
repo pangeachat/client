@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:async/async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart' hide Result;
@@ -153,6 +155,58 @@ void main() {
       );
 
       putCopy(room, {'lo-1': []}, revision: 2);
+      expect(manager.shouldRebuildObjectiveCache(client), isTrue);
+
+      await manager.rebuildObjectiveCache(client);
+      expect(manager.shouldRebuildObjectiveCache(client), isFalse);
+    });
+
+    // On a course just joined, the Can-Do list can move while the outlines
+    // are being read. The rebuild then recorded the newer revision against
+    // outlines built from the older list and never rebuilt, and the map went
+    // on publishing that course's totals from the older list (#9932).
+    test('a revision that moves during a rebuild asks for another', () async {
+      final room = Room(
+        id: '!course:fakeServer.notExisting',
+        client: client,
+        membership: Membership.join,
+      );
+      putState(room, EventTypes.RoomCreate, {'type': RoomCreationTypes.mSpace});
+      putPowerLevels(room);
+      putState(
+        room,
+        PangeaEventTypes.coursePlan,
+        CoursePlanEvent(uuid: 'quest-1', l2: 'es').toJson(),
+      );
+      putCopy(room, {'lo-1': []}, revision: 1);
+      client.rooms.add(room);
+
+      final reading = Completer<void>();
+      final release = Completer<void>();
+      QuestRepo.debugBuildOutline = (id, {courseRoomId}) async {
+        if (!reading.isCompleted) reading.complete();
+        await release.future;
+        return Result.value(
+          const QuestOutline(
+            quest: QuestPlan(
+              id: 'quest-1',
+              name: '',
+              description: '',
+              targetLanguage: 'es',
+              sequence: [],
+            ),
+            groups: [],
+          ),
+        );
+      };
+
+      final manager = WorldMapPinsManager();
+      final rebuild = manager.rebuildObjectiveCache(client);
+      await reading.future;
+      putCopy(room, {'lo-1': []}, revision: 2);
+      release.complete();
+      await rebuild;
+
       expect(manager.shouldRebuildObjectiveCache(client), isTrue);
 
       await manager.rebuildObjectiveCache(client);
