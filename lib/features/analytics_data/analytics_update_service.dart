@@ -676,26 +676,61 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     );
   }
 
-  Future<void> setLemmaInfo(
+  /// Saves the learner's [emoji] or [meaning] for a word, and returns whether
+  /// the room has it now. A save waits for the one before it for that word, so
+  /// that the last choice is the one kept.
+  Future<bool> setLemmaInfo(
     ConstructIdentifier constructId, {
     String? emoji,
     String? meaning,
   }) async {
-    final analyticsRoom = await _getAnalyticsRoom();
-    if (analyticsRoom == null) return;
+    // The word is in the language being learned now, whatever it is by the time
+    // its turn comes.
+    final language = _l2;
+    if (language == null) return false;
+
+    final previous = _lemmaInfoSaves[constructId];
+    final ended = Completer<void>();
+    _lemmaInfoSaves[constructId] = ended.future;
+    try {
+      await previous;
+      return await _setLemmaInfo(
+        constructId,
+        language,
+        emoji: emoji,
+        meaning: meaning,
+      );
+    } finally {
+      ended.complete();
+    }
+  }
+
+  /// When the latest save for each word ends, whether or not it failed.
+  final Map<ConstructIdentifier, Future<void>> _lemmaInfoSaves = {};
+
+  Future<bool> _setLemmaInfo(
+    ConstructIdentifier constructId,
+    LanguageModel language, {
+    String? emoji,
+    String? meaning,
+  }) async {
+    final analyticsRoom = await _getAnalyticsRoom(l2Override: language);
+    if (analyticsRoom == null) return false;
 
     final userLemmaInfo = analyticsRoom.getUserSetLemmaInfo(constructId);
     final updated = userLemmaInfo.copyWith(
       emojis: emoji == null ? null : [emoji],
       meaning: meaning,
     );
-    if (userLemmaInfo == updated) return;
+    if (userLemmaInfo == updated) return true;
 
     try {
       await analyticsRoom.setUserSetLemmaInfo(constructId, updated);
+      return true;
     } catch (err, s) {
       debugger(when: kDebugMode);
       ErrorHandler.logError(e: err, data: userLemmaInfo.toJson(), s: s);
+      return false;
     }
   }
 }

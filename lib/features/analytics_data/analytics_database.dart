@@ -225,6 +225,23 @@ class AnalyticsDatabase with DatabaseFileStorage {
     await _collection.clear();
   }
 
+  /// Clears what came from the analytics room, so that it is read again. Uses
+  /// the server hasn't accepted yet stay on the device until it has
+  /// (analytics-system.instructions.md, "Local-First, Sync-Later").
+  Future<void> clearServerData() => _transaction(() async {
+    await _serverConstructsBox.clear();
+    await _aggregatedServerVocabConstructsBox.clear();
+    await _aggregatedServerMorphConstructsBox.clear();
+    await _derivedStatsBox.clear();
+    // Whose store it is, and in which language, still holds. Without them the
+    // next start would take its words for another account's.
+    final keys = await _lastEventTimestampBox.getAllKeys();
+    await _lastEventTimestampBox.deleteAll([
+      for (final key in keys)
+        if (key != ModelKey.userId && key != 'current_language') key,
+    ]);
+  });
+
   /// Drop the boxes' in-memory decoded-value caches without touching stored
   /// data, so a benchmark can measure cold (storage-backed) reads.
   @visibleForTesting

@@ -311,7 +311,7 @@ void main() {
 
         // The escaped-construct-id state key: raw construct ids contain
         // characters illegal in a state key, so the write must use the
-        // escaped form — and it is fired unawaited with a sync-echo wait.
+        // escaped form, and the call returns once that write has synced back.
         final lemmaId = ConstructIdentifier(
           lemma: 'hablar',
           type: ConstructTypeEnum.vocab,

@@ -12,6 +12,7 @@ import 'package:matrix/matrix.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
@@ -131,8 +132,12 @@ void main() {
   /// A LOGGED-IN service, so `_initAnalytics` actually runs. The other tests
   /// here reach the state init runs in; this drives init itself, which is the
   /// only way to see anything init awaits.
+  ///
+  /// [seed] fills the client and the store before the service starts.
   Future<(AnalyticsDataService, _GatedProfileApi, AnalyticsDatabase)>
-  loggedInService() async {
+  loggedInService({
+    Future<void> Function(Client client, AnalyticsDatabase db)? seed,
+  }) async {
     // A distinct store per call — a shared one carries the previous test's seed.
     final storeName = 'analytics_init_${storeSeq++}';
 
@@ -182,6 +187,7 @@ void main() {
     // A current language must be set or init treats the store as
     // uninitialized and hard-refreshes it.
     await db.updateCurrentLanguage(testLang);
+    await seed?.call(client, db);
 
     return (
       AnalyticsDataService(client, databaseBuilder: (_) async => db),
@@ -218,6 +224,56 @@ void main() {
 
     expect(service.initError, isNull);
     api.gate!.complete();
+  });
+
+  for (final (start, storedRoomId) in [
+    // A new learner's room is made in their first session, so the store has no
+    // room id on the next start.
+    ('the first start after the analytics room is made', null),
+    ('the first start in a second language', '!other:fakeServer.notExisting'),
+  ]) {
+    test('$start keeps the words that have not uploaded', () async {
+      // The store is rebuilt from the server then, which doesn't have them yet.
+      final (service, _, db) = await loggedInService(
+        seed: (client, db) async {
+          client.rooms.add(ownAnalyticsRoom(client));
+          if (storedRoomId != null) {
+            await db.updateAnalyticsRoomId(storedRoomId);
+          }
+          await db.updateLocalAnalytics([
+            use(lemma: 'casa', ts: at(0)),
+          ], testLang);
+        },
+      );
+      await service.initCompleter.future.timeout(const Duration(seconds: 10));
+
+      expect(service.initError, isNull);
+      expect((await service.getLocalUses(testLang)).map((use) => use.lemma), [
+        'casa',
+      ]);
+      expect(
+        (await db.getDerivedStats(testLang)).totalXP,
+        ConstructUseTypeEnum.corPA.pointValue,
+        reason: 'and they still count toward the XP total',
+      );
+    });
+  }
+
+  test('a start on another account keeps none of the words that have not '
+      'uploaded', () async {
+    final (service, _, _) = await loggedInService(
+      seed: (client, db) async {
+        client.rooms.add(ownAnalyticsRoom(client));
+        await db.updateUserID('@someone-else:fakeServer.notExisting');
+        await db.updateLocalAnalytics([
+          use(lemma: 'casa', ts: at(0)),
+        ], testLang);
+      },
+    );
+    await service.initCompleter.future.timeout(const Duration(seconds: 10));
+
+    expect(service.initError, isNull);
+    expect(await service.getLocalUses(testLang), isEmpty);
   });
 
   test('clearing another language\'s sent batches leaves its total and level '

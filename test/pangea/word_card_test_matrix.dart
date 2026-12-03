@@ -33,9 +33,9 @@ class WordCardTestMatrix extends Matrix {
   /// Serves in place of the default learner, who has an L1 and no profile.
   final UserController? userController;
 
-  /// Completes when a chosen emoji is saved, so a test can choose another one
-  /// while the first is still saving. Null saves at once.
-  final Future<void> Function()? emojiSaved;
+  /// Completes when a chosen emoji is saved, with whether it was, so a test can
+  /// choose another one while the first is still saving. Null saves at once.
+  final Future<bool> Function()? emojiSaved;
 
   @override
   MatrixState createState() => _WordCardTestMatrixState();
@@ -107,7 +107,7 @@ class _FakeSubscriptionController implements SubscriptionController {
 class _FakeAnalyticsDataService implements AnalyticsDataService {
   _FakeAnalyticsDataService(this._emojiSaved);
 
-  final Future<void> Function()? _emojiSaved;
+  final Future<bool> Function()? _emojiSaved;
 
   @override
   late final AnalyticsUpdateDispatcher updateDispatcher =
@@ -133,7 +133,7 @@ class _FakeAnalyticsDataService implements AnalyticsDataService {
 class _FakeAnalyticsUpdateService implements AnalyticsUpdateService {
   _FakeAnalyticsUpdateService(this._emojiSaved);
 
-  final Future<void> Function()? _emojiSaved;
+  final Future<bool> Function()? _emojiSaved;
 
   @override
   Future<void> addAnalytics(
@@ -144,11 +144,11 @@ class _FakeAnalyticsUpdateService implements AnalyticsUpdateService {
   }) async {}
 
   @override
-  Future<void> setLemmaInfo(
+  Future<bool> setLemmaInfo(
     ConstructIdentifier constructId, {
     String? emoji,
     String? meaning,
-  }) async => _emojiSaved?.call();
+  }) async => await _emojiSaved?.call() ?? true;
 
   @override
   dynamic noSuchMethod(Invocation invocation) => null;

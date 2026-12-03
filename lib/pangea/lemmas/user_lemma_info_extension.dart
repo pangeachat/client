@@ -8,9 +8,10 @@ import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart'
 
 extension UserLemmaInfoExtension on Room {
   UserSetLemmaInfo getUserSetLemmaInfo(ConstructIdentifier cId) {
+    // Choices saved before June 2026 are under the plain key (#6962).
     final state =
-        getState(PangeaEventTypes.userSetLemmaInfo, cId.string) ??
-        getState(PangeaEventTypes.userSetLemmaInfo, cId.escapedString);
+        getState(PangeaEventTypes.userSetLemmaInfo, cId.escapedString) ??
+        getState(PangeaEventTypes.userSetLemmaInfo, cId.string);
 
     if (state == null) return UserSetLemmaInfo();
     try {
@@ -29,21 +30,26 @@ extension UserLemmaInfoExtension on Room {
     }
   }
 
+  /// Saves [info] for [cId] and returns once it has synced back. Throws when
+  /// the server refuses it, or when either takes too long.
   Future<void> setUserSetLemmaInfo(
     ConstructIdentifier cId,
     UserSetLemmaInfo info,
   ) async {
-    final syncFuture = client.onRoomState.stream.firstWhere((event) {
-      return event.roomId == id &&
-          event.state.type == PangeaEventTypes.userSetLemmaInfo;
-    });
-    client.setRoomStateWithKey(
+    // Listen before writing, so that the sync can't come back unseen.
+    final synced = client.onRoomState.stream.firstWhere(
+      (event) =>
+          event.roomId == id &&
+          event.state.type == PangeaEventTypes.userSetLemmaInfo &&
+          event.state.stateKey == cId.escapedString,
+    );
+    final written = client.setRoomStateWithKey(
       id,
       PangeaEventTypes.userSetLemmaInfo,
       cId.escapedString,
       info.toJson(),
     );
-    await syncFuture.timeoutNamed(
+    await Future.wait<Object>([written, synced], eagerError: true).timeoutNamed(
       const Duration(seconds: 10),
       'room state sync: user lemma info',
     );

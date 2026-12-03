@@ -42,7 +42,8 @@ mixin LemmaEmojiSetter {
     );
   }
 
-  Future<void> setLemmaEmoji(
+  /// Saves [emoji] for the word, and returns whether the learner's room has it.
+  Future<bool> setLemmaEmoji(
     ConstructIdentifier constructId,
     String langCode,
     String emoji,
@@ -56,7 +57,7 @@ mixin LemmaEmojiSetter {
         MatrixState.pangeaController.userController.userL2?.langCodeShort;
     if (language != userL2) {
       // only set emoji for user's L2 language
-      return;
+      return false;
     }
 
     final isFirstSelection = claimEmojiXP(
@@ -77,7 +78,7 @@ mixin LemmaEmojiSetter {
       );
     }
 
-    await MatrixState
+    return MatrixState
         .pangeaController
         .matrixState
         .analyticsDataService
