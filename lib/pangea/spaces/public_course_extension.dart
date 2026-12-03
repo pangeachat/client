@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:http/http.dart' hide Client;
 import 'package:matrix/matrix.dart';
 import 'package:matrix/matrix_api_lite/generated/api.dart';
@@ -28,8 +30,11 @@ extension PublicCourseExtension on Api {
     final responseBody = await response.stream.toBytes();
     if (response.statusCode != 200) {
       // Browsing refused by a Protected course: the refusal, so the list can
-      // say why.
-      final refused = ProtectedRefusal.exceptionFromBody(responseString);
+      // say why. Malformed bytes are not a refusal, and fall to the typed
+      // failure below.
+      final refused = ProtectedRefusal.exceptionFromBody(
+        utf8.decode(responseBody, allowMalformed: true),
+      );
       if (refused != null) throw refused;
       throw PangeaHttpException.fromStreamedResponse(
         request,

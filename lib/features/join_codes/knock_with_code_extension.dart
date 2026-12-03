@@ -33,12 +33,11 @@ extension KnockWithCodeApiExtension on Api {
       // retry dialog.
       // Malformed bytes are let through: an error body that is not text is
       // not the banned shape, and falls to the typed failure below.
-      final banned = BannedFromRoomException.fromErrorBody(
-        utf8.decode(responseBody, allowMalformed: true),
-      );
+      final errorBody = utf8.decode(responseBody, allowMalformed: true);
+      final banned = BannedFromRoomException.fromErrorBody(errorBody);
       if (banned != null) throw banned;
       // Refused by a Protected course: the refusal, so the join says why.
-      final refused = ProtectedRefusal.exceptionFromBody(responseString);
+      final refused = ProtectedRefusal.exceptionFromBody(errorBody);
       if (refused != null) throw refused;
       throw PangeaHttpException.fromStreamedResponse(
         request,

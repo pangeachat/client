@@ -31,6 +31,11 @@ class ProtectedRefusal {
     try {
       final json = jsonDecode(body);
       if (json is! Map<String, Object?>) return null;
+      // Checked on the raw body first, so a body whose fields have other
+      // types is no refusal and falls to the caller's typed failure.
+      if (json['errcode'] != 'M_FORBIDDEN' || json[controlField] is! String) {
+        return null;
+      }
       final error = MatrixException.fromJson(json);
       return fromError(error) == null ? null : error;
     } on FormatException {

@@ -130,6 +130,21 @@ void main() {
       expect(ProtectedRefusal.exceptionFromBody('<html>'), isNull);
       expect(ProtectedRefusal.exceptionFromBody('[1]'), isNull);
     });
+
+    test('a body whose fields have other types is not one', () {
+      expect(
+        ProtectedRefusal.exceptionFromBody(
+          '{"errcode":403,"org.pangea.control":"unavailable"}',
+        ),
+        isNull,
+      );
+      expect(
+        ProtectedRefusal.exceptionFromBody(
+          '{"errcode":"M_FORBIDDEN","org.pangea.control":7}',
+        ),
+        isNull,
+      );
+    });
   });
 
   group('someone no course manages', () {
