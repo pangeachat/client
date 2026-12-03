@@ -49,11 +49,13 @@ void main() {
 
   const choreoApi = 'https://api.test.pangea.chat';
   const emoji = '🎈';
+  const otherEmoji = '🌍';
   const cardOverlayKey = 'emoji-notice-card';
 
   late Client client;
   late SharedPreferences store;
   late _Learner learner;
+  Future<void> Function()? emojiSaved;
 
   setUpAll(() async {
     final tempDir = await Directory.systemTemp.createTemp('lemma_emoji_notice');
@@ -93,6 +95,7 @@ void main() {
   setUp(() async {
     client = await getTestClient();
     learner = _Learner();
+    emojiSaved = null;
   });
 
   tearDown(() async {
@@ -110,7 +113,7 @@ void main() {
     final path = request.url.path;
     if (path.endsWith('/lemma_definition')) {
       return json(200, {
-        'emoji': [emoji, '🌍'],
+        'emoji': [emoji, otherEmoji],
         'meaning': 'balloon',
       });
     }
@@ -133,6 +136,7 @@ void main() {
     store: store,
     accessToken: 'syt_test_token',
     userController: learner,
+    emojiSaved: emojiSaved,
     child: MaterialApp(
       locale: const Locale('en'),
       localizationsDelegates: L10n.localizationsDelegates,
@@ -363,6 +367,35 @@ void main() {
     }, backend);
   });
 
+  testWidgets('choosing again while the first emoji saves shows one notice, '
+      'for the last', (tester) async {
+    // One sync echo can finish both saves at once, before the notice's one-time
+    // flag is set.
+    final saved = Completer<void>();
+    emojiSaved = () => saved.future;
+    await runWithClient(() async {
+      await tester.pumpWidget(workspace(card('pluma')));
+      await waitForEmojiChoices(tester);
+      Finder inNotice(Finder finder) =>
+          find.descendant(of: find.byType(SnackBar), matching: finder);
+
+      await tester.tap(find.text(emoji));
+      await tester.tap(find.text(otherEmoji));
+      saved.complete();
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(inNotice(find.text(otherEmoji)), findsOneWidget);
+
+      // Closing it brings up no other one.
+      await tester.tap(inNotice(find.byIcon(Icons.close)));
+      for (var i = 0; i < 4; i++) {
+        await tester.pump(const Duration(seconds: 1));
+      }
+      expect(find.byType(SnackBar), findsNothing);
+    }, backend);
+  });
+
   testWidgets('a card inside the page shows the notice', (tester) async {
     await runWithClient(() async {
       // The chat's toolbar and the vocab details page: the card's own context
@@ -397,7 +430,11 @@ class _Learner implements UserController {
   Future<void> updateProfile(
     Profile Function(Profile) update, {
     waitForDataInSync = false,
-  }) async => profile = update(profile);
+  }) async {
+    // The real one waits first, so the change isn't readable at once.
+    await Future<void>.value();
+    profile = update(profile);
+  }
 
   @override
   String? get userL1Code => 'en';

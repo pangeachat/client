@@ -25,6 +25,7 @@ class WordCardTestMatrix extends Matrix {
     required super.child,
     this.accessToken,
     this.userController,
+    this.emojiSaved,
   });
 
   final String? accessToken;
@@ -32,12 +33,18 @@ class WordCardTestMatrix extends Matrix {
   /// Serves in place of the default learner, who has an L1 and no profile.
   final UserController? userController;
 
+  /// Completes when a chosen emoji is saved, so a test can choose another one
+  /// while the first is still saving. Null saves at once.
+  final Future<void> Function()? emojiSaved;
+
   @override
   MatrixState createState() => _WordCardTestMatrixState();
 }
 
 class _WordCardTestMatrixState extends MatrixState {
-  final AnalyticsDataService _service = _FakeAnalyticsDataService();
+  late final AnalyticsDataService _service = _FakeAnalyticsDataService(
+    (widget as WordCardTestMatrix).emojiSaved,
+  );
 
   @override
   // ignore: must_call_super
@@ -98,12 +105,18 @@ class _FakeSubscriptionController implements SubscriptionController {
 }
 
 class _FakeAnalyticsDataService implements AnalyticsDataService {
+  _FakeAnalyticsDataService(this._emojiSaved);
+
+  final Future<void> Function()? _emojiSaved;
+
   @override
   late final AnalyticsUpdateDispatcher updateDispatcher =
       AnalyticsUpdateDispatcher(this);
 
   @override
-  final AnalyticsUpdateService updateService = _FakeAnalyticsUpdateService();
+  late final AnalyticsUpdateService updateService = _FakeAnalyticsUpdateService(
+    _emojiSaved,
+  );
 
   @override
   bool get isInitializing => true;
@@ -118,6 +131,10 @@ class _FakeAnalyticsDataService implements AnalyticsDataService {
 /// Drops the two writes an emoji selection makes: its one-time XP and the
 /// emoji itself.
 class _FakeAnalyticsUpdateService implements AnalyticsUpdateService {
+  _FakeAnalyticsUpdateService(this._emojiSaved);
+
+  final Future<void> Function()? _emojiSaved;
+
   @override
   Future<void> addAnalytics(
     String? targetID,
@@ -131,7 +148,7 @@ class _FakeAnalyticsUpdateService implements AnalyticsUpdateService {
     ConstructIdentifier constructId, {
     String? emoji,
     String? meaning,
-  }) async {}
+  }) async => _emojiSaved?.call();
 
   @override
   dynamic noSuchMethod(Invocation invocation) => null;

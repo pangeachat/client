@@ -111,8 +111,7 @@ mixin LemmaEmojiSetter {
               langCode: langCode,
               textColor: theme.colorScheme.surface,
               listen: false,
-              // Handed in, because the analytics room carries the choice only
-              // once its write has synced back.
+              // A tile that isn't listening doesn't read the analytics room.
               emoji: emoji,
               onTap: () {
                 messenger.hideCurrentSnackBar();
