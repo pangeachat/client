@@ -158,10 +158,10 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
     );
 
     if (!mounted) return;
-    _showLemmaEmojiSnackbar();
+    _showLemmaEmojiSnackbar(emoji);
   }
 
-  void _showLemmaEmojiSnackbar() {
+  void _showLemmaEmojiSnackbar(String emoji) {
     final messenger = widget.messenger ?? _enclosingScaffoldMessenger;
     // silent-ok: a card with no Scaffold to show the notice in (one over a
     // modal, such as the tutorial's, or one whose page has gone) leaves it
@@ -173,6 +173,7 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
       context,
       widget.constructId,
       widget.langCode,
+      emoji,
       () {
         if (!mounted) return;
         AnalyticsNavigationUtil.navigateToAnalytics(

@@ -232,6 +232,14 @@ void main() {
           findsOneWidget,
           reason: 'the notice shows in the page the chips sit in',
         );
+        expect(
+          find.descendant(
+            of: find.byType(SnackBar),
+            matching: find.text(emoji),
+          ),
+          findsOneWidget,
+          reason: 'with the emoji it is about',
+        );
         expect(noticeSpent(), isTrue, reason: 'and is not offered again');
 
         // Closing the card takes its notice with it, as in the chat.

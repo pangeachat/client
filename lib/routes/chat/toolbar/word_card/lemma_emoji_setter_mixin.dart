@@ -90,6 +90,7 @@ mixin LemmaEmojiSetter {
     BuildContext context,
     ConstructIdentifier constructId,
     String langCode,
+    String emoji,
     VoidCallback onTap,
   ) async {
     if (InstructionsEnum.setLemmaEmoji.isToggledOff) return;
@@ -110,6 +111,9 @@ mixin LemmaEmojiSetter {
               langCode: langCode,
               textColor: theme.colorScheme.surface,
               listen: false,
+              // Handed in, because the analytics room carries the choice only
+              // once its write has synced back.
+              emoji: emoji,
               onTap: () {
                 messenger.hideCurrentSnackBar();
                 onTap();
