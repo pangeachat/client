@@ -46,9 +46,12 @@ class QrScannerModalState extends State<QrScannerModal> {
     super.dispose();
   }
 
-  /// Closes the sheet once, whichever of a read or a refusal comes first.
+  /// Closes the sheet once, whichever of a read or a refusal comes first. A
+  /// sheet that is already closing stays mounted through its animation, and
+  /// popping then would take the page under it.
   void _finish(QrScanResult result) {
     if (_done || !mounted) return;
+    if (ModalRoute.of(context)?.isCurrent != true) return;
     _done = true;
     _scans?.cancel();
     Navigator.of(context).pop(result);
@@ -57,10 +60,11 @@ class QrScannerModalState extends State<QrScannerModal> {
   void _onQRViewCreated(QRViewController controller) {
     // The Android camera starts paused
     // (https://github.com/juliuscanute/qr_code_scanner/issues/538#issuecomment-1133883828).
+    // The iOS one starts by itself, and has no scanner to resume yet.
     if (defaultTargetPlatform == TargetPlatform.android) {
       controller.pauseCamera();
+      controller.resumeCamera();
     }
-    controller.resumeCamera();
     _scans = controller.scannedDataStream.listen((scan) {
       final code = scan.code;
       if (code != null && code.isNotEmpty) _finish(QrScanResult.scanned(code));
