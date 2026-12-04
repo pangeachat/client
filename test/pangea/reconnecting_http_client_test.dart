@@ -1,9 +1,12 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/widgets.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 
+import 'package:fluffychat/pangea/common/utils/suspension_gate.dart';
 import 'package:fluffychat/utils/reconnecting_http_client.dart';
 
 /// A loopback server that can stand in for a connection the OS closed while
@@ -26,7 +29,7 @@ class _LoopbackServer {
   /// Whether a request on an already-used connection is dropped unanswered.
   bool dropReusedConnections = false;
 
-  /// Whether every request is dropped unanswered.
+  /// Whether every request is dropped unanswered, held ones included.
   bool dropAll = false;
 
   /// While set, answers wait for it.
@@ -39,12 +42,12 @@ class _LoopbackServer {
     final reused = requestPorts.contains(port);
     requestPorts.add(port);
     await request.drain<void>();
+    await holdAnswers?.future;
     if (dropAll || (dropReusedConnections && reused)) {
       final socket = await request.response.detachSocket(writeHeaders: false);
       socket.destroy();
       return;
     }
-    await holdAnswers?.future;
     request.response.write('ok');
     await request.response.close();
   }
@@ -53,10 +56,14 @@ class _LoopbackServer {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   late _LoopbackServer server;
   late ReconnectingHttpClient client;
 
   setUp(() async {
+    // The test binding answers every request itself; these need real ones.
+    HttpOverrides.global = null;
     server = await _LoopbackServer.start();
     client = ReconnectingHttpClient(HttpClient.new);
   });
@@ -95,6 +102,83 @@ void main() {
         throwsA(isA<http.ClientException>()),
       );
       expect(server.requestPorts, hasLength(2));
+    });
+  });
+
+  test('a chat sync is not sent again, because the SDK restarts it', () async {
+    server.dropAll = true;
+
+    await expectLater(
+      client.get(server.url.resolve('/_matrix/client/v3/sync?since=s1')),
+      throwsA(isA<http.ClientException>()),
+    );
+    expect(server.requestPorts, hasLength(1));
+  });
+
+  test('a read that was slow to fail is not sent again, so a dead network '
+      'does not take twice as long to show', () async {
+    final impatient = ReconnectingHttpClient(
+      HttpClient.new,
+      staleFailsWithin: const Duration(milliseconds: 20),
+    );
+    addTearDown(impatient.close);
+    server
+      ..dropAll = true
+      ..holdAnswers = Completer();
+    Timer(const Duration(milliseconds: 100), server.holdAnswers!.complete);
+
+    await expectLater(
+      impatient.get(server.url),
+      throwsA(isA<http.ClientException>()),
+    );
+    expect(server.requestPorts, hasLength(1));
+  });
+
+  group('when the app leaves the foreground', () {
+    final gate = SuspensionGate.instance;
+
+    setUp(() {
+      gate.resetForTest();
+      gate.opensIn = (state) =>
+          SuspensionGate.isOpenIn(state, iOS: true, android: false);
+      // As MatrixState does.
+      gate.open.addListener(ReconnectingHttpClient.dropAllConnections);
+    });
+
+    tearDown(() {
+      gate.open.removeListener(ReconnectingHttpClient.dropAllConnections);
+      gate.resetForTest();
+    });
+
+    test('a read it cut off is sent again once the app is back', () async {
+      server.holdAnswers = Completer();
+      final read = client.get(server.url);
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+
+      gate.didChangeAppLifecycleState(AppLifecycleState.paused);
+      server.dropAll = true;
+      server.holdAnswers!.complete();
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      expect(
+        server.requestPorts,
+        hasLength(1),
+        reason: 'not in the background',
+      );
+
+      server.dropAll = false;
+      gate.didChangeAppLifecycleState(AppLifecycleState.resumed);
+      expect((await read).statusCode, 200);
+      expect(server.requestPorts, hasLength(2));
+    });
+
+    test('a read that starts in the background, such as a push\'s event, is '
+        'still sent again at once', () async {
+      gate.didChangeAppLifecycleState(AppLifecycleState.paused);
+      await client.get(server.url);
+      server.dropReusedConnections = true;
+
+      expect((await client.get(server.url)).statusCode, 200);
+      expect(server.requestPorts, hasLength(3));
     });
   });
 
