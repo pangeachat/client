@@ -12,6 +12,7 @@ import 'package:matrix/matrix.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
@@ -224,6 +225,26 @@ void main() {
 
     expect(service.initError, isNull);
     api.gate!.complete();
+  });
+
+  test('a read after sign-out says the store is closed', () async {
+    // A null check here reported a read that nothing can prevent (#9972).
+    final (service, _, _) = await loggedInService();
+    await service.initCompleter.future.timeout(const Duration(seconds: 10));
+    await service.dispose();
+
+    final closedBySignOut = throwsA(
+      isA<AnalyticsDatabaseClosedException>().having(
+        (e) => e.closedBySignOut,
+        'closedBySignOut',
+        isTrue,
+      ),
+    );
+    await expectLater(service.getLocalUseLanguages(), closedBySignOut);
+    await expectLater(
+      service.getAggregatedConstructs(ConstructTypeEnum.vocab, testLang),
+      closedBySignOut,
+    );
   });
 
   for (final (start, storedRoomId) in [

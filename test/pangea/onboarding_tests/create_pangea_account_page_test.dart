@@ -1,10 +1,15 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:matrix/matrix.dart';
+import 'package:matrix/matrix.dart' hide Profile;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:fluffychat/features/subscription/controllers/subscription_controller.dart';
+import 'package:fluffychat/features/user/user_controller.dart';
+import 'package:fluffychat/features/user/user_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/routes/registration/create_pangea_account_page.dart';
@@ -73,4 +78,64 @@ void main() {
     await tester.tap(find.text(l10n.cancel));
     await tester.pumpAndSettle();
   });
+
+  testWidgets('setup finishes after the page has closed', (tester) async {
+    final controller = _FakePangeaController();
+    MatrixState.pangeaController = controller;
+    final errors = <String>[];
+    final debugPrintBefore = debugPrint;
+    debugPrint = (message, {wrapWidth}) {
+      if (message?.startsWith('error message:') ?? false) errors.add(message!);
+    };
+
+    await tester.pumpWidget(
+      Provider<MatrixState>.value(
+        value: _FakeMatrixState(client),
+        child: const MaterialApp(home: CreatePangeaAccountPage()),
+      ),
+    );
+    await tester.pumpWidget(const SizedBox());
+    controller.userController.saved.complete();
+    await tester.pump();
+    debugPrint = debugPrintBefore;
+
+    expect(controller.subscriptionController.loadedFor, [client.userID]);
+    expect(errors, isEmpty);
+  });
+}
+
+class _FakePangeaController implements PangeaController {
+  @override
+  final _FakeUserController userController = _FakeUserController();
+
+  @override
+  final _FakeSubscriptionController subscriptionController =
+      _FakeSubscriptionController();
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
+}
+
+class _FakeUserController implements UserController {
+  /// Completes the profile save that setup waits for.
+  final saved = Completer<void>();
+
+  @override
+  Future<void> updateProfile(
+    Profile Function(Profile) update, {
+    waitForDataInSync = false,
+  }) => saved.future;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
+}
+
+class _FakeSubscriptionController implements SubscriptionController {
+  final loadedFor = <String?>[];
+
+  @override
+  Future<void> reinitialize(String? userID) async => loadedFor.add(userID);
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
 }

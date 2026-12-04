@@ -151,7 +151,17 @@ class AnalyticsDataService {
   /// published as that language's (#8582).
   String? _cachedDerivedLanguage;
 
+  /// Whether sign-out deleted the store, leaving [_analyticsClient] null for
+  /// good.
+  bool _storeDeleted = false;
+
   _AnalyticsClient get _analyticsClientGetter {
+    if (_storeDeleted) {
+      throw AnalyticsDatabaseClosedException(
+        '${_accountClient.clientName}_analytics',
+        closedBySignOut: true,
+      );
+    }
     assert(_analyticsClient != null);
     return _analyticsClient!;
   }
@@ -432,6 +442,7 @@ class AnalyticsDataService {
     );
     await _analyticsClient?.database.delete();
     _analyticsClient = null;
+    _storeDeleted = true;
     _clearLocalCaches();
   }
 
