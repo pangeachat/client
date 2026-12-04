@@ -20,7 +20,12 @@ class ClickPlayer {
     _player.setVolume(min(0.5, AppSettings.volume.value));
   }
 
-  Future<void> play() => _click = _play();
+  /// Returns its own future, not [_click]: [dispose] handles an error on that
+  /// one, which would keep a failed click from being reported.
+  Future<void> play() async {
+    final click = _click = _play();
+    await click;
+  }
 
   Future<void> _play() async {
     await _player.stop();
@@ -34,7 +39,7 @@ class ClickPlayer {
     try {
       await _click;
     } catch (_) {
-      // silent-ok: the caller of [play] already received this error.
+      // silent-ok: the future [play] returned carries this error too.
     }
     await _player.dispose();
   }
