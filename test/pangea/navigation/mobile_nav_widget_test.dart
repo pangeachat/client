@@ -524,6 +524,77 @@ void main() {
       },
     );
 
+    group("a course's page after the course was left small", () {
+      Future<void> pumpCourse(WidgetTester tester) => pumpNav(
+        tester,
+        cavityChild: const Text('Course card'),
+        cavityKey: 'course-a',
+        cavityContextId: 'course-a',
+        cavityDefaultsToPeek: true,
+        courseShortcutHostsCavity: true,
+      );
+
+      Future<void> pumpCoursePage(WidgetTester tester) => pumpNav(
+        tester,
+        cavityChild: const Text('Invite page'),
+        cavityKey: 'course-a',
+        cavityContextId: 'course-a',
+        courseShortcutHostsCavity: true,
+      );
+
+      // Expands the course and collapses it again, so its small height is
+      // remembered, not just its default.
+      Future<double> leaveCourseSmall(WidgetTester tester) async {
+        await pumpCourse(tester);
+        final peek = cavityHeightOf(tester);
+        await tester.tap(find.text('Course card'));
+        await tester.pumpAndSettle();
+        expect(cavityHeightOf(tester), greaterThan(peek));
+        await tester.tap(find.byTooltip('Add a course'));
+        await tester.pumpAndSettle();
+        expect(cavityHeightOf(tester), closeTo(peek, 1.0));
+        return peek;
+      }
+
+      const half = 800.0 * 0.75 / 2;
+
+      testWidgets('opens visible from another sheet, and its icon brings it '
+          'back', (tester) async {
+        final peek = await leaveCourseSmall(tester);
+        await pumpNav(
+          tester,
+          cavityChild: const Text('Activity plan'),
+          cavityKey: 'activity-x',
+          cavityContextId: 'course-a',
+        );
+
+        await pumpCoursePage(tester);
+        expect(cavityHeightOf(tester), closeTo(half, 1.0));
+
+        await tester.tap(find.byTooltip('Add a course'));
+        await tester.pumpAndSettle();
+        expect(cavityHeightOf(tester), 0.0);
+        await tester.tap(find.byTooltip('Add a course'));
+        await tester.pumpAndSettle();
+        expect(cavityHeightOf(tester), closeTo(half, 1.0));
+
+        // Reopening the page is not choosing a height for the course.
+        await pumpCourse(tester);
+        expect(cavityHeightOf(tester), closeTo(peek, 1.0));
+      });
+
+      testWidgets('opens visible from the small course, which comes back '
+          'small', (tester) async {
+        final peek = await leaveCourseSmall(tester);
+
+        await pumpCoursePage(tester);
+        expect(cavityHeightOf(tester), closeTo(half, 1.0));
+
+        await pumpCourse(tester);
+        expect(cavityHeightOf(tester), closeTo(peek, 1.0));
+      });
+    });
+
     testWidgets('tapping the sheet body at peek expands to full (#7609)', (
       tester,
     ) async {
