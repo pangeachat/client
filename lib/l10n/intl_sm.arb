@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Na talosaga lau faiaoga e pulea lau teugatupe i le {course}",
     "protectedDeclineLeaves": "Afai e te teena, o le a e tuua le {course}.",
     "managedByCourse": "Pulea e le {course}",
-    "graduatedTitle": "Faauu"
+    "graduatedTitle": "Faauu",
+    "graduatedFromCourse": "Ua e faauu mai le {course}",
+    "graduatedYouKeep": "E tumau ia te oe lou tulaga, au fetu ma au upu. E mafai lava ona e faitau i talanoaga o lenei vasega.",
+    "graduatedYouCanNow": "Ua mafai nei ona e auai i vasega ua lisiina ma suia au lava faatulagaga.",
+    "protectedInCourse": "I lenei vasega",
+    "protectedOutsideCourse": "I fafo o lenei vasega",
+    "protectedCourseChatsControl": "Talanoaga ma sauniga o le vasega",
+    "protectedOtherCoursesControl": "Auai i isi vasega"
 }

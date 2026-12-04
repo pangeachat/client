@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Nangataka ny hitantana ny kaontinao ao amin'ny {course} ny mpampianatra anao",
     "protectedDeclineLeaves": "Raha mandà ianao dia hiala amin'ny {course}.",
     "managedByCourse": "Tantanan'ny {course}",
-    "graduatedTitle": "Nahazo diplaoma"
+    "graduatedTitle": "Nahazo diplaoma",
+    "graduatedFromCourse": "Nahavita ny {course} ianao",
+    "graduatedYouKeep": "Tazoninao ny ambaratonganao, ny kintanao ary ny voambolanao. Mbola afaka mamaky ny resaka ato amin'ity fianarana ity ianao.",
+    "graduatedYouCanNow": "Afaka miditra amin'ireo fianarana voatanisa sy manova ny fikirakiranao manokana ianao izao.",
+    "protectedInCourse": "Amin'ity fianarana ity",
+    "protectedOutsideCourse": "Ivelan'ity fianarana ity",
+    "protectedCourseChatsControl": "Resaka sy fotoam-pianarana",
+    "protectedOtherCoursesControl": "Fidirana amin'ny fianarana hafa"
 }

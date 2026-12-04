@@ -10515,5 +10515,12 @@
     "protectedAskedToManage": "Váš učitel požádal o správu vašeho účtu v kurzu {course}",
     "protectedDeclineLeaves": "Pokud odmítnete, opustíte kurz {course}.",
     "managedByCourse": "Spravováno kurzem {course}",
-    "graduatedTitle": "Absolvováno"
+    "graduatedTitle": "Absolvováno",
+    "graduatedFromCourse": "Absolvovali jste kurz {course}",
+    "graduatedYouKeep": "Ponecháváte si svou úroveň, hvězdy a slovní zásobu. Konverzace tohoto kurzu si můžete dál číst.",
+    "graduatedYouCanNow": "Nyní se můžete připojovat k veřejným kurzům a měnit své vlastní nastavení.",
+    "protectedInCourse": "V tomto kurzu",
+    "protectedOutsideCourse": "Mimo tento kurz",
+    "protectedCourseChatsControl": "Konverzace a lekce kurzu",
+    "protectedOtherCoursesControl": "Připojování k dalším kurzům"
 }

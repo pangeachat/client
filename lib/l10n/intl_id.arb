@@ -10097,5 +10097,12 @@
     "protectedAskedToManage": "Guru Anda meminta untuk mengelola akun Anda di {course}",
     "protectedDeclineLeaves": "Jika Anda menolak, Anda akan meninggalkan {course}.",
     "managedByCourse": "Dikelola oleh {course}",
-    "graduatedTitle": "Lulus"
+    "graduatedTitle": "Lulus",
+    "graduatedFromCourse": "Kamu telah lulus dari {course}",
+    "graduatedYouKeep": "Level, bintang, dan kosakatamu tetap milikmu. Kamu masih bisa membaca obrolan kursus ini.",
+    "graduatedYouCanNow": "Sekarang kamu bisa bergabung dengan kursus yang terdaftar dan mengubah pengaturanmu sendiri.",
+    "protectedInCourse": "Di kursus ini",
+    "protectedOutsideCourse": "Di luar kursus ini",
+    "protectedCourseChatsControl": "Obrolan dan sesi kursus",
+    "protectedOtherCoursesControl": "Bergabung dengan kursus lain"
 }

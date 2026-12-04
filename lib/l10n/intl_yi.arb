@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "אײַער לערער האָט געבעטן צו פֿירן אײַער קאָנטע אין {course}",
     "protectedDeclineLeaves": "אויב איר וועט אָפּזאָגן, וועט איר פֿאַרלאָזן {course}.",
     "managedByCourse": "געפֿירט פֿון {course}",
-    "graduatedTitle": "גראַדויִרט"
+    "graduatedTitle": "גראַדויִרט",
+    "graduatedFromCourse": "איר האָט געענדיקט {course}",
+    "graduatedYouKeep": "איר האַלט אײַער ניוואָ, שטערן און װאָקאַבולאַר. איר קענט נאָך אַלץ לייענען די שמועסן פֿון דעם קורס.",
+    "graduatedYouCanNow": "איצט קענט איר זיך אָנשליסן אין ליסטירטע קורסן און ענדערן אײַערע אייגענע אײַנשטעלונגען.",
+    "protectedInCourse": "אין דעם קורס",
+    "protectedOutsideCourse": "אַרויס פֿון דעם קורס",
+    "protectedCourseChatsControl": "קורס־שמועסן און סעסיעס",
+    "protectedOtherCoursesControl": "זיך אָנשליסן אין אַנדערע קורסן"
 }

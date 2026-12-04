@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Вашиот наставник побара да управува со вашата сметка во {course}",
     "protectedDeclineLeaves": "Ако одбиете, ќе го напуштите {course}.",
     "managedByCourse": "Управувано од {course}",
-    "graduatedTitle": "Дипломиран"
+    "graduatedTitle": "Дипломиран",
+    "graduatedFromCourse": "Го завршивте {course}",
+    "graduatedYouKeep": "Ги задржувате вашето ниво, ѕвездите и вокабуларот. Сè уште можете да ги читате разговорите на овој курс.",
+    "graduatedYouCanNow": "Сега можете да се приклучувате на јавни курсеви и да ги менувате вашите поставки.",
+    "protectedInCourse": "Во овој курс",
+    "protectedOutsideCourse": "Надвор од овој курс",
+    "protectedCourseChatsControl": "Разговори и сесии на курсот",
+    "protectedOtherCoursesControl": "Приклучување на други курсеви"
 }

@@ -10881,5 +10881,12 @@
     "protectedAskedToManage": "Hiniling ng iyong guro na pamahalaan ang iyong account sa {course}",
     "protectedDeclineLeaves": "Kung tatanggihan mo, aalis ka sa {course}.",
     "managedByCourse": "Pinamamahalaan ng {course}",
-    "graduatedTitle": "Nagtapos"
+    "graduatedTitle": "Nagtapos",
+    "graduatedFromCourse": "Nagtapos ka sa {course}",
+    "graduatedYouKeep": "Mananatili sa iyo ang iyong antas, mga bituin, at bokabularyo. Mababasa mo pa rin ang mga chat ng kursong ito.",
+    "graduatedYouCanNow": "Maaari ka na ngayong sumali sa mga nakalistang kurso at baguhin ang sarili mong mga setting.",
+    "protectedInCourse": "Sa kursong ito",
+    "protectedOutsideCourse": "Labas sa kursong ito",
+    "protectedCourseChatsControl": "Mga chat at session ng kurso",
+    "protectedOtherCoursesControl": "Pagsali sa ibang kurso"
 }

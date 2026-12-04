@@ -10024,5 +10024,12 @@
     "protectedAskedToManage": "Je docent heeft gevraagd om je account in {course} te beheren",
     "protectedDeclineLeaves": "Als je weigert, verlaat je {course}.",
     "managedByCourse": "Beheerd door {course}",
-    "graduatedTitle": "Afgestudeerd"
+    "graduatedTitle": "Afgestudeerd",
+    "graduatedFromCourse": "Je hebt {course} afgerond",
+    "graduatedYouKeep": "Je houdt je niveau, sterren en woordenschat. Je kunt de chats van deze cursus nog steeds lezen.",
+    "graduatedYouCanNow": "Je kunt nu deelnemen aan openbare cursussen en je eigen instellingen wijzigen.",
+    "protectedInCourse": "In deze cursus",
+    "protectedOutsideCourse": "Buiten deze cursus",
+    "protectedCourseChatsControl": "Cursuschats en sessies",
+    "protectedOtherCoursesControl": "Deelnemen aan andere cursussen"
 }

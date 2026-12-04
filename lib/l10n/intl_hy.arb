@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Ձեր ուսուցիչը խնդրել է կառավարել Ձեր հաշիվը {course} դասընթացում։",
     "protectedDeclineLeaves": "Եթե մերժեք, դուք կլքեք {course} դասընթացը։",
     "managedByCourse": "Կառավարվում է {course} դասընթացի կողմից",
-    "graduatedTitle": "Ավարտված է"
+    "graduatedTitle": "Ավարտված է",
+    "graduatedFromCourse": "Դուք ավարտեցիք {course} դասընթացը",
+    "graduatedYouKeep": "Դուք պահպանում եք ձեր մակարդակը, աստղերը և բառապաշարը։ Դուք դեռ կարող եք կարդալ այս դասընթացի զրույցները։",
+    "graduatedYouCanNow": "Այժմ կարող եք միանալ ցուցակում ներառված դասընթացներին և փոխել ձեր սեփական կարգավորումները։",
+    "protectedInCourse": "Այս դասընթացում",
+    "protectedOutsideCourse": "Այս դասընթացից դուրս",
+    "protectedCourseChatsControl": "Դասընթացի զրույցներ և սեսիաներ",
+    "protectedOtherCoursesControl": "Միանալ այլ դասընթացների"
 }

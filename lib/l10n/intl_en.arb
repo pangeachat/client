@@ -6572,5 +6572,38 @@
     "graduatedTitle": "Graduated",
     "@graduatedTitle": {
         "description": "Title of the dialog telling a student they graduated from a Protected course."
+    },
+    "graduatedFromCourse": "You graduated from {course}",
+    "@graduatedFromCourse": {
+        "description": "Title of the notice telling a student they graduated from a Protected course. {course} is the course's name.",
+        "placeholders": {
+            "course": {
+                "type": "String"
+            }
+        }
+    },
+    "graduatedYouKeep": "You keep your level, stars and vocabulary. You can still read this course's chats.",
+    "@graduatedYouKeep": {
+        "description": "On the graduation notice: what the graduate keeps after leaving their teacher's management."
+    },
+    "graduatedYouCanNow": "You can now join listed courses and change your own settings.",
+    "@graduatedYouCanNow": {
+        "description": "On the graduation notice: what the graduate can now do that their teacher's controls stopped before."
+    },
+    "protectedInCourse": "In this course",
+    "@protectedInCourse": {
+        "description": "Heading over a Protected course's controls that apply between members of the course, on the read-only 'Managed by' sheet."
+    },
+    "protectedOutsideCourse": "Outside this course",
+    "@protectedOutsideCourse": {
+        "description": "Heading over a Protected course's controls that apply with people and courses outside the course, on the read-only 'Managed by' sheet."
+    },
+    "protectedCourseChatsControl": "Course chats and sessions",
+    "@protectedCourseChatsControl": {
+        "description": "A Protected course's control over taking part in the course's chats and activity sessions, as the teacher's dashboard names it."
+    },
+    "protectedOtherCoursesControl": "Joining other courses",
+    "@protectedOtherCoursesControl": {
+        "description": "A Protected course's control over browsing and joining other courses."
     }
 }

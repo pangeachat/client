@@ -9636,5 +9636,12 @@
     "protectedAskedToManage": "ཁྱེད་ཀྱི་དགེ་རྒན་གྱིས་ {course} ནང་དུ་ཁྱེད་ཀྱི་គណན་དོ་དམ་བྱེད་དུ་བཅུག་འདུག",
     "protectedDeclineLeaves": "གལ་ཏེ་ཁྱེད་ཀྱིས་མི་འདོད་ན་ཁྱེད་རང་ {course} ནས་འགྲོ་ངེས།",
     "managedByCourse": "{course} ནས་དོ་དམ་བྱས་པ།",
-    "graduatedTitle": "མཐར་ཕྱིན་པ།"
+    "graduatedTitle": "མཐར་ཕྱིན་པ།",
+    "graduatedFromCourse": "ཁྱེད་ཀྱིས་{course}ནས་ཐོན་ཟིན།",
+    "graduatedYouKeep": "ཁྱེད་ཀྱི་རིམ་པ་དང་སྐར་མ། ཚིག་མཛོད་བཅས་ཉར་ཚགས་བྱེད། ཁྱེད་ཀྱིས་སློབ་ཚན་འདིའི་གླེང་མོལ་ད་དུང་ཀློག་ཐུབ།",
+    "graduatedYouCanNow": "ད་ཁྱེད་ཀྱིས་ཐོ་འགོད་བྱས་པའི་སློབ་ཚན་ལ་ཞུགས་པ་དང་རང་གི་སྒྲིག་འགོད་བསྒྱུར་ཐུབ།",
+    "protectedInCourse": "སློབ་ཚན་འདིའི་ནང་།",
+    "protectedOutsideCourse": "སློབ་ཚན་འདིའི་ཕྱི་ལོགས།",
+    "protectedCourseChatsControl": "སློབ་ཚན་གྱི་གླེང་མོལ་དང་སྐབས།",
+    "protectedOtherCoursesControl": "སློབ་ཚན་གཞན་ལ་ཞུགས་པ།"
 }

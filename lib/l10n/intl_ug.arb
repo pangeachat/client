@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "ئوقۇتقۇچىڭىز {course} دە ھېساباتىڭىزنى باشقۇرۇشنى تەلەپ قىلدى",
     "protectedDeclineLeaves": "رەت قىلسىڭىز، {course} دىن ئايرىلىسىز.",
     "managedByCourse": "{course} تەرىپىدىن باشقۇرۇلىدۇ",
-    "graduatedTitle": "ئوقۇش پۈتتۈردى"
+    "graduatedTitle": "ئوقۇش پۈتتۈردى",
+    "graduatedFromCourse": "سىز {course} دىن پۈتتۈرۈپ چىقتىڭىز",
+    "graduatedYouKeep": "دەرىجىڭىز، يۇلتۇزلىرىڭىز ۋە سۆزلۈكىڭىز سىزدە قالىدۇ. بۇ دەرسنىڭ پاراڭلىرىنى يەنىلا ئوقۇيالايسىز.",
+    "graduatedYouCanNow": "ئەمدى تىزىملىكتىكى دەرسلەرگە قاتنىشالايسىز ۋە ئۆز تەڭشەكلىرىڭىزنى ئۆزگەرتەلەيسىز.",
+    "protectedInCourse": "بۇ دەرستە",
+    "protectedOutsideCourse": "بۇ دەرسنىڭ سىرتىدا",
+    "protectedCourseChatsControl": "دەرس پاراڭلىرى ۋە يىغىنلىرى",
+    "protectedOtherCoursesControl": "باشقا دەرسلەرگە قاتنىشىش"
 }

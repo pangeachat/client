@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "{course} എന്നതിൽ നിങ്ങളുടെ അക്കൗണ്ട് നിയന്ത്രിക്കാൻ നിങ്ങളുടെ അധ്യാപകൻ ആവശ്യപ്പെട്ടു",
     "protectedDeclineLeaves": "നിങ്ങൾ നിരസിക്കുകയാണെങ്കിൽ, നിങ്ങൾ {course} വിട്ടുപോകും.",
     "managedByCourse": "{course} നിയന്ത്രിക്കുന്നത്",
-    "graduatedTitle": "ബിരുദം നേടി"
+    "graduatedTitle": "ബിരുദം നേടി",
+    "graduatedFromCourse": "നിങ്ങൾ {course} പൂർത്തിയാക്കി",
+    "graduatedYouKeep": "നിങ്ങളുടെ ലെവൽ, നക്ഷത്രങ്ങൾ, പദസമ്പത്ത് എന്നിവ നിങ്ങൾക്കുതന്നെ ഉണ്ടാകും. ഈ കോഴ്സിലെ ചാറ്റുകൾ ഇപ്പോഴും വായിക്കാം.",
+    "graduatedYouCanNow": "ഇനി നിങ്ങൾക്ക് പട്ടികയിലുള്ള കോഴ്സുകളിൽ ചേരാനും സ്വന്തം ക്രമീകരണങ്ങൾ മാറ്റാനും കഴിയും.",
+    "protectedInCourse": "ഈ കോഴ്സിൽ",
+    "protectedOutsideCourse": "ഈ കോഴ്സിന് പുറത്ത്",
+    "protectedCourseChatsControl": "കോഴ്സ് ചാറ്റുകളും സെഷനുകളും",
+    "protectedOtherCoursesControl": "മറ്റ് കോഴ്സുകളിൽ ചേരൽ"
 }

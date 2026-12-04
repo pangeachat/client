@@ -10921,5 +10921,12 @@
     "protectedAskedToManage": "თქვენმა მასწავლებელმა მოითხოვა თქვენი ანგარიშის მართვა {course}-ში",
     "protectedDeclineLeaves": "თუ უარს იტყვით, დატოვებთ {course}-ს.",
     "managedByCourse": "იმართება {course}-ის მიერ",
-    "graduatedTitle": "კურსდამთავრებული"
+    "graduatedTitle": "კურსდამთავრებული",
+    "graduatedFromCourse": "თქვენ დაასრულეთ {course}",
+    "graduatedYouKeep": "თქვენ ინარჩუნებთ თქვენს დონეს, ვარსკვლავებს და ლექსიკას. ამ კურსის ჩატების წაკითხვა კვლავ შეგიძლიათ.",
+    "graduatedYouCanNow": "ახლა შეგიძლიათ შეუერთდეთ საჯარო კურსებს და შეცვალოთ საკუთარი პარამეტრები.",
+    "protectedInCourse": "ამ კურსში",
+    "protectedOutsideCourse": "ამ კურსის გარეთ",
+    "protectedCourseChatsControl": "კურსის ჩატები და სესიები",
+    "protectedOtherCoursesControl": "სხვა კურსებში გაწევრიანება"
 }

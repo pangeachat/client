@@ -10024,5 +10024,12 @@
     "protectedAskedToManage": "Jūsu skolotājs lūdza pārvaldīt jūsu kontu kursā {course}",
     "protectedDeclineLeaves": "Ja atteiksieties, jūs pametīsiet {course}.",
     "managedByCourse": "Pārvalda {course}",
-    "graduatedTitle": "Absolvējis"
+    "graduatedTitle": "Absolvējis",
+    "graduatedFromCourse": "Jūs pabeidzāt kursu {course}",
+    "graduatedYouKeep": "Jūs saglabājat savu līmeni, zvaigznes un vārdu krājumu. Šī kursa tērzēšanas joprojām varat lasīt.",
+    "graduatedYouCanNow": "Tagad varat pievienoties publiskiem kursiem un mainīt savus iestatījumus.",
+    "protectedInCourse": "Šajā kursā",
+    "protectedOutsideCourse": "Ārpus šī kursa",
+    "protectedCourseChatsControl": "Kursa tērzēšanas un sesijas",
+    "protectedOtherCoursesControl": "Pievienošanās citiem kursiem"
 }

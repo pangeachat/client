@@ -10941,5 +10941,12 @@
     "protectedAskedToManage": "Din lærer bad om at administrere din konto i {course}",
     "protectedDeclineLeaves": "Hvis du afviser, forlader du {course}.",
     "managedByCourse": "Administreret af {course}",
-    "graduatedTitle": "Færdiguddannet"
+    "graduatedTitle": "Færdiguddannet",
+    "graduatedFromCourse": "Du har afsluttet {course}",
+    "graduatedYouKeep": "Du beholder dit niveau, dine stjerner og dit ordforråd. Du kan stadig læse kursets chats.",
+    "graduatedYouCanNow": "Du kan nu deltage i offentlige kurser og ændre dine egne indstillinger.",
+    "protectedInCourse": "I dette kursus",
+    "protectedOutsideCourse": "Uden for dette kursus",
+    "protectedCourseChatsControl": "Kursuschats og sessioner",
+    "protectedOtherCoursesControl": "Deltage i andre kurser"
 }

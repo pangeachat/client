@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Муаллими шумо хоҳиш кард, ки ҳисоби шуморо дар {course} идора кунад",
     "protectedDeclineLeaves": "Агар шумо рад кунед, шумо {course}-ро тарк мекунед.",
     "managedByCourse": "Аз ҷониби {course} идора карда мешавад",
-    "graduatedTitle": "Хатм карда шуд"
+    "graduatedTitle": "Хатм карда шуд",
+    "graduatedFromCourse": "Шумо курси {course}-ро хатм кардед",
+    "graduatedYouKeep": "Сатҳ, ситораҳо ва луғати шумо бо шумо мемонанд. Шумо ҳоло ҳам метавонед чатҳои ин курсро хонед.",
+    "graduatedYouCanNow": "Акнун шумо метавонед ба курсҳои рӯйхатшуда ҳамроҳ шавед ва танзимоти худро тағйир диҳед.",
+    "protectedInCourse": "Дар ин курс",
+    "protectedOutsideCourse": "Берун аз ин курс",
+    "protectedCourseChatsControl": "Чатҳо ва ҷаласаҳои курс",
+    "protectedOtherCoursesControl": "Ҳамроҳ шудан ба курсҳои дигар"
 }

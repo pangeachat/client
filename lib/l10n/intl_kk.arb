@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Мұғаліміңіз {course} курсында сіздің аккаунтыңызды басқаруды сұрады",
     "protectedDeclineLeaves": "Егер бас тартсаңыз, {course} курсынан шығасыз.",
     "managedByCourse": "{course} арқылы басқарылады",
-    "graduatedTitle": "Бітірді"
+    "graduatedTitle": "Бітірді",
+    "graduatedFromCourse": "Сіз {course} курсын бітірдіңіз",
+    "graduatedYouKeep": "Деңгейіңіз, жұлдыздарыңыз бен сөздік қорыңыз сізде қалады. Бұл курстың чаттарын әлі де оқи аласыз.",
+    "graduatedYouCanNow": "Енді тізімдегі курстарға қосылып, өз баптауларыңызды өзгерте аласыз.",
+    "protectedInCourse": "Осы курста",
+    "protectedOutsideCourse": "Осы курстан тыс",
+    "protectedCourseChatsControl": "Курс чаттары мен сессиялары",
+    "protectedOtherCoursesControl": "Басқа курстарға қосылу"
 }

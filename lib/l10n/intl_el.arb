@@ -10896,5 +10896,12 @@
     "protectedAskedToManage": "Ο καθηγητής σας ζήτησε να διαχειριστεί τον λογαριασμό σας στο {course}",
     "protectedDeclineLeaves": "Εάν αρνηθείτε, θα αποχωρήσετε από το {course}.",
     "managedByCourse": "Διαχειρίζεται από το {course}",
-    "graduatedTitle": "Αποφοίτησε"
+    "graduatedTitle": "Αποφοίτησε",
+    "graduatedFromCourse": "Αποφοιτήσατε από το {course}",
+    "graduatedYouKeep": "Διατηρείτε το επίπεδο, τα αστέρια και το λεξιλόγιό σας. Μπορείτε ακόμα να διαβάζετε τις συνομιλίες αυτού του μαθήματος.",
+    "graduatedYouCanNow": "Τώρα μπορείτε να εγγραφείτε σε δημοσιευμένα μαθήματα και να αλλάζετε τις δικές σας ρυθμίσεις.",
+    "protectedInCourse": "Σε αυτό το μάθημα",
+    "protectedOutsideCourse": "Εκτός αυτού του μαθήματος",
+    "protectedCourseChatsControl": "Συνομιλίες και συνεδρίες μαθήματος",
+    "protectedOtherCoursesControl": "Εγγραφή σε άλλα μαθήματα"
 }

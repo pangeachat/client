@@ -10035,5 +10035,12 @@
     "protectedAskedToManage": "D'iarr do mhúinteoir do chuntas a bhainistiú i {course}",
     "protectedDeclineLeaves": "Má dhiúltaíonn tú, fágfaidh tú {course}.",
     "managedByCourse": "Bainistithe ag {course}",
-    "graduatedTitle": "Céimnithe"
+    "graduatedTitle": "Céimnithe",
+    "graduatedFromCourse": "Bhain tú céim amach ó {course}",
+    "graduatedYouKeep": "Coinníonn tú do leibhéal, do réaltaí agus do stór focal. Is féidir leat comhráite an chúrsa seo a léamh fós.",
+    "graduatedYouCanNow": "Is féidir leat dul isteach i gcúrsaí liostaithe anois agus do shocruithe féin a athrú.",
+    "protectedInCourse": "Sa chúrsa seo",
+    "protectedOutsideCourse": "Lasmuigh den chúrsa seo",
+    "protectedCourseChatsControl": "Comhráite agus seisiúin an chúrsa",
+    "protectedOtherCoursesControl": "Dul isteach i gcúrsaí eile"
 }

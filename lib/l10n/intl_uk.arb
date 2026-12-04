@@ -10024,5 +10024,12 @@
     "protectedAskedToManage": "Ваш викладач попросив керувати вашим обліковим записом у {course}",
     "protectedDeclineLeaves": "Якщо ви відмовитеся, ви покинете {course}.",
     "managedByCourse": "Керується {course}",
-    "graduatedTitle": "Випускник"
+    "graduatedTitle": "Випускник",
+    "graduatedFromCourse": "Ви завершили курс «{course}»",
+    "graduatedYouKeep": "Ваш рівень, зірки й словник залишаються з вами. Чати цього курсу й надалі можна читати.",
+    "graduatedYouCanNow": "Тепер ви можете приєднуватися до відкритих курсів і змінювати власні налаштування.",
+    "protectedInCourse": "У цьому курсі",
+    "protectedOutsideCourse": "Поза цим курсом",
+    "protectedCourseChatsControl": "Чати й заняття курсу",
+    "protectedOtherCoursesControl": "Приєднання до інших курсів"
 }

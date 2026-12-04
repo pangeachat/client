@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "ଆପଣଙ୍କ ଶିକ୍ଷକ {course} ରେ ଆପଣଙ୍କ ଆକାଉଣ୍ଟ୍ ପରିଚାଳନା କରିବାକୁ କହିଛନ୍ତି",
     "protectedDeclineLeaves": "ଯଦି ଆପଣ ମନା କରନ୍ତି, ତେବେ ଆପଣ {course} ଛାଡ଼ିଦେବେ।",
     "managedByCourse": "{course} ଦ୍ୱାରା ପରିଚାଳିତ",
-    "graduatedTitle": "ଗ୍ରାଜୁଏଟ୍ ହୋଇଛନ୍ତି"
+    "graduatedTitle": "ଗ୍ରାଜୁଏଟ୍ ହୋଇଛନ୍ତି",
+    "graduatedFromCourse": "ଆପଣ {course} ସମାପ୍ତ କରିଛନ୍ତି",
+    "graduatedYouKeep": "ଆପଣଙ୍କ ସ୍ତର, ତାରା ଓ ଶବ୍ଦଭଣ୍ଡାର ଆପଣଙ୍କ ପାଖରେ ରହିବ। ଆପଣ ଏବେ ବି ଏହି କୋର୍ସର ଚାଟ୍ ପଢ଼ିପାରିବେ।",
+    "graduatedYouCanNow": "ଏବେ ଆପଣ ତାଲିକାଭୁକ୍ତ କୋର୍ସରେ ଯୋଗ ଦେଇପାରିବେ ଏବଂ ନିଜ ସେଟିଂସ ବଦଳାଇପାରିବେ।",
+    "protectedInCourse": "ଏହି କୋର୍ସରେ",
+    "protectedOutsideCourse": "ଏହି କୋର୍ସ ବାହାରେ",
+    "protectedCourseChatsControl": "କୋର୍ସ ଚାଟ୍ ଓ ସେସନ",
+    "protectedOtherCoursesControl": "ଅନ୍ୟ କୋର୍ସରେ ଯୋଗ ଦେବା"
 }

@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Utitshala wakho ucele ukulawula iakhawunti yakho kwi-{course}",
     "protectedDeclineLeaves": "Ukuba uyala, uya kuphuma kwi-{course}.",
     "managedByCourse": "Ilawulwa yi-{course}",
-    "graduatedTitle": "Uphumelele"
+    "graduatedTitle": "Uphumelele",
+    "graduatedFromCourse": "Ugqibile i-{course}",
+    "graduatedYouKeep": "Ugcina inqanaba lakho, iinkwenkwezi kunye nesigama sakho. Usenako ukufunda iincoko zale khosi.",
+    "graduatedYouCanNow": "Ngoku ungajoyina iikhosi ezidwelisiweyo kwaye utshintshe izicwangciso zakho.",
+    "protectedInCourse": "Kule khosi",
+    "protectedOutsideCourse": "Ngaphandle kwale khosi",
+    "protectedCourseChatsControl": "Iincoko neeseshoni zekhosi",
+    "protectedOtherCoursesControl": "Ukujoyina ezinye iikhosi"
 }

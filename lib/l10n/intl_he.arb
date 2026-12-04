@@ -10935,5 +10935,12 @@
     "protectedAskedToManage": "המורה שלך ביקש/ה לנהל את חשבונך ב-{course}",
     "protectedDeclineLeaves": "אם תסרב/תסרבי, תעזוב/תעזבי את {course}.",
     "managedByCourse": "מנוהל על ידי {course}",
-    "graduatedTitle": "סיים/סיימה את הקורס"
+    "graduatedTitle": "סיים/סיימה את הקורס",
+    "graduatedFromCourse": "סיימת את {course}",
+    "graduatedYouKeep": "הרמה, הכוכבים ואוצר המילים שלך נשארים אצלך. עדיין אפשר לקרוא את הצ'אטים של הקורס הזה.",
+    "graduatedYouCanNow": "עכשיו אפשר להצטרף לקורסים ציבוריים ולשנות את ההגדרות שלך.",
+    "protectedInCourse": "בקורס הזה",
+    "protectedOutsideCourse": "מחוץ לקורס הזה",
+    "protectedCourseChatsControl": "צ'אטים ומפגשים של הקורס",
+    "protectedOtherCoursesControl": "הצטרפות לקורסים אחרים"
 }

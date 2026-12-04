@@ -10971,5 +10971,12 @@
     "protectedAskedToManage": "మీ టీచర్ {course}లో మీ ఖాతాను నిర్వహించమని అడిగారు",
     "protectedDeclineLeaves": "మీరు తిరస్కరిస్తే, మీరు {course} నుండి నిష్క్రమిస్తారు.",
     "managedByCourse": "{course} ద్వారా నిర్వహించబడుతుంది",
-    "graduatedTitle": "గ్రాడ్యుయేట్ అయ్యారు"
+    "graduatedTitle": "గ్రాడ్యుయేట్ అయ్యారు",
+    "graduatedFromCourse": "మీరు {course} పూర్తి చేశారు",
+    "graduatedYouKeep": "మీ స్థాయి, నక్షత్రాలు, పదజాలం మీ దగ్గరే ఉంటాయి. ఈ కోర్సు చాట్‌లను మీరు ఇప్పటికీ చదవవచ్చు.",
+    "graduatedYouCanNow": "ఇప్పుడు మీరు జాబితాలోని కోర్సుల్లో చేరవచ్చు, మీ సొంత సెట్టింగ్‌లను మార్చుకోవచ్చు.",
+    "protectedInCourse": "ఈ కోర్సులో",
+    "protectedOutsideCourse": "ఈ కోర్సు బయట",
+    "protectedCourseChatsControl": "కోర్సు చాట్‌లు మరియు సెషన్‌లు",
+    "protectedOtherCoursesControl": "ఇతర కోర్సుల్లో చేరడం"
 }

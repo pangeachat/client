@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Mësuesi/ja juaj kërkoi të menaxhojë llogarinë tuaj në {course}",
     "protectedDeclineLeaves": "Nëse refuzoni, do të largoheni nga {course}.",
     "managedByCourse": "Menaxhohet nga {course}",
-    "graduatedTitle": "I/e diplomuar"
+    "graduatedTitle": "I/e diplomuar",
+    "graduatedFromCourse": "E përfunduat {course}",
+    "graduatedYouKeep": "Ruani nivelin, yjet dhe fjalorin tuaj. Mund t'i lexoni ende bisedat e këtij kursi.",
+    "graduatedYouCanNow": "Tani mund të bashkoheni me kurse publike dhe të ndryshoni cilësimet tuaja.",
+    "protectedInCourse": "Në këtë kurs",
+    "protectedOutsideCourse": "Jashtë këtij kursi",
+    "protectedCourseChatsControl": "Bisedat dhe seancat e kursit",
+    "protectedOtherCoursesControl": "Bashkimi me kurse të tjera"
 }

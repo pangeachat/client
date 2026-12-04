@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "L-għalliem tiegħek talab biex jimmaniġġja l-kont tiegħek f'{course}",
     "protectedDeclineLeaves": "Jekk tirrifjuta, titlaq minn {course}.",
     "managedByCourse": "Immaniġġjat minn {course}",
-    "graduatedTitle": "Ggradwat"
+    "graduatedTitle": "Ggradwat",
+    "graduatedFromCourse": "Iggradwajt minn {course}",
+    "graduatedYouKeep": "Iżżomm il-livell, l-istilel u l-vokabularju tiegħek. Għadek tista' taqra ċ-chats ta' dan il-kors.",
+    "graduatedYouCanNow": "Issa tista' tingħaqad ma' korsijiet elenkati u tibdel is-settings tiegħek.",
+    "protectedInCourse": "F'dan il-kors",
+    "protectedOutsideCourse": "Barra minn dan il-kors",
+    "protectedCourseChatsControl": "Chats u sessjonijiet tal-kors",
+    "protectedOtherCoursesControl": "Tingħaqad ma' korsijiet oħra"
 }

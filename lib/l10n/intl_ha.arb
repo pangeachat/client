@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Malaminka/Malaminka ya/ta nemi ya/ta sarrafa asusunka/asusunki a {course}",
     "protectedDeclineLeaves": "Idan ka/ki ƙi, za ka/ki bar {course}.",
     "managedByCourse": "An sarrafa shi ta {course}",
-    "graduatedTitle": "An kammala karatu"
+    "graduatedTitle": "An kammala karatu",
+    "graduatedFromCourse": "Kun kammala {course}",
+    "graduatedYouKeep": "Kuna riƙe matakinku, taurarinku da kalmominku. Har yanzu kuna iya karanta tattaunawar wannan kwas.",
+    "graduatedYouCanNow": "Yanzu za ku iya shiga kwasa-kwasan da aka jera kuma ku canza saitunanku da kanku.",
+    "protectedInCourse": "A wannan kwas",
+    "protectedOutsideCourse": "A wajen wannan kwas",
+    "protectedCourseChatsControl": "Tattaunawa da zaman kwas",
+    "protectedOtherCoursesControl": "Shiga wasu kwasa-kwasai"
 }

@@ -10109,5 +10109,12 @@
     "protectedAskedToManage": "Twój nauczyciel poprosił o zarządzanie Twoim kontem w kursie {course}",
     "protectedDeclineLeaves": "Jeśli odrzucisz, opuścisz kurs {course}.",
     "managedByCourse": "Zarządzane przez kurs {course}",
-    "graduatedTitle": "Ukończono"
+    "graduatedTitle": "Ukończono",
+    "graduatedFromCourse": "Ukończyłeś kurs {course}",
+    "graduatedYouKeep": "Zachowujesz swój poziom, gwiazdki i słownictwo. Nadal możesz czytać czaty tego kursu.",
+    "graduatedYouCanNow": "Teraz możesz dołączać do publicznych kursów i zmieniać własne ustawienia.",
+    "protectedInCourse": "W tym kursie",
+    "protectedOutsideCourse": "Poza tym kursem",
+    "protectedCourseChatsControl": "Czaty i sesje kursu",
+    "protectedOtherCoursesControl": "Dołączanie do innych kursów"
 }

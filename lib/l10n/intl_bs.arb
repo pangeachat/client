@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Vaš nastavnik je zatražio da upravlja vašim nalogom u {course}",
     "protectedDeclineLeaves": "Ako odbijete, napustit ćete {course}.",
     "managedByCourse": "Upravlja {course}",
-    "graduatedTitle": "Diplomirao"
+    "graduatedTitle": "Diplomirao",
+    "graduatedFromCourse": "Završili ste {course}",
+    "graduatedYouKeep": "Zadržavate svoj nivo, zvjezdice i vokabular. I dalje možete čitati razgovore ovog kursa.",
+    "graduatedYouCanNow": "Sada se možete pridružiti navedenim kursevima i mijenjati vlastite postavke.",
+    "protectedInCourse": "U ovom kursu",
+    "protectedOutsideCourse": "Izvan ovog kursa",
+    "protectedCourseChatsControl": "Razgovori i sesije kursa",
+    "protectedOtherCoursesControl": "Pridruživanje drugim kursevima"
 }

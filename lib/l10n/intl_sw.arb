@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Mwalimu wako aliomba kudhibiti akaunti yako katika {course}",
     "protectedDeclineLeaves": "Ukikataa, utaondoka {course}.",
     "managedByCourse": "Inasimamiwa na {course}",
-    "graduatedTitle": "Umehitimu"
+    "graduatedTitle": "Umehitimu",
+    "graduatedFromCourse": "Umehitimu kutoka {course}",
+    "graduatedYouKeep": "Unabaki na kiwango chako, nyota zako na msamiati wako. Bado unaweza kusoma gumzo za kozi hii.",
+    "graduatedYouCanNow": "Sasa unaweza kujiunga na kozi zilizoorodheshwa na kubadilisha mipangilio yako mwenyewe.",
+    "protectedInCourse": "Katika kozi hii",
+    "protectedOutsideCourse": "Nje ya kozi hii",
+    "protectedCourseChatsControl": "Gumzo na vipindi vya kozi",
+    "protectedOtherCoursesControl": "Kujiunga na kozi nyingine"
 }

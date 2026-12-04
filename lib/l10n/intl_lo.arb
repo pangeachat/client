@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "ຄູສອນຂອງທ່ານຂໍຈັດການບັນຊີຂອງທ່ານໃນ {course}",
     "protectedDeclineLeaves": "ຖ້າທ່ານປະຕິເສດ, ທ່ານຈະອອກຈາກ {course}.",
     "managedByCourse": "ຈັດການໂດຍ {course}",
-    "graduatedTitle": "ຮຽນຈົບແລ້ວ"
+    "graduatedTitle": "ຮຽນຈົບແລ້ວ",
+    "graduatedFromCourse": "ທ່ານຮຽນຈົບ {course} ແລ້ວ",
+    "graduatedYouKeep": "ທ່ານຍັງຮັກສາລະດັບ, ດາວ ແລະ ຄຳສັບຂອງທ່ານໄວ້. ທ່ານຍັງອ່ານການສົນທະນາຂອງຫຼັກສູດນີ້ໄດ້.",
+    "graduatedYouCanNow": "ຕອນນີ້ທ່ານສາມາດເຂົ້າຮ່ວມຫຼັກສູດທີ່ມີລາຍຊື່ ແລະ ປ່ຽນການຕັ້ງຄ່າຂອງທ່ານເອງໄດ້.",
+    "protectedInCourse": "ໃນຫຼັກສູດນີ້",
+    "protectedOutsideCourse": "ນອກຫຼັກສູດນີ້",
+    "protectedCourseChatsControl": "ການສົນທະນາ ແລະ ເຊດຊັນຂອງຫຼັກສູດ",
+    "protectedOtherCoursesControl": "ການເຂົ້າຮ່ວມຫຼັກສູດອື່ນ"
 }

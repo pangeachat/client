@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Magister tuus rogavit ut rationem tuam in {course} gereret",
     "protectedDeclineLeaves": "Si recusaveris, {course} relinques.",
     "managedByCourse": "Administratur a {course}",
-    "graduatedTitle": "Graduatus"
+    "graduatedTitle": "Graduatus",
+    "graduatedFromCourse": "E {course} gradum adeptus es",
+    "graduatedYouKeep": "Gradum, stellas et vocabula tua retines. Colloquia huius cursus adhuc legere potes.",
+    "graduatedYouCanNow": "Nunc cursibus publicis te adiungere et optiones tuas mutare potes.",
+    "protectedInCourse": "In hoc cursu",
+    "protectedOutsideCourse": "Extra hunc cursum",
+    "protectedCourseChatsControl": "Colloquia et sessiones cursus",
+    "protectedOtherCoursesControl": "Aliis cursibus se adiungere"
 }

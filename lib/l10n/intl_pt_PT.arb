@@ -10938,5 +10938,12 @@
     "protectedAskedToManage": "O seu professor pediu para gerir a sua conta em {course}",
     "protectedDeclineLeaves": "Se recusar, sairá de {course}.",
     "managedByCourse": "Gerido por {course}",
-    "graduatedTitle": "Concluído"
+    "graduatedTitle": "Concluído",
+    "graduatedFromCourse": "Concluíste {course}",
+    "graduatedYouKeep": "Manténs o teu nível, as tuas estrelas e o teu vocabulário. Ainda podes ler os chats deste curso.",
+    "graduatedYouCanNow": "Agora podes aderir a cursos públicos e alterar as tuas próprias definições.",
+    "protectedInCourse": "Neste curso",
+    "protectedOutsideCourse": "Fora deste curso",
+    "protectedCourseChatsControl": "Chats e sessões do curso",
+    "protectedOtherCoursesControl": "Aderir a outros cursos"
 }

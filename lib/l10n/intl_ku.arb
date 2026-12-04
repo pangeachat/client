@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "مامۆستاکەت داوای کردووە هەژمارەکەت لە {course} بەڕێوەببات",
     "protectedDeclineLeaves": "ئەگەر ڕەتی بکەیتەوە، {course} جێدەهێڵیت.",
     "managedByCourse": "لە لایەن {course} بەڕێوەدەبرێت",
-    "graduatedTitle": "دەرچوو"
+    "graduatedTitle": "دەرچوو",
+    "graduatedFromCourse": "تۆ لە {course} دەرچوویت",
+    "graduatedYouKeep": "ئاست و ئەستێرە و وشەکانت لای خۆت دەمێننەوە. هێشتا دەتوانیت گفتوگۆکانی ئەم خولە بخوێنیتەوە.",
+    "graduatedYouCanNow": "ئێستا دەتوانیت بەشداری خولە لیستکراوەکان بکەیت و ڕێکخستنەکانی خۆت بگۆڕیت.",
+    "protectedInCourse": "لەم خولەدا",
+    "protectedOutsideCourse": "لە دەرەوەی ئەم خولە",
+    "protectedCourseChatsControl": "گفتوگۆ و دانیشتنەکانی خول",
+    "protectedOtherCoursesControl": "بەشداریکردن لە خولەکانی تر"
 }

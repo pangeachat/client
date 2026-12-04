@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Müəlliminiz {course} kursunda hesabınızı idarə etməyi xahiş etdi",
     "protectedDeclineLeaves": "Rədd etsəniz, {course} kursundan ayrılacaqsınız.",
     "managedByCourse": "{course} tərəfindən idarə olunur",
-    "graduatedTitle": "Məzun olundu"
+    "graduatedTitle": "Məzun olundu",
+    "graduatedFromCourse": "{course} kursunu bitirdiniz",
+    "graduatedYouKeep": "Səviyyənizi, ulduzlarınızı və lüğətinizi saxlayırsınız. Bu kursun söhbətlərini hələ də oxuya bilərsiniz.",
+    "graduatedYouCanNow": "İndi siyahıdakı kurslara qoşula və öz ayarlarınızı dəyişə bilərsiniz.",
+    "protectedInCourse": "Bu kursda",
+    "protectedOutsideCourse": "Bu kursdan kənarda",
+    "protectedCourseChatsControl": "Kurs söhbətləri və sessiyaları",
+    "protectedOtherCoursesControl": "Digər kurslara qoşulmaq"
 }

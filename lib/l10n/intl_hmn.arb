@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Koj tus xibfwb thov tswj koj tus account hauv {course}",
     "protectedDeclineLeaves": "Yog koj tsis kam, koj yuav tawm ntawm {course}.",
     "managedByCourse": "Tswj los ntawm {course}",
-    "graduatedTitle": "Kawm tiav"
+    "graduatedTitle": "Kawm tiav",
+    "graduatedFromCourse": "Koj tau kawm tiav ntawm {course}",
+    "graduatedYouKeep": "Koj tseem khaws tau koj qib, koj cov hnub qub thiab koj cov lus. Koj tseem nyeem tau cov kev sib tham ntawm chav kawm no.",
+    "graduatedYouCanNow": "Tam sim no koj koom tau cov chav kawm uas muaj npe thiab hloov tau koj tus kheej cov chaw teeb tsa.",
+    "protectedInCourse": "Hauv chav kawm no",
+    "protectedOutsideCourse": "Sab nraum chav kawm no",
+    "protectedCourseChatsControl": "Kev sib tham thiab cov sij hawm kawm",
+    "protectedOtherCoursesControl": "Koom lwm cov chav kawm"
 }

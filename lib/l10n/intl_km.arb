@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "គ្រូរបស់អ្នកបានស្នើសុំគ្រប់គ្រងគណនីរបស់អ្នកនៅក្នុង {course}",
     "protectedDeclineLeaves": "ប្រសិនបើអ្នកបដិសេធ អ្នកនឹងចាកចេញពី {course}។",
     "managedByCourse": "គ្រប់គ្រងដោយ {course}",
-    "graduatedTitle": "បានបញ្ចប់ការសិក្សា"
+    "graduatedTitle": "បានបញ្ចប់ការសិក្សា",
+    "graduatedFromCourse": "អ្នកបានបញ្ចប់ {course}",
+    "graduatedYouKeep": "អ្នករក្សាកម្រិត ផ្កាយ និងវាក្យសព្ទរបស់អ្នក។ អ្នកនៅតែអាចអានការជជែករបស់វគ្គសិក្សានេះបាន។",
+    "graduatedYouCanNow": "ឥឡូវនេះ អ្នកអាចចូលរួមវគ្គសិក្សាដែលបានចុះបញ្ជី និងផ្លាស់ប្ដូរការកំណត់ផ្ទាល់ខ្លួនរបស់អ្នកបាន។",
+    "protectedInCourse": "ក្នុងវគ្គសិក្សានេះ",
+    "protectedOutsideCourse": "ក្រៅវគ្គសិក្សានេះ",
+    "protectedCourseChatsControl": "ការជជែក និងវគ្គនៃវគ្គសិក្សា",
+    "protectedOtherCoursesControl": "ការចូលរួមវគ្គសិក្សាផ្សេងទៀត"
 }

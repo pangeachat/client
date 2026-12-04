@@ -10653,5 +10653,12 @@
     "protectedAskedToManage": "ครูของคุณขอจัดการบัญชีของคุณใน {course}",
     "protectedDeclineLeaves": "หากคุณปฏิเสธ คุณจะออกจาก {course}",
     "managedByCourse": "จัดการโดย {course}",
-    "graduatedTitle": "เรียนจบแล้ว"
+    "graduatedTitle": "เรียนจบแล้ว",
+    "graduatedFromCourse": "คุณจบหลักสูตร {course} แล้ว",
+    "graduatedYouKeep": "คุณยังคงมีระดับ ดาว และคำศัพท์ของคุณ และยังอ่านแชทของหลักสูตรนี้ได้",
+    "graduatedYouCanNow": "ตอนนี้คุณเข้าร่วมหลักสูตรที่เปิดเผยและเปลี่ยนการตั้งค่าของตัวเองได้แล้ว",
+    "protectedInCourse": "ในหลักสูตรนี้",
+    "protectedOutsideCourse": "นอกหลักสูตรนี้",
+    "protectedCourseChatsControl": "แชทและเซสชันของหลักสูตร",
+    "protectedOtherCoursesControl": "การเข้าร่วมหลักสูตรอื่น"
 }

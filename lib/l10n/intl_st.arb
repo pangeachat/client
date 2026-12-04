@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Mosuoe oa hau o kopile ho laola ak'haonte ea hau ho {course}",
     "protectedDeclineLeaves": "Haeba u hana, u tla tloha {course}.",
     "managedByCourse": "E laoloa ke {course}",
-    "graduatedTitle": "O qetile"
+    "graduatedTitle": "O qetile",
+    "graduatedFromCourse": "O qetile {course}",
+    "graduatedYouKeep": "O boloka boemo ba hao, dinaledi le mantswe a hao. O sa ntse o ka bala dipuisano tsa thuto ena.",
+    "graduatedYouCanNow": "Jwale o ka kenela dithuto tse thathamisitsweng mme wa fetola disetting tsa hao.",
+    "protectedInCourse": "Thutong ena",
+    "protectedOutsideCourse": "Ka ntle ho thuto ena",
+    "protectedCourseChatsControl": "Dipuisano le dikopano tsa thuto",
+    "protectedOtherCoursesControl": "Ho kenela dithuto tse ding"
 }

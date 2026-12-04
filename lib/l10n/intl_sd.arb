@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "توهان جي استاد {course} ۾ توهان جو اڪائونٽ منظم ڪرڻ لاءِ چيو آهي",
     "protectedDeclineLeaves": "جيڪڏهن توهان رد ڪندا، ته توهان {course} ڇڏي ويندا.",
     "managedByCourse": "{course} پاران منظم ڪيل",
-    "graduatedTitle": "گريجوئيٽ ٿيل"
+    "graduatedTitle": "گريجوئيٽ ٿيل",
+    "graduatedFromCourse": "توهان {course} مان فارغ ٿيا آهيو",
+    "graduatedYouKeep": "توهان جي سطح، تارا ۽ لفظ توهان وٽ ئي رهندا. توهان اڃا به هن ڪورس جون چيٽون پڙهي سگهو ٿا.",
+    "graduatedYouCanNow": "هاڻي توهان فهرست ۾ ڏنل ڪورسن ۾ شامل ٿي سگهو ٿا ۽ پنهنجون سيٽنگون بدلائي سگهو ٿا.",
+    "protectedInCourse": "هن ڪورس ۾",
+    "protectedOutsideCourse": "هن ڪورس کان ٻاهر",
+    "protectedCourseChatsControl": "ڪورس جون چيٽون ۽ سيشن",
+    "protectedOtherCoursesControl": "ٻين ڪورسن ۾ شامل ٿيڻ"
 }

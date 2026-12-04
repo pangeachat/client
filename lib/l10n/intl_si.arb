@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "ඔබේ ගුරුවරයා {course} හි ඔබේ ගිණුම කළමනාකරණය කිරීමට ඉල්ලා ඇත",
     "protectedDeclineLeaves": "ඔබ ප්‍රතික්ෂේප කළහොත්, ඔබ {course} හැර යනු ඇත.",
     "managedByCourse": "{course} විසින් කළමනාකරණය කරනු ලැබේ",
-    "graduatedTitle": "උපාධිය ලබා ඇත"
+    "graduatedTitle": "උපාධිය ලබා ඇත",
+    "graduatedFromCourse": "ඔබ {course} අවසන් කළා",
+    "graduatedYouKeep": "ඔබේ මට්ටම, තරු සහ වචන මාලාව ඔබ සතුවම පවතී. ඔබට තවමත් මෙම පාඨමාලාවේ කතාබස් කියවිය හැක.",
+    "graduatedYouCanNow": "දැන් ඔබට ලැයිස්තුගත පාඨමාලාවලට එක් වී ඔබේම සැකසීම් වෙනස් කළ හැක.",
+    "protectedInCourse": "මෙම පාඨමාලාවේ",
+    "protectedOutsideCourse": "මෙම පාඨමාලාවෙන් පිටත",
+    "protectedCourseChatsControl": "පාඨමාලා කතාබස් සහ සැසි",
+    "protectedOtherCoursesControl": "වෙනත් පාඨමාලාවලට එක්වීම"
 }

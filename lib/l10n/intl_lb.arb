@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Äre Léierpersonal huet gefrot, Äre Kont am {course} ze verwalten",
     "protectedDeclineLeaves": "Wann Dir ofleet, verloosst Dir {course}.",
     "managedByCourse": "Verwaltet vum {course}",
-    "graduatedTitle": "Ofgeschloss"
+    "graduatedTitle": "Ofgeschloss",
+    "graduatedFromCourse": "Du hues {course} ofgeschloss",
+    "graduatedYouKeep": "Du behäls däin Niveau, deng Stären an däi Vokabulär. D'Chats vun dësem Cours kanns de nach ëmmer liesen.",
+    "graduatedYouCanNow": "Elo kanns de ëffentleche Coursen bäitrieden an deng eegen Astellungen änneren.",
+    "protectedInCourse": "An dësem Cours",
+    "protectedOutsideCourse": "Ausserhalb vun dësem Cours",
+    "protectedCourseChatsControl": "Coursechats a Sessiounen",
+    "protectedOtherCoursesControl": "Aneren Coursen bäitrieden"
 }

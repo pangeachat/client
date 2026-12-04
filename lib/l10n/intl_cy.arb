@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Gofynnodd eich athro i reoli eich cyfrif yn {course}",
     "protectedDeclineLeaves": "Os byddwch chi'n gwrthod, byddwch chi'n gadael {course}.",
     "managedByCourse": "Wedi'i reoli gan {course}",
-    "graduatedTitle": "Wedi Graddio"
+    "graduatedTitle": "Wedi Graddio",
+    "graduatedFromCourse": "Rydych chi wedi graddio o {course}",
+    "graduatedYouKeep": "Rydych chi'n cadw eich lefel, eich sêr a'ch geirfa. Gallwch chi ddal i ddarllen sgyrsiau'r cwrs hwn.",
+    "graduatedYouCanNow": "Gallwch chi nawr ymuno â chyrsiau rhestredig a newid eich gosodiadau eich hun.",
+    "protectedInCourse": "Yn y cwrs hwn",
+    "protectedOutsideCourse": "Y tu allan i'r cwrs hwn",
+    "protectedCourseChatsControl": "Sgyrsiau a sesiynau'r cwrs",
+    "protectedOtherCoursesControl": "Ymuno â chyrsiau eraill"
 }

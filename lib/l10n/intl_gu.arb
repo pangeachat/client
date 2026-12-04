@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "તમારા શિક્ષકે {course} માં તમારું એકાઉન્ટ મેનેજ કરવા કહ્યું છે",
     "protectedDeclineLeaves": "જો તમે ના પાડશો, તો તમે {course} છોડી દેશો.",
     "managedByCourse": "{course} દ્વારા સંચાલિત",
-    "graduatedTitle": "ગ્રેજ્યુએટ થયા"
+    "graduatedTitle": "ગ્રેજ્યુએટ થયા",
+    "graduatedFromCourse": "તમે {course}માંથી સ્નાતક થયા",
+    "graduatedYouKeep": "તમારું સ્તર, તારા અને શબ્દભંડોળ તમારી પાસે જ રહેશે. તમે હજુ પણ આ કોર્સની ચેટ વાંચી શકો છો.",
+    "graduatedYouCanNow": "હવે તમે સૂચિબદ્ધ કોર્સમાં જોડાઈ શકો છો અને તમારી પોતાની સેટિંગ્સ બદલી શકો છો.",
+    "protectedInCourse": "આ કોર્સમાં",
+    "protectedOutsideCourse": "આ કોર્સની બહાર",
+    "protectedCourseChatsControl": "કોર્સની ચેટ અને સત્રો",
+    "protectedOtherCoursesControl": "અન્ય કોર્સમાં જોડાવું"
 }

@@ -10151,5 +10151,12 @@
     "protectedAskedToManage": "El teu professor ha demanat gestionar el teu compte a {course}",
     "protectedDeclineLeaves": "Si ho rebutges, deixaràs {course}.",
     "managedByCourse": "Gestionat per {course}",
-    "graduatedTitle": "Graduat"
+    "graduatedTitle": "Graduat",
+    "graduatedFromCourse": "Has acabat {course}",
+    "graduatedYouKeep": "Conserves el teu nivell, les estrelles i el vocabulari. Encara pots llegir els xats d'aquest curs.",
+    "graduatedYouCanNow": "Ara pots unir-te a cursos publicats i canviar la teva configuració.",
+    "protectedInCourse": "En aquest curs",
+    "protectedOutsideCourse": "Fora d'aquest curs",
+    "protectedCourseChatsControl": "Xats i sessions del curs",
+    "protectedOtherCoursesControl": "Unir-se a altres cursos"
 }

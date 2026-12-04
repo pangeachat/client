@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "तुमच्या शिक्षकांनी {course} मध्ये तुमचे खाते व्यवस्थापित करण्यास सांगितले आहे",
     "protectedDeclineLeaves": "तुम्ही नकार दिल्यास, तुम्ही {course} मधून बाहेर पडाल.",
     "managedByCourse": "{course} द्वारे व्यवस्थापित",
-    "graduatedTitle": "पदवीधर"
+    "graduatedTitle": "पदवीधर",
+    "graduatedFromCourse": "तुम्ही {course} पूर्ण केला आहे",
+    "graduatedYouKeep": "तुमची पातळी, तारे आणि शब्दसंग्रह तुमच्याकडेच राहतील. तुम्ही अजूनही या कोर्सचे चॅट वाचू शकता.",
+    "graduatedYouCanNow": "आता तुम्ही सूचीतील कोर्समध्ये सामील होऊ शकता आणि स्वतःची सेटिंग्ज बदलू शकता.",
+    "protectedInCourse": "या कोर्समध्ये",
+    "protectedOutsideCourse": "या कोर्सबाहेर",
+    "protectedCourseChatsControl": "कोर्स चॅट आणि सत्रे",
+    "protectedOtherCoursesControl": "इतर कोर्समध्ये सामील होणे"
 }

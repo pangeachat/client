@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Jo learaar frege om jo akkount te behearen yn {course}",
     "protectedDeclineLeaves": "As jo wegerje, ferlitte jo {course}.",
     "managedByCourse": "Beheard troch {course}",
-    "graduatedTitle": "Ofstudearre"
+    "graduatedTitle": "Ofstudearre",
+    "graduatedFromCourse": "Jo binne ôfstudearre fan {course}",
+    "graduatedYouKeep": "Jo hâlde jo nivo, stjerren en wurdskat. Jo kinne de petearen fan dizze kursus noch altyd lêze.",
+    "graduatedYouCanNow": "Jo kinne no meidwaan oan iepenbiere kursussen en jo eigen ynstellings feroarje.",
+    "protectedInCourse": "Yn dizze kursus",
+    "protectedOutsideCourse": "Bûten dizze kursus",
+    "protectedCourseChatsControl": "Kursuspetearen en sesjes",
+    "protectedOtherCoursesControl": "Meidwaan oan oare kursussen"
 }

@@ -10024,5 +10024,12 @@
     "protectedAskedToManage": "您的老师请求管理您在 {course} 中的帐户",
     "protectedDeclineLeaves": "如果您拒绝，您将离开 {course}。",
     "managedByCourse": "由 {course} 管理",
-    "graduatedTitle": "已毕业"
+    "graduatedTitle": "已毕业",
+    "graduatedFromCourse": "你已从 {course} 结业",
+    "graduatedYouKeep": "你的等级、星星和词汇都会保留。你仍可阅读本课程的聊天。",
+    "graduatedYouCanNow": "现在你可以加入公开课程，并自行更改设置。",
+    "protectedInCourse": "本课程内",
+    "protectedOutsideCourse": "本课程外",
+    "protectedCourseChatsControl": "课程聊天和课堂",
+    "protectedOtherCoursesControl": "加入其他课程"
 }

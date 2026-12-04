@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Guru anjeun ménta pikeun ngatur akun anjeun di {course}",
     "protectedDeclineLeaves": "Lamun anjeun nolak, anjeun bakal ninggalkeun {course}.",
     "managedByCourse": "Diatur ku {course}",
-    "graduatedTitle": "Lulus"
+    "graduatedTitle": "Lulus",
+    "graduatedFromCourse": "Anjeun parantos lulus ti {course}",
+    "graduatedYouKeep": "Tingkat, béntang, sareng kosakecap anjeun tetep milik anjeun. Anjeun masih tiasa maca obrolan kursus ieu.",
+    "graduatedYouCanNow": "Ayeuna anjeun tiasa ngiringan kursus anu kadaptar sareng ngarobih setélan anjeun nyalira.",
+    "protectedInCourse": "Dina kursus ieu",
+    "protectedOutsideCourse": "Di luar kursus ieu",
+    "protectedCourseChatsControl": "Obrolan sareng sési kursus",
+    "protectedOtherCoursesControl": "Ngiringan kursus sanés"
 }

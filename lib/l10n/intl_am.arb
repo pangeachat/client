@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "መምህርዎ መለያዎን በ{course} ውስጥ እንዲያስተዳድሩ ጠይቀዋል።",
     "protectedDeclineLeaves": "እምቢ ካሉ፣ {course}ን ይተዋሉ።",
     "managedByCourse": "በ{course} የሚተዳደር",
-    "graduatedTitle": "ተመርቋል"
+    "graduatedTitle": "ተመርቋል",
+    "graduatedFromCourse": "ከ{course} ተመርቀዋል",
+    "graduatedYouKeep": "ደረጃዎን፣ ኮከቦችዎን እና ቃላትዎን ይይዛሉ። የዚህን ኮርስ ውይይቶች አሁንም ማንበብ ይችላሉ።",
+    "graduatedYouCanNow": "አሁን በዝርዝሩ ውስጥ ያሉ ኮርሶችን መቀላቀል እና የራስዎን ቅንብሮች መቀየር ይችላሉ።",
+    "protectedInCourse": "በዚህ ኮርስ ውስጥ",
+    "protectedOutsideCourse": "ከዚህ ኮርስ ውጭ",
+    "protectedCourseChatsControl": "የኮርስ ውይይቶች እና ክፍለ ጊዜዎች",
+    "protectedOtherCoursesControl": "ሌሎች ኮርሶችን መቀላቀል"
 }

@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Mudzidzisi wako akakumbira kubata account yako mu {course}",
     "protectedDeclineLeaves": "Kana ukaramba, unobva mu {course}.",
     "managedByCourse": "Inobatwa ne {course}",
-    "graduatedTitle": "Wapasa"
+    "graduatedTitle": "Wapasa",
+    "graduatedFromCourse": "Wapedza {course}",
+    "graduatedYouKeep": "Unoramba uine danho rako, nyeredzi dzako nemazwi ako. Uchiri kukwanisa kuverenga hurukuro dzekosi iyi.",
+    "graduatedYouCanNow": "Iye zvino unogona kujoinha makosi akanyorwa uye kuchinja marongero ako.",
+    "protectedInCourse": "Mukosi iyi",
+    "protectedOutsideCourse": "Kunze kwekosi iyi",
+    "protectedCourseChatsControl": "Hurukuro nezvikamu zvekosi",
+    "protectedOtherCoursesControl": "Kujoinha mamwe makosi"
 }

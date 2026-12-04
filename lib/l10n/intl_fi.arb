@@ -10061,5 +10061,12 @@
     "protectedAskedToManage": "Opettajasi pyysi hallinnoimaan tiliäsi kurssilla {course}",
     "protectedDeclineLeaves": "Jos kieltäydyt, poistut kurssilta {course}.",
     "managedByCourse": "Hallinnoi {course}",
-    "graduatedTitle": "Valmistunut"
+    "graduatedTitle": "Valmistunut",
+    "graduatedFromCourse": "Olet suorittanut kurssin {course}",
+    "graduatedYouKeep": "Säilytät tasosi, tähtesi ja sanastosi. Voit edelleen lukea tämän kurssin keskusteluja.",
+    "graduatedYouCanNow": "Voit nyt liittyä julkisiin kursseihin ja muuttaa omia asetuksiasi.",
+    "protectedInCourse": "Tällä kurssilla",
+    "protectedOutsideCourse": "Tämän kurssin ulkopuolella",
+    "protectedCourseChatsControl": "Kurssin keskustelut ja istunnot",
+    "protectedOtherCoursesControl": "Liittyminen muihin kursseihin"
 }

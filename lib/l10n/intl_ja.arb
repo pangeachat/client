@@ -10790,5 +10790,12 @@
     "protectedAskedToManage": "先生が{course}であなたのアカウントを管理するよう求めました",
     "protectedDeclineLeaves": "拒否すると、{course}を退会します。",
     "managedByCourse": "{course}によって管理されています",
-    "graduatedTitle": "卒業済み"
+    "graduatedTitle": "卒業済み",
+    "graduatedFromCourse": "{course}を修了しました",
+    "graduatedYouKeep": "レベル、スター、語彙はそのまま残ります。このコースのチャットは引き続き読むことができます。",
+    "graduatedYouCanNow": "公開コースに参加したり、自分の設定を変更したりできるようになりました。",
+    "protectedInCourse": "このコース内",
+    "protectedOutsideCourse": "このコース外",
+    "protectedCourseChatsControl": "コースのチャットとセッション",
+    "protectedOtherCoursesControl": "ほかのコースへの参加"
 }

@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Gurumu njaluk ngatur akunmu ing {course}",
     "protectedDeclineLeaves": "Yen kowe nolak, kowe bakal ninggalake {course}.",
     "managedByCourse": "Dikelola dening {course}",
-    "graduatedTitle": "Lulus"
+    "graduatedTitle": "Lulus",
+    "graduatedFromCourse": "Sampeyan wis lulus saka {course}",
+    "graduatedYouKeep": "Level, lintang lan kosakata sampeyan tetep dadi duwèké sampeyan. Sampeyan isih bisa maca obrolan kursus iki.",
+    "graduatedYouCanNow": "Saiki sampeyan bisa melu kursus sing kadhaptar lan ngganti setelan sampeyan dhéwé.",
+    "protectedInCourse": "Ing kursus iki",
+    "protectedOutsideCourse": "Ing njaba kursus iki",
+    "protectedCourseChatsControl": "Obrolan lan sesi kursus",
+    "protectedOtherCoursesControl": "Melu kursus liyané"
 }

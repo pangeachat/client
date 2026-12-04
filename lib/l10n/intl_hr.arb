@@ -10457,5 +10457,12 @@
     "protectedAskedToManage": "Vaš je učitelj zatražio upravljanje vašim računom u {course}",
     "protectedDeclineLeaves": "Ako odbijete, napustit ćete {course}.",
     "managedByCourse": "Upravlja {course}",
-    "graduatedTitle": "Diplomirao/la"
+    "graduatedTitle": "Diplomirao/la",
+    "graduatedFromCourse": "Završili ste {course}",
+    "graduatedYouKeep": "Zadržavate svoju razinu, zvjezdice i vokabular. I dalje možete čitati razgovore ovog tečaja.",
+    "graduatedYouCanNow": "Sada se možete pridružiti javnim tečajevima i mijenjati vlastite postavke.",
+    "protectedInCourse": "U ovom tečaju",
+    "protectedOutsideCourse": "Izvan ovog tečaja",
+    "protectedCourseChatsControl": "Razgovori i sesije tečaja",
+    "protectedOtherCoursesControl": "Pridruživanje drugim tečajevima"
 }

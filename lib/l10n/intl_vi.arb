@@ -7343,5 +7343,12 @@
     "protectedAskedToManage": "Giáo viên của bạn đã yêu cầu quản lý tài khoản của bạn trong {course}",
     "protectedDeclineLeaves": "Nếu bạn từ chối, bạn sẽ rời khỏi {course}.",
     "managedByCourse": "Được quản lý bởi {course}",
-    "graduatedTitle": "Đã tốt nghiệp"
+    "graduatedTitle": "Đã tốt nghiệp",
+    "graduatedFromCourse": "Bạn đã hoàn thành {course}",
+    "graduatedYouKeep": "Bạn giữ nguyên cấp độ, sao và vốn từ vựng của mình. Bạn vẫn có thể đọc các cuộc trò chuyện của khóa học này.",
+    "graduatedYouCanNow": "Giờ bạn có thể tham gia các khóa học công khai và tự thay đổi cài đặt của mình.",
+    "protectedInCourse": "Trong khóa học này",
+    "protectedOutsideCourse": "Ngoài khóa học này",
+    "protectedCourseChatsControl": "Trò chuyện và buổi học của khóa học",
+    "protectedOtherCoursesControl": "Tham gia khóa học khác"
 }

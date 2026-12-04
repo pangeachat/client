@@ -10753,5 +10753,12 @@
     "protectedAskedToManage": "Profesorul tău a cerut să-ți gestioneze contul în {course}",
     "protectedDeclineLeaves": "Dacă refuzi, vei părăsi {course}.",
     "managedByCourse": "Gestionat de {course}",
-    "graduatedTitle": "Absolvit"
+    "graduatedTitle": "Absolvit",
+    "graduatedFromCourse": "Ai absolvit {course}",
+    "graduatedYouKeep": "Îți păstrezi nivelul, stelele și vocabularul. Poți citi în continuare conversațiile acestui curs.",
+    "graduatedYouCanNow": "Acum te poți alătura cursurilor publice și îți poți schimba propriile setări.",
+    "protectedInCourse": "În acest curs",
+    "protectedOutsideCourse": "În afara acestui curs",
+    "protectedCourseChatsControl": "Conversațiile și sesiunile cursului",
+    "protectedOtherCoursesControl": "Alăturarea altor cursuri"
 }

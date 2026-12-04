@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "ನಿಮ್ಮ ಶಿಕ್ಷಕರು {course} ನಲ್ಲಿ ನಿಮ್ಮ ಖಾತೆಯನ್ನು ನಿರ್ವಹಿಸಲು ಕೇಳಿದ್ದಾರೆ",
     "protectedDeclineLeaves": "ನೀವು ನಿರಾಕರಿಸಿದರೆ, ನೀವು {course} ಅನ್ನು ಬಿಡುತ್ತೀರಿ.",
     "managedByCourse": "{course} ನಿಂದ ನಿರ್ವಹಿಸಲಾಗಿದೆ",
-    "graduatedTitle": "ಪದವಿ ಪಡೆದಿದ್ದಾರೆ"
+    "graduatedTitle": "ಪದವಿ ಪಡೆದಿದ್ದಾರೆ",
+    "graduatedFromCourse": "ನೀವು {course} ಪೂರ್ಣಗೊಳಿಸಿದ್ದೀರಿ",
+    "graduatedYouKeep": "ನಿಮ್ಮ ಮಟ್ಟ, ನಕ್ಷತ್ರಗಳು ಮತ್ತು ಶಬ್ದಕೋಶ ನಿಮ್ಮಲ್ಲೇ ಇರುತ್ತವೆ. ಈ ಕೋರ್ಸ್‌ನ ಚಾಟ್‌ಗಳನ್ನು ನೀವು ಈಗಲೂ ಓದಬಹುದು.",
+    "graduatedYouCanNow": "ಈಗ ನೀವು ಪಟ್ಟಿ ಮಾಡಲಾದ ಕೋರ್ಸ್‌ಗಳಿಗೆ ಸೇರಬಹುದು ಮತ್ತು ನಿಮ್ಮ ಸ್ವಂತ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಬಹುದು.",
+    "protectedInCourse": "ಈ ಕೋರ್ಸ್‌ನಲ್ಲಿ",
+    "protectedOutsideCourse": "ಈ ಕೋರ್ಸ್‌ನ ಹೊರಗೆ",
+    "protectedCourseChatsControl": "ಕೋರ್ಸ್ ಚಾಟ್‌ಗಳು ಮತ್ತು ಸೆಷನ್‌ಗಳು",
+    "protectedOtherCoursesControl": "ಇತರ ಕೋರ್ಸ್‌ಗಳಿಗೆ ಸೇರುವುದು"
 }

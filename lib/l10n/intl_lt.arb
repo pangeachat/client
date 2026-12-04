@@ -10802,5 +10802,12 @@
     "protectedAskedToManage": "Jūsų mokytojas paprašė valdyti jūsų paskyrą {course} kurse",
     "protectedDeclineLeaves": "Jei atsisakysite, paliksite {course} kursą.",
     "managedByCourse": "Valdo {course}",
-    "graduatedTitle": "Baigėte"
+    "graduatedTitle": "Baigėte",
+    "graduatedFromCourse": "Baigėte kursą {course}",
+    "graduatedYouKeep": "Išsaugote savo lygį, žvaigždes ir žodyną. Šio kurso pokalbius vis dar galite skaityti.",
+    "graduatedYouCanNow": "Dabar galite prisijungti prie viešų kursų ir keisti savo nustatymus.",
+    "protectedInCourse": "Šiame kurse",
+    "protectedOutsideCourse": "Už šio kurso ribų",
+    "protectedCourseChatsControl": "Kurso pokalbiai ir sesijos",
+    "protectedOtherCoursesControl": "Prisijungimas prie kitų kursų"
 }

@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Guru anda meminta untuk mengurus akaun anda dalam {course}",
     "protectedDeclineLeaves": "Jika anda menolak, anda akan meninggalkan {course}.",
     "managedByCourse": "Dikelola oleh {course}",
-    "graduatedTitle": "Tamat Pengajian"
+    "graduatedTitle": "Tamat Pengajian",
+    "graduatedFromCourse": "Anda telah tamat {course}",
+    "graduatedYouKeep": "Anda mengekalkan tahap, bintang dan kosa kata anda. Anda masih boleh membaca sembang kursus ini.",
+    "graduatedYouCanNow": "Kini anda boleh menyertai kursus tersenarai dan menukar tetapan anda sendiri.",
+    "protectedInCourse": "Dalam kursus ini",
+    "protectedOutsideCourse": "Di luar kursus ini",
+    "protectedCourseChatsControl": "Sembang dan sesi kursus",
+    "protectedOtherCoursesControl": "Menyertai kursus lain"
 }

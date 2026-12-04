@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Læreren din ba om å administrere kontoen din i {course}",
     "protectedDeclineLeaves": "Hvis du avslår, forlater du {course}.",
     "managedByCourse": "Administrert av {course}",
-    "graduatedTitle": "Fullført"
+    "graduatedTitle": "Fullført",
+    "graduatedFromCourse": "Du har fullført {course}",
+    "graduatedYouKeep": "Du beholder nivået, stjernene og ordforrådet ditt. Du kan fortsatt lese chattene i dette kurset.",
+    "graduatedYouCanNow": "Nå kan du bli med i offentlige kurs og endre dine egne innstillinger.",
+    "protectedInCourse": "I dette kurset",
+    "protectedOutsideCourse": "Utenfor dette kurset",
+    "protectedCourseChatsControl": "Kurschatter og økter",
+    "protectedOtherCoursesControl": "Bli med i andre kurs"
 }

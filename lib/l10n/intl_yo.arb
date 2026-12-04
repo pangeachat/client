@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Olùkọ́ rẹ béèrè láti ṣakoso àkọọlẹ rẹ ní {course}",
     "protectedDeclineLeaves": "Tí o bá kọ̀, o óò fi {course} sílẹ̀.",
     "managedByCourse": "Ti {course} n ṣakoso",
-    "graduatedTitle": "Kẹ́kọ̀ọ́ Yege"
+    "graduatedTitle": "Kẹ́kọ̀ọ́ Yege",
+    "graduatedFromCourse": "O ti parí {course}",
+    "graduatedYouKeep": "O ń tọ́jú ìpele rẹ, àwọn ìràwọ̀ rẹ àti àwọn ọ̀rọ̀ rẹ. O ṣì lè ka àwọn ìjíròrò ẹ̀kọ́ yìí.",
+    "graduatedYouCanNow": "Ní báyìí o lè darapọ̀ mọ́ àwọn ẹ̀kọ́ tí a ṣe àkójọ wọn kí o sì yí àwọn ètò rẹ padà fúnra rẹ.",
+    "protectedInCourse": "Nínú ẹ̀kọ́ yìí",
+    "protectedOutsideCourse": "Lẹ́yìn òde ẹ̀kọ́ yìí",
+    "protectedCourseChatsControl": "Àwọn ìjíròrò àti ìpàdé ẹ̀kọ́",
+    "protectedOtherCoursesControl": "Dídarapọ̀ mọ́ àwọn ẹ̀kọ́ míì"
 }

@@ -2549,5 +2549,12 @@
     "protectedAskedToManage": "Таны багш таны бүртгэлийг {course} дотор удирдахыг хүссэн байна",
     "protectedDeclineLeaves": "Хэрэв та татгалзвал, та {course}-ийг орхих болно.",
     "managedByCourse": "{course}-ээр удирдуулсан",
-    "graduatedTitle": "Төгссөн"
+    "graduatedTitle": "Төгссөн",
+    "graduatedFromCourse": "Та {course}-ийг төгслөө",
+    "graduatedYouKeep": "Таны түвшин, од, үгсийн сан хэвээр үлдэнэ. Энэ хичээлийн чатыг одоо ч уншиж болно.",
+    "graduatedYouCanNow": "Одоо та жагсаалтад байгаа хичээлүүдэд нэгдэж, өөрийн тохиргоогоо өөрчилж болно.",
+    "protectedInCourse": "Энэ хичээлд",
+    "protectedOutsideCourse": "Энэ хичээлээс гадна",
+    "protectedCourseChatsControl": "Хичээлийн чат ба хуралдаанууд",
+    "protectedOtherCoursesControl": "Бусад хичээлд нэгдэх"
 }
