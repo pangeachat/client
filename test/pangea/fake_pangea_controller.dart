@@ -33,8 +33,8 @@ class FakePangeaController implements PangeaController {
   @override
   final SubscriptionController subscriptionController;
 
-  /// [analyticsProfiles] serves a public analytics profile per user id — the
-  /// participant cards read these; anyone absent gets an empty profile.
+  /// [analyticsProfiles] serves a public analytics profile per user id; anyone
+  /// absent gets an empty profile.
   /// [subscribed] answers `subscriptionController.showSubscriptionGatedContent`
   /// -- true by default, matching what the REAL controller answers before its
   /// own state resolves (`SubscriptionLoading`), so a test that never mentions
@@ -185,8 +185,8 @@ class _FakeUserController implements UserController {
   @override
   Future<PublicProfileModel?> getPublicProfile(String userId) async => null;
 
-  /// The real controller answers an empty profile for a user with none, and
-  /// the member loader stores the result, so this must never be null.
+  /// The real controller answers an empty profile for a user with none, so
+  /// this must never be null.
   @override
   Future<AnalyticsProfileModel> getPublicAnalyticsProfile(
     String userId,
