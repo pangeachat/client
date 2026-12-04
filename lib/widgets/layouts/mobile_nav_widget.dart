@@ -347,6 +347,11 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
         oldWidget.cavityChild != null && widget.cavityChild == null;
     final keyChanged =
         widget.cavityChild != null && oldWidget.cavityKey != widget.cavityKey;
+    // A course and its own pages (Invite, Edit) share a key, but only the
+    // course has a visible small height.
+    final peekChanged =
+        widget.cavityChild != null &&
+        oldWidget.cavityDefaultsToPeek != widget.cavityDefaultsToPeek;
 
     // Forget a course's remembered height exactly when the course CONTEXT leaves
     // it — i.e. World or choosing a different course, the only two things that
@@ -371,7 +376,7 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
       });
       _fullLatched = false;
       _publishExpanded();
-    } else if (openedNow || keyChanged) {
+    } else if (openedNow || keyChanged || peekChanged) {
       final restored = _restoreHeight();
       setState(() => _restState = restored);
       _fullLatched = restored == NavCavityHeight.full;
@@ -433,7 +438,15 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
     if (!widget.rememberHeight) return _defaultHeight();
     final key = widget.cavityKey;
     if (key == null) return NavCavityHeight.collapsed;
-    return MobileNavWidget._heightByKey[key] ?? _defaultHeight();
+    final remembered = MobileNavWidget._heightByKey[key];
+    // Collapsed is the course's small height; its pages have none, so there it
+    // would open them at 0px.
+    if (remembered == null ||
+        (remembered == NavCavityHeight.collapsed &&
+            !widget.cavityDefaultsToPeek)) {
+      return _defaultHeight();
+    }
+    return remembered;
   }
 
   NavCavityHeight _defaultHeight() {
