@@ -10015,7 +10015,7 @@
     "protectedRefusedMessages": "Je docent heeft berichten uitgeschakeld.",
     "protectedRefusedCalls": "Je docent heeft oproepen uitgeschakeld.",
     "protectedRefusedCourseChats": "Je docent heeft cursuschats en -sessies uitgeschakeld.",
-    "courseChatsTurnedOff": "Je docent heeft cursuschats voorlopig uitgeschakeld. Ze komen terug wanneer je docent ze inschakelt of wanneer je afstudeert.",
+    "courseChatsTurnedOff": "Je docent heeft de cursuschats uitgezet. Ze blijven vergrendeld tot je docent ze weer aanzet of je de cursus afrondt.",
     "protectedRefusedTheirMessages": "De docent van deze persoon heeft berichten uitgeschakeld.",
     "protectedRefusedTheirCalls": "De docent van deze persoon heeft oproepen uitgeschakeld.",
     "protectedRefusedTheirCourseChats": "De docent van deze persoon heeft cursuschats en -sessies uitgeschakeld.",
@@ -10026,5 +10026,13 @@
     "managedByCourse": "Beheerd door {course}",
     "graduatedTitle": "Afgestudeerd",
     "sessionFinished": "Te laat! Deze activiteit is afgelopen.",
-    "scanQrCodeCameraDenied": "Pangea Chat kan uw camera niet gebruiken. Typ uw code in, of sta cameratoegang toe in de instellingen van uw telefoon."
+    "scanQrCodeCameraDenied": "Pangea Chat kan uw camera niet gebruiken. Typ uw code in, of sta cameratoegang toe in de instellingen van uw telefoon.",
+    "graduatedFromCourse": "Je hebt {course} afgerond",
+    "graduatedYouKeep": "Je houdt je niveau, sterren en woordenschat. Je kunt de chats van deze cursus nog steeds lezen.",
+    "graduatedYouCanNow": "Je kunt nu deelnemen aan openbare cursussen en je eigen instellingen wijzigen.",
+    "protectedInCourse": "In deze cursus",
+    "protectedOutsideCourse": "Buiten deze cursus",
+    "protectedCourseChatsControl": "Cursuschats en sessies",
+    "protectedOtherCoursesControl": "Deelnemen aan andere cursussen",
+    "graduatedNextCanDo": "Ga naar je volgende {canDo}"
 }

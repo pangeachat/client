@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Kennarinn þinn hefur slökkt á skilaboðum.",
     "protectedRefusedCalls": "Kennarinn þinn hefur slökkt á símtölum.",
     "protectedRefusedCourseChats": "Kennarinn þinn hefur slökkt á spjalli og tímum námskeiðsins.",
-    "courseChatsTurnedOff": "Kennarinn þinn hefur slökkt á spjalli námskeiðsins í bili. Það verður aftur í boði þegar kennarinn þinn kveikir á því eða þú útskrifast.",
+    "courseChatsTurnedOff": "Kennarinn þinn hefur slökkt á spjalli námskeiðsins. Það er læst þar til kennarinn kveikir á því eða þú lýkur námskeiðinu.",
     "protectedRefusedTheirMessages": "Kennari þessarar persónu hefur slökkt á skilaboðum.",
     "protectedRefusedTheirCalls": "Kennari þessarar persónu hefur slökkt á símtölum.",
     "protectedRefusedTheirCourseChats": "Kennari þessarar persónu hefur slökkt á spjalli og tímum námskeiðsins.",
@@ -2551,5 +2551,13 @@
     "managedByCourse": "Stjórnað af {course}",
     "graduatedTitle": "Útskrifaður",
     "sessionFinished": "Of seint! Þessari virkni er lokið.",
-    "scanQrCodeCameraDenied": "Pangea Chat getur ekki notað myndavélina þína. Sláðu inn kóðann þinn í staðinn, eða leyfðu aðgang að myndavélinni í stillingum símans þíns."
+    "scanQrCodeCameraDenied": "Pangea Chat getur ekki notað myndavélina þína. Sláðu inn kóðann þinn í staðinn, eða leyfðu aðgang að myndavélinni í stillingum símans þíns.",
+    "graduatedFromCourse": "Þú hefur lokið {course}",
+    "graduatedYouKeep": "Þú heldur stiginu þínu, stjörnunum og orðaforðanum. Þú getur enn lesið spjall þessa námskeiðs.",
+    "graduatedYouCanNow": "Nú geturðu skráð þig í opin námskeið og breytt þínum eigin stillingum.",
+    "protectedInCourse": "Í þessu námskeiði",
+    "protectedOutsideCourse": "Utan þessa námskeiðs",
+    "protectedCourseChatsControl": "Spjall og lotur námskeiðsins",
+    "protectedOtherCoursesControl": "Að skrá sig í önnur námskeið",
+    "graduatedNextCanDo": "Fara í næsta {canDo}"
 }

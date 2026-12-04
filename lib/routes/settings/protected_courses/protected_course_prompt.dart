@@ -2,10 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import 'package:collection/collection.dart';
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/navigation/route_facts.dart';
+import 'package:fluffychat/features/navigation/token_params/add_course_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/protected_courses/course_chats_notice_repo.dart';
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
@@ -15,7 +17,9 @@ import 'package:fluffychat/features/tutorials/tutorial_seen_backfill.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/open_dialogs.dart';
+import 'package:fluffychat/pangea/spaces/public_course_extension.dart';
 import 'package:fluffychat/pangea/spaces/space_gone_gate.dart';
+import 'package:fluffychat/routes/settings/protected_courses/graduation_sheet.dart';
 import 'package:fluffychat/routes/settings/protected_courses/protected_course_name.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
@@ -106,8 +110,8 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
     final userId = client.userID!;
     final status = ProtectedCourseStatusStore.instance.statusOf(userId);
     if (status == null) return;
-    // Read from the state, not from the leaves the turn-off made, so a turn-off
-    // that happened while the app was closed is told too.
+    // Read from the controls, not from any room event, so a turn-off that
+    // happened while the app was closed is told too.
     if (status.courseChatsAllowed == false && status.managedBy.isNotEmpty) {
       _courseChatsTurnedOff();
     } else if (status.courseChatsAllowed == true || status.managedBy.isEmpty) {
@@ -143,8 +147,8 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
 
   final List<Future<void> Function()> _steps = [];
 
-  /// Once per turn-off: the teacher's turn-off takes the student out of the
-  /// course's chats, and they are told once. Marked told only as the dialog
+  /// Once per turn-off: the teacher's turn-off locks the course's chats,
+  /// which the student stays in, and they are told once. Marked told only as the dialog
   /// opens, so an app closed while it waited tells them next time.
   Future<void> _courseChatsTurnedOff() async {
     final userId = _client?.userID;
@@ -223,18 +227,58 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
     if (!mounted || !_stillPending(client, roomId, (s) => s.graduations)) {
       return;
     }
-    final l10n = L10n.of(context);
-    final result = await showOkAlertDialog(
-      context: context,
-      title: l10n.graduatedTitle,
-      message: name,
-      okLabel: l10n.continueText,
+    final listed = await _listedCourseInLanguage(client);
+    if (!mounted) return;
+    final choice = await GraduationSheet.show(
+      context,
+      courseName: name,
+      listedCourse: listed,
     );
-    if (result != OkCancelResult.ok || !mounted) return;
-    await showFutureLoadingDialog(
+    if (choice == null || !mounted) return;
+    final seen = await showFutureLoadingDialog(
       context: context,
       future: () => client.markGraduationSeen(roomId),
     );
+    if (seen.isError || !mounted) return;
+    final router = GoRouter.maybeOf(context);
+    if (router == null) return;
+    final here = router.routeInformationProvider.value.uri;
+    switch (choice) {
+      case FindCourseChoice(:final course):
+        final language = MatrixState.pangeaController.userController.userL2Code;
+        router.go(
+          WorkspaceNav.openAddCoursePage(
+            here,
+            AddCourseSubpageEnum.browse,
+            previewRoomId: course?.room.roomId,
+            initialLanguageFilter: language,
+            allLanguagesFilter: language == null,
+          ),
+        );
+      case ContinueCourseChoice():
+        router.go(WorkspaceNav.openCourse(here, roomId));
+    }
+  }
+
+  /// A listed course in the graduate's language they are not in, for the
+  /// graduation's next step; null when none is listed or the read fails, and
+  /// the step opens the listed courses instead.
+  Future<PublicCoursesChunk?> _listedCourseInLanguage(Client client) async {
+    final language = MatrixState.pangeaController.userController.userL2Code;
+    if (language == null) return null;
+    try {
+      final listed = await client.requestPublicCourses(
+        limit: 10,
+        targetLanguage: language,
+      );
+      return listed.courses.firstWhereOrNull(
+        (c) => client.getRoomById(c.room.roomId)?.membership != Membership.join,
+      );
+    } catch (e, s) {
+      // The step falls back to the listed courses; the failure is reported.
+      ErrorHandler.logError(e: e, s: s, data: {'language': language});
+      return null;
+    }
   }
 
   Future<void> _asked(Client client, String roomId, String name) async {

@@ -10012,7 +10012,7 @@
     "protectedRefusedMessages": "Sinu õpetaja on sõnumid välja lülitanud.",
     "protectedRefusedCalls": "Sinu õpetaja on kõned välja lülitanud.",
     "protectedRefusedCourseChats": "Sinu õpetaja on kursuse vestlused ja sessioonid välja lülitanud.",
-    "courseChatsTurnedOff": "Sinu õpetaja on kursuse vestlused praegu välja lülitanud. Need tulevad tagasi, kui õpetaja need sisse lülitab või sa lõpetad kursuse.",
+    "courseChatsTurnedOff": "Sinu õpetaja on kursuse vestlused välja lülitanud. Need on lukus, kuni õpetaja need sisse lülitab või sa kursuse lõpetad.",
     "protectedRefusedTheirMessages": "Selle inimese õpetaja on sõnumid välja lülitanud.",
     "protectedRefusedTheirCalls": "Selle inimese õpetaja on kõned välja lülitanud.",
     "protectedRefusedTheirCourseChats": "Selle inimese õpetaja on kursuse vestlused ja sessioonid välja lülitanud.",
@@ -10023,5 +10023,13 @@
     "managedByCourse": "Haldab {course}",
     "graduatedTitle": "Lõpetanud",
     "sessionFinished": "Liiga hilja! See tegevus on lõppenud.",
-    "scanQrCodeCameraDenied": "Pangea Chat ei saa teie kaamerat kasutada. Sisestage kood käsitsi või lubage kaamera juurdepääs telefoni seadetes."
+    "scanQrCodeCameraDenied": "Pangea Chat ei saa teie kaamerat kasutada. Sisestage kood käsitsi või lubage kaamera juurdepääs telefoni seadetes.",
+    "graduatedFromCourse": "Oled kursuse {course} lõpetanud",
+    "graduatedYouKeep": "Sinu tase, tähed ja sõnavara jäävad alles. Selle kursuse vestlusi saad endiselt lugeda.",
+    "graduatedYouCanNow": "Nüüd saad liituda avalike kursustega ja muuta oma seadeid.",
+    "protectedInCourse": "Selles kursuses",
+    "protectedOutsideCourse": "Väljaspool seda kursust",
+    "protectedCourseChatsControl": "Kursuse vestlused ja sessioonid",
+    "protectedOtherCoursesControl": "Teiste kursustega liitumine",
+    "graduatedNextCanDo": "Mine järgmise {canDo} juurde"
 }

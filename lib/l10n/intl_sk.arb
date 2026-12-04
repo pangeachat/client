@@ -10957,7 +10957,7 @@
     "protectedRefusedMessages": "Váš učiteľ vypol správy.",
     "protectedRefusedCalls": "Váš učiteľ vypol hovory.",
     "protectedRefusedCourseChats": "Váš učiteľ vypol chaty a stretnutia v kurze.",
-    "courseChatsTurnedOff": "Váš učiteľ momentálne vypol chaty v kurze. Znova sa zapnú, keď ich učiteľ zapne alebo keď úspešne ukončíte kurz.",
+    "courseChatsTurnedOff": "Váš učiteľ vypol konverzácie kurzu. Zostanú zamknuté, kým ich učiteľ nezapne alebo kým kurz neabsolvujete.",
     "protectedRefusedTheirMessages": "Učiteľ tejto osoby vypol správy.",
     "protectedRefusedTheirCalls": "Učiteľ tejto osoby vypol hovory.",
     "protectedRefusedTheirCourseChats": "Učiteľ tejto osoby vypol chaty a stretnutia v kurze.",
@@ -10968,5 +10968,13 @@
     "managedByCourse": "Spravuje kurz {course}",
     "graduatedTitle": "Absolvované",
     "sessionFinished": "Príliš neskoro! Táto aktivita sa skončila.",
-    "scanQrCodeCameraDenied": "Pangea Chat nemôže používať váš fotoaparát. Zadajte kód namiesto toho, alebo povoľte prístup k fotoaparátu v nastaveniach telefónu."
+    "scanQrCodeCameraDenied": "Pangea Chat nemôže používať váš fotoaparát. Zadajte kód namiesto toho, alebo povoľte prístup k fotoaparátu v nastaveniach telefónu.",
+    "graduatedFromCourse": "Absolvovali ste kurz {course}",
+    "graduatedYouKeep": "Ponechávate si svoju úroveň, hviezdy a slovnú zásobu. Konverzácie tohto kurzu si môžete naďalej čítať.",
+    "graduatedYouCanNow": "Teraz sa môžete pridávať k verejným kurzom a meniť vlastné nastavenia.",
+    "protectedInCourse": "V tomto kurze",
+    "protectedOutsideCourse": "Mimo tohto kurzu",
+    "protectedCourseChatsControl": "Konverzácie a lekcie kurzu",
+    "protectedOtherCoursesControl": "Pridávanie sa k ďalším kurzom",
+    "graduatedNextCanDo": "Prejsť na ďalší {canDo}"
 }

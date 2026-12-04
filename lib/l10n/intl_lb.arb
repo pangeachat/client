@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Äre Léierpersonal huet Messagen ausgeschalt.",
     "protectedRefusedCalls": "Äre Léierpersonal huet Uriff ausgeschalt.",
     "protectedRefusedCourseChats": "Äre Léierpersonal huet Cours-Chats a Sessiounen ausgeschalt.",
-    "courseChatsTurnedOff": "Äre Léierpersonal huet d'Cours-Chats fir de Moment ausgeschalt. Si kommen erëm, wann Äre Léierpersonal se aschalt oder Dir Äre Cours ofgeschloss hutt.",
+    "courseChatsTurnedOff": "Däin Enseignant huet d'Coursechats ausgeschalt. Si bleiwe gespaart, bis däin Enseignant se nees aschalt oder du de Cours ofschléiss.",
     "protectedRefusedTheirMessages": "De Léierpersonal vun dëser Persoun huet Messagen ausgeschalt.",
     "protectedRefusedTheirCalls": "De Léierpersonal vun dëser Persoun huet Uriff ausgeschalt.",
     "protectedRefusedTheirCourseChats": "De Léierpersonal vun dëser Persoun huet Cours-Chats a Sessiounen ausgeschalt.",
@@ -2551,5 +2551,13 @@
     "managedByCourse": "Verwaltet vum {course}",
     "graduatedTitle": "Ofgeschloss",
     "sessionFinished": "Ze spéit! Dës Aktivitéit ass eriwwer.",
-    "scanQrCodeCameraDenied": "Pangea Chat kann Är Kamera net benotzen. Gitt Äre Code amplaz an, oder erlaabt de Kamerazougang an den Astellunge vun Ärem Telefon."
+    "scanQrCodeCameraDenied": "Pangea Chat kann Är Kamera net benotzen. Gitt Äre Code amplaz an, oder erlaabt de Kamerazougang an den Astellunge vun Ärem Telefon.",
+    "graduatedFromCourse": "Du hues {course} ofgeschloss",
+    "graduatedYouKeep": "Du behäls däin Niveau, deng Stären an däi Vokabulär. D'Chats vun dësem Cours kanns de nach ëmmer liesen.",
+    "graduatedYouCanNow": "Elo kanns de ëffentleche Coursen bäitrieden an deng eegen Astellungen änneren.",
+    "protectedInCourse": "An dësem Cours",
+    "protectedOutsideCourse": "Ausserhalb vun dësem Cours",
+    "protectedCourseChatsControl": "Coursechats a Sessiounen",
+    "protectedOtherCoursesControl": "Aneren Coursen bäitrieden",
+    "graduatedNextCanDo": "Op däin nächsten {canDo}"
 }

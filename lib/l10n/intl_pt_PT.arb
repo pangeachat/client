@@ -10929,7 +10929,7 @@
     "protectedRefusedMessages": "O seu professor desativou as mensagens.",
     "protectedRefusedCalls": "O seu professor desativou as chamadas.",
     "protectedRefusedCourseChats": "O seu professor desativou os chats e sessões do curso.",
-    "courseChatsTurnedOff": "O seu professor desativou os chats do curso por agora. Voltarão a estar disponíveis quando o seu professor os ativar ou quando terminar o curso.",
+    "courseChatsTurnedOff": "O teu professor desativou os chats do curso. Ficam bloqueados até o teu professor os ativar ou concluíres o curso.",
     "protectedRefusedTheirMessages": "O professor desta pessoa desativou as mensagens.",
     "protectedRefusedTheirCalls": "O professor desta pessoa desativou as chamadas.",
     "protectedRefusedTheirCourseChats": "O professor desta pessoa desativou os chats e sessões do curso.",
@@ -10940,5 +10940,13 @@
     "managedByCourse": "Gerido por {course}",
     "graduatedTitle": "Concluído",
     "sessionFinished": "Demasiado tarde! Esta atividade terminou.",
-    "scanQrCodeCameraDenied": "O Pangea Chat não consegue usar a sua câmara. Em vez disso, digite o seu código ou permita o acesso à câmara nas definições do seu telemóvel."
+    "scanQrCodeCameraDenied": "O Pangea Chat não consegue usar a sua câmara. Em vez disso, digite o seu código ou permita o acesso à câmara nas definições do seu telemóvel.",
+    "graduatedFromCourse": "Concluíste {course}",
+    "graduatedYouKeep": "Manténs o teu nível, as tuas estrelas e o teu vocabulário. Ainda podes ler os chats deste curso.",
+    "graduatedYouCanNow": "Agora podes aderir a cursos públicos e alterar as tuas próprias definições.",
+    "protectedInCourse": "Neste curso",
+    "protectedOutsideCourse": "Fora deste curso",
+    "protectedCourseChatsControl": "Chats e sessões do curso",
+    "protectedOtherCoursesControl": "Aderir a outros cursos",
+    "graduatedNextCanDo": "Ir para o teu próximo {canDo}"
 }

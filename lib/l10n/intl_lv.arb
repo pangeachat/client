@@ -10015,7 +10015,7 @@
     "protectedRefusedMessages": "Jūsu skolotājs ir izslēdzis ziņojumus.",
     "protectedRefusedCalls": "Jūsu skolotājs ir izslēdzis zvanus.",
     "protectedRefusedCourseChats": "Jūsu skolotājs ir izslēdzis kursu tērzēšanu un sesijas.",
-    "courseChatsTurnedOff": "Jūsu skolotājs pagaidām ir izslēdzis kursu tērzēšanu. Tās atkal būs pieejamas, kad skolotājs tās ieslēgs vai jūs pabeigsiet kursu.",
+    "courseChatsTurnedOff": "Jūsu skolotājs ir izslēdzis kursa tērzēšanas. Tās ir bloķētas, līdz skolotājs tās ieslēgs vai jūs pabeigsiet kursu.",
     "protectedRefusedTheirMessages": "Šīs personas skolotājs ir izslēdzis ziņojumus.",
     "protectedRefusedTheirCalls": "Šīs personas skolotājs ir izslēdzis zvanus.",
     "protectedRefusedTheirCourseChats": "Šīs personas skolotājs ir izslēdzis kursu tērzēšanu un sesijas.",
@@ -10026,5 +10026,13 @@
     "managedByCourse": "Pārvalda {course}",
     "graduatedTitle": "Absolvējis",
     "sessionFinished": "Par vēlu! Šī aktivitāte ir beigusies.",
-    "scanQrCodeCameraDenied": "Pangea Chat nevar izmantot jūsu kameru. Tā vietā ievadiet kodu vai atļaujiet piekļuvi kamerai tālruņa iestatījumos."
+    "scanQrCodeCameraDenied": "Pangea Chat nevar izmantot jūsu kameru. Tā vietā ievadiet kodu vai atļaujiet piekļuvi kamerai tālruņa iestatījumos.",
+    "graduatedFromCourse": "Jūs pabeidzāt kursu {course}",
+    "graduatedYouKeep": "Jūs saglabājat savu līmeni, zvaigznes un vārdu krājumu. Šī kursa tērzēšanas joprojām varat lasīt.",
+    "graduatedYouCanNow": "Tagad varat pievienoties publiskiem kursiem un mainīt savus iestatījumus.",
+    "protectedInCourse": "Šajā kursā",
+    "protectedOutsideCourse": "Ārpus šī kursa",
+    "protectedCourseChatsControl": "Kursa tērzēšanas un sesijas",
+    "protectedOtherCoursesControl": "Pievienošanās citiem kursiem",
+    "graduatedNextCanDo": "Doties uz nākamo {canDo}"
 }

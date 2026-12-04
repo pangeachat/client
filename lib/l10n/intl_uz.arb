@@ -10019,7 +10019,7 @@
     "protectedRefusedMessages": "Oʻqituvchingiz xabarlarni oʻchirib qoʻydi.",
     "protectedRefusedCalls": "Oʻqituvchingiz qoʻngʻiroqlarni oʻchirib qoʻydi.",
     "protectedRefusedCourseChats": "Oʻqituvchingiz kurs chatlari va mashgʻulotlarini oʻchirib qoʻydi.",
-    "courseChatsTurnedOff": "Oʻqituvchingiz hozircha kurs chatlarini oʻchirib qoʻydi. Ular oʻqituvchingiz yoqsa yoki siz bitirganingizda qaytadi.",
+    "courseChatsTurnedOff": "O‘qituvchingiz kurs suhbatlarini o‘chirib qo‘ydi. O‘qituvchingiz ularni yoqmaguncha yoki siz kursni tamomlamaguningizcha ular qulflangan bo‘ladi.",
     "protectedRefusedTheirMessages": "Bu shaxsning oʻqituvchisi xabarlarni oʻchirib qoʻydi.",
     "protectedRefusedTheirCalls": "Bu shaxsning oʻqituvchisi qoʻngʻiroqlarni oʻchirib qoʻydi.",
     "protectedRefusedTheirCourseChats": "Bu shaxsning oʻqituvchisi kurs chatlari va mashgʻulotlarini oʻchirib qoʻydi.",
@@ -10030,5 +10030,13 @@
     "managedByCourse": "{course} tomonidan boshqariladi",
     "graduatedTitle": "Bitirgan",
     "sessionFinished": "Juda kech! Bu mashg'ulot tugadi.",
-    "scanQrCodeCameraDenied": "Pangea Chat kamerangizdan foydalana olmaydi. Buning oʻrniga kodingizni tering yoki telefoningiz sozlamalarida kamera ruxsatini bering."
+    "scanQrCodeCameraDenied": "Pangea Chat kamerangizdan foydalana olmaydi. Buning oʻrniga kodingizni tering yoki telefoningiz sozlamalarida kamera ruxsatini bering.",
+    "graduatedFromCourse": "Siz {course} kursini tamomladingiz",
+    "graduatedYouKeep": "Darajangiz, yulduzlaringiz va lug‘atingiz o‘zingizda qoladi. Bu kurs suhbatlarini hamon o‘qishingiz mumkin.",
+    "graduatedYouCanNow": "Endi ro‘yxatdagi kurslarga qo‘shilishingiz va o‘z sozlamalaringizni o‘zgartirishingiz mumkin.",
+    "protectedInCourse": "Bu kursda",
+    "protectedOutsideCourse": "Bu kursdan tashqarida",
+    "protectedCourseChatsControl": "Kurs suhbatlari va mashg‘ulotlari",
+    "protectedOtherCoursesControl": "Boshqa kurslarga qo‘shilish",
+    "graduatedNextCanDo": "Keyingi {canDo} maqsadingizga o‘ting"
 }

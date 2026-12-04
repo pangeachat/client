@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Malaminka/Malaminka ya/ta kashe saƙonni.",
     "protectedRefusedCalls": "Malaminka/Malaminka ya/ta kashe kira.",
     "protectedRefusedCourseChats": "Malaminka/Malaminka ya/ta kashe taɗi da zaman kwas.",
-    "courseChatsTurnedOff": "Malaminka/Malaminka ya/ta kashe taɗi na kwas a yanzu. Za su dawo idan malaminka/malaminka ya/ta kunna su ko kuma ka/ki kammala karatunka/karatunki.",
+    "courseChatsTurnedOff": "Malaminku ya kashe tattaunawar kwas. Za su kasance a kulle har sai malaminku ya kunna su ko kun kammala.",
     "protectedRefusedTheirMessages": "Malamin wannan mutumin/mutumiyar ya/ta kashe saƙonni.",
     "protectedRefusedTheirCalls": "Malamin wannan mutumin/mutumiyar ya/ta kashe kira.",
     "protectedRefusedTheirCourseChats": "Malamin wannan mutumin/mutumiyar ya/ta kashe taɗi da zaman kwas.",
@@ -2551,5 +2551,13 @@
     "managedByCourse": "An sarrafa shi ta {course}",
     "graduatedTitle": "An kammala karatu",
     "sessionFinished": "Ya yi latti! Wannan aikin ya ƙare.",
-    "scanQrCodeCameraDenied": "Pangea Chat ba zai iya amfani da kyamararka ba. Rubuta lambar ka a maimakon haka, ko kuma ka ba da damar shiga kyamara a cikin saitunan wayarka."
+    "scanQrCodeCameraDenied": "Pangea Chat ba zai iya amfani da kyamararka ba. Rubuta lambar ka a maimakon haka, ko kuma ka ba da damar shiga kyamara a cikin saitunan wayarka.",
+    "graduatedFromCourse": "Kun kammala {course}",
+    "graduatedYouKeep": "Kuna riƙe matakinku, taurarinku da kalmominku. Har yanzu kuna iya karanta tattaunawar wannan kwas.",
+    "graduatedYouCanNow": "Yanzu za ku iya shiga kwasa-kwasan da aka jera kuma ku canza saitunanku da kanku.",
+    "protectedInCourse": "A wannan kwas",
+    "protectedOutsideCourse": "A wajen wannan kwas",
+    "protectedCourseChatsControl": "Tattaunawa da zaman kwas",
+    "protectedOtherCoursesControl": "Shiga wasu kwasa-kwasai",
+    "graduatedNextCanDo": "Je zuwa {canDo} na gaba"
 }

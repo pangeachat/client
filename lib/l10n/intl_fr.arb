@@ -10367,7 +10367,7 @@
     "protectedRefusedMessages": "Votre professeur a désactivé les messages.",
     "protectedRefusedCalls": "Votre professeur a désactivé les appels.",
     "protectedRefusedCourseChats": "Votre professeur a désactivé les discussions et les sessions de cours.",
-    "courseChatsTurnedOff": "Votre professeur a désactivé les discussions de cours pour le moment. Elles reviendront lorsque votre professeur les réactivera ou que vous obtiendrez votre diplôme.",
+    "courseChatsTurnedOff": "Votre enseignant a désactivé les discussions du cours. Elles restent verrouillées jusqu'à ce qu'il les réactive ou que vous terminiez le cours.",
     "protectedRefusedTheirMessages": "Le professeur de cette personne a désactivé les messages.",
     "protectedRefusedTheirCalls": "Le professeur de cette personne a désactivé les appels.",
     "protectedRefusedTheirCourseChats": "Le professeur de cette personne a désactivé les discussions et les sessions de cours.",
@@ -10378,5 +10378,13 @@
     "managedByCourse": "Géré par {course}",
     "graduatedTitle": "Diplômé",
     "sessionFinished": "Trop tard ! Cette activité est terminée.",
-    "scanQrCodeCameraDenied": "Pangea Chat ne peut pas utiliser votre appareil photo. Saisissez votre code à la place ou autorisez l'accès à l'appareil photo dans les réglages de votre téléphone."
+    "scanQrCodeCameraDenied": "Pangea Chat ne peut pas utiliser votre appareil photo. Saisissez votre code à la place ou autorisez l'accès à l'appareil photo dans les réglages de votre téléphone.",
+    "graduatedFromCourse": "Vous avez terminé {course}",
+    "graduatedYouKeep": "Vous gardez votre niveau, vos étoiles et votre vocabulaire. Vous pouvez toujours lire les discussions de ce cours.",
+    "graduatedYouCanNow": "Vous pouvez maintenant rejoindre des cours publics et modifier vos propres paramètres.",
+    "protectedInCourse": "Dans ce cours",
+    "protectedOutsideCourse": "En dehors de ce cours",
+    "protectedCourseChatsControl": "Discussions et sessions du cours",
+    "protectedOtherCoursesControl": "Rejoindre d'autres cours",
+    "graduatedNextCanDo": "Passer à votre prochain {canDo}"
 }

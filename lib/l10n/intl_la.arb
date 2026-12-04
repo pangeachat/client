@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Magister tuus nuntios interclusit.",
     "protectedRefusedCalls": "Magister tuus vocat interclusit.",
     "protectedRefusedCourseChats": "Magister tuus sermones et sessiones cursus interclusit.",
-    "courseChatsTurnedOff": "Magister tuus sermones cursus ad tempus interclusit. Redibunt cum magister tuus eos iterum aperuerit aut tu gradum acceperis.",
+    "courseChatsTurnedOff": "Magister tuus colloquia cursus exstinxit. Clausa manent donec magister ea accendat aut gradum adipiscaris.",
     "protectedRefusedTheirMessages": "Magister huius personae nuntios interclusit.",
     "protectedRefusedTheirCalls": "Magister huius personae vocat interclusit.",
     "protectedRefusedTheirCourseChats": "Magister huius personae sermones et sessiones cursus interclusit.",
@@ -2551,5 +2551,13 @@
     "managedByCourse": "Administratur a {course}",
     "graduatedTitle": "Graduatus",
     "sessionFinished": "Sero! Haec actio perfecta est.",
-    "scanQrCodeCameraDenied": "Pangea Chat camera tua uti non potest. Codicem tuum potius inscribe, aut aditum camerae in uncinis telephoni tui permitte."
+    "scanQrCodeCameraDenied": "Pangea Chat camera tua uti non potest. Codicem tuum potius inscribe, aut aditum camerae in uncinis telephoni tui permitte.",
+    "graduatedFromCourse": "E {course} gradum adeptus es",
+    "graduatedYouKeep": "Gradum, stellas et vocabula tua retines. Colloquia huius cursus adhuc legere potes.",
+    "graduatedYouCanNow": "Nunc cursibus publicis te adiungere et optiones tuas mutare potes.",
+    "protectedInCourse": "In hoc cursu",
+    "protectedOutsideCourse": "Extra hunc cursum",
+    "protectedCourseChatsControl": "Colloquia et sessiones cursus",
+    "protectedOtherCoursesControl": "Aliis cursibus se adiungere",
+    "graduatedNextCanDo": "Ad proximum {canDo} perge"
 }

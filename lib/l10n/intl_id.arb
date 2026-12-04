@@ -10088,7 +10088,7 @@
     "protectedRefusedMessages": "Guru Anda telah menonaktifkan pesan.",
     "protectedRefusedCalls": "Guru Anda telah menonaktifkan panggilan.",
     "protectedRefusedCourseChats": "Guru Anda telah menonaktifkan obrolan dan sesi kursus.",
-    "courseChatsTurnedOff": "Guru Anda telah menonaktifkan obrolan kursus untuk saat ini. Obrolan akan kembali saat guru Anda mengaktifkannya atau Anda lulus.",
+    "courseChatsTurnedOff": "Gurumu telah menonaktifkan obrolan kursus. Obrolan itu terkunci sampai gurumu mengaktifkannya atau kamu lulus.",
     "protectedRefusedTheirMessages": "Guru orang ini telah menonaktifkan pesan.",
     "protectedRefusedTheirCalls": "Guru orang ini telah menonaktifkan panggilan.",
     "protectedRefusedTheirCourseChats": "Guru orang ini telah menonaktifkan obrolan dan sesi kursus.",
@@ -10099,5 +10099,13 @@
     "managedByCourse": "Dikelola oleh {course}",
     "graduatedTitle": "Lulus",
     "sessionFinished": "Terlambat! Aktivitas ini sudah selesai.",
-    "scanQrCodeCameraDenied": "Pangea Chat tidak dapat menggunakan kamera Anda. Ketik kode Anda, atau izinkan akses kamera di pengaturan ponsel Anda."
+    "scanQrCodeCameraDenied": "Pangea Chat tidak dapat menggunakan kamera Anda. Ketik kode Anda, atau izinkan akses kamera di pengaturan ponsel Anda.",
+    "graduatedFromCourse": "Kamu telah lulus dari {course}",
+    "graduatedYouKeep": "Level, bintang, dan kosakatamu tetap milikmu. Kamu masih bisa membaca obrolan kursus ini.",
+    "graduatedYouCanNow": "Sekarang kamu bisa bergabung dengan kursus yang terdaftar dan mengubah pengaturanmu sendiri.",
+    "protectedInCourse": "Di kursus ini",
+    "protectedOutsideCourse": "Di luar kursus ini",
+    "protectedCourseChatsControl": "Obrolan dan sesi kursus",
+    "protectedOtherCoursesControl": "Bergabung dengan kursus lain",
+    "graduatedNextCanDo": "Lanjut ke {canDo} berikutnya"
 }

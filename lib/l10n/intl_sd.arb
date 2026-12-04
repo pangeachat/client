@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "توهان جي استاد پيغام بند ڪري ڇڏيا آهن.",
     "protectedRefusedCalls": "توهان جي استاد ڪالون بند ڪري ڇڏيون آهن.",
     "protectedRefusedCourseChats": "توهان جي استاد ڪورس چيٽس ۽ سيشن بند ڪري ڇڏيا آهن.",
-    "courseChatsTurnedOff": "توهان جي استاد هن وقت لاءِ ڪورس چيٽس بند ڪري ڇڏيا آهن. اهي واپس ايندا جڏهن توهان جو استاد انهن کي آن ڪندو يا توهان گريجوئيٽ ٿيندا.",
+    "courseChatsTurnedOff": "توهان جي استاد ڪورس جون چيٽون بند ڪيون آهن. جيستائين استاد انهن کي چالو نه ڪري يا توهان فارغ نه ٿيو، اهي بند رهنديون.",
     "protectedRefusedTheirMessages": "هن شخص جي استاد پيغام بند ڪري ڇڏيا آهن.",
     "protectedRefusedTheirCalls": "هن شخص جي استاد ڪالون بند ڪري ڇڏيون آهن.",
     "protectedRefusedTheirCourseChats": "هن شخص جي استاد ڪورس چيٽس ۽ سيشن بند ڪري ڇڏيا آهن.",
@@ -2551,5 +2551,13 @@
     "managedByCourse": "{course} پاران منظم ڪيل",
     "graduatedTitle": "گريجوئيٽ ٿيل",
     "sessionFinished": "گهڻو دير ٿي وئي! هي سرگرمي ختم ٿي چڪي آهي.",
-    "scanQrCodeCameraDenied": "پينجيا چيٽ توهان جو ڪئميرا استعمال نٿو ڪري سگهي. ان جي بدران پنهنجو ڪوڊ ٽائپ ڪريو، يا پنهنجي فون جي سيٽنگز ۾ ڪئميرا تائين رسائي جي اجازت ڏيو."
+    "scanQrCodeCameraDenied": "پينجيا چيٽ توهان جو ڪئميرا استعمال نٿو ڪري سگهي. ان جي بدران پنهنجو ڪوڊ ٽائپ ڪريو، يا پنهنجي فون جي سيٽنگز ۾ ڪئميرا تائين رسائي جي اجازت ڏيو.",
+    "graduatedFromCourse": "توهان {course} مان فارغ ٿيا آهيو",
+    "graduatedYouKeep": "توهان جي سطح، تارا ۽ لفظ توهان وٽ ئي رهندا. توهان اڃا به هن ڪورس جون چيٽون پڙهي سگهو ٿا.",
+    "graduatedYouCanNow": "هاڻي توهان فهرست ۾ ڏنل ڪورسن ۾ شامل ٿي سگهو ٿا ۽ پنهنجون سيٽنگون بدلائي سگهو ٿا.",
+    "protectedInCourse": "هن ڪورس ۾",
+    "protectedOutsideCourse": "هن ڪورس کان ٻاهر",
+    "protectedCourseChatsControl": "ڪورس جون چيٽون ۽ سيشن",
+    "protectedOtherCoursesControl": "ٻين ڪورسن ۾ شامل ٿيڻ",
+    "graduatedNextCanDo": "پنهنجي ايندڙ {canDo} ڏانهن وڃو"
 }

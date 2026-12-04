@@ -1,14 +1,18 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import 'package:collection/collection.dart';
+
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/routes/settings/protected_courses/managed_by_sheet.dart';
 import 'package:fluffychat/routes/settings/protected_courses/protected_course_name.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 /// One settings line per Protected course managing the account, "Managed by
 /// Spanish 2", for as long as it is managed (managed-accounts.instructions.md).
+/// Tapping it shows who manages the account and what is on or off.
 /// Nothing shows for an account no course manages, or while the read is out.
 class ManagedByTiles extends StatefulWidget {
   const ManagedByTiles({super.key});
@@ -67,14 +71,31 @@ class _ManagedByTilesState extends State<ManagedByTiles> {
     }
   }
 
+  /// Who manages the account through [roomId] and what its controls allow,
+  /// read-only.
+  void _open(String roomId, String name) {
+    final client = Matrix.of(context).client;
+    ManagedBySheet.show(
+      context,
+      courseName: name,
+      course: client.getRoomById(roomId),
+      controls: _store
+          .statusOf(client.userID)
+          ?.courses
+          .firstWhereOrNull((c) => c.roomId == roomId),
+    );
+  }
+
   @override
   Widget build(BuildContext context) => Column(
     mainAxisSize: MainAxisSize.min,
     children: [
-      for (final name in _managedBy.values)
+      for (final MapEntry(key: roomId, value: name) in _managedBy.entries)
         ListTile(
           leading: const Icon(Icons.shield_outlined),
           title: Text(managedByLabel(L10n.of(context), name)),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => _open(roomId, name),
         ),
     ],
   );

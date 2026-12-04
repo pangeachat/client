@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Koj tus xibfwb tau kaw kev xa xov lawm.",
     "protectedRefusedCalls": "Koj tus xibfwb tau kaw kev hu lawm.",
     "protectedRefusedCourseChats": "Koj tus xibfwb tau kaw kev sib tham hauv chav kawm thiab kev sib tham lawm.",
-    "courseChatsTurnedOff": "Koj tus xibfwb tau kaw kev sib tham hauv chav kawm ib ntus. Lawv yuav rov qab los thaum koj tus xibfwb qhib dua los yog koj kawm tiav.",
+    "courseChatsTurnedOff": "Koj tus xib fwb tau kaw cov kev sib tham ntawm chav kawm. Lawv raug xauv kom txog thaum koj tus xib fwb qhib lawv los yog koj kawm tiav.",
     "protectedRefusedTheirMessages": "Tus neeg no tus xibfwb tau kaw kev xa xov lawm.",
     "protectedRefusedTheirCalls": "Tus neeg no tus xibfwb tau kaw kev hu lawm.",
     "protectedRefusedTheirCourseChats": "Tus neeg no tus xibfwb tau kaw kev sib tham hauv chav kawm thiab kev sib tham lawm.",
@@ -2551,5 +2551,13 @@
     "managedByCourse": "Tswj los ntawm {course}",
     "graduatedTitle": "Kawm tiav",
     "sessionFinished": "Lig dhau lawm! Qhov kev ua si no tau xaus lawm.",
-    "scanQrCodeCameraDenied": "Pangea Chat siv tsis tau koj lub koob yees duab. Sau koj tus lej es tsis txhob siv lub koob yees duab, los yog tso cai siv lub koob yees duab hauv koj lub xov tooj qhov chaw teeb tsa."
+    "scanQrCodeCameraDenied": "Pangea Chat siv tsis tau koj lub koob yees duab. Sau koj tus lej es tsis txhob siv lub koob yees duab, los yog tso cai siv lub koob yees duab hauv koj lub xov tooj qhov chaw teeb tsa.",
+    "graduatedFromCourse": "Koj tau kawm tiav ntawm {course}",
+    "graduatedYouKeep": "Koj tseem khaws tau koj qib, koj cov hnub qub thiab koj cov lus. Koj tseem nyeem tau cov kev sib tham ntawm chav kawm no.",
+    "graduatedYouCanNow": "Tam sim no koj koom tau cov chav kawm uas muaj npe thiab hloov tau koj tus kheej cov chaw teeb tsa.",
+    "protectedInCourse": "Hauv chav kawm no",
+    "protectedOutsideCourse": "Sab nraum chav kawm no",
+    "protectedCourseChatsControl": "Kev sib tham thiab cov sij hawm kawm",
+    "protectedOtherCoursesControl": "Koom lwm cov chav kawm",
+    "graduatedNextCanDo": "Mus rau koj qhov {canDo} tom ntej"
 }

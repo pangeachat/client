@@ -10644,7 +10644,7 @@
     "protectedRefusedMessages": "ครูของคุณปิดข้อความแล้ว",
     "protectedRefusedCalls": "ครูของคุณปิดการโทรแล้ว",
     "protectedRefusedCourseChats": "ครูของคุณปิดการแชทและเซสชันของคอร์สแล้ว",
-    "courseChatsTurnedOff": "ครูของคุณปิดการแชทของคอร์สไว้ชั่วคราว การแชทจะกลับมาเมื่อครูเปิดใช้งานหรือเมื่อคุณเรียนจบ",
+    "courseChatsTurnedOff": "ครูของคุณปิดแชทของหลักสูตรแล้ว แชทจะถูกล็อกไว้จนกว่าครูจะเปิดอีกครั้งหรือคุณจบหลักสูตร",
     "protectedRefusedTheirMessages": "ครูของบุคคลนี้ปิดข้อความแล้ว",
     "protectedRefusedTheirCalls": "ครูของบุคคลนี้ปิดการโทรแล้ว",
     "protectedRefusedTheirCourseChats": "ครูของบุคคลนี้ปิดการแชทและเซสชันของคอร์สแล้ว",
@@ -10655,5 +10655,13 @@
     "managedByCourse": "จัดการโดย {course}",
     "graduatedTitle": "เรียนจบแล้ว",
     "sessionFinished": "สายเกินไป! กิจกรรมนี้สิ้นสุดลงแล้ว",
-    "scanQrCodeCameraDenied": "Pangea Chat ไม่สามารถใช้กล้องของคุณได้ โปรดพิมพ์รหัสแทน หรืออนุญาตการเข้าถึงกล้องในการตั้งค่าโทรศัพท์ของคุณ"
+    "scanQrCodeCameraDenied": "Pangea Chat ไม่สามารถใช้กล้องของคุณได้ โปรดพิมพ์รหัสแทน หรืออนุญาตการเข้าถึงกล้องในการตั้งค่าโทรศัพท์ของคุณ",
+    "graduatedFromCourse": "คุณจบหลักสูตร {course} แล้ว",
+    "graduatedYouKeep": "คุณยังคงมีระดับ ดาว และคำศัพท์ของคุณ และยังอ่านแชทของหลักสูตรนี้ได้",
+    "graduatedYouCanNow": "ตอนนี้คุณเข้าร่วมหลักสูตรที่เปิดเผยและเปลี่ยนการตั้งค่าของตัวเองได้แล้ว",
+    "protectedInCourse": "ในหลักสูตรนี้",
+    "protectedOutsideCourse": "นอกหลักสูตรนี้",
+    "protectedCourseChatsControl": "แชทและเซสชันของหลักสูตร",
+    "protectedOtherCoursesControl": "การเข้าร่วมหลักสูตรอื่น",
+    "graduatedNextCanDo": "ไปยัง {canDo} ถัดไปของคุณ"
 }

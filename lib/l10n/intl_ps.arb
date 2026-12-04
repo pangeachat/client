@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "ستاسو ښوونکي پیغامونه بند کړي دي.",
     "protectedRefusedCalls": "ستاسو ښوونکي زنګونه بند کړي دي.",
     "protectedRefusedCourseChats": "ستاسو ښوونکي د کورس چټونه او سیشنونه بند کړي دي.",
-    "courseChatsTurnedOff": "ستاسو ښوونکي د اوس لپاره د کورس چټونه بند کړي دي. دا به هغه وخت بیرته راشي کله چې ستاسو ښوونکی یې فعال کړي یا تاسو فارغ شئ.",
+    "courseChatsTurnedOff": "ستاسو ښوونکي د کورس چیټونه بند کړي دي. تر هغه چې ښوونکی یې بیا چالان کړي یا تاسو فارغ شئ، تړل پاتې کیږي.",
     "protectedRefusedTheirMessages": "د دې کس ښوونکي پیغامونه بند کړي دي.",
     "protectedRefusedTheirCalls": "د دې کس ښوونکي زنګونه بند کړي دي.",
     "protectedRefusedTheirCourseChats": "د دې کس ښوونکي د کورس چټونه او سیشنونه بند کړي دي.",
@@ -2551,5 +2551,13 @@
     "managedByCourse": "د {course} لخوا اداره کیږي",
     "graduatedTitle": "فارغ شوی",
     "sessionFinished": "ډېر ناوخته! دا فعالیت پای ته رسیدلی دی.",
-    "scanQrCodeCameraDenied": "Pangea Chat ستاسو کیمره نشي کارولی. پرځای یې خپل کوډ ولیکئ، یا د خپل تلیفون په ترتیباتو کې کیمرې ته لاسرسی ورکړئ."
+    "scanQrCodeCameraDenied": "Pangea Chat ستاسو کیمره نشي کارولی. پرځای یې خپل کوډ ولیکئ، یا د خپل تلیفون په ترتیباتو کې کیمرې ته لاسرسی ورکړئ.",
+    "graduatedFromCourse": "تاسو له {course} څخه فارغ شوي یاست",
+    "graduatedYouKeep": "ستاسو کچه، ستوري او لغتونه تاسو سره پاتې کیږي. تاسو لا هم د دې کورس چیټونه لوستلی شئ.",
+    "graduatedYouCanNow": "اوس تاسو په لست شویو کورسونو کې ګډون کولی شئ او خپل تنظیمات بدلولی شئ.",
+    "protectedInCourse": "په دې کورس کې",
+    "protectedOutsideCourse": "له دې کورس بهر",
+    "protectedCourseChatsControl": "د کورس چیټونه او غونډې",
+    "protectedOtherCoursesControl": "په نورو کورسونو کې ګډون",
+    "graduatedNextCanDo": "خپل راتلونکي {canDo} ته لاړ شئ"
 }

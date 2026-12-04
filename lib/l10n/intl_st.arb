@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Mosuoe oa hau o tima melaetsa.",
     "protectedRefusedCalls": "Mosuoe oa hau o tima mehala.",
     "protectedRefusedCourseChats": "Mosuoe oa hau o tima lipuisano tsa thupelo le linako tsa thupelo.",
-    "courseChatsTurnedOff": "Mosuoe oa hau o tima lipuisano tsa thupelo hajoale. Li tla khutla ha mosuoe oa hau a li bulela kapa ha u qeta.",
+    "courseChatsTurnedOff": "Tichere ya hao e tingile dipuisano tsa thuto. Di notlelletswe ho fihlela tichere e di bulela kapa o qeta thuto.",
     "protectedRefusedTheirMessages": "Mosuoe oa motho enoa o tima melaetsa.",
     "protectedRefusedTheirCalls": "Mosuoe oa motho enoa o tima mehala.",
     "protectedRefusedTheirCourseChats": "Mosuoe oa motho enoa o tima lipuisano tsa thupelo le linako tsa thupelo.",
@@ -2551,5 +2551,13 @@
     "managedByCourse": "E laoloa ke {course}",
     "graduatedTitle": "O qetile",
     "sessionFinished": "Ho se ho le morao! Mosebetsi ona o felile.",
-    "scanQrCodeCameraDenied": "Pangea Chat e ke ke ea sebelisa khamera ea hau. Ngola khoutu ea hau, kapa lumella phihlello ea khamera litlhophisong tsa fono ea hau."
+    "scanQrCodeCameraDenied": "Pangea Chat e ke ke ea sebelisa khamera ea hau. Ngola khoutu ea hau, kapa lumella phihlello ea khamera litlhophisong tsa fono ea hau.",
+    "graduatedFromCourse": "O qetile {course}",
+    "graduatedYouKeep": "O boloka boemo ba hao, dinaledi le mantswe a hao. O sa ntse o ka bala dipuisano tsa thuto ena.",
+    "graduatedYouCanNow": "Jwale o ka kenela dithuto tse thathamisitsweng mme wa fetola disetting tsa hao.",
+    "protectedInCourse": "Thutong ena",
+    "protectedOutsideCourse": "Ka ntle ho thuto ena",
+    "protectedCourseChatsControl": "Dipuisano le dikopano tsa thuto",
+    "protectedOtherCoursesControl": "Ho kenela dithuto tse ding",
+    "graduatedNextCanDo": "Eya ho {canDo} ya hao e latelang"
 }

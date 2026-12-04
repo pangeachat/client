@@ -10644,7 +10644,7 @@
     "protectedRefusedMessages": "आपके शिक्षक ने मैसेज बंद कर दिए हैं।",
     "protectedRefusedCalls": "आपके शिक्षक ने कॉल बंद कर दी हैं।",
     "protectedRefusedCourseChats": "आपके शिक्षक ने कोर्स चैट और सेशन बंद कर दिए हैं।",
-    "courseChatsTurnedOff": "आपके शिक्षक ने अभी के लिए कोर्स चैट बंद कर दी हैं। जब आपके शिक्षक उन्हें चालू करेंगे या आप ग्रेजुएट हो जाएंगे, तो वे वापस आ जाएंगे।",
+    "courseChatsTurnedOff": "आपके शिक्षक ने कोर्स की चैट बंद कर दी है। जब तक आपके शिक्षक इन्हें चालू न करें या आप कोर्स पूरा न कर लें, ये लॉक रहेंगी।",
     "protectedRefusedTheirMessages": "इस व्यक्ति के शिक्षक ने मैसेज बंद कर दिए हैं।",
     "protectedRefusedTheirCalls": "इस व्यक्ति के शिक्षक ने कॉल बंद कर दी हैं।",
     "protectedRefusedTheirCourseChats": "इस व्यक्ति के शिक्षक ने कोर्स चैट और सेशन बंद कर दिए हैं।",
@@ -10655,5 +10655,13 @@
     "managedByCourse": "{course} द्वारा मैनेज किया गया",
     "graduatedTitle": "ग्रेजुएट हो गए",
     "sessionFinished": "बहुत देर हो गई! यह गतिविधि समाप्त हो गई है।",
-    "scanQrCodeCameraDenied": "पेंजिया चैट आपके कैमरे का उपयोग नहीं कर सकता। इसके बजाय अपना कोड टाइप करें, या अपने फ़ोन की सेटिंग में कैमरे की अनुमति दें।"
+    "scanQrCodeCameraDenied": "पेंजिया चैट आपके कैमरे का उपयोग नहीं कर सकता। इसके बजाय अपना कोड टाइप करें, या अपने फ़ोन की सेटिंग में कैमरे की अनुमति दें।",
+    "graduatedFromCourse": "आपने {course} पूरा कर लिया है",
+    "graduatedYouKeep": "आपका लेवल, सितारे और शब्दावली आपके पास ही रहेंगे। आप अब भी इस कोर्स की चैट पढ़ सकते हैं।",
+    "graduatedYouCanNow": "अब आप सूचीबद्ध कोर्स में शामिल हो सकते हैं और अपनी सेटिंग्स खुद बदल सकते हैं।",
+    "protectedInCourse": "इस कोर्स में",
+    "protectedOutsideCourse": "इस कोर्स के बाहर",
+    "protectedCourseChatsControl": "कोर्स की चैट और सेशन",
+    "protectedOtherCoursesControl": "दूसरे कोर्स में शामिल होना",
+    "graduatedNextCanDo": "अपने अगले {canDo} पर जाएँ"
 }

@@ -10052,7 +10052,7 @@
     "protectedRefusedMessages": "Opettajasi on poistanut käytöstä viestit.",
     "protectedRefusedCalls": "Opettajasi on poistanut käytöstä puhelut.",
     "protectedRefusedCourseChats": "Opettajasi on poistanut käytöstä kurssikeskustelut ja -istunnot.",
-    "courseChatsTurnedOff": "Opettajasi on poistanut kurssikeskustelut käytöstä toistaiseksi. Ne palaavat, kun opettajasi ottaa ne käyttöön tai valmistut.",
+    "courseChatsTurnedOff": "Opettajasi on poistanut kurssin keskustelut käytöstä. Ne pysyvät lukittuina, kunnes opettajasi ottaa ne käyttöön tai suoritat kurssin.",
     "protectedRefusedTheirMessages": "Tämän henkilön opettaja on poistanut viestit käytöstä.",
     "protectedRefusedTheirCalls": "Tämän henkilön opettaja on poistanut puhelut käytöstä.",
     "protectedRefusedTheirCourseChats": "Tämän henkilön opettaja on poistanut kurssikeskustelut ja -istunnot käytöstä.",
@@ -10063,5 +10063,13 @@
     "managedByCourse": "Hallinnoi {course}",
     "graduatedTitle": "Valmistunut",
     "sessionFinished": "Liian myöhäistä! Tämä aktiviteetti on päättynyt.",
-    "scanQrCodeCameraDenied": "Pangea Chat ei voi käyttää kameraasi. Kirjoita koodi sen sijaan tai salli kameran käyttö puhelimen asetuksista."
+    "scanQrCodeCameraDenied": "Pangea Chat ei voi käyttää kameraasi. Kirjoita koodi sen sijaan tai salli kameran käyttö puhelimen asetuksista.",
+    "graduatedFromCourse": "Olet suorittanut kurssin {course}",
+    "graduatedYouKeep": "Säilytät tasosi, tähtesi ja sanastosi. Voit edelleen lukea tämän kurssin keskusteluja.",
+    "graduatedYouCanNow": "Voit nyt liittyä julkisiin kursseihin ja muuttaa omia asetuksiasi.",
+    "protectedInCourse": "Tällä kurssilla",
+    "protectedOutsideCourse": "Tämän kurssin ulkopuolella",
+    "protectedCourseChatsControl": "Kurssin keskustelut ja istunnot",
+    "protectedOtherCoursesControl": "Liittyminen muihin kursseihin",
+    "graduatedNextCanDo": "Siirry seuraavaan {canDo}-tavoitteeseen"
 }

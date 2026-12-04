@@ -13,6 +13,9 @@ import 'package:matrix/matrix.dart' hide Profile;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_media_enum.dart';
+import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
+import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart';
 import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
 import 'package:fluffychat/features/join_codes/space_code_controller.dart';
 import 'package:fluffychat/features/protected_courses/course_chats_notice_repo.dart';
@@ -33,8 +36,11 @@ import 'package:fluffychat/routes/chat/calls/call_panel.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/chat_list/activity_template_chat_list_item.dart';
+import 'package:fluffychat/routes/chat_list/extended_space_rooms_chunk.dart';
 import 'package:fluffychat/routes/settings/protected_courses/managed_by_tiles.dart';
 import 'package:fluffychat/routes/settings/protected_courses/protected_course_prompt.dart';
+import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../../pangea/get_test_client.dart';
@@ -312,6 +318,7 @@ void main() {
   }
 
   const asked = 'Your teacher asked to manage your account in Spanish 2';
+  const graduated = 'You graduated from Spanish 2';
 
   group('ProtectedCoursePrompt', () {
     testWidgets('Accept answers accept: true', (tester) async {
@@ -392,23 +399,38 @@ void main() {
       expect(SpaceGoneGate.reasonFor(room), SpaceGoneReason.removed);
     });
 
-    testWidgets('Graduated names the course; Continue marks it seen', (
-      tester,
-    ) async {
-      server.mine = {
-        'graduations': [
-          {'room_id': course, 'graduated_by': '@t:x', 'graduated_at_ms': 1},
-        ],
-      };
-      await open(tester, const ProtectedCoursePrompt());
-      expect(find.text('Graduated'), findsOneWidget);
-      expect(find.text('Spanish 2'), findsOneWidget);
+    testWidgets(
+      'graduation names the course and what comes next; the next Can-Do marks it seen',
+      (tester) async {
+        server.mine = {
+          'graduations': [
+            {'room_id': course, 'graduated_by': '@t:x', 'graduated_at_ms': 1},
+          ],
+        };
+        await open(tester, const ProtectedCoursePrompt());
+        // What they keep, what they can now do, and the next steps.
+        expect(find.text(graduated), findsOneWidget);
+        expect(
+          find.text(
+            "You keep your level, stars and vocabulary. You can still read "
+            "this course's chats.",
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.text(
+            'You can now join listed courses and change your own settings.',
+          ),
+          findsOneWidget,
+        );
+        expect(find.text('Browse public courses'), findsOneWidget);
 
-      await tap(tester, 'Continue');
-      expect(find.text('Graduated'), findsNothing);
-      expect(server.posts.single.$1, 'graduation_seen');
-      expect(server.posts.single.$2, {'room_id': course});
-    });
+        await tap(tester, 'Go to your next Can-Do');
+        expect(find.text(graduated), findsNothing);
+        expect(server.posts.single.$1, 'graduation_seen');
+        expect(server.posts.single.$2, {'room_id': course});
+      },
+    );
 
     testWidgets('closing without an answer records nothing', (tester) async {
       server.mine = {
@@ -420,7 +442,7 @@ void main() {
         ],
       };
       await open(tester, const ProtectedCoursePrompt());
-      expect(find.text('Graduated'), findsOneWidget);
+      expect(find.text(graduated), findsOneWidget);
       tester.state<NavigatorState>(find.byType(Navigator).last).pop();
       await settle(tester);
       expect(find.text(asked), findsOneWidget);
@@ -442,10 +464,10 @@ void main() {
       };
       final tour = [TutorialEnum.appTour];
       await open(tester, const ProtectedCoursePrompt());
-      expect(find.text('Graduated'), findsOneWidget);
+      expect(find.text(graduated), findsOneWidget);
 
       tutorials.requestSequence(tour);
-      await tap(tester, 'Continue');
+      await tap(tester, 'Go to your next Can-Do');
       expect(find.text(asked), findsNothing);
 
       tutorials.releaseSequence(tour);
@@ -1053,7 +1075,7 @@ void main() {
       await settle(tester);
       tutorials.releaseSequence(tour);
       await settle(tester);
-      expect(find.text('Graduated'), findsNothing);
+      expect(find.text(graduated), findsNothing);
     });
 
     testWidgets('Managed by follows the latest read', (tester) async {
@@ -1072,12 +1094,134 @@ void main() {
       await settle(tester);
       expect(find.text('Managed by Spanish 2'), findsOneWidget);
     });
+
+    testWidgets('Managed by opens what the course allows, read-only', (
+      tester,
+    ) async {
+      server.mine = {
+        'courses': [
+          {
+            'room_id': course,
+            'admin': false,
+            'management': {
+              'in_course': {'other_courses': false, 'dms': true, 'calls': true},
+              'outside': {'other_courses': false, 'dms': false, 'calls': true},
+            },
+          },
+        ],
+      };
+      await open(tester, const ManagedByTiles());
+      await tap(tester, 'Managed by Spanish 2');
+
+      expect(find.text('In this course'), findsOneWidget);
+      expect(find.text('Outside this course'), findsOneWidget);
+      bool on(String label, int index) => tester
+          .widget<SwitchListTile>(
+            find.widgetWithText(SwitchListTile, label).at(index),
+          )
+          .value;
+      expect(on('Course chats and sessions', 0), isFalse);
+      expect(on('Messages', 0), isTrue);
+      expect(on('Messages', 1), isFalse);
+      expect(on('Calls', 1), isTrue);
+      // Read-only: the student cannot change them.
+      for (final tile in tester.widgetList<SwitchListTile>(
+        find.byType(SwitchListTile),
+      )) {
+        expect(tile.onChanged, isNull);
+      }
+    });
   });
+
+  testWidgets(
+    'course chats off: a session shows the refusal, not a Join button',
+    (tester) async {
+      final room = client.getRoomById(course)!;
+      room.setState(
+        Event(
+          type: PangeaEventTypes.coursePlan,
+          content: {'uuid': 'plan-1'},
+          stateKey: '',
+          senderId: '@teacher:fakeServer.notExisting',
+          eventId: '\$plan',
+          originServerTs: DateTime.now(),
+          room: room,
+        ),
+      );
+      ProtectedCourseStatusStore.instance.debugSet(
+        client.userID!,
+        ProtectedCourseStatus.fromJson({
+          'courses': [
+            {
+              'room_id': course,
+              'admin': false,
+              'management': {
+                'in_course': {
+                  'other_courses': false,
+                  'dms': true,
+                  'calls': true,
+                },
+                'outside': {
+                  'other_courses': false,
+                  'dms': false,
+                  'calls': false,
+                },
+              },
+            },
+          ],
+        }),
+      );
+      final session = ExtendedSpaceRoomsChunk(
+        chunk: SpaceRoomsChunk$2(
+          guestCanJoin: false,
+          numJoinedMembers: 1,
+          roomId: '!session:fakeServer.notExisting',
+          worldReadable: false,
+          childrenState: const [],
+        ),
+        assignedRoles: const [],
+        activity: ActivityPlanModel(
+          req: ActivityPlanRequest(
+            topic: '',
+            mode: '',
+            objective: '',
+            media: MediaEnum.nan,
+            cefrLevel: LanguageLevelTypeEnum.a2,
+            languageOfInstructions: 'en',
+            targetLanguage: 'es',
+            numberOfParticipants: 2,
+          ),
+          title: 'Order a coffee',
+          learningObjective: '',
+          instructions: '',
+          vocab: const [],
+          activityId: 'activity-1',
+          roles: const {},
+        ),
+      );
+      await open(
+        tester,
+        ActivityTemplateChatListItem(
+          space: room,
+          sessions: [session],
+          joinActivity: (_) {},
+        ),
+      );
+      expect(
+        find.text('Your teacher has turned off course chats and sessions.'),
+        findsOneWidget,
+      );
+      expect(find.widgetWithText(ElevatedButton, 'Join'), findsNothing);
+      // The activity image's loader leaves a timer; let it run out.
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 10));
+    },
+  );
 
   group('course chats turned off', () {
     const notice =
-        "Your teacher has turned off course chats for now. They'll come back "
-        'when your teacher turns them on or you graduate.';
+        "Your teacher has turned off course chats. They're locked until your "
+        'teacher turns them on or you graduate.';
     const chatA = '!chatA:fakeServer.notExisting';
     const chatB = '!chatB:fakeServer.notExisting';
 

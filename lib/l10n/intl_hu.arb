@@ -10118,7 +10118,7 @@
     "protectedRefusedMessages": "A tanárod kikapcsolta az üzeneteket.",
     "protectedRefusedCalls": "A tanárod kikapcsolta a hívásokat.",
     "protectedRefusedCourseChats": "A tanárod kikapcsolta a kurzusbeszélgetéseket és a foglalkozásokat.",
-    "courseChatsTurnedOff": "A tanárod kikapcsolta a kurzusbeszélgetéseket. Akkor lesznek újra elérhetők, ha a tanárod bekapcsolja őket, vagy ha elvégzed a kurzust.",
+    "courseChatsTurnedOff": "A tanárod kikapcsolta a kurzus csevegéseit. Zárolva maradnak, amíg a tanárod be nem kapcsolja őket, vagy el nem végzed a kurzust.",
     "protectedRefusedTheirMessages": "Ennek a személynek a tanára kikapcsolta az üzeneteket.",
     "protectedRefusedTheirCalls": "Ennek a személynek a tanára kikapcsolta a hívásokat.",
     "protectedRefusedTheirCourseChats": "Ennek a személynek a tanára kikapcsolta a kurzusbeszélgetéseket és a foglalkozásokat.",
@@ -10129,5 +10129,13 @@
     "managedByCourse": "Kezeli: {course}",
     "graduatedTitle": "Végzett",
     "sessionFinished": "Túl késő! Ez a tevékenység befejeződött.",
-    "scanQrCodeCameraDenied": "A Pangea Chat nem tudja használni a kamerát. Írja be a kódot, vagy engedélyezze a kamera hozzáférését a telefon beállításaiban."
+    "scanQrCodeCameraDenied": "A Pangea Chat nem tudja használni a kamerát. Írja be a kódot, vagy engedélyezze a kamera hozzáférését a telefon beállításaiban.",
+    "graduatedFromCourse": "Elvégezted a(z) {course} kurzust",
+    "graduatedYouKeep": "Megtartod a szintedet, a csillagaidat és a szókincsedet. A kurzus csevegéseit továbbra is olvashatod.",
+    "graduatedYouCanNow": "Most már csatlakozhatsz nyilvános kurzusokhoz, és módosíthatod a saját beállításaidat.",
+    "protectedInCourse": "Ebben a kurzusban",
+    "protectedOutsideCourse": "Ezen a kurzuson kívül",
+    "protectedCourseChatsControl": "Kurzuscsevegések és foglalkozások",
+    "protectedOtherCoursesControl": "Csatlakozás más kurzusokhoz",
+    "graduatedNextCanDo": "Tovább a következő {canDo} célhoz"
 }

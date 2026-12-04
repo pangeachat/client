@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Ua tape e lau faiaoga feʻau.",
     "protectedRefusedCalls": "Ua tape e lau faiaoga valaau.",
     "protectedRefusedCourseChats": "Ua tape e lau faiaoga talanoaga ma vasega o le kosi.",
-    "courseChatsTurnedOff": "Ua tape e lau faiaoga talanoaga o le kosi mo le taimi nei. O le a toe maua pe a ki e lau faiaoga pe a e faauu.",
+    "courseChatsTurnedOff": "Ua tapē e lou faiaoga talanoaga o le vasega. Ua loka seʻia toe ki e lou faiaoga pe e te faauu.",
     "protectedRefusedTheirMessages": "Ua tape e le faiaoga o lenei tagata feʻau.",
     "protectedRefusedTheirCalls": "Ua tape e le faiaoga o lenei tagata valaau.",
     "protectedRefusedTheirCourseChats": "Ua tape e le faiaoga o lenei tagata talanoaga ma vasega o le kosi.",
@@ -2551,5 +2551,13 @@
     "managedByCourse": "Pulea e le {course}",
     "graduatedTitle": "Faauu",
     "sessionFinished": "Ua tuai tele! Ua uma lenei gaioiga.",
-    "scanQrCodeCameraDenied": "E le mafai e le Pangea Chat ona fa'aaoga lau mea pu'eata. Fa'aoga lau code nai lo lena, pe fa'ataga le avanoa i le mea pu'eata i tulaga o lau telefoni."
+    "scanQrCodeCameraDenied": "E le mafai e le Pangea Chat ona fa'aaoga lau mea pu'eata. Fa'aoga lau code nai lo lena, pe fa'ataga le avanoa i le mea pu'eata i tulaga o lau telefoni.",
+    "graduatedFromCourse": "Ua e faauu mai le {course}",
+    "graduatedYouKeep": "E tumau ia te oe lou tulaga, au fetu ma au upu. E mafai lava ona e faitau i talanoaga o lenei vasega.",
+    "graduatedYouCanNow": "Ua mafai nei ona e auai i vasega ua lisiina ma suia au lava faatulagaga.",
+    "protectedInCourse": "I lenei vasega",
+    "protectedOutsideCourse": "I fafo o lenei vasega",
+    "protectedCourseChatsControl": "Talanoaga ma sauniga o le vasega",
+    "protectedOtherCoursesControl": "Auai i isi vasega",
+    "graduatedNextCanDo": "Alu i lau {canDo} e sosoo ai"
 }

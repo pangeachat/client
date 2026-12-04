@@ -10029,7 +10029,7 @@
     "protectedRefusedMessages": "Ваш настаўнік адключыў паведамленні.",
     "protectedRefusedCalls": "Ваш настаўнік адключыў званкі.",
     "protectedRefusedCourseChats": "Ваш настаўнік адключыў чаты і сесіі курса.",
-    "courseChatsTurnedOff": "Ваш настаўнік часова адключыў чаты курса. Яны зноў будуць даступныя, калі ваш настаўнік уключыць іх ці вы скончыце курс.",
+    "courseChatsTurnedOff": "Ваш настаўнік выключыў чаты курса. Яны заблакаваныя, пакуль настаўнік не ўключыць іх або вы не скончыце курс.",
     "protectedRefusedTheirMessages": "Настаўнік гэтага чалавека адключыў паведамленні.",
     "protectedRefusedTheirCalls": "Настаўнік гэтага чалавека адключыў званкі.",
     "protectedRefusedTheirCourseChats": "Настаўнік гэтага чалавека адключыў чаты і сесіі курса.",
@@ -10040,5 +10040,13 @@
     "managedByCourse": "Кіруецца {course}",
     "graduatedTitle": "Скончыў",
     "sessionFinished": "Занадта позна! Гэтае заданне скончылася.",
-    "scanQrCodeCameraDenied": "Pangea Chat не можа выкарыстоўваць вашу камеру. Увядзіце свой код замест гэтага або дазвольце доступ да камеры ў наладах тэлефона."
+    "scanQrCodeCameraDenied": "Pangea Chat не можа выкарыстоўваць вашу камеру. Увядзіце свой код замест гэтага або дазвольце доступ да камеры ў наладах тэлефона.",
+    "graduatedFromCourse": "Вы скончылі {course}",
+    "graduatedYouKeep": "Вы захоўваеце свой узровень, зоркі і слоўнік. Вы па-ранейшаму можаце чытаць чаты гэтага курса.",
+    "graduatedYouCanNow": "Цяпер вы можаце далучацца да курсаў са спіса і змяняць уласныя налады.",
+    "protectedInCourse": "У гэтым курсе",
+    "protectedOutsideCourse": "Па-за гэтым курсам",
+    "protectedCourseChatsControl": "Чаты і сесіі курса",
+    "protectedOtherCoursesControl": "Далучэнне да іншых курсаў",
+    "graduatedNextCanDo": "Перайсці да наступнага {canDo}"
 }

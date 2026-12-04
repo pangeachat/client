@@ -10926,7 +10926,7 @@
     "protectedRefusedMessages": "המורה שלך כיבה/כיבתה הודעות.",
     "protectedRefusedCalls": "המורה שלך כיבה/כיבתה שיחות.",
     "protectedRefusedCourseChats": "המורה שלך כיבה/כיבתה צ'אטים ושיעורים בקורס.",
-    "courseChatsTurnedOff": "המורה שלך כיבה/כיבתה את הצ'אטים בקורס לעת עתה. הם יחזרו כשהמורה שלך יפעיל/תפעיל אותם או כשתסיים/תסיימי את הקורס.",
+    "courseChatsTurnedOff": "המורה שלך כיבה את הצ'אטים של הקורס. הם נעולים עד שהמורה יפעיל אותם או עד שתסיים את הקורס.",
     "protectedRefusedTheirMessages": "המורה של אדם זה כיבה/כיבתה הודעות.",
     "protectedRefusedTheirCalls": "המורה של אדם זה כיבה/כיבתה שיחות.",
     "protectedRefusedTheirCourseChats": "המורה של אדם זה כיבה/כיבתה צ'אטים ושיעורים בקורס.",
@@ -10937,5 +10937,13 @@
     "managedByCourse": "מנוהל על ידי {course}",
     "graduatedTitle": "סיים/סיימה את הקורס",
     "sessionFinished": "מאוחר מדי! הפעילות הזו הסתיימה.",
-    "scanQrCodeCameraDenied": "Pangea Chat לא יכול להשתמש במצלמה שלך. הקלד את הקוד במקום זאת, או אפשר גישה למצלמה בהגדרות הטלפון שלך."
+    "scanQrCodeCameraDenied": "Pangea Chat לא יכול להשתמש במצלמה שלך. הקלד את הקוד במקום זאת, או אפשר גישה למצלמה בהגדרות הטלפון שלך.",
+    "graduatedFromCourse": "סיימת את {course}",
+    "graduatedYouKeep": "הרמה, הכוכבים ואוצר המילים שלך נשארים אצלך. עדיין אפשר לקרוא את הצ'אטים של הקורס הזה.",
+    "graduatedYouCanNow": "עכשיו אפשר להצטרף לקורסים ציבוריים ולשנות את ההגדרות שלך.",
+    "protectedInCourse": "בקורס הזה",
+    "protectedOutsideCourse": "מחוץ לקורס הזה",
+    "protectedCourseChatsControl": "צ'אטים ומפגשים של הקורס",
+    "protectedOtherCoursesControl": "הצטרפות לקורסים אחרים",
+    "graduatedNextCanDo": "מעבר ל-{canDo} הבא שלך"
 }

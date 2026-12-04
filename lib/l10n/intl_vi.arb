@@ -7334,7 +7334,7 @@
     "protectedRefusedMessages": "Giáo viên của bạn đã tắt tin nhắn.",
     "protectedRefusedCalls": "Giáo viên của bạn đã tắt cuộc gọi.",
     "protectedRefusedCourseChats": "Giáo viên của bạn đã tắt trò chuyện và phiên học của khóa học.",
-    "courseChatsTurnedOff": "Giáo viên của bạn đã tắt trò chuyện khóa học. Chúng sẽ hoạt động lại khi giáo viên của bạn bật chúng lên hoặc bạn tốt nghiệp.",
+    "courseChatsTurnedOff": "Giáo viên của bạn đã tắt trò chuyện của khóa học. Chúng bị khóa cho đến khi giáo viên bật lại hoặc bạn hoàn thành khóa học.",
     "protectedRefusedTheirMessages": "Giáo viên của người này đã tắt tin nhắn.",
     "protectedRefusedTheirCalls": "Giáo viên của người này đã tắt cuộc gọi.",
     "protectedRefusedTheirCourseChats": "Giáo viên của người này đã tắt trò chuyện và phiên học của khóa học.",
@@ -7345,5 +7345,13 @@
     "managedByCourse": "Được quản lý bởi {course}",
     "graduatedTitle": "Đã tốt nghiệp",
     "sessionFinished": "Quá muộn! Hoạt động này đã kết thúc.",
-    "scanQrCodeCameraDenied": "Pangea Chat không thể sử dụng camera của bạn. Vui lòng nhập mã thay thế hoặc cho phép truy cập camera trong cài đặt điện thoại của bạn."
+    "scanQrCodeCameraDenied": "Pangea Chat không thể sử dụng camera của bạn. Vui lòng nhập mã thay thế hoặc cho phép truy cập camera trong cài đặt điện thoại của bạn.",
+    "graduatedFromCourse": "Bạn đã hoàn thành {course}",
+    "graduatedYouKeep": "Bạn giữ nguyên cấp độ, sao và vốn từ vựng của mình. Bạn vẫn có thể đọc các cuộc trò chuyện của khóa học này.",
+    "graduatedYouCanNow": "Giờ bạn có thể tham gia các khóa học công khai và tự thay đổi cài đặt của mình.",
+    "protectedInCourse": "Trong khóa học này",
+    "protectedOutsideCourse": "Ngoài khóa học này",
+    "protectedCourseChatsControl": "Trò chuyện và buổi học của khóa học",
+    "protectedOtherCoursesControl": "Tham gia khóa học khác",
+    "graduatedNextCanDo": "Đến {canDo} tiếp theo của bạn"
 }

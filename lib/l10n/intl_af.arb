@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Jou onderwyser het boodskappe afgeskakel.",
     "protectedRefusedCalls": "Jou onderwyser het oproepe afgeskakel.",
     "protectedRefusedCourseChats": "Jou onderwyser het kursuskletse en -sessies afgeskakel.",
-    "courseChatsTurnedOff": "Jou onderwyser het kursuskletse vir eers afgeskakel. Dit sal terug wees wanneer jou onderwyser dit aanskakel of jy gradueer.",
+    "courseChatsTurnedOff": "Jou onderwyser het kursuskletse afgeskakel. Hulle is gesluit totdat jou onderwyser hulle aanskakel of jy gradueer.",
     "protectedRefusedTheirMessages": "Hierdie persoon se onderwyser het boodskappe afgeskakel.",
     "protectedRefusedTheirCalls": "Hierdie persoon se onderwyser het oproepe afgeskakel.",
     "protectedRefusedTheirCourseChats": "Hierdie persoon se onderwyser het kursuskletse en -sessies afgeskakel.",
@@ -2551,5 +2551,13 @@
     "managedByCourse": "Bestuur deur {course}",
     "graduatedTitle": "Gegradueer",
     "sessionFinished": "Te laat! Hierdie aktiwiteit is verby.",
-    "scanQrCodeCameraDenied": "Pangea Chat kan nie jou kamera gebruik nie. Tik eerder jou kode, of laat kameratoegang toe in jou foon se instellings."
+    "scanQrCodeCameraDenied": "Pangea Chat kan nie jou kamera gebruik nie. Tik eerder jou kode, of laat kameratoegang toe in jou foon se instellings.",
+    "graduatedFromCourse": "Jy het van {course} gegradueer",
+    "graduatedYouKeep": "Jy behou jou vlak, sterre en woordeskat. Jy kan steeds hierdie kursus se kletse lees.",
+    "graduatedYouCanNow": "Jy kan nou by gelyste kursusse aansluit en jou eie instellings verander.",
+    "protectedInCourse": "In hierdie kursus",
+    "protectedOutsideCourse": "Buite hierdie kursus",
+    "protectedCourseChatsControl": "Kursuskletse en sessies",
+    "protectedOtherCoursesControl": "By ander kursusse aansluit",
+    "graduatedNextCanDo": "Gaan na jou volgende {canDo}"
 }

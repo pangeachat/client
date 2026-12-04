@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "መምህርዎ መልዕክቶችን አጥፍተዋል።",
     "protectedRefusedCalls": "መምህርዎ ጥሪዎችን አጥፍተዋል።",
     "protectedRefusedCourseChats": "መምህርዎ የኮርስ ቻቶችን እና ክፍለ ጊዜዎችን አጥፍተዋል።",
-    "courseChatsTurnedOff": "መምህርዎ የኮርስ ቻቶችን ለጊዜው አጥፍተዋል። መምህርዎ ሲያበሩት ወይም እርስዎ ሲመረቁ ይመለሳሉ።",
+    "courseChatsTurnedOff": "መምህርዎ የኮርስ ውይይቶችን አጥፍተዋል። መምህርዎ እስኪያበሯቸው ወይም እስኪመረቁ ድረስ ተቆልፈዋል።",
     "protectedRefusedTheirMessages": "የዚህ ሰው መምህር መልዕክቶችን አጥፍተዋል።",
     "protectedRefusedTheirCalls": "የዚህ ሰው መምህር ጥሪዎችን አጥፍተዋል።",
     "protectedRefusedTheirCourseChats": "የዚህ ሰው መምህር የኮርስ ቻቶችን እና ክፍለ ጊዜዎችን አጥፍተዋል።",
@@ -2551,5 +2551,13 @@
     "managedByCourse": "በ{course} የሚተዳደር",
     "graduatedTitle": "ተመርቋል",
     "sessionFinished": "በጣም ዘግይቷል! ይህ እንቅስቃሴ ተጠናቋል።",
-    "scanQrCodeCameraDenied": "Pangea Chat ካሜራዎን መጠቀም አይችልም። በምትኩ ኮድዎን ይተይቡ፣ ወይም በስልክዎ ቅንብሮች ውስጥ የካሜራ መዳረሻን ይፍቀዱ።"
+    "scanQrCodeCameraDenied": "Pangea Chat ካሜራዎን መጠቀም አይችልም። በምትኩ ኮድዎን ይተይቡ፣ ወይም በስልክዎ ቅንብሮች ውስጥ የካሜራ መዳረሻን ይፍቀዱ።",
+    "graduatedFromCourse": "ከ{course} ተመርቀዋል",
+    "graduatedYouKeep": "ደረጃዎን፣ ኮከቦችዎን እና ቃላትዎን ይይዛሉ። የዚህን ኮርስ ውይይቶች አሁንም ማንበብ ይችላሉ።",
+    "graduatedYouCanNow": "አሁን በዝርዝሩ ውስጥ ያሉ ኮርሶችን መቀላቀል እና የራስዎን ቅንብሮች መቀየር ይችላሉ።",
+    "protectedInCourse": "በዚህ ኮርስ ውስጥ",
+    "protectedOutsideCourse": "ከዚህ ኮርስ ውጭ",
+    "protectedCourseChatsControl": "የኮርስ ውይይቶች እና ክፍለ ጊዜዎች",
+    "protectedOtherCoursesControl": "ሌሎች ኮርሶችን መቀላቀል",
+    "graduatedNextCanDo": "ወደ ቀጣዩ {canDo} ይሂዱ"
 }

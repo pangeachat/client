@@ -10015,7 +10015,7 @@
     "protectedRefusedMessages": "Zure irakasleak mezuak desgaitu ditu.",
     "protectedRefusedCalls": "Zure irakasleak deiak desgaitu ditu.",
     "protectedRefusedCourseChats": "Zure irakasleak ikastaro-txatak eta saioak desgaitu ditu.",
-    "courseChatsTurnedOff": "Zure irakasleak ikastaro-txatak desgaitu ditu oraingoz. Itzuli egingo dira zure irakasleak aktibatzen dituenean edo zuk graduatzen zarenean.",
+    "courseChatsTurnedOff": "Zure irakasleak ikastaroko txatak desaktibatu ditu. Blokeatuta daude irakasleak aktibatu arte edo ikastaroa amaitu arte.",
     "protectedRefusedTheirMessages": "Pertsona honen irakasleak mezuak desgaitu ditu.",
     "protectedRefusedTheirCalls": "Pertsona honen irakasleak deiak desgaitu ditu.",
     "protectedRefusedTheirCourseChats": "Pertsona honen irakasleak ikastaro-txatak eta saioak desgaitu ditu.",
@@ -10026,5 +10026,13 @@
     "managedByCourse": "{course} ikastaroak kudeatua",
     "graduatedTitle": "Graduatua",
     "sessionFinished": "Beranduegi! Jarduera hau amaitu da.",
-    "scanQrCodeCameraDenied": "Pangea Chat-ek ezin du zure kamera erabili. Idatzi zure kodea, edo baimendu kameraren sarbidea telefonoaren ezarpenetan."
+    "scanQrCodeCameraDenied": "Pangea Chat-ek ezin du zure kamera erabili. Idatzi zure kodea, edo baimendu kameraren sarbidea telefonoaren ezarpenetan.",
+    "graduatedFromCourse": "{course} ikastaroa amaitu duzu",
+    "graduatedYouKeep": "Zure maila, izarrak eta hiztegia gordetzen dituzu. Ikastaro honetako txatak irakur ditzakezu oraindik.",
+    "graduatedYouCanNow": "Orain zerrendatutako ikastaroetan sar zaitezke eta zure ezarpenak alda ditzakezu.",
+    "protectedInCourse": "Ikastaro honetan",
+    "protectedOutsideCourse": "Ikastaro honetatik kanpo",
+    "protectedCourseChatsControl": "Ikastaroko txatak eta saioak",
+    "protectedOtherCoursesControl": "Beste ikastaro batzuetan sartzea",
+    "graduatedNextCanDo": "Joan hurrengo {canDo}-ra"
 }

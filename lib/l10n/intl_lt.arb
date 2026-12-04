@@ -10793,7 +10793,7 @@
     "protectedRefusedMessages": "Jūsų mokytojas išjungė pranešimus.",
     "protectedRefusedCalls": "Jūsų mokytojas išjungė skambučius.",
     "protectedRefusedCourseChats": "Jūsų mokytojas išjungė kurso pokalbius ir sesijas.",
-    "courseChatsTurnedOff": "Jūsų mokytojas kol kas išjungė kurso pokalbius. Jie vėl bus pasiekiami, kai mokytojas juos įjungs arba baigsite kursą.",
+    "courseChatsTurnedOff": "Jūsų mokytojas išjungė kurso pokalbius. Jie užrakinti, kol mokytojas juos įjungs arba baigsite kursą.",
     "protectedRefusedTheirMessages": "Šio asmens mokytojas išjungė pranešimus.",
     "protectedRefusedTheirCalls": "Šio asmens mokytojas išjungė skambučius.",
     "protectedRefusedTheirCourseChats": "Šio asmens mokytojas išjungė kurso pokalbius ir sesijas.",
@@ -10804,5 +10804,13 @@
     "managedByCourse": "Valdo {course}",
     "graduatedTitle": "Baigėte",
     "sessionFinished": "Per vėlu! Ši veikla baigėsi.",
-    "scanQrCodeCameraDenied": "„Pangea Chat“ negali naudoti jūsų kameros. Įveskite kodą arba leiskite prieigą prie kameros telefono nustatymuose."
+    "scanQrCodeCameraDenied": "„Pangea Chat“ negali naudoti jūsų kameros. Įveskite kodą arba leiskite prieigą prie kameros telefono nustatymuose.",
+    "graduatedFromCourse": "Baigėte kursą {course}",
+    "graduatedYouKeep": "Išsaugote savo lygį, žvaigždes ir žodyną. Šio kurso pokalbius vis dar galite skaityti.",
+    "graduatedYouCanNow": "Dabar galite prisijungti prie viešų kursų ir keisti savo nustatymus.",
+    "protectedInCourse": "Šiame kurse",
+    "protectedOutsideCourse": "Už šio kurso ribų",
+    "protectedCourseChatsControl": "Kurso pokalbiai ir sesijos",
+    "protectedOtherCoursesControl": "Prisijungimas prie kitų kursų",
+    "graduatedNextCanDo": "Pereiti prie kito {canDo}"
 }

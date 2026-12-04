@@ -10015,7 +10015,7 @@
     "protectedRefusedMessages": "您的老师已关闭消息。",
     "protectedRefusedCalls": "您的老师已关闭通话。",
     "protectedRefusedCourseChats": "您的老师已关闭课程聊天和会话。",
-    "courseChatsTurnedOff": "您的老师暂时关闭了课程聊天。当您的老师开启或您毕业后，它们将恢复。",
+    "courseChatsTurnedOff": "你的老师已关闭课程聊天。在老师重新开启或你结业之前，它们会保持锁定。",
     "protectedRefusedTheirMessages": "此人的老师已关闭消息。",
     "protectedRefusedTheirCalls": "此人的老师已关闭通话。",
     "protectedRefusedTheirCourseChats": "此人的老师已关闭课程聊天和会话。",
@@ -10026,5 +10026,13 @@
     "managedByCourse": "由 {course} 管理",
     "graduatedTitle": "已毕业",
     "sessionFinished": "太晚了！此活动已结束。",
-    "scanQrCodeCameraDenied": "Pangea Chat 无法使用您的相机。请改为输入您的代码，或在手机设置中允许相机访问。"
+    "scanQrCodeCameraDenied": "Pangea Chat 无法使用您的相机。请改为输入您的代码，或在手机设置中允许相机访问。",
+    "graduatedFromCourse": "你已从 {course} 结业",
+    "graduatedYouKeep": "你的等级、星星和词汇都会保留。你仍可阅读本课程的聊天。",
+    "graduatedYouCanNow": "现在你可以加入公开课程，并自行更改设置。",
+    "protectedInCourse": "本课程内",
+    "protectedOutsideCourse": "本课程外",
+    "protectedCourseChatsControl": "课程聊天和课堂",
+    "protectedOtherCoursesControl": "加入其他课程",
+    "graduatedNextCanDo": "前往下一个 {canDo}"
 }

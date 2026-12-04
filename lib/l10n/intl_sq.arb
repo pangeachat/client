@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Mësuesi/ja juaj i ka çaktivizuar mesazhet.",
     "protectedRefusedCalls": "Mësuesi/ja juaj i ka çaktivizuar thirrjet.",
     "protectedRefusedCourseChats": "Mësuesi/ja juaj i ka çaktivizuar bisedat dhe sesionet e kursit.",
-    "courseChatsTurnedOff": "Mësuesi/ja juaj i ka çaktivizuar bisedat e kursit për momentin. Ato do të rikthehen kur mësuesi/ja juaj t'i aktivizojë ose kur ju të diplomoheni.",
+    "courseChatsTurnedOff": "Mësuesi yt i ka çaktivizuar bisedat e kursit. Janë të kyçura derisa mësuesi t'i aktivizojë ose ta përfundosh kursin.",
     "protectedRefusedTheirMessages": "Mësuesi/ja i/e këtij personi i ka çaktivizuar mesazhet.",
     "protectedRefusedTheirCalls": "Mësuesi/ja i/e këtij personi i ka çaktivizuar thirrjet.",
     "protectedRefusedTheirCourseChats": "Mësuesi/ja i/e këtij personi i ka çaktivizuar bisedat dhe sesionet e kursit.",
@@ -2551,5 +2551,13 @@
     "managedByCourse": "Menaxhohet nga {course}",
     "graduatedTitle": "I/e diplomuar",
     "sessionFinished": "Shumë vonë! Ky aktivitet ka përfunduar.",
-    "scanQrCodeCameraDenied": "Pangea Chat nuk mund të përdorë kamerën tuaj. Shkruani kodin tuaj, ose lejoni aksesin e kamerës në cilësimet e telefonit tuaj."
+    "scanQrCodeCameraDenied": "Pangea Chat nuk mund të përdorë kamerën tuaj. Shkruani kodin tuaj, ose lejoni aksesin e kamerës në cilësimet e telefonit tuaj.",
+    "graduatedFromCourse": "E përfunduat {course}",
+    "graduatedYouKeep": "Ruani nivelin, yjet dhe fjalorin tuaj. Mund t'i lexoni ende bisedat e këtij kursi.",
+    "graduatedYouCanNow": "Tani mund të bashkoheni me kurse publike dhe të ndryshoni cilësimet tuaja.",
+    "protectedInCourse": "Në këtë kurs",
+    "protectedOutsideCourse": "Jashtë këtij kursi",
+    "protectedCourseChatsControl": "Bisedat dhe seancat e kursit",
+    "protectedOtherCoursesControl": "Bashkimi me kurse të tjera",
+    "graduatedNextCanDo": "Shko te {canDo}-ja jote e radhës"
 }

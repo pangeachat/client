@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "ຄູສອນຂອງທ່ານໄດ້ປິດຂໍ້ຄວາມ.",
     "protectedRefusedCalls": "ຄູສອນຂອງທ່ານໄດ້ປິດການໂທ.",
     "protectedRefusedCourseChats": "ຄູສອນຂອງທ່ານໄດ້ປິດການສົນທະນາ ແລະ ການຮຽນໃນຫຼັກສູດ.",
-    "courseChatsTurnedOff": "ຄູສອນຂອງທ່ານໄດ້ປິດການສົນທະນາໃນຫຼັກສູດໄວ້ຊົ່ວຄາວ. ມັນຈະກັບມາໃຊ້ໄດ້ເມື່ອຄູສອນຂອງທ່ານເປີດ ຫຼື ທ່ານຮຽນຈົບ.",
+    "courseChatsTurnedOff": "ຄູຂອງທ່ານໄດ້ປິດການສົນທະນາຂອງຫຼັກສູດ. ພວກມັນຖືກລັອກໄວ້ຈົນກວ່າຄູຈະເປີດຄືນ ຫຼື ທ່ານຮຽນຈົບ.",
     "protectedRefusedTheirMessages": "ຄູສອນຂອງບຸກຄົນນີ້ໄດ້ປິດຂໍ້ຄວາມ.",
     "protectedRefusedTheirCalls": "ຄູສອນຂອງບຸກຄົນນີ້ໄດ້ປິດການໂທ.",
     "protectedRefusedTheirCourseChats": "ຄູສອນຂອງບຸກຄົນນີ້ໄດ້ປິດການສົນທະນາ ແລະ ການຮຽນໃນຫຼັກສູດ.",
@@ -2551,5 +2551,13 @@
     "managedByCourse": "ຈັດການໂດຍ {course}",
     "graduatedTitle": "ຮຽນຈົບແລ້ວ",
     "sessionFinished": "ຊ້າ​ເກີນ​ໄປ! ກິດຈະກຳ​ນີ້​ສິ້ນ​ສຸດ​ລົງ​ແລ້ວ.",
-    "scanQrCodeCameraDenied": "Pangea Chat ບໍ່ສາມາດໃຊ້ກ້ອງຂອງທ່ານໄດ້. ພິມລະຫັດຂອງທ່ານແທນ, ຫຼືອະນຸຍາດການເຂົ້າເຖິງກ້ອງໃນການຕັ້ງຄ່າໂທລະສັບຂອງທ່ານ."
+    "scanQrCodeCameraDenied": "Pangea Chat ບໍ່ສາມາດໃຊ້ກ້ອງຂອງທ່ານໄດ້. ພິມລະຫັດຂອງທ່ານແທນ, ຫຼືອະນຸຍາດການເຂົ້າເຖິງກ້ອງໃນການຕັ້ງຄ່າໂທລະສັບຂອງທ່ານ.",
+    "graduatedFromCourse": "ທ່ານຮຽນຈົບ {course} ແລ້ວ",
+    "graduatedYouKeep": "ທ່ານຍັງຮັກສາລະດັບ, ດາວ ແລະ ຄຳສັບຂອງທ່ານໄວ້. ທ່ານຍັງອ່ານການສົນທະນາຂອງຫຼັກສູດນີ້ໄດ້.",
+    "graduatedYouCanNow": "ຕອນນີ້ທ່ານສາມາດເຂົ້າຮ່ວມຫຼັກສູດທີ່ມີລາຍຊື່ ແລະ ປ່ຽນການຕັ້ງຄ່າຂອງທ່ານເອງໄດ້.",
+    "protectedInCourse": "ໃນຫຼັກສູດນີ້",
+    "protectedOutsideCourse": "ນອກຫຼັກສູດນີ້",
+    "protectedCourseChatsControl": "ການສົນທະນາ ແລະ ເຊດຊັນຂອງຫຼັກສູດ",
+    "protectedOtherCoursesControl": "ການເຂົ້າຮ່ວມຫຼັກສູດອື່ນ",
+    "graduatedNextCanDo": "ໄປທີ່ {canDo} ຕໍ່ໄປຂອງທ່ານ"
 }

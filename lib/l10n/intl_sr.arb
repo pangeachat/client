@@ -10961,7 +10961,7 @@
     "protectedRefusedMessages": "Vaš nastavnik je isključio poruke.",
     "protectedRefusedCalls": "Vaš nastavnik je isključio pozive.",
     "protectedRefusedCourseChats": "Vaš nastavnik je isključio ćaskanja i sesije kursa.",
-    "courseChatsTurnedOff": "Vaš nastavnik je za sada isključio ćaskanja kursa. Biće ponovo dostupni kada ih vaš nastavnik uključi ili kada diplomirate.",
+    "courseChatsTurnedOff": "Vaš nastavnik je isključio razgovore kursa. Zaključani su dok ih nastavnik ne uključi ili dok ne završite kurs.",
     "protectedRefusedTheirMessages": "Nastavnik ove osobe je isključio poruke.",
     "protectedRefusedTheirCalls": "Nastavnik ove osobe je isključio pozive.",
     "protectedRefusedTheirCourseChats": "Nastavnik ove osobe je isključio ćaskanja i sesije kursa.",
@@ -10972,5 +10972,13 @@
     "managedByCourse": "Upravlja {course}",
     "graduatedTitle": "Diplomirali",
     "sessionFinished": "Prekasno! Ova aktivnost je završena.",
-    "scanQrCodeCameraDenied": "Pangea Chat ne može da koristi vašu kameru. Umesto toga, ukucajte svoj kod ili dozvolite pristup kameri u podešavanjima telefona."
+    "scanQrCodeCameraDenied": "Pangea Chat ne može da koristi vašu kameru. Umesto toga, ukucajte svoj kod ili dozvolite pristup kameri u podešavanjima telefona.",
+    "graduatedFromCourse": "Završili ste {course}",
+    "graduatedYouKeep": "Zadržavate svoj nivo, zvezdice i vokabular. I dalje možete da čitate razgovore ovog kursa.",
+    "graduatedYouCanNow": "Sada možete da se pridružite javnim kursevima i menjate sopstvena podešavanja.",
+    "protectedInCourse": "U ovom kursu",
+    "protectedOutsideCourse": "Van ovog kursa",
+    "protectedCourseChatsControl": "Razgovori i sesije kursa",
+    "protectedOtherCoursesControl": "Pridruživanje drugim kursevima",
+    "graduatedNextCanDo": "Idi na sledeći {canDo}"
 }

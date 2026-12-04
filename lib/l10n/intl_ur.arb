@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "آپ کے استاد نے پیغامات بند کر دیے ہیں۔",
     "protectedRefusedCalls": "آپ کے استاد نے کالز بند کر دی ہیں۔",
     "protectedRefusedCourseChats": "آپ کے استاد نے کورس چیٹس اور سیشنز بند کر دیے ہیں۔",
-    "courseChatsTurnedOff": "آپ کے استاد نے فی الحال کورس چیٹس بند کر دی ہیں۔ جب آپ کے استاد انہیں آن کریں گے یا آپ گریجویٹ ہو جائیں گے تو وہ واپس آ جائیں گے۔",
+    "courseChatsTurnedOff": "آپ کے استاد نے کورس کی چیٹس بند کر دی ہیں۔ جب تک استاد انہیں دوبارہ آن نہ کریں یا آپ کورس مکمل نہ کر لیں، یہ لاک رہیں گی۔",
     "protectedRefusedTheirMessages": "اس شخص کے استاد نے پیغامات بند کر دیے ہیں۔",
     "protectedRefusedTheirCalls": "اس شخص کے استاد نے کالز بند کر دی ہیں۔",
     "protectedRefusedTheirCourseChats": "اس شخص کے استاد نے کورس چیٹس اور سیشنز بند کر دیے ہیں۔",
@@ -2551,5 +2551,13 @@
     "managedByCourse": "{course} کے ذریعے منظم",
     "graduatedTitle": "گریجویٹ ہو گئے",
     "sessionFinished": "بہت دیر ہو گئی! یہ سرگرمی ختم ہو گئی ہے۔",
-    "scanQrCodeCameraDenied": "Pangea Chat آپ کا کیمرہ استعمال نہیں کر سکتا۔ اس کے بجائے اپنا کوڈ ٹائپ کریں، یا اپنے فون کی سیٹنگز میں کیمرے تک رسائی کی اجازت دیں۔"
+    "scanQrCodeCameraDenied": "Pangea Chat آپ کا کیمرہ استعمال نہیں کر سکتا۔ اس کے بجائے اپنا کوڈ ٹائپ کریں، یا اپنے فون کی سیٹنگز میں کیمرے تک رسائی کی اجازت دیں۔",
+    "graduatedFromCourse": "آپ نے {course} مکمل کر لیا ہے",
+    "graduatedYouKeep": "آپ کا لیول، ستارے اور ذخیرۂ الفاظ آپ کے پاس ہی رہیں گے۔ آپ اب بھی اس کورس کی چیٹس پڑھ سکتے ہیں۔",
+    "graduatedYouCanNow": "اب آپ فہرست میں شامل کورسز میں شامل ہو سکتے ہیں اور اپنی ترتیبات خود بدل سکتے ہیں۔",
+    "protectedInCourse": "اس کورس میں",
+    "protectedOutsideCourse": "اس کورس سے باہر",
+    "protectedCourseChatsControl": "کورس کی چیٹس اور سیشنز",
+    "protectedOtherCoursesControl": "دوسرے کورسز میں شامل ہونا",
+    "graduatedNextCanDo": "اپنے اگلے {canDo} پر جائیں"
 }

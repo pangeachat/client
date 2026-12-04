@@ -10015,7 +10015,7 @@
     "protectedRefusedMessages": "Ваш викладач вимкнув повідомлення.",
     "protectedRefusedCalls": "Ваш викладач вимкнув дзвінки.",
     "protectedRefusedCourseChats": "Ваш викладач вимкнув чати та сесії курсу.",
-    "courseChatsTurnedOff": "Ваш викладач тимчасово вимкнув чати курсу. Вони знову з’являться, коли викладач увімкне їх або ви закінчите курс.",
+    "courseChatsTurnedOff": "Ваш викладач вимкнув чати курсу. Вони заблоковані, доки викладач їх не ввімкне або ви не завершите курс.",
     "protectedRefusedTheirMessages": "Викладач цієї особи вимкнув повідомлення.",
     "protectedRefusedTheirCalls": "Викладач цієї особи вимкнув дзвінки.",
     "protectedRefusedTheirCourseChats": "Викладач цієї особи вимкнув чати та сесії курсу.",
@@ -10026,5 +10026,13 @@
     "managedByCourse": "Керується {course}",
     "graduatedTitle": "Випускник",
     "sessionFinished": "Запізно! Ця вправа завершена.",
-    "scanQrCodeCameraDenied": "Pangea Chat не може використовувати вашу камеру. Введіть код вручну або дозвольте доступ до камери в налаштуваннях телефону."
+    "scanQrCodeCameraDenied": "Pangea Chat не може використовувати вашу камеру. Введіть код вручну або дозвольте доступ до камери в налаштуваннях телефону.",
+    "graduatedFromCourse": "Ви завершили курс «{course}»",
+    "graduatedYouKeep": "Ваш рівень, зірки й словник залишаються з вами. Чати цього курсу й надалі можна читати.",
+    "graduatedYouCanNow": "Тепер ви можете приєднуватися до відкритих курсів і змінювати власні налаштування.",
+    "protectedInCourse": "У цьому курсі",
+    "protectedOutsideCourse": "Поза цим курсом",
+    "protectedCourseChatsControl": "Чати й заняття курсу",
+    "protectedOtherCoursesControl": "Приєднання до інших курсів",
+    "graduatedNextCanDo": "Перейти до наступного {canDo}"
 }

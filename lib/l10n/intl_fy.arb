@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Jo learaar hat berjochten útskeakele.",
     "protectedRefusedCalls": "Jo learaar hat oproppen útskeakele.",
     "protectedRefusedCourseChats": "Jo learaar hat kursuschats en sesjes útskeakele.",
-    "courseChatsTurnedOff": "Jo learaar hat kursuschats foar no útskeakele. Se komme werom as jo learaar se ynskeakelet of as jo ôfstudearje.",
+    "courseChatsTurnedOff": "Jo learaar hat de kursuspetearen útskeakele. Se binne beskoattele oant jo learaar se ynskeakelet of jo ôfstudearje.",
     "protectedRefusedTheirMessages": "De learaar fan dizze persoan hat berjochten útskeakele.",
     "protectedRefusedTheirCalls": "De learaar fan dizze persoan hat oproppen útskeakele.",
     "protectedRefusedTheirCourseChats": "De learaar fan dizze persoan hat kursuschats en sesjes útskeakele.",
@@ -2551,5 +2551,13 @@
     "managedByCourse": "Beheard troch {course}",
     "graduatedTitle": "Ofstudearre",
     "sessionFinished": "Te let! Dizze aktiviteit is dien.",
-    "scanQrCodeCameraDenied": "Pangea Chat kin jo kamera net brûke. Fier jo koade yn, of tastean tagong ta de kamera yn de ynstellings fan jo tillefoan."
+    "scanQrCodeCameraDenied": "Pangea Chat kin jo kamera net brûke. Fier jo koade yn, of tastean tagong ta de kamera yn de ynstellings fan jo tillefoan.",
+    "graduatedFromCourse": "Jo binne ôfstudearre fan {course}",
+    "graduatedYouKeep": "Jo hâlde jo nivo, stjerren en wurdskat. Jo kinne de petearen fan dizze kursus noch altyd lêze.",
+    "graduatedYouCanNow": "Jo kinne no meidwaan oan iepenbiere kursussen en jo eigen ynstellings feroarje.",
+    "protectedInCourse": "Yn dizze kursus",
+    "protectedOutsideCourse": "Bûten dizze kursus",
+    "protectedCourseChatsControl": "Kursuspetearen en sesjes",
+    "protectedOtherCoursesControl": "Meidwaan oan oare kursussen",
+    "graduatedNextCanDo": "Gean nei jo folgjende {canDo}"
 }

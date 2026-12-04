@@ -66,35 +66,61 @@ class ManagingCourse {
   /// Whether the account admins this course, so its controls do not apply.
   final bool isAdmin;
 
-  /// The course's `calls` control inside it and outside it; null when
-  /// `/mine` did not say.
-  final bool? inCourseCalls;
-  final bool? outsideCalls;
+  /// The course's controls, by group (`in_course`, `outside`) and name
+  /// (`other_courses`, `dms`, `calls`), as `/mine` gives them.
+  final Map<String, Map<String, bool>> controls;
 
   const ManagingCourse(
     this.roomId, {
     this.isAdmin = false,
-    this.inCourseCalls,
-    this.outsideCalls,
+    this.controls = const {},
   });
 
-  factory ManagingCourse.fromJson(String roomId, Map json) {
-    final management = json['management'];
-    bool? calls(String group) {
-      if (management is! Map) return null;
-      final controls = management[group];
-      if (controls is! Map) return null;
-      final allowed = controls['calls'];
-      return allowed is bool ? allowed : null;
-    }
+  /// Whether the course allows [name] in [group]; null when `/mine` did not
+  /// say.
+  bool? allows(String group, String name) => controls[group]?[name];
 
-    return ManagingCourse(
-      roomId,
-      isAdmin: json['admin'] == true,
-      inCourseCalls: calls('in_course'),
-      outsideCalls: calls('outside'),
-    );
+  bool? get inCourseCalls => allows(ProtectedControls.inCourse, 'calls');
+  bool? get outsideCalls => allows(ProtectedControls.outside, 'calls');
+
+  factory ManagingCourse.fromJson(String roomId, Map json) => ManagingCourse(
+    roomId,
+    isAdmin: json['admin'] == true,
+    controls: ProtectedControls.read(json['management']),
+  );
+}
+
+/// The controls of a `pangea.course_management` event or a `/mine` entry
+/// (synapse-pangea-chat student_invitations/protected.py `management`).
+abstract final class ProtectedControls {
+  static const String inCourse = 'in_course';
+  static const String outside = 'outside';
+  static const String otherCourses = 'other_courses';
+  static const String dms = 'dms';
+  static const String calls = 'calls';
+
+  /// Each group's boolean controls; anything else is left out, so a reader
+  /// that cannot tell keeps what it shows.
+  static Map<String, Map<String, bool>> read(Object? management) {
+    if (management is! Map) return const {};
+    return {
+      for (final group in const [inCourse, outside])
+        if (management[group] case final Map controls)
+          group: {
+            for (final entry in controls.entries)
+              if (entry.key is String && entry.value is bool)
+                entry.key as String: entry.value as bool,
+          },
+    };
   }
+
+  /// A course's own `in_course` control from its state, as the server reads
+  /// it: on unless the event turns it off.
+  static bool inCourseAllows(Room course, String name) =>
+      read(
+        course.getState(PangeaEventTypes.courseManagement)?.content,
+      )[inCourse]?[name] !=
+      false;
 }
 
 extension on Api {

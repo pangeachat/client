@@ -10872,7 +10872,7 @@
     "protectedRefusedMessages": "Pinatay ng iyong guro ang mga mensahe.",
     "protectedRefusedCalls": "Pinatay ng iyong guro ang mga tawag.",
     "protectedRefusedCourseChats": "Pinatay ng iyong guro ang mga chat at sesyon ng kurso.",
-    "courseChatsTurnedOff": "Pinatay ng iyong guro ang mga chat ng kurso sa ngayon. Babalik ang mga ito kapag binuksan ng iyong guro o kapag nagtapos ka.",
+    "courseChatsTurnedOff": "Pinatay ng iyong guro ang mga chat ng kurso. Naka-lock ang mga ito hanggang buksan ng iyong guro o makapagtapos ka.",
     "protectedRefusedTheirMessages": "Pinatay ng guro ng taong ito ang mga mensahe.",
     "protectedRefusedTheirCalls": "Pinatay ng guro ng taong ito ang mga tawag.",
     "protectedRefusedTheirCourseChats": "Pinatay ng guro ng taong ito ang mga chat at sesyon ng kurso.",
@@ -10883,5 +10883,13 @@
     "managedByCourse": "Pinamamahalaan ng {course}",
     "graduatedTitle": "Nagtapos",
     "sessionFinished": "Huli na! Tapos na ang aktibidad na ito.",
-    "scanQrCodeCameraDenied": "Hindi magamit ng Pangea Chat ang iyong camera. I-type na lang ang iyong code, o payagan ang access sa camera sa mga setting ng iyong telepono."
+    "scanQrCodeCameraDenied": "Hindi magamit ng Pangea Chat ang iyong camera. I-type na lang ang iyong code, o payagan ang access sa camera sa mga setting ng iyong telepono.",
+    "graduatedFromCourse": "Nagtapos ka sa {course}",
+    "graduatedYouKeep": "Mananatili sa iyo ang iyong antas, mga bituin, at bokabularyo. Mababasa mo pa rin ang mga chat ng kursong ito.",
+    "graduatedYouCanNow": "Maaari ka na ngayong sumali sa mga nakalistang kurso at baguhin ang sarili mong mga setting.",
+    "protectedInCourse": "Sa kursong ito",
+    "protectedOutsideCourse": "Labas sa kursong ito",
+    "protectedCourseChatsControl": "Mga chat at session ng kurso",
+    "protectedOtherCoursesControl": "Pagsali sa ibang kurso",
+    "graduatedNextCanDo": "Pumunta sa susunod mong {canDo}"
 }

@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "તમારા શિક્ષકે મેસેજ બંધ કર્યા છે.",
     "protectedRefusedCalls": "તમારા શિક્ષકે કૉલ બંધ કર્યા છે.",
     "protectedRefusedCourseChats": "તમારા શિક્ષકે કોર્સ ચેટ્સ અને સત્રો બંધ કર્યા છે.",
-    "courseChatsTurnedOff": "તમારા શિક્ષકે હાલ પૂરતી કોર્સ ચેટ્સ બંધ કરી દીધી છે. જ્યારે તમારા શિક્ષક તેને ચાલુ કરશે અથવા તમે ગ્રેજ્યુએટ થશો ત્યારે તે પાછી આવશે.",
+    "courseChatsTurnedOff": "તમારા શિક્ષકે કોર્સની ચેટ બંધ કરી છે. તમારા શિક્ષક તેને ચાલુ કરે અથવા તમે સ્નાતક થાઓ ત્યાં સુધી તે લૉક રહેશે.",
     "protectedRefusedTheirMessages": "આ વ્યક્તિના શિક્ષકે મેસેજ બંધ કર્યા છે.",
     "protectedRefusedTheirCalls": "આ વ્યક્તિના શિક્ષકે કૉલ બંધ કર્યા છે.",
     "protectedRefusedTheirCourseChats": "આ વ્યક્તિના શિક્ષકે કોર્સ ચેટ્સ અને સત્રો બંધ કર્યા છે.",
@@ -2551,5 +2551,13 @@
     "managedByCourse": "{course} દ્વારા સંચાલિત",
     "graduatedTitle": "ગ્રેજ્યુએટ થયા",
     "sessionFinished": "ઘણું મોડું! આ પ્રવૃત્તિ સમાપ્ત થઈ ગઈ છે.",
-    "scanQrCodeCameraDenied": "Pangea Chat તમારા કૅમેરાનો ઉપયોગ કરી શકતું નથી. તેના બદલે તમારો કોડ ટાઇપ કરો અથવા તમારા ફોનની સેટિંગ્સમાં કૅમેરા ઍક્સેસની મંજૂરી આપો."
+    "scanQrCodeCameraDenied": "Pangea Chat તમારા કૅમેરાનો ઉપયોગ કરી શકતું નથી. તેના બદલે તમારો કોડ ટાઇપ કરો અથવા તમારા ફોનની સેટિંગ્સમાં કૅમેરા ઍક્સેસની મંજૂરી આપો.",
+    "graduatedFromCourse": "તમે {course}માંથી સ્નાતક થયા",
+    "graduatedYouKeep": "તમારું સ્તર, તારા અને શબ્દભંડોળ તમારી પાસે જ રહેશે. તમે હજુ પણ આ કોર્સની ચેટ વાંચી શકો છો.",
+    "graduatedYouCanNow": "હવે તમે સૂચિબદ્ધ કોર્સમાં જોડાઈ શકો છો અને તમારી પોતાની સેટિંગ્સ બદલી શકો છો.",
+    "protectedInCourse": "આ કોર્સમાં",
+    "protectedOutsideCourse": "આ કોર્સની બહાર",
+    "protectedCourseChatsControl": "કોર્સની ચેટ અને સત્રો",
+    "protectedOtherCoursesControl": "અન્ય કોર્સમાં જોડાવું",
+    "graduatedNextCanDo": "તમારા આગલા {canDo} પર જાઓ"
 }

@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Mwalimu wako amezima ujumbe.",
     "protectedRefusedCalls": "Mwalimu wako amezima simu.",
     "protectedRefusedCourseChats": "Mwalimu wako amezima gumzo na vipindi vya kozi.",
-    "courseChatsTurnedOff": "Mwalimu wako amezima gumzo za kozi kwa sasa. Zitarudi wakati mwalimu wako ataziwasha au utakapohitimu.",
+    "courseChatsTurnedOff": "Mwalimu wako amezima gumzo za kozi. Zimefungwa hadi mwalimu wako azifungue au uhitimu.",
     "protectedRefusedTheirMessages": "Mwalimu wa mtu huyu amezima ujumbe.",
     "protectedRefusedTheirCalls": "Mwalimu wa mtu huyu amezima simu.",
     "protectedRefusedTheirCourseChats": "Mwalimu wa mtu huyu amezima gumzo na vipindi vya kozi.",
@@ -2551,5 +2551,13 @@
     "managedByCourse": "Inasimamiwa na {course}",
     "graduatedTitle": "Umehitimu",
     "sessionFinished": "Umechelewa! Shughuli hii imekwisha.",
-    "scanQrCodeCameraDenied": "Pangea Chat haiwezi kutumia kamera yako. Andika msimbo wako badala yake, au ruhusu ufikiaji wa kamera katika mipangilio ya simu yako."
+    "scanQrCodeCameraDenied": "Pangea Chat haiwezi kutumia kamera yako. Andika msimbo wako badala yake, au ruhusu ufikiaji wa kamera katika mipangilio ya simu yako.",
+    "graduatedFromCourse": "Umehitimu kutoka {course}",
+    "graduatedYouKeep": "Unabaki na kiwango chako, nyota zako na msamiati wako. Bado unaweza kusoma gumzo za kozi hii.",
+    "graduatedYouCanNow": "Sasa unaweza kujiunga na kozi zilizoorodheshwa na kubadilisha mipangilio yako mwenyewe.",
+    "protectedInCourse": "Katika kozi hii",
+    "protectedOutsideCourse": "Nje ya kozi hii",
+    "protectedCourseChatsControl": "Gumzo na vipindi vya kozi",
+    "protectedOtherCoursesControl": "Kujiunga na kozi nyingine",
+    "graduatedNextCanDo": "Nenda kwenye {canDo} yako inayofuata"
 }

@@ -10644,7 +10644,7 @@
     "protectedRefusedMessages": "Tá do mhúinteoir tar éis teachtaireachtaí a mhúchadh.",
     "protectedRefusedCalls": "Tá do mhúinteoir tar éis glaonna a mhúchadh.",
     "protectedRefusedCourseChats": "Tá do mhúinteoir tar éis comhráite agus seisiúin chúrsa a mhúchadh.",
-    "courseChatsTurnedOff": "Tá do mhúinteoir tar éis comhráite cúrsa a mhúchadh faoi láthair. Tiocfaidh siad ar ais nuair a chuirfidh do mhúinteoir ar siúl iad nó nuair a bhainfidh tú céim amach.",
+    "courseChatsTurnedOff": "Tui instructor ha desactivat li chats del curse. Ili es serrat til que tui instructor activa les o tu fini li curse.",
     "protectedRefusedTheirMessages": "Tá múinteoir an duine seo tar éis teachtaireachtaí a mhúchadh.",
     "protectedRefusedTheirCalls": "Tá múinteoir an duine seo tar éis glaonna a mhúchadh.",
     "protectedRefusedTheirCourseChats": "Tá múinteoir an duine seo tar éis comhráite agus seisiúin chúrsa a mhúchadh.",
@@ -10655,5 +10655,13 @@
     "managedByCourse": "Bainistithe ag {course}",
     "graduatedTitle": "Céimnithe",
     "sessionFinished": "Ró-dhéanach! Tá an ghníomhaíocht seo críochnaithe.",
-    "scanQrCodeCameraDenied": "Ní féidir le Pangea Chat do cheamara a úsáid. Clóscríobh do chód ina ionad, nó ceadaigh rochtain ar an gceamara i socruithe do ghutháin."
+    "scanQrCodeCameraDenied": "Ní féidir le Pangea Chat do cheamara a úsáid. Clóscríobh do chód ina ionad, nó ceadaigh rochtain ar an gceamara i socruithe do ghutháin.",
+    "graduatedFromCourse": "Tu ha finit {course}",
+    "graduatedYouKeep": "Tu conserva tui nivelle, tui stelles e tui vocabularium. Tu posse ancor leer li chats de ti curse.",
+    "graduatedYouCanNow": "Nu tu posse adherer a cursus publicat e changear tui proprie parametres.",
+    "protectedInCourse": "In ti curse",
+    "protectedOutsideCourse": "Exter ti curse",
+    "protectedCourseChatsControl": "Chats e sessiones del curse",
+    "protectedOtherCoursesControl": "Adherer a altri cursus",
+    "graduatedNextCanDo": "Ear a tui proxim {canDo}"
 }

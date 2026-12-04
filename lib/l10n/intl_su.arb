@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Guru anjeun mareuman pesen.",
     "protectedRefusedCalls": "Guru anjeun mareuman telepon.",
     "protectedRefusedCourseChats": "Guru anjeun mareuman obrolan jeung sési kursus.",
-    "courseChatsTurnedOff": "Guru anjeun mareuman obrolan kursus ayeuna. Bakal hurung deui lamun guru anjeun ngahurungkeunana atawa anjeun lulus.",
+    "courseChatsTurnedOff": "Guru anjeun parantos mareuman obrolan kursus. Obrolan éta dikonci dugi ka guru anjeun ngahurungkeun deui atanapi anjeun lulus.",
     "protectedRefusedTheirMessages": "Guru jalma ieu mareuman pesen.",
     "protectedRefusedTheirCalls": "Guru jalma ieu mareuman telepon.",
     "protectedRefusedTheirCourseChats": "Guru jalma ieu mareuman obrolan jeung sési kursus.",
@@ -2551,5 +2551,13 @@
     "managedByCourse": "Diatur ku {course}",
     "graduatedTitle": "Lulus",
     "sessionFinished": "Kacida telat! Kagiatan ieu parantos réngsé.",
-    "scanQrCodeCameraDenied": "Pangea Chat teu tiasa nganggo kaméra anjeun. Ketik kode anjeun waé, atanapi kéngingkeun aksés kaméra dina setélan telepon anjeun."
+    "scanQrCodeCameraDenied": "Pangea Chat teu tiasa nganggo kaméra anjeun. Ketik kode anjeun waé, atanapi kéngingkeun aksés kaméra dina setélan telepon anjeun.",
+    "graduatedFromCourse": "Anjeun parantos lulus ti {course}",
+    "graduatedYouKeep": "Tingkat, béntang, sareng kosakecap anjeun tetep milik anjeun. Anjeun masih tiasa maca obrolan kursus ieu.",
+    "graduatedYouCanNow": "Ayeuna anjeun tiasa ngiringan kursus anu kadaptar sareng ngarobih setélan anjeun nyalira.",
+    "protectedInCourse": "Dina kursus ieu",
+    "protectedOutsideCourse": "Di luar kursus ieu",
+    "protectedCourseChatsControl": "Obrolan sareng sési kursus",
+    "protectedOtherCoursesControl": "Ngiringan kursus sanés",
+    "graduatedNextCanDo": "Teraskeun ka {canDo} salajengna"
 }
