@@ -1788,13 +1788,8 @@ class ChatController extends State<ChatPageWithRoom>
             }
             return;
           }
+          ErrorHandler.logError(e: err, s: s, data: sendFailureData);
           final refusal = ModerationRefusal.fromError(err);
-          ErrorHandler.logError(
-            e: err,
-            s: s,
-            data: sendFailureData,
-            level: refusal != null ? SentryLevel.info : null,
-          );
           if (refusal != null) {
             unawaited(
               _returnRefusedMessage(
