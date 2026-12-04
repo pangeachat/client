@@ -46,6 +46,7 @@ import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
 import 'package:fluffychat/pangea/common/widgets/feedback_dialog.dart';
 import 'package:fluffychat/pangea/common/widgets/feedback_response_dialog.dart';
 import 'package:fluffychat/pangea/extensions/leave_room_extension.dart';
+import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/archived_session_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/confirmed_role_session_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart';
@@ -235,8 +236,9 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   /// The map reads live sessions only, so a session that ends or empties
   /// drops out of the cache instead of arriving in its new state. One this
   /// page still shows as live is re-read here, the page's own read of this
-  /// activity, which answers it as it is now. Sessions the learner is in, and
-  /// the linked room, are not in the map's read and are left alone.
+  /// activity, which answers it as it is now. Sessions the learner is in or
+  /// invited to, and a linked room no joined course lists, are not in the
+  /// map's read and are left alone.
   void _onDiscoveredSessionsChanged() {
     if (!mounted) return;
     final cached = DiscoveredSessionsCache.instance.forActivity(
@@ -244,10 +246,16 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
       course: _sessionScope,
     );
     final client = Matrix.of(context).client;
+    // Against the map's whole read, not this page's course scope: the linked
+    // room may be another of the learner's courses' session.
     final gone = _roomSummariesModel.liveSessionsMissingFrom(
-      cached ?? const {},
+      DiscoveredSessionsCache.instance.forActivity(widget.activityId) ??
+          const {},
       keep: (id) =>
-          id == widget.roomId ||
+          (id == widget.roomId &&
+              !client.joinedCourseSpaces.any(
+                (course) => course.spaceChildIds.contains(id),
+              )) ||
           client.getRoomById(id)?.membership == Membership.join ||
           client.getRoomById(id)?.membership == Membership.invite,
     );
