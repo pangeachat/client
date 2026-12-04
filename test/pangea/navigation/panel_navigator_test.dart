@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:fluffychat/config/routes.dart';
+import 'package:fluffychat/pangea/common/utils/open_dialogs.dart';
 import 'package:fluffychat/routes/world/panel_card.dart';
 import 'package:fluffychat/routes/world/panel_navigator.dart';
 
@@ -138,9 +139,12 @@ void main() {
     await tester.tap(find.text('chat'));
     await tester.pumpAndSettle();
     expect(find.text('dialog'), findsOneWidget);
+    // A prompt waits for a dialog in a panel too.
+    expect(OpenDialogs.instance.any, isTrue);
 
     expect(await pressBack(tester), isTrue);
     expect(find.text('dialog'), findsNothing);
     expect(find.text('chat'), findsOneWidget);
+    expect(OpenDialogs.instance.any, isFalse);
   });
 }
