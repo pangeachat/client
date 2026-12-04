@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-03 15:28:35.763747",
+    "@@last_modified": "2026-12-04 16:19:39.395245",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10945,5 +10945,8 @@
     "protectedOutsideCourse": "מחוץ לקורס הזה",
     "protectedCourseChatsControl": "צ'אטים ומפגשים של הקורס",
     "protectedOtherCoursesControl": "הצטרפות לקורסים אחרים",
-    "graduatedNextCanDo": "מעבר ל-{canDo} הבא שלך"
+    "graduatedNextCanDo": "מעבר ל-{canDo} הבא שלך",
+    "seatInviteAppleNote": "אם תסתירו את האימייל שלכם באמצעות Apple, המקום שלכם ימתין לאישור המורה.",
+    "seatInviteOtherEmailTitle": "לא משתמשים ב-{email}?",
+    "seatInviteOtherEmailMessage": "עדיין תצטרפו לקורס, אבל המקום שלכם ימתין לאישור המורה."
 }

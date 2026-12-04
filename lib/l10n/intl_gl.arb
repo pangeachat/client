@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-03 15:28:33.944323",
+    "@@last_modified": "2026-12-04 16:19:38.944280",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10034,5 +10034,8 @@
     "protectedOutsideCourse": "Fóra deste curso",
     "protectedCourseChatsControl": "Chats e sesións do curso",
     "protectedOtherCoursesControl": "Unirse a outros cursos",
-    "graduatedNextCanDo": "Ir ao teu seguinte {canDo}"
+    "graduatedNextCanDo": "Ir ao teu seguinte {canDo}",
+    "seatInviteAppleNote": "Se ocultas o teu correo electrónico con Apple, a túa praza agarda a aprobación do teu profesor.",
+    "seatInviteOtherEmailTitle": "Non usas {email}?",
+    "seatInviteOtherEmailMessage": "Seguirás uníndote ao curso, pero a túa praza agarda a aprobación do teu profesor."
 }

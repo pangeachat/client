@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-03 15:28:40.558750",
+    "@@last_modified": "2026-12-04 16:19:40.853410",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "N'èzí usoro ọmụmụ a",
     "protectedCourseChatsControl": "Mkparịta ụka na nnọkọ usoro ọmụmụ",
     "protectedOtherCoursesControl": "Isonye na usoro ọmụmụ ndị ọzọ",
-    "graduatedNextCanDo": "Gaa na {canDo} gị ọzọ"
+    "graduatedNextCanDo": "Gaa na {canDo} gị ọzọ",
+    "seatInviteAppleNote": "Ọ bụrụ na ị zochie email gị na Apple, oche gị ga-echere nkwado onye nkuzi gị.",
+    "seatInviteOtherEmailTitle": "Ị naghị eji {email}?",
+    "seatInviteOtherEmailMessage": "Ị ka ga-esonyere na ọmụmụ ihe ahụ, mana oche gị ga-echere nkwado onye nkuzi gị."
 }

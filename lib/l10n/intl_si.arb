@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-03 15:28:52.657552",
+    "@@last_modified": "2026-12-04 16:19:45.320600",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "මෙම පාඨමාලාවෙන් පිටත",
     "protectedCourseChatsControl": "පාඨමාලා කතාබස් සහ සැසි",
     "protectedOtherCoursesControl": "වෙනත් පාඨමාලාවලට එක්වීම",
-    "graduatedNextCanDo": "ඔබේ ඊළඟ {canDo} වෙත යන්න"
+    "graduatedNextCanDo": "ඔබේ ඊළඟ {canDo} වෙත යන්න",
+    "seatInviteAppleNote": "ඔබ Apple සමඟ ඔබේ විද්‍යුත් තැපෑල සඟවන්නේ නම්, ඔබේ ආසනය ඔබේ ගුරුවරයාගේ අනුමැතිය සඳහා රැඳී සිටියි.",
+    "seatInviteOtherEmailTitle": "{email} භාවිතා නොකරන්නේද?",
+    "seatInviteOtherEmailMessage": "ඔබ තවමත් පාඨමාලාවට සම්බන්ධ වනු ඇත, නමුත් ඔබේ ආසනය ඔබේ ගුරුවරයාගේ අනුමැතිය සඳහා රැඳී සිටියි."
 }

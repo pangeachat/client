@@ -3071,7 +3071,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-12-03 15:28:34.859836",
+    "@@last_modified": "2026-12-04 16:19:39.735118",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10663,5 +10663,8 @@
     "protectedOutsideCourse": "इस कोर्स के बाहर",
     "protectedCourseChatsControl": "कोर्स की चैट और सेशन",
     "protectedOtherCoursesControl": "दूसरे कोर्स में शामिल होना",
-    "graduatedNextCanDo": "अपने अगले {canDo} पर जाएँ"
+    "graduatedNextCanDo": "अपने अगले {canDo} पर जाएँ",
+    "seatInviteAppleNote": "अगर आप Apple के साथ अपना ईमेल छिपाते हैं, तो आपकी सीट आपके शिक्षक की मंज़ूरी का इंतज़ार करेगी।",
+    "seatInviteOtherEmailTitle": "{email} का उपयोग नहीं कर रहे हैं?",
+    "seatInviteOtherEmailMessage": "आप अभी भी कोर्स में शामिल होंगे, लेकिन आपकी सीट आपके शिक्षक की मंज़ूरी का इंतज़ार करेगी।"
 }

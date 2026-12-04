@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-03 15:28:52.100749",
+    "@@last_modified": "2026-12-04 16:19:45.462865",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "Kunze kwekosi iyi",
     "protectedCourseChatsControl": "Hurukuro nezvikamu zvekosi",
     "protectedOtherCoursesControl": "Kujoinha mamwe makosi",
-    "graduatedNextCanDo": "Enda ku{canDo} chako chinotevera"
+    "graduatedNextCanDo": "Enda ku{canDo} chako chinotevera",
+    "seatInviteAppleNote": "Kana ukavanza email yako neApple, chigaro chako chichamirira kubvumidzwa nemudzidzisi wako.",
+    "seatInviteOtherEmailTitle": "Haushandisi {email}?",
+    "seatInviteOtherEmailMessage": "Uchabatana nechikoro, asi chigaro chako chichamirira kubvumidzwa nemudzidzisi wako."
 }

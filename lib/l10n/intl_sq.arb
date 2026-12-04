@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-03 15:28:52.998434",
+    "@@last_modified": "2026-12-04 16:19:46.073534",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "Jashtë këtij kursi",
     "protectedCourseChatsControl": "Bisedat dhe seancat e kursit",
     "protectedOtherCoursesControl": "Bashkimi me kurse të tjera",
-    "graduatedNextCanDo": "Shko te {canDo}-ja jote e radhës"
+    "graduatedNextCanDo": "Shko te {canDo}-ja jote e radhës",
+    "seatInviteAppleNote": "Nëse e fshehni emailin tuaj me Apple, vendi juaj pret miratimin e mësuesit tuaj.",
+    "seatInviteOtherEmailTitle": "Nuk po përdorni {email}?",
+    "seatInviteOtherEmailMessage": "Përsëri do t'i bashkoheni kursit, por vendi juaj pret miratimin e mësuesit tuaj."
 }

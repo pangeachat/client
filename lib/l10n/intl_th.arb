@@ -3071,7 +3071,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-03 15:28:55.200456",
+    "@@last_modified": "2026-12-04 16:19:46.846057",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10663,5 +10663,8 @@
     "protectedOutsideCourse": "นอกหลักสูตรนี้",
     "protectedCourseChatsControl": "แชทและเซสชันของหลักสูตร",
     "protectedOtherCoursesControl": "การเข้าร่วมหลักสูตรอื่น",
-    "graduatedNextCanDo": "ไปยัง {canDo} ถัดไปของคุณ"
+    "graduatedNextCanDo": "ไปยัง {canDo} ถัดไปของคุณ",
+    "seatInviteAppleNote": "หากคุณซ่อนอีเมลของคุณกับ Apple ที่นั่งของคุณจะรอการอนุมัติจากครูผู้สอน",
+    "seatInviteOtherEmailTitle": "ไม่ได้ใช้อีเมล {email} ใช่ไหม",
+    "seatInviteOtherEmailMessage": "คุณจะยังคงเข้าร่วมคอร์สได้ แต่ที่นั่งของคุณจะรอการอนุมัติจากครูผู้สอน"
 }

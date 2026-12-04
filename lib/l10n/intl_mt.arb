@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-03 15:28:46.607614",
+    "@@last_modified": "2026-12-04 16:19:43.149286",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "Barra minn dan il-kors",
     "protectedCourseChatsControl": "Chats u sessjonijiet tal-kors",
     "protectedOtherCoursesControl": "Tingħaqad ma' korsijiet oħra",
-    "graduatedNextCanDo": "Mur għall-{canDo} li jmiss"
+    "graduatedNextCanDo": "Mur għall-{canDo} li jmiss",
+    "seatInviteAppleNote": "Jekk taħbi l-email tiegħek ma' Apple, is-siġġu tiegħek jistenna l-approvazzjoni tal-għalliem tiegħek.",
+    "seatInviteOtherEmailTitle": "Mhux qed tuża {email}?",
+    "seatInviteOtherEmailMessage": "Xorta waħda se tingħaqad mal-kors, iżda s-siġġu tiegħek jistenna l-approvazzjoni tal-għalliem tiegħek."
 }

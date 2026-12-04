@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-03 15:28:42.489619",
+    "@@last_modified": "2026-12-04 16:19:41.445160",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "Extra hunc cursum",
     "protectedCourseChatsControl": "Colloquia et sessiones cursus",
     "protectedOtherCoursesControl": "Aliis cursibus se adiungere",
-    "graduatedNextCanDo": "Ad proximum {canDo} perge"
+    "graduatedNextCanDo": "Ad proximum {canDo} perge",
+    "seatInviteAppleNote": "Si tuam electronicam epistulam cum Apple celas, sedes tua magistri approbationem exspectat.",
+    "seatInviteOtherEmailTitle": "Nonne uteris {email}?",
+    "seatInviteOtherEmailMessage": "Ad cursum adhuc accedes, sed sedes tua magistri approbationem exspectat."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-03 15:28:27.572389",
+    "@@last_modified": "2026-12-04 16:19:36.440184",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "Izvan ovog kursa",
     "protectedCourseChatsControl": "Razgovori i sesije kursa",
     "protectedOtherCoursesControl": "Pridruživanje drugim kursevima",
-    "graduatedNextCanDo": "Idi na sljedeći {canDo}"
+    "graduatedNextCanDo": "Idi na sljedeći {canDo}",
+    "seatInviteAppleNote": "Ako sakrijete svoju e-poštu putem Applea, vaše mjesto čeka odobrenje vašeg nastavnika.",
+    "seatInviteOtherEmailTitle": "Ne koristite {email}?",
+    "seatInviteOtherEmailMessage": "I dalje ćete se pridružiti kursu, ali vaše mjesto čeka odobrenje vašeg nastavnika."
 }

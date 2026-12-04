@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-03 15:28:39.225525",
+    "@@last_modified": "2026-12-04 16:19:40.652996",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10800,5 +10800,8 @@
     "protectedOutsideCourse": "このコース外",
     "protectedCourseChatsControl": "コースのチャットとセッション",
     "protectedOtherCoursesControl": "ほかのコースへの参加",
-    "graduatedNextCanDo": "次の{canDo}へ進む"
+    "graduatedNextCanDo": "次の{canDo}へ進む",
+    "seatInviteAppleNote": "Appleでメールアドレスを非公開にしている場合、先生の承認があるまで席は保留されます。",
+    "seatInviteOtherEmailTitle": "{email}以外のメールアドレスを使いますか？",
+    "seatInviteOtherEmailMessage": "コースには参加できますが、先生の承認があるまで席は保留されます。"
 }

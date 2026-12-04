@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-03 15:28:52.322540",
+    "@@last_modified": "2026-12-04 16:19:45.670695",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "I fafo o lenei vasega",
     "protectedCourseChatsControl": "Talanoaga ma sauniga o le vasega",
     "protectedOtherCoursesControl": "Auai i isi vasega",
-    "graduatedNextCanDo": "Alu i lau {canDo} e sosoo ai"
+    "graduatedNextCanDo": "Alu i lau {canDo} e sosoo ai",
+    "seatInviteAppleNote": "Afai e te natia lau imeli ma Apple, o lau nofoa o le a faʻatali mo le faʻatagaga a lau faiaoga.",
+    "seatInviteOtherEmailTitle": "E te le o faʻaaogaina {email}?",
+    "seatInviteOtherEmailMessage": "O le a e auai pea i le vasega, ae o lau nofoa o le a faʻatali mo le faʻatagaga a lau faiaoga."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-03 15:28:27.274976",
+    "@@last_modified": "2026-12-04 16:19:36.309437",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10337,5 +10337,8 @@
     "protectedOutsideCourse": "خارج هذه الدورة",
     "protectedCourseChatsControl": "محادثات الدورة وجلساتها",
     "protectedOtherCoursesControl": "الانضمام إلى دورات أخرى",
-    "graduatedNextCanDo": "انتقل إلى {canDo} التالي"
+    "graduatedNextCanDo": "انتقل إلى {canDo} التالي",
+    "seatInviteAppleNote": "إذا أخفيت بريدك الإلكتروني مع Apple، فسينتظر مقعدك موافقة معلمك.",
+    "seatInviteOtherEmailTitle": "لا تستخدم {email}؟",
+    "seatInviteOtherEmailMessage": "ستنضم إلى الدورة التدريبية، ولكن مقعدك سينتظر موافقة معلمك."
 }

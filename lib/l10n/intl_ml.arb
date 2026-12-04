@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-03 15:28:45.761479",
+    "@@last_modified": "2026-12-04 16:19:42.945936",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "ഈ കോഴ്സിന് പുറത്ത്",
     "protectedCourseChatsControl": "കോഴ്സ് ചാറ്റുകളും സെഷനുകളും",
     "protectedOtherCoursesControl": "മറ്റ് കോഴ്സുകളിൽ ചേരൽ",
-    "graduatedNextCanDo": "നിങ്ങളുടെ അടുത്ത {canDo}-ലേക്ക് പോകുക"
+    "graduatedNextCanDo": "നിങ്ങളുടെ അടുത്ത {canDo}-ലേക്ക് പോകുക",
+    "seatInviteAppleNote": "നിങ്ങൾ Apple ഉപയോഗിച്ച് നിങ്ങളുടെ ഇമെയിൽ മറച്ചുവെക്കുകയാണെങ്കിൽ, നിങ്ങളുടെ സീറ്റിന് അധ്യാപകന്റെ അംഗീകാരം ആവശ്യമാണ്.",
+    "seatInviteOtherEmailTitle": "{email} ഉപയോഗിക്കുന്നില്ലേ?",
+    "seatInviteOtherEmailMessage": "നിങ്ങൾ കോഴ്സിൽ ചേരും, പക്ഷേ നിങ്ങളുടെ സീറ്റിന് അധ്യാപകന്റെ അംഗീകാരം ആവശ്യമാണ്."
 }

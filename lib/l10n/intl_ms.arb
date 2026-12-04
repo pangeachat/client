@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-03 15:28:45.312961",
+    "@@last_modified": "2026-12-04 16:19:43.122045",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "Di luar kursus ini",
     "protectedCourseChatsControl": "Sembang dan sesi kursus",
     "protectedOtherCoursesControl": "Menyertai kursus lain",
-    "graduatedNextCanDo": "Pergi ke {canDo} seterusnya"
+    "graduatedNextCanDo": "Pergi ke {canDo} seterusnya",
+    "seatInviteAppleNote": "Jika anda menyembunyikan e-mel anda dengan Apple, tempat duduk anda menunggu kelulusan guru anda.",
+    "seatInviteOtherEmailTitle": "Tidak menggunakan {email}?",
+    "seatInviteOtherEmailMessage": "Anda masih akan menyertai kursus, tetapi tempat duduk anda menunggu kelulusan guru anda."
 }

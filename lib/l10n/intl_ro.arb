@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-03 15:28:50.581494",
+    "@@last_modified": "2026-12-04 16:19:44.643456",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10763,5 +10763,8 @@
     "protectedOutsideCourse": "În afara acestui curs",
     "protectedCourseChatsControl": "Conversațiile și sesiunile cursului",
     "protectedOtherCoursesControl": "Alăturarea altor cursuri",
-    "graduatedNextCanDo": "Mergi la următorul tău {canDo}"
+    "graduatedNextCanDo": "Mergi la următorul tău {canDo}",
+    "seatInviteAppleNote": "Dacă îți ascunzi e-mailul cu Apple, locul tău așteaptă aprobarea profesorului.",
+    "seatInviteOtherEmailTitle": "Nu folosești {email}?",
+    "seatInviteOtherEmailMessage": "Te vei alătura în continuare cursului, dar locul tău așteaptă aprobarea profesorului."
 }

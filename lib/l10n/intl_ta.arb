@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-03 15:28:55.218115",
+    "@@last_modified": "2026-12-04 16:19:46.480040",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -10126,5 +10126,8 @@
     "protectedOutsideCourse": "இந்தப் பாடநெறிக்கு வெளியே",
     "protectedCourseChatsControl": "பாடநெறி அரட்டைகள் மற்றும் அமர்வுகள்",
     "protectedOtherCoursesControl": "பிற பாடநெறிகளில் சேருதல்",
-    "graduatedNextCanDo": "உங்கள் அடுத்த {canDo}-க்குச் செல்லுங்கள்"
+    "graduatedNextCanDo": "உங்கள் அடுத்த {canDo}-க்குச் செல்லுங்கள்",
+    "seatInviteAppleNote": "நீங்கள் Apple மூலம் உங்கள் மின்னஞ்சலை மறைத்தால், உங்கள் இடம் உங்கள் ஆசிரியரின் ஒப்புதலுக்காகக் காத்திருக்கும்.",
+    "seatInviteOtherEmailTitle": "{email} பயன்படுத்தவில்லையா?",
+    "seatInviteOtherEmailMessage": "நீங்கள் இன்னும் பாடத்திட்டத்தில் சேருவீர்கள், ஆனால் உங்கள் இடம் உங்கள் ஆசிரியரின் ஒப்புதலுக்காகக் காத்திருக்கும்."
 }

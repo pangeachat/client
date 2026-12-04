@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-03 15:28:40.333247",
+    "@@last_modified": "2026-12-04 16:19:40.327607",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "Utan þessa námskeiðs",
     "protectedCourseChatsControl": "Spjall og lotur námskeiðsins",
     "protectedOtherCoursesControl": "Að skrá sig í önnur námskeið",
-    "graduatedNextCanDo": "Fara í næsta {canDo}"
+    "graduatedNextCanDo": "Fara í næsta {canDo}",
+    "seatInviteAppleNote": "Ef þú felur netfangið þitt með Apple, bíður sætið þitt eftir samþykki kennarans.",
+    "seatInviteOtherEmailTitle": "Ekki nota {email}?",
+    "seatInviteOtherEmailMessage": "Þú munt samt taka þátt í námskeiðinu, en sætið þitt bíður eftir samþykki kennarans."
 }

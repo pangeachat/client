@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-03 15:28:29.527380",
+    "@@last_modified": "2026-12-04 16:19:37.299036",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10161,5 +10161,8 @@
     "protectedOutsideCourse": "Fora d'aquest curs",
     "protectedCourseChatsControl": "Xats i sessions del curs",
     "protectedOtherCoursesControl": "Unir-se a altres cursos",
-    "graduatedNextCanDo": "Ves al teu següent {canDo}"
+    "graduatedNextCanDo": "Ves al teu següent {canDo}",
+    "seatInviteAppleNote": "Si amagues el teu correu amb Apple, la teva plaça espera l'aprovació del teu professor.",
+    "seatInviteOtherEmailTitle": "No utilitzes {email}?",
+    "seatInviteOtherEmailMessage": "Igualment t'uniràs al curs, però la teva plaça espera l'aprovació del teu professor."
 }

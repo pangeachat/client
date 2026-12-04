@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-03 15:28:46.557487",
+    "@@last_modified": "2026-12-04 16:19:45.060422",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "কোর্স অসিগী মপানদা",
     "protectedCourseChatsControl": "কোর্স চ্যাট অমসুং সেসনশিং",
     "protectedOtherCoursesControl": "অতোপ্পা কোর্সশিংদা শরুক য়াবা",
-    "graduatedNextCanDo": "নহাক্কী মথংগী {canDo}দা চৎলু"
+    "graduatedNextCanDo": "নহাক্কী মথংগী {canDo}দা চৎলু",
+    "seatInviteAppleNote": "ꯑꯦꯄꯜ ꯁꯤꯅꯥ ꯅꯍꯥꯛꯀꯤ ꯏꯃꯦꯜ ꯂꯣꯠꯂꯕꯗꯤ, ꯅꯍꯥꯛꯀꯤ ꯁꯤꯠ ꯅꯍꯥꯛꯀꯤ ꯑꯣꯖꯥꯒꯤ ꯑꯅꯨꯃꯣꯗꯀꯤ ꯉꯥꯏꯔꯤ꯫",
+    "seatInviteOtherEmailTitle": "{email} ꯁꯤꯖꯤꯟꯅꯗꯕꯔꯥ?",
+    "seatInviteOtherEmailMessage": "ꯅꯍꯥꯛ ꯀꯣꯔꯁꯇꯥ ꯌꯥꯑꯔꯤꯉꯩ, ꯑꯗꯨꯕꯨ ꯅꯍꯥꯛꯀꯤ ꯁꯤꯠ ꯅꯍꯥꯛꯀꯤ ꯑꯣꯖꯥꯒꯤ ꯑꯅꯨꯃꯣꯗꯀꯤ ꯉꯥꯏꯔꯤ꯫"
 }

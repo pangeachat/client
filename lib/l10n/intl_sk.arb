@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-03 15:28:51.747731",
+    "@@last_modified": "2026-12-04 16:19:45.581650",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -10976,5 +10976,8 @@
     "protectedOutsideCourse": "Mimo tohto kurzu",
     "protectedCourseChatsControl": "Konverzácie a lekcie kurzu",
     "protectedOtherCoursesControl": "Pridávanie sa k ďalším kurzom",
-    "graduatedNextCanDo": "Prejsť na ďalší {canDo}"
+    "graduatedNextCanDo": "Prejsť na ďalší {canDo}",
+    "seatInviteAppleNote": "Ak skryjete svoj e-mail cez Apple, vaše miesto bude čakať na schválenie učiteľom.",
+    "seatInviteOtherEmailTitle": "Nepoužívate {email}?",
+    "seatInviteOtherEmailMessage": "Stále sa pripojíte ku kurzu, ale vaše miesto bude čakať na schválenie učiteľom."
 }

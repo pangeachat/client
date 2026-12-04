@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-03 15:28:47.318246",
+    "@@last_modified": "2026-12-04 16:19:43.501550",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10034,5 +10034,8 @@
     "protectedOutsideCourse": "Buiten deze cursus",
     "protectedCourseChatsControl": "Cursuschats en sessies",
     "protectedOtherCoursesControl": "Deelnemen aan andere cursussen",
-    "graduatedNextCanDo": "Ga naar je volgende {canDo}"
+    "graduatedNextCanDo": "Ga naar je volgende {canDo}",
+    "seatInviteAppleNote": "Als je je e-mailadres verbergt met Apple, wacht je plek op goedkeuring van je docent.",
+    "seatInviteOtherEmailTitle": "Gebruik je {email} niet?",
+    "seatInviteOtherEmailMessage": "Je neemt nog steeds deel aan de cursus, maar je plek wacht op goedkeuring van je docent."
 }

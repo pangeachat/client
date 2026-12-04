@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-03 15:28:52.381435",
+    "@@last_modified": "2026-12-04 16:19:46.014419",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "Koorsadan dibaddeeda",
     "protectedCourseChatsControl": "Wada-hadallada iyo fadhiyada koorsada",
     "protectedOtherCoursesControl": "Ku biirista koorsooyin kale",
-    "graduatedNextCanDo": "U gudub {canDo}-gaaga xiga"
+    "graduatedNextCanDo": "U gudub {canDo}-gaaga xiga",
+    "seatInviteAppleNote": "Haddii aad ku qarinayso iimaylkaaga Apple, kursigaagu wuxuu sugayaa ogolaanshaha macallinkaaga.",
+    "seatInviteOtherEmailTitle": "Miyaadan isticmaalayn {email}?",
+    "seatInviteOtherEmailMessage": "Weli waxaad ku biiri doontaa koorsada, laakiin kursigaagu wuxuu sugayaa ogolaanshaha macallinkaaga."
 }

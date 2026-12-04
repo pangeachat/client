@@ -3378,7 +3378,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-03 15:28:31.074262",
+    "@@last_modified": "2026-12-04 16:19:37.575728",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -10906,5 +10906,8 @@
     "protectedOutsideCourse": "Εκτός αυτού του μαθήματος",
     "protectedCourseChatsControl": "Συνομιλίες και συνεδρίες μαθήματος",
     "protectedOtherCoursesControl": "Εγγραφή σε άλλα μαθήματα",
-    "graduatedNextCanDo": "Μετάβαση στο επόμενο {canDo}"
+    "graduatedNextCanDo": "Μετάβαση στο επόμενο {canDo}",
+    "seatInviteAppleNote": "Εάν αποκρύψετε το email σας με την Apple, η θέση σας αναμένει την έγκριση του καθηγητή σας.",
+    "seatInviteOtherEmailTitle": "Δεν χρησιμοποιείτε το {email};",
+    "seatInviteOtherEmailMessage": "Θα εγγραφείτε κανονικά στο μάθημα, αλλά η θέση σας αναμένει την έγκριση του καθηγητή σας."
 }
