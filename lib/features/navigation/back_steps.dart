@@ -3,11 +3,9 @@ import 'package:collection/collection.dart';
 import 'package:fluffychat/features/navigation/panel_token.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/route_paths.dart';
-import 'package:fluffychat/features/navigation/token_params/activity_token.dart';
 import 'package:fluffychat/features/navigation/token_params/add_course_token.dart';
 import 'package:fluffychat/features/navigation/token_params/analytics_practice_token.dart';
 import 'package:fluffychat/features/navigation/token_params/course_details_token.dart';
-import 'package:fluffychat/features/navigation/token_params/room_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_session_holder.dart';
 
@@ -165,15 +163,11 @@ class _Screen {
     _ => const {},
   };
 
-  /// A page, however it was opened: without a section to scroll to, a list's
-  /// filters, or where its X returns to.
+  /// The course card is one page whichever section it scrolls to, and so is a
+  /// course list whatever its filters.
   static Object _name(PanelToken page) => switch (page.param) {
     CourseDetailsTokenParam(isPushed: false) => const CoursePanelToken(),
     AddCoursePageTokenParam() => page.screenName,
-    final ActivityTokenParam activity =>
-      '${activity.activityId} ${activity.roomId} ${activity.launch}',
-    final RoomTokenParam room =>
-      '${page.panelKey} ${room.subpage} ${room.eventId}',
     _ => page,
   };
 }

@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/config/themes.dart';
+import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/navigation/back_steps.dart';
 import 'package:fluffychat/features/navigation/panel_token.dart';
@@ -49,6 +50,7 @@ void main() {
       isColumnMode: !isPhone(),
       left: [for (final panel in open.left) panel.type.def],
       right: [for (final panel in open.right) panel.type.def],
+      railWidth: isPhone() ? 0 : WorkspaceShell.railGutter,
       clusterGutter: WorkspaceShell.clusterGutter,
       focusHint: recencyFocusHint(panels, steps.paneRecency),
     );
@@ -85,6 +87,21 @@ void main() {
     WorkspaceNav.openAnalytics(at, subpage: tab, closeSections: isPhone()),
   );
 
+  void openWord() {
+    go(
+      WorkspaceNav.openConstructDetail(
+        at,
+        ConstructTypeEnum.vocab,
+        constructId: ConstructIdentifier(
+          lemma: 'gato',
+          type: ConstructTypeEnum.vocab,
+          category: 'noun',
+        ),
+      ),
+    );
+    expect(shown.last, startsWith('vocab:'));
+  }
+
   RoomPanelToken chat(String id, {String? subpage}) =>
       RoomPanelToken(RoomTokenParam(id: id, subpage: subpage));
   void openChat(String id) =>
@@ -119,7 +136,7 @@ void main() {
 
   test('leaves the app once World has closed everything', () {
     openChats();
-    openCourses();
+    go(WorkspaceNav.openCourse(at, '!c'));
     go(WorkspaceNav.clearAll());
 
     expect(back(), isNull);
@@ -159,7 +176,7 @@ void main() {
   test('returns from a word to the chat it was opened from', () {
     openChats();
     openChat('!a');
-    go(WorkspaceNav.openConstructDetail(at, ConstructTypeEnum.vocab));
+    openWord();
     // The bar's Vocab closes the word, and the chat's list to make room.
     openAnalytics();
 
@@ -190,7 +207,7 @@ void main() {
 
   test('does not reopen a word that closed back to its list', () {
     openAnalytics();
-    go(WorkspaceNav.openConstructDetail(at, ConstructTypeEnum.vocab));
+    openWord();
     go(WorkspaceNav.closeConstructDetail(at, ConstructTypeEnum.vocab));
 
     expect(back(), '/');
@@ -215,9 +232,11 @@ void main() {
   });
 
   test('skips a page that the app moved on from by itself', () {
-    // A class link: the page joins the course, then opens it.
+    // A class link: the page takes the code out of its location, joins the
+    // course, then opens it.
     go(PRoutes.joinWithCode('abc1234'));
     steps.skipCurrent();
+    go(WorkspaceNav.openAddCoursePage(at, AddCourseSubpageEnum.private));
     go(WorkspaceNav.openCourse(at, '!c'));
 
     expect(back(), '/');
@@ -273,6 +292,18 @@ void main() {
 
       back();
       expect(shown, ['chats']);
+    });
+
+    test('undoes opening a panel that the chat was hiding', () {
+      width = 900;
+      go(WorkspaceNav.openRoomById(at, '!a'));
+      openWord();
+      final before = shown;
+      openCourses();
+      expect(shown, isNot(before));
+
+      back();
+      expect(shown, before);
     });
 
     test('turning it is not a move', () {
@@ -378,6 +409,29 @@ void main() {
       expect(at.toString(), plan);
       expect(back(), card);
       expect(back(), '/');
+    });
+
+    test('shows the card once, after its full plan closed', () {
+      openCard();
+      go(
+        WorkspaceNav.openCourseTab(
+          at,
+          tab: SpaceSettingsTabs.course,
+          expanded: true,
+        ),
+      );
+      go(WorkspaceNav.popPage(at, parseOpenPanels(at).left.single));
+
+      expect(back(), '/');
+    });
+
+    test('returns from another course to the activity', () {
+      openCard();
+      openActivity();
+      go(WorkspaceNav.openCourse(at, '!d'));
+
+      back();
+      expect(shown, ['activity:act.c']);
     });
 
     test('does not reopen an activity a notification opened', () {
