@@ -2,10 +2,12 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import 'package:fluffychat/config/app_config.dart';
+
 /// The Synapse module routes the student side calls (C2 open and H1).
 ///
 /// Bodies stay out of every error and log: an open carries an invitation id,
-/// and the hint carries a masked email. A failure surfaces as [StudentInvitationApiException] with the
+/// and the hint carries the invited email. A failure surfaces as [StudentInvitationApiException] with the
 /// status and the module's errcode only.
 class StudentInvitationApi {
   final http.Client httpClient;
@@ -21,9 +23,16 @@ class StudentInvitationApi {
     this.requestTimeout = const Duration(seconds: 30),
   });
 
+  /// For the sign-up and login pages, before any client is signed in.
+  StudentInvitationApi.signedOut()
+    : this(
+        httpClient: http.Client(),
+        homeserver: Uri.parse(AppConfig.defaultHomeserver),
+      );
+
   static const String _prefix = '_synapse/client/pangea/v1';
 
-  /// H1 — the course name and masked invited address, no token.
+  /// H1 — the course name and invited address, no token.
   Future<InvitationHint> hint(String invitationId) async {
     final json = await _send(
       'GET',
@@ -32,7 +41,7 @@ class StudentInvitationApi {
     );
     return InvitationHint(
       courseName: _nonEmpty(json['course_name']),
-      maskedEmailHint: _nonEmpty(json['masked_email_hint']),
+      invitedEmail: _nonEmpty(json['invited_email']),
     );
   }
 
@@ -131,9 +140,9 @@ class StudentInvitationApiException implements Exception {
 
 class InvitationHint {
   final String? courseName;
-  final String? maskedEmailHint;
+  final String? invitedEmail;
 
-  const InvitationHint({this.courseName, this.maskedEmailHint});
+  const InvitationHint({this.courseName, this.invitedEmail});
 }
 
 enum OpenOutcome { claimed, pending, denied }

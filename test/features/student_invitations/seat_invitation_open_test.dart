@@ -180,7 +180,7 @@ void main() {
   test('no email or Matrix id is ever put in a request URL', () async {
     routes['GET $prefix/student_invitations/hint'] = (_) => json(200, {
       'course_name': 'Spanish 101',
-      'masked_email_hint': 'a***@school.edu',
+      'invited_email': 'ana@school.edu',
     });
     await SpaceCodeRepo.setPendingInvitation(const PendingInvitation(inv));
 
@@ -204,7 +204,7 @@ void main() {
     testWidgets('the sign-up/sign-in invitation card', (tester) async {
       routes['GET $prefix/student_invitations/hint'] = (_) => json(200, {
         'course_name': 'Spanish 101',
-        'masked_email_hint': 'a***@school.edu',
+        'invited_email': 'ana@school.edu',
       });
       const pending = PendingInvitation(inv);
       await SpaceCodeRepo.setPendingInvitation(pending);
@@ -217,7 +217,7 @@ void main() {
       // True with or without a seat: a course may have none (hand test
       // 2026-10-28), so the line promises only the class.
       expect(
-        find.text('Use a***@school.edu so your class finds you.'),
+        find.text('Use ana@school.edu so your class finds you.'),
         findsOneWidget,
       );
       expect(find.textContaining('seat'), findsNothing);

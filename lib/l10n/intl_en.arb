@@ -6348,12 +6348,29 @@
     },
     "seatInviteEmailHint": "Use {email} so your class finds you.",
     "@seatInviteEmailHint": {
-        "description": "Line on the seat invitation card. The placeholder is a masked email address such as a***@school.edu, never the full address.",
+        "description": "Line on the seat invitation card. The placeholder is the email address the teacher invited.",
         "placeholders": {
             "email": {
                 "type": "String"
             }
         }
+    },
+    "seatInviteAppleNote": "If you hide your email with Apple, your seat waits for your teacher's approval.",
+    "@seatInviteAppleNote": {
+        "description": "Under the Apple button on the sign-up page, for a student who opened a teacher's invitation. Apple's Hide My Email gives the app a different address than the invited one."
+    },
+    "seatInviteOtherEmailTitle": "Not using {email}?",
+    "@seatInviteOtherEmailTitle": {
+        "description": "Title of the confirmation when an invited student signs up with another address than the invited one. The placeholder is the invited address.",
+        "placeholders": {
+            "email": {
+                "type": "String"
+            }
+        }
+    },
+    "seatInviteOtherEmailMessage": "You'll still join the course, but your seat waits for your teacher's approval.",
+    "@seatInviteOtherEmailMessage": {
+        "description": "Body of the confirmation when an invited student signs up with another address than the invited one."
     },
     "seatInviteClaimed": "You're in {course}.",
     "@seatInviteClaimed": {
