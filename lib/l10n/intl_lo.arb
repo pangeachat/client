@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "ຖ້າທ່ານປະຕິເສດ, ທ່ານຈະອອກຈາກ {course}.",
     "managedByCourse": "ຈັດການໂດຍ {course}",
     "graduatedTitle": "ຮຽນຈົບແລ້ວ",
-    "sessionFinished": "ຊ້າ​ເກີນ​ໄປ! ກິດຈະກຳ​ນີ້​ສິ້ນ​ສຸດ​ລົງ​ແລ້ວ."
+    "sessionFinished": "ຊ້າ​ເກີນ​ໄປ! ກິດຈະກຳ​ນີ້​ສິ້ນ​ສຸດ​ລົງ​ແລ້ວ.",
+    "scanQrCodeCameraDenied": "Pangea Chat ບໍ່ສາມາດໃຊ້ກ້ອງຂອງທ່ານໄດ້. ພິມລະຫັດຂອງທ່ານແທນ, ຫຼືອະນຸຍາດການເຂົ້າເຖິງກ້ອງໃນການຕັ້ງຄ່າໂທລະສັບຂອງທ່ານ."
 }

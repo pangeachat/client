@@ -10958,5 +10958,6 @@
     "protectedDeclineLeaves": "Si tu declina, tu quitara {course}.",
     "managedByCourse": "Gerite per {course}",
     "graduatedTitle": "Graduate",
-    "sessionFinished": "Troppo tarde! Iste activitate ha finite."
+    "sessionFinished": "Troppo tarde! Iste activitate ha finite.",
+    "scanQrCodeCameraDenied": "Pangea Chat non pote usar tu camera. Scribe tu codice in vice, o permitte le accesso al camera in le configurationes de tu telephono."
 }

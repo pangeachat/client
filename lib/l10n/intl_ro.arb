@@ -10754,5 +10754,6 @@
     "protectedDeclineLeaves": "Dacă refuzi, vei părăsi {course}.",
     "managedByCourse": "Gestionat de {course}",
     "graduatedTitle": "Absolvit",
-    "sessionFinished": "Prea târziu! Această activitate s-a încheiat."
+    "sessionFinished": "Prea târziu! Această activitate s-a încheiat.",
+    "scanQrCodeCameraDenied": "Pangea Chat nu poate folosi camera. Introdu codul manual sau permite accesul la cameră din setările telefonului."
 }

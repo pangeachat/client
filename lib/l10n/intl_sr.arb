@@ -10971,5 +10971,6 @@
     "protectedDeclineLeaves": "Ako odbijete, napustićete {course}.",
     "managedByCourse": "Upravlja {course}",
     "graduatedTitle": "Diplomirali",
-    "sessionFinished": "Prekasno! Ova aktivnost je završena."
+    "sessionFinished": "Prekasno! Ova aktivnost je završena.",
+    "scanQrCodeCameraDenied": "Pangea Chat ne može da koristi vašu kameru. Umesto toga, ukucajte svoj kod ili dozvolite pristup kameri u podešavanjima telefona."
 }

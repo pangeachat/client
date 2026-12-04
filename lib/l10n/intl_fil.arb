@@ -10882,5 +10882,6 @@
     "protectedDeclineLeaves": "Kung tatanggihan mo, aalis ka sa {course}.",
     "managedByCourse": "Pinamamahalaan ng {course}",
     "graduatedTitle": "Nagtapos",
-    "sessionFinished": "Huli na! Tapos na ang aktibidad na ito."
+    "sessionFinished": "Huli na! Tapos na ang aktibidad na ito.",
+    "scanQrCodeCameraDenied": "Hindi magamit ng Pangea Chat ang iyong camera. I-type na lang ang iyong code, o payagan ang access sa camera sa mga setting ng iyong telepono."
 }

@@ -7344,5 +7344,6 @@
     "protectedDeclineLeaves": "Nếu bạn từ chối, bạn sẽ rời khỏi {course}.",
     "managedByCourse": "Được quản lý bởi {course}",
     "graduatedTitle": "Đã tốt nghiệp",
-    "sessionFinished": "Quá muộn! Hoạt động này đã kết thúc."
+    "sessionFinished": "Quá muộn! Hoạt động này đã kết thúc.",
+    "scanQrCodeCameraDenied": "Pangea Chat không thể sử dụng camera của bạn. Vui lòng nhập mã thay thế hoặc cho phép truy cập camera trong cài đặt điện thoại của bạn."
 }

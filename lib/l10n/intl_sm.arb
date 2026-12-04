@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Afai e te teena, o le a e tuua le {course}.",
     "managedByCourse": "Pulea e le {course}",
     "graduatedTitle": "Faauu",
-    "sessionFinished": "Ua tuai tele! Ua uma lenei gaioiga."
+    "sessionFinished": "Ua tuai tele! Ua uma lenei gaioiga.",
+    "scanQrCodeCameraDenied": "E le mafai e le Pangea Chat ona fa'aaoga lau mea pu'eata. Fa'aoga lau code nai lo lena, pe fa'ataga le avanoa i le mea pu'eata i tulaga o lau telefoni."
 }

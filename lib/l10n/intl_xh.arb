@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Ukuba uyala, uya kuphuma kwi-{course}.",
     "managedByCourse": "Ilawulwa yi-{course}",
     "graduatedTitle": "Uphumelele",
-    "sessionFinished": "Kudala! Lo msebenzi uphelile."
+    "sessionFinished": "Kudala! Lo msebenzi uphelile.",
+    "scanQrCodeCameraDenied": "IPangea Chat ayikwazi ukusebenzisa ikhamera yakho. Thayipha ikhowudi yakho endaweni yoko, okanye vumela ukufikelela kwikhamera kuseto lwefowuni yakho."
 }

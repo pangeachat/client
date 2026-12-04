@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Kana ukaramba, unobva mu {course}.",
     "managedByCourse": "Inobatwa ne {course}",
     "graduatedTitle": "Wapasa",
-    "sessionFinished": "Kunonoka! Chiitiko ichi chapera."
+    "sessionFinished": "Kunonoka! Chiitiko ichi chapera.",
+    "scanQrCodeCameraDenied": "Pangea Chat haigoni kushandisa kamera yako. Nyora kodhi yako panzvimbo, kana bvumira kamera kuti ishande muzvirongwa zvefoni yako."
 }

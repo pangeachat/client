@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Ma dhiùltas tu, fàgaidh tu {course}.",
     "managedByCourse": "Air a riaghladh le {course}",
     "graduatedTitle": "Ceumnaichte",
-    "sessionFinished": "Rò fhadalach! Tha an gnìomhachd seo deiseil."
+    "sessionFinished": "Rò fhadalach! Tha an gnìomhachd seo deiseil.",
+    "scanQrCodeCameraDenied": "Chan urrainn do Pangea Chat an camara agad a chleachdadh. Sgrìobh an còd agad na àite, no ceadaich ruigsinneachd camara ann an roghainnean an fhòn agad."
 }

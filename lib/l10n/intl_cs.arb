@@ -10516,5 +10516,6 @@
     "protectedDeclineLeaves": "Pokud odmítnete, opustíte kurz {course}.",
     "managedByCourse": "Spravováno kurzem {course}",
     "graduatedTitle": "Absolvováno",
-    "sessionFinished": "Příliš pozdě! Tato aktivita skončila."
+    "sessionFinished": "Příliš pozdě! Tato aktivita skončila.",
+    "scanQrCodeCameraDenied": "Pangea Chat nemůže používat váš fotoaparát. Zadejte kód ručně, nebo povolte přístup k fotoaparátu v nastavení telefonu."
 }

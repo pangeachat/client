@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Uma wenqaba, uzoshiya i-{course}.",
     "managedByCourse": "Iphathwa yi-{course}",
     "graduatedTitle": "Uqedile izifundo",
-    "sessionFinished": "Sekwephuze kakhulu! Lo msebenzi usuphelile."
+    "sessionFinished": "Sekwephuze kakhulu! Lo msebenzi usuphelile.",
+    "scanQrCodeCameraDenied": "I-Pangea Chat ayikwazi ukusebenzisa ikhamera yakho. Thayipha ikhodi yakho esikhundleni salokho, noma vumela ukufinyelela kwekhamera kuzilungiselelo zefoni yakho."
 }

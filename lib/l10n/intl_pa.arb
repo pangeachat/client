@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "ਜੇਕਰ ਤੁਸੀਂ ਅਸਵੀਕਾਰ ਕਰਦੇ ਹੋ, ਤਾਂ ਤੁਸੀਂ {course} ਛੱਡ ਦਿਓਗੇ।",
     "managedByCourse": "{course} ਦੁਆਰਾ ਪ੍ਰਬੰਧਿਤ",
     "graduatedTitle": "ਗ੍ਰੈਜੂਏਟ ਹੋਏ",
-    "sessionFinished": "ਬਹੁਤ ਦੇਰ ਹੋ ਗਈ! ਇਹ ਗਤੀਵਿਧੀ ਖਤਮ ਹੋ ਗਈ ਹੈ।"
+    "sessionFinished": "ਬਹੁਤ ਦੇਰ ਹੋ ਗਈ! ਇਹ ਗਤੀਵਿਧੀ ਖਤਮ ਹੋ ਗਈ ਹੈ।",
+    "scanQrCodeCameraDenied": "Pangea Chat ਤੁਹਾਡੇ ਕੈਮਰੇ ਦੀ ਵਰਤੋਂ ਨਹੀਂ ਕਰ ਸਕਦਾ। ਇਸਦੀ ਬਜਾਏ ਆਪਣਾ ਕੋਡ ਟਾਈਪ ਕਰੋ, ਜਾਂ ਆਪਣੇ ਫ਼ੋਨ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਕੈਮਰੇ ਦੀ ਪਹੁੰਚ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ।"
 }

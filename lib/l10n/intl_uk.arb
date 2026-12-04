@@ -10025,5 +10025,6 @@
     "protectedDeclineLeaves": "Якщо ви відмовитеся, ви покинете {course}.",
     "managedByCourse": "Керується {course}",
     "graduatedTitle": "Випускник",
-    "sessionFinished": "Запізно! Ця вправа завершена."
+    "sessionFinished": "Запізно! Ця вправа завершена.",
+    "scanQrCodeCameraDenied": "Pangea Chat не може використовувати вашу камеру. Введіть код вручну або дозвольте доступ до камери в налаштуваннях телефону."
 }

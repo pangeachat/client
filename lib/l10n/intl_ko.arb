@@ -10218,5 +10218,6 @@
     "protectedDeclineLeaves": "거절하면 {course}를 떠나게 됩니다.",
     "managedByCourse": "{course}에서 관리 중",
     "graduatedTitle": "졸업함",
-    "sessionFinished": "너무 늦었어요! 이 활동은 종료되었습니다."
+    "sessionFinished": "너무 늦었어요! 이 활동은 종료되었습니다.",
+    "scanQrCodeCameraDenied": "Pangea Chat에서 카메라를 사용할 수 없습니다. 대신 코드를 입력하거나 휴대폰 설정에서 카메라 접근을 허용하세요."
 }

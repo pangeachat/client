@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Raha mandà ianao dia hiala amin'ny {course}.",
     "managedByCourse": "Tantanan'ny {course}",
     "graduatedTitle": "Nahazo diplaoma",
-    "sessionFinished": "Tara loatra! Tapitra ity hetsika ity."
+    "sessionFinished": "Tara loatra! Tapitra ity hetsika ity.",
+    "scanQrCodeCameraDenied": "Tsy afaka mampiasa ny fakantsarinao ny Pangea Chat. Soraty kosa ny kaodinao, na avelao ny fidirana amin'ny fakantsary ao amin'ny firafitry ny findainao."
 }

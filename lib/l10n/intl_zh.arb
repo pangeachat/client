@@ -10025,5 +10025,6 @@
     "protectedDeclineLeaves": "如果您拒绝，您将离开 {course}。",
     "managedByCourse": "由 {course} 管理",
     "graduatedTitle": "已毕业",
-    "sessionFinished": "太晚了！此活动已结束。"
+    "sessionFinished": "太晚了！此活动已结束。",
+    "scanQrCodeCameraDenied": "Pangea Chat 无法使用您的相机。请改为输入您的代码，或在手机设置中允许相机访问。"
 }

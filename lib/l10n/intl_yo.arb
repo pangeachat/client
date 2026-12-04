@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Tí o bá kọ̀, o óò fi {course} sílẹ̀.",
     "managedByCourse": "Ti {course} n ṣakoso",
     "graduatedTitle": "Kẹ́kọ̀ọ́ Yege",
-    "sessionFinished": "Pẹ́ ju! Iṣẹ́ yìí ti parí."
+    "sessionFinished": "Pẹ́ ju! Iṣẹ́ yìí ti parí.",
+    "scanQrCodeCameraDenied": "Pangea Chat kò lè lo kámẹ́rà rẹ. Tẹ koodu rẹ dípò, tàbí fún àyè sí kámẹ́rà nínú àwọn ètò fóònù rẹ."
 }

@@ -10012,5 +10012,6 @@
     "protectedDeclineLeaves": "Wenn du ablehnst, verlässt du {course}.",
     "managedByCourse": "Verwaltet von {course}",
     "graduatedTitle": "Abgeschlossen",
-    "sessionFinished": "Zu spät! Diese Aktivität ist beendet."
+    "sessionFinished": "Zu spät! Diese Aktivität ist beendet.",
+    "scanQrCodeCameraDenied": "Pangea Chat kann Ihre Kamera nicht verwenden. Geben Sie stattdessen Ihren Code ein oder erlauben Sie den Kamerazugriff in den Einstellungen Ihres Telefons."
 }

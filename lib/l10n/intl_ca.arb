@@ -10152,5 +10152,6 @@
     "protectedDeclineLeaves": "Si ho rebutges, deixaràs {course}.",
     "managedByCourse": "Gestionat per {course}",
     "graduatedTitle": "Graduat",
-    "sessionFinished": "Massa tard! Aquesta activitat ha finalitzat."
+    "sessionFinished": "Massa tard! Aquesta activitat ha finalitzat.",
+    "scanQrCodeCameraDenied": "Pangea Chat no pot utilitzar la càmera. Escriviu el codi manualment o permeteu l'accés a la càmera a la configuració del telèfon."
 }

@@ -10128,5 +10128,6 @@
     "protectedDeclineLeaves": "Ha elutasítod, elhagyod a(z) {course} kurzust.",
     "managedByCourse": "Kezeli: {course}",
     "graduatedTitle": "Végzett",
-    "sessionFinished": "Túl késő! Ez a tevékenység befejeződött."
+    "sessionFinished": "Túl késő! Ez a tevékenység befejeződött.",
+    "scanQrCodeCameraDenied": "A Pangea Chat nem tudja használni a kamerát. Írja be a kódot, vagy engedélyezze a kamera hozzáférését a telefon beállításaiban."
 }

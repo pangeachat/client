@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "If yu nɔ agɔri, yu go lɛf {course}.",
     "managedByCourse": "Manej bay {course}",
     "graduatedTitle": "Dɔn skul",
-    "sessionFinished": "I don late! Dis aktiviti don finish."
+    "sessionFinished": "I don late! Dis aktiviti don finish.",
+    "scanQrCodeCameraDenied": "Pangea Chat nɔ go ebul yuz yu kɛmrɛ. Dayp yu kɔd insay, ɔ alaw kɛmrɛ fɔ wok insay yu fon in setin dɛn."
 }

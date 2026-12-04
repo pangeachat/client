@@ -10323,5 +10323,6 @@
     "protectedDeclineLeaves": "Reddederseniz, {course} kursundan ayrılırsınız.",
     "managedByCourse": "{course} tarafından yönetiliyor",
     "graduatedTitle": "Mezun Oldu",
-    "sessionFinished": "Çok geç! Bu etkinlik sona erdi."
+    "sessionFinished": "Çok geç! Bu etkinlik sona erdi.",
+    "scanQrCodeCameraDenied": "Pangea Chat kameranızı kullanamıyor. Bunun yerine kodunuzu yazın veya telefonunuzun ayarlarından kamera erişimine izin verin."
 }

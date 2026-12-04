@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Si w refize, w ap kite {course}.",
     "managedByCourse": "Jere pa {course}",
     "graduatedTitle": "Gradye",
-    "sessionFinished": "Twò ta! Aktivite sa a fini."
+    "sessionFinished": "Twò ta! Aktivite sa a fini.",
+    "scanQrCodeCameraDenied": "Pangea Chat pa ka itilize kamera w. Tape kòd ou pito, oubyen pèmèt aksè kamera nan paramèt telefòn ou."
 }

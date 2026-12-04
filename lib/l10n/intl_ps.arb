@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "که تاسو رد کړئ، نو تاسو به {course} پریږدئ.",
     "managedByCourse": "د {course} لخوا اداره کیږي",
     "graduatedTitle": "فارغ شوی",
-    "sessionFinished": "ډېر ناوخته! دا فعالیت پای ته رسیدلی دی."
+    "sessionFinished": "ډېر ناوخته! دا فعالیت پای ته رسیدلی دی.",
+    "scanQrCodeCameraDenied": "Pangea Chat ستاسو کیمره نشي کارولی. پرځای یې خپل کوډ ولیکئ، یا د خپل تلیفون په ترتیباتو کې کیمرې ته لاسرسی ورکړئ."
 }

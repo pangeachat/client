@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Rədd etsəniz, {course} kursundan ayrılacaqsınız.",
     "managedByCourse": "{course} tərəfindən idarə olunur",
     "graduatedTitle": "Məzun olundu",
-    "sessionFinished": "Çox gecdir! Bu fəaliyyət bitdi."
+    "sessionFinished": "Çox gecdir! Bu fəaliyyət bitdi.",
+    "scanQrCodeCameraDenied": "Pangea Chat kameranızdan istifadə edə bilmir. Bunun əvəzinə kodunuzu yazın və ya telefonunuzun parametrlərində kamera girişinə icazə verin."
 }

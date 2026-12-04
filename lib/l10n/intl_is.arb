@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Ef þú hafnar, muntu yfirgefa {course}.",
     "managedByCourse": "Stjórnað af {course}",
     "graduatedTitle": "Útskrifaður",
-    "sessionFinished": "Of seint! Þessari virkni er lokið."
+    "sessionFinished": "Of seint! Þessari virkni er lokið.",
+    "scanQrCodeCameraDenied": "Pangea Chat getur ekki notað myndavélina þína. Sláðu inn kóðann þinn í staðinn, eða leyfðu aðgang að myndavélinni í stillingum símans þíns."
 }

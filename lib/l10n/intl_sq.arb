@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Nëse refuzoni, do të largoheni nga {course}.",
     "managedByCourse": "Menaxhohet nga {course}",
     "graduatedTitle": "I/e diplomuar",
-    "sessionFinished": "Shumë vonë! Ky aktivitet ka përfunduar."
+    "sessionFinished": "Shumë vonë! Ky aktivitet ka përfunduar.",
+    "scanQrCodeCameraDenied": "Pangea Chat nuk mund të përdorë kamerën tuaj. Shkruani kodin tuaj, ose lejoni aksesin e kamerës në cilësimet e telefonit tuaj."
 }

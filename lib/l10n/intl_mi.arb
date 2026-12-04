@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Ki te whakakore koe, ka wehe koe i te {course}.",
     "managedByCourse": "E whakahaeretia ana e te {course}",
     "graduatedTitle": "Kua puta",
-    "sessionFinished": "Kua roa rawa! Kua mutu tēnei mahi."
+    "sessionFinished": "Kua roa rawa! Kua mutu tēnei mahi.",
+    "scanQrCodeCameraDenied": "Kāore e taea e Pangea Chat te whakamahi i tō kāmera. Patohia tō waehere, tukua rānei te uru kāmera i ngā tautuhinga o tō waea."
 }

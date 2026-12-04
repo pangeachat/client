@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Wann Dir ofleet, verloosst Dir {course}.",
     "managedByCourse": "Verwaltet vum {course}",
     "graduatedTitle": "Ofgeschloss",
-    "sessionFinished": "Ze spéit! Dës Aktivitéit ass eriwwer."
+    "sessionFinished": "Ze spéit! Dës Aktivitéit ass eriwwer.",
+    "scanQrCodeCameraDenied": "Pangea Chat kann Är Kamera net benotzen. Gitt Äre Code amplaz an, oder erlaabt de Kamerazougang an den Astellunge vun Ärem Telefon."
 }

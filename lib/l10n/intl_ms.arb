@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Jika anda menolak, anda akan meninggalkan {course}.",
     "managedByCourse": "Dikelola oleh {course}",
     "graduatedTitle": "Tamat Pengajian",
-    "sessionFinished": "Terlambat! Aktiviti ini telah tamat."
+    "sessionFinished": "Terlambat! Aktiviti ini telah tamat.",
+    "scanQrCodeCameraDenied": "Pangea Chat tidak dapat menggunakan kamera anda. Taip kod anda sebaliknya, atau benarkan akses kamera dalam tetapan telefon anda."
 }

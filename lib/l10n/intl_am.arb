@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "እምቢ ካሉ፣ {course}ን ይተዋሉ።",
     "managedByCourse": "በ{course} የሚተዳደር",
     "graduatedTitle": "ተመርቋል",
-    "sessionFinished": "በጣም ዘግይቷል! ይህ እንቅስቃሴ ተጠናቋል።"
+    "sessionFinished": "በጣም ዘግይቷል! ይህ እንቅስቃሴ ተጠናቋል።",
+    "scanQrCodeCameraDenied": "Pangea Chat ካሜራዎን መጠቀም አይችልም። በምትኩ ኮድዎን ይተይቡ፣ ወይም በስልክዎ ቅንብሮች ውስጥ የካሜራ መዳረሻን ይፍቀዱ።"
 }

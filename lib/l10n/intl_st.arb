@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Haeba u hana, u tla tloha {course}.",
     "managedByCourse": "E laoloa ke {course}",
     "graduatedTitle": "O qetile",
-    "sessionFinished": "Ho se ho le morao! Mosebetsi ona o felile."
+    "sessionFinished": "Ho se ho le morao! Mosebetsi ona o felile.",
+    "scanQrCodeCameraDenied": "Pangea Chat e ke ke ea sebelisa khamera ea hau. Ngola khoutu ea hau, kapa lumella phihlello ea khamera litlhophisong tsa fono ea hau."
 }

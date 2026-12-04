@@ -2550,5 +2550,6 @@
     "protectedDeclineLeaves": "Yog koj tsis kam, koj yuav tawm ntawm {course}.",
     "managedByCourse": "Tswj los ntawm {course}",
     "graduatedTitle": "Kawm tiav",
-    "sessionFinished": "Lig dhau lawm! Qhov kev ua si no tau xaus lawm."
+    "sessionFinished": "Lig dhau lawm! Qhov kev ua si no tau xaus lawm.",
+    "scanQrCodeCameraDenied": "Pangea Chat siv tsis tau koj lub koob yees duab. Sau koj tus lej es tsis txhob siv lub koob yees duab, los yog tso cai siv lub koob yees duab hauv koj lub xov tooj qhov chaw teeb tsa."
 }

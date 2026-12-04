@@ -10936,5 +10936,6 @@
     "protectedDeclineLeaves": "אם תסרב/תסרבי, תעזוב/תעזבי את {course}.",
     "managedByCourse": "מנוהל על ידי {course}",
     "graduatedTitle": "סיים/סיימה את הקורס",
-    "sessionFinished": "מאוחר מדי! הפעילות הזו הסתיימה."
+    "sessionFinished": "מאוחר מדי! הפעילות הזו הסתיימה.",
+    "scanQrCodeCameraDenied": "Pangea Chat לא יכול להשתמש במצלמה שלך. הקלד את הקוד במקום זאת, או אפשר גישה למצלמה בהגדרות הטלפון שלך."
 }

@@ -10791,5 +10791,6 @@
     "protectedDeclineLeaves": "拒否すると、{course}を退会します。",
     "managedByCourse": "{course}によって管理されています",
     "graduatedTitle": "卒業済み",
-    "sessionFinished": "手遅れです！このアクティビティは終了しました。"
+    "sessionFinished": "手遅れです！このアクティビティは終了しました。",
+    "scanQrCodeCameraDenied": "Pangea Chatはカメラを使用できません。代わりにコードを入力するか、スマートフォンの設定でカメラへのアクセスを許可してください。"
 }

@@ -10966,5 +10966,6 @@
     "protectedDeclineLeaves": "Se você recusar, você sairá de {course}.",
     "managedByCourse": "Gerenciado por {course}",
     "graduatedTitle": "Formado",
-    "sessionFinished": "Tarde demais! Esta atividade terminou."
+    "sessionFinished": "Tarde demais! Esta atividade terminou.",
+    "scanQrCodeCameraDenied": "O Pangea Chat não pode usar sua câmera. Digite seu código ou permita o acesso à câmera nas configurações do seu telefone."
 }
