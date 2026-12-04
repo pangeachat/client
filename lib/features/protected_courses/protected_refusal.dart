@@ -16,6 +16,26 @@ class ProtectedRefusal {
 
   static const String controlByField = 'org.pangea.control_by';
 
+  /// The control a refusal names when the server could not read the
+  /// controls: a failure, not a decision.
+  static const String unavailable = 'unavailable';
+
+  /// The controls a course decides with (`<group>.<name>`): a refusal naming
+  /// one is the product working. Anything else, `unavailable` included, is a
+  /// failure.
+  static const Set<String> decisions = {
+    'in_course.other_courses',
+    'in_course.dms',
+    'in_course.calls',
+    'outside.other_courses',
+    'outside.dms',
+    'outside.calls',
+  };
+
+  /// Whether a course's control decided this refusal, as opposed to the
+  /// server failing to decide.
+  bool get isDecision => decisions.contains(control);
+
   final String control;
 
   /// Whose teacher's control refused: `you` (the account that met it) or
@@ -67,7 +87,7 @@ class ProtectedRefusal {
   /// A control this client does not know reads as unavailable rather than
   /// the server's text.
   String message(L10n l10n, {required String? viewer}) {
-    if (control == 'unavailable') return l10n.protectedUnavailable;
+    if (control == unavailable) return l10n.protectedUnavailable;
     final outsider = switch (controlBy) {
       'them' => true,
       'you' => false,
