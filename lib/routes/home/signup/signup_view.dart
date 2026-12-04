@@ -28,6 +28,37 @@ class SignupPageView extends StatelessWidget {
     final theme = Theme.of(context);
     final joinCode = SpaceCodeRepo.pendingJoinCode;
     final invitation = SpaceCodeRepo.pendingInvitation;
+    // Keyed, so a reorder keeps the state of a sign-in in progress.
+    final methods = [
+      PangeaSsoButton(
+        key: const ValueKey(SSOProvider.apple),
+        provider: SSOProvider.apple,
+      ),
+      PangeaSsoButton(
+        key: const ValueKey(SSOProvider.google),
+        provider: SSOProvider.google,
+      ),
+      ElevatedButton(
+        onPressed: () => context.go('/home/signup/email'),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: theme.colorScheme.primary,
+          foregroundColor: theme.colorScheme.onPrimary,
+        ),
+        child: Row(
+          spacing: 8.0,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            ExcludeSemantics(
+              child: PangeaLogoSvg(
+                width: 20,
+                forceColor: theme.colorScheme.onPrimary,
+              ),
+            ),
+            Text(L10n.of(context).withEmail),
+          ],
+        ),
+      ),
+    ];
     return Semantics(
       label: L10n.of(context).pageLabel(L10n.of(context).signUp),
       child: Form(
@@ -60,6 +91,8 @@ class SignupPageView extends StatelessWidget {
                       child: SingleChildScrollView(
                         child: InvitationNotice(
                           pending: invitation,
+                          api: controller.widget.invitationApi,
+                          onDropped: controller.onInvitationDropped,
                           fallback: joinCode == null
                               ? const SizedBox.shrink()
                               : ClassCodeNotice(code: joinCode),
@@ -106,29 +139,17 @@ class SignupPageView extends StatelessWidget {
                         textAlign: TextAlign.center,
                       ),
                     ),
-                  PangeaSsoButton(provider: SSOProvider.apple),
-                  PangeaSsoButton(provider: SSOProvider.google),
-                  ElevatedButton(
-                    onPressed: () => context.go('/home/signup/email'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: theme.colorScheme.primary,
-                      foregroundColor: theme.colorScheme.onPrimary,
+                  // An invited student should use the invited address: email
+                  // first, and Apple, which can hide it, last.
+                  ...(invitation == null ? methods : methods.reversed),
+                  if (invitation != null)
+                    Text(
+                      L10n.of(context).seatInviteAppleNote,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
                     ),
-                    child: Row(
-                      spacing: 8.0,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        ExcludeSemantics(
-                          child: PangeaLogoSvg(
-                            width: 20,
-                            forceColor: Theme.of(context).colorScheme.onPrimary,
-                          ),
-                        ),
-                        Text(L10n.of(context).withEmail),
-                      ],
-                    ),
-                  ),
-
                   Padding(
                     padding: const EdgeInsets.all(12.0),
                     child: TOSIndicator(),

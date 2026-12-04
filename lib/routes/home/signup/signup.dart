@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/authentication/email_address_policy.dart';
+import 'package:fluffychat/features/join_codes/space_code_repo.dart';
+import 'package:fluffychat/features/student_invitations/student_invitation_api.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
 import 'package:fluffychat/routes/home/signup/request_token_client_extension.dart';
@@ -12,13 +14,15 @@ import 'package:fluffychat/routes/home/signup/signup_view.dart';
 import 'package:fluffychat/routes/home/signup/signup_with_email_view.dart';
 import 'package:fluffychat/routes/home/store_login_method_repo.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
+import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 class SignupPage extends StatefulWidget {
   final bool withEmail;
+  final StudentInvitationApi? invitationApi;
 
-  const SignupPage({this.withEmail = false, super.key});
+  const SignupPage({this.withEmail = false, this.invitationApi, super.key});
 
   @override
   SignupPageController createState() => SignupPageController();
@@ -40,6 +44,9 @@ class SignupPageController extends State<SignupPage> {
 
   PreviousLoginInfo? prevInfo;
 
+  /// The address the teacher invited, when a seat invitation is waiting.
+  String? _invitedEmail;
+
   @override
   void initState() {
     super.initState();
@@ -60,6 +67,7 @@ class SignupPageController extends State<SignupPage> {
     });
 
     _setPreviousLoginMethod();
+    if (widget.withEmail) _fillInvitedEmail();
   }
 
   @override
@@ -145,6 +153,7 @@ class SignupPageController extends State<SignupPage> {
     setSignupError(null);
     final valid = formKey.currentState!.validate();
     if (!valid) return;
+    if (!await _confirmEmail() || !mounted) return;
     setState(() => loadingSignup = true);
 
     final resp = await showFutureLoadingDialog(
@@ -245,6 +254,41 @@ class SignupPageController extends State<SignupPage> {
     if (loginMethod != null) {
       setState(() => prevInfo = loginMethod);
     }
+  }
+
+  void onInvitationDropped() => setState(() {});
+
+  Future<void> _fillInvitedEmail() async {
+    final invitation = SpaceCodeRepo.pendingInvitation;
+    if (invitation == null) return;
+    final api = widget.invitationApi ?? StudentInvitationApi.signedOut();
+    try {
+      _invitedEmail = (await api.hint(invitation.invitationId)).invitedEmail;
+      // silent-ok: the student can still type the address themselves.
+    } catch (_) {
+      return;
+    }
+    if (!mounted || emailController.text.isNotEmpty) return;
+    emailController.text = _invitedEmail ?? '';
+  }
+
+  /// Whether to sign up with the typed address: asks first when it is not the
+  /// invited one.
+  Future<bool> _confirmEmail() async {
+    final invitedEmail = _invitedEmail;
+    if (invitedEmail == null ||
+        emailController.text.trim().toLowerCase() ==
+            invitedEmail.toLowerCase()) {
+      return true;
+    }
+    final l10n = L10n.of(context);
+    final result = await showOkCancelAlertDialog(
+      context: context,
+      title: l10n.seatInviteOtherEmailTitle(invitedEmail),
+      message: l10n.seatInviteOtherEmailMessage,
+      okLabel: l10n.continueText,
+    );
+    return result == OkCancelResult.ok;
   }
 
   @override
