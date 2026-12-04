@@ -25,6 +25,7 @@ import 'package:fluffychat/features/quests/course_progress_writer.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/suspension_gate.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/lemmas/user_lemma_info_extension.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -82,8 +83,9 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
       _injectedTracker ?? DosageEngagementTracker.forAccount(_accountUserId);
 
   /// This account's audio-signal buffer. It rides the SAME three hooks as the
-  /// engagement tracker — the 5-minute heartbeat, any move off `resumed`, and
-  /// teardown — rather than owning a timer of its own. One lifecycle means the
+  /// engagement tracker — the 5-minute heartbeat while [SuspensionGate] is
+  /// open, the moves off `resumed`, and teardown — plus the return to the
+  /// foreground, rather than owning a timer of its own. One lifecycle means the
   /// coverage period, which must be declared whether or not audio occurred, can
   /// never drift out of step with the events it covers.
   DosageAudioBuffer? get _audioBuffer =>
@@ -124,6 +126,7 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     WidgetsBinding.instance
       ..removeObserver(this)
       ..addObserver(this);
+    _lifecycleState = WidgetsBinding.instance.lifecycleState;
     _lastConnectionStatus = _connectionStatus.value;
     _connectionStatus
       ..removeListener(_onConnectionStatusChanged)
@@ -146,11 +149,16 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     exposure?.onAudioEntry?.call();
     _periodicTimer?.cancel();
     _periodicTimer = Timer.periodic(const Duration(minutes: 5), (_) {
-      // Heartbeat flush of any open engagement span (no-op when none / dark).
-      unawaited(_tracker?.flushOpenSpan() ?? Future.value());
-      // Heartbeat flush of buffered audio signals + this period's coverage
-      // declarations (no-op when dark). Fire-and-forget: nothing waits on it.
-      unawaited(_flushAudio());
+      // A wake in the background fires this tick overdue, and a POST sent
+      // then freezes until the next wake (CLIENT-EE8, #9885). The batches
+      // keep until the app is back.
+      if (SuspensionGate.instance.open.value) {
+        // Heartbeat flush of any open engagement span (no-op when none / dark).
+        unawaited(_tracker?.flushOpenSpan() ?? Future.value());
+        // Heartbeat flush of buffered audio signals + this period's coverage
+        // declarations (no-op when dark). Fire-and-forget: nothing waits on it.
+        unawaited(_flushAudio());
+      }
       if (!dataService.isLogged) {
         ErrorHandler.logError(
           e: "User not logged in on periodic analytics update",
@@ -201,12 +209,29 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     ListeningExposureBuffer.disposeAccount(_accountUserId);
   }
 
+  /// The lifecycle state last seen while this service was listening.
+  AppLifecycleState? _lifecycleState;
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    // A phone woken in the background passes through more states, and a POST
+    // sent from one the OS may suspend freezes until the next wake
+    // (CLIENT-EE8, #9885). So leaving flushes only from a state where a flush
+    // can finish, and coming back sends what was held.
+    final gate = SuspensionGate.instance;
+    final couldFinish = gate.opensIn(_lifecycleState);
+    final canFinish = gate.opensIn(state);
+    _lifecycleState = state;
+    if (canFinish && !couldFinish) {
+      // Also seals the time away on its own. Sealed together with the visit
+      // starting now, a long absence would leave that visit with no coverage
+      // ([DosageAudioBuffer.maxObservedGap]).
+      unawaited(_flushAudio());
+    }
     // A span represents FOREGROUND engagement, so any move off `resumed`
     // (inactive/paused/detached/hidden) closes and flushes it; it reopens on
     // the next learner activity.
-    if (state != AppLifecycleState.resumed) {
+    if (couldFinish && state != AppLifecycleState.resumed) {
       unawaited(_tracker?.flushOpenSpan() ?? Future.value());
       // Backgrounding is where a session most often ends without a teardown, so
       // it is the audio lane's best chance to land the period it just observed.

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io' show HandshakeException;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart';
@@ -171,6 +172,33 @@ void main() {
     test('is null for anything else', () {
       expect(PangeaHttpException.statusCodeOf(Exception('offline')), isNull);
       expect(PangeaHttpException.statusCodeOf(null), isNull);
+    });
+  });
+
+  group('PangeaHttpException.gotNoAnswer', () {
+    test('is true for a request that timed out or never reached a server', () {
+      for (final error in [
+        TimeoutException('slow'),
+        ClientException('Connection reset by peer'),
+        // `package:http` passes a failed TLS handshake through unwrapped.
+        const HandshakeException('Connection terminated during handshake'),
+      ]) {
+        expect(
+          PangeaHttpException.gotNoAnswer(error),
+          isTrue,
+          reason: '$error',
+        );
+      }
+    });
+
+    test('is false for a server error, and for no error', () {
+      expect(
+        PangeaHttpException.gotNoAnswer(
+          PangeaHttpException.fromResponse(response(503)),
+        ),
+        isFalse,
+      );
+      expect(PangeaHttpException.gotNoAnswer(null), isFalse);
     });
   });
 

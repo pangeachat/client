@@ -5,6 +5,7 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:async/async.dart' show Result;
 import 'package:http/http.dart' show Response;
 import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 
@@ -23,6 +24,7 @@ import 'package:fluffychat/pangea/common/utils/base_repo.dart';
 import 'package:fluffychat/pangea/common/utils/confirmed_removed_cache.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/persistent_repo_cache.dart';
+import 'package:fluffychat/pangea/common/utils/suspension_gate.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 /// One hydration waiting for a slot: the key that identifies it in the repo's
@@ -514,7 +516,23 @@ class ActivityPlanRepo
     if (!forceRefresh && getCached(request) != null) {
       return _servedFromCache(activityId, request, forceRefresh);
     }
+    // A read the OS suspended the app under is read again once the app is
+    // back, so the start page keeps its spinner rather than showing an error
+    // for a read that never had a chance (#9885).
+    return SuspensionGate.instance.run(
+      () => _lookupFromNetwork(activityId, request, forceRefresh),
+      cutOff: (lookup) =>
+          lookup.status == ActivityPlanLookupStatus.failed &&
+          PangeaHttpException.gotNoAnswer(lookup.error),
+    );
+  }
 
+  /// The part of [lookup] that may reach the network.
+  Future<ActivityPlanLookup> _lookupFromNetwork(
+    String activityId,
+    ActivityPlanFetchRequest request,
+    bool forceRefresh,
+  ) async {
     // Known offline, so no request can answer: the caller hears it now rather
     // than after [planReadTimeout] (#9883). After the cache, which still
     // serves a plan read within its TTL.
@@ -799,6 +817,18 @@ class ActivityPlanRepo
   /// Whether a pump is already queued for the end of this turn.
   bool _pumpScheduled = false;
 
+  /// Whether a pump is already waiting for [SuspensionGate] to open.
+  bool _pumpWaitsForGate = false;
+
+  void _pumpWhenGateOpens() {
+    if (_pumpWaitsForGate) return;
+    _pumpWaitsForGate = true;
+    SuspensionGate.instance.untilOpen().then((_) {
+      _pumpWaitsForGate = false;
+      _schedulePump();
+    });
+  }
+
   /// Dispatches after the current synchronous pass, not during it.
   ///
   /// This is what makes a screen cost ONE request. [ensure] is called per card
@@ -825,6 +855,13 @@ class ActivityPlanRepo
   /// method yields, so [_inFlight] is already incremented for every dispatch by
   /// the time the next iteration tests it.
   void _pump() {
+    // The backlog waits while the OS may suspend the app: a batch sent then
+    // freezes with its deadline and holds its slots until the next wake
+    // (#9885).
+    if (!SuspensionGate.instance.open.value) {
+      _pumpWhenGateOpens();
+      return;
+    }
     while (_inFlight < _maxInFlight && _queued.isNotEmpty) {
       if (_rateLimitPause.isPaused) {
         // Rate-limited while this backlog waited. Draining it anyway would just
@@ -1067,17 +1104,27 @@ class ActivityPlanRepo
         },
       );
       try {
-        final res = await createRequests()
-            .post(
-              url: PApiUrls.activityBatch,
-              body: request.toJson(),
-              // No user-context enrichment: this is a catalog read, and the
-              // learner's CEFR and gender say nothing about which plans to
-              // return. Sending them would also leave the request depending on
-              // the backend ignoring fields it does not model.
-              enrichBody: false,
-            )
-            .timeout(_batchTimeout);
+        // Sent again once the app is back if the OS suspended it mid-request,
+        // rather than parking every key in it as failed (#9885).
+        final sent = await SuspensionGate.instance.run(
+          () => Result.capture(
+            createRequests()
+                .post(
+                  url: PApiUrls.activityBatch,
+                  body: request.toJson(),
+                  // No user-context enrichment: this is a catalog read, and the
+                  // learner's CEFR and gender say nothing about which plans to
+                  // return. Sending them would also leave the request
+                  // depending on the backend ignoring fields it does not model.
+                  enrichBody: false,
+                )
+                .timeout(_batchTimeout),
+          ),
+          cutOff: (sent) =>
+              sent.isError &&
+              PangeaHttpException.gotNoAnswer(sent.asError!.error),
+        );
+        final res = await sent.asFuture;
         final result = ActivityPlanBatchResponse.fromJson(
           jsonDecode(res.body) as Map<String, dynamic>,
         );
