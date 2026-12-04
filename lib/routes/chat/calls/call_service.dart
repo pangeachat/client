@@ -2317,7 +2317,7 @@ class CallService {
       // again. A pre-filter that cannot see the thing being searched for is
       // not an optimisation, it is a silent miss.
       //
-      // The cost is one timeline load per direct chat at startup, bounded by
+      // The cost is one database read per direct chat at startup, bounded by
       // how many direct chats the learner has. If that ever matters, the
       // answer is a filter the SERVER applies, not a blind local guess.
       // Call membership is state, and a room the learner has not opened is
@@ -2329,9 +2329,15 @@ class CallService {
       } catch (e, s) {
         Logs().w('Could not load the state of ${room.id}', e, s);
       }
-      Timeline timeline;
+      // The stored events, not `getTimeline`: the SDK can hand back the timeline
+      // of a chat opening at the same moment, and cancelling that one froze the
+      // chat until a reload.
+      final List<Event> events;
       try {
-        timeline = await room.getTimeline();
+        events = await client.database.getEventList(
+          room,
+          limit: Room.defaultHistoryCount,
+        );
       } catch (e, s) {
         Logs().w('Could not reread ${room.id} for missed calls', e, s);
         continue;
@@ -2341,7 +2347,7 @@ class CallService {
         // only meaningful against a ring seen in the same window.
         final declined = <String>{};
         final rings = <IncomingCallNotification>[];
-        for (final event in timeline.events) {
+        for (final event in events) {
           if (event.originServerTs.isBefore(cutoff)) break;
           if (event.type == PangeaEventTypes.callDecline &&
               event.senderId == client.userID) {
@@ -2379,12 +2385,16 @@ class CallService {
               PeerPresence.gone) {
             continue;
           }
+          // The prompt reads the caller's name and picture from memory.
+          final callerId = ring.event.senderId;
+          if (room.getState(EventTypes.RoomMember, callerId) == null) {
+            final caller = await client.database.getUser(callerId, room);
+            if (caller != null) room.setState(caller);
+          }
           missed.add(ring);
         }
       } catch (e, s) {
         Logs().w('Could not read missed calls out of ${room.id}', e, s);
-      } finally {
-        timeline.cancelSubscriptions();
       }
     }
     return missed;

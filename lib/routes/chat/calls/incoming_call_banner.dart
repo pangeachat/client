@@ -110,7 +110,7 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
 
   /// Every startup ring-replay the app runs, in one chain.
   ///
-  /// `ringsMissed()` loads a timeline per direct chat, and reconciles can
+  /// `ringsMissed()` reads the messages of each direct chat, and reconciles can
   /// overlap — two accounts logging in a frame apart give two passes. Chaining
   /// every scan onto one future means at most one is ever in flight, so the
   /// cost stays at one account's worth of reads however many accounts arrive
