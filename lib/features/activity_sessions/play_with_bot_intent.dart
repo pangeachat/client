@@ -12,6 +12,13 @@ class PlayWithBotIntent {
   static void set(String activityId, {required bool withBot}) =>
       withBot ? _setAt[activityId] = DateTime.now() : _setAt.remove(activityId);
 
+  /// Whether the launch of [activityId] will add the bot, leaving the intent
+  /// for [consume].
+  static bool isPending(String activityId) {
+    final setAt = _setAt[activityId];
+    return setAt != null && DateTime.now().difference(setAt) < _validFor;
+  }
+
   /// Whether the launch of [activityId] should add the bot; clears the intent.
   static bool consume(String activityId) {
     final setAt = _setAt.remove(activityId);

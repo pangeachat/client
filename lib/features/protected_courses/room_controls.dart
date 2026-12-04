@@ -86,6 +86,15 @@ extension ProtectedRoomControls on Room {
     return control == null ? null : ProtectedRefusal(control, controlBy: 'you');
   }
 
+  /// Whether starting or joining a session with other people in this course
+  /// is refused: a session is one of the course's rooms, so the same
+  /// `other_courses` control as [joinChildRefusal] decides it. Playing with
+  /// Pangea Bot is not asked (owner: always allowed).
+  ProtectedRefusal? get sessionRefusal => joinChildRefusal(_newRoom);
+
+  /// No room's id: a session not yet made, which is never the course itself.
+  static const String _newRoom = '';
+
   /// The other person in a direct message no course owns: the only room the
   /// person-to-person controls apply to.
   String? get _directOther {

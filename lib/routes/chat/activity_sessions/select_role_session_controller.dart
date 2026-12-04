@@ -203,12 +203,19 @@ class SelectRoleSessionController extends State<SelectRoleSession>
     } else {
       final client = Matrix.of(context).client;
       final l10n = L10n.of(context);
+      // Read once, so the course-link requirement and the bot's seat below
+      // agree even if the intent expires during the launch.
+      final withBot = PlayWithBotIntent.isPending(activity.activityId);
       final resp = await showFutureLoadingDialog(
         context: context,
         futureWithStatus: (setStatus) => client.launchActivitySession(
           activity,
           activity.roles[selectedRoleId],
           primarySpace: widget.course,
+          // A session with other people belongs in the course; one the
+          // course's controls keep out is not left behind unlinked. Pangea
+          // Bot's session is always allowed (owner).
+          requireCourseLink: !withBot,
           onStage: (stage) => setStatus(stage.label(l10n)),
         ),
       );
@@ -225,9 +232,8 @@ class SelectRoleSessionController extends State<SelectRoleSession>
         // The page can swap this picker for the waiting room before the launch
         // returns, so continue from the page, which outlives the swap.
         final page = widget.controller;
-        if (PlayWithBotIntent.consume(activity.activityId) &&
-            room != null &&
-            page.mounted) {
+        PlayWithBotIntent.consume(activity.activityId);
+        if (withBot && room != null && page.mounted) {
           await showDialog(
             context: page.context,
             builder: (_) => PlayWithBotLoadingDialog(room: room),
