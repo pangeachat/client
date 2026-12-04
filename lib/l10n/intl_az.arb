@@ -2555,9 +2555,5 @@
     "graduatedFromCourse": "{course} kursunu bitirdiniz",
     "graduatedYouKeep": "Səviyyənizi, ulduzlarınızı və lüğətinizi saxlayırsınız. Bu kursun söhbətlərini hələ də oxuya bilərsiniz.",
     "graduatedYouCanNow": "İndi siyahıdakı kurslara qoşula və öz ayarlarınızı dəyişə bilərsiniz.",
-    "protectedInCourse": "Bu kursda",
-    "protectedOutsideCourse": "Bu kursdan kənarda",
-    "protectedCourseChatsControl": "Kurs söhbətləri və sessiyaları",
-    "protectedOtherCoursesControl": "Digər kurslara qoşulmaq",
     "graduatedNextCanDo": "Növbəti {canDo}-ya keçin"
 }

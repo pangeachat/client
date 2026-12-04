@@ -21,6 +21,7 @@ import 'package:fluffychat/features/join_codes/space_code_controller.dart';
 import 'package:fluffychat/features/protected_courses/course_chats_notice_repo.dart';
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
+import 'package:fluffychat/features/protected_courses/room_controls.dart';
 import 'package:fluffychat/features/tutorials/tutorial_enum.dart';
 import 'package:fluffychat/features/tutorials/tutorial_model.dart';
 import 'package:fluffychat/features/tutorials/tutorial_overlay_controller.dart';
@@ -423,7 +424,6 @@ void main() {
           ),
           findsOneWidget,
         );
-        expect(find.text('Browse public courses'), findsOneWidget);
 
         await tap(tester, 'Go to your next Can-Do');
         expect(find.text(graduated), findsNothing);
@@ -1094,43 +1094,62 @@ void main() {
       await settle(tester);
       expect(find.text('Managed by Spanish 2'), findsOneWidget);
     });
+  });
 
-    testWidgets('Managed by opens what the course allows, read-only', (
-      tester,
-    ) async {
-      server.mine = {
-        'courses': [
-          {
-            'room_id': course,
-            'admin': false,
-            'management': {
-              'in_course': {'other_courses': false, 'dms': true, 'calls': true},
-              'outside': {'other_courses': false, 'dms': false, 'calls': true},
-            },
-          },
-        ],
-      };
-      await open(tester, const ManagedByTiles());
-      await tap(tester, 'Managed by Spanish 2');
+  test('a session with others is refused where the controls keep it out', () {
+    void plan(String roomId) {
+      final room = client.getRoomById(roomId)!;
+      room.setState(
+        Event(
+          type: PangeaEventTypes.coursePlan,
+          content: {'uuid': 'plan-$roomId'},
+          stateKey: '',
+          senderId: '@teacher:fakeServer.notExisting',
+          eventId: '\$plan$roomId',
+          originServerTs: DateTime.now(),
+          room: room,
+        ),
+      );
+    }
 
-      expect(find.text('In this course'), findsOneWidget);
-      expect(find.text('Outside this course'), findsOneWidget);
-      bool on(String label, int index) => tester
-          .widget<SwitchListTile>(
-            find.widgetWithText(SwitchListTile, label).at(index),
-          )
-          .value;
-      expect(on('Course chats and sessions', 0), isFalse);
-      expect(on('Messages', 0), isTrue);
-      expect(on('Messages', 1), isFalse);
-      expect(on('Calls', 1), isTrue);
-      // Read-only: the student cannot change them.
-      for (final tile in tester.widgetList<SwitchListTile>(
-        find.byType(SwitchListTile),
-      )) {
-        expect(tile.onChanged, isNull);
-      }
-    });
+    void controls({required bool courseChats, required bool otherCourses}) =>
+        ProtectedCourseStatusStore.instance.debugSet(
+          client.userID!,
+          ProtectedCourseStatus.fromJson({
+            'courses': [
+              {
+                'room_id': course,
+                'admin': false,
+                'management': {
+                  'in_course': {
+                    'other_courses': courseChats,
+                    'dms': true,
+                    'calls': true,
+                  },
+                  'outside': {
+                    'other_courses': otherCourses,
+                    'dms': false,
+                    'calls': false,
+                  },
+                },
+              },
+            ],
+          }),
+        );
+
+    plan(course);
+    // Another course, one that does not manage the account.
+    plan(adminCourse);
+    final own = client.getRoomById(course)!;
+    final other = client.getRoomById(adminCourse)!;
+
+    controls(courseChats: false, otherCourses: false);
+    expect(own.sessionRefusal?.control, 'in_course.other_courses');
+    expect(other.sessionRefusal?.control, 'outside.other_courses');
+
+    controls(courseChats: true, otherCourses: true);
+    expect(own.sessionRefusal, isNull);
+    expect(other.sessionRefusal, isNull);
   });
 
   testWidgets(

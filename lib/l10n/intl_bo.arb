@@ -9642,9 +9642,5 @@
     "graduatedFromCourse": "ཁྱེད་ཀྱིས་{course}ནས་ཐོན་ཟིན།",
     "graduatedYouKeep": "ཁྱེད་ཀྱི་རིམ་པ་དང་སྐར་མ། ཚིག་མཛོད་བཅས་ཉར་ཚགས་བྱེད། ཁྱེད་ཀྱིས་སློབ་ཚན་འདིའི་གླེང་མོལ་ད་དུང་ཀློག་ཐུབ།",
     "graduatedYouCanNow": "ད་ཁྱེད་ཀྱིས་ཐོ་འགོད་བྱས་པའི་སློབ་ཚན་ལ་ཞུགས་པ་དང་རང་གི་སྒྲིག་འགོད་བསྒྱུར་ཐུབ།",
-    "protectedInCourse": "སློབ་ཚན་འདིའི་ནང་།",
-    "protectedOutsideCourse": "སློབ་ཚན་འདིའི་ཕྱི་ལོགས།",
-    "protectedCourseChatsControl": "སློབ་ཚན་གྱི་གླེང་མོལ་དང་སྐབས།",
-    "protectedOtherCoursesControl": "སློབ་ཚན་གཞན་ལ་ཞུགས་པ།",
     "graduatedNextCanDo": "ཁྱེད་ཀྱི་{canDo}རྗེས་མར་འགྲོ།"
 }

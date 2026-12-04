@@ -2555,9 +2555,5 @@
     "graduatedFromCourse": "Nahavita ny {course} ianao",
     "graduatedYouKeep": "Tazoninao ny ambaratonganao, ny kintanao ary ny voambolanao. Mbola afaka mamaky ny resaka ato amin'ity fianarana ity ianao.",
     "graduatedYouCanNow": "Afaka miditra amin'ireo fianarana voatanisa sy manova ny fikirakiranao manokana ianao izao.",
-    "protectedInCourse": "Amin'ity fianarana ity",
-    "protectedOutsideCourse": "Ivelan'ity fianarana ity",
-    "protectedCourseChatsControl": "Resaka sy fotoam-pianarana",
-    "protectedOtherCoursesControl": "Fidirana amin'ny fianarana hafa",
     "graduatedNextCanDo": "Mandehana any amin'ny {canDo} manaraka"
 }

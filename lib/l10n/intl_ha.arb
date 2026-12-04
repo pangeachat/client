@@ -2555,9 +2555,5 @@
     "graduatedFromCourse": "Kun kammala {course}",
     "graduatedYouKeep": "Kuna riƙe matakinku, taurarinku da kalmominku. Har yanzu kuna iya karanta tattaunawar wannan kwas.",
     "graduatedYouCanNow": "Yanzu za ku iya shiga kwasa-kwasan da aka jera kuma ku canza saitunanku da kanku.",
-    "protectedInCourse": "A wannan kwas",
-    "protectedOutsideCourse": "A wajen wannan kwas",
-    "protectedCourseChatsControl": "Tattaunawa da zaman kwas",
-    "protectedOtherCoursesControl": "Shiga wasu kwasa-kwasai",
     "graduatedNextCanDo": "Je zuwa {canDo} na gaba"
 }

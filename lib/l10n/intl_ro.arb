@@ -10759,9 +10759,5 @@
     "graduatedFromCourse": "Ai absolvit {course}",
     "graduatedYouKeep": "Îți păstrezi nivelul, stelele și vocabularul. Poți citi în continuare conversațiile acestui curs.",
     "graduatedYouCanNow": "Acum te poți alătura cursurilor publice și îți poți schimba propriile setări.",
-    "protectedInCourse": "În acest curs",
-    "protectedOutsideCourse": "În afara acestui curs",
-    "protectedCourseChatsControl": "Conversațiile și sesiunile cursului",
-    "protectedOtherCoursesControl": "Alăturarea altor cursuri",
     "graduatedNextCanDo": "Mergi la următorul tău {canDo}"
 }

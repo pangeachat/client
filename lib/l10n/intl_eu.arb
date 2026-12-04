@@ -10030,9 +10030,5 @@
     "graduatedFromCourse": "{course} ikastaroa amaitu duzu",
     "graduatedYouKeep": "Zure maila, izarrak eta hiztegia gordetzen dituzu. Ikastaro honetako txatak irakur ditzakezu oraindik.",
     "graduatedYouCanNow": "Orain zerrendatutako ikastaroetan sar zaitezke eta zure ezarpenak alda ditzakezu.",
-    "protectedInCourse": "Ikastaro honetan",
-    "protectedOutsideCourse": "Ikastaro honetatik kanpo",
-    "protectedCourseChatsControl": "Ikastaroko txatak eta saioak",
-    "protectedOtherCoursesControl": "Beste ikastaro batzuetan sartzea",
     "graduatedNextCanDo": "Joan hurrengo {canDo}-ra"
 }

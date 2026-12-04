@@ -2555,9 +2555,5 @@
     "graduatedFromCourse": "Ị gụsịla akwụkwọ na {course}",
     "graduatedYouKeep": "Ị na-ejide ọkwa gị, kpakpando gị na okwu ị mụtara. Ị ka nwere ike ịgụ mkparịta ụka nke usoro ọmụmụ a.",
     "graduatedYouCanNow": "Ugbu a ị nwere ike isonye na usoro ọmụmụ edepụtara ma gbanwee ntọala nke gị.",
-    "protectedInCourse": "N'usoro ọmụmụ a",
-    "protectedOutsideCourse": "N'èzí usoro ọmụmụ a",
-    "protectedCourseChatsControl": "Mkparịta ụka na nnọkọ usoro ọmụmụ",
-    "protectedOtherCoursesControl": "Isonye na usoro ọmụmụ ndị ọzọ",
     "graduatedNextCanDo": "Gaa na {canDo} gị ọzọ"
 }

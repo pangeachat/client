@@ -2555,9 +2555,5 @@
     "graduatedFromCourse": "Kua puta koe i te {course}",
     "graduatedYouKeep": "Ka mau tonu tō taumata, ō whetū me tō kupu. Ka taea tonu e koe te pānui i ngā kōrerorero o tēnei akoranga.",
     "graduatedYouCanNow": "Ka taea e koe ināianei te uru atu ki ngā akoranga kua rārangitia, me te huri i ōu ake tautuhinga.",
-    "protectedInCourse": "I tēnei akoranga",
-    "protectedOutsideCourse": "I waho o tēnei akoranga",
-    "protectedCourseChatsControl": "Ngā kōrerorero me ngā wātū akoranga",
-    "protectedOtherCoursesControl": "Te uru atu ki ētahi atu akoranga",
     "graduatedNextCanDo": "Haere ki tō {canDo} e whai ake nei"
 }

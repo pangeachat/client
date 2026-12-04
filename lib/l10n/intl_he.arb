@@ -10941,9 +10941,5 @@
     "graduatedFromCourse": "סיימת את {course}",
     "graduatedYouKeep": "הרמה, הכוכבים ואוצר המילים שלך נשארים אצלך. עדיין אפשר לקרוא את הצ'אטים של הקורס הזה.",
     "graduatedYouCanNow": "עכשיו אפשר להצטרף לקורסים ציבוריים ולשנות את ההגדרות שלך.",
-    "protectedInCourse": "בקורס הזה",
-    "protectedOutsideCourse": "מחוץ לקורס הזה",
-    "protectedCourseChatsControl": "צ'אטים ומפגשים של הקורס",
-    "protectedOtherCoursesControl": "הצטרפות לקורסים אחרים",
     "graduatedNextCanDo": "מעבר ל-{canDo} הבא שלך"
 }

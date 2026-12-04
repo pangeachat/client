@@ -2555,9 +2555,5 @@
     "graduatedFromCourse": "Nakagradwar ka sa {course}",
     "graduatedYouKeep": "Imo gihapon ang imong lebel, mga bituon ug bokabularyo. Mabasa pa nimo ang mga chat niini nga kurso.",
     "graduatedYouCanNow": "Mahimo ka na karong moapil sa nalista nga mga kurso ug usbon ang imong kaugalingong mga setting.",
-    "protectedInCourse": "Niini nga kurso",
-    "protectedOutsideCourse": "Gawas niini nga kurso",
-    "protectedCourseChatsControl": "Mga chat ug sesyon sa kurso",
-    "protectedOtherCoursesControl": "Pag-apil sa ubang mga kurso",
     "graduatedNextCanDo": "Adto sa imong sunod nga {canDo}"
 }

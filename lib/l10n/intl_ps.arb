@@ -2555,9 +2555,5 @@
     "graduatedFromCourse": "تاسو له {course} څخه فارغ شوي یاست",
     "graduatedYouKeep": "ستاسو کچه، ستوري او لغتونه تاسو سره پاتې کیږي. تاسو لا هم د دې کورس چیټونه لوستلی شئ.",
     "graduatedYouCanNow": "اوس تاسو په لست شویو کورسونو کې ګډون کولی شئ او خپل تنظیمات بدلولی شئ.",
-    "protectedInCourse": "په دې کورس کې",
-    "protectedOutsideCourse": "له دې کورس بهر",
-    "protectedCourseChatsControl": "د کورس چیټونه او غونډې",
-    "protectedOtherCoursesControl": "په نورو کورسونو کې ګډون",
     "graduatedNextCanDo": "خپل راتلونکي {canDo} ته لاړ شئ"
 }

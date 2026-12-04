@@ -2555,9 +2555,5 @@
     "graduatedFromCourse": "O qetile {course}",
     "graduatedYouKeep": "O boloka boemo ba hao, dinaledi le mantswe a hao. O sa ntse o ka bala dipuisano tsa thuto ena.",
     "graduatedYouCanNow": "Jwale o ka kenela dithuto tse thathamisitsweng mme wa fetola disetting tsa hao.",
-    "protectedInCourse": "Thutong ena",
-    "protectedOutsideCourse": "Ka ntle ho thuto ena",
-    "protectedCourseChatsControl": "Dipuisano le dikopano tsa thuto",
-    "protectedOtherCoursesControl": "Ho kenela dithuto tse ding",
     "graduatedNextCanDo": "Eya ho {canDo} ya hao e latelang"
 }

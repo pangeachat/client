@@ -2555,9 +2555,5 @@
     "graduatedFromCourse": "Sampeyan wis lulus saka {course}",
     "graduatedYouKeep": "Level, lintang lan kosakata sampeyan tetep dadi duwèké sampeyan. Sampeyan isih bisa maca obrolan kursus iki.",
     "graduatedYouCanNow": "Saiki sampeyan bisa melu kursus sing kadhaptar lan ngganti setelan sampeyan dhéwé.",
-    "protectedInCourse": "Ing kursus iki",
-    "protectedOutsideCourse": "Ing njaba kursus iki",
-    "protectedCourseChatsControl": "Obrolan lan sesi kursus",
-    "protectedOtherCoursesControl": "Melu kursus liyané",
     "graduatedNextCanDo": "Terusaké menyang {canDo} sabanjuré"
 }

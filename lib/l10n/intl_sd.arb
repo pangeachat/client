@@ -2555,9 +2555,5 @@
     "graduatedFromCourse": "توهان {course} مان فارغ ٿيا آهيو",
     "graduatedYouKeep": "توهان جي سطح، تارا ۽ لفظ توهان وٽ ئي رهندا. توهان اڃا به هن ڪورس جون چيٽون پڙهي سگهو ٿا.",
     "graduatedYouCanNow": "هاڻي توهان فهرست ۾ ڏنل ڪورسن ۾ شامل ٿي سگهو ٿا ۽ پنهنجون سيٽنگون بدلائي سگهو ٿا.",
-    "protectedInCourse": "هن ڪورس ۾",
-    "protectedOutsideCourse": "هن ڪورس کان ٻاهر",
-    "protectedCourseChatsControl": "ڪورس جون چيٽون ۽ سيشن",
-    "protectedOtherCoursesControl": "ٻين ڪورسن ۾ شامل ٿيڻ",
     "graduatedNextCanDo": "پنهنجي ايندڙ {canDo} ڏانهن وڃو"
 }

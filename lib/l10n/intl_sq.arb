@@ -2555,9 +2555,5 @@
     "graduatedFromCourse": "E përfunduat {course}",
     "graduatedYouKeep": "Ruani nivelin, yjet dhe fjalorin tuaj. Mund t'i lexoni ende bisedat e këtij kursi.",
     "graduatedYouCanNow": "Tani mund të bashkoheni me kurse publike dhe të ndryshoni cilësimet tuaja.",
-    "protectedInCourse": "Në këtë kurs",
-    "protectedOutsideCourse": "Jashtë këtij kursi",
-    "protectedCourseChatsControl": "Bisedat dhe seancat e kursit",
-    "protectedOtherCoursesControl": "Bashkimi me kurse të tjera",
     "graduatedNextCanDo": "Shko te {canDo}-ja jote e radhës"
 }

@@ -2555,9 +2555,5 @@
     "graduatedFromCourse": "E {course} gradum adeptus es",
     "graduatedYouKeep": "Gradum, stellas et vocabula tua retines. Colloquia huius cursus adhuc legere potes.",
     "graduatedYouCanNow": "Nunc cursibus publicis te adiungere et optiones tuas mutare potes.",
-    "protectedInCourse": "In hoc cursu",
-    "protectedOutsideCourse": "Extra hunc cursum",
-    "protectedCourseChatsControl": "Colloquia et sessiones cursus",
-    "protectedOtherCoursesControl": "Aliis cursibus se adiungere",
     "graduatedNextCanDo": "Ad proximum {canDo} perge"
 }

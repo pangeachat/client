@@ -2555,9 +2555,5 @@
     "graduatedFromCourse": "Jy het van {course} gegradueer",
     "graduatedYouKeep": "Jy behou jou vlak, sterre en woordeskat. Jy kan steeds hierdie kursus se kletse lees.",
     "graduatedYouCanNow": "Jy kan nou by gelyste kursusse aansluit en jou eie instellings verander.",
-    "protectedInCourse": "In hierdie kursus",
-    "protectedOutsideCourse": "Buite hierdie kursus",
-    "protectedCourseChatsControl": "Kursuskletse en sessies",
-    "protectedOtherCoursesControl": "By ander kursusse aansluit",
     "graduatedNextCanDo": "Gaan na jou volgende {canDo}"
 }

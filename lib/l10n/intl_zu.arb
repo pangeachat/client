@@ -2555,9 +2555,5 @@
     "graduatedFromCourse": "Uphothule i-{course}",
     "graduatedYouKeep": "Ugcina izinga lakho, izinkanyezi nesilulumagama sakho. Usengakwazi ukufunda izingxoxo zalesi sifundo.",
     "graduatedYouCanNow": "Manje ungajoyina izifundo ezisohlwini futhi ushintshe izilungiselelo zakho.",
-    "protectedInCourse": "Kulesi sifundo",
-    "protectedOutsideCourse": "Ngaphandle kwalesi sifundo",
-    "protectedCourseChatsControl": "Izingxoxo nezikhathi zesifundo",
-    "protectedOtherCoursesControl": "Ukujoyina ezinye izifundo",
     "graduatedNextCanDo": "Iya ku-{canDo} yakho elandelayo"
 }

@@ -2555,9 +2555,5 @@
     "graduatedFromCourse": "{course} ကို သင်ပြီးဆုံးပါပြီ",
     "graduatedYouKeep": "သင့်အဆင့်၊ ကြယ်များနှင့် ဝေါဟာရများကို ဆက်ထားရှိပါမည်။ ဤသင်တန်း၏ ချတ်များကို ဆက်ဖတ်နိုင်ပါသေးသည်။",
     "graduatedYouCanNow": "ယခု စာရင်းပါ သင်တန်းများသို့ ဝင်ရောက်နိုင်ပြီး ကိုယ်ပိုင်ဆက်တင်များကို ပြောင်းနိုင်ပါပြီ။",
-    "protectedInCourse": "ဤသင်တန်းတွင်",
-    "protectedOutsideCourse": "ဤသင်တန်းပြင်ပတွင်",
-    "protectedCourseChatsControl": "သင်တန်းချတ်များနှင့် အစည်းအဝေးများ",
-    "protectedOtherCoursesControl": "အခြားသင်တန်းများသို့ ဝင်ရောက်ခြင်း",
     "graduatedNextCanDo": "သင့်နောက်ထပ် {canDo} သို့ သွားပါ"
 }
