@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Yu ticha dɔn tɔn ɔf mɛsej dɛn.",
     "protectedRefusedCalls": "Yu ticha dɔn tɔn ɔf kɔl dɛn.",
     "protectedRefusedCourseChats": "Yu ticha dɔn tɔn ɔf kos chat ɛn seshɔn dɛn.",
-    "courseChatsTurnedOff": "Yu ticha dɔn tɔn ɔf kos chat dɛn fɔ naw. Dɛn go kɔmɔt bak we yu ticha tɔn dɛn ɔn ɔ yu go dɔn skul.",
+    "courseChatsTurnedOff": "Yu ticha don of di kɔs chat dɛm. Dɛn lɔk te yu ticha ɔn dɛn bak ɔ yu graduet.",
     "protectedRefusedTheirMessages": "Dis pɔsin in ticha dɔn tɔn ɔf mɛsej dɛn.",
     "protectedRefusedTheirCalls": "Dis pɔsin in ticha dɔn tɔn ɔf kɔl dɛn.",
     "protectedRefusedTheirCourseChats": "Dis pɔsin in ticha dɔn tɔn ɔf kos chat ɛn seshɔn dɛn.",
@@ -2558,5 +2558,6 @@
     "protectedInCourse": "Na dis kɔs",
     "protectedOutsideCourse": "Na do dis kɔs",
     "protectedCourseChatsControl": "Kɔs chat ɛn sɛshɔn dɛm",
-    "protectedOtherCoursesControl": "Fɔ jɔyn ɔda kɔs dɛm"
+    "protectedOtherCoursesControl": "Fɔ jɔyn ɔda kɔs dɛm",
+    "graduatedNextCanDo": "Go to yu nɛks {canDo}"
 }

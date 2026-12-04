@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Mudzidzisi wako akadzima mameseji.",
     "protectedRefusedCalls": "Mudzidzisi wako akadzima kufona.",
     "protectedRefusedCourseChats": "Mudzidzisi wako akadzima ma chats ekosi nemasesheni.",
-    "courseChatsTurnedOff": "Mudzidzisi wako akadzima ma chats ekosi parizvino. Achadzoka kana mudzidzisi wako aabatanidza kana iwe wapasa.",
+    "courseChatsTurnedOff": "Mudzidzisi wako adzima hurukuro dzekosi. Dzakakiyiwa kusvikira mudzidzisi wako adzivhura kana iwe wapedza kosi.",
     "protectedRefusedTheirMessages": "Mudzidzisi wemunhu uyu akadzima mameseji.",
     "protectedRefusedTheirCalls": "Mudzidzisi wemunhu uyu akadzima kufona.",
     "protectedRefusedTheirCourseChats": "Mudzidzisi wemunhu uyu akadzima ma chats ekosi nemasesheni.",
@@ -2558,5 +2558,6 @@
     "protectedInCourse": "Mukosi iyi",
     "protectedOutsideCourse": "Kunze kwekosi iyi",
     "protectedCourseChatsControl": "Hurukuro nezvikamu zvekosi",
-    "protectedOtherCoursesControl": "Kujoinha mamwe makosi"
+    "protectedOtherCoursesControl": "Kujoinha mamwe makosi",
+    "graduatedNextCanDo": "Enda ku{canDo} chako chinotevera"
 }

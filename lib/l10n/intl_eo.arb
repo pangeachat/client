@@ -10957,7 +10957,7 @@
     "protectedRefusedMessages": "Via instruisto malŝaltis mesaĝojn.",
     "protectedRefusedCalls": "Via instruisto malŝaltis vokojn.",
     "protectedRefusedCourseChats": "Via instruisto malŝaltis kursajn babilojn kaj sesiojn.",
-    "courseChatsTurnedOff": "Via instruisto malŝaltis kursajn babilojn nuntempe. Ili revenos kiam via instruisto reŝaltos ilin aŭ vi diplomiĝos.",
+    "courseChatsTurnedOff": "Via instruisto malŝaltis la kursajn babilejojn. Ili restas ŝlositaj ĝis via instruisto ŝaltos ilin aŭ vi diplomiĝos.",
     "protectedRefusedTheirMessages": "La instruisto de ĉi tiu persono malŝaltis mesaĝojn.",
     "protectedRefusedTheirCalls": "La instruisto de ĉi tiu persono malŝaltis vokojn.",
     "protectedRefusedTheirCourseChats": "La instruisto de ĉi tiu persono malŝaltis kursajn babilojn kaj sesiojn.",
@@ -10975,5 +10975,6 @@
     "protectedInCourse": "En ĉi tiu kurso",
     "protectedOutsideCourse": "Ekster ĉi tiu kurso",
     "protectedCourseChatsControl": "Kursaj babilejoj kaj sesioj",
-    "protectedOtherCoursesControl": "Aliĝi al aliaj kursoj"
+    "protectedOtherCoursesControl": "Aliĝi al aliaj kursoj",
+    "graduatedNextCanDo": "Iru al via sekva {canDo}"
 }

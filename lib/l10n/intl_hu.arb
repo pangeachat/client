@@ -10118,7 +10118,7 @@
     "protectedRefusedMessages": "A tanárod kikapcsolta az üzeneteket.",
     "protectedRefusedCalls": "A tanárod kikapcsolta a hívásokat.",
     "protectedRefusedCourseChats": "A tanárod kikapcsolta a kurzusbeszélgetéseket és a foglalkozásokat.",
-    "courseChatsTurnedOff": "A tanárod kikapcsolta a kurzusbeszélgetéseket. Akkor lesznek újra elérhetők, ha a tanárod bekapcsolja őket, vagy ha elvégzed a kurzust.",
+    "courseChatsTurnedOff": "A tanárod kikapcsolta a kurzus csevegéseit. Zárolva maradnak, amíg a tanárod be nem kapcsolja őket, vagy el nem végzed a kurzust.",
     "protectedRefusedTheirMessages": "Ennek a személynek a tanára kikapcsolta az üzeneteket.",
     "protectedRefusedTheirCalls": "Ennek a személynek a tanára kikapcsolta a hívásokat.",
     "protectedRefusedTheirCourseChats": "Ennek a személynek a tanára kikapcsolta a kurzusbeszélgetéseket és a foglalkozásokat.",
@@ -10136,5 +10136,6 @@
     "protectedInCourse": "Ebben a kurzusban",
     "protectedOutsideCourse": "Ezen a kurzuson kívül",
     "protectedCourseChatsControl": "Kurzuscsevegések és foglalkozások",
-    "protectedOtherCoursesControl": "Csatlakozás más kurzusokhoz"
+    "protectedOtherCoursesControl": "Csatlakozás más kurzusokhoz",
+    "graduatedNextCanDo": "Tovább a következő {canDo} célhoz"
 }

@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "ຄູສອນຂອງທ່ານໄດ້ປິດຂໍ້ຄວາມ.",
     "protectedRefusedCalls": "ຄູສອນຂອງທ່ານໄດ້ປິດການໂທ.",
     "protectedRefusedCourseChats": "ຄູສອນຂອງທ່ານໄດ້ປິດການສົນທະນາ ແລະ ການຮຽນໃນຫຼັກສູດ.",
-    "courseChatsTurnedOff": "ຄູສອນຂອງທ່ານໄດ້ປິດການສົນທະນາໃນຫຼັກສູດໄວ້ຊົ່ວຄາວ. ມັນຈະກັບມາໃຊ້ໄດ້ເມື່ອຄູສອນຂອງທ່ານເປີດ ຫຼື ທ່ານຮຽນຈົບ.",
+    "courseChatsTurnedOff": "ຄູຂອງທ່ານໄດ້ປິດການສົນທະນາຂອງຫຼັກສູດ. ພວກມັນຖືກລັອກໄວ້ຈົນກວ່າຄູຈະເປີດຄືນ ຫຼື ທ່ານຮຽນຈົບ.",
     "protectedRefusedTheirMessages": "ຄູສອນຂອງບຸກຄົນນີ້ໄດ້ປິດຂໍ້ຄວາມ.",
     "protectedRefusedTheirCalls": "ຄູສອນຂອງບຸກຄົນນີ້ໄດ້ປິດການໂທ.",
     "protectedRefusedTheirCourseChats": "ຄູສອນຂອງບຸກຄົນນີ້ໄດ້ປິດການສົນທະນາ ແລະ ການຮຽນໃນຫຼັກສູດ.",
@@ -2558,5 +2558,6 @@
     "protectedInCourse": "ໃນຫຼັກສູດນີ້",
     "protectedOutsideCourse": "ນອກຫຼັກສູດນີ້",
     "protectedCourseChatsControl": "ການສົນທະນາ ແລະ ເຊດຊັນຂອງຫຼັກສູດ",
-    "protectedOtherCoursesControl": "ການເຂົ້າຮ່ວມຫຼັກສູດອື່ນ"
+    "protectedOtherCoursesControl": "ການເຂົ້າຮ່ວມຫຼັກສູດອື່ນ",
+    "graduatedNextCanDo": "ໄປທີ່ {canDo} ຕໍ່ໄປຂອງທ່ານ"
 }

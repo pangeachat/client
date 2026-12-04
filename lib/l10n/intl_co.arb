@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "U vostru maestru hà disattivatu i messagi.",
     "protectedRefusedCalls": "U vostru maestru hà disattivatu e chjame.",
     "protectedRefusedCourseChats": "U vostru maestru hà disattivatu i chatti di u corsu è e sessione.",
-    "courseChatsTurnedOff": "U vostru maestru hà disattivatu i chatti di u corsu per avà. Torneranu quandu u vostru maestru li attiverà o quandu vi diplumarete.",
+    "courseChatsTurnedOff": "U vostru prufessore hà disattivatu e chat di u corsu. Sò bluccate finu à chì u vostru prufessore e riattiveghja o chì vo finite u corsu.",
     "protectedRefusedTheirMessages": "U maestru di sta persona hà disattivatu i messagi.",
     "protectedRefusedTheirCalls": "U maestru di sta persona hà disattivatu e chjame.",
     "protectedRefusedTheirCourseChats": "U maestru di sta persona hà disattivatu i chatti di u corsu è e sessione.",
@@ -2558,5 +2558,6 @@
     "protectedInCourse": "In stu corsu",
     "protectedOutsideCourse": "Fora di stu corsu",
     "protectedCourseChatsControl": "Chat è sessioni di u corsu",
-    "protectedOtherCoursesControl": "Raghjunghje altri corsi"
+    "protectedOtherCoursesControl": "Raghjunghje altri corsi",
+    "graduatedNextCanDo": "Andate à u vostru prossimu {canDo}"
 }

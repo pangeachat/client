@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Kennarinn þinn hefur slökkt á skilaboðum.",
     "protectedRefusedCalls": "Kennarinn þinn hefur slökkt á símtölum.",
     "protectedRefusedCourseChats": "Kennarinn þinn hefur slökkt á spjalli og tímum námskeiðsins.",
-    "courseChatsTurnedOff": "Kennarinn þinn hefur slökkt á spjalli námskeiðsins í bili. Það verður aftur í boði þegar kennarinn þinn kveikir á því eða þú útskrifast.",
+    "courseChatsTurnedOff": "Kennarinn þinn hefur slökkt á spjalli námskeiðsins. Það er læst þar til kennarinn kveikir á því eða þú lýkur námskeiðinu.",
     "protectedRefusedTheirMessages": "Kennari þessarar persónu hefur slökkt á skilaboðum.",
     "protectedRefusedTheirCalls": "Kennari þessarar persónu hefur slökkt á símtölum.",
     "protectedRefusedTheirCourseChats": "Kennari þessarar persónu hefur slökkt á spjalli og tímum námskeiðsins.",
@@ -2558,5 +2558,6 @@
     "protectedInCourse": "Í þessu námskeiði",
     "protectedOutsideCourse": "Utan þessa námskeiðs",
     "protectedCourseChatsControl": "Spjall og lotur námskeiðsins",
-    "protectedOtherCoursesControl": "Að skrá sig í önnur námskeið"
+    "protectedOtherCoursesControl": "Að skrá sig í önnur námskeið",
+    "graduatedNextCanDo": "Fara í næsta {canDo}"
 }

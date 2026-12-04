@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "તમારા શિક્ષકે મેસેજ બંધ કર્યા છે.",
     "protectedRefusedCalls": "તમારા શિક્ષકે કૉલ બંધ કર્યા છે.",
     "protectedRefusedCourseChats": "તમારા શિક્ષકે કોર્સ ચેટ્સ અને સત્રો બંધ કર્યા છે.",
-    "courseChatsTurnedOff": "તમારા શિક્ષકે હાલ પૂરતી કોર્સ ચેટ્સ બંધ કરી દીધી છે. જ્યારે તમારા શિક્ષક તેને ચાલુ કરશે અથવા તમે ગ્રેજ્યુએટ થશો ત્યારે તે પાછી આવશે.",
+    "courseChatsTurnedOff": "તમારા શિક્ષકે કોર્સની ચેટ બંધ કરી છે. તમારા શિક્ષક તેને ચાલુ કરે અથવા તમે સ્નાતક થાઓ ત્યાં સુધી તે લૉક રહેશે.",
     "protectedRefusedTheirMessages": "આ વ્યક્તિના શિક્ષકે મેસેજ બંધ કર્યા છે.",
     "protectedRefusedTheirCalls": "આ વ્યક્તિના શિક્ષકે કૉલ બંધ કર્યા છે.",
     "protectedRefusedTheirCourseChats": "આ વ્યક્તિના શિક્ષકે કોર્સ ચેટ્સ અને સત્રો બંધ કર્યા છે.",
@@ -2558,5 +2558,6 @@
     "protectedInCourse": "આ કોર્સમાં",
     "protectedOutsideCourse": "આ કોર્સની બહાર",
     "protectedCourseChatsControl": "કોર્સની ચેટ અને સત્રો",
-    "protectedOtherCoursesControl": "અન્ય કોર્સમાં જોડાવું"
+    "protectedOtherCoursesControl": "અન્ય કોર્સમાં જોડાવું",
+    "graduatedNextCanDo": "તમારા આગલા {canDo} પર જાઓ"
 }

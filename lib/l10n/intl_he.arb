@@ -10926,7 +10926,7 @@
     "protectedRefusedMessages": "המורה שלך כיבה/כיבתה הודעות.",
     "protectedRefusedCalls": "המורה שלך כיבה/כיבתה שיחות.",
     "protectedRefusedCourseChats": "המורה שלך כיבה/כיבתה צ'אטים ושיעורים בקורס.",
-    "courseChatsTurnedOff": "המורה שלך כיבה/כיבתה את הצ'אטים בקורס לעת עתה. הם יחזרו כשהמורה שלך יפעיל/תפעיל אותם או כשתסיים/תסיימי את הקורס.",
+    "courseChatsTurnedOff": "המורה שלך כיבה את הצ'אטים של הקורס. הם נעולים עד שהמורה יפעיל אותם או עד שתסיים את הקורס.",
     "protectedRefusedTheirMessages": "המורה של אדם זה כיבה/כיבתה הודעות.",
     "protectedRefusedTheirCalls": "המורה של אדם זה כיבה/כיבתה שיחות.",
     "protectedRefusedTheirCourseChats": "המורה של אדם זה כיבה/כיבתה צ'אטים ושיעורים בקורס.",
@@ -10944,5 +10944,6 @@
     "protectedInCourse": "בקורס הזה",
     "protectedOutsideCourse": "מחוץ לקורס הזה",
     "protectedCourseChatsControl": "צ'אטים ומפגשים של הקורס",
-    "protectedOtherCoursesControl": "הצטרפות לקורסים אחרים"
+    "protectedOtherCoursesControl": "הצטרפות לקורסים אחרים",
+    "graduatedNextCanDo": "מעבר ל-{canDo} הבא שלך"
 }

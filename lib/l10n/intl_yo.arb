@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Olùkọ́ rẹ ti pa àwọn ìránṣẹ́.",
     "protectedRefusedCalls": "Olùkọ́ rẹ ti pa àwọn ìpe.",
     "protectedRefusedCourseChats": "Olùkọ́ rẹ ti pa àwọn ìjíròrò àti àwọn ìpàdé ẹ̀kọ́.",
-    "courseChatsTurnedOff": "Olùkọ́ rẹ ti pa àwọn ìjíròrò ẹ̀kọ́ fún ìgbà díẹ̀. Wọn yóò padà wá nígbà tí olùkọ́ rẹ bá tan wọ́n tàbí tí o bá kẹ́kọ̀ọ́ yege.",
+    "courseChatsTurnedOff": "Olùkọ́ rẹ ti pa àwọn ìjíròrò ẹ̀kọ́ náà. Wọ́n wà ní títì títí olùkọ́ rẹ yóò fi tàn wọ́n tàbí tí o bá parí ẹ̀kọ́.",
     "protectedRefusedTheirMessages": "Olùkọ́ ẹni yìí ti pa àwọn ìránṣẹ́.",
     "protectedRefusedTheirCalls": "Olùkọ́ ẹni yìí ti pa àwọn ìpe.",
     "protectedRefusedTheirCourseChats": "Olùkọ́ ẹni yìí ti pa àwọn ìjíròrò àti àwọn ìpàdé ẹ̀kọ́.",
@@ -2558,5 +2558,6 @@
     "protectedInCourse": "Nínú ẹ̀kọ́ yìí",
     "protectedOutsideCourse": "Lẹ́yìn òde ẹ̀kọ́ yìí",
     "protectedCourseChatsControl": "Àwọn ìjíròrò àti ìpàdé ẹ̀kọ́",
-    "protectedOtherCoursesControl": "Dídarapọ̀ mọ́ àwọn ẹ̀kọ́ míì"
+    "protectedOtherCoursesControl": "Dídarapọ̀ mọ́ àwọn ẹ̀kọ́ míì",
+    "graduatedNextCanDo": "Lọ sí {canDo} rẹ tó kàn"
 }

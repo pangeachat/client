@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Utitshala wakho uvale imiyalezo.",
     "protectedRefusedCalls": "Utitshala wakho uvale iifowuni.",
     "protectedRefusedCourseChats": "Utitshala wakho uvale iincoko zesifundo kunye neeseshoni.",
-    "courseChatsTurnedOff": "Utitshala wakho uvale iincoko zesifundo okwangoku. Ziya kubuya xa utitshala wakho ezivula okanye xa ugqiba isifundo.",
+    "courseChatsTurnedOff": "Utitshala wakho ucime iincoko zekhosi. Zitshixiwe de utitshala wakho azivule okanye uphumelele.",
     "protectedRefusedTheirMessages": "Utitshala walo mntu uvale imiyalezo.",
     "protectedRefusedTheirCalls": "Utitshala walo mntu uvale iifowuni.",
     "protectedRefusedTheirCourseChats": "Utitshala walo mntu uvale iincoko zesifundo kunye neeseshoni.",
@@ -2558,5 +2558,6 @@
     "protectedInCourse": "Kule khosi",
     "protectedOutsideCourse": "Ngaphandle kwale khosi",
     "protectedCourseChatsControl": "Iincoko neeseshoni zekhosi",
-    "protectedOtherCoursesControl": "Ukujoyina ezinye iikhosi"
+    "protectedOtherCoursesControl": "Ukujoyina ezinye iikhosi",
+    "graduatedNextCanDo": "Yiya kwi-{canDo} yakho elandelayo"
 }

@@ -10026,7 +10026,7 @@
     "protectedRefusedMessages": "Tá do mhúinteoir tar éis teachtaireachtaí a mhúchadh.",
     "protectedRefusedCalls": "Tá do mhúinteoir tar éis glaonna a mhúchadh.",
     "protectedRefusedCourseChats": "Tá do mhúinteoir tar éis comhráite agus seisiúin cúrsa a mhúchadh.",
-    "courseChatsTurnedOff": "Tá do mhúinteoir tar éis comhráite cúrsa a mhúchadh faoi láthair. Tiocfaidh siad ar ais nuair a chuirfidh do mhúinteoir ar siúl iad nó nuair a bhainfidh tú céim amach.",
+    "courseChatsTurnedOff": "Tá comhráite an chúrsa múchta ag do mhúinteoir. Tá siad faoi ghlas go dtí go gcasfaidh do mhúinteoir air iad nó go mbainfidh tú céim amach.",
     "protectedRefusedTheirMessages": "Tá múinteoir an duine seo tar éis teachtaireachtaí a mhúchadh.",
     "protectedRefusedTheirCalls": "Tá múinteoir an duine seo tar éis glaonna a mhúchadh.",
     "protectedRefusedTheirCourseChats": "Tá múinteoir an duine seo tar éis comhráite agus seisiúin cúrsa a mhúchadh.",
@@ -10044,5 +10044,6 @@
     "protectedInCourse": "Sa chúrsa seo",
     "protectedOutsideCourse": "Lasmuigh den chúrsa seo",
     "protectedCourseChatsControl": "Comhráite agus seisiúin an chúrsa",
-    "protectedOtherCoursesControl": "Dul isteach i gcúrsaí eile"
+    "protectedOtherCoursesControl": "Dul isteach i gcúrsaí eile",
+    "graduatedNextCanDo": "Téigh chuig do chéad {canDo} eile"
 }

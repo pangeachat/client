@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
 import 'package:fluffychat/pangea/spaces/public_course_extension.dart';
 import 'package:fluffychat/utils/adaptive_bottom_sheet.dart';
 
@@ -89,7 +90,7 @@ class GraduationSheet extends StatelessWidget {
             OutlinedButton(
               onPressed: () =>
                   Navigator.of(context).pop(const ContinueCourseChoice()),
-              child: Text(l10n.continueText),
+              child: Text(l10n.graduatedNextCanDo(CanDoTerm.singular)),
             ),
           ],
         ),

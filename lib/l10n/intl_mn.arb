@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Таны багш мессежийг идэвхгүй болгосон байна.",
     "protectedRefusedCalls": "Таны багш дуудлагыг идэвхгүй болгосон байна.",
     "protectedRefusedCourseChats": "Таны багш хичээлийн чат болон хичээлүүдийг идэвхгүй болгосон байна.",
-    "courseChatsTurnedOff": "Таны багш хичээлийн чатыг түр идэвхгүй болгосон байна. Багш тань идэвхжүүлэх эсвэл та төгсөхөд эргэн идэвхжинэ.",
+    "courseChatsTurnedOff": "Таны багш хичээлийн чатыг унтраасан. Багш тань асаах эсвэл та төгсөх хүртэл түгжээтэй байна.",
     "protectedRefusedTheirMessages": "Энэ хүний багш мессежийг идэвхгүй болгосон байна.",
     "protectedRefusedTheirCalls": "Энэ хүний багш дуудлагыг идэвхгүй болгосон байна.",
     "protectedRefusedTheirCourseChats": "Энэ хүний багш хичээлийн чат болон хичээлүүдийг идэвхгүй болгосон байна.",
@@ -2558,5 +2558,6 @@
     "protectedInCourse": "Энэ хичээлд",
     "protectedOutsideCourse": "Энэ хичээлээс гадна",
     "protectedCourseChatsControl": "Хичээлийн чат ба хуралдаанууд",
-    "protectedOtherCoursesControl": "Бусад хичээлд нэгдэх"
+    "protectedOtherCoursesControl": "Бусад хичээлд нэгдэх",
+    "graduatedNextCanDo": "Дараагийн {canDo} руу шилжих"
 }

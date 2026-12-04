@@ -10121,7 +10121,7 @@
     "protectedRefusedMessages": "您的老師已關閉訊息。",
     "protectedRefusedCalls": "您的老師已關閉通話。",
     "protectedRefusedCourseChats": "您的老師已關閉課程聊天和課程。",
-    "courseChatsTurnedOff": "您的老師已暫時關閉課程聊天。當您的老師開啟或您畢業時，它們將會恢復。",
+    "courseChatsTurnedOff": "你的老師已關閉課程聊天。在老師重新開啟或你結業之前，它們會保持鎖定。",
     "protectedRefusedTheirMessages": "此人的老師已關閉訊息。",
     "protectedRefusedTheirCalls": "此人的老師已關閉通話。",
     "protectedRefusedTheirCourseChats": "此人的老師已關閉課程聊天和課程。",
@@ -10139,5 +10139,6 @@
     "protectedInCourse": "本課程內",
     "protectedOutsideCourse": "本課程外",
     "protectedCourseChatsControl": "課程聊天與課堂",
-    "protectedOtherCoursesControl": "加入其他課程"
+    "protectedOtherCoursesControl": "加入其他課程",
+    "graduatedNextCanDo": "前往下一個 {canDo}"
 }

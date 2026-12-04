@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Malaminka/Malaminka ya/ta kashe saƙonni.",
     "protectedRefusedCalls": "Malaminka/Malaminka ya/ta kashe kira.",
     "protectedRefusedCourseChats": "Malaminka/Malaminka ya/ta kashe taɗi da zaman kwas.",
-    "courseChatsTurnedOff": "Malaminka/Malaminka ya/ta kashe taɗi na kwas a yanzu. Za su dawo idan malaminka/malaminka ya/ta kunna su ko kuma ka/ki kammala karatunka/karatunki.",
+    "courseChatsTurnedOff": "Malaminku ya kashe tattaunawar kwas. Za su kasance a kulle har sai malaminku ya kunna su ko kun kammala.",
     "protectedRefusedTheirMessages": "Malamin wannan mutumin/mutumiyar ya/ta kashe saƙonni.",
     "protectedRefusedTheirCalls": "Malamin wannan mutumin/mutumiyar ya/ta kashe kira.",
     "protectedRefusedTheirCourseChats": "Malamin wannan mutumin/mutumiyar ya/ta kashe taɗi da zaman kwas.",
@@ -2558,5 +2558,6 @@
     "protectedInCourse": "A wannan kwas",
     "protectedOutsideCourse": "A wajen wannan kwas",
     "protectedCourseChatsControl": "Tattaunawa da zaman kwas",
-    "protectedOtherCoursesControl": "Shiga wasu kwasa-kwasai"
+    "protectedOtherCoursesControl": "Shiga wasu kwasa-kwasai",
+    "graduatedNextCanDo": "Je zuwa {canDo} na gaba"
 }

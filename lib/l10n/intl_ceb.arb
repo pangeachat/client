@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Gipalong sa imong magtutudlo ang mga mensahe.",
     "protectedRefusedCalls": "Gipalong sa imong magtutudlo ang mga tawag.",
     "protectedRefusedCourseChats": "Gipalong sa imong magtutudlo ang mga chat ug sesyon sa kurso.",
-    "courseChatsTurnedOff": "Gipalong sa imong magtutudlo ang mga chat sa kurso sa pagkakaron. Mobalik ra kini kung i-on kini sa imong magtutudlo o kung makagradwar ka.",
+    "courseChatsTurnedOff": "Gipalong sa imong magtutudlo ang mga chat sa kurso. Naka-lock kini hangtod ablihan kini sa imong magtutudlo o makagradwar ka.",
     "protectedRefusedTheirMessages": "Gipalong sa magtutudlo niining tawhana ang mga mensahe.",
     "protectedRefusedTheirCalls": "Gipalong sa magtutudlo niining tawhana ang mga tawag.",
     "protectedRefusedTheirCourseChats": "Gipalong sa magtutudlo niining tawhana ang mga chat ug sesyon sa kurso.",
@@ -2558,5 +2558,6 @@
     "protectedInCourse": "Niini nga kurso",
     "protectedOutsideCourse": "Gawas niini nga kurso",
     "protectedCourseChatsControl": "Mga chat ug sesyon sa kurso",
-    "protectedOtherCoursesControl": "Pag-apil sa ubang mga kurso"
+    "protectedOtherCoursesControl": "Pag-apil sa ubang mga kurso",
+    "graduatedNextCanDo": "Adto sa imong sunod nga {canDo}"
 }

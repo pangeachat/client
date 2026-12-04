@@ -7334,7 +7334,7 @@
     "protectedRefusedMessages": "Giáo viên của bạn đã tắt tin nhắn.",
     "protectedRefusedCalls": "Giáo viên của bạn đã tắt cuộc gọi.",
     "protectedRefusedCourseChats": "Giáo viên của bạn đã tắt trò chuyện và phiên học của khóa học.",
-    "courseChatsTurnedOff": "Giáo viên của bạn đã tắt trò chuyện khóa học. Chúng sẽ hoạt động lại khi giáo viên của bạn bật chúng lên hoặc bạn tốt nghiệp.",
+    "courseChatsTurnedOff": "Giáo viên của bạn đã tắt trò chuyện của khóa học. Chúng bị khóa cho đến khi giáo viên bật lại hoặc bạn hoàn thành khóa học.",
     "protectedRefusedTheirMessages": "Giáo viên của người này đã tắt tin nhắn.",
     "protectedRefusedTheirCalls": "Giáo viên của người này đã tắt cuộc gọi.",
     "protectedRefusedTheirCourseChats": "Giáo viên của người này đã tắt trò chuyện và phiên học của khóa học.",
@@ -7352,5 +7352,6 @@
     "protectedInCourse": "Trong khóa học này",
     "protectedOutsideCourse": "Ngoài khóa học này",
     "protectedCourseChatsControl": "Trò chuyện và buổi học của khóa học",
-    "protectedOtherCoursesControl": "Tham gia khóa học khác"
+    "protectedOtherCoursesControl": "Tham gia khóa học khác",
+    "graduatedNextCanDo": "Đến {canDo} tiếp theo của bạn"
 }

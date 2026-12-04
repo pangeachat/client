@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Læreren din har slått av meldinger.",
     "protectedRefusedCalls": "Læreren din har slått av samtaler.",
     "protectedRefusedCourseChats": "Læreren din har slått av kurschatter og -økter.",
-    "courseChatsTurnedOff": "Læreren din har slått av kurschatter for nå. De kommer tilbake når læreren din slår dem på eller du er ferdig med kurset.",
+    "courseChatsTurnedOff": "Læreren din har slått av kurschattene. De er låst til læreren slår dem på igjen eller du fullfører kurset.",
     "protectedRefusedTheirMessages": "Denne personens lærer har slått av meldinger.",
     "protectedRefusedTheirCalls": "Denne personens lærer har slått av samtaler.",
     "protectedRefusedTheirCourseChats": "Denne personens lærer har slått av kurschatter og -økter.",
@@ -2558,5 +2558,6 @@
     "protectedInCourse": "I dette kurset",
     "protectedOutsideCourse": "Utenfor dette kurset",
     "protectedCourseChatsControl": "Kurschatter og økter",
-    "protectedOtherCoursesControl": "Bli med i andre kurs"
+    "protectedOtherCoursesControl": "Bli med i andre kurs",
+    "graduatedNextCanDo": "Gå til ditt neste {canDo}"
 }

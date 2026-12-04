@@ -99,47 +99,66 @@ class ActivityTemplateChatListItem extends StatelessWidget {
                 right: 4.0,
                 left: 14.0,
               ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: OpenRolesIndicator(
-                      roles: e.activity.roles.values.toList(),
-                      assignedRoles: e.assignedRoles,
-                      space: space,
-                    ),
-                  ),
-                  // Read again whenever `/mine` is: the controls change on
-                  // their own read, not on a sync.
-                  ListenableBuilder(
-                    listenable: ProtectedCourseStatusStore.instance,
-                    builder: (context, _) => ConstrainedBox(
-                      constraints: const BoxConstraints(maxHeight: 24.0),
-                      child: ElevatedButton(
-                        focusNode: roving
-                            ? RovingFocusGroup.nodeOf(context, e.chunk.roomId)
-                            : null,
-                        // Off while this account's teacher has turned off
-                        // this course's chats and sessions: the server would
-                        // refuse the join.
-                        onPressed:
-                            space.joinChildRefusal(e.chunk.roomId) != null
-                            ? null
-                            : () => showFutureLoadingDialog(
-                                context: context,
-                                future: () => joinActivity(e),
-                              ),
-                        style: ElevatedButton.styleFrom(
-                          padding: const EdgeInsets.only(left: 8.0, right: 8.0),
-                        ),
-                        child: Text(
-                          L10n.of(context).join,
-                          style: const TextStyle(fontSize: 12),
+              // Read again whenever `/mine` is: the controls change on their
+              // own read, not on a sync.
+              child: ListenableBuilder(
+                listenable: ProtectedCourseStatusStore.instance,
+                builder: (context, _) {
+                  // While this account's teacher has turned off this course's
+                  // chats and sessions, the reason in place of a Join the
+                  // server would refuse, as the course chat's join sheet says
+                  // it.
+                  final refusal = space.joinChildRefusal(e.chunk.roomId);
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: OpenRolesIndicator(
+                          roles: e.activity.roles.values.toList(),
+                          assignedRoles: e.assignedRoles,
+                          space: space,
                         ),
                       ),
-                    ),
-                  ),
-                ],
+                      if (refusal != null)
+                        Flexible(
+                          child: Text(
+                            refusal.message(
+                              L10n.of(context),
+                              viewer: space.client.userID,
+                            ),
+                            style: Theme.of(context).textTheme.bodySmall,
+                            textAlign: TextAlign.end,
+                          ),
+                        )
+                      else
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxHeight: 24.0),
+                          child: ElevatedButton(
+                            focusNode: roving
+                                ? RovingFocusGroup.nodeOf(
+                                    context,
+                                    e.chunk.roomId,
+                                  )
+                                : null,
+                            onPressed: () => showFutureLoadingDialog(
+                              context: context,
+                              future: () => joinActivity(e),
+                            ),
+                            style: ElevatedButton.styleFrom(
+                              padding: const EdgeInsets.only(
+                                left: 8.0,
+                                right: 8.0,
+                              ),
+                            ),
+                            child: Text(
+                              L10n.of(context).join,
+                              style: const TextStyle(fontSize: 12),
+                            ),
+                          ),
+                        ),
+                    ],
+                  );
+                },
               ),
             );
           }),

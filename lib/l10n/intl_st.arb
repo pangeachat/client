@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Mosuoe oa hau o tima melaetsa.",
     "protectedRefusedCalls": "Mosuoe oa hau o tima mehala.",
     "protectedRefusedCourseChats": "Mosuoe oa hau o tima lipuisano tsa thupelo le linako tsa thupelo.",
-    "courseChatsTurnedOff": "Mosuoe oa hau o tima lipuisano tsa thupelo hajoale. Li tla khutla ha mosuoe oa hau a li bulela kapa ha u qeta.",
+    "courseChatsTurnedOff": "Tichere ya hao e tingile dipuisano tsa thuto. Di notlelletswe ho fihlela tichere e di bulela kapa o qeta thuto.",
     "protectedRefusedTheirMessages": "Mosuoe oa motho enoa o tima melaetsa.",
     "protectedRefusedTheirCalls": "Mosuoe oa motho enoa o tima mehala.",
     "protectedRefusedTheirCourseChats": "Mosuoe oa motho enoa o tima lipuisano tsa thupelo le linako tsa thupelo.",
@@ -2558,5 +2558,6 @@
     "protectedInCourse": "Thutong ena",
     "protectedOutsideCourse": "Ka ntle ho thuto ena",
     "protectedCourseChatsControl": "Dipuisano le dikopano tsa thuto",
-    "protectedOtherCoursesControl": "Ho kenela dithuto tse ding"
+    "protectedOtherCoursesControl": "Ho kenela dithuto tse ding",
+    "graduatedNextCanDo": "Eya ho {canDo} ya hao e latelang"
 }

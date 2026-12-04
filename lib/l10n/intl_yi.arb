@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "אײַער לערער האָט אָפּגעשאַלטן מעסעדזשעס.",
     "protectedRefusedCalls": "אײַער לערער האָט אָפּגעשאַלטן רופֿן.",
     "protectedRefusedCourseChats": "אײַער לערער האָט אָפּגעשאַלטן קורס טשאַץ און סעסיעס.",
-    "courseChatsTurnedOff": "אײַער לערער האָט אָפּגעשאַלטן קורס טשאַץ פֿאַר איצט. זיי וועלן צוריקקומען ווען אײַער לערער וועט זיי אײַנשאַלטן אָדער איר וועט גראַדויִרן.",
+    "courseChatsTurnedOff": "אײַער לערער האָט אָפּגעשטעלט די קורס־שמועסן. זיי זײַנען פֿאַרשלאָסן ביז אײַער לערער עפֿנט זיי אָדער איר ענדיקט דעם קורס.",
     "protectedRefusedTheirMessages": "דער לערער פֿון דעם מענטש האָט אָפּגעשאַלטן מעסעדזשעס.",
     "protectedRefusedTheirCalls": "דער לערער פֿון דעם מענטש האָט אָפּגעשאַלטן רופֿן.",
     "protectedRefusedTheirCourseChats": "דער לערער פֿון דעם מענטש האָט אָפּגעשאַלטן קורס טשאַץ און סעסיעס.",
@@ -2558,5 +2558,6 @@
     "protectedInCourse": "אין דעם קורס",
     "protectedOutsideCourse": "אַרויס פֿון דעם קורס",
     "protectedCourseChatsControl": "קורס־שמועסן און סעסיעס",
-    "protectedOtherCoursesControl": "זיך אָנשליסן אין אַנדערע קורסן"
+    "protectedOtherCoursesControl": "זיך אָנשליסן אין אַנדערע קורסן",
+    "graduatedNextCanDo": "גיין צו אײַער ווײַטערן {canDo}"
 }

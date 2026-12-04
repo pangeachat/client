@@ -10088,7 +10088,7 @@
     "protectedRefusedMessages": "Il tuo insegnante ha disattivato i messaggi.",
     "protectedRefusedCalls": "Il tuo insegnante ha disattivato le chiamate.",
     "protectedRefusedCourseChats": "Il tuo insegnante ha disattivato le chat e le sessioni del corso.",
-    "courseChatsTurnedOff": "Il tuo insegnante ha disattivato le chat del corso per ora. Saranno riattivate quando il tuo insegnante le riattiverà o quando ti diplomerai.",
+    "courseChatsTurnedOff": "Il tuo insegnante ha disattivato le chat del corso. Restano bloccate finché l'insegnante non le riattiva o non completi il corso.",
     "protectedRefusedTheirMessages": "L'insegnante di questa persona ha disattivato i messaggi.",
     "protectedRefusedTheirCalls": "L'insegnante di questa persona ha disattivato le chiamate.",
     "protectedRefusedTheirCourseChats": "L'insegnante di questa persona ha disattivato le chat e le sessioni del corso.",
@@ -10106,5 +10106,6 @@
     "protectedInCourse": "In questo corso",
     "protectedOutsideCourse": "Fuori da questo corso",
     "protectedCourseChatsControl": "Chat e sessioni del corso",
-    "protectedOtherCoursesControl": "Iscriversi ad altri corsi"
+    "protectedOtherCoursesControl": "Iscriversi ad altri corsi",
+    "graduatedNextCanDo": "Vai al tuo prossimo {canDo}"
 }

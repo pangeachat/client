@@ -10318,7 +10318,7 @@
     "protectedRefusedMessages": "لقد أوقف معلمك الرسائل.",
     "protectedRefusedCalls": "لقد أوقف معلمك المكالمات.",
     "protectedRefusedCourseChats": "لقد أوقف معلمك محادثات وجلسات الدورة التدريبية.",
-    "courseChatsTurnedOff": "لقد أوقف معلمك محادثات الدورة التدريبية مؤقتًا. ستعود عندما يقوم معلمك بتشغيلها أو عند تخرجك.",
+    "courseChatsTurnedOff": "أوقف معلمك محادثات الدورة. وستبقى مقفلة حتى يعيد معلمك تشغيلها أو تتخرج.",
     "protectedRefusedTheirMessages": "لقد أوقف معلم هذا الشخص الرسائل.",
     "protectedRefusedTheirCalls": "لقد أوقف معلم هذا الشخص المكالمات.",
     "protectedRefusedTheirCourseChats": "لقد أوقف معلم هذا الشخص محادثات وجلسات الدورة التدريبية.",
@@ -10336,5 +10336,6 @@
     "protectedInCourse": "في هذه الدورة",
     "protectedOutsideCourse": "خارج هذه الدورة",
     "protectedCourseChatsControl": "محادثات الدورة وجلساتها",
-    "protectedOtherCoursesControl": "الانضمام إلى دورات أخرى"
+    "protectedOtherCoursesControl": "الانضمام إلى دورات أخرى",
+    "graduatedNextCanDo": "انتقل إلى {canDo} التالي"
 }

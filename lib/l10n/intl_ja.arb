@@ -10781,7 +10781,7 @@
     "protectedRefusedMessages": "先生がメッセージをオフにしました。",
     "protectedRefusedCalls": "先生が通話をオフにしました。",
     "protectedRefusedCourseChats": "先生がコースチャットとセッションをオフにしました。",
-    "courseChatsTurnedOff": "先生が一時的にコースチャットをオフにしました。先生がオンにするか、あなたが卒業すると再開されます。",
+    "courseChatsTurnedOff": "先生がコースのチャットをオフにしました。先生がオンにするか、あなたが修了するまでロックされます。",
     "protectedRefusedTheirMessages": "この人の先生がメッセージをオフにしました。",
     "protectedRefusedTheirCalls": "この人の先生が通話をオフにしました。",
     "protectedRefusedTheirCourseChats": "この人の先生がコースチャットとセッションをオフにしました。",
@@ -10799,5 +10799,6 @@
     "protectedInCourse": "このコース内",
     "protectedOutsideCourse": "このコース外",
     "protectedCourseChatsControl": "コースのチャットとセッション",
-    "protectedOtherCoursesControl": "ほかのコースへの参加"
+    "protectedOtherCoursesControl": "ほかのコースへの参加",
+    "graduatedNextCanDo": "次の{canDo}へ進む"
 }

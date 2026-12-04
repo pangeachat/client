@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "ئوقۇتقۇچىڭىز ئۇچۇرلارنى تاقىۋەتتى.",
     "protectedRefusedCalls": "ئوقۇتقۇچىڭىز تېلېفونلارنى تاقىۋەتتى.",
     "protectedRefusedCourseChats": "ئوقۇتقۇچىڭىز دەرس پاراڭلىرى ۋە دەرسلەرنى تاقىۋەتتى.",
-    "courseChatsTurnedOff": "ئوقۇتقۇچىڭىز ھازىرچە دەرس پاراڭلىرىنى تاقىۋەتتى. ئۇلار ئوقۇتقۇچىڭىز ئاچقاندا ياكى سىز ئوقۇش پۈتتۈرگەندە قايتىپ كېلىدۇ.",
+    "courseChatsTurnedOff": "ئوقۇتقۇچىڭىز دەرس پاراڭلىرىنى تاقىۋەتتى. ئوقۇتقۇچىڭىز ئاچمىغۇچە ياكى سىز پۈتتۈرمىگۈچە ئۇلار قۇلۇپلانغان ھالەتتە تۇرىدۇ.",
     "protectedRefusedTheirMessages": "بۇ ئادەمنىڭ ئوقۇتقۇچىسى ئۇچۇرلارنى تاقىۋەتتى.",
     "protectedRefusedTheirCalls": "بۇ ئادەمنىڭ ئوقۇتقۇچىسى تېلېفونلارنى تاقىۋەتتى.",
     "protectedRefusedTheirCourseChats": "بۇ ئادەمنىڭ ئوقۇتقۇچىسى دەرس پاراڭلىرى ۋە دەرسلەرنى تاقىۋەتتى.",
@@ -2558,5 +2558,6 @@
     "protectedInCourse": "بۇ دەرستە",
     "protectedOutsideCourse": "بۇ دەرسنىڭ سىرتىدا",
     "protectedCourseChatsControl": "دەرس پاراڭلىرى ۋە يىغىنلىرى",
-    "protectedOtherCoursesControl": "باشقا دەرسلەرگە قاتنىشىش"
+    "protectedOtherCoursesControl": "باشقا دەرسلەرگە قاتنىشىش",
+    "graduatedNextCanDo": "كېيىنكى {canDo} غا ئۆتۈڭ"
 }

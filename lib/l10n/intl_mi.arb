@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Kua whakawetohia e tō kaiako ngā karere.",
     "protectedRefusedCalls": "Kua whakawetohia e tō kaiako ngā waea.",
     "protectedRefusedCourseChats": "Kua whakawetohia e tō kaiako ngā kōrerorero akoranga me ngā wāhanga.",
-    "courseChatsTurnedOff": "Kua whakawetohia e tō kaiako ngā kōrerorero akoranga mō nāianei. Ka hoki mai anō ina whakakāhia e tō kaiako, ka puta rānei koe.",
+    "courseChatsTurnedOff": "Kua whakawetohia e tō kaiako ngā kōrerorero akoranga. Kua rakaina kia whakakāngia anō e tō kaiako, kia puta rānei koe.",
     "protectedRefusedTheirMessages": "Kua whakawetohia e te kaiako o tēnei tangata ngā karere.",
     "protectedRefusedTheirCalls": "Kua whakawetohia e te kaiako o tēnei tangata ngā waea.",
     "protectedRefusedTheirCourseChats": "Kua whakawetohia e te kaiako o tēnei tangata ngā kōrerorero akoranga me ngā wāhanga.",
@@ -2558,5 +2558,6 @@
     "protectedInCourse": "I tēnei akoranga",
     "protectedOutsideCourse": "I waho o tēnei akoranga",
     "protectedCourseChatsControl": "Ngā kōrerorero me ngā wātū akoranga",
-    "protectedOtherCoursesControl": "Te uru atu ki ētahi atu akoranga"
+    "protectedOtherCoursesControl": "Te uru atu ki ētahi atu akoranga",
+    "graduatedNextCanDo": "Haere ki tō {canDo} e whai ake nei"
 }

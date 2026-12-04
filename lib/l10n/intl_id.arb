@@ -10088,7 +10088,7 @@
     "protectedRefusedMessages": "Guru Anda telah menonaktifkan pesan.",
     "protectedRefusedCalls": "Guru Anda telah menonaktifkan panggilan.",
     "protectedRefusedCourseChats": "Guru Anda telah menonaktifkan obrolan dan sesi kursus.",
-    "courseChatsTurnedOff": "Guru Anda telah menonaktifkan obrolan kursus untuk saat ini. Obrolan akan kembali saat guru Anda mengaktifkannya atau Anda lulus.",
+    "courseChatsTurnedOff": "Gurumu telah menonaktifkan obrolan kursus. Obrolan itu terkunci sampai gurumu mengaktifkannya atau kamu lulus.",
     "protectedRefusedTheirMessages": "Guru orang ini telah menonaktifkan pesan.",
     "protectedRefusedTheirCalls": "Guru orang ini telah menonaktifkan panggilan.",
     "protectedRefusedTheirCourseChats": "Guru orang ini telah menonaktifkan obrolan dan sesi kursus.",
@@ -10106,5 +10106,6 @@
     "protectedInCourse": "Di kursus ini",
     "protectedOutsideCourse": "Di luar kursus ini",
     "protectedCourseChatsControl": "Obrolan dan sesi kursus",
-    "protectedOtherCoursesControl": "Bergabung dengan kursus lain"
+    "protectedOtherCoursesControl": "Bergabung dengan kursus lain",
+    "graduatedNextCanDo": "Lanjut ke {canDo} berikutnya"
 }

@@ -10640,7 +10640,7 @@
     "protectedRefusedMessages": "আপনার শিক্ষক মেসেজ বন্ধ করে দিয়েছেন।",
     "protectedRefusedCalls": "আপনার শিক্ষক কল বন্ধ করে দিয়েছেন।",
     "protectedRefusedCourseChats": "আপনার শিক্ষক কোর্স চ্যাট এবং সেশন বন্ধ করে দিয়েছেন।",
-    "courseChatsTurnedOff": "আপনার শিক্ষক আপাতত কোর্স চ্যাট বন্ধ করে দিয়েছেন। আপনার শিক্ষক চালু করলে বা আপনি স্নাতক হলে এগুলি আবার ফিরে আসবে।",
+    "courseChatsTurnedOff": "আপনার শিক্ষক কোর্সের চ্যাট বন্ধ করেছেন। আপনার শিক্ষক চালু না করা পর্যন্ত বা আপনি উত্তীর্ণ না হওয়া পর্যন্ত সেগুলো লক থাকবে।",
     "protectedRefusedTheirMessages": "এই ব্যক্তির শিক্ষক মেসেজ বন্ধ করে দিয়েছেন।",
     "protectedRefusedTheirCalls": "এই ব্যক্তির শিক্ষক কল বন্ধ করে দিয়েছেন।",
     "protectedRefusedTheirCourseChats": "এই ব্যক্তির শিক্ষক কোর্স চ্যাট এবং সেশন বন্ধ করে দিয়েছেন।",
@@ -10658,5 +10658,6 @@
     "protectedInCourse": "এই কোর্সে",
     "protectedOutsideCourse": "এই কোর্সের বাইরে",
     "protectedCourseChatsControl": "কোর্সের চ্যাট ও সেশন",
-    "protectedOtherCoursesControl": "অন্য কোর্সে যোগ দেওয়া"
+    "protectedOtherCoursesControl": "অন্য কোর্সে যোগ দেওয়া",
+    "graduatedNextCanDo": "আপনার পরবর্তী {canDo}-এ যান"
 }

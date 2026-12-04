@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Vaš nastavnik je isključio poruke.",
     "protectedRefusedCalls": "Vaš nastavnik je isključio pozive.",
     "protectedRefusedCourseChats": "Vaš nastavnik je isključio razgovore i sesije kursa.",
-    "courseChatsTurnedOff": "Vaš nastavnik je za sada isključio razgovore kursa. Oni će se vratiti kada ih vaš nastavnik uključi ili kada diplomirate.",
+    "courseChatsTurnedOff": "Vaš nastavnik je isključio razgovore kursa. Zaključani su dok ih nastavnik ne uključi ili dok ne završite.",
     "protectedRefusedTheirMessages": "Nastavnik ove osobe je isključio poruke.",
     "protectedRefusedTheirCalls": "Nastavnik ove osobe je isključio pozive.",
     "protectedRefusedTheirCourseChats": "Nastavnik ove osobe je isključio razgovore i sesije kursa.",
@@ -2558,5 +2558,6 @@
     "protectedInCourse": "U ovom kursu",
     "protectedOutsideCourse": "Izvan ovog kursa",
     "protectedCourseChatsControl": "Razgovori i sesije kursa",
-    "protectedOtherCoursesControl": "Pridruživanje drugim kursevima"
+    "protectedOtherCoursesControl": "Pridruživanje drugim kursevima",
+    "graduatedNextCanDo": "Idi na sljedeći {canDo}"
 }

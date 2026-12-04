@@ -10962,7 +10962,7 @@
     "protectedRefusedMessages": "మీ టీచర్ మెసేజ్‌లను ఆఫ్ చేసారు.",
     "protectedRefusedCalls": "మీ టీచర్ కాల్‌లను ఆఫ్ చేసారు.",
     "protectedRefusedCourseChats": "మీ టీచర్ కోర్సు చాట్‌లు మరియు సెషన్‌లను ఆఫ్ చేసారు.",
-    "courseChatsTurnedOff": "మీ టీచర్ ప్రస్తుతానికి కోర్సు చాట్‌లను ఆఫ్ చేసారు. మీ టీచర్ వాటిని ఆన్ చేసినప్పుడు లేదా మీరు గ్రాడ్యుయేట్ అయినప్పుడు అవి తిరిగి వస్తాయి.",
+    "courseChatsTurnedOff": "మీ ఉపాధ్యాయులు కోర్సు చాట్‌లను ఆఫ్ చేశారు. ఉపాధ్యాయులు వాటిని ఆన్ చేసే వరకు లేదా మీరు కోర్సు పూర్తి చేసే వరకు అవి లాక్ అయి ఉంటాయి.",
     "protectedRefusedTheirMessages": "ఈ వ్యక్తి టీచర్ మెసేజ్‌లను ఆఫ్ చేసారు.",
     "protectedRefusedTheirCalls": "ఈ వ్యక్తి టీచర్ కాల్‌లను ఆఫ్ చేసారు.",
     "protectedRefusedTheirCourseChats": "ఈ వ్యక్తి టీచర్ కోర్సు చాట్‌లు మరియు సెషన్‌లను ఆఫ్ చేసారు.",
@@ -10980,5 +10980,6 @@
     "protectedInCourse": "ఈ కోర్సులో",
     "protectedOutsideCourse": "ఈ కోర్సు బయట",
     "protectedCourseChatsControl": "కోర్సు చాట్‌లు మరియు సెషన్‌లు",
-    "protectedOtherCoursesControl": "ఇతర కోర్సుల్లో చేరడం"
+    "protectedOtherCoursesControl": "ఇతర కోర్సుల్లో చేరడం",
+    "graduatedNextCanDo": "మీ తదుపరి {canDo}కి వెళ్లండి"
 }

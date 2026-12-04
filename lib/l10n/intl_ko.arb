@@ -10208,7 +10208,7 @@
     "protectedRefusedMessages": "선생님이 메시지를 껐습니다.",
     "protectedRefusedCalls": "선생님이 통화를 껐습니다.",
     "protectedRefusedCourseChats": "선생님이 코스 채팅 및 세션을 껐습니다.",
-    "courseChatsTurnedOff": "선생님이 코스 채팅을 잠시 껐습니다. 선생님이 다시 켜거나 회원님이 졸업하면 다시 사용할 수 있습니다.",
+    "courseChatsTurnedOff": "선생님이 과정 채팅을 껐어요. 선생님이 다시 켜거나 수료할 때까지 잠겨 있어요.",
     "protectedRefusedTheirMessages": "이 사람의 선생님이 메시지를 껐습니다.",
     "protectedRefusedTheirCalls": "이 사람의 선생님이 통화를 껐습니다.",
     "protectedRefusedTheirCourseChats": "이 사람의 선생님이 코스 채팅 및 세션을 껐습니다.",
@@ -10226,5 +10226,6 @@
     "protectedInCourse": "이 과정 안",
     "protectedOutsideCourse": "이 과정 밖",
     "protectedCourseChatsControl": "과정 채팅 및 세션",
-    "protectedOtherCoursesControl": "다른 과정 참여"
+    "protectedOtherCoursesControl": "다른 과정 참여",
+    "graduatedNextCanDo": "다음 {canDo}(으)로 이동"
 }

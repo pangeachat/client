@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "គ្រូរបស់អ្នកបានបិទសារ។",
     "protectedRefusedCalls": "គ្រូរបស់អ្នកបានបិទការហៅទូរសព្ទ។",
     "protectedRefusedCourseChats": "គ្រូរបស់អ្នកបានបិទការជជែក និងវគ្គសិក្សា។",
-    "courseChatsTurnedOff": "គ្រូរបស់អ្នកបានបិទការជជែកវគ្គសិក្សាសម្រាប់ពេលនេះ។ ពួកវានឹងត្រលប់មកវិញនៅពេលដែលគ្រូរបស់អ្នកបើកពួកវា ឬអ្នកបញ្ចប់ការសិក្សា។",
+    "courseChatsTurnedOff": "គ្រូរបស់អ្នកបានបិទការជជែកនៃវគ្គសិក្សា។ ពួកវាត្រូវបានចាក់សោ រហូតដល់គ្រូបើកវាវិញ ឬអ្នកបញ្ចប់វគ្គសិក្សា។",
     "protectedRefusedTheirMessages": "គ្រូរបស់បុគ្គលនេះបានបិទសារ។",
     "protectedRefusedTheirCalls": "គ្រូរបស់បុគ្គលនេះបានបិទការហៅទូរសព្ទ។",
     "protectedRefusedTheirCourseChats": "គ្រូរបស់បុគ្គលនេះបានបិទការជជែក និងវគ្គសិក្សា។",
@@ -2558,5 +2558,6 @@
     "protectedInCourse": "ក្នុងវគ្គសិក្សានេះ",
     "protectedOutsideCourse": "ក្រៅវគ្គសិក្សានេះ",
     "protectedCourseChatsControl": "ការជជែក និងវគ្គនៃវគ្គសិក្សា",
-    "protectedOtherCoursesControl": "ការចូលរួមវគ្គសិក្សាផ្សេងទៀត"
+    "protectedOtherCoursesControl": "ការចូលរួមវគ្គសិក្សាផ្សេងទៀត",
+    "graduatedNextCanDo": "ទៅកាន់ {canDo} បន្ទាប់របស់អ្នក"
 }

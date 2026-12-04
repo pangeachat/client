@@ -10015,7 +10015,7 @@
     "protectedRefusedMessages": "Ваш викладач вимкнув повідомлення.",
     "protectedRefusedCalls": "Ваш викладач вимкнув дзвінки.",
     "protectedRefusedCourseChats": "Ваш викладач вимкнув чати та сесії курсу.",
-    "courseChatsTurnedOff": "Ваш викладач тимчасово вимкнув чати курсу. Вони знову з’являться, коли викладач увімкне їх або ви закінчите курс.",
+    "courseChatsTurnedOff": "Ваш викладач вимкнув чати курсу. Вони заблоковані, доки викладач їх не ввімкне або ви не завершите курс.",
     "protectedRefusedTheirMessages": "Викладач цієї особи вимкнув повідомлення.",
     "protectedRefusedTheirCalls": "Викладач цієї особи вимкнув дзвінки.",
     "protectedRefusedTheirCourseChats": "Викладач цієї особи вимкнув чати та сесії курсу.",
@@ -10033,5 +10033,6 @@
     "protectedInCourse": "У цьому курсі",
     "protectedOutsideCourse": "Поза цим курсом",
     "protectedCourseChatsControl": "Чати й заняття курсу",
-    "protectedOtherCoursesControl": "Приєднання до інших курсів"
+    "protectedOtherCoursesControl": "Приєднання до інших курсів",
+    "graduatedNextCanDo": "Перейти до наступного {canDo}"
 }

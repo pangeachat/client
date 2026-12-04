@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "নংবিল্লোয়না মেসেজশিং থিংখ্রে।",
     "protectedRefusedCalls": "নংবিল্লোয়না কলশিং থিংখ্রে।",
     "protectedRefusedCourseChats": "নংবিল্লোয়না কোর্স চ্যাট অমসুং সেশনশিং থিংখ্রে।",
-    "courseChatsTurnedOff": "নংবিল্লোয়না হৌজিক্কী ওইনা কোর্স চ্যাটশিং থিংখ্রে। নংবিল্লোয়না অন তৌরকপা নত্ত্রগা নখোয় গ্রাজুয়েট ওইরকপা মতমদা অমুক হন্না লাক্কনি।",
+    "courseChatsTurnedOff": "নহাক্কী ওজানা কোর্স চ্যাটশিং থোংবা লৈতে। ওজানা হাংদোকপা নত্রগা নহাক্না লোইশিনবা ফাওবা মখোয় লক তৌরি।",
     "protectedRefusedTheirMessages": "মসিগী মীওই অসিগী নংবিল্লোয়না মেসেজশিং থিংখ্রে।",
     "protectedRefusedTheirCalls": "মসিগী মীওই অসিগী নংবিল্লোয়না কলশিং থিংখ্রে।",
     "protectedRefusedTheirCourseChats": "মসিগী মীওই অসিগী নংবিল্লোয়না কোর্স চ্যাট অমসুং সেশনশিং থিংখ্রে।",
@@ -2558,5 +2558,6 @@
     "protectedInCourse": "কোর্স অসিদা",
     "protectedOutsideCourse": "কোর্স অসিগী মপানদা",
     "protectedCourseChatsControl": "কোর্স চ্যাট অমসুং সেসনশিং",
-    "protectedOtherCoursesControl": "অতোপ্পা কোর্সশিংদা শরুক য়াবা"
+    "protectedOtherCoursesControl": "অতোপ্পা কোর্সশিংদা শরুক য়াবা",
+    "graduatedNextCanDo": "নহাক্কী মথংগী {canDo}দা চৎলু"
 }

@@ -10948,7 +10948,7 @@
     "protectedRefusedMessages": "Tu maestro ha disactivate messages.",
     "protectedRefusedCalls": "Tu maestro ha disactivate appellos.",
     "protectedRefusedCourseChats": "Tu maestro ha disactivate le chats e sessiones del curso.",
-    "courseChatsTurnedOff": "Tu maestro ha disactivate le chats del curso pro le momento. Illos retornara quando tu maestro los reactiva o quando tu gradua.",
+    "courseChatsTurnedOff": "Tu professor ha disactivate le chats del curso. Illos es blocate usque tu professor los activa o tu termina le curso.",
     "protectedRefusedTheirMessages": "Le maestro de iste persona ha disactivate messages.",
     "protectedRefusedTheirCalls": "Le maestro de iste persona ha disactivate appellos.",
     "protectedRefusedTheirCourseChats": "Le maestro de iste persona ha disactivate le chats e sessiones del curso.",
@@ -10966,5 +10966,6 @@
     "protectedInCourse": "In iste curso",
     "protectedOutsideCourse": "Foras de iste curso",
     "protectedCourseChatsControl": "Chats e sessiones del curso",
-    "protectedOtherCoursesControl": "Junger se a altere cursos"
+    "protectedOtherCoursesControl": "Junger se a altere cursos",
+    "graduatedNextCanDo": "Vader a tu proxime {canDo}"
 }

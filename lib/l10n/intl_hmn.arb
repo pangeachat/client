@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Koj tus xibfwb tau kaw kev xa xov lawm.",
     "protectedRefusedCalls": "Koj tus xibfwb tau kaw kev hu lawm.",
     "protectedRefusedCourseChats": "Koj tus xibfwb tau kaw kev sib tham hauv chav kawm thiab kev sib tham lawm.",
-    "courseChatsTurnedOff": "Koj tus xibfwb tau kaw kev sib tham hauv chav kawm ib ntus. Lawv yuav rov qab los thaum koj tus xibfwb qhib dua los yog koj kawm tiav.",
+    "courseChatsTurnedOff": "Koj tus xib fwb tau kaw cov kev sib tham ntawm chav kawm. Lawv raug xauv kom txog thaum koj tus xib fwb qhib lawv los yog koj kawm tiav.",
     "protectedRefusedTheirMessages": "Tus neeg no tus xibfwb tau kaw kev xa xov lawm.",
     "protectedRefusedTheirCalls": "Tus neeg no tus xibfwb tau kaw kev hu lawm.",
     "protectedRefusedTheirCourseChats": "Tus neeg no tus xibfwb tau kaw kev sib tham hauv chav kawm thiab kev sib tham lawm.",
@@ -2558,5 +2558,6 @@
     "protectedInCourse": "Hauv chav kawm no",
     "protectedOutsideCourse": "Sab nraum chav kawm no",
     "protectedCourseChatsControl": "Kev sib tham thiab cov sij hawm kawm",
-    "protectedOtherCoursesControl": "Koom lwm cov chav kawm"
+    "protectedOtherCoursesControl": "Koom lwm cov chav kawm",
+    "graduatedNextCanDo": "Mus rau koj qhov {canDo} tom ntej"
 }

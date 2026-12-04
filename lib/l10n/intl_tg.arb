@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Муаллими шумо паёмҳоро хомӯш кардааст.",
     "protectedRefusedCalls": "Муаллими шумо зангҳоро хомӯш кардааст.",
     "protectedRefusedCourseChats": "Муаллими шумо чатҳо ва дарсҳои курсиро хомӯш кардааст.",
-    "courseChatsTurnedOff": "Муаллими шумо чатҳои курсиро ҳоло хомӯш кардааст. Онҳо вақте бармегарданд, ки муаллими шумо онҳоро фаъол созад ё шумо курсро хатм кунед.",
+    "courseChatsTurnedOff": "Муаллими шумо чатҳои курсро хомӯш кард. То муаллим онҳоро фаъол накунад ё шумо курсро хатм накунед, онҳо қулф мемонанд.",
     "protectedRefusedTheirMessages": "Муаллими ин шахс паёмҳоро хомӯш кардааст.",
     "protectedRefusedTheirCalls": "Муаллими ин шахс зангҳоро хомӯш кардааст.",
     "protectedRefusedTheirCourseChats": "Муаллими ин шахс чатҳо ва дарсҳои курсиро хомӯш кардааст.",
@@ -2558,5 +2558,6 @@
     "protectedInCourse": "Дар ин курс",
     "protectedOutsideCourse": "Берун аз ин курс",
     "protectedCourseChatsControl": "Чатҳо ва ҷаласаҳои курс",
-    "protectedOtherCoursesControl": "Ҳамроҳ шудан ба курсҳои дигар"
+    "protectedOtherCoursesControl": "Ҳамроҳ шудан ба курсҳои дигар",
+    "graduatedNextCanDo": "Ба {canDo}-и навбатии худ гузаред"
 }
