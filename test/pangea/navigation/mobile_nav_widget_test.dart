@@ -1008,7 +1008,7 @@ void main() {
       // On web with the semantics tree on, clicks land on semantics nodes. A
       // tappable node over the whole screen took the taps on the sheet's empty
       // areas and closed it. A node that blocks nothing would let a tap outside
-      // the sheet press the map pin behind it.
+      // the sheet press a map button behind it.
       final semantics = tester.ensureSemantics();
       await pumpNav(
         tester,

@@ -705,7 +705,8 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
             // On web with the semantics tree on, a tappable node here took the
             // taps on the sheet's empty areas, which publish no node of their
             // own, and closed it. An opaque node with no tap action still
-            // covers the map's pins, and leaves the tap to normal hit testing.
+            // covers the map's buttons, and leaves the tap to normal hit
+            // testing.
             child: Semantics(
               container: true,
               hitTestBehavior: ui.SemanticsHitTestBehavior.opaque,
