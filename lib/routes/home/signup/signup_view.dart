@@ -82,79 +82,81 @@ class SignupPageView extends StatelessWidget {
           body: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 300, maxHeight: 600),
-              child: Column(
-                spacing: 16.0,
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  if (invitation != null)
-                    Flexible(
-                      child: SingleChildScrollView(
-                        child: InvitationNotice(
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: SingleChildScrollView(
+                  child: Column(
+                    spacing: 16.0,
+                    children: [
+                      if (invitation != null)
+                        InvitationNotice(
                           pending: invitation,
                           api: controller.widget.invitationApi,
                           onDropped: controller.onInvitationDropped,
                           fallback: joinCode == null
                               ? const SizedBox.shrink()
                               : ClassCodeNotice(code: joinCode),
-                        ),
-                      ),
-                    )
-                  else if (joinCode != null)
-                    ClassCodeNotice(code: joinCode),
-                  Text(
-                    L10n.of(context).signupOption,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  if (controller.prevInfo != null)
-                    MergeSemantics(
-                      child: RichText(
-                        textScaler: MediaQuery.textScalerOf(context),
-                        text: TextSpan(
-                          style: TextStyle(color: theme.colorScheme.onSurface),
-                          children: [
-                            TextSpan(
-                              text: L10n.of(context).welcomeBackLogin(
-                                controller.prevInfo!.method.label(
-                                  L10n.of(context),
-                                ),
-                              ),
-                            ),
-                            TextSpan(text: ' '),
-                            TextSpan(
-                              text: L10n.of(context).clickToLogin,
-                              style: TextStyle(
-                                color: theme.colorScheme.primary,
-                                decoration: TextDecoration.underline,
-                              ),
-                              recognizer: TapGestureRecognizer()
-                                ..onTap = () {
-                                  context.go('/home/login');
-                                },
-                            ),
-                          ],
-                        ),
+                        )
+                      else if (joinCode != null)
+                        ClassCodeNotice(code: joinCode),
+                      Text(
+                        L10n.of(context).signupOption,
                         textAlign: TextAlign.center,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                    ),
-                  // An invited student should use the invited address: email
-                  // first, and Apple, which can hide it, last.
-                  ...(invitation == null ? methods : methods.reversed),
-                  if (invitation != null)
-                    Text(
-                      L10n.of(context).seatInviteAppleNote,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
+                      if (controller.prevInfo != null)
+                        MergeSemantics(
+                          child: RichText(
+                            textScaler: MediaQuery.textScalerOf(context),
+                            text: TextSpan(
+                              style: TextStyle(
+                                color: theme.colorScheme.onSurface,
+                              ),
+                              children: [
+                                TextSpan(
+                                  text: L10n.of(context).welcomeBackLogin(
+                                    controller.prevInfo!.method.label(
+                                      L10n.of(context),
+                                    ),
+                                  ),
+                                ),
+                                TextSpan(text: ' '),
+                                TextSpan(
+                                  text: L10n.of(context).clickToLogin,
+                                  style: TextStyle(
+                                    color: theme.colorScheme.primary,
+                                    decoration: TextDecoration.underline,
+                                  ),
+                                  recognizer: TapGestureRecognizer()
+                                    ..onTap = () {
+                                      context.go('/home/login');
+                                    },
+                                ),
+                              ],
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      // An invited student should use the invited address: email
+                      // first, and Apple, which can hide it, last.
+                      ...(invitation == null ? methods : methods.reversed),
+                      if (invitation != null)
+                        Text(
+                          L10n.of(context).seatInviteAppleNote,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      Padding(
+                        padding: const EdgeInsets.all(12.0),
+                        child: TOSIndicator(),
                       ),
-                    ),
-                  Padding(
-                    padding: const EdgeInsets.all(12.0),
-                    child: TOSIndicator(),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
           ),
