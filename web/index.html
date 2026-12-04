@@ -112,7 +112,8 @@
               sw_controller: (sw.controller && sw.controller.scriptURL) || 'unknown',
               build_channel: /^[0-9a-f]{8}$/.test(release) ? 'ci' : 'local'
             },
-            request: { url: location.href, headers: { 'User-Agent': navigator.userAgent } }
+            // No query: it can carry a seat invitation's id.
+            request: { url: location.origin + location.pathname, headers: { 'User-Agent': navigator.userAgent } }
           };
           var body = JSON.stringify({ event_id: id, sent_at: new Date().toISOString() })
             + '\n{"type":"event"}\n' + JSON.stringify(ev);
