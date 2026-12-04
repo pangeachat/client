@@ -597,6 +597,9 @@ class ActivityChatController {
       await room.leave();
       await ActivitySessionPreviewRepo.remove(room.id);
     } catch (e, s) {
+      // silent-ok: signing out closes the session, and a signed-out account
+      // can't leave it. The next sign-in does.
+      if (!room.client.isLogged()) return;
       ErrorHandler.logError(
         e: "Failed to leave previewed activty session",
         s: s,

@@ -29,6 +29,8 @@ class CreatePangeaAccountPageState extends State<CreatePangeaAccountPage> {
   }
 
   Future<void> _createUserInPangea() async {
+    // Read now: the page can close before the setup below is done.
+    final client = Matrix.of(context).client;
     try {
       if (MatrixState.pangeaController.userController.createdAt != null) {
         context.go('/onboarding');
@@ -48,18 +50,12 @@ class CreatePangeaAccountPageState extends State<CreatePangeaAccountPage> {
               ),
             );
           }, waitForDataInSync: true)
-          .timeout(
-            const Duration(seconds: 30),
-            onTimeout: () {
-              throw TimeoutException(L10n.of(context).oopsSomethingWentWrong);
-            },
-          );
+          .timeout(const Duration(seconds: 30));
 
-      final userID = Matrix.of(context).client.userID;
       await MatrixState.pangeaController.subscriptionController.reinitialize(
-        userID,
+        client.userID,
       );
-      context.go('/onboarding');
+      if (mounted) context.go('/onboarding');
     } catch (err, s) {
       ErrorHandler.logError(e: err, s: s, data: {});
       if (err is MatrixException) {
