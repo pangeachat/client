@@ -438,7 +438,13 @@ void main() {
   });
 
   group('the activity page a push or an email opens', () {
-    Future<GoRouter> pumpStartPage(WidgetTester tester) async {
+    /// [sessionRoom] changes the page's session without remounting it, as the
+    /// phone sheet does.
+    Future<GoRouter> pumpStartPage(
+      WidgetTester tester, {
+      ValueNotifier<String?>? sessionRoom,
+    }) async {
+      final shownRoom = sessionRoom ?? ValueNotifier(testSessionRoomId);
       final router = GoRouter(
         initialLocation: client.activitySessionLocation(
           Uri.parse('/'),
@@ -448,10 +454,13 @@ void main() {
         routes: [
           GoRoute(
             path: '/',
-            builder: (context, state) => const ActivitySessionStartPage(
-              activityId: testSessionActivityId,
-              roomId: testSessionRoomId,
-              parentId: null,
+            builder: (context, state) => ValueListenableBuilder(
+              valueListenable: shownRoom,
+              builder: (context, roomId, _) => ActivitySessionStartPage(
+                activityId: testSessionActivityId,
+                roomId: roomId,
+                parentId: null,
+              ),
             ),
           ),
         ],
@@ -599,6 +608,30 @@ void main() {
       await settle(tester);
       expectClosedPage(tester, l10n(tester).sessionFull);
     });
+
+    for (final oldReadStatus in [200, 500]) {
+      pageTest('a read left from before the invite opened, ending last with '
+          '$oldReadStatus, does not bring the wait back', (tester) async {
+        useTallWindow(tester);
+        server.preview = openPreview;
+        final oldReadEnds = Completer<void>();
+        server.previewHeldUntil = oldReadEnds.future;
+        final sessionRoom = ValueNotifier<String?>(null);
+        await pumpStartPage(tester, sessionRoom: sessionRoom);
+
+        server.previewHeldUntil = null;
+        await http.runWithClient(() async {
+          sessionRoom.value = testSessionRoomId;
+          await settle(tester);
+        }, _planServer);
+        expect(find.text(l10n(tester).confirm), findsOneWidget);
+
+        server.previewStatus = oldReadStatus;
+        oldReadEnds.complete();
+        await settle(tester);
+        expect(find.text(l10n(tester).confirm), findsOneWidget);
+      });
+    }
 
     pageTest('an open session keeps the role picker', (tester) async {
       useTallWindow(tester);

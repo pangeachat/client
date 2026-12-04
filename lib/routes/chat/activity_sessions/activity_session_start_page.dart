@@ -143,10 +143,11 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   /// join/start choice never flashes "Start" before the sessions land.
   bool _summariesLoading = true;
 
-  /// The session room this page's own read has answered for, or failed to.
-  /// [_summariesLoading] can't say: discovery may have cached this activity's
-  /// sessions without the one the learner is invited to.
-  String? _previewedRoomId;
+  /// Whether this page's own read has ended for the session it shows, answered
+  /// or failed. [_summariesLoading] can't say: discovery may have cached this
+  /// activity's sessions without the one the learner is invited to. A read
+  /// left from the session shown before doesn't count.
+  bool _sessionReadEnded = false;
 
   Object? error;
 
@@ -221,7 +222,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
       activityId: widget.activityId,
     );
     _summariesLoading = cached == null;
-    _previewedRoomId = null;
+    _sessionReadEnded = false;
   }
 
   /// Keep the join list live while the page stays open, from the same cache
@@ -332,8 +333,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
 
   /// The preview hasn't said yet whether this learner's invite still has a
   /// seat, so the page can't offer one.
-  bool get awaitingInvitedSession =>
-      invitedRoom != null && _previewedRoomId != widget.roomId;
+  bool get awaitingInvitedSession => invitedRoom != null && !_sessionReadEnded;
 
   /// The session this learner is invited to has finished. Only the preview
   /// can say, because an invite's local state carries no roles. Finished is
@@ -422,7 +422,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
       if (mounted) {
         setState(() {
           _summariesLoading = false;
-          _previewedRoomId = roomId;
+          if (roomId == widget.roomId) _sessionReadEnded = true;
         });
         _maybeStartStartPageTutorials();
       }
@@ -541,7 +541,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
       }, activityId: widget.activityId);
       _otherCompletedSessions = otherSaved;
       _summariesLoading = false;
-      _previewedRoomId = roomId;
+      if (roomId == widget.roomId) _sessionReadEnded = true;
     });
     // The summaries decide what the join list shows — their arrival is a
     // tutorial re-ask.
