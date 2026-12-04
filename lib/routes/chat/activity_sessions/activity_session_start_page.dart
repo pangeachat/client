@@ -145,8 +145,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
 
   /// Whether this page's own read has ended for the session it shows, answered
   /// or failed. [_summariesLoading] can't say: discovery may have cached this
-  /// activity's sessions without the one the learner is invited to. A read
-  /// left from the session shown before doesn't count.
+  /// activity's sessions without the one the learner is invited to.
   bool _sessionReadEnded = false;
 
   Object? error;
@@ -405,8 +404,15 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     }
   }
 
+  /// Whether the page still shows what a read was started for. A phone sheet
+  /// keeps this page while its session changes, and the change starts a read
+  /// of its own, so an older one must not replace its answer.
+  bool _stillShows(String activityId, String? roomId) =>
+      mounted && widget.activityId == activityId && widget.roomId == roomId;
+
   Future<void> _loadSummary() async {
     if (!mounted) return;
+    final activityId = widget.activityId;
     final roomId = widget.roomId;
     try {
       await _fetchSummaries();
@@ -414,15 +420,11 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
       // Summaries are non-essential (member counts / role availability); a slow
       // or stalled preview read must not block or fail the activity render, so
       // degrade to the empty model initialized in initState (#7085, #7159).
-      ErrorHandler.logError(
-        e: e,
-        s: s,
-        data: {"activityId": widget.activityId},
-      );
-      if (mounted) {
+      ErrorHandler.logError(e: e, s: s, data: {"activityId": activityId});
+      if (_stillShows(activityId, roomId)) {
         setState(() {
           _summariesLoading = false;
-          if (roomId == widget.roomId) _sessionReadEnded = true;
+          _sessionReadEnded = true;
         });
         _maybeStartStartPageTutorials();
       }
@@ -434,15 +436,13 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   /// joins from a list it couldn't refresh: the list on screen can hold a
   /// session that has since filled, and joining it would send the learner
   /// into a full room.
-  Future<ActivitySessionSummariesModel> refreshSummaries() async {
-    await _fetchSummaries();
-    return _roomSummariesModel;
-  }
+  Future<ActivitySessionSummariesModel> refreshSummaries() => _fetchSummaries();
 
   /// The read behind [_loadSummary] and [refreshSummaries]; throws on failure.
-  Future<void> _fetchSummaries() async {
-    if (!mounted) return;
+  Future<ActivitySessionSummariesModel> _fetchSummaries() async {
+    if (!mounted) return _roomSummariesModel;
     final client = Matrix.of(context).client;
+    final activityId = widget.activityId;
     final roomId = widget.roomId;
 
     // This activity's session rooms across ALL the learner's joined courses —
@@ -466,8 +466,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
       ...client.rooms
           .where(
             (r) =>
-                r.membership == Membership.invite &&
-                r.activityId == widget.activityId,
+                r.membership == Membership.invite && r.activityId == activityId,
           )
           .map((r) => r.id),
     };
@@ -477,14 +476,13 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     // under "Other courses", since the total over it counts them (#9559).
     final savedIds = <String>{
       for (final room
-          in client.savedSessionsByActivity[widget.activityId] ??
-              const <Room>[])
+          in client.savedSessionsByActivity[activityId] ?? const <Room>[])
         room.id,
     };
 
     if (courseSpaceIds.isEmpty && extraRoomIds.isEmpty && savedIds.isEmpty) {
       if (mounted) setState(() => _summariesLoading = false);
-      return;
+      return _roomSummariesModel;
     }
     final l1Code = MatrixState.pangeaController.userController.userL1Code;
     final results =
@@ -492,7 +490,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
           courseSpaceIds.isNotEmpty
               ? client.loadActivitySessionPreviews(
                   courseSpaceIds,
-                  activityId: widget.activityId,
+                  activityId: activityId,
                   l1Code: l1Code,
                 )
               : Future.value(<String, RoomSummaryResponse>{}),
@@ -503,7 +501,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
           const Duration(seconds: 30),
           'loadRoomSummaries: activity start page',
         );
-    if (!mounted) return;
+    if (!mounted) return _roomSummariesModel;
     // Write the fresh space-scoped previews back so views rendering off the
     // cache (the course card's Open state) correct themselves now instead of
     // on the map's next discovery pass (#8150). Only results[0]: the per-room
@@ -511,10 +509,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     // Written first, so the join list below is that same read scoped to the
     // course in context (#9026).
     if (courseSpaceIds.isNotEmpty) {
-      DiscoveredSessionsCache.instance.updateActivity(
-        widget.activityId,
-        results[0],
-      );
+      DiscoveredSessionsCache.instance.updateActivity(activityId, results[0]);
     }
     // Opened from a course, the join list offers only the sessions that
     // course lists ([_sessionScope]); a bare pin or link offers every joined
@@ -523,7 +518,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     final courseSessions = courseSpaceIds.isEmpty
         ? const <String, RoomSummaryResponse>{}
         : DiscoveredSessionsCache.instance.forActivity(
-                widget.activityId,
+                activityId,
                 course: _sessionScope,
               ) ??
               const <String, RoomSummaryResponse>{};
@@ -533,19 +528,21 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
       inScope: {...courseSessions.keys, ...results[1].keys},
       l1Code: l1Code,
     );
-    if (!mounted) return;
+    final summaries = ActivitySessionSummariesModel({
+      ...courseSessions,
+      ...results[1],
+    }, activityId: activityId);
+    if (!_stillShows(activityId, roomId)) return summaries;
     setState(() {
-      _roomSummariesModel = ActivitySessionSummariesModel({
-        ...courseSessions,
-        ...results[1],
-      }, activityId: widget.activityId);
+      _roomSummariesModel = summaries;
       _otherCompletedSessions = otherSaved;
       _summariesLoading = false;
-      if (roomId == widget.roomId) _sessionReadEnded = true;
+      _sessionReadEnded = true;
     });
     // The summaries decide what the join list shows — their arrival is a
     // tutorial re-ask.
     _maybeStartStartPageTutorials();
+    return summaries;
   }
 
   /// The learner's saved sessions of this activity that the page's own

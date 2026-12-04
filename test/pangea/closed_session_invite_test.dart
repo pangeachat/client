@@ -633,6 +633,29 @@ void main() {
       });
     }
 
+    pageTest('a read left from before the invite arrived, ending last, keeps '
+        'the notice', (tester) async {
+      useTallWindow(tester);
+      server.preview = fullPreview;
+      final oldReadEnds = Completer<void>();
+      server.previewHeldUntil = oldReadEnds.future;
+      final sessionRoom = ValueNotifier<String?>(null);
+      await pumpStartPage(tester, sessionRoom: sessionRoom);
+
+      server.previewHeldUntil = null;
+      await http.runWithClient(() async {
+        sessionRoom.value = testSessionRoomId;
+        await settle(tester);
+      }, _planServer);
+      expectClosedPage(tester, l10n(tester).sessionFull);
+
+      // The old read never asked for this session.
+      server.preview = const {};
+      oldReadEnds.complete();
+      await settle(tester);
+      expectClosedPage(tester, l10n(tester).sessionFull);
+    });
+
     pageTest('an open session keeps the role picker', (tester) async {
       useTallWindow(tester);
       server.preview = openPreview;
