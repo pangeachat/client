@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:collection/collection.dart';
 import 'package:matrix/matrix.dart' as matrix;
@@ -66,6 +67,15 @@ class UserController {
   /// to be read in from client's account data each time it is accessed.
   Profile? _cachedProfile;
 
+  /// Saves from this device that no sync has brought back yet, oldest first.
+  /// Until the newest one arrives, what a sync holds can predate it. See
+  /// [_isOlderThanOwnSave].
+  final List<Profile> _unsyncedSaves = [];
+
+  /// Whether the last sync's profile was passed over for a newer save, so it
+  /// is taken after all if that save fails.
+  bool _skippedSync = false;
+
   PublicProfileModel? _publicProfile;
 
   /// The account [_publicProfile] was loaded for.
@@ -108,6 +118,11 @@ class UserController {
   matrix.Client get client => MatrixState.pangeaController.matrixState.client;
 
   void _onProfileUpdate(matrix.SyncUpdate sync) {
+    _skippedSync = _isOlderThanOwnSave(sync);
+    if (!_skippedSync) _takeSyncedProfile();
+  }
+
+  void _takeSyncedProfile() {
     final prevTargetLang = userL2;
     final prevBaseLang = userL1;
 
@@ -143,6 +158,30 @@ class UserController {
         settingsUpdateStream.add(fromAccountData);
       }
     }
+  }
+
+  /// Whether the synced profile is from before this device's newest save.
+  /// Taking it would undo that save until its own sync arrived: a tutorial the
+  /// learner had just skipped came straight back (#9872). A profile this
+  /// device never saved is another device's change, and is always taken.
+  bool _isOlderThanOwnSave(matrix.SyncUpdate sync) {
+    if (_unsyncedSaves.isEmpty) return false;
+
+    final bringsProfile =
+        sync.accountData?.any((e) => e.type == UserConstants.userProfile) ??
+        false;
+    if (!bringsProfile) return true;
+
+    final synced = Profile.fromAccountData(
+      client.accountData[UserConstants.userProfile]?.content,
+    );
+    final index = synced == null ? -1 : _unsyncedSaves.lastIndexOf(synced);
+    if (index == -1) {
+      _unsyncedSaves.clear();
+      return false;
+    }
+    _unsyncedSaves.removeRange(0, index + 1);
+    return _unsyncedSaves.isNotEmpty;
   }
 
   /// The user's profile. Will be empty if the client's accountData hasn't
@@ -191,7 +230,23 @@ class UserController {
       return;
     }
 
-    await updatedProfile.saveProfileData(waitForDataInSync: waitForDataInSync);
+    // A copy as a sync will bring it back: callers edit the profile in place.
+    final save = Profile.fromAccountData(
+      jsonDecode(jsonEncode(updatedProfile.toJson())),
+    )!;
+    _unsyncedSaves.add(save);
+    try {
+      await updatedProfile.saveProfileData(
+        waitForDataInSync: waitForDataInSync,
+      );
+    } catch (_) {
+      _unsyncedSaves.removeWhere((pending) => identical(pending, save));
+      if (_unsyncedSaves.isEmpty && _skippedSync) {
+        _skippedSync = false;
+        _takeSyncedProfile();
+      }
+      rethrow;
+    }
   }
 
   /// True when [language] is the learner's base language, short-code
@@ -349,6 +404,8 @@ class UserController {
     _initializing = false;
     initCompleter = Completer<void>();
     _cachedProfile = null;
+    _unsyncedSaves.clear();
+    _skippedSync = false;
     setPublicProfile(null);
     _profileListener?.cancel();
     _profileListener = null;
