@@ -43,6 +43,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   const viewer = '@test:fakeServer.notExisting';
+  const beginner = '@beginner:fakeServer.notExisting';
   const expert = '@expert:fakeServer.notExisting';
   const invitee = '@invitee:fakeServer.notExisting';
   const knocker = '@knocker:fakeServer.notExisting';
@@ -73,7 +74,11 @@ void main() {
       languageAnalytics: {'es': LanguageAnalyticsProfileEntry(level, 0)},
     );
     MatrixState.pangeaController = FakePangeaController(
-      analyticsProfiles: {viewer: level(7), expert: level(16)},
+      analyticsProfiles: {
+        viewer: level(7),
+        beginner: level(2),
+        expert: level(16),
+      },
     );
 
     final room = Room(
@@ -81,7 +86,7 @@ void main() {
       client: client,
       membership: Membership.join,
       summary: RoomSummary.fromJson({
-        'm.joined_member_count': 2,
+        'm.joined_member_count': 3,
         'm.invited_member_count': 1,
         'm.heroes': <String>[],
       }),
@@ -107,6 +112,7 @@ void main() {
       (knocker, 'knock'),
       (invitee, 'invite'),
       (expert, 'join'),
+      (beginner, 'join'),
       (viewer, 'join'),
     ]) {
       setState(EventTypes.RoomMember, {'membership': membership}, id);
@@ -131,7 +137,7 @@ void main() {
       tester
           .widgetList<ParticipantCard>(find.byType(ParticipantCard))
           .map((card) => card.user.id),
-      [viewer, expert, invitee, knocker],
+      [viewer, beginner, expert, invitee, knocker],
     );
     expect(
       find.byWidgetPredicate(
