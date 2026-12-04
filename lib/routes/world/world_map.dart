@@ -829,15 +829,22 @@ class WorldMapController extends State<WorldMap>
     final mapContext = MapContextController.notifier.value;
     switch (mapContext) {
       case CourseMapContext():
-        _ensureScopedCourseOutline(mapContext.coursePlanId);
+        // The course's own list scopes this view's markers and ranking: a
+        // joined course's copy (content-studio), else its per-Mission activity
+        // pins (client#7748); a previewed course's from its room preview
+        // (client#9848); a plan picked in "Start my own" has neither and
+        // shows the plan's selections.
+        final courseRoom = this.courseRoom;
+        final rules =
+            courseRoom?.courseListRules ??
+            (mapContext is CoursePreviewMapContext
+                ? mapContext.listRules
+                : CourseListRules.none);
+        _ensureScopedCourseOutline(mapContext, rules);
         try {
-          // The joined course's own list scopes this view's markers: its copy
-          // (content-studio), else its per-Mission activity pins (client#7748);
-          // not joined → no rules → unrestricted.
-          final courseRoom = this.courseRoom;
           await _pinsManager.loadCourseScopedPins(
             mapContext.coursePlanId,
-            rules: courseRoom?.courseListRules ?? CourseListRules.none,
+            rules: rules,
             // Joined-member reads may include the quest owner's private
             // activities (membership-verified server-side); not joined →
             // null → public rows only.
@@ -875,8 +882,11 @@ class WorldMapController extends State<WorldMap>
   /// ranks toward that course's next Mission even before the learner joins it
   /// (Will's decision). Skipped when the course is already a joined course (its
   /// outline is in the objective cache) or already resolved for this scope.
-  Future<void> _ensureScopedCourseOutline(String coursePlanId) async {
-    await _pinsManager.ensureScopedCourseOutline(coursePlanId);
+  Future<void> _ensureScopedCourseOutline(
+    CourseMapContext scope,
+    CourseListRules rules,
+  ) async {
+    await _pinsManager.ensureScopedCourseOutline(scope, rules: rules);
     if (mounted) setState(() {});
   }
 

@@ -233,22 +233,6 @@ class CourseMissionsEvent {
         if (questLoIds.contains(m.loId)) m.loId,
     ];
   }
-
-  /// Whether [activityId] belongs to this course: listed under a Can-Do the
-  /// quest still carries and that the activity itself satisfies.
-  bool listsActivity(
-    QuestPlan quest,
-    String activityId,
-    Set<String> activityLoRefs,
-  ) {
-    final questLoIds = quest.learningObjectiveIds.toSet();
-    return missions.any(
-      (m) =>
-          questLoIds.contains(m.loId) &&
-          activityLoRefs.contains(m.loId) &&
-          m.activityIds.contains(activityId),
-    );
-  }
 }
 
 /// What a course room says about its own Can-Do list: its copy, if valid, and
@@ -263,6 +247,15 @@ class CourseListRules {
 
   /// The copy's revision, 0 when there is none — what a refresh compares.
   int get revision => missions?.revision ?? 0;
+
+  /// Every activity the course shows by its own choice: its list's, else its
+  /// pins'.
+  Set<String> get activityIds => {
+    if (missions case final copy?)
+      for (final m in copy.missions) ...m.activityIds
+    else
+      for (final ids in pins?.values ?? const <List<String>>[]) ...ids,
+  };
 }
 
 extension CourseMissionsRoomExtension on Room {

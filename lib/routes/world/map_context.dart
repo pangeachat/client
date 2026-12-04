@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 
 /// What the persistent world map is currently scoped to (world_v2 "Map
@@ -63,29 +64,59 @@ class CourseMapContext extends MapContext {
 /// Scoped to a course plan the learner is PREVIEWING from the add-course flow
 /// (#7826). Pins scope like [CourseMapContext]; on top of that the map
 /// auto-fits the course's activities on scope-in, shows the "Course preview"
-/// banner, and keeps pins inert.
+/// banner, and keeps pins inert. [roomId] is the previewed course's room (its
+/// SHORT id, as the URL spells it); null for a plan picked in "Start my own".
 class CoursePreviewMapContext extends CourseMapContext {
-  const CoursePreviewMapContext(super.coursePlanId);
+  final String? roomId;
+
+  const CoursePreviewMapContext(super.coursePlanId, {this.roomId});
+
+  /// The previewed course's own list and pins (client#9848); none for a plan.
+  CourseListRules get listRules =>
+      CoursePreviewPlans.rulesFor(roomId) ?? CourseListRules.none;
+
+  @override
+  bool operator ==(Object other) =>
+      super == other &&
+      other is CoursePreviewMapContext &&
+      other.roomId == roomId;
+
+  @override
+  int get hashCode => Object.hash(super.hashCode, roomId);
 }
 
-/// The browse-preview's room → plan-uuid resolution (#7826). The own flow's
-/// plan id rides the URL, but the browse preview only knows its room id until
-/// the room summary lands — the page publishes the resolved uuid here (which
-/// also sets the live context), and the shell reads it on later rebuilds.
-/// Keyed by the SHORT room id (the token param's spelling).
+/// The browse-preview's room → plan-uuid resolution (#7826), with the
+/// course's own list and pins from the same room preview (client#9848). The
+/// own flow's plan id rides the URL, but the browse preview only knows its
+/// room id until the room summary lands — the page publishes the resolved
+/// uuid here (which also sets the live context), and the shell reads it on
+/// later rebuilds. Keyed by the SHORT room id (the token param's spelling).
 abstract class CoursePreviewPlans {
   static final Map<String, String> _planIdByShortRoomId = {};
+  static final Map<String, CourseListRules> _rulesByShortRoomId = {};
 
   static String? planIdFor(String? shortRoomId) =>
       _planIdByShortRoomId[shortRoomId];
 
-  static void publish(String shortRoomId, String planId) {
+  static CourseListRules? rulesFor(String? shortRoomId) =>
+      _rulesByShortRoomId[shortRoomId];
+
+  static void publish(
+    String shortRoomId,
+    String planId, {
+    CourseListRules rules = CourseListRules.none,
+  }) {
     _planIdByShortRoomId[shortRoomId] = planId;
-    MapContextController.set(CoursePreviewMapContext(planId));
+    _rulesByShortRoomId[shortRoomId] = rules;
+    MapContextController.set(
+      CoursePreviewMapContext(planId, roomId: shortRoomId),
+    );
   }
 
-  static void clear(String shortRoomId) =>
-      _planIdByShortRoomId.remove(shortRoomId);
+  static void clear(String shortRoomId) {
+    _planIdByShortRoomId.remove(shortRoomId);
+    _rulesByShortRoomId.remove(shortRoomId);
+  }
 }
 
 /// App-wide singleton the shell writes and the persistent map reads. The

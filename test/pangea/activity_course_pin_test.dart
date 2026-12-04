@@ -1,10 +1,16 @@
+import 'package:async/async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:matrix/matrix.dart';
+import 'package:matrix/matrix.dart' hide Result;
 
+import 'package:fluffychat/features/connection_status/connection_status_controller.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
+import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
+import 'package:fluffychat/features/quests/repo/quest_repo.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/world/activity_course_resolver.dart';
+import 'activity_session_fixtures.dart';
 import 'courses/course_missions_fixtures.dart';
 import 'get_test_client.dart';
 
@@ -65,83 +71,206 @@ void main() {
     );
   });
 
-  /// Eligibility reads the course's own list (content-studio): with a copy an
-  /// activity belongs to the course only when a listed Can-Do it satisfies
-  /// lists it; without one, today's quest-LO intersection.
+  /// A course lists an activity exactly when its course page shows it: its own
+  /// Can-Do list, else its pins, else the plan's selection, else every activity
+  /// of the Can-Do (client#9848).
   group('listsActivity', () {
-    const quest = QuestPlan(
-      id: 'q1',
-      name: '',
-      description: '',
-      targetLanguage: 'es',
-      sequence: [
-        QuestObjectiveStep(
-          objective: LearningObjective(id: 'lo-1', objective: ''),
-          wasMinted: false,
-        ),
-        QuestObjectiveStep(
-          objective: LearningObjective(id: 'lo-2', objective: ''),
-          wasMinted: false,
-        ),
+    QuestOutline outline() => QuestOutline(
+      quest: const QuestPlan(
+        id: 'q1',
+        name: '',
+        description: '',
+        targetLanguage: 'es',
+        sequence: [
+          QuestObjectiveStep(
+            objective: LearningObjective(id: 'lo-1', objective: ''),
+            wasMinted: false,
+            activityIds: ['a2'],
+          ),
+          QuestObjectiveStep(
+            objective: LearningObjective(id: 'lo-2', objective: ''),
+            wasMinted: false,
+          ),
+        ],
+      ),
+      groups: [
+        _group('lo-1', ['a1', 'a2']),
+        _group('lo-2', ['b1', 'b2']),
+      ],
+      addedGroups: [
+        _group('lo-3', ['c1']),
       ],
     );
-    CourseMissionsEvent copy(Map<String, List<String>> m) =>
-        CourseMissionsEvent.tryParse(copyContent(m))!;
 
-    test('no copy: any quest Mission the activity satisfies', () {
-      expect(
-        ActivityCourseResolver.listsActivity(
-          quest,
-          null,
-          activityId: 'a1',
-          activityRefs: {'lo-2'},
-        ),
-        isTrue,
-      );
-      expect(
-        ActivityCourseResolver.listsActivity(
-          quest,
-          null,
-          activityId: 'a1',
-          activityRefs: {'lo-9'},
-        ),
-        isFalse,
-      );
+    bool lists(
+      String activityId, [
+      CourseListRules rules = CourseListRules.none,
+    ]) => ActivityCourseResolver.listsActivity(outline(), rules, activityId);
+
+    test('no list or pins: the plan\'s selection, else every activity', () {
+      expect(lists('a2'), isTrue);
+      expect(lists('a1'), isFalse, reason: 'the plan selects only a2');
+      expect(lists('b1'), isTrue, reason: 'lo-2 selects none, so all show');
+      expect(lists('c1'), isFalse, reason: 'only a course list adds lo-3');
+      expect(lists('z9'), isFalse);
     });
 
-    test('a copy lists it only under a kept Can-Do that names it', () {
-      final c = copy({
-        'lo-1': ['a1'],
+    test('pins win over the selection; pins naming none are ignored', () {
+      const pinned = CourseListRules(
+        pins: {
+          'lo-1': ['a1'],
+        },
+      );
+      expect(lists('a1', pinned), isTrue);
+      expect(lists('a2', pinned), isFalse);
+      const stale = CourseListRules(
+        pins: {
+          'lo-1': ['gone'],
+        },
+      );
+      expect(lists('a2', stale), isTrue, reason: 'back to the selection');
+      expect(lists('a1', stale), isFalse);
+    });
+
+    test('its own list: only what it lists, a Can-Do it added included', () {
+      final rules = CourseListRules(
+        missions: CourseMissionsEvent.tryParse(
+          copyContent({
+            'lo-2': ['b2'],
+            'lo-3': ['c1'],
+          }),
+        ),
+        // Pins count only for a course without its own list.
+        pins: const {
+          'lo-1': ['a1'],
+        },
+      );
+      expect(lists('b2', rules), isTrue);
+      expect(lists('c1', rules), isTrue, reason: 'a Can-Do the teacher added');
+      expect(lists('b1', rules), isFalse, reason: 'left out of its Can-Do');
+      expect(lists('a1', rules), isFalse, reason: 'its Can-Do was removed');
+      expect(lists('a2', rules), isFalse);
+    });
+  });
+
+  /// The joined courses a session started from the map is shared into, and
+  /// the one a map launch names: those whose course page shows the activity.
+  group('matchingCourseSpaces', () {
+    late List<String?> outlineScopes;
+
+    setUp(() {
+      QuestRepo.resetOutlineCacheForTest();
+      QuestRepo.debugDisplayL1 = 'en';
+      outlineScopes = [];
+      QuestRepo.debugBuildOutline = (questId, {courseRoomId}) async {
+        outlineScopes.add(courseRoomId);
+        if (questId == 'q-broken') return Result.error('boom');
+        return Result.value(
+          QuestOutline(
+            quest: QuestPlan(
+              id: questId,
+              name: '',
+              description: '',
+              targetLanguage: questId == 'q-fr' ? 'fr' : 'es',
+              sequence: const [
+                QuestObjectiveStep(
+                  objective: LearningObjective(id: 'lo-1', objective: ''),
+                  wasMinted: false,
+                ),
+              ],
+            ),
+            groups: [
+              _group('lo-1', ['a1', 'a2']),
+            ],
+          ),
+        );
+      };
+    });
+    tearDown(() {
+      QuestRepo.debugBuildOutline = null;
+      QuestRepo.debugDisplayL1 = null;
+      QuestRepo.resetOutlineCacheForTest();
+    });
+
+    Room course(String id, {String questId = 'q1'}) {
+      final space = Room(id: id, client: client, membership: Membership.join);
+      putState(space, EventTypes.RoomCreate, {
+        'type': RoomCreationTypes.mSpace,
       });
-      expect(
-        ActivityCourseResolver.listsActivity(
-          quest,
-          c,
-          activityId: 'a1',
-          activityRefs: {'lo-1'},
-        ),
-        isTrue,
+      putPowerLevels(space);
+      putState(
+        space,
+        PangeaEventTypes.coursePlan,
+        CoursePlanEvent(uuid: questId, l2: 'es').toJson(),
       );
-      // Its Can-Do was removed from the course.
-      expect(
-        ActivityCourseResolver.listsActivity(
-          quest,
-          c,
-          activityId: 'b1',
-          activityRefs: {'lo-2'},
-        ),
-        isFalse,
-      );
-      // Its Can-Do is kept but the activity was dropped from it.
-      expect(
-        ActivityCourseResolver.listsActivity(
-          quest,
-          c,
-          activityId: 'a2',
-          activityRefs: {'lo-1'},
-        ),
-        isFalse,
-      );
+      client.rooms.add(space);
+      return space;
+    }
+
+    Future<CourseMatches> match(String activityId) =>
+        ActivityCourseResolver.matchingCourseSpaces(client, activityId, 'es');
+
+    test('two courses sharing a Can-Do: only the one that shows the activity '
+        'gets its session', () async {
+      final pinned = course('!pinned:fakeServer.notExisting');
+      putState(pinned, PangeaEventTypes.teacherMode, {
+        'pinned_activities_by_objective': {
+          'lo-1': ['a1'],
+        },
+      });
+      final listed = course('!listed:fakeServer.notExisting');
+      putCopy(listed, {
+        'lo-1': ['a2'],
+      });
+
+      final a1 = await match('a1');
+      expect(a1.matches, [pinned]);
+      expect(a1.complete, isTrue);
+      expect(ActivityCourseResolver.unambiguousCourseId(a1), pinned.id);
+      expect((await match('a2')).matches, [listed]);
+      // Each course's outline is read as its course page reads it.
+      expect(outlineScopes.toSet(), {pinned.id, listed.id});
+    });
+
+    test('a device known to be offline asks nothing and stays unscoped '
+        '(#9883)', () async {
+      final status = ConnectionStatusController.instance.status;
+      final before = status.value;
+      addTearDown(() => status.value = before);
+      course('!offline:fakeServer.notExisting');
+      status.value = ConnectionStatus.offline;
+
+      final matches = await match('a1');
+      expect(outlineScopes, isEmpty);
+      expect(matches.complete, isFalse);
+    });
+
+    test('a course in another language never matches', () async {
+      course('!fr:fakeServer.notExisting', questId: 'q-fr');
+      final matches = await match('a1');
+      expect(matches.matches, isEmpty);
+      expect(matches.complete, isTrue);
+    });
+
+    test('a course whose outline fails leaves the set incomplete', () async {
+      final shown = course('!shown:fakeServer.notExisting');
+      course('!broken:fakeServer.notExisting', questId: 'q-broken');
+      final matches = await match('a1');
+      expect(matches.matches, [shown]);
+      expect(matches.complete, isFalse);
+      expect(ActivityCourseResolver.unambiguousCourseId(matches), isNull);
     });
   });
 }
+
+QuestObjectiveGroup _group(String loId, List<String> activityIds) =>
+    QuestObjectiveGroup(
+      objective: LearningObjective(id: loId, objective: ''),
+      activities: [
+        for (final id in activityIds)
+          QuestActivity(
+            activityId: id,
+            plan: twoRoleActivityPlan(activityId: id),
+          ),
+      ],
+    );

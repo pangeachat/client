@@ -79,11 +79,13 @@ void main() {
     Map<String, dynamic> body,
     List<Uri> listingRequests,
     Future<T> Function() run, {
+    List<http.Request>? sent,
     Map<String, dynamic> Function(Uri request)? bodyFor,
   }) => http.runWithClient(run, () {
     return MockClient((request) async {
       if (request.url.path.endsWith('/quests/q1/activities')) {
         listingRequests.add(request.url);
+        sent?.add(request);
         return http.Response(
           jsonEncode(bodyFor?.call(request.url) ?? body),
           200,
@@ -124,6 +126,99 @@ void main() {
       planEntry('p1', refs: ['lo-added']),
     ],
   };
+
+  group('a course the learner has not joined (#9848)', () {
+    CourseListRules listOf(List<String> ids) => CourseListRules(
+      missions: CourseMissionsEvent.tryParse({
+        'version': 1,
+        'revision': 1,
+        'missions': [
+          {'lo_id': 'lo1', 'activity_ids': ids},
+        ],
+      }),
+    );
+
+    /// The server's rule for a non-member: the quest's own choice (`a1`), plus
+    /// every activity the request names.
+    Future<List<String>> shown(
+      CourseListRules rules,
+      List<http.Request> sent, {
+      String? courseRoomId,
+    }) => serving(
+      const {},
+      [],
+      sent: sent,
+      bodyFor: (_) {
+        final body = sent.last.body;
+        final asked = body.isEmpty
+            ? const <String>[]
+            : (jsonDecode(body)['activity_ids'] as List).cast<String>();
+        return {
+          'missions': [
+            {'lo_id': 'lo1', 'objective': 'Can order.'},
+          ],
+          'activities': [
+            for (final id in {'a1', ...asked}) planEntry(id, refs: ['lo1']),
+          ],
+        };
+      },
+      () async {
+        final outline = (await QuestRepo.outline(
+          'q1',
+          courseRoomId: courseRoomId,
+          copyRevision: rules.revision,
+          activityIds: rules.activityIds,
+        )).result!.forRules(rules);
+        return [for (final a in outline.groups.single.activities) a.activityId];
+      },
+    );
+
+    test('its preview shows every activity its list names', () async {
+      final sent = <http.Request>[];
+      expect(await shown(listOf(['x1', 'a1', 'x2']), sent), ['x1', 'a1', 'x2']);
+      expect(sent.single.method, 'POST');
+    });
+
+    test('so do its pins, when it has no list', () async {
+      const pins = CourseListRules(
+        pins: {
+          'lo1': ['x1'],
+        },
+      );
+      expect(await shown(pins, []), ['x1']);
+    });
+
+    test('two courses on one quest never share an answer', () async {
+      final sent = <http.Request>[];
+      expect(await shown(listOf(['x1']), sent), ['x1']);
+      expect(await shown(listOf(['x2']), sent), ['x2']);
+      expect(sent, hasLength(2));
+    });
+
+    test(
+      'a joined course and a plan with no course keep the plain read',
+      () async {
+        final sent = <http.Request>[];
+        await shown(listOf(['a1']), sent, courseRoomId: '!c:x');
+        await shown(CourseListRules.none, sent);
+        expect(sent.map((r) => r.method), ['GET', 'GET']);
+      },
+    );
+
+    test('its map markers ask for the same activities', () async {
+      final sent = <http.Request>[];
+      await serving(
+        listing(),
+        [],
+        sent: sent,
+        () => QuestRepo.questActivityCards('q1', activityIds: {'x1'}),
+      );
+      expect(jsonDecode(sent.single.body), {
+        'l1': 'en',
+        'activity_ids': ['x1'],
+      });
+    });
+  });
 
   group('extraLoIdsFor', () {
     test('keeps only Can-Dos the quest does not carry, in a stable order', () {

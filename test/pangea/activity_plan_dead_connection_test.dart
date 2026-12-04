@@ -197,9 +197,7 @@ void main() {
       expect(seen, isEmpty);
     });
 
-    test('the activity panel\'s course lookup is not sent either', () async {
-      // The panel holds its spinner until this read settles, so it must not
-      // wait out a request no server can answer.
+    test('the read of an activity\'s Can-Dos is not sent either', () async {
       connection.status.value = ConnectionStatus.offline;
       final seen = <http.Request>[];
 

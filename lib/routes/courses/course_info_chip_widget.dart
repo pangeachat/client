@@ -77,6 +77,10 @@ class CourseInfoChips extends StatefulWidget {
   /// and can't count a different activity set than the panel renders.
   final String? courseRoomId;
 
+  /// The list and pins of a course the learner has not joined, from its room
+  /// preview (client#9848). A joined [courseRoomId]'s own list wins.
+  final CourseListRules? listRules;
+
   /// Leads the row as a [CourseMembersChip] when set. It lives in this wrap,
   /// not a sibling of it, so every chip lines up on the same runs (#9129), and
   /// it shows while the outline is still loading.
@@ -99,6 +103,7 @@ class CourseInfoChips extends StatefulWidget {
     this.courseId, {
     super.key,
     this.courseRoomId,
+    this.listRules,
     this.members,
     this.showActivityCount = true,
     this.fontSize,
@@ -127,7 +132,8 @@ class CourseInfoChipsState extends State<CourseInfoChips> {
   void didUpdateWidget(covariant CourseInfoChips oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.courseId != widget.courseId ||
-        oldWidget.courseRoomId != widget.courseRoomId) {
+        oldWidget.courseRoomId != widget.courseRoomId ||
+        oldWidget.listRules != widget.listRules) {
       _loadOutline();
     }
   }
@@ -139,23 +145,29 @@ class CourseInfoChipsState extends State<CourseInfoChips> {
     // is nothing to clear and setState would be premature.
     if (_outline != null) setState(() => _outline = null);
 
-    final result = await QuestRepo.outline(
-      widget.courseId,
-      courseRoomId: widget.courseRoomId,
-    );
-    if (!mounted || loadGen != _loadGeneration) return;
-    // Shown as the course shows it (its own copy, else its activity pins),
-    // where there is a joined course room to read one from —
+    // Shown as the course shows it: a joined course's own list, else its
+    // activity pins, or a previewed course's from its room preview; a plan
+    // with no course (the plan picker) shows its own selections.
     // `QuestRepo.outline` caches one outline per quest, shared by every course
     // built from it, so the course's list has to be applied per course.
     // Without it the chip would count activities the course panel does not
-    // list (#7976). Unjoined tiles (previews, the plan picker) resolve no room
-    // and stay unrestricted, which is what the quest itself holds.
+    // list (#7976). Read with the list's Can-Dos and revision, as the course
+    // page reads it, so a Can-Do the teacher added counts too.
     final room = widget.courseRoomId == null
         ? null
         : Matrix.of(context).client.getRoomById(widget.courseRoomId!);
+    final rules =
+        room?.courseListRules ?? widget.listRules ?? CourseListRules.none;
+    final result = await QuestRepo.outline(
+      widget.courseId,
+      courseRoomId: widget.courseRoomId,
+      courseLoIds: rules.missions?.allLoIds ?? const {},
+      copyRevision: rules.revision,
+      activityIds: rules.activityIds,
+    );
+    if (!mounted || loadGen != _loadGeneration) return;
     // A failed read is already logged by the repo; the chips just stay hidden.
-    setState(() => _outline = result.result?.forCourse(room));
+    setState(() => _outline = result.result?.forRules(rules));
   }
 
   @override

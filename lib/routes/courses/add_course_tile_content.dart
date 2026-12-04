@@ -1,5 +1,6 @@
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_model.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -21,6 +22,10 @@ abstract class AddCourseTileContent {
   /// The joined/previewed course space, where the tile has one — lets the info
   /// chips read the same quest outline the course itself does.
   String? get courseRoomId => null;
+
+  /// The list and pins of a course the learner has not joined, from its room
+  /// preview, so the info chips count what the course shows (client#9848).
+  CourseListRules? get courseListRules => null;
 
   /// The course space behind this tile, for the tile chrome that needs the
   /// live room rather than a snapshot of it — currently the knock badge, which
@@ -127,6 +132,7 @@ class CombinedAddCourseTileContent extends AddCourseTileContent {
   final Uri? _imageUrl;
   final int? _members;
   final String? _courseId;
+  final CourseListRules? _courseListRules;
   final bool _isKnock;
   final String? _expandedContent;
 
@@ -135,12 +141,14 @@ class CombinedAddCourseTileContent extends AddCourseTileContent {
     Uri? imageUrl,
     int? members,
     String? courseId,
+    CourseListRules? courseListRules,
     bool isKnock = false,
     String? expandedContent,
   }) : _title = title,
        _imageUrl = imageUrl,
        _members = members,
        _courseId = courseId,
+       _courseListRules = courseListRules,
        _isKnock = isKnock,
        _expandedContent = expandedContent;
 
@@ -155,6 +163,9 @@ class CombinedAddCourseTileContent extends AddCourseTileContent {
 
   @override
   String? get courseId => _courseId;
+
+  @override
+  CourseListRules? get courseListRules => _courseListRules;
 
   @override
   bool get isKnock => _isKnock;

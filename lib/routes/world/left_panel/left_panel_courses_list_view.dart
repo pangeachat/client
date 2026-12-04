@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/analytics_access/join_room_analytics_access_handler.dart';
+import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
@@ -178,9 +179,17 @@ class _LeftPanelCoursesListViewState extends State<LeftPanelCoursesListView> {
     if (mapEquals(questIds, _levelQuestIds)) return;
     _levelQuestIds = questIds;
 
+    final rules = {
+      for (final course in widget.courses) course.id: course.courseListRules,
+    };
     final outlines = await Future.wait(
       questIds.entries.map(
-        (entry) => QuestRepo.outline(entry.value, courseRoomId: entry.key),
+        (entry) => QuestRepo.outline(
+          entry.value,
+          courseRoomId: entry.key,
+          courseLoIds: rules[entry.key]?.missions?.allLoIds ?? const {},
+          copyRevision: rules[entry.key]?.revision ?? 0,
+        ),
       ),
     );
     if (!mounted || !mapEquals(questIds, _levelQuestIds)) return;
