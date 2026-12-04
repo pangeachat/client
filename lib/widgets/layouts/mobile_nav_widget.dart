@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:ui' as ui show SemanticsHitTestBehavior;
 
 import 'package:flutter/material.dart';
 
@@ -701,10 +702,19 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
         // map must keep receiving taps/pans/pinches.
         if (isExpanded && !widget.mapStaysLive)
           Positioned.fill(
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: _collapseEphemeral,
-              child: const SizedBox.expand(),
+            // On web with the semantics tree on, a tappable node here took the
+            // taps on the sheet's empty areas, which publish no node of their
+            // own, and closed it. An opaque node with no tap action still
+            // covers the map's pins, and leaves the tap to normal hit testing.
+            child: Semantics(
+              container: true,
+              hitTestBehavior: ui.SemanticsHitTestBehavior.opaque,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                excludeFromSemantics: true,
+                onTap: _collapseEphemeral,
+                child: const SizedBox.expand(),
+              ),
             ),
           ),
         Align(

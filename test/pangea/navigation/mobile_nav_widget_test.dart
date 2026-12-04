@@ -1,3 +1,5 @@
+import 'dart:ui' show SemanticsHitTestBehavior;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
@@ -1001,6 +1003,51 @@ void main() {
         expect(cavityHeightOf(tester), closeTo(maxHeightPx, 1.0));
       },
     );
+
+    testWidgets('covers the map without being a button itself', (tester) async {
+      // On web with the semantics tree on, clicks land on semantics nodes. A
+      // tappable node over the whole screen took the taps on the sheet's empty
+      // areas and closed it. A node that blocks nothing would let a tap outside
+      // the sheet press the map pin behind it.
+      final semantics = tester.ensureSemantics();
+      await pumpNav(
+        tester,
+        activeSection: AppSection.chats,
+        cavitySection: AppSection.chats,
+        cavityChild: const Text('Chat list'),
+        cavityKey: 'chats',
+      );
+
+      SemanticsNode root = tester.getSemantics(find.byType(MobileNavWidget));
+      while (root.parent != null) {
+        root = root.parent!;
+      }
+      final fullScreen = <SemanticsData>[];
+      void collect(SemanticsNode node) {
+        if (node.rect.size == const Size(400, 800)) {
+          fullScreen.add(node.getSemanticsData());
+        }
+        node.visitChildren((child) {
+          collect(child);
+          return true;
+        });
+      }
+
+      collect(root);
+
+      expect(
+        fullScreen.where((data) => data.hasAction(SemanticsAction.tap)),
+        isEmpty,
+      );
+      expect(
+        fullScreen.where(
+          (data) => data.hitTestBehavior == SemanticsHitTestBehavior.opaque,
+        ),
+        hasLength(1),
+      );
+
+      semantics.dispose();
+    });
 
     testWidgets('tapping the active rail item while expanded collapses it', (
       tester,
