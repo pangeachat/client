@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-03 15:28:59.226045",
+    "@@last_modified": "2026-12-04 16:19:48.977482",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2555,5 +2555,8 @@
     "graduatedFromCourse": "O ti parí {course}",
     "graduatedYouKeep": "O ń tọ́jú ìpele rẹ, àwọn ìràwọ̀ rẹ àti àwọn ọ̀rọ̀ rẹ. O ṣì lè ka àwọn ìjíròrò ẹ̀kọ́ yìí.",
     "graduatedYouCanNow": "Ní báyìí o lè darapọ̀ mọ́ àwọn ẹ̀kọ́ tí a ṣe àkójọ wọn kí o sì yí àwọn ètò rẹ padà fúnra rẹ.",
-    "graduatedNextCanDo": "Lọ sí {canDo} rẹ tó kàn"
+    "graduatedNextCanDo": "Lọ sí {canDo} rẹ tó kàn",
+    "seatInviteAppleNote": "Tí o bá fi imeeli rẹ pamọ́ pẹ̀lú Apple, àyè rẹ yóò dúró de ìfọwọ́sí olùkọ́ rẹ.",
+    "seatInviteOtherEmailTitle": "Kò lo {email}?",
+    "seatInviteOtherEmailMessage": "Wàá ṣì darapọ̀ mọ́ kọ́ọ̀sì náà, ṣùgbọ́n àyè rẹ yóò dúró de ìfọwọ́sí olùkọ́ rẹ."
 }

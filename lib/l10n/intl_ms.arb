@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-03 15:28:45.312961",
+    "@@last_modified": "2026-12-04 16:19:43.122045",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2555,5 +2555,8 @@
     "graduatedFromCourse": "Anda telah tamat {course}",
     "graduatedYouKeep": "Anda mengekalkan tahap, bintang dan kosa kata anda. Anda masih boleh membaca sembang kursus ini.",
     "graduatedYouCanNow": "Kini anda boleh menyertai kursus tersenarai dan menukar tetapan anda sendiri.",
-    "graduatedNextCanDo": "Pergi ke {canDo} seterusnya"
+    "graduatedNextCanDo": "Pergi ke {canDo} seterusnya",
+    "seatInviteAppleNote": "Jika anda menyembunyikan e-mel anda dengan Apple, tempat duduk anda menunggu kelulusan guru anda.",
+    "seatInviteOtherEmailTitle": "Tidak menggunakan {email}?",
+    "seatInviteOtherEmailMessage": "Anda masih akan menyertai kursus, tetapi tempat duduk anda menunggu kelulusan guru anda."
 }

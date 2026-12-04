@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-03 15:28:29.574158",
+    "@@last_modified": "2026-12-04 16:19:37.196580",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10521,5 +10521,8 @@
     "graduatedFromCourse": "Absolvovali jste kurz {course}",
     "graduatedYouKeep": "Ponecháváte si svou úroveň, hvězdy a slovní zásobu. Konverzace tohoto kurzu si můžete dál číst.",
     "graduatedYouCanNow": "Nyní se můžete připojovat k veřejným kurzům a měnit své vlastní nastavení.",
-    "graduatedNextCanDo": "Přejít na další {canDo}"
+    "graduatedNextCanDo": "Přejít na další {canDo}",
+    "seatInviteAppleNote": "Pokud skryjete svůj e-mail pomocí Apple, vaše místo čeká na schválení učitelem.",
+    "seatInviteOtherEmailTitle": "Nepoužíváte {email}?",
+    "seatInviteOtherEmailMessage": "Stále se připojíte ke kurzu, ale vaše místo čeká na schválení učitelem."
 }

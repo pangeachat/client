@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-03 15:28:54.359080",
+    "@@last_modified": "2026-12-04 16:19:46.328227",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2555,5 +2555,8 @@
     "graduatedFromCourse": "O qetile {course}",
     "graduatedYouKeep": "O boloka boemo ba hao, dinaledi le mantswe a hao. O sa ntse o ka bala dipuisano tsa thuto ena.",
     "graduatedYouCanNow": "Jwale o ka kenela dithuto tse thathamisitsweng mme wa fetola disetting tsa hao.",
-    "graduatedNextCanDo": "Eya ho {canDo} ya hao e latelang"
+    "graduatedNextCanDo": "Eya ho {canDo} ya hao e latelang",
+    "seatInviteAppleNote": "Haeba o pata imeile ya hao ka Apple, setulo sa hao se emetse tumello ya mosuwe wa hao.",
+    "seatInviteOtherEmailTitle": "Ha o sebedise {email}?",
+    "seatInviteOtherEmailMessage": "O ntse o tla kenela thupelo, empa setulo sa hao se emetse tumello ya mosuwe wa hao."
 }

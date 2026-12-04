@@ -2945,7 +2945,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-03 15:28:42.994908",
+    "@@last_modified": "2026-12-04 16:19:42.014642",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10808,5 +10808,8 @@
     "graduatedFromCourse": "Baigėte kursą {course}",
     "graduatedYouKeep": "Išsaugote savo lygį, žvaigždes ir žodyną. Šio kurso pokalbius vis dar galite skaityti.",
     "graduatedYouCanNow": "Dabar galite prisijungti prie viešų kursų ir keisti savo nustatymus.",
-    "graduatedNextCanDo": "Pereiti prie kito {canDo}"
+    "graduatedNextCanDo": "Pereiti prie kito {canDo}",
+    "seatInviteAppleNote": "Jei paslėpsite savo el. paštą naudodami „Apple“, jūsų vieta lauks mokytojo patvirtinimo.",
+    "seatInviteOtherEmailTitle": "Nenaudojate {email}?",
+    "seatInviteOtherEmailMessage": "Vis tiek prisijungsite prie kurso, bet jūsų vieta lauks mokytojo patvirtinimo."
 }

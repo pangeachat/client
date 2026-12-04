@@ -3532,7 +3532,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-03 15:28:34.848549",
+    "@@last_modified": "2026-12-04 16:19:38.389894",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10041,5 +10041,8 @@
     "graduatedFromCourse": "Bhain tú céim amach ó {course}",
     "graduatedYouKeep": "Coinníonn tú do leibhéal, do réaltaí agus do stór focal. Is féidir leat comhráite an chúrsa seo a léamh fós.",
     "graduatedYouCanNow": "Is féidir leat dul isteach i gcúrsaí liostaithe anois agus do shocruithe féin a athrú.",
-    "graduatedNextCanDo": "Téigh chuig do chéad {canDo} eile"
+    "graduatedNextCanDo": "Téigh chuig do chéad {canDo} eile",
+    "seatInviteAppleNote": "Má cheileann tú do ríomhphost le Apple, fanfaidh do shuíochán le ceadú ó do mhúinteoir.",
+    "seatInviteOtherEmailTitle": "Nach bhfuil tú ag úsáid {email}?",
+    "seatInviteOtherEmailMessage": "Rachaidh tú isteach sa chúrsa fós, ach fanfaidh do shuíochán le ceadú ó do mhúinteoir."
 }

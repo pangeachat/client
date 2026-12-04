@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-03 15:28:54.405979",
+    "@@last_modified": "2026-12-04 16:19:46.079638",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10545,5 +10545,8 @@
     "graduatedFromCourse": "Du har slutfört {course}",
     "graduatedYouKeep": "Du behåller din nivå, dina stjärnor och ditt ordförråd. Du kan fortfarande läsa kursens chattar.",
     "graduatedYouCanNow": "Nu kan du gå med i offentliga kurser och ändra dina egna inställningar.",
-    "graduatedNextCanDo": "Gå till ditt nästa {canDo}"
+    "graduatedNextCanDo": "Gå till ditt nästa {canDo}",
+    "seatInviteAppleNote": "Om du döljer din e-post med Apple väntar din plats på lärarens godkännande.",
+    "seatInviteOtherEmailTitle": "Använder du inte {email}?",
+    "seatInviteOtherEmailMessage": "Du kommer fortfarande att gå med i kursen, men din plats väntar på lärarens godkännande."
 }

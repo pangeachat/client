@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-03 15:28:35.919088",
+    "@@last_modified": "2026-12-04 16:19:38.474501",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2555,5 +2555,8 @@
     "graduatedFromCourse": "Jo binne ôfstudearre fan {course}",
     "graduatedYouKeep": "Jo hâlde jo nivo, stjerren en wurdskat. Jo kinne de petearen fan dizze kursus noch altyd lêze.",
     "graduatedYouCanNow": "Jo kinne no meidwaan oan iepenbiere kursussen en jo eigen ynstellings feroarje.",
-    "graduatedNextCanDo": "Gean nei jo folgjende {canDo}"
+    "graduatedNextCanDo": "Gean nei jo folgjende {canDo}",
+    "seatInviteAppleNote": "As jo jo e-mailadres ferbergje mei Apple, wachtet jo sit op goedkarring fan jo learaar.",
+    "seatInviteOtherEmailTitle": "Brûke jo {email} net?",
+    "seatInviteOtherEmailMessage": "Jo sille noch meidwaan oan de kursus, mar jo sit wachtet op goedkarring fan jo learaar."
 }

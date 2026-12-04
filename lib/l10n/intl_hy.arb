@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-03 15:28:39.018104",
+    "@@last_modified": "2026-12-04 16:19:40.488942",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2555,5 +2555,8 @@
     "graduatedFromCourse": "Դուք ավարտեցիք {course} դասընթացը",
     "graduatedYouKeep": "Դուք պահպանում եք ձեր մակարդակը, աստղերը և բառապաշարը։ Դուք դեռ կարող եք կարդալ այս դասընթացի զրույցները։",
     "graduatedYouCanNow": "Այժմ կարող եք միանալ ցուցակում ներառված դասընթացներին և փոխել ձեր սեփական կարգավորումները։",
-    "graduatedNextCanDo": "Անցնել ձեր հաջորդ {canDo}-ին"
+    "graduatedNextCanDo": "Անցնել ձեր հաջորդ {canDo}-ին",
+    "seatInviteAppleNote": "Եթե թաքցնեք Ձեր էլ. փոստը Apple-ի միջոցով, Ձեր տեղը կսպասի Ձեր ուսուցչի հաստատմանը։",
+    "seatInviteOtherEmailTitle": "Չե՞ք օգտագործում {email}-ը։",
+    "seatInviteOtherEmailMessage": "Դուք, միևնույն է, կմիանաք դասընթացին, բայց Ձեր տեղը կսպասի Ձեր ուսուցչի հաստատմանը։"
 }

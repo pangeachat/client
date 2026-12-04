@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-03 15:28:30.185193",
+    "@@last_modified": "2026-12-04 16:19:37.273832",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2555,5 +2555,8 @@
     "graduatedFromCourse": "Avete finitu {course}",
     "graduatedYouKeep": "Tenite u vostru livellu, e vostre stelle è u vostru vucabulariu. Pudete sempre leghje e chat di stu corsu.",
     "graduatedYouCanNow": "Avà pudete raghjunghje corsi publicati è cambià i vostri paràmetri.",
-    "graduatedNextCanDo": "Andate à u vostru prossimu {canDo}"
+    "graduatedNextCanDo": "Andate à u vostru prossimu {canDo}",
+    "seatInviteAppleNote": "Sè piattate u vostru email cù Apple, u vostru postu aspetta l'appruvazioni di u vostru prufessore.",
+    "seatInviteOtherEmailTitle": "Ùn aduprate micca {email}?",
+    "seatInviteOtherEmailMessage": "Vi unirete sempre à u corsu, ma u vostru postu aspetta l'appruvazioni di u vostru prufessore."
 }

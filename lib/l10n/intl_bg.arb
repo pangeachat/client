@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-03 15:28:27.742949",
+    "@@last_modified": "2026-12-04 16:19:36.318522",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2555,5 +2555,8 @@
     "graduatedFromCourse": "Завършихте {course}",
     "graduatedYouKeep": "Запазвате нивото, звездите и речника си. Все още можете да четете чатовете на този курс.",
     "graduatedYouCanNow": "Вече можете да се присъединявате към публикувани курсове и да променяте собствените си настройки.",
-    "graduatedNextCanDo": "Към следващото {canDo}"
+    "graduatedNextCanDo": "Към следващото {canDo}",
+    "seatInviteAppleNote": "Ако скриете имейла си с Apple, мястото ви ще изчака одобрението на учителя.",
+    "seatInviteOtherEmailTitle": "Не използвате {email}?",
+    "seatInviteOtherEmailMessage": "Все пак ще се присъедините към курса, но мястото ви ще изчака одобрението на учителя."
 }

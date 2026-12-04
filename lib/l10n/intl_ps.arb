@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-03 15:28:49.611125",
+    "@@last_modified": "2026-12-04 16:19:44.345110",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2555,5 +2555,8 @@
     "graduatedFromCourse": "تاسو له {course} څخه فارغ شوي یاست",
     "graduatedYouKeep": "ستاسو کچه، ستوري او لغتونه تاسو سره پاتې کیږي. تاسو لا هم د دې کورس چیټونه لوستلی شئ.",
     "graduatedYouCanNow": "اوس تاسو په لست شویو کورسونو کې ګډون کولی شئ او خپل تنظیمات بدلولی شئ.",
-    "graduatedNextCanDo": "خپل راتلونکي {canDo} ته لاړ شئ"
+    "graduatedNextCanDo": "خپل راتلونکي {canDo} ته لاړ شئ",
+    "seatInviteAppleNote": "که تاسو خپل بریښنالیک د Apple سره پټ کړئ، ستاسو څوکۍ ستاسو د ښوونکي تصویب ته انتظار باسي.",
+    "seatInviteOtherEmailTitle": "{email} نه کاروئ؟",
+    "seatInviteOtherEmailMessage": "تاسو به بیا هم کورس ته شامل شئ، مګر ستاسو څوکۍ ستاسو د ښوونکي تصویب ته انتظار باسي."
 }

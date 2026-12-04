@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-03 15:28:29.116770",
+    "@@last_modified": "2026-12-04 16:19:36.518775",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2555,5 +2555,8 @@
     "graduatedFromCourse": "ከ{course} ተመርቀዋል",
     "graduatedYouKeep": "ደረጃዎን፣ ኮከቦችዎን እና ቃላትዎን ይይዛሉ። የዚህን ኮርስ ውይይቶች አሁንም ማንበብ ይችላሉ።",
     "graduatedYouCanNow": "አሁን በዝርዝሩ ውስጥ ያሉ ኮርሶችን መቀላቀል እና የራስዎን ቅንብሮች መቀየር ይችላሉ።",
-    "graduatedNextCanDo": "ወደ ቀጣዩ {canDo} ይሂዱ"
+    "graduatedNextCanDo": "ወደ ቀጣዩ {canDo} ይሂዱ",
+    "seatInviteAppleNote": "ኢሜልዎን በአፕል ከደበቁ፣ ቦታዎ አስተማሪዎ እስኪያጸድቅ ይጠብቃል።",
+    "seatInviteOtherEmailTitle": "{email} አይጠቀሙም?",
+    "seatInviteOtherEmailMessage": "አሁንም ኮርሱን ይቀላቀላሉ፣ ነገር ግን ቦታዎ አስተማሪዎ እስኪያጸድቅ ይጠብቃል።"
 }

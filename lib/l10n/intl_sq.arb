@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-03 15:28:52.998434",
+    "@@last_modified": "2026-12-04 16:19:46.073534",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2555,5 +2555,8 @@
     "graduatedFromCourse": "E përfunduat {course}",
     "graduatedYouKeep": "Ruani nivelin, yjet dhe fjalorin tuaj. Mund t'i lexoni ende bisedat e këtij kursi.",
     "graduatedYouCanNow": "Tani mund të bashkoheni me kurse publike dhe të ndryshoni cilësimet tuaja.",
-    "graduatedNextCanDo": "Shko te {canDo}-ja jote e radhës"
+    "graduatedNextCanDo": "Shko te {canDo}-ja jote e radhës",
+    "seatInviteAppleNote": "Nëse e fshehni emailin tuaj me Apple, vendi juaj pret miratimin e mësuesit tuaj.",
+    "seatInviteOtherEmailTitle": "Nuk po përdorni {email}?",
+    "seatInviteOtherEmailMessage": "Përsëri do t'i bashkoheni kursit, por vendi juaj pret miratimin e mësuesit tuaj."
 }

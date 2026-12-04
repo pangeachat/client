@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-03 15:28:43.020979",
+    "@@last_modified": "2026-12-04 16:19:42.236150",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2555,5 +2555,8 @@
     "graduatedFromCourse": "Du hues {course} ofgeschloss",
     "graduatedYouKeep": "Du behäls däin Niveau, deng Stären an däi Vokabulär. D'Chats vun dësem Cours kanns de nach ëmmer liesen.",
     "graduatedYouCanNow": "Elo kanns de ëffentleche Coursen bäitrieden an deng eegen Astellungen änneren.",
-    "graduatedNextCanDo": "Op däin nächsten {canDo}"
+    "graduatedNextCanDo": "Op däin nächsten {canDo}",
+    "seatInviteAppleNote": "Wann Dir Är E-Mail mat Apple verstoppt, waart Är Plaz op d'Zoustëmmung vun Ärem Enseignant.",
+    "seatInviteOtherEmailTitle": "Benotzt Dir net {email}?",
+    "seatInviteOtherEmailMessage": "Dir gitt trotzdem an de Cours, awer Är Plaz waart op d'Zoustëmmung vun Ärem Enseignant."
 }

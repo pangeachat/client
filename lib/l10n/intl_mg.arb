@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-03 15:28:44.918172",
+    "@@last_modified": "2026-12-04 16:19:42.491558",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2555,5 +2555,8 @@
     "graduatedFromCourse": "Nahavita ny {course} ianao",
     "graduatedYouKeep": "Tazoninao ny ambaratonganao, ny kintanao ary ny voambolanao. Mbola afaka mamaky ny resaka ato amin'ity fianarana ity ianao.",
     "graduatedYouCanNow": "Afaka miditra amin'ireo fianarana voatanisa sy manova ny fikirakiranao manokana ianao izao.",
-    "graduatedNextCanDo": "Mandehana any amin'ny {canDo} manaraka"
+    "graduatedNextCanDo": "Mandehana any amin'ny {canDo} manaraka",
+    "seatInviteAppleNote": "Raha afeninao amin'ny Apple ny mailakao, dia miandry ny fankatoavan'ny mpampianatra anao ny toeranao.",
+    "seatInviteOtherEmailTitle": "Tsy mampiasa {email}?",
+    "seatInviteOtherEmailMessage": "Mbola hiditra amin'ny taranja ihany ianao, saingy miandry ny fankatoavan'ny mpampianatra anao ny toeranao."
 }

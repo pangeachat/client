@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-03 15:28:42.700018",
+    "@@last_modified": "2026-12-04 16:19:41.554055",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2555,5 +2555,8 @@
     "graduatedFromCourse": "Yu don graduet frɔm {course}",
     "graduatedYouKeep": "Yu go kip yu lɛvul, yu sta dɛm ɛn di wɔd dɛm we yu don lan. Yu stil kin rid di chat dɛm na dis kɔs.",
     "graduatedYouCanNow": "Naw yu kin jɔyn di kɔs dɛm we dɛn lis ɛn chenj yu yon sɛtin dɛm.",
-    "graduatedNextCanDo": "Go to yu nɛks {canDo}"
+    "graduatedNextCanDo": "Go to yu nɛks {canDo}",
+    "seatInviteAppleNote": "If yu hid yu email wit Apple, yu sit de wet fɔ yu ticha in apruv.",
+    "seatInviteOtherEmailTitle": "Nɔ de yuz {email}?",
+    "seatInviteOtherEmailMessage": "Yu go stil jɔyn di kos, bɔt yu sit de wet fɔ yu ticha in apruv."
 }

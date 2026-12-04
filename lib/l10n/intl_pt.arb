@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-03 15:28:49.189444",
+    "@@last_modified": "2026-12-04 16:19:44.934348",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -10971,5 +10971,8 @@
     "graduatedFromCourse": "Você concluiu {course}",
     "graduatedYouKeep": "Você mantém seu nível, suas estrelas e seu vocabulário. Ainda pode ler os chats deste curso.",
     "graduatedYouCanNow": "Agora você pode entrar em cursos públicos e alterar suas próprias configurações.",
-    "graduatedNextCanDo": "Ir para o seu próximo {canDo}"
+    "graduatedNextCanDo": "Ir para o seu próximo {canDo}",
+    "seatInviteAppleNote": "Se você ocultar seu e-mail com a Apple, sua vaga aguardará a aprovação do seu professor.",
+    "seatInviteOtherEmailTitle": "Não está usando {email}?",
+    "seatInviteOtherEmailMessage": "Você ainda entrará no curso, mas sua vaga aguardará a aprovação do seu professor."
 }

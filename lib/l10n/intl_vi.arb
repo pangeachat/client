@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-03 15:28:56.531629",
+    "@@last_modified": "2026-12-04 16:19:47.570522",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7349,5 +7349,8 @@
     "graduatedFromCourse": "Bạn đã hoàn thành {course}",
     "graduatedYouKeep": "Bạn giữ nguyên cấp độ, sao và vốn từ vựng của mình. Bạn vẫn có thể đọc các cuộc trò chuyện của khóa học này.",
     "graduatedYouCanNow": "Giờ bạn có thể tham gia các khóa học công khai và tự thay đổi cài đặt của mình.",
-    "graduatedNextCanDo": "Đến {canDo} tiếp theo của bạn"
+    "graduatedNextCanDo": "Đến {canDo} tiếp theo của bạn",
+    "seatInviteAppleNote": "Nếu bạn ẩn email của mình với Apple, chỗ của bạn sẽ chờ giáo viên phê duyệt.",
+    "seatInviteOtherEmailTitle": "Không dùng {email}?",
+    "seatInviteOtherEmailMessage": "Bạn vẫn sẽ tham gia khóa học, nhưng chỗ của bạn sẽ chờ giáo viên phê duyệt."
 }

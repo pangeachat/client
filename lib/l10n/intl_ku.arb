@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-03 15:28:43.648760",
+    "@@last_modified": "2026-12-04 16:19:41.778013",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2555,5 +2555,8 @@
     "graduatedFromCourse": "تۆ لە {course} دەرچوویت",
     "graduatedYouKeep": "ئاست و ئەستێرە و وشەکانت لای خۆت دەمێننەوە. هێشتا دەتوانیت گفتوگۆکانی ئەم خولە بخوێنیتەوە.",
     "graduatedYouCanNow": "ئێستا دەتوانیت بەشداری خولە لیستکراوەکان بکەیت و ڕێکخستنەکانی خۆت بگۆڕیت.",
-    "graduatedNextCanDo": "بڕۆ بۆ {canDo}ی دواترت"
+    "graduatedNextCanDo": "بڕۆ بۆ {canDo}ی دواترت",
+    "seatInviteAppleNote": "ئەگەر ئیمەیڵەکەت بە ئەپڵ بشاریتەوە، کورسییەکەت چاوەڕێی پەسەندکردنی مامۆستاکەت دەکات.",
+    "seatInviteOtherEmailTitle": "بەکارناهێنیت {email}؟",
+    "seatInviteOtherEmailMessage": "هێشتا بەشداری خولەکە دەبیت، بەڵام کورسییەکەت چاوەڕێی پەسەندکردنی مامۆستاکەت دەکات."
 }

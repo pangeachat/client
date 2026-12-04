@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-03 15:28:52.958592",
+    "@@last_modified": "2026-12-04 16:19:45.764177",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -10976,5 +10976,8 @@
     "graduatedFromCourse": "Završili ste {course}",
     "graduatedYouKeep": "Zadržavate svoj nivo, zvezdice i vokabular. I dalje možete da čitate razgovore ovog kursa.",
     "graduatedYouCanNow": "Sada možete da se pridružite javnim kursevima i menjate sopstvena podešavanja.",
-    "graduatedNextCanDo": "Idi na sledeći {canDo}"
+    "graduatedNextCanDo": "Idi na sledeći {canDo}",
+    "seatInviteAppleNote": "Ako sakrijete svoju e-poštu pomoću Apple-a, vaše mesto čeka odobrenje vašeg nastavnika.",
+    "seatInviteOtherEmailTitle": "Ne koristite {email}?",
+    "seatInviteOtherEmailMessage": "I dalje ćete se pridružiti kursu, ali vaše mesto čeka odobrenje vašeg nastavnika."
 }

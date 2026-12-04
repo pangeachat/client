@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-03 15:28:58.407648",
+    "@@last_modified": "2026-12-04 16:19:47.936192",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10136,5 +10136,8 @@
     "graduatedFromCourse": "你已從 {course} 結業",
     "graduatedYouKeep": "你的等級、星星和詞彙都會保留。你仍可閱讀本課程的聊天。",
     "graduatedYouCanNow": "現在你可以加入公開課程，並自行變更設定。",
-    "graduatedNextCanDo": "前往下一個 {canDo}"
+    "graduatedNextCanDo": "前往下一個 {canDo}",
+    "seatInviteAppleNote": "如果您使用 Apple 隱藏電子郵件，您的席位將等待老師批准。",
+    "seatInviteOtherEmailTitle": "不使用 {email}？",
+    "seatInviteOtherEmailMessage": "您仍會加入課程，但您的席位將等待老師批准。"
 }

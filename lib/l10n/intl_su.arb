@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-03 15:28:54.033042",
+    "@@last_modified": "2026-12-04 16:19:46.446267",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2555,5 +2555,8 @@
     "graduatedFromCourse": "Anjeun parantos lulus ti {course}",
     "graduatedYouKeep": "Tingkat, béntang, sareng kosakecap anjeun tetep milik anjeun. Anjeun masih tiasa maca obrolan kursus ieu.",
     "graduatedYouCanNow": "Ayeuna anjeun tiasa ngiringan kursus anu kadaptar sareng ngarobih setélan anjeun nyalira.",
-    "graduatedNextCanDo": "Teraskeun ka {canDo} salajengna"
+    "graduatedNextCanDo": "Teraskeun ka {canDo} salajengna",
+    "seatInviteAppleNote": "Upami anjeun nyumputkeun email anjeun nganggo Apple, korsi anjeun ngantosan persetujuan guru anjeun.",
+    "seatInviteOtherEmailTitle": "Henteu nganggo {email}?",
+    "seatInviteOtherEmailMessage": "Anjeun tetep bakal ngiringan kursus, tapi korsi anjeun ngantosan persetujuan guru anjeun."
 }

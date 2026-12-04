@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-03 15:28:36.779206",
+    "@@last_modified": "2026-12-04 16:19:39.411683",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2555,5 +2555,8 @@
     "graduatedFromCourse": "Ou fin gradye nan {course}",
     "graduatedYouKeep": "Ou kenbe nivo ou, zetwal ou ak vokabilè ou. Ou ka toujou li chat kou sa a.",
     "graduatedYouCanNow": "Kounye a ou ka antre nan kou ki nan lis yo epi chanje pwòp paramèt ou.",
-    "graduatedNextCanDo": "Ale nan pwochen {canDo} ou"
+    "graduatedNextCanDo": "Ale nan pwochen {canDo} ou",
+    "seatInviteAppleNote": "Si w kache imel ou ak Apple, plas ou ap tann apwobasyon pwofesè w la.",
+    "seatInviteOtherEmailTitle": "Ou pa itilize {email}?",
+    "seatInviteOtherEmailMessage": "Ou ap toujou rantre nan kou a, men plas ou ap tann apwobasyon pwofesè w la."
 }
