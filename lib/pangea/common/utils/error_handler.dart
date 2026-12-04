@@ -10,6 +10,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
 import 'package:fluffychat/features/authentication/email_link_not_clicked.dart';
 import 'package:fluffychat/features/connection_status/device_offline_exception.dart';
+import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
@@ -176,6 +177,11 @@ class ErrorHandler {
     // silent-ok: the learner confirmed an emailed link before clicking it.
     // The dialog tells them to click it; nothing in code can fix it.
     if (e is MatrixException && e.isEmailLinkNotYetClicked) return false;
+    // silent-ok: a Protected course's control refusing an action is the
+    // product working, and the app already tells the learner why
+    // (CLIENT-F8E). `unavailable` (the server unable to read the controls)
+    // and any control this client does not know are still reported.
+    if (ProtectedRefusal.fromError(e)?.isDecision == true) return false;
     return true;
   }
 
