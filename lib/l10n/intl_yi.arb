@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-03 15:28:58.429382",
+    "@@last_modified": "2026-12-04 16:19:47.850357",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "אַרויס פֿון דעם קורס",
     "protectedCourseChatsControl": "קורס־שמועסן און סעסיעס",
     "protectedOtherCoursesControl": "זיך אָנשליסן אין אַנדערע קורסן",
-    "graduatedNextCanDo": "גיין צו אײַער ווײַטערן {canDo}"
+    "graduatedNextCanDo": "גיין צו אײַער ווײַטערן {canDo}",
+    "seatInviteAppleNote": "אויב איר באַהאַלטן אייער בליצבריוו מיט עפּל, וואַרט אייער זיץ אויף אייער לערערס באַשטעטיקונג.",
+    "seatInviteOtherEmailTitle": "נישט ניצן {email}?",
+    "seatInviteOtherEmailMessage": "איר וועט נאָך זיך אייַנשליסן אין דעם קורס, אָבער אייער זיץ וואַרט אויף אייער לערערס באַשטעטיקונג."
 }

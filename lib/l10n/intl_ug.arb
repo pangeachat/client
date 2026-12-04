@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-03 15:28:57.663636",
+    "@@last_modified": "2026-12-04 16:19:47.506707",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "بۇ دەرسنىڭ سىرتىدا",
     "protectedCourseChatsControl": "دەرس پاراڭلىرى ۋە يىغىنلىرى",
     "protectedOtherCoursesControl": "باشقا دەرسلەرگە قاتنىشىش",
-    "graduatedNextCanDo": "كېيىنكى {canDo} غا ئۆتۈڭ"
+    "graduatedNextCanDo": "كېيىنكى {canDo} غا ئۆتۈڭ",
+    "seatInviteAppleNote": "ئەگەر ئېلخەت ئادرېسىڭىزنى Apple بىلەن يوشۇرغان بولسىڭىز، ئورنۇڭىز ئوقۇتقۇچىڭىزنىڭ تەستىقلىشىنى ساقلايدۇ.",
+    "seatInviteOtherEmailTitle": "{email} نى ئىشلەتمەيۋاتامسىز؟",
+    "seatInviteOtherEmailMessage": "سىز يەنىلا دەرسكە قاتنىشىسىز، ئەمما ئورنۇڭىز ئوقۇتقۇچىڭىزنىڭ تەستىقلىشىنى ساقلايدۇ."
 }

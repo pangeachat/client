@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-03 15:28:51.758705",
+    "@@last_modified": "2026-12-04 16:19:45.333527",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "هن ڪورس کان ٻاهر",
     "protectedCourseChatsControl": "ڪورس جون چيٽون ۽ سيشن",
     "protectedOtherCoursesControl": "ٻين ڪورسن ۾ شامل ٿيڻ",
-    "graduatedNextCanDo": "پنهنجي ايندڙ {canDo} ڏانهن وڃو"
+    "graduatedNextCanDo": "پنهنجي ايندڙ {canDo} ڏانهن وڃو",
+    "seatInviteAppleNote": "جيڪڏهن توهان ايپل سان پنهنجي اي ميل لڪايو ٿا، ته توهان جي سيٽ توهان جي استاد جي منظوري جو انتظار ڪندي.",
+    "seatInviteOtherEmailTitle": "{email} استعمال نه ڪري رهيا آهيو؟",
+    "seatInviteOtherEmailMessage": "توهان اڃا به ڪورس ۾ شامل ٿيندا، پر توهان جي سيٽ توهان جي استاد جي منظوري جو انتظار ڪندي."
 }

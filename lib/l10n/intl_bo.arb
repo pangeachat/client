@@ -2897,7 +2897,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-03 15:28:30.313535",
+    "@@last_modified": "2026-12-04 16:19:37.297438",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9646,5 +9646,8 @@
     "protectedOutsideCourse": "སློབ་ཚན་འདིའི་ཕྱི་ལོགས།",
     "protectedCourseChatsControl": "སློབ་ཚན་གྱི་གླེང་མོལ་དང་སྐབས།",
     "protectedOtherCoursesControl": "སློབ་ཚན་གཞན་ལ་ཞུགས་པ།",
-    "graduatedNextCanDo": "ཁྱེད་ཀྱི་{canDo}རྗེས་མར་འགྲོ།"
+    "graduatedNextCanDo": "ཁྱེད་ཀྱི་{canDo}རྗེས་མར་འགྲོ།",
+    "seatInviteAppleNote": "གལ་ཏེ་ཁྱེད་ཀྱིས་Appleབརྒྱུད་ནས་ཁྱེད་ཀྱི་གློག་འཕྲིན་གསང་བ་བྱས་ན། ཁྱེད་ཀྱི་བཞུགས་གནས་དགེ་རྒན་གྱི་ཆོག་མཆན་ལ་སྒུག་དགོས།",
+    "seatInviteOtherEmailTitle": "{email}བེད་སྤྱོད་བྱེད་ཀྱི་མེད་དམ།",
+    "seatInviteOtherEmailMessage": "ཁྱེད་ད་དུང་སློབ་ཚན་ནང་ཞུགས་རྒྱུ་ཡིན་ཡང་། ཁྱེད་ཀྱི་བཞུགས་གནས་དགེ་རྒན་གྱི་ཆོག་མཆན་ལ་སྒུག་དགོས།"
 }

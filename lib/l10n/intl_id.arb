@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-03 15:28:37.558499",
+    "@@last_modified": "2026-12-04 16:19:40.036082",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10107,5 +10107,8 @@
     "protectedOutsideCourse": "Di luar kursus ini",
     "protectedCourseChatsControl": "Obrolan dan sesi kursus",
     "protectedOtherCoursesControl": "Bergabung dengan kursus lain",
-    "graduatedNextCanDo": "Lanjut ke {canDo} berikutnya"
+    "graduatedNextCanDo": "Lanjut ke {canDo} berikutnya",
+    "seatInviteAppleNote": "Jika Anda menyembunyikan email Anda dengan Apple, kursi Anda menunggu persetujuan guru Anda.",
+    "seatInviteOtherEmailTitle": "Tidak menggunakan {email}?",
+    "seatInviteOtherEmailMessage": "Anda akan tetap bergabung dengan kursus, tetapi kursi Anda menunggu persetujuan guru Anda."
 }

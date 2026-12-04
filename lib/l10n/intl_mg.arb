@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-03 15:28:44.918172",
+    "@@last_modified": "2026-12-04 16:19:42.491558",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "Ivelan'ity fianarana ity",
     "protectedCourseChatsControl": "Resaka sy fotoam-pianarana",
     "protectedOtherCoursesControl": "Fidirana amin'ny fianarana hafa",
-    "graduatedNextCanDo": "Mandehana any amin'ny {canDo} manaraka"
+    "graduatedNextCanDo": "Mandehana any amin'ny {canDo} manaraka",
+    "seatInviteAppleNote": "Raha afeninao amin'ny Apple ny mailakao, dia miandry ny fankatoavan'ny mpampianatra anao ny toeranao.",
+    "seatInviteOtherEmailTitle": "Tsy mampiasa {email}?",
+    "seatInviteOtherEmailMessage": "Mbola hiditra amin'ny taranja ihany ianao, saingy miandry ny fankatoavan'ny mpampianatra anao ny toeranao."
 }

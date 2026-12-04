@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-03 15:28:49.611125",
+    "@@last_modified": "2026-12-04 16:19:44.345110",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "له دې کورس بهر",
     "protectedCourseChatsControl": "د کورس چیټونه او غونډې",
     "protectedOtherCoursesControl": "په نورو کورسونو کې ګډون",
-    "graduatedNextCanDo": "خپل راتلونکي {canDo} ته لاړ شئ"
+    "graduatedNextCanDo": "خپل راتلونکي {canDo} ته لاړ شئ",
+    "seatInviteAppleNote": "که تاسو خپل بریښنالیک د Apple سره پټ کړئ، ستاسو څوکۍ ستاسو د ښوونکي تصویب ته انتظار باسي.",
+    "seatInviteOtherEmailTitle": "{email} نه کاروئ؟",
+    "seatInviteOtherEmailMessage": "تاسو به بیا هم کورس ته شامل شئ، مګر ستاسو څوکۍ ستاسو د ښوونکي تصویب ته انتظار باسي."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-03 15:28:34.593993",
+    "@@last_modified": "2026-12-04 16:19:38.995190",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "આ કોર્સની બહાર",
     "protectedCourseChatsControl": "કોર્સની ચેટ અને સત્રો",
     "protectedOtherCoursesControl": "અન્ય કોર્સમાં જોડાવું",
-    "graduatedNextCanDo": "તમારા આગલા {canDo} પર જાઓ"
+    "graduatedNextCanDo": "તમારા આગલા {canDo} પર જાઓ",
+    "seatInviteAppleNote": "જો તમે Apple વડે તમારો ઇમેઇલ છુપાવો છો, તો તમારી સીટ તમારા શિક્ષકની મંજૂરીની રાહ જોશે.",
+    "seatInviteOtherEmailTitle": "{email} નો ઉપયોગ નથી કરી રહ્યા?",
+    "seatInviteOtherEmailMessage": "તમે હજી પણ કોર્સમાં જોડાશો, પરંતુ તમારી સીટ તમારા શિક્ષકની મંજૂરીની રાહ જોશે."
 }

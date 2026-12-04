@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-03 15:28:32.497079",
+    "@@last_modified": "2026-12-04 16:19:37.954213",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10122,5 +10122,8 @@
     "protectedOutsideCourse": "خارج از این دوره",
     "protectedCourseChatsControl": "گفتگوها و جلسه‌های دوره",
     "protectedOtherCoursesControl": "پیوستن به دوره‌های دیگر",
-    "graduatedNextCanDo": "رفتن به {canDo} بعدی"
+    "graduatedNextCanDo": "رفتن به {canDo} بعدی",
+    "seatInviteAppleNote": "اگر ایمیل خود را با اپل پنهان کنید، جایگاه شما منتظر تأیید معلمتان خواهد بود.",
+    "seatInviteOtherEmailTitle": "از {email} استفاده نمی‌کنید؟",
+    "seatInviteOtherEmailMessage": "شما همچنان به دوره می‌پیوندید، اما جایگاه شما منتظر تأیید معلمتان خواهد بود."
 }

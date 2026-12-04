@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-03 15:28:30.349824",
+    "@@last_modified": "2026-12-04 16:19:37.388854",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "Y tu allan i'r cwrs hwn",
     "protectedCourseChatsControl": "Sgyrsiau a sesiynau'r cwrs",
     "protectedOtherCoursesControl": "Ymuno â chyrsiau eraill",
-    "graduatedNextCanDo": "Ewch i'ch {canDo} nesaf"
+    "graduatedNextCanDo": "Ewch i'ch {canDo} nesaf",
+    "seatInviteAppleNote": "Os byddwch chi'n cuddio'ch e-bost gydag Apple, bydd eich sedd yn aros am gymeradwyaeth eich athro.",
+    "seatInviteOtherEmailTitle": "Ddim yn defnyddio {email}?",
+    "seatInviteOtherEmailMessage": "Byddwch chi'n dal i ymuno â'r cwrs, ond bydd eich sedd yn aros am gymeradwyaeth eich athro."
 }

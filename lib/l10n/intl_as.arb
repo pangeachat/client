@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-03 15:28:28.197662",
+    "@@last_modified": "2026-12-04 16:19:36.437178",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "এই পাঠ্যক্ৰমৰ বাহিৰত",
     "protectedCourseChatsControl": "পাঠ্যক্ৰমৰ চেট আৰু ছেছন",
     "protectedOtherCoursesControl": "অন্য পাঠ্যক্ৰমত যোগদান",
-    "graduatedNextCanDo": "আপোনাৰ পৰৱৰ্তী {canDo}লৈ যাওক"
+    "graduatedNextCanDo": "আপোনাৰ পৰৱৰ্তী {canDo}লৈ যাওক",
+    "seatInviteAppleNote": "যদি আপুনি আপোনাৰ ইমেইল Apple-ৰ সৈতে লুকুৱাই ৰাখে, তেন্তে আপোনাৰ আসন আপোনাৰ শিক্ষকৰ অনুমোদনৰ বাবে অপেক্ষা কৰিব।",
+    "seatInviteOtherEmailTitle": "{email} ব্যৱহাৰ কৰা নাইনে?",
+    "seatInviteOtherEmailMessage": "আপুনি এতিয়াও পাঠ্যক্ৰমত যোগদান কৰিব, কিন্তু আপোনাৰ আসন আপোনাৰ শিক্ষকৰ অনুমোদনৰ বাবে অপেক্ষা কৰিব।"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-03 15:28:27.476045",
+    "@@last_modified": "2026-12-04 16:19:36.133505",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10659,5 +10659,8 @@
     "protectedOutsideCourse": "এই কোর্সের বাইরে",
     "protectedCourseChatsControl": "কোর্সের চ্যাট ও সেশন",
     "protectedOtherCoursesControl": "অন্য কোর্সে যোগ দেওয়া",
-    "graduatedNextCanDo": "আপনার পরবর্তী {canDo}-এ যান"
+    "graduatedNextCanDo": "আপনার পরবর্তী {canDo}-এ যান",
+    "seatInviteAppleNote": "আপনি যদি আপনার ইমেল Apple-এর মাধ্যমে লুকিয়ে রাখেন, তাহলে আপনার আসনটি আপনার শিক্ষকের অনুমোদনের জন্য অপেক্ষা করবে।",
+    "seatInviteOtherEmailTitle": "{email} ব্যবহার করছেন না?",
+    "seatInviteOtherEmailMessage": "আপনি কোর্সে যোগ দিতে পারবেন, তবে আপনার আসনটি আপনার শিক্ষকের অনুমোদনের জন্য অপেক্ষা করবে।"
 }

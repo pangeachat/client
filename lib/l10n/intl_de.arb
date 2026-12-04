@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-03 15:28:30.277635",
+    "@@last_modified": "2026-12-04 16:19:37.231569",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10021,5 +10021,8 @@
     "protectedOutsideCourse": "Außerhalb dieses Kurses",
     "protectedCourseChatsControl": "Kurschats und Sitzungen",
     "protectedOtherCoursesControl": "Anderen Kursen beitreten",
-    "graduatedNextCanDo": "Weiter zu deinem nächsten {canDo}"
+    "graduatedNextCanDo": "Weiter zu deinem nächsten {canDo}",
+    "seatInviteAppleNote": "Wenn Sie Ihre E-Mail-Adresse bei Apple verbergen, wartet Ihr Platz auf die Genehmigung Ihres Lehrers.",
+    "seatInviteOtherEmailTitle": "{email} nicht verwenden?",
+    "seatInviteOtherEmailMessage": "Sie nehmen trotzdem am Kurs teil, aber Ihr Platz wartet auf die Genehmigung Ihres Lehrers."
 }

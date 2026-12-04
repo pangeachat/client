@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-03 15:28:48.747057",
+    "@@last_modified": "2026-12-04 16:19:43.786228",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10119,5 +10119,8 @@
     "protectedOutsideCourse": "Poza tym kursem",
     "protectedCourseChatsControl": "Czaty i sesje kursu",
     "protectedOtherCoursesControl": "Dołączanie do innych kursów",
-    "graduatedNextCanDo": "Przejdź do następnego {canDo}"
+    "graduatedNextCanDo": "Przejdź do następnego {canDo}",
+    "seatInviteAppleNote": "Jeśli ukryjesz swój adres e-mail za pomocą Apple, Twoje miejsce będzie czekać na zatwierdzenie przez nauczyciela.",
+    "seatInviteOtherEmailTitle": "Nie używasz {email}?",
+    "seatInviteOtherEmailMessage": "Nadal dołączysz do kursu, ale Twoje miejsce będzie czekać na zatwierdzenie przez nauczyciela."
 }

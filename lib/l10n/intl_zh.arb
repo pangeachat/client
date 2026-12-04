@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-03 15:28:58.102466",
+    "@@last_modified": "2026-12-04 16:19:47.937790",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10034,5 +10034,8 @@
     "protectedOutsideCourse": "本课程外",
     "protectedCourseChatsControl": "课程聊天和课堂",
     "protectedOtherCoursesControl": "加入其他课程",
-    "graduatedNextCanDo": "前往下一个 {canDo}"
+    "graduatedNextCanDo": "前往下一个 {canDo}",
+    "seatInviteAppleNote": "如果您使用 Apple 隐藏了您的电子邮件，您的席位将等待老师批准。",
+    "seatInviteOtherEmailTitle": "不使用 {email}？",
+    "seatInviteOtherEmailMessage": "您仍将加入课程，但您的席位将等待老师批准。"
 }

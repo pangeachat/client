@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-03 15:28:46.782701",
+    "@@last_modified": "2026-12-04 16:19:43.117426",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10091,5 +10091,8 @@
     "protectedOutsideCourse": "Utenfor dette kurset",
     "protectedCourseChatsControl": "Kurschatter og økter",
     "protectedOtherCoursesControl": "Bli med i andre kurs",
-    "graduatedNextCanDo": "Gå til ditt neste {canDo}"
+    "graduatedNextCanDo": "Gå til ditt neste {canDo}",
+    "seatInviteAppleNote": "Hvis du skjuler e-posten din med Apple, venter plassen din på lærerens godkjenning.",
+    "seatInviteOtherEmailTitle": "Bruker du ikke {email}?",
+    "seatInviteOtherEmailMessage": "Du blir fortsatt med på kurset, men plassen din venter på lærerens godkjenning."
 }

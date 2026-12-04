@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-03 15:28:36.593866",
+    "@@last_modified": "2026-12-04 16:19:39.337572",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "Taobh a-muigh a' chùrsa seo",
     "protectedCourseChatsControl": "Còmhraidhean is seiseanan a' chùrsa",
     "protectedOtherCoursesControl": "A dhol an sàs ann an cùrsaichean eile",
-    "graduatedNextCanDo": "Rach dhan ath {canDo} agad"
+    "graduatedNextCanDo": "Rach dhan ath {canDo} agad",
+    "seatInviteAppleNote": "Ma chleachdas tu ‘Falaich mo phost-d’ le Apple, feumaidh do thidsear do shuidheachan aontachadh.",
+    "seatInviteOtherEmailTitle": "Nach eil thu a' cleachdadh {email}?",
+    "seatInviteOtherEmailMessage": "Thèid thu fhathast a-steach don chùrsa, ach feumaidh do thidsear do shuidheachan aontachadh."
 }

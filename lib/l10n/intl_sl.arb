@@ -1784,7 +1784,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-03 15:28:53.942967",
+    "@@last_modified": "2026-12-04 16:19:45.479624",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10976,5 +10976,8 @@
     "protectedOutsideCourse": "Zunaj tega tečaja",
     "protectedCourseChatsControl": "Klepeti in seje tečaja",
     "protectedOtherCoursesControl": "Pridruževanje drugim tečajem",
-    "graduatedNextCanDo": "Pojdi na naslednji {canDo}"
+    "graduatedNextCanDo": "Pojdi na naslednji {canDo}",
+    "seatInviteAppleNote": "Če skrijete svoj e-poštni naslov z Apple, bo vaše mesto čakalo na odobritev vašega učitelja.",
+    "seatInviteOtherEmailTitle": "Ne uporabljate {email}?",
+    "seatInviteOtherEmailMessage": "Še vedno se boste pridružili tečaju, vendar bo vaše mesto čakalo na odobritev vašega učitelja."
 }

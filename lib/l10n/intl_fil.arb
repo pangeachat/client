@@ -2062,7 +2062,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-03 15:28:34.266195",
+    "@@last_modified": "2026-12-04 16:19:38.441672",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10891,5 +10891,8 @@
     "protectedOutsideCourse": "Labas sa kursong ito",
     "protectedCourseChatsControl": "Mga chat at session ng kurso",
     "protectedOtherCoursesControl": "Pagsali sa ibang kurso",
-    "graduatedNextCanDo": "Pumunta sa susunod mong {canDo}"
+    "graduatedNextCanDo": "Pumunta sa susunod mong {canDo}",
+    "seatInviteAppleNote": "Kung itatago mo ang iyong email sa Apple, hihintayin ng iyong upuan ang pag-apruba ng iyong guro.",
+    "seatInviteOtherEmailTitle": "Hindi ginagamit ang {email}?",
+    "seatInviteOtherEmailMessage": "Makakasali ka pa rin sa kurso, ngunit hihintayin ng iyong upuan ang pag-apruba ng iyong guro."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-03 15:28:44.410302",
+    "@@last_modified": "2026-12-04 16:19:42.978954",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "I waho o tēnei akoranga",
     "protectedCourseChatsControl": "Ngā kōrerorero me ngā wātū akoranga",
     "protectedOtherCoursesControl": "Te uru atu ki ētahi atu akoranga",
-    "graduatedNextCanDo": "Haere ki tō {canDo} e whai ake nei"
+    "graduatedNextCanDo": "Haere ki tō {canDo} e whai ake nei",
+    "seatInviteAppleNote": "Mēnā ka huna e koe tō īmēra ki a Apple, ka tatari tō tūru kia whakaaetia e tō kaiako.",
+    "seatInviteOtherEmailTitle": "Kāore i te whakamahi i a {email}?",
+    "seatInviteOtherEmailMessage": "Ka uru tonu koe ki te akoranga, engari ka tatari tō tūru kia whakaaetia e tō kaiako."
 }

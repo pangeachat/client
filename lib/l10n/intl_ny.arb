@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-03 15:28:49.614592",
+    "@@last_modified": "2026-12-04 16:19:44.216071",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "Kunja kwa maphunziro awa",
     "protectedCourseChatsControl": "Macheza ndi magawo a maphunziro",
     "protectedOtherCoursesControl": "Kulowa nawo maphunziro ena",
-    "graduatedNextCanDo": "Pitani ku {canDo} yanu yotsatira"
+    "graduatedNextCanDo": "Pitani ku {canDo} yanu yotsatira",
+    "seatInviteAppleNote": "Ngati mubisa imelo yanu ndi Apple, mpando wanu udikira kuvomerezedwa ndi mphunzitsi wanu.",
+    "seatInviteOtherEmailTitle": "Osagwiritsa ntchito {email}?",
+    "seatInviteOtherEmailMessage": "Mudzalowabe mu kosi, koma mpando wanu udikira kuvomerezedwa ndi mphunzitsi wanu."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-03 15:28:49.423205",
+    "@@last_modified": "2026-12-04 16:19:44.264904",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "ਇਸ ਕੋਰਸ ਤੋਂ ਬਾਹਰ",
     "protectedCourseChatsControl": "ਕੋਰਸ ਦੀਆਂ ਚੈਟਾਂ ਅਤੇ ਸੈਸ਼ਨ",
     "protectedOtherCoursesControl": "ਹੋਰ ਕੋਰਸਾਂ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣਾ",
-    "graduatedNextCanDo": "ਆਪਣੇ ਅਗਲੇ {canDo} 'ਤੇ ਜਾਓ"
+    "graduatedNextCanDo": "ਆਪਣੇ ਅਗਲੇ {canDo} 'ਤੇ ਜਾਓ",
+    "seatInviteAppleNote": "ਜੇਕਰ ਤੁਸੀਂ ਐਪਲ ਨਾਲ ਆਪਣੀ ਈਮੇਲ ਲੁਕਾਉਂਦੇ ਹੋ, ਤਾਂ ਤੁਹਾਡੀ ਸੀਟ ਤੁਹਾਡੇ ਅਧਿਆਪਕ ਦੀ ਪ੍ਰਵਾਨਗੀ ਦੀ ਉਡੀਕ ਕਰੇਗੀ।",
+    "seatInviteOtherEmailTitle": "{email} ਦੀ ਵਰਤੋਂ ਨਹੀਂ ਕਰ ਰਹੇ ਹੋ?",
+    "seatInviteOtherEmailMessage": "ਤੁਸੀਂ ਫਿਰ ਵੀ ਕੋਰਸ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋਗੇ, ਪਰ ਤੁਹਾਡੀ ਸੀਟ ਤੁਹਾਡੇ ਅਧਿਆਪਕ ਦੀ ਪ੍ਰਵਾਨਗੀ ਦੀ ਉਡੀਕ ਕਰੇਗੀ।"
 }

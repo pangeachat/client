@@ -1245,7 +1245,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-03 15:28:57.103999",
+    "@@last_modified": "2026-12-04 16:19:47.510037",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -10988,5 +10988,8 @@
     "protectedOutsideCourse": "喺呢個課程以外",
     "protectedCourseChatsControl": "課程聊天同課堂",
     "protectedOtherCoursesControl": "加入其他課程",
-    "graduatedNextCanDo": "去下一個 {canDo}"
+    "graduatedNextCanDo": "去下一個 {canDo}",
+    "seatInviteAppleNote": "如果你使用 Apple 隱藏電郵，你的學位需要老師批准。",
+    "seatInviteOtherEmailTitle": "唔用 {email}？",
+    "seatInviteOtherEmailMessage": "你仍然可以加入課程，但你的學位需要老師批准。"
 }

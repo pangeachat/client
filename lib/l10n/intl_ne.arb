@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-03 15:28:47.727041",
+    "@@last_modified": "2026-12-04 16:19:43.719628",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2559,5 +2559,8 @@
     "protectedOutsideCourse": "यो कोर्स बाहिर",
     "protectedCourseChatsControl": "कोर्स च्याट र सत्रहरू",
     "protectedOtherCoursesControl": "अन्य कोर्सहरूमा सामेल हुनु",
-    "graduatedNextCanDo": "तपाईंको अर्को {canDo} मा जानुहोस्"
+    "graduatedNextCanDo": "तपाईंको अर्को {canDo} मा जानुहोस्",
+    "seatInviteAppleNote": "यदि तपाईंले आफ्नो इमेल Apple सँग लुकाउनुभयो भने, तपाईंको सिटले तपाईंको शिक्षकको स्वीकृतिको लागि पर्खनेछ।",
+    "seatInviteOtherEmailTitle": "{email} प्रयोग गर्दै हुनुहुन्न?",
+    "seatInviteOtherEmailMessage": "तपाईं अझै पनि पाठ्यक्रममा सामेल हुनुहुनेछ, तर तपाईंको सिटले तपाईंको शिक्षकको स्वीकृतिको लागि पर्खनेछ।"
 }
