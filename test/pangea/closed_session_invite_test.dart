@@ -18,6 +18,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart';
+import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/features/navigation/panel_types_enum.dart';
@@ -349,6 +350,42 @@ void main() {
       expect(find.text(l10n(tester).dismiss), findsOneWidget);
     });
 
+    testWidgets('Back during the read closes it without a prompt', (
+      tester,
+    ) async {
+      server.preview = fullPreview;
+      final previewArrives = Completer<void>();
+      server.previewHeldUntil = previewArrives.future;
+      await tapInvite(tester);
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+
+      await tester.binding.handlePopRoute();
+      await settle(tester);
+      previewArrives.complete();
+      await settle(tester);
+
+      expect(find.text(l10n(tester).accept), findsNothing);
+      expect(find.text(l10n(tester).dismiss), findsNothing);
+      expect(server.memberships, isEmpty);
+      expect(answers, [false]);
+    });
+
+    testWidgets('an invite accepted elsewhere during the read opens the chat', (
+      tester,
+    ) async {
+      server.preview = fullPreview;
+      final previewArrives = Completer<void>();
+      server.previewHeldUntil = previewArrives.future;
+      await tapInvite(tester);
+      await syncJoin(tester);
+      previewArrives.complete();
+      await settle(tester);
+
+      expect(find.text(l10n(tester).dismiss), findsNothing);
+      expect(server.memberships, isEmpty);
+      expect(answers, [true]);
+    });
+
     testWidgets('an invite to a discussion keeps the normal prompt', (
       tester,
     ) async {
@@ -533,6 +570,29 @@ void main() {
 
       expect(find.text(l10n(tester).confirm), findsNothing);
       expect(find.text(l10n(tester).dismiss), findsNothing);
+      expect(find.byType(LinearProgressIndicator), findsOneWidget);
+
+      previewArrives.complete();
+      await settle(tester);
+      expectClosedPage(tester, l10n(tester).sessionFull);
+    });
+
+    pageTest('sessions already discovered do not stand in for the preview', (
+      tester,
+    ) async {
+      useTallWindow(tester);
+      // What the map found for this activity, which lacks the invited session.
+      DiscoveredSessionsCache.instance.updateActivity(
+        testSessionActivityId,
+        {},
+      );
+      addTearDown(DiscoveredSessionsCache.instance.clear);
+      server.preview = fullPreview;
+      final previewArrives = Completer<void>();
+      server.previewHeldUntil = previewArrives.future;
+      await pumpStartPage(tester);
+
+      expect(find.text(l10n(tester).confirm), findsNothing);
       expect(find.byType(LinearProgressIndicator), findsOneWidget);
 
       previewArrives.complete();

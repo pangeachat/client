@@ -143,6 +143,11 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   /// join/start choice never flashes "Start" before the sessions land.
   bool _summariesLoading = true;
 
+  /// The session room this page's own read has answered for, or failed to.
+  /// [_summariesLoading] can't say: discovery may have cached this activity's
+  /// sessions without the one the learner is invited to.
+  String? _previewedRoomId;
+
   Object? error;
 
   /// The backend confirmed this activity no longer exists (404). [activity]
@@ -216,6 +221,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
       activityId: widget.activityId,
     );
     _summariesLoading = cached == null;
+    _previewedRoomId = null;
   }
 
   /// Keep the join list live while the page stays open, from the same cache
@@ -326,7 +332,8 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
 
   /// The preview hasn't said yet whether this learner's invite still has a
   /// seat, so the page can't offer one.
-  bool get awaitingInvitedSession => invitedRoom != null && _summariesLoading;
+  bool get awaitingInvitedSession =>
+      invitedRoom != null && _previewedRoomId != widget.roomId;
 
   /// The session this learner is invited to has finished. Only the preview
   /// can say, because an invite's local state carries no roles. Finished is
@@ -400,6 +407,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
 
   Future<void> _loadSummary() async {
     if (!mounted) return;
+    final roomId = widget.roomId;
     try {
       await _fetchSummaries();
     } catch (e, s) {
@@ -412,7 +420,10 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
         data: {"activityId": widget.activityId},
       );
       if (mounted) {
-        setState(() => _summariesLoading = false);
+        setState(() {
+          _summariesLoading = false;
+          _previewedRoomId = roomId;
+        });
         _maybeStartStartPageTutorials();
       }
     }
@@ -432,6 +443,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   Future<void> _fetchSummaries() async {
     if (!mounted) return;
     final client = Matrix.of(context).client;
+    final roomId = widget.roomId;
 
     // This activity's session rooms across ALL the learner's joined courses —
     // not just a course in scope, since a bare map pin carries no course
@@ -450,7 +462,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     // invited pin dead-ends at a joinless start page (#7488). These keep the
     // per-room room_preview read.
     final Set<String> extraRoomIds = {
-      ?widget.roomId,
+      ?roomId,
       ...client.rooms
           .where(
             (r) =>
@@ -529,6 +541,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
       }, activityId: widget.activityId);
       _otherCompletedSessions = otherSaved;
       _summariesLoading = false;
+      _previewedRoomId = roomId;
     });
     // The summaries decide what the join list shows — their arrival is a
     // tutorial re-ask.

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'package:async/async.dart';
 import 'package:go_router/go_router.dart';
-import 'package:matrix/matrix.dart';
+import 'package:matrix/matrix.dart' hide Result;
 
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
@@ -38,13 +39,20 @@ class ChatInviteDialog {
     if (room.hasKnocked) return join(context, room);
 
     if (!_reading.add(room.id)) return false;
-    final String? closedNotice;
+    final Result<String?> session;
     try {
-      closedNotice = await _closedSessionNotice(context, room);
+      session = await _closedSessionNotice(context, room);
     } finally {
       _reading.remove(room.id);
     }
-    if (!context.mounted) return false;
+    // The read reports its own failures, so an error is a wait closed with Back.
+    if (!context.mounted || session.isError) return false;
+    final closedNotice = session.result;
+
+    // The read can take seconds, and the invite may have been answered on
+    // another device meanwhile. Declining it now would leave the session.
+    final membership = room.client.getRoomById(room.id)?.membership;
+    if (membership != Membership.invite) return membership == Membership.join;
 
     final l10n = L10n.of(context);
     final matrixLocals = MatrixLocals(l10n);
@@ -129,15 +137,15 @@ class ChatInviteDialog {
   /// no longer play, or null to ask as usual: for any other invite, and when
   /// the session can't be read, because the invite still works. The invite is
   /// never withdrawn, which could have side effects, especially for teachers.
-  static Future<String?> _closedSessionNotice(
+  static Future<Result<String?>> _closedSessionNotice(
     BuildContext context,
     Room room,
   ) async {
     // Only a roleplay has seats that fill and a session that ends for
     // everyone. A discussion is entered through Join, never an invite.
-    if (room.activityMode != ActivityMode.roleplay) return null;
+    if (room.activityMode != ActivityMode.roleplay) return Result.value(null);
     final l10n = L10n.of(context);
-    final result = await showFutureLoadingDialog(
+    return showFutureLoadingDialog<String?>(
       context: context,
       future: () async {
         try {
@@ -155,7 +163,6 @@ class ChatInviteDialog {
         }
       },
     );
-    return result.result;
   }
 
   /// The session as it is now. An invite's local state is a snapshot from
