@@ -2188,7 +2188,6 @@ class ChatController extends State<ChatPageWithRoom>
         );
       }
     }
-    // Pangea#
     return;
   }
 

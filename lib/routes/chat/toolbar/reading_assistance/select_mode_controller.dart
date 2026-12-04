@@ -253,7 +253,16 @@ class SelectModeController with LemmaEmojiSetter {
       playTokenNotifier.value = (token, !playTokenNotifier.value.$2);
 
   Future<void> fetchAudio() => _audioLoader.load();
-  Future<void> fetchTranscription() => _transcriptLoader.load();
+  Future<void> fetchTranscription() async {
+    // An unsent message's recording isn't on the server, so there is nothing
+    // to transcribe unless the message carries its transcript.
+    if (messageEvent.event.status.isError &&
+        messageEvent.getSpeechToTextLocal() == null) {
+      return;
+    }
+    await _transcriptLoader.load();
+  }
+
   Future<void> fetchSpeechTranslation() => _sttTranslationLoader.load();
 
   Future<void> fetchTranslation({String? feedback}) async {

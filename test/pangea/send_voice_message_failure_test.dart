@@ -11,9 +11,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/features/moderation/moderation_refusal.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/audio_player.dart';
+import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
 import 'package:fluffychat/routes/chat/send_file_failure.dart';
+import 'package:fluffychat/routes/chat/toolbar/reading_assistance/select_mode_controller.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'get_test_client.dart';
 import 'sentry_capture_harness.dart';
@@ -174,6 +177,24 @@ void main() {
     // Lets the timers that closing the app's root widget starts run out.
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(minutes: 1));
+  });
+
+  test('opening an unsent message does not transcribe it', () async {
+    TranscriptionLoader.readerLanguages = () => ('en', 'es');
+    addTearDown(TranscriptionLoader.resetReaderLanguages);
+    final room = Room(id: '!1:example.com', client: client);
+    final unsent = _UnsentEvent(room);
+    final timeline = await room.getTimeline();
+    addTearDown(timeline.cancelSubscriptions);
+    final controller = SelectModeController(
+      PangeaMessageEvent(event: unsent, timeline: timeline, ownMessage: true),
+    );
+    addTearDown(controller.dispose);
+
+    await controller.fetchTranscription();
+
+    expect(unsent.downloads, 0);
+    expect(controller.transcriptionState.value, isA<AsyncIdle>());
   });
 }
 
