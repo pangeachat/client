@@ -649,7 +649,8 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
     if (_currentFraction > 0.01) {
       _collapseEphemeral();
     } else {
-      _openAt(_restoreHeight());
+      // A page's default height must not become its course's.
+      _openAt(_restoreHeight(), remember: false);
     }
   }
 

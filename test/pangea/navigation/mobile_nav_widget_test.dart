@@ -558,7 +558,7 @@ void main() {
 
       testWidgets('opens visible from another sheet, and its icon brings it '
           'back', (tester) async {
-        await leaveCourseSmall(tester);
+        final peek = await leaveCourseSmall(tester);
         await pumpNav(
           tester,
           cavityChild: const Text('Activity plan'),
@@ -575,6 +575,10 @@ void main() {
         await tester.tap(find.byTooltip('Add a course'));
         await tester.pumpAndSettle();
         expect(cavityHeightOf(tester), closeTo(half, 1.0));
+
+        // Reopening the page is not choosing a height for the course.
+        await pumpCourse(tester);
+        expect(cavityHeightOf(tester), closeTo(peek, 1.0));
       });
 
       testWidgets('opens visible from the small course, which comes back '
