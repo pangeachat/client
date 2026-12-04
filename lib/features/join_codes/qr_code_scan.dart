@@ -19,7 +19,7 @@ class QrScanResult {
 }
 
 /// Scanning a course's QR code to join it (joining-courses.instructions.md
-/// § Route 2 — Class Code). iOS and Android only.
+/// § Class code). iOS and Android only.
 class QrCodeScan {
   @visibleForTesting
   static bool isWeb = kIsWeb;

@@ -44,7 +44,7 @@ class CourseCodeStepViewState extends State<CourseCodeStepView> {
   final ValueNotifier<bool> _showCodeInput = ValueNotifier(false);
 
   /// A scanned QR code that holds no course code. Shown as the step's
-  /// not-found error until the learner types or scans again.
+  /// not-found error until the learner types, scans again or moves on.
   Object? _scanError;
 
   @override
@@ -99,6 +99,12 @@ class CourseCodeStepViewState extends State<CourseCodeStepView> {
     _codeController.text = code;
     _debounce?.cancel();
     _step.setCourseCode(code);
+    _forward();
+  }
+
+  /// Drops a wrong scan's error, so the join's own result is what shows.
+  void _forward() {
+    if (_scanError != null) setState(() => _scanError = null);
     widget.forward();
   }
 
@@ -240,7 +246,7 @@ class CourseCodeStepViewState extends State<CourseCodeStepView> {
                   ),
                 ),
                 OnboardingForwardButton(
-                  onPressed: _step.enableGoForward ? widget.forward : null,
+                  onPressed: _step.enableGoForward ? _forward : null,
                   loading: widget.loading,
                   label: widget.hasNextStep
                       ? _step.nextStepText(L10n.of(context))

@@ -17,6 +17,7 @@ import 'package:fluffychat/routes/onboarding/avatar_provider.dart';
 import 'package:fluffychat/routes/onboarding/course_provider.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_state_controller.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_step_views/course_code_step_view.dart';
+import 'package:fluffychat/routes/onboarding/onboarding_step_views/onboarding_forward_button.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_steps/course_code_onboarding_step.dart';
 import 'package:fluffychat/routes/onboarding/trial_info_provider.dart';
 import '../get_test_client.dart';
@@ -170,6 +171,34 @@ void main() {
     expect(find.text(l10n.courseCodeStepErrorMessage), findsNothing);
     expect(state.courseCode, 'abc1234');
     expect(scanButton(l10n), findsOneWidget);
+  });
+
+  testWidgets('a join after a wrong scan clears its error', (tester) async {
+    QrCodeScan.open = (_) async => const QrScanResult.scanned('not a course');
+    final l10n = await pumpStep(tester);
+    await tester.enterText(find.byType(TextField), 'abc1234');
+    await tester.pump(const Duration(milliseconds: 400));
+
+    await tester.tap(scanButton(l10n));
+    await tester.pump();
+    expect(find.text(l10n.courseCodeStepErrorMessage), findsOneWidget);
+
+    // The same code as the field already holds, so the text does not change.
+    QrCodeScan.open = (_) async => const QrScanResult.scanned('abc1234');
+    await tester.tap(scanButton(l10n));
+    await tester.pump();
+    expect(forwards, 1);
+    expect(find.text(l10n.courseCodeStepErrorMessage), findsNothing);
+
+    // Next, with the code left as it was, clears it too.
+    QrCodeScan.open = (_) async => const QrScanResult.scanned('not a course');
+    await tester.tap(scanButton(l10n));
+    await tester.pump();
+    expect(find.text(l10n.courseCodeStepErrorMessage), findsOneWidget);
+    await tester.tap(find.byType(OnboardingForwardButton));
+    await tester.pump();
+    expect(forwards, 2);
+    expect(find.text(l10n.courseCodeStepErrorMessage), findsNothing);
   });
 
   testWidgets('a refused camera says so and leaves the field working', (
