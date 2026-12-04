@@ -2555,9 +2555,5 @@
     "graduatedFromCourse": "Þú hefur lokið {course}",
     "graduatedYouKeep": "Þú heldur stiginu þínu, stjörnunum og orðaforðanum. Þú getur enn lesið spjall þessa námskeiðs.",
     "graduatedYouCanNow": "Nú geturðu skráð þig í opin námskeið og breytt þínum eigin stillingum.",
-    "protectedInCourse": "Í þessu námskeiði",
-    "protectedOutsideCourse": "Utan þessa námskeiðs",
-    "protectedCourseChatsControl": "Spjall og lotur námskeiðsins",
-    "protectedOtherCoursesControl": "Að skrá sig í önnur námskeið",
     "graduatedNextCanDo": "Fara í næsta {canDo}"
 }

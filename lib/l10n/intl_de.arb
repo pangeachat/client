@@ -10017,9 +10017,5 @@
     "graduatedFromCourse": "Du hast {course} abgeschlossen",
     "graduatedYouKeep": "Du behältst dein Level, deine Sterne und deinen Wortschatz. Die Chats dieses Kurses kannst du weiterhin lesen.",
     "graduatedYouCanNow": "Du kannst jetzt öffentlichen Kursen beitreten und deine eigenen Einstellungen ändern.",
-    "protectedInCourse": "In diesem Kurs",
-    "protectedOutsideCourse": "Außerhalb dieses Kurses",
-    "protectedCourseChatsControl": "Kurschats und Sitzungen",
-    "protectedOtherCoursesControl": "Anderen Kursen beitreten",
     "graduatedNextCanDo": "Weiter zu deinem nächsten {canDo}"
 }

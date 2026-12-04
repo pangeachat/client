@@ -10328,9 +10328,5 @@
     "graduatedFromCourse": "{course} kursundan mezun oldun",
     "graduatedYouKeep": "Seviyeni, yıldızlarını ve kelime bilgini koruyorsun. Bu kursun sohbetlerini hâlâ okuyabilirsin.",
     "graduatedYouCanNow": "Artık listelenen kurslara katılabilir ve kendi ayarlarını değiştirebilirsin.",
-    "protectedInCourse": "Bu kursta",
-    "protectedOutsideCourse": "Bu kursun dışında",
-    "protectedCourseChatsControl": "Kurs sohbetleri ve oturumları",
-    "protectedOtherCoursesControl": "Diğer kurslara katılma",
     "graduatedNextCanDo": "Sonraki {canDo} hedefine geç"
 }

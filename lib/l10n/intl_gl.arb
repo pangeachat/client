@@ -10030,9 +10030,5 @@
     "graduatedFromCourse": "Remataches {course}",
     "graduatedYouKeep": "Conservas o teu nivel, as estrelas e o vocabulario. Aínda podes ler os chats deste curso.",
     "graduatedYouCanNow": "Agora podes unirte a cursos públicos e cambiar a túa propia configuración.",
-    "protectedInCourse": "Neste curso",
-    "protectedOutsideCourse": "Fóra deste curso",
-    "protectedCourseChatsControl": "Chats e sesións do curso",
-    "protectedOtherCoursesControl": "Unirse a outros cursos",
     "graduatedNextCanDo": "Ir ao teu seguinte {canDo}"
 }

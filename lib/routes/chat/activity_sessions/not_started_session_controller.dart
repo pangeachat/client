@@ -18,6 +18,7 @@ import 'package:fluffychat/features/discussions/discussion_extensions.dart';
 import 'package:fluffychat/features/discussions/discussion_standing.dart';
 import 'package:fluffychat/features/navigation/token_params/room_subpage_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/protected_courses/room_controls.dart';
 import 'package:fluffychat/features/room_summaries/activity_sessions_status_model.dart';
 import 'package:fluffychat/features/room_summaries/activity_summary_status_enum.dart';
 import 'package:fluffychat/features/room_summaries/room_summaries_model.dart';
@@ -34,6 +35,7 @@ import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart'
 import 'package:fluffychat/routes/chat/activity_sessions/session_presence_tracker.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/utils/navigation_util.dart';
+import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -323,6 +325,23 @@ class NotStartedSessionController extends State<NotStartedSession>
   /// Pick a role, then the session launches with the bot already added.
   void playWithBot() => startNewActivity(withBot: true);
 
+  /// Whether this account's Protected course controls refuse a session with
+  /// other people in this course (managed-accounts.instructions.md): then the
+  /// refusal is said and nothing starts, rather than a session the server
+  /// will not let into the course. Playing with Pangea Bot is never asked.
+  bool _refusedInCourse() {
+    final refusal = widget.course?.sessionRefusal;
+    if (refusal == null) return false;
+    showOkAlertDialog(
+      context: context,
+      title: refusal.message(
+        L10n.of(context),
+        viewer: Matrix.of(context).client.userID,
+      ),
+    );
+    return true;
+  }
+
   /// Open sessions "Play with others" tries before opening a new one.
   static const int _maxJoinAttempts = 3;
 
@@ -332,6 +351,7 @@ class NotStartedSessionController extends State<NotStartedSession>
   /// A failed read shows its error and joins nothing. See
   /// activity-start-page.instructions.md, "Open sessions".
   Future<void> playWithHuman() async {
+    if (_refusedInCourse()) return;
     final resp = await showFutureLoadingDialog<({String roomId, bool seated})?>(
       context: context,
       future: () async {
@@ -415,6 +435,7 @@ class NotStartedSessionController extends State<NotStartedSession>
   /// Every start says whether the bot comes along, so an earlier "Play with
   /// Pangea Bot" that was backed out of can't carry into a later start.
   void startNewActivity({bool withBot = false}) {
+    if (!withBot && _refusedInCourse()) return;
     PlayWithBotIntent.set(widget.activityId, withBot: withBot);
     //Nothing to jump to if container is minimized, so skip
     if (widget.scrollController.hasClients) widget.scrollController.jumpTo(0);

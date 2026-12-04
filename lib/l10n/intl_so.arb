@@ -2555,9 +2555,5 @@
     "graduatedFromCourse": "Waad ka qalin jabisay {course}",
     "graduatedYouKeep": "Waxaad haysaa heerkaaga, xiddigahaaga iyo erayadaada. Weli waad akhrin kartaa wada-hadallada koorsadan.",
     "graduatedYouCanNow": "Hadda waad ku biiri kartaa koorsooyinka liiska ku jira oo waad beddeli kartaa dejimahaaga.",
-    "protectedInCourse": "Koorsadan dhexdeeda",
-    "protectedOutsideCourse": "Koorsadan dibaddeeda",
-    "protectedCourseChatsControl": "Wada-hadallada iyo fadhiyada koorsada",
-    "protectedOtherCoursesControl": "Ku biirista koorsooyin kale",
     "graduatedNextCanDo": "U gudub {canDo}-gaaga xiga"
 }

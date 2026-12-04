@@ -10971,9 +10971,5 @@
     "graduatedFromCourse": "Você concluiu {course}",
     "graduatedYouKeep": "Você mantém seu nível, suas estrelas e seu vocabulário. Ainda pode ler os chats deste curso.",
     "graduatedYouCanNow": "Agora você pode entrar em cursos públicos e alterar suas próprias configurações.",
-    "protectedInCourse": "Neste curso",
-    "protectedOutsideCourse": "Fora deste curso",
-    "protectedCourseChatsControl": "Chats e sessões do curso",
-    "protectedOtherCoursesControl": "Entrar em outros cursos",
     "graduatedNextCanDo": "Ir para o seu próximo {canDo}"
 }

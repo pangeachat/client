@@ -2555,9 +2555,5 @@
     "graduatedFromCourse": "ਤੁਸੀਂ {course} ਪੂਰਾ ਕਰ ਲਿਆ ਹੈ",
     "graduatedYouKeep": "ਤੁਹਾਡਾ ਪੱਧਰ, ਤਾਰੇ ਅਤੇ ਸ਼ਬਦਾਵਲੀ ਤੁਹਾਡੇ ਕੋਲ ਹੀ ਰਹਿਣਗੇ। ਤੁਸੀਂ ਅਜੇ ਵੀ ਇਸ ਕੋਰਸ ਦੀਆਂ ਚੈਟਾਂ ਪੜ੍ਹ ਸਕਦੇ ਹੋ।",
     "graduatedYouCanNow": "ਹੁਣ ਤੁਸੀਂ ਸੂਚੀਬੱਧ ਕੋਰਸਾਂ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋ ਸਕਦੇ ਹੋ ਅਤੇ ਆਪਣੀਆਂ ਸੈਟਿੰਗਾਂ ਬਦਲ ਸਕਦੇ ਹੋ।",
-    "protectedInCourse": "ਇਸ ਕੋਰਸ ਵਿੱਚ",
-    "protectedOutsideCourse": "ਇਸ ਕੋਰਸ ਤੋਂ ਬਾਹਰ",
-    "protectedCourseChatsControl": "ਕੋਰਸ ਦੀਆਂ ਚੈਟਾਂ ਅਤੇ ਸੈਸ਼ਨ",
-    "protectedOtherCoursesControl": "ਹੋਰ ਕੋਰਸਾਂ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣਾ",
     "graduatedNextCanDo": "ਆਪਣੇ ਅਗਲੇ {canDo} 'ਤੇ ਜਾਓ"
 }

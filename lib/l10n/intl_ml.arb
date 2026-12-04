@@ -2555,9 +2555,5 @@
     "graduatedFromCourse": "നിങ്ങൾ {course} പൂർത്തിയാക്കി",
     "graduatedYouKeep": "നിങ്ങളുടെ ലെവൽ, നക്ഷത്രങ്ങൾ, പദസമ്പത്ത് എന്നിവ നിങ്ങൾക്കുതന്നെ ഉണ്ടാകും. ഈ കോഴ്സിലെ ചാറ്റുകൾ ഇപ്പോഴും വായിക്കാം.",
     "graduatedYouCanNow": "ഇനി നിങ്ങൾക്ക് പട്ടികയിലുള്ള കോഴ്സുകളിൽ ചേരാനും സ്വന്തം ക്രമീകരണങ്ങൾ മാറ്റാനും കഴിയും.",
-    "protectedInCourse": "ഈ കോഴ്സിൽ",
-    "protectedOutsideCourse": "ഈ കോഴ്സിന് പുറത്ത്",
-    "protectedCourseChatsControl": "കോഴ്സ് ചാറ്റുകളും സെഷനുകളും",
-    "protectedOtherCoursesControl": "മറ്റ് കോഴ്സുകളിൽ ചേരൽ",
     "graduatedNextCanDo": "നിങ്ങളുടെ അടുത്ത {canDo}-ലേക്ക് പോകുക"
 }

@@ -2,12 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import 'package:collection/collection.dart';
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/navigation/route_facts.dart';
-import 'package:fluffychat/features/navigation/token_params/add_course_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/protected_courses/course_chats_notice_repo.dart';
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
@@ -17,7 +15,6 @@ import 'package:fluffychat/features/tutorials/tutorial_seen_backfill.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/open_dialogs.dart';
-import 'package:fluffychat/pangea/spaces/public_course_extension.dart';
 import 'package:fluffychat/pangea/spaces/space_gone_gate.dart';
 import 'package:fluffychat/routes/settings/protected_courses/graduation_sheet.dart';
 import 'package:fluffychat/routes/settings/protected_courses/protected_course_name.dart';
@@ -227,14 +224,8 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
     if (!mounted || !_stillPending(client, roomId, (s) => s.graduations)) {
       return;
     }
-    final listed = await _listedCourseInLanguage(client);
-    if (!mounted) return;
-    final choice = await GraduationSheet.show(
-      context,
-      courseName: name,
-      listedCourse: listed,
-    );
-    if (choice == null || !mounted) return;
+    final next = await GraduationSheet.show(context, courseName: name);
+    if (next != true || !mounted) return;
     final seen = await showFutureLoadingDialog(
       context: context,
       future: () => client.markGraduationSeen(roomId),
@@ -242,43 +233,12 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
     if (seen.isError || !mounted) return;
     final router = GoRouter.maybeOf(context);
     if (router == null) return;
-    final here = router.routeInformationProvider.value.uri;
-    switch (choice) {
-      case FindCourseChoice(:final course):
-        final language = MatrixState.pangeaController.userController.userL2Code;
-        router.go(
-          WorkspaceNav.openAddCoursePage(
-            here,
-            AddCourseSubpageEnum.browse,
-            previewRoomId: course?.room.roomId,
-            initialLanguageFilter: language,
-            allLanguagesFilter: language == null,
-          ),
-        );
-      case ContinueCourseChoice():
-        router.go(WorkspaceNav.openCourse(here, roomId));
-    }
-  }
-
-  /// A listed course in the graduate's language they are not in, for the
-  /// graduation's next step; null when none is listed or the read fails, and
-  /// the step opens the listed courses instead.
-  Future<PublicCoursesChunk?> _listedCourseInLanguage(Client client) async {
-    final language = MatrixState.pangeaController.userController.userL2Code;
-    if (language == null) return null;
-    try {
-      final listed = await client.requestPublicCourses(
-        limit: 10,
-        targetLanguage: language,
-      );
-      return listed.courses.firstWhereOrNull(
-        (c) => client.getRoomById(c.room.roomId)?.membership != Membership.join,
-      );
-    } catch (e, s) {
-      // The step falls back to the listed courses; the failure is reported.
-      ErrorHandler.logError(e: e, s: s, data: {'language': language});
-      return null;
-    }
+    router.go(
+      WorkspaceNav.openCourse(
+        router.routeInformationProvider.value.uri,
+        roomId,
+      ),
+    );
   }
 
   Future<void> _asked(Client client, String roomId, String name) async {

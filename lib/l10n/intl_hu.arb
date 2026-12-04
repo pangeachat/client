@@ -10133,9 +10133,5 @@
     "graduatedFromCourse": "Elvégezted a(z) {course} kurzust",
     "graduatedYouKeep": "Megtartod a szintedet, a csillagaidat és a szókincsedet. A kurzus csevegéseit továbbra is olvashatod.",
     "graduatedYouCanNow": "Most már csatlakozhatsz nyilvános kurzusokhoz, és módosíthatod a saját beállításaidat.",
-    "protectedInCourse": "Ebben a kurzusban",
-    "protectedOutsideCourse": "Ezen a kurzuson kívül",
-    "protectedCourseChatsControl": "Kurzuscsevegések és foglalkozások",
-    "protectedOtherCoursesControl": "Csatlakozás más kurzusokhoz",
     "graduatedNextCanDo": "Tovább a következő {canDo} célhoz"
 }

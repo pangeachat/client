@@ -10030,9 +10030,5 @@
     "graduatedFromCourse": "Ви завершили курс «{course}»",
     "graduatedYouKeep": "Ваш рівень, зірки й словник залишаються з вами. Чати цього курсу й надалі можна читати.",
     "graduatedYouCanNow": "Тепер ви можете приєднуватися до відкритих курсів і змінювати власні налаштування.",
-    "protectedInCourse": "У цьому курсі",
-    "protectedOutsideCourse": "Поза цим курсом",
-    "protectedCourseChatsControl": "Чати й заняття курсу",
-    "protectedOtherCoursesControl": "Приєднання до інших курсів",
     "graduatedNextCanDo": "Перейти до наступного {canDo}"
 }

@@ -2555,9 +2555,5 @@
     "graduatedFromCourse": "Du hues {course} ofgeschloss",
     "graduatedYouKeep": "Du behäls däin Niveau, deng Stären an däi Vokabulär. D'Chats vun dësem Cours kanns de nach ëmmer liesen.",
     "graduatedYouCanNow": "Elo kanns de ëffentleche Coursen bäitrieden an deng eegen Astellungen änneren.",
-    "protectedInCourse": "An dësem Cours",
-    "protectedOutsideCourse": "Ausserhalb vun dësem Cours",
-    "protectedCourseChatsControl": "Coursechats a Sessiounen",
-    "protectedOtherCoursesControl": "Aneren Coursen bäitrieden",
     "graduatedNextCanDo": "Op däin nächsten {canDo}"
 }

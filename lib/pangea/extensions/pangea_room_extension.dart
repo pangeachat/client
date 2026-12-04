@@ -22,6 +22,7 @@ import 'package:fluffychat/features/analytics_data/analytics_events_repo.dart';
 import 'package:fluffychat/features/analytics_data/analytics_status_room_extension.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
+import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';

@@ -10659,9 +10659,5 @@
     "graduatedFromCourse": "Tu ha finit {course}",
     "graduatedYouKeep": "Tu conserva tui nivelle, tui stelles e tui vocabularium. Tu posse ancor leer li chats de ti curse.",
     "graduatedYouCanNow": "Nu tu posse adherer a cursus publicat e changear tui proprie parametres.",
-    "protectedInCourse": "In ti curse",
-    "protectedOutsideCourse": "Exter ti curse",
-    "protectedCourseChatsControl": "Chats e sessiones del curse",
-    "protectedOtherCoursesControl": "Adherer a altri cursus",
     "graduatedNextCanDo": "Ear a tui proxim {canDo}"
 }

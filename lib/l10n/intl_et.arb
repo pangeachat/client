@@ -10027,9 +10027,5 @@
     "graduatedFromCourse": "Oled kursuse {course} lõpetanud",
     "graduatedYouKeep": "Sinu tase, tähed ja sõnavara jäävad alles. Selle kursuse vestlusi saad endiselt lugeda.",
     "graduatedYouCanNow": "Nüüd saad liituda avalike kursustega ja muuta oma seadeid.",
-    "protectedInCourse": "Selles kursuses",
-    "protectedOutsideCourse": "Väljaspool seda kursust",
-    "protectedCourseChatsControl": "Kursuse vestlused ja sessioonid",
-    "protectedOtherCoursesControl": "Teiste kursustega liitumine",
     "graduatedNextCanDo": "Mine järgmise {canDo} juurde"
 }

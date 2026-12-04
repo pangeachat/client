@@ -2555,9 +2555,5 @@
     "graduatedFromCourse": "سىز {course} دىن پۈتتۈرۈپ چىقتىڭىز",
     "graduatedYouKeep": "دەرىجىڭىز، يۇلتۇزلىرىڭىز ۋە سۆزلۈكىڭىز سىزدە قالىدۇ. بۇ دەرسنىڭ پاراڭلىرىنى يەنىلا ئوقۇيالايسىز.",
     "graduatedYouCanNow": "ئەمدى تىزىملىكتىكى دەرسلەرگە قاتنىشالايسىز ۋە ئۆز تەڭشەكلىرىڭىزنى ئۆزگەرتەلەيسىز.",
-    "protectedInCourse": "بۇ دەرستە",
-    "protectedOutsideCourse": "بۇ دەرسنىڭ سىرتىدا",
-    "protectedCourseChatsControl": "دەرس پاراڭلىرى ۋە يىغىنلىرى",
-    "protectedOtherCoursesControl": "باشقا دەرسلەرگە قاتنىشىش",
     "graduatedNextCanDo": "كېيىنكى {canDo} غا ئۆتۈڭ"
 }

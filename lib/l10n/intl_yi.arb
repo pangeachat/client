@@ -2555,9 +2555,5 @@
     "graduatedFromCourse": "איר האָט געענדיקט {course}",
     "graduatedYouKeep": "איר האַלט אײַער ניוואָ, שטערן און װאָקאַבולאַר. איר קענט נאָך אַלץ לייענען די שמועסן פֿון דעם קורס.",
     "graduatedYouCanNow": "איצט קענט איר זיך אָנשליסן אין ליסטירטע קורסן און ענדערן אײַערע אייגענע אײַנשטעלונגען.",
-    "protectedInCourse": "אין דעם קורס",
-    "protectedOutsideCourse": "אַרויס פֿון דעם קורס",
-    "protectedCourseChatsControl": "קורס־שמועסן און סעסיעס",
-    "protectedOtherCoursesControl": "זיך אָנשליסן אין אַנדערע קורסן",
     "graduatedNextCanDo": "גיין צו אײַער ווײַטערן {canDo}"
 }

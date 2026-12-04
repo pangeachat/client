@@ -10223,9 +10223,5 @@
     "graduatedFromCourse": "{course} 과정을 수료했어요",
     "graduatedYouKeep": "레벨, 별, 어휘는 그대로 유지돼요. 이 과정의 채팅도 계속 읽을 수 있어요.",
     "graduatedYouCanNow": "이제 공개 과정에 참여하고 내 설정을 직접 바꿀 수 있어요.",
-    "protectedInCourse": "이 과정 안",
-    "protectedOutsideCourse": "이 과정 밖",
-    "protectedCourseChatsControl": "과정 채팅 및 세션",
-    "protectedOtherCoursesControl": "다른 과정 참여",
     "graduatedNextCanDo": "다음 {canDo}(으)로 이동"
 }

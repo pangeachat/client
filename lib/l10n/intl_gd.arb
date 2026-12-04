@@ -2555,9 +2555,5 @@
     "graduatedFromCourse": "Cheumnaich thu à {course}",
     "graduatedYouKeep": "Cumaidh tu do leibheil, do rionnagan is do bhriathrachas. 'S urrainn dhut còmhraidhean a' chùrsa seo a leughadh fhathast.",
     "graduatedYouCanNow": "'S urrainn dhut a-nis a dhol an sàs ann an cùrsaichean liostaichte agus na roghainnean agad fhèin atharrachadh.",
-    "protectedInCourse": "Sa chùrsa seo",
-    "protectedOutsideCourse": "Taobh a-muigh a' chùrsa seo",
-    "protectedCourseChatsControl": "Còmhraidhean is seiseanan a' chùrsa",
-    "protectedOtherCoursesControl": "A dhol an sàs ann an cùrsaichean eile",
     "graduatedNextCanDo": "Rach dhan ath {canDo} agad"
 }
