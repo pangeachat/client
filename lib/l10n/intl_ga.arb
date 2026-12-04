@@ -10037,5 +10037,12 @@
     "managedByCourse": "Bainistithe ag {course}",
     "graduatedTitle": "Céimnithe",
     "sessionFinished": "Ró-dhéanach! Tá an ghníomhaíocht seo críochnaithe.",
-    "scanQrCodeCameraDenied": "Ní féidir le Pangea Chat do cheamara a úsáid. Clóscríobh do chód ina ionad, nó ceadaigh rochtain ar an gceamara i socruithe do ghutháin."
+    "scanQrCodeCameraDenied": "Ní féidir le Pangea Chat do cheamara a úsáid. Clóscríobh do chód ina ionad, nó ceadaigh rochtain ar an gceamara i socruithe do ghutháin.",
+    "graduatedFromCourse": "Bhain tú céim amach ó {course}",
+    "graduatedYouKeep": "Coinníonn tú do leibhéal, do réaltaí agus do stór focal. Is féidir leat comhráite an chúrsa seo a léamh fós.",
+    "graduatedYouCanNow": "Is féidir leat dul isteach i gcúrsaí liostaithe anois agus do shocruithe féin a athrú.",
+    "protectedInCourse": "Sa chúrsa seo",
+    "protectedOutsideCourse": "Lasmuigh den chúrsa seo",
+    "protectedCourseChatsControl": "Comhráite agus seisiúin an chúrsa",
+    "protectedOtherCoursesControl": "Dul isteach i gcúrsaí eile"
 }

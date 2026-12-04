@@ -2551,5 +2551,12 @@
     "managedByCourse": "Hoʻokele ʻia e {course}",
     "graduatedTitle": "Puka",
     "sessionFinished": "Ua lohi! Ua pau kēia hana.",
-    "scanQrCodeCameraDenied": "ʻAʻole hiki iā Pangea Chat ke hoʻohana i kāu pahupaʻi kiʻi. E kikokiko i kāu code, a i ʻole e ʻae i ke komo ʻana o ka pahupaʻi kiʻi ma nā hoʻonohonoho o kāu kelepona."
+    "scanQrCodeCameraDenied": "ʻAʻole hiki iā Pangea Chat ke hoʻohana i kāu pahupaʻi kiʻi. E kikokiko i kāu code, a i ʻole e ʻae i ke komo ʻana o ka pahupaʻi kiʻi ma nā hoʻonohonoho o kāu kelepona.",
+    "graduatedFromCourse": "Ua puka ʻoe mai {course}",
+    "graduatedYouKeep": "Mālama ʻoe i kou pae, kou mau hōkū a me kou mau huaʻōlelo. Hiki iā ʻoe ke heluhelu i nā kamaʻilio o kēia papa.",
+    "graduatedYouCanNow": "Hiki iā ʻoe ke komo i nā papa i papa inoa ʻia a hoʻololi i kou mau hoʻonohonoho ponoʻī.",
+    "protectedInCourse": "Ma kēia papa",
+    "protectedOutsideCourse": "Ma waho o kēia papa",
+    "protectedCourseChatsControl": "Nā kamaʻilio a me nā hālāwai o ka papa",
+    "protectedOtherCoursesControl": "Ke komo ʻana i nā papa ʻē aʻe"
 }

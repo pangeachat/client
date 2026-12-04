@@ -10968,5 +10968,12 @@
     "managedByCourse": "Administrita de {course}",
     "graduatedTitle": "Diplomiĝis",
     "sessionFinished": "Tro malfrue! Ĉi tiu agado finiĝis.",
-    "scanQrCodeCameraDenied": "Pangea Chat ne povas uzi vian fotilon. Tajpu vian kodon anstataŭe, aŭ permesu aliron al la fotilo en la agordoj de via telefono."
+    "scanQrCodeCameraDenied": "Pangea Chat ne povas uzi vian fotilon. Tajpu vian kodon anstataŭe, aŭ permesu aliron al la fotilo en la agordoj de via telefono.",
+    "graduatedFromCourse": "Vi diplomiĝis el {course}",
+    "graduatedYouKeep": "Vi konservas vian nivelon, stelojn kaj vortprovizon. Vi ankoraŭ povas legi la babilejojn de ĉi tiu kurso.",
+    "graduatedYouCanNow": "Nun vi povas aliĝi al listigitaj kursoj kaj ŝanĝi viajn proprajn agordojn.",
+    "protectedInCourse": "En ĉi tiu kurso",
+    "protectedOutsideCourse": "Ekster ĉi tiu kurso",
+    "protectedCourseChatsControl": "Kursaj babilejoj kaj sesioj",
+    "protectedOtherCoursesControl": "Aliĝi al aliaj kursoj"
 }

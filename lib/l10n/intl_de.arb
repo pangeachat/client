@@ -10013,5 +10013,12 @@
     "managedByCourse": "Verwaltet von {course}",
     "graduatedTitle": "Abgeschlossen",
     "sessionFinished": "Zu spät! Diese Aktivität ist beendet.",
-    "scanQrCodeCameraDenied": "Pangea Chat kann Ihre Kamera nicht verwenden. Geben Sie stattdessen Ihren Code ein oder erlauben Sie den Kamerazugriff in den Einstellungen Ihres Telefons."
+    "scanQrCodeCameraDenied": "Pangea Chat kann Ihre Kamera nicht verwenden. Geben Sie stattdessen Ihren Code ein oder erlauben Sie den Kamerazugriff in den Einstellungen Ihres Telefons.",
+    "graduatedFromCourse": "Du hast {course} abgeschlossen",
+    "graduatedYouKeep": "Du behältst dein Level, deine Sterne und deinen Wortschatz. Die Chats dieses Kurses kannst du weiterhin lesen.",
+    "graduatedYouCanNow": "Du kannst jetzt öffentlichen Kursen beitreten und deine eigenen Einstellungen ändern.",
+    "protectedInCourse": "In diesem Kurs",
+    "protectedOutsideCourse": "Außerhalb dieses Kurses",
+    "protectedCourseChatsControl": "Kurschats und Sitzungen",
+    "protectedOtherCoursesControl": "Anderen Kursen beitreten"
 }

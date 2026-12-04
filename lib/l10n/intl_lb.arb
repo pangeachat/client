@@ -2551,5 +2551,12 @@
     "managedByCourse": "Verwaltet vum {course}",
     "graduatedTitle": "Ofgeschloss",
     "sessionFinished": "Ze spéit! Dës Aktivitéit ass eriwwer.",
-    "scanQrCodeCameraDenied": "Pangea Chat kann Är Kamera net benotzen. Gitt Äre Code amplaz an, oder erlaabt de Kamerazougang an den Astellunge vun Ärem Telefon."
+    "scanQrCodeCameraDenied": "Pangea Chat kann Är Kamera net benotzen. Gitt Äre Code amplaz an, oder erlaabt de Kamerazougang an den Astellunge vun Ärem Telefon.",
+    "graduatedFromCourse": "Du hues {course} ofgeschloss",
+    "graduatedYouKeep": "Du behäls däin Niveau, deng Stären an däi Vokabulär. D'Chats vun dësem Cours kanns de nach ëmmer liesen.",
+    "graduatedYouCanNow": "Elo kanns de ëffentleche Coursen bäitrieden an deng eegen Astellungen änneren.",
+    "protectedInCourse": "An dësem Cours",
+    "protectedOutsideCourse": "Ausserhalb vun dësem Cours",
+    "protectedCourseChatsControl": "Coursechats a Sessiounen",
+    "protectedOtherCoursesControl": "Aneren Coursen bäitrieden"
 }

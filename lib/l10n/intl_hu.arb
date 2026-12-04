@@ -10129,5 +10129,12 @@
     "managedByCourse": "Kezeli: {course}",
     "graduatedTitle": "Végzett",
     "sessionFinished": "Túl késő! Ez a tevékenység befejeződött.",
-    "scanQrCodeCameraDenied": "A Pangea Chat nem tudja használni a kamerát. Írja be a kódot, vagy engedélyezze a kamera hozzáférését a telefon beállításaiban."
+    "scanQrCodeCameraDenied": "A Pangea Chat nem tudja használni a kamerát. Írja be a kódot, vagy engedélyezze a kamera hozzáférését a telefon beállításaiban.",
+    "graduatedFromCourse": "Elvégezted a(z) {course} kurzust",
+    "graduatedYouKeep": "Megtartod a szintedet, a csillagaidat és a szókincsedet. A kurzus csevegéseit továbbra is olvashatod.",
+    "graduatedYouCanNow": "Most már csatlakozhatsz nyilvános kurzusokhoz, és módosíthatod a saját beállításaidat.",
+    "protectedInCourse": "Ebben a kurzusban",
+    "protectedOutsideCourse": "Ezen a kurzuson kívül",
+    "protectedCourseChatsControl": "Kurzuscsevegések és foglalkozások",
+    "protectedOtherCoursesControl": "Csatlakozás más kurzusokhoz"
 }

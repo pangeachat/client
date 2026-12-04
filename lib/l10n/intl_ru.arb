@@ -10998,5 +10998,12 @@
     "managedByCourse": "Управляется курсом «{course}»",
     "graduatedTitle": "Курс завершен",
     "sessionFinished": "Слишком поздно! Это занятие завершено.",
-    "scanQrCodeCameraDenied": "Pangea Chat не может использовать вашу камеру. Введите код вручную или разрешите доступ к камере в настройках телефона."
+    "scanQrCodeCameraDenied": "Pangea Chat не может использовать вашу камеру. Введите код вручную или разрешите доступ к камере в настройках телефона.",
+    "graduatedFromCourse": "Вы окончили курс «{course}»",
+    "graduatedYouKeep": "Ваш уровень, звёзды и словарь остаются с вами. Чаты этого курса по-прежнему можно читать.",
+    "graduatedYouCanNow": "Теперь вы можете вступать в открытые курсы и менять собственные настройки.",
+    "protectedInCourse": "В этом курсе",
+    "protectedOutsideCourse": "Вне этого курса",
+    "protectedCourseChatsControl": "Чаты и занятия курса",
+    "protectedOtherCoursesControl": "Вступление в другие курсы"
 }

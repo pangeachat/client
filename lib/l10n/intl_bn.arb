@@ -10651,5 +10651,12 @@
     "managedByCourse": "{course} দ্বারা পরিচালিত",
     "graduatedTitle": "স্নাতক হয়েছেন",
     "sessionFinished": "অনেক দেরি হয়ে গেছে! এই কার্যকলাপটি শেষ হয়ে গেছে।",
-    "scanQrCodeCameraDenied": "Pangea Chat আপনার ক্যামেরা ব্যবহার করতে পারছে না। এর পরিবর্তে আপনার কোড টাইপ করুন, অথবা আপনার ফোনের সেটিংসে ক্যামেরা অ্যাক্সেসের অনুমতি দিন।"
+    "scanQrCodeCameraDenied": "Pangea Chat আপনার ক্যামেরা ব্যবহার করতে পারছে না। এর পরিবর্তে আপনার কোড টাইপ করুন, অথবা আপনার ফোনের সেটিংসে ক্যামেরা অ্যাক্সেসের অনুমতি দিন।",
+    "graduatedFromCourse": "আপনি {course} থেকে উত্তীর্ণ হয়েছেন",
+    "graduatedYouKeep": "আপনার লেভেল, তারা আর শব্দভান্ডার আপনার কাছেই থাকবে। আপনি এখনও এই কোর্সের চ্যাটগুলো পড়তে পারবেন।",
+    "graduatedYouCanNow": "আপনি এখন তালিকাভুক্ত কোর্সে যোগ দিতে এবং নিজের সেটিংস বদলাতে পারবেন।",
+    "protectedInCourse": "এই কোর্সে",
+    "protectedOutsideCourse": "এই কোর্সের বাইরে",
+    "protectedCourseChatsControl": "কোর্সের চ্যাট ও সেশন",
+    "protectedOtherCoursesControl": "অন্য কোর্সে যোগ দেওয়া"
 }

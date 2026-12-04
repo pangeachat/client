@@ -2551,5 +2551,12 @@
     "managedByCourse": "لە لایەن {course} بەڕێوەدەبرێت",
     "graduatedTitle": "دەرچوو",
     "sessionFinished": "درەنگ کەوتیت! ئەم چالاکییە تەواو بوو.",
-    "scanQrCodeCameraDenied": "Pangea Chat ناتوانێت کامێراکەت بەکاربهێنێت. لەبری ئەوە کۆدەکەت بنووسە، یان ڕێگە بە دەستگەیشتن بە کامێرا بدە لە ڕێکخستنەکانی مۆبایلەکەت."
+    "scanQrCodeCameraDenied": "Pangea Chat ناتوانێت کامێراکەت بەکاربهێنێت. لەبری ئەوە کۆدەکەت بنووسە، یان ڕێگە بە دەستگەیشتن بە کامێرا بدە لە ڕێکخستنەکانی مۆبایلەکەت.",
+    "graduatedFromCourse": "تۆ لە {course} دەرچوویت",
+    "graduatedYouKeep": "ئاست و ئەستێرە و وشەکانت لای خۆت دەمێننەوە. هێشتا دەتوانیت گفتوگۆکانی ئەم خولە بخوێنیتەوە.",
+    "graduatedYouCanNow": "ئێستا دەتوانیت بەشداری خولە لیستکراوەکان بکەیت و ڕێکخستنەکانی خۆت بگۆڕیت.",
+    "protectedInCourse": "لەم خولەدا",
+    "protectedOutsideCourse": "لە دەرەوەی ئەم خولە",
+    "protectedCourseChatsControl": "گفتوگۆ و دانیشتنەکانی خول",
+    "protectedOtherCoursesControl": "بەشداریکردن لە خولەکانی تر"
 }

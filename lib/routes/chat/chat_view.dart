@@ -31,6 +31,7 @@ import 'package:fluffychat/routes/chat/chat_floating_action_button.dart';
 import 'package:fluffychat/routes/chat/chat_input_bar.dart';
 import 'package:fluffychat/routes/chat/discussions/discussion_join_cta.dart';
 import 'package:fluffychat/routes/chat/pinned_events.dart';
+import 'package:fluffychat/routes/chat/protected_send_gate.dart';
 import 'package:fluffychat/routes/chat/typing_indicators.dart';
 import 'package:fluffychat/routes/chat_list/chat_list.dart';
 import 'package:fluffychat/routes/world/analytics_header_avatar.dart';
@@ -472,9 +473,13 @@ class ChatView extends StatelessWidget {
                           (controller.room.activityPlan == null ||
                               !controller.room.showActivityChatUI ||
                               controller.room.writesInActivity))
-                        ChatInputBar(
-                          controller: controller,
+                        ProtectedSendGate(
+                          room: controller.room,
                           padding: bottomSheetPadding,
+                          child: ChatInputBar(
+                            controller: controller,
+                            padding: bottomSheetPadding,
+                          ),
                         )
                       else if (controller.room.activityPlan != null &&
                           controller.room.showActivityChatUI &&

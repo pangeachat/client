@@ -10980,5 +10980,12 @@
     "managedByCourse": "由 {course} 管理",
     "graduatedTitle": "已畢業",
     "sessionFinished": "太遲喇！呢個活動已經完咗。",
-    "scanQrCodeCameraDenied": "Pangea Chat無法使用你的相機。請改為輸入你的代碼，或在手機設定中允許相機存取權限。"
+    "scanQrCodeCameraDenied": "Pangea Chat無法使用你的相機。請改為輸入你的代碼，或在手機設定中允許相機存取權限。",
+    "graduatedFromCourse": "你已經完成咗 {course}",
+    "graduatedYouKeep": "你嘅等級、星星同詞彙都會保留。你仍然可以睇呢個課程嘅聊天。",
+    "graduatedYouCanNow": "你而家可以加入公開課程，同埋自己改設定。",
+    "protectedInCourse": "喺呢個課程入面",
+    "protectedOutsideCourse": "喺呢個課程以外",
+    "protectedCourseChatsControl": "課程聊天同課堂",
+    "protectedOtherCoursesControl": "加入其他課程"
 }

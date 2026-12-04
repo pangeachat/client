@@ -10792,5 +10792,12 @@
     "managedByCourse": "{course}によって管理されています",
     "graduatedTitle": "卒業済み",
     "sessionFinished": "手遅れです！このアクティビティは終了しました。",
-    "scanQrCodeCameraDenied": "Pangea Chatはカメラを使用できません。代わりにコードを入力するか、スマートフォンの設定でカメラへのアクセスを許可してください。"
+    "scanQrCodeCameraDenied": "Pangea Chatはカメラを使用できません。代わりにコードを入力するか、スマートフォンの設定でカメラへのアクセスを許可してください。",
+    "graduatedFromCourse": "{course}を修了しました",
+    "graduatedYouKeep": "レベル、スター、語彙はそのまま残ります。このコースのチャットは引き続き読むことができます。",
+    "graduatedYouCanNow": "公開コースに参加したり、自分の設定を変更したりできるようになりました。",
+    "protectedInCourse": "このコース内",
+    "protectedOutsideCourse": "このコース外",
+    "protectedCourseChatsControl": "コースのチャットとセッション",
+    "protectedOtherCoursesControl": "ほかのコースへの参加"
 }

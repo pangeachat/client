@@ -10968,5 +10968,12 @@
     "managedByCourse": "Upravlja {course}",
     "graduatedTitle": "Diplomiral",
     "sessionFinished": "Prepozno! Ta dejavnost je končana.",
-    "scanQrCodeCameraDenied": "Pangea Chat ne more uporabljati vaše kamere. Namesto tega vnesite kodo ali dovolite dostop do kamere v nastavitvah telefona."
+    "scanQrCodeCameraDenied": "Pangea Chat ne more uporabljati vaše kamere. Namesto tega vnesite kodo ali dovolite dostop do kamere v nastavitvah telefona.",
+    "graduatedFromCourse": "Zaključili ste tečaj {course}",
+    "graduatedYouKeep": "Obdržite svojo raven, zvezdice in besedišče. Klepete tega tečaja lahko še vedno berete.",
+    "graduatedYouCanNow": "Zdaj se lahko pridružite javnim tečajem in spreminjate lastne nastavitve.",
+    "protectedInCourse": "V tem tečaju",
+    "protectedOutsideCourse": "Zunaj tega tečaja",
+    "protectedCourseChatsControl": "Klepeti in seje tečaja",
+    "protectedOtherCoursesControl": "Pridruževanje drugim tečajem"
 }

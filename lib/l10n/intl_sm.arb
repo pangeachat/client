@@ -2551,5 +2551,12 @@
     "managedByCourse": "Pulea e le {course}",
     "graduatedTitle": "Faauu",
     "sessionFinished": "Ua tuai tele! Ua uma lenei gaioiga.",
-    "scanQrCodeCameraDenied": "E le mafai e le Pangea Chat ona fa'aaoga lau mea pu'eata. Fa'aoga lau code nai lo lena, pe fa'ataga le avanoa i le mea pu'eata i tulaga o lau telefoni."
+    "scanQrCodeCameraDenied": "E le mafai e le Pangea Chat ona fa'aaoga lau mea pu'eata. Fa'aoga lau code nai lo lena, pe fa'ataga le avanoa i le mea pu'eata i tulaga o lau telefoni.",
+    "graduatedFromCourse": "Ua e faauu mai le {course}",
+    "graduatedYouKeep": "E tumau ia te oe lou tulaga, au fetu ma au upu. E mafai lava ona e faitau i talanoaga o lenei vasega.",
+    "graduatedYouCanNow": "Ua mafai nei ona e auai i vasega ua lisiina ma suia au lava faatulagaga.",
+    "protectedInCourse": "I lenei vasega",
+    "protectedOutsideCourse": "I fafo o lenei vasega",
+    "protectedCourseChatsControl": "Talanoaga ma sauniga o le vasega",
+    "protectedOtherCoursesControl": "Auai i isi vasega"
 }

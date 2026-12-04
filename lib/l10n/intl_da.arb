@@ -10943,5 +10943,12 @@
     "managedByCourse": "Administreret af {course}",
     "graduatedTitle": "Færdiguddannet",
     "sessionFinished": "For sent! Denne aktivitet er afsluttet.",
-    "scanQrCodeCameraDenied": "Pangea Chat kan ikke bruge dit kamera. Indtast din kode i stedet, eller tillad kameraadgang i din telefons indstillinger."
+    "scanQrCodeCameraDenied": "Pangea Chat kan ikke bruge dit kamera. Indtast din kode i stedet, eller tillad kameraadgang i din telefons indstillinger.",
+    "graduatedFromCourse": "Du har afsluttet {course}",
+    "graduatedYouKeep": "Du beholder dit niveau, dine stjerner og dit ordforråd. Du kan stadig læse kursets chats.",
+    "graduatedYouCanNow": "Du kan nu deltage i offentlige kurser og ændre dine egne indstillinger.",
+    "protectedInCourse": "I dette kursus",
+    "protectedOutsideCourse": "Uden for dette kursus",
+    "protectedCourseChatsControl": "Kursuschats og sessioner",
+    "protectedOtherCoursesControl": "Deltage i andre kurser"
 }

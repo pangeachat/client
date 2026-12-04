@@ -2551,5 +2551,12 @@
     "managedByCourse": "{course} විසින් කළමනාකරණය කරනු ලැබේ",
     "graduatedTitle": "උපාධිය ලබා ඇත",
     "sessionFinished": "ප්‍රමාද වැඩියි! මෙම ක්‍රියාකාරකම අවසන් වී ඇත.",
-    "scanQrCodeCameraDenied": "Pangea Chat හට ඔබගේ කැමරාව භාවිත කළ නොහැක. ඒ වෙනුවට ඔබගේ කේතය ටයිප් කරන්න, නැතහොත් ඔබගේ දුරකථනයේ සැකසීම් තුළ කැමරා ප්‍රවේශය ලබා දෙන්න."
+    "scanQrCodeCameraDenied": "Pangea Chat හට ඔබගේ කැමරාව භාවිත කළ නොහැක. ඒ වෙනුවට ඔබගේ කේතය ටයිප් කරන්න, නැතහොත් ඔබගේ දුරකථනයේ සැකසීම් තුළ කැමරා ප්‍රවේශය ලබා දෙන්න.",
+    "graduatedFromCourse": "ඔබ {course} අවසන් කළා",
+    "graduatedYouKeep": "ඔබේ මට්ටම, තරු සහ වචන මාලාව ඔබ සතුවම පවතී. ඔබට තවමත් මෙම පාඨමාලාවේ කතාබස් කියවිය හැක.",
+    "graduatedYouCanNow": "දැන් ඔබට ලැයිස්තුගත පාඨමාලාවලට එක් වී ඔබේම සැකසීම් වෙනස් කළ හැක.",
+    "protectedInCourse": "මෙම පාඨමාලාවේ",
+    "protectedOutsideCourse": "මෙම පාඨමාලාවෙන් පිටත",
+    "protectedCourseChatsControl": "පාඨමාලා කතාබස් සහ සැසි",
+    "protectedOtherCoursesControl": "වෙනත් පාඨමාලාවලට එක්වීම"
 }

@@ -10114,5 +10114,12 @@
     "managedByCourse": "مدیریت شده توسط {course}",
     "graduatedTitle": "فارغ‌التحصیل شده",
     "sessionFinished": "دیر شد! این فعالیت به پایان رسیده است.",
-    "scanQrCodeCameraDenied": "Pangea Chat نمی‌تواند از دوربین شما استفاده کند. به جای آن کد خود را تایپ کنید، یا در تنظیمات گوشی خود اجازه دسترسی به دوربین را بدهید."
+    "scanQrCodeCameraDenied": "Pangea Chat نمی‌تواند از دوربین شما استفاده کند. به جای آن کد خود را تایپ کنید، یا در تنظیمات گوشی خود اجازه دسترسی به دوربین را بدهید.",
+    "graduatedFromCourse": "از {course} فارغ‌التحصیل شدید",
+    "graduatedYouKeep": "سطح، ستاره‌ها و واژگانتان برای شما می‌ماند. هنوز می‌توانید گفتگوهای این دوره را بخوانید.",
+    "graduatedYouCanNow": "اکنون می‌توانید به دوره‌های فهرست‌شده بپیوندید و تنظیمات خودتان را تغییر دهید.",
+    "protectedInCourse": "در این دوره",
+    "protectedOutsideCourse": "خارج از این دوره",
+    "protectedCourseChatsControl": "گفتگوها و جلسه‌های دوره",
+    "protectedOtherCoursesControl": "پیوستن به دوره‌های دیگر"
 }

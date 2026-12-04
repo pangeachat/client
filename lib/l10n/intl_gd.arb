@@ -2551,5 +2551,12 @@
     "managedByCourse": "Air a riaghladh le {course}",
     "graduatedTitle": "Ceumnaichte",
     "sessionFinished": "Rò fhadalach! Tha an gnìomhachd seo deiseil.",
-    "scanQrCodeCameraDenied": "Chan urrainn do Pangea Chat an camara agad a chleachdadh. Sgrìobh an còd agad na àite, no ceadaich ruigsinneachd camara ann an roghainnean an fhòn agad."
+    "scanQrCodeCameraDenied": "Chan urrainn do Pangea Chat an camara agad a chleachdadh. Sgrìobh an còd agad na àite, no ceadaich ruigsinneachd camara ann an roghainnean an fhòn agad.",
+    "graduatedFromCourse": "Cheumnaich thu à {course}",
+    "graduatedYouKeep": "Cumaidh tu do leibheil, do rionnagan is do bhriathrachas. 'S urrainn dhut còmhraidhean a' chùrsa seo a leughadh fhathast.",
+    "graduatedYouCanNow": "'S urrainn dhut a-nis a dhol an sàs ann an cùrsaichean liostaichte agus na roghainnean agad fhèin atharrachadh.",
+    "protectedInCourse": "Sa chùrsa seo",
+    "protectedOutsideCourse": "Taobh a-muigh a' chùrsa seo",
+    "protectedCourseChatsControl": "Còmhraidhean is seiseanan a' chùrsa",
+    "protectedOtherCoursesControl": "A dhol an sàs ann an cùrsaichean eile"
 }

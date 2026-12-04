@@ -10517,5 +10517,12 @@
     "managedByCourse": "Spravováno kurzem {course}",
     "graduatedTitle": "Absolvováno",
     "sessionFinished": "Příliš pozdě! Tato aktivita skončila.",
-    "scanQrCodeCameraDenied": "Pangea Chat nemůže používat váš fotoaparát. Zadejte kód ručně, nebo povolte přístup k fotoaparátu v nastavení telefonu."
+    "scanQrCodeCameraDenied": "Pangea Chat nemůže používat váš fotoaparát. Zadejte kód ručně, nebo povolte přístup k fotoaparátu v nastavení telefonu.",
+    "graduatedFromCourse": "Absolvovali jste kurz {course}",
+    "graduatedYouKeep": "Ponecháváte si svou úroveň, hvězdy a slovní zásobu. Konverzace tohoto kurzu si můžete dál číst.",
+    "graduatedYouCanNow": "Nyní se můžete připojovat k veřejným kurzům a měnit své vlastní nastavení.",
+    "protectedInCourse": "V tomto kurzu",
+    "protectedOutsideCourse": "Mimo tento kurz",
+    "protectedCourseChatsControl": "Konverzace a lekce kurzu",
+    "protectedOtherCoursesControl": "Připojování k dalším kurzům"
 }

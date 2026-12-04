@@ -2551,5 +2551,12 @@
     "managedByCourse": "Inobatwa ne {course}",
     "graduatedTitle": "Wapasa",
     "sessionFinished": "Kunonoka! Chiitiko ichi chapera.",
-    "scanQrCodeCameraDenied": "Pangea Chat haigoni kushandisa kamera yako. Nyora kodhi yako panzvimbo, kana bvumira kamera kuti ishande muzvirongwa zvefoni yako."
+    "scanQrCodeCameraDenied": "Pangea Chat haigoni kushandisa kamera yako. Nyora kodhi yako panzvimbo, kana bvumira kamera kuti ishande muzvirongwa zvefoni yako.",
+    "graduatedFromCourse": "Wapedza {course}",
+    "graduatedYouKeep": "Unoramba uine danho rako, nyeredzi dzako nemazwi ako. Uchiri kukwanisa kuverenga hurukuro dzekosi iyi.",
+    "graduatedYouCanNow": "Iye zvino unogona kujoinha makosi akanyorwa uye kuchinja marongero ako.",
+    "protectedInCourse": "Mukosi iyi",
+    "protectedOutsideCourse": "Kunze kwekosi iyi",
+    "protectedCourseChatsControl": "Hurukuro nezvikamu zvekosi",
+    "protectedOtherCoursesControl": "Kujoinha mamwe makosi"
 }

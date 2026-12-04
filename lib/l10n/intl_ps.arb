@@ -2551,5 +2551,12 @@
     "managedByCourse": "د {course} لخوا اداره کیږي",
     "graduatedTitle": "فارغ شوی",
     "sessionFinished": "ډېر ناوخته! دا فعالیت پای ته رسیدلی دی.",
-    "scanQrCodeCameraDenied": "Pangea Chat ستاسو کیمره نشي کارولی. پرځای یې خپل کوډ ولیکئ، یا د خپل تلیفون په ترتیباتو کې کیمرې ته لاسرسی ورکړئ."
+    "scanQrCodeCameraDenied": "Pangea Chat ستاسو کیمره نشي کارولی. پرځای یې خپل کوډ ولیکئ، یا د خپل تلیفون په ترتیباتو کې کیمرې ته لاسرسی ورکړئ.",
+    "graduatedFromCourse": "تاسو له {course} څخه فارغ شوي یاست",
+    "graduatedYouKeep": "ستاسو کچه، ستوري او لغتونه تاسو سره پاتې کیږي. تاسو لا هم د دې کورس چیټونه لوستلی شئ.",
+    "graduatedYouCanNow": "اوس تاسو په لست شویو کورسونو کې ګډون کولی شئ او خپل تنظیمات بدلولی شئ.",
+    "protectedInCourse": "په دې کورس کې",
+    "protectedOutsideCourse": "له دې کورس بهر",
+    "protectedCourseChatsControl": "د کورس چیټونه او غونډې",
+    "protectedOtherCoursesControl": "په نورو کورسونو کې ګډون"
 }

@@ -2551,5 +2551,12 @@
     "managedByCourse": "{course} арқылы басқарылады",
     "graduatedTitle": "Бітірді",
     "sessionFinished": "Кеш қалдыңыз! Бұл әрекет аяқталды.",
-    "scanQrCodeCameraDenied": "Pangea Chat камераңызды пайдалана алмайды. Оның орнына кодыңызды теріңіз немесе телефон параметрлерінде камераға рұқсат беріңіз."
+    "scanQrCodeCameraDenied": "Pangea Chat камераңызды пайдалана алмайды. Оның орнына кодыңызды теріңіз немесе телефон параметрлерінде камераға рұқсат беріңіз.",
+    "graduatedFromCourse": "Сіз {course} курсын бітірдіңіз",
+    "graduatedYouKeep": "Деңгейіңіз, жұлдыздарыңыз бен сөздік қорыңыз сізде қалады. Бұл курстың чаттарын әлі де оқи аласыз.",
+    "graduatedYouCanNow": "Енді тізімдегі курстарға қосылып, өз баптауларыңызды өзгерте аласыз.",
+    "protectedInCourse": "Осы курста",
+    "protectedOutsideCourse": "Осы курстан тыс",
+    "protectedCourseChatsControl": "Курс чаттары мен сессиялары",
+    "protectedOtherCoursesControl": "Басқа курстарға қосылу"
 }

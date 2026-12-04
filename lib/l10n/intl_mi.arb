@@ -2551,5 +2551,12 @@
     "managedByCourse": "E whakahaeretia ana e te {course}",
     "graduatedTitle": "Kua puta",
     "sessionFinished": "Kua roa rawa! Kua mutu tēnei mahi.",
-    "scanQrCodeCameraDenied": "Kāore e taea e Pangea Chat te whakamahi i tō kāmera. Patohia tō waehere, tukua rānei te uru kāmera i ngā tautuhinga o tō waea."
+    "scanQrCodeCameraDenied": "Kāore e taea e Pangea Chat te whakamahi i tō kāmera. Patohia tō waehere, tukua rānei te uru kāmera i ngā tautuhinga o tō waea.",
+    "graduatedFromCourse": "Kua puta koe i te {course}",
+    "graduatedYouKeep": "Ka mau tonu tō taumata, ō whetū me tō kupu. Ka taea tonu e koe te pānui i ngā kōrerorero o tēnei akoranga.",
+    "graduatedYouCanNow": "Ka taea e koe ināianei te uru atu ki ngā akoranga kua rārangitia, me te huri i ōu ake tautuhinga.",
+    "protectedInCourse": "I tēnei akoranga",
+    "protectedOutsideCourse": "I waho o tēnei akoranga",
+    "protectedCourseChatsControl": "Ngā kōrerorero me ngā wātū akoranga",
+    "protectedOtherCoursesControl": "Te uru atu ki ētahi atu akoranga"
 }

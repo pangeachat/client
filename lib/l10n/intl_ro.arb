@@ -10755,5 +10755,12 @@
     "managedByCourse": "Gestionat de {course}",
     "graduatedTitle": "Absolvit",
     "sessionFinished": "Prea târziu! Această activitate s-a încheiat.",
-    "scanQrCodeCameraDenied": "Pangea Chat nu poate folosi camera. Introdu codul manual sau permite accesul la cameră din setările telefonului."
+    "scanQrCodeCameraDenied": "Pangea Chat nu poate folosi camera. Introdu codul manual sau permite accesul la cameră din setările telefonului.",
+    "graduatedFromCourse": "Ai absolvit {course}",
+    "graduatedYouKeep": "Îți păstrezi nivelul, stelele și vocabularul. Poți citi în continuare conversațiile acestui curs.",
+    "graduatedYouCanNow": "Acum te poți alătura cursurilor publice și îți poți schimba propriile setări.",
+    "protectedInCourse": "În acest curs",
+    "protectedOutsideCourse": "În afara acestui curs",
+    "protectedCourseChatsControl": "Conversațiile și sesiunile cursului",
+    "protectedOtherCoursesControl": "Alăturarea altor cursuri"
 }

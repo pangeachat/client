@@ -2551,5 +2551,12 @@
     "managedByCourse": "{course} tərəfindən idarə olunur",
     "graduatedTitle": "Məzun olundu",
     "sessionFinished": "Çox gecdir! Bu fəaliyyət bitdi.",
-    "scanQrCodeCameraDenied": "Pangea Chat kameranızdan istifadə edə bilmir. Bunun əvəzinə kodunuzu yazın və ya telefonunuzun parametrlərində kamera girişinə icazə verin."
+    "scanQrCodeCameraDenied": "Pangea Chat kameranızdan istifadə edə bilmir. Bunun əvəzinə kodunuzu yazın və ya telefonunuzun parametrlərində kamera girişinə icazə verin.",
+    "graduatedFromCourse": "{course} kursunu bitirdiniz",
+    "graduatedYouKeep": "Səviyyənizi, ulduzlarınızı və lüğətinizi saxlayırsınız. Bu kursun söhbətlərini hələ də oxuya bilərsiniz.",
+    "graduatedYouCanNow": "İndi siyahıdakı kurslara qoşula və öz ayarlarınızı dəyişə bilərsiniz.",
+    "protectedInCourse": "Bu kursda",
+    "protectedOutsideCourse": "Bu kursdan kənarda",
+    "protectedCourseChatsControl": "Kurs söhbətləri və sessiyaları",
+    "protectedOtherCoursesControl": "Digər kurslara qoşulmaq"
 }

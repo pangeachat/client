@@ -2551,5 +2551,12 @@
     "managedByCourse": "በ{course} የሚተዳደር",
     "graduatedTitle": "ተመርቋል",
     "sessionFinished": "በጣም ዘግይቷል! ይህ እንቅስቃሴ ተጠናቋል።",
-    "scanQrCodeCameraDenied": "Pangea Chat ካሜራዎን መጠቀም አይችልም። በምትኩ ኮድዎን ይተይቡ፣ ወይም በስልክዎ ቅንብሮች ውስጥ የካሜራ መዳረሻን ይፍቀዱ።"
+    "scanQrCodeCameraDenied": "Pangea Chat ካሜራዎን መጠቀም አይችልም። በምትኩ ኮድዎን ይተይቡ፣ ወይም በስልክዎ ቅንብሮች ውስጥ የካሜራ መዳረሻን ይፍቀዱ።",
+    "graduatedFromCourse": "ከ{course} ተመርቀዋል",
+    "graduatedYouKeep": "ደረጃዎን፣ ኮከቦችዎን እና ቃላትዎን ይይዛሉ። የዚህን ኮርስ ውይይቶች አሁንም ማንበብ ይችላሉ።",
+    "graduatedYouCanNow": "አሁን በዝርዝሩ ውስጥ ያሉ ኮርሶችን መቀላቀል እና የራስዎን ቅንብሮች መቀየር ይችላሉ።",
+    "protectedInCourse": "በዚህ ኮርስ ውስጥ",
+    "protectedOutsideCourse": "ከዚህ ኮርስ ውጭ",
+    "protectedCourseChatsControl": "የኮርስ ውይይቶች እና ክፍለ ጊዜዎች",
+    "protectedOtherCoursesControl": "ሌሎች ኮርሶችን መቀላቀል"
 }

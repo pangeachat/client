@@ -2551,5 +2551,12 @@
     "managedByCourse": "E laoloa ke {course}",
     "graduatedTitle": "O qetile",
     "sessionFinished": "Ho se ho le morao! Mosebetsi ona o felile.",
-    "scanQrCodeCameraDenied": "Pangea Chat e ke ke ea sebelisa khamera ea hau. Ngola khoutu ea hau, kapa lumella phihlello ea khamera litlhophisong tsa fono ea hau."
+    "scanQrCodeCameraDenied": "Pangea Chat e ke ke ea sebelisa khamera ea hau. Ngola khoutu ea hau, kapa lumella phihlello ea khamera litlhophisong tsa fono ea hau.",
+    "graduatedFromCourse": "O qetile {course}",
+    "graduatedYouKeep": "O boloka boemo ba hao, dinaledi le mantswe a hao. O sa ntse o ka bala dipuisano tsa thuto ena.",
+    "graduatedYouCanNow": "Jwale o ka kenela dithuto tse thathamisitsweng mme wa fetola disetting tsa hao.",
+    "protectedInCourse": "Thutong ena",
+    "protectedOutsideCourse": "Ka ntle ho thuto ena",
+    "protectedCourseChatsControl": "Dipuisano le dikopano tsa thuto",
+    "protectedOtherCoursesControl": "Ho kenela dithuto tse ding"
 }

@@ -10153,5 +10153,12 @@
     "managedByCourse": "Gestionat per {course}",
     "graduatedTitle": "Graduat",
     "sessionFinished": "Massa tard! Aquesta activitat ha finalitzat.",
-    "scanQrCodeCameraDenied": "Pangea Chat no pot utilitzar la càmera. Escriviu el codi manualment o permeteu l'accés a la càmera a la configuració del telèfon."
+    "scanQrCodeCameraDenied": "Pangea Chat no pot utilitzar la càmera. Escriviu el codi manualment o permeteu l'accés a la càmera a la configuració del telèfon.",
+    "graduatedFromCourse": "Has acabat {course}",
+    "graduatedYouKeep": "Conserves el teu nivell, les estrelles i el vocabulari. Encara pots llegir els xats d'aquest curs.",
+    "graduatedYouCanNow": "Ara pots unir-te a cursos publicats i canviar la teva configuració.",
+    "protectedInCourse": "En aquest curs",
+    "protectedOutsideCourse": "Fora d'aquest curs",
+    "protectedCourseChatsControl": "Xats i sessions del curs",
+    "protectedOtherCoursesControl": "Unir-se a altres cursos"
 }

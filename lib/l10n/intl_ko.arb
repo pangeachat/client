@@ -10219,5 +10219,12 @@
     "managedByCourse": "{course}에서 관리 중",
     "graduatedTitle": "졸업함",
     "sessionFinished": "너무 늦었어요! 이 활동은 종료되었습니다.",
-    "scanQrCodeCameraDenied": "Pangea Chat에서 카메라를 사용할 수 없습니다. 대신 코드를 입력하거나 휴대폰 설정에서 카메라 접근을 허용하세요."
+    "scanQrCodeCameraDenied": "Pangea Chat에서 카메라를 사용할 수 없습니다. 대신 코드를 입력하거나 휴대폰 설정에서 카메라 접근을 허용하세요.",
+    "graduatedFromCourse": "{course} 과정을 수료했어요",
+    "graduatedYouKeep": "레벨, 별, 어휘는 그대로 유지돼요. 이 과정의 채팅도 계속 읽을 수 있어요.",
+    "graduatedYouCanNow": "이제 공개 과정에 참여하고 내 설정을 직접 바꿀 수 있어요.",
+    "protectedInCourse": "이 과정 안",
+    "protectedOutsideCourse": "이 과정 밖",
+    "protectedCourseChatsControl": "과정 채팅 및 세션",
+    "protectedOtherCoursesControl": "다른 과정 참여"
 }

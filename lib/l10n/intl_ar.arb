@@ -10329,5 +10329,12 @@
     "managedByCourse": "تتم إدارته بواسطة {course}",
     "graduatedTitle": "تخرجت",
     "sessionFinished": "فات الأوان! انتهى هذا النشاط.",
-    "scanQrCodeCameraDenied": "لا يمكن لتطبيق Pangea Chat استخدام الكاميرا. اكتب الرمز بدلاً من ذلك، أو اسمح بالوصول إلى الكاميرا في إعدادات هاتفك."
+    "scanQrCodeCameraDenied": "لا يمكن لتطبيق Pangea Chat استخدام الكاميرا. اكتب الرمز بدلاً من ذلك، أو اسمح بالوصول إلى الكاميرا في إعدادات هاتفك.",
+    "graduatedFromCourse": "لقد تخرجت من {course}",
+    "graduatedYouKeep": "تحتفظ بمستواك ونجومك ومفرداتك. وما زال بإمكانك قراءة محادثات هذه الدورة.",
+    "graduatedYouCanNow": "يمكنك الآن الانضمام إلى الدورات المدرجة وتغيير إعداداتك بنفسك.",
+    "protectedInCourse": "في هذه الدورة",
+    "protectedOutsideCourse": "خارج هذه الدورة",
+    "protectedCourseChatsControl": "محادثات الدورة وجلساتها",
+    "protectedOtherCoursesControl": "الانضمام إلى دورات أخرى"
 }

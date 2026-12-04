@@ -10541,5 +10541,12 @@
     "managedByCourse": "Hanteras av {course}",
     "graduatedTitle": "Utexaminerad",
     "sessionFinished": "För sent! Den här aktiviteten är avslutad.",
-    "scanQrCodeCameraDenied": "Pangea Chat kan inte använda din kamera. Skriv in din kod istället, eller tillåt kameraåtkomst i telefonens inställningar."
+    "scanQrCodeCameraDenied": "Pangea Chat kan inte använda din kamera. Skriv in din kod istället, eller tillåt kameraåtkomst i telefonens inställningar.",
+    "graduatedFromCourse": "Du har slutfört {course}",
+    "graduatedYouKeep": "Du behåller din nivå, dina stjärnor och ditt ordförråd. Du kan fortfarande läsa kursens chattar.",
+    "graduatedYouCanNow": "Nu kan du gå med i offentliga kurser och ändra dina egna inställningar.",
+    "protectedInCourse": "I den här kursen",
+    "protectedOutsideCourse": "Utanför den här kursen",
+    "protectedCourseChatsControl": "Kurschattar och sessioner",
+    "protectedOtherCoursesControl": "Gå med i andra kurser"
 }

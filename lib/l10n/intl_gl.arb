@@ -10026,5 +10026,12 @@
     "managedByCourse": "Xestionado por {course}",
     "graduatedTitle": "Graduado",
     "sessionFinished": "Demasiado tarde! Esta actividade rematou.",
-    "scanQrCodeCameraDenied": "Pangea Chat non pode usar a túa cámara. Introduce o teu código manualmente ou permite o acceso á cámara na configuración do teu teléfono."
+    "scanQrCodeCameraDenied": "Pangea Chat non pode usar a túa cámara. Introduce o teu código manualmente ou permite o acceso á cámara na configuración do teu teléfono.",
+    "graduatedFromCourse": "Remataches {course}",
+    "graduatedYouKeep": "Conservas o teu nivel, as estrelas e o vocabulario. Aínda podes ler os chats deste curso.",
+    "graduatedYouCanNow": "Agora podes unirte a cursos públicos e cambiar a túa propia configuración.",
+    "protectedInCourse": "Neste curso",
+    "protectedOutsideCourse": "Fóra deste curso",
+    "protectedCourseChatsControl": "Chats e sesións do curso",
+    "protectedOtherCoursesControl": "Unirse a outros cursos"
 }

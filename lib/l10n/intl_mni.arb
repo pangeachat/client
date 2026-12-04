@@ -2551,5 +2551,12 @@
     "managedByCourse": "{course} না মেনেজ তৌরি",
     "graduatedTitle": "গ্রাজুয়েট ওইখ্রে",
     "sessionFinished": "হাওবা থোকখ্রে! হায়রিবা থবক অসি লোইখ্রে।",
-    "scanQrCodeCameraDenied": "Pangea Chat-na nanggi camera sijinnaba ngamde. Adudagi nanggi code type tou, nattraga nanggi phone-gi setting-ta camera sijinnaba yaba tou."
+    "scanQrCodeCameraDenied": "Pangea Chat-na nanggi camera sijinnaba ngamde. Adudagi nanggi code type tou, nattraga nanggi phone-gi setting-ta camera sijinnaba yaba tou.",
+    "graduatedFromCourse": "নহাক্না {course} লোইশিনখ্রে",
+    "graduatedYouKeep": "নহাক্কী লেভেল, থাবল অমসুং ৱাহৈশিং নহাক্কা লৈরি। নহাক্না কোর্স অসিগী চ্যাটশিং হৌজিকসু পাবা য়াই।",
+    "graduatedYouCanNow": "হৌজিক নহাক্না লিস্ত তৌরবা কোর্সশিংদা শরুক য়াবা অমসুং নহাক্কী সেটিংসশিং হোংদোকপা য়াই।",
+    "protectedInCourse": "কোর্স অসিদা",
+    "protectedOutsideCourse": "কোর্স অসিগী মপানদা",
+    "protectedCourseChatsControl": "কোর্স চ্যাট অমসুং সেসনশিং",
+    "protectedOtherCoursesControl": "অতোপ্পা কোর্সশিংদা শরুক য়াবা"
 }

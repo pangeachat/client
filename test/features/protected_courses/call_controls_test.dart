@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:fluffychat/features/protected_courses/call_controls.dart';
+import 'package:fluffychat/features/protected_courses/control_rules.dart';
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 
 /// The client's reading of synapse-pangea-chat's call rule

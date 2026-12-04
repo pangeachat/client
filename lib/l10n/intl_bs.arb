@@ -2551,5 +2551,12 @@
     "managedByCourse": "Upravlja {course}",
     "graduatedTitle": "Diplomirao",
     "sessionFinished": "Prekasno! Ova aktivnost je završena.",
-    "scanQrCodeCameraDenied": "Pangea Chat ne može koristiti vašu kameru. Umjesto toga, unesite svoj kod ili dozvolite pristup kameri u postavkama telefona."
+    "scanQrCodeCameraDenied": "Pangea Chat ne može koristiti vašu kameru. Umjesto toga, unesite svoj kod ili dozvolite pristup kameri u postavkama telefona.",
+    "graduatedFromCourse": "Završili ste {course}",
+    "graduatedYouKeep": "Zadržavate svoj nivo, zvjezdice i vokabular. I dalje možete čitati razgovore ovog kursa.",
+    "graduatedYouCanNow": "Sada se možete pridružiti navedenim kursevima i mijenjati vlastite postavke.",
+    "protectedInCourse": "U ovom kursu",
+    "protectedOutsideCourse": "Izvan ovog kursa",
+    "protectedCourseChatsControl": "Razgovori i sesije kursa",
+    "protectedOtherCoursesControl": "Pridruživanje drugim kursevima"
 }

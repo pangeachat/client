@@ -2551,5 +2551,12 @@
     "managedByCourse": "Administratur a {course}",
     "graduatedTitle": "Graduatus",
     "sessionFinished": "Sero! Haec actio perfecta est.",
-    "scanQrCodeCameraDenied": "Pangea Chat camera tua uti non potest. Codicem tuum potius inscribe, aut aditum camerae in uncinis telephoni tui permitte."
+    "scanQrCodeCameraDenied": "Pangea Chat camera tua uti non potest. Codicem tuum potius inscribe, aut aditum camerae in uncinis telephoni tui permitte.",
+    "graduatedFromCourse": "E {course} gradum adeptus es",
+    "graduatedYouKeep": "Gradum, stellas et vocabula tua retines. Colloquia huius cursus adhuc legere potes.",
+    "graduatedYouCanNow": "Nunc cursibus publicis te adiungere et optiones tuas mutare potes.",
+    "protectedInCourse": "In hoc cursu",
+    "protectedOutsideCourse": "Extra hunc cursum",
+    "protectedCourseChatsControl": "Colloquia et sessiones cursus",
+    "protectedOtherCoursesControl": "Aliis cursibus se adiungere"
 }

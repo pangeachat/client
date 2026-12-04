@@ -312,6 +312,7 @@ void main() {
   }
 
   const asked = 'Your teacher asked to manage your account in Spanish 2';
+  const graduated = 'You graduated from Spanish 2';
 
   group('ProtectedCoursePrompt', () {
     testWidgets('Accept answers accept: true', (tester) async {
@@ -392,23 +393,38 @@ void main() {
       expect(SpaceGoneGate.reasonFor(room), SpaceGoneReason.removed);
     });
 
-    testWidgets('Graduated names the course; Continue marks it seen', (
-      tester,
-    ) async {
-      server.mine = {
-        'graduations': [
-          {'room_id': course, 'graduated_by': '@t:x', 'graduated_at_ms': 1},
-        ],
-      };
-      await open(tester, const ProtectedCoursePrompt());
-      expect(find.text('Graduated'), findsOneWidget);
-      expect(find.text('Spanish 2'), findsOneWidget);
+    testWidgets(
+      'graduation names the course and what comes next; Continue marks it seen',
+      (tester) async {
+        server.mine = {
+          'graduations': [
+            {'room_id': course, 'graduated_by': '@t:x', 'graduated_at_ms': 1},
+          ],
+        };
+        await open(tester, const ProtectedCoursePrompt());
+        // What they keep, what they can now do, and the next steps.
+        expect(find.text(graduated), findsOneWidget);
+        expect(
+          find.text(
+            "You keep your level, stars and vocabulary. You can still read "
+            "this course's chats.",
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.text(
+            'You can now join listed courses and change your own settings.',
+          ),
+          findsOneWidget,
+        );
+        expect(find.text('Browse public courses'), findsOneWidget);
 
-      await tap(tester, 'Continue');
-      expect(find.text('Graduated'), findsNothing);
-      expect(server.posts.single.$1, 'graduation_seen');
-      expect(server.posts.single.$2, {'room_id': course});
-    });
+        await tap(tester, 'Continue');
+        expect(find.text(graduated), findsNothing);
+        expect(server.posts.single.$1, 'graduation_seen');
+        expect(server.posts.single.$2, {'room_id': course});
+      },
+    );
 
     testWidgets('closing without an answer records nothing', (tester) async {
       server.mine = {
@@ -420,7 +436,7 @@ void main() {
         ],
       };
       await open(tester, const ProtectedCoursePrompt());
-      expect(find.text('Graduated'), findsOneWidget);
+      expect(find.text(graduated), findsOneWidget);
       tester.state<NavigatorState>(find.byType(Navigator).last).pop();
       await settle(tester);
       expect(find.text(asked), findsOneWidget);
@@ -442,7 +458,7 @@ void main() {
       };
       final tour = [TutorialEnum.appTour];
       await open(tester, const ProtectedCoursePrompt());
-      expect(find.text('Graduated'), findsOneWidget);
+      expect(find.text(graduated), findsOneWidget);
 
       tutorials.requestSequence(tour);
       await tap(tester, 'Continue');
@@ -1053,7 +1069,7 @@ void main() {
       await settle(tester);
       tutorials.releaseSequence(tour);
       await settle(tester);
-      expect(find.text('Graduated'), findsNothing);
+      expect(find.text(graduated), findsNothing);
     });
 
     testWidgets('Managed by follows the latest read', (tester) async {
@@ -1071,6 +1087,43 @@ void main() {
       );
       await settle(tester);
       expect(find.text('Managed by Spanish 2'), findsOneWidget);
+    });
+
+    testWidgets('Managed by opens what the course allows, read-only', (
+      tester,
+    ) async {
+      server.mine = {
+        'courses': [
+          {
+            'room_id': course,
+            'admin': false,
+            'management': {
+              'in_course': {'other_courses': false, 'dms': true, 'calls': true},
+              'outside': {'other_courses': false, 'dms': false, 'calls': true},
+            },
+          },
+        ],
+      };
+      await open(tester, const ManagedByTiles());
+      await tap(tester, 'Managed by Spanish 2');
+
+      expect(find.text('In this course'), findsOneWidget);
+      expect(find.text('Outside this course'), findsOneWidget);
+      bool on(String label, int index) => tester
+          .widget<SwitchListTile>(
+            find.widgetWithText(SwitchListTile, label).at(index),
+          )
+          .value;
+      expect(on('Course chats and sessions', 0), isFalse);
+      expect(on('Messages', 0), isTrue);
+      expect(on('Messages', 1), isFalse);
+      expect(on('Calls', 1), isTrue);
+      // Read-only: the student cannot change them.
+      for (final tile in tester.widgetList<SwitchListTile>(
+        find.byType(SwitchListTile),
+      )) {
+        expect(tile.onChanged, isNull);
+      }
     });
   });
 

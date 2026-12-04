@@ -10883,5 +10883,12 @@
     "managedByCourse": "Pinamamahalaan ng {course}",
     "graduatedTitle": "Nagtapos",
     "sessionFinished": "Huli na! Tapos na ang aktibidad na ito.",
-    "scanQrCodeCameraDenied": "Hindi magamit ng Pangea Chat ang iyong camera. I-type na lang ang iyong code, o payagan ang access sa camera sa mga setting ng iyong telepono."
+    "scanQrCodeCameraDenied": "Hindi magamit ng Pangea Chat ang iyong camera. I-type na lang ang iyong code, o payagan ang access sa camera sa mga setting ng iyong telepono.",
+    "graduatedFromCourse": "Nagtapos ka sa {course}",
+    "graduatedYouKeep": "Mananatili sa iyo ang iyong antas, mga bituin, at bokabularyo. Mababasa mo pa rin ang mga chat ng kursong ito.",
+    "graduatedYouCanNow": "Maaari ka na ngayong sumali sa mga nakalistang kurso at baguhin ang sarili mong mga setting.",
+    "protectedInCourse": "Sa kursong ito",
+    "protectedOutsideCourse": "Labas sa kursong ito",
+    "protectedCourseChatsControl": "Mga chat at session ng kurso",
+    "protectedOtherCoursesControl": "Pagsali sa ibang kurso"
 }

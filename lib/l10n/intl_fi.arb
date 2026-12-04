@@ -10063,5 +10063,12 @@
     "managedByCourse": "Hallinnoi {course}",
     "graduatedTitle": "Valmistunut",
     "sessionFinished": "Liian myöhäistä! Tämä aktiviteetti on päättynyt.",
-    "scanQrCodeCameraDenied": "Pangea Chat ei voi käyttää kameraasi. Kirjoita koodi sen sijaan tai salli kameran käyttö puhelimen asetuksista."
+    "scanQrCodeCameraDenied": "Pangea Chat ei voi käyttää kameraasi. Kirjoita koodi sen sijaan tai salli kameran käyttö puhelimen asetuksista.",
+    "graduatedFromCourse": "Olet suorittanut kurssin {course}",
+    "graduatedYouKeep": "Säilytät tasosi, tähtesi ja sanastosi. Voit edelleen lukea tämän kurssin keskusteluja.",
+    "graduatedYouCanNow": "Voit nyt liittyä julkisiin kursseihin ja muuttaa omia asetuksiasi.",
+    "protectedInCourse": "Tällä kurssilla",
+    "protectedOutsideCourse": "Tämän kurssin ulkopuolella",
+    "protectedCourseChatsControl": "Kurssin keskustelut ja istunnot",
+    "protectedOtherCoursesControl": "Liittyminen muihin kursseihin"
 }

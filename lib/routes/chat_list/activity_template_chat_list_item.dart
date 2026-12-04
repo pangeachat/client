@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
+import 'package:fluffychat/features/protected_courses/room_controls.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_media_video_tag.dart';
@@ -107,22 +109,33 @@ class ActivityTemplateChatListItem extends StatelessWidget {
                       space: space,
                     ),
                   ),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxHeight: 24.0),
-                    child: ElevatedButton(
-                      focusNode: roving
-                          ? RovingFocusGroup.nodeOf(context, e.chunk.roomId)
-                          : null,
-                      onPressed: () => showFutureLoadingDialog(
-                        context: context,
-                        future: () => joinActivity(e),
-                      ),
-                      style: ElevatedButton.styleFrom(
-                        padding: const EdgeInsets.only(left: 8.0, right: 8.0),
-                      ),
-                      child: Text(
-                        L10n.of(context).join,
-                        style: const TextStyle(fontSize: 12),
+                  // Read again whenever `/mine` is: the controls change on
+                  // their own read, not on a sync.
+                  ListenableBuilder(
+                    listenable: ProtectedCourseStatusStore.instance,
+                    builder: (context, _) => ConstrainedBox(
+                      constraints: const BoxConstraints(maxHeight: 24.0),
+                      child: ElevatedButton(
+                        focusNode: roving
+                            ? RovingFocusGroup.nodeOf(context, e.chunk.roomId)
+                            : null,
+                        // Off while this account's teacher has turned off
+                        // this course's chats and sessions: the server would
+                        // refuse the join.
+                        onPressed:
+                            space.joinChildRefusal(e.chunk.roomId) != null
+                            ? null
+                            : () => showFutureLoadingDialog(
+                                context: context,
+                                future: () => joinActivity(e),
+                              ),
+                        style: ElevatedButton.styleFrom(
+                          padding: const EdgeInsets.only(left: 8.0, right: 8.0),
+                        ),
+                        child: Text(
+                          L10n.of(context).join,
+                          style: const TextStyle(fontSize: 12),
+                        ),
                       ),
                     ),
                   ),

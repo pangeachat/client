@@ -2551,5 +2551,12 @@
     "managedByCourse": "Ilawulwa yi-{course}",
     "graduatedTitle": "Uphumelele",
     "sessionFinished": "Kudala! Lo msebenzi uphelile.",
-    "scanQrCodeCameraDenied": "IPangea Chat ayikwazi ukusebenzisa ikhamera yakho. Thayipha ikhowudi yakho endaweni yoko, okanye vumela ukufikelela kwikhamera kuseto lwefowuni yakho."
+    "scanQrCodeCameraDenied": "IPangea Chat ayikwazi ukusebenzisa ikhamera yakho. Thayipha ikhowudi yakho endaweni yoko, okanye vumela ukufikelela kwikhamera kuseto lwefowuni yakho.",
+    "graduatedFromCourse": "Ugqibile i-{course}",
+    "graduatedYouKeep": "Ugcina inqanaba lakho, iinkwenkwezi kunye nesigama sakho. Usenako ukufunda iincoko zale khosi.",
+    "graduatedYouCanNow": "Ngoku ungajoyina iikhosi ezidwelisiweyo kwaye utshintshe izicwangciso zakho.",
+    "protectedInCourse": "Kule khosi",
+    "protectedOutsideCourse": "Ngaphandle kwale khosi",
+    "protectedCourseChatsControl": "Iincoko neeseshoni zekhosi",
+    "protectedOtherCoursesControl": "Ukujoyina ezinye iikhosi"
 }

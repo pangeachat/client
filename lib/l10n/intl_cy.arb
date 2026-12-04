@@ -2551,5 +2551,12 @@
     "managedByCourse": "Wedi'i reoli gan {course}",
     "graduatedTitle": "Wedi Graddio",
     "sessionFinished": "Rhy hwyr! Mae'r gweithgaredd hwn wedi dod i ben.",
-    "scanQrCodeCameraDenied": "Ni all Pangea Chat ddefnyddio'ch camera. Teipiwch eich cod yn lle hynny, neu caniatewch fynediad i'r camera yn gosodiadau eich ffôn."
+    "scanQrCodeCameraDenied": "Ni all Pangea Chat ddefnyddio'ch camera. Teipiwch eich cod yn lle hynny, neu caniatewch fynediad i'r camera yn gosodiadau eich ffôn.",
+    "graduatedFromCourse": "Rydych chi wedi graddio o {course}",
+    "graduatedYouKeep": "Rydych chi'n cadw eich lefel, eich sêr a'ch geirfa. Gallwch chi ddal i ddarllen sgyrsiau'r cwrs hwn.",
+    "graduatedYouCanNow": "Gallwch chi nawr ymuno â chyrsiau rhestredig a newid eich gosodiadau eich hun.",
+    "protectedInCourse": "Yn y cwrs hwn",
+    "protectedOutsideCourse": "Y tu allan i'r cwrs hwn",
+    "protectedCourseChatsControl": "Sgyrsiau a sesiynau'r cwrs",
+    "protectedOtherCoursesControl": "Ymuno â chyrsiau eraill"
 }

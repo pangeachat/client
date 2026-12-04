@@ -10026,5 +10026,12 @@
     "managedByCourse": "{course} ikastaroak kudeatua",
     "graduatedTitle": "Graduatua",
     "sessionFinished": "Beranduegi! Jarduera hau amaitu da.",
-    "scanQrCodeCameraDenied": "Pangea Chat-ek ezin du zure kamera erabili. Idatzi zure kodea, edo baimendu kameraren sarbidea telefonoaren ezarpenetan."
+    "scanQrCodeCameraDenied": "Pangea Chat-ek ezin du zure kamera erabili. Idatzi zure kodea, edo baimendu kameraren sarbidea telefonoaren ezarpenetan.",
+    "graduatedFromCourse": "{course} ikastaroa amaitu duzu",
+    "graduatedYouKeep": "Zure maila, izarrak eta hiztegia gordetzen dituzu. Ikastaro honetako txatak irakur ditzakezu oraindik.",
+    "graduatedYouCanNow": "Orain zerrendatutako ikastaroetan sar zaitezke eta zure ezarpenak alda ditzakezu.",
+    "protectedInCourse": "Ikastaro honetan",
+    "protectedOutsideCourse": "Ikastaro honetatik kanpo",
+    "protectedCourseChatsControl": "Ikastaroko txatak eta saioak",
+    "protectedOtherCoursesControl": "Beste ikastaro batzuetan sartzea"
 }

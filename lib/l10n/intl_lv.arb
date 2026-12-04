@@ -10026,5 +10026,12 @@
     "managedByCourse": "Pārvalda {course}",
     "graduatedTitle": "Absolvējis",
     "sessionFinished": "Par vēlu! Šī aktivitāte ir beigusies.",
-    "scanQrCodeCameraDenied": "Pangea Chat nevar izmantot jūsu kameru. Tā vietā ievadiet kodu vai atļaujiet piekļuvi kamerai tālruņa iestatījumos."
+    "scanQrCodeCameraDenied": "Pangea Chat nevar izmantot jūsu kameru. Tā vietā ievadiet kodu vai atļaujiet piekļuvi kamerai tālruņa iestatījumos.",
+    "graduatedFromCourse": "Jūs pabeidzāt kursu {course}",
+    "graduatedYouKeep": "Jūs saglabājat savu līmeni, zvaigznes un vārdu krājumu. Šī kursa tērzēšanas joprojām varat lasīt.",
+    "graduatedYouCanNow": "Tagad varat pievienoties publiskiem kursiem un mainīt savus iestatījumus.",
+    "protectedInCourse": "Šajā kursā",
+    "protectedOutsideCourse": "Ārpus šī kursa",
+    "protectedCourseChatsControl": "Kursa tērzēšanas un sesijas",
+    "protectedOtherCoursesControl": "Pievienošanās citiem kursiem"
 }

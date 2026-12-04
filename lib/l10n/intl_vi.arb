@@ -7345,5 +7345,12 @@
     "managedByCourse": "Được quản lý bởi {course}",
     "graduatedTitle": "Đã tốt nghiệp",
     "sessionFinished": "Quá muộn! Hoạt động này đã kết thúc.",
-    "scanQrCodeCameraDenied": "Pangea Chat không thể sử dụng camera của bạn. Vui lòng nhập mã thay thế hoặc cho phép truy cập camera trong cài đặt điện thoại của bạn."
+    "scanQrCodeCameraDenied": "Pangea Chat không thể sử dụng camera của bạn. Vui lòng nhập mã thay thế hoặc cho phép truy cập camera trong cài đặt điện thoại của bạn.",
+    "graduatedFromCourse": "Bạn đã hoàn thành {course}",
+    "graduatedYouKeep": "Bạn giữ nguyên cấp độ, sao và vốn từ vựng của mình. Bạn vẫn có thể đọc các cuộc trò chuyện của khóa học này.",
+    "graduatedYouCanNow": "Giờ bạn có thể tham gia các khóa học công khai và tự thay đổi cài đặt của mình.",
+    "protectedInCourse": "Trong khóa học này",
+    "protectedOutsideCourse": "Ngoài khóa học này",
+    "protectedCourseChatsControl": "Trò chuyện và buổi học của khóa học",
+    "protectedOtherCoursesControl": "Tham gia khóa học khác"
 }

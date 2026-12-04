@@ -10378,5 +10378,12 @@
     "managedByCourse": "Géré par {course}",
     "graduatedTitle": "Diplômé",
     "sessionFinished": "Trop tard ! Cette activité est terminée.",
-    "scanQrCodeCameraDenied": "Pangea Chat ne peut pas utiliser votre appareil photo. Saisissez votre code à la place ou autorisez l'accès à l'appareil photo dans les réglages de votre téléphone."
+    "scanQrCodeCameraDenied": "Pangea Chat ne peut pas utiliser votre appareil photo. Saisissez votre code à la place ou autorisez l'accès à l'appareil photo dans les réglages de votre téléphone.",
+    "graduatedFromCourse": "Vous avez terminé {course}",
+    "graduatedYouKeep": "Vous gardez votre niveau, vos étoiles et votre vocabulaire. Vous pouvez toujours lire les discussions de ce cours.",
+    "graduatedYouCanNow": "Vous pouvez maintenant rejoindre des cours publics et modifier vos propres paramètres.",
+    "protectedInCourse": "Dans ce cours",
+    "protectedOutsideCourse": "En dehors de ce cours",
+    "protectedCourseChatsControl": "Discussions et sessions du cours",
+    "protectedOtherCoursesControl": "Rejoindre d'autres cours"
 }
