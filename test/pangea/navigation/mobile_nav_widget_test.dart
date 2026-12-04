@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/features/navigation/app_section.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/routes/world/left_panel/floor_chevron.dart';
 import 'package:fluffychat/widgets/layouts/mobile_nav_widget.dart';
 
 /// Coverage for the world_v2 single-column bottom chrome: one floating
@@ -1135,6 +1136,62 @@ void main() {
       await gesture.up();
       await tester.pumpAndSettle();
       expect(cavityHeightOf(tester), closeTo(peek, 1.0));
+    });
+  });
+
+  group('the course chevron', () {
+    Future<void> pumpCourse(WidgetTester tester, String courseId) => pumpNav(
+      tester,
+      activeSection: AppSection.courses,
+      cavityChild: const FloorChevron(),
+      cavityKey: courseId,
+      cavityContextId: courseId,
+      cavityDefaultsToPeek: true,
+    );
+
+    // The one flag behind the chevron's direction, tooltip and announced state.
+    bool chevronIsExpanded(WidgetTester tester) =>
+        tester.widget<ChevronToggle>(find.byType(ChevronToggle)).expanded;
+
+    Future<void> pumpExpandedCourse(
+      WidgetTester tester,
+      String courseId,
+    ) async {
+      await pumpCourse(tester, courseId);
+      await tester.tap(find.byType(ChevronToggle));
+      await tester.pumpAndSettle();
+      expect(chevronIsExpanded(tester), isTrue);
+    }
+
+    testWidgets('a course opened over an expanded one shows as collapsed', (
+      tester,
+    ) async {
+      await pumpExpandedCourse(tester, 'course-a');
+
+      await pumpCourse(tester, 'course-b');
+      expect(cavityHeightOf(tester), closeTo(172.0, 1.0));
+      expect(chevronIsExpanded(tester), isFalse);
+    });
+
+    testWidgets('a course that comes back full shows as expanded', (
+      tester,
+    ) async {
+      await pumpExpandedCourse(tester, 'course-a');
+
+      // The chat list takes the course's place and is collapsed over it.
+      await pumpNav(
+        tester,
+        activeSection: AppSection.chats,
+        cavityChild: const Text('Chat list'),
+        cavityKey: 'chats',
+        cavityContextId: 'course-a',
+      );
+      await tester.tapAt(const Offset(200, 20));
+      await tester.pumpAndSettle();
+
+      await pumpCourse(tester, 'course-a');
+      expect(cavityHeightOf(tester), closeTo(800.0 * 0.75, 1.0));
+      expect(chevronIsExpanded(tester), isTrue);
     });
   });
 

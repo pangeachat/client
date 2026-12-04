@@ -316,6 +316,8 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
   /// than the live drag, so the icon never flickers mid-gesture.
   final ValueNotifier<bool> _expanded = ValueNotifier<bool>(false);
 
+  /// Safe during a build, as in [didUpdateWidget]: every listener is below this
+  /// widget, so the same build reaches it.
   void _publishExpanded() {
     _expanded.value =
         _restState != null && _restState != NavCavityHeight.collapsed;
@@ -368,10 +370,12 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
         _fraction = 0.0;
       });
       _fullLatched = false;
+      _publishExpanded();
     } else if (openedNow || keyChanged) {
       final restored = _restoreHeight();
       setState(() => _restState = restored);
       _fullLatched = restored == NavCavityHeight.full;
+      _publishExpanded();
     }
     // The keyboard arrives a frame or two after the focus that summoned it, so
     // this — not [_onCavityFocusChanged] alone — is where the grow usually
