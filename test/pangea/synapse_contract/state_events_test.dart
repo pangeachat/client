@@ -519,7 +519,9 @@ void main() {
       // An upload the app never finished is recognised by comparing the
       // pending uses with these, so they must come back exactly as sent.
       expect(
-        await room.getServerConstructUses(since: DateTime(2026)),
+        (await room.getServerConstructUses(
+          since: DateTime(2026),
+        )).values.expand((uses) => uses),
         unorderedEquals(uses.map((use) => use.toJson())),
       );
       final totalUses = serverEvents.fold<int>(

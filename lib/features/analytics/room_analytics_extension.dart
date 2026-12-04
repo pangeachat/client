@@ -84,11 +84,11 @@ extension AnalyticsRoomExtension on Room {
     );
   }
 
-  /// The uses, as stored JSON, in the construct events the user sent here
-  /// since [since], read from the server: the device may not have synced the
+  /// The uses, as stored JSON, in each construct event the user sent here
+  /// since [since], by event id, read from the server: the device may not have synced the
   /// newest yet. Not parsed into [ConstructAnalyticsModel], which drops audio
   /// rows.
-  Future<List<Object?>> getServerConstructUses({
+  Future<Map<String, List<Object?>>> getServerConstructUses({
     required DateTime since,
   }) async {
     final filter = jsonEncode(
@@ -97,7 +97,7 @@ extension AnalyticsRoomExtension on Room {
         senders: [?client.userID],
       ).toJson(),
     );
-    final uses = <Object?>[];
+    final uses = <String, List<Object?>>{};
     String? from;
     while (true) {
       final page = await client.getRoomEvents(
@@ -108,7 +108,8 @@ extension AnalyticsRoomExtension on Room {
         filter: filter,
       );
       for (final event in page.chunk) {
-        uses.addAll(event.content.tryGetList<Object?>('uses') ?? const []);
+        uses[event.eventId] =
+            event.content.tryGetList<Object?>('uses') ?? const [];
       }
       final oldest = page.chunk.lastOrNull?.originServerTs;
       if (oldest != null && oldest.isBefore(since)) return uses;

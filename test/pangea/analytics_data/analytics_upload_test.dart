@@ -17,6 +17,7 @@ import 'package:fluffychat/features/analytics/packed_construct_event.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_service.dart';
 import 'package:fluffychat/features/analytics_data/server_event_arrivals.dart';
+import 'package:fluffychat/features/analytics_data/unfinished_upload.dart';
 import 'package:fluffychat/features/connection_status/connection_status_controller.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_buffer.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_entry.dart';
@@ -175,23 +176,20 @@ class _FakeDataService implements AnalyticsDataService {
   /// The languages a room was created for.
   final List<String> createdRoomsFor = [];
 
-  /// When each language's unfinished upload began.
-  final Map<String, DateTime> unfinishedUploads = {};
+  final Map<String, UnfinishedUpload> unfinishedUploads = {};
 
   @override
-  Future<DateTime?> getUnfinishedUploadStart(String language) async =>
+  Future<UnfinishedUpload?> getUnfinishedUpload(String language) async =>
       unfinishedUploads[language];
 
   @override
   Future<bool> hasUnfinishedUpload() async => unfinishedUploads.isNotEmpty;
 
   @override
-  Future<void> markUploadStarted(String language) async =>
-      unfinishedUploads[language] ??= DateTime.now();
-
-  @override
-  Future<void> markUploadFinished(String language) async =>
-      unfinishedUploads.remove(language);
+  Future<void> saveUnfinishedUpload(
+    String language,
+    UnfinishedUpload upload,
+  ) async => unfinishedUploads[language] = upload;
 
   /// What the next run of the app finds if this one closes now.
   _FakeDataService reopened() => _FakeDataService(
@@ -255,7 +253,13 @@ class _FakeDataService implements AnalyticsDataService {
     String language,
     Iterable<String> batchKeys, {
     Map<String, List<OneConstructUse>> trimmedBatches = const {},
+    UnfinishedUpload? unfinishedUpload,
   }) async {
+    if (unfinishedUpload == null) {
+      unfinishedUploads.remove(language);
+    } else {
+      unfinishedUploads[language] = unfinishedUpload;
+    }
     clearedKeys.addAll(batchKeys);
     this.trimmedBatches.addAll(trimmedBatches);
     batches[language]?.removeWhere((key, _) => batchKeys.contains(key));
@@ -610,7 +614,7 @@ void main() {
       await connect([true, true, true, true]);
       final oversized = List.generate(5, thirdOfCapUse);
       final data = _FakeDataService(room, {'a': oversized});
-      data.unfinishedUploads[testLang] = DateTime.now();
+      data.unfinishedUploads[testLang] = UnfinishedUpload(DateTime.now());
       // Two events of the batch arrived before the app closed.
       for (final part in [oversized.sublist(0, 2), oversized.sublist(2, 4)]) {
         await room.sendConstructsEvent([part]);
@@ -622,6 +626,43 @@ void main() {
 
       expect(server.sentUses.map((uses) => uses.length), [2, 2, 1]);
       expect(server.sentUses.last.single['lemma'], oversized.last.lemma);
+    });
+
+    test('loses none of a split batch\'s identical uses, however many sends '
+        'are refused', () async {
+      await connect([true, false, false, true, true]);
+      // The same word five times in one message.
+      final identical = List.generate(5, (_) => thirdOfCapUse(0));
+      final data = _FakeDataService(room, {'a': identical});
+      final service = updateService(data);
+
+      for (var i = 0; i < 3; i++) {
+        await service.sendLocalAnalyticsToAnalyticsRoom(l2Override: _spanish);
+      }
+
+      final onServer = server.accepted
+          .expand((e) => (e.event['content'] as Map)['uses'] as List)
+          .length;
+      expect(onServer, 5);
+      expect(data.unfinishedUploads, isEmpty);
+    });
+
+    test('loses none of them when the app closed during the upload', () async {
+      await connect([true, false, true, true]);
+      final identical = List.generate(5, (_) => thirdOfCapUse(0));
+      final data = _FakeDataService(room, {'a': identical});
+      data.unfinishedUploads[testLang] = UnfinishedUpload(DateTime.now());
+      await room.sendConstructsEvent([identical.sublist(0, 2)]);
+      final service = updateService(data);
+
+      // Drops the two that arrived, then is refused.
+      await service.sendLocalAnalyticsToAnalyticsRoom(l2Override: _spanish);
+      await service.sendLocalAnalyticsToAnalyticsRoom(l2Override: _spanish);
+
+      final onServer = server.accepted
+          .expand((e) => (e.event['content'] as Map)['uses'] as List)
+          .length;
+      expect(onServer, 5);
     });
 
     test('an upload the app finished is never read back', () async {

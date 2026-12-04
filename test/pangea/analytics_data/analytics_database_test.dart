@@ -6,6 +6,7 @@ import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
+import 'package:fluffychat/features/analytics_data/unfinished_upload.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_entry.dart';
 import 'analytics_fixtures.dart';
 
@@ -308,21 +309,30 @@ void main() {
       );
     });
 
-    test('an unfinished upload keeps its first start, per language, until it '
-        'finishes, and through a refill from the server', () async {
+    test('an unfinished upload is kept per language, through a refill from '
+        'the server, until a clear removes it', () async {
       expect(await db.hasUnfinishedUpload(), isFalse);
 
-      await db.markUploadStarted(testLang);
-      final start = await db.getUnfinishedUploadStart(testLang);
-      await db.markUploadStarted(testLang);
+      await db.saveUnfinishedUpload(testLang, UnfinishedUpload(at(1), {'\$a'}));
       await db.clearServerData();
 
-      expect(start, isNotNull);
-      expect(await db.getUnfinishedUploadStart(testLang), start);
-      expect(await db.getUnfinishedUploadStart('fr'), isNull);
+      final stored = await db.getUnfinishedUpload(testLang);
+      expect(stored?.startedAt, at(1));
+      expect(stored?.settledEventIds, {'\$a'});
+      expect(await db.getUnfinishedUpload('fr'), isNull);
       expect(await db.hasUnfinishedUpload(), isTrue);
 
-      await db.markUploadFinished(testLang);
+      await db.clearLocalConstructData(
+        testLang,
+        batchKeys: [],
+        unfinishedUpload: stored!.settling(['\$b']),
+      );
+      expect((await db.getUnfinishedUpload(testLang))?.settledEventIds, {
+        '\$a',
+        '\$b',
+      });
+
+      await db.clearLocalConstructData(testLang, batchKeys: []);
       expect(await db.hasUnfinishedUpload(), isFalse);
     });
 

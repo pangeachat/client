@@ -23,6 +23,7 @@ import 'package:fluffychat/features/analytics_data/analytics_update_service.dart
 import 'package:fluffychat/features/analytics_data/blocked_constructs_cache.dart';
 import 'package:fluffychat/features/analytics_data/construct_merge_table.dart';
 import 'package:fluffychat/features/analytics_data/derived_analytics_data_model.dart';
+import 'package:fluffychat/features/analytics_data/unfinished_upload.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/user/analytics_profile_model.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -559,21 +560,16 @@ class AnalyticsDataService {
     return _analyticsClientGetter.database.getLocalUseLanguages();
   }
 
-  /// See [AnalyticsDatabase.getUnfinishedUploadStart].
-  Future<DateTime?> getUnfinishedUploadStart(String language) =>
-      _analyticsClientGetter.database.getUnfinishedUploadStart(language);
+  Future<UnfinishedUpload?> getUnfinishedUpload(String language) =>
+      _analyticsClientGetter.database.getUnfinishedUpload(language);
 
-  /// Whether any language has an upload that began and never finished. Does
-  /// not wait for init: the update service asks while init is still running.
+  /// Whether any language has one. Does not wait for init: the update service
+  /// asks while init is still running.
   Future<bool> hasUnfinishedUpload() =>
       _analyticsClientGetter.database.hasUnfinishedUpload();
 
-  /// See [AnalyticsDatabase.markUploadStarted].
-  Future<void> markUploadStarted(String language) =>
-      _analyticsClientGetter.database.markUploadStarted(language);
-
-  Future<void> markUploadFinished(String language) =>
-      _analyticsClientGetter.database.markUploadFinished(language);
+  Future<void> saveUnfinishedUpload(String language, UnfinishedUpload upload) =>
+      _analyticsClientGetter.database.saveUnfinishedUpload(language, upload);
 
   Future<int> getLocalConstructCount(String language) async {
     await _ensureInitialized();
@@ -1037,6 +1033,7 @@ class AnalyticsDataService {
     String language,
     Iterable<String> batchKeys, {
     Map<String, List<OneConstructUse>> trimmedBatches = const {},
+    UnfinishedUpload? unfinishedUpload,
   }) async {
     _invalidateCaches();
     await _ensureInitialized();
@@ -1044,6 +1041,7 @@ class AnalyticsDataService {
       language,
       batchKeys: batchKeys,
       trimmedBatches: trimmedBatches,
+      unfinishedUpload: unfinishedUpload,
     );
     _invalidateCaches();
     // The merge table and blocked constructs the total is folded over are the

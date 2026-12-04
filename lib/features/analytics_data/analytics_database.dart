@@ -18,6 +18,7 @@ import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_event.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics_data/derived_analytics_data_model.dart';
+import 'package:fluffychat/features/analytics_data/unfinished_upload.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 
 import 'package:matrix/src/database/database_file_storage_stub.dart'
@@ -347,14 +348,12 @@ class AnalyticsDatabase with DatabaseFileStorage {
 
   static const String _unfinishedUploadKey = 'unfinished_upload';
 
-  /// When the earliest upload of [language]'s uses that may have reached the
-  /// server without being cleared here began, or null when there is none.
-  Future<DateTime?> getUnfinishedUploadStart(String language) =>
+  Future<UnfinishedUpload?> getUnfinishedUpload(String language) =>
       _guard(() async {
-        final start = await _lastEventTimestampBox.get(
+        final stored = await _lastEventTimestampBox.get(
           _langKey(_unfinishedUploadKey, language),
         );
-        return start == null ? null : DateTime.parse(start);
+        return stored == null ? null : UnfinishedUpload.fromJsonString(stored);
       });
 
   Future<bool> hasUnfinishedUpload() => _guard(
@@ -363,18 +362,18 @@ class AnalyticsDatabase with DatabaseFileStorage {
     ),
   );
 
-  /// Records that an upload of [language]'s uses begins. An earlier upload
-  /// that never finished keeps its own start.
-  Future<void> markUploadStarted(String language) => _transaction(() async {
-    final key = _langKey(_unfinishedUploadKey, language);
-    if (await _lastEventTimestampBox.get(key) != null) return;
-    await _lastEventTimestampBox.put(key, DateTime.now().toIso8601String());
-  });
+  Future<void> saveUnfinishedUpload(String language, UnfinishedUpload upload) =>
+      _transaction(() => _writeUnfinishedUpload(language, upload));
 
-  Future<void> markUploadFinished(String language) => _transaction(
-    () =>
-        _lastEventTimestampBox.delete(_langKey(_unfinishedUploadKey, language)),
-  );
+  Future<void> _writeUnfinishedUpload(
+    String language,
+    UnfinishedUpload? upload,
+  ) {
+    final key = _langKey(_unfinishedUploadKey, language);
+    return upload == null
+        ? _lastEventTimestampBox.delete(key)
+        : _lastEventTimestampBox.put(key, upload.toJsonString());
+  }
 
   Future<String?> getCurrentLanguage() => _guard(() async {
     return _lastEventTimestampBox.get('current_language');
@@ -647,12 +646,18 @@ class AnalyticsDatabase with DatabaseFileStorage {
   ///
   /// [trimmedBatches] replaces the uses of a batch the server accepted only
   /// part of with the part it did not accept (#9511).
+  ///
+  /// [unfinishedUpload] replaces the language's record, and null removes it.
+  /// It is written with the clear, so that the app closing between the two
+  /// can't leave a record that disagrees with the batches.
   Future<void> clearLocalConstructData(
     String language, {
     required Iterable<String> batchKeys,
     Map<String, List<OneConstructUse>> trimmedBatches = const {},
+    UnfinishedUpload? unfinishedUpload,
   }) async {
     await _transaction(() async {
+      await _writeUnfinishedUpload(language, unfinishedUpload);
       await _localConstructsBox.deleteAll(batchKeys.toList());
       for (final batch in trimmedBatches.entries) {
         await _localConstructsBox.put(

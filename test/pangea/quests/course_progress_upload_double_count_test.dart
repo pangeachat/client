@@ -23,6 +23,7 @@ import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_service.dart';
+import 'package:fluffychat/features/analytics_data/unfinished_upload.dart';
 import 'package:fluffychat/features/connection_status/connection_status_controller.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_buffer.dart';
@@ -394,16 +395,12 @@ class _StoreDataService implements AnalyticsDataService {
   ) => database.getLocalUseBatches(language);
 
   @override
-  Future<DateTime?> getUnfinishedUploadStart(String language) =>
-      database.getUnfinishedUploadStart(language);
+  Future<UnfinishedUpload?> getUnfinishedUpload(String language) =>
+      database.getUnfinishedUpload(language);
 
   @override
-  Future<void> markUploadStarted(String language) =>
-      database.markUploadStarted(language);
-
-  @override
-  Future<void> markUploadFinished(String language) =>
-      database.markUploadFinished(language);
+  Future<void> saveUnfinishedUpload(String language, UnfinishedUpload upload) =>
+      database.saveUnfinishedUpload(language, upload);
 
   @override
   Future<List<OneConstructUse>> getUses(
@@ -450,11 +447,13 @@ class _StoreDataService implements AnalyticsDataService {
     String language,
     Iterable<String> batchKeys, {
     Map<String, List<OneConstructUse>> trimmedBatches = const {},
+    UnfinishedUpload? unfinishedUpload,
   }) async {
     await database.clearLocalConstructData(
       language,
       batchKeys: batchKeys,
       trimmedBatches: trimmedBatches,
+      unfinishedUpload: unfinishedUpload,
     );
     holdRead?.complete();
     holdRead = null;
