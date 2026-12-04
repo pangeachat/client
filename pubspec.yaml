@@ -114,7 +114,7 @@ dependencies:
   android_intent_plus: ^5.2.0
   app_settings: ^6.1.1
   audioplayers: ^6.1.0
-  cached_network_image: ^3.4.1
+  cached_network_image: ^4.0.7
   carousel_slider: ^5.1.2
   characters: ^1.2.0
   country_picker: ^2.0.25
