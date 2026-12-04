@@ -1,3 +1,5 @@
+import 'dart:ui' show SemanticsHitTestBehavior;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
@@ -522,6 +524,77 @@ void main() {
       },
     );
 
+    group("a course's page after the course was left small", () {
+      Future<void> pumpCourse(WidgetTester tester) => pumpNav(
+        tester,
+        cavityChild: const Text('Course card'),
+        cavityKey: 'course-a',
+        cavityContextId: 'course-a',
+        cavityDefaultsToPeek: true,
+        courseShortcutHostsCavity: true,
+      );
+
+      Future<void> pumpCoursePage(WidgetTester tester) => pumpNav(
+        tester,
+        cavityChild: const Text('Invite page'),
+        cavityKey: 'course-a',
+        cavityContextId: 'course-a',
+        courseShortcutHostsCavity: true,
+      );
+
+      // Expands the course and collapses it again, so its small height is
+      // remembered, not just its default.
+      Future<double> leaveCourseSmall(WidgetTester tester) async {
+        await pumpCourse(tester);
+        final peek = cavityHeightOf(tester);
+        await tester.tap(find.text('Course card'));
+        await tester.pumpAndSettle();
+        expect(cavityHeightOf(tester), greaterThan(peek));
+        await tester.tap(find.byTooltip('Add a course'));
+        await tester.pumpAndSettle();
+        expect(cavityHeightOf(tester), closeTo(peek, 1.0));
+        return peek;
+      }
+
+      const half = 800.0 * 0.75 / 2;
+
+      testWidgets('opens visible from another sheet, and its icon brings it '
+          'back', (tester) async {
+        final peek = await leaveCourseSmall(tester);
+        await pumpNav(
+          tester,
+          cavityChild: const Text('Activity plan'),
+          cavityKey: 'activity-x',
+          cavityContextId: 'course-a',
+        );
+
+        await pumpCoursePage(tester);
+        expect(cavityHeightOf(tester), closeTo(half, 1.0));
+
+        await tester.tap(find.byTooltip('Add a course'));
+        await tester.pumpAndSettle();
+        expect(cavityHeightOf(tester), 0.0);
+        await tester.tap(find.byTooltip('Add a course'));
+        await tester.pumpAndSettle();
+        expect(cavityHeightOf(tester), closeTo(half, 1.0));
+
+        // Reopening the page is not choosing a height for the course.
+        await pumpCourse(tester);
+        expect(cavityHeightOf(tester), closeTo(peek, 1.0));
+      });
+
+      testWidgets('opens visible from the small course, which comes back '
+          'small', (tester) async {
+        final peek = await leaveCourseSmall(tester);
+
+        await pumpCoursePage(tester);
+        expect(cavityHeightOf(tester), closeTo(half, 1.0));
+
+        await pumpCourse(tester);
+        expect(cavityHeightOf(tester), closeTo(peek, 1.0));
+      });
+    });
+
     testWidgets('tapping the sheet body at peek expands to full (#7609)', (
       tester,
     ) async {
@@ -1001,6 +1074,51 @@ void main() {
         expect(cavityHeightOf(tester), closeTo(maxHeightPx, 1.0));
       },
     );
+
+    testWidgets('covers the map without being a button itself', (tester) async {
+      // On web with the semantics tree on, clicks land on semantics nodes. A
+      // tappable node over the whole screen took the taps on the sheet's empty
+      // areas and closed it. A node that blocks nothing would let a tap outside
+      // the sheet press a map button behind it.
+      final semantics = tester.ensureSemantics();
+      await pumpNav(
+        tester,
+        activeSection: AppSection.chats,
+        cavitySection: AppSection.chats,
+        cavityChild: const Text('Chat list'),
+        cavityKey: 'chats',
+      );
+
+      SemanticsNode root = tester.getSemantics(find.byType(MobileNavWidget));
+      while (root.parent != null) {
+        root = root.parent!;
+      }
+      final fullScreen = <SemanticsData>[];
+      void collect(SemanticsNode node) {
+        if (node.rect.size == const Size(400, 800)) {
+          fullScreen.add(node.getSemanticsData());
+        }
+        node.visitChildren((child) {
+          collect(child);
+          return true;
+        });
+      }
+
+      collect(root);
+
+      expect(
+        fullScreen.where((data) => data.hasAction(SemanticsAction.tap)),
+        isEmpty,
+      );
+      expect(
+        fullScreen.where(
+          (data) => data.hitTestBehavior == SemanticsHitTestBehavior.opaque,
+        ),
+        hasLength(1),
+      );
+
+      semantics.dispose();
+    });
 
     testWidgets('tapping the active rail item while expanded collapses it', (
       tester,

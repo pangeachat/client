@@ -33,6 +33,10 @@ import 'package:fluffychat/widgets/future_loading_dialog.dart';
 /// is being filled right now, while a request or an unread message keeps.
 /// That matters here specifically: the card shows two rows before its
 /// expander, so order decides what a learner sees without tapping.
+///
+/// The nav rail's course avatar wears the same white bell on joinable green
+/// as the ping row, the course plan's card and a world-map pin, so one ping
+/// reads as one thing wherever it surfaces (#8484).
 class CourseCatchUp extends StatelessWidget {
   final Room room;
 
@@ -186,6 +190,8 @@ class _CatchUpPingRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
     final theme = Theme.of(context);
+    // The sender's name comes from the course's member list, never from the
+    // ping body, which is composed in the sender's locale.
     final sender = room.unsafeGetUserFromMemoryOrFallback(ping.senderId);
     final senderName = sender.localizedDisplayname(l10n);
     return ListenableBuilder(

@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:ui' as ui show SemanticsHitTestBehavior;
 
 import 'package:flutter/material.dart';
 
@@ -347,6 +348,11 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
         oldWidget.cavityChild != null && widget.cavityChild == null;
     final keyChanged =
         widget.cavityChild != null && oldWidget.cavityKey != widget.cavityKey;
+    // A course and its own pages (Invite, Edit) share a key, but only the
+    // course has a visible small height.
+    final peekChanged =
+        widget.cavityChild != null &&
+        oldWidget.cavityDefaultsToPeek != widget.cavityDefaultsToPeek;
 
     // Forget a course's remembered height exactly when the course CONTEXT leaves
     // it — i.e. World or choosing a different course, the only two things that
@@ -371,7 +377,7 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
       });
       _fullLatched = false;
       _publishExpanded();
-    } else if (openedNow || keyChanged) {
+    } else if (openedNow || keyChanged || peekChanged) {
       final restored = _restoreHeight();
       setState(() => _restState = restored);
       _fullLatched = restored == NavCavityHeight.full;
@@ -433,7 +439,15 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
     if (!widget.rememberHeight) return _defaultHeight();
     final key = widget.cavityKey;
     if (key == null) return NavCavityHeight.collapsed;
-    return MobileNavWidget._heightByKey[key] ?? _defaultHeight();
+    final remembered = MobileNavWidget._heightByKey[key];
+    // Collapsed is the course's small height; its pages have none, so there it
+    // would open them at 0px.
+    if (remembered == null ||
+        (remembered == NavCavityHeight.collapsed &&
+            !widget.cavityDefaultsToPeek)) {
+      return _defaultHeight();
+    }
+    return remembered;
   }
 
   NavCavityHeight _defaultHeight() {
@@ -636,7 +650,8 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
     if (_currentFraction > 0.01) {
       _collapseEphemeral();
     } else {
-      _openAt(_restoreHeight());
+      // A page's default height must not become its course's.
+      _openAt(_restoreHeight(), remember: false);
     }
   }
 
@@ -701,10 +716,20 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
         // map must keep receiving taps/pans/pinches.
         if (isExpanded && !widget.mapStaysLive)
           Positioned.fill(
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: _collapseEphemeral,
-              child: const SizedBox.expand(),
+            // On web with the semantics tree on, a tappable node here took the
+            // taps on the sheet's empty areas, which publish no node of their
+            // own, and closed it. An opaque node with no tap action still
+            // covers the map's buttons, and leaves the tap to normal hit
+            // testing.
+            child: Semantics(
+              container: true,
+              hitTestBehavior: ui.SemanticsHitTestBehavior.opaque,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                excludeFromSemantics: true,
+                onTap: _collapseEphemeral,
+                child: const SizedBox.expand(),
+              ),
             ),
           ),
         Align(
