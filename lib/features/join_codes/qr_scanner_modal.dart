@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import 'package:permission_handler/permission_handler.dart';
 import 'package:qr_code_scanner_plus/qr_code_scanner_plus.dart';
 
 import 'package:fluffychat/features/join_codes/qr_code_scan.dart';
@@ -12,11 +13,20 @@ import 'package:fluffychat/utils/adaptive_bottom_sheet.dart';
 /// Opens the camera and resolves with the first code it reads, the camera
 /// being refused, or null when the learner closes the sheet. Phones only: the
 /// web build never imports this file (see [QrCodeScan.open]).
-Future<QrScanResult?> showQrScanner(BuildContext context) =>
-    showAdaptiveBottomSheet<QrScanResult>(
-      context: context,
-      builder: (_) => const QrScannerModal(),
-    );
+Future<QrScanResult?> showQrScanner(BuildContext context) async {
+  // On Android the scanner view asks for the camera again each time the app
+  // resumes without it, and closing the system prompt is such a resume, so a
+  // refusal there brings up a second prompt. Ask before the view exists.
+  if (defaultTargetPlatform == TargetPlatform.android) {
+    final permission = await Permission.camera.request();
+    if (!permission.isGranted) return const QrScanResult.cameraDenied();
+    if (!context.mounted) return null;
+  }
+  return showAdaptiveBottomSheet<QrScanResult>(
+    context: context,
+    builder: (_) => const QrScannerModal(),
+  );
+}
 
 class QrScannerModal extends StatefulWidget {
   const QrScannerModal({super.key});
