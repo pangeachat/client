@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "আপোনাৰ শিক্ষকে বাৰ্তাবোৰ বন্ধ কৰি দিছে।",
     "protectedRefusedCalls": "আপোনাৰ শিক্ষকে কলবোৰ বন্ধ কৰি দিছে।",
     "protectedRefusedCourseChats": "আপোনাৰ শিক্ষকে পাঠ্যক্ৰমৰ চাট আৰু ছেচনবোৰ বন্ধ কৰি দিছে।",
-    "courseChatsTurnedOff": "আপোনাৰ শিক্ষকে বৰ্তমানৰ বাবে পাঠ্যক্ৰমৰ চাটবোৰ বন্ধ কৰি দিছে। আপোনাৰ শিক্ষকে সেইবোৰ অন কৰিলে বা আপুনি স্নাতক হ'লে সেইবোৰ পুনৰ ঘূৰি আহিব।",
+    "courseChatsTurnedOff": "আপোনাৰ শিক্ষকে পাঠ্যক্ৰমৰ চেট বন্ধ কৰিছে। আপোনাৰ শিক্ষকে সেইবোৰ অন নকৰালৈকে বা আপুনি উত্তীৰ্ণ নোহোৱালৈকে সেইবোৰ লক হৈ থাকিব।",
     "protectedRefusedTheirMessages": "এই ব্যক্তিৰ শিক্ষকে বাৰ্তাবোৰ বন্ধ কৰি দিছে।",
     "protectedRefusedTheirCalls": "এই ব্যক্তিৰ শিক্ষকে কলবোৰ বন্ধ কৰি দিছে।",
     "protectedRefusedTheirCourseChats": "এই ব্যক্তিৰ শিক্ষকে পাঠ্যক্ৰমৰ চাট আৰু ছেচনবোৰ বন্ধ কৰি দিছে।",
@@ -2556,5 +2556,6 @@
     "protectedInCourse": "এই পাঠ্যক্ৰমত",
     "protectedOutsideCourse": "এই পাঠ্যক্ৰমৰ বাহিৰত",
     "protectedCourseChatsControl": "পাঠ্যক্ৰমৰ চেট আৰু ছেছন",
-    "protectedOtherCoursesControl": "অন্য পাঠ্যক্ৰমত যোগদান"
+    "protectedOtherCoursesControl": "অন্য পাঠ্যক্ৰমত যোগদান",
+    "graduatedNextCanDo": "আপোনাৰ পৰৱৰ্তী {canDo}লৈ যাওক"
 }

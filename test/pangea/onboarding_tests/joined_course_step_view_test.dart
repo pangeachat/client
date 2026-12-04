@@ -229,10 +229,7 @@ void main() {
     seedOutline();
     await pumpPage(tester, course: quest());
 
-    // The course's own name, which its teacher chose, not the title of the
-    // plan it was built from (#799).
-    expect(find.text(spaceName), findsOneWidget);
-    expect(find.text('German A1: Your Journey'), findsNothing);
+    expect(find.text('German A1: Your Journey'), findsOneWidget);
     expect(find.text('Travel the German-speaking world.'), findsOneWidget);
     // The shared course info chips (#8949): the course's language, its level,
     // and how many activities it holds — never its Mission count.

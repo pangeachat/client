@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "നിങ്ങളുടെ അധ്യാപകൻ സന്ദേശങ്ങൾ ഓഫാക്കിയിട്ടുണ്ട്.",
     "protectedRefusedCalls": "നിങ്ങളുടെ അധ്യാപകൻ കോളുകൾ ഓഫാക്കിയിട്ടുണ്ട്.",
     "protectedRefusedCourseChats": "നിങ്ങളുടെ അധ്യാപകൻ കോഴ്സ് ചാറ്റുകളും സെഷനുകളും ഓഫാക്കിയിട്ടുണ്ട്.",
-    "courseChatsTurnedOff": "നിങ്ങളുടെ അധ്യാപകൻ തൽക്കാലം കോഴ്സ് ചാറ്റുകൾ ഓഫാക്കിയിട്ടുണ്ട്. നിങ്ങളുടെ അധ്യാപകൻ അവ ഓണാക്കുമ്പോഴോ നിങ്ങൾ ബിരുദം നേടുമ്പോഴോ അവ തിരിച്ചുവരും.",
+    "courseChatsTurnedOff": "നിങ്ങളുടെ അധ്യാപകൻ കോഴ്സ് ചാറ്റുകൾ ഓഫാക്കി. അധ്യാപകൻ അവ ഓണാക്കുന്നതുവരെയോ നിങ്ങൾ കോഴ്സ് പൂർത്തിയാക്കുന്നതുവരെയോ അവ ലോക്ക് ചെയ്തിരിക്കും.",
     "protectedRefusedTheirMessages": "ഈ വ്യക്തിയുടെ അധ്യാപകൻ സന്ദേശങ്ങൾ ഓഫാക്കിയിട്ടുണ്ട്.",
     "protectedRefusedTheirCalls": "ഈ വ്യക്തിയുടെ അധ്യാപകൻ കോളുകൾ ഓഫാക്കിയിട്ടുണ്ട്.",
     "protectedRefusedTheirCourseChats": "ഈ വ്യക്തിയുടെ അധ്യാപകൻ കോഴ്സ് ചാറ്റുകളും സെഷനുകളും ഓഫാക്കിയിട്ടുണ്ട്.",
@@ -2556,5 +2556,6 @@
     "protectedInCourse": "ഈ കോഴ്സിൽ",
     "protectedOutsideCourse": "ഈ കോഴ്സിന് പുറത്ത്",
     "protectedCourseChatsControl": "കോഴ്സ് ചാറ്റുകളും സെഷനുകളും",
-    "protectedOtherCoursesControl": "മറ്റ് കോഴ്സുകളിൽ ചേരൽ"
+    "protectedOtherCoursesControl": "മറ്റ് കോഴ്സുകളിൽ ചേരൽ",
+    "graduatedNextCanDo": "നിങ്ങളുടെ അടുത്ത {canDo}-ലേക്ക് പോകുക"
 }

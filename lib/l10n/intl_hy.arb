@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Ձեր ուսուցիչն անջատել է հաղորդագրությունները։",
     "protectedRefusedCalls": "Ձեր ուսուցիչն անջատել է զանգերը։",
     "protectedRefusedCourseChats": "Ձեր ուսուցիչն անջատել է դասընթացի չաթերն ու դասերը։",
-    "courseChatsTurnedOff": "Ձեր ուսուցիչն առայժմ անջատել է դասընթացի չաթերը։ Դրանք կվերականգնվեն, երբ ուսուցիչը միացնի դրանք կամ դուք ավարտեք դասընթացը։",
+    "courseChatsTurnedOff": "Ձեր ուսուցիչը անջատել է դասընթացի զրույցները։ Դրանք կողպված են, մինչև ուսուցիչը միացնի դրանք կամ դուք ավարտեք։",
     "protectedRefusedTheirMessages": "Այս անձի ուսուցիչն անջատել է հաղորդագրությունները։",
     "protectedRefusedTheirCalls": "Այս անձի ուսուցիչն անջատել է զանգերը։",
     "protectedRefusedTheirCourseChats": "Այս անձի ուսուցիչն անջատել է դասընթացի չաթերն ու դասերը։",
@@ -2556,5 +2556,6 @@
     "protectedInCourse": "Այս դասընթացում",
     "protectedOutsideCourse": "Այս դասընթացից դուրս",
     "protectedCourseChatsControl": "Դասընթացի զրույցներ և սեսիաներ",
-    "protectedOtherCoursesControl": "Միանալ այլ դասընթացների"
+    "protectedOtherCoursesControl": "Միանալ այլ դասընթացների",
+    "graduatedNextCanDo": "Անցնել ձեր հաջորդ {canDo}-ին"
 }

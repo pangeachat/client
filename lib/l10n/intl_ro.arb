@@ -10744,7 +10744,7 @@
     "protectedRefusedMessages": "Profesorul tău a dezactivat mesajele.",
     "protectedRefusedCalls": "Profesorul tău a dezactivat apelurile.",
     "protectedRefusedCourseChats": "Profesorul tău a dezactivat conversațiile și sesiunile de curs.",
-    "courseChatsTurnedOff": "Profesorul tău a dezactivat conversațiile de curs pentru moment. Vor reveni când profesorul tău le va activa sau când vei absolvi.",
+    "courseChatsTurnedOff": "Profesorul tău a dezactivat conversațiile cursului. Rămân blocate până când profesorul le reactivează sau absolvi.",
     "protectedRefusedTheirMessages": "Profesorul acestei persoane a dezactivat mesajele.",
     "protectedRefusedTheirCalls": "Profesorul acestei persoane a dezactivat apelurile.",
     "protectedRefusedTheirCourseChats": "Profesorul acestei persoane a dezactivat conversațiile și sesiunile de curs.",
@@ -10760,5 +10760,6 @@
     "protectedInCourse": "În acest curs",
     "protectedOutsideCourse": "În afara acestui curs",
     "protectedCourseChatsControl": "Conversațiile și sesiunile cursului",
-    "protectedOtherCoursesControl": "Alăturarea altor cursuri"
+    "protectedOtherCoursesControl": "Alăturarea altor cursuri",
+    "graduatedNextCanDo": "Mergi la următorul tău {canDo}"
 }

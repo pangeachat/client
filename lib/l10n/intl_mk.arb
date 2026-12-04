@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Вашиот наставник ги исклучи пораките.",
     "protectedRefusedCalls": "Вашиот наставник ги исклучи повиците.",
     "protectedRefusedCourseChats": "Вашиот наставник ги исклучи разговорите и сесиите на курсот.",
-    "courseChatsTurnedOff": "Вашиот наставник засега ги исклучи разговорите на курсот. Тие ќе се вратат кога вашиот наставник ќе ги вклучи или кога ќе дипломирате.",
+    "courseChatsTurnedOff": "Вашиот наставник ги исклучи разговорите на курсот. Заклучени се додека наставникот не ги вклучи или додека не го завршите курсот.",
     "protectedRefusedTheirMessages": "Наставникот на ова лице ги исклучи пораките.",
     "protectedRefusedTheirCalls": "Наставникот на ова лице ги исклучи повиците.",
     "protectedRefusedTheirCourseChats": "Наставникот на ова лице ги исклучи разговорите и сесиите на курсот.",
@@ -2556,5 +2556,6 @@
     "protectedInCourse": "Во овој курс",
     "protectedOutsideCourse": "Надвор од овој курс",
     "protectedCourseChatsControl": "Разговори и сесии на курсот",
-    "protectedOtherCoursesControl": "Приклучување на други курсеви"
+    "protectedOtherCoursesControl": "Приклучување на други курсеви",
+    "graduatedNextCanDo": "Оди на следниот {canDo}"
 }

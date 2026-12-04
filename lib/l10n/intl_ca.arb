@@ -10142,7 +10142,7 @@
     "protectedRefusedMessages": "El teu professor ha desactivat els missatges.",
     "protectedRefusedCalls": "El teu professor ha desactivat les trucades.",
     "protectedRefusedCourseChats": "El teu professor ha desactivat els xats i les sessions del curs.",
-    "courseChatsTurnedOff": "El teu professor ha desactivat els xats del curs per ara. Tornaran a estar disponibles quan el teu professor els activi o quan et graduïs.",
+    "courseChatsTurnedOff": "El teu professor ha desactivat els xats del curs. Estan bloquejats fins que el teu professor els activi o et graduïs.",
     "protectedRefusedTheirMessages": "El professor d'aquesta persona ha desactivat els missatges.",
     "protectedRefusedTheirCalls": "El professor d'aquesta persona ha desactivat les trucades.",
     "protectedRefusedTheirCourseChats": "El professor d'aquesta persona ha desactivat els xats i les sessions del curs.",
@@ -10158,5 +10158,6 @@
     "protectedInCourse": "En aquest curs",
     "protectedOutsideCourse": "Fora d'aquest curs",
     "protectedCourseChatsControl": "Xats i sessions del curs",
-    "protectedOtherCoursesControl": "Unir-se a altres cursos"
+    "protectedOtherCoursesControl": "Unir-se a altres cursos",
+    "graduatedNextCanDo": "Ves al teu següent {canDo}"
 }

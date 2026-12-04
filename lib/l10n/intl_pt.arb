@@ -10956,7 +10956,7 @@
     "protectedRefusedMessages": "Seu professor desativou as mensagens.",
     "protectedRefusedCalls": "Seu professor desativou as chamadas.",
     "protectedRefusedCourseChats": "Seu professor desativou os chats e sessões do curso.",
-    "courseChatsTurnedOff": "Seu professor desativou os chats do curso por enquanto. Eles voltarão quando seu professor os ativar ou quando você se formar.",
+    "courseChatsTurnedOff": "Seu professor desativou os chats do curso. Eles ficam bloqueados até que seu professor os ative ou você conclua o curso.",
     "protectedRefusedTheirMessages": "O professor desta pessoa desativou as mensagens.",
     "protectedRefusedTheirCalls": "O professor desta pessoa desativou as chamadas.",
     "protectedRefusedTheirCourseChats": "O professor desta pessoa desativou os chats e sessões do curso.",
@@ -10972,5 +10972,6 @@
     "protectedInCourse": "Neste curso",
     "protectedOutsideCourse": "Fora deste curso",
     "protectedCourseChatsControl": "Chats e sessões do curso",
-    "protectedOtherCoursesControl": "Entrar em outros cursos"
+    "protectedOtherCoursesControl": "Entrar em outros cursos",
+    "graduatedNextCanDo": "Ir para o seu próximo {canDo}"
 }

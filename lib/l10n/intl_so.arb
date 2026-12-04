@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Macallinkaagu waxa uu damiyay fariimaha.",
     "protectedRefusedCalls": "Macallinkaagu waxa uu damiyay wicitaanada.",
     "protectedRefusedCourseChats": "Macallinkaagu waxa uu damiyay sheekaysiga koorsada iyo fadhiyada.",
-    "courseChatsTurnedOff": "Macallinkaagu waxa uu damiyay sheekaysiga koorsada hadda. Waxay soo laaban doonaan marka macallinkaagu shido ama aad qalinjabiso.",
+    "courseChatsTurnedOff": "Macallinkaagu wuu damiyay wada-hadallada koorsada. Way xiran yihiin ilaa macallinkaagu shido ama aad qalin jabiso.",
     "protectedRefusedTheirMessages": "Macallinka qofkan waxa uu damiyay fariimaha.",
     "protectedRefusedTheirCalls": "Macallinka qofkan waxa uu damiyay wicitaanada.",
     "protectedRefusedTheirCourseChats": "Macallinka qofkan waxa uu damiyay sheekaysiga koorsada iyo fadhiyada.",
@@ -2556,5 +2556,6 @@
     "protectedInCourse": "Koorsadan dhexdeeda",
     "protectedOutsideCourse": "Koorsadan dibaddeeda",
     "protectedCourseChatsControl": "Wada-hadallada iyo fadhiyada koorsada",
-    "protectedOtherCoursesControl": "Ku biirista koorsooyin kale"
+    "protectedOtherCoursesControl": "Ku biirista koorsooyin kale",
+    "graduatedNextCanDo": "U gudub {canDo}-gaaga xiga"
 }

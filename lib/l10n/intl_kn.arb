@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "ನಿಮ್ಮ ಶಿಕ್ಷಕರು ಸಂದೇಶಗಳನ್ನು ಆಫ್ ಮಾಡಿದ್ದಾರೆ.",
     "protectedRefusedCalls": "ನಿಮ್ಮ ಶಿಕ್ಷಕರು ಕರೆಗಳನ್ನು ಆಫ್ ಮಾಡಿದ್ದಾರೆ.",
     "protectedRefusedCourseChats": "ನಿಮ್ಮ ಶಿಕ್ಷಕರು ಕೋರ್ಸ್ ಚಾಟ್‌ಗಳು ಮತ್ತು ಸೆಷನ್‌ಗಳನ್ನು ಆಫ್ ಮಾಡಿದ್ದಾರೆ.",
-    "courseChatsTurnedOff": "ನಿಮ್ಮ ಶಿಕ್ಷಕರು ಸದ್ಯಕ್ಕೆ ಕೋರ್ಸ್ ಚಾಟ್‌ಗಳನ್ನು ಆಫ್ ಮಾಡಿದ್ದಾರೆ. ನಿಮ್ಮ ಶಿಕ್ಷಕರು ಅವುಗಳನ್ನು ಆನ್ ಮಾಡಿದಾಗ ಅಥವಾ ನೀವು ಪದವಿ ಪಡೆದಾಗ ಅವು ಮತ್ತೆ ಲಭ್ಯವಾಗುತ್ತವೆ.",
+    "courseChatsTurnedOff": "ನಿಮ್ಮ ಶಿಕ್ಷಕರು ಕೋರ್ಸ್ ಚಾಟ್‌ಗಳನ್ನು ಆಫ್ ಮಾಡಿದ್ದಾರೆ. ಶಿಕ್ಷಕರು ಅವುಗಳನ್ನು ಆನ್ ಮಾಡುವವರೆಗೆ ಅಥವಾ ನೀವು ಕೋರ್ಸ್ ಪೂರ್ಣಗೊಳಿಸುವವರೆಗೆ ಅವು ಲಾಕ್ ಆಗಿರುತ್ತವೆ.",
     "protectedRefusedTheirMessages": "ಈ ವ್ಯಕ್ತಿಯ ಶಿಕ್ಷಕರು ಸಂದೇಶಗಳನ್ನು ಆಫ್ ಮಾಡಿದ್ದಾರೆ.",
     "protectedRefusedTheirCalls": "ಈ ವ್ಯಕ್ತಿಯ ಶಿಕ್ಷಕರು ಕರೆಗಳನ್ನು ಆಫ್ ಮಾಡಿದ್ದಾರೆ.",
     "protectedRefusedTheirCourseChats": "ಈ ವ್ಯಕ್ತಿಯ ಶಿಕ್ಷಕರು ಕೋರ್ಸ್ ಚಾಟ್‌ಗಳು ಮತ್ತು ಸೆಷನ್‌ಗಳನ್ನು ಆಫ್ ಮಾಡಿದ್ದಾರೆ.",
@@ -2556,5 +2556,6 @@
     "protectedInCourse": "ಈ ಕೋರ್ಸ್‌ನಲ್ಲಿ",
     "protectedOutsideCourse": "ಈ ಕೋರ್ಸ್‌ನ ಹೊರಗೆ",
     "protectedCourseChatsControl": "ಕೋರ್ಸ್ ಚಾಟ್‌ಗಳು ಮತ್ತು ಸೆಷನ್‌ಗಳು",
-    "protectedOtherCoursesControl": "ಇತರ ಕೋರ್ಸ್‌ಗಳಿಗೆ ಸೇರುವುದು"
+    "protectedOtherCoursesControl": "ಇತರ ಕೋರ್ಸ್‌ಗಳಿಗೆ ಸೇರುವುದು",
+    "graduatedNextCanDo": "ನಿಮ್ಮ ಮುಂದಿನ {canDo}ಗೆ ಹೋಗಿ"
 }

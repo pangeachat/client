@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Mwalimu wako amezima ujumbe.",
     "protectedRefusedCalls": "Mwalimu wako amezima simu.",
     "protectedRefusedCourseChats": "Mwalimu wako amezima gumzo na vipindi vya kozi.",
-    "courseChatsTurnedOff": "Mwalimu wako amezima gumzo za kozi kwa sasa. Zitarudi wakati mwalimu wako ataziwasha au utakapohitimu.",
+    "courseChatsTurnedOff": "Mwalimu wako amezima gumzo za kozi. Zimefungwa hadi mwalimu wako azifungue au uhitimu.",
     "protectedRefusedTheirMessages": "Mwalimu wa mtu huyu amezima ujumbe.",
     "protectedRefusedTheirCalls": "Mwalimu wa mtu huyu amezima simu.",
     "protectedRefusedTheirCourseChats": "Mwalimu wa mtu huyu amezima gumzo na vipindi vya kozi.",
@@ -2556,5 +2556,6 @@
     "protectedInCourse": "Katika kozi hii",
     "protectedOutsideCourse": "Nje ya kozi hii",
     "protectedCourseChatsControl": "Gumzo na vipindi vya kozi",
-    "protectedOtherCoursesControl": "Kujiunga na kozi nyingine"
+    "protectedOtherCoursesControl": "Kujiunga na kozi nyingine",
+    "graduatedNextCanDo": "Nenda kwenye {canDo} yako inayofuata"
 }

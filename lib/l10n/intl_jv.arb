@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Gurumu wis matèni pesen.",
     "protectedRefusedCalls": "Gurumu wis matèni telpon.",
     "protectedRefusedCourseChats": "Gurumu wis matèni obrolan lan sesi kursus.",
-    "courseChatsTurnedOff": "Gurumu wis matèni obrolan kursus saiki. Bakal bali maneh nalika gurumu nguripake utawa kowe lulus.",
+    "courseChatsTurnedOff": "Gurumu wis mateni obrolan kursus. Obrolan kuwi dikunci nganti gurumu nguripaké manèh utawa kowé lulus.",
     "protectedRefusedTheirMessages": "Gurune wong iki wis matèni pesen.",
     "protectedRefusedTheirCalls": "Gurune wong iki wis matèni telpon.",
     "protectedRefusedTheirCourseChats": "Gurune wong iki wis matèni obrolan lan sesi kursus.",
@@ -2556,5 +2556,6 @@
     "protectedInCourse": "Ing kursus iki",
     "protectedOutsideCourse": "Ing njaba kursus iki",
     "protectedCourseChatsControl": "Obrolan lan sesi kursus",
-    "protectedOtherCoursesControl": "Melu kursus liyané"
+    "protectedOtherCoursesControl": "Melu kursus liyané",
+    "graduatedNextCanDo": "Terusaké menyang {canDo} sabanjuré"
 }

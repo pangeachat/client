@@ -10872,7 +10872,7 @@
     "protectedRefusedMessages": "Pinatay ng iyong guro ang mga mensahe.",
     "protectedRefusedCalls": "Pinatay ng iyong guro ang mga tawag.",
     "protectedRefusedCourseChats": "Pinatay ng iyong guro ang mga chat at sesyon ng kurso.",
-    "courseChatsTurnedOff": "Pinatay ng iyong guro ang mga chat ng kurso sa ngayon. Babalik ang mga ito kapag binuksan ng iyong guro o kapag nagtapos ka.",
+    "courseChatsTurnedOff": "Pinatay ng iyong guro ang mga chat ng kurso. Naka-lock ang mga ito hanggang buksan ng iyong guro o makapagtapos ka.",
     "protectedRefusedTheirMessages": "Pinatay ng guro ng taong ito ang mga mensahe.",
     "protectedRefusedTheirCalls": "Pinatay ng guro ng taong ito ang mga tawag.",
     "protectedRefusedTheirCourseChats": "Pinatay ng guro ng taong ito ang mga chat at sesyon ng kurso.",
@@ -10888,5 +10888,6 @@
     "protectedInCourse": "Sa kursong ito",
     "protectedOutsideCourse": "Labas sa kursong ito",
     "protectedCourseChatsControl": "Mga chat at session ng kurso",
-    "protectedOtherCoursesControl": "Pagsali sa ibang kurso"
+    "protectedOtherCoursesControl": "Pagsali sa ibang kurso",
+    "graduatedNextCanDo": "Pumunta sa susunod mong {canDo}"
 }

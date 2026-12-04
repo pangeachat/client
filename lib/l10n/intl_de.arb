@@ -10002,7 +10002,7 @@
     "protectedRefusedMessages": "Dein Lehrer hat Nachrichten deaktiviert.",
     "protectedRefusedCalls": "Dein Lehrer hat Anrufe deaktiviert.",
     "protectedRefusedCourseChats": "Dein Lehrer hat Kurs-Chats und -Sitzungen deaktiviert.",
-    "courseChatsTurnedOff": "Dein Lehrer hat die Kurs-Chats vorübergehend deaktiviert. Sie werden wieder verfügbar sein, wenn dein Lehrer sie aktiviert oder du den Kurs abgeschlossen hast.",
+    "courseChatsTurnedOff": "Dein Lehrer hat die Kurschats deaktiviert. Sie bleiben gesperrt, bis dein Lehrer sie wieder aktiviert oder du den Kurs abschließt.",
     "protectedRefusedTheirMessages": "Der Lehrer dieser Person hat Nachrichten deaktiviert.",
     "protectedRefusedTheirCalls": "Der Lehrer dieser Person hat Anrufe deaktiviert.",
     "protectedRefusedTheirCourseChats": "Der Lehrer dieser Person hat Kurs-Chats und -Sitzungen deaktiviert.",
@@ -10018,5 +10018,6 @@
     "protectedInCourse": "In diesem Kurs",
     "protectedOutsideCourse": "Außerhalb dieses Kurses",
     "protectedCourseChatsControl": "Kurschats und Sitzungen",
-    "protectedOtherCoursesControl": "Anderen Kursen beitreten"
+    "protectedOtherCoursesControl": "Anderen Kursen beitreten",
+    "graduatedNextCanDo": "Weiter zu deinem nächsten {canDo}"
 }

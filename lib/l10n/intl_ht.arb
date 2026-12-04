@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Pwofesè w la enfim mesaj.",
     "protectedRefusedCalls": "Pwofesè w la enfim apèl.",
     "protectedRefusedCourseChats": "Pwofesè w la enfim chat ak sesyon kou yo.",
-    "courseChatsTurnedOff": "Pwofesè w la enfim chat kou yo pou kounye a. Y ap retounen lè pwofesè w la re-aktive yo oswa lè w gradye.",
+    "courseChatsTurnedOff": "Pwofesè ou fèmen chat kou a. Yo bloke jiskaske pwofesè ou ouvri yo oswa ou fin gradye.",
     "protectedRefusedTheirMessages": "Pwofesè moun sa a enfim mesaj.",
     "protectedRefusedTheirCalls": "Pwofesè moun sa a enfim apèl.",
     "protectedRefusedTheirCourseChats": "Pwofesè moun sa a enfim chat ak sesyon kou yo.",
@@ -2556,5 +2556,6 @@
     "protectedInCourse": "Nan kou sa a",
     "protectedOutsideCourse": "Andeyò kou sa a",
     "protectedCourseChatsControl": "Chat ak sesyon kou a",
-    "protectedOtherCoursesControl": "Antre nan lòt kou"
+    "protectedOtherCoursesControl": "Antre nan lòt kou",
+    "graduatedNextCanDo": "Ale nan pwochen {canDo} ou"
 }

@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Müəlliminiz mesajları söndürüb.",
     "protectedRefusedCalls": "Müəlliminiz zəngləri söndürüb.",
     "protectedRefusedCourseChats": "Müəlliminiz kurs söhbətlərini və sessiyalarını söndürüb.",
-    "courseChatsTurnedOff": "Müəlliminiz kurs söhbətlərini müvəqqəti olaraq söndürüb. Müəlliminiz onları açdıqda və ya siz məzun olduqda geri qayıdacaqlar.",
+    "courseChatsTurnedOff": "Müəlliminiz kurs söhbətlərini söndürüb. Müəlliminiz onları yandırana və ya siz kursu bitirənə qədər onlar kilidlidir.",
     "protectedRefusedTheirMessages": "Bu şəxsin müəllimi mesajları söndürüb.",
     "protectedRefusedTheirCalls": "Bu şəxsin müəllimi zəngləri söndürüb.",
     "protectedRefusedTheirCourseChats": "Bu şəxsin müəllimi kurs söhbətlərini və sessiyalarını söndürüb.",
@@ -2556,5 +2556,6 @@
     "protectedInCourse": "Bu kursda",
     "protectedOutsideCourse": "Bu kursdan kənarda",
     "protectedCourseChatsControl": "Kurs söhbətləri və sessiyaları",
-    "protectedOtherCoursesControl": "Digər kurslara qoşulmaq"
+    "protectedOtherCoursesControl": "Digər kurslara qoşulmaq",
+    "graduatedNextCanDo": "Növbəti {canDo}-ya keçin"
 }

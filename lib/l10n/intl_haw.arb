@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Ua hoʻopau kāu kumu i nā leka.",
     "protectedRefusedCalls": "Ua hoʻopau kāu kumu i nā kelepona.",
     "protectedRefusedCourseChats": "Ua hoʻopau kāu kumu i nā kamaʻilio papa a me nā kau.",
-    "courseChatsTurnedOff": "Ua hoʻopau kāu kumu i nā kamaʻilio papa no kēia manawa. E hoʻi mai ana lākou ke hoʻā kāu kumu iā lākou a i ʻole ʻoe e puka.",
+    "courseChatsTurnedOff": "Ua hoʻopio kāu kumu i nā kamaʻilio o ka papa. Ua laka ʻia lākou a hoʻā kāu kumu iā lākou a i ʻole a puka ʻoe.",
     "protectedRefusedTheirMessages": "Ua hoʻopau ke kumu o kēia kanaka i nā leka.",
     "protectedRefusedTheirCalls": "Ua hoʻopau ke kumu o kēia kanaka i nā kelepona.",
     "protectedRefusedTheirCourseChats": "Ua hoʻopau ke kumu o kēia kanaka i nā kamaʻilio papa a me nā kau.",
@@ -2556,5 +2556,6 @@
     "protectedInCourse": "Ma kēia papa",
     "protectedOutsideCourse": "Ma waho o kēia papa",
     "protectedCourseChatsControl": "Nā kamaʻilio a me nā hālāwai o ka papa",
-    "protectedOtherCoursesControl": "Ke komo ʻana i nā papa ʻē aʻe"
+    "protectedOtherCoursesControl": "Ke komo ʻana i nā papa ʻē aʻe",
+    "graduatedNextCanDo": "E hele i kāu {canDo} aʻe"
 }

@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Mphunzitsi wanu waletsa mauthenga.",
     "protectedRefusedCalls": "Mphunzitsi wanu waletsa kuyimba foni.",
     "protectedRefusedCourseChats": "Mphunzitsi wanu waletsa macheza a kosi ndi masemina.",
-    "courseChatsTurnedOff": "Mphunzitsi wanu waletsa macheza a kosi pakadali pano. Adzabweranso mphunzitsi wanu akawathandiza kapena mukamaliza maphunziro anu.",
+    "courseChatsTurnedOff": "Mphunzitsi wanu wazimitsa macheza a maphunziro. Ndi otsekedwa mpaka mphunzitsi wanu atawayatsanso kapena mutamaliza.",
     "protectedRefusedTheirMessages": "Mphunzitsi wa munthuyu waletsa mauthenga.",
     "protectedRefusedTheirCalls": "Mphunzitsi wa munthuyu waletsa kuyimba foni.",
     "protectedRefusedTheirCourseChats": "Mphunzitsi wa munthuyu waletsa macheza a kosi ndi masemina.",
@@ -2556,5 +2556,6 @@
     "protectedInCourse": "M'maphunziro awa",
     "protectedOutsideCourse": "Kunja kwa maphunziro awa",
     "protectedCourseChatsControl": "Macheza ndi magawo a maphunziro",
-    "protectedOtherCoursesControl": "Kulowa nawo maphunziro ena"
+    "protectedOtherCoursesControl": "Kulowa nawo maphunziro ena",
+    "graduatedNextCanDo": "Pitani ku {canDo} yanu yotsatira"
 }

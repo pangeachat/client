@@ -10957,7 +10957,7 @@
     "protectedRefusedMessages": "Váš učiteľ vypol správy.",
     "protectedRefusedCalls": "Váš učiteľ vypol hovory.",
     "protectedRefusedCourseChats": "Váš učiteľ vypol chaty a stretnutia v kurze.",
-    "courseChatsTurnedOff": "Váš učiteľ momentálne vypol chaty v kurze. Znova sa zapnú, keď ich učiteľ zapne alebo keď úspešne ukončíte kurz.",
+    "courseChatsTurnedOff": "Váš učiteľ vypol konverzácie kurzu. Zostanú zamknuté, kým ich učiteľ nezapne alebo kým kurz neabsolvujete.",
     "protectedRefusedTheirMessages": "Učiteľ tejto osoby vypol správy.",
     "protectedRefusedTheirCalls": "Učiteľ tejto osoby vypol hovory.",
     "protectedRefusedTheirCourseChats": "Učiteľ tejto osoby vypol chaty a stretnutia v kurze.",
@@ -10973,5 +10973,6 @@
     "protectedInCourse": "V tomto kurze",
     "protectedOutsideCourse": "Mimo tohto kurzu",
     "protectedCourseChatsControl": "Konverzácie a lekcie kurzu",
-    "protectedOtherCoursesControl": "Pridávanie sa k ďalším kurzom"
+    "protectedOtherCoursesControl": "Pridávanie sa k ďalším kurzom",
+    "graduatedNextCanDo": "Prejsť na ďalší {canDo}"
 }

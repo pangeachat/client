@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Nofaranan'ny mpampianatra anao ny hafatra.",
     "protectedRefusedCalls": "Nofaranan'ny mpampianatra anao ny antso.",
     "protectedRefusedCourseChats": "Nofaranan'ny mpampianatra anao ny resaka sy ny fotoam-pianarana.",
-    "courseChatsTurnedOff": "Nofaranan'ny mpampianatra anao ny resaka amin'izao fotoana izao. Hiverina izany rehefa velomin'ny mpampianatra anao na rehefa mahazo diplaoma ianao.",
+    "courseChatsTurnedOff": "Novonoin'ny mpampianatra anao ny resaka ao amin'ny fianarana. Mihidy izy ireo mandra-pamelon'ny mpampianatra azy indray na mandra-pahavitanao ny fianarana.",
     "protectedRefusedTheirMessages": "Nofaranan'ny mpampianatry ity olona ity ny hafatra.",
     "protectedRefusedTheirCalls": "Nofaranan'ny mpampianatry ity olona ity ny antso.",
     "protectedRefusedTheirCourseChats": "Nofaranan'ny mpampianatry ity olona ity ny resaka sy ny fotoam-pianarana.",
@@ -2556,5 +2556,6 @@
     "protectedInCourse": "Amin'ity fianarana ity",
     "protectedOutsideCourse": "Ivelan'ity fianarana ity",
     "protectedCourseChatsControl": "Resaka sy fotoam-pianarana",
-    "protectedOtherCoursesControl": "Fidirana amin'ny fianarana hafa"
+    "protectedOtherCoursesControl": "Fidirana amin'ny fianarana hafa",
+    "graduatedNextCanDo": "Mandehana any amin'ny {canDo} manaraka"
 }

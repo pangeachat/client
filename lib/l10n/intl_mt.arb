@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "L-għalliem tiegħek iddiżattiva l-messaġġi.",
     "protectedRefusedCalls": "L-għalliem tiegħek iddiżattiva s-sejħiet.",
     "protectedRefusedCourseChats": "L-għalliem tiegħek iddiżattiva ċ-chats u s-sessjonijiet tal-kors.",
-    "courseChatsTurnedOff": "L-għalliem tiegħek iddiżattiva ċ-chats tal-kors għalissa. Dawn jerġgħu jidhru meta l-għalliem tiegħek jerġa' jattivahom jew meta tiggradwa.",
+    "courseChatsTurnedOff": "L-għalliem tiegħek tefa' ċ-chats tal-kors. Huma msakkra sakemm l-għalliem jerġa' jixgħelhom jew tiggradwa.",
     "protectedRefusedTheirMessages": "L-għalliem ta' din il-persuna iddiżattiva l-messaġġi.",
     "protectedRefusedTheirCalls": "L-għalliem ta' din il-persuna iddiżattiva s-sejħiet.",
     "protectedRefusedTheirCourseChats": "L-għalliem ta' din il-persuna iddiżattiva ċ-chats u s-sessjonijiet tal-kors.",
@@ -2556,5 +2556,6 @@
     "protectedInCourse": "F'dan il-kors",
     "protectedOutsideCourse": "Barra minn dan il-kors",
     "protectedCourseChatsControl": "Chats u sessjonijiet tal-kors",
-    "protectedOtherCoursesControl": "Tingħaqad ma' korsijiet oħra"
+    "protectedOtherCoursesControl": "Tingħaqad ma' korsijiet oħra",
+    "graduatedNextCanDo": "Mur għall-{canDo} li jmiss"
 }

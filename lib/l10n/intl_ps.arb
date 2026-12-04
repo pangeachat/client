@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "ستاسو ښوونکي پیغامونه بند کړي دي.",
     "protectedRefusedCalls": "ستاسو ښوونکي زنګونه بند کړي دي.",
     "protectedRefusedCourseChats": "ستاسو ښوونکي د کورس چټونه او سیشنونه بند کړي دي.",
-    "courseChatsTurnedOff": "ستاسو ښوونکي د اوس لپاره د کورس چټونه بند کړي دي. دا به هغه وخت بیرته راشي کله چې ستاسو ښوونکی یې فعال کړي یا تاسو فارغ شئ.",
+    "courseChatsTurnedOff": "ستاسو ښوونکي د کورس چیټونه بند کړي دي. تر هغه چې ښوونکی یې بیا چالان کړي یا تاسو فارغ شئ، تړل پاتې کیږي.",
     "protectedRefusedTheirMessages": "د دې کس ښوونکي پیغامونه بند کړي دي.",
     "protectedRefusedTheirCalls": "د دې کس ښوونکي زنګونه بند کړي دي.",
     "protectedRefusedTheirCourseChats": "د دې کس ښوونکي د کورس چټونه او سیشنونه بند کړي دي.",
@@ -2556,5 +2556,6 @@
     "protectedInCourse": "په دې کورس کې",
     "protectedOutsideCourse": "له دې کورس بهر",
     "protectedCourseChatsControl": "د کورس چیټونه او غونډې",
-    "protectedOtherCoursesControl": "په نورو کورسونو کې ګډون"
+    "protectedOtherCoursesControl": "په نورو کورسونو کې ګډون",
+    "graduatedNextCanDo": "خپل راتلونکي {canDo} ته لاړ شئ"
 }

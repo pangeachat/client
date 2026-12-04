@@ -10506,7 +10506,7 @@
     "protectedRefusedMessages": "Váš učitel vypnul zprávy.",
     "protectedRefusedCalls": "Váš učitel vypnul hovory.",
     "protectedRefusedCourseChats": "Váš učitel vypnul chaty a lekce kurzu.",
-    "courseChatsTurnedOff": "Váš učitel prozatím vypnul chaty kurzu. Znovu se objeví, až je učitel zapne nebo až kurz dokončíte.",
+    "courseChatsTurnedOff": "Váš učitel vypnul konverzace kurzu. Zůstanou zamčené, dokud je učitel nezapne nebo dokud kurz neabsolvujete.",
     "protectedRefusedTheirMessages": "Učitel této osoby vypnul zprávy.",
     "protectedRefusedTheirCalls": "Učitel této osoby vypnul hovory.",
     "protectedRefusedTheirCourseChats": "Učitel této osoby vypnul chaty a lekce kurzu.",
@@ -10522,5 +10522,6 @@
     "protectedInCourse": "V tomto kurzu",
     "protectedOutsideCourse": "Mimo tento kurz",
     "protectedCourseChatsControl": "Konverzace a lekce kurzu",
-    "protectedOtherCoursesControl": "Připojování k dalším kurzům"
+    "protectedOtherCoursesControl": "Připojování k dalším kurzům",
+    "graduatedNextCanDo": "Přejít na další {canDo}"
 }

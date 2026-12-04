@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Мугалимиңиз билдирүүлөрдү өчүрдү.",
     "protectedRefusedCalls": "Мугалимиңиз чалууларды өчүрдү.",
     "protectedRefusedCourseChats": "Мугалимиңиз курс чаттарын жана сессияларын өчүрдү.",
-    "courseChatsTurnedOff": "Мугалимиңиз азырынча курс чаттарын өчүрдү. Алар мугалимиңиз күйгүзгөндө же сиз бүтүргөндө кайра келет.",
+    "courseChatsTurnedOff": "Мугалимиңиз курстун чаттарын өчүрдү. Мугалимиңиз аларды күйгүзмөйүнчө же сиз курсту бүтүрмөйүнчө алар кулпуланган бойдон калат.",
     "protectedRefusedTheirMessages": "Бул адамдын мугалими билдирүүлөрдү өчүрдү.",
     "protectedRefusedTheirCalls": "Бул адамдын мугалими чалууларды өчүрдү.",
     "protectedRefusedTheirCourseChats": "Бул адамдын мугалими курс чаттарын жана сессияларын өчүрдү.",
@@ -2556,5 +2556,6 @@
     "protectedInCourse": "Бул курста",
     "protectedOutsideCourse": "Бул курстан тышкары",
     "protectedCourseChatsControl": "Курстун чаттары жана сессиялары",
-    "protectedOtherCoursesControl": "Башка курстарга кошулуу"
+    "protectedOtherCoursesControl": "Башка курстарга кошулуу",
+    "graduatedNextCanDo": "Кийинки {canDo} максатыңызга өтүү"
 }

@@ -10912,7 +10912,7 @@
     "protectedRefusedMessages": "თქვენმა მასწავლებელმა გამორთო შეტყობინებები.",
     "protectedRefusedCalls": "თქვენმა მასწავლებელმა გამორთო ზარები.",
     "protectedRefusedCourseChats": "თქვენმა მასწავლებელმა გამორთო კურსის ჩეთები და სესიები.",
-    "courseChatsTurnedOff": "თქვენმა მასწავლებელმა დროებით გამორთო კურსის ჩეთები. ისინი ხელმისაწვდომი გახდება, როცა თქვენი მასწავლებელი ჩართავს მათ ან თქვენ დაამთავრებთ კურსს.",
+    "courseChatsTurnedOff": "თქვენმა მასწავლებელმა კურსის ჩატები გამორთო. ისინი დაბლოკილია, სანამ მასწავლებელი არ ჩართავს მათ ან თქვენ არ დაასრულებთ კურსს.",
     "protectedRefusedTheirMessages": "ამ ადამიანის მასწავლებელმა გამორთო შეტყობინებები.",
     "protectedRefusedTheirCalls": "ამ ადამიანის მასწავლებელმა გამორთო ზარები.",
     "protectedRefusedTheirCourseChats": "ამ ადამიანის მასწავლებელმა გამორთო კურსის ჩეთები და სესიები.",
@@ -10928,5 +10928,6 @@
     "protectedInCourse": "ამ კურსში",
     "protectedOutsideCourse": "ამ კურსის გარეთ",
     "protectedCourseChatsControl": "კურსის ჩატები და სესიები",
-    "protectedOtherCoursesControl": "სხვა კურსებში გაწევრიანება"
+    "protectedOtherCoursesControl": "სხვა კურსებში გაწევრიანება",
+    "graduatedNextCanDo": "გადადით შემდეგ {canDo}-ზე"
 }

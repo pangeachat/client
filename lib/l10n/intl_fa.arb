@@ -10103,7 +10103,7 @@
     "protectedRefusedMessages": "معلم شما پیام‌ها را غیرفعال کرده است.",
     "protectedRefusedCalls": "معلم شما تماس‌ها را غیرفعال کرده است.",
     "protectedRefusedCourseChats": "معلم شما چت‌ها و جلسات دوره را غیرفعال کرده است.",
-    "courseChatsTurnedOff": "معلم شما فعلاً چت‌های دوره را غیرفعال کرده است. وقتی معلم آن‌ها را فعال کند یا شما فارغ‌التحصیل شوید، دوباره فعال خواهند شد.",
+    "courseChatsTurnedOff": "معلم شما گفتگوهای دوره را خاموش کرده است. تا وقتی معلمتان آن‌ها را روشن کند یا شما فارغ‌التحصیل شوید، قفل می‌مانند.",
     "protectedRefusedTheirMessages": "معلم این شخص پیام‌ها را غیرفعال کرده است.",
     "protectedRefusedTheirCalls": "معلم این شخص تماس‌ها را غیرفعال کرده است.",
     "protectedRefusedTheirCourseChats": "معلم این شخص چت‌ها و جلسات دوره را غیرفعال کرده است.",
@@ -10119,5 +10119,6 @@
     "protectedInCourse": "در این دوره",
     "protectedOutsideCourse": "خارج از این دوره",
     "protectedCourseChatsControl": "گفتگوها و جلسه‌های دوره",
-    "protectedOtherCoursesControl": "پیوستن به دوره‌های دیگر"
+    "protectedOtherCoursesControl": "پیوستن به دوره‌های دیگر",
+    "graduatedNextCanDo": "رفتن به {canDo} بعدی"
 }

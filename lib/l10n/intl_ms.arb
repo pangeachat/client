@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Guru anda telah mematikan mesej.",
     "protectedRefusedCalls": "Guru anda telah mematikan panggilan.",
     "protectedRefusedCourseChats": "Guru anda telah mematikan sembang dan sesi kursus.",
-    "courseChatsTurnedOff": "Guru anda telah mematikan sembang kursus buat masa ini. Ia akan kembali apabila guru anda menghidupkannya atau anda tamat pengajian.",
+    "courseChatsTurnedOff": "Guru anda telah mematikan sembang kursus. Ia dikunci sehingga guru anda menghidupkannya semula atau anda tamat.",
     "protectedRefusedTheirMessages": "Guru individu ini telah mematikan mesej.",
     "protectedRefusedTheirCalls": "Guru individu ini telah mematikan panggilan.",
     "protectedRefusedTheirCourseChats": "Guru individu ini telah mematikan sembang dan sesi kursus.",
@@ -2556,5 +2556,6 @@
     "protectedInCourse": "Dalam kursus ini",
     "protectedOutsideCourse": "Di luar kursus ini",
     "protectedCourseChatsControl": "Sembang dan sesi kursus",
-    "protectedOtherCoursesControl": "Menyertai kursus lain"
+    "protectedOtherCoursesControl": "Menyertai kursus lain",
+    "graduatedNextCanDo": "Pergi ke {canDo} seterusnya"
 }

@@ -10957,7 +10957,7 @@
     "protectedRefusedMessages": "Vaš učitelj je izklopil sporočila.",
     "protectedRefusedCalls": "Vaš učitelj je izklopil klice.",
     "protectedRefusedCourseChats": "Vaš učitelj je izklopil klepete in seje tečaja.",
-    "courseChatsTurnedOff": "Vaš učitelj je za zdaj izklopil klepete tečaja. Ponovno bodo na voljo, ko jih bo učitelj vklopil ali ko boste diplomirali.",
+    "courseChatsTurnedOff": "Vaš učitelj je izklopil klepete tečaja. Zaklenjeni so, dokler jih učitelj ne vklopi ali dokler ne zaključite tečaja.",
     "protectedRefusedTheirMessages": "Učitelj te osebe je izklopil sporočila.",
     "protectedRefusedTheirCalls": "Učitelj te osebe je izklopil klice.",
     "protectedRefusedTheirCourseChats": "Učitelj te osebe je izklopil klepete in seje tečaja.",
@@ -10973,5 +10973,6 @@
     "protectedInCourse": "V tem tečaju",
     "protectedOutsideCourse": "Zunaj tega tečaja",
     "protectedCourseChatsControl": "Klepeti in seje tečaja",
-    "protectedOtherCoursesControl": "Pridruževanje drugim tečajem"
+    "protectedOtherCoursesControl": "Pridruževanje drugim tečajem",
+    "graduatedNextCanDo": "Pojdi na naslednji {canDo}"
 }

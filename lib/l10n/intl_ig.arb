@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Onye nkuzi gị agbanyụọla ozi.",
     "protectedRefusedCalls": "Onye nkuzi gị agbanyụọla oku.",
     "protectedRefusedCourseChats": "Onye nkuzi gị agbanyụọla nkata na nnọkọ ọmụmụ ihe.",
-    "courseChatsTurnedOff": "Onye nkuzi gị agbanyụọla nkata ọmụmụ ihe ugbu a. Ha ga-alọghachi mgbe onye nkuzi gị gbanyere ha ma ọ bụ mgbe ị gụchara akwụkwọ.",
+    "courseChatsTurnedOff": "Onye nkuzi gị agbanyụọla mkparịta ụka usoro ọmụmụ. Ha ka akpọchiri ruo mgbe onye nkuzi gị gbanyere ha ma ọ bụ ị gụchaa.",
     "protectedRefusedTheirMessages": "Onye nkuzi onye a agbanyụọla ozi.",
     "protectedRefusedTheirCalls": "Onye nkuzi onye a agbanyụọla oku.",
     "protectedRefusedTheirCourseChats": "Onye nkuzi onye a agbanyụọla nkata na nnọkọ ọmụmụ ihe.",
@@ -2556,5 +2556,6 @@
     "protectedInCourse": "N'usoro ọmụmụ a",
     "protectedOutsideCourse": "N'èzí usoro ọmụmụ a",
     "protectedCourseChatsControl": "Mkparịta ụka na nnọkọ usoro ọmụmụ",
-    "protectedOtherCoursesControl": "Isonye na usoro ọmụmụ ndị ọzọ"
+    "protectedOtherCoursesControl": "Isonye na usoro ọmụmụ ndị ọzọ",
+    "graduatedNextCanDo": "Gaa na {canDo} gị ọzọ"
 }

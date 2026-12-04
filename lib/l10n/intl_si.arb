@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "ඔබේ ගුරුවරයා පණිවිඩ අක්‍රිය කර ඇත.",
     "protectedRefusedCalls": "ඔබේ ගුරුවරයා ඇමතුම් අක්‍රිය කර ඇත.",
     "protectedRefusedCourseChats": "ඔබේ ගුරුවරයා පාඨමාලා කතාබස් සහ සැසි අක්‍රිය කර ඇත.",
-    "courseChatsTurnedOff": "ඔබේ ගුරුවරයා දැනට පාඨමාලා කතාබස් අක්‍රිය කර ඇත. ඔබේ ගුරුවරයා ඒවා ක්‍රියාත්මක කළ විට හෝ ඔබ උපාධිය ලැබූ විට ඒවා නැවත පැමිණෙනු ඇත.",
+    "courseChatsTurnedOff": "ඔබේ ගුරුවරයා පාඨමාලා කතාබස් අක්‍රිය කර ඇත. ගුරුවරයා ඒවා සක්‍රිය කරන තුරු හෝ ඔබ පාඨමාලාව අවසන් කරන තුරු ඒවා අගුළු දමා ඇත.",
     "protectedRefusedTheirMessages": "මෙම පුද්ගලයාගේ ගුරුවරයා පණිවිඩ අක්‍රිය කර ඇත.",
     "protectedRefusedTheirCalls": "මෙම පුද්ගලයාගේ ගුරුවරයා ඇමතුම් අක්‍රිය කර ඇත.",
     "protectedRefusedTheirCourseChats": "මෙම පුද්ගලයාගේ ගුරුවරයා පාඨමාලා කතාබස් සහ සැසි අක්‍රිය කර ඇත.",
@@ -2556,5 +2556,6 @@
     "protectedInCourse": "මෙම පාඨමාලාවේ",
     "protectedOutsideCourse": "මෙම පාඨමාලාවෙන් පිටත",
     "protectedCourseChatsControl": "පාඨමාලා කතාබස් සහ සැසි",
-    "protectedOtherCoursesControl": "වෙනත් පාඨමාලාවලට එක්වීම"
+    "protectedOtherCoursesControl": "වෙනත් පාඨමාලාවලට එක්වීම",
+    "graduatedNextCanDo": "ඔබේ ඊළඟ {canDo} වෙත යන්න"
 }

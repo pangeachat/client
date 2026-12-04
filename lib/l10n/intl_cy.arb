@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Mae eich athro wedi diffodd negeseuon.",
     "protectedRefusedCalls": "Mae eich athro wedi diffodd galwadau.",
     "protectedRefusedCourseChats": "Mae eich athro wedi diffodd sgyrsiau a sesiynau cwrs.",
-    "courseChatsTurnedOff": "Mae eich athro wedi diffodd sgyrsiau cwrs am y tro. Byddant yn dod yn ôl pan fydd eich athro yn eu troi ymlaen neu pan fyddwch chi'n graddio.",
+    "courseChatsTurnedOff": "Mae eich athro wedi diffodd sgyrsiau'r cwrs. Maen nhw wedi'u cloi nes bydd eich athro'n eu troi ymlaen neu nes byddwch chi'n graddio.",
     "protectedRefusedTheirMessages": "Mae athro'r person hwn wedi diffodd negeseuon.",
     "protectedRefusedTheirCalls": "Mae athro'r person hwn wedi diffodd galwadau.",
     "protectedRefusedTheirCourseChats": "Mae athro'r person hwn wedi diffodd sgyrsiau a sesiynau cwrs.",
@@ -2556,5 +2556,6 @@
     "protectedInCourse": "Yn y cwrs hwn",
     "protectedOutsideCourse": "Y tu allan i'r cwrs hwn",
     "protectedCourseChatsControl": "Sgyrsiau a sesiynau'r cwrs",
-    "protectedOtherCoursesControl": "Ymuno â chyrsiau eraill"
+    "protectedOtherCoursesControl": "Ymuno â chyrsiau eraill",
+    "graduatedNextCanDo": "Ewch i'ch {canDo} nesaf"
 }

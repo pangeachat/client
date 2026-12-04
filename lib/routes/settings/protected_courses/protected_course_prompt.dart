@@ -110,8 +110,8 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
     final userId = client.userID!;
     final status = ProtectedCourseStatusStore.instance.statusOf(userId);
     if (status == null) return;
-    // Read from the state, not from the leaves the turn-off made, so a turn-off
-    // that happened while the app was closed is told too.
+    // Read from the controls, not from any room event, so a turn-off that
+    // happened while the app was closed is told too.
     if (status.courseChatsAllowed == false && status.managedBy.isNotEmpty) {
       _courseChatsTurnedOff();
     } else if (status.courseChatsAllowed == true || status.managedBy.isEmpty) {
@@ -147,8 +147,8 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
 
   final List<Future<void> Function()> _steps = [];
 
-  /// Once per turn-off: the teacher's turn-off takes the student out of the
-  /// course's chats, and they are told once. Marked told only as the dialog
+  /// Once per turn-off: the teacher's turn-off locks the course's chats,
+  /// which the student stays in, and they are told once. Marked told only as the dialog
   /// opens, so an app closed while it waited tells them next time.
   Future<void> _courseChatsTurnedOff() async {
     final userId = _client?.userID;

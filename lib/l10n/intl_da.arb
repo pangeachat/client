@@ -10932,7 +10932,7 @@
     "protectedRefusedMessages": "Din lærer har slået beskeder fra.",
     "protectedRefusedCalls": "Din lærer har slået opkald fra.",
     "protectedRefusedCourseChats": "Din lærer har slået kursuschats og sessioner fra.",
-    "courseChatsTurnedOff": "Din lærer har slået kursuschats fra for nu. De kommer tilbage, når din lærer slår dem til, eller du er færdiguddannet.",
+    "courseChatsTurnedOff": "Din lærer har slået kursuschats fra. De er låst, indtil din lærer slår dem til, eller du afslutter kurset.",
     "protectedRefusedTheirMessages": "Denne persons lærer har slået beskeder fra.",
     "protectedRefusedTheirCalls": "Denne persons lærer har slået opkald fra.",
     "protectedRefusedTheirCourseChats": "Denne persons lærer har slået kursuschats og sessioner fra.",
@@ -10948,5 +10948,6 @@
     "protectedInCourse": "I dette kursus",
     "protectedOutsideCourse": "Uden for dette kursus",
     "protectedCourseChatsControl": "Kursuschats og sessioner",
-    "protectedOtherCoursesControl": "Deltage i andre kurser"
+    "protectedOtherCoursesControl": "Deltage i andre kurser",
+    "graduatedNextCanDo": "Gå til dit næste {canDo}"
 }

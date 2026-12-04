@@ -10313,7 +10313,7 @@
     "protectedRefusedMessages": "Öğretmeniniz mesajları kapattı.",
     "protectedRefusedCalls": "Öğretmeniniz aramaları kapattı.",
     "protectedRefusedCourseChats": "Öğretmeniniz kurs sohbetlerini ve oturumlarını kapattı.",
-    "courseChatsTurnedOff": "Öğretmeniniz şimdilik kurs sohbetlerini kapattı. Öğretmeniniz açtığında veya mezun olduğunuzda geri gelecekler.",
+    "courseChatsTurnedOff": "Öğretmenin kurs sohbetlerini kapattı. Öğretmenin onları açana ya da sen mezun olana kadar kilitli kalacaklar.",
     "protectedRefusedTheirMessages": "Bu kişinin öğretmeni mesajları kapattı.",
     "protectedRefusedTheirCalls": "Bu kişinin öğretmeni aramaları kapattı.",
     "protectedRefusedTheirCourseChats": "Bu kişinin öğretmeni kurs sohbetlerini ve oturumlarını kapattı.",
@@ -10329,5 +10329,6 @@
     "protectedInCourse": "Bu kursta",
     "protectedOutsideCourse": "Bu kursun dışında",
     "protectedCourseChatsControl": "Kurs sohbetleri ve oturumları",
-    "protectedOtherCoursesControl": "Diğer kurslara katılma"
+    "protectedOtherCoursesControl": "Diğer kurslara katılma",
+    "graduatedNextCanDo": "Sonraki {canDo} hedefine geç"
 }

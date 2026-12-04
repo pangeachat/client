@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "သင့်ဆရာက မက်ဆေ့ချ်ပို့ခြင်းကို ပိတ်ထားပါတယ်။",
     "protectedRefusedCalls": "သင့်ဆရာက ဖုန်းခေါ်ဆိုခြင်းကို ပိတ်ထားပါတယ်။",
     "protectedRefusedCourseChats": "သင့်ဆရာက သင်တန်းချတ်များနှင့် စက်ရှင်များကို ပိတ်ထားပါတယ်။",
-    "courseChatsTurnedOff": "သင့်ဆရာက သင်တန်းချတ်များကို ခဏပိတ်ထားပါတယ်။ သင့်ဆရာက ပြန်ဖွင့်လိုက်တာနဲ့ ဒါမှမဟုတ် သင်ဘွဲ့ရသွားတာနဲ့ ပြန်ပေါ်လာပါလိမ့်မယ်။",
+    "courseChatsTurnedOff": "သင့်ဆရာက သင်တန်းချတ်များကို ပိတ်ထားသည်။ ဆရာက ပြန်ဖွင့်သည်အထိ သို့မဟုတ် သင်ပြီးဆုံးသည်အထိ ၎င်းတို့ကို သော့ခတ်ထားမည်။",
     "protectedRefusedTheirMessages": "ဒီလူရဲ့ဆရာက မက်ဆေ့ချ်ပို့ခြင်းကို ပိတ်ထားပါတယ်။",
     "protectedRefusedTheirCalls": "ဒီလူရဲ့ဆရာက ဖုန်းခေါ်ဆိုခြင်းကို ပိတ်ထားပါတယ်။",
     "protectedRefusedTheirCourseChats": "ဒီလူရဲ့ဆရာက သင်တန်းချတ်များနှင့် စက်ရှင်များကို ပိတ်ထားပါတယ်။",
@@ -2556,5 +2556,6 @@
     "protectedInCourse": "ဤသင်တန်းတွင်",
     "protectedOutsideCourse": "ဤသင်တန်းပြင်ပတွင်",
     "protectedCourseChatsControl": "သင်တန်းချတ်များနှင့် အစည်းအဝေးများ",
-    "protectedOtherCoursesControl": "အခြားသင်တန်းများသို့ ဝင်ရောက်ခြင်း"
+    "protectedOtherCoursesControl": "အခြားသင်တန်းများသို့ ဝင်ရောက်ခြင်း",
+    "graduatedNextCanDo": "သင့်နောက်ထပ် {canDo} သို့ သွားပါ"
 }

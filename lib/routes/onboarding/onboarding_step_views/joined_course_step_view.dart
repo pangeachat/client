@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/courses/course_info_chip_widget.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_step_views/onboarding_forward_button.dart';
@@ -37,6 +36,7 @@ class JoinedCourseStepView extends StatelessWidget {
     final theme = Theme.of(context);
     final coursePlan = step.state.joinedCoursePlan;
     final room = _room;
+    final hasTeacher = room?.nonBotRoomAdminsLocal.isNotEmpty ?? false;
 
     return Column(
       spacing: 32.0,
@@ -57,7 +57,30 @@ class JoinedCourseStepView extends StatelessWidget {
                       ),
                     ),
                   ),
-                  if (room != null) _TeacherCard(room: room),
+                  if (hasTeacher)
+                    Padding(
+                      padding: EdgeInsetsGeometry.symmetric(horizontal: 16.0),
+                      child: Container(
+                        padding: EdgeInsets.all(10.0),
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: theme.colorScheme.primaryContainer,
+                            width: 2,
+                          ),
+                          borderRadius: BorderRadius.circular(16.0),
+                        ),
+                        // "Your teacher", naming no one: a course can have
+                        // several teachers and the first admin here need not
+                        // be the one who invited the student (owner, 2026-10-28).
+                        child: Row(
+                          spacing: 12.0,
+                          children: [
+                            const Icon(Icons.school_outlined, size: 40),
+                            Text(L10n.of(context).yourTeacher),
+                          ],
+                        ),
+                      ),
+                    ),
                   if (room != null || coursePlan != null)
                     Padding(
                       padding: EdgeInsetsGeometry.symmetric(horizontal: 16.0),
@@ -91,14 +114,11 @@ class JoinedCourseStepView extends StatelessWidget {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        // The course's own name, which its
-                                        // teacher chose, before the plan's
-                                        // title it was built from.
                                         Text(
-                                          room?.getLocalizedDisplayname(
+                                          coursePlan?.title ??
+                                              room?.getLocalizedDisplayname(
                                                 MatrixLocals(L10n.of(context)),
                                               ) ??
-                                              coursePlan?.title ??
                                               '',
                                           maxLines: 3,
                                           overflow: TextOverflow.ellipsis,
@@ -143,68 +163,6 @@ class JoinedCourseStepView extends StatelessWidget {
               : step.lastStepText(L10n.of(context)),
         ),
       ],
-    );
-  }
-}
-
-/// "Your teacher", once the course's admins are known: the joined course's
-/// member list is usually not loaded yet when this page opens, so it is
-/// asked for rather than read from what is loaded.
-class _TeacherCard extends StatefulWidget {
-  final Room room;
-
-  const _TeacherCard({required this.room});
-
-  @override
-  State<_TeacherCard> createState() => _TeacherCardState();
-}
-
-class _TeacherCardState extends State<_TeacherCard> {
-  late final Future<bool> _hasTeacher = _load();
-
-  Future<bool> _load() async {
-    if (widget.room.nonBotRoomAdminsLocal.isNotEmpty) return true;
-    try {
-      return (await widget.room.nonBotRoomAdmins).isNotEmpty;
-    } catch (e, s) {
-      // The card is informational: left out without the members, and the
-      // failure is reported.
-      ErrorHandler.logError(e: e, s: s, data: {'room_id': widget.room.id});
-      return false;
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return FutureBuilder<bool>(
-      future: _hasTeacher,
-      builder: (context, snapshot) {
-        if (snapshot.data != true) return const SizedBox.shrink();
-        return Padding(
-          padding: EdgeInsetsGeometry.symmetric(horizontal: 16.0),
-          child: Container(
-            padding: EdgeInsets.all(10.0),
-            decoration: BoxDecoration(
-              border: Border.all(
-                color: theme.colorScheme.primaryContainer,
-                width: 2,
-              ),
-              borderRadius: BorderRadius.circular(16.0),
-            ),
-            // "Your teacher", naming no one: a course can have several
-            // teachers and the first admin here need not be the one who
-            // invited the student (owner, 2026-10-28).
-            child: Row(
-              spacing: 12.0,
-              children: [
-                const Icon(Icons.school_outlined, size: 40),
-                Text(L10n.of(context).yourTeacher),
-              ],
-            ),
-          ),
-        );
-      },
     );
   }
 }

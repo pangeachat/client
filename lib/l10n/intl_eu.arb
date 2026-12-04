@@ -10015,7 +10015,7 @@
     "protectedRefusedMessages": "Zure irakasleak mezuak desgaitu ditu.",
     "protectedRefusedCalls": "Zure irakasleak deiak desgaitu ditu.",
     "protectedRefusedCourseChats": "Zure irakasleak ikastaro-txatak eta saioak desgaitu ditu.",
-    "courseChatsTurnedOff": "Zure irakasleak ikastaro-txatak desgaitu ditu oraingoz. Itzuli egingo dira zure irakasleak aktibatzen dituenean edo zuk graduatzen zarenean.",
+    "courseChatsTurnedOff": "Zure irakasleak ikastaroko txatak desaktibatu ditu. Blokeatuta daude irakasleak aktibatu arte edo ikastaroa amaitu arte.",
     "protectedRefusedTheirMessages": "Pertsona honen irakasleak mezuak desgaitu ditu.",
     "protectedRefusedTheirCalls": "Pertsona honen irakasleak deiak desgaitu ditu.",
     "protectedRefusedTheirCourseChats": "Pertsona honen irakasleak ikastaro-txatak eta saioak desgaitu ditu.",
@@ -10031,5 +10031,6 @@
     "protectedInCourse": "Ikastaro honetan",
     "protectedOutsideCourse": "Ikastaro honetatik kanpo",
     "protectedCourseChatsControl": "Ikastaroko txatak eta saioak",
-    "protectedOtherCoursesControl": "Beste ikastaro batzuetan sartzea"
+    "protectedOtherCoursesControl": "Beste ikastaro batzuetan sartzea",
+    "graduatedNextCanDo": "Joan hurrengo {canDo}-ra"
 }

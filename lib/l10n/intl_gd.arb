@@ -2540,7 +2540,7 @@
     "protectedRefusedMessages": "Tha do thidsear air teachdaireachdan a chur dheth.",
     "protectedRefusedCalls": "Tha do thidsear air gairmean a chur dheth.",
     "protectedRefusedCourseChats": "Tha do thidsear air cabadaich is seiseanan cùrsa a chur dheth.",
-    "courseChatsTurnedOff": "Tha do thidsear air cabadaich cùrsa a chur dheth an-dràsta. Thig iad air ais nuair a thionndaidheas do thidsear air iad no nuair a cheumnaicheas tu.",
+    "courseChatsTurnedOff": "Chuir an tidsear agad dheth còmhraidhean a' chùrsa. Tha iad glaiste gus an cuir an tidsear agad air iad no gus an ceumnaich thu.",
     "protectedRefusedTheirMessages": "Tha tidsear an neach seo air teachdaireachdan a chur dheth.",
     "protectedRefusedTheirCalls": "Tha tidsear an neach seo air gairmean a chur dheth.",
     "protectedRefusedTheirCourseChats": "Tha tidsear an neach seo air cabadaich is seiseanan cùrsa a chur dheth.",
@@ -2556,5 +2556,6 @@
     "protectedInCourse": "Sa chùrsa seo",
     "protectedOutsideCourse": "Taobh a-muigh a' chùrsa seo",
     "protectedCourseChatsControl": "Còmhraidhean is seiseanan a' chùrsa",
-    "protectedOtherCoursesControl": "A dhol an sàs ann an cùrsaichean eile"
+    "protectedOtherCoursesControl": "A dhol an sàs ann an cùrsaichean eile",
+    "graduatedNextCanDo": "Rach dhan ath {canDo} agad"
 }

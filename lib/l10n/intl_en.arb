@@ -6518,9 +6518,9 @@
     "@protectedRefusedCourseChats": {
         "description": "Shown when a Protected course's teacher has turned off taking part in the course's chats and activity sessions (the dashboard's 'Course chats and sessions' control)."
     },
-    "courseChatsTurnedOff": "Your teacher has turned off course chats for now. They'll come back when your teacher turns them on or you graduate.",
+    "courseChatsTurnedOff": "Your teacher has turned off course chats. They're locked until your teacher turns them on or you graduate.",
     "@courseChatsTurnedOff": {
-        "description": "Shown once when a managed student is taken out of their course's chats because the teacher turned off 'Course chats and sessions'."
+        "description": "Shown once when a managed student's teacher turns off 'Course chats and sessions': the student stays in the course's chats but cannot take part until it is turned on again or they graduate."
     },
     "protectedRefusedTheirMessages": "This person's teacher has turned off messages.",
     "@protectedRefusedTheirMessages": {
@@ -6605,5 +6605,14 @@
     "protectedOtherCoursesControl": "Joining other courses",
     "@protectedOtherCoursesControl": {
         "description": "A Protected course's control over browsing and joining other courses."
+    },
+    "graduatedNextCanDo": "Go to your next {canDo}",
+    "@graduatedNextCanDo": {
+        "description": "On the graduation notice: the button that opens the course the student graduated from, whose Can-Do card is their next Can-Do. canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
+        "placeholders": {
+            "canDo": {
+                "type": "String"
+            }
+        }
     }
 }

@@ -10530,7 +10530,7 @@
     "protectedRefusedMessages": "Din lärare har stängt av meddelanden.",
     "protectedRefusedCalls": "Din lärare har stängt av samtal.",
     "protectedRefusedCourseChats": "Din lärare har stängt av kurschattar och sessioner.",
-    "courseChatsTurnedOff": "Din lärare har stängt av kurschattar tills vidare. De kommer tillbaka när din lärare slår på dem eller när du tar examen.",
+    "courseChatsTurnedOff": "Din lärare har stängt av kurschattarna. De är låsta tills din lärare slår på dem igen eller du slutför kursen.",
     "protectedRefusedTheirMessages": "Den här personens lärare har stängt av meddelanden.",
     "protectedRefusedTheirCalls": "Den här personens lärare har stängt av samtal.",
     "protectedRefusedTheirCourseChats": "Den här personens lärare har stängt av kurschattar och sessioner.",
@@ -10546,5 +10546,6 @@
     "protectedInCourse": "I den här kursen",
     "protectedOutsideCourse": "Utanför den här kursen",
     "protectedCourseChatsControl": "Kurschattar och sessioner",
-    "protectedOtherCoursesControl": "Gå med i andra kurser"
+    "protectedOtherCoursesControl": "Gå med i andra kurser",
+    "graduatedNextCanDo": "Gå till ditt nästa {canDo}"
 }
