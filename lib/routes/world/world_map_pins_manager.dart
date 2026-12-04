@@ -516,8 +516,12 @@ class WorldMapPinsManager {
             return;
           }
           try {
+            // Live sessions only: the map derives joinable facts and
+            // nothing else from this read, and finished sessions (with their
+            // summaries) made it megabytes on every pass.
             courseSessions = await client.loadActivitySessionPreviews(
               courseSpaceIds,
+              live: true,
               l1Code: null,
             );
           } catch (e, s) {

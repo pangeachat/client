@@ -364,4 +364,72 @@ void main() {
       expect(summary.openRoleIds, isEmpty);
     });
   });
+
+  group('liveSessionsMissingFrom — a session the live map read dropped', () {
+    const ben = '@ben:pangea.chat';
+
+    RoomSummaryResponse session({
+      Map<String, String> members = const {ana: 'join'},
+      DateTime? finishedAt,
+    }) => RoomSummaryResponse(
+      membershipSummary: members,
+      activityId: 'act-1',
+      activityPlan: plan(2),
+      activityRoles: ActivityRolesModel({
+        'role_0': ActivityRoleModel(
+          id: 'role_0',
+          userId: ana,
+          finishedAt: finishedAt,
+        ),
+      }),
+    );
+
+    test('a live session the read no longer carries is missing', () {
+      final model = ActivitySessionSummariesModel({
+        '!open': session(),
+      }, activityId: 'act-1');
+      expect(model.liveSessionsMissingFrom({}), {'!open'});
+    });
+
+    test('a session the read still carries is not missing', () {
+      final model = ActivitySessionSummariesModel({
+        '!open': session(),
+      }, activityId: 'act-1');
+      expect(model.liveSessionsMissingFrom({'!open': session()}), isEmpty);
+    });
+
+    test('finished and abandoned sessions are expected to be left out', () {
+      final model = ActivitySessionSummariesModel({
+        '!done': session(finishedAt: DateTime(2026, 12, 1)),
+        '!empty': session(members: const {ana: 'leave'}),
+        '!bot-only': session(members: const {bot: 'join'}),
+      }, activityId: 'act-1');
+      expect(model.liveSessionsMissingFrom({}), isEmpty);
+    });
+
+    test('kept rooms (joined, invited, linked) are never missing', () {
+      final model = ActivitySessionSummariesModel({
+        '!mine': session(members: const {ben: 'join', ana: 'join'}),
+        '!open': session(),
+      }, activityId: 'act-1');
+      expect(model.liveSessionsMissingFrom({}, keep: (id) => id == '!mine'), {
+        '!open',
+      });
+    });
+
+    test("another activity's sessions are not this page's", () {
+      final other = RoomSummaryResponse(
+        membershipSummary: const {ana: 'join'},
+        activityId: 'act-2',
+        activityPlan: plan(2),
+        activityRoles: ActivityRolesModel({
+          'role_0': ActivityRoleModel(id: 'role_0', userId: ana),
+        }),
+      );
+      final model = ActivitySessionSummariesModel({
+        '!other': other,
+      }, activityId: 'act-1');
+      expect(model.liveSessionsMissingFrom({}), isEmpty);
+    });
+  });
 }
