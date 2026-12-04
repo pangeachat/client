@@ -231,17 +231,40 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   /// offered. Laid over the page's own read rather than replacing it:
   /// discovery leaves out sessions the learner has joined and the page's
   /// per-room extras.
+  ///
+  /// The map reads live sessions only, so a session that ends or empties
+  /// drops out of the cache instead of arriving in its new state. One this
+  /// page still shows as live is re-read here, the page's own read of this
+  /// activity, which answers it as it is now. Sessions the learner is in, and
+  /// the linked room, are not in the map's read and are left alone.
   void _onDiscoveredSessionsChanged() {
+    if (!mounted) return;
     final cached = DiscoveredSessionsCache.instance.forActivity(
       widget.activityId,
       course: _sessionScope,
     );
-    if (!mounted || cached == null) return;
-    setState(
-      () => _roomSummariesModel = _roomSummariesModel.withPreviews(cached),
+    final client = Matrix.of(context).client;
+    final gone = _roomSummariesModel.liveSessionsMissingFrom(
+      cached ?? const {},
+      keep: (id) =>
+          id == widget.roomId ||
+          client.getRoomById(id)?.membership == Membership.join ||
+          client.getRoomById(id)?.membership == Membership.invite,
     );
-    _maybeStartStartPageTutorials();
+    if (cached != null) {
+      setState(
+        () => _roomSummariesModel = _roomSummariesModel.withPreviews(cached),
+      );
+      _maybeStartStartPageTutorials();
+    }
+    if (gone.isNotEmpty && !_rereadingGoneSessions) {
+      _rereadingGoneSessions = true;
+      _loadSummary().whenComplete(() => _rereadingGoneSessions = false);
+    }
   }
+
+  /// A re-read for sessions the map's read dropped is under way.
+  bool _rereadingGoneSessions = false;
 
   @override
   void didUpdateWidget(covariant ActivitySessionStartPage oldWidget) {
