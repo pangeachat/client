@@ -123,8 +123,8 @@ class MemberStatsRow extends StatelessWidget {
         langCode.toUpperCase();
 
     // Scaled down rather than ellipsized: at large OS text sizes a count
-    // clipped to "…" tells the reader nothing, and this row sits in a
-    // fixed-height box it cannot grow.
+    // clipped to "…" tells the reader nothing, and this row sits in a card
+    // whose width it cannot grow.
     return FittedBox(
       fit: BoxFit.scaleDown,
       child: Row(

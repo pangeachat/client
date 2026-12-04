@@ -113,7 +113,10 @@ class WorldAnalyticsBarInternal extends StatelessWidget {
                 // Right-justified, up against the avatar — the pill and avatar
                 // read as one cluster at the bar's right end, like the web
                 // cluster's tight column.
-                child: Align(
+                child: FittedBox(
+                  // At large text sizes the pill can be wider than the room it
+                  // has (#9948). It shrinks, rather than cut off a count.
+                  fit: BoxFit.scaleDown,
                   alignment: Alignment.centerRight,
                   // The medal + XP-bordered pill are ONE unit, exactly like the web
                   // cluster rotated horizontal: the pill's frame IS the XP ring

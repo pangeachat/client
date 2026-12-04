@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import 'package:cached_network_image/cached_network_image.dart';
@@ -10,8 +12,10 @@ import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/whole_word_text.dart';
 import 'package:fluffychat/routes/home/class_code_dialog.dart';
 import 'package:fluffychat/routes/home/pangea_logo_svg.dart';
+import 'package:fluffychat/utils/text_scaler_extension.dart';
 
 class LoginOrSignupView extends StatefulWidget {
   const LoginOrSignupView({super.key});
@@ -22,6 +26,9 @@ class LoginOrSignupView extends StatefulWidget {
 
 class _LoginOrSignupViewState extends State<LoginOrSignupView> {
   static const _mobileRatioBreakpoint = 1.75;
+
+  /// The font size the app theme gives an [ElevatedButton].
+  static const _buttonFontSize = 16.0;
 
   final CarouselSliderController _carouselController =
       CarouselSliderController();
@@ -98,17 +105,20 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView> {
                   // height is left after the buttons, which are laid out at
                   // their natural size so they can never be pushed off screen.
                   Expanded(
-                    child: _LoginCarousel(
-                      isMobile: isMobile,
-                      imageUrls: imageUrls,
-                      labels: _labels,
-                      brandLine: L10n.of(context).learnLanguageWhileTexting,
-                      onPageChange: (index) {
-                        if (mounted) {
-                          setState(() => _currentIndex = index);
-                        }
-                      },
-                      controller: _carouselController,
+                    child: LayoutBuilder(
+                      builder: (context, constraints) => _LoginCarousel(
+                        isMobile: isMobile,
+                        maxHeight: constraints.maxHeight,
+                        imageUrls: imageUrls,
+                        labels: _labels,
+                        brandLine: L10n.of(context).learnLanguageWhileTexting,
+                        onPageChange: (index) {
+                          if (mounted) {
+                            setState(() => _currentIndex = index);
+                          }
+                        },
+                        controller: _carouselController,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 24.0),
@@ -133,11 +143,23 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView> {
                   const SizedBox(height: 24.0),
                   Center(
                     child: Container(
-                      constraints: const BoxConstraints(maxWidth: 300),
+                      // Grows with the buttons' text, so their labels keep to
+                      // one line for as long as the screen has room.
+                      constraints: BoxConstraints(
+                        maxWidth:
+                            300 *
+                            math.max(
+                              1.0,
+                              MediaQuery.textScalerOf(
+                                context,
+                              ).factorAt(_buttonFontSize),
+                            ),
+                      ),
                       child: Padding(
                         padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
                           spacing: 8.0,
                           children: [
                             ElevatedButton(
@@ -146,16 +168,11 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView> {
                                 backgroundColor: theme.colorScheme.primary,
                                 foregroundColor: theme.colorScheme.onPrimary,
                               ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    L10n.of(context).getStarted,
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ],
+                              child: WholeWordText(
+                                L10n.of(context).getStarted,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
                             ),
                             ElevatedButton(
@@ -165,16 +182,11 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView> {
                                     .withValues(alpha: 0.4),
                               ),
                               onPressed: () => context.go('/home/login'),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    L10n.of(context).loginToAccount,
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                ],
+                              child: WholeWordText(
+                                L10n.of(context).loginToAccount,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                           ],
@@ -198,12 +210,21 @@ class _LoginCarousel extends StatelessWidget {
   /// The strip grows past this when scaled text needs it, rather than clipping.
   static const double _headlineStripHeight = 64.0;
 
+  /// The wide layout's headline: one line, and the gap between it and the
+  /// image above.
+  static const double _wideHeadlineHeight = 30.0;
+  static const double _wideHeadlineGap = 24.0;
+
   /// Wide slides cap at the width where FluffyThemes switches to column mode,
   /// so this screen changes character at the same width as the rest of the app.
   static const double _wideSlideMaxWidth =
       FluffyThemes.columnWidth * 2 + FluffyThemes.navRailWidth;
 
   final bool isMobile;
+
+  /// The height there is for a slide. A headline that would need more of it
+  /// shrinks, rather than be cut off.
+  final double maxHeight;
   final List<String> imageUrls;
   final List<String?> labels;
 
@@ -215,6 +236,7 @@ class _LoginCarousel extends StatelessWidget {
 
   const _LoginCarousel({
     required this.isMobile,
+    required this.maxHeight,
     required this.imageUrls,
     required this.labels,
     required this.brandLine,
@@ -243,8 +265,12 @@ class _LoginCarousel extends StatelessWidget {
                     (index, imageUrl) => Column(
                       children: [
                         ConstrainedBox(
-                          constraints: const BoxConstraints(
+                          constraints: BoxConstraints(
                             minHeight: _headlineStripHeight,
+                            maxHeight: math.max(
+                              _headlineStripHeight,
+                              maxHeight,
+                            ),
                           ),
                           child: Padding(
                             padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
@@ -304,11 +330,17 @@ class _LoginCarousel extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 24.0),
+                  const SizedBox(height: _wideHeadlineGap),
                   // Reserve roughly one headline line so slide 1, which has
                   // no headline, keeps its image aligned with the others.
                   ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: 30.0),
+                    constraints: BoxConstraints(
+                      minHeight: _wideHeadlineHeight,
+                      maxHeight: math.max(
+                        _wideHeadlineHeight,
+                        maxHeight - _wideHeadlineGap,
+                      ),
+                    ),
                     child: labels[index] == null
                         ? const SizedBox.shrink()
                         : _SlideHeadline(labels[index]!),
@@ -352,11 +384,8 @@ class _SlideHeadline extends StatelessWidget {
       alignment: Alignment.center,
       children: [
         ExcludeSemantics(
-          child: Text(
+          child: WholeWordText(
             text,
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
             style: _style.copyWith(
               foreground: Paint()
                 ..style = PaintingStyle.stroke
@@ -366,13 +395,7 @@ class _SlideHeadline extends StatelessWidget {
             ),
           ),
         ),
-        Text(
-          text,
-          textAlign: TextAlign.center,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: _style.copyWith(color: colorScheme.primary),
-        ),
+        WholeWordText(text, style: _style.copyWith(color: colorScheme.primary)),
       ],
     );
   }

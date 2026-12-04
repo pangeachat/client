@@ -52,25 +52,35 @@ class LanguageFlagChip extends StatelessWidget {
     final theme = Theme.of(context);
     final language = this.language;
     final code = (language?.langCodeShort ?? langCode).toUpperCase();
-    // Stroke scales with the font so the outline reads the same at any size
-    // (4px at the cluster's 18pt).
-    final outlinedText = Stack(
-      children: <Widget>[
-        Text(
-          code,
-          style: TextStyle(
-            fontSize: fontSize,
-            foreground: Paint()
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = fontSize / 4.5
-              ..color = Colors.white,
+    // The chip keeps its size at every text size (#9948): the code grows until
+    // it fills the chip, then stops.
+    final outlinedText = FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Stack(
+        children: <Widget>[
+          Text(
+            code,
+            style: TextStyle(
+              fontSize: fontSize,
+              height: 1.0,
+              // Stroke scales with the font so the outline reads the same at
+              // any size (4px at the cluster's 18pt).
+              foreground: Paint()
+                ..style = PaintingStyle.stroke
+                ..strokeWidth = fontSize / 4.5
+                ..color = Colors.white,
+            ),
           ),
-        ),
-        Text(
-          code,
-          style: TextStyle(fontSize: fontSize, color: Colors.black),
-        ),
-      ],
+          Text(
+            code,
+            style: TextStyle(
+              fontSize: fontSize,
+              height: 1.0,
+              color: Colors.black,
+            ),
+          ),
+        ],
+      ),
     );
 
     return Container(

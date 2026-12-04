@@ -179,11 +179,15 @@ class _FakeUserController implements UserController {
   @override
   bool isToolEnabled(ToolSetting setting) => false;
 
-  /// No profile, delivered as a real future — `LevelDisplayName._fetchProfile`
-  /// awaits this in initState, where the `noSuchMethod` null would throw
+  /// No profile unless the test gave the user one, delivered as a real future —
+  /// `LevelDisplayName._fetchProfile` awaits this in initState, where the
+  /// `noSuchMethod` null would throw
   /// `Null is not a subtype of Future<PublicProfileModel?>`.
   @override
-  Future<PublicProfileModel?> getPublicProfile(String userId) async => null;
+  Future<PublicProfileModel?> getPublicProfile(String userId) async {
+    final analytics = _analyticsProfiles[userId];
+    return analytics == null ? null : PublicProfileModel(analytics: analytics);
+  }
 
   /// The real controller answers an empty profile for a user with none, so
   /// this must never be null.

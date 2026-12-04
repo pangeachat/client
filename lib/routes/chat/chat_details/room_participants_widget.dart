@@ -7,6 +7,7 @@ import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
+import 'package:fluffychat/pangea/common/widgets/whole_word_text.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/spaces/load_participants_builder.dart';
 import 'package:fluffychat/routes/chat/chat_details/participant_card.dart';
@@ -105,7 +106,7 @@ class ParticipantsInviteTile extends StatelessWidget {
                     padding: EdgeInsets.all(12.0),
                     child: Icon(Icons.person_add_outlined, size: 50.0),
                   ),
-                  Text(
+                  WholeWordText(
                     L10n.of(context).invite,
                     style: const TextStyle(fontSize: 16.0),
                   ),
