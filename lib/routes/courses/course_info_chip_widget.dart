@@ -163,6 +163,7 @@ class CourseInfoChipsState extends State<CourseInfoChips> {
       courseRoomId: widget.courseRoomId,
       courseLoIds: rules.missions?.allLoIds ?? const {},
       copyRevision: rules.revision,
+      activityIds: rules.activityIds,
     );
     if (!mounted || loadGen != _loadGeneration) return;
     // A failed read is already logged by the repo; the chips just stay hidden.

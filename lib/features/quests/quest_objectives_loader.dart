@@ -564,6 +564,7 @@ class QuestObjectivesLoader {
       courseRoomId: courseRoomId,
       courseLoIds: rules.missions?.allLoIds ?? const {},
       copyRevision: rules.revision,
+      activityIds: rules.activityIds,
     );
     final outline = outlineResult.result?.forRules(rules);
 

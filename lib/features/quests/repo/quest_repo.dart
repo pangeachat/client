@@ -364,6 +364,7 @@ class QuestRepo {
     String questId, {
     String? courseRoomId,
     List<String> extraLoIds = const [],
+    Set<String> activityIds = const {},
   }) async {
     final chunks = <List<String>>[
       for (var i = 0; i < extraLoIds.length; i += extraLoIdsPerRead)
@@ -382,6 +383,7 @@ class QuestRepo {
         questId,
         courseRoomId: courseRoomId,
         extraLoIds: chunk,
+        activityIds: activityIds,
       );
       final body = result.result;
       if (body == null) return result;
@@ -493,6 +495,9 @@ class QuestRepo {
   /// include the quest owner's private activities when [courseRoomId] names a
   /// course the caller has joined.
   ///
+  /// [activityIds] is every activity the list and pins of a course the learner
+  /// has not joined name, so its preview is never cut to the quest's choices.
+  ///
   /// Returns a [RateLimitedException] WITHOUT asking while
   /// [activityReadPause] is running. The 429 that started the pause was
   /// already captured once, so the suppression itself reports separately
@@ -502,6 +507,7 @@ class QuestRepo {
     String questId, {
     String? courseRoomId,
     List<String> extraLoIds = const [],
+    Set<String> activityIds = const {},
   }) async {
     if (activityReadPause.isPaused) {
       activityReadPause.reportSuppressionOnce({
@@ -532,9 +538,19 @@ class QuestRepo {
           'l1': displayL1,
         },
       );
-      final response = await Requests(
+      final requests = Requests(
         accessToken: MatrixState.pangeaController.userController.accessToken,
-      ).get(url: uri.toString());
+      );
+      // A member's listing already holds the course's whole list; anyone
+      // else's holds only the quest's chosen activities, plus the ids it asks
+      // for, which ride in a body because a list can name thousands.
+      final response = inCourse || activityIds.isEmpty
+          ? await requests.get(url: uri.toString())
+          : await requests.post(
+              url: PApiUrls.questActivities(questId),
+              body: {'l1': displayL1, 'activity_ids': activityIds.toList()},
+              enrichBody: false,
+            );
       if (response.statusCode != 200) {
         return Result.error(
           'quest activities fetch failed (${response.statusCode})',
@@ -685,11 +701,13 @@ class QuestRepo {
     String questId, {
     String? courseRoomId,
     List<String> extraLoIds = const [],
+    Set<String> activityIds = const {},
   }) async {
     final bodyResult = await _questOutlineBodies(
       questId,
       courseRoomId: courseRoomId,
       extraLoIds: extraLoIds,
+      activityIds: activityIds,
     );
     final body = bodyResult.result;
     if (body == null) {
@@ -724,12 +742,14 @@ class QuestRepo {
     String questId, {
     String? courseRoomId,
     List<String> extraLoIds = const [],
+    Set<String> activityIds = const {},
   }) async {
     try {
       final bodyResult = await _questOutlineBodies(
         questId,
         courseRoomId: courseRoomId,
         extraLoIds: extraLoIds,
+        activityIds: activityIds,
       );
       final body = bodyResult.result;
       if (body == null) {
@@ -873,16 +893,23 @@ class QuestRepo {
   /// `extra_lo_ids`, so a Can-Do a teacher added still lists its activities.
   /// [copyRevision] is the record's revision: a publish changes which copies
   /// exist, so it is part of the cache key (0 = no record, today's key).
+  ///
+  /// [activityIds] ([CourseListRules.activityIds]) matters only without a
+  /// [courseRoomId]: see [_questOutlineBody]. Part of the cache key, since two
+  /// previewed courses on one quest list different activities.
   static Future<Result<QuestOutline>> outline(
     String questId, {
     String? courseRoomId,
     bool forceRefresh = false,
     Set<String> courseLoIds = const {},
     int copyRevision = 0,
+    Set<String> activityIds = const {},
   }) async {
+    final previewIds = courseRoomId == null ? activityIds : const <String>{};
     final cacheKey =
         '$questId|${courseRoomId ?? ''}|$displayL1'
-        '${copyRevision > 0 ? '|r$copyRevision' : ''}';
+        '${copyRevision > 0 ? '|r$copyRevision' : ''}'
+        '${previewIds.isEmpty ? '' : '|${(previewIds.toList()..sort()).join(',')}'}';
     if (!forceRefresh) {
       final cached = _outlineCache[cacheKey];
       if (cached != null) return Future.value(cached);
@@ -899,6 +926,7 @@ class QuestRepo {
             courseRoomId: courseRoomId,
             forceRefresh: forceRefresh,
             courseLoIds: courseLoIds,
+            activityIds: previewIds,
           );
     _outlineInflight[cacheKey] = future;
 
@@ -919,6 +947,7 @@ class QuestRepo {
     String? courseRoomId,
     bool forceRefresh = false,
     Set<String> courseLoIds = const {},
+    Set<String> activityIds = const {},
   }) async {
     try {
       final result = await QuestRepo.quest(questId, forceRefresh: forceRefresh);
@@ -931,6 +960,7 @@ class QuestRepo {
         questId,
         courseRoomId: courseRoomId,
         extraLoIds: extraLoIdsFor(courseLoIds, quest.learningObjectiveIds),
+        activityIds: activityIds,
       );
       final read = outlineResult.result;
       if (read == null) {

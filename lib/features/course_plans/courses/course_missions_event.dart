@@ -247,6 +247,15 @@ class CourseListRules {
 
   /// The copy's revision, 0 when there is none — what a refresh compares.
   int get revision => missions?.revision ?? 0;
+
+  /// Every activity the course shows by its own choice: its list's, else its
+  /// pins'.
+  Set<String> get activityIds => {
+    if (missions case final copy?)
+      for (final m in copy.missions) ...m.activityIds
+    else
+      for (final ids in pins?.values ?? const <List<String>>[]) ...ids,
+  };
 }
 
 extension CourseMissionsRoomExtension on Room {

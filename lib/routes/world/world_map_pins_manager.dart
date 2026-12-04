@@ -753,6 +753,7 @@ class WorldMapPinsManager {
         coursePlanId,
         courseLoIds: rules.missions?.allLoIds ?? const {},
         copyRevision: rules.revision,
+        activityIds: rules.activityIds,
       )).result?.forRules(rules).toCourseLoOutline();
       // A re-scope may have raced ahead; only apply if still the active scope.
       if (_scopedCourseOutlineScope != scope) return;
@@ -787,6 +788,7 @@ class WorldMapPinsManager {
       courseRoomId: courseRoomId,
       courseLoIds: copyLoIds,
       copyRevision: rules.revision,
+      activityIds: rules.activityIds,
     );
     final questLoIds = copyLoIds.isEmpty
         ? const <String>[]
@@ -796,6 +798,7 @@ class WorldMapPinsManager {
       courseId,
       courseRoomId: courseRoomId,
       extraLoIds: QuestRepo.extraLoIdsFor(copyLoIds, questLoIds),
+      activityIds: rules.activityIds,
     );
     final activityCards = activityCardsResult.result;
     if (activityCards == null) {
