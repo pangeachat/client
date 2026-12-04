@@ -1,15 +1,19 @@
 import 'package:async/async.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:matrix/matrix.dart' hide Result;
 
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
+import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
 import 'package:fluffychat/routes/world/world_map_pins_manager.dart';
 import '../activity_session_fixtures.dart';
 import '../courses/course_missions_fixtures.dart';
+import '../get_test_client.dart';
 
 /// A previewed course's map ranks toward that course's next Can-Do, read from
 /// its own list where its room preview returns one (client#9848).
@@ -92,6 +96,36 @@ void main() {
         const CoursePreviewMapContext('q1', roomId: '!b'),
       );
       expect(nextCanDo(manager), 'lo-1');
+    },
+  );
+
+  test(
+    'a joined course on the same plan does not stand in for the preview',
+    () async {
+      final client = await getTestClient();
+      addTearDown(client.dispose);
+      final joined = Room(
+        id: '!joined:fakeServer.notExisting',
+        client: client,
+        membership: Membership.join,
+      );
+      putState(joined, EventTypes.RoomCreate, {
+        'type': RoomCreationTypes.mSpace,
+      });
+      putState(
+        joined,
+        PangeaEventTypes.coursePlan,
+        CoursePlanEvent(uuid: 'q1', l2: 'es').toJson(),
+      );
+      client.rooms.add(joined);
+      final manager = WorldMapPinsManager();
+      await manager.rebuildObjectiveCache(client);
+
+      await manager.ensureScopedCourseOutline(
+        const CoursePreviewMapContext('q1', roomId: '!a'),
+        rules: ownList,
+      );
+      expect(nextCanDo(manager), 'lo-2');
     },
   );
 }

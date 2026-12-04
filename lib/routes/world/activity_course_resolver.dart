@@ -1,5 +1,6 @@
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/connection_status/connection_status_controller.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
@@ -67,6 +68,11 @@ class ActivityCourseResolver {
         .toList();
     // No joined courses at all — a definitively complete (empty) answer.
     if (spaces.isEmpty) return (matches: const <Room>[], complete: true);
+    // Known offline, so no server can answer, and the activity panel would
+    // hold its spinner for the reads' whole wait (#9883).
+    if (ConnectionStatusController.instance.deviceOffline) {
+      return (matches: const <Room>[], complete: false);
+    }
 
     String short(String code) => code.split('-').first.toLowerCase();
 

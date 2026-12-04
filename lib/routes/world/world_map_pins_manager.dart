@@ -742,7 +742,9 @@ class WorldMapPinsManager {
     _scopedCourseOutlineScope = scope;
     _scopedCourseOutline = null;
     final coursePlanId = scope.coursePlanId;
-    if (_objectiveCacheQuestIds.contains(coursePlanId)) {
+    // A preview reads its own list even when a joined course uses its plan.
+    if (scope is! CoursePreviewMapContext &&
+        _objectiveCacheQuestIds.contains(coursePlanId)) {
       resolveProgression(); // joined: the cache already carries it
       return;
     }

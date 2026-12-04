@@ -639,15 +639,12 @@ class QuestRepo {
     }
   }
 
-  /// The activity's own Learning Objective ids, used to decide which joined
-  /// courses a new session is shared into: its LOs intersected with each
-  /// course's quest objectives. Reads through the choreo activity fetch
-  /// (which projects `learning_objective_refs`) rather than CMS-direct —
+  /// The activity's own Learning Objective ids, attached to a saved session's
+  /// outcome. Reads through the choreo activity fetch rather than CMS-direct —
   /// end-user CMS credentials can no longer read hidden rows, and this
   /// attribution must keep working for sessions on hidden activities
   /// (pangeachat/.github activities.instructions.md § Ownership, visibility,
   /// and removal).
-  /// See [ActivityCourseResolver].
   static Future<Result<List<String>>> activityLearningObjectiveRefs(
     String activityId,
   ) async {
@@ -657,9 +654,7 @@ class QuestRepo {
     if (await ActivityPlanRepo.instance.isConfirmedRemoved(activityId)) {
       return Result.value(const []);
     }
-    // Known offline, so no server can answer: callers treat a failure as
-    // "eligibility unknown", and the activity panel would otherwise hold its
-    // spinner for this read's whole wait (#9883).
+    // Known offline, so no server can answer (#9883).
     if (ConnectionStatusController.instance.deviceOffline) {
       return Result.error(const DeviceOfflineException());
     }

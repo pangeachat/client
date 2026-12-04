@@ -2,6 +2,7 @@ import 'package:async/async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart' hide Result;
 
+import 'package:fluffychat/features/connection_status/connection_status_controller.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
@@ -229,6 +230,19 @@ void main() {
       expect((await match('a2')).matches, [listed]);
       // Each course's outline is read as its course page reads it.
       expect(outlineScopes.toSet(), {pinned.id, listed.id});
+    });
+
+    test('a device known to be offline asks nothing and stays unscoped '
+        '(#9883)', () async {
+      final status = ConnectionStatusController.instance.status;
+      final before = status.value;
+      addTearDown(() => status.value = before);
+      course('!offline:fakeServer.notExisting');
+      status.value = ConnectionStatus.offline;
+
+      final matches = await match('a1');
+      expect(outlineScopes, isEmpty);
+      expect(matches.complete, isFalse);
     });
 
     test('a course in another language never matches', () async {
