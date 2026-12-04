@@ -300,29 +300,6 @@ extension EventsRoomExtension on Room {
     );
   }
 
-  /// [getTimeline] for a view that stays open: always a timeline that calls
-  /// [onUpdate].
-  ///
-  /// [getTimeline] returns whichever timeline of this room was made last, so a
-  /// load that overlaps another caller's (a chat list preview) can get that
-  /// caller's, which never calls [onUpdate]. The next try gets its own: by then
-  /// the senders are in memory, and reading them is the gap the other load
-  /// slipped into.
-  Future<Timeline> getOwnTimeline({
-    required void Function() onUpdate,
-    void Function(int insertID)? onInsert,
-    String? eventContextId,
-  }) async {
-    while (true) {
-      final timeline = await getTimeline(
-        onUpdate: onUpdate,
-        onInsert: onInsert,
-        eventContextId: eventContextId,
-      );
-      if (timeline.onUpdate == onUpdate) return timeline;
-    }
-  }
-
   /// Get a list of events in the room that are of type [PangeaEventTypes.construct]
   /// and have the sender as [userID]. If [count] is provided, the function will
   /// return at most [count] events.

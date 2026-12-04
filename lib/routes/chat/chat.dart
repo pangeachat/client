@@ -1284,7 +1284,7 @@ class ChatController extends State<ChatPageWithRoom>
     }
     try {
       timeline?.cancelSubscriptions();
-      timeline = await room.getOwnTimeline(
+      timeline = await room.getTimeline(
         onUpdate: updateView,
         eventContextId: eventContextId,
         onInsert: onInsert,
@@ -1307,7 +1307,7 @@ class ChatController extends State<ChatPageWithRoom>
     } catch (e, s) {
       Logs().w('Unable to load timeline on event ID $eventContextId', e, s);
       if (!mounted) return;
-      timeline = await room.getOwnTimeline(
+      timeline = await room.getTimeline(
         onUpdate: updateView,
         onInsert: onInsert,
       );

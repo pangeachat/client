@@ -2,13 +2,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
-import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/calls/call_service.dart';
 
-/// The SDK's `getTimeline` returns the room's newest timeline, whoever asked for
-/// it. Other code that loads the same room as a chat opens must not leave that
-/// chat with a timeline that is cancelled or updates nobody: it then shows no
-/// new message until the app is reloaded.
+/// Other code that loads the same room as a chat opens must not leave that chat
+/// with a timeline that is cancelled or updates nobody: it then shows no new
+/// message until the app is reloaded. The SDK's `getTimeline` must therefore
+/// return the timeline it created for its caller, not the room's newest one.
 ///
 /// The loads only overlap while senders are read from disk, so each test starts
 /// the client from a database it has not read yet.
@@ -112,7 +111,7 @@ void main() {
     void onUpdate() => updates++;
     late Timeline chat;
     Future<void> openChat() async =>
-        chat = await room.getOwnTimeline(onUpdate: onUpdate);
+        chat = await room.getTimeline(onUpdate: onUpdate);
 
     await Future.wait(
       chatFirst ? [openChat(), otherLoad()] : [otherLoad(), openChat()],
