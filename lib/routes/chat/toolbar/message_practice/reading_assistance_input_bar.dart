@@ -5,6 +5,8 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/card_error_widget.dart';
+import 'package:fluffychat/pangea/common/widgets/content_loading_indicator.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/message_practice_mode_enum.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/practice_activity_card.dart';
@@ -136,6 +138,21 @@ class _ReadingAssistanceBarContent extends StatelessWidget {
     final mode = controller.practiceMode;
     if (controller.pangeaMessageEvent.isAudioMessage == true) {
       return const SizedBox();
+    }
+
+    // A type can be chosen before the word data its exercises are made from
+    // has arrived. A live region, because focus stays on the type's button.
+    if (mode != MessagePracticeMode.noneSelected &&
+        controller.practiceSelection == null) {
+      return Semantics(
+        liveRegion: true,
+        child: controller.isSelectionLoading
+            ? const ContentLoadingIndicator(height: 40)
+            : CardErrorWidget(
+                L10n.of(context).errorFetchingExercise,
+                cause: controller.selectionError,
+              ),
+      );
     }
 
     final target = controller.currentTarget;

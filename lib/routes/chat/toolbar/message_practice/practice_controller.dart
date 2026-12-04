@@ -39,9 +39,11 @@ import 'package:fluffychat/widgets/matrix.dart';
 class PracticeController with ChangeNotifier {
   final PangeaMessageEvent pangeaMessageEvent;
 
-  PracticeController(this.pangeaMessageEvent) {
-    _fetchPracticeSelection();
-  }
+  /// Has the toolbar ask for the message's word data again. It calls
+  /// [loadSelection] when that ends.
+  final VoidCallback requestWordData;
+
+  PracticeController(this.pangeaMessageEvent, {required this.requestWordData});
 
   PracticeExerciseModel? _activity;
 
@@ -74,7 +76,17 @@ class PracticeController with ChangeNotifier {
   Timer? _advanceTimer;
   bool _disposed = false;
 
+  /// What there is to practise in the message. Null until [loadSelection] ends,
+  /// and after it when the message has no word data to practise.
   PracticeSelection? practiceSelection;
+
+  /// Whether [loadSelection] has still to end.
+  bool get isSelectionLoading => _isSelectionLoading;
+  bool _isSelectionLoading = true;
+
+  /// Why the message has no word data, when the toolbar's request for it failed.
+  Object? get selectionError => _selectionError;
+  Object? _selectionError;
 
   MessagePracticeMode get practiceMode => _practiceMode;
   MorphSelection? get selectedMorph => _selectedMorph;
@@ -251,6 +263,11 @@ class PracticeController with ChangeNotifier {
     _practiceMode = mode;
     _selectFirstOpenSlot();
     notifyListeners();
+    // The toolbar's request failed, so try it again.
+    if (practiceSelection == null && !_isSelectionLoading) {
+      _isSelectionLoading = true;
+      requestWordData();
+    }
   }
 
   void updatePracticeMorph(MorphSelection newMorph) {
@@ -457,19 +474,33 @@ class PracticeController with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> _fetchPracticeSelection() async {
-    if (pangeaMessageEvent.messageDisplayRepresentation?.tokens == null) return;
-    practiceSelection = await PracticeSelectionRepo.get(
-      pangeaMessageEvent.eventId,
-      pangeaMessageEvent.messageDisplayLangCode,
-      pangeaMessageEvent.messageDisplayRepresentation!.tokens!,
-    );
-    // A mode picked while the selection was still loading had no blanks to
-    // land on; put it on its first one now.
-    if (_disposed || _practiceMode == MessagePracticeMode.noneSelected) return;
-    if (_selectedSlotToken != null || _selectedMorph != null) return;
-    _selectFirstOpenSlot();
-    notifyListeners();
+  /// Works out what to practise from the message's word data. The toolbar calls
+  /// this once that data is there: a message can be sent without any, and gets
+  /// it only when the toolbar opens. [error] is why it is not there, if it
+  /// could not be had.
+  Future<void> loadSelection({Object? error}) async {
+    _selectionError = error ?? _selectionError;
+    _isSelectionLoading = true;
+    try {
+      final tokens = pangeaMessageEvent.messageDisplayRepresentation?.tokens;
+      if (tokens != null) {
+        practiceSelection = await PracticeSelectionRepo.get(
+          pangeaMessageEvent.eventId,
+          pangeaMessageEvent.messageDisplayLangCode,
+          tokens,
+        );
+      }
+    } finally {
+      _isSelectionLoading = false;
+      if (!_disposed) {
+        // A mode picked while the selection was still loading had no blanks to
+        // land on; put it on its first one now.
+        if (_selectedSlotToken == null && _selectedMorph == null) {
+          _selectFirstOpenSlot();
+        }
+        notifyListeners();
+      }
+    }
   }
 
   @override

@@ -1,8 +1,14 @@
 import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:matrix/matrix.dart';
+import 'package:provider/provider.dart';
 
 import 'package:fluffychat/features/languages/language_constants.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
@@ -27,8 +33,14 @@ import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_resp
 import 'package:fluffychat/routes/chat/events/translation/full_text_translation_repo.dart';
 import 'package:fluffychat/routes/chat/events/translation/full_text_translation_request_model.dart';
 import 'package:fluffychat/routes/chat/events/translation/full_text_translation_response_model.dart';
+import 'package:fluffychat/routes/chat/toolbar/message_practice/message_practice_mode_enum.dart';
+import 'package:fluffychat/routes/chat/toolbar/message_practice/practice_controller.dart';
+import 'package:fluffychat/routes/chat/toolbar/message_selection_overlay.dart';
+import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
 import 'package:fluffychat/routes/settings/settings_learning/tool_settings_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import 'fake_message_toolbar_host.dart';
+import 'fake_pangea_controller.dart';
 import 'get_test_client.dart';
 import 'sentry_capture_harness.dart';
 
@@ -50,6 +62,18 @@ const _spanish = [LanguageDetectionModel(langCode: 'es', confidence: 1)];
 
 final _tokens = [_token('Hola', 0), _token('a', 5), _token('todos', 7)];
 
+final _tokensRequest = TokensRequestModel(
+  fullText: _text,
+  langCode: 'es',
+  senderL1: 'en',
+  senderL2: 'es',
+);
+final _tokensResponse = TokensResponseModel(
+  tokens: _tokens,
+  lang: 'es',
+  detections: _spanish,
+);
+
 PangeaToken _token(String content, int offset) => PangeaToken.fromJson({
   'text': {'content': content, 'offset': offset, 'length': content.length},
   'lemma': {'text': content, 'save_vocab': true, 'form': content},
@@ -64,7 +88,19 @@ void main() {
   late _Homeserver homeserver;
   late Client client;
 
-  setUpAll(() => MatrixState.pangeaController = _Learner());
+  setUpAll(() async {
+    MatrixState.pangeaController = _Learner();
+    // Practice keeps what it picked in GetStorage, which asks for a folder.
+    final tempDir = await Directory.systemTemp.createTemp('toolbar_tokens');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (_) async => tempDir.path,
+        );
+    // Opened here, because a box a widget test opens is ready only on that
+    // test's clock.
+    await GetStorage.init('practice_selection_cache');
+  });
 
   setUp(() async {
     await harness.init();
@@ -90,15 +126,7 @@ void main() {
         source: 'es',
       ),
     );
-    await TokensRepo.instance.setCached(
-      TokensRequestModel(
-        fullText: _text,
-        langCode: 'es',
-        senderL1: 'en',
-        senderL2: 'es',
-      ),
-      TokensResponseModel(tokens: _tokens, lang: 'es', detections: _spanish),
-    );
+    await TokensRepo.instance.setCached(_tokensRequest, _tokensResponse);
   });
 
   tearDown(() async {
@@ -142,6 +170,13 @@ void main() {
       timeline: timeline,
       ownMessage: false,
     );
+  }
+
+  /// The toolbar does not wait for the tokens to be posted.
+  Future<void> tokensPosted() async {
+    for (var i = 0; i < 100 && homeserver.posts.length < 2; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
   }
 
   List<String>? words(PangeaMessageEvent message) => message
@@ -264,16 +299,133 @@ void main() {
     );
 
     await message.requestDisplayTokens();
-    // The tokens post is not awaited by the toolbar.
-    for (var i = 0; i < 100 && homeserver.posts.length < 2; i++) {
-      await Future<void>.delayed(const Duration(milliseconds: 10));
-    }
+    await tokensPosted();
 
     expect(homeserver.posts, [
       PangeaEventTypes.representation,
       PangeaEventTypes.tokens,
     ]);
   });
+
+  test('the message has its words as soon as the request for them ends, even '
+      'if the toolbar rebuilt while it ran', () async {
+    final message = await announcement(
+      room(_chatId, RoomDefaults.defaultPowerLevelsContent()),
+    );
+
+    var done = false;
+    final request = message.requestDisplayTokens().whenComplete(
+      () => done = true,
+    );
+    while (!done) {
+      // What a rebuild reads, here from before the representation exists.
+      expect(message.messageDisplayLangCode, isNotEmpty);
+      await Future<void>.delayed(Duration.zero);
+    }
+    await request;
+
+    expect(message.messageDisplayLangCode, 'es');
+    expect(words(message), ['Hola', 'a', 'todos']);
+    await tokensPosted();
+  });
+
+  test('after a jump to an older message the toolbar has its words, and has '
+      'them already when opened again', () async {
+    final message = await announcement(
+      room(_chatId, RoomDefaults.defaultPowerLevelsContent()),
+    );
+    // What a jump does: the timeline no longer takes in new events.
+    message.timeline.allowNewEvent = false;
+
+    await message.requestDisplayTokens();
+    expect(words(message), ['Hola', 'a', 'todos']);
+    await tokensPosted();
+
+    final again = PangeaMessageEvent(
+      event: message.event,
+      timeline: message.timeline,
+      ownMessage: false,
+    );
+    for (var i = 0; i < 100 && words(again) == null; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
+
+    expect(words(again), ['Hola', 'a', 'todos']);
+  });
+
+  /// Opens the toolbar on a message with no tokens and returns its practice.
+  Future<PracticeController> openToolbar(WidgetTester tester) async {
+    final message = (await tester.runAsync(
+      () => announcement(announcementsRoom()),
+    ))!;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Provider<MatrixState>.value(
+          value: MatrixState.pangeaController.matrixState,
+          child: MessageSelectionOverlay(
+            host: FakeMessageToolbarHost(message.room),
+            event: message.event,
+            initialSelectedToken: null,
+            nextEvent: null,
+            prevEvent: null,
+            timeline: message.timeline,
+          ),
+        ),
+      ),
+    );
+    return tester
+        .state<MessageOverlayController>(find.byType(MessageSelectionOverlay))
+        .practiceController;
+  }
+
+  /// The request and what practice reads from storage wait on real time and on
+  /// the test's clock.
+  Future<void> settle(WidgetTester tester, PracticeController practice) async {
+    const tick = Duration(milliseconds: 10);
+    for (var i = 0; i < 100 && practice.isSelectionLoading; i++) {
+      await tester.runAsync(() => Future<void>.delayed(tick));
+      await tester.pump(tick);
+    }
+  }
+
+  testWidgets('practice gets its exercises when the tokens arrive after the '
+      'toolbar opened', (tester) async {
+    final practice = await openToolbar(tester);
+    expect(words(practice.pangeaMessageEvent), isNull);
+
+    await settle(tester, practice);
+
+    expect(
+      practice.practiceSelection
+          ?.getTarget(PracticeExerciseTypeEnum.wordMeaning)
+          ?.tokens,
+      hasLength(3),
+    );
+  });
+
+  testWidgets(
+    'choosing a practice type asks again for tokens the toolbar could '
+    'not get',
+    (tester) async {
+      await tester.runAsync(
+        () => TokensRepo.instance.invalidate(_tokensRequest),
+      );
+      final practice = await openToolbar(tester);
+      await settle(tester, practice);
+      expect(practice.practiceSelection, isNull);
+      // The toolbar passes on why, so the tray can say to wait when throttled.
+      expect(practice.selectionError, isNotNull);
+
+      // The server answers this time.
+      await tester.runAsync(
+        () => TokensRepo.instance.setCached(_tokensRequest, _tokensResponse),
+      );
+      practice.updateToolbarMode(MessagePracticeMode.wordMeaning);
+      await settle(tester, practice);
+
+      expect(practice.selectedSlotToken, isNotNull);
+    },
+  );
 }
 
 /// Serves every request with [FakeMatrixApi], except that it refuses a post to
@@ -315,6 +467,9 @@ class _Homeserver extends http.BaseClient {
 class _Learner implements PangeaController {
   @override
   final UserController userController = _LearnerSettings();
+
+  @override
+  final MatrixState matrixState = FakePangeaController().matrixState;
 
   @override
   dynamic noSuchMethod(Invocation invocation) => null;

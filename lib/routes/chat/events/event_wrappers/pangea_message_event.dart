@@ -856,11 +856,18 @@ class PangeaMessageEvent {
 
   /// Gets tokens for the toolbar: for [messageDisplayRepresentation], or for
   /// a new representation in the message's detected language when it has none.
-  Future<void> requestDisplayTokens() async {
-    final representation =
-        messageDisplayRepresentation ??
-        await _requestRepresentationByDetectedLanguage();
-    await representation?.requestTokens();
+  /// Any it gets can be read from [messageDisplayRepresentation] once it ends.
+  /// Null when no representation could be made.
+  Future<Result<List<PangeaToken>>?> requestDisplayTokens() async {
+    var representation = messageDisplayRepresentation;
+    if (representation == null) {
+      final created = await _requestRepresentationByDetectedLanguage();
+      // A rebuild while the representation was being made re-caches the list
+      // without it, so drop that list before looking again.
+      _representations = null;
+      representation = messageDisplayRepresentation ?? created;
+    }
+    return representation?.requestTokens();
   }
 
   Future<RepresentationEvent?>
@@ -1063,6 +1070,8 @@ class PangeaMessageEvent {
       type: PangeaEventTypes.representation,
     );
     if (event == null) return null;
+    // After a jump to an older message, the timeline takes in no new events.
+    timeline.addAggregatedEvent(event);
     return RepresentationEvent(
       event: event,
       parentMessageEvent: _latestEdit,
