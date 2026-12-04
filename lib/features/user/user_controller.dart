@@ -72,6 +72,10 @@ class UserController {
   /// [_isOlderThanOwnSave].
   final List<Profile> _unsyncedSaves = [];
 
+  /// Whether the last sync's profile was passed over for a newer save, so it
+  /// is taken after all if that save fails.
+  bool _skippedSync = false;
+
   PublicProfileModel? _publicProfile;
 
   /// The account [_publicProfile] was loaded for.
@@ -114,14 +118,17 @@ class UserController {
   matrix.Client get client => MatrixState.pangeaController.matrixState.client;
 
   void _onProfileUpdate(matrix.SyncUpdate sync) {
+    _skippedSync = _isOlderThanOwnSave(sync);
+    if (!_skippedSync) _takeSyncedProfile();
+  }
+
+  void _takeSyncedProfile() {
     final prevTargetLang = userL2;
     final prevBaseLang = userL1;
 
     final profileData = client.accountData[UserConstants.userProfile]?.content;
     final Profile? fromAccountData = Profile.fromAccountData(profileData);
-    if (fromAccountData != null &&
-        !_isOlderThanOwnSave(sync, fromAccountData) &&
-        fromAccountData != _cachedProfile) {
+    if (fromAccountData != null && fromAccountData != _cachedProfile) {
       _cachedProfile = fromAccountData;
 
       if ((prevTargetLang != userL2) || (prevBaseLang != userL1)) {
@@ -153,11 +160,11 @@ class UserController {
     }
   }
 
-  /// Whether [synced] is a profile from before this device's newest save.
+  /// Whether the synced profile is from before this device's newest save.
   /// Taking it would undo that save until its own sync arrived: a tutorial the
   /// learner had just skipped came straight back (#9872). A profile this
   /// device never saved is another device's change, and is always taken.
-  bool _isOlderThanOwnSave(matrix.SyncUpdate sync, Profile synced) {
+  bool _isOlderThanOwnSave(matrix.SyncUpdate sync) {
     if (_unsyncedSaves.isEmpty) return false;
 
     final bringsProfile =
@@ -165,8 +172,14 @@ class UserController {
         false;
     if (!bringsProfile) return true;
 
-    final index = _unsyncedSaves.lastIndexOf(synced);
-    if (index == -1) return false;
+    final synced = Profile.fromAccountData(
+      client.accountData[UserConstants.userProfile]?.content,
+    );
+    final index = synced == null ? -1 : _unsyncedSaves.lastIndexOf(synced);
+    if (index == -1) {
+      _unsyncedSaves.clear();
+      return false;
+    }
     _unsyncedSaves.removeRange(0, index + 1);
     return _unsyncedSaves.isNotEmpty;
   }
@@ -228,6 +241,10 @@ class UserController {
       );
     } catch (_) {
       _unsyncedSaves.removeWhere((pending) => identical(pending, save));
+      if (_unsyncedSaves.isEmpty && _skippedSync) {
+        _skippedSync = false;
+        _takeSyncedProfile();
+      }
       rethrow;
     }
   }
@@ -388,6 +405,7 @@ class UserController {
     initCompleter = Completer<void>();
     _cachedProfile = null;
     _unsyncedSaves.clear();
+    _skippedSync = false;
     setPublicProfile(null);
     _profileListener?.cancel();
     _profileListener = null;

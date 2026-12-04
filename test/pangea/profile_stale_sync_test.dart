@@ -180,6 +180,59 @@ void main() {
     expect(user.profile.userSettings.targetLanguage, 'en');
   });
 
+  test('a change skipped for a save that then fails is taken', () async {
+    await markSeen(InstructionsEnum.welcomeTutorial);
+    await user.updateProfile(
+      (profile) => profile.copyWith(
+        userSettings: profile.userSettings.copyWith(
+          sourceLanguage: 'es',
+          targetLanguage: 'en',
+        ),
+      ),
+    );
+    final languageSave = saves.last;
+
+    refuseSaves = true;
+    final failing = expectLater(
+      markSeen(InstructionsEnum.worldMapTutorial),
+      throwsA(anything),
+    );
+    client.accountData[UserConstants.userProfile] = BasicEvent(
+      type: UserConstants.userProfile,
+      content: languageSave,
+    );
+    client.onSync.add(
+      SyncUpdate(
+        nextBatch: 'next',
+        accountData: [client.accountData[UserConstants.userProfile]!],
+      ),
+    );
+    await failing;
+    await pumpEventQueue();
+
+    expect(user.profile.userSettings.targetLanguage, 'en');
+  });
+
+  test('a change from another device is taken even when it repeats an earlier '
+      'save that never came back', () async {
+    await markSeen(InstructionsEnum.welcomeTutorial);
+    await markSeen(InstructionsEnum.worldMapTutorial);
+    final earlier = saves.first;
+
+    await sync(
+      profile: {
+        UserConstants.userSettings: {
+          ModelKey.sourceLanguage: 'es',
+          ModelKey.targetLanguage: 'en',
+        },
+        UserConstants.instructionsSettings: <String, Object?>{},
+      },
+    );
+    await sync(profile: earlier);
+
+    expect(user.profile.userSettings.targetLanguage, 'es');
+  });
+
   test('a refused save is not waited for', () async {
     refuseSaves = true;
     await expectLater(
