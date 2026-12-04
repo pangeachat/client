@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "אײַער לערער האָט געבעטן צו פֿירן אײַער קאָנטע אין {course}",
     "protectedDeclineLeaves": "אויב איר וועט אָפּזאָגן, וועט איר פֿאַרלאָזן {course}.",
     "managedByCourse": "געפֿירט פֿון {course}",
-    "graduatedTitle": "גראַדויִרט"
+    "graduatedTitle": "גראַדויִרט",
+    "sessionFinished": "צו שפּעט! די אַקטיוויטעט איז פאַרטיק."
 }

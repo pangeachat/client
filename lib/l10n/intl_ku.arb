@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "مامۆستاکەت داوای کردووە هەژمارەکەت لە {course} بەڕێوەببات",
     "protectedDeclineLeaves": "ئەگەر ڕەتی بکەیتەوە، {course} جێدەهێڵیت.",
     "managedByCourse": "لە لایەن {course} بەڕێوەدەبرێت",
-    "graduatedTitle": "دەرچوو"
+    "graduatedTitle": "دەرچوو",
+    "sessionFinished": "درەنگ کەوتیت! ئەم چالاکییە تەواو بوو."
 }

@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Malaminka/Malaminka ya/ta nemi ya/ta sarrafa asusunka/asusunki a {course}",
     "protectedDeclineLeaves": "Idan ka/ki ƙi, za ka/ki bar {course}.",
     "managedByCourse": "An sarrafa shi ta {course}",
-    "graduatedTitle": "An kammala karatu"
+    "graduatedTitle": "An kammala karatu",
+    "sessionFinished": "Ya yi latti! Wannan aikin ya ƙare."
 }

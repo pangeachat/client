@@ -10896,5 +10896,6 @@
     "protectedAskedToManage": "Ο καθηγητής σας ζήτησε να διαχειριστεί τον λογαριασμό σας στο {course}",
     "protectedDeclineLeaves": "Εάν αρνηθείτε, θα αποχωρήσετε από το {course}.",
     "managedByCourse": "Διαχειρίζεται από το {course}",
-    "graduatedTitle": "Αποφοίτησε"
+    "graduatedTitle": "Αποφοίτησε",
+    "sessionFinished": "Πολύ αργά! Αυτή η δραστηριότητα έχει τελειώσει."
 }

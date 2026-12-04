@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Guru anjeun ménta pikeun ngatur akun anjeun di {course}",
     "protectedDeclineLeaves": "Lamun anjeun nolak, anjeun bakal ninggalkeun {course}.",
     "managedByCourse": "Diatur ku {course}",
-    "graduatedTitle": "Lulus"
+    "graduatedTitle": "Lulus",
+    "sessionFinished": "Kacida telat! Kagiatan ieu parantos réngsé."
 }

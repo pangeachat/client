@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Vaš nastavnik je zatražio da upravlja vašim nalogom u {course}",
     "protectedDeclineLeaves": "Ako odbijete, napustit ćete {course}.",
     "managedByCourse": "Upravlja {course}",
-    "graduatedTitle": "Diplomirao"
+    "graduatedTitle": "Diplomirao",
+    "sessionFinished": "Prekasno! Ova aktivnost je završena."
 }

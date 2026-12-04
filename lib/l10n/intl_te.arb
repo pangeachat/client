@@ -10971,5 +10971,6 @@
     "protectedAskedToManage": "మీ టీచర్ {course}లో మీ ఖాతాను నిర్వహించమని అడిగారు",
     "protectedDeclineLeaves": "మీరు తిరస్కరిస్తే, మీరు {course} నుండి నిష్క్రమిస్తారు.",
     "managedByCourse": "{course} ద్వారా నిర్వహించబడుతుంది",
-    "graduatedTitle": "గ్రాడ్యుయేట్ అయ్యారు"
+    "graduatedTitle": "గ్రాడ్యుయేట్ అయ్యారు",
+    "sessionFinished": "చాలా ఆలస్యం! ఈ కార్యాచరణ ముగిసింది."
 }

@@ -10127,5 +10127,6 @@
     "protectedAskedToManage": "A tanárod kérte, hogy kezelhesse a fiókodat a(z) {course} kurzuson",
     "protectedDeclineLeaves": "Ha elutasítod, elhagyod a(z) {course} kurzust.",
     "managedByCourse": "Kezeli: {course}",
-    "graduatedTitle": "Végzett"
+    "graduatedTitle": "Végzett",
+    "sessionFinished": "Túl késő! Ez a tevékenység befejeződött."
 }

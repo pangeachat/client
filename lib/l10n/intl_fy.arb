@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Jo learaar frege om jo akkount te behearen yn {course}",
     "protectedDeclineLeaves": "As jo wegerje, ferlitte jo {course}.",
     "managedByCourse": "Beheard troch {course}",
-    "graduatedTitle": "Ofstudearre"
+    "graduatedTitle": "Ofstudearre",
+    "sessionFinished": "Te let! Dizze aktiviteit is dien."
 }

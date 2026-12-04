@@ -10112,5 +10112,6 @@
     "protectedAskedToManage": "معلم شما درخواست کرده است که حساب شما را در {course} مدیریت کند",
     "protectedDeclineLeaves": "اگر رد کنید، {course} را ترک خواهید کرد.",
     "managedByCourse": "مدیریت شده توسط {course}",
-    "graduatedTitle": "فارغ‌التحصیل شده"
+    "graduatedTitle": "فارغ‌التحصیل شده",
+    "sessionFinished": "دیر شد! این فعالیت به پایان رسیده است."
 }

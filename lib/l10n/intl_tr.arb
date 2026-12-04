@@ -10322,5 +10322,6 @@
     "protectedAskedToManage": "Öğretmeniniz {course} içindeki hesabınızı yönetmenizi istedi",
     "protectedDeclineLeaves": "Reddederseniz, {course} kursundan ayrılırsınız.",
     "managedByCourse": "{course} tarafından yönetiliyor",
-    "graduatedTitle": "Mezun Oldu"
+    "graduatedTitle": "Mezun Oldu",
+    "sessionFinished": "Çok geç! Bu etkinlik sona erdi."
 }

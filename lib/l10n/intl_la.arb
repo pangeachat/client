@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Magister tuus rogavit ut rationem tuam in {course} gereret",
     "protectedDeclineLeaves": "Si recusaveris, {course} relinques.",
     "managedByCourse": "Administratur a {course}",
-    "graduatedTitle": "Graduatus"
+    "graduatedTitle": "Graduatus",
+    "sessionFinished": "Sero! Haec actio perfecta est."
 }

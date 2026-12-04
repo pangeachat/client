@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Kennarinn þinn bað um að stjórna reikningnum þínum í {course}",
     "protectedDeclineLeaves": "Ef þú hafnar, muntu yfirgefa {course}.",
     "managedByCourse": "Stjórnað af {course}",
-    "graduatedTitle": "Útskrifaður"
+    "graduatedTitle": "Útskrifaður",
+    "sessionFinished": "Of seint! Þessari virkni er lokið."
 }

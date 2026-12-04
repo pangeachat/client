@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Koj tus xibfwb thov tswj koj tus account hauv {course}",
     "protectedDeclineLeaves": "Yog koj tsis kam, koj yuav tawm ntawm {course}.",
     "managedByCourse": "Tswj los ntawm {course}",
-    "graduatedTitle": "Kawm tiav"
+    "graduatedTitle": "Kawm tiav",
+    "sessionFinished": "Lig dhau lawm! Qhov kev ua si no tau xaus lawm."
 }

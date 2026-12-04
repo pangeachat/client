@@ -10653,5 +10653,6 @@
     "protectedAskedToManage": "D'iarr do mhúinteoir do chuntas a bhainistiú i {course}",
     "protectedDeclineLeaves": "Má dhiúltaíonn tú, fágfaidh tú {course}.",
     "managedByCourse": "Bainistithe ag {course}",
-    "graduatedTitle": "Céimnithe"
+    "graduatedTitle": "Céimnithe",
+    "sessionFinished": "Ró-dhéanach! Tá an ghníomhaíocht seo críochnaithe."
 }

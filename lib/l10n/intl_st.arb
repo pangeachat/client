@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Mosuoe oa hau o kopile ho laola ak'haonte ea hau ho {course}",
     "protectedDeclineLeaves": "Haeba u hana, u tla tloha {course}.",
     "managedByCourse": "E laoloa ke {course}",
-    "graduatedTitle": "O qetile"
+    "graduatedTitle": "O qetile",
+    "sessionFinished": "Ho se ho le morao! Mosebetsi ona o felile."
 }

@@ -10921,5 +10921,6 @@
     "protectedAskedToManage": "თქვენმა მასწავლებელმა მოითხოვა თქვენი ანგარიშის მართვა {course}-ში",
     "protectedDeclineLeaves": "თუ უარს იტყვით, დატოვებთ {course}-ს.",
     "managedByCourse": "იმართება {course}-ის მიერ",
-    "graduatedTitle": "კურსდამთავრებული"
+    "graduatedTitle": "კურსდამთავრებული",
+    "sessionFinished": "ძალიან გვიანია! ეს აქტივობა დასრულდა."
 }

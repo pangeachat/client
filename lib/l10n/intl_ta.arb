@@ -10116,5 +10116,6 @@
     "protectedAskedToManage": "உங்கள் ஆசிரியர் {course} இல் உங்கள் கணக்கை நிர்வகிக்கக் கேட்டார்",
     "protectedDeclineLeaves": "நீங்கள் மறுத்தால், நீங்கள் {course} ஐ விட்டு வெளியேறுவீர்கள்.",
     "managedByCourse": "{course} ஆல் நிர்வகிக்கப்படுகிறது",
-    "graduatedTitle": "பட்டம் பெற்றவர்"
+    "graduatedTitle": "பட்டம் பெற்றவர்",
+    "sessionFinished": "மிகவும் தாமதம்! இந்தச் செயல்பாடு முடிந்துவிட்டது."
 }

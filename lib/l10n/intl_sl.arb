@@ -10966,5 +10966,6 @@
     "protectedAskedToManage": "Vaš učitelj je zahteval upravljanje vašega računa v {course}",
     "protectedDeclineLeaves": "Če zavrnete, boste zapustili {course}.",
     "managedByCourse": "Upravlja {course}",
-    "graduatedTitle": "Diplomiral"
+    "graduatedTitle": "Diplomiral",
+    "sessionFinished": "Prepozno! Ta dejavnost je končana."
 }

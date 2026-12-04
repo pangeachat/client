@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Utitshala wakho ucele ukulawula iakhawunti yakho kwi-{course}",
     "protectedDeclineLeaves": "Ukuba uyala, uya kuphuma kwi-{course}.",
     "managedByCourse": "Ilawulwa yi-{course}",
-    "graduatedTitle": "Uphumelele"
+    "graduatedTitle": "Uphumelele",
+    "sessionFinished": "Kudala! Lo msebenzi uphelile."
 }

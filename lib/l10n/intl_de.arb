@@ -10011,5 +10011,6 @@
     "protectedAskedToManage": "Dein Lehrer hat angefragt, dein Konto in {course} zu verwalten.",
     "protectedDeclineLeaves": "Wenn du ablehnst, verlässt du {course}.",
     "managedByCourse": "Verwaltet von {course}",
-    "graduatedTitle": "Abgeschlossen"
+    "graduatedTitle": "Abgeschlossen",
+    "sessionFinished": "Zu spät! Diese Aktivität ist beendet."
 }

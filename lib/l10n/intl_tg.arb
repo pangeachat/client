@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Муаллими шумо хоҳиш кард, ки ҳисоби шуморо дар {course} идора кунад",
     "protectedDeclineLeaves": "Агар шумо рад кунед, шумо {course}-ро тарк мекунед.",
     "managedByCourse": "Аз ҷониби {course} идора карда мешавад",
-    "graduatedTitle": "Хатм карда шуд"
+    "graduatedTitle": "Хатм карда шуд",
+    "sessionFinished": "Дер шуд! Ин фаъолият ба охир расид."
 }

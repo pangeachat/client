@@ -10097,5 +10097,6 @@
     "protectedAskedToManage": "Guru Anda meminta untuk mengelola akun Anda di {course}",
     "protectedDeclineLeaves": "Jika Anda menolak, Anda akan meninggalkan {course}.",
     "managedByCourse": "Dikelola oleh {course}",
-    "graduatedTitle": "Lulus"
+    "graduatedTitle": "Lulus",
+    "sessionFinished": "Terlambat! Aktivitas ini sudah selesai."
 }

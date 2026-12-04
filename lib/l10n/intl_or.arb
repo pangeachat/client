@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "ଆପଣଙ୍କ ଶିକ୍ଷକ {course} ରେ ଆପଣଙ୍କ ଆକାଉଣ୍ଟ୍ ପରିଚାଳନା କରିବାକୁ କହିଛନ୍ତି",
     "protectedDeclineLeaves": "ଯଦି ଆପଣ ମନା କରନ୍ତି, ତେବେ ଆପଣ {course} ଛାଡ଼ିଦେବେ।",
     "managedByCourse": "{course} ଦ୍ୱାରା ପରିଚାଳିତ",
-    "graduatedTitle": "ଗ୍ରାଜୁଏଟ୍ ହୋଇଛନ୍ତି"
+    "graduatedTitle": "ଗ୍ରାଜୁଏଟ୍ ହୋଇଛନ୍ତି",
+    "sessionFinished": "ବହୁତ ଡେରି ହୋଇଗଲା! ଏହି କାର୍ଯ୍ୟକଳାପ ଶେଷ ହୋଇଛି।"
 }

@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Mwalimu wako aliomba kudhibiti akaunti yako katika {course}",
     "protectedDeclineLeaves": "Ukikataa, utaondoka {course}.",
     "managedByCourse": "Inasimamiwa na {course}",
-    "graduatedTitle": "Umehitimu"
+    "graduatedTitle": "Umehitimu",
+    "sessionFinished": "Umechelewa! Shughuli hii imekwisha."
 }

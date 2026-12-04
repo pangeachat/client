@@ -10649,5 +10649,6 @@
     "protectedAskedToManage": "আপনার শিক্ষক {course}-এ আপনার অ্যাকাউন্ট পরিচালনা করতে বলেছেন",
     "protectedDeclineLeaves": "আপনি প্রত্যাখ্যান করলে, আপনি {course} ছেড়ে দেবেন।",
     "managedByCourse": "{course} দ্বারা পরিচালিত",
-    "graduatedTitle": "স্নাতক হয়েছেন"
+    "graduatedTitle": "স্নাতক হয়েছেন",
+    "sessionFinished": "অনেক দেরি হয়ে গেছে! এই কার্যকলাপটি শেষ হয়ে গেছে।"
 }

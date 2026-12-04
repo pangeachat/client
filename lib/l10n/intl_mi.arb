@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "I tono tō kaiako kia whakahaere i tō pūkete i roto i te {course}",
     "protectedDeclineLeaves": "Ki te whakakore koe, ka wehe koe i te {course}.",
     "managedByCourse": "E whakahaeretia ana e te {course}",
-    "graduatedTitle": "Kua puta"
+    "graduatedTitle": "Kua puta",
+    "sessionFinished": "Kua roa rawa! Kua mutu tēnei mahi."
 }

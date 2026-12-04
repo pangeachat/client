@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "ຄູສອນຂອງທ່ານຂໍຈັດການບັນຊີຂອງທ່ານໃນ {course}",
     "protectedDeclineLeaves": "ຖ້າທ່ານປະຕິເສດ, ທ່ານຈະອອກຈາກ {course}.",
     "managedByCourse": "ຈັດການໂດຍ {course}",
-    "graduatedTitle": "ຮຽນຈົບແລ້ວ"
+    "graduatedTitle": "ຮຽນຈົບແລ້ວ",
+    "sessionFinished": "ຊ້າ​ເກີນ​ໄປ! ກິດຈະກຳ​ນີ້​ສິ້ນ​ສຸດ​ລົງ​ແລ້ວ."
 }

@@ -10061,5 +10061,6 @@
     "protectedAskedToManage": "Opettajasi pyysi hallinnoimaan tiliäsi kurssilla {course}",
     "protectedDeclineLeaves": "Jos kieltäydyt, poistut kurssilta {course}.",
     "managedByCourse": "Hallinnoi {course}",
-    "graduatedTitle": "Valmistunut"
+    "graduatedTitle": "Valmistunut",
+    "sessionFinished": "Liian myöhäistä! Tämä aktiviteetti on päättynyt."
 }

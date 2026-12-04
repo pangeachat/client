@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Вашиот наставник побара да управува со вашата сметка во {course}",
     "protectedDeclineLeaves": "Ако одбиете, ќе го напуштите {course}.",
     "managedByCourse": "Управувано од {course}",
-    "graduatedTitle": "Дипломиран"
+    "graduatedTitle": "Дипломиран",
+    "sessionFinished": "Предоцна! Оваа активност е завршена."
 }

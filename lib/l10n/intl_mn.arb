@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Таны багш таны бүртгэлийг {course} дотор удирдахыг хүссэн байна",
     "protectedDeclineLeaves": "Хэрэв та татгалзвал, та {course}-ийг орхих болно.",
     "managedByCourse": "{course}-ээр удирдуулсан",
-    "graduatedTitle": "Төгссөн"
+    "graduatedTitle": "Төгссөн",
+    "sessionFinished": "Хэтэрхий оройтлоо! Энэ үйл ажиллагаа дууссан байна."
 }

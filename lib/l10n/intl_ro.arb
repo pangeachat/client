@@ -10753,5 +10753,6 @@
     "protectedAskedToManage": "Profesorul tău a cerut să-ți gestioneze contul în {course}",
     "protectedDeclineLeaves": "Dacă refuzi, vei părăsi {course}.",
     "managedByCourse": "Gestionat de {course}",
-    "graduatedTitle": "Absolvit"
+    "graduatedTitle": "Absolvit",
+    "sessionFinished": "Prea târziu! Această activitate s-a încheiat."
 }

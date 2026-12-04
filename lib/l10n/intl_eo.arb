@@ -10966,5 +10966,6 @@
     "protectedAskedToManage": "Via instruisto petis administri vian konton en {course}",
     "protectedDeclineLeaves": "Se vi rifuzas, vi forlasos {course}.",
     "managedByCourse": "Administrita de {course}",
-    "graduatedTitle": "Diplomiĝis"
+    "graduatedTitle": "Diplomiĝis",
+    "sessionFinished": "Tro malfrue! Ĉi tiu agado finiĝis."
 }

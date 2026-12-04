@@ -10024,5 +10024,6 @@
     "protectedAskedToManage": "O teu profesor pediu xestionar a túa conta en {course}",
     "protectedDeclineLeaves": "Se rexeitas, abandonarás {course}.",
     "managedByCourse": "Xestionado por {course}",
-    "graduatedTitle": "Graduado"
+    "graduatedTitle": "Graduado",
+    "sessionFinished": "Demasiado tarde! Esta actividade rematou."
 }

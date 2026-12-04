@@ -10024,5 +10024,6 @@
     "protectedAskedToManage": "您的老师请求管理您在 {course} 中的帐户",
     "protectedDeclineLeaves": "如果您拒绝，您将离开 {course}。",
     "managedByCourse": "由 {course} 管理",
-    "graduatedTitle": "已毕业"
+    "graduatedTitle": "已毕业",
+    "sessionFinished": "太晚了！此活动已结束。"
 }

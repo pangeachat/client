@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "ستاسو ښوونکي په {course} کې ستاسو د حساب مدیریت غوښتنه کړې ده.",
     "protectedDeclineLeaves": "که تاسو رد کړئ، نو تاسو به {course} پریږدئ.",
     "managedByCourse": "د {course} لخوا اداره کیږي",
-    "graduatedTitle": "فارغ شوی"
+    "graduatedTitle": "فارغ شوی",
+    "sessionFinished": "ډېر ناوخته! دا فعالیت پای ته رسیدلی دی."
 }

@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Læreren din ba om å administrere kontoen din i {course}",
     "protectedDeclineLeaves": "Hvis du avslår, forlater du {course}.",
     "managedByCourse": "Administrert av {course}",
-    "graduatedTitle": "Fullført"
+    "graduatedTitle": "Fullført",
+    "sessionFinished": "For sent! Denne aktiviteten er avsluttet."
 }

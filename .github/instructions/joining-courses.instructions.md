@@ -38,9 +38,11 @@ Admins ask for a student's analytics the same way.
 
 ## Invites the app accepts without asking
 
-The app joins a learner without asking when the invite comes from their own class link or code, answers their own request to join, is to a course inside a course they are in, or is to their analytics room. Opening an invited chat, or tapping a course they left, also joins it, and the server adds them to a course's [default chats](../../../synapse-pangea-chat/.github/instructions/course-default-chats.instructions.md). Any other course invite asks them to accept or decline. Requests to join are remembered in the learner's account, so an approval is recognized on any device.
+The app joins a learner without asking when the invite comes from their own class link or code, answers their own request to join, is to a course inside a course they are in, or is to their analytics room. Opening an invited chat other than a roleplay session, or tapping a course they left, also joins it, and the server adds them to a course's [default chats](../../../synapse-pangea-chat/.github/instructions/course-default-chats.instructions.md). Any other course invite asks them to accept or decline. Requests to join are remembered in the learner's account, so an approval is recognized on any device.
 
 **Tapping an invite notification** does not open the invited room, because opening a chat joins it. An activity session opens its activity page; a chat in a joined course opens the course's page; anything else shows the accept or decline prompt (with Block, for a chat). An invite the app accepts without asking opens directly.
+
+**An invite to a full or finished roleplay session** says so when opened. The learner can decline it, or still open the chat, since someone may be invited on purpose to see the session. The invite is not withdrawn, because that could have side effects, especially for teachers.
 
 ## Deep linking on a phone
 

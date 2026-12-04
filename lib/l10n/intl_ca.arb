@@ -10151,5 +10151,6 @@
     "protectedAskedToManage": "El teu professor ha demanat gestionar el teu compte a {course}",
     "protectedDeclineLeaves": "Si ho rebutges, deixaràs {course}.",
     "managedByCourse": "Gestionat per {course}",
-    "graduatedTitle": "Graduat"
+    "graduatedTitle": "Graduat",
+    "sessionFinished": "Massa tard! Aquesta activitat ha finalitzat."
 }

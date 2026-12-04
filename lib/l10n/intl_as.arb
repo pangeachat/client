@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "আপোনাৰ শিক্ষকে {course} ত আপোনাৰ একাউণ্ট পৰিচালনা কৰিবলৈ কৈছে",
     "protectedDeclineLeaves": "যদি আপুনি অস্বীকাৰ কৰে, তেন্তে আপুনি {course} এৰি যাব।",
     "managedByCourse": "{course} দ্বাৰা পৰিচালিত",
-    "graduatedTitle": "স্নাতক"
+    "graduatedTitle": "স্নাতক",
+    "sessionFinished": "বহুত পলম হ'ল! এই কাৰ্য্যকলাপটো শেষ হৈ গৈছে।"
 }

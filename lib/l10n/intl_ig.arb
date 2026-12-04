@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Onye nkuzi gị rịọrọ ka ọ jikwaa akaụntụ gị na {course}",
     "protectedDeclineLeaves": "Ọ bụrụ na ị jụ, ị ga-ahapụ {course}.",
     "managedByCourse": "{course} na-elekọta ya",
-    "graduatedTitle": "Gụsịrị akwụkwọ"
+    "graduatedTitle": "Gụsịrị akwụkwọ",
+    "sessionFinished": "Oge agafeela! Ihe omume a agwụla."
 }

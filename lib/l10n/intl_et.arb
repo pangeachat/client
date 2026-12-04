@@ -10021,5 +10021,6 @@
     "protectedAskedToManage": "Sinu õpetaja palus hallata sinu kontot kursusel {course}",
     "protectedDeclineLeaves": "Kui keeldud, lahkud kursuselt {course}.",
     "managedByCourse": "Haldab {course}",
-    "graduatedTitle": "Lõpetanud"
+    "graduatedTitle": "Lõpetanud",
+    "sessionFinished": "Liiga hilja! See tegevus on lõppenud."
 }

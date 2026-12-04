@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Mudzidzisi wako akakumbira kubata account yako mu {course}",
     "protectedDeclineLeaves": "Kana ukaramba, unobva mu {course}.",
     "managedByCourse": "Inobatwa ne {course}",
-    "graduatedTitle": "Wapasa"
+    "graduatedTitle": "Wapasa",
+    "sessionFinished": "Kunonoka! Chiitiko ichi chapera."
 }

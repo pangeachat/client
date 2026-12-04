@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "ನಿಮ್ಮ ಶಿಕ್ಷಕರು {course} ನಲ್ಲಿ ನಿಮ್ಮ ಖಾತೆಯನ್ನು ನಿರ್ವಹಿಸಲು ಕೇಳಿದ್ದಾರೆ",
     "protectedDeclineLeaves": "ನೀವು ನಿರಾಕರಿಸಿದರೆ, ನೀವು {course} ಅನ್ನು ಬಿಡುತ್ತೀರಿ.",
     "managedByCourse": "{course} ನಿಂದ ನಿರ್ವಹಿಸಲಾಗಿದೆ",
-    "graduatedTitle": "ಪದವಿ ಪಡೆದಿದ್ದಾರೆ"
+    "graduatedTitle": "ಪದವಿ ಪಡೆದಿದ್ದಾರೆ",
+    "sessionFinished": "ತುಂಬಾ ತಡವಾಯಿತು! ಈ ಚಟುವಟಿಕೆ ಮುಗಿದಿದೆ."
 }

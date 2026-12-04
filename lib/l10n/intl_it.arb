@@ -10097,5 +10097,6 @@
     "protectedAskedToManage": "Il tuo insegnante ha chiesto di gestire il tuo account in {course}",
     "protectedDeclineLeaves": "Se rifiuti, lascerai {course}.",
     "managedByCourse": "Gestito da {course}",
-    "graduatedTitle": "Diplomato"
+    "graduatedTitle": "Diplomato",
+    "sessionFinished": "Troppo tardi! Questa attività è terminata."
 }

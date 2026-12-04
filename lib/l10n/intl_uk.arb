@@ -10024,5 +10024,6 @@
     "protectedAskedToManage": "Ваш викладач попросив керувати вашим обліковим записом у {course}",
     "protectedDeclineLeaves": "Якщо ви відмовитеся, ви покинете {course}.",
     "managedByCourse": "Керується {course}",
-    "graduatedTitle": "Випускник"
+    "graduatedTitle": "Випускник",
+    "sessionFinished": "Запізно! Ця вправа завершена."
 }
