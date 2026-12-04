@@ -1,0 +1,194 @@
+// ignore_for_file: depend_on_referenced_packages
+
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:matrix/matrix.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+import 'package:fluffychat/features/instructions/instructions_enum.dart';
+import 'package:fluffychat/features/languages/p_language_store.dart';
+import 'package:fluffychat/features/user/user_constants.dart';
+import 'package:fluffychat/features/user/user_controller.dart';
+import 'package:fluffychat/pangea/common/constants/model_keys.dart';
+import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
+import 'package:fluffychat/widgets/matrix.dart';
+
+/// #9872 — a tutorial the learner skipped came straight back, because a sync
+/// still carrying the profile from before the skip replaced the one in memory.
+class _FakeMatrixState extends MatrixState {
+  _FakeMatrixState(this._client);
+
+  final Client _client;
+
+  @override
+  Client get client => _client;
+}
+
+const _accountDataRoute =
+    '/client/v3/user/%40test%3AfakeServer.notExisting/account_data/'
+    '${UserConstants.userProfile}';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  sqfliteFfiInit();
+
+  late Client client;
+  late UserController user;
+  late bool refuseSaves;
+
+  /// What the server has been sent, oldest first.
+  late List<Map<String, Object?>> saves;
+
+  setUpAll(() async {
+    final tempDir = await Directory.systemTemp.createTemp('profile_sync');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (methodCall) async => tempDir.path,
+        );
+    await GetStorage.init('env_override');
+    dotenv.testLoad(mergeWith: {'BOT_NAME': 'pangeabot'});
+    SharedPreferences.setMockInitialValues({
+      PrefKey.lastFetched: DateTime.now().toIso8601String(),
+      PrefKey.languagesKey: jsonEncode({
+        PrefKey.languagesKey: [
+          for (final code in ['en', 'es'])
+            {
+              'language_code': code,
+              'language_name': code,
+              'l2_support': 'full',
+            },
+        ],
+      }),
+    });
+    await PLanguageStore.initialize();
+  });
+
+  /// Delivers a sync, with [profile] as its profile event when it has one.
+  Future<void> sync({Map<String, Object?>? profile}) async {
+    final event = BasicEvent(
+      type: profile == null ? 'm.unrelated' : UserConstants.userProfile,
+      content: profile ?? {},
+    );
+    client.accountData[event.type] = event;
+    client.onSync.add(SyncUpdate(nextBatch: 'next', accountData: [event]));
+    await pumpEventQueue();
+  }
+
+  Future<void> markSeen(InstructionsEnum instruction) =>
+      user.updateProfile((profile) {
+        profile.instructionSettings.setStatus(instruction, true);
+        return profile;
+      });
+
+  bool isSeen(InstructionsEnum instruction) =>
+      user.profile.instructionSettings.getStatus(instruction);
+
+  setUp(() async {
+    saves = [];
+    refuseSaves = false;
+    final api = FakeMatrixApi();
+    api.api['GET']!['/.well-known/matrix/client'] = (_) => {};
+    api.api['PUT']![_accountDataRoute] = (body) {
+      if (refuseSaves) return {'errcode': 'M_FORBIDDEN', 'error': 'refused'};
+      saves.add(jsonDecode(body as String) as Map<String, Object?>);
+      return {};
+    };
+
+    client = Client(
+      'stale sync',
+      httpClient: api,
+      database: await MatrixSdkDatabase.init(
+        'test',
+        database: await databaseFactoryFfi.openDatabase(
+          ':memory:',
+          options: OpenDatabaseOptions(singleInstance: false),
+        ),
+        sqfliteFactory: databaseFactoryFfi,
+      ),
+    );
+    await client.checkHomeserver(Uri.parse('https://fakeserver.notexisting'));
+    await client.login(
+      LoginType.mLoginToken,
+      identifier: AuthenticationUserIdentifier(user: 'test'),
+      password: '1234',
+    );
+    client.backgroundSync = false;
+    await client.abortSync();
+    addTearDown(client.dispose);
+
+    client.accountData[UserConstants.userProfile] = BasicEvent(
+      type: UserConstants.userProfile,
+      content: {
+        UserConstants.userSettings: {
+          ModelKey.sourceLanguage: 'en',
+          ModelKey.targetLanguage: 'es',
+        },
+        UserConstants.instructionsSettings: <String, Object?>{},
+      },
+    );
+    final controller = PangeaController(matrixState: _FakeMatrixState(client));
+    MatrixState.pangeaController = controller;
+    user = controller.userController;
+    await user.initialize();
+  });
+
+  test('a sync carrying an earlier save does not undo a later one', () async {
+    await markSeen(InstructionsEnum.welcomeTutorial);
+    await markSeen(InstructionsEnum.worldMapTutorial);
+
+    await sync(profile: saves.first);
+    expect(isSeen(InstructionsEnum.worldMapTutorial), isTrue);
+
+    await sync(profile: saves.last);
+    expect(isSeen(InstructionsEnum.worldMapTutorial), isTrue);
+  });
+
+  test('an unrelated sync does not undo a save still on its way', () async {
+    await markSeen(InstructionsEnum.worldMapTutorial);
+
+    await sync();
+
+    expect(isSeen(InstructionsEnum.worldMapTutorial), isTrue);
+  });
+
+  test('a change from another device still arrives, before and after the '
+      'save comes back', () async {
+    Map<String, Object?> fromOtherDevice(String l2) => {
+      UserConstants.userSettings: {
+        ModelKey.sourceLanguage: 'es',
+        ModelKey.targetLanguage: l2,
+      },
+      UserConstants.instructionsSettings: <String, Object?>{},
+    };
+
+    await markSeen(InstructionsEnum.worldMapTutorial);
+    await sync(profile: fromOtherDevice('en'));
+    expect(user.profile.userSettings.targetLanguage, 'en');
+
+    await sync(profile: saves.last);
+    expect(user.profile.userSettings.targetLanguage, 'es');
+
+    await sync(profile: fromOtherDevice('en'));
+    expect(user.profile.userSettings.targetLanguage, 'en');
+  });
+
+  test('a refused save is not waited for', () async {
+    refuseSaves = true;
+    await expectLater(
+      markSeen(InstructionsEnum.worldMapTutorial),
+      throwsA(anything),
+    );
+
+    await sync();
+
+    expect(isSeen(InstructionsEnum.worldMapTutorial), isFalse);
+  });
+}
