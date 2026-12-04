@@ -12,7 +12,6 @@ import 'package:fluffychat/features/navigation/space_room_token_extension.dart';
 import 'package:fluffychat/features/navigation/token_params/room_subpage_token.dart';
 import 'package:fluffychat/features/navigation/token_params/room_token.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/pangea/common/utils/open_dialogs.dart';
 import 'package:fluffychat/pangea/common/widgets/room_unavailable_panel.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
@@ -20,6 +19,7 @@ import 'package:fluffychat/routes/chat/chat_details/chat_details.dart';
 import 'package:fluffychat/routes/chat/chat_details/invite/pangea_invitation_selection.dart';
 import 'package:fluffychat/routes/chat/chat_search/chat_search_page.dart';
 import 'package:fluffychat/routes/world/left_panel/left_panel_room_details_subpage.dart';
+import 'package:fluffychat/routes/world/panel_navigator.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'package:fluffychat/widgets/share_scaffold_dialog.dart';
@@ -57,9 +57,6 @@ class LeftPanelRoomSubpage extends StatefulWidget {
 }
 
 class _LeftPanelRoomSubpageState extends State<LeftPanelRoomSubpage> {
-  /// Dialogs and sheets opened on this panel's own navigator (OpenDialogs).
-  final NavigatorObserver _dialogs = OpenDialogs.instance.observer();
-
   /// How long a panel naming a room the client does not have yet waits for it
   /// to arrive in sync before showing the unavailable state. The panel can
   /// open before its room syncs: a new activity session opens as soon as the
@@ -238,30 +235,27 @@ class _LeftPanelRoomSubpageState extends State<LeftPanelRoomSubpage> {
     // one used to confine the blocking, and a screen reader then stopped on
     // it as a nameless group directly inside the named one, describing the
     // whole chat by its children instead of announcing "Chat page".
-    return Navigator(
+    return PanelNavigator(
       key: MatrixState.pAnyState
           .layerLinkAndKey(chatPanelNavigatorId(widget.tokenType, roomId))
           .key,
-      observers: [_dialogs],
-      onGenerateRoute: (_) => MaterialPageRoute(
-        // Every route publishes an unremovable scopesRoute semantics node —
-        // an unnamed screen-reader stop between the panel's named group and
-        // the chat. namesRoute is the framework's way to name it: on web the
-        // engine derives the route element's accessible name from this
-        // descendant. Named by the room's visible title (the page's actual
-        // heading), under the type-named "Chat page" group (#8729).
-        // explicitChildNodes keeps loose chat text (the activity instruction
-        // card) from being absorbed into this name.
-        builder: (context) => Semantics(
-          namesRoute: true,
-          explicitChildNodes: true,
-          label: room.getLocalizedDisplayname(MatrixLocals(L10n.of(context))),
-          child: ChatPage(
-            roomId: roomId,
-            eventId: param?.eventId,
-            shareItems: widget.shareItems,
-            backButton: closeButton,
-          ),
+      // Every route publishes an unremovable scopesRoute semantics node —
+      // an unnamed screen-reader stop between the panel's named group and
+      // the chat. namesRoute is the framework's way to name it: on web the
+      // engine derives the route element's accessible name from this
+      // descendant. Named by the room's visible title (the page's actual
+      // heading), under the type-named "Chat page" group (#8729).
+      // explicitChildNodes keeps loose chat text (the activity instruction
+      // card) from being absorbed into this name.
+      builder: (context) => Semantics(
+        namesRoute: true,
+        explicitChildNodes: true,
+        label: room.getLocalizedDisplayname(MatrixLocals(L10n.of(context))),
+        child: ChatPage(
+          roomId: roomId,
+          eventId: param?.eventId,
+          shareItems: widget.shareItems,
+          backButton: closeButton,
         ),
       ),
     );
