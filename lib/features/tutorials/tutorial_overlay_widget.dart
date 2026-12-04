@@ -406,6 +406,7 @@ class _TutorialOverlayWidgetState extends State<TutorialOverlayWidget> {
     // refusing it would strand focus behind a card still up.
     return OverlayKeyboardModal(
       onDismiss: showsSkip || step.style.isBranch ? widget.skipSequence : null,
+      staysInFront: true,
       child: BlockSemantics(
         blocking: !data.isArmed,
         child: Stack(
