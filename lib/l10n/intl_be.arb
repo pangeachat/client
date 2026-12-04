@@ -10038,5 +10038,6 @@
     "protectedAskedToManage": "Ваш настаўнік папрасіў кіраваць вашым уліковым запісам у {course}",
     "protectedDeclineLeaves": "Калі вы адмовіцеся, вы пакінеце {course}.",
     "managedByCourse": "Кіруецца {course}",
-    "graduatedTitle": "Скончыў"
+    "graduatedTitle": "Скончыў",
+    "sessionFinished": "Занадта позна! Гэтае заданне скончылася."
 }

@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Dh’iarr do thidsear air do chunntas a riaghladh ann an {course}",
     "protectedDeclineLeaves": "Ma dhiùltas tu, fàgaidh tu {course}.",
     "managedByCourse": "Air a riaghladh le {course}",
-    "graduatedTitle": "Ceumnaichte"
+    "graduatedTitle": "Ceumnaichte",
+    "sessionFinished": "Rò fhadalach! Tha an gnìomhachd seo deiseil."
 }

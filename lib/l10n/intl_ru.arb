@@ -10996,5 +10996,6 @@
     "protectedAskedToManage": "Ваш преподаватель попросил управлять вашей учетной записью в курсе «{course}»",
     "protectedDeclineLeaves": "Если вы отклоните, то покинете курс «{course}».",
     "managedByCourse": "Управляется курсом «{course}»",
-    "graduatedTitle": "Курс завершен"
+    "graduatedTitle": "Курс завершен",
+    "sessionFinished": "Слишком поздно! Это занятие завершено."
 }

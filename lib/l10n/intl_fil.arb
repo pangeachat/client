@@ -10881,5 +10881,6 @@
     "protectedAskedToManage": "Hiniling ng iyong guro na pamahalaan ang iyong account sa {course}",
     "protectedDeclineLeaves": "Kung tatanggihan mo, aalis ka sa {course}.",
     "managedByCourse": "Pinamamahalaan ng {course}",
-    "graduatedTitle": "Nagtapos"
+    "graduatedTitle": "Nagtapos",
+    "sessionFinished": "Huli na! Tapos na ang aktibidad na ito."
 }

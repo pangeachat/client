@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "ئوقۇتقۇچىڭىز {course} دە ھېساباتىڭىزنى باشقۇرۇشنى تەلەپ قىلدى",
     "protectedDeclineLeaves": "رەت قىلسىڭىز، {course} دىن ئايرىلىسىز.",
     "managedByCourse": "{course} تەرىپىدىن باشقۇرۇلىدۇ",
-    "graduatedTitle": "ئوقۇش پۈتتۈردى"
+    "graduatedTitle": "ئوقۇش پۈتتۈردى",
+    "sessionFinished": "كېچىكىپ قالدىڭىز! بۇ پائالىيەت ئاخىرلاشتى."
 }

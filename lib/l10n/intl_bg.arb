@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Вашият учител поиска да управлява акаунта ви в {course}",
     "protectedDeclineLeaves": "Ако откажете, ще напуснете {course}.",
     "managedByCourse": "Управлявано от {course}",
-    "graduatedTitle": "Завършил"
+    "graduatedTitle": "Завършил",
+    "sessionFinished": "Твърде късно! Тази дейност приключи."
 }

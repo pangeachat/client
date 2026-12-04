@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Olùkọ́ rẹ béèrè láti ṣakoso àkọọlẹ rẹ ní {course}",
     "protectedDeclineLeaves": "Tí o bá kọ̀, o óò fi {course} sílẹ̀.",
     "managedByCourse": "Ti {course} n ṣakoso",
-    "graduatedTitle": "Kẹ́kọ̀ọ́ Yege"
+    "graduatedTitle": "Kẹ́kọ̀ọ́ Yege",
+    "sessionFinished": "Pẹ́ ju! Iṣẹ́ yìí ti parí."
 }

@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Gurumu njaluk ngatur akunmu ing {course}",
     "protectedDeclineLeaves": "Yen kowe nolak, kowe bakal ninggalake {course}.",
     "managedByCourse": "Dikelola dening {course}",
-    "graduatedTitle": "Lulus"
+    "graduatedTitle": "Lulus",
+    "sessionFinished": "Kasep! Kagiyatan iki wis rampung."
 }

@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "توهان جي استاد {course} ۾ توهان جو اڪائونٽ منظم ڪرڻ لاءِ چيو آهي",
     "protectedDeclineLeaves": "جيڪڏهن توهان رد ڪندا، ته توهان {course} ڇڏي ويندا.",
     "managedByCourse": "{course} پاران منظم ڪيل",
-    "graduatedTitle": "گريجوئيٽ ٿيل"
+    "graduatedTitle": "گريجوئيٽ ٿيل",
+    "sessionFinished": "گهڻو دير ٿي وئي! هي سرگرمي ختم ٿي چڪي آهي."
 }

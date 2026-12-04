@@ -10966,5 +10966,6 @@
     "protectedAskedToManage": "Váš učiteľ požiadal o správu vášho účtu v kurze {course}",
     "protectedDeclineLeaves": "Ak odmietnete, opustíte kurz {course}.",
     "managedByCourse": "Spravuje kurz {course}",
-    "graduatedTitle": "Absolvované"
+    "graduatedTitle": "Absolvované",
+    "sessionFinished": "Príliš neskoro! Táto aktivita sa skončila."
 }

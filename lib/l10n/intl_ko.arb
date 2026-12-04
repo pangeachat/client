@@ -10217,5 +10217,6 @@
     "protectedAskedToManage": "선생님이 {course}에서 회원님의 계정을 관리하도록 요청했습니다.",
     "protectedDeclineLeaves": "거절하면 {course}를 떠나게 됩니다.",
     "managedByCourse": "{course}에서 관리 중",
-    "graduatedTitle": "졸업함"
+    "graduatedTitle": "졸업함",
+    "sessionFinished": "너무 늦었어요! 이 활동은 종료되었습니다."
 }

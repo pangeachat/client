@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "U vostru maestru hà dumandatu di gestisce u vostru contu in {course}",
     "protectedDeclineLeaves": "Se ricusate, lasciate {course}.",
     "managedByCourse": "Gestitu da {course}",
-    "graduatedTitle": "Diplumatu"
+    "graduatedTitle": "Diplumatu",
+    "sessionFinished": "Troppu tardi! Sta attività hè finita."
 }

@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "L-għalliem tiegħek talab biex jimmaniġġja l-kont tiegħek f'{course}",
     "protectedDeclineLeaves": "Jekk tirrifjuta, titlaq minn {course}.",
     "managedByCourse": "Immaniġġjat minn {course}",
-    "graduatedTitle": "Ggradwat"
+    "graduatedTitle": "Ggradwat",
+    "sessionFinished": "Tard wisq! Din l-attività spiċċat."
 }

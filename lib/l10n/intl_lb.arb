@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Äre Léierpersonal huet gefrot, Äre Kont am {course} ze verwalten",
     "protectedDeclineLeaves": "Wann Dir ofleet, verloosst Dir {course}.",
     "managedByCourse": "Verwaltet vum {course}",
-    "graduatedTitle": "Ofgeschloss"
+    "graduatedTitle": "Ofgeschloss",
+    "sessionFinished": "Ze spéit! Dës Aktivitéit ass eriwwer."
 }

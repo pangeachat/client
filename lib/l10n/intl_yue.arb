@@ -10978,5 +10978,6 @@
     "protectedAskedToManage": "你嘅老師要求管理你喺 {course} 嘅帳戶",
     "protectedDeclineLeaves": "如果你拒絕，你將會離開 {course}。",
     "managedByCourse": "由 {course} 管理",
-    "graduatedTitle": "已畢業"
+    "graduatedTitle": "已畢業",
+    "sessionFinished": "太遲喇！呢個活動已經完咗。"
 }

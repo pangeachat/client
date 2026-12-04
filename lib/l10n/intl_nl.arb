@@ -10024,5 +10024,6 @@
     "protectedAskedToManage": "Je docent heeft gevraagd om je account in {course} te beheren",
     "protectedDeclineLeaves": "Als je weigert, verlaat je {course}.",
     "managedByCourse": "Beheerd door {course}",
-    "graduatedTitle": "Afgestudeerd"
+    "graduatedTitle": "Afgestudeerd",
+    "sessionFinished": "Te laat! Deze activiteit is afgelopen."
 }

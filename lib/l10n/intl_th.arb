@@ -10653,5 +10653,6 @@
     "protectedAskedToManage": "ครูของคุณขอจัดการบัญชีของคุณใน {course}",
     "protectedDeclineLeaves": "หากคุณปฏิเสธ คุณจะออกจาก {course}",
     "managedByCourse": "จัดการโดย {course}",
-    "graduatedTitle": "เรียนจบแล้ว"
+    "graduatedTitle": "เรียนจบแล้ว",
+    "sessionFinished": "สายเกินไป! กิจกรรมนี้สิ้นสุดลงแล้ว"
 }

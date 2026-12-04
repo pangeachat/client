@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Ձեր ուսուցիչը խնդրել է կառավարել Ձեր հաշիվը {course} դասընթացում։",
     "protectedDeclineLeaves": "Եթե մերժեք, դուք կլքեք {course} դասընթացը։",
     "managedByCourse": "Կառավարվում է {course} դասընթացի կողմից",
-    "graduatedTitle": "Ավարտված է"
+    "graduatedTitle": "Ավարտված է",
+    "sessionFinished": "Ուշ է։ Այս ակտիվությունն ավարտվել է։"
 }

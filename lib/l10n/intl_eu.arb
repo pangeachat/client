@@ -10024,5 +10024,6 @@
     "protectedAskedToManage": "Zure irakasleak zure kontua kudeatzeko eskatu du {course} ikastaroan",
     "protectedDeclineLeaves": "Uko egiten baduzu, {course} ikastarotik aterako zara.",
     "managedByCourse": "{course} ikastaroak kudeatua",
-    "graduatedTitle": "Graduatua"
+    "graduatedTitle": "Graduatua",
+    "sessionFinished": "Beranduegi! Jarduera hau amaitu da."
 }

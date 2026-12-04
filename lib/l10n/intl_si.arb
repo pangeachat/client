@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "ඔබේ ගුරුවරයා {course} හි ඔබේ ගිණුම කළමනාකරණය කිරීමට ඉල්ලා ඇත",
     "protectedDeclineLeaves": "ඔබ ප්‍රතික්ෂේප කළහොත්, ඔබ {course} හැර යනු ඇත.",
     "managedByCourse": "{course} විසින් කළමනාකරණය කරනු ලැබේ",
-    "graduatedTitle": "උපාධිය ලබා ඇත"
+    "graduatedTitle": "උපාධිය ලබා ඇත",
+    "sessionFinished": "ප්‍රමාද වැඩියි! මෙම ක්‍රියාකාරකම අවසන් වී ඇත."
 }

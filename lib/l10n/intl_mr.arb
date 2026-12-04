@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "तुमच्या शिक्षकांनी {course} मध्ये तुमचे खाते व्यवस्थापित करण्यास सांगितले आहे",
     "protectedDeclineLeaves": "तुम्ही नकार दिल्यास, तुम्ही {course} मधून बाहेर पडाल.",
     "managedByCourse": "{course} द्वारे व्यवस्थापित",
-    "graduatedTitle": "पदवीधर"
+    "graduatedTitle": "पदवीधर",
+    "sessionFinished": "खूप उशीर झाला! ही ॲक्टिव्हिटी संपली आहे."
 }

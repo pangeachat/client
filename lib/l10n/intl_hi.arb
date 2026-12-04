@@ -10653,5 +10653,6 @@
     "protectedAskedToManage": "आपके शिक्षक ने {course} में आपके खाते को मैनेज करने के लिए कहा है",
     "protectedDeclineLeaves": "यदि आप मना करते हैं, तो आप {course} छोड़ देंगे।",
     "managedByCourse": "{course} द्वारा मैनेज किया गया",
-    "graduatedTitle": "ग्रेजुएट हो गए"
+    "graduatedTitle": "ग्रेजुएट हो गए",
+    "sessionFinished": "बहुत देर हो गई! यह गतिविधि समाप्त हो गई है।"
 }

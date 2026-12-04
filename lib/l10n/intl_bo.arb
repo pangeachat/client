@@ -9636,5 +9636,6 @@
     "protectedAskedToManage": "ཁྱེད་ཀྱི་དགེ་རྒན་གྱིས་ {course} ནང་དུ་ཁྱེད་ཀྱི་គណན་དོ་དམ་བྱེད་དུ་བཅུག་འདུག",
     "protectedDeclineLeaves": "གལ་ཏེ་ཁྱེད་ཀྱིས་མི་འདོད་ན་ཁྱེད་རང་ {course} ནས་འགྲོ་ངེས།",
     "managedByCourse": "{course} ནས་དོ་དམ་བྱས་པ།",
-    "graduatedTitle": "མཐར་ཕྱིན་པ།"
+    "graduatedTitle": "མཐར་ཕྱིན་པ།",
+    "sessionFinished": "ཧ་ཅང་འཕྱི་དྲགས་འདུག བྱེད་སྒོ་འདི་ཚར་ཚར་འདུག"
 }

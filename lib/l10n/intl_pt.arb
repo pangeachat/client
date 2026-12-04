@@ -10965,5 +10965,6 @@
     "protectedAskedToManage": "Seu professor pediu para gerenciar sua conta em {course}",
     "protectedDeclineLeaves": "Se você recusar, você sairá de {course}.",
     "managedByCourse": "Gerenciado por {course}",
-    "graduatedTitle": "Formado"
+    "graduatedTitle": "Formado",
+    "sessionFinished": "Tarde demais! Esta atividade terminou."
 }

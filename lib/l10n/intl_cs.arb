@@ -10515,5 +10515,6 @@
     "protectedAskedToManage": "Váš učitel požádal o správu vašeho účtu v kurzu {course}",
     "protectedDeclineLeaves": "Pokud odmítnete, opustíte kurz {course}.",
     "managedByCourse": "Spravováno kurzem {course}",
-    "graduatedTitle": "Absolvováno"
+    "graduatedTitle": "Absolvováno",
+    "sessionFinished": "Příliš pozdě! Tato aktivita skončila."
 }

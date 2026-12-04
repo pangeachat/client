@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Gihangyo sa imong magtutudlo nga dumalahon ang imong account sa {course}",
     "protectedDeclineLeaves": "Kung imong isalikway, mobiya ka sa {course}.",
     "managedByCourse": "Gidumala sa {course}",
-    "graduatedTitle": "Nakamatuod"
+    "graduatedTitle": "Nakamatuod",
+    "sessionFinished": "Ulahi na! Nahuman na kini nga kalihokan."
 }

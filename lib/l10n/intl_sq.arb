@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Mësuesi/ja juaj kërkoi të menaxhojë llogarinë tuaj në {course}",
     "protectedDeclineLeaves": "Nëse refuzoni, do të largoheni nga {course}.",
     "managedByCourse": "Menaxhohet nga {course}",
-    "graduatedTitle": "I/e diplomuar"
+    "graduatedTitle": "I/e diplomuar",
+    "sessionFinished": "Shumë vonë! Ky aktivitet ka përfunduar."
 }

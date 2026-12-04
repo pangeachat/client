@@ -10028,5 +10028,6 @@
     "protectedAskedToManage": "Oʻqituvchingiz {course} kursida hisobingizni boshqarishni soʻradi",
     "protectedDeclineLeaves": "Agar rad etsangiz, {course} kursini tark etasiz.",
     "managedByCourse": "{course} tomonidan boshqariladi",
-    "graduatedTitle": "Bitirgan"
+    "graduatedTitle": "Bitirgan",
+    "sessionFinished": "Juda kech! Bu mashg'ulot tugadi."
 }

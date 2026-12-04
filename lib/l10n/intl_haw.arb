@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Ua noi kāu kumu e hoʻokele i kāu moʻokāki ma {course}",
     "protectedDeclineLeaves": "Inā ʻoe e hōʻole, e haʻalele ʻoe iā {course}.",
     "managedByCourse": "Hoʻokele ʻia e {course}",
-    "graduatedTitle": "Puka"
+    "graduatedTitle": "Puka",
+    "sessionFinished": "Ua lohi! Ua pau kēia hana."
 }

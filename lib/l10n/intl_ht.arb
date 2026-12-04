@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Pwofesè w la mande pou jere kont ou nan {course}",
     "protectedDeclineLeaves": "Si w refize, w ap kite {course}.",
     "managedByCourse": "Jere pa {course}",
-    "graduatedTitle": "Gradye"
+    "graduatedTitle": "Gradye",
+    "sessionFinished": "Twò ta! Aktivite sa a fini."
 }

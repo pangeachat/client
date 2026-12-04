@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Macallinkaagu waxa uu codsaday inuu maamulo akoonkaaga {course}",
     "protectedDeclineLeaves": "Haddii aad diido, waxaad ka bixi doontaa {course}.",
     "managedByCourse": "Waxaa maamula {course}",
-    "graduatedTitle": "Qalinjabiyay"
+    "graduatedTitle": "Qalinjabiyay",
+    "sessionFinished": "Waa goor dambe! Hawshan waa la dhammeeyay."
 }

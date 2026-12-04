@@ -10539,5 +10539,6 @@
     "protectedAskedToManage": "Din lärare bad om att få hantera ditt konto i {course}",
     "protectedDeclineLeaves": "Om du tackar nej lämnar du {course}.",
     "managedByCourse": "Hanteras av {course}",
-    "graduatedTitle": "Utexaminerad"
+    "graduatedTitle": "Utexaminerad",
+    "sessionFinished": "För sent! Den här aktiviteten är avslutad."
 }

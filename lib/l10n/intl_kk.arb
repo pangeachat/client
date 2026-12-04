@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Мұғаліміңіз {course} курсында сіздің аккаунтыңызды басқаруды сұрады",
     "protectedDeclineLeaves": "Егер бас тартсаңыз, {course} курсынан шығасыз.",
     "managedByCourse": "{course} арқылы басқарылады",
-    "graduatedTitle": "Бітірді"
+    "graduatedTitle": "Бітірді",
+    "sessionFinished": "Кеш қалдыңыз! Бұл әрекет аяқталды."
 }

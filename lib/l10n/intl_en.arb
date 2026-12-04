@@ -6572,5 +6572,6 @@
     "graduatedTitle": "Graduated",
     "@graduatedTitle": {
         "description": "Title of the dialog telling a student they graduated from a Protected course."
-    }
+    },
+    "sessionFinished": "Too late! This activity has finished."
 }

@@ -10941,5 +10941,6 @@
     "protectedAskedToManage": "Din lærer bad om at administrere din konto i {course}",
     "protectedDeclineLeaves": "Hvis du afviser, forlader du {course}.",
     "managedByCourse": "Administreret af {course}",
-    "graduatedTitle": "Færdiguddannet"
+    "graduatedTitle": "Færdiguddannet",
+    "sessionFinished": "For sent! Denne aktivitet er afsluttet."
 }

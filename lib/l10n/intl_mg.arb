@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Nangataka ny hitantana ny kaontinao ao amin'ny {course} ny mpampianatra anao",
     "protectedDeclineLeaves": "Raha mandà ianao dia hiala amin'ny {course}.",
     "managedByCourse": "Tantanan'ny {course}",
-    "graduatedTitle": "Nahazo diplaoma"
+    "graduatedTitle": "Nahazo diplaoma",
+    "sessionFinished": "Tara loatra! Tapitra ity hetsika ity."
 }

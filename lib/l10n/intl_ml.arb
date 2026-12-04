@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "{course} എന്നതിൽ നിങ്ങളുടെ അക്കൗണ്ട് നിയന്ത്രിക്കാൻ നിങ്ങളുടെ അധ്യാപകൻ ആവശ്യപ്പെട്ടു",
     "protectedDeclineLeaves": "നിങ്ങൾ നിരസിക്കുകയാണെങ്കിൽ, നിങ്ങൾ {course} വിട്ടുപോകും.",
     "managedByCourse": "{course} നിയന്ത്രിക്കുന്നത്",
-    "graduatedTitle": "ബിരുദം നേടി"
+    "graduatedTitle": "ബിരുദം നേടി",
+    "sessionFinished": "വളരെ വൈകി! ഈ പ്രവർത്തനം പൂർത്തിയായി."
 }

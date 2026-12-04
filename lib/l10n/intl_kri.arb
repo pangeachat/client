@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Yu ticha aks fɔ manej yu akaunt na {course}",
     "protectedDeclineLeaves": "If yu nɔ agɔri, yu go lɛf {course}.",
     "managedByCourse": "Manej bay {course}",
-    "graduatedTitle": "Dɔn skul"
+    "graduatedTitle": "Dɔn skul",
+    "sessionFinished": "I don late! Dis aktiviti don finish."
 }

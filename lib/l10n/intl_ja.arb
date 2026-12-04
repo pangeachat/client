@@ -10790,5 +10790,6 @@
     "protectedAskedToManage": "先生が{course}であなたのアカウントを管理するよう求めました",
     "protectedDeclineLeaves": "拒否すると、{course}を退会します。",
     "managedByCourse": "{course}によって管理されています",
-    "graduatedTitle": "卒業済み"
+    "graduatedTitle": "卒業済み",
+    "sessionFinished": "手遅れです！このアクティビティは終了しました。"
 }

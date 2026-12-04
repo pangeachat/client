@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "መምህርዎ መለያዎን በ{course} ውስጥ እንዲያስተዳድሩ ጠይቀዋል።",
     "protectedDeclineLeaves": "እምቢ ካሉ፣ {course}ን ይተዋሉ።",
     "managedByCourse": "በ{course} የሚተዳደር",
-    "graduatedTitle": "ተመርቋል"
+    "graduatedTitle": "ተመርቋል",
+    "sessionFinished": "በጣም ዘግይቷል! ይህ እንቅስቃሴ ተጠናቋል።"
 }

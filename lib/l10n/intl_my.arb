@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "သင့်ဆရာက {course} မှာ သင့်အကောင့်ကို စီမံခန့်ခွဲဖို့ တောင်းဆိုထားပါတယ်။",
     "protectedDeclineLeaves": "သင်ငြင်းပယ်ပါက {course} မှ ထွက်ခွာရပါလိမ့်မယ်။",
     "managedByCourse": "{course} မှ စီမံခန့်ခွဲသည်",
-    "graduatedTitle": "ဘွဲ့ရပြီး"
+    "graduatedTitle": "ဘွဲ့ရပြီး",
+    "sessionFinished": "နောက်ကျသွားပြီ! ဒီလှုပ်ရှားမှု ပြီးဆုံးသွားပါပြီ။"
 }

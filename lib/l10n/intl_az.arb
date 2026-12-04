@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Müəlliminiz {course} kursunda hesabınızı idarə etməyi xahiş etdi",
     "protectedDeclineLeaves": "Rədd etsəniz, {course} kursundan ayrılacaqsınız.",
     "managedByCourse": "{course} tərəfindən idarə olunur",
-    "graduatedTitle": "Məzun olundu"
+    "graduatedTitle": "Məzun olundu",
+    "sessionFinished": "Çox gecdir! Bu fəaliyyət bitdi."
 }

@@ -10327,5 +10327,6 @@
     "protectedAskedToManage": "طلب معلمك إدارة حسابك في {course}",
     "protectedDeclineLeaves": "إذا رفضت، ستغادر {course}.",
     "managedByCourse": "تتم إدارته بواسطة {course}",
-    "graduatedTitle": "تخرجت"
+    "graduatedTitle": "تخرجت",
+    "sessionFinished": "فات الأوان! انتهى هذا النشاط."
 }

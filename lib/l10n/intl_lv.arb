@@ -10024,5 +10024,6 @@
     "protectedAskedToManage": "Jūsu skolotājs lūdza pārvaldīt jūsu kontu kursā {course}",
     "protectedDeclineLeaves": "Ja atteiksieties, jūs pametīsiet {course}.",
     "managedByCourse": "Pārvalda {course}",
-    "graduatedTitle": "Absolvējis"
+    "graduatedTitle": "Absolvējis",
+    "sessionFinished": "Par vēlu! Šī aktivitāte ir beigusies."
 }

@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Na talosaga lau faiaoga e pulea lau teugatupe i le {course}",
     "protectedDeclineLeaves": "Afai e te teena, o le a e tuua le {course}.",
     "managedByCourse": "Pulea e le {course}",
-    "graduatedTitle": "Faauu"
+    "graduatedTitle": "Faauu",
+    "sessionFinished": "Ua tuai tele! Ua uma lenei gaioiga."
 }

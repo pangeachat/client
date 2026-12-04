@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Mphunzitsi wanu wapempha kuti aziyang'anira akaunti yanu mu {course}",
     "protectedDeclineLeaves": "Ngati mukana, muchoka mu {course}.",
     "managedByCourse": "Ikuyang'aniridwa ndi {course}",
-    "graduatedTitle": "Wamaliza Maphunziro"
+    "graduatedTitle": "Wamaliza Maphunziro",
+    "sessionFinished": "Kwachedwa! Ntchito iyi yatha."
 }

@@ -2549,5 +2549,6 @@
     "protectedAskedToManage": "Guru anda meminta untuk mengurus akaun anda dalam {course}",
     "protectedDeclineLeaves": "Jika anda menolak, anda akan meninggalkan {course}.",
     "managedByCourse": "Dikelola oleh {course}",
-    "graduatedTitle": "Tamat Pengajian"
+    "graduatedTitle": "Tamat Pengajian",
+    "sessionFinished": "Terlambat! Aktiviti ini telah tamat."
 }
