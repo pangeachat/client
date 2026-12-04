@@ -130,14 +130,20 @@ class SelectModeController with LemmaEmojiSetter {
   SpeechToTextResponseModel? get loadedTranscription => _transcriptLoader.value;
 
   /// The transcription loader's fetch: tap-to-select needs token spans, so it
-  /// ALWAYS requires tokens (repairing a token-less decoupled-send embed by
+  /// requires tokens (repairing a token-less decoupled-send embed by
   /// tokenizing before returning). Extracted so the `requireTokens: true` wiring
   /// is bound by test -- reverting it makes taps dead, and the test goes RED.
+  /// An unsent message shows the text it carries: tokens can't be attached to a
+  /// message the server doesn't have.
   static Future<SpeechToTextResponseModel> requestTokenizedTranscription(
     PangeaMessageEvent messageEvent,
     String l1Code,
     String l2Code,
-  ) => messageEvent.requestSpeechToText(l1Code, l2Code, requireTokens: true);
+  ) => messageEvent.requestSpeechToText(
+    l1Code,
+    l2Code,
+    requireTokens: !messageEvent.event.status.isError,
+  );
 
   /// Resolves the currently-selected audio token from the loader's [loadedStt]
   /// (the ONE token source the display also renders). Null when nothing is
@@ -253,7 +259,16 @@ class SelectModeController with LemmaEmojiSetter {
       playTokenNotifier.value = (token, !playTokenNotifier.value.$2);
 
   Future<void> fetchAudio() => _audioLoader.load();
-  Future<void> fetchTranscription() => _transcriptLoader.load();
+  Future<void> fetchTranscription() async {
+    // An unsent message's recording isn't on the server, so there is nothing
+    // to transcribe unless the message carries its transcript.
+    if (messageEvent.event.status.isError &&
+        messageEvent.getSpeechToTextLocal() == null) {
+      return;
+    }
+    await _transcriptLoader.load();
+  }
+
   Future<void> fetchSpeechTranslation() => _sttTranslationLoader.load();
 
   Future<void> fetchTranslation({String? feedback}) async {

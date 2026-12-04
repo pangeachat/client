@@ -620,7 +620,8 @@ class AudioPlayerState extends State<AudioPlayerWidget> {
       _durationString = duration.minuteSecondString;
     }
 
-    if (widget.autoplay) {
+    // A message that failed to send may have no recording to download.
+    if (widget.autoplay && widget.event?.status.isError != true) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _onButtonTap());
     }
   }

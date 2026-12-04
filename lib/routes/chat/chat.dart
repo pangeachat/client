@@ -141,8 +141,8 @@ import 'package:fluffychat/widgets/matrix.dart';
 import 'package:fluffychat/widgets/share_scaffold_dialog.dart';
 import 'package:fluffychat/widgets/star_rain_widget.dart';
 import 'package:fluffychat/widgets/users/member_actions_popup_menu_button.dart';
-import '../../utils/localized_exception_extension.dart';
 import 'send_file_dialog.dart';
+import 'send_file_failure.dart';
 import 'send_location_dialog.dart';
 
 // #Pangea
@@ -2057,64 +2057,28 @@ class ChatController extends State<ChatPageWithRoom>
         : null;
     // Pangea#
 
-    // #Pangea
-    // room
-    final eventId = await room
-        // Pangea#
-        .sendFileEvent(
-          file,
-          // #Pangea
-          // inReplyTo: replyEvent,
-          inReplyTo: reply,
-          // Pangea#
-          threadRootEventId: activeThreadId,
-          extraContent: {
-            'info': {...file.info, 'duration': lengthMs},
-            'org.matrix.msc3245.voice': {},
-            'org.matrix.msc1767.audio': {
-              'duration': lengthMs,
-              'waveform': waveform,
-            },
-            // #Pangea
-            'speaker_l1': voiceLangs.speakerL1,
-            // For a streamed send, the spoken (target) language is the gated
-            // language the relay transcribed in, captured at recording start —
-            // not the (possibly since-changed) send-time L2 setting. The batch
-            // path keeps the send-time value (its ASR runs at send time).
-            'speaker_l2': streamedTranscript?.langCode ?? voiceLangs.speakerL2,
-            MessageConstants.userStt: ?userSttJson,
-            // Pangea#
-          },
-        )
-        // #Pangea
-        // .catchError((e) {
-        .catchError((e, s) {
-          ErrorHandler.logError(
-            e: e,
-            s: s,
-            data: {'roomId': roomId, 'file': file.name},
-          );
-          // Pangea#
-          // #Pangea
-          scaffoldMessenger.showSnackBarAnnounced(
-            SnackBar(content: Text((e as Object).toLocalizedString(context))),
-            assertive: true,
-          );
-          // Pangea#
-          return null;
-        });
-    // #Pangea
-    // setState(() {
-    //   replyEvent = null;
-    // });
-    if (eventId == null) {
-      ErrorHandler.logError(
-        e: Exception('eventID null in voiceMessageAction'),
-        s: StackTrace.current,
-        data: {'roomId': roomId},
-      );
-      return;
-    }
+    final eventId = await room.sendVoiceMessage(
+      file,
+      scaffoldMessenger: scaffoldMessenger,
+      inReplyTo: reply,
+      threadRootEventId: activeThreadId,
+      extraContent: {
+        'info': {...file.info, 'duration': lengthMs},
+        'org.matrix.msc3245.voice': {},
+        'org.matrix.msc1767.audio': {
+          'duration': lengthMs,
+          'waveform': waveform,
+        },
+        'speaker_l1': voiceLangs.speakerL1,
+        // For a streamed send, the spoken (target) language is the gated
+        // language the relay transcribed in, captured at recording start —
+        // not the (possibly since-changed) send-time L2 setting. The batch
+        // path keeps the send-time value (its ASR runs at send time).
+        'speaker_l2': streamedTranscript?.langCode ?? voiceLangs.speakerL2,
+        MessageConstants.userStt: ?userSttJson,
+      },
+    );
+    if (eventId == null) return;
 
     // Best-effort dosage envelope for the voice send — the EXISTENCE half of
     // speaking (#104). It reports only that the message exists (and, via the
@@ -2224,7 +2188,6 @@ class ChatController extends State<ChatPageWithRoom>
         );
       }
     }
-    // Pangea#
     return;
   }
 
