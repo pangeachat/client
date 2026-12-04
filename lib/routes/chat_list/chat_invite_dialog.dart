@@ -32,7 +32,8 @@ class ChatInviteDialog {
 
   /// Resolves the invite to [room] and returns whether the user is now in it,
   /// so the caller can open it. An invite the user knocked for is joined
-  /// without asking (joining-courses.instructions.md, KnockTracker).
+  /// without asking (joining-courses.instructions.md, Invites the app accepts
+  /// without asking).
   static Future<bool> show(BuildContext context, Room room) async {
     if (room.hasKnocked) return join(context, room);
 
