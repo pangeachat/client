@@ -282,6 +282,15 @@ void main() {
       expect(back(), '/');
     });
 
+    test('does not reopen a menu that was closed beside its page', () {
+      go(WorkspaceNav.openSettings(at));
+      go(WorkspaceNav.openSettings(at, page: 'security'));
+      expect(shown, ['settings', 'settingspage:security']);
+      go(WorkspaceNav.closeSettings(at));
+
+      expect(back(), '/');
+    });
+
     test('does not reopen a chat that was closed from another page of it', () {
       openChats();
       openChat('!a');
@@ -330,8 +339,14 @@ void main() {
         clearRight: isPhone(),
       ),
     );
-    void openActivity() =>
-        go(WorkspaceNav.openCourseActivity('!c', 'act', fromCourseCard: true));
+    void openActivity({bool withVideo = false}) => go(
+      WorkspaceNav.openCourseActivity(
+        '!c',
+        'act',
+        autoplay: withVideo,
+        fromCourseCard: true,
+      ),
+    );
     const session = RoomPanelToken(
       RoomTokenParam(id: '!s', fromCourseCard: true),
     );
@@ -344,6 +359,15 @@ void main() {
       openActivity();
       go(WorkspaceNav.launchCourseActivity(at, '!c', 'act'));
       openSession();
+
+      expect(back(), card);
+    });
+
+    test('shows a session once, after its notification opened it again', () {
+      openCard();
+      openActivity();
+      openSession();
+      go(WorkspaceNav.openRoomById(at, '!s'), sessionOf: 'act');
 
       expect(back(), card);
     });
@@ -379,7 +403,7 @@ void main() {
 
     test('does not reopen a session viewed from the join list', () {
       openCard();
-      openActivity();
+      openActivity(withVideo: true);
       go(WorkspaceNav.openActivitySession(at, 'act', '!s'));
       go(WorkspaceNav.closeActivitySession(at, 'act'));
 
@@ -432,6 +456,25 @@ void main() {
 
       back();
       expect(shown, ['activity:act.c']);
+    });
+
+    test('returns to one course after another was collapsed', () {
+      width = tablet;
+      openCard();
+      go(WorkspaceNav.openCourse(at, '!d'));
+      go(WorkspaceNav.closeSection(at, parseOpenPanels(at).left.single));
+      expect(shown, isEmpty);
+
+      expect(back(), card);
+    });
+
+    test('does not reopen a panel that was open before the course', () {
+      width = tablet;
+      go(WorkspaceNav.openSettings(at));
+      openCard();
+      go(WorkspaceNav.closeSettings(at));
+
+      expect(back(), '/');
     });
 
     test('does not reopen an activity a notification opened', () {

@@ -244,6 +244,38 @@ void main() {
     },
   );
 
+  testWidgets("Android's Back waits the same moment, then skips", (
+    tester,
+  ) async {
+    await startChatWalkthrough(tester);
+
+    expect(MatrixState.pAnyState.dismissOverlay(), isTrue);
+    await frames(tester);
+    expect(controller.hasActiveSequence, isTrue);
+
+    await waitOutFirstMoment(tester);
+    MatrixState.pAnyState.dismissOverlay();
+    await frames(tester);
+    expect(controller.hasActiveSequence, isFalse);
+  });
+
+  testWidgets("Android's Back moves on from the greeting, which has no Skip", (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    host(
+      TutorialEnum.welcome,
+      () => TutorialStepData(canShowNextStep: () => true),
+    );
+    controller.requestSequence(TutorialSequences.worldOrientationSequence);
+    await frames(tester);
+    await waitOutFirstMoment(tester);
+
+    MatrixState.pAnyState.dismissOverlay();
+    await transition(tester);
+    expect(controller.isCurrentTutorial(TutorialEnum.worldMap), isTrue);
+  });
+
   testWidgets('Escape skips at once, in the first moment too', (tester) async {
     await startChatWalkthrough(tester);
 

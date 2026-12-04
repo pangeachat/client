@@ -28,6 +28,7 @@ void main() {
   const classmate = '@classmate:fakeServer.notExisting';
 
   late Client client;
+  late ValueNotifier<bool> isOpen;
 
   setUpAll(() async {
     dotenv.testLoad(fileInput: 'BOT_NAME=$testDiscussionBotId');
@@ -43,9 +44,11 @@ void main() {
     client = await getTestClient();
     MatrixState.pangeaController = FakePangeaController(client: client);
     MatrixState.pAnyState = PangeaAnyState();
+    isOpen = ValueNotifier(true);
   });
 
   tearDown(() async {
+    isOpen.dispose();
     await client.dispose();
   });
 
@@ -64,8 +67,8 @@ void main() {
           body: Stack(
             children: [
               ActivityStatsMenu(
-                visibilityNotifier: ValueNotifier(true),
-                setShowDropdown: (_) {},
+                visibilityNotifier: isOpen,
+                setShowDropdown: (open) => isOpen.value = open,
                 activeGoalNotifier: ValueNotifier<ActivityRoleGoal?>(null),
                 room: room,
               ),
@@ -90,6 +93,16 @@ void main() {
     expect(find.text('goal 1'), findsWidgets);
     expect(find.text(l10n.completeActivityButton), findsOneWidget);
     expect(find.text(l10n.endForAll), findsNothing);
+  });
+
+  testWidgets("Android's Back closes the goals", (tester) async {
+    await pumpOpenHeader(
+      tester,
+      discussionRoom(client, seats: [discussionSeat(me)]),
+    );
+
+    await tester.binding.handlePopRoute();
+    expect(isOpen.value, isFalse);
   });
 
   testWidgets('an admin watching without a seat gets no action at all', (

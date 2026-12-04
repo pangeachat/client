@@ -3,9 +3,11 @@ import 'package:collection/collection.dart';
 import 'package:fluffychat/features/navigation/panel_token.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/route_paths.dart';
+import 'package:fluffychat/features/navigation/token_params/activity_token.dart';
 import 'package:fluffychat/features/navigation/token_params/add_course_token.dart';
 import 'package:fluffychat/features/navigation/token_params/analytics_practice_token.dart';
 import 'package:fluffychat/features/navigation/token_params/course_details_token.dart';
+import 'package:fluffychat/features/navigation/token_params/room_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_session_holder.dart';
 
@@ -65,7 +67,7 @@ class BackSteps {
     _steps.length = previous;
     paneRecency
       ..clear()
-      ..addAll(_current.panels);
+      ..addAll(_current.paneRecency);
     return _current.location;
   }
 
@@ -82,15 +84,19 @@ class _Screen {
   /// The pages in view: one on a phone, more on a tablet.
   final List<PanelToken> _shown;
 
-  /// The open panels, in view or not, in the order they came to the front.
-  final List<String> panels;
+  final List<String> paneRecency;
 
-  _Screen(this.location, this._shown, this.panels);
-  _Screen.map() : this(Uri(path: PRoutes.world), const [], const []);
+  _Screen(this.location, [this._shown = const [], this.paneRecency = const []]);
+  _Screen.map() : this(Uri(path: PRoutes.world));
 
   late final String? _course = location.queryParameters['c'];
-  late final Set<Object> _pages = _shown.map(_name).toSet();
-  late final Set<Object> _open = _openAt(location);
+  late final _panels = parseOpenPanels(location);
+  late final Set<String> _pages = {for (final page in _shown) ..._names(page)};
+  late final Set<String> _open = {
+    for (final panel in [..._panels.left, ..._panels.right])
+      for (PanelToken? page = panel; page != null; page = page.popped)
+        ..._names(page),
+  };
 
   String? get activityId => activityInfoFor(location)?.activityId;
 
@@ -98,28 +104,21 @@ class _Screen {
 
   bool looksLike(_Screen other) =>
       other._course == _course &&
-      const SetEquality<Object>().equals(other._pages, _pages);
+      const SetEquality<String>().equals(other._pages, _pages);
 
   /// Whether closing something on [last] shows this.
   bool wasUnder(_Screen last) =>
-      last._course == _course &&
       !_open.containsAll(last._pages) &&
       {
         ...last._open,
-        for (final panel in parseOpenPanels(last.location).left)
-          ...last._openAfterClosing(panel),
+        for (final panel in last._panels.left) ...last._openAfterClosing(panel),
       }.containsAll(_pages);
 
   /// What the learner closed here to get to [next]. The app may also have
   /// closed panels that weren't in view, to make room.
-  Set<Object> closedBy(_Screen next) => {
-    ..._pages.difference(next._open),
-    for (final page in _shown)
-      if (!next.panels.contains(page.panelKey)) page.panelKey,
-  };
+  Set<String> closedBy(_Screen next) => _pages.difference(next._open);
 
-  bool hasAny(Set<Object> closed) =>
-      _open.any(closed.contains) || panels.any(closed.contains);
+  bool hasAny(Set<String> closed) => _open.any(closed.contains);
 
   /// Whether coming back here would show the answers of the running practice
   /// session, or start another in its place.
@@ -137,37 +136,36 @@ class _Screen {
         );
   }
 
-  static Set<Object> _openAt(Uri location) {
-    final panels = parseOpenPanels(location);
-    return {
-      for (final panel in [...panels.left, ...panels.right])
-        for (PanelToken? page = panel; page != null; page = page.popped)
-          _name(page),
-    };
-  }
-
   /// Closing an activity or its session can bring something else back: the
   /// course's card, or the activity that a session was viewed from.
-  Set<Object> _openAfterClosing(PanelToken panel) => switch (panel) {
-    ActivityPanelToken(:final param?) when param.fromJoinList => _openAt(
-      Uri.parse(WorkspaceNav.closeActivitySession(location, param.activityId)),
-    ),
-    ActivityPanelToken() => _openAt(
-      Uri.parse(
-        WorkspaceNav.dropActivityOverlay(location, reopenCourseCard: true),
+  Set<String> _openAfterClosing(PanelToken panel) {
+    final next = switch (panel) {
+      ActivityPanelToken(:final param?) when param.fromJoinList =>
+        WorkspaceNav.closeActivitySession(location, param.activityId),
+      ActivityPanelToken() => WorkspaceNav.dropActivityOverlay(
+        location,
+        reopenCourseCard: true,
       ),
-    ),
-    RoomPanelToken() => _openAt(
-      Uri.parse(WorkspaceNav.closeLeftRoom(location, panel)),
-    ),
-    _ => const {},
-  };
+      RoomPanelToken() => WorkspaceNav.closeLeftRoom(location, panel),
+      _ => null,
+    };
+    return next == null ? const {} : _Screen(Uri.parse(next))._open;
+  }
 
-  /// The course card is one page whichever section it scrolls to, and so is a
-  /// course list whatever its filters.
-  static Object _name(PanelToken page) => switch (page.param) {
-    CourseDetailsTokenParam(isPushed: false) => const CoursePanelToken(),
-    AddCoursePageTokenParam() => page.screenName,
-    _ => page,
-  };
+  /// What a page is known by: its panel and its name. It is the same page
+  /// however it was opened, whatever its filters, and whichever section the
+  /// course card scrolls to. Each course has its own.
+  List<String> _names(PanelToken page) {
+    final name = switch (page.param) {
+      CourseDetailsTokenParam(isPushed: false) => page.type.name,
+      AddCoursePageTokenParam() => page.screenName,
+      final ActivityTokenParam activity =>
+        '${activity.activityId} ${activity.roomId} ${activity.launch}',
+      final RoomTokenParam room =>
+        '${page.panelKey} ${room.subpage} ${room.eventId}',
+      _ => page.encode(),
+    };
+    final course = page.type.isCoursePanel ? _course : null;
+    return ['$course panel ${page.panelKey}', '$course page $name'];
+  }
 }

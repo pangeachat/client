@@ -66,10 +66,14 @@ class TutorialOverlayWidget extends StatefulWidget {
       style.showsSkip;
 
   @override
-  State<TutorialOverlayWidget> createState() => _TutorialOverlayWidgetState();
+  State<TutorialOverlayWidget> createState() => TutorialOverlayWidgetState();
 }
 
-class _TutorialOverlayWidgetState extends State<TutorialOverlayWidget> {
+class TutorialOverlayWidgetState extends State<TutorialOverlayWidget> {
+  /// What Android's Back does: ends the walkthrough where the card offers a way
+  /// out of it, and otherwise what a tap does.
+  VoidCallback? onBack;
+
   bool _visible = false;
 
   /// Where the current step's spotlights are on screen. Re-read every frame; a
@@ -376,6 +380,8 @@ class _TutorialOverlayWidgetState extends State<TutorialOverlayWidget> {
         ? null
         : () => _next(step);
 
+    onBack = showsSkip || step.style.isBranch ? _skipSequence : onTapAnywhere;
+
     final card = _TutorialStepCard(
       // Keyed so the card keeps its element — and the focus it holds — while
       // the barrier beside it in the stack comes and goes.
@@ -545,7 +551,7 @@ class _SpotlightPassthrough extends SingleChildRenderObjectWidget {
   });
 
   /// Where pointers pass through, in global coordinates — the spotlight rects
-  /// are measured global-side ([_TutorialOverlayWidgetState._spotlightRects]),
+  /// are measured global-side ([TutorialOverlayWidgetState._spotlightRects]),
   /// and [_RenderSpotlightPassthrough] converts each hit back to global before
   /// comparing.
   final List<Rect> holes;

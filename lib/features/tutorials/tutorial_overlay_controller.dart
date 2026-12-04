@@ -382,12 +382,14 @@ class TutorialOverlayController {
     // The kind is captured at entry creation: the entry lives exactly as long
     // as its sequence, so it can never show another sequence's title.
     final sequenceKind = activeSequenceKind;
+    final card = GlobalKey<TutorialOverlayWidgetState>();
     final entry = OverlayEntry(
       builder: (overlayContext) {
         final machine = _state;
         return ListenableBuilder(
           listenable: machine,
           builder: (context, _) => TutorialOverlayWidget(
+            key: card,
             model: machine.model,
             sequenceKind: sequenceKind,
             forward: forwardTutorial,
@@ -409,6 +411,7 @@ class TutorialOverlayController {
       overlayKey: TutorialConstants.sequenceOverlayKey,
       canPop: false,
       blockOverlay: true,
+      onBack: () => card.currentState?.onBack?.call(),
     );
   }
 

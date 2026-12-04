@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:fluffychat/config/pangea_colors.dart';
+import 'package:fluffychat/features/navigation/back_steps.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
@@ -137,6 +138,8 @@ class CompletedAnalyticsPracticeExercisesView extends StatelessWidget {
                     ),
                   ),
                   onPressed: () {
+                    // The session is over, so Android's Back never returns here.
+                    BackSteps.instance.skipCurrent();
                     // #7227: return to the analytics page the practice was
                     // launched from (vocab or grammar) via the world_v2 token,
                     // not the dead legacy `/rooms/analytics/...` path. Practice

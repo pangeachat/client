@@ -5,7 +5,7 @@ import 'package:fluffychat/routes/chat/activity_sessions/activity_goal_header_ca
 
 /// A live chat's goal header, pinned over the top of the timeline: the
 /// roleplay goal menu and a discussion's questions. Open, it dims the
-/// timeline, and a tap on the dim closes it ([onDismiss]).
+/// timeline, and a tap on the dim or Android's Back closes it ([onDismiss]).
 class ActivityGoalHeaderOverlay extends StatelessWidget {
   final bool showDropdown;
   final bool isComplete;
@@ -36,11 +36,17 @@ class ActivityGoalHeaderOverlay extends StatelessWidget {
           // reach the video instead of closing the dropdown.
           const Positioned.fill(child: EmbedPointerShield()),
           Positioned.fill(
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: onDismiss,
-              child: ColoredBox(
-                color: Theme.of(context).colorScheme.scrim.withAlpha(100),
+            child: PopScope(
+              canPop: false,
+              onPopInvokedWithResult: (didPop, _) {
+                if (!didPop) onDismiss();
+              },
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: onDismiss,
+                child: ColoredBox(
+                  color: Theme.of(context).colorScheme.scrim.withAlpha(100),
+                ),
               ),
             ),
           ),
