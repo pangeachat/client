@@ -336,6 +336,25 @@ void main() {
       expect(await db.hasUnfinishedUpload(), isFalse);
     });
 
+    test('a clear that fails keeps the batches and the record of their upload, '
+        'so the next upload still checks them', () async {
+      await db.updateLocalAnalytics(usesFor('perro', count: 1), testLang);
+      await db.saveUnfinishedUpload(testLang, UnfinishedUpload(at(1)));
+      final keys = (await db.getLocalUseBatches(testLang)).keys;
+      await db.database!.execute(
+        'CREATE TRIGGER refuse BEFORE DELETE ON box_local_constructs '
+        "BEGIN SELECT RAISE(ABORT, 'refused'); END",
+      );
+
+      await expectLater(
+        db.clearLocalConstructData(testLang, batchKeys: keys),
+        throwsA(isA<DatabaseException>()),
+      );
+
+      expect(await db.getLocalUseBatches(testLang), hasLength(1));
+      expect((await db.getUnfinishedUpload(testLang))?.startedAt, at(1));
+    });
+
     test('batches written back-to-back never share a storage key', () async {
       for (var i = 0; i < 10; i++) {
         await db.updateLocalAnalytics(usesFor('w$i', count: 1), testLang);

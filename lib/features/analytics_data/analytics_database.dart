@@ -648,8 +648,9 @@ class AnalyticsDatabase with DatabaseFileStorage {
   /// part of with the part it did not accept (#9511).
   ///
   /// [unfinishedUpload] replaces the language's record, and null removes it.
-  /// It is written with the clear, so that the app closing between the two
-  /// can't leave a record that disagrees with the batches.
+  /// It is written in one database transaction with the batches ([_transaction]
+  /// is only a lock), so the app closing partway can't leave the two in
+  /// disagreement.
   Future<void> clearLocalConstructData(
     String language, {
     required Iterable<String> batchKeys,
@@ -657,13 +658,22 @@ class AnalyticsDatabase with DatabaseFileStorage {
     UnfinishedUpload? unfinishedUpload,
   }) async {
     await _transaction(() async {
-      await _writeUnfinishedUpload(language, unfinishedUpload);
-      await _localConstructsBox.deleteAll(batchKeys.toList());
-      for (final batch in trimmedBatches.entries) {
-        await _localConstructsBox.put(
-          batch.key,
-          batch.value.map((u) => u.toJson()).toList(),
-        );
+      try {
+        await _collection.transaction(() async {
+          await _writeUnfinishedUpload(language, unfinishedUpload);
+          await _localConstructsBox.deleteAll(batchKeys.toList());
+          for (final batch in trimmedBatches.entries) {
+            await _localConstructsBox.put(
+              batch.key,
+              batch.value.map((u) => u.toJson()).toList(),
+            );
+          }
+        });
+      } catch (_) {
+        // The boxes' caches already hold the writes the store rolled back.
+        _lastEventTimestampBox.clearQuickAccessCache();
+        _localConstructsBox.clearQuickAccessCache();
+        rethrow;
       }
 
       final survivors = await _readLocalUses(language);
