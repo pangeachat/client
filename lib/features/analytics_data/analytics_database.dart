@@ -235,10 +235,14 @@ class AnalyticsDatabase with DatabaseFileStorage {
     await _derivedStatsBox.clear();
     // Whose store it is, and in which language, still holds. Without them the
     // next start would take its words for another account's.
+    // So does the record of an unfinished upload, whose uses also stay.
     final keys = await _lastEventTimestampBox.getAllKeys();
     await _lastEventTimestampBox.deleteAll([
       for (final key in keys)
-        if (key != ModelKey.userId && key != 'current_language') key,
+        if (key != ModelKey.userId &&
+            key != 'current_language' &&
+            !key.endsWith('|$_unfinishedUploadKey'))
+          key,
     ]);
   });
 
@@ -340,6 +344,37 @@ class AnalyticsDatabase with DatabaseFileStorage {
     if (timestampString == null) return null;
     return DateTime.parse(timestampString);
   });
+
+  static const String _unfinishedUploadKey = 'unfinished_upload';
+
+  /// When the earliest upload of [language]'s uses that may have reached the
+  /// server without being cleared here began, or null when there is none.
+  Future<DateTime?> getUnfinishedUploadStart(String language) =>
+      _guard(() async {
+        final start = await _lastEventTimestampBox.get(
+          _langKey(_unfinishedUploadKey, language),
+        );
+        return start == null ? null : DateTime.parse(start);
+      });
+
+  Future<bool> hasUnfinishedUpload() => _guard(
+    () async => (await _lastEventTimestampBox.getAllKeys()).any(
+      (key) => key.endsWith('|$_unfinishedUploadKey'),
+    ),
+  );
+
+  /// Records that an upload of [language]'s uses begins. An earlier upload
+  /// that never finished keeps its own start.
+  Future<void> markUploadStarted(String language) => _transaction(() async {
+    final key = _langKey(_unfinishedUploadKey, language);
+    if (await _lastEventTimestampBox.get(key) != null) return;
+    await _lastEventTimestampBox.put(key, DateTime.now().toIso8601String());
+  });
+
+  Future<void> markUploadFinished(String language) => _transaction(
+    () =>
+        _lastEventTimestampBox.delete(_langKey(_unfinishedUploadKey, language)),
+  );
 
   Future<String?> getCurrentLanguage() => _guard(() async {
     return _lastEventTimestampBox.get('current_language');

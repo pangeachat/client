@@ -308,6 +308,24 @@ void main() {
       );
     });
 
+    test('an unfinished upload keeps its first start, per language, until it '
+        'finishes, and through a refill from the server', () async {
+      expect(await db.hasUnfinishedUpload(), isFalse);
+
+      await db.markUploadStarted(testLang);
+      final start = await db.getUnfinishedUploadStart(testLang);
+      await db.markUploadStarted(testLang);
+      await db.clearServerData();
+
+      expect(start, isNotNull);
+      expect(await db.getUnfinishedUploadStart(testLang), start);
+      expect(await db.getUnfinishedUploadStart('fr'), isNull);
+      expect(await db.hasUnfinishedUpload(), isTrue);
+
+      await db.markUploadFinished(testLang);
+      expect(await db.hasUnfinishedUpload(), isFalse);
+    });
+
     test('batches written back-to-back never share a storage key', () async {
       for (var i = 0; i < 10; i++) {
         await db.updateLocalAnalytics(usesFor('w$i', count: 1), testLang);

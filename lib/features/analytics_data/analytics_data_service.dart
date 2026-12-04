@@ -559,6 +559,22 @@ class AnalyticsDataService {
     return _analyticsClientGetter.database.getLocalUseLanguages();
   }
 
+  /// See [AnalyticsDatabase.getUnfinishedUploadStart].
+  Future<DateTime?> getUnfinishedUploadStart(String language) =>
+      _analyticsClientGetter.database.getUnfinishedUploadStart(language);
+
+  /// Whether any language has an upload that began and never finished. Does
+  /// not wait for init: the update service asks while init is still running.
+  Future<bool> hasUnfinishedUpload() =>
+      _analyticsClientGetter.database.hasUnfinishedUpload();
+
+  /// See [AnalyticsDatabase.markUploadStarted].
+  Future<void> markUploadStarted(String language) =>
+      _analyticsClientGetter.database.markUploadStarted(language);
+
+  Future<void> markUploadFinished(String language) =>
+      _analyticsClientGetter.database.markUploadFinished(language);
+
   Future<int> getLocalConstructCount(String language) async {
     await _ensureInitialized();
     return _analyticsClientGetter.database.getLocalConstructCount(language);

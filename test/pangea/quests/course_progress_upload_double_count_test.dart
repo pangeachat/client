@@ -394,6 +394,18 @@ class _StoreDataService implements AnalyticsDataService {
   ) => database.getLocalUseBatches(language);
 
   @override
+  Future<DateTime?> getUnfinishedUploadStart(String language) =>
+      database.getUnfinishedUploadStart(language);
+
+  @override
+  Future<void> markUploadStarted(String language) =>
+      database.markUploadStarted(language);
+
+  @override
+  Future<void> markUploadFinished(String language) =>
+      database.markUploadFinished(language);
+
+  @override
   Future<List<OneConstructUse>> getUses(
     String language, {
     int? count,
