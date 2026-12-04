@@ -23,6 +23,7 @@ import 'package:fluffychat/features/analytics_data/analytics_update_service.dart
 import 'package:fluffychat/features/analytics_data/blocked_constructs_cache.dart';
 import 'package:fluffychat/features/analytics_data/construct_merge_table.dart';
 import 'package:fluffychat/features/analytics_data/derived_analytics_data_model.dart';
+import 'package:fluffychat/features/analytics_data/unfinished_upload.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/user/analytics_profile_model.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -559,6 +560,17 @@ class AnalyticsDataService {
     return _analyticsClientGetter.database.getLocalUseLanguages();
   }
 
+  Future<UnfinishedUpload?> getUnfinishedUpload(String language) =>
+      _analyticsClientGetter.database.getUnfinishedUpload(language);
+
+  /// Whether any language has one. Does not wait for init: the update service
+  /// asks while init is still running.
+  Future<bool> hasUnfinishedUpload() =>
+      _analyticsClientGetter.database.hasUnfinishedUpload();
+
+  Future<void> saveUnfinishedUpload(String language, UnfinishedUpload upload) =>
+      _analyticsClientGetter.database.saveUnfinishedUpload(language, upload);
+
   Future<int> getLocalConstructCount(String language) async {
     await _ensureInitialized();
     return _analyticsClientGetter.database.getLocalConstructCount(language);
@@ -1021,6 +1033,7 @@ class AnalyticsDataService {
     String language,
     Iterable<String> batchKeys, {
     Map<String, List<OneConstructUse>> trimmedBatches = const {},
+    UnfinishedUpload? unfinishedUpload,
   }) async {
     _invalidateCaches();
     await _ensureInitialized();
@@ -1028,6 +1041,7 @@ class AnalyticsDataService {
       language,
       batchKeys: batchKeys,
       trimmedBatches: trimmedBatches,
+      unfinishedUpload: unfinishedUpload,
     );
     _invalidateCaches();
     // The merge table and blocked constructs the total is folded over are the

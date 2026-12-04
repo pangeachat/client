@@ -6,6 +6,7 @@ import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
+import 'package:fluffychat/features/analytics_data/unfinished_upload.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_entry.dart';
 import 'analytics_fixtures.dart';
 
@@ -306,6 +307,52 @@ void main() {
         await db.getAggregatedConstructs(ConstructTypeEnum.vocab, testLang),
         isEmpty,
       );
+    });
+
+    test('an unfinished upload is kept per language, through a refill from '
+        'the server, until a clear removes it', () async {
+      expect(await db.hasUnfinishedUpload(), isFalse);
+
+      await db.saveUnfinishedUpload(testLang, UnfinishedUpload(at(1), {'\$a'}));
+      await db.clearServerData();
+
+      final stored = await db.getUnfinishedUpload(testLang);
+      expect(stored?.startedAt, at(1));
+      expect(stored?.settledEventIds, {'\$a'});
+      expect(await db.getUnfinishedUpload('fr'), isNull);
+      expect(await db.hasUnfinishedUpload(), isTrue);
+
+      await db.clearLocalConstructData(
+        testLang,
+        batchKeys: [],
+        unfinishedUpload: stored!.settling(['\$b']),
+      );
+      expect((await db.getUnfinishedUpload(testLang))?.settledEventIds, {
+        '\$a',
+        '\$b',
+      });
+
+      await db.clearLocalConstructData(testLang, batchKeys: []);
+      expect(await db.hasUnfinishedUpload(), isFalse);
+    });
+
+    test('a clear that fails keeps the batches and the record of their upload, '
+        'so the next upload still checks them', () async {
+      await db.updateLocalAnalytics(usesFor('perro', count: 1), testLang);
+      await db.saveUnfinishedUpload(testLang, UnfinishedUpload(at(1)));
+      final keys = (await db.getLocalUseBatches(testLang)).keys;
+      await db.database!.execute(
+        'CREATE TRIGGER refuse BEFORE DELETE ON box_local_constructs '
+        "BEGIN SELECT RAISE(ABORT, 'refused'); END",
+      );
+
+      await expectLater(
+        db.clearLocalConstructData(testLang, batchKeys: keys),
+        throwsA(isA<DatabaseException>()),
+      );
+
+      expect(await db.getLocalUseBatches(testLang), hasLength(1));
+      expect((await db.getUnfinishedUpload(testLang))?.startedAt, at(1));
     });
 
     test('batches written back-to-back never share a storage key', () async {

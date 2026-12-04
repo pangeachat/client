@@ -18,6 +18,7 @@ import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_event.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics_data/derived_analytics_data_model.dart';
+import 'package:fluffychat/features/analytics_data/unfinished_upload.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 
 import 'package:matrix/src/database/database_file_storage_stub.dart'
@@ -235,10 +236,14 @@ class AnalyticsDatabase with DatabaseFileStorage {
     await _derivedStatsBox.clear();
     // Whose store it is, and in which language, still holds. Without them the
     // next start would take its words for another account's.
+    // So does the record of an unfinished upload, whose uses also stay.
     final keys = await _lastEventTimestampBox.getAllKeys();
     await _lastEventTimestampBox.deleteAll([
       for (final key in keys)
-        if (key != ModelKey.userId && key != 'current_language') key,
+        if (key != ModelKey.userId &&
+            key != 'current_language' &&
+            !key.endsWith('|$_unfinishedUploadKey'))
+          key,
     ]);
   });
 
@@ -340,6 +345,35 @@ class AnalyticsDatabase with DatabaseFileStorage {
     if (timestampString == null) return null;
     return DateTime.parse(timestampString);
   });
+
+  static const String _unfinishedUploadKey = 'unfinished_upload';
+
+  Future<UnfinishedUpload?> getUnfinishedUpload(String language) =>
+      _guard(() async {
+        final stored = await _lastEventTimestampBox.get(
+          _langKey(_unfinishedUploadKey, language),
+        );
+        return stored == null ? null : UnfinishedUpload.fromJsonString(stored);
+      });
+
+  Future<bool> hasUnfinishedUpload() => _guard(
+    () async => (await _lastEventTimestampBox.getAllKeys()).any(
+      (key) => key.endsWith('|$_unfinishedUploadKey'),
+    ),
+  );
+
+  Future<void> saveUnfinishedUpload(String language, UnfinishedUpload upload) =>
+      _transaction(() => _writeUnfinishedUpload(language, upload));
+
+  Future<void> _writeUnfinishedUpload(
+    String language,
+    UnfinishedUpload? upload,
+  ) {
+    final key = _langKey(_unfinishedUploadKey, language);
+    return upload == null
+        ? _lastEventTimestampBox.delete(key)
+        : _lastEventTimestampBox.put(key, upload.toJsonString());
+  }
 
   Future<String?> getCurrentLanguage() => _guard(() async {
     return _lastEventTimestampBox.get('current_language');
@@ -612,18 +646,34 @@ class AnalyticsDatabase with DatabaseFileStorage {
   ///
   /// [trimmedBatches] replaces the uses of a batch the server accepted only
   /// part of with the part it did not accept (#9511).
+  ///
+  /// [unfinishedUpload] replaces the language's record, and null removes it.
+  /// It is written in one database transaction with the batches ([_transaction]
+  /// is only a lock), so the app closing partway can't leave the two in
+  /// disagreement.
   Future<void> clearLocalConstructData(
     String language, {
     required Iterable<String> batchKeys,
     Map<String, List<OneConstructUse>> trimmedBatches = const {},
+    UnfinishedUpload? unfinishedUpload,
   }) async {
     await _transaction(() async {
-      await _localConstructsBox.deleteAll(batchKeys.toList());
-      for (final batch in trimmedBatches.entries) {
-        await _localConstructsBox.put(
-          batch.key,
-          batch.value.map((u) => u.toJson()).toList(),
-        );
+      try {
+        await _collection.transaction(() async {
+          await _writeUnfinishedUpload(language, unfinishedUpload);
+          await _localConstructsBox.deleteAll(batchKeys.toList());
+          for (final batch in trimmedBatches.entries) {
+            await _localConstructsBox.put(
+              batch.key,
+              batch.value.map((u) => u.toJson()).toList(),
+            );
+          }
+        });
+      } catch (_) {
+        // The boxes' caches already hold the writes the store rolled back.
+        _lastEventTimestampBox.clearQuickAccessCache();
+        _localConstructsBox.clearQuickAccessCache();
+        rethrow;
       }
 
       final survivors = await _readLocalUses(language);

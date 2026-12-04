@@ -84,6 +84,40 @@ extension AnalyticsRoomExtension on Room {
     );
   }
 
+  /// The uses, as stored JSON, in each construct event the user sent here
+  /// since [since], by event id, read from the server: the device may not have synced the
+  /// newest yet. Not parsed into [ConstructAnalyticsModel], which drops audio
+  /// rows.
+  Future<Map<String, List<Object?>>> getServerConstructUses({
+    required DateTime since,
+  }) async {
+    final filter = jsonEncode(
+      StateFilter(
+        types: [PangeaEventTypes.construct],
+        senders: [?client.userID],
+      ).toJson(),
+    );
+    final uses = <String, List<Object?>>{};
+    String? from;
+    while (true) {
+      final page = await client.getRoomEvents(
+        id,
+        Direction.b,
+        from: from,
+        limit: 20,
+        filter: filter,
+      );
+      for (final event in page.chunk) {
+        uses[event.eventId] =
+            event.content.tryGetList<Object?>('uses') ?? const [];
+      }
+      final oldest = page.chunk.lastOrNull?.originServerTs;
+      if (oldest != null && oldest.isBefore(since)) return uses;
+      if (page.end == null || page.end == from) return uses;
+      from = page.end;
+    }
+  }
+
   /// The id the server gave the event, or null when it did not accept it.
   ///
   /// The SDK returns null for most refusals but throws for a few (`M_FORBIDDEN`,

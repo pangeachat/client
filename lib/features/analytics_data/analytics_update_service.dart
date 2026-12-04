@@ -4,6 +4,7 @@ import 'dart:developer';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
+import 'package:collection/collection.dart';
 import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
@@ -17,6 +18,7 @@ import 'package:fluffychat/features/analytics_data/analytics_database.dart';
 import 'package:fluffychat/features/analytics_data/analytics_settings_extension.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/features/analytics_data/server_event_arrivals.dart';
+import 'package:fluffychat/features/analytics_data/unfinished_upload.dart';
 import 'package:fluffychat/features/connection_status/connection_status_controller.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_buffer.dart';
 import 'package:fluffychat/features/dosage/dosage_engagement_tracker.dart';
@@ -37,6 +39,10 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
   /// clearing the sent batches anyway. A sync that carries new events returns
   /// at once, so this only runs out on a stalled connection.
   static const Duration _serverCopyTimeout = Duration(seconds: 30);
+
+  /// How far the device's clock may run ahead of the server's before
+  /// [_dropUsesOnServer] can miss an event.
+  static const Duration _clockSkewAllowance = Duration(hours: 1);
 
   final AnalyticsDataService dataService;
 
@@ -171,6 +177,18 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
       if (_l2 == null) return;
       sendLocalAnalyticsToAnalyticsRoom();
     });
+    unawaited(_finishInterruptedUpload());
+  }
+
+  /// Uploads at once when the app closed during an upload: until the next one,
+  /// uses the server accepted count twice (#9964).
+  Future<void> _finishInterruptedUpload() async {
+    try {
+      if (_l2OrNull == null || !await dataService.hasUnfinishedUpload()) return;
+      await sendLocalAnalyticsToAnalyticsRoom();
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: {});
+    }
   }
 
   Future<void> dispose() async {
@@ -552,8 +570,9 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     LanguageModel language, {
     required bool createRoom,
   }) async {
-    final batches = (await dataService.getLocalUseBatches(
-      language.langCodeShort,
+    final langCode = language.langCodeShort;
+    var batches = (await dataService.getLocalUseBatches(
+      langCode,
     )).entries.toList();
     if (batches.isEmpty) return;
     final analyticsRoom = createRoom
@@ -566,6 +585,24 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
       return;
     }
 
+    var unfinished = await dataService.getUnfinishedUpload(langCode);
+    if (unfinished != null) {
+      unfinished = await _dropUsesOnServer(
+        language,
+        batches,
+        analyticsRoom,
+        unfinished,
+      );
+      batches = (await dataService.getLocalUseBatches(
+        langCode,
+      )).entries.toList();
+      if (batches.isEmpty) return;
+    }
+    if (unfinished == null) {
+      unfinished = UnfinishedUpload(DateTime.now());
+      await dataService.saveUnfinishedUpload(langCode, unfinished);
+    }
+
     final arrivals = ServerEventArrivals(analyticsRoom);
     try {
       final upload = await analyticsRoom.sendConstructsEvent(
@@ -573,10 +610,53 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
       );
       if (!upload.allAccepted) _reportRefusedUpload(upload);
       await _waitForServerCopy(arrivals, upload);
-      await _clearAcceptedUses(language, batches, upload);
+      await _clearAcceptedUses(language, batches, upload, unfinished);
     } finally {
       await arrivals.cancel();
     }
+  }
+
+  /// Clears the uses in [batches] that [analyticsRoom] already holds from
+  /// [unfinished], and returns what is left of it: null once nothing is.
+  ///
+  /// A repeated transaction id would not do: the server forgets one after a
+  /// day, and the learner may not be back by then.
+  Future<UnfinishedUpload?> _dropUsesOnServer(
+    LanguageModel language,
+    List<MapEntry<String, List<OneConstructUse>>> batches,
+    Room analyticsRoom,
+    UnfinishedUpload unfinished,
+  ) async {
+    final events = await analyticsRoom.getServerConstructUses(
+      since: unfinished.startedAt.subtract(_clockSkewAllowance),
+    );
+    events.removeWhere((id, _) => unfinished.settledEventIds.contains(id));
+    // Counted, since a message can hold the same use twice.
+    final onServer = EqualityMap<Object?, int>(const DeepCollectionEquality());
+    for (final use in events.values.flattened) {
+      onServer[use] = (onServer[use] ?? 0) + 1;
+    }
+
+    final acceptedKeys = <String>[];
+    final trimmedBatches = <String, List<OneConstructUse>>{};
+    for (final batch in batches) {
+      final unsent = batch.value.where((use) {
+        final json = use.toJson();
+        final count = onServer[json] ?? 0;
+        if (count > 0) onServer[json] = count - 1;
+        return count == 0;
+      }).toList();
+      if (unsent.isEmpty) {
+        acceptedKeys.add(batch.key);
+      } else if (unsent.length < batch.value.length) {
+        trimmedBatches[batch.key] = unsent;
+      }
+    }
+    final remaining = acceptedKeys.length == batches.length
+        ? null
+        : unfinished.settling(events.keys);
+    await _clearUses(language, acceptedKeys, trimmedBatches, remaining);
+    return remaining;
   }
 
   /// Clears the batches the server accepted, and cuts a batch it accepted
@@ -586,6 +666,7 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     LanguageModel language,
     List<MapEntry<String, List<OneConstructUse>>> batches,
     ConstructsUploadResult upload,
+    UnfinishedUpload unfinished,
   ) async {
     final acceptedKeys = batches
         .take(upload.acceptedBatchCount)
@@ -598,11 +679,28 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
         upload.partlyAcceptedUseCount,
       );
     }
+    await _clearUses(
+      language,
+      acceptedKeys,
+      trimmedBatches,
+      // A send that reports failure may still have reached the server, so
+      // after one the next upload checks.
+      upload.allAccepted ? null : unfinished.settling(upload.acceptedEventIds),
+    );
+  }
+
+  Future<void> _clearUses(
+    LanguageModel language,
+    List<String> acceptedKeys,
+    Map<String, List<OneConstructUse>> trimmedBatches,
+    UnfinishedUpload? unfinishedUpload,
+  ) async {
     if (acceptedKeys.isEmpty && trimmedBatches.isEmpty) return;
     await dataService.clearLocalAnalytics(
       language.langCodeShort,
       acceptedKeys,
       trimmedBatches: trimmedBatches,
+      unfinishedUpload: unfinishedUpload,
     );
     // From when the server's copy was stored until now, the store held the
     // accepted uses twice, and a Mission XP read in between counted them
