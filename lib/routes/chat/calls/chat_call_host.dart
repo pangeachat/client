@@ -280,6 +280,8 @@ class _DockedCallTileState extends State<DockedCallTile> {
         : botCallDockedIn(widget.roomId);
     if (call == null) return const SizedBox.shrink();
     SchedulerBinding.instance.addPostFrameCallback((_) {
+      // The host can be gone by the next frame (its screen left).
+      if (!mounted) return;
       final height = _tile.currentContext?.size?.height;
       if (height != null) DockedCallTile.lastHeight.value = height;
     });
