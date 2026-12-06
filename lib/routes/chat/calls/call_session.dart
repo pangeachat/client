@@ -11,13 +11,16 @@ import 'package:fluffychat/features/dosage/dosage_audio_signals.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/routes/chat/calls/active_call.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_event.dart';
+import 'package:fluffychat/routes/chat/calls/call_audio_opus.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_pending_store.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_recorder.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_upload_state_store.dart';
 import 'package:fluffychat/routes/chat/calls/call_capture.dart';
 import 'package:fluffychat/routes/chat/calls/call_half_in_flight.dart';
+import 'package:fluffychat/routes/chat/calls/call_half_reason.dart';
 import 'package:fluffychat/routes/chat/calls/call_key_clock.dart';
 import 'package:fluffychat/routes/chat/calls/call_media.dart';
+import 'package:fluffychat/routes/chat/calls/call_notification.dart';
 import 'package:fluffychat/routes/chat/calls/call_record.dart';
 import 'package:fluffychat/routes/chat/calls/call_service.dart';
 import 'package:fluffychat/routes/chat/calls/call_timeline_event.dart';
@@ -48,6 +51,16 @@ enum _RingCue { ringback, reconnecting }
 /// transcript and audio writers.
 class _HalfLinks {
   ({String? continuedFrom, String? handedOverTo})? value;
+}
+
+/// What the hangup path knows about this device's halves that the writers
+/// built in [CallSession.start] read later: whether anyone answered (a call
+/// nobody answered gets no reason), when the call was hung up, and when this
+/// device's transcript half was confirmed sent.
+class _HalfFacts {
+  bool answered = false;
+  DateTime? hungUpAt;
+  DateTime? transcriptPostedAt;
 }
 
 /// One call, owned ABOVE the widget tree.
@@ -106,7 +119,13 @@ class CallSession extends ChangeNotifier {
   final String? _myUserId;
   final String? _peerUserId;
   final _HalfLinks _halfLinks;
+  final _HalfFacts _halfFacts;
   final CallAudioRecorder? _audioRecorder;
+
+  /// Marks the call answered, as the hangup path does from the call itself,
+  /// so a test can publish this device's half through the real writer.
+  @visibleForTesting
+  set halfAnsweredForTest(bool answered) => _halfFacts.answered = answered;
 
   /// The links the audio half was handed when it was published, so a test can
   /// see that the audio half carries the same links as the transcript half.
@@ -166,15 +185,20 @@ class CallSession extends ChangeNotifier {
     this.tonesOverride,
     bool fullscreen = false,
     _HalfLinks? halfLinks,
+    _HalfFacts? halfFacts,
     CallAudioRecorder? audioRecorder,
   }) : _record = record,
        _audioRecorder = audioRecorder,
        _halfLinks = halfLinks ?? _HalfLinks(),
+       _halfFacts = halfFacts ?? _HalfFacts(),
        _myUserId = myUserId,
        _peerUserId = peerUserId,
        _fullscreen = fullscreen,
        _onReleased = onReleased {
     _camera = videoRequested;
+    // The recording is saved during the call under the call's key, read on
+    // each write because it is often learned after the recording starts.
+    _audioRecorder?.spoolCallKey = () => _callIdentity.key;
     // What the ongoing-call notification says. The call only knows the room;
     // the session knows who the conversation is with.
     call.foregroundLabel =
@@ -250,6 +274,11 @@ class CallSession extends ChangeNotifier {
     /// [CallSession.fullscreen]: only a call answered on a non-active account
     /// asks for this, because it has no chat pane to be presented in.
     bool fullscreen = false,
+
+    /// The activity session this call is played for, or null for an ordinary
+    /// call. Carried on the ring and the call card (activities-by-call
+    /// contract, section 2); nothing else about the call changes.
+    String? activityRoomId,
     @visibleForTesting RingPlayer? tonesOverride,
     @visibleForTesting CallMedia? mediaOverride,
     @visibleForTesting CallCaptureService? captureOverride,
@@ -293,6 +322,10 @@ class CallSession extends ChangeNotifier {
       // precedent), so there is no attached-file key to produce and nothing
       // downstream ever needs to decrypt this.
       upload: callService.uploadCallAudio,
+      // #Pangea
+      // Uploaded as Ogg Opus, about a tenth of the WAV.
+      encodeAudio: encodeCallAudioOpus,
+      // Pangea#
       send: (content, txid) =>
           room.sendEvent(content, type: CallAudioContent.relType, txid: txid),
       // Read FRESH at finish, never latched at run start: the anchor is
@@ -358,15 +391,23 @@ class CallSession extends ChangeNotifier {
     final writerUserId = room.client.userID ?? '';
     final writerDeviceId = room.client.deviceID;
 
-    // This device's transcript half, straight to the room.
+    final halfFacts = _HalfFacts();
+
+    // This device's transcript half, straight to the room. The first
+    // confirmed send is stamped for the hangup-to-posted time the outcome
+    // report carries.
     Future<String?> sendTranscriptEvent(
       Map<String, dynamic> content,
       String txnId,
-    ) => room.sendEvent(
-      content,
-      type: CallTranscriptContent.relType,
-      txid: txnId,
-    );
+    ) async {
+      final eventId = await room.sendEvent(
+        content,
+        type: CallTranscriptContent.relType,
+        txid: txnId,
+      );
+      if (eventId != null) halfFacts.transcriptPostedAt ??= DateTime.now();
+      return eventId;
+    }
 
     // The recording-based half is published SECONDS after hangup, once a
     // whole-recording speech-to-text round trip has returned -- by which point
@@ -425,6 +466,7 @@ class CallSession extends ChangeNotifier {
       required bool captureRefused,
       required bool drainComplete,
       String? langCode,
+      CallHalfReason? reason,
     }) => writeCallTranscript(
       send: send,
       callKey: callKey,
@@ -480,15 +522,66 @@ class CallSession extends ChangeNotifier {
       clockAnchor: media.clockAnchor,
       continuedFrom: halfLinks.value?.continuedFrom,
       handedOverTo: halfLinks.value?.handedOverTo,
+      // Why this device's half is short or empty, from facts the hangup has
+      // already frozen (the capture has stopped before the record finishes),
+      // so the half frozen for a resume and the half published agree.
+      reason:
+          reason ??
+          writerReason(
+            answered: halfFacts.answered,
+            captureRefused: captureRefused,
+            tapFailed: !capture.canCapture,
+            wasCarrier: capture.wasCarryingBeforeLastStop,
+          ),
     );
+
+    // The live transcript as it stands, for the copy saved during the call:
+    // what a launch after a kill publishes. Rebuilt only when a chunk has
+    // come back since the last one.
+    ({String key, int captured, int returned})? snapshotOf;
+    ({Map<String, dynamic> content, String txnId})? snapshot;
+    audioRecorder.liveTranscriptSnapshot = (String callKey) async {
+      final now = (
+        key: callKey,
+        captured: transcripts.chunksCaptured,
+        returned: transcripts.chunkCount,
+      );
+      if (snapshot != null && snapshotOf == now) return snapshot;
+      ({Map<String, dynamic> content, String txnId})? built;
+      await writeHalf(
+        (content, txnId) async => built = (content: content, txnId: txnId),
+        callKey: callKey,
+        segments: transcripts.segments,
+        chunksCaptured: transcripts.chunksCaptured,
+        chunksTranscribed: transcripts.chunksTranscribed,
+        chunksLost: transcripts.chunksLost,
+        chunksRefusedUnsubscribed: transcripts.chunksRefusedUnsubscribed,
+        chunksSuppressed: transcripts.chunksSuppressed,
+        captureRefused: media.captureRefused,
+        // The call is still running: chunks are in flight and the half is
+        // known not to be everything that was said.
+        drainComplete: false,
+        langCode: transcripts.langCode,
+        reason: CallHalfReason.recoveredPartial,
+      );
+      snapshotOf = now;
+      return snapshot = built;
+    };
 
     final record =
         recordOverride ??
         CallRecord(
           roomId: room.id,
+          // A call played as an activity credits its words to the session.
+          creditRoomId: activityRoomId,
           transcripts: transcripts,
-          sendEvent: (content, txid) =>
-              room.sendEvent(content, type: PangeaEventTypes.call, txid: txid),
+          // The card names the activity session the call was played for, on
+          // whichever side writes it; an ordinary call's card is unchanged.
+          sendEvent: (content, txid) => room.sendEvent(
+            CallNotification.tagged(content, activityRoomId),
+            type: PangeaEventTypes.call,
+            txid: txid,
+          ),
           // The transcript half this device writes when the call ends. Built
           // here rather than inside CallRecord so the record stays testable
           // without a room, and so the ONE place that knows about the room --
@@ -633,6 +726,7 @@ class CallSession extends ChangeNotifier {
                 ? const CallForegroundControl()
                 : null),
         answeredRingLifetime: answeredRingLifetime,
+        activityRoomId: activityRoomId,
       ),
       record: record,
       myUserId: callService.client.userID,
@@ -645,6 +739,7 @@ class CallSession extends ChangeNotifier {
       fullscreen: fullscreen,
       tonesOverride: tonesOverride,
       halfLinks: halfLinks,
+      halfFacts: halfFacts,
       audioRecorder: audioRecorder,
     );
   }
@@ -668,6 +763,59 @@ class CallSession extends ChangeNotifier {
   /// frame of a call the learner has just answered and cannot end.
   bool get fullscreen => _fullscreen;
   bool _fullscreen;
+
+  /// The activity session this call is played for, or null for an ordinary
+  /// call.
+  String? get activityRoomId => call.activityRoomId;
+
+  /// The one screen this call belongs to: the activity it is played for, or
+  /// otherwise its own chat. The call is presented there and only there, and
+  /// the floating tile goes back there.
+  String get homeRoomId => activityRoomId ?? room.id;
+
+  /// The call's shared key once known (the caller's membership event id), or
+  /// null before it is learned.
+  String? get callKey => _callIdentity.key;
+
+  /// Whether THIS learner ended the call: pressed end on screen, on the
+  /// ongoing-call notification or on the system call screen. The other
+  /// person ending it, a drop and a failure are not (an activity played by
+  /// call then offers "Call again" and "I'm done").
+  bool get endedByMe => _endedByButton;
+  bool _endedByButton = false;
+
+  /// The longest an activity call runs: the teacher's dashboard plays a
+  /// recording only up to about 8.7 minutes, and transcription cost grows
+  /// with every minute.
+  static const activityCallCap = Duration(minutes: 8);
+
+  bool _endedByCap = false;
+
+  /// Why an activity call's end finishes the activity for this learner:
+  /// `cap` when it ran to [activityCallCap], `hangup` when either person
+  /// pressed end, null for a drop, a decline or a failure (finishes nobody).
+  String? get finishReason => _endedByCap
+      ? 'cap'
+      : (_endedByButton || call.peerEndedCall)
+      ? 'hangup'
+      : null;
+
+  /// Time left before [activityCallCap], for an activity call that has
+  /// started; null otherwise.
+  Duration? get activityTimeLeft => activityRoomId == null || !hadPeer
+      ? null
+      : activityCallCap - callDuration;
+
+  /// Ends an activity call that has run to [activityCallCap] at [now]. Both
+  /// apps may reach it together; each ends its own side, which is harmless.
+  @visibleForTesting
+  void checkActivityCap(DateTime now) {
+    final began = callStartedAt;
+    if (activityRoomId == null || !hadPeer || began == null || _over) return;
+    if (_endedByCap || now.difference(began) < activityCallCap) return;
+    _endedByCap = true;
+    endCall();
+  }
 
   void toggleFullscreen() {
     _minimizedBeforePrompt = null;
@@ -954,6 +1102,7 @@ class CallSession extends ChangeNotifier {
   /// latch inside [ActiveCall.hangUp] fires immediately — while teardown, the
   /// last upload and the record run on behind it.
   void endCall() {
+    _endedByButton = true;
     _finishRecording();
     // The outcome notification from hangUp (via _finishRecording) drives
     // _onCallChanged, which releases the session.
@@ -1131,7 +1280,11 @@ class CallSession extends ChangeNotifier {
       // unanswered -- goes at once. Teardown itself is never held by any of
       // this.
       if (outcome == CallOutcome.declined ||
-          (outcome == CallOutcome.ended && call.hadPeer)) {
+          (outcome == CallOutcome.ended &&
+              call.hadPeer &&
+              // A call played for an activity ends straight back into the
+              // activity, which shows the call saving.
+              activityRoomId == null)) {
         _finishWithSummary();
       } else {
         _release();
@@ -1143,6 +1296,7 @@ class CallSession extends ChangeNotifier {
     if (call.hadPeer && _tick == null && !_over) {
       _tick = Timer.periodic(const Duration(seconds: 1), (_) {
         _latchVideo();
+        checkActivityCap(DateTime.now());
         if (!_over) _notify();
       });
     }
@@ -1386,6 +1540,7 @@ class CallSession extends ChangeNotifier {
   void _finishRecording() {
     if (_recordingFinished) return;
     _recordingFinished = true;
+    _halfFacts.hungUpAt ??= DateTime.now();
     final finishingKey = _callIdentity.key;
     if (finishingKey != null) CallHalfInFlight.finishing.add(finishingKey);
     final hangingUp = call.hangUp();
@@ -1396,7 +1551,8 @@ class CallSession extends ChangeNotifier {
     final talkStartedAt = call.talkStartedAt;
     if (talkStartedAt != null && (call.carriedOn || call.isPredecessor)) {
       DosageAudioSignals.recordCall(
-        roomId: room.id,
+        // An activity call's minutes belong to the session, like its words.
+        roomId: homeRoomId,
         callKey: _callIdentity.key,
         deviceId: room.client.deviceID,
         talkStartedAt: talkStartedAt,
@@ -1422,7 +1578,11 @@ class CallSession extends ChangeNotifier {
             // belongs at the WRITE itself, not at any one caller, so every path
             // here is covered by the same check rather than by remembering to
             // guard each one.
-            if (!call.carriedOn && !call.isPredecessor) return;
+            if (!call.carriedOn && !call.isPredecessor) {
+              // Nothing is written, but why is still reported.
+              _reportHalfOutcome(_callIdentity.key, carriedOn: false);
+              return;
+            }
             final identity = _callIdentity;
             // The card is normally already in the timeline by now (written the
             // moment the call ended); this call credits the transcripts against
@@ -1434,6 +1594,9 @@ class CallSession extends ChangeNotifier {
             // that copy), so links assigned any later would be missing from
             // the half a resume sends.
             _audioRecorder?.halfLinks = _halfLinks.value;
+            // Read by the transcript writer: a call nobody answered states no
+            // reason for its empty half.
+            _halfFacts.answered = call.hadPeer;
             // Awaited rather than returned so the merge kick below runs after
             // this device's own half is finished + posted. `_record.finish`
             // returns `Future<void>`, so this preserves the callback's prior
@@ -1471,6 +1634,7 @@ class CallSession extends ChangeNotifier {
               callKey: identity.key,
               anchorEventId: notificationEventId ?? call.callAnchorId,
             );
+            _reportHalfOutcome(identity.key);
             // The post-call merge kick: this device just posted its OWN half,
             // so bring up the merge subsystem and index the call, to evaluate
             // whether this device should mix the two halves. Guarded on a
@@ -1494,6 +1658,55 @@ class CallSession extends ChangeNotifier {
           .whenComplete(() {
             CallHalfInFlight.finishing.remove(finishingKey);
           }),
+    );
+  }
+
+  /// Reports, once per call, why this device ended it without a full
+  /// recording or transcript, if it did. See [callHalfOutcome] for the order
+  /// the causes are judged in. Counts and timings only.
+  void _reportHalfOutcome(String? callKey, {bool carriedOn = true}) {
+    final transcripts = _record.transcripts;
+    final recorder = _audioRecorder;
+    // A device the call did not carry on with writes nothing by design; its
+    // reason is that another device was the one recording.
+    if (!carriedOn) {
+      if (call.hadPeer) {
+        unawaited(
+          reportCallHalfOutcome(
+            CallHalfReason.notCarrier,
+            onceKey: callKey ?? '${room.id}:${_halfFacts.hungUpAt}',
+            callSeconds: call.talkDuration.inSeconds,
+          ),
+        );
+      }
+      return;
+    }
+    final reason = callHalfOutcome(
+      answered: call.hadPeer,
+      hasCallKey: callKey != null && callKey.isNotEmpty,
+      captureRefused: microphoneRefused,
+      tapFailed: !call.capture.canCapture,
+      wasCarrier: call.capture.wasCarryingBeforeLastStop,
+      capped: recorder?.recordingCapped ?? false,
+      hasWords:
+          transcripts.segments.isNotEmpty ||
+          (recorder?.recordingSegments.isNotEmpty ?? false),
+      chunksLost: transcripts.chunksLost,
+      chunksRefusedUnsubscribed: transcripts.chunksRefusedUnsubscribed,
+    );
+    if (reason == null) return;
+    final hungUpAt = _halfFacts.hungUpAt;
+    final postedAt = _halfFacts.transcriptPostedAt;
+    unawaited(
+      reportCallHalfOutcome(
+        reason,
+        // Local only: the once-per-call key never leaves the device.
+        onceKey: callKey ?? '${room.id}:${hungUpAt?.millisecondsSinceEpoch}',
+        hangupToPostedMs: hungUpAt == null || postedAt == null
+            ? null
+            : postedAt.difference(hungUpAt).inMilliseconds,
+        callSeconds: call.talkDuration.inSeconds,
+      ),
     );
   }
 

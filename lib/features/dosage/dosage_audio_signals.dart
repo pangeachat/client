@@ -125,9 +125,9 @@ class DosageAudioSignals {
 
   /// Records a finished call's connected time, so speaking minutes can count it.
   ///
-  /// Synchronous and allocation-only, like [recordVoiceMessage]: the call's
-  /// teardown waits on none of it, and delivery rides the analytics heartbeat.
-  /// Never throws.
+  /// Synchronous, like [recordVoiceMessage]: the call's teardown waits on
+  /// none of it. Delivery starts at once with one flush of the buffer, fired
+  /// and not awaited. Never throws.
   static void recordCall({
     required String roomId,
     required String? callKey,
@@ -161,6 +161,11 @@ class DosageAudioSignals {
       final target = buffer ?? DosageAudioBuffer.forAccount(userId ?? "");
       if (target == null) return;
       target.recordCall(call, accessToken: accessToken);
+      // Sent now, not at the next heartbeat: a learner usually closes the app
+      // right after hanging up, and the buffer is in memory, so waiting lost
+      // the call's minutes. The existing flush, not awaited; it never throws
+      // and a failed send keeps the batch for the next flush.
+      unawaited(target.flush(accessToken: accessToken));
     } catch (e, s) {
       unawaited(
         ErrorHandler.logError(

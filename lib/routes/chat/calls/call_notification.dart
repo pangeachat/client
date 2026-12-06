@@ -42,11 +42,39 @@ class CallNotification {
   final String senderDeviceId;
   final bool video;
 
+  /// The activity session this call is played for, or null for an ordinary
+  /// call. Carried as [activityRoomIdField] at the top level of the content,
+  /// beside the MSC4075 keys, which every receiver ignores when it does not
+  /// know it (activities-by-call contract, section 2).
+  final String? activityRoomId;
+
   const CallNotification({
     required this.membershipEventId,
     required this.senderDeviceId,
     required this.video,
+    this.activityRoomId,
   });
+
+  /// The key naming the activity session on a ring and on a call card.
+  static const activityRoomIdField = 'activity_room_id';
+
+  /// [content] naming the activity session [activityRoomId]; unchanged when
+  /// it is null, so an ordinary call's event is exactly what it was. Used for
+  /// the call card, which either side may write.
+  static Map<String, dynamic> tagged(
+    Map<String, dynamic> content,
+    String? activityRoomId,
+  ) => activityRoomId == null
+      ? content
+      : {...content, activityRoomIdField: activityRoomId};
+
+  /// The activity session [content] names, or null when it names none. Room
+  /// content is somebody else's word, so anything but a non-empty string reads
+  /// as an ordinary call.
+  static String? activityRoomIdOf(Map<String, Object?> content) {
+    final id = content[activityRoomIdField];
+    return id is String && id.isNotEmpty ? id : null;
+  }
 
   /// The event content, in the shape MSC4075 specifies.
   ///
@@ -74,6 +102,8 @@ class CallNotification {
     ],
     'm.mentions': {'user_ids': <String>[], 'room': true},
     'm.relates_to': {'rel_type': 'm.reference', 'event_id': membershipEventId},
+    // Absent on an ordinary call, so its content is unchanged.
+    activityRoomIdField: ?activityRoomId,
   };
 }
 
@@ -106,6 +136,10 @@ class IncomingRing {
   bool get isRing => _application?['notification_type'] == 'ring';
 
   bool get isVideo => videoFromContent(event.content);
+
+  /// The activity session this call is for, or null for an ordinary call.
+  String? get activityRoomId =>
+      CallNotification.activityRoomIdOf(event.content);
 
   /// Whether a ring asked for video, read straight from event content.
   ///

@@ -339,6 +339,9 @@ bool _tagEquals(Uint8List bytes, int offset, String tag) {
 /// [ByteData.getInt16] rather than an `Int16List` view, whose endianness is the
 /// host's and breaks on the web. Returns [pcm] unchanged when [fromRate] <=
 /// [toRate].
+///
+/// Not the upload resampler (pcm_resample.dart): this one only feeds
+/// speech-to-text, and stays until transcription is checked against that one.
 Uint8List _downsamplePcm16Mono(Uint8List pcm, int fromRate, int toRate) {
   if (fromRate <= toRate) return pcm;
   final input = ByteData.sublistView(pcm);

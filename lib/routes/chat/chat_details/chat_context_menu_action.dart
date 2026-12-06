@@ -5,9 +5,11 @@ import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/setting_keys.dart';
+import 'package:fluffychat/features/activity_sessions/activity_call_finisher.dart';
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/navigation/room_close_location.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -23,6 +25,7 @@ import 'package:fluffychat/utils/navigation_util.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
+import 'package:fluffychat/widgets/matrix.dart';
 
 /// Which surface a chat's action menu was opened from. All of them offer the
 /// same actions on the room and differ only at the ends: [chatList] leads with
@@ -505,7 +508,15 @@ Future<void> handleChatContextAction(
     case ChatContextAction.endActivity:
       await showFutureLoadingDialog(
         context: outerContext,
-        future: room.finishActivity,
+        // A session played by call is finished by the bot on the learner's
+        // finish request, never by a seat write from here; during a live call
+        // for it, by hanging that call up.
+        future: room.playLevel == PlayLevel.hard
+            ? () => ActivityCallFinisher.requestDone(
+                room,
+                liveCall: Matrix.of(outerContext).activeCall.value,
+              )
+            : room.finishActivity,
       );
       return;
   }

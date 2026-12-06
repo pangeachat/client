@@ -12,6 +12,8 @@ import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/extensions/unread_rooms_client_extension.dart';
@@ -20,6 +22,9 @@ import 'package:fluffychat/routes/chat/activity_sessions/activity_finished_statu
 import 'package:fluffychat/routes/chat/activity_sessions/activity_rating_card.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_stats_menu.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/bot_call_panel.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/goal_header_constants.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/hard_session_call_bar.dart';
 import 'package:fluffychat/routes/chat/calls/chat_call_buttons.dart';
 import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
@@ -468,6 +473,19 @@ class ChatView extends StatelessWidget {
                       //             ),
                       //     ),
                       //   ),
+                      // #Pangea
+                      // A Hard session is played by call with typing off, so
+                      // a seated learner whose seat is not finished gets the
+                      // call bar in place of the composer (text and voice
+                      // messages both off), whatever their send permission.
+                      else if (controller.room.membership == Membership.join &&
+                          controller.room.playLevel == PlayLevel.hard &&
+                          controller.room.isActiveInActivity)
+                        HardSessionCallBar(
+                          key: ValueKey(controller.room.id),
+                          room: controller.room,
+                        )
+                      // Pangea#
                       else if (controller.room.canSendMessages &&
                           controller.room.membership == Membership.join &&
                           (controller.room.activityPlan == null ||
@@ -510,6 +528,26 @@ class ChatView extends StatelessWidget {
                     ],
                   ),
                   // #Pangea
+                  // The active call, rendered inside this chat's pane —
+                  // expanded panel or minimized top tile. Below the goal
+                  // header, so a call played for this activity keeps the
+                  // activity's own goal header over it (it renders nothing
+                  // outside an activity).
+                  ChatCallHost(
+                    roomId: controller.room.id,
+                    topInset: controller.room.showsFloatingGoalHeader
+                        ? GoalHeaderConstants.contentClearance
+                        : 0,
+                    docksUnderGoals: controller.room.docksCallUnderGoals,
+                  ),
+                  // A call with Pangea Bot, in the same place (Phase 3).
+                  BotCallHost(
+                    roomId: controller.room.id,
+                    topInset: controller.room.showsFloatingGoalHeader
+                        ? GoalHeaderConstants.contentClearance
+                        : 0,
+                    docksUnderGoals: controller.room.docksCallUnderGoals,
+                  ),
                   ActivityStatsMenu(
                     room: controller.room,
                     visibilityNotifier:
@@ -524,11 +562,6 @@ class ChatView extends StatelessWidget {
                   //     alignment: Alignment.center,
                   //     child: const Icon(Icons.upload_outlined, size: 100),
                   //   ),
-                  // Pangea#
-                  // #Pangea
-                  // The active call, rendered inside this chat's pane —
-                  // expanded panel or minimized top tile.
-                  ChatCallHost(roomId: controller.room.id),
                   // Pangea#
                 ],
               ),

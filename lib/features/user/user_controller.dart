@@ -324,7 +324,7 @@ class UserController {
           .where((sync) => sync.accountData != null)
           .listen(_onProfileUpdate);
 
-      _addAnalyticsRoomIdsToPublicProfile();
+      addAnalyticsRoomIdsToPublicProfile();
 
       if (profile.userSettings.targetLanguage != null &&
           profile.userSettings.targetLanguage!.isNotEmpty &&
@@ -648,7 +648,10 @@ class UserController {
     return client.ownAnalyticsRoomLocal(lang: model)?.id;
   }
 
-  Future<void> _addAnalyticsRoomIdsToPublicProfile() async {
+  /// Publishes the id of each of this user's analytics rooms beside its
+  /// language's entry, and drops ids naming rooms this user did not create.
+  /// Runs at startup and whenever an analytics room is created.
+  Future<void> addAnalyticsRoomIdsToPublicProfile() async {
     if (!_publicProfileIsOwn ||
         publicProfile?.analytics.languageAnalytics == null) {
       return;

@@ -7,11 +7,15 @@ import 'package:flutter/widgets.dart' show AppLifecycleState;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:http/testing.dart';
 import 'package:livekit_client/livekit_client.dart' as lk;
 import 'package:matrix/matrix.dart' as matrix;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_call_finisher.dart';
+import 'package:fluffychat/features/activity_sessions/activity_call_records.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_buffer.dart';
+import 'package:fluffychat/features/dosage/dosage_call_time.dart';
 import 'package:fluffychat/l10n/l10n_en.dart';
 import 'package:fluffychat/routes/chat/calls/active_call.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_event.dart';
@@ -29,6 +33,7 @@ import 'package:fluffychat/routes/chat/calls/call_token_repo.dart';
 import 'package:fluffychat/routes/chat/calls/call_transcript_event.dart';
 import 'package:fluffychat/routes/chat/calls/call_transcript_sink.dart';
 import 'package:fluffychat/routes/chat/calls/call_upload_gate.dart';
+import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 import 'package:fluffychat/routes/chat/calls/pcm_chunker.dart';
 import 'package:fluffychat/routes/chat/calls/ring_player.dart';
 import 'package:fluffychat/routes/chat/calls/transcript_segments.dart';
@@ -1012,6 +1017,210 @@ void main() {
     // holder disposed the session on the ordinary path of a call ending.
     session.detachPresenter();
   });
+  test(
+    'an activity call ends itself at the cap, with finish reason cap',
+    () async {
+      final client = await _bareClient();
+      client.accountData['m.direct'] = matrix.BasicEvent(
+        type: 'm.direct',
+        content: {
+          '@friend:fakeServer.notExisting': ['!r:server'],
+        },
+      );
+      final media = _FakeMedia();
+      final session = CallSession.start(
+        room: _RecordingRoom(id: '!r:server', client: client),
+        video: false,
+        callService: _FakeCalls(client),
+        transcribe: (request) async =>
+            SpeechToTextResponseModel(results: const []),
+        userL1: 'en',
+        userL2: 'es',
+        analytics: (eventId, uses, language) async {},
+        onReleased: (_) {},
+        notificationEventId: r'$ring',
+        callerMembershipEventId: r'$caller-membership',
+        activityRoomId: '!activity:server',
+        mediaOverride: media,
+        captureOverride: CallCaptureService(sink: _NullSink()),
+      );
+      await pumpEventQueue();
+      final roster = media.fakeRoster!;
+      roster.identities = {'@friend:fakeServer.notExisting:FRIENDDEV'};
+      roster.recompute();
+      await pumpEventQueue();
+      final began = session.callStartedAt!;
+
+      session.checkActivityCap(
+        began.add(CallSession.activityCallCap - const Duration(seconds: 1)),
+      );
+      expect(session.isOver, isFalse);
+      expect(session.finishReason, isNull);
+
+      session.checkActivityCap(began.add(CallSession.activityCallCap));
+      expect(session.isOver, isTrue);
+      expect(session.finishReason, 'cap');
+      await pumpEventQueue();
+    },
+  );
+
+  test('ending the activity during its live call hangs up as Hang up does and '
+      'stores no done intent', () async {
+    final client = await _bareClient();
+    client.accountData['m.direct'] = matrix.BasicEvent(
+      type: 'm.direct',
+      content: {
+        '@friend:fakeServer.notExisting': ['!r:server'],
+      },
+    );
+    final store = InMemoryActivityCallStore();
+    final finisher = ActivityCallFinisher(
+      client: client,
+      store: store,
+      ready: () async => true,
+      sessionGone: (_) => false,
+      seatFinished: (_) => false,
+      send: (room, type, txn, content) async => r'$sent',
+    )..start();
+    addTearDown(finisher.dispose);
+    final media = _FakeMedia();
+    final session = CallSession.start(
+      room: _RecordingRoom(id: '!r:server', client: client),
+      video: false,
+      callService: _FakeCalls(client),
+      transcribe: (request) async =>
+          SpeechToTextResponseModel(results: const []),
+      userL1: 'en',
+      userL2: 'es',
+      analytics: (eventId, uses, language) async {},
+      onReleased: (_) {},
+      notificationEventId: r'$ring',
+      callerMembershipEventId: r'$caller-membership',
+      activityRoomId: '!activity:server',
+      mediaOverride: media,
+      captureOverride: CallCaptureService(sink: _NullSink()),
+    );
+    await pumpEventQueue();
+    final roster = media.fakeRoster!;
+    roster.identities = {'@friend:fakeServer.notExisting:FRIENDDEV'};
+    roster.recompute();
+    await pumpEventQueue();
+    expect(session.hadPeer, isTrue);
+    expect(session.isOver, isFalse);
+
+    final activity = matrix.Room(id: '!activity:server', client: client);
+    await ActivityCallFinisher.requestDone(activity, liveCall: session);
+    await pumpEventQueue();
+
+    expect(session.isOver, isTrue);
+    expect(session.endedByMe, isTrue);
+    expect(session.finishReason, 'hangup');
+    expect(await store.intents(), isEmpty);
+
+    // With the call over, the same request is the stored intent again.
+    await ActivityCallFinisher.requestDone(activity, liveCall: session);
+    final intents = await store.intents();
+    expect(intents.map((i) => i.reason), ['done']);
+  });
+
+  test('an activity call credits its words to the session; a direct-chat '
+      'call to its own chat', () async {
+    final client = await _bareClient();
+    CallSession start({String? activityRoomId}) => CallSession.start(
+      room: _RecordingRoom(id: '!r:server', client: client),
+      video: false,
+      callService: _FakeCalls(client),
+      transcribe: (request) async =>
+          SpeechToTextResponseModel(results: const []),
+      userL1: 'en',
+      userL2: 'es',
+      analytics: (eventId, uses, language) async {},
+      onReleased: (_) {},
+      notificationEventId: r'$ring',
+      callerMembershipEventId: r'$caller-membership',
+      activityRoomId: activityRoomId,
+      mediaOverride: _FakeMedia(),
+      captureOverride: CallCaptureService(sink: _NullSink()),
+    );
+
+    final activity = start(activityRoomId: '!activity:server');
+    expect(activity.record.roomId, '!r:server');
+    expect(activity.record.creditRoomId, '!activity:server');
+    activity.endCall();
+    await pumpEventQueue();
+    activity.dispose();
+    await pumpEventQueue();
+
+    final direct = start();
+    expect(direct.record.creditRoomId, isNull);
+    direct.endCall();
+    await pumpEventQueue();
+    direct.dispose();
+    await pumpEventQueue();
+  });
+
+  test('a live call covers its home screen, so nothing from the timeline '
+      'opens over it; a direct-chat call minimized no longer does', () async {
+    final client = await _bareClient();
+    client.accountData['m.direct'] = matrix.BasicEvent(
+      type: 'm.direct',
+      content: {
+        '@friend:fakeServer.notExisting': ['!r:server'],
+      },
+    );
+    Future<CallSession> live({String? activityRoomId}) async {
+      final media = _FakeMedia();
+      final session = CallSession.start(
+        room: _RecordingRoom(id: '!r:server', client: client),
+        video: false,
+        callService: _FakeCalls(client),
+        transcribe: (request) async =>
+            SpeechToTextResponseModel(results: const []),
+        userL1: 'en',
+        userL2: 'es',
+        analytics: (eventId, uses, language) async {},
+        onReleased: (_) {},
+        notificationEventId: r'$ring',
+        callerMembershipEventId: r'$caller-membership',
+        activityRoomId: activityRoomId,
+        mediaOverride: media,
+        captureOverride: CallCaptureService(sink: _NullSink()),
+      );
+      await pumpEventQueue();
+      final roster = media.fakeRoster!;
+      roster.identities = {'@friend:fakeServer.notExisting:FRIENDDEV'};
+      roster.recompute();
+      await pumpEventQueue();
+      return session;
+    }
+
+    final activity = await live(activityRoomId: '!activity:server');
+    bool covers(String room, CallSession? call, {bool docks = true}) =>
+        callPanelCovers(room, call, docksUnderGoals: docks);
+    expect(covers('!activity:server', activity), isTrue);
+    // Its DM is not its home: the call shows on the activity only.
+    expect(covers('!r:server', activity), isFalse);
+    expect(covers('!activity:server', null), isFalse);
+    // Minimized where its screen docks it, the chat is in view; where it
+    // cannot dock, it is shown as its panel.
+    activity.minimize();
+    expect(covers('!activity:server', activity), isFalse);
+    expect(covers('!activity:server', activity, docks: false), isTrue);
+    activity.endCall();
+    await pumpEventQueue();
+
+    // Only a direct-chat call can be minimized (an activity call's panel has
+    // no minimize): the slim tile leaves its chat in view.
+    final direct = await live();
+    expect(covers('!r:server', direct, docks: false), isTrue);
+    direct.minimize();
+    expect(covers('!r:server', direct, docks: false), isFalse);
+    direct.expand();
+    expect(covers('!r:server', direct, docks: false), isTrue);
+    direct.endCall();
+    await pumpEventQueue();
+  });
+
   group('the survivor card', () {
     /// An ANSWERED call on the side that does not write: the ring names the
     /// caller's membership, the peer is present, and the writer -- the other
@@ -1599,6 +1808,7 @@ void main() {
       required bool answered,
       CallCaptureService? capture,
       bool siblingCarriesOn = false,
+      String? activityRoomId,
       Map<String, String> flags = const {
         'ANALYTICS_DUAL_WRITE_ENABLED': 'true',
         'DOSAGE_SIGNALS_ENABLED': 'true',
@@ -1608,7 +1818,10 @@ void main() {
     }) async {
       dotenv.testLoad(mergeWith: flags);
       final client = await _bareClient();
-      final buffer = DosageAudioBuffer();
+      // Refuses every send, so what was reported stays in the buffer to read.
+      final buffer = DosageAudioBuffer(
+        httpClient: MockClient((_) async => throw const SocketException('x')),
+      );
       DosageAudioBuffer.debugPutAccount(client.userID!, buffer);
       final media = _FakeMedia();
       final session = CallSession.start(
@@ -1624,6 +1837,7 @@ void main() {
         mediaOverride: media,
         captureOverride: capture ?? CallCaptureService(sink: _NullSink()),
         recordOverride: _SpyRecord(),
+        activityRoomId: activityRoomId,
       );
       await pumpEventQueue();
       if (answered) {
@@ -1654,19 +1868,34 @@ void main() {
 
     tearDown(DosageAudioBuffer.debugResetAccounts);
 
+    // Every call the buffer holds: not sealed yet, or sealed by the flush that
+    // goes out when a call is recorded.
+    List<DosageCallTime> reported(DosageAudioBuffer buffer) => [
+      ...buffer.bufferedCalls,
+      for (final batch in buffer.pendingBatches) ...batch.calls,
+    ];
+
     test('an answered call writes one signal, in its own room', () async {
       final (buffer, session) = await up(answered: true);
-      final call = buffer.bufferedCalls.single;
+      final call = reported(buffer).single;
       expect(call.roomId, '!dm:server');
       expect(call.connectedMs, session.call.talkDuration.inMilliseconds);
       expect(call.connectedMs, greaterThan(0));
       session.dispose();
       await pumpEventQueue();
-      expect(
-        buffer.bufferedCalls,
-        hasLength(1),
-        reason: 'and dispose adds none',
+      expect(reported(buffer), hasLength(1), reason: 'and dispose adds none');
+    });
+
+    // A call played as an activity: its minutes are the session's, as its
+    // words are, so the session's speaking time counts the call.
+    test('an activity call writes its signal in the session', () async {
+      final (buffer, session) = await up(
+        answered: true,
+        activityRoomId: '!activity:server',
       );
+      expect(reported(buffer).single.roomId, '!activity:server');
+      session.dispose();
+      await pumpEventQueue();
     });
 
     // The minutes used to wait on hang-up's teardown, which waits on
@@ -1676,9 +1905,9 @@ void main() {
         answered: true,
         capture: _HangingCapture(),
       );
-      expect(buffer.bufferedCalls, hasLength(1));
+      expect(reported(buffer), hasLength(1));
       expect(
-        buffer.bufferedCalls.single.connectedMs,
+        reported(buffer).single.connectedMs,
         session.call.talkDuration.inMilliseconds,
       );
     });
@@ -1690,12 +1919,12 @@ void main() {
       );
       expect(session.call.talkStartedAt, isNotNull, reason: 'it did talk');
       expect(session.call.carriedOn, isFalse);
-      expect(buffer.bufferedCalls, isEmpty);
+      expect(reported(buffer), isEmpty);
     });
 
     test('a call nobody answered reports nothing', () async {
       final (buffer, _) = await up(answered: false);
-      expect(buffer.bufferedCalls, isEmpty);
+      expect(reported(buffer), isEmpty);
     });
 
     test('with the flag off nothing is kept', () async {
@@ -1708,7 +1937,7 @@ void main() {
           'TEACHER_BFF_API': 'https://bff.test.example',
         },
       );
-      expect(buffer.bufferedCalls, isEmpty);
+      expect(reported(buffer), isEmpty);
     });
   });
 

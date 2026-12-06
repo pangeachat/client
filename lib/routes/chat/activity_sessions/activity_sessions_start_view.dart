@@ -31,6 +31,7 @@ import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_state_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_start_hero.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_vocab_widget.dart';
+import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 import 'package:fluffychat/routes/chat/chat_details/chat_context_menu_action.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
 import 'package:fluffychat/routes/chat_list/chat_list.dart';
@@ -215,194 +216,201 @@ class ActivitySessionStartView extends StatelessWidget {
               ),
             ],
           ),
-          body: controller.loading
-              ? const Center(child: CircularProgressIndicator.adaptive())
-              // Transient fetch failure — an error, never the archived view or
-              // the "no longer supported" notice: the fallback ladder in
-              // activity-start-page.instructions.md, "When the activity can't
-              // be fetched", engages only on a confirmed 404; no retry button.
-              : controller.error != null
-              ? Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24.0),
-                    child: ErrorIndicator(
-                      message: L10n.of(context).activityLoadFailed,
-                      error: controller.error,
+          body: _withActivityCall(
+            controller,
+            controller.loading
+                ? const Center(child: CircularProgressIndicator.adaptive())
+                // Transient fetch failure — an error, never the archived view or
+                // the "no longer supported" notice: the fallback ladder in
+                // activity-start-page.instructions.md, "When the activity can't
+                // be fetched", engages only on a confirmed 404; no retry button.
+                : controller.error != null
+                ? Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24.0),
+                      child: ErrorIndicator(
+                        message: L10n.of(context).activityLoadFailed,
+                        error: controller.error,
+                      ),
                     ),
-                  ),
-                )
-              // Confirmed removed, with a session and no plan recoverable from
-              // its room state: archived body from role/goal state alone.
-              // Without a session there is nothing to build it from, so a
-              // removed activity falls through to not-found (#7918).
-              : activity == null && controller.isArchived
-              ? _ArchivedSessionFallbackBody(controller)
-              : activity == null
-              ? Center(
-                  child: ErrorIndicator(
-                    message: L10n.of(context).activityNotFound,
-                  ),
-                )
-              : LayoutBuilder(
-                  builder: (context, constraints) {
-                    final compact =
-                        constraints.maxHeight.isFinite &&
-                        constraints.maxHeight < kActivityCompactMaxHeight;
-                    // No scroll content at this rest, so fill the short sheet and
-                    // space the info row and CTA evenly down it — the slack reads
-                    // as breathing room rather than a gap under the CTA. The
-                    // sheet grows to the CTA height the page measures, but for
-                    // the frame before it does (or at a very large text size)
-                    // the CTA clips at the bottom instead of overflowing. The
-                    // scroll view never scrolls, so an upward drag still grows
-                    // the sheet.
-                    if (compact) {
-                      return SingleChildScrollView(
-                        physics: const NeverScrollableScrollPhysics(),
-                        child: ConstrainedBox(
-                          constraints: BoxConstraints(
-                            minHeight: constraints.maxHeight,
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              _ActivityStartInfoRow(activity: activity),
-                              ActivitySessionButtons(
-                                controller: controller,
-                                sessionController: sessionController,
-                                compact: true,
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    }
-                    return Column(
-                      children: [
-                        _ActivityStartInfoRow(activity: activity),
-                        Expanded(
-                          child: SingleChildScrollView(
-                            controller: controller.scrollController,
+                  )
+                // Confirmed removed, with a session and no plan recoverable from
+                // its room state: archived body from role/goal state alone.
+                // Without a session there is nothing to build it from, so a
+                // removed activity falls through to not-found (#7918).
+                : activity == null && controller.isArchived
+                ? _ArchivedSessionFallbackBody(controller)
+                : activity == null
+                ? Center(
+                    child: ErrorIndicator(
+                      message: L10n.of(context).activityNotFound,
+                    ),
+                  )
+                : LayoutBuilder(
+                    builder: (context, constraints) {
+                      final compact =
+                          constraints.maxHeight.isFinite &&
+                          constraints.maxHeight < kActivityCompactMaxHeight;
+                      // No scroll content at this rest, so fill the short sheet and
+                      // space the info row and CTA evenly down it — the slack reads
+                      // as breathing room rather than a gap under the CTA. The
+                      // sheet grows to the CTA height the page measures, but for
+                      // the frame before it does (or at a very large text size)
+                      // the CTA clips at the bottom instead of overflowing. The
+                      // scroll view never scrolls, so an upward drag still grows
+                      // the sheet.
+                      if (compact) {
+                        return SingleChildScrollView(
+                          physics: const NeverScrollableScrollPhysics(),
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(
+                              minHeight: constraints.maxHeight,
+                            ),
                             child: Column(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                               children: [
-                                ActivityStartHero(
+                                _ActivityStartInfoRow(activity: activity),
+                                ActivitySessionButtons(
                                   controller: controller,
                                   sessionController: sessionController,
-                                  activity: activity,
-                                ),
-                                if (sessionController.showDescriptionSection)
-                                  Center(
-                                    child: Container(
-                                      constraints: const BoxConstraints(
-                                        maxWidth: 600.0,
-                                      ),
-                                      padding: const EdgeInsets.fromLTRB(
-                                        16.0,
-                                        50.0,
-                                        16.0,
-                                        0.0,
-                                      ),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        spacing: 12.0,
-                                        children: [
-                                          Row(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Expanded(
-                                                child: Linkify(
-                                                  text: activity.description,
-                                                  options: const LinkifyOptions(
-                                                    humanize: false,
-                                                  ),
-                                                  useMouseRegion: true,
-                                                  style:
-                                                      theme.textTheme.bodyLarge,
-                                                  linkStyle: theme
-                                                      .textTheme
-                                                      .bodyLarge
-                                                      ?.copyWith(
-                                                        color: theme
-                                                            .colorScheme
-                                                            .primary,
-                                                        decoration:
-                                                            TextDecoration
-                                                                .underline,
-                                                        decorationColor: theme
-                                                            .colorScheme
-                                                            .primary,
-                                                      ),
-                                                  onOpen: (link) => UrlLauncher(
-                                                    context,
-                                                    link.url,
-                                                  ).launchUrl(),
-                                                ),
-                                              ),
-                                              // The flag rides the top-right of
-                                              // the text content at every size:
-                                              // out of the buttons, which hold
-                                              // only the choices, and on the
-                                              // main page alone, since the
-                                              // Completed subpage has no
-                                              // description to anchor it.
-                                              IconButton(
-                                                tooltip: L10n.of(
-                                                  context,
-                                                ).feedbackButton,
-                                                icon: const Icon(
-                                                  Icons.flag_outlined,
-                                                ),
-                                                onPressed: controller
-                                                    .submitActivityFeedback,
-                                              ),
-                                            ],
-                                          ),
-                                          if (activity.vocab.isNotEmpty)
-                                            ActivityVocabWidget(
-                                              key: ValueKey(
-                                                'activity-start-vocab-${activity.activityId}',
-                                              ),
-                                              vocab: activity.vocab,
-                                              langCode:
-                                                  activity.req.targetLanguage,
-                                              targetId: 'activity-start-vocab',
-                                              usedVocab: null,
-                                              activityLangCode:
-                                                  activity.req.targetLanguage,
-                                              // The start page precedes the
-                                              // session room, so a chip tapped
-                                              // here belongs to no room at all.
-                                              roomId: null,
-                                            ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                Container(
-                                  constraints: const BoxConstraints(
-                                    maxWidth: 600.0,
-                                  ),
-                                  padding: const EdgeInsets.all(12.0),
-                                  child: ActivitySessionBottomContent(
-                                    sessionController,
-                                    openSessionsTargetId:
-                                        controller.openSessionsTargetId,
-                                  ),
+                                  compact: true,
                                 ),
                               ],
                             ),
                           ),
-                        ),
-                        ActivitySessionButtons(
-                          controller: controller,
-                          sessionController: sessionController,
-                        ),
-                      ],
-                    );
-                  },
-                ),
+                        );
+                      }
+                      return Column(
+                        children: [
+                          _ActivityStartInfoRow(activity: activity),
+                          Expanded(
+                            child: SingleChildScrollView(
+                              controller: controller.scrollController,
+                              child: Column(
+                                children: [
+                                  ActivityStartHero(
+                                    controller: controller,
+                                    sessionController: sessionController,
+                                    activity: activity,
+                                  ),
+                                  if (sessionController.showDescriptionSection)
+                                    Center(
+                                      child: Container(
+                                        constraints: const BoxConstraints(
+                                          maxWidth: 600.0,
+                                        ),
+                                        padding: const EdgeInsets.fromLTRB(
+                                          16.0,
+                                          50.0,
+                                          16.0,
+                                          0.0,
+                                        ),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          spacing: 12.0,
+                                          children: [
+                                            Row(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Expanded(
+                                                  child: Linkify(
+                                                    text: activity.description,
+                                                    options:
+                                                        const LinkifyOptions(
+                                                          humanize: false,
+                                                        ),
+                                                    useMouseRegion: true,
+                                                    style: theme
+                                                        .textTheme
+                                                        .bodyLarge,
+                                                    linkStyle: theme
+                                                        .textTheme
+                                                        .bodyLarge
+                                                        ?.copyWith(
+                                                          color: theme
+                                                              .colorScheme
+                                                              .primary,
+                                                          decoration:
+                                                              TextDecoration
+                                                                  .underline,
+                                                          decorationColor: theme
+                                                              .colorScheme
+                                                              .primary,
+                                                        ),
+                                                    onOpen: (link) =>
+                                                        UrlLauncher(
+                                                          context,
+                                                          link.url,
+                                                        ).launchUrl(),
+                                                  ),
+                                                ),
+                                                // The flag rides the top-right of
+                                                // the text content at every size:
+                                                // out of the buttons, which hold
+                                                // only the choices, and on the
+                                                // main page alone, since the
+                                                // Completed subpage has no
+                                                // description to anchor it.
+                                                IconButton(
+                                                  tooltip: L10n.of(
+                                                    context,
+                                                  ).feedbackButton,
+                                                  icon: const Icon(
+                                                    Icons.flag_outlined,
+                                                  ),
+                                                  onPressed: controller
+                                                      .submitActivityFeedback,
+                                                ),
+                                              ],
+                                            ),
+                                            if (activity.vocab.isNotEmpty)
+                                              ActivityVocabWidget(
+                                                key: ValueKey(
+                                                  'activity-start-vocab-${activity.activityId}',
+                                                ),
+                                                vocab: activity.vocab,
+                                                langCode:
+                                                    activity.req.targetLanguage,
+                                                targetId:
+                                                    'activity-start-vocab',
+                                                usedVocab: null,
+                                                activityLangCode:
+                                                    activity.req.targetLanguage,
+                                                // The start page precedes the
+                                                // session room, so a chip tapped
+                                                // here belongs to no room at all.
+                                                roomId: null,
+                                              ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  Container(
+                                    constraints: const BoxConstraints(
+                                      maxWidth: 600.0,
+                                    ),
+                                    padding: const EdgeInsets.all(12.0),
+                                    child: ActivitySessionBottomContent(
+                                      sessionController,
+                                      openSessionsTargetId:
+                                          controller.openSessionsTargetId,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          ActivitySessionButtons(
+                            controller: controller,
+                            sessionController: sessionController,
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+          ),
         );
       },
     );
@@ -635,4 +643,19 @@ class _ArchivedSessionFallbackBody extends StatelessWidget {
       ),
     );
   }
+}
+
+/// [body] with a call played for this session over it, below the page's
+/// title bar, as a DM call sits in its chat under the chat's app bar.
+Widget _withActivityCall(ActivitySessionStartState controller, Widget body) {
+  final roomId = controller.widget.roomId;
+  if (roomId == null) return body;
+  return Stack(
+    // Fills the body's space whether or not a call is showing.
+    fit: StackFit.expand,
+    children: [
+      body,
+      ChatCallHost(roomId: roomId),
+    ],
+  );
 }

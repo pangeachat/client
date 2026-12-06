@@ -422,7 +422,44 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
         ErrorHandler.logError(e: e, s: s, data: {});
       }),
     );
-    _answer(ring);
+    final answering = _answer(
+      ring,
+      // Ended on the system call screen while the activity seat was being
+      // taken: start no call.
+      stillWanted: () => _answeredOnCallScreen == screenRing.uuid,
+    );
+    // #Pangea
+    // A ring for an activity takes its seat before the call starts, so the
+    // call screen is settled once that is done; an ordinary ring is answered
+    // by now, exactly as before.
+    if (ring.activityRoomId != null) {
+      unawaited(
+        answering.whenComplete(() {
+          // Only while this answer still owns the call screen: one the
+          // learner ended, or a later answer that replaced it, is left alone.
+          if (_answeredOnCallScreen != screenRing.uuid) {
+            // Ended while the seat was taken, and nothing else is answering
+            // or live: the audio session taken for it goes back.
+            if (!mounted) return;
+            final live = Matrix.of(context).activeCall.value;
+            if (_answeredOnCallScreen == null && live == null) {
+              _returnAudioSession();
+            }
+            return;
+          }
+          _settleCallScreenAnswer(screenRing, ring);
+        }),
+      );
+      return;
+    }
+    // Pangea#
+    _settleCallScreenAnswer(screenRing, ring);
+  }
+
+  void _settleCallScreenAnswer(
+    CallScreenRing screenRing,
+    IncomingCallNotification ring,
+  ) {
     if (!mounted) return;
     final live = Matrix.of(context).activeCall.value;
     if (live == null || live.notificationEventId != ring.event.eventId) {
@@ -1366,15 +1403,26 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
     );
   }
 
-  void _answer(IncomingCallNotification ring) {
+  /// Completes once the answer is settled: at once for an ordinary ring, and
+  /// after the seat is taken for a ring that names an activity session
+  /// ([MatrixState.answerRing]).
+  Future<void> _answer(
+    IncomingCallNotification ring, {
+    bool Function()? stillWanted,
+  }) {
     _dismiss();
-    if (!mounted) return;
+    if (!mounted) return Future.value();
     // The account this ring reached must still be one this banner serves.
     if (_serviceFor(ring.event.room) == null) {
       matrix.Logs().w('Cannot answer: that account is no longer signed in');
-      return;
+      return Future.value();
     }
-    Matrix.of(context).answerRing(ring);
+    final matrixState = Matrix.of(context);
+    final id = ring.event.eventId;
+    if (stillWanted != null) matrixState.activityAnswerWanted[id] = stillWanted;
+    matrixState.answerRing(ring);
+    matrixState.activityAnswerWanted.remove(id);
+    return matrixState.activityAnswers[id] ?? Future.value();
   }
 
   @override
@@ -1557,6 +1605,15 @@ class _CallCardState extends State<_CallCard>
     );
   }
 
+  /// The title of the activity this ring names, when it names one this
+  /// account can see (joined or invited).
+  String? get _activityTitle {
+    final id = widget.ring.activityRoomId;
+    if (id == null) return null;
+    final name = widget.ring.event.room.client.getRoomById(id)?.name;
+    return name == null || name.isEmpty ? null : name;
+  }
+
   Widget _identity(ThemeData theme, L10n l10n, matrix.User caller) => Row(
     children: [
       Avatar(
@@ -1591,6 +1648,18 @@ class _CallCardState extends State<_CallCard>
               overflow: TextOverflow.ellipsis,
             ),
             const SizedBox(height: 5),
+            // #Pangea
+            // A call played for an activity says which one.
+            if (_activityTitle case final title?) ...[
+              Text(
+                l10n.activityCallIncoming(title),
+                style: theme.textTheme.bodySmall,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              const SizedBox(height: 3),
+            ],
+            // Pangea#
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [

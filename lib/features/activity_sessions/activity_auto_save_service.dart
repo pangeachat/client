@@ -272,6 +272,7 @@ class ActivityAutoSaveService {
           room.id,
           versionPinHonored: !plan.usedFallbackVersion,
           fallbackCause: plan.fallbackCause,
+          playLevel: room.playLevel,
         );
       }
     } catch (e, s) {
@@ -295,6 +296,7 @@ class ActivityAutoSaveService {
       room.id,
       versionPinHonored: !plan.usedFallbackVersion,
       fallbackCause: plan.fallbackCause,
+      playLevel: room.playLevel,
     );
   }
 

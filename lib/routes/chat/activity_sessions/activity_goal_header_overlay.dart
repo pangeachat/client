@@ -13,6 +13,9 @@ class ActivityGoalHeaderOverlay extends StatelessWidget {
   final Widget expanded;
   final VoidCallback onDismiss;
 
+  /// Docked directly under the card, moving with it as it grows.
+  final Widget? below;
+
   const ActivityGoalHeaderOverlay({
     super.key,
     required this.showDropdown,
@@ -20,6 +23,7 @@ class ActivityGoalHeaderOverlay extends StatelessWidget {
     required this.collapsed,
     required this.expanded,
     required this.onDismiss,
+    this.below,
   });
 
   @override
@@ -45,11 +49,17 @@ class ActivityGoalHeaderOverlay extends StatelessWidget {
             ),
           ),
         ],
-        ActivityGoalHeaderCard(
-          showDropdown: showDropdown,
-          isComplete: isComplete,
-          collapsed: collapsed,
-          expanded: expanded,
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ActivityGoalHeaderCard(
+              showDropdown: showDropdown,
+              isComplete: isComplete,
+              collapsed: collapsed,
+              expanded: expanded,
+            ),
+            ?below,
+          ],
         ),
       ],
     ),

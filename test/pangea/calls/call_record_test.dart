@@ -487,6 +487,37 @@ void main() {
     expect(recorded, isEmpty);
   });
 
+  // What a learner says in a call played as an activity belongs to the
+  // session, like what they type there: credited once, under the session and
+  // not the DM. An ordinary call's words stay with the DM.
+  test('an activity call credits its words once under the session; a direct '
+      'call under its DM', () async {
+    Future<List<List<String>>> creditedRooms({String? creditRoomId}) async {
+      final credits = <List<String>>[];
+      final r = CallRecord(
+        roomId: '!dm:server',
+        creditRoomId: creditRoomId,
+        transcripts: await sinkWith(() => spokenWord('hola')),
+        sendEvent: (content, txid) async => '\$call',
+        analytics: (id, uses, lang) async =>
+            credits.add([for (final use in uses) use.metadata.roomId!]),
+      );
+      await r.finish(duration: const Duration(seconds: 10), video: false);
+      await r.finish(duration: const Duration(seconds: 10), video: false);
+      return credits;
+    }
+
+    final activity = await creditedRooms(creditRoomId: '!session:server');
+    expect(activity, hasLength(1));
+    expect(activity.single, isNotEmpty);
+    expect(activity.single, everyElement('!session:server'));
+
+    final direct = await creditedRooms();
+    expect(direct, hasLength(1));
+    expect(direct.single, isNotEmpty);
+    expect(direct.single, everyElement('!dm:server'));
+  });
+
   test('finishing twice writes one entry and credits once', () async {
     // A hangup racing a disconnect reaches here twice; the second must not post
     // a second entry or credit the same words again.

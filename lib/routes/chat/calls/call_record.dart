@@ -177,6 +177,14 @@ class CallRecord {
   final CallTranscriptSink transcripts;
   final String roomId;
 
+  /// The room the learner's words are credited under, when it is not [roomId]:
+  /// a call played as an activity credits them to the activity session, as
+  /// what is typed or said to the bot there is, so the session's progress
+  /// counts the call. Credited once either way; only the room on each use
+  /// changes. Null for an ordinary call, whose words stay with the direct
+  /// chat.
+  final String? creditRoomId;
+
   /// The card actually written to the timeline by THIS device, once it has
   /// been. Split from [_anchorId] deliberately: on the side that does not
   /// write, analytics still need an event to credit against, and folding both
@@ -207,6 +215,7 @@ class CallRecord {
     required this.analytics,
     required this.transcripts,
     required this.roomId,
+    this.creditRoomId,
     this.publishTranscript,
     this.publishCallAudio,
     this.recordingSegments,
@@ -655,7 +664,10 @@ class CallRecord {
     final language = transcripts.langCode;
     final uses = language == null
         ? const <OneConstructUse>[]
-        : transcripts.constructs(roomId: roomId, eventId: eventId);
+        : transcripts.constructs(
+            roomId: creditRoomId ?? roomId,
+            eventId: eventId,
+          );
 
     if (uses.isEmpty) {
       // Nothing was said that speech-to-text could read. The call is in the
@@ -1002,6 +1014,13 @@ class CallRecord {
   /// everything that reads or writes the field.
   static String? usableKey(String? key) =>
       key != null && key.isNotEmpty ? key : null;
+
+  /// Whether a card's content records a call nobody answered and nobody
+  /// turned down: a missed call. The same test as the missed-call push rule
+  /// (`answered` and `declined` both exactly false), so what notifies and what
+  /// shows as a missed call agree.
+  static bool isMissed(Map<String, Object?> content) =>
+      content['answered'] == false && content['declined'] == false;
 
   /// The usable call key a card's content carries, or null.
   ///

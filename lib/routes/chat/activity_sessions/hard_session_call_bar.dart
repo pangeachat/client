@@ -1,0 +1,595 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+
+import 'package:collection/collection.dart';
+import 'package:go_router/go_router.dart';
+import 'package:matrix/matrix.dart';
+
+import 'package:fluffychat/features/activity_sessions/activity_call_finisher.dart';
+import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
+import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
+import 'package:fluffychat/features/bot/utils/bot_name.dart';
+import 'package:fluffychat/features/bot_call/bot_call_repo.dart';
+import 'package:fluffychat/features/bot_call/bot_call_session.dart';
+import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/user/direct_chat_contacts_extension.dart';
+import 'package:fluffychat/features/user/widgets/user_result_tile.dart';
+import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/extensions/create_room_extension.dart';
+import 'package:fluffychat/pangea/extensions/friend_dm_extension.dart';
+import 'package:fluffychat/pangea/spaces/space_constants.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/activity_session_button_widget.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/activity_user_summaries_widget.dart';
+import 'package:fluffychat/routes/chat/calls/call_service.dart';
+import 'package:fluffychat/routes/chat/calls/call_session.dart' as call_ui;
+import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
+import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
+import 'package:fluffychat/widgets/announcing_snackbar.dart';
+import 'package:fluffychat/widgets/future_loading_dialog.dart';
+import 'package:fluffychat/widgets/matrix.dart';
+import 'package:fluffychat/widgets/pangea_search_bar.dart';
+
+/// What sits where the composer would in a Hard session, which is played by
+/// call with typing off: the way to call, "I'm done" after a dropped call,
+/// and "Saving your call and checking your goals" once finishing is asked for
+/// (activities-by-call plan, section 6).
+class HardSessionCallBar extends StatefulWidget {
+  final Room room;
+
+  /// The app's active call; [MatrixState.activeCall] when null.
+  final ValueNotifier<call_ui.CallSession?>? calls;
+
+  const HardSessionCallBar({
+    super.key,
+    required this.room,
+    @visibleForTesting this.calls,
+  });
+
+  /// How long the saving message waits before it says the learner can leave.
+  static const stillSavingAfter = Duration(seconds: 150);
+
+  @override
+  State<HardSessionCallBar> createState() => _HardSessionCallBarState();
+}
+
+class _HardSessionCallBarState extends State<HardSessionCallBar> {
+  Timer? _stillSaving;
+  bool _longSave = false;
+
+  ActivityCallFinisher? get _finisher =>
+      ActivityCallFinisher.forClient(widget.room.client);
+
+  @override
+  void dispose() {
+    _stillSaving?.cancel();
+    super.dispose();
+  }
+
+  /// The other seated learner's seat, when the other seat is a person's.
+  ActivityRoleModel? get _partner => widget.room.assignedRoles?.values
+      .where((r) => r.userId != widget.room.client.userID)
+      .where((r) => r.userId != BotName.byEnvironment)
+      .firstOrNull;
+
+  /// Whether the other seat is Pangea Bot's: the call is a live voice call
+  /// with the bot (Phase 3).
+  bool get _withBot =>
+      widget.room.assignedRoles?.values.any(
+        (r) => r.userId == BotName.byEnvironment,
+      ) ??
+      false;
+
+  /// Measured from when finishing was asked for, not from when this screen
+  /// opened, so leaving and coming back does not restart the wait.
+  void _watchSaving(DateTime? since) {
+    if (since == null) {
+      _stillSaving?.cancel();
+      _stillSaving = null;
+      _longSave = false;
+      return;
+    }
+    final left =
+        HardSessionCallBar.stillSavingAfter - DateTime.now().difference(since);
+    if (left <= Duration.zero) {
+      _longSave = true;
+      return;
+    }
+    _stillSaving ??= Timer(left, () {
+      if (mounted) setState(() => _longSave = true);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final finisher = _finisher;
+    if (finisher == null) return const SizedBox.shrink();
+    final calls = widget.calls ?? Matrix.of(context).activeCall;
+    return ValueListenableBuilder<call_ui.CallSession?>(
+      valueListenable: calls,
+      builder: (context, active, _) => ValueListenableBuilder(
+        valueListenable: BotCallSession.active,
+        builder: (context, botCall, _) => ListenableBuilder(
+          listenable: Listenable.merge([finisher.revision, ?active, ?botCall]),
+          builder: (context, _) => _buildBar(context, finisher, active),
+        ),
+      ),
+    );
+  }
+
+  /// Whether a call for this session is live on this device: its screen or
+  /// its docked tile is the way to it, so no other call is offered.
+  bool _callLive(call_ui.CallSession? active) {
+    final call = callPresentedIn(widget.room.id, active);
+    if (call != null && !call.isOver) return true;
+    // A call with Pangea Bot leaves [BotCallSession.active] as it ends.
+    final bot = BotCallSession.presentedIn(widget.room.id);
+    return bot != null && !bot.isOver;
+  }
+
+  Widget _buildBar(
+    BuildContext context,
+    ActivityCallFinisher finisher,
+    call_ui.CallSession? active,
+  ) {
+    final l10n = L10n.of(context);
+    // A finished seat is never offered a call, even for the moment before
+    // the chat swaps this bar for the finished presentation.
+    if (widget.room.hasCompletedRole) return const SizedBox.shrink();
+    final since = finisher.savingSince(widget.room.id);
+    _watchSaving(since);
+    if (since != null) {
+      // The summary's own waiting state, saying what is being waited on.
+      return Padding(
+        padding: const EdgeInsets.all(16),
+        child: ActivitySummaryLoading(
+          text: _longSave
+              ? l10n.activityCallStillSaving
+              : l10n.activityCallSaving,
+        ),
+      );
+    }
+    final dropped = finisher.hadDroppedCall(widget.room.id);
+    final partner = _partner;
+    // While this session's call is live, starting one is not offered.
+    final callLive = _callLive(active);
+    // A partner who has finished is never called: a call would earn them
+    // nothing. This learner is then left to finish too.
+    final partnerFinished = partner?.isFinished ?? false;
+    // The activity screens' own full-width buttons: one voice call
+    // (the camera can be turned on in the call), and "I'm done" after a
+    // dropped call.
+    final offersFinish = dropped || partnerFinished;
+    if (callLive && !offersFinish) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        mainAxisSize: .min,
+        spacing: 12,
+        children: [
+          // While the call is live, its screen or docked tile is the way to
+          // it: no call is offered.
+          if (!callLive) ...[
+            if (_withBot)
+              ActivitySessionCTAButton(
+                dropped ? l10n.activityCallAgain : l10n.activityCallPangeaBot,
+                () => startBotCall(context, widget.room),
+              )
+            else if (partner != null && !partnerFinished)
+              ActivitySessionCTAButton(
+                dropped ? l10n.activityCallAgain : l10n.activityCallPartner,
+                () => placeActivityCall(
+                  context,
+                  widget.room,
+                  partner.userId,
+                  video: false,
+                ),
+              )
+            else if (partner == null && widget.room.canInvite)
+              ActivitySessionCTAButton(
+                l10n.activityCallAFriend,
+                () => showCallAFriend(context, widget.room),
+              ),
+          ],
+          if (offersFinish)
+            ActivitySessionCTAButton(
+              l10n.activityCallImDone,
+              () => ActivityCallFinisher.requestDone(
+                widget.room,
+                liveCall: Matrix.of(context).activeCall.value,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Calls Pangea Bot for the Hard session [session]. Without Pro the
+/// subscription page opens, as for any paid feature; a refusal is said the
+/// way a failed friend call is, in a snackbar.
+Future<void> startBotCall(BuildContext context, Room session) async {
+  final l10n = L10n.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final finisher = ActivityCallFinisher.forClient(session.client);
+  void openSubscription() => context.go(
+    WorkspaceNav.openSettings(
+      GoRouter.of(context).routeInformationProvider.value.uri,
+      page: 'subscription',
+    ),
+  );
+  if (!MatrixState
+      .pangeaController
+      .subscriptionController
+      .showSubscriptionGatedContent) {
+    openSubscription();
+    return;
+  }
+  if (finisher == null) return;
+  // One call at a time: a friend call still running is not joined by a
+  // second one.
+  final friendCalls = Matrix.of(context).activeCall;
+  bool friendCallUp() {
+    final call = friendCalls.value;
+    return call != null && !call.isOver;
+  }
+
+  if (friendCallUp()) {
+    messenger.showSnackBarAnnounced(
+      SnackBar(content: Text(l10n.callFailedBusy)),
+    );
+    return;
+  }
+  String? refused;
+  try {
+    await BotCallSession.start(
+      finisher,
+      session.id,
+      // The ongoing-call notification's texts, as a friend call's.
+      labels: (mute: l10n.callMute, channel: l10n.callOngoingChannel),
+    );
+  } on BotCallRefused catch (e) {
+    switch (e.reason) {
+      case BotCallRefusal.notSubscribed:
+        if (context.mounted) openSubscription();
+      case BotCallRefusal.dailyCap:
+        refused = l10n.botCallDailyCap;
+      case BotCallRefusal.notThisActivity:
+        refused = l10n.botCallNotThisActivity;
+      case BotCallRefusal.unavailable:
+        refused = l10n.botCallUnavailable;
+    }
+  } catch (e, s) {
+    ErrorHandler.logError(e: e, s: s, data: {'sessionRoomId': session.id});
+    refused = l10n.botCallUnavailable;
+  }
+  if (refused != null && context.mounted) {
+    messenger.showSnackBarAnnounced(SnackBar(content: Text(refused)));
+  }
+}
+
+/// Places a call for the Hard session [session] to [peerId]: an ordinary call
+/// in their direct chat, tagged with the session, over the activity. With
+/// [invite], they are invited to the session first ("Call a friend"; the
+/// starter may invite). A learner without Pro is told first that their speech
+/// will not be scored, and can still call (owner decision D5).
+Future<void> placeActivityCall(
+  BuildContext context,
+  Room session,
+  String peerId, {
+  required bool video,
+  bool invite = false,
+}) async {
+  final l10n = L10n.of(context);
+  final matrix = Matrix.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  if (!MatrixState
+      .pangeaController
+      .subscriptionController
+      .showSubscriptionGatedContent) {
+    final ok = await showOkCancelAlertDialog(
+      context: context,
+      title: l10n.activityCallNotScoredTitle,
+      message: l10n.activityCallNotScoredMessage,
+      okLabel: l10n.activityCallAnyway,
+      cancelLabel: l10n.cancel,
+    );
+    if (ok != OkCancelResult.ok || !context.mounted) return;
+  }
+  final resp = await showFutureLoadingDialog<Room>(
+    context: context,
+    future: () async {
+      if (invite) {
+        final membership = await loadedMembership(session, peerId);
+        if (membership != Membership.join && membership != Membership.invite) {
+          await session.invite(peerId);
+        }
+      }
+      return callableDirectChat(session.client, peerId);
+    },
+  );
+  final dm = resp.result;
+  if (resp.isError || dm == null || !context.mounted) return;
+  if (!await isCallableDirectChat(dm, peerId) || !context.mounted) {
+    if (!context.mounted) return;
+    messenger.showSnackBarAnnounced(
+      SnackBar(content: Text(l10n.activityCallNotReachable)),
+    );
+    return;
+  }
+  // Read again at the last moment: a partner who finished while this was
+  // being set up is not called, since the call would earn them nothing.
+  if (session.activityRoles?.role(peerId)?.isFinished ?? false) {
+    Logs().i('Not calling a partner whose seat has finished');
+    return;
+  }
+  try {
+    // Shown inside this activity's screen, not over the whole app.
+    matrix.startCall(dm, video: video, activityRoomId: session.id);
+  } on AlreadyInACall {
+    // silent-ok: the call already running was brought forward instead.
+    Logs().i('Already on a call; brought it forward');
+  }
+}
+
+/// How a user's membership of a room is read: the member event loaded on
+/// demand, since member events are loaded lazily and one not loaded yet is
+/// not a member who left.
+typedef PeerMembership = Future<Membership?> Function(Room room, String userId);
+
+/// [userId]'s membership of [room], from memory, the local store or the
+/// server; null when it could not be read.
+Future<Membership?> loadedMembership(Room room, String userId) async {
+  final user = await room.requestUser(
+    userId,
+    ignoreErrors: true,
+    requestProfile: false,
+  );
+  return user?.membership;
+}
+
+/// A direct chat a call can ring: this account and [peerId] have both joined
+/// it.
+Future<bool> isCallableDirectChat(
+  Room room,
+  String peerId, {
+  PeerMembership membershipOf = loadedMembership,
+}) async =>
+    room.membership == Membership.join &&
+    await membershipOf(room, peerId) == Membership.join;
+
+/// The learner's contacts whose direct chat both people have joined (D4),
+/// sorted by name. Each partner's membership is loaded before it is judged.
+Future<List<User>> callableFriends(
+  Client client, {
+  PeerMembership membershipOf = loadedMembership,
+}) async {
+  final seen = <String>{};
+  final friends = <User>[];
+  for (final room in client.rooms) {
+    if (!room.isFriendDM) continue;
+    final peerId = room.directChatMatrixID!;
+    if (seen.contains(peerId)) continue;
+    if (!await isCallableDirectChat(room, peerId, membershipOf: membershipOf)) {
+      continue;
+    }
+    seen.add(peerId);
+    friends.add(room.unsafeGetUserFromMemoryOrFallback(peerId));
+  }
+  return friends.sortedByDisplayname();
+}
+
+/// The members of [session]'s course to offer beside [friends] in "Call a
+/// friend": joined, not this learner, not the bot, not a course admin (a
+/// teacher), not already a friend; sorted by name. Empty when the session is
+/// not in a course. The waiting room's own read of the course's members.
+Future<List<User>> callableCoursemates(
+  Room session,
+  Iterable<User> friends,
+) async {
+  final course = session.courseParent;
+  if (course == null) return const [];
+  final me = session.client.userID;
+  final listed = {for (final f in friends) f.id};
+  final members = await course.requestParticipants([Membership.join]);
+  return [
+    for (final member in members)
+      if (member.id != me &&
+          member.id != BotName.byEnvironment &&
+          !listed.contains(member.id) &&
+          course.getPowerLevelByUserId(member.id) <
+              SpaceConstants.powerLevelOfAdmin)
+        member,
+  ].sortedByDisplayname();
+}
+
+/// The direct chat with [peerId], made if there is none. A new one rings only
+/// once the other person has joined it, which their app does on its own when
+/// both hold a seat in the same Hard session (D9); this waits a short while
+/// for that.
+Future<Room> callableDirectChat(Client client, String peerId) async {
+  final roomId = await client.createPangeaDirectChat(peerId);
+  var room = client.getRoomById(roomId);
+  if (room == null || room.membership != Membership.join) {
+    await client
+        .waitForRoomInSync(roomId, join: true)
+        .timeout(const Duration(seconds: 20));
+    room = client.getRoomById(roomId);
+  }
+  if (room == null) throw StateError('The direct chat did not arrive');
+  final deadline = DateTime.now().add(const Duration(seconds: 20));
+  while (!await isCallableDirectChat(room!, peerId) &&
+      DateTime.now().isBefore(deadline)) {
+    await Future.delayed(const Duration(seconds: 1));
+    room = client.getRoomById(roomId) ?? room;
+  }
+  return room;
+}
+
+/// "Call a friend": the learner's contacts whose direct chat both have joined
+/// (D4). Tapping one invites them to [session] and calls them.
+Future<void> showCallAFriend(BuildContext context, Room session) async {
+  final resp =
+      await showFutureLoadingDialog<
+        ({List<User> friends, List<User> coursemates})
+      >(
+        context: context,
+        future: () async {
+          final friends = await callableFriends(session.client);
+          // Course members with no direct chat yet: calling one rings them
+          // through a new direct chat, which their app accepts for a
+          // coursemate ringing them into a Hard session.
+          final coursemates = await callableCoursemates(session, friends);
+          return (friends: friends, coursemates: coursemates);
+        },
+      );
+  final found = resp.result;
+  if (resp.isError || found == null || !context.mounted) return;
+  final friends = found.friends;
+  final coursemates = found.coursemates;
+  await showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    builder: (sheetContext) => CallAFriendSheet(
+      friends: friends,
+      coursemates: coursemates,
+      // One voice call; the camera can be turned on in the call.
+      onCall: (friend) {
+        Navigator.of(sheetContext).pop();
+        placeActivityCall(
+          context,
+          session,
+          friend.id,
+          video: false,
+          invite: true,
+        );
+      },
+    ),
+  );
+}
+
+/// The people of [users] a search for [typed] keeps: by name or user id,
+/// ignoring case. Everyone when nothing is typed.
+List<User> peopleMatching(List<User> users, String typed) {
+  final query = typed.trim().toLowerCase();
+  if (query.isEmpty) return users;
+  return users
+      .where(
+        (user) =>
+            user.calcDisplayname().toLowerCase().contains(query) ||
+            user.id.toLowerCase().contains(query),
+      )
+      .toList();
+}
+
+/// The "Call a friend" list: friends, then coursemates, under the same search
+/// bar the chat list uses, so the right person is found in a long list.
+class CallAFriendSheet extends StatefulWidget {
+  final List<User> friends;
+  final List<User> coursemates;
+  final void Function(User friend) onCall;
+
+  const CallAFriendSheet({
+    required this.friends,
+    required this.coursemates,
+    required this.onCall,
+    super.key,
+  });
+
+  @override
+  State<CallAFriendSheet> createState() => _CallAFriendSheetState();
+}
+
+class _CallAFriendSheetState extends State<CallAFriendSheet> {
+  final _search = TextEditingController();
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    final theme = Theme.of(context);
+    final nobody = widget.friends.isEmpty && widget.coursemates.isEmpty;
+    final friends = peopleMatching(widget.friends, _search.text);
+    final coursemates = peopleMatching(widget.coursemates, _search.text);
+    return SafeArea(
+      child: Padding(
+        // The sheet stays above the keyboard while searching.
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(context).height * 0.7,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(
+                title: Text(
+                  l10n.activityCallAFriend,
+                  style: theme.textTheme.titleMedium,
+                ),
+              ),
+              if (nobody)
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Text(l10n.activityCallNoFriends),
+                )
+              else ...[
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: PangeaSearchBar(
+                    controller: _search,
+                    labelText: l10n.searchUsersHint,
+                    onChanged: (_) => setState(() {}),
+                  ),
+                ),
+                if (friends.isEmpty && coursemates.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(l10n.nothingFound),
+                  )
+                else
+                  Flexible(
+                    child: ListView(
+                      shrinkWrap: true,
+                      children: [
+                        for (final friend in [...friends, null, ...coursemates])
+                          if (friend == null)
+                            if (coursemates.isNotEmpty)
+                              ListTile(
+                                dense: true,
+                                title: Text(
+                                  l10n.activityCallCoursemates,
+                                  style: theme.textTheme.labelLarge,
+                                ),
+                              )
+                            else
+                              const SizedBox.shrink()
+                          else
+                            UserResultTile(
+                              profile: Profile(
+                                userId: friend.id,
+                                displayName: friend.calcDisplayname(),
+                                avatarUrl: friend.avatarUrl,
+                              ),
+                              onTap: () => widget.onCall(friend),
+                            ),
+                      ],
+                    ),
+                  ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

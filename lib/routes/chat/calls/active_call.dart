@@ -494,6 +494,7 @@ class ActiveCall extends ChangeNotifier {
     /// pinned in that state without replaying the whole ownership exchange.
     @visibleForTesting CallOwnership? ownership,
     this.answeredRingLifetime,
+    this.activityRoomId,
   }) : _foreground = foreground,
        _ownership = ownership ?? CallOwnership() {
     // Wired here rather than at connect, so a tap that dies during the very
@@ -1709,6 +1710,27 @@ class ActiveCall extends ChangeNotifier {
   /// Handed in by whoever started the call; null otherwise.
   final Duration? answeredRingLifetime;
 
+  /// The activity session this call is played for, carried on the ring it
+  /// sends; null for an ordinary call, whose ring is then unchanged.
+  final String? activityRoomId;
+
+  /// Rings the other side: the ordinary ring, or the activity's tagged one.
+  Future<String?> _ringPeer(
+    matrix.Room room, {
+    required String membershipEventId,
+    required bool video,
+  }) {
+    final tag = activityRoomId;
+    return tag == null
+        ? calls.ring(room, membershipEventId: membershipEventId, video: video)
+        : calls.ringForActivity(
+            room,
+            membershipEventId: membershipEventId,
+            video: video,
+            activityRoomId: tag,
+          );
+  }
+
   /// The lifetime of the peer's ring that made this call glare.
   Duration? _peerRingLifetime;
 
@@ -1937,6 +1959,7 @@ class ActiveCall extends ChangeNotifier {
           DateTime.now().difference(_peerLeftAt!) <= endedDeliberatelyWithin;
       if (leftDeliberately) {
         Logs().i('The other participant ended the call; ending it here too');
+        _peerEndedCall = true;
         unawaited(hangUp());
         return;
       }
@@ -2037,7 +2060,7 @@ class ActiveCall extends ChangeNotifier {
     Logs().w('The membership arrived late; ringing now');
     unawaited(() async {
       try {
-        _notificationId = await calls.ring(
+        _notificationId = await _ringPeer(
           room,
           membershipEventId: anchor,
           video: _isVideoCall,
@@ -2157,6 +2180,12 @@ class ActiveCall extends ChangeNotifier {
   /// happened. A call that rang out unanswered is not a call, and writing one
   /// would credit a learner for talking to nobody.
   bool get hadPeer => _peerArrived;
+
+  /// The other person pressed end: they left and retracted their membership
+  /// together ([endedDeliberatelyWithin]). A peer who vanished and never came
+  /// back within the grace is a drop, not this.
+  bool get peerEndedCall => _peerEndedCall;
+  bool _peerEndedCall = false;
 
   /// Set exactly once, at the moment the call's fate is decided — the user hung
   /// up, the peer declined or left, or coming up failed — and notified at that
@@ -2532,7 +2561,7 @@ class ActiveCall extends ChangeNotifier {
         // Assigned before the check, so a hangup landing here still knows the
         // other side was rung — their phone rang, and that is what makes this a
         // call worth recording rather than nothing at all.
-        _notificationId = await calls.ring(
+        _notificationId = await _ringPeer(
           room,
           membershipEventId: membershipId,
           video: video,
