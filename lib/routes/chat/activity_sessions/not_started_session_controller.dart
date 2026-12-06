@@ -373,8 +373,10 @@ class NotStartedSessionController extends State<NotStartedSession>
     startNewActivity(withBot: true, playLevel: level);
   }
 
-  /// "Start my own": ask how to play, then pick a role.
+  /// "Start my own": a course's refusal is said first, then ask how to play,
+  /// then pick a role.
   Future<void> startOwnSession() async {
+    if (_refusedInCourse()) return;
     final level = await _askPlayLevel();
     if (level == null) return;
     startNewActivity(playLevel: level);
@@ -516,11 +518,14 @@ class NotStartedSessionController extends State<NotStartedSession>
   /// Every start says whether the bot comes along, so an earlier "Play with
   /// Pangea Bot" that was backed out of can't carry into a later start, and
   /// how the session is played, which the session stores when it launches.
+  ///
+  /// A start with other people is refused by a Protected course before its
+  /// level is asked ([playWithHuman], [startOwnSession]); asked here as well,
+  /// one tap could say the refusal twice.
   void startNewActivity({
     bool withBot = false,
     PlayLevel playLevel = PlayLevel.easy,
   }) {
-    if (!withBot && _refusedInCourse()) return;
     PlayWithBotIntent.set(widget.activityId, withBot: withBot);
     PlayLevelIntent.set(widget.activityId, playLevel);
     //Nothing to jump to if container is minimized, so skip

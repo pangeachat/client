@@ -258,7 +258,12 @@ class StartPageHarness {
   /// Opens [activityId]'s start page and waits for its plan. A launch token in
   /// the address (what Play with Pangea Bot and Start my own add) opens the
   /// role picker, as in the app.
-  Future<void> openStartPage(WidgetTester tester, String activityId) async {
+  /// [parentId] opens it in that course, as the course plan does.
+  Future<void> openStartPage(
+    WidgetTester tester,
+    String activityId, {
+    String? parentId,
+  }) async {
     router = GoRouter(
       initialLocation: WorkspaceNav.openActivity(Uri.parse('/'), activityId),
       routes: [
@@ -266,7 +271,7 @@ class StartPageHarness {
           path: '/',
           builder: (context, state) => ActivitySessionStartPage(
             activityId: activityId,
-            parentId: null,
+            parentId: parentId,
             launch: activityFor(state)?.launch ?? false,
           ),
         ),

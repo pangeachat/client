@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
+import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
+import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
+import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_button_widget.dart';
 import 'package:fluffychat/routes/chat/discussions/discussion_join_cta.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import '../activity_session_launch_wait_test.dart' show seedActivityPlanState;
 import '../launch_activity_session_harness.dart';
 import 'start_page_harness.dart';
@@ -152,6 +157,94 @@ void main() {
       expect(playLevelOf(body), 'medium');
       await leave(tester);
     });
+  });
+
+  // A Protected course that refuses sessions with other people says so
+  // before the learner is asked how to play, once, and nothing starts.
+  group('a course that refuses sessions with other people', () {
+    const course = '!course:fakeServer.notExisting';
+
+    void refuse(bool refused) => ProtectedCourseStatusStore.instance.debugSet(
+      h.client.userID!,
+      ProtectedCourseStatus.fromJson({
+        'courses': [
+          if (refused)
+            {
+              'room_id': course,
+              'admin': false,
+              'management': {
+                'in_course': {
+                  'other_courses': false,
+                  'dms': true,
+                  'calls': true,
+                },
+                'outside': {'other_courses': true, 'dms': true, 'calls': true},
+              },
+            },
+        ],
+      }),
+    );
+
+    tearDown(() => refuse(false));
+
+    for (final entry in {
+      'Start my own': (StartPageHarness h, WidgetTester t) =>
+          h.l10n(t).startOwn,
+    }.entries) {
+      testWidgets('${entry.key}: the refusal is said once and the level is '
+          'never asked', (tester) async {
+        final room = Room(
+          id: course,
+          client: h.client,
+          membership: Membership.join,
+        );
+        h.client.rooms.add(room);
+        // A course is a space.
+        room.setState(
+          Event(
+            type: EventTypes.RoomCreate,
+            content: {'type': RoomCreationTypes.mSpace},
+            stateKey: '',
+            senderId: '@teacher:fakeServer.notExisting',
+            eventId: r'$create',
+            originServerTs: DateTime.now(),
+            room: room,
+          ),
+        );
+        room.setState(
+          Event(
+            type: PangeaEventTypes.coursePlan,
+            content: {'uuid': 'plan-course'},
+            stateKey: '',
+            senderId: '@teacher:fakeServer.notExisting',
+            eventId: r'$plan',
+            originServerTs: DateTime.now(),
+            room: room,
+          ),
+        );
+        refuse(true);
+        h.seedOpenSessions(twoSeatId, {
+          easyRoom: StartPageHarness.openSession(twoSeatId, PlayLevel.easy),
+        });
+        await h.openStartPage(tester, twoSeatId, parentId: course);
+        final before = h.location;
+
+        await tapAction(tester, entry.value(h, tester));
+
+        final said = const ProtectedRefusal(
+          'in_course.other_courses',
+          controlBy: 'you',
+        ).message(h.l10n(tester), viewer: h.client.userID);
+        expect(find.text(said), findsOneWidget);
+        expect(find.byType(PlayLevelChoices), findsNothing);
+        expect(h.location, before);
+        expect(h.launching, isFalse);
+        expect(h.api.joinedRoomIds, isEmpty);
+        expect(h.api.createRoomBody(), isNull);
+        h.client.rooms.remove(room);
+        await leave(tester);
+      });
+    }
   });
 
   group('the screen comes first', () {
