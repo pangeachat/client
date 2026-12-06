@@ -8,6 +8,7 @@ import 'package:fluffychat/features/protected_courses/protected_course_status_st
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_button_widget.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/not_started_session_controller.dart';
 import 'package:fluffychat/routes/chat/discussions/discussion_join_cta.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import '../activity_session_launch_wait_test.dart' show seedActivityPlanState;
@@ -187,64 +188,89 @@ void main() {
 
     tearDown(() => refuse(false));
 
-    for (final entry in {
-      'Start my own': (StartPageHarness h, WidgetTester t) =>
-          h.l10n(t).startOwn,
-    }.entries) {
-      testWidgets('${entry.key}: the refusal is said once and the level is '
-          'never asked', (tester) async {
-        final room = Room(
-          id: course,
-          client: h.client,
-          membership: Membership.join,
-        );
-        h.client.rooms.add(room);
-        // A course is a space.
-        room.setState(
-          Event(
-            type: EventTypes.RoomCreate,
-            content: {'type': RoomCreationTypes.mSpace},
-            stateKey: '',
-            senderId: '@teacher:fakeServer.notExisting',
-            eventId: r'$create',
-            originServerTs: DateTime.now(),
-            room: room,
-          ),
-        );
-        room.setState(
-          Event(
-            type: PangeaEventTypes.coursePlan,
-            content: {'uuid': 'plan-course'},
-            stateKey: '',
-            senderId: '@teacher:fakeServer.notExisting',
-            eventId: r'$plan',
-            originServerTs: DateTime.now(),
-            room: room,
-          ),
-        );
-        refuse(true);
-        h.seedOpenSessions(twoSeatId, {
-          easyRoom: StartPageHarness.openSession(twoSeatId, PlayLevel.easy),
-        });
-        await h.openStartPage(tester, twoSeatId, parentId: course);
-        final before = h.location;
-
-        await tapAction(tester, entry.value(h, tester));
-
-        final said = const ProtectedRefusal(
-          'in_course.other_courses',
-          controlBy: 'you',
-        ).message(h.l10n(tester), viewer: h.client.userID);
-        expect(find.text(said), findsOneWidget);
-        expect(find.byType(PlayLevelChoices), findsNothing);
-        expect(h.location, before);
-        expect(h.launching, isFalse);
-        expect(h.api.joinedRoomIds, isEmpty);
-        expect(h.api.createRoomBody(), isNull);
-        h.client.rooms.remove(room);
-        await leave(tester);
+    /// Opens the two-seat activity's start page in a course whose controls
+    /// refuse sessions with other people, with an open session so "Start my
+    /// own" is offered. Returns the course room, to remove afterwards.
+    Future<Room> openInRefusingCourse(WidgetTester tester) async {
+      final room = Room(
+        id: course,
+        client: h.client,
+        membership: Membership.join,
+      );
+      h.client.rooms.add(room);
+      // A course is a space.
+      room.setState(
+        Event(
+          type: EventTypes.RoomCreate,
+          content: {'type': RoomCreationTypes.mSpace},
+          stateKey: '',
+          senderId: '@teacher:fakeServer.notExisting',
+          eventId: r'$create',
+          originServerTs: DateTime.now(),
+          room: room,
+        ),
+      );
+      room.setState(
+        Event(
+          type: PangeaEventTypes.coursePlan,
+          content: {'uuid': 'plan-course'},
+          stateKey: '',
+          senderId: '@teacher:fakeServer.notExisting',
+          eventId: r'$plan',
+          originServerTs: DateTime.now(),
+          room: room,
+        ),
+      );
+      refuse(true);
+      h.seedOpenSessions(twoSeatId, {
+        easyRoom: StartPageHarness.openSession(twoSeatId, PlayLevel.easy),
       });
+      await h.openStartPage(tester, twoSeatId, parentId: course);
+      return room;
     }
+
+    String refusal(WidgetTester tester) => const ProtectedRefusal(
+      'in_course.other_courses',
+      controlBy: 'you',
+    ).message(h.l10n(tester), viewer: h.client.userID);
+
+    testWidgets('Start my own: the refusal is said once and the level is '
+        'never asked', (tester) async {
+      final room = await openInRefusingCourse(tester);
+      final before = h.location;
+
+      await tapAction(tester, h.l10n(tester).startOwn);
+
+      expect(find.text(refusal(tester)), findsOneWidget);
+      expect(find.byType(PlayLevelChoices), findsNothing);
+      expect(h.location, before);
+      expect(h.launching, isFalse);
+      expect(h.api.joinedRoomIds, isEmpty);
+      expect(h.api.createRoomBody(), isNull);
+      h.client.rooms.remove(room);
+      await leave(tester);
+    });
+
+    // The shared start refuses for any caller, not only the ones that ask a
+    // level first.
+    testWidgets('a start without the bot, called directly, starts nothing', (
+      tester,
+    ) async {
+      final room = await openInRefusingCourse(tester);
+      final before = h.location;
+
+      tester
+          .state<NotStartedSessionController>(find.byType(NotStartedSession))
+          .startNewActivity();
+      await h.settle(tester);
+
+      expect(find.text(refusal(tester)), findsOneWidget);
+      expect(h.location, before);
+      expect(h.launching, isFalse);
+      expect(h.api.createRoomBody(), isNull);
+      h.client.rooms.remove(room);
+      await leave(tester);
+    });
   });
 
   group('the screen comes first', () {

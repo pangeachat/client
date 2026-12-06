@@ -519,13 +519,15 @@ class NotStartedSessionController extends State<NotStartedSession>
   /// Pangea Bot" that was backed out of can't carry into a later start, and
   /// how the session is played, which the session stores when it launches.
   ///
-  /// A start with other people is refused by a Protected course before its
-  /// level is asked ([playWithHuman], [startOwnSession]); asked here as well,
-  /// one tap could say the refusal twice.
+  /// A start with other people is refused here for every caller. The entry
+  /// points that ask a level ([playWithHuman], [startOwnSession]) also refuse
+  /// before asking it, and return without reaching this when they do, so one
+  /// tap says the refusal once.
   void startNewActivity({
     bool withBot = false,
     PlayLevel playLevel = PlayLevel.easy,
   }) {
+    if (!withBot && _refusedInCourse()) return;
     PlayWithBotIntent.set(widget.activityId, withBot: withBot);
     PlayLevelIntent.set(widget.activityId, playLevel);
     //Nothing to jump to if container is minimized, so skip
