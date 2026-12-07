@@ -205,6 +205,96 @@ void main() {
       },
     );
 
+    test('its preview asks for and shows the Can-Dos its list added', () async {
+      final rules = CourseListRules(
+        missions: CourseMissionsEvent.tryParse({
+          'version': 1,
+          'revision': 1,
+          'missions': [
+            {
+              'lo_id': 'lo1',
+              'activity_ids': ['a1'],
+            },
+            {
+              'lo_id': 'lo-added',
+              'activity_ids': ['p1'],
+            },
+          ],
+        }),
+      );
+      final sent = <http.Request>[];
+      final outline = await serving(listing(), [], sent: sent, () async {
+        return (await QuestRepo.outline(
+          'q1',
+          courseLoIds: rules.missions!.allLoIds,
+          copyRevision: rules.revision,
+          activityIds: rules.activityIds,
+        )).result!;
+      });
+      final body = jsonDecode(sent.single.body) as Map<String, dynamic>;
+      expect(body['extra_lo_ids'], ['lo-added']);
+      expect(
+        sent.single.url.queryParametersAll.containsKey('course_room_id'),
+        isFalse,
+      );
+      final shown = outline.forRules(rules);
+      expect(
+        {
+          for (final g in shown.groups)
+            g.objective.id: g.activities.map((a) => a.activityId).toList(),
+        },
+        {
+          'lo1': ['a1'],
+          'lo-added': ['p1'],
+        },
+      );
+    });
+
+    test(
+      'with no activities to name, it still asks for the added Can-Dos',
+      () async {
+        final requests = <Uri>[];
+        await serving(listing(), requests, () async {
+          await QuestRepo.outline('q1', courseLoIds: {'lo1', 'lo-added'});
+        });
+        expect(requests.single.queryParametersAll['extra_lo_ids'], [
+          'lo-added',
+        ]);
+        expect(
+          requests.single.queryParametersAll.containsKey(
+            'include_activity_copies',
+          ),
+          isFalse,
+        );
+      },
+    );
+
+    test(
+      'two courses with different added Can-Dos never share an answer',
+      () async {
+        final sent = <http.Request>[];
+        await serving(listing(), [], sent: sent, () async {
+          await QuestRepo.outline(
+            'q1',
+            courseLoIds: {'lo1', 'lo-added'},
+            activityIds: {'a1'},
+          );
+          await QuestRepo.outline(
+            'q1',
+            courseLoIds: {'lo1', 'lo-other'},
+            activityIds: {'a1'},
+          );
+        });
+        expect(
+          [for (final r in sent) jsonDecode(r.body)['extra_lo_ids']],
+          [
+            ['lo-added'],
+            ['lo-other'],
+          ],
+        );
+      },
+    );
+
     test('its map markers ask for the same activities', () async {
       final sent = <http.Request>[];
       await serving(
@@ -299,7 +389,7 @@ void main() {
     );
   });
 
-  test('a read outside a course asks for neither', () async {
+  test('a read outside a course with no record asks for neither', () async {
     final requests = <Uri>[];
     await serving(listing(), requests, () async {
       await QuestRepo.outline('q1');
