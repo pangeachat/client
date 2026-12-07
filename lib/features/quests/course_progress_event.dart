@@ -18,9 +18,10 @@ class CourseProgressEvent {
   final Map<String, CanDoProgress> canDos;
 
   /// The Missions whose entry this copy of the app kept from another copy's
-  /// record when it wrote this one ([after]). Known only to the copy that
-  /// wrote it; not stored.
-  final Set<String> keptFromAnotherCopy;
+  /// record when it wrote this one ([after]), each with when that copy wrote
+  /// it, which starts its hold ([storedFor]). Known only to the copy that
+  /// wrote this; not stored.
+  final Map<String, DateTime> keptFromAnotherCopy;
 
   const CourseProgressEvent({
     required this.computedAt,
@@ -78,37 +79,46 @@ class CourseProgressEvent {
       computedAt == other.computedAt && appVersion == other.appVersion;
 
   /// How long an entry another copy of the app set holds against a lower
-  /// figure from this copy ([storedFor]).
+  /// figure from this copy, counted from when that copy wrote it
+  /// ([storedFor]). That time is by the other device's clock, so a clock
+  /// far off shortens or lengthens the hold by as much.
   static const anotherCopyHoldsFor = Duration(hours: 1);
 
   /// The record one copy of the app writes after, from the room's record
   /// ([synced]) and this copy's own last write ([ownLast]), and the Missions
-  /// whose entry in it another copy set.
+  /// whose entry in it another copy set, each with when it did.
   ///
   /// One account can be open in several copies at once (web and a phone, or
   /// two tabs), each reading its own device's data (client#9985). The record
   /// is this copy's own write while it hasn't synced back, else the room's,
   /// with the room's completion dates winning, so a stored date is never
   /// dropped or moved. An entry another copy set can't be lowered ([after])
-  /// until the record is [anotherCopyHoldsFor] old by [now]: after a restart
-  /// this copy can't tell its own earlier write from another's, and a real
-  /// fall in XP has to reach the record. Two copies open at once can then
-  /// swap figures at most once an hour.
-  static ({CourseProgressEvent? record, Set<String> byAnotherCopy}) storedFor({
+  /// until [anotherCopyHoldsFor] after that copy wrote it, by [now]; this
+  /// copy's own writes keep that time. After a restart this copy can't tell
+  /// its own earlier write from another's, and a real fall in XP has to
+  /// reach the record, so the hold ends. Two copies open at once can then
+  /// swap a figure at most once an hour.
+  static ({CourseProgressEvent? record, Map<String, DateTime> byAnotherCopy})
+  storedFor({
     required CourseProgressEvent? synced,
     required CourseProgressEvent? ownLast,
     required DateTime now,
   }) {
-    final stored = _storedFor(synced: synced, ownLast: ownLast);
-    final record = stored.record;
-    if (record == null ||
-        now.difference(record.computedAt) >= anotherCopyHoldsFor) {
-      return (record: record, byAnotherCopy: const {});
-    }
-    return stored;
+    final (:record, :byAnotherCopy) = _storedFor(
+      synced: synced,
+      ownLast: ownLast,
+    );
+    return (
+      record: record,
+      byAnotherCopy: {
+        for (final MapEntry(key: id, value: since) in byAnotherCopy.entries)
+          if (now.difference(since) < anotherCopyHoldsFor) id: since,
+      },
+    );
   }
 
-  static ({CourseProgressEvent? record, Set<String> byAnotherCopy}) _storedFor({
+  static ({CourseProgressEvent? record, Map<String, DateTime> byAnotherCopy})
+  _storedFor({
     required CourseProgressEvent? synced,
     required CourseProgressEvent? ownLast,
   }) {
@@ -119,7 +129,7 @@ class CourseProgressEvent {
       );
     }
     if (ownLast == null) {
-      return (record: synced, byAnotherCopy: synced.canDos.keys.toSet());
+      return (record: synced, byAnotherCopy: synced._allSetNow);
     }
     if (ownLast.isSameWrite(synced)) {
       return (record: synced, byAnotherCopy: ownLast.keptFromAnotherCopy);
@@ -134,9 +144,14 @@ class CourseProgressEvent {
     }
     return (
       record: synced._withDates(winning: synced, filling: ownLast),
-      byAnotherCopy: synced.canDos.keys.toSet(),
+      byAnotherCopy: synced._allSetNow,
     );
   }
+
+  /// Every entry, as set when this record was written.
+  Map<String, DateTime> get _allSetNow => {
+    for (final id in canDos.keys) id: computedAt,
+  };
 
   /// This record with [winning]'s completion dates, and [filling]'s where
   /// [winning] has none.
@@ -172,20 +187,20 @@ class CourseProgressEvent {
     required Map<String, CanDoProgress> canDos,
     required DateTime now,
     required String appVersion,
-    Set<String> byAnotherCopy = const {},
+    Map<String, DateTime> byAnotherCopy = const {},
   }) {
     final sameThreshold = stored?.xpToComplete == xpToComplete;
-    final kept = <String>{};
+    final kept = <String, DateTime>{};
     final next = <String, CanDoProgress>{};
     for (final MapEntry(key: id, value: canDo) in canDos.entries) {
       final before = stored?.canDos[id];
       if (before != null &&
           sameThreshold &&
-          byAnotherCopy.contains(id) &&
+          byAnotherCopy.containsKey(id) &&
           (canDo.xp < before.xp ||
               (canDo.xp == before.xp && !canDo.fillsFieldsOf(before))) &&
           (before.completed || !canDo.completed)) {
-        kept.add(id);
+        kept[id] = byAnotherCopy[id]!;
         next[id] = before.datedAfter(before, now, xpToComplete);
       } else {
         next[id] = canDo.datedAfter(before, now, xpToComplete);

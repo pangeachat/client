@@ -380,7 +380,7 @@ void main() {
       );
       final next = CourseProgressEvent.after(
         stored: old,
-        byAnotherCopy: {'lo1'},
+        byAnotherCopy: {'lo1': t0},
         xpToComplete: 1000,
         canDos: {
           'lo1': CanDoProgress(
@@ -416,7 +416,7 @@ void main() {
         now: t1.add(const Duration(minutes: 5)),
         appVersion: '5.0.20+2',
       ).withReplayedDates({'lo1': t0});
-      expect(next.keptFromAnotherCopy, {'lo1'});
+      expect(next.keptFromAnotherCopy, {'lo1': t1});
       expect(next.canDos['lo1']!.xp, 1200);
       expect(next.canDos['lo1']!.firstCompletedAt, t0);
       expect(next.canDos['lo1']!.completedBeforeTracking, isTrue);
@@ -446,6 +446,32 @@ void main() {
         }, now: t0.add(CourseProgressEvent.anotherCopyHoldsFor)),
       );
       expect(room.record!.canDos['lo1']!.xp, 300);
+    });
+
+    test('this copy\'s own writes do not extend the hour', () {
+      final room = _Room();
+      room.write(
+        _Copy('5.0.20+1').check(room.record, {'lo1': 400, 'lo2': 0}, now: t0),
+      );
+      // A restarted copy shows lo1 lower and earns on lo2 every 10 minutes.
+      final restarted = _Copy('5.0.20+1');
+      for (var minutes = 10; minutes <= 50; minutes += 10) {
+        room.write(
+          restarted.check(room.record, {
+            'lo1': 250,
+            'lo2': minutes,
+          }, now: t0.add(Duration(minutes: minutes))),
+        );
+      }
+      expect(room.record!.canDos['lo1']!.xp, 400);
+      room.write(
+        restarted.check(room.record, {
+          'lo1': 250,
+          'lo2': 60,
+        }, now: t0.add(const Duration(minutes: 60))),
+      );
+      expect(room.record!.canDos['lo1']!.xp, 250);
+      expect(room.record!.canDos['lo2']!.xp, 60);
     });
 
     test('two copies open at once swap figures at most once an hour', () {
