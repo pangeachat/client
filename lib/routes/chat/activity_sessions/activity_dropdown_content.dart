@@ -56,6 +56,11 @@ class ActivityDropdownContent extends StatelessWidget {
   /// chevron (the start and summary pages).
   final Widget? sessionXp;
 
+  /// The live session's pull-down (#9929): the row under the chat's title is
+  /// its close handle and already shows the first goal, so this draws no top
+  /// row of its own and lists the goals after the first.
+  final bool headerless;
+
   const ActivityDropdownContent({
     super.key,
     required this.goals,
@@ -74,6 +79,7 @@ class ActivityDropdownContent extends StatelessWidget {
     this.onReportStar,
     this.goalXp,
     this.sessionXp,
+    this.headerless = false,
   });
 
   @override
@@ -86,6 +92,7 @@ class ActivityDropdownContent extends StatelessWidget {
     // wrapper below so its hover highlight matches the collapsed header.
     final sessionXp = this.sessionXp;
     final xpTopRow = sessionXp != null && goals.isNotEmpty;
+    final allGoalsScroll = xpTopRow || headerless;
     final Widget topRow = xpTopRow
         ? Row(
             children: [
@@ -121,7 +128,9 @@ class ActivityDropdownContent extends StatelessWidget {
             goalXp: goalXp,
           );
 
-    final restGoals = xpTopRow
+    final restGoals = headerless
+        ? goals.skip(1).toList()
+        : allGoalsScroll
         ? goals
         : goals.length > 1
         ? goals.skip(1).toList()
@@ -209,22 +218,23 @@ class ActivityDropdownContent extends StatelessWidget {
           // Pinned close handle / toggle. The InkWell wraps the top padding and
           // spans the full width so its hover highlight matches the collapsed
           // header (rather than being inset and starting below the padding).
-          InkWell(
-            onTap: onToggle,
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: 12.0,
-                vertical: GoalHeaderConstants.topPadding(context),
+          if (!headerless)
+            InkWell(
+              onTap: onToggle,
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: 12.0,
+                  vertical: GoalHeaderConstants.topPadding(context),
+                ),
+                child: topRow,
               ),
-              child: topRow,
             ),
-          ),
           // The remaining goals scroll within a fixed cap so a long list can't
           // grow to cover the roles. Scrolling here never dismisses the menu.
           if (restGoals.isNotEmpty)
             ConstrainedBox(
               constraints: BoxConstraints(
-                maxHeight: xpTopRow
+                maxHeight: allGoalsScroll
                     ? GoalHeaderConstants.allGoalsScrollMaxHeight
                     : GoalHeaderConstants.goalsScrollMaxHeight,
               ),

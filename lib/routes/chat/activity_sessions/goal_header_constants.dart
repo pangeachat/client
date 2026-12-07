@@ -1,10 +1,22 @@
 import 'package:flutter/material.dart';
 
+import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/config/themes.dart';
 
 /// Shared layout metrics and text style for the goal header, used by both its
 /// faces (the collapsed header and the expanded content) and both wrappers.
 class GoalHeaderConstants {
+  /// The tint a live session's goal band and its open list share (#9929), so
+  /// they read as one block set apart from the title row above. Gold once
+  /// every goal is earned.
+  static Color bandColor(ThemeData theme, {required bool isComplete}) =>
+      Color.alphaBlend(
+        isComplete
+            ? theme.pangea.goldFixedDim.withAlpha(40)
+            : theme.colorScheme.onSurface.withAlpha(16),
+        theme.colorScheme.surface,
+      );
+
   /// Width reserved on each side of the top row so the centered content stays
   /// centered while the chevron sits flush right.
   static const double chevronSlot = 24.0;

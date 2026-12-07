@@ -17,9 +17,11 @@ import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/extensions/unread_rooms_client_extension.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_background.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_finished_status_message.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/activity_goal_band.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_rating_card.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_stats_menu.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/goal_header_model.dart';
 import 'package:fluffychat/routes/chat/calls/chat_call_buttons.dart';
 import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
@@ -57,15 +59,17 @@ class ChatView extends StatelessWidget {
     // analytics nav bar is not mounted — the chat's own app bar hosts the
     // analytics avatar instead (routing.instructions.md → Single-column
     // analytics nav bar). Column mode has the top-right cluster; no avatar.
-    final analyticsAvatar = FluffyThemes.isColumnMode(context)
-        ? null
-        : const AnalyticsHeaderAvatar();
-
     // An activity session's header carries the same More menu as any other
     // chat — its own Invite and Download ride in it, but so does everything
     // the chat-list row's long-press menu offers. Calling is a regular-chat
     // affordance only.
     final isSession = controller.room.showActivityChatUI;
+
+    // An activity session leaves the analytics avatar out: its title row
+    // holds the goal diamonds, and the avatar crowded them (#9929).
+    final analyticsAvatar = FluffyThemes.isColumnMode(context) || isSession
+        ? null
+        : const AnalyticsHeaderAvatar();
 
     // Whether calling is offered at all is ChatCallButtons' own decision, not a
     // condition written here: this list cannot be mounted without a live
@@ -165,6 +169,10 @@ class ChatView extends StatelessWidget {
             // Pangea#
             var appbarBottomHeight = 0.0;
             final activeThreadId = controller.activeThreadId;
+            final showGoalBand = GoalHeaderModel(controller.room).visible;
+            if (showGoalBand) {
+              appbarBottomHeight += ActivityGoalBand.fixedHeight;
+            }
             if (activeThreadId != null) {
               appbarBottomHeight += ChatAppBarListTile.fixedHeight;
             }
@@ -238,6 +246,22 @@ class ChatView extends StatelessWidget {
                   child: Column(
                     mainAxisSize: .min,
                     children: [
+                      if (showGoalBand)
+                        ActivityGoalBand(
+                          room: controller.room,
+                          activeGoalNotifier: controller.activeGoalNotifier,
+                          visibilityNotifier: controller
+                              .activityController
+                              .showActivityDropdown,
+                          setShowDropdown:
+                              controller.activityController.setShowDropdown,
+                          onDone: () => ActivityStatsMenu.finishActivityForMe(
+                            context,
+                            room: controller.room,
+                            setShowDropdown:
+                                controller.activityController.setShowDropdown,
+                          ),
+                        ),
                       PinnedEvents(controller),
                       if (activeThreadId != null)
                         SizedBox(

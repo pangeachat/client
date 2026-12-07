@@ -92,6 +92,9 @@ import 'package:fluffychat/routes/chat/choreographer/writing_assistance_room_ext
 import 'package:fluffychat/routes/chat/event_info_dialog.dart';
 import 'package:fluffychat/routes/chat/events/constants/message_constants.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/goal_header_session_xp.dart';
+import 'package:fluffychat/routes/chat/gain_points_animation.dart';
+import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event_cache.dart';
 import 'package:fluffychat/routes/chat/events/extensions/pangea_event_extension.dart';
@@ -919,6 +922,15 @@ class ChatController extends State<ChatPageWithRoom>
     if (visibleGoal == null) {
       activeGoalNotifier.value = room.currentGoal;
       return;
+    }
+
+    // What the goal paid bursts on the learner's message that earned it — the
+    // latest one they sent — rather than sitting under the diamond (#9929).
+    final earningMessage = timeline?.events.firstWhereOrNull(
+      (e) => e.senderId == room.client.userID && e.type == EventTypes.Message,
+    );
+    if (earningMessage != null && GoalHeaderSessionXp.shows(room)) {
+      PointsGainedAnimation.show(earningMessage.eventId, kGoalXp);
     }
 
     final completer = Completer();
@@ -2530,6 +2542,14 @@ class ChatController extends State<ChatPageWithRoom>
     // });
     // Pangea#
     inputFocus.requestFocus();
+  }
+
+  /// Scrolls up to the activity's photo or video, which sits with the plan
+  /// at the top of the chat (#9929).
+  void jumpToActivityMedia() {
+    activityController.setShowDropdown(false);
+    final plan = room.getState(PangeaEventTypes.activityPlan);
+    if (plan is Event) scrollToEventId(plan.eventId, highlightEvent: false);
   }
 
   // #Pangea

@@ -5170,6 +5170,8 @@
     "endActivityJustEnd": "Just end it",
     "endActivityClaimFailed": "We couldn't send that you finished your goals.",
     "activityActions": "Activity actions",
+    "goals": "Goals",
+    "jumpToActivityMedia": "Jump to the photo or video",
     "shorterName": "Please limit name length to 50 characters or fewer.",
     "enterAName": "Please enter a name.",
     "writingAssistanceNoSub": "Writing assistance",
