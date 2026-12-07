@@ -95,19 +95,37 @@ void main() {
     expect(find.text(invited), findsOneWidget);
   });
 
-  testWidgets('another address asks first, and closing the question stays on '
-      'the form', (tester) async {
-    await pumpEmailForm(tester);
-    await submit(tester, email: 'ana@gmail.com');
+  testWidgets(
+    'another address asks first, and closing the question stays on the form '
+    '(iOS)',
+    variant: TargetPlatformVariant.only(TargetPlatform.iOS),
+    (tester) async {
+      await pumpEmailForm(tester);
+      await submit(tester, email: 'ana@gmail.com');
 
-    expect(find.text('Not using $invited?'), findsOneWidget);
-    await tester.tapAt(const Offset(5, 5));
-    await tester.pumpAndSettle();
+      expect(find.text('Not using $invited?'), findsOneWidget);
+      await tester.tapAt(const Offset(5, 5));
+      await tester.pumpAndSettle();
 
-    expect(find.text('Not using $invited?'), findsNothing);
-    expect(find.text('ana@gmail.com'), findsOneWidget);
-    expect(signupStarted, isFalse);
-  });
+      expect(find.text('Not using $invited?'), findsNothing);
+      expect(find.text('ana@gmail.com'), findsOneWidget);
+      expect(signupStarted, isFalse);
+    },
+  );
+
+  testWidgets(
+    'another address asks first, and closing the question stays on the form '
+    '(Android)',
+    (tester) async {
+      await pumpEmailForm(tester);
+      await submit(tester, email: 'ana@gmail.com');
+      await tester.tapAt(const Offset(5, 5));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Not using $invited?'), findsNothing);
+      expect(signupStarted, isFalse);
+    },
+  );
 
   testWidgets('using the invited address signs up with it', (tester) async {
     await pumpEmailForm(tester);

@@ -289,6 +289,9 @@ class SignupPageController extends State<SignupPage> {
       message: l10n.seatInviteOtherEmailApprovalMessage,
       okLabel: l10n.seatInviteUseInvitedEmail(invitedEmail),
       cancelLabel: l10n.seatInviteContinueAnyway,
+      // There is no Cancel: tapping outside is the way back to the form, and
+      // iOS dialogs ignore it unless told otherwise.
+      barrierDismissible: true,
     );
     if (result == OkCancelResult.ok) emailController.text = invitedEmail;
     return result != null;
