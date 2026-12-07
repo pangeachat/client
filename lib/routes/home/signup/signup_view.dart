@@ -144,7 +144,7 @@ class SignupPageView extends StatelessWidget {
                       ...(invitation == null ? methods : methods.reversed),
                       if (invitation != null)
                         Text(
-                          L10n.of(context).seatInviteAppleNote,
+                          L10n.of(context).seatInviteAppleApprovalNote,
                           textAlign: TextAlign.center,
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: theme.colorScheme.onSurfaceVariant,

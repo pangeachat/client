@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-04 16:19:41.445160",
+    "@@last_modified": "2026-12-07 09:07:26.157651",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2556,7 +2556,9 @@
     "graduatedYouKeep": "Gradum, stellas et vocabula tua retines. Colloquia huius cursus adhuc legere potes.",
     "graduatedYouCanNow": "Nunc cursibus publicis te adiungere et optiones tuas mutare potes.",
     "graduatedNextCanDo": "Ad proximum {canDo} perge",
-    "seatInviteAppleNote": "Si tuam electronicam epistulam cum Apple celas, sedes tua magistri approbationem exspectat.",
     "seatInviteOtherEmailTitle": "Nonne uteris {email}?",
-    "seatInviteOtherEmailMessage": "Ad cursum adhuc accedes, sed sedes tua magistri approbationem exspectat."
+    "seatInviteAppleApprovalNote": "Si electronicam tuam cum Apple celas, magister tuus eam probare debebit.",
+    "seatInviteOtherEmailApprovalMessage": "Cursum adhuc iunges, sed magister tuus hanc electronicam probare debebit.",
+    "seatInviteUseInvitedEmail": "Utere {email}",
+    "seatInviteContinueAnyway": "Perge nihilo minus"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-04 16:19:40.036082",
+    "@@last_modified": "2026-12-07 09:07:24.733399",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10104,7 +10104,9 @@
     "graduatedYouKeep": "Level, bintang, dan kosakatamu tetap milikmu. Kamu masih bisa membaca obrolan kursus ini.",
     "graduatedYouCanNow": "Sekarang kamu bisa bergabung dengan kursus yang terdaftar dan mengubah pengaturanmu sendiri.",
     "graduatedNextCanDo": "Lanjut ke {canDo} berikutnya",
-    "seatInviteAppleNote": "Jika Anda menyembunyikan email Anda dengan Apple, kursi Anda menunggu persetujuan guru Anda.",
     "seatInviteOtherEmailTitle": "Tidak menggunakan {email}?",
-    "seatInviteOtherEmailMessage": "Anda akan tetap bergabung dengan kursus, tetapi kursi Anda menunggu persetujuan guru Anda."
+    "seatInviteAppleApprovalNote": "Jika Anda menyembunyikan email Anda dengan Apple, guru Anda perlu menyetujuinya.",
+    "seatInviteOtherEmailApprovalMessage": "Anda akan tetap bergabung dengan kursus, tetapi guru Anda perlu menyetujui alamat ini.",
+    "seatInviteUseInvitedEmail": "Gunakan {email}",
+    "seatInviteContinueAnyway": "Lanjutkan saja"
 }

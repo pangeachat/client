@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-04 16:19:36.309437",
+    "@@last_modified": "2026-12-07 09:07:20.265607",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10334,7 +10334,9 @@
     "graduatedYouKeep": "تحتفظ بمستواك ونجومك ومفرداتك. وما زال بإمكانك قراءة محادثات هذه الدورة.",
     "graduatedYouCanNow": "يمكنك الآن الانضمام إلى الدورات المدرجة وتغيير إعداداتك بنفسك.",
     "graduatedNextCanDo": "انتقل إلى {canDo} التالي",
-    "seatInviteAppleNote": "إذا أخفيت بريدك الإلكتروني مع Apple، فسينتظر مقعدك موافقة معلمك.",
     "seatInviteOtherEmailTitle": "لا تستخدم {email}؟",
-    "seatInviteOtherEmailMessage": "ستنضم إلى الدورة التدريبية، ولكن مقعدك سينتظر موافقة معلمك."
+    "seatInviteAppleApprovalNote": "إذا أخفيت بريدك الإلكتروني باستخدام Apple، فسيحتاج معلمك إلى الموافقة عليه.",
+    "seatInviteOtherEmailApprovalMessage": "ستنضم إلى الدورة التدريبية، ولكن سيتعين على معلمك الموافقة على هذا العنوان.",
+    "seatInviteUseInvitedEmail": "استخدم {email}",
+    "seatInviteContinueAnyway": "المتابعة على أي حال"
 }

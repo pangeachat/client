@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-04 16:19:43.551187",
+    "@@last_modified": "2026-12-07 09:07:28.552260",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2556,7 +2556,9 @@
     "graduatedYouKeep": "Du beholder nivået, stjernene og ordforrådet ditt. Du kan fortsatt lese chattene i dette kurset.",
     "graduatedYouCanNow": "Nå kan du bli med i offentlige kurs og endre dine egne innstillinger.",
     "graduatedNextCanDo": "Gå til ditt neste {canDo}",
-    "seatInviteAppleNote": "Hvis du skjuler e-posten din med Apple, venter plassen din på lærerens godkjenning.",
     "seatInviteOtherEmailTitle": "Bruker du ikke {email}?",
-    "seatInviteOtherEmailMessage": "Du blir fortsatt med på kurset, men plassen din venter på lærerens godkjenning."
+    "seatInviteAppleApprovalNote": "Hvis du skjuler e-posten din med Apple, må læreren din godkjenne den.",
+    "seatInviteOtherEmailApprovalMessage": "Du blir fortsatt med på kurset, men læreren din må godkjenne denne adressen.",
+    "seatInviteUseInvitedEmail": "Bruk {email}",
+    "seatInviteContinueAnyway": "Fortsett likevel"
 }

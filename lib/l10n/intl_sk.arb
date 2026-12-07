@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-04 16:19:45.581650",
+    "@@last_modified": "2026-12-07 09:07:30.055265",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -10973,7 +10973,9 @@
     "graduatedYouKeep": "Ponechávate si svoju úroveň, hviezdy a slovnú zásobu. Konverzácie tohto kurzu si môžete naďalej čítať.",
     "graduatedYouCanNow": "Teraz sa môžete pridávať k verejným kurzom a meniť vlastné nastavenia.",
     "graduatedNextCanDo": "Prejsť na ďalší {canDo}",
-    "seatInviteAppleNote": "Ak skryjete svoj e-mail cez Apple, vaše miesto bude čakať na schválenie učiteľom.",
     "seatInviteOtherEmailTitle": "Nepoužívate {email}?",
-    "seatInviteOtherEmailMessage": "Stále sa pripojíte ku kurzu, ale vaše miesto bude čakať na schválenie učiteľom."
+    "seatInviteAppleApprovalNote": "Ak skryjete svoj e-mail pomocou Apple, váš učiteľ ho bude musieť schváliť.",
+    "seatInviteOtherEmailApprovalMessage": "Stále sa pripojíte k kurzu, ale váš učiteľ bude musieť schváliť túto adresu.",
+    "seatInviteUseInvitedEmail": "Použiť {email}",
+    "seatInviteContinueAnyway": "Pokračovať aj tak"
 }

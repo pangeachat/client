@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-04 16:19:37.388854",
+    "@@last_modified": "2026-12-07 09:07:21.665500",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2556,7 +2556,9 @@
     "graduatedYouKeep": "Rydych chi'n cadw eich lefel, eich sêr a'ch geirfa. Gallwch chi ddal i ddarllen sgyrsiau'r cwrs hwn.",
     "graduatedYouCanNow": "Gallwch chi nawr ymuno â chyrsiau rhestredig a newid eich gosodiadau eich hun.",
     "graduatedNextCanDo": "Ewch i'ch {canDo} nesaf",
-    "seatInviteAppleNote": "Os byddwch chi'n cuddio'ch e-bost gydag Apple, bydd eich sedd yn aros am gymeradwyaeth eich athro.",
     "seatInviteOtherEmailTitle": "Ddim yn defnyddio {email}?",
-    "seatInviteOtherEmailMessage": "Byddwch chi'n dal i ymuno â'r cwrs, ond bydd eich sedd yn aros am gymeradwyaeth eich athro."
+    "seatInviteAppleApprovalNote": "Os byddwch chi'n cuddio'ch e-bost gydag Apple, bydd angen i'ch athro ei gymeradwyo.",
+    "seatInviteOtherEmailApprovalMessage": "Byddwch chi'n dal i ymuno â'r cwrs, ond bydd angen i'ch athro gymeradwyo'r cyfeiriad hwn.",
+    "seatInviteUseInvitedEmail": "Defnyddio {email}",
+    "seatInviteContinueAnyway": "Parhau beth bynnag"
 }

@@ -1919,7 +1919,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-04 16:19:40.645549",
+    "@@last_modified": "2026-12-07 09:07:25.461451",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10928,7 +10928,9 @@
     "graduatedYouKeep": "თქვენ ინარჩუნებთ თქვენს დონეს, ვარსკვლავებს და ლექსიკას. ამ კურსის ჩატების წაკითხვა კვლავ შეგიძლიათ.",
     "graduatedYouCanNow": "ახლა შეგიძლიათ შეუერთდეთ საჯარო კურსებს და შეცვალოთ საკუთარი პარამეტრები.",
     "graduatedNextCanDo": "გადადით შემდეგ {canDo}-ზე",
-    "seatInviteAppleNote": "თუ თქვენს ელფოსტას Apple-ით მალავთ, თქვენი ადგილი მასწავლებლის დასტურს ელოდება.",
     "seatInviteOtherEmailTitle": "არ იყენებთ {email}-ს?",
-    "seatInviteOtherEmailMessage": "თქვენ მაინც შეუერთდებით კურსს, მაგრამ თქვენი ადგილი მასწავლებლის დასტურს ელოდება."
+    "seatInviteAppleApprovalNote": "თუ თქვენს ელფოსტას Apple-ის მეშვეობით დამალავთ, თქვენს მასწავლებელს მისი დამტკიცება დასჭირდება.",
+    "seatInviteOtherEmailApprovalMessage": "თქვენ მაინც შეუერთდებით კურსს, მაგრამ თქვენს მასწავლებელს ამ მისამართის დამტკიცება დასჭირდება.",
+    "seatInviteUseInvitedEmail": "გამოიყენეთ {email}",
+    "seatInviteContinueAnyway": "მაინც გაგრძელება"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-04 16:19:45.060422",
+    "@@last_modified": "2026-12-07 09:07:29.263986",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2556,7 +2556,9 @@
     "graduatedYouKeep": "নহাক্কী লেভেল, থাবল অমসুং ৱাহৈশিং নহাক্কা লৈরি। নহাক্না কোর্স অসিগী চ্যাটশিং হৌজিকসু পাবা য়াই।",
     "graduatedYouCanNow": "হৌজিক নহাক্না লিস্ত তৌরবা কোর্সশিংদা শরুক য়াবা অমসুং নহাক্কী সেটিংসশিং হোংদোকপা য়াই।",
     "graduatedNextCanDo": "নহাক্কী মথংগী {canDo}দা চৎলু",
-    "seatInviteAppleNote": "ꯑꯦꯄꯜ ꯁꯤꯅꯥ ꯅꯍꯥꯛꯀꯤ ꯏꯃꯦꯜ ꯂꯣꯠꯂꯕꯗꯤ, ꯅꯍꯥꯛꯀꯤ ꯁꯤꯠ ꯅꯍꯥꯛꯀꯤ ꯑꯣꯖꯥꯒꯤ ꯑꯅꯨꯃꯣꯗꯀꯤ ꯉꯥꯏꯔꯤ꯫",
     "seatInviteOtherEmailTitle": "{email} ꯁꯤꯖꯤꯟꯅꯗꯕꯔꯥ?",
-    "seatInviteOtherEmailMessage": "ꯅꯍꯥꯛ ꯀꯣꯔꯁꯇꯥ ꯌꯥꯑꯔꯤꯉꯩ, ꯑꯗꯨꯕꯨ ꯅꯍꯥꯛꯀꯤ ꯁꯤꯠ ꯅꯍꯥꯛꯀꯤ ꯑꯣꯖꯥꯒꯤ ꯑꯅꯨꯃꯣꯗꯀꯤ ꯉꯥꯏꯔꯤ꯫"
+    "seatInviteAppleApprovalNote": "ꯑꯦꯄꯜ ꯁꯤꯟꯗꯥ ꯅꯍꯥꯛꯀꯤ ꯏꯃꯦꯜ ꯃꯨꯠꯊꯠꯂꯕꯗꯤ, ꯅꯍꯥꯛꯀꯤ ꯑꯣꯖꯥꯅꯥ ꯑꯗꯨ ꯑꯅꯨꯃꯣꯗ ꯇꯧꯒꯗꯕꯅꯤ꯫",
+    "seatInviteOtherEmailApprovalMessage": "ꯅꯍꯥꯛ ꯀꯣꯔꯁ ꯑꯗꯨꯗ ꯌꯥꯎꯔꯤꯒꯅꯤ, ꯑꯗꯨꯕꯨ ꯅꯍꯥꯛꯀꯤ ꯑꯣꯖꯥꯅꯥ ꯑꯦꯗ꯭ꯔꯦꯁ ꯑꯁꯤ ꯑꯅꯨꯃꯣꯗ ꯇꯧꯒꯗꯕꯅꯤ꯫",
+    "seatInviteUseInvitedEmail": "{email} ꯁꯤꯖꯤꯟꯅꯧ",
+    "seatInviteContinueAnyway": "ꯀꯔꯤꯒꯨꯝꯕꯥ ꯑꯃꯠꯇꯥ ꯊꯤꯡꯗꯅꯥ ꯆꯠꯊꯣꯛꯎ"
 }

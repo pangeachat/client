@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-04 16:19:40.327607",
+    "@@last_modified": "2026-12-07 09:07:25.225543",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2556,7 +2556,9 @@
     "graduatedYouKeep": "Þú heldur stiginu þínu, stjörnunum og orðaforðanum. Þú getur enn lesið spjall þessa námskeiðs.",
     "graduatedYouCanNow": "Nú geturðu skráð þig í opin námskeið og breytt þínum eigin stillingum.",
     "graduatedNextCanDo": "Fara í næsta {canDo}",
-    "seatInviteAppleNote": "Ef þú felur netfangið þitt með Apple, bíður sætið þitt eftir samþykki kennarans.",
     "seatInviteOtherEmailTitle": "Ekki nota {email}?",
-    "seatInviteOtherEmailMessage": "Þú munt samt taka þátt í námskeiðinu, en sætið þitt bíður eftir samþykki kennarans."
+    "seatInviteAppleApprovalNote": "Ef þú felur netfangið þitt með Apple þarf kennarinn þinn að samþykkja það.",
+    "seatInviteOtherEmailApprovalMessage": "Þú munt samt taka þátt í námskeiðinu, en kennarinn þinn þarf að samþykkja þetta netfang.",
+    "seatInviteUseInvitedEmail": "Nota {email}",
+    "seatInviteContinueAnyway": "Halda áfram samt"
 }

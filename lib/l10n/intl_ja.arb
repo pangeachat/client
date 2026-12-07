@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-04 16:19:40.652996",
+    "@@last_modified": "2026-12-07 09:07:24.933985",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10797,7 +10797,9 @@
     "graduatedYouKeep": "レベル、スター、語彙はそのまま残ります。このコースのチャットは引き続き読むことができます。",
     "graduatedYouCanNow": "公開コースに参加したり、自分の設定を変更したりできるようになりました。",
     "graduatedNextCanDo": "次の{canDo}へ進む",
-    "seatInviteAppleNote": "Appleでメールアドレスを非公開にしている場合、先生の承認があるまで席は保留されます。",
     "seatInviteOtherEmailTitle": "{email}以外のメールアドレスを使いますか？",
-    "seatInviteOtherEmailMessage": "コースには参加できますが、先生の承認があるまで席は保留されます。"
+    "seatInviteAppleApprovalNote": "Appleでメールアドレスを非公開にした場合、先生の承認が必要です。",
+    "seatInviteOtherEmailApprovalMessage": "コースには参加できますが、このアドレスは先生の承認が必要です。",
+    "seatInviteUseInvitedEmail": "{email}を使用",
+    "seatInviteContinueAnyway": "このまま続行"
 }

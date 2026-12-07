@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-04 16:19:38.597634",
+    "@@last_modified": "2026-12-07 09:07:22.348487",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10031,7 +10031,9 @@
     "graduatedYouKeep": "Zure maila, izarrak eta hiztegia gordetzen dituzu. Ikastaro honetako txatak irakur ditzakezu oraindik.",
     "graduatedYouCanNow": "Orain zerrendatutako ikastaroetan sar zaitezke eta zure ezarpenak alda ditzakezu.",
     "graduatedNextCanDo": "Joan hurrengo {canDo}-ra",
-    "seatInviteAppleNote": "Zure helbide elektronikoa Applerekin ezkutatzen baduzu, zure eserlekuak irakaslearen onarpenaren zain egongo da.",
     "seatInviteOtherEmailTitle": "{email} ez duzu erabiltzen?",
-    "seatInviteOtherEmailMessage": "Ikastaroan sartuko zara hala ere, baina zure eserlekuak irakaslearen onarpenaren zain egongo da."
+    "seatInviteAppleApprovalNote": "Apple-rekin zure helbide elektronikoa ezkutatzen baduzu, zure irakasleak onartu beharko du.",
+    "seatInviteOtherEmailApprovalMessage": "Ikastaroan sartuko zara hala ere, baina zure irakasleak helbide hau onartu beharko du.",
+    "seatInviteUseInvitedEmail": "{email} erabili",
+    "seatInviteContinueAnyway": "Jarraitu hala ere"
 }

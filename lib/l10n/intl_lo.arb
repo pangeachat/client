@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-04 16:19:42.102389",
+    "@@last_modified": "2026-12-07 09:07:26.600882",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2556,7 +2556,9 @@
     "graduatedYouKeep": "ທ່ານຍັງຮັກສາລະດັບ, ດາວ ແລະ ຄຳສັບຂອງທ່ານໄວ້. ທ່ານຍັງອ່ານການສົນທະນາຂອງຫຼັກສູດນີ້ໄດ້.",
     "graduatedYouCanNow": "ຕອນນີ້ທ່ານສາມາດເຂົ້າຮ່ວມຫຼັກສູດທີ່ມີລາຍຊື່ ແລະ ປ່ຽນການຕັ້ງຄ່າຂອງທ່ານເອງໄດ້.",
     "graduatedNextCanDo": "ໄປທີ່ {canDo} ຕໍ່ໄປຂອງທ່ານ",
-    "seatInviteAppleNote": "ຖ້າທ່ານເຊື່ອງອີເມວຂອງທ່ານດ້ວຍ Apple, ບ່ອນນັ່ງຂອງທ່ານຈະລໍຖ້າການອະນຸມັດຈາກຄູສອນຂອງທ່ານ.",
     "seatInviteOtherEmailTitle": "ບໍ່ໄດ້ໃຊ້ {email}?",
-    "seatInviteOtherEmailMessage": "ທ່ານຍັງຈະເຂົ້າຮ່ວມຫຼັກສູດ, ແຕ່ບ່ອນນັ່ງຂອງທ່ານຈະລໍຖ້າການອະນຸມັດຈາກຄູສອນຂອງທ່ານ."
+    "seatInviteAppleApprovalNote": "ຖ້າທ່ານເຊື່ອງອີເມວຂອງທ່ານກັບ Apple, ຄູສອນຂອງທ່ານຈະຕ້ອງອະນຸມັດ.",
+    "seatInviteOtherEmailApprovalMessage": "ທ່ານຍັງຈະເຂົ້າຮ່ວມຫຼັກສູດ, ແຕ່ຄູສອນຂອງທ່ານຈະຕ້ອງອະນຸມັດທີ່ຢູ່ນີ້.",
+    "seatInviteUseInvitedEmail": "ໃຊ້ {email}",
+    "seatInviteContinueAnyway": "ສືບຕໍ່ຕໍ່ໄປ"
 }

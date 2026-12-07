@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-04 16:19:39.337572",
+    "@@last_modified": "2026-12-07 09:07:23.484498",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2556,7 +2556,9 @@
     "graduatedYouKeep": "Cumaidh tu do leibheil, do rionnagan is do bhriathrachas. 'S urrainn dhut còmhraidhean a' chùrsa seo a leughadh fhathast.",
     "graduatedYouCanNow": "'S urrainn dhut a-nis a dhol an sàs ann an cùrsaichean liostaichte agus na roghainnean agad fhèin atharrachadh.",
     "graduatedNextCanDo": "Rach dhan ath {canDo} agad",
-    "seatInviteAppleNote": "Ma chleachdas tu ‘Falaich mo phost-d’ le Apple, feumaidh do thidsear do shuidheachan aontachadh.",
     "seatInviteOtherEmailTitle": "Nach eil thu a' cleachdadh {email}?",
-    "seatInviteOtherEmailMessage": "Thèid thu fhathast a-steach don chùrsa, ach feumaidh do thidsear do shuidheachan aontachadh."
+    "seatInviteAppleApprovalNote": "Ma chleachdas tu am feart “Falaich post-d” aig Apple, feumaidh an tidsear agad aontachadh ris.",
+    "seatInviteOtherEmailApprovalMessage": "Thèid thu a-steach don chùrsa fhathast, ach feumaidh an tidsear agad aontachadh ris an t-seòladh seo.",
+    "seatInviteUseInvitedEmail": "Cleachd {email}",
+    "seatInviteContinueAnyway": "Lean air adhart co-dhiù"
 }

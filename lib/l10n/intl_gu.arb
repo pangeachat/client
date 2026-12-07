@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-04 16:19:38.995190",
+    "@@last_modified": "2026-12-07 09:07:23.276787",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2556,7 +2556,9 @@
     "graduatedYouKeep": "તમારું સ્તર, તારા અને શબ્દભંડોળ તમારી પાસે જ રહેશે. તમે હજુ પણ આ કોર્સની ચેટ વાંચી શકો છો.",
     "graduatedYouCanNow": "હવે તમે સૂચિબદ્ધ કોર્સમાં જોડાઈ શકો છો અને તમારી પોતાની સેટિંગ્સ બદલી શકો છો.",
     "graduatedNextCanDo": "તમારા આગલા {canDo} પર જાઓ",
-    "seatInviteAppleNote": "જો તમે Apple વડે તમારો ઇમેઇલ છુપાવો છો, તો તમારી સીટ તમારા શિક્ષકની મંજૂરીની રાહ જોશે.",
     "seatInviteOtherEmailTitle": "{email} નો ઉપયોગ નથી કરી રહ્યા?",
-    "seatInviteOtherEmailMessage": "તમે હજી પણ કોર્સમાં જોડાશો, પરંતુ તમારી સીટ તમારા શિક્ષકની મંજૂરીની રાહ જોશે."
+    "seatInviteAppleApprovalNote": "જો તમે Apple વડે તમારું ઇમેઇલ છુપાવો છો, તો તમારા શિક્ષકને તેને મંજૂર કરવું પડશે.",
+    "seatInviteOtherEmailApprovalMessage": "તમે હજી પણ કોર્સમાં જોડાશો, પરંતુ તમારા શિક્ષકને આ સરનામું મંજૂર કરવું પડશે.",
+    "seatInviteUseInvitedEmail": "{email} નો ઉપયોગ કરો",
+    "seatInviteContinueAnyway": "તો પણ ચાલુ રાખો"
 }

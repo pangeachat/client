@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-04 16:19:46.014419",
+    "@@last_modified": "2026-12-07 09:07:30.675069",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2556,7 +2556,9 @@
     "graduatedYouKeep": "Waxaad haysaa heerkaaga, xiddigahaaga iyo erayadaada. Weli waad akhrin kartaa wada-hadallada koorsadan.",
     "graduatedYouCanNow": "Hadda waad ku biiri kartaa koorsooyinka liiska ku jira oo waad beddeli kartaa dejimahaaga.",
     "graduatedNextCanDo": "U gudub {canDo}-gaaga xiga",
-    "seatInviteAppleNote": "Haddii aad ku qarinayso iimaylkaaga Apple, kursigaagu wuxuu sugayaa ogolaanshaha macallinkaaga.",
     "seatInviteOtherEmailTitle": "Miyaadan isticmaalayn {email}?",
-    "seatInviteOtherEmailMessage": "Weli waxaad ku biiri doontaa koorsada, laakiin kursigaagu wuxuu sugayaa ogolaanshaha macallinkaaga."
+    "seatInviteAppleApprovalNote": "Haddii aad emailkaaga ku qariso Apple, macallinkaagu wuxuu u baahan doonaa inuu ansixiyo.",
+    "seatInviteOtherEmailApprovalMessage": "Weli waxaad ku biiri doontaa koorsada, laakiin macallinkaagu wuxuu u baahan doonaa inuu ansixiyo ciwaankan.",
+    "seatInviteUseInvitedEmail": "Isticmaal {email}",
+    "seatInviteContinueAnyway": "Sii wad si kastaba"
 }

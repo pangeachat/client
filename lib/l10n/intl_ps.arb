@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-04 16:19:44.345110",
+    "@@last_modified": "2026-12-07 09:07:29.428128",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2556,7 +2556,9 @@
     "graduatedYouKeep": "ستاسو کچه، ستوري او لغتونه تاسو سره پاتې کیږي. تاسو لا هم د دې کورس چیټونه لوستلی شئ.",
     "graduatedYouCanNow": "اوس تاسو په لست شویو کورسونو کې ګډون کولی شئ او خپل تنظیمات بدلولی شئ.",
     "graduatedNextCanDo": "خپل راتلونکي {canDo} ته لاړ شئ",
-    "seatInviteAppleNote": "که تاسو خپل بریښنالیک د Apple سره پټ کړئ، ستاسو څوکۍ ستاسو د ښوونکي تصویب ته انتظار باسي.",
     "seatInviteOtherEmailTitle": "{email} نه کاروئ؟",
-    "seatInviteOtherEmailMessage": "تاسو به بیا هم کورس ته شامل شئ، مګر ستاسو څوکۍ ستاسو د ښوونکي تصویب ته انتظار باسي."
+    "seatInviteAppleApprovalNote": "که تاسو خپل بریښنالیک د ایپل سره پټ کړئ، ستاسو ښوونکی به یې تایید ته اړتیا ولري.",
+    "seatInviteOtherEmailApprovalMessage": "تاسو به بیا هم کورس کې شامل شئ، مګر ستاسو ښوونکی به دا پته تایید ته اړتیا ولري.",
+    "seatInviteUseInvitedEmail": "{email} وکاروئ",
+    "seatInviteContinueAnyway": "په هر حال دوام ورکړئ"
 }

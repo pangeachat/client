@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-04 16:19:41.778013",
+    "@@last_modified": "2026-12-07 09:07:26.137301",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2556,7 +2556,9 @@
     "graduatedYouKeep": "ئاست و ئەستێرە و وشەکانت لای خۆت دەمێننەوە. هێشتا دەتوانیت گفتوگۆکانی ئەم خولە بخوێنیتەوە.",
     "graduatedYouCanNow": "ئێستا دەتوانیت بەشداری خولە لیستکراوەکان بکەیت و ڕێکخستنەکانی خۆت بگۆڕیت.",
     "graduatedNextCanDo": "بڕۆ بۆ {canDo}ی دواترت",
-    "seatInviteAppleNote": "ئەگەر ئیمەیڵەکەت بە ئەپڵ بشاریتەوە، کورسییەکەت چاوەڕێی پەسەندکردنی مامۆستاکەت دەکات.",
     "seatInviteOtherEmailTitle": "بەکارناهێنیت {email}؟",
-    "seatInviteOtherEmailMessage": "هێشتا بەشداری خولەکە دەبیت، بەڵام کورسییەکەت چاوەڕێی پەسەندکردنی مامۆستاکەت دەکات."
+    "seatInviteAppleApprovalNote": "ئەگەر ئیمەیڵەکەت بە ئەپڵ بشاریتەوە، پێویستە مامۆستاکەت پەسەندی بکات.",
+    "seatInviteOtherEmailApprovalMessage": "تۆ هێشتا بەشداری خولەکە دەبیت، بەڵام مامۆستاکەت پێویستە ئەم ناونیشانە پەسەند بکات.",
+    "seatInviteUseInvitedEmail": "بەکارھێنانی {email}",
+    "seatInviteContinueAnyway": "بەردەوام بە"
 }

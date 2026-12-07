@@ -1306,7 +1306,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-12-04 16:19:46.996893",
+    "@@last_modified": "2026-12-07 09:07:31.789216",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10978,7 +10978,9 @@
     "graduatedYouKeep": "మీ స్థాయి, నక్షత్రాలు, పదజాలం మీ దగ్గరే ఉంటాయి. ఈ కోర్సు చాట్‌లను మీరు ఇప్పటికీ చదవవచ్చు.",
     "graduatedYouCanNow": "ఇప్పుడు మీరు జాబితాలోని కోర్సుల్లో చేరవచ్చు, మీ సొంత సెట్టింగ్‌లను మార్చుకోవచ్చు.",
     "graduatedNextCanDo": "మీ తదుపరి {canDo}కి వెళ్లండి",
-    "seatInviteAppleNote": "మీరు Appleతో మీ ఇమెయిల్‌ను దాచిపెడితే, మీ సీటు మీ టీచర్ ఆమోదం కోసం వేచి ఉంటుంది.",
     "seatInviteOtherEmailTitle": "{email} ఉపయోగించడం లేదా?",
-    "seatInviteOtherEmailMessage": "మీరు కోర్సులో చేరతారు, కానీ మీ సీటు మీ టీచర్ ఆమోదం కోసం వేచి ఉంటుంది."
+    "seatInviteAppleApprovalNote": "మీరు Appleతో మీ ఇమెయిల్‌ను దాచిపెడితే, మీ ఉపాధ్యాయుడు దానిని ఆమోదించవలసి ఉంటుంది.",
+    "seatInviteOtherEmailApprovalMessage": "మీరు కోర్సులో చేరతారు, కానీ మీ ఉపాధ్యాయుడు ఈ చిరునామాను ఆమోదించవలసి ఉంటుంది.",
+    "seatInviteUseInvitedEmail": "{email} ఉపయోగించండి",
+    "seatInviteContinueAnyway": "ఏమైనా కొనసాగించు"
 }

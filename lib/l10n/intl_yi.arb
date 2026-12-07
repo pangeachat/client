@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-04 16:19:47.850357",
+    "@@last_modified": "2026-12-07 09:07:33.413478",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2556,7 +2556,9 @@
     "graduatedYouKeep": "איר האַלט אײַער ניוואָ, שטערן און װאָקאַבולאַר. איר קענט נאָך אַלץ לייענען די שמועסן פֿון דעם קורס.",
     "graduatedYouCanNow": "איצט קענט איר זיך אָנשליסן אין ליסטירטע קורסן און ענדערן אײַערע אייגענע אײַנשטעלונגען.",
     "graduatedNextCanDo": "גיין צו אײַער ווײַטערן {canDo}",
-    "seatInviteAppleNote": "אויב איר באַהאַלטן אייער בליצבריוו מיט עפּל, וואַרט אייער זיץ אויף אייער לערערס באַשטעטיקונג.",
     "seatInviteOtherEmailTitle": "נישט ניצן {email}?",
-    "seatInviteOtherEmailMessage": "איר וועט נאָך זיך אייַנשליסן אין דעם קורס, אָבער אייער זיץ וואַרט אויף אייער לערערס באַשטעטיקונג."
+    "seatInviteAppleApprovalNote": "אויב איר באַהאַלטן אייער בליצבריוו מיט עפּל, וועט אייער לערער דאַרפֿן עס צו באַשטעטיקן.",
+    "seatInviteOtherEmailApprovalMessage": "איר וועט נאָך אַלץ זיך באַהעפֿטן צום קורס, אָבער אייער לערער וועט דאַרפֿן צו באַשטעטיקן דעם אַדרעס.",
+    "seatInviteUseInvitedEmail": "ניצן {email}",
+    "seatInviteContinueAnyway": "פאָרזעצן סייַ ווי סייַ"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-04 16:19:47.820470",
+    "@@last_modified": "2026-12-07 09:07:32.721757",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2556,7 +2556,9 @@
     "graduatedYouKeep": "Ugcina inqanaba lakho, iinkwenkwezi kunye nesigama sakho. Usenako ukufunda iincoko zale khosi.",
     "graduatedYouCanNow": "Ngoku ungajoyina iikhosi ezidwelisiweyo kwaye utshintshe izicwangciso zakho.",
     "graduatedNextCanDo": "Yiya kwi-{canDo} yakho elandelayo",
-    "seatInviteAppleNote": "Ukuba ufihla i-imeyile yakho nge-Apple, isihlalo sakho silindele ukuvunywa ngutitshala wakho.",
     "seatInviteOtherEmailTitle": "Ayisebenzisi {email}?",
-    "seatInviteOtherEmailMessage": "Usazokujoyina ikhosi, kodwa isihlalo sakho silindele ukuvunywa ngutitshala wakho."
+    "seatInviteAppleApprovalNote": "Ukuba ufihla i-imeyile yakho nge-Apple, utitshala wakho kuya kufuneka ayivume.",
+    "seatInviteOtherEmailApprovalMessage": "Uya kujoyina ikhosi, kodwa utitshala wakho kuya kufuneka avume le dilesi.",
+    "seatInviteUseInvitedEmail": "Sebenzisa {email}",
+    "seatInviteContinueAnyway": "Qhubeka kunjalo"
 }

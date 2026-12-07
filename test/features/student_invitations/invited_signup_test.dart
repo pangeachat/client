@@ -95,14 +95,13 @@ void main() {
     expect(find.text(invited), findsOneWidget);
   });
 
-  testWidgets('another address asks first, and cancelling stays on the form', (
-    tester,
-  ) async {
+  testWidgets('another address asks first, and closing the question stays on '
+      'the form', (tester) async {
     await pumpEmailForm(tester);
     await submit(tester, email: 'ana@gmail.com');
 
     expect(find.text('Not using $invited?'), findsOneWidget);
-    await tester.tap(find.text('Cancel'));
+    await tester.tapAt(const Offset(5, 5));
     await tester.pumpAndSettle();
 
     expect(find.text('Not using $invited?'), findsNothing);
@@ -110,14 +109,29 @@ void main() {
     expect(signupStarted, isFalse);
   });
 
-  testWidgets('continuing with another address signs up', (tester) async {
+  testWidgets('using the invited address signs up with it', (tester) async {
     await pumpEmailForm(tester);
     await submit(tester, email: 'ana@gmail.com');
     expect(signupStarted, isFalse);
 
-    await tester.tap(find.text('Continue'));
+    await tester.tap(find.text('Use $invited'));
     await tester.pumpAndSettle();
     expect(signupStarted, isTrue);
+    expect(find.text(invited), findsOneWidget);
+    expect(find.text('ana@gmail.com'), findsNothing);
+  });
+
+  testWidgets('continuing anyway signs up with the typed address', (
+    tester,
+  ) async {
+    await pumpEmailForm(tester);
+    await submit(tester, email: 'ana@gmail.com');
+    expect(signupStarted, isFalse);
+
+    await tester.tap(find.text('Continue anyway'));
+    await tester.pumpAndSettle();
+    expect(signupStarted, isTrue);
+    expect(find.text('ana@gmail.com'), findsOneWidget);
   });
 
   testWidgets('the invited address in other case signs up without asking', (

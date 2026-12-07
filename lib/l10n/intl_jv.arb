@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-04 16:19:40.916917",
+    "@@last_modified": "2026-12-07 09:07:25.185920",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2556,7 +2556,9 @@
     "graduatedYouKeep": "Level, lintang lan kosakata sampeyan tetep dadi duwèké sampeyan. Sampeyan isih bisa maca obrolan kursus iki.",
     "graduatedYouCanNow": "Saiki sampeyan bisa melu kursus sing kadhaptar lan ngganti setelan sampeyan dhéwé.",
     "graduatedNextCanDo": "Terusaké menyang {canDo} sabanjuré",
-    "seatInviteAppleNote": "Menawa sampeyan ndhelikake email nganggo Apple, kursi sampeyan ngenteni persetujuan guru.",
     "seatInviteOtherEmailTitle": "Ora nganggo {email}?",
-    "seatInviteOtherEmailMessage": "Sampeyan isih bakal melu kursus, nanging kursi sampeyan ngenteni persetujuan guru."
+    "seatInviteAppleApprovalNote": "Menawa sampeyan ndhelikake email nganggo Apple, guru sampeyan kudu nyetujoni.",
+    "seatInviteOtherEmailApprovalMessage": "Sampeyan isih bakal melu kursus, nanging guru sampeyan kudu nyetujoni alamat iki.",
+    "seatInviteUseInvitedEmail": "Gunakake {email}",
+    "seatInviteContinueAnyway": "Terusake wae"
 }

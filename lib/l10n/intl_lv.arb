@@ -3506,7 +3506,7 @@
     "playWithAI": "Tagad spēlējiet ar AI",
     "courseStartDesc": "Pangea bots ir gatavs jebkurā laikā!\n\n...bet mācīties ir labāk ar draugiem!",
     "@@locale": "lv",
-    "@@last_modified": "2026-12-04 16:19:42.140280",
+    "@@last_modified": "2026-12-07 09:07:27.124587",
     "accessRequestedTitle": "Pieprasījums piekļūt analītikai",
     "accessRequestedDesc": "Pieprasītāji admin(i): {admin} \n\nAdmini no „{space}” pieprasa iespēju apskatīt jūsu mācību analītiku.\n\nJa jūs piekrītat, viņi varēs apskatīt jūsu:\n    • kopējais vārdu krājums\n    • kopējie gramatikas jēdzieni\n    • kopējās aktivitātes sesijas\n    • konkrētie gramatikas jēdzieni, kas izmantoti pareizi un nepareizi\n\nViņi nevarēs apskatīt jūsu:\n    • ziņojumi čatos ārpus kursa\n    • vārdu krājuma saraksts",
     "adminRequestedAccess": "Administratori ir pieprasījuši skatīt jūsu analītiku.",
@@ -10031,7 +10031,9 @@
     "graduatedYouKeep": "Jūs saglabājat savu līmeni, zvaigznes un vārdu krājumu. Šī kursa tērzēšanas joprojām varat lasīt.",
     "graduatedYouCanNow": "Tagad varat pievienoties publiskiem kursiem un mainīt savus iestatījumus.",
     "graduatedNextCanDo": "Doties uz nākamo {canDo}",
-    "seatInviteAppleNote": "Ja slēpjat savu e-pastu, izmantojot Apple, jūsu vieta gaida skolotāja apstiprinājumu.",
     "seatInviteOtherEmailTitle": "Nelietojat {email}?",
-    "seatInviteOtherEmailMessage": "Jūs joprojām pievienosities kursam, taču jūsu vieta gaida skolotāja apstiprinājumu."
+    "seatInviteAppleApprovalNote": "Ja slēpsiet savu e-pastu ar Apple, jūsu skolotājam tas būs jāapstiprina.",
+    "seatInviteOtherEmailApprovalMessage": "Jūs joprojām pievienosities kursam, taču jūsu skolotājam šī adrese būs jāapstiprina.",
+    "seatInviteUseInvitedEmail": "Izmantot {email}",
+    "seatInviteContinueAnyway": "Turpināt tik un tā"
 }

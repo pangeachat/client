@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-04 16:19:41.263107",
+    "@@last_modified": "2026-12-07 09:07:26.170805",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2556,7 +2556,9 @@
     "graduatedYouKeep": "Деңгейіңіз, жұлдыздарыңыз бен сөздік қорыңыз сізде қалады. Бұл курстың чаттарын әлі де оқи аласыз.",
     "graduatedYouCanNow": "Енді тізімдегі курстарға қосылып, өз баптауларыңызды өзгерте аласыз.",
     "graduatedNextCanDo": "Келесі {canDo} мақсатына өту",
-    "seatInviteAppleNote": "Егер электрондық поштаңызды Apple арқылы жасырсаңыз, орныңыз мұғаліміңіздің мақұлдауын күтеді.",
     "seatInviteOtherEmailTitle": "{email} пайдаланбайсыз ба?",
-    "seatInviteOtherEmailMessage": "Сіз курсқа қосыласыз, бірақ орныңыз мұғаліміңіздің мақұлдауын күтеді."
+    "seatInviteAppleApprovalNote": "Егер электрондық поштаңызды Apple арқылы жасырсаңыз, мұғаліміңіз оны мақұлдауы қажет болады.",
+    "seatInviteOtherEmailApprovalMessage": "Сіз курсқа қосыласыз, бірақ мұғаліміңіз бұл мекенжайды мақұлдауы қажет болады.",
+    "seatInviteUseInvitedEmail": "{email} пайдалану",
+    "seatInviteContinueAnyway": "Бәрібір жалғастыру"
 }

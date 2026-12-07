@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-04 16:19:42.978954",
+    "@@last_modified": "2026-12-07 09:07:27.538157",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2556,7 +2556,9 @@
     "graduatedYouKeep": "Ka mau tonu tō taumata, ō whetū me tō kupu. Ka taea tonu e koe te pānui i ngā kōrerorero o tēnei akoranga.",
     "graduatedYouCanNow": "Ka taea e koe ināianei te uru atu ki ngā akoranga kua rārangitia, me te huri i ōu ake tautuhinga.",
     "graduatedNextCanDo": "Haere ki tō {canDo} e whai ake nei",
-    "seatInviteAppleNote": "Mēnā ka huna e koe tō īmēra ki a Apple, ka tatari tō tūru kia whakaaetia e tō kaiako.",
     "seatInviteOtherEmailTitle": "Kāore i te whakamahi i a {email}?",
-    "seatInviteOtherEmailMessage": "Ka uru tonu koe ki te akoranga, engari ka tatari tō tūru kia whakaaetia e tō kaiako."
+    "seatInviteAppleApprovalNote": "Ki te huna koe i tō īmēra ki a Apple, me whakaae tō kaiako ki tēnā.",
+    "seatInviteOtherEmailApprovalMessage": "Ka uru tonu koe ki te akoranga, engari me whakaae tō kaiako ki tēnei wāhitau.",
+    "seatInviteUseInvitedEmail": "Whakamahia {email}",
+    "seatInviteContinueAnyway": "Haere tonu ahakoa he aha"
 }

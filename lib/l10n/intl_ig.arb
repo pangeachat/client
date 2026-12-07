@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-04 16:19:40.853410",
+    "@@last_modified": "2026-12-07 09:07:24.700858",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2556,7 +2556,9 @@
     "graduatedYouKeep": "Ị na-ejide ọkwa gị, kpakpando gị na okwu ị mụtara. Ị ka nwere ike ịgụ mkparịta ụka nke usoro ọmụmụ a.",
     "graduatedYouCanNow": "Ugbu a ị nwere ike isonye na usoro ọmụmụ edepụtara ma gbanwee ntọala nke gị.",
     "graduatedNextCanDo": "Gaa na {canDo} gị ọzọ",
-    "seatInviteAppleNote": "Ọ bụrụ na ị zochie email gị na Apple, oche gị ga-echere nkwado onye nkuzi gị.",
     "seatInviteOtherEmailTitle": "Ị naghị eji {email}?",
-    "seatInviteOtherEmailMessage": "Ị ka ga-esonyere na ọmụmụ ihe ahụ, mana oche gị ga-echere nkwado onye nkuzi gị."
+    "seatInviteAppleApprovalNote": "Ọ bụrụ na ị zoo email gị na Apple, onye nkuzi gị ga-achọ ịkwado ya.",
+    "seatInviteOtherEmailApprovalMessage": "Ị ga-esonye na nkuzi ahụ, mana onye nkuzi gị ga-achọ ịkwado adreesị a.",
+    "seatInviteUseInvitedEmail": "Jiri {email}",
+    "seatInviteContinueAnyway": "Gaa n'ihu n'agbanyeghị"
 }

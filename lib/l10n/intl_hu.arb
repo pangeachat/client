@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-04 16:19:39.661220",
+    "@@last_modified": "2026-12-07 09:07:24.014084",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10134,7 +10134,9 @@
     "graduatedYouKeep": "Megtartod a szintedet, a csillagaidat és a szókincsedet. A kurzus csevegéseit továbbra is olvashatod.",
     "graduatedYouCanNow": "Most már csatlakozhatsz nyilvános kurzusokhoz, és módosíthatod a saját beállításaidat.",
     "graduatedNextCanDo": "Tovább a következő {canDo} célhoz",
-    "seatInviteAppleNote": "Ha elrejti e-mail címét az Apple-lel, a helye a tanár jóváhagyására vár.",
     "seatInviteOtherEmailTitle": "Nem a(z) {email} címet használja?",
-    "seatInviteOtherEmailMessage": "Csatlakozni fog a kurzushoz, de a helye a tanár jóváhagyására vár."
+    "seatInviteAppleApprovalNote": "Ha elrejti e-mail címét az Apple-lel, tanárának jóvá kell hagynia azt.",
+    "seatInviteOtherEmailApprovalMessage": "Továbbra is csatlakozhat a kurzushoz, de tanárának jóvá kell hagynia ezt a címet.",
+    "seatInviteUseInvitedEmail": "{email} használata",
+    "seatInviteContinueAnyway": "Folytatás"
 }

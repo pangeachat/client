@@ -272,8 +272,9 @@ class SignupPageController extends State<SignupPage> {
     emailController.text = _invitedEmail ?? '';
   }
 
-  /// Whether to sign up with the typed address: asks first when it is not the
-  /// invited one.
+  /// Whether to go on signing up: asks first when the typed address is not the
+  /// invited one, and puts the invited one back when the student picks it.
+  /// Closing the question without an answer signs up with neither.
   Future<bool> _confirmEmail() async {
     final invitedEmail = _invitedEmail;
     if (invitedEmail == null ||
@@ -285,10 +286,12 @@ class SignupPageController extends State<SignupPage> {
     final result = await showOkCancelAlertDialog(
       context: context,
       title: l10n.seatInviteOtherEmailTitle(invitedEmail),
-      message: l10n.seatInviteOtherEmailMessage,
-      okLabel: l10n.continueText,
+      message: l10n.seatInviteOtherEmailApprovalMessage,
+      okLabel: l10n.seatInviteUseInvitedEmail(invitedEmail),
+      cancelLabel: l10n.seatInviteContinueAnyway,
     );
-    return result == OkCancelResult.ok;
+    if (result == OkCancelResult.ok) emailController.text = invitedEmail;
+    return result != null;
   }
 
   @override

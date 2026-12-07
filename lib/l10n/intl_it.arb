@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-04 16:19:40.045312",
+    "@@last_modified": "2026-12-07 09:07:24.689787",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10104,7 +10104,9 @@
     "graduatedYouKeep": "Mantieni il tuo livello, le stelle e il vocabolario. Puoi ancora leggere le chat di questo corso.",
     "graduatedYouCanNow": "Ora puoi iscriverti ai corsi pubblici e modificare le tue impostazioni.",
     "graduatedNextCanDo": "Vai al tuo prossimo {canDo}",
-    "seatInviteAppleNote": "Se nascondi la tua email con Apple, il tuo posto attende l'approvazione del tuo insegnante.",
     "seatInviteOtherEmailTitle": "Non usi {email}?",
-    "seatInviteOtherEmailMessage": "Ti unirai comunque al corso, ma il tuo posto attende l'approvazione del tuo insegnante."
+    "seatInviteAppleApprovalNote": "Se nascondi la tua email con Apple, il tuo insegnante dovrà approvarla.",
+    "seatInviteOtherEmailApprovalMessage": "Ti unirai comunque al corso, ma il tuo insegnante dovrà approvare questo indirizzo.",
+    "seatInviteUseInvitedEmail": "Usa {email}",
+    "seatInviteContinueAnyway": "Continua comunque"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-04 16:19:45.333527",
+    "@@last_modified": "2026-12-07 09:07:30.478276",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2556,7 +2556,9 @@
     "graduatedYouKeep": "توهان جي سطح، تارا ۽ لفظ توهان وٽ ئي رهندا. توهان اڃا به هن ڪورس جون چيٽون پڙهي سگهو ٿا.",
     "graduatedYouCanNow": "هاڻي توهان فهرست ۾ ڏنل ڪورسن ۾ شامل ٿي سگهو ٿا ۽ پنهنجون سيٽنگون بدلائي سگهو ٿا.",
     "graduatedNextCanDo": "پنهنجي ايندڙ {canDo} ڏانهن وڃو",
-    "seatInviteAppleNote": "جيڪڏهن توهان ايپل سان پنهنجي اي ميل لڪايو ٿا، ته توهان جي سيٽ توهان جي استاد جي منظوري جو انتظار ڪندي.",
     "seatInviteOtherEmailTitle": "{email} استعمال نه ڪري رهيا آهيو؟",
-    "seatInviteOtherEmailMessage": "توهان اڃا به ڪورس ۾ شامل ٿيندا، پر توهان جي سيٽ توهان جي استاد جي منظوري جو انتظار ڪندي."
+    "seatInviteAppleApprovalNote": "جيڪڏهن توهان ايپل سان پنهنجي اي ميل لڪايو ٿا، ته توهان جي استاد کي ان کي منظور ڪرڻو پوندو.",
+    "seatInviteOtherEmailApprovalMessage": "توهان اڃا به ڪورس ۾ شامل ٿيندا، پر توهان جي استاد کي هن ايڊريس کي منظور ڪرڻو پوندو.",
+    "seatInviteUseInvitedEmail": "{email} استعمال ڪريو",
+    "seatInviteContinueAnyway": "بهرحال جاري رکو"
 }

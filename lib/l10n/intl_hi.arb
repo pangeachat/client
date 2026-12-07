@@ -3071,7 +3071,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-12-04 16:19:39.735118",
+    "@@last_modified": "2026-12-07 09:07:23.710161",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10660,7 +10660,9 @@
     "graduatedYouKeep": "आपका लेवल, सितारे और शब्दावली आपके पास ही रहेंगे। आप अब भी इस कोर्स की चैट पढ़ सकते हैं।",
     "graduatedYouCanNow": "अब आप सूचीबद्ध कोर्स में शामिल हो सकते हैं और अपनी सेटिंग्स खुद बदल सकते हैं।",
     "graduatedNextCanDo": "अपने अगले {canDo} पर जाएँ",
-    "seatInviteAppleNote": "अगर आप Apple के साथ अपना ईमेल छिपाते हैं, तो आपकी सीट आपके शिक्षक की मंज़ूरी का इंतज़ार करेगी।",
     "seatInviteOtherEmailTitle": "{email} का उपयोग नहीं कर रहे हैं?",
-    "seatInviteOtherEmailMessage": "आप अभी भी कोर्स में शामिल होंगे, लेकिन आपकी सीट आपके शिक्षक की मंज़ूरी का इंतज़ार करेगी।"
+    "seatInviteAppleApprovalNote": "अगर आप Apple से अपना ईमेल छिपाते हैं, तो आपके शिक्षक को उसे मंज़ूरी देनी होगी।",
+    "seatInviteOtherEmailApprovalMessage": "आप कोर्स में शामिल तो हो जाएँगे, लेकिन आपके शिक्षक को इस पते को मंज़ूरी देनी होगी।",
+    "seatInviteUseInvitedEmail": "{email} का उपयोग करें",
+    "seatInviteContinueAnyway": "फिर भी जारी रखें"
 }

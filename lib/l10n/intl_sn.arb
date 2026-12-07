@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-04 16:19:45.462865",
+    "@@last_modified": "2026-12-07 09:07:30.726289",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2556,7 +2556,9 @@
     "graduatedYouKeep": "Unoramba uine danho rako, nyeredzi dzako nemazwi ako. Uchiri kukwanisa kuverenga hurukuro dzekosi iyi.",
     "graduatedYouCanNow": "Iye zvino unogona kujoinha makosi akanyorwa uye kuchinja marongero ako.",
     "graduatedNextCanDo": "Enda ku{canDo} chako chinotevera",
-    "seatInviteAppleNote": "Kana ukavanza email yako neApple, chigaro chako chichamirira kubvumidzwa nemudzidzisi wako.",
     "seatInviteOtherEmailTitle": "Haushandisi {email}?",
-    "seatInviteOtherEmailMessage": "Uchabatana nechikoro, asi chigaro chako chichamirira kubvumidzwa nemudzidzisi wako."
+    "seatInviteAppleApprovalNote": "Kana ukavanza email yako neApple, mudzidzisi wako achafanira kuibvumidza.",
+    "seatInviteOtherEmailApprovalMessage": "Uchabatana nechikoro, asi mudzidzisi wako achafanira kubvumidza kero iyi.",
+    "seatInviteUseInvitedEmail": "Shandisa {email}",
+    "seatInviteContinueAnyway": "Enderera zvakadaro"
 }

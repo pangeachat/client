@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-04 16:19:46.902976",
+    "@@last_modified": "2026-12-07 09:07:31.801838",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10329,7 +10329,9 @@
     "graduatedYouKeep": "Seviyeni, yıldızlarını ve kelime bilgini koruyorsun. Bu kursun sohbetlerini hâlâ okuyabilirsin.",
     "graduatedYouCanNow": "Artık listelenen kurslara katılabilir ve kendi ayarlarını değiştirebilirsin.",
     "graduatedNextCanDo": "Sonraki {canDo} hedefine geç",
-    "seatInviteAppleNote": "E-postanızı Apple ile gizlerseniz, yeriniz öğretmeninizin onayını bekleyecektir.",
     "seatInviteOtherEmailTitle": "{email} kullanmıyor musunuz?",
-    "seatInviteOtherEmailMessage": "Yine de kursa katılacaksınız, ancak yeriniz öğretmeninizin onayını bekleyecektir."
+    "seatInviteAppleApprovalNote": "E-postanızı Apple ile gizlerseniz, öğretmeninizin onaylaması gerekir.",
+    "seatInviteOtherEmailApprovalMessage": "Yine de kursa katılacaksınız, ancak öğretmeninizin bu adresi onaylaması gerekecek.",
+    "seatInviteUseInvitedEmail": "{email} kullan",
+    "seatInviteContinueAnyway": "Yine de devam et"
 }

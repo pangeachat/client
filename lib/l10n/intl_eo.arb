@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-04 16:19:37.278802",
+    "@@last_modified": "2026-12-07 09:07:21.989485",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10973,7 +10973,9 @@
     "graduatedYouKeep": "Vi konservas vian nivelon, stelojn kaj vortprovizon. Vi ankoraŭ povas legi la babilejojn de ĉi tiu kurso.",
     "graduatedYouCanNow": "Nun vi povas aliĝi al listigitaj kursoj kaj ŝanĝi viajn proprajn agordojn.",
     "graduatedNextCanDo": "Iru al via sekva {canDo}",
-    "seatInviteAppleNote": "Se vi kaŝas vian retpoŝton per Apple, via loko atendas la aprobon de via instruisto.",
     "seatInviteOtherEmailTitle": "Ĉu vi ne uzas {email}?",
-    "seatInviteOtherEmailMessage": "Vi ankoraŭ aliĝos al la kurso, sed via loko atendas la aprobon de via instruisto."
+    "seatInviteAppleApprovalNote": "Se vi kaŝas vian retpoŝton per Apple, via instruisto devos aprobi ĝin.",
+    "seatInviteOtherEmailApprovalMessage": "Vi ankoraŭ aliĝos al la kurso, sed via instruisto devos aprobi ĉi tiun adreson.",
+    "seatInviteUseInvitedEmail": "Uzu {email}",
+    "seatInviteContinueAnyway": "Daŭrigu ĉiuokaze"
 }

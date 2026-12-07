@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-04 16:19:43.149286",
+    "@@last_modified": "2026-12-07 09:07:28.057813",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2556,7 +2556,9 @@
     "graduatedYouKeep": "Iżżomm il-livell, l-istilel u l-vokabularju tiegħek. Għadek tista' taqra ċ-chats ta' dan il-kors.",
     "graduatedYouCanNow": "Issa tista' tingħaqad ma' korsijiet elenkati u tibdel is-settings tiegħek.",
     "graduatedNextCanDo": "Mur għall-{canDo} li jmiss",
-    "seatInviteAppleNote": "Jekk taħbi l-email tiegħek ma' Apple, is-siġġu tiegħek jistenna l-approvazzjoni tal-għalliem tiegħek.",
     "seatInviteOtherEmailTitle": "Mhux qed tuża {email}?",
-    "seatInviteOtherEmailMessage": "Xorta waħda se tingħaqad mal-kors, iżda s-siġġu tiegħek jistenna l-approvazzjoni tal-għalliem tiegħek."
+    "seatInviteAppleApprovalNote": "Jekk taħbi l-email tiegħek ma' Apple, l-għalliem tiegħek ikollu japprovaha.",
+    "seatInviteOtherEmailApprovalMessage": "Xorta waħda se tingħaqad mal-kors, iżda l-għalliem tiegħek ikollu japprova dan l-indirizz.",
+    "seatInviteUseInvitedEmail": "Uża {email}",
+    "seatInviteContinueAnyway": "Kompli xorta waħda"
 }

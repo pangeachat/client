@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-04 16:19:36.431559",
+    "@@last_modified": "2026-12-07 09:07:20.124875",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2556,7 +2556,9 @@
     "graduatedYouKeep": "Jy behou jou vlak, sterre en woordeskat. Jy kan steeds hierdie kursus se kletse lees.",
     "graduatedYouCanNow": "Jy kan nou by gelyste kursusse aansluit en jou eie instellings verander.",
     "graduatedNextCanDo": "Gaan na jou volgende {canDo}",
-    "seatInviteAppleNote": "As jy jou e-pos met Apple versteek, wag jou plek vir jou onderwyser se goedkeuring.",
     "seatInviteOtherEmailTitle": "Gebruik jy nie {email} nie?",
-    "seatInviteOtherEmailMessage": "Jy sal steeds by die kursus aansluit, maar jou plek wag vir jou onderwyser se goedkeuring."
+    "seatInviteAppleApprovalNote": "As jy jou e-pos met Apple versteek, sal jou onderwyser dit moet goedkeur.",
+    "seatInviteOtherEmailApprovalMessage": "Jy sal steeds by die kursus aansluit, maar jou onderwyser sal hierdie adres moet goedkeur.",
+    "seatInviteUseInvitedEmail": "Gebruik {email}",
+    "seatInviteContinueAnyway": "Gaan in elk geval voort"
 }

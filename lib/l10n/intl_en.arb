@@ -6355,8 +6355,8 @@
             }
         }
     },
-    "seatInviteAppleNote": "If you hide your email with Apple, your seat waits for your teacher's approval.",
-    "@seatInviteAppleNote": {
+    "seatInviteAppleApprovalNote": "If you hide your email with Apple, your teacher will need to approve it.",
+    "@seatInviteAppleApprovalNote": {
         "description": "Under the Apple button on the sign-up page, for a student who opened a teacher's invitation. Apple's Hide My Email gives the app a different address than the invited one."
     },
     "seatInviteOtherEmailTitle": "Not using {email}?",
@@ -6368,9 +6368,22 @@
             }
         }
     },
-    "seatInviteOtherEmailMessage": "You'll still join the course, but your seat waits for your teacher's approval.",
-    "@seatInviteOtherEmailMessage": {
+    "seatInviteOtherEmailApprovalMessage": "You'll still join the course, but your teacher will need to approve this address.",
+    "@seatInviteOtherEmailApprovalMessage": {
         "description": "Body of the confirmation when an invited student signs up with another address than the invited one."
+    },
+    "seatInviteUseInvitedEmail": "Use {email}",
+    "@seatInviteUseInvitedEmail": {
+        "description": "Main button of that confirmation: signs up with the invited address instead of the typed one. The placeholder is the invited address.",
+        "placeholders": {
+            "email": {
+                "type": "String"
+            }
+        }
+    },
+    "seatInviteContinueAnyway": "Continue anyway",
+    "@seatInviteContinueAnyway": {
+        "description": "Second button of that confirmation: signs up with the address the student typed."
     },
     "seatInviteClaimed": "You're in {course}.",
     "@seatInviteClaimed": {

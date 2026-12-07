@@ -3505,7 +3505,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-04 16:19:38.436278",
+    "@@last_modified": "2026-12-07 09:07:22.477084",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10068,7 +10068,9 @@
     "graduatedYouKeep": "Säilytät tasosi, tähtesi ja sanastosi. Voit edelleen lukea tämän kurssin keskusteluja.",
     "graduatedYouCanNow": "Voit nyt liittyä julkisiin kursseihin ja muuttaa omia asetuksiasi.",
     "graduatedNextCanDo": "Siirry seuraavaan {canDo}-tavoitteeseen",
-    "seatInviteAppleNote": "Jos piilotat sähköpostiosoitteesi Applella, paikkasi odottaa opettajan hyväksyntää.",
     "seatInviteOtherEmailTitle": "Etkö käytä osoitetta {email}?",
-    "seatInviteOtherEmailMessage": "Liityt silti kurssille, mutta paikkasi odottaa opettajan hyväksyntää."
+    "seatInviteAppleApprovalNote": "Jos piilotat sähköpostiosoitteesi Applella, opettajasi täytyy hyväksyä se.",
+    "seatInviteOtherEmailApprovalMessage": "Liityt kurssille, mutta opettajasi täytyy hyväksyä tämä osoite.",
+    "seatInviteUseInvitedEmail": "Käytä osoitetta {email}",
+    "seatInviteContinueAnyway": "Jatka silti"
 }

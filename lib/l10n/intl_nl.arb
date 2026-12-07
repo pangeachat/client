@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-04 16:19:43.501550",
+    "@@last_modified": "2026-12-07 09:07:28.283269",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10031,7 +10031,9 @@
     "graduatedYouKeep": "Je houdt je niveau, sterren en woordenschat. Je kunt de chats van deze cursus nog steeds lezen.",
     "graduatedYouCanNow": "Je kunt nu deelnemen aan openbare cursussen en je eigen instellingen wijzigen.",
     "graduatedNextCanDo": "Ga naar je volgende {canDo}",
-    "seatInviteAppleNote": "Als je je e-mailadres verbergt met Apple, wacht je plek op goedkeuring van je docent.",
     "seatInviteOtherEmailTitle": "Gebruik je {email} niet?",
-    "seatInviteOtherEmailMessage": "Je neemt nog steeds deel aan de cursus, maar je plek wacht op goedkeuring van je docent."
+    "seatInviteAppleApprovalNote": "Als je je e-mailadres verbergt met Apple, moet je docent dit goedkeuren.",
+    "seatInviteOtherEmailApprovalMessage": "Je wordt nog steeds lid van de cursus, maar je docent moet dit adres goedkeuren.",
+    "seatInviteUseInvitedEmail": "Gebruik {email}",
+    "seatInviteContinueAnyway": "Toch doorgaan"
 }

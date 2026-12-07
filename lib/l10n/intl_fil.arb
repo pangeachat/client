@@ -2062,7 +2062,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-04 16:19:38.441672",
+    "@@last_modified": "2026-12-07 09:07:22.757019",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10888,7 +10888,9 @@
     "graduatedYouKeep": "Mananatili sa iyo ang iyong antas, mga bituin, at bokabularyo. Mababasa mo pa rin ang mga chat ng kursong ito.",
     "graduatedYouCanNow": "Maaari ka na ngayong sumali sa mga nakalistang kurso at baguhin ang sarili mong mga setting.",
     "graduatedNextCanDo": "Pumunta sa susunod mong {canDo}",
-    "seatInviteAppleNote": "Kung itatago mo ang iyong email sa Apple, hihintayin ng iyong upuan ang pag-apruba ng iyong guro.",
     "seatInviteOtherEmailTitle": "Hindi ginagamit ang {email}?",
-    "seatInviteOtherEmailMessage": "Makakasali ka pa rin sa kurso, ngunit hihintayin ng iyong upuan ang pag-apruba ng iyong guro."
+    "seatInviteAppleApprovalNote": "Kung itatago mo ang iyong email sa Apple, kailangan itong aprubahan ng iyong guro.",
+    "seatInviteOtherEmailApprovalMessage": "Makakasali ka pa rin sa kurso, ngunit kailangan aprubahan ng iyong guro ang email address na ito.",
+    "seatInviteUseInvitedEmail": "Gamitin ang {email}",
+    "seatInviteContinueAnyway": "Magpatuloy pa rin"
 }

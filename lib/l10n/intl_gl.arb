@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-04 16:19:38.944280",
+    "@@last_modified": "2026-12-07 09:07:22.885829",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10031,7 +10031,9 @@
     "graduatedYouKeep": "Conservas o teu nivel, as estrelas e o vocabulario. Aínda podes ler os chats deste curso.",
     "graduatedYouCanNow": "Agora podes unirte a cursos públicos e cambiar a túa propia configuración.",
     "graduatedNextCanDo": "Ir ao teu seguinte {canDo}",
-    "seatInviteAppleNote": "Se ocultas o teu correo electrónico con Apple, a túa praza agarda a aprobación do teu profesor.",
     "seatInviteOtherEmailTitle": "Non usas {email}?",
-    "seatInviteOtherEmailMessage": "Seguirás uníndote ao curso, pero a túa praza agarda a aprobación do teu profesor."
+    "seatInviteAppleApprovalNote": "Se ocultas o teu correo electrónico con Apple, o teu profesor terá que aprobalo.",
+    "seatInviteOtherEmailApprovalMessage": "Uniraste igual ao curso, pero o teu profesor terá que aprobar este enderezo.",
+    "seatInviteUseInvitedEmail": "Usar {email}",
+    "seatInviteContinueAnyway": "Continuar de todos os xeitos"
 }

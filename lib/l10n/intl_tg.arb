@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-04 16:19:46.516787",
+    "@@last_modified": "2026-12-07 09:07:31.939301",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2556,7 +2556,9 @@
     "graduatedYouKeep": "Сатҳ, ситораҳо ва луғати шумо бо шумо мемонанд. Шумо ҳоло ҳам метавонед чатҳои ин курсро хонед.",
     "graduatedYouCanNow": "Акнун шумо метавонед ба курсҳои рӯйхатшуда ҳамроҳ шавед ва танзимоти худро тағйир диҳед.",
     "graduatedNextCanDo": "Ба {canDo}-и навбатии худ гузаред",
-    "seatInviteAppleNote": "Агар шумо почтаи электронии худро бо Apple пинҳон кунед, ҷои шумо тасдиқи муаллими шуморо интизор аст.",
     "seatInviteOtherEmailTitle": "Почтаи электронии {email}-ро истифода намебаред?",
-    "seatInviteOtherEmailMessage": "Шумо ба курс ҳамроҳ мешавед, аммо ҷои шумо тасдиқи муаллими шуморо интизор аст."
+    "seatInviteAppleApprovalNote": "Агар шумо почтаи электронии худро бо Apple пинҳон кунед, муаллими шумо бояд онро тасдиқ кунад.",
+    "seatInviteOtherEmailApprovalMessage": "Шумо ба курс ҳамроҳ мешавед, аммо муаллими шумо бояд ин суроғаро тасдиқ кунад.",
+    "seatInviteUseInvitedEmail": "{email}-ро истифода баред",
+    "seatInviteContinueAnyway": "Ба ҳар ҳол идома диҳед"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-04 16:19:36.133505",
+    "@@last_modified": "2026-12-07 09:07:20.075134",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10656,7 +10656,9 @@
     "graduatedYouKeep": "আপনার লেভেল, তারা আর শব্দভান্ডার আপনার কাছেই থাকবে। আপনি এখনও এই কোর্সের চ্যাটগুলো পড়তে পারবেন।",
     "graduatedYouCanNow": "আপনি এখন তালিকাভুক্ত কোর্সে যোগ দিতে এবং নিজের সেটিংস বদলাতে পারবেন।",
     "graduatedNextCanDo": "আপনার পরবর্তী {canDo}-এ যান",
-    "seatInviteAppleNote": "আপনি যদি আপনার ইমেল Apple-এর মাধ্যমে লুকিয়ে রাখেন, তাহলে আপনার আসনটি আপনার শিক্ষকের অনুমোদনের জন্য অপেক্ষা করবে।",
     "seatInviteOtherEmailTitle": "{email} ব্যবহার করছেন না?",
-    "seatInviteOtherEmailMessage": "আপনি কোর্সে যোগ দিতে পারবেন, তবে আপনার আসনটি আপনার শিক্ষকের অনুমোদনের জন্য অপেক্ষা করবে।"
+    "seatInviteAppleApprovalNote": "আপনি যদি Apple দিয়ে আপনার ইমেল লুকিয়ে রাখেন, তাহলে আপনার শিক্ষককে এটি অনুমোদন করতে হবে।",
+    "seatInviteOtherEmailApprovalMessage": "আপনি কোর্সে যোগ দেবেন, তবে আপনার শিক্ষককে এই ঠিকানাটি অনুমোদন করতে হবে।",
+    "seatInviteUseInvitedEmail": "{email} ব্যবহার করুন",
+    "seatInviteContinueAnyway": "যাইহোক চালিয়ে যান"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-04 16:19:43.786228",
+    "@@last_modified": "2026-12-07 09:07:28.981292",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10116,7 +10116,9 @@
     "graduatedYouKeep": "Zachowujesz swój poziom, gwiazdki i słownictwo. Nadal możesz czytać czaty tego kursu.",
     "graduatedYouCanNow": "Teraz możesz dołączać do publicznych kursów i zmieniać własne ustawienia.",
     "graduatedNextCanDo": "Przejdź do następnego {canDo}",
-    "seatInviteAppleNote": "Jeśli ukryjesz swój adres e-mail za pomocą Apple, Twoje miejsce będzie czekać na zatwierdzenie przez nauczyciela.",
     "seatInviteOtherEmailTitle": "Nie używasz {email}?",
-    "seatInviteOtherEmailMessage": "Nadal dołączysz do kursu, ale Twoje miejsce będzie czekać na zatwierdzenie przez nauczyciela."
+    "seatInviteAppleApprovalNote": "Jeśli ukryjesz swój adres e-mail za pomocą Apple, Twój nauczyciel będzie musiał go zatwierdzić.",
+    "seatInviteOtherEmailApprovalMessage": "Nadal dołączysz do kursu, ale Twój nauczyciel będzie musiał zatwierdzić ten adres.",
+    "seatInviteUseInvitedEmail": "Użyj {email}",
+    "seatInviteContinueAnyway": "Kontynuuj mimo to"
 }
