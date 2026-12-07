@@ -77,6 +77,10 @@ class CourseProgressEvent {
   bool isSameWrite(CourseProgressEvent other) =>
       computedAt == other.computedAt && appVersion == other.appVersion;
 
+  /// How long an entry another copy of the app set holds against a lower
+  /// figure from this copy ([storedFor]).
+  static const anotherCopyHoldsFor = Duration(hours: 1);
+
   /// The record one copy of the app writes after, from the room's record
   /// ([synced]) and this copy's own last write ([ownLast]), and the Missions
   /// whose entry in it another copy set.
@@ -85,10 +89,26 @@ class CourseProgressEvent {
   /// two tabs), each reading its own device's data (client#9985). The record
   /// is this copy's own write while it hasn't synced back, else the room's,
   /// with the room's completion dates winning, so a stored date is never
-  /// dropped or moved. An entry another copy set can't be lowered ([after]);
-  /// after a restart this copy can't tell its own earlier write, so every
-  /// entry counts as another's.
+  /// dropped or moved. An entry another copy set can't be lowered ([after])
+  /// until the record is [anotherCopyHoldsFor] old by [now]: after a restart
+  /// this copy can't tell its own earlier write from another's, and a real
+  /// fall in XP has to reach the record. Two copies open at once can then
+  /// swap figures at most once an hour.
   static ({CourseProgressEvent? record, Set<String> byAnotherCopy}) storedFor({
+    required CourseProgressEvent? synced,
+    required CourseProgressEvent? ownLast,
+    required DateTime now,
+  }) {
+    final stored = _storedFor(synced: synced, ownLast: ownLast);
+    final record = stored.record;
+    if (record == null ||
+        now.difference(record.computedAt) >= anotherCopyHoldsFor) {
+      return (record: record, byAnotherCopy: const {});
+    }
+    return stored;
+  }
+
+  static ({CourseProgressEvent? record, Set<String> byAnotherCopy}) _storedFor({
     required CourseProgressEvent? synced,
     required CourseProgressEvent? ownLast,
   }) {

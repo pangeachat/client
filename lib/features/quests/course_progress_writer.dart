@@ -141,9 +141,11 @@ class CourseProgressWriter {
       final xpToComplete =
           course.teacherMode.xpToCompleteObjective ??
           kDefaultXpToCompleteObjective;
+      final now = DateTime.now().toUtc();
       final (record: stored, :byAnotherCopy) = CourseProgressEvent.storedFor(
         synced: analyticsRoom.courseProgress(course.id),
         ownLast: _written[course.id],
+        now: now,
       );
       var next = CourseProgressEvent.after(
         stored: stored,
@@ -158,7 +160,7 @@ class CourseProgressWriter {
           sessionsByActivity: sessionsByActivity,
           practiceXpByUseByRoom: practiceXpByUseByRoom,
         ),
-        now: DateTime.now().toUtc(),
+        now: now,
         appVersion: appVersion,
       );
       final awaiting = [

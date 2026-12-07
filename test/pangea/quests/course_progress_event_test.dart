@@ -294,12 +294,19 @@ void main() {
       room.write(phone.check(room.record, {'lo1': 900}, now: t0));
       room.write(phone.check(room.record, {'lo1': 1001}, now: t1));
       final web = _Copy('5.0.20+111523');
+      room.write(
+        web.check(room.record, {
+          'lo1': 303,
+        }, now: t1.add(const Duration(minutes: 30))),
+      );
+      expect(room.record!.canDos['lo1']!.xp, 1001);
+      expect(room.writes, 2);
+      // Days later its lower XP is written, but the Can-Do stays complete.
       room.write(web.check(room.record, {'lo1': 303}, now: t2));
       final kept = room.record!.canDos['lo1']!;
       expect(kept.completed, isTrue);
       expect(kept.firstCompletedAt, t1);
-      expect(kept.xp, 1001);
-      expect(room.writes, 2);
+      expect(kept.xp, 303);
     });
 
     test('a copy whose own older write looks newer keeps it complete', () {
@@ -347,7 +354,7 @@ void main() {
       final a = _Copy('5.0.20+1');
       final b = _Copy('5.0.20+2');
       final room = _Room();
-      room.write(b.check(room.record, {'lo1': 1021, 'lo2': 40}, now: t0));
+      room.write(b.check(room.record, {'lo1': 1021, 'lo2': 40}, now: t1));
       var now = t1;
       for (var i = 0; i < 6; i++) {
         now = now.add(const Duration(minutes: 8));
@@ -399,13 +406,14 @@ void main() {
       final (record: stored, :byAnotherCopy) = CourseProgressEvent.storedFor(
         synced: room.record,
         ownLast: null,
+        now: t1.add(const Duration(minutes: 5)),
       );
       final next = CourseProgressEvent.after(
         stored: stored,
         byAnotherCopy: byAnotherCopy,
         xpToComplete: 1000,
         canDos: {'lo1': canDo(900)},
-        now: t2,
+        now: t1.add(const Duration(minutes: 5)),
         appVersion: '5.0.20+2',
       ).withReplayedDates({'lo1': t0});
       expect(next.keptFromAnotherCopy, {'lo1'});
@@ -422,11 +430,38 @@ void main() {
       expect(room.record!.canDos['lo1']!.xp, 300);
     });
 
-    test('a restarted copy cannot tell its own record, so keeps it', () {
+    test('a restarted copy keeps a higher record for an hour', () {
       final room = _Room();
       room.write(_Copy('5.0.20+1').check(room.record, {'lo1': 400}, now: t0));
-      room.write(_Copy('5.0.20+1').check(room.record, {'lo1': 300}, now: t1));
+      final restarted = _Copy('5.0.20+1');
+      room.write(
+        restarted.check(room.record, {
+          'lo1': 300,
+        }, now: t0.add(const Duration(minutes: 59))),
+      );
       expect(room.record!.canDos['lo1']!.xp, 400);
+      room.write(
+        restarted.check(room.record, {
+          'lo1': 300,
+        }, now: t0.add(CourseProgressEvent.anotherCopyHoldsFor)),
+      );
+      expect(room.record!.canDos['lo1']!.xp, 300);
+    });
+
+    test('two copies open at once swap figures at most once an hour', () {
+      final a = _Copy('5.0.20+1');
+      final b = _Copy('5.0.20+2');
+      final room = _Room();
+      room.write(a.check(room.record, {'lo1': 1120}, now: t1));
+      // Both copies check every 8 minutes for three hours.
+      for (var minutes = 8; minutes <= 180; minutes += 8) {
+        final now = t1.add(Duration(minutes: minutes));
+        room.write(b.check(room.record, {'lo1': 1021}, now: now));
+        room.write(a.check(room.record, {'lo1': 1120}, now: now));
+      }
+      // The first write, then a lower and a higher one each hour at most.
+      expect(room.writes, lessThanOrEqualTo(1 + 2 * 3));
+      expect(room.record!.canDos['lo1']!.xp, 1120);
     });
 
     test('a new threshold is written from this copy\'s figures', () {
@@ -632,6 +667,7 @@ class _Copy {
     final (record: stored, :byAnotherCopy) = CourseProgressEvent.storedFor(
       synced: synced,
       ownLast: _written,
+      now: now,
     );
     final next = CourseProgressEvent.after(
       stored: stored,
