@@ -174,24 +174,20 @@ class ChatView extends StatelessWidget {
             var appbarBottomHeight = 0.0;
             final activeThreadId = controller.activeThreadId;
             final showGoalBand = GoalHeaderModel(controller.room).visible;
-            // While the goal list is open the app bar's own rows (pins, the
-            // jump-to-last-read banner) step aside, so the list hangs straight
-            // from the goal band instead of below them (#9929).
-            final goalListOpen =
-                showGoalBand &&
-                controller.activityController.showActivityDropdown.value;
-            if (!goalListOpen) {
-              if (activeThreadId != null) {
-                appbarBottomHeight += ChatAppBarListTile.fixedHeight;
-              }
-              if (controller.room.pinnedEventIds.isNotEmpty &&
-                  activeThreadId == null) {
-                appbarBottomHeight += ChatAppBarListTile.fixedHeight;
-              }
-              if (scrollUpBannerEventId != null && activeThreadId == null) {
-                appbarBottomHeight += ChatAppBarListTile.fixedHeight;
-              }
+            if (activeThreadId != null) {
+              appbarBottomHeight += ChatAppBarListTile.fixedHeight;
             }
+            if (controller.room.pinnedEventIds.isNotEmpty &&
+                activeThreadId == null) {
+              appbarBottomHeight += ChatAppBarListTile.fixedHeight;
+            }
+            if (scrollUpBannerEventId != null && activeThreadId == null) {
+              appbarBottomHeight += ChatAppBarListTile.fixedHeight;
+            }
+            // In a live session these rows sit at the top of the chat body
+            // rather than in the app bar, so the goal list drops over them
+            // and the app bar keeps its height while the list opens (#9929).
+            final barRowsHeight = showGoalBand ? 0.0 : appbarBottomHeight;
             // The goal band's height follows the pane's width, since its
             // text wraps to it.
             return LayoutBuilder(
@@ -208,6 +204,46 @@ class ChatView extends StatelessWidget {
                         width: constraints.maxWidth,
                       )
                     : 0.0;
+                final barRows = <Widget>[
+                  PinnedEvents(controller),
+                  if (activeThreadId != null)
+                    SizedBox(
+                      height: ChatAppBarListTile.fixedHeight,
+                      child: Center(
+                        child: TextButton.icon(
+                          onPressed: () =>
+                              controller.scrollToEventId(activeThreadId),
+                          icon: const Icon(Icons.message),
+                          label: Text(L10n.of(context).replyInThread),
+                          style: TextButton.styleFrom(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  if (scrollUpBannerEventId != null && activeThreadId == null)
+                    ChatAppBarListTile(
+                      leading: IconButton(
+                        color: theme.colorScheme.onSurfaceVariant,
+                        icon: const Icon(Icons.close),
+                        tooltip: L10n.of(context).close,
+                        onPressed: () {
+                          controller.discardScrollUpBannerEventId();
+                          controller.setReadMarker();
+                        },
+                      ),
+                      title: L10n.of(context).jumpToLastReadMessage,
+                      trailing: TextButton(
+                        onPressed: () {
+                          controller.scrollToEventId(scrollUpBannerEventId);
+                          controller.discardScrollUpBannerEventId();
+                        },
+                        child: Text(L10n.of(context).jump),
+                      ),
+                    ),
+                ];
                 return Scaffold(
                   appBar: AppBar(
                     automaticallyImplyLeading: false,
@@ -274,7 +310,7 @@ class ChatView extends StatelessWidget {
                     actions: _appBarActions(context),
                     bottom: PreferredSize(
                       preferredSize: Size.fromHeight(
-                        appbarBottomHeight + goalBandHeight,
+                        barRowsHeight + goalBandHeight,
                       ),
                       child: Column(
                         mainAxisSize: .min,
@@ -290,49 +326,7 @@ class ChatView extends StatelessWidget {
                                   controller.activityController.setShowDropdown,
                               height: goalBandHeight,
                             ),
-                          if (!goalListOpen) PinnedEvents(controller),
-                          if (!goalListOpen && activeThreadId != null)
-                            SizedBox(
-                              height: ChatAppBarListTile.fixedHeight,
-                              child: Center(
-                                child: TextButton.icon(
-                                  onPressed: () => controller.scrollToEventId(
-                                    activeThreadId,
-                                  ),
-                                  icon: const Icon(Icons.message),
-                                  label: Text(L10n.of(context).replyInThread),
-                                  style: TextButton.styleFrom(
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(4),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          if (!goalListOpen &&
-                              scrollUpBannerEventId != null &&
-                              activeThreadId == null)
-                            ChatAppBarListTile(
-                              leading: IconButton(
-                                color: theme.colorScheme.onSurfaceVariant,
-                                icon: const Icon(Icons.close),
-                                tooltip: L10n.of(context).close,
-                                onPressed: () {
-                                  controller.discardScrollUpBannerEventId();
-                                  controller.setReadMarker();
-                                },
-                              ),
-                              title: L10n.of(context).jumpToLastReadMessage,
-                              trailing: TextButton(
-                                onPressed: () {
-                                  controller.scrollToEventId(
-                                    scrollUpBannerEventId,
-                                  );
-                                  controller.discardScrollUpBannerEventId();
-                                },
-                                child: Text(L10n.of(context).jump),
-                              ),
-                            ),
+                          if (!showGoalBand) ...barRows,
                         ],
                       ),
                     ),
@@ -397,6 +391,16 @@ class ChatView extends StatelessWidget {
                         ),
                       Column(
                         children: <Widget>[
+                          if (showGoalBand)
+                            Material(
+                              color:
+                                  theme.appBarTheme.backgroundColor ??
+                                  theme.colorScheme.surface,
+                              child: Column(
+                                mainAxisSize: .min,
+                                children: barRows,
+                              ),
+                            ),
                           // #Pangea
                           // Expanded(
                           //   child: GestureDetector(
