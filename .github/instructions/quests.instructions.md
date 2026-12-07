@@ -32,6 +32,7 @@ How a learner's progress through a course's Can-Dos is counted and shown. Org do
 - The instructor sets the threshold on the [dashboard](../../../.github/.github/instructions/admin-dash.instructions.md#teacher-surfaces-in-the-client); the default is 1,000 XP. XP has no ceiling, so any Can-Do with an activity can be completed.
 - A completed Can-Do stays complete when the threshold is raised, and its meter counts against the threshold it was completed at. One completed before thresholds were recorded can show its star over a meter that is not full.
 - The app does not send the dashboard a lower XP while a saved session is still loading, so a teacher never sees a Can-Do drop and come back.
+- When a learner has the app open in two places at once, a completed Can-Do and its completion date are kept, and the dashboard keeps the higher XP for an hour, so the two do not overwrite each other's figures back and forth.
 
 ## Progress in another language
 

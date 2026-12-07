@@ -170,6 +170,36 @@ class CanDoProgress {
           );
   }
 
+  /// This entry with [other]'s completion date, when [other] has one, or its
+  /// before-tracking mark when neither has a date: [other]'s date wins over
+  /// this entry's. Used to keep a date another copy of the app stored
+  /// (client#9985).
+  CanDoProgress withDateOf(CanDoProgress? other) {
+    if (other == null) return this;
+    final otherDate = other.firstCompletedAt;
+    if (otherDate != null) {
+      return _dated(
+        firstCompletedAt: otherDate,
+        completedBeforeTracking: other.completedBeforeTracking,
+        xpToCompleteAtFirstCompletion: other.xpToCompleteAtFirstCompletion,
+        completed: true,
+      );
+    }
+    if (firstCompletedAt == null &&
+        !completedBeforeTracking &&
+        other.completedBeforeTracking) {
+      return _dated(completedBeforeTracking: true);
+    }
+    return this;
+  }
+
+  /// Whether this entry carries a figure [other] lacks because an older
+  /// version wrote it: such an entry is written even at the same XP, or the
+  /// field would stay missing until the XP rose.
+  bool fillsFieldsOf(CanDoProgress other) =>
+      (other.skills == null && skills != null) ||
+      (other.practiceByUse == null && practiceByUse != null);
+
   /// Complete, but completed before tracking with no date yet: its date is
   /// to be replayed from history.
   bool get awaitsReplay =>
@@ -185,10 +215,11 @@ class CanDoProgress {
     DateTime? firstCompletedAt,
     bool completedBeforeTracking = false,
     int? xpToCompleteAtFirstCompletion,
+    bool? completed,
   }) => CanDoProgress(
     xp: xp,
     breakdown: breakdown,
-    completed: completed,
+    completed: completed ?? this.completed,
     firstCompletedAt: firstCompletedAt,
     completedBeforeTracking: completedBeforeTracking,
     xpToCompleteAtFirstCompletion: xpToCompleteAtFirstCompletion,
