@@ -162,6 +162,7 @@ class _ChatCallButtonsState extends State<ChatCallButtons> {
     super.initState();
     _listenForSync();
     ProtectedCourseStatusStore.instance.addListener(_onControls);
+    ProtectedRoomControls.membersLoaded.addListener(_onControls);
   }
 
   @override
@@ -177,7 +178,8 @@ class _ChatCallButtonsState extends State<ChatCallButtons> {
   }
 
   /// The account's Protected course controls, which [ProtectedRoomControls.callRefusal]
-  /// reads, change on their own read of `/mine`, not on a sync.
+  /// reads, change on their own read of `/mine`, not on a sync; the course
+  /// members it reads them against load on their own too.
   void _onControls() {
     if (mounted) setState(() {});
   }
@@ -193,6 +195,7 @@ class _ChatCallButtonsState extends State<ChatCallButtons> {
   void dispose() {
     _sync?.cancel();
     ProtectedCourseStatusStore.instance.removeListener(_onControls);
+    ProtectedRoomControls.membersLoaded.removeListener(_onControls);
     super.dispose();
   }
 

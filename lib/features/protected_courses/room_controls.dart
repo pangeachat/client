@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
@@ -6,6 +8,7 @@ import 'package:fluffychat/features/protected_courses/protected_course_status_st
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
@@ -97,18 +100,30 @@ extension ProtectedRoomControls on Room {
 
   /// The other person in a direct message no course owns: the only room the
   /// person-to-person controls apply to.
+  ///
+  /// The server's direct message is any room of the account and one other
+  /// person, joined or invited, whether or not it is marked direct
+  /// (controls.py `_dm_other`): a two-person group is one too. A room that
+  /// has grown or emptied, or whose count is not known, is not one.
   String? get _directOther {
-    if (!isDirectChat) return null;
-    // The server's direct message is a room of the account and one other
-    // person, joined or invited (controls.py `_dm_other`); a direct chat
-    // that has grown or emptied, or whose count is not known, is not one.
     final joined = summary.mJoinedMemberCount;
     if (joined == null || joined + (summary.mInvitedMemberCount ?? 0) != 2) {
       return null;
     }
-    final other = directChatMatrixID;
-    if (other == null || protectedOwners.isNotEmpty) return null;
-    return other;
+    if (protectedOwners.isNotEmpty) return null;
+    final marked = directChatMatrixID;
+    if (marked != null) return marked;
+    final me = client.userID;
+    final members = getParticipants(const [
+      Membership.join,
+      Membership.invite,
+    ]).map((user) => user.id).where((id) => id != me).toSet();
+    if (members.length == 1) return members.single;
+    // Members not loaded: the server's summary names the other person among
+    // its heroes, joined and invited members first.
+    final heroes = summary.mHeroes?.where((id) => id != me).toSet();
+    if (heroes != null && heroes.length == 1) return heroes.single;
+    return null;
   }
 
   ProtectedRefusal? _withPerson(String other, String name) {
@@ -169,7 +184,37 @@ extension ProtectedRoomControls on Room {
     if (course == null) return null;
     final membership = _membershipIn(course, userId);
     if (membership != null) return membership == Membership.join.name;
-    return course.participantListComplete ? false : null;
+    if (course.participantListComplete) return false;
+    _loadMembers(course);
+    return null;
+  }
+
+  /// Fires when a course's members, loaded because a refusal needed one of
+  /// them, have arrived, so what reads these refusals reads them again.
+  static final ValueNotifier<int> membersLoaded = ValueNotifier(0);
+
+  /// The member counts each course's members were last loaded at.
+  static final Expando<String> _loadedAt = Expando();
+
+  /// Loads [course]'s members once per member count. The client loads a
+  /// course's members lazily, so after a restart it does not know whether
+  /// the other person in a direct message is a classmate, and a control the
+  /// server applies to classmates would stay on screen.
+  void _loadMembers(Room course) {
+    final counts =
+        '${course.summary.mJoinedMemberCount} '
+        '${course.summary.mInvitedMemberCount}';
+    if (_loadedAt[course] == counts) return;
+    _loadedAt[course] = counts;
+    course
+        .requestParticipants(const [Membership.join], true, true)
+        .then<void>(
+          (_) => membersLoaded.value++,
+          // Not knowing keeps the control on screen, and the server's
+          // refusal then says why.
+          onError: (Object e, StackTrace s) =>
+              ErrorHandler.logError(e: e, s: s, data: {'roomId': course.id}),
+        );
   }
 
   /// Whether [userId] is a joined admin of the course: null when the client
