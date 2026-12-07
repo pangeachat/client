@@ -17,11 +17,17 @@ class CourseProgressEvent {
   /// Every Mission the course carries, by Mission id.
   final Map<String, CanDoProgress> canDos;
 
+  /// The Missions whose entry this copy of the app kept from another copy's
+  /// record when it wrote this one ([after]). Known only to the copy that
+  /// wrote it; not stored.
+  final Set<String> keptFromAnotherCopy;
+
   const CourseProgressEvent({
     required this.computedAt,
     required this.appVersion,
     required this.xpToComplete,
     required this.canDos,
+    this.keptFromAnotherCopy = const {},
   });
 
   static const _computedAtKey = 'computed_at';
@@ -67,28 +73,110 @@ class CourseProgressEvent {
     },
   };
 
+  /// Whether [other] is this very write: the same time and version.
+  bool isSameWrite(CourseProgressEvent other) =>
+      computedAt == other.computedAt && appVersion == other.appVersion;
+
+  /// The record one copy of the app writes after, from the room's record
+  /// ([synced]) and this copy's own last write ([ownLast]), and the Missions
+  /// whose entry in it another copy set.
+  ///
+  /// One account can be open in several copies at once (web and a phone, or
+  /// two tabs), each reading its own device's data (client#9985). The record
+  /// is this copy's own write while it hasn't synced back, else the room's,
+  /// with the room's completion dates winning, so a stored date is never
+  /// dropped or moved. An entry another copy set can't be lowered ([after]);
+  /// after a restart this copy can't tell its own earlier write, so every
+  /// entry counts as another's.
+  static ({CourseProgressEvent? record, Set<String> byAnotherCopy}) storedFor({
+    required CourseProgressEvent? synced,
+    required CourseProgressEvent? ownLast,
+  }) {
+    if (synced == null) {
+      return (
+        record: ownLast,
+        byAnotherCopy: ownLast?.keptFromAnotherCopy ?? const {},
+      );
+    }
+    if (ownLast == null) {
+      return (record: synced, byAnotherCopy: synced.canDos.keys.toSet());
+    }
+    if (ownLast.isSameWrite(synced)) {
+      return (record: synced, byAnotherCopy: ownLast.keptFromAnotherCopy);
+    }
+    // Times are each device's own clock, so this can misjudge which is newer;
+    // the dates are taken from [synced] either way.
+    if (synced.computedAt.isBefore(ownLast.computedAt)) {
+      return (
+        record: ownLast._withDates(winning: synced),
+        byAnotherCopy: ownLast.keptFromAnotherCopy,
+      );
+    }
+    return (
+      record: synced._withDates(winning: synced, filling: ownLast),
+      byAnotherCopy: synced.canDos.keys.toSet(),
+    );
+  }
+
+  /// This record with [winning]'s completion dates, and [filling]'s where
+  /// [winning] has none.
+  CourseProgressEvent _withDates({
+    required CourseProgressEvent winning,
+    CourseProgressEvent? filling,
+  }) => CourseProgressEvent(
+    computedAt: computedAt,
+    appVersion: appVersion,
+    xpToComplete: xpToComplete,
+    keptFromAnotherCopy: keptFromAnotherCopy,
+    canDos: {
+      for (final entry in canDos.entries)
+        entry.key: entry.value
+            .withDateOf(filling?.canDos[entry.key])
+            .withDateOf(winning.canDos[entry.key]),
+    },
+  );
+
   /// The record that follows [stored], from [canDos] as the app shows them
   /// now with no dates set. Completion dates carry over from [stored]
   /// ([CanDoProgress.datedAfter]).
+  ///
+  /// A Mission whose entry in [stored] another copy of the app set
+  /// ([byAnotherCopy]) keeps that entry when this copy shows no more XP, or
+  /// shows it not complete: a copy with less of the learner's activity on
+  /// its device would otherwise lower it, and two copies would overwrite
+  /// each other's figures back and forth (client#9985).
   static CourseProgressEvent after({
     required CourseProgressEvent? stored,
     required int xpToComplete,
     required Map<String, CanDoProgress> canDos,
     required DateTime now,
     required String appVersion,
-  }) => CourseProgressEvent(
-    computedAt: now,
-    appVersion: appVersion,
-    xpToComplete: xpToComplete,
-    canDos: {
-      for (final entry in canDos.entries)
-        entry.key: entry.value.datedAfter(
-          stored?.canDos[entry.key],
-          now,
-          xpToComplete,
-        ),
-    },
-  );
+    Set<String> byAnotherCopy = const {},
+  }) {
+    final sameThreshold = stored?.xpToComplete == xpToComplete;
+    final kept = <String>{};
+    final next = <String, CanDoProgress>{};
+    for (final MapEntry(key: id, value: canDo) in canDos.entries) {
+      final before = stored?.canDos[id];
+      if (before != null &&
+          sameThreshold &&
+          byAnotherCopy.contains(id) &&
+          canDo.xp <= before.xp &&
+          (before.completed || !canDo.completed)) {
+        kept.add(id);
+        next[id] = before.datedAfter(before, now, xpToComplete);
+      } else {
+        next[id] = canDo.datedAfter(before, now, xpToComplete);
+      }
+    }
+    return CourseProgressEvent(
+      computedAt: now,
+      appVersion: appVersion,
+      xpToComplete: xpToComplete,
+      canDos: next,
+      keptFromAnotherCopy: kept,
+    );
+  }
 
   /// Whether any figure differs from [stored]'s, when and by which version
   /// each was written aside — a record that doesn't is not written.
@@ -120,6 +208,7 @@ class CourseProgressEvent {
         computedAt: computedAt,
         appVersion: appVersion,
         xpToComplete: xpToComplete,
+        keptFromAnotherCopy: keptFromAnotherCopy,
         canDos: {
           for (final entry in canDos.entries)
             entry.key: switch (dates[entry.key]) {

@@ -170,6 +170,29 @@ class CanDoProgress {
           );
   }
 
+  /// This entry with [other]'s completion date, when [other] has one, or its
+  /// before-tracking mark when neither has a date: [other]'s date wins over
+  /// this entry's. Used to keep a date another copy of the app stored
+  /// (client#9985).
+  CanDoProgress withDateOf(CanDoProgress? other) {
+    if (other == null) return this;
+    final otherDate = other.firstCompletedAt;
+    if (otherDate != null) {
+      return _dated(
+        firstCompletedAt: otherDate,
+        completedBeforeTracking: other.completedBeforeTracking,
+        xpToCompleteAtFirstCompletion: other.xpToCompleteAtFirstCompletion,
+        completed: true,
+      );
+    }
+    if (firstCompletedAt == null &&
+        !completedBeforeTracking &&
+        other.completedBeforeTracking) {
+      return _dated(completedBeforeTracking: true);
+    }
+    return this;
+  }
+
   /// Complete, but completed before tracking with no date yet: its date is
   /// to be replayed from history.
   bool get awaitsReplay =>
@@ -185,10 +208,11 @@ class CanDoProgress {
     DateTime? firstCompletedAt,
     bool completedBeforeTracking = false,
     int? xpToCompleteAtFirstCompletion,
+    bool? completed,
   }) => CanDoProgress(
     xp: xp,
     breakdown: breakdown,
-    completed: completed,
+    completed: completed ?? this.completed,
     firstCompletedAt: firstCompletedAt,
     completedBeforeTracking: completedBeforeTracking,
     xpToCompleteAtFirstCompletion: xpToCompleteAtFirstCompletion,

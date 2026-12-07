@@ -51,9 +51,10 @@ class CourseProgressWriter {
   Room? _queuedRoom;
   String? _queuedLanguage;
 
-  /// What this run last wrote per course, until the room's state carries it:
-  /// a check that ran before a write synced back would otherwise read the
-  /// older record and date a completion a second time.
+  /// What this run last wrote per course: until the room's state carries it,
+  /// a check would otherwise read the older record and date a completion a
+  /// second time, and once it does, it tells this copy's write from another
+  /// copy's ([CourseProgressEvent.storedFor]).
   final Map<String, CourseProgressEvent> _written = {};
 
   /// Course and Mission pairs whose replay found no date this run, so a
@@ -140,9 +141,13 @@ class CourseProgressWriter {
       final xpToComplete =
           course.teacherMode.xpToCompleteObjective ??
           kDefaultXpToCompleteObjective;
-      final stored = _storedFor(analyticsRoom, course.id);
+      final (record: stored, :byAnotherCopy) = CourseProgressEvent.storedFor(
+        synced: analyticsRoom.courseProgress(course.id),
+        ownLast: _written[course.id],
+      );
       var next = CourseProgressEvent.after(
         stored: stored,
+        byAnotherCopy: byAnotherCopy,
         xpToComplete: xpToComplete,
         canDos: client.canDoProgress(
           outline,
@@ -316,19 +321,6 @@ class CourseProgressWriter {
         tags: const {'check': 'course_progress'},
       ),
     );
-  }
-
-  /// The record stored for [courseId]: the room's, or what this run wrote
-  /// after it when that write hasn't synced back yet.
-  CourseProgressEvent? _storedFor(Room analyticsRoom, String courseId) {
-    final synced = analyticsRoom.courseProgress(courseId);
-    final written = _written[courseId];
-    if (written == null) return synced;
-    if (synced != null && !synced.computedAt.isBefore(written.computedAt)) {
-      _written.remove(courseId);
-      return synced;
-    }
-    return written;
   }
 
   static Future<String> _appVersion() async {

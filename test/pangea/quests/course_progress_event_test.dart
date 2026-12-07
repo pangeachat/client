@@ -285,6 +285,110 @@ void main() {
     });
   });
 
+  group('two copies of the app at once (client#9985)', () {
+    test('a copy with less activity keeps a completed Can-Do complete', () {
+      // The phone completes it; a web copy with far less of the learner's
+      // activity on its device checks later.
+      final phone = _Copy('5.0.20+26111101');
+      final room = _Room();
+      room.write(phone.check(room.record, {'lo1': 900}, now: t0));
+      room.write(phone.check(room.record, {'lo1': 1001}, now: t1));
+      final web = _Copy('5.0.20+111523');
+      room.write(web.check(room.record, {'lo1': 303}, now: t2));
+      final kept = room.record!.canDos['lo1']!;
+      expect(kept.completed, isTrue);
+      expect(kept.firstCompletedAt, t1);
+      expect(kept.xp, 1001);
+      expect(room.writes, 2);
+    });
+
+    test('a copy whose own older write looks newer keeps it complete', () {
+      // The web copy wrote first, by a clock running ahead, so its own
+      // write looks newer than the phone's completion.
+      final phone = _Copy('5.0.20+26111101');
+      final web = _Copy('5.0.20+111523');
+      final room = _Room();
+      final ahead = t2.add(const Duration(days: 1));
+      room.write(web.check(room.record, {'lo1': 300}, now: ahead));
+      room.write(phone.check(room.record, {'lo1': 1001}, now: t1));
+      room.write(web.check(room.record, {'lo1': 303}, now: ahead));
+      final kept = room.record!.canDos['lo1']!;
+      expect(kept.completed, isTrue);
+      expect(kept.firstCompletedAt, t1);
+    });
+
+    for (final secondEarlier in [false, true]) {
+      test('two copies dating one completion keep the stored date'
+          '${secondEarlier ? ', its time earlier' : ''}', () {
+        final a = _Copy('5.0.20+1');
+        final b = _Copy('5.0.20+2');
+        final room = _Room();
+        room.write(a.check(room.record, {'lo1': 900}, now: t0));
+        final at = t1;
+        final bt = secondEarlier
+            ? t1.subtract(const Duration(milliseconds: 20))
+            : t1.add(const Duration(milliseconds: 1400));
+        // Both check before either write syncs back.
+        final before = room.record;
+        final fromA = a.check(before, {'lo1': 1001}, now: at);
+        final fromB = b.check(before, {'lo1': 1001}, now: bt);
+        room.write(fromA);
+        room.write(fromB);
+        expect(room.record!.canDos['lo1']!.firstCompletedAt, bt);
+        final later = t2;
+        room.write(a.check(room.record, {'lo1': 1001}, now: later));
+        room.write(b.check(room.record, {'lo1': 1001}, now: later));
+        expect(room.record!.canDos['lo1']!.firstCompletedAt, bt);
+        expect(room.writes, 3);
+      });
+    }
+
+    test('two copies with different XP stop overwriting each other', () {
+      final a = _Copy('5.0.20+1');
+      final b = _Copy('5.0.20+2');
+      final room = _Room();
+      room.write(b.check(room.record, {'lo1': 1021, 'lo2': 40}, now: t0));
+      var now = t1;
+      for (var i = 0; i < 6; i++) {
+        now = now.add(const Duration(minutes: 8));
+        room.write(a.check(room.record, {'lo1': 1120, 'lo2': 10}, now: now));
+        room.write(b.check(room.record, {'lo1': 1021, 'lo2': 40}, now: now));
+      }
+      expect(room.writes, 2);
+      expect(room.record!.canDos['lo1']!.xp, 1120);
+      expect(room.record!.canDos['lo2']!.xp, 40);
+      // New XP on either copy is still written.
+      room.write(b.check(room.record, {'lo1': 1200, 'lo2': 40}, now: t2));
+      expect(room.record!.canDos['lo1']!.xp, 1200);
+    });
+
+    test('a copy still lowers its own record', () {
+      final a = _Copy('5.0.20+1');
+      final room = _Room();
+      room.write(a.check(room.record, {'lo1': 400}, now: t0));
+      room.write(a.check(room.record, {'lo1': 300}, now: t1));
+      expect(room.record!.canDos['lo1']!.xp, 300);
+    });
+
+    test('a restarted copy cannot tell its own record, so keeps it', () {
+      final room = _Room();
+      room.write(_Copy('5.0.20+1').check(room.record, {'lo1': 400}, now: t0));
+      room.write(_Copy('5.0.20+1').check(room.record, {'lo1': 300}, now: t1));
+      expect(room.record!.canDos['lo1']!.xp, 400);
+    });
+
+    test('a new threshold is written from this copy\'s figures', () {
+      final room = _Room();
+      room.write(_Copy('5.0.20+1').check(room.record, {'lo1': 400}, now: t0));
+      room.write(
+        _Copy(
+          '5.0.20+2',
+        ).check(room.record, {'lo1': 300}, now: t1, xpToComplete: 500),
+      );
+      expect(room.record!.canDos['lo1']!.xp, 300);
+    });
+  });
+
   group('stored as JSON', () {
     test('uses the dashboard\'s names', () {
       final record = write(null, {
@@ -456,4 +560,57 @@ void main() {
       expect(read.canDos['lo1']!.xp, 10);
     });
   });
+}
+
+/// One copy of the app, writing the way [CourseProgressWriter] does: a Mission
+/// shows as complete at the threshold or once its stored entry is dated.
+class _Copy {
+  final String appVersion;
+  CourseProgressEvent? _written;
+
+  _Copy(this.appVersion);
+
+  /// What this copy writes after [synced], the room's record, or null.
+  CourseProgressEvent? check(
+    CourseProgressEvent? synced,
+    Map<String, int> xp, {
+    required DateTime now,
+    int xpToComplete = 1000,
+  }) {
+    final (record: stored, :byAnotherCopy) = CourseProgressEvent.storedFor(
+      synced: synced,
+      ownLast: _written,
+    );
+    final next = CourseProgressEvent.after(
+      stored: stored,
+      byAnotherCopy: byAnotherCopy,
+      xpToComplete: xpToComplete,
+      canDos: {
+        for (final entry in xp.entries)
+          entry.key: CanDoProgress(
+            xp: entry.value,
+            breakdown: MissionXpBreakdown(chat: entry.value),
+            completed:
+                entry.value >= xpToComplete ||
+                stored?.canDos[entry.key]?.firstCompletedAt != null,
+          ),
+      },
+      now: now,
+      appVersion: appVersion,
+    );
+    if (!next.changedSince(stored)) return null;
+    return _written = next;
+  }
+}
+
+/// The analytics room's record, as read back from its JSON.
+class _Room {
+  CourseProgressEvent? record;
+  int writes = 0;
+
+  void write(CourseProgressEvent? next) {
+    if (next == null) return;
+    writes++;
+    record = CourseProgressEvent.fromJson(next.toJson());
+  }
 }
