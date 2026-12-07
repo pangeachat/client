@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/activity_media_jump_button.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/activity_goal_title.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_model.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
 import 'package:fluffychat/utils/date_time_extension.dart';
@@ -19,12 +19,15 @@ class ChatAppBarTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final room = controller.room;
-    // A live activity session's title is only its media thumbnail (#9929):
-    // its goals sit in the band under the title. Every other chat keeps its
+    // A live activity session's title is its media button and goal
+    // diamonds (#9929). Every other chat keeps its
     // avatar and name.
     if (GoalHeaderModel(room).visible) {
-      return ActivityMediaJumpButton(
+      return ActivityGoalTitle(
         room: room,
+        activeGoalNotifier: controller.activeGoalNotifier,
+        visibilityNotifier: controller.activityController.showActivityDropdown,
+        setShowDropdown: controller.activityController.setShowDropdown,
         onJumpToMedia: controller.jumpToActivityMedia,
       );
     }

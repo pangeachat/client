@@ -3,9 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/pangea_colors.dart';
-import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
-import 'package:fluffychat/features/activity_sessions/activity_session_constants.dart';
 import 'package:fluffychat/features/languages/context_language_switch_target.dart';
 import 'package:fluffychat/features/languages/language_flag_chip.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -14,18 +12,14 @@ import 'package:fluffychat/routes/chat/activity_sessions/goal_header_model.dart'
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_session_xp.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_status_widget.dart';
 
-/// A live session's goals, as one tinted band under the chat's title row
-/// (#9929). The whole band is the handle that opens and closes the goal
-/// list, and its chevron never moves.
+/// A live session's goal band, tinted, under the chat's title row (#9929).
+/// The whole band opens and closes the goal list, and its chevron never
+/// moves; the diamonds themselves sit in the title row ([ActivityGoalTitle]).
 ///
-/// Closed: the diamonds and the session's XP, then the current goal (or,
-/// once every goal is earned, a line saying to tap when done chatting). Open: a "Goals" label in the
-/// diamonds' place, then the list's first goal; the rest hang under the band
-/// in the same tint ([ActivityGoalPullDown]). Pinned messages sit below it.
-///
-/// The diamonds stay mounted while hidden, so they are always the fly-up
-/// target ([GoalStarAnimation]). They carry no "+50": the XP a goal pays
-/// bursts on the message that earned it instead.
+/// Closed: the session's XP, then the current goal (or, once every goal is
+/// earned, a line saying to tap when done chatting). Open: a "Goals" label,
+/// then the list's first goal; the rest hang under the band in the same tint
+/// ([ActivityGoalPullDown]).
 class ActivityGoalBand extends StatelessWidget {
   /// The band's height for a pane [width] wide. The app bar must know it
   /// before it lays out, so the closed band is measured: the diamond line,
@@ -39,33 +33,40 @@ class ActivityGoalBand extends StatelessWidget {
     required double width,
   }) {
     final model = GoalHeaderModel(room, activeGoalOverride: activeGoal);
-    const chrome = _verticalPadding * 2 + GoalStatusWidget.diamondBox;
+    const chrome = _verticalPadding * 2;
     if (open && model.goals.isNotEmpty) {
-      return chrome + GoalStatusWidget.diamondBox;
+      return chrome + GoalStatusWidget.diamondBox * 2;
     }
-    final painter = TextPainter(
-      text: TextSpan(
-        text: _closedText(L10n.of(context), model),
-        style: DefaultTextStyle.of(context).style.merge(_labelStyle),
-      ),
-      maxLines: 2,
-      textDirection: Directionality.of(context),
-      textAlign: TextAlign.center,
-      textScaler: MediaQuery.textScalerOf(context),
-    )..layout(maxWidth: width - _horizontalPadding * 2);
-    final textHeight = painter.height;
+    final painter =
+        TextPainter(
+          text: TextSpan(
+            text: _closedText(L10n.of(context), model),
+            style: DefaultTextStyle.of(context).style.merge(_labelStyle),
+          ),
+          maxLines: _closedMaxLines,
+          textDirection: Directionality.of(context),
+          textAlign: TextAlign.center,
+          textScaler: MediaQuery.textScalerOf(context),
+        )..layout(
+          maxWidth:
+              width - _horizontalPadding * 2 - GoalHeaderConstants.xpSlot * 2,
+        );
+    final textHeight = painter.height.ceilToDouble();
     painter.dispose();
-    return chrome + _diamondTextGap + textHeight.ceilToDouble() + _textGap;
+    return chrome +
+        (textHeight + _textGap > _closedMinRow
+            ? textHeight + _textGap
+            : _closedMinRow);
   }
 
+  static const int _closedMaxLines = 3;
+  static const double _closedMinRow = 32.0;
   static const double _verticalPadding = 4.0;
   static const double _horizontalPadding = 12.0;
 
-  /// Between the diamonds and the text under them.
-  static const double _diamondTextGap = 4.0;
   static const double _textGap = 6.0;
 
-  /// What the closed band reads under its diamonds.
+  /// What the closed band reads.
   static String _closedText(L10n l10n, GoalHeaderModel model) =>
       model.goals.isEmpty
       ? l10n.activityActions
@@ -109,25 +110,10 @@ class ActivityGoalBand extends StatelessWidget {
       final open = visibilityNotifier.value;
       final goals = model.goals;
       final language = model.sessionLanguage;
-      final activeId = model.ownRoleDone ? null : model.activeGoal?.id;
 
-      final diamonds = Row(
-        mainAxisSize: MainAxisSize.min,
-        spacing: 6.0,
-        children: [
-          for (final g in goals)
-            GoalStatusWidget(
-              goal: g,
-              complete: model.isGoalCompleted(g),
-              isActive: g.id == activeId,
-              showLabel: false,
-              starTarget: ActivitySessionConstants.goalMenuStarTargetId(g.id),
-            ),
-        ],
-      );
-
+      final showList = open && goals.isNotEmpty;
       final Widget secondLine;
-      if (open && goals.isNotEmpty) {
+      if (showList) {
         // The list's first goal, laid out as the goals under the band are.
         final first = goals.first;
         final isActive = first.id == model.activeGoal?.id;
@@ -155,16 +141,7 @@ class ActivityGoalBand extends StatelessWidget {
           ],
         );
       } else {
-        secondLine = Align(
-          alignment: Alignment.topCenter,
-          child: Text(
-            _closedText(l10n, model),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: _labelStyle,
-          ),
-        );
+        secondLine = const SizedBox.shrink();
       }
 
       return Material(
@@ -184,7 +161,9 @@ class ActivityGoalBand extends StatelessWidget {
               child: Column(
                 children: [
                   SizedBox(
-                    height: GoalStatusWidget.diamondBox,
+                    height: showList
+                        ? GoalStatusWidget.diamondBox
+                        : height - _verticalPadding * 2,
                     // The session's XP at the far left and the chevron at
                     // the far right, each in a slot of the same width so the
                     // diamonds stay centred.
@@ -228,25 +207,15 @@ class ActivityGoalBand extends StatelessWidget {
                           ),
                         ),
                         Expanded(
-                          child: goals.isEmpty
-                              ? const SizedBox.shrink()
-                              : AnimatedCrossFade(
-                                  duration: FluffyThemes.animationDuration,
-                                  crossFadeState: open
-                                      ? CrossFadeState.showSecond
-                                      : CrossFadeState.showFirst,
-                                  // A narrow band scales the diamonds down
-                                  // together rather than wrapping them.
-                                  firstChild: Center(
-                                    child: FittedBox(
-                                      fit: BoxFit.scaleDown,
-                                      child: diamonds,
-                                    ),
-                                  ),
-                                  secondChild: Center(
-                                    child: Text(l10n.goals, style: _labelStyle),
-                                  ),
-                                ),
+                          child: Center(
+                            child: Text(
+                              showList ? l10n.goals : _closedText(l10n, model),
+                              maxLines: _closedMaxLines,
+                              overflow: TextOverflow.ellipsis,
+                              textAlign: TextAlign.center,
+                              style: _labelStyle,
+                            ),
+                          ),
                         ),
                         SizedBox(
                           width: GoalHeaderConstants.xpSlot,
@@ -260,8 +229,7 @@ class ActivityGoalBand extends StatelessWidget {
                       ],
                     ),
                   ),
-                  SizedBox(height: open ? 0.0 : _diamondTextGap),
-                  Expanded(child: secondLine),
+                  if (showList) Expanded(child: secondLine),
                 ],
               ),
             ),
