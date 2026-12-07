@@ -295,17 +295,22 @@ void main() {
       },
     );
 
-    test('its map markers ask for the same activities', () async {
+    test('its map markers ask for the same activities and Can-Dos', () async {
       final sent = <http.Request>[];
       await serving(
         listing(),
         [],
         sent: sent,
-        () => QuestRepo.questActivityCards('q1', activityIds: {'x1'}),
+        () => QuestRepo.questActivityCards(
+          'q1',
+          activityIds: {'x1'},
+          extraLoIds: ['lo-added'],
+        ),
       );
       expect(jsonDecode(sent.single.body), {
         'l1': 'en',
         'activity_ids': ['x1'],
+        'extra_lo_ids': ['lo-added'],
       });
     });
   });
