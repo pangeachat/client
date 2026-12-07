@@ -356,6 +356,77 @@ void main() {
         });
       });
 
+      test('the entry\'s selection keeps its own order', () {
+        final source = withEntrySelection(extraLo2: [activity('b3')]);
+        final reordered = QuestOutline(
+          quest: source.quest.withSequence([
+            for (final step in source.quest.sequence)
+              QuestObjectiveStep(
+                objective: step.objective,
+                wasMinted: false,
+                activityIds: step.objective.id == 'lo-2' ? ['b3', 'b1'] : null,
+              ),
+          ]),
+          groups: source.groups,
+        );
+        final shown = reordered.forRules(withCopy({'lo-2': []}));
+        expect(shown.groups.single.activities.map((a) => a.activityId), [
+          'b3',
+          'b1',
+        ]);
+      });
+
+      test('course copies show when nothing else is left; a Can-Do with '
+          'everything removed shows none', () {
+        final copiesOnly = QuestOutline(
+          quest: withEntrySelection().quest,
+          groups: [
+            QuestObjectiveGroup(
+              objective: const LearningObjective(id: 'lo-3', objective: 'lo-3'),
+              activities: [activity('c1'), activity('c1-copy')],
+            ),
+          ],
+          familyIdsByActivity: const {
+            'c1': ['c1', 'c1-copy'],
+            'c1-copy': ['c1', 'c1-copy'],
+          },
+        );
+        // With the original listed, the course's copy stays out...
+        expect(
+          idsOf(copiesOnly.forRules(copyWithRemoved({'lo-3': []}, {})), 'lo-3'),
+          {'c1'},
+        );
+        // ...with only the copy listed, it shows rather than nothing...
+        final onlyCopyListed = QuestOutline(
+          quest: copiesOnly.quest,
+          groups: [
+            QuestObjectiveGroup(
+              objective: const LearningObjective(id: 'lo-3', objective: 'lo-3'),
+              activities: [activity('c1-copy')],
+            ),
+          ],
+          familyIdsByActivity: copiesOnly.familyIdsByActivity,
+        );
+        expect(idsOf(onlyCopyListed.forRules(withCopy({'lo-3': []})), 'lo-3'), {
+          'c1-copy',
+        });
+        expect(
+          idsOf(
+            // ...and removing the copy removes its family, original included.
+            copiesOnly.forRules(
+              copyWithRemoved(
+                {'lo-3': []},
+                {
+                  'lo-3': ['c1-copy'],
+                },
+              ),
+            ),
+            'lo-3',
+          ),
+          isEmpty,
+        );
+      });
+
       test('the fallback is credited as shown, so its stars count', () {
         final shown = withEntrySelection(
           familyIdsByActivity: {

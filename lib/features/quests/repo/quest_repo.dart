@@ -698,7 +698,8 @@ class QuestRepo {
   // cached via BaseRepo) — see activity_plan_repo.dart.
   /// Map cards for a single quest — every activity the choreo course listing
   /// returns, placed or not: what a course shows is decided over the whole
-  /// listing ([restrictCardsForCourse]), and the caller keeps the placed ones. [courseRoomId] admits the quest owner's private
+  /// listing ([restrictCardsForCourse]), and the caller keeps the placed
+  /// ones. [courseRoomId] admits the quest owner's private
   /// activities when the caller is a joined member of that course.
   static Future<Result<List<QuestActivityCard>>> questActivityCards(
     String questId, {

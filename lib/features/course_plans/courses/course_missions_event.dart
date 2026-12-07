@@ -287,9 +287,10 @@ extension CourseMissionsRoomExtension on Room {
 /// else every available activity.
 ///
 /// The fallback is the quest's, not the course's: it leaves out the course's
-/// own activity copies, and anything the teacher removed from this Can-Do
-/// together with its family, since removing is for good. [familyIdsByActivity]
-/// is the listing's `family_ids` (root first).
+/// own activity copies while any library activity is left, and anything the
+/// teacher removed from this Can-Do together with its family, since removing
+/// is for good. [familyIdsByActivity] is the listing's `family_ids` (root
+/// first).
 List<String> missionShownActivityIds(
   CourseMission mission, {
   required List<String> available,
@@ -308,19 +309,25 @@ List<String> missionShownActivityIds(
   final removed = {
     for (final id in mission.removedActivityIds) ...familyOf(id),
   };
-  final candidates = [
+  final notRemoved = [
     for (final id in available)
-      if (!isCourseCopy(id) && !familyOf(id).any(removed.contains)) id,
+      if (!familyOf(id).any(removed.contains)) id,
   ];
-  final shown = effectivePinnedActivityIds(
+  final library = [
+    for (final id in notRemoved)
+      if (!isCourseCopy(id)) id,
+  ];
+  // Course copies only when nothing else is left, so the Can-Do still shows
+  // something. One with every activity removed shows none: the teacher's
+  // removal wins.
+  final candidates = library.isNotEmpty ? library : notRemoved;
+  // In the entry's selection order when it wins, else the listing's, as for
+  // a course with no list of its own ([QuestOutline.restrictedTo]).
+  return effectivePinnedActivityIds(
     candidates.toSet(),
     null,
     selected: entrySelection,
-  );
-  return [
-    for (final id in candidates)
-      if (shown.contains(id)) id,
-  ];
+  ).toList();
 }
 
 extension QuestOutlineForCourse on QuestOutline {
@@ -482,7 +489,8 @@ extension QuestOutlineForCourse on QuestOutline {
 /// show. With a copy, a card stays when a listed Can-Do it satisfies shows it
 /// ([missionShownActivityIds], so an empty selection falls back to the quest
 /// entry's [selections] exactly as on the course page; [cards] must be the
-/// whole listing, placed or not, for the two to agree); without one, the fail-open rule over the pins and then the plan's
+/// whole listing, placed or not, for the two to agree); without one, the
+/// fail-open rule over the pins and then the plan's
 /// [selections] ([QuestPlan.activitySelections], [effectivePinnedActivityIds]).
 /// Without a copy, only the quest's Can-Dos ([listedLoIds]) decide, as on the
 /// course page: a card stays when one of them shows it, and a Can-Do the

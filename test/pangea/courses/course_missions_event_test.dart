@@ -768,6 +768,44 @@ void main() {
       );
     });
 
+    test('restricts over the whole listing, so a Can-Do whose selected '
+        'activity is unplaced keeps it and shows no markers, as the course '
+        'page shows it (#9988)', () {
+      final unplaced = card('a-unplaced', ['lo-a']);
+      final placed = QuestActivityCard.fromJson({
+        'res': {
+          'plan': {
+            'activity_id': 'a-placed',
+            'coordinates': [2.35, 48.85],
+          },
+        },
+        'learningObjectiveRefs': ['lo-a'],
+      });
+      final copy = CourseMissionsEvent.tryParse(
+        copyContent({
+          'lo-a': ['a-unplaced'],
+        }),
+      );
+      final kept = restrictCardsForCourse([
+        unplaced,
+        placed,
+      ], CourseListRules(missions: copy));
+      expect(ids(kept), ['a-unplaced']);
+      // What the map then draws: the placed ones only, so none here.
+      expect(kept.where((c) => c.point != null), isEmpty);
+    });
+
+    test('a course listing entry carries its family ids onto the card', () {
+      final card = QuestActivityCard.fromJson(
+        QuestRepo.cmsDocShapeFromEntry({
+          'plan': {'activity_id': 'a1-copy'},
+          'learning_objective_refs': ['lo-a'],
+          'family_ids': ['a1', 'a1-copy'],
+        }),
+      );
+      expect(card.familyIds, ['a1', 'a1-copy']);
+    });
+
     test('no copy is exactly today: the fail-open pin rule', () {
       const pins = CourseListRules(
         pins: {
