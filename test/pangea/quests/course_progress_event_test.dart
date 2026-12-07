@@ -362,6 +362,58 @@ void main() {
       expect(room.record!.canDos['lo1']!.xp, 1200);
     });
 
+    test('an older version\'s entry gains the fields it lacked', () {
+      // A 5.0.20 entry has no skills or practice by use; a copy of the new
+      // version at the same XP writes them.
+      final old = CourseProgressEvent(
+        computedAt: t0,
+        appVersion: '5.0.20+1',
+        xpToComplete: 1000,
+        canDos: {'lo1': canDo(400)},
+      );
+      final next = CourseProgressEvent.after(
+        stored: old,
+        byAnotherCopy: {'lo1'},
+        xpToComplete: 1000,
+        canDos: {
+          'lo1': CanDoProgress(
+            xp: 400,
+            breakdown: MissionXpBreakdown(chat: 400),
+            completed: false,
+            skills: const {'writing': 400},
+            practiceByUse: const {},
+          ),
+        },
+        now: t1,
+        appVersion: '5.1.1+1',
+      );
+      expect(next.changedSince(old), isTrue);
+      expect(next.canDos['lo1']!.skills, {'writing': 400});
+      expect(next.keptFromAnotherCopy, isEmpty);
+    });
+
+    test('a kept entry awaiting a replay is dated by it', () {
+      final room = _Room();
+      room.write(_Copy('5.0.20+1').check(room.record, {'lo1': 1200}, now: t1));
+      expect(room.record!.awaitingReplay, ['lo1']);
+      final (record: stored, :byAnotherCopy) = CourseProgressEvent.storedFor(
+        synced: room.record,
+        ownLast: null,
+      );
+      final next = CourseProgressEvent.after(
+        stored: stored,
+        byAnotherCopy: byAnotherCopy,
+        xpToComplete: 1000,
+        canDos: {'lo1': canDo(900)},
+        now: t2,
+        appVersion: '5.0.20+2',
+      ).withReplayedDates({'lo1': t0});
+      expect(next.keptFromAnotherCopy, {'lo1'});
+      expect(next.canDos['lo1']!.xp, 1200);
+      expect(next.canDos['lo1']!.firstCompletedAt, t0);
+      expect(next.canDos['lo1']!.completedBeforeTracking, isTrue);
+    });
+
     test('a copy still lowers its own record', () {
       final a = _Copy('5.0.20+1');
       final room = _Room();

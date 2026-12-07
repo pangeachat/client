@@ -141,8 +141,9 @@ class CourseProgressEvent {
   /// ([CanDoProgress.datedAfter]).
   ///
   /// A Mission whose entry in [stored] another copy of the app set
-  /// ([byAnotherCopy]) keeps that entry when this copy shows no more XP, or
-  /// shows it not complete: a copy with less of the learner's activity on
+  /// ([byAnotherCopy]) keeps that entry when this copy shows less XP, or the
+  /// same XP and no field an older version left out, or shows it not
+  /// complete: a copy with less of the learner's activity on
   /// its device would otherwise lower it, and two copies would overwrite
   /// each other's figures back and forth (client#9985).
   static CourseProgressEvent after({
@@ -161,7 +162,8 @@ class CourseProgressEvent {
       if (before != null &&
           sameThreshold &&
           byAnotherCopy.contains(id) &&
-          canDo.xp <= before.xp &&
+          (canDo.xp < before.xp ||
+              (canDo.xp == before.xp && !canDo.fillsFieldsOf(before))) &&
           (before.completed || !canDo.completed)) {
         kept.add(id);
         next[id] = before.datedAfter(before, now, xpToComplete);

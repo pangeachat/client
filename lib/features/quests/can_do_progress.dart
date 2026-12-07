@@ -193,6 +193,13 @@ class CanDoProgress {
     return this;
   }
 
+  /// Whether this entry carries a figure [other] lacks because an older
+  /// version wrote it: such an entry is written even at the same XP, or the
+  /// field would stay missing until the XP rose.
+  bool fillsFieldsOf(CanDoProgress other) =>
+      (other.skills == null && skills != null) ||
+      (other.practiceByUse == null && practiceByUse != null);
+
   /// Complete, but completed before tracking with no date yet: its date is
   /// to be replayed from history.
   bool get awaitsReplay =>
