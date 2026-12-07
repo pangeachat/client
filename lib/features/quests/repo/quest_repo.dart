@@ -455,6 +455,9 @@ class QuestRepo {
       // from the outline pins its version without a refetch (the same token
       // GET /v2/activity/{id} returns).
       'version_id': entry['version_id'],
+      // The course map tells a course's activity copy from its original by
+      // it (QuestActivityCard.familyIds).
+      'family_ids': entry['family_ids'],
     };
   }
 
@@ -693,8 +696,10 @@ class QuestRepo {
 
   // The single-activity read moved to ActivityPlanRepo (choreo GET /v2/activity,
   // cached via BaseRepo) — see activity_plan_repo.dart.
-  /// Map pins for a single quest — its activities with coordinates, via the
-  /// choreo course listing. [courseRoomId] admits the quest owner's private
+  /// Map cards for a single quest — every activity the choreo course listing
+  /// returns, placed or not: what a course shows is decided over the whole
+  /// listing ([restrictCardsForCourse]), and the caller keeps the placed
+  /// ones. [courseRoomId] admits the quest owner's private
   /// activities when the caller is a joined member of that course.
   static Future<Result<List<QuestActivityCard>>> questActivityCards(
     String questId, {
@@ -714,10 +719,9 @@ class QuestRepo {
         bodyResult.error ?? "Failed to fetch quest activities",
       );
     }
-    final cards = questActivityEntriesFromJson(body)
-        .map((e) => QuestActivityCard.fromJson(cmsDocShapeFromEntry(e)))
-        .where((card) => card.point != null)
-        .toList();
+    final cards = questActivityEntriesFromJson(
+      body,
+    ).map((e) => QuestActivityCard.fromJson(cmsDocShapeFromEntry(e))).toList();
     return Result.value(dedupeByActivityId(cards, (c) => c.activityId));
   }
 

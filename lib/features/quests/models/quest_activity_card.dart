@@ -101,6 +101,11 @@ class QuestActivityCard {
   /// The activity's source language of authoring (non-localized).
   final String? originalL1;
 
+  /// The activity's family from the course listing (`family_ids`: the root,
+  /// then every copy), so the course map can tell a course's activity copy
+  /// from the library row it was made from. Empty when not projected.
+  final List<String> familyIds;
+
   const QuestActivityCard({
     required this.activityId,
     required this.title,
@@ -117,6 +122,7 @@ class QuestActivityCard {
     this.ratingAverage,
     this.ratingCount,
     this.originalL1,
+    this.familyIds = const [],
   });
 
   /// True when [query] matches the activity's searchable text (title +
@@ -167,6 +173,10 @@ class QuestActivityCard {
           if (r is Map && r['role_id'] is String) r['role_id'] as String,
       ],
       mode: plan['mode'] as String?,
+      familyIds: [
+        for (final id in (json['family_ids'] as List?) ?? const [])
+          id as String,
+      ],
     );
   }
 

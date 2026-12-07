@@ -824,12 +824,14 @@ class WorldMapPinsManager {
     // only, as on the course page. The WORLD-scoped map is deliberately never
     // filtered.
     final quest = (await questRead).result?.quest;
+    // Restricted over the whole listing, then the unplaced dropped, so the
+    // course map agrees with the course page on what a Can-Do shows.
     _pins = restrictCardsForCourse(
       activityCards,
       rules,
       selections: quest?.activitySelections ?? const {},
       listedLoIds: quest?.learningObjectiveIds.toSet(),
-    );
+    ).where((card) => card.point != null).toList();
   }
 
   Future<void> loadWorldScopedPins({
