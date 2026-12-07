@@ -18,8 +18,8 @@ import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_
 /// (#9929). The whole band is the handle that opens and closes the goal
 /// list, and its chevron never moves.
 ///
-/// Closed: the diamonds and the session's XP, then the current goal (or the
-/// gold "I'm done!" once every goal is earned). Open: a "Goals" label in the
+/// Closed: the diamonds and the session's XP, then the current goal (or,
+/// once every goal is earned, a line saying to tap when done chatting). Open: a "Goals" label in the
 /// diamonds' place, then the list's first goal; the rest hang under the band
 /// in the same tint ([ActivityGoalPullDown]). Pinned messages sit below it.
 ///
@@ -27,15 +27,59 @@ import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_
 /// target ([GoalStarAnimation]). They carry no "+50": the XP a goal pays
 /// bursts on the message that earned it instead.
 class ActivityGoalBand extends StatelessWidget {
-  /// Fixed, because the app bar must know its height before it lays out: the
-  /// diamond line, then room for two lines of the goal.
-  static const double fixedHeight = 88.0;
+  /// The band's height for a pane [width] wide. The app bar must know it
+  /// before it lays out, so the closed band is measured: the diamond line,
+  /// then one or two lines of text, with nothing reserved for a second line
+  /// that isn't there.
+  static double heightFor(
+    BuildContext context, {
+    required Room room,
+    required ActivityRoleGoal? activeGoal,
+    required bool open,
+    required double width,
+  }) {
+    final model = GoalHeaderModel(room, activeGoalOverride: activeGoal);
+    const chrome = _verticalPadding * 2 + GoalStatusWidget.diamondBox;
+    if (open && model.goals.isNotEmpty) {
+      return chrome + GoalStatusWidget.diamondBox;
+    }
+    final painter = TextPainter(
+      text: TextSpan(
+        text: _closedText(L10n.of(context), model),
+        style: DefaultTextStyle.of(context).style.merge(_labelStyle),
+      ),
+      maxLines: 2,
+      textDirection: Directionality.of(context),
+      textAlign: TextAlign.center,
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout(maxWidth: width - _horizontalPadding * 2);
+    final textHeight = painter.height;
+    painter.dispose();
+    return chrome + _diamondTextGap + textHeight.ceilToDouble() + _textGap;
+  }
 
+  static const double _verticalPadding = 4.0;
+  static const double _horizontalPadding = 12.0;
+
+  /// Between the diamonds and the text under them.
+  static const double _diamondTextGap = 4.0;
+  static const double _textGap = 6.0;
+
+  /// What the closed band reads under its diamonds.
+  static String _closedText(L10n l10n, GoalHeaderModel model) =>
+      model.goals.isEmpty
+      ? l10n.activityActions
+      : model.showDoneButtonHint
+      ? l10n.allGoalsCompletedHint
+      : model.ownRoleDone
+      ? l10n.goals
+      : model.activeGoal?.description ?? l10n.goals;
+
+  final double height;
   final Room room;
   final ValueNotifier<ActivityRoleGoal?> activeGoalNotifier;
   final ValueNotifier<bool> visibilityNotifier;
   final void Function(bool) setShowDropdown;
-  final VoidCallback onDone;
 
   const ActivityGoalBand({
     super.key,
@@ -43,7 +87,7 @@ class ActivityGoalBand extends StatelessWidget {
     required this.activeGoalNotifier,
     required this.visibilityNotifier,
     required this.setShowDropdown,
-    required this.onDone,
+    required this.height,
   });
 
   static const TextStyle _labelStyle = TextStyle(
@@ -110,41 +154,15 @@ class ActivityGoalBand extends StatelessWidget {
             ),
           ],
         );
-      } else if (goals.isNotEmpty && model.showDoneButtonHint) {
-        secondLine = Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: SizedBox(
-            height: 32.0,
-            child: ElevatedButton(
-              onPressed: onDone,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: theme.pangea.goldFixedDim,
-                foregroundColor: theme.pangea.onGoldFixed,
-                padding: const EdgeInsets.symmetric(horizontal: 24.0),
-              ),
-              child: Text(
-                l10n.completeActivityButton,
-                style: const TextStyle(fontSize: 13.0),
-              ),
-            ),
-          ),
-        );
       } else {
         secondLine = Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: Padding(
-            // In line with the first diamond's glyph, not its padded box.
-            padding: const EdgeInsetsDirectional.only(start: 4.0),
-            child: Text(
-              goals.isEmpty
-                  ? l10n.activityActions
-                  : model.ownRoleDone
-                  ? l10n.goals
-                  : model.activeGoal?.description ?? l10n.goals,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: _labelStyle,
-            ),
+          alignment: Alignment.topCenter,
+          child: Text(
+            _closedText(l10n, model),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: _labelStyle,
           ),
         );
       }
@@ -157,83 +175,92 @@ class ActivityGoalBand extends StatelessWidget {
         child: InkWell(
           onTap: () => setShowDropdown(!open),
           child: SizedBox(
-            height: fixedHeight,
+            height: height,
             child: Padding(
               padding: const EdgeInsets.symmetric(
-                horizontal: 12.0,
-                vertical: 6.0,
+                horizontal: _horizontalPadding,
+                vertical: _verticalPadding,
               ),
               child: Column(
                 children: [
                   SizedBox(
                     height: GoalStatusWidget.diamondBox,
+                    // The session's XP at the far left and the chevron at
+                    // the far right, each in a slot of the same width so the
+                    // diamonds stay centred.
                     child: Row(
                       children: [
+                        SizedBox(
+                          width: GoalHeaderConstants.xpSlot,
+                          child: Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                spacing: 4.0,
+                                children: [
+                                  // The offer to switch to the session's
+                                  // language.
+                                  ContextLanguageSwitchTarget(
+                                    contentLanguage: language,
+                                    builder: (context, canSwitch) => !canSwitch
+                                        ? const SizedBox.shrink()
+                                        : LanguageFlagChip(
+                                            language: language,
+                                            langCode: language!.langCode,
+                                            width:
+                                                GoalHeaderConstants.chevronSlot,
+                                            height: 16.0,
+                                            fontSize: 8.0,
+                                            radius: 2.0,
+                                            borderWidth: 1.0,
+                                            alwaysShowCode: false,
+                                            tintColor:
+                                                theme.pangea.warningGraphic,
+                                          ),
+                                  ),
+                                  if (goals.isNotEmpty)
+                                    GoalHeaderSessionXp(room: room),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
                         Expanded(
                           child: goals.isEmpty
                               ? const SizedBox.shrink()
                               : AnimatedCrossFade(
                                   duration: FluffyThemes.animationDuration,
-                                  alignment: AlignmentDirectional.centerStart,
                                   crossFadeState: open
                                       ? CrossFadeState.showSecond
                                       : CrossFadeState.showFirst,
                                   // A narrow band scales the diamonds down
                                   // together rather than wrapping them.
-                                  firstChild: Align(
-                                    alignment: AlignmentDirectional.centerStart,
+                                  firstChild: Center(
                                     child: FittedBox(
                                       fit: BoxFit.scaleDown,
                                       child: diamonds,
                                     ),
                                   ),
-                                  secondChild: Align(
-                                    alignment: AlignmentDirectional.centerStart,
-                                    child: Padding(
-                                      padding: const EdgeInsetsDirectional.only(
-                                        start: 4.0,
-                                      ),
-                                      child: Text(
-                                        l10n.goals,
-                                        style: _labelStyle,
-                                      ),
-                                    ),
+                                  secondChild: Center(
+                                    child: Text(l10n.goals, style: _labelStyle),
                                   ),
                                 ),
                         ),
-                        // The offer to switch to the session's language.
-                        ContextLanguageSwitchTarget(
-                          contentLanguage: language,
-                          builder: (context, canSwitch) => !canSwitch
-                              ? const SizedBox.shrink()
-                              : Padding(
-                                  padding: const EdgeInsetsDirectional.only(
-                                    end: 8.0,
-                                  ),
-                                  child: LanguageFlagChip(
-                                    language: language,
-                                    langCode: language!.langCode,
-                                    width: GoalHeaderConstants.chevronSlot,
-                                    height: 16.0,
-                                    fontSize: 8.0,
-                                    radius: 2.0,
-                                    borderWidth: 1.0,
-                                    alwaysShowCode: false,
-                                    tintColor: theme.pangea.warningGraphic,
-                                  ),
-                                ),
-                        ),
-                        if (goals.isNotEmpty) GoalHeaderSessionXp(room: room),
-                        const SizedBox(width: 8.0),
                         SizedBox(
-                          width: GoalHeaderConstants.chevronSlot,
-                          child: Icon(
-                            open ? Icons.expand_less : Icons.expand_more,
+                          width: GoalHeaderConstants.xpSlot,
+                          child: Align(
+                            alignment: AlignmentDirectional.centerEnd,
+                            child: Icon(
+                              open ? Icons.expand_less : Icons.expand_more,
+                            ),
                           ),
                         ),
                       ],
                     ),
                   ),
+                  SizedBox(height: open ? 0.0 : _diamondTextGap),
                   Expanded(child: secondLine),
                 ],
               ),

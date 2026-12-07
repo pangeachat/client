@@ -115,6 +115,10 @@ class ChatView extends StatelessWidget {
         listenable: Listenable.merge([
           ActivityPlanRepo.instance,
           AppSettings.changes,
+          // The goal band is sized to what it shows, which follows the
+          // current goal and whether the list is open.
+          controller.activeGoalNotifier,
+          controller.activityController.showActivityDropdown,
         ]),
         builder: (context, _) => _buildContent(context),
       ),
@@ -170,392 +174,426 @@ class ChatView extends StatelessWidget {
             var appbarBottomHeight = 0.0;
             final activeThreadId = controller.activeThreadId;
             final showGoalBand = GoalHeaderModel(controller.room).visible;
-            if (showGoalBand) {
-              appbarBottomHeight += ActivityGoalBand.fixedHeight;
+            // While the goal list is open the app bar's own rows (pins, the
+            // jump-to-last-read banner) step aside, so the list hangs straight
+            // from the goal band instead of below them (#9929).
+            final goalListOpen =
+                showGoalBand &&
+                controller.activityController.showActivityDropdown.value;
+            if (!goalListOpen) {
+              if (activeThreadId != null) {
+                appbarBottomHeight += ChatAppBarListTile.fixedHeight;
+              }
+              if (controller.room.pinnedEventIds.isNotEmpty &&
+                  activeThreadId == null) {
+                appbarBottomHeight += ChatAppBarListTile.fixedHeight;
+              }
+              if (scrollUpBannerEventId != null && activeThreadId == null) {
+                appbarBottomHeight += ChatAppBarListTile.fixedHeight;
+              }
             }
-            if (activeThreadId != null) {
-              appbarBottomHeight += ChatAppBarListTile.fixedHeight;
-            }
-            if (controller.room.pinnedEventIds.isNotEmpty &&
-                activeThreadId == null) {
-              appbarBottomHeight += ChatAppBarListTile.fixedHeight;
-            }
-            if (scrollUpBannerEventId != null && activeThreadId == null) {
-              appbarBottomHeight += ChatAppBarListTile.fixedHeight;
-            }
-            return Scaffold(
-              appBar: AppBar(
-                automaticallyImplyLeading: false,
-                leading: controller.selectMode
-                    ? IconButton(
-                        icon: const Icon(Icons.close),
-                        onPressed: controller.clearSelectedEvents,
-                        tooltip: L10n.of(context).close,
+            // The goal band's height follows the pane's width, since its
+            // text wraps to it.
+            return LayoutBuilder(
+              builder: (context, constraints) {
+                final goalBandHeight = showGoalBand
+                    ? ActivityGoalBand.heightFor(
+                        context,
+                        room: controller.room,
+                        activeGoal: controller.activeGoalNotifier.value,
+                        open: controller
+                            .activityController
+                            .showActivityDropdown
+                            .value,
+                        width: constraints.maxWidth,
                       )
-                    : activeThreadId != null
-                    ? IconButton(
-                        icon: const Icon(Icons.close),
-                        onPressed: controller.closeThread,
-                        tooltip: L10n.of(context).backToMainChat,
-                      )
-                    // #Pangea
-                    : controller.widget.backButton != null
-                    // Center so the injected close/back control keeps its
-                    // natural square size instead of being stretched to the
-                    // leading slot's tight height (72 in column mode, per
-                    // appBarTheme.toolbarHeight). A stretched M3 IconButton's
-                    // StadiumBorder hover overlay renders as a tall pill rather
-                    // than a circle (#7656). Mirrors the default BackButton
-                    // branch below, which is likewise Center-wrapped.
-                    ? Center(child: controller.widget.backButton!)
-                    // : FluffyThemes.isColumnMode(context)
-                    // ? null
-                    // Pangea#
-                    : StreamBuilder<Object>(
-                        stream: Matrix.of(context).client.onSync.stream.where(
-                          (syncUpdate) => syncUpdate.hasRoomUpdate,
-                        ),
+                    : 0.0;
+                return Scaffold(
+                  appBar: AppBar(
+                    automaticallyImplyLeading: false,
+                    // A live session's title row holds only its media chip, so
+                    // it runs slimmer than a chat's (#9929).
+                    toolbarHeight: showGoalBand
+                        ? (FluffyThemes.isColumnMode(context) ? 56.0 : 48.0)
+                        : null,
+                    leading: controller.selectMode
+                        ? IconButton(
+                            icon: const Icon(Icons.close),
+                            onPressed: controller.clearSelectedEvents,
+                            tooltip: L10n.of(context).close,
+                          )
+                        : activeThreadId != null
+                        ? IconButton(
+                            icon: const Icon(Icons.close),
+                            onPressed: controller.closeThread,
+                            tooltip: L10n.of(context).backToMainChat,
+                          )
                         // #Pangea
-                        // builder: (context, _) => UnreadRoomsBadge(
-                        //   filter: (r) => r.id != controller.roomId,
-                        //   badgePosition: BadgePosition.topEnd(end: 8, top: 4),
-                        //   child: const Center(child: BackButton()),
-                        // ),
-                        builder: (context, _) => Center(
-                          child: SizedBox(
-                            height: kToolbarHeight,
-                            child: UnreadRoomsBadge(
-                              rooms: Matrix.of(context).client.unreadRooms
-                                  .where((r) => r.id != controller.roomId)
-                                  .toList(),
-                              badgePosition: BadgePosition.topEnd(
-                                end: 8,
-                                top: 9,
-                              ),
-                              child: const Center(child: BackButton()),
-                            ),
-                          ),
-                        ),
+                        : controller.widget.backButton != null
+                        // Center so the injected close/back control keeps its
+                        // natural square size instead of being stretched to the
+                        // leading slot's tight height (72 in column mode, per
+                        // appBarTheme.toolbarHeight). A stretched M3 IconButton's
+                        // StadiumBorder hover overlay renders as a tall pill rather
+                        // than a circle (#7656). Mirrors the default BackButton
+                        // branch below, which is likewise Center-wrapped.
+                        ? Center(child: controller.widget.backButton!)
+                        // : FluffyThemes.isColumnMode(context)
+                        // ? null
                         // Pangea#
-                      ),
-                titleSpacing: 0,
-                title: ChatAppBarTitle(controller),
-                actions: _appBarActions(context),
-                bottom: PreferredSize(
-                  preferredSize: Size.fromHeight(appbarBottomHeight),
-                  child: Column(
-                    mainAxisSize: .min,
-                    children: [
-                      if (showGoalBand)
-                        ActivityGoalBand(
-                          room: controller.room,
-                          activeGoalNotifier: controller.activeGoalNotifier,
-                          visibilityNotifier: controller
-                              .activityController
-                              .showActivityDropdown,
-                          setShowDropdown:
-                              controller.activityController.setShowDropdown,
-                          onDone: () => ActivityStatsMenu.finishActivityForMe(
-                            context,
-                            room: controller.room,
-                            setShowDropdown:
-                                controller.activityController.setShowDropdown,
-                          ),
-                        ),
-                      PinnedEvents(controller),
-                      if (activeThreadId != null)
-                        SizedBox(
-                          height: ChatAppBarListTile.fixedHeight,
-                          child: Center(
-                            child: TextButton.icon(
-                              onPressed: () =>
-                                  controller.scrollToEventId(activeThreadId),
-                              icon: const Icon(Icons.message),
-                              label: Text(L10n.of(context).replyInThread),
-                              style: TextButton.styleFrom(
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(4),
+                        : StreamBuilder<Object>(
+                            stream: Matrix.of(context).client.onSync.stream
+                                .where(
+                                  (syncUpdate) => syncUpdate.hasRoomUpdate,
+                                ),
+                            // #Pangea
+                            // builder: (context, _) => UnreadRoomsBadge(
+                            //   filter: (r) => r.id != controller.roomId,
+                            //   badgePosition: BadgePosition.topEnd(end: 8, top: 4),
+                            //   child: const Center(child: BackButton()),
+                            // ),
+                            builder: (context, _) => Center(
+                              child: SizedBox(
+                                height: kToolbarHeight,
+                                child: UnreadRoomsBadge(
+                                  rooms: Matrix.of(context).client.unreadRooms
+                                      .where((r) => r.id != controller.roomId)
+                                      .toList(),
+                                  badgePosition: BadgePosition.topEnd(
+                                    end: 8,
+                                    top: 9,
+                                  ),
+                                  child: const Center(child: BackButton()),
                                 ),
                               ),
                             ),
+                            // Pangea#
                           ),
-                        ),
-                      if (scrollUpBannerEventId != null &&
-                          activeThreadId == null)
-                        ChatAppBarListTile(
-                          leading: IconButton(
-                            color: theme.colorScheme.onSurfaceVariant,
-                            icon: const Icon(Icons.close),
-                            tooltip: L10n.of(context).close,
-                            onPressed: () {
-                              controller.discardScrollUpBannerEventId();
-                              controller.setReadMarker();
-                            },
-                          ),
-                          title: L10n.of(context).jumpToLastReadMessage,
-                          trailing: TextButton(
-                            onPressed: () {
-                              controller.scrollToEventId(scrollUpBannerEventId);
-                              controller.discardScrollUpBannerEventId();
-                            },
-                            child: Text(L10n.of(context).jump),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-              // #Pangea
-              // floatingActionButton:
-              //     controller.showScrollDownButton &&
-              //         controller.selectedEvents.isEmpty
-              //     ? Padding(
-              //         padding: const EdgeInsets.only(bottom: 56.0),
-              //         child: FloatingActionButton(
-              //           onPressed: controller.scrollDown,
-              //           heroTag: null,
-              //           mini: true,
-              //           backgroundColor: theme.colorScheme.surface,
-              //           foregroundColor: theme.colorScheme.onSurface,
-              //           child: const Icon(Icons.arrow_downward_outlined),
-              //         ),
-              //       )
-              //     : null,
-              // #Pangea - FAB moved into body Stack to sit above bottom bar
-              // Pangea#
-              // body: DropTarget(
-              //   onDragDone: controller.onDragDone,
-              //   onDragEntered: controller.onDragEntered,
-              //   onDragExited: controller.onDragExited,
-              //   child: Stack(
-              body: Stack(
-                // Pangea#
-                children: <Widget>[
-                  if (controller.showWallpaper)
-                    ExcludeSemantics(
-                      // #Pangea: decorative blurred wallpaper, not content. // Pangea#
-                      child: Opacity(
-                        opacity: accountConfig.wallpaperOpacity ?? 0.5,
-                        child: ImageFiltered(
-                          imageFilter: ui.ImageFilter.blur(
-                            sigmaX: accountConfig.wallpaperBlur ?? 0.0,
-                            sigmaY: accountConfig.wallpaperBlur ?? 0.0,
-                          ),
-                          child: MxcImage(
-                            cacheKey: accountConfig.wallpaperUrl.toString(),
-                            uri: accountConfig.wallpaperUrl,
-                            fit: BoxFit.cover,
-                            height: MediaQuery.sizeOf(context).height,
-                            width: MediaQuery.sizeOf(context).width,
-                            isThumbnail: false,
-                            placeholder: (_) => Container(),
-                          ),
-                        ),
+                    titleSpacing: 0,
+                    title: ChatAppBarTitle(controller),
+                    actions: _appBarActions(context),
+                    bottom: PreferredSize(
+                      preferredSize: Size.fromHeight(
+                        appbarBottomHeight + goalBandHeight,
                       ),
-                    ),
-                  if (activityBackgroundUrl != null)
-                    Positioned.fill(
-                      child: ActivityChatBackground(
-                        imageUrl: activityBackgroundUrl,
-                        blur: accountConfig.wallpaperBlur ?? 0.0,
-                        mediaVisibility:
-                            controller.activityController.mediaVisibility,
-                        scrollController: controller.scrollController,
-                      ),
-                    ),
-                  Column(
-                    children: <Widget>[
-                      // #Pangea
-                      // Expanded(
-                      //   child: GestureDetector(
-                      //     onTap: controller.clearSingleSelectedEvent,
-                      //     child: ChatEventList(controller: controller),
-                      //   ),
-                      // ),
-                      Expanded(
-                        child: Stack(
-                          children: [
-                            GestureDetector(
-                              child: ListenableBuilder(
-                                listenable: controller.timelineUpdateNotifier,
-                                builder: (context, _) {
-                                  return ChatEventList(controller: controller);
+                      child: Column(
+                        mainAxisSize: .min,
+                        children: [
+                          if (showGoalBand)
+                            ActivityGoalBand(
+                              room: controller.room,
+                              activeGoalNotifier: controller.activeGoalNotifier,
+                              visibilityNotifier: controller
+                                  .activityController
+                                  .showActivityDropdown,
+                              setShowDropdown:
+                                  controller.activityController.setShowDropdown,
+                              height: goalBandHeight,
+                            ),
+                          if (!goalListOpen) PinnedEvents(controller),
+                          if (!goalListOpen && activeThreadId != null)
+                            SizedBox(
+                              height: ChatAppBarListTile.fixedHeight,
+                              child: Center(
+                                child: TextButton.icon(
+                                  onPressed: () => controller.scrollToEventId(
+                                    activeThreadId,
+                                  ),
+                                  icon: const Icon(Icons.message),
+                                  label: Text(L10n.of(context).replyInThread),
+                                  style: TextButton.styleFrom(
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(4),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          if (!goalListOpen &&
+                              scrollUpBannerEventId != null &&
+                              activeThreadId == null)
+                            ChatAppBarListTile(
+                              leading: IconButton(
+                                color: theme.colorScheme.onSurfaceVariant,
+                                icon: const Icon(Icons.close),
+                                tooltip: L10n.of(context).close,
+                                onPressed: () {
+                                  controller.discardScrollUpBannerEventId();
+                                  controller.setReadMarker();
                                 },
                               ),
-                              // Pangea#
-                            ),
-                            // Drawn over the timeline, not in it, so that
-                            // someone typing never moves the messages
-                            // (#9928). Taps pass through to the message
-                            // underneath.
-                            Positioned(
-                              left: 0,
-                              right: 0,
-                              bottom: 0,
-                              child: IgnorePointer(
-                                child: TypingIndicators(controller),
+                              title: L10n.of(context).jumpToLastReadMessage,
+                              trailing: TextButton(
+                                onPressed: () {
+                                  controller.scrollToEventId(
+                                    scrollUpBannerEventId,
+                                  );
+                                  controller.discardScrollUpBannerEventId();
+                                },
+                                child: Text(L10n.of(context).jump),
                               ),
                             ),
-                            Positioned(
-                              right: 8,
-                              bottom: 8,
-                              child: ChatFloatingActionButton(
+                        ],
+                      ),
+                    ),
+                  ),
+                  // #Pangea
+                  // floatingActionButton:
+                  //     controller.showScrollDownButton &&
+                  //         controller.selectedEvents.isEmpty
+                  //     ? Padding(
+                  //         padding: const EdgeInsets.only(bottom: 56.0),
+                  //         child: FloatingActionButton(
+                  //           onPressed: controller.scrollDown,
+                  //           heroTag: null,
+                  //           mini: true,
+                  //           backgroundColor: theme.colorScheme.surface,
+                  //           foregroundColor: theme.colorScheme.onSurface,
+                  //           child: const Icon(Icons.arrow_downward_outlined),
+                  //         ),
+                  //       )
+                  //     : null,
+                  // #Pangea - FAB moved into body Stack to sit above bottom bar
+                  // Pangea#
+                  // body: DropTarget(
+                  //   onDragDone: controller.onDragDone,
+                  //   onDragEntered: controller.onDragEntered,
+                  //   onDragExited: controller.onDragExited,
+                  //   child: Stack(
+                  body: Stack(
+                    // Pangea#
+                    children: <Widget>[
+                      if (controller.showWallpaper)
+                        ExcludeSemantics(
+                          // #Pangea: decorative blurred wallpaper, not content. // Pangea#
+                          child: Opacity(
+                            opacity: accountConfig.wallpaperOpacity ?? 0.5,
+                            child: ImageFiltered(
+                              imageFilter: ui.ImageFilter.blur(
+                                sigmaX: accountConfig.wallpaperBlur ?? 0.0,
+                                sigmaY: accountConfig.wallpaperBlur ?? 0.0,
+                              ),
+                              child: MxcImage(
+                                cacheKey: accountConfig.wallpaperUrl.toString(),
+                                uri: accountConfig.wallpaperUrl,
+                                fit: BoxFit.cover,
+                                height: MediaQuery.sizeOf(context).height,
+                                width: MediaQuery.sizeOf(context).width,
+                                isThumbnail: false,
+                                placeholder: (_) => Container(),
+                              ),
+                            ),
+                          ),
+                        ),
+                      if (activityBackgroundUrl != null)
+                        Positioned.fill(
+                          child: ActivityChatBackground(
+                            imageUrl: activityBackgroundUrl,
+                            blur: accountConfig.wallpaperBlur ?? 0.0,
+                            mediaVisibility:
+                                controller.activityController.mediaVisibility,
+                            scrollController: controller.scrollController,
+                          ),
+                        ),
+                      Column(
+                        children: <Widget>[
+                          // #Pangea
+                          // Expanded(
+                          //   child: GestureDetector(
+                          //     onTap: controller.clearSingleSelectedEvent,
+                          //     child: ChatEventList(controller: controller),
+                          //   ),
+                          // ),
+                          Expanded(
+                            child: Stack(
+                              children: [
+                                GestureDetector(
+                                  child: ListenableBuilder(
+                                    listenable:
+                                        controller.timelineUpdateNotifier,
+                                    builder: (context, _) {
+                                      return ChatEventList(
+                                        controller: controller,
+                                      );
+                                    },
+                                  ),
+                                  // Pangea#
+                                ),
+                                // Drawn over the timeline, not in it, so that
+                                // someone typing never moves the messages
+                                // (#9928). Taps pass through to the message
+                                // underneath.
+                                Positioned(
+                                  left: 0,
+                                  right: 0,
+                                  bottom: 0,
+                                  child: IgnorePointer(
+                                    child: TypingIndicators(controller),
+                                  ),
+                                ),
+                                Positioned(
+                                  right: 8,
+                                  bottom: 8,
+                                  child: ChatFloatingActionButton(
+                                    controller: controller,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          // Pangea#
+                          // #Pangea
+                          // if (controller.showScrollDownButton)
+                          //   Divider(height: 1, color: theme.dividerColor),
+                          ListenableBuilder(
+                            listenable: controller.scrollController,
+                            builder: (context, _) {
+                              if (controller.scrollController.hasClients &&
+                                  controller.scrollController.position.pixels >
+                                      0) {
+                                return Divider(
+                                  height: 1,
+                                  color: theme.dividerColor,
+                                );
+                              } else {
+                                return const SizedBox.shrink();
+                              }
+                            },
+                          ),
+                          // Pangea#
+                          if (controller.room.isExtinct)
+                            Container(
+                              margin: EdgeInsets.all(bottomSheetPadding),
+                              width: double.infinity,
+                              child: ElevatedButton.icon(
+                                icon: const Icon(Icons.chevron_right),
+                                label: Text(L10n.of(context).enterNewChat),
+                                onPressed: controller.goToNewRoomAction,
+                              ),
+                            )
+                          // #Pangea
+                          // else if (controller.room.canSendDefaultMessages &&
+                          //     controller.room.membership == Membership.join)
+                          //   Container(
+                          //     margin: EdgeInsets.all(bottomSheetPadding),
+                          //     constraints: const BoxConstraints(
+                          //       maxWidth: FluffyThemes.maxTimelineWidth,
+                          //     ),
+                          //     alignment: Alignment.center,
+                          //     child: Material(
+                          //       clipBehavior: Clip.hardEdge,
+                          //       color: controller.selectedEvents.isNotEmpty
+                          //           ? theme.colorScheme.tertiaryContainer
+                          //           : theme.colorScheme.surfaceContainerHigh,
+                          //       borderRadius: const BorderRadius.all(
+                          //         Radius.circular(24),
+                          //       ),
+                          //       child: controller.room.isAbandonedDMRoom == true
+                          //           ? Row(
+                          //               mainAxisAlignment: .spaceEvenly,
+                          //               children: [
+                          //                 TextButton.icon(
+                          //                   style: TextButton.styleFrom(
+                          //                     padding: const EdgeInsets.all(16),
+                          //                     foregroundColor:
+                          //                         theme.colorScheme.error,
+                          //                   ),
+                          //                   icon: const Icon(
+                          //                     Icons.archive_outlined,
+                          //                   ),
+                          //                   onPressed: controller.leaveChat,
+                          //                   label: Text(L10n.of(context).leave),
+                          //                 ),
+                          //                 TextButton.icon(
+                          //                   style: TextButton.styleFrom(
+                          //                     padding: const EdgeInsets.all(16),
+                          //                   ),
+                          //                   icon: const Icon(
+                          //                     Icons.forum_outlined,
+                          //                   ),
+                          //                   onPressed: controller.recreateChat,
+                          //                   label: Text(
+                          //                     L10n.of(context).reopenChat,
+                          //                   ),
+                          //                 ),
+                          //               ],
+                          //             )
+                          //           : Column(
+                          //               mainAxisSize: .min,
+                          //               children: [
+                          //                 ReplyDisplay(controller),
+                          //                 ChatInputRow(controller),
+                          //                 ChatEmojiPicker(controller),
+                          //               ],
+                          //             ),
+                          //     ),
+                          //   ),
+                          else if (controller.room.canSendMessages &&
+                              controller.room.membership == Membership.join &&
+                              (controller.room.activityPlan == null ||
+                                  !controller.room.showActivityChatUI ||
+                                  controller.room.writesInActivity))
+                            ProtectedSendGate(
+                              room: controller.room,
+                              padding: bottomSheetPadding,
+                              child: ChatInputBar(
                                 controller: controller,
+                                padding: bottomSheetPadding,
                               ),
+                            )
+                          else if (controller.room.activityPlan != null &&
+                              controller.room.showActivityChatUI &&
+                              !controller.room.writesInActivity) ...[
+                            // Post-play rating prompt (#7194) — pinned above the
+                            // finished-status bar; manages its own visibility
+                            // (finished role, not yet rated, not dismissed).
+                            ActivityRatingCard(room: controller.room),
+                            ActivityFinishedStatusMessage(
+                              activityController: controller.activityController,
                             ),
+                            // A student in a discussion room without a seat in
+                            // it takes part only through Join.
+                            if (controller.room.seatlessStudentInDiscussion &&
+                                controller.room.activityId != null)
+                              Padding(
+                                padding: const EdgeInsets.all(12.0),
+                                child: DiscussionJoinCta(
+                                  course: controller.room.client.getRoomById(
+                                    controller.room.discussionCourseId ?? '',
+                                  ),
+                                  activityId: controller.room.activityId!,
+                                  activity: controller.room.activityPlan,
+                                ),
+                              ),
                           ],
-                        ),
+                          // Pangea#
+                        ],
                       ),
-                      // Pangea#
                       // #Pangea
-                      // if (controller.showScrollDownButton)
-                      //   Divider(height: 1, color: theme.dividerColor),
-                      ListenableBuilder(
-                        listenable: controller.scrollController,
-                        builder: (context, _) {
-                          if (controller.scrollController.hasClients &&
-                              controller.scrollController.position.pixels > 0) {
-                            return Divider(
-                              height: 1,
-                              color: theme.dividerColor,
-                            );
-                          } else {
-                            return const SizedBox.shrink();
-                          }
-                        },
+                      ActivityStatsMenu(
+                        room: controller.room,
+                        visibilityNotifier:
+                            controller.activityController.showActivityDropdown,
+                        setShowDropdown:
+                            controller.activityController.setShowDropdown,
+                        activeGoalNotifier: controller.activeGoalNotifier,
                       ),
-                      // Pangea#
-                      if (controller.room.isExtinct)
-                        Container(
-                          margin: EdgeInsets.all(bottomSheetPadding),
-                          width: double.infinity,
-                          child: ElevatedButton.icon(
-                            icon: const Icon(Icons.chevron_right),
-                            label: Text(L10n.of(context).enterNewChat),
-                            onPressed: controller.goToNewRoomAction,
-                          ),
-                        )
-                      // #Pangea
-                      // else if (controller.room.canSendDefaultMessages &&
-                      //     controller.room.membership == Membership.join)
+                      // if (controller.dragging)
                       //   Container(
-                      //     margin: EdgeInsets.all(bottomSheetPadding),
-                      //     constraints: const BoxConstraints(
-                      //       maxWidth: FluffyThemes.maxTimelineWidth,
-                      //     ),
+                      //     color: theme.scaffoldBackgroundColor.withAlpha(230),
                       //     alignment: Alignment.center,
-                      //     child: Material(
-                      //       clipBehavior: Clip.hardEdge,
-                      //       color: controller.selectedEvents.isNotEmpty
-                      //           ? theme.colorScheme.tertiaryContainer
-                      //           : theme.colorScheme.surfaceContainerHigh,
-                      //       borderRadius: const BorderRadius.all(
-                      //         Radius.circular(24),
-                      //       ),
-                      //       child: controller.room.isAbandonedDMRoom == true
-                      //           ? Row(
-                      //               mainAxisAlignment: .spaceEvenly,
-                      //               children: [
-                      //                 TextButton.icon(
-                      //                   style: TextButton.styleFrom(
-                      //                     padding: const EdgeInsets.all(16),
-                      //                     foregroundColor:
-                      //                         theme.colorScheme.error,
-                      //                   ),
-                      //                   icon: const Icon(
-                      //                     Icons.archive_outlined,
-                      //                   ),
-                      //                   onPressed: controller.leaveChat,
-                      //                   label: Text(L10n.of(context).leave),
-                      //                 ),
-                      //                 TextButton.icon(
-                      //                   style: TextButton.styleFrom(
-                      //                     padding: const EdgeInsets.all(16),
-                      //                   ),
-                      //                   icon: const Icon(
-                      //                     Icons.forum_outlined,
-                      //                   ),
-                      //                   onPressed: controller.recreateChat,
-                      //                   label: Text(
-                      //                     L10n.of(context).reopenChat,
-                      //                   ),
-                      //                 ),
-                      //               ],
-                      //             )
-                      //           : Column(
-                      //               mainAxisSize: .min,
-                      //               children: [
-                      //                 ReplyDisplay(controller),
-                      //                 ChatInputRow(controller),
-                      //                 ChatEmojiPicker(controller),
-                      //               ],
-                      //             ),
-                      //     ),
+                      //     child: const Icon(Icons.upload_outlined, size: 100),
                       //   ),
-                      else if (controller.room.canSendMessages &&
-                          controller.room.membership == Membership.join &&
-                          (controller.room.activityPlan == null ||
-                              !controller.room.showActivityChatUI ||
-                              controller.room.writesInActivity))
-                        ProtectedSendGate(
-                          room: controller.room,
-                          padding: bottomSheetPadding,
-                          child: ChatInputBar(
-                            controller: controller,
-                            padding: bottomSheetPadding,
-                          ),
-                        )
-                      else if (controller.room.activityPlan != null &&
-                          controller.room.showActivityChatUI &&
-                          !controller.room.writesInActivity) ...[
-                        // Post-play rating prompt (#7194) — pinned above the
-                        // finished-status bar; manages its own visibility
-                        // (finished role, not yet rated, not dismissed).
-                        ActivityRatingCard(room: controller.room),
-                        ActivityFinishedStatusMessage(
-                          activityController: controller.activityController,
-                        ),
-                        // A student in a discussion room without a seat in
-                        // it takes part only through Join.
-                        if (controller.room.seatlessStudentInDiscussion &&
-                            controller.room.activityId != null)
-                          Padding(
-                            padding: const EdgeInsets.all(12.0),
-                            child: DiscussionJoinCta(
-                              course: controller.room.client.getRoomById(
-                                controller.room.discussionCourseId ?? '',
-                              ),
-                              activityId: controller.room.activityId!,
-                              activity: controller.room.activityPlan,
-                            ),
-                          ),
-                      ],
+                      // Pangea#
+                      // #Pangea
+                      // The active call, rendered inside this chat's pane —
+                      // expanded panel or minimized top tile.
+                      ChatCallHost(roomId: controller.room.id),
                       // Pangea#
                     ],
                   ),
-                  // #Pangea
-                  ActivityStatsMenu(
-                    room: controller.room,
-                    visibilityNotifier:
-                        controller.activityController.showActivityDropdown,
-                    setShowDropdown:
-                        controller.activityController.setShowDropdown,
-                    activeGoalNotifier: controller.activeGoalNotifier,
-                  ),
-                  // if (controller.dragging)
-                  //   Container(
-                  //     color: theme.scaffoldBackgroundColor.withAlpha(230),
-                  //     alignment: Alignment.center,
-                  //     child: const Icon(Icons.upload_outlined, size: 100),
-                  //   ),
-                  // Pangea#
-                  // #Pangea
-                  // The active call, rendered inside this chat's pane —
-                  // expanded panel or minimized top tile.
-                  ChatCallHost(roomId: controller.room.id),
-                  // Pangea#
-                ],
-              ),
+                );
+              },
             );
           },
         ),
