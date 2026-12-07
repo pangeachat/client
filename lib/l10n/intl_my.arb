@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-03 15:28:47.075303",
+    "@@last_modified": "2026-12-07 09:07:28.846313",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -2555,5 +2555,10 @@
     "graduatedFromCourse": "{course} ကို သင်ပြီးဆုံးပါပြီ",
     "graduatedYouKeep": "သင့်အဆင့်၊ ကြယ်များနှင့် ဝေါဟာရများကို ဆက်ထားရှိပါမည်။ ဤသင်တန်း၏ ချတ်များကို ဆက်ဖတ်နိုင်ပါသေးသည်။",
     "graduatedYouCanNow": "ယခု စာရင်းပါ သင်တန်းများသို့ ဝင်ရောက်နိုင်ပြီး ကိုယ်ပိုင်ဆက်တင်များကို ပြောင်းနိုင်ပါပြီ။",
-    "graduatedNextCanDo": "သင့်နောက်ထပ် {canDo} သို့ သွားပါ"
+    "graduatedNextCanDo": "သင့်နောက်ထပ် {canDo} သို့ သွားပါ",
+    "seatInviteOtherEmailTitle": "{email} ကို အသုံးမပြုဘူးလား။",
+    "seatInviteAppleApprovalNote": "Apple ဖြင့် သင့်အီးမေးလ်ကို ဝှက်ထားပါက သင့်ဆရာက အတည်ပြုပေးရပါမည်။",
+    "seatInviteOtherEmailApprovalMessage": "သင်သည် သင်တန်းသို့ ဆက်လက်ဝင်ရောက်နိုင်မည်ဖြစ်သော်လည်း သင့်ဆရာက ဤလိပ်စာကို အတည်ပြုပေးရပါမည်။",
+    "seatInviteUseInvitedEmail": "{email} ကို အသုံးပြုပါ",
+    "seatInviteContinueAnyway": "မည်သို့ပင်ဖြစ်စေ ဆက်လုပ်ပါ"
 }

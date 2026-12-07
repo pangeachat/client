@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-03 15:28:29.527380",
+    "@@last_modified": "2026-12-07 09:07:20.900872",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10157,5 +10157,10 @@
     "graduatedFromCourse": "Has acabat {course}",
     "graduatedYouKeep": "Conserves el teu nivell, les estrelles i el vocabulari. Encara pots llegir els xats d'aquest curs.",
     "graduatedYouCanNow": "Ara pots unir-te a cursos publicats i canviar la teva configuració.",
-    "graduatedNextCanDo": "Ves al teu següent {canDo}"
+    "graduatedNextCanDo": "Ves al teu següent {canDo}",
+    "seatInviteOtherEmailTitle": "No utilitzes {email}?",
+    "seatInviteAppleApprovalNote": "Si amagues el teu correu electrònic amb Apple, el teu professor haurà d'aprovar-lo.",
+    "seatInviteOtherEmailApprovalMessage": "Et podràs unir al curs, però el teu professor haurà d'aprovar aquesta adreça.",
+    "seatInviteUseInvitedEmail": "Utilitza {email}",
+    "seatInviteContinueAnyway": "Continua igualment"
 }

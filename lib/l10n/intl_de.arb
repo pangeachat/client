@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-03 15:28:30.277635",
+    "@@last_modified": "2026-12-07 09:07:21.658751",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10017,5 +10017,10 @@
     "graduatedFromCourse": "Du hast {course} abgeschlossen",
     "graduatedYouKeep": "Du behältst dein Level, deine Sterne und deinen Wortschatz. Die Chats dieses Kurses kannst du weiterhin lesen.",
     "graduatedYouCanNow": "Du kannst jetzt öffentlichen Kursen beitreten und deine eigenen Einstellungen ändern.",
-    "graduatedNextCanDo": "Weiter zu deinem nächsten {canDo}"
+    "graduatedNextCanDo": "Weiter zu deinem nächsten {canDo}",
+    "seatInviteOtherEmailTitle": "{email} nicht verwenden?",
+    "seatInviteAppleApprovalNote": "Wenn du deine E-Mail-Adresse bei Apple verbirgst, muss dein Lehrer sie genehmigen.",
+    "seatInviteOtherEmailApprovalMessage": "Du nimmst trotzdem am Kurs teil, aber dein Lehrer muss diese Adresse genehmigen.",
+    "seatInviteUseInvitedEmail": "{email} verwenden",
+    "seatInviteContinueAnyway": "Trotzdem fortfahren"
 }

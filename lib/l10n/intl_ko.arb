@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-03 15:28:41.346216",
+    "@@last_modified": "2026-12-07 09:07:25.682647",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10223,5 +10223,10 @@
     "graduatedFromCourse": "{course} 과정을 수료했어요",
     "graduatedYouKeep": "레벨, 별, 어휘는 그대로 유지돼요. 이 과정의 채팅도 계속 읽을 수 있어요.",
     "graduatedYouCanNow": "이제 공개 과정에 참여하고 내 설정을 직접 바꿀 수 있어요.",
-    "graduatedNextCanDo": "다음 {canDo}(으)로 이동"
+    "graduatedNextCanDo": "다음 {canDo}(으)로 이동",
+    "seatInviteOtherEmailTitle": "{email} 대신 다른 주소를 사용하시나요?",
+    "seatInviteAppleApprovalNote": "Apple로 이메일을 숨기면 선생님의 승인이 필요합니다.",
+    "seatInviteOtherEmailApprovalMessage": "코스에는 참여할 수 있지만, 선생님이 이 주소를 승인해야 합니다.",
+    "seatInviteUseInvitedEmail": "{email} 사용",
+    "seatInviteContinueAnyway": "그래도 계속하기"
 }

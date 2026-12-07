@@ -3071,7 +3071,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-03 15:28:38.708947",
+    "@@last_modified": "2026-12-07 09:07:24.800750",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10659,5 +10659,10 @@
     "graduatedFromCourse": "Tu ha finit {course}",
     "graduatedYouKeep": "Tu conserva tui nivelle, tui stelles e tui vocabularium. Tu posse ancor leer li chats de ti curse.",
     "graduatedYouCanNow": "Nu tu posse adherer a cursus publicat e changear tui proprie parametres.",
-    "graduatedNextCanDo": "Ear a tui proxim {canDo}"
+    "graduatedNextCanDo": "Ear a tui proxim {canDo}",
+    "seatInviteOtherEmailTitle": "Not using {email}?",
+    "seatInviteAppleApprovalNote": "If you hide your email with Apple, your teacher will need to approve it.",
+    "seatInviteOtherEmailApprovalMessage": "You'll still join the course, but your teacher will need to approve this address.",
+    "seatInviteUseInvitedEmail": "Use {email}",
+    "seatInviteContinueAnyway": "Continue anyway"
 }

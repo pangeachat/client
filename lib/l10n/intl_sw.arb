@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-03 15:28:54.529886",
+    "@@last_modified": "2026-12-07 09:07:31.289186",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2555,5 +2555,10 @@
     "graduatedFromCourse": "Umehitimu kutoka {course}",
     "graduatedYouKeep": "Unabaki na kiwango chako, nyota zako na msamiati wako. Bado unaweza kusoma gumzo za kozi hii.",
     "graduatedYouCanNow": "Sasa unaweza kujiunga na kozi zilizoorodheshwa na kubadilisha mipangilio yako mwenyewe.",
-    "graduatedNextCanDo": "Nenda kwenye {canDo} yako inayofuata"
+    "graduatedNextCanDo": "Nenda kwenye {canDo} yako inayofuata",
+    "seatInviteOtherEmailTitle": "Hutumi {email}?",
+    "seatInviteAppleApprovalNote": "Ukificha barua pepe yako na Apple, mwalimu wako atahitaji kuidhinisha.",
+    "seatInviteOtherEmailApprovalMessage": "Bado utajiunga na kozi, lakini mwalimu wako atahitaji kuidhinisha anwani hii.",
+    "seatInviteUseInvitedEmail": "Tumia {email}",
+    "seatInviteContinueAnyway": "Endelea tu"
 }

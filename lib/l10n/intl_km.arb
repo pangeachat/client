@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-12-03 15:28:40.001549",
+    "@@last_modified": "2026-12-07 09:07:26.000776",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -2555,5 +2555,10 @@
     "graduatedFromCourse": "អ្នកបានបញ្ចប់ {course}",
     "graduatedYouKeep": "អ្នករក្សាកម្រិត ផ្កាយ និងវាក្យសព្ទរបស់អ្នក។ អ្នកនៅតែអាចអានការជជែករបស់វគ្គសិក្សានេះបាន។",
     "graduatedYouCanNow": "ឥឡូវនេះ អ្នកអាចចូលរួមវគ្គសិក្សាដែលបានចុះបញ្ជី និងផ្លាស់ប្ដូរការកំណត់ផ្ទាល់ខ្លួនរបស់អ្នកបាន។",
-    "graduatedNextCanDo": "ទៅកាន់ {canDo} បន្ទាប់របស់អ្នក"
+    "graduatedNextCanDo": "ទៅកាន់ {canDo} បន្ទាប់របស់អ្នក",
+    "seatInviteOtherEmailTitle": "មិនប្រើ {email} មែនទេ?",
+    "seatInviteAppleApprovalNote": "ប្រសិនបើអ្នកលាក់អ៊ីមែលរបស់អ្នកជាមួយ Apple នោះគ្រូរបស់អ្នកនឹងត្រូវអនុម័តវា។",
+    "seatInviteOtherEmailApprovalMessage": "អ្នកនឹងនៅតែចូលរួមវគ្គសិក្សា ប៉ុន្តែគ្រូរបស់អ្នកនឹងត្រូវអនុម័តអាសយដ្ឋាននេះ។",
+    "seatInviteUseInvitedEmail": "ប្រើ {email}",
+    "seatInviteContinueAnyway": "បន្តទៅមុខទៀត"
 }

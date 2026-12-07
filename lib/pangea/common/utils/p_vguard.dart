@@ -1,8 +1,11 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
+import 'package:universal_html/html.dart' as html;
 
 import 'package:fluffychat/features/dm_invite/dm_invite_controller.dart';
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
@@ -82,6 +85,16 @@ class PAuthGaurd {
       PendingClaimsFlow.signalPending();
     }
     return location;
+  }
+
+  /// [stashInvitation] for the link that opened the web app, before analytics
+  /// and error reporting start: both report the page's address, and an
+  /// invitation's id is enough to look up the invited email address.
+  static Future<void> stashInvitationAtStart() async {
+    if (!kIsWeb || PRoutes.locationWithoutInvitation(Uri.base) == null) return;
+    await GetStorage.init('class_storage');
+    final location = await stashInvitation(Uri.base);
+    html.window.history.replaceState(null, '', location);
   }
 
   /// The DM invite link's redirect (`/invite_user/:userID`, #8436) — the one

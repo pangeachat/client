@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-03 15:28:35.763747",
+    "@@last_modified": "2026-12-07 09:07:23.582642",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10941,5 +10941,10 @@
     "graduatedFromCourse": "סיימת את {course}",
     "graduatedYouKeep": "הרמה, הכוכבים ואוצר המילים שלך נשארים אצלך. עדיין אפשר לקרוא את הצ'אטים של הקורס הזה.",
     "graduatedYouCanNow": "עכשיו אפשר להצטרף לקורסים ציבוריים ולשנות את ההגדרות שלך.",
-    "graduatedNextCanDo": "מעבר ל-{canDo} הבא שלך"
+    "graduatedNextCanDo": "מעבר ל-{canDo} הבא שלך",
+    "seatInviteOtherEmailTitle": "לא משתמשים ב-{email}?",
+    "seatInviteAppleApprovalNote": "אם תסתיר את המייל שלך מ-Apple, המורה שלך יצטרך לאשר אותו.",
+    "seatInviteOtherEmailApprovalMessage": "עדיין תצטרף לקורס, אבל המורה שלך יצטרך לאשר את הכתובת הזו.",
+    "seatInviteUseInvitedEmail": "השתמש ב-{email}",
+    "seatInviteContinueAnyway": "המשך בכל זאת"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-03 15:28:45.192810",
+    "@@last_modified": "2026-12-07 09:07:27.143611",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2555,5 +2555,10 @@
     "graduatedFromCourse": "Го завршивте {course}",
     "graduatedYouKeep": "Ги задржувате вашето ниво, ѕвездите и вокабуларот. Сè уште можете да ги читате разговорите на овој курс.",
     "graduatedYouCanNow": "Сега можете да се приклучувате на јавни курсеви и да ги менувате вашите поставки.",
-    "graduatedNextCanDo": "Оди на следниот {canDo}"
+    "graduatedNextCanDo": "Оди на следниот {canDo}",
+    "seatInviteOtherEmailTitle": "Не користите {email}?",
+    "seatInviteAppleApprovalNote": "Ако ја скриете вашата е-пошта со Apple, вашиот наставник ќе треба да ја одобри.",
+    "seatInviteOtherEmailApprovalMessage": "Сепак ќе се приклучите на курсот, но вашиот наставник ќе треба да ја одобри оваа адреса.",
+    "seatInviteUseInvitedEmail": "Користи {email}",
+    "seatInviteContinueAnyway": "Продолжи сепак"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-03 15:28:37.600252",
+    "@@last_modified": "2026-12-07 09:07:24.149590",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2555,5 +2555,10 @@
     "graduatedFromCourse": "Koj tau kawm tiav ntawm {course}",
     "graduatedYouKeep": "Koj tseem khaws tau koj qib, koj cov hnub qub thiab koj cov lus. Koj tseem nyeem tau cov kev sib tham ntawm chav kawm no.",
     "graduatedYouCanNow": "Tam sim no koj koom tau cov chav kawm uas muaj npe thiab hloov tau koj tus kheej cov chaw teeb tsa.",
-    "graduatedNextCanDo": "Mus rau koj qhov {canDo} tom ntej"
+    "graduatedNextCanDo": "Mus rau koj qhov {canDo} tom ntej",
+    "seatInviteOtherEmailTitle": "Tsis siv {email}?",
+    "seatInviteAppleApprovalNote": "Yog koj zais koj tus email nrog Apple, koj tus xibfwb yuav tsum tau pom zoo.",
+    "seatInviteOtherEmailApprovalMessage": "Koj tseem yuav koom nrog chav kawm, tiam sis koj tus xibfwb yuav tsum tau pom zoo tus email no.",
+    "seatInviteUseInvitedEmail": "Siv {email}",
+    "seatInviteContinueAnyway": "Mus ntxiv"
 }

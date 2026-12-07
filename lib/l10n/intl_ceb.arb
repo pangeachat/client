@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-03 15:28:31.799045",
+    "@@last_modified": "2026-12-07 09:07:21.262217",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2555,5 +2555,10 @@
     "graduatedFromCourse": "Nakagradwar ka sa {course}",
     "graduatedYouKeep": "Imo gihapon ang imong lebel, mga bituon ug bokabularyo. Mabasa pa nimo ang mga chat niini nga kurso.",
     "graduatedYouCanNow": "Mahimo ka na karong moapil sa nalista nga mga kurso ug usbon ang imong kaugalingong mga setting.",
-    "graduatedNextCanDo": "Adto sa imong sunod nga {canDo}"
+    "graduatedNextCanDo": "Adto sa imong sunod nga {canDo}",
+    "seatInviteOtherEmailTitle": "Wala gigamit ang {email}?",
+    "seatInviteAppleApprovalNote": "Kung itago nimo ang imong email sa Apple, kinahanglan kini aprobahan sa imong magtutudlo.",
+    "seatInviteOtherEmailApprovalMessage": "Makasulod ka gihapon sa kurso, apan kinahanglan aprobahan sa imong magtutudlo kining adres.",
+    "seatInviteUseInvitedEmail": "Gamita ang {email}",
+    "seatInviteContinueAnyway": "Padayon gihapon"
 }

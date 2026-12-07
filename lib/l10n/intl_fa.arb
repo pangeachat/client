@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-03 15:28:32.497079",
+    "@@last_modified": "2026-12-07 09:07:22.083655",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10118,5 +10118,10 @@
     "graduatedFromCourse": "از {course} فارغ‌التحصیل شدید",
     "graduatedYouKeep": "سطح، ستاره‌ها و واژگانتان برای شما می‌ماند. هنوز می‌توانید گفتگوهای این دوره را بخوانید.",
     "graduatedYouCanNow": "اکنون می‌توانید به دوره‌های فهرست‌شده بپیوندید و تنظیمات خودتان را تغییر دهید.",
-    "graduatedNextCanDo": "رفتن به {canDo} بعدی"
+    "graduatedNextCanDo": "رفتن به {canDo} بعدی",
+    "seatInviteOtherEmailTitle": "از {email} استفاده نمی‌کنید؟",
+    "seatInviteAppleApprovalNote": "اگر ایمیل خود را با اپل پنهان کنید، معلم شما باید آن را تأیید کند.",
+    "seatInviteOtherEmailApprovalMessage": "شما همچنان به دوره ملحق خواهید شد، اما معلم شما باید این آدرس را تأیید کند.",
+    "seatInviteUseInvitedEmail": "استفاده از {email}",
+    "seatInviteContinueAnyway": "به هر حال ادامه بده"
 }

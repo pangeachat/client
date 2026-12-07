@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-03 15:28:54.359080",
+    "@@last_modified": "2026-12-07 09:07:31.414052",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2555,5 +2555,10 @@
     "graduatedFromCourse": "O qetile {course}",
     "graduatedYouKeep": "O boloka boemo ba hao, dinaledi le mantswe a hao. O sa ntse o ka bala dipuisano tsa thuto ena.",
     "graduatedYouCanNow": "Jwale o ka kenela dithuto tse thathamisitsweng mme wa fetola disetting tsa hao.",
-    "graduatedNextCanDo": "Eya ho {canDo} ya hao e latelang"
+    "graduatedNextCanDo": "Eya ho {canDo} ya hao e latelang",
+    "seatInviteOtherEmailTitle": "Ha o sebedise {email}?",
+    "seatInviteAppleApprovalNote": "Haeba o pata imeile ya hao ka Apple, tichere ya hao e tla hloka ho e dumella.",
+    "seatInviteOtherEmailApprovalMessage": "O ntse o tla kenela thupelo, empa tichere ya hao e tla hloka ho dumella aterese ena.",
+    "seatInviteUseInvitedEmail": "Sebelisa {email}",
+    "seatInviteContinueAnyway": "Tswela pele feela"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-03 15:28:49.614592",
+    "@@last_modified": "2026-12-07 09:07:28.693194",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2555,5 +2555,10 @@
     "graduatedFromCourse": "Mwamaliza maphunziro a {course}",
     "graduatedYouKeep": "Mumasunga mlingo wanu, nyenyezi zanu ndi mawu anu. Mukhozabe kuwerenga macheza a maphunziro awa.",
     "graduatedYouCanNow": "Tsopano mutha kulowa nawo maphunziro omwe alembedwa ndikusintha makonda anu.",
-    "graduatedNextCanDo": "Pitani ku {canDo} yanu yotsatira"
+    "graduatedNextCanDo": "Pitani ku {canDo} yanu yotsatira",
+    "seatInviteOtherEmailTitle": "Osagwiritsa ntchito {email}?",
+    "seatInviteAppleApprovalNote": "Ngati mubisa imelo yanu ndi Apple, mphunzitsi wanu adzafunika kuivomereza.",
+    "seatInviteOtherEmailApprovalMessage": "Mudzalowabe mu kosi, koma mphunzitsi wanu adzafunika kuvomereza adilesi iyi.",
+    "seatInviteUseInvitedEmail": "Gwiritsani ntchito {email}",
+    "seatInviteContinueAnyway": "Pitirizani basi"
 }

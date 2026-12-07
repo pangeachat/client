@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-03 15:28:45.943173",
+    "@@last_modified": "2026-12-07 09:07:27.697765",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2555,5 +2555,10 @@
     "graduatedFromCourse": "Та {course}-ийг төгслөө",
     "graduatedYouKeep": "Таны түвшин, од, үгсийн сан хэвээр үлдэнэ. Энэ хичээлийн чатыг одоо ч уншиж болно.",
     "graduatedYouCanNow": "Одоо та жагсаалтад байгаа хичээлүүдэд нэгдэж, өөрийн тохиргоогоо өөрчилж болно.",
-    "graduatedNextCanDo": "Дараагийн {canDo} руу шилжих"
+    "graduatedNextCanDo": "Дараагийн {canDo} руу шилжих",
+    "seatInviteOtherEmailTitle": "{email} хаягийг ашиглахгүй байна уу?",
+    "seatInviteAppleApprovalNote": "Хэрэв та Apple-аар имэйлээ нуувал, багш тань үүнийг зөвшөөрөх шаардлагатай болно.",
+    "seatInviteOtherEmailApprovalMessage": "Та хичээлд нэгдэх боловч, багш тань энэ хаягийг зөвшөөрөх шаардлагатай болно.",
+    "seatInviteUseInvitedEmail": "{email} хаягийг ашиглах",
+    "seatInviteContinueAnyway": "Ямартай ч үргэлжлүүлэх"
 }

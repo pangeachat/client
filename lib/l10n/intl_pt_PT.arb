@@ -2541,7 +2541,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-03 15:28:49.631384",
+    "@@last_modified": "2026-12-07 09:07:29.666065",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10944,5 +10944,10 @@
     "graduatedFromCourse": "Concluíste {course}",
     "graduatedYouKeep": "Manténs o teu nível, as tuas estrelas e o teu vocabulário. Ainda podes ler os chats deste curso.",
     "graduatedYouCanNow": "Agora podes aderir a cursos públicos e alterar as tuas próprias definições.",
-    "graduatedNextCanDo": "Ir para o teu próximo {canDo}"
+    "graduatedNextCanDo": "Ir para o teu próximo {canDo}",
+    "seatInviteOtherEmailTitle": "Não está a usar {email}?",
+    "seatInviteAppleApprovalNote": "Se ocultar o seu e-mail com a Apple, o seu professor terá de o aprovar.",
+    "seatInviteOtherEmailApprovalMessage": "Continuará a participar no curso, mas o seu professor terá de aprovar este endereço.",
+    "seatInviteUseInvitedEmail": "Usar {email}",
+    "seatInviteContinueAnyway": "Continuar mesmo assim"
 }

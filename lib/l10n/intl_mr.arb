@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-03 15:28:45.203554",
+    "@@last_modified": "2026-12-07 09:07:27.262716",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2555,5 +2555,10 @@
     "graduatedFromCourse": "तुम्ही {course} पूर्ण केला आहे",
     "graduatedYouKeep": "तुमची पातळी, तारे आणि शब्दसंग्रह तुमच्याकडेच राहतील. तुम्ही अजूनही या कोर्सचे चॅट वाचू शकता.",
     "graduatedYouCanNow": "आता तुम्ही सूचीतील कोर्समध्ये सामील होऊ शकता आणि स्वतःची सेटिंग्ज बदलू शकता.",
-    "graduatedNextCanDo": "तुमच्या पुढील {canDo} वर जा"
+    "graduatedNextCanDo": "तुमच्या पुढील {canDo} वर जा",
+    "seatInviteOtherEmailTitle": "{email} वापरत नाही?",
+    "seatInviteAppleApprovalNote": "तुम्ही Apple सह तुमचा ईमेल लपवल्यास, तुमच्या शिक्षकांना तो मंजूर करावा लागेल.",
+    "seatInviteOtherEmailApprovalMessage": "तुम्ही कोर्समध्ये सामील व्हाल, परंतु तुमच्या शिक्षकांना हा पत्ता मंजूर करावा लागेल.",
+    "seatInviteUseInvitedEmail": "{email} वापरा",
+    "seatInviteContinueAnyway": "तरीही सुरू ठेवा"
 }

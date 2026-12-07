@@ -2897,7 +2897,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-03 15:28:30.313535",
+    "@@last_modified": "2026-12-07 09:07:21.221640",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9642,5 +9642,10 @@
     "graduatedFromCourse": "ཁྱེད་ཀྱིས་{course}ནས་ཐོན་ཟིན།",
     "graduatedYouKeep": "ཁྱེད་ཀྱི་རིམ་པ་དང་སྐར་མ། ཚིག་མཛོད་བཅས་ཉར་ཚགས་བྱེད། ཁྱེད་ཀྱིས་སློབ་ཚན་འདིའི་གླེང་མོལ་ད་དུང་ཀློག་ཐུབ།",
     "graduatedYouCanNow": "ད་ཁྱེད་ཀྱིས་ཐོ་འགོད་བྱས་པའི་སློབ་ཚན་ལ་ཞུགས་པ་དང་རང་གི་སྒྲིག་འགོད་བསྒྱུར་ཐུབ།",
-    "graduatedNextCanDo": "ཁྱེད་ཀྱི་{canDo}རྗེས་མར་འགྲོ།"
+    "graduatedNextCanDo": "ཁྱེད་ཀྱི་{canDo}རྗེས་མར་འགྲོ།",
+    "seatInviteOtherEmailTitle": "{email}བེད་སྤྱོད་བྱེད་ཀྱི་མེད་དམ།",
+    "seatInviteAppleApprovalNote": "གལ་ཏེ་ཁྱེད་ཀྱིས་ཨེ་ཕཱལ་བརྒྱུད་ནས་ཁྱེད་ཀྱི་གློག་འཕྲིན་སྦས་ཡོད་ན། ཁྱེད་ཀྱི་དགེ་རྒན་གྱིས་དེ་ལ་ཆོག་མཆན་སྤྲོད་དགོས།",
+    "seatInviteOtherEmailApprovalMessage": "ཁྱེད་ད་དུང་སློབ་ཚན་ནང་ཞུགས་ཐུབ་ཀྱི་རེད། འོན་ཀྱང་ཁྱེད་ཀྱི་དགེ་རྒན་གྱིས་གློག་འཕྲིན་ཁ་བྱང་འདི་ལ་ཆོག་མཆན་སྤྲོད་དགོས།",
+    "seatInviteUseInvitedEmail": "{email}བེད་སྤྱོད་གནང་།",
+    "seatInviteContinueAnyway": "གང་ལྟར་མུ་མཐུད་གནང་།"
 }
