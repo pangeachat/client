@@ -10520,7 +10520,7 @@
     "endActivityGoalsLeftTitle": "Avsluta aktiviteten?",
     "endActivityGoalsLeftMessage": "Vissa av dina mål är inte markerade som klara.",
     "endActivityFinishedAllGoals": "Jag klarade alla mina mål",
-    "endActivityJustEnd": "Avsluta bara",
+    "endActivityJustEnd": "Avsluta ändå",
     "endActivityClaimFailed": "Vi kunde inte skicka att du klarade dina mål.",
     "emptyCoursePlan": "Den här kursen har inga aktiviteter än",
     "practiceChooseAType": "Välj en övningstyp att börja med",

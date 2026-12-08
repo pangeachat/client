@@ -10198,7 +10198,7 @@
     "endActivityGoalsLeftTitle": "활동을 종료할까요?",
     "endActivityGoalsLeftMessage": "일부 목표가 완료로 표시되지 않았습니다.",
     "endActivityFinishedAllGoals": "모든 목표를 완료했어요",
-    "endActivityJustEnd": "그냥 종료하기",
+    "endActivityJustEnd": "그래도 종료",
     "endActivityClaimFailed": "목표 완료 정보를 보낼 수 없었습니다.",
     "emptyCoursePlan": "이 과정에는 아직 활동이 없습니다",
     "practiceChooseAType": "시작할 연습 유형을 선택하세요",

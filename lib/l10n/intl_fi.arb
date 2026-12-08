@@ -10042,7 +10042,7 @@
     "endActivityGoalsLeftTitle": "Lopetetaanko harjoitus?",
     "endActivityGoalsLeftMessage": "Kaikkia tavoitteita ei ole merkitty tehdyiksi.",
     "endActivityFinishedAllGoals": "Sain kaikki tavoitteet valmiiksi",
-    "endActivityJustEnd": "Lopeta vain",
+    "endActivityJustEnd": "Lopeta silti",
     "endActivityClaimFailed": "Emme voineet lähettää tietoa tavoitteiden suorittamisesta.",
     "emptyCoursePlan": "Tällä kurssilla ei ole vielä tehtäviä",
     "practiceChooseAType": "Valitse harjoitustyyppi aloittaaksesi",

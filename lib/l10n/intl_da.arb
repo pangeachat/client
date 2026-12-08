@@ -10922,7 +10922,7 @@
     "endActivityGoalsLeftTitle": "Afslut aktiviteten?",
     "endActivityGoalsLeftMessage": "Nogle af dine mål er ikke markeret som færdige.",
     "endActivityFinishedAllGoals": "Jeg har nået alle mine mål",
-    "endActivityJustEnd": "Bare afslut den",
+    "endActivityJustEnd": "Afslut alligevel",
     "endActivityClaimFailed": "Vi kunne ikke sende, at du har nået dine mål.",
     "emptyCoursePlan": "Dette kursus har ingen aktiviteter endnu",
     "practiceChooseAType": "Vælg en øvelsestype for at starte",
