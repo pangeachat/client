@@ -85,6 +85,11 @@ Future<List<TranscriptSegment>> transcribeRecordingPcm(
   /// recording-based half is spent: the result is an empty list -- never a
   /// partial half -- and the live half stands.
   bool Function()? overBudget,
+
+  /// Told this recording's speaking time ([spokenMsOf] over its word timings,
+  /// on the recording's own timeline) just before the segments are returned;
+  /// not called when the result is empty for a failure or the budget.
+  void Function(int? spokenMs)? onSpokenMs,
 }) async {
   try {
     // Downsample only the STT copy, and only for mono (every recording here is
@@ -136,11 +141,16 @@ Future<List<TranscriptSegment>> transcribeRecordingPcm(
         Logs().i('Recording-based call transcription skipped: over budget');
         return const [];
       }
-      return buildRecordingSegments(
-        await transcribePiece(sttPcm),
-        startedAtMs,
-        durationMs,
+      final response = await transcribePiece(sttPcm);
+      onSpokenMs?.call(
+        response.hasUsableTranscript
+            ? spokenMsOf(
+                response.transcript.wordTimings ?? const [],
+                withinMs: durationMs,
+              )
+            : null,
       );
+      return buildRecordingSegments(response, startedAtMs, durationMs);
     }
 
     // A long call: transcribe it in cap-sized pieces and merge their word
@@ -196,6 +206,7 @@ Future<List<TranscriptSegment>> transcribeRecordingPcm(
       }
       texts.add(transcript.text);
     }
+    onSpokenMs?.call(spokenMsOf(merged, withinMs: durationMs));
     return buildRecordingSegmentsFromTimings(
       merged,
       texts.join(' '),

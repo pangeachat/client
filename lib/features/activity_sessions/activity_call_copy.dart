@@ -61,6 +61,17 @@ class ActivityCallCopy {
     },
   };
 
+  /// How long the learner spoke on the call this personal copy is of, or
+  /// null when the copy does not say (an older client, no timed words, or a
+  /// merged or bot copy).
+  static int? spokenMsOf(Map<String, dynamic> content) {
+    final m = content[marker];
+    if (m is! Map || isMergedCopy(content) || isSpokenInTurns(content)) {
+      return null;
+    }
+    return CallTranscriptContent.usableSpokenMs(m['spoken_ms']);
+  }
+
   /// The most bytes a copy's content may take. A Matrix event is capped at
   /// about 64 KB with its envelope; this leaves room for it.
   static const maxContentBytes = 56000;
@@ -221,6 +232,9 @@ class ActivityCallCopy {
           'started_at_ms': startedAtMs,
           'segments': segments,
           'outcome': outcome,
+          // How long this learner spoke on the call, from their own half's
+          // word timings; the partner's device credits it as listening.
+          'spoken_ms': ?half?.spokenMs,
         },
       };
     }

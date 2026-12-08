@@ -221,12 +221,17 @@ class DosageAudioSignals {
     required String? accessToken,
     DateTime? endedAt,
     DosageAudioBuffer? buffer,
+
+    /// A fixed id for a playback that may be recorded more than once for one
+    /// source (see [DosageSignalIdentity.uuidV4From]); a fresh random id when
+    /// null, which is every live playback.
+    String? playbackId,
   }) {
     try {
       if (roomId != null && roomId.isEmpty) return;
       if (elapsed <= Duration.zero) return;
       final event = DosageAudioEvent.fromPlayback(
-        playbackId: DosageSignalIdentity.uuidV4(),
+        playbackId: playbackId ?? DosageSignalIdentity.uuidV4(),
         roomId: roomId,
         category: category,
         elapsed: elapsed,

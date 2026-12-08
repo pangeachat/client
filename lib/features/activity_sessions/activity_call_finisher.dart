@@ -18,6 +18,9 @@ import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/bot_call/bot_call_controller.dart';
 import 'package:fluffychat/features/bot_call/bot_call_recording.dart';
 import 'package:fluffychat/features/bot_call/bot_call_session.dart';
+import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
+import 'package:fluffychat/features/dosage/dosage_audio_signals.dart';
+import 'package:fluffychat/features/dosage/dosage_signal_identity.dart';
 import 'package:fluffychat/features/languages/language_constants.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/calls/active_call.dart';
@@ -240,6 +243,14 @@ class ActivityCallFinisher {
   final Map<String, DateTime> _lastCopyFailure = {};
   final Map<String, DateTime> _lastMergedCheck = {};
 
+  /// The partner copies already credited as listening, by event id, and the
+  /// friend calls whose partner's copy has arrived, in this process. Memory
+  /// only: after a restart a record waits for its partner's copy again until
+  /// [mergedCopyGivenUpAfter], and a copy seen again carries the same derived
+  /// playback id, so the server keeps it once.
+  final Set<String> _heardCopies = {};
+  final Set<String> _partnerHeard = {};
+
   /// Set when a call's copy has landed in this pass: the call is over and
   /// its words credited, so the pass ends with one upload.
   bool _uploadDue = false;
@@ -280,6 +291,11 @@ class ActivityCallFinisher {
   void start() {
     _byClient[client] = this;
     _syncSub = client.onSync.stream.listen((update) {
+      if (_loaded) {
+        _hearPartners(update);
+      } else {
+        unawaited(_loadForInput().then((_) => _hearPartners(update)));
+      }
       if (_records.isEmpty &&
           _intents.isEmpty &&
           _unremovedRecords.isEmpty &&
@@ -1482,6 +1498,58 @@ class ActivityCallFinisher {
     };
   }
 
+  /// Credits the learner, once per copy, with listening equal to the time
+  /// their partner spoke on a friend call, read from the partner's own call
+  /// copy arriving in the session room (its marker's `spoken_ms`). Speaking
+  /// is not touched: it stays the call's connected time.
+  void _hearPartners(SyncUpdate update) {
+    final join = update.rooms?.join;
+    if (_disposed || join == null || join.isEmpty) return;
+    for (final record in _records.values) {
+      final key = record.callKey;
+      if (record.bot != null || key == null) continue;
+      final events = join[record.sessionRoomId]?.timeline?.events;
+      if (events == null) continue;
+      for (final event in events) {
+        if (event.type != EventTypes.Message ||
+            event.senderId == record.owner) {
+          continue;
+        }
+        final marker = event.content[ActivityCallCopy.marker];
+        if (marker is! Map ||
+            marker['call_key'] != key ||
+            ActivityCallCopy.isMergedCopy(event.content)) {
+          continue;
+        }
+        // The partner's copy is in, said or not: nothing more to wait for.
+        _partnerHeard.add(record.id);
+        final spokenMs = ActivityCallCopy.spokenMsOf(event.content);
+        if (spokenMs == null || spokenMs <= 0) continue;
+        if (!_heardCopies.add(event.eventId)) continue;
+        DosageAudioSignals.recordPlayback(
+          category: DosageListeningCategory.callRecording,
+          roomId: record.sessionRoomId,
+          elapsed: Duration(milliseconds: spokenMs),
+          userId: client.userID,
+          accessToken: client.accessToken,
+          playbackId: DosageSignalIdentity.uuidV4From(event.eventId),
+        );
+      }
+    }
+  }
+
+  /// Whether [record] is a friend call still waiting for the partner's copy,
+  /// which credits its listening ([_hearPartners]): kept no longer than
+  /// [mergedCopyGivenUpAfter] after the call, the most a call's record is kept
+  /// for its merged copy.
+  bool _partnerPending(ActivityCallRecord record) =>
+      record.bot == null &&
+      record.answered &&
+      record.callKey != null &&
+      !_partnerHeard.contains(record.id) &&
+      _now().millisecondsSinceEpoch - record.startedAtMs <
+          mergedCopyGivenUpAfter.inMilliseconds;
+
   /// Whether [record]'s call is copied and its merged copy not yet settled.
   bool _mergedPending(ActivityCallRecord record) =>
       record.bot == null &&
@@ -1604,12 +1672,16 @@ class ActivityCallFinisher {
   Future<void> _forget(String session, {bool keepUncopied = false}) async {
     for (final record in _recordsOf(session).toList()) {
       if (_live.containsKey(record.id)) continue;
-      if (keepUncopied && (!record.settled || _mergedPending(record))) {
+      if (keepUncopied &&
+          (!record.settled ||
+              _mergedPending(record) ||
+              _partnerPending(record))) {
         continue;
       }
       _records.remove(record.id);
       _lastCopyFailure.remove(record.id);
       _lastMergedCheck.remove(record.id);
+      _partnerHeard.remove(record.id);
       _dropBotMemory(record.id);
       _endedAt.remove(record.id);
       await _removeRecord(record.id, session);

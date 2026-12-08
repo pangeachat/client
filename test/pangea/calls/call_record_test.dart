@@ -90,6 +90,9 @@ void main() {
   /// transcript-first order when it is off.
   late List<String> callOrder;
 
+  /// The speaking time each landed publish carried.
+  late List<int?> publishedSpokenMs;
+
   setUp(() {
     written = [];
     txids = [];
@@ -98,6 +101,7 @@ void main() {
     publishAttempts = [];
     audioPublishCalls = [];
     callOrder = [];
+    publishedSpokenMs = [];
   });
 
   Future<CallTranscriptSink> sinkWith(
@@ -131,12 +135,16 @@ void main() {
     /// the two publishes. Null (the default) is the feature OFF -- the live
     /// transcript half, published first, exactly as before.
     List<TranscriptSegment>? recordingSegments,
+    int? recordingSpokenMs,
   }) => CallRecord(
     roomId: '!r:server',
     transcripts: transcripts,
     recordingSegments: recordingSegments == null
         ? null
         : () => recordingSegments,
+    recordingSpokenMs: recordingSegments == null
+        ? null
+        : () => recordingSpokenMs,
     sendEvent: (content, txid) async {
       txids.add(txid);
       if (writeError != null) throw writeError;
@@ -160,6 +168,7 @@ void main() {
             required bool captureRefused,
             required bool drainComplete,
             String? langCode,
+            int? spokenMs,
           }) async {
             callOrder.add('transcript');
             publishAttempts.add(segments.map((s) => s.text).toList());
@@ -167,6 +176,7 @@ void main() {
             if (publishAttempts.length <= publishFailures) {
               throw Exception('transient');
             }
+            publishedSpokenMs.add(spokenMs);
             published.add((
               callKey: callKey,
               segments: segments.length,
@@ -330,6 +340,7 @@ void main() {
               required bool captureRefused,
               required bool drainComplete,
               String? langCode,
+              int? spokenMs,
             }) async {
               attempts++;
               if (attempts <= 3) throw StateError('a transient network blip');
@@ -767,6 +778,32 @@ void main() {
         expect(publishAttempts.single, ['spoken from the whole recording']);
       },
     );
+
+    // A half's speaking time describes the words it carries: the recording's
+    // when published from the recording, the live chunks' otherwise.
+    test('the half carries the speaking time of the transcription its words '
+        'came from', () async {
+      final fromRec = record(
+        await sinkWith(() => spokenWord('hola', timed: true)),
+        withPublisher: true,
+        withAudioPublisher: true,
+        recordingSegments: fromRecording(),
+        recordingSpokenMs: 4200,
+      );
+      await fromRec.finish(duration: kDur, video: false, callKey: '\$anchor');
+      expect(publishedSpokenMs, [4200]);
+
+      final live = record(
+        await sinkWith(() => spokenWord('hola', timed: true)),
+        withPublisher: true,
+        withAudioPublisher: true,
+        recordingSegments: const <TranscriptSegment>[],
+        recordingSpokenMs: 4200,
+      );
+      await live.finish(duration: kDur, video: false, callKey: '\$anchor');
+      // The live chunk's one timed word, 0 to 100 ms.
+      expect(publishedSpokenMs, [4200, 100]);
+    });
 
     // Long enough to be trimmed, and with nothing in it: the sink suppresses
     // it without asking the transcriber.
@@ -1422,6 +1459,7 @@ void main() {
               required bool captureRefused,
               required bool drainComplete,
               String? langCode,
+              int? spokenMs,
             }) async {
               seen.add(segments.single.text);
               if (++attempts < 3) throw StateError('a transient blip');

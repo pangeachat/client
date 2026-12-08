@@ -85,6 +85,11 @@ Future<bool> writeCallTranscript({
   required bool drainComplete,
   String? langCode,
 
+  /// How long this device's own speaker spoke, from the word timings of the
+  /// transcription the segments came from. Null writes nothing; a peer half
+  /// (the whole-call transcriber's) never passes it.
+  int? spokenMs,
+
   /// The same-sender devices this half's stretch continued from / was handed
   /// over to, when the learner moved the call (client#9173). Fixed for the
   /// whole publish, like every other part of the half's identity.
@@ -155,6 +160,7 @@ Future<bool> writeCallTranscript({
           reason: reason != null && reason.writtenOnHalf ? reason : null,
         ),
         langCode: langCode,
+        spokenMs: spokenMs,
         deviceId: deviceId,
         continuedFrom: continuedFrom,
         handedOverTo: handedOverTo,

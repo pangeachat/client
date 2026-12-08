@@ -77,8 +77,9 @@ enum DosageListeningCategory {
 
   /// Listening to a call: a saved call played back, in the call's transcript
   /// (either side's recording or the merged whole), and live listening on a
-  /// Hard activity call, credited once at the call's end as the other side's
-  /// spoken time (for now a call with Pangea Bot; a friend call is not yet).
+  /// Hard activity call, credited once as the other side's spoken time: a
+  /// call with Pangea Bot at its end, a friend call when the friend's call
+  /// copy reaches the session.
   ///
   /// A surface of its own for the same reason as [wordAudio] and [practiceAudio]:
   /// it is neither a message nor a word nor a drill, and at a whole conversation

@@ -529,6 +529,11 @@ class CallAudioRecorder implements CallAudioRecordingSink {
   /// live-chunk transcript is published unchanged.
   List<TranscriptSegment> recordingSegments = const [];
 
+  /// This device's speaking time measured from the same whole-recording
+  /// transcription as [recordingSegments] (`spokenMsOf`), set with them; null
+  /// when there are none or no word carried a usable timing.
+  int? recordingSpokenMs;
+
   /// The STT piece cap ([_maxSttPieceBytes]); injectable so a test can force the
   /// multi-piece chunking path without a minutes-long recording.
   @visibleForTesting
@@ -1402,9 +1407,10 @@ class CallAudioRecorder implements CallAudioRecordingSink {
   final Completer<List<TranscriptSegment>> _segmentsReady =
       Completer<List<TranscriptSegment>>();
 
-  void _settleSegments(List<TranscriptSegment> segments) {
+  void _settleSegments(List<TranscriptSegment> segments, {int? spokenMs}) {
     if (_segmentsReady.isCompleted) return;
     recordingSegments = segments;
+    recordingSpokenMs = segments.isEmpty ? null : spokenMs;
     _segmentsReady.complete(segments);
   }
 
@@ -1560,6 +1566,7 @@ class CallAudioRecorder implements CallAudioRecordingSink {
     // Bounded by [recordingTranscriptBudget]: no piece starts after it, so a
     // slow STT cannot keep the transcript decision waiting.
     final sttClock = Stopwatch()..start();
+    int? spokenMs;
     final Future<List<TranscriptSegment>>? segments =
         transcribe == null || gen.cappedLogged || gen.canceled
         ? null
@@ -1570,6 +1577,7 @@ class CallAudioRecorder implements CallAudioRecordingSink {
             gen.channels,
             durationMs,
             overBudget: () => sttClock.elapsed >= recordingTranscriptBudget,
+            onSpokenMs: (ms) => spokenMs = ms,
           );
     if (segments == null) {
       _settleSegments(const []);
@@ -1577,7 +1585,10 @@ class CallAudioRecorder implements CallAudioRecordingSink {
       unawaited(
         segments.then(
           // A generation canceled while transcribing publishes no words.
-          (words) => _settleSegments(gen.canceled ? const [] : words),
+          (words) => _settleSegments(
+            gen.canceled ? const [] : words,
+            spokenMs: spokenMs,
+          ),
           onError: (Object e, StackTrace s) {
             // Not expected -- the transcription reports its own failures as an
             // empty list -- but a throw must still release the decision.
@@ -1991,6 +2002,7 @@ class CallAudioRecorder implements CallAudioRecordingSink {
     int channels,
     int durationMs, {
     bool Function()? overBudget,
+    void Function(int? spokenMs)? onSpokenMs,
   }) async {
     final transcribe = this.transcribe;
     final l1 = userL1;
@@ -2009,6 +2021,7 @@ class CallAudioRecorder implements CallAudioRecordingSink {
       l2: l2,
       maxSttPieceBytes: maxSttPieceBytes,
       overBudget: overBudget,
+      onSpokenMs: onSpokenMs,
     );
   }
 }

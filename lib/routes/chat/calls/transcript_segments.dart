@@ -355,6 +355,23 @@ List<String>? _alignedToTranscript(List<WordTiming> timings, String text) {
   return aligned;
 }
 
+/// How long the speaker spoke in [timings], in milliseconds: the sum of each
+/// timed word's own length (end minus start). A word without both times, or
+/// with times outside 0 .. [withinMs] (the audio the timings describe), adds
+/// nothing. Null when no word qualifies, never 0 for "unknown": the speaking
+/// time is only ever measured from word timings, with no estimate behind it.
+int? spokenMsOf(Iterable<WordTiming> timings, {required int withinMs}) {
+  int? total;
+  for (final word in timings) {
+    final start = word.startTimeMs;
+    final end = word.endTimeMs;
+    if (start == null || end == null) continue;
+    if (start < 0 || end < start || end > withinMs) continue;
+    total = (total ?? 0) + (end - start);
+  }
+  return total;
+}
+
 /// Cuts one call's frozen responses into readable segments.
 ///
 /// [ordered] must already be in the order the speaker said them —

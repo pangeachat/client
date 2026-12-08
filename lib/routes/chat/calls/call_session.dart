@@ -466,6 +466,7 @@ class CallSession extends ChangeNotifier {
       required bool captureRefused,
       required bool drainComplete,
       String? langCode,
+      int? spokenMs,
       CallHalfReason? reason,
     }) => writeCallTranscript(
       send: send,
@@ -511,6 +512,7 @@ class CallSession extends ChangeNotifier {
       // applies to the inflated event.
       encrypted: room.encrypted,
       langCode: langCode,
+      spokenMs: spokenMs,
       // Read from the LATCH here, not measured here. It was taken
       // when this device joined the SFU, minutes before this runs,
       // and reading the two clocks now would measure the call's own
@@ -562,6 +564,7 @@ class CallSession extends ChangeNotifier {
         // known not to be everything that was said.
         drainComplete: false,
         langCode: transcripts.langCode,
+        spokenMs: transcripts.spokenMs,
         reason: CallHalfReason.recoveredPartial,
       );
       snapshotOf = now;
@@ -598,6 +601,7 @@ class CallSession extends ChangeNotifier {
                 required bool captureRefused,
                 required bool drainComplete,
                 String? langCode,
+                int? spokenMs,
               }) => writeHalf(
                 transcriptSend,
                 callKey: callKey,
@@ -610,6 +614,7 @@ class CallSession extends ChangeNotifier {
                 captureRefused: captureRefused,
                 drainComplete: drainComplete,
                 langCode: langCode,
+                spokenMs: spokenMs,
               ),
           // Finalises and, if this device is still the one carrying the
           // recording, uploads and sends this device's call-audio half. See
@@ -641,6 +646,9 @@ class CallSession extends ChangeNotifier {
           recordingSegments: recordingTranscript
               ? () => audioRecorder.recordingSegmentsReady
               : null,
+          recordingSpokenMs: recordingTranscript
+              ? () => audioRecorder.recordingSpokenMs
+              : null,
           // The credit-first finish (#9302): the recording is finalised and
           // made durable locally before the credit, with the live transcript
           // half frozen beside it for a resume after a kill. Both halves are
@@ -671,6 +679,7 @@ class CallSession extends ChangeNotifier {
                   required bool captureRefused,
                   required bool drainComplete,
                   String? langCode,
+                  int? spokenMs,
                 }) async {
                   ({Map<String, dynamic> content, String txnId})? built;
                   await writeHalf(
@@ -686,6 +695,7 @@ class CallSession extends ChangeNotifier {
                     captureRefused: captureRefused,
                     drainComplete: drainComplete,
                     langCode: langCode,
+                    spokenMs: spokenMs,
                   );
                   return built;
                 }

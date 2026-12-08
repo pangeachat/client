@@ -1,12 +1,19 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_call_finisher.dart';
 import 'package:fluffychat/features/activity_sessions/activity_call_records.dart';
+import 'package:fluffychat/features/dosage/dosage_audio_buffer.dart';
+import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
+import 'package:fluffychat/features/dosage/dosage_signal_identity.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import '../get_test_client.dart';
 
@@ -247,15 +254,20 @@ void main() {
     expect(sentTypes().last, ActivityCallFinisher.finishRequestType);
     expect(sent, hasLength(4));
 
-    // Once a sync shows the seat finished, everything is let go: the call's
+    // Once a sync shows the seat finished, the intent is let go: the call's
     // merge is in the DM, made by the other learner, so this learner owes
-    // the session no merged copy either.
+    // the session no merged copy either. The record waits only for the
+    // partner's copy, which credits the call's listening, and for no longer
+    // than a merged copy is waited for.
     mergedBy = '@friend:x';
     clock = clock.add(ActivityCallFinisher.mergedCheckEvery);
     seatFinished = true;
     await settle();
-    expect(await store.records(), isEmpty);
+    expect(await store.records(), hasLength(1));
     expect(await store.intents(), isEmpty);
+    clock = clock.add(ActivityCallFinisher.mergedCopyGivenUpAfter);
+    await settle();
+    expect(await store.records(), isEmpty);
     clock = clock.add(ActivityCallFinisher.resendAfter * 2);
     await settle();
     expect(sent, hasLength(4));
@@ -375,8 +387,9 @@ void main() {
       'started_at_ms': waiting.single.startedAtMs,
     });
     expect(merged.content.containsKey('user_stt'), isFalse);
-    // Settled and let go: another restart has nothing to post.
-    expect(await store.records(), isEmpty);
+    // Settled: another restart has nothing to post. The record itself is
+    // kept only for the partner's copy (the call's listening).
+    expect((await store.records()).single.mergedCopy, r'$mergedCopy');
     final second = restart(store);
     await second.run();
     second.dispose();
@@ -636,5 +649,174 @@ void main() {
       EventTypes.Message,
       PangeaEventTypes.call,
     ]);
+  });
+
+  group('a friend call\'s listening', () {
+    late DosageAudioBuffer buffer;
+    setUpAll(() async {
+      // The listening signal reads its flags through the app's config
+      // storage, which needs a binding and a directory.
+      TestWidgetsFlutterBinding.ensureInitialized();
+      final dir = await Directory.systemTemp.createTemp('friend_listening');
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(
+            const MethodChannel('plugins.flutter.io/path_provider'),
+            (_) async => dir.path,
+          );
+      await GetStorage.init('env_override');
+    });
+    setUp(() {
+      dotenv.testLoad(
+        mergeWith: {
+          'ANALYTICS_DUAL_WRITE_ENABLED': 'true',
+          'DOSAGE_SIGNALS_ENABLED': 'true',
+          'DOSAGE_VOICE_MESSAGES_ENABLED': 'true',
+          'TEACHER_BFF_API': 'https://bff.test.example',
+        },
+      );
+      buffer = DosageAudioBuffer();
+      DosageAudioBuffer.debugPutAccount(client.userID!, buffer);
+    });
+    tearDown(() {
+      DosageAudioBuffer.debugResetAccounts();
+      dotenv.testLoad();
+    });
+
+    List<({String? room, int elapsedMs, String id})> listened() => [
+      for (final e in buffer.bufferedEvents)
+        if (e.category == DosageListeningCategory.callRecording)
+          (room: e.roomId, elapsedMs: e.elapsedMs, id: e.playbackId),
+    ];
+
+    MatrixEvent copy(
+      String eventId, {
+      required String sender,
+      String key = callKey,
+      int? spokenMs,
+      bool merged = false,
+    }) => MatrixEvent(
+      type: EventTypes.Message,
+      content: {
+        'msgtype': MessageTypes.Audio,
+        'body': 'Call recording',
+        'pangea.activity_call': {
+          'call_key': key,
+          'started_at_ms': 0,
+          if (merged) 'kind': 'merged',
+          'spoken_ms': ?spokenMs,
+        },
+      },
+      senderId: sender,
+      eventId: eventId,
+      originServerTs: clock,
+    );
+
+    Future<void> sync(Map<String, List<MatrixEvent>> byRoom) async {
+      client.onSync.add(
+        SyncUpdate(
+          nextBatch: 'next',
+          rooms: RoomsUpdate(
+            join: {
+              for (final MapEntry(key: room, value: events) in byRoom.entries)
+                room: JoinedRoomUpdate(
+                  timeline: TimelineUpdate(events: events),
+                ),
+            },
+          ),
+        ),
+      );
+      await pumpEventQueue();
+      await settle();
+    }
+
+    // A copied friend call on a finished seat, its merge made by the friend:
+    // nothing is owed the session but the partner's listening.
+    Future<void> copiedCall() async {
+      halvesInDm = true;
+      mergedBy = '@friend:x';
+      final call = await startCall();
+      call.update((c) {
+        c.answered = true;
+        c.callKey = callKey;
+      });
+      call.update((c) {
+        c.over = true;
+        c.finishReason = 'hangup';
+      });
+      await settle();
+      expect(sentTypes().first, EventTypes.Message);
+      seatFinished = true;
+      clock = clock.add(ActivityCallFinisher.mergedCheckEvery);
+      await settle();
+      finisher.start();
+      addTearDown(finisher.dispose);
+      await settle();
+    }
+
+    test('the partner\'s copy credits their spoken time once, with one '
+        'derived id across syncs; the own copy, a merged copy, another '
+        'call\'s copy and another room credit none; the record is kept until '
+        'the partner\'s copy arrives', () async {
+      await copiedCall();
+      // Waiting for the partner's copy.
+      expect(await store.records(), hasLength(1));
+
+      await sync({
+        session: [
+          copy(r'$own', sender: client.userID!, spokenMs: 9000),
+          copy(r'$merged', sender: '@friend:x', spokenMs: 9000, merged: true),
+          copy(
+            r'$otherCall',
+            sender: '@friend:x',
+            key: r'$other',
+            spokenMs: 9000,
+          ),
+        ],
+        dm: [copy(r'$inDm', sender: '@friend:x', spokenMs: 9000)],
+      });
+      expect(listened(), isEmpty);
+      expect(await store.records(), hasLength(1));
+
+      final partner = copy(
+        r'$partnerCopy',
+        sender: '@friend:x',
+        spokenMs: 4200,
+      );
+      await sync({
+        session: [partner],
+      });
+      await sync({
+        session: [partner],
+      });
+      expect(listened(), [
+        (
+          room: session,
+          elapsedMs: 4200,
+          id: DosageSignalIdentity.uuidV4From(r'$partnerCopy'),
+        ),
+      ]);
+      // Heard: the record is let go.
+      expect(await store.records(), isEmpty);
+    });
+
+    test('a partner\'s copy without a spoken time credits nothing and still '
+        'lets the record go', () async {
+      await copiedCall();
+      await sync({
+        session: [copy(r'$partnerCopy', sender: '@friend:x')],
+      });
+      expect(listened(), isEmpty);
+      expect(await store.records(), isEmpty);
+    });
+
+    test('a partner\'s copy that never comes is waited for no longer than '
+        'the merged copy is', () async {
+      await copiedCall();
+      expect(await store.records(), hasLength(1));
+      clock = clock.add(ActivityCallFinisher.mergedCopyGivenUpAfter);
+      await settle();
+      expect(await store.records(), isEmpty);
+      expect(listened(), isEmpty);
+    });
   });
 }
