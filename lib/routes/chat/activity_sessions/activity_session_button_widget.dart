@@ -94,6 +94,7 @@ class ActivitySessionButtons extends StatelessWidget {
                             CourseLanguageScope.sessionInTargetLanguage(room),
                           null => true,
                         },
+                        onShown: controller.revealRoleCards,
                       ),
                     if (description != null)
                       Semantics(
