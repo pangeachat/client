@@ -253,7 +253,7 @@ void main() {
       expect(calls('student_invitations/$inv/open'), hasLength(1));
       expect(left, ['!c']);
       expect(notices, isEmpty);
-      expect(SpaceCodeRepo.seatInvitationWaiting, isFalse);
+      expect(SpaceCodeRepo.seatApprovalPending, isFalse);
     });
 
     test('closing the question without an answer changes nothing', () async {
@@ -264,7 +264,7 @@ void main() {
       expect(calls('student_invitations/$inv/open'), hasLength(1));
       expect(left, isEmpty);
       expect(notices, isEmpty);
-      expect(SpaceCodeRepo.seatInvitationWaiting, isFalse);
+      expect(SpaceCodeRepo.seatApprovalPending, isFalse);
     });
 
     test('asked again after consenting is a failure', () async {

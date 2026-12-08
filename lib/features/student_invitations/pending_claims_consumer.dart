@@ -79,6 +79,9 @@ Future<bool?> _askConsent(BuildContext context, String? roomId) async {
     message: l10n.protectedDeclineLeaves(name),
     okLabel: l10n.accept,
     cancelLabel: l10n.decline,
+    // The invitation is already taken from storage, so a dismissed question
+    // would never be asked again: only Accept or Decline closes it.
+    barrierDismissible: false,
   );
   return result == null ? null : result == OkCancelResult.ok;
 }
