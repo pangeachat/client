@@ -11,6 +11,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:fluffychat/features/activity_sessions/activity_call_copy.dart';
 import 'package:fluffychat/features/activity_sessions/activity_call_records.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
+import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
@@ -36,6 +37,7 @@ import 'package:fluffychat/routes/chat/events/models/representation_content_mode
 import 'package:fluffychat/routes/chat/events/models/tokens_event_content_model.dart';
 import 'package:fluffychat/routes/chat/events/repo/token_api_models.dart';
 import 'package:fluffychat/routes/chat/events/repo/tokens_repo.dart';
+import 'package:fluffychat/routes/chat/events/speech_to_text/speech_to_text_response_model.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 /// What the finisher needs to know about a live call, read from the call
@@ -1107,8 +1109,9 @@ class ActivityCallFinisher {
     );
   }
 
-  /// The production credit for [service]: the uses of a typed message in the
-  /// learner's L2, added once (`chat.dart` `_sendMessageAnalytics`).
+  /// The production credit for [service]: the words the learner spoke in
+  /// their L2 on the call, credited as call speech (`pvc`) exactly as a
+  /// friend call's transcript is (`call_transcript_sink.dart`), added once.
   static BotTurnCredit creditTo(AnalyticsDataService service) =>
       ({
         required String roomId,
@@ -1125,13 +1128,14 @@ class ActivityCallFinisher {
           originalWritten: false,
         );
         if (!representation.langCodeMatchesL2) return;
-        final uses = representation.vocabAndMorphUses(
-          tokens: tokens.tokens,
-          metadata: ConstructUseMetaData(
+        final uses = SpeechToTextResponseModel.spokenUses(
+          tokens.tokens,
+          ConstructUseMetaData(
             roomId: roomId,
             timeStamp: DateTime.now(),
             eventId: eventId,
           ),
+          ConstructUseTypeEnum.pvc,
         );
         await service.updateService.addAnalytics(
           eventId,
