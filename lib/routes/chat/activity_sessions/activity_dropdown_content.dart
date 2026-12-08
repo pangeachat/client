@@ -6,7 +6,6 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_constants.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_status_widget.dart';
-import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_xp_label.dart';
 import 'package:fluffychat/widgets/expandable_text.dart';
 
 /// A role's goals as a list — each with its diamond — and, in a live
@@ -38,10 +37,6 @@ class ActivityDropdownContent extends StatelessWidget {
   /// (activity-session.instructions.md, "The goal header").
   final void Function(ActivityRoleGoal goal)? onReportStar;
 
-  /// What each earned goal paid, shown as a small gold "+N" at the end of
-  /// its row; null shows none.
-  final int? goalXp;
-
   const ActivityDropdownContent({
     super.key,
     required this.goals,
@@ -56,7 +51,6 @@ class ActivityDropdownContent extends StatelessWidget {
     this.finishActivityForMe,
     this.continueActivity,
     this.onReportStar,
-    this.goalXp,
   });
 
   @override
@@ -163,7 +157,6 @@ class ActivityDropdownContent extends StatelessWidget {
                         complete: isGoalCompleted(g),
                         isActive: g.id == activeGoalId,
                         onReportStar: onReportStar,
-                        goalXp: goalXp,
                       ),
                     ],
                   ],
@@ -204,21 +197,16 @@ class _GoalRow extends StatelessWidget {
   /// Staging only — see [ActivityDropdownContent.onReportStar].
   final void Function(ActivityRoleGoal goal)? onReportStar;
 
-  /// See [ActivityDropdownContent.goalXp].
-  final int? goalXp;
-
   const _GoalRow({
     required this.goal,
     required this.complete,
     required this.isActive,
     this.onReportStar,
-    this.goalXp,
   });
 
   @override
   Widget build(BuildContext context) {
     final onReportStar = this.onReportStar;
-    final goalXp = this.goalXp;
     final Widget star = GoalStatusWidget(
       goal: goal,
       complete: complete,
@@ -255,11 +243,6 @@ class _GoalRow extends StatelessWidget {
             ),
           ),
         ),
-        if (goalXp != null && complete)
-          Padding(
-            padding: const EdgeInsetsDirectional.only(start: 8.0),
-            child: GoalXpLabel(xp: goalXp),
-          ),
       ],
     );
   }

@@ -6,14 +6,12 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
-import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_dropdown_content.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_goal_pull_down.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/end_activity_dialog.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_model.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/goal_header_session_xp.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_claim_repo.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_report_dialog.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_report_repo.dart';
@@ -173,7 +171,6 @@ class ActivityStatsMenu extends StatelessWidget {
               finishActivityForMe: () => _finishActivityForMe(context),
               continueActivity: () => _continueActivity(context),
               onReportStar: _onReportStar(context),
-              goalXp: GoalHeaderSessionXp.shows(room) ? kGoalXp : null,
             ),
           ),
         );
