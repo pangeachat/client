@@ -27,12 +27,9 @@ class GoalHeaderConstants {
     fontWeight: FontWeight.w600,
   );
 
-  /// The chevron's width, and the language chip's.
-  static const double chevronSlot = 24.0;
-
-  /// The width of each side slot when the header carries the session's XP at
-  /// its left (#9559): the XP's room, mirrored on the chevron's side so the
-  /// diamonds stay centred. A longer total scales down to fit.
+  /// The width of each side slot in the goal band: the session's XP at its
+  /// end (#9559), mirrored at its start so the text between stays centred.
+  /// A longer total scales down to fit.
   static const double xpSlot = 64.0;
 
   /// Max height of the goal list's scrolling portion: room for ~4 two-line

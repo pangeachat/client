@@ -5182,9 +5182,8 @@
         }
     },
     "jumpToActivityMedia": "Jump to the photo or video",
-    "goToVideo": "Go to video",
-    "goToPhoto": "Go to photo",
-    "allGoalsCompletedHint": "All goals completed. Click here when you're done chatting",
+    "allGoalsCompletedHint": "All goals completed. Click here when you're done chatting.",
+    "allGoalsCompletedHintTouch": "All goals completed. Tap here when you're done chatting.",
     "shorterName": "Please limit name length to 50 characters or fewer.",
     "enterAName": "Please enter a name.",
     "writingAssistanceNoSub": "Writing assistance",

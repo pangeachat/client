@@ -10,45 +10,54 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_constants.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_model.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_session_xp.dart';
+import 'package:fluffychat/utils/platform_infos.dart';
+import 'package:fluffychat/widgets/expandable_text.dart';
 
-/// A live session's goal band, tinted, under the chat's title row (#9929).
-/// The whole band opens and closes the goal list, and its chevron never
-/// moves; the diamonds themselves sit in the title row ([ActivityGoalTitle]).
+/// A live session's goal band, under the chat's title row and in its colour
+/// (#9929). The whole band opens and closes the goal list; the diamonds
+/// themselves sit in the title row ([ActivityGoalTitle]).
 ///
-/// Closed: the session's XP, then the current goal (or, once every goal is
-/// earned, a line saying to tap when done chatting). Open: a "Goals" label,
-/// with the goals hanging under the band in the same colour
-/// ([ActivityGoalPullDown]). The band keeps one height open and closed, so
-/// the app bar never jumps as the list moves.
+/// Closed: the current goal in the exact middle (or, once every goal is
+/// earned, a line saying to tap when done chatting), with the session's XP
+/// at the end. Open: a "Goals" label, with the goals hanging under the band
+/// in the same colour ([ActivityGoalPullDown]). The band keeps one height
+/// open and closed, so the app bar never jumps as the list moves.
 class ActivityGoalBand extends StatelessWidget {
   /// The band's height for a pane [width] wide. The app bar must know it
-  /// before it lays out, so the closed band is measured: the diamond line,
-  /// then one or two lines of text, with nothing reserved for a second line
-  /// that isn't there.
+  /// before it lays out, so the text is measured: a long goal cut at
+  /// [_closedMaxLines], or in full once [expanded] by its "Show more".
   static double heightFor(
     BuildContext context, {
     required Room room,
     required ActivityRoleGoal? activeGoal,
     required double width,
+    bool expanded = false,
   }) {
+    final l10n = L10n.of(context);
     final model = GoalHeaderModel(room, activeGoalOverride: activeGoal);
     const chrome = _verticalPadding * 2;
-    final painter =
-        TextPainter(
-          text: TextSpan(
-            text: _closedText(L10n.of(context), model),
-            style: _textStyle(context),
-          ),
-          maxLines: _closedMaxLines,
-          textDirection: Directionality.of(context),
-          textAlign: TextAlign.center,
-          textScaler: MediaQuery.textScalerOf(context),
-        )..layout(
-          maxWidth:
-              width - _horizontalPadding * 2 - GoalHeaderConstants.xpSlot * 2,
-        );
-    final textHeight = painter.height.ceilToDouble();
-    painter.dispose();
+    final text = _closedText(l10n, model);
+    final maxWidth =
+        width - _horizontalPadding * 2 - GoalHeaderConstants.xpSlot * 2;
+    double measure(String text, int? maxLines) {
+      final painter = TextPainter(
+        text: TextSpan(text: text, style: _textStyle(context)),
+        maxLines: maxLines,
+        textDirection: Directionality.of(context),
+        textAlign: TextAlign.center,
+        textScaler: MediaQuery.textScalerOf(context),
+      )..layout(maxWidth: maxWidth);
+      final height = painter.height.ceilToDouble();
+      painter.dispose();
+      return height;
+    }
+
+    var textHeight = measure(text, _closedMaxLines);
+    if (expanded) {
+      // The full text carries a "Show less" at its end.
+      final full = measure('$text ${l10n.showLess}', null);
+      if (full > textHeight) textHeight = full;
+    }
     return chrome +
         (textHeight + _textGap > _closedMinRow
             ? textHeight + _textGap
@@ -73,7 +82,9 @@ class ActivityGoalBand extends StatelessWidget {
       model.goals.isEmpty
       ? l10n.activityActions
       : model.showDoneButtonHint
-      ? l10n.allGoalsCompletedHint
+      ? (PlatformInfos.isMobile
+            ? l10n.allGoalsCompletedHintTouch
+            : l10n.allGoalsCompletedHint)
       // A learner who has wrapped up has no current goal to name.
       : model.ownRoleDone
       ? ''
@@ -85,18 +96,26 @@ class ActivityGoalBand extends StatelessWidget {
   final ValueNotifier<bool> visibilityNotifier;
   final void Function(bool) setShowDropdown;
 
+  /// Whether a long goal's "Show more" has been tapped.
+  final ValueNotifier<bool> expandedNotifier;
+
   const ActivityGoalBand({
     super.key,
     required this.room,
     required this.activeGoalNotifier,
     required this.visibilityNotifier,
     required this.setShowDropdown,
+    required this.expandedNotifier,
     required this.height,
   });
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: Listenable.merge([activeGoalNotifier, visibilityNotifier]),
+    listenable: Listenable.merge([
+      activeGoalNotifier,
+      visibilityNotifier,
+      expandedNotifier,
+    ]),
     builder: (context, _) {
       final theme = Theme.of(context);
       final l10n = L10n.of(context);
@@ -123,75 +142,68 @@ class ActivityGoalBand extends StatelessWidget {
                 horizontal: _horizontalPadding,
                 vertical: _verticalPadding,
               ),
-              child: Column(
+              // The language offer at the start and the session's XP at the
+              // end, each in a slot of the same width, so the text between
+              // them sits in the band's exact middle and never under either.
+              child: Row(
                 children: [
                   SizedBox(
-                    height: height - _verticalPadding * 2,
-                    // The session's XP at the far left and the chevron at
-                    // the far right, each in a slot of the same width so the
-                    // diamonds stay centred.
-                    child: Row(
-                      children: [
-                        SizedBox(
-                          width: GoalHeaderConstants.xpSlot,
-                          child: Align(
-                            alignment: AlignmentDirectional.centerStart,
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                spacing: 4.0,
-                                children: [
-                                  // The offer to switch to the session's
-                                  // language.
-                                  ContextLanguageSwitchTarget(
-                                    contentLanguage: language,
-                                    builder: (context, canSwitch) => !canSwitch
-                                        ? const SizedBox.shrink()
-                                        : LanguageFlagChip(
-                                            language: language,
-                                            langCode: language!.langCode,
-                                            width:
-                                                GoalHeaderConstants.chevronSlot,
-                                            height: 16.0,
-                                            fontSize: 8.0,
-                                            radius: 2.0,
-                                            borderWidth: 1.0,
-                                            alwaysShowCode: false,
-                                            tintColor:
-                                                theme.pangea.warningGraphic,
-                                          ),
-                                  ),
-                                  if (goals.isNotEmpty)
-                                    GoalHeaderSessionXp(room: room),
-                                ],
+                    width: GoalHeaderConstants.xpSlot,
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      // The offer to switch to the session's language.
+                      child: ContextLanguageSwitchTarget(
+                        contentLanguage: language,
+                        builder: (context, canSwitch) => !canSwitch
+                            ? const SizedBox.shrink()
+                            : LanguageFlagChip(
+                                language: language,
+                                langCode: language!.langCode,
+                                width: 24.0,
+                                height: 16.0,
+                                fontSize: 8.0,
+                                radius: 2.0,
+                                borderWidth: 1.0,
+                                alwaysShowCode: false,
+                                tintColor: theme.pangea.warningGraphic,
                               ),
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          child: AnimatedSwitcher(
-                            duration: GoalHeaderConstants.openDuration,
-                            child: Text(
-                              showList ? l10n.goals : _closedText(l10n, model),
-                              key: ValueKey(showList),
-                              maxLines: _closedMaxLines,
-                              overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: AnimatedSwitcher(
+                      duration: GoalHeaderConstants.openDuration,
+                      child: showList
+                          ? Text(
+                              l10n.goals,
+                              key: const ValueKey('goals'),
                               textAlign: TextAlign.center,
                               style: _textStyle(context),
+                            )
+                          // A long goal is cut with "Show more", which opens
+                          // it in place, as the old header did.
+                          : ExpandableText(
+                              _closedText(l10n, model),
+                              key: const ValueKey('goal'),
+                              maxLines: _closedMaxLines,
+                              textAlign: TextAlign.center,
+                              style: _textStyle(context),
+                              expanded: expandedNotifier.value,
+                              onExpandedChanged: (expanded) =>
+                                  expandedNotifier.value = expanded,
                             ),
-                          ),
-                        ),
-                        SizedBox(
-                          width: GoalHeaderConstants.xpSlot,
-                          child: Align(
-                            alignment: AlignmentDirectional.centerEnd,
-                            child: Icon(
-                              open ? Icons.expand_less : Icons.expand_more,
+                    ),
+                  ),
+                  SizedBox(
+                    width: GoalHeaderConstants.xpSlot,
+                    child: Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: goals.isEmpty
+                          ? null
+                          : FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: GoalHeaderSessionXp(room: room),
                             ),
-                          ),
-                        ),
-                      ],
                     ),
                   ),
                 ],

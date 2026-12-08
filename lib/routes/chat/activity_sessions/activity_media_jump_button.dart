@@ -8,47 +8,24 @@ import 'package:fluffychat/routes/chat/activity_sessions/activity_media_play_bad
 import 'package:fluffychat/widgets/url_image_widget.dart';
 
 /// The media button in a live session's title row (#9929): a small thumbnail
-/// of the activity's photo or video and what tapping it does — "Go to video"
-/// or "Go to photo" — which jumps to the media at the top of the chat.
-/// [compact] drops the words and leaves the thumbnail alone.
+/// of the activity's photo or video, in a faint button-shaped frame, which
+/// jumps to the media at the top of the chat.
 class ActivityMediaJumpButton extends StatelessWidget {
   final Room room;
 
   /// Scrolls the chat up to the activity's media.
   final VoidCallback onJumpToMedia;
 
-  /// Only the thumbnail, for a row with no room for the words.
-  final bool compact;
-
   static const double _thumb = 32.0;
   static const double _pad = 4.0;
-  static const double _spacing = 8.0;
-  static const double _endPad = 12.0;
 
-  /// The button's width with [compact] set.
-  static const double compactWidth = _thumb + _pad * 2;
-
-  /// The button's width showing [label] in full.
-  static double widthFor(BuildContext context, {required String label}) {
-    final painter = TextPainter(
-      text: TextSpan(
-        text: label,
-        style: Theme.of(context).textTheme.labelLarge,
-      ),
-      maxLines: 1,
-      textDirection: Directionality.of(context),
-      textScaler: MediaQuery.textScalerOf(context),
-    )..layout();
-    final textWidth = painter.width;
-    painter.dispose();
-    return _pad + _thumb + _spacing + textWidth.ceilToDouble() + _endPad;
-  }
+  /// The button's width.
+  static const double width = _thumb + _pad * 2;
 
   const ActivityMediaJumpButton({
     super.key,
     required this.room,
     required this.onJumpToMedia,
-    this.compact = false,
   });
 
   @override
@@ -67,37 +44,17 @@ class ActivityMediaJumpButton extends StatelessWidget {
           borderRadius: radius,
           onTap: onJumpToMedia,
           child: Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(
-              _pad,
-              _pad,
-              compact ? _pad : _endPad,
-              _pad,
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              spacing: _spacing,
+            padding: const EdgeInsets.all(_pad),
+            child: Stack(
+              alignment: Alignment.center,
               children: [
-                Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    ImageByUrl(
-                      imageUrl: plan.sessionAvatarURL ?? plan.imageURL,
-                      width: _thumb,
-                      borderRadius: BorderRadius.circular(8.0),
-                    ),
-                    if (plan.heroIsPlayable)
-                      const ActivityMediaPlayBadge(size: 14.0),
-                  ],
+                ImageByUrl(
+                  imageUrl: plan.sessionAvatarURL ?? plan.imageURL,
+                  width: _thumb,
+                  borderRadius: BorderRadius.circular(8.0),
                 ),
-                if (!compact)
-                  Flexible(
-                    child: Text(
-                      plan.heroIsPlayable ? l10n.goToVideo : l10n.goToPhoto,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.labelLarge,
-                    ),
-                  ),
+                if (plan.heroIsPlayable)
+                  const ActivityMediaPlayBadge(size: 14.0),
               ],
             ),
           ),

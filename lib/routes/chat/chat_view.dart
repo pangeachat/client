@@ -119,6 +119,7 @@ class ChatView extends StatelessWidget {
           // current goal and whether the list is open.
           controller.activeGoalNotifier,
           controller.activityController.showActivityDropdown,
+          controller.activityController.goalTextExpanded,
         ]),
         builder: (context, _) => _buildContent(context),
       ),
@@ -198,6 +199,10 @@ class ChatView extends StatelessWidget {
                         room: controller.room,
                         activeGoal: controller.activeGoalNotifier.value,
                         width: constraints.maxWidth,
+                        expanded: controller
+                            .activityController
+                            .goalTextExpanded
+                            .value,
                       )
                     : 0.0;
                 final barRows = <Widget>[
@@ -320,6 +325,9 @@ class ChatView extends StatelessWidget {
                                   .showActivityDropdown,
                               setShowDropdown:
                                   controller.activityController.setShowDropdown,
+                              expandedNotifier: controller
+                                  .activityController
+                                  .goalTextExpanded,
                               height: goalBandHeight,
                             ),
                           if (!showGoalBand) ...barRows,

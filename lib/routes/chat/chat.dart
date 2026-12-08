@@ -1086,6 +1086,10 @@ class ChatController extends State<ChatPageWithRoom>
     activityController.confettiNotifier.addListener(_activityConfettiListener);
 
     activeGoalNotifier = ValueNotifier(room.currentGoal);
+    // A new current goal starts cut short again in the goal band.
+    activeGoalNotifier.addListener(
+      () => activityController.goalTextExpanded.value = false,
+    );
 
     // Re-fetch the localized activity plan once on session open. The plan cache
     // keys on the canonical version, which a re-translation does NOT bump, so a
