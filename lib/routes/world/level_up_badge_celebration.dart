@@ -12,6 +12,7 @@ import 'package:fluffychat/features/analytics/analytics_constants.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/unlocked_web_audio/unlocked_web_audio.dart';
 
 /// A level-up celebration anchored to the level badge it wraps (issue #7432).
 ///
@@ -107,14 +108,32 @@ class _LevelUpBadgeCelebrationState extends State<LevelUpBadgeCelebration>
   Future<void> _playChime() => widget.playChime?.call() ?? _playLevelUpChime();
 
   Future<void> _playLevelUpChime() async {
+    final url =
+        "${AppConfig.assetsBaseURL}/${AnalyticsConstants.levelUpAudioFileName}";
+    final volume = min(0.25, AppSettings.volume.value);
+    // The chime starts from an analytics update, not a tap, and an iPhone
+    // browser refuses a new player that no tap started (#9994).
+    if (UnlockedWebAudio.isAvailable) {
+      try {
+        await UnlockedWebAudio.play(
+          UnlockedAudioChannel.effects,
+          url,
+          volume: volume,
+        );
+      } catch (e, s) {
+        await ErrorHandler.logErrorOnce(
+          key: "level_up_chime",
+          e: e,
+          s: s,
+          data: {"message": "Failed to play level up sound"},
+        );
+      }
+      return;
+    }
     final player = AudioPlayer();
     try {
-      await player.setVolume(min(0.25, AppSettings.volume.value));
-      await player.play(
-        UrlSource(
-          "${AppConfig.assetsBaseURL}/${AnalyticsConstants.levelUpAudioFileName}",
-        ),
-      );
+      await player.setVolume(volume);
+      await player.play(UrlSource(url));
       // Let the clip finish before the player is torn down.
       await Future.delayed(const Duration(seconds: 2));
     } catch (e, s) {

@@ -273,6 +273,126 @@
     })();
   </script>
 
+  <!-- Lets sound start without a tap, after the learner's first tap (#9994).
+       iPhone browsers (Safari and Chrome alike) refuse to start an audio
+       element or a speech utterance unless a tap started it: a new element
+       played from a sync event, like a bot reply arriving, fails with
+       NotAllowedError, and speech is dropped without any error. An element
+       that once played inside a tap may play later without one, and so may
+       speech. So the first tap plays a moment of silence on each of these
+       long-lived elements and speaks an empty utterance, and the app plays
+       automatic sound through these elements (unlocked_web_audio.dart)
+       rather than creating new ones. The handler must run inside the
+       browser's own tap event, which is why it lives here and not in Dart.
+       Checked in iPhone Safari: a new element is refused 25 s after a tap,
+       an element unlocked by that tap plays. -->
+  <script>
+    (function () {
+      // 50 ms of silence as an 8 kHz, 8-bit mono WAV.
+      var SILENCE = (function () {
+        var samples = 400;
+        var bytes = new Uint8Array(44 + samples);
+        var view = new DataView(bytes.buffer);
+        function text(offset, value) {
+          for (var i = 0; i < value.length; i++) bytes[offset + i] = value.charCodeAt(i);
+        }
+        text(0, 'RIFF'); view.setUint32(4, 36 + samples, true); text(8, 'WAVEfmt ');
+        view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+        view.setUint32(24, 8000, true); view.setUint32(28, 8000, true);
+        view.setUint16(32, 1, true); view.setUint16(34, 8, true);
+        text(36, 'data'); view.setUint32(40, samples, true);
+        bytes.fill(128, 44);
+        var binary = '';
+        bytes.forEach(function (b) { binary += String.fromCharCode(b); });
+        return 'data:audio/wav;base64,' + btoa(binary);
+      })();
+      var GESTURES = ['touchend', 'pointerup', 'mousedown', 'keydown'];
+      // One element per kind of sound, so a chime never cuts off a reply.
+      var channels = { tts: new Audio(), effects: new Audio() };
+      // The pending play of each channel, settled false when cut off.
+      var pending = {};
+      var unlocked = false;
+
+      function settle(name, value) {
+        var p = pending[name];
+        if (!p) return;
+        delete pending[name];
+        p.done(value);
+      }
+
+      function unlock() {
+        if (unlocked) return;
+        unlocked = true;
+        GESTURES.forEach(function (type) {
+          document.removeEventListener(type, unlock, true);
+        });
+        Object.keys(channels).forEach(function (name) {
+          // A channel already playing was started by a tap, so it is unlocked.
+          if (pending[name]) return;
+          var audio = channels[name];
+          audio.src = SILENCE;
+          var started = audio.play();
+          // silent-ok: a refused unlock leaves the channel as it was; the app
+          // reports the refusal when it next plays on it.
+          if (started) started.catch(function () {});
+        });
+        if (window.speechSynthesis && window.SpeechSynthesisUtterance) {
+          window.speechSynthesis.speak(new SpeechSynthesisUtterance(''));
+        }
+      }
+
+      GESTURES.forEach(function (type) {
+        document.addEventListener(type, unlock, true);
+      });
+
+      window.pangeaUnlockedAudio = {
+        // Resolves true when [url] plays to its end, false when stop() or a
+        // later play() cuts it off; rejects when the browser will not play it.
+        play: function (name, url, rate, volume) {
+          var audio = channels[name];
+          settle(name, false);
+          return new Promise(function (resolve, reject) {
+            var entry = {};
+            function cleanup() {
+              audio.removeEventListener('ended', onEnded);
+              audio.removeEventListener('error', onError);
+            }
+            function onEnded() { settle(name, true); }
+            function onError() {
+              var error = audio.error;
+              if (pending[name] !== entry) return;
+              delete pending[name];
+              cleanup();
+              reject(new Error('Audio element error ' + (error ? error.code : 'unknown')));
+            }
+            entry.done = function (value) {
+              cleanup();
+              resolve(value);
+            };
+            pending[name] = entry;
+            audio.addEventListener('ended', onEnded);
+            audio.addEventListener('error', onError);
+            audio.src = url;
+            audio.defaultPlaybackRate = rate;
+            audio.playbackRate = rate;
+            audio.volume = volume;
+            audio.play().catch(function (error) {
+              if (pending[name] !== entry) return;
+              delete pending[name];
+              cleanup();
+              reject(error);
+            });
+          });
+        },
+        stop: function (name) {
+          var audio = channels[name];
+          audio.pause();
+          settle(name, false);
+        },
+      };
+    })();
+  </script>
+
   <!-- This script adds the flutter initialization JS code -->
   <script src="flutter.js" defer></script>
 </head>
