@@ -69,6 +69,8 @@ class _Engine extends LiveVoiceEngine {
   final _events = StreamController<VoiceEvent>.broadcast(sync: true);
   final _connection = StreamController<VoiceConnection>.broadcast(sync: true);
   void connect() => _connection.add(VoiceConnection.connected);
+  void emit(String type, [Map<String, dynamic> data = const {}]) =>
+      _events.add(VoiceEvent(type, {'type': type, ...data}));
 
   @override
   Future<void> start(NegotiateVoiceCall negotiate) async {}
@@ -192,7 +194,8 @@ void main() {
       store: InMemoryActivityCallStore(),
       ready: () async => false,
     );
-    final session = BotCallSession.forTest('!session:x', own, _Engine());
+    final engine = _Engine();
+    final session = BotCallSession.forTest('!session:x', own, engine);
     BotCallSession.active.value = session;
     await tester.pumpWidget(
       MaterialApp(
@@ -236,10 +239,37 @@ void main() {
       );
     }
 
+    // The buttons follow the call as it moves: Hint is off while the
+    // opener is asked for and on once it has started.
+    TextButton button(Finder label) => tester.widget<TextButton>(
+      find.ancestor(
+        of: label,
+        matching: find.byWidgetPredicate((w) => w is TextButton),
+      ),
+    );
+    await session.controller.start();
+    engine.connect();
+    engine.emit('session.created');
+    await _frames(tester);
+    expect(button(hint).onPressed, isNull);
+    engine.emit('response.created', {
+      'response': {'id': 'r0'},
+    });
+    // One frame, no time: not the call's once-a-second tick, the change
+    // itself must rebuild the button.
+    await tester.pump();
+    expect(button(hint).onPressed, isNotNull);
+
     session.minimize();
     await _frames(tester);
     expect(repeat, findsNothing);
     expect(hint, findsNothing);
+
+    unawaited(session.hangUp());
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pump();
+    // Lets the ending's own bounded waits run out.
+    await tester.pump(const Duration(seconds: 10));
   });
 
   testWidgets('minimized, a bot call docks directly under the goals header '

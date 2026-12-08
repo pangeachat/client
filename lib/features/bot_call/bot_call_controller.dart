@@ -152,6 +152,9 @@ class BotCallController extends ChangeNotifier {
   /// The longest a hint is waited for once it has started.
   final Duration hintWithin;
 
+  /// The longest a hint is waited on to start; replies wait meanwhile.
+  static const hintStartWithin = Duration(seconds: 4);
+
   /// The language a hint is written in, by name.
   final String hintLanguage;
 
@@ -339,7 +342,13 @@ class BotCallController extends ChangeNotifier {
         // Nothing heard while the bot's line plays starts a turn: the
         // microphone is not sent then, so this is what reached the model
         // just before (or the loudspeaker's own echo).
-        if (_playingId != null) return;
+        if (_playingId != null) {
+          // Even if the microphone was not taken off (a failed gate), what
+          // started now is not a turn: its commit is dropped.
+          _speechDuringLine = true;
+          return;
+        }
+        _speechDuringLine = false;
         // The learner speaks: a hint shown is answered.
         _clearHint();
         // The model heard speech: from here, quiet for long enough ends the
@@ -351,10 +360,24 @@ class BotCallController extends ChangeNotifier {
         _heard = true;
         _quietSince = null;
       case 'input_audio_buffer.committed':
+        final itemId = data['item_id'];
+        if (_speechDuringLine && !_armed) {
+          // Speech that began while the bot's line played: no turn, no
+          // reply, and out of what the bot remembers, so it never answers
+          // it later.
+          _speechDuringLine = false;
+          if (itemId is String) {
+            engine.send({
+              'type': 'conversation.item.delete',
+              'item_id': itemId,
+            });
+            Logs().i('Bot call: dropped speech heard while the bot spoke');
+          }
+          return;
+        }
         _armed = false;
         final speechAt = _speechAt;
         _speechAt = null;
-        final itemId = data['item_id'];
         if (itemId is String && !_turns.containsKey(itemId)) {
           final slot = _TurnSlot(itemId, _nextTurn++)
             ..atMs = speechAt ?? nowMs();
@@ -390,10 +413,13 @@ class BotCallController extends ChangeNotifier {
         final response = data['response'];
         final id = response is Map ? response['id'] : null;
         final metadata = response is Map ? response['metadata'] : null;
+        final marked = _marksHint(response);
         // A hint is written beside the conversation, never as a reply. While
         // its response has not started, no reply is asked for, so the one
         // response to start is the hint's whatever it echoes.
         if (_hintPending && _hintResponseId == null) {
+          _hintStartTimer?.cancel();
+          _hintStartTimer = null;
           if (id is String) _hintResponseId = id;
           // Started: from here a hint that does not finish is given up on,
           // its later events matching nothing.
@@ -403,6 +429,14 @@ class BotCallController extends ChangeNotifier {
             '${metadata is Map && metadata['kind'] == _hintKind ? 'metadata' : 'fallback'}',
           );
           _pumpCreates();
+          return;
+        }
+        // A hint given up on before it started, starting late: it says it
+        // is a hint, so it takes no reply's place. One that starts late
+        // without saying so is taken for the reply: that doubly rare case
+        // (a late start and no echo) is accepted.
+        if (marked) {
+          Logs().i('Bot call: a hint given up on started late; ignored');
           return;
         }
         if (id is String && _awaitingCreated.isNotEmpty) {
@@ -473,10 +507,13 @@ class BotCallController extends ChangeNotifier {
           if (reply.repeat) {
             _repeating = false;
             _notify();
-          } else if (reply.text.trim().isNotEmpty) {
+          } else if (!reply.cut &&
+              response is Map &&
+              response['status'] == 'completed' &&
+              reply.text.trim().isNotEmpty) {
             _lastLine = reply.text.trim();
-            _notify();
           }
+          _notify();
         }
         // Only the reply being answered frees the line for the next one.
         if (id is String && id == _activeResponseId) {
@@ -485,6 +522,7 @@ class BotCallController extends ChangeNotifier {
         }
         _release();
         _pumpCreates();
+        _notify();
       case 'error':
         final error = data['error'];
         final code = error is Map ? error['code'] : null;
@@ -503,6 +541,7 @@ class BotCallController extends ChangeNotifier {
           }
           _release();
           _pumpCreates();
+          _notify();
         }
         // Committing an empty buffer is an error the model reports and
         // nothing more (the silence timer can race its own detection).
@@ -567,6 +606,9 @@ class BotCallController extends ChangeNotifier {
       'event_id': reply.createEventId,
       if (instructions != null) 'response': {'instructions': instructions},
     });
+    // The help buttons' enablement turns with every reply asked, started
+    // and finished.
+    _notify();
   }
 
   /// The scene's instructions, as the model reported them at the start.
@@ -581,34 +623,23 @@ class BotCallController extends ChangeNotifier {
   int _repeats = 0;
 
   /// Whether "Say that again, slower" can be asked now: once the bot has
-  /// said its first line.
-  bool get canRepeat => !_ended && _live && !_repeating && _lastLine != null;
+  /// finished a line, and not while a line is asked for, being said or
+  /// playing, since the bot always finishes its line.
+  bool get canRepeat =>
+      !_ended &&
+      _live &&
+      !_repeating &&
+      _lastLine != null &&
+      !_responding &&
+      _awaitingCreated.isEmpty &&
+      _playingId == null;
 
-  /// What the bot is saying right now, as far as it has arrived, or null.
-  String? get _speaking {
-    final reply = _replies[_activeResponseId];
-    if (reply == null || reply.repeat) return null;
-    final text = reply.text.trim();
-    return text.isEmpty ? null : text;
-  }
-
-  /// "Say that again, slower": the bot says its last line again, slowly,
-  /// the same words. A line it is still saying is stopped and said again.
-  /// The repeat is never a new line: it leaves nothing in the session and
-  /// answers no turn.
+  /// "Say that again, slower": the bot says its last finished line again,
+  /// slowly, the same words. The repeat is never a new line: it leaves
+  /// nothing in the session and answers no turn.
   void repeatLastLine() {
     if (!canRepeat) return;
-    final line = _speaking ?? _lastLine!;
-    // A line still playing is stopped: its generation if it is still
-    // running, and its audio either way. Its end then comes from the
-    // cancelled reply or the cleared audio, and the repeat follows.
-    final active = _activeResponseId;
-    if (active != null) {
-      engine.send({'type': 'response.cancel', 'response_id': active});
-    }
-    if (active != null || _playingId != null) {
-      engine.send({'type': 'output_audio_buffer.clear'});
-    }
+    final line = _lastLine!;
     _repeating = true;
     if (_sceneInstructions == null) {
       Logs().i('Bot call repeat: no scene instructions, self-contained prompt');
@@ -656,9 +687,14 @@ class BotCallController extends ChangeNotifier {
     _hintResponseId = null;
     _hintText = '';
     final eventId = _hintEventId = 'hint_${_hints++}';
-    // No deadline before it starts: the model always answers a request with
-    // its start or an error, and giving up earlier could take its late
-    // start for a reply's (see [_pumpCreates]).
+    // Replies wait for its start (see [_pumpCreates]), so a start that never
+    // comes must not hold them: past [hintStartWithin] it is given up on.
+    _hintStartTimer = Timer(hintStartWithin, () {
+      if (_hintPending && _hintResponseId == null) {
+        Logs().w('Bot call hint did not start; given up on');
+        _hintDone(null);
+      }
+    });
     if (_sceneInstructions == null) {
       Logs().i('Bot call hint: no scene instructions, self-contained prompt');
     }
@@ -683,6 +719,8 @@ class BotCallController extends ChangeNotifier {
     _hintPending = false;
     _hintTimer?.cancel();
     _hintTimer = null;
+    _hintStartTimer?.cancel();
+    _hintStartTimer = null;
     _hintResponseId = null;
     _hintEventId = null;
     // A reply held back while the hint started can go now.
@@ -709,6 +747,26 @@ class BotCallController extends ChangeNotifier {
   }
 
   bool _hintStale = false;
+  Timer? _hintStartTimer;
+
+  /// Speech began while the bot's line played: its commit is no turn.
+  bool _speechDuringLine = false;
+
+  /// Whether a started response says it is a hint: its metadata, or the
+  /// marks of a written, out-of-conversation response.
+  static bool _marksHint(Object? response) {
+    if (response is! Map) return false;
+    final metadata = response['metadata'];
+    if (metadata is Map && metadata['kind'] == _hintKind) return true;
+    final modalities = response['output_modalities'];
+    if (modalities is List &&
+        modalities.length == 1 &&
+        modalities.first == 'text') {
+      return true;
+    }
+    return response.containsKey('conversation_id') &&
+        response['conversation_id'] == null;
+  }
 
   // ------------------------------------------------------------ playing
 
@@ -722,6 +780,7 @@ class BotCallController extends ChangeNotifier {
     _playEndTimer = null;
     _playingId = responseId;
     engine.setUplinkOpen(false);
+    _notify();
   }
 
   /// The longest a finished reply's audio is waited on, from its text: about
@@ -757,6 +816,7 @@ class BotCallController extends ChangeNotifier {
     if (!_ended) engine.setUplinkOpen(true);
     _release();
     _pumpCreates();
+    _notify();
   }
 
   bool _polling = false;
@@ -869,6 +929,7 @@ class BotCallController extends ChangeNotifier {
       _tick,
       _connectTimer,
       _hintTimer,
+      _hintStartTimer,
       _playEndTimer,
     ]) {
       timer?.cancel();

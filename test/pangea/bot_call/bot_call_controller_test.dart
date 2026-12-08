@@ -268,7 +268,8 @@ void main() {
     // "Say that again" is the same line again: it is spoken, never posted
     // as a line of its own, and answers no turn.
     test(
-      'a repeat says the last line again and leaves nothing in the session',
+      'a repeat says the last finished line again, never cuts one, and leaves '
+      'nothing in the session',
       () {
         engine.connection$.add(VoiceConnection.connected);
         engine.emit('session.created', {
@@ -289,12 +290,15 @@ void main() {
         reply('rr', 'Hola, que desea?');
         expect(described(), ['b0:Hola, que desea?']);
 
-        // While the bot speaks, a repeat stops it and says it again.
+        // The bot always finishes its line: while a line is said, a repeat
+        // is not offered and asks for nothing; once it has played, the
+        // repeat is of that finished line.
         engine.emit('input_audio_buffer.committed', {'item_id': 'i1'});
         engine.emit('conversation.item.input_audio_transcription.completed', {
           'item_id': 'i1',
           'transcript': 'Un cafe',
         });
+        expect(controller.canRepeat, isFalse, reason: 'a reply is asked for');
         engine.emit('response.created', {
           'response': {'id': 'r1'},
         });
@@ -302,33 +306,40 @@ void main() {
           'response_id': 'r1',
           'delta': 'Con leche',
         });
+        expect(controller.canRepeat, isFalse, reason: 'a line is being said');
         final asked = engine.responsesAsked;
         controller.repeatLastLine();
+        expect(engine.responsesAsked, asked);
         expect(
-          engine.sentEvents
-              .map((e) => e['type'])
-              .toList()
-              .sublist(engine.sentEvents.length - 2),
-          ['response.cancel', 'output_audio_buffer.clear'],
+          engine.sentEvents.where(
+            (e) =>
+                e['type'] == 'response.cancel' ||
+                e['type'] == 'output_audio_buffer.clear',
+          ),
+          isEmpty,
         );
-        expect(
-          engine.sentEvents[engine.sentEvents.length - 2]['response_id'],
-          'r1',
-        );
-        engine.emit('response.done', {
-          'response': {'id': 'r1', 'status': 'cancelled'},
+        engine.emit('response.output_audio_transcript.done', {
+          'response_id': 'r1',
+          'transcript': 'Con leche?',
         });
+        engine.emit('response.done', {
+          'response': {'id': 'r1', 'status': 'completed'},
+        });
+        expect(controller.canRepeat, isFalse, reason: 'still playing');
+        engine.emit('output_audio_buffer.stopped', {'response_id': 'r1'});
+        expect(controller.canRepeat, isTrue);
+        controller.repeatLastLine();
         expect(engine.responsesAsked, asked + 1);
         expect(
           (lastCreate()['response'] as Map)['instructions'],
-          contains('"Con leche"'),
+          contains('"Con leche?"'),
         );
         reply('rr2', 'Con leche?');
-        // The turn and the line it cut, nothing for either repeat.
+        // The turn and its whole line, nothing for either repeat.
         expect(described(), [
           'b0:Hola, que desea?',
           't0:Un cafe',
-          'b1:Con leche (cut)',
+          'b1:Con leche?',
         ]);
       },
     );
@@ -622,6 +633,104 @@ void main() {
       await controller.close(BotCallEnd.hangUp);
       expect(engine.hungUp, isTrue);
       expect(described(), ['b0:Hola, bienvenido (cut)']);
+    });
+  });
+
+  // Speech that began while the bot's line played is no turn, even if the
+  // microphone could not be taken off: its commit is dropped and deleted
+  // from what the bot remembers.
+  test('speech begun during the line is dropped even when the gate failed', () {
+    engine.connection$.add(VoiceConnection.connected);
+    engine.emit('session.created');
+    engine.emit('response.created', {
+      'response': {'id': 'r0'},
+    });
+    engine.emit('input_audio_buffer.speech_started');
+    engine.emit('input_audio_buffer.committed', {'item_id': 'echo'});
+    engine.emit('conversation.item.input_audio_transcription.completed', {
+      'item_id': 'echo',
+      'transcript': 'Take care',
+    });
+    engine.emit('response.output_audio_transcript.done', {
+      'response_id': 'r0',
+      'transcript': 'Hola.',
+    });
+    engine.emit('response.done', {
+      'response': {'id': 'r0', 'status': 'completed'},
+    });
+    engine.emit('output_audio_buffer.stopped', {'response_id': 'r0'});
+    expect(engine.responsesAsked, 1, reason: 'no reply to it');
+    expect(described(), ['b0:Hola.']);
+    expect(
+      engine.sentEvents.where((e) => e['type'] == 'conversation.item.delete'),
+      [
+        {'type': 'conversation.item.delete', 'item_id': 'echo'},
+      ],
+    );
+
+    // Speech begun before the next line and committed during it is a turn.
+    engine.emit('input_audio_buffer.speech_started');
+    engine.emit('input_audio_buffer.committed', {'item_id': 'i1'});
+    expect(engine.responsesAsked, 2);
+  });
+
+  // A hint that never starts must not hold the learner's turn.
+  test('a hint that never starts is given up on and replies flow; its late '
+      'start is ignored', () {
+    fakeAsync((async) {
+      final e = _FakeEngine();
+      final c = BotCallController(
+        engine: e,
+        requestCall: (offer, refund) async => const BotCallGrant(
+          answerSdp: 'answer',
+          callId: 'call_6',
+          ledgerId: 'ledger_6',
+          maxSeconds: 300,
+        ),
+        onItem: (_) {},
+        onEnded: (_) {},
+      );
+      unawaited(c.start());
+      async.flushMicrotasks();
+      e.connection$.add(VoiceConnection.connected);
+      e.emit('session.created');
+      e.emit('response.created', {
+        'response': {'id': 'r0'},
+      });
+      e.emit('response.done', {
+        'response': {'id': 'r0', 'status': 'completed'},
+      });
+      e.emit('output_audio_buffer.stopped', {'response_id': 'r0'});
+      c.requestHint();
+      e.emit('input_audio_buffer.committed', {'item_id': 'i1'});
+      expect(e.responsesAsked, 2, reason: 'held while the hint starts');
+      async.elapse(BotCallController.hintStartWithin);
+      expect(c.hintPending, isFalse);
+      expect(e.responsesAsked, 3, reason: 'the turn is answered');
+      // The hint starts late, saying so: it takes no reply's place.
+      e.emit('response.created', {
+        'response': {
+          'id': 'late',
+          'metadata': {'kind': 'hint'},
+        },
+      });
+      e.emit('response.created', {
+        'response': {'id': 'r1'},
+      });
+      e.emit('response.output_audio_transcript.done', {
+        'response_id': 'r1',
+        'transcript': 'Claro.',
+      });
+      e.emit('response.done', {
+        'response': {'id': 'r1', 'status': 'completed'},
+      });
+      expect(c.canRepeat, isFalse, reason: 'r1 is playing');
+      e.emit('output_audio_buffer.stopped', {'response_id': 'r1'});
+      expect(c.canRepeat, isTrue);
+      unawaited(c.close(BotCallEnd.hangUp));
+      async.flushMicrotasks();
+      c.dispose();
+      async.flushMicrotasks();
     });
   });
 }
