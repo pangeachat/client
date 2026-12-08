@@ -171,7 +171,7 @@ class _TypingIndicatorSlotState extends State<TypingIndicatorSlot>
     final indicator = widget.indicator;
     return SizeTransition(
       sizeFactor: _sizeFactor,
-      axisAlignment: -1,
+      alignment: Alignment.topCenter,
       child: SizedBox(
         height: TypingIndicatorSlot.height,
         child: Padding(

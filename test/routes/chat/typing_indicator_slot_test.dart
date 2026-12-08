@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
@@ -138,7 +139,7 @@ void main() {
         MaterialApp(
           home: ListView(
             reverse: true,
-            cacheExtent: 0,
+            scrollCacheExtent: const ScrollCacheExtent.pixels(0),
             children: [
               TypingIndicatorSlot(
                 atLiveEnd: atLiveEnd,
