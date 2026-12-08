@@ -94,23 +94,15 @@ class _ActivityStartGoalsState extends State<ActivityStartGoals>
                     isGoalCompleted: _isComplete,
                     activeGoalId: active?.id,
                   );
-                  final pays = Row(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    spacing: 4.0,
-                    children: [
-                      if (widget.showGoalXp)
-                        Text(
+                  final pays = !widget.showGoalXp
+                      ? const SizedBox.shrink()
+                      : Text(
                           l10n.goalXpEach(kGoalXp),
                           maxLines: 1,
                           style: GoalHeaderConstants.bandLabelStyle.copyWith(
                             color: theme.pangea.gold,
                           ),
-                        ),
-                      // Up while closed: the list opens upward.
-                      Icon(_open ? Icons.expand_more : Icons.expand_less),
-                    ],
-                  );
+                        );
                   return Row(
                     spacing: 8.0,
                     children: roomy
