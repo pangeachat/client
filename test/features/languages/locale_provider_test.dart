@@ -1,16 +1,12 @@
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intl/date_symbol_data_local.dart';
 
 import 'package:fluffychat/features/languages/locale_provider.dart';
 
 void main() {
   group('LocaleProvider.setLocale', () {
     late LocaleProvider provider;
-    // setLocale validates the language via intl's date-locale data, which the
-    // app loads at startup; load it here too so the unit test mirrors runtime.
-    setUpAll(() async => initializeDateFormatting());
     setUp(() => provider = LocaleProvider());
 
     test('base language resolves to itself', () {
@@ -41,6 +37,13 @@ void main() {
       expect(provider.locale, hant);
       provider.setLocale('zh-Hant');
       expect(provider.locale, hant);
+    });
+
+    test('a translated language Flutter has no locale data for resolves', () {
+      provider.setLocale('ha');
+      expect(provider.locale, const Locale('ha'));
+      provider.setLocale('yue-HK');
+      expect(provider.locale, const Locale('yue'));
     });
 
     test('null / empty / unknown code clears the locale', () {

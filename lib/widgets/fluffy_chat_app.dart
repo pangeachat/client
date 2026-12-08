@@ -11,6 +11,8 @@ import 'package:fluffychat/config/routes.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/connection_status/widgets/connection_banner.dart';
+import 'package:fluffychat/features/languages/fallback_cupertino_localizations_delegate.dart';
+import 'package:fluffychat/features/languages/fallback_material_localizations_delegate.dart';
 import 'package:fluffychat/features/languages/locale_provider.dart';
 import 'package:fluffychat/features/navigation/legacy_redirects.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
@@ -88,6 +90,8 @@ class FluffyChatApp extends StatelessWidget {
           GlobalCupertinoLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
           CountryLocalizations.delegate,
+          FallbackMaterialLocalizationsDelegate(),
+          FallbackCupertinoLocalizationsDelegate(),
         ],
         // Pangea#
         supportedLocales: L10n.supportedLocales,
