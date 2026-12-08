@@ -1,13 +1,20 @@
 import 'package:flutter/material.dart';
 
+import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/navigation/route_facts.dart';
+import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/student_invitations/pending_claims_flow.dart';
 import 'package:fluffychat/features/student_invitations/student_invitation_api.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
+import 'package:fluffychat/pangea/spaces/space_gone_gate.dart';
+import 'package:fluffychat/routes/settings/protected_courses/protected_course_name.dart';
+import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
+import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 /// The text a [ClaimNotice] shows. [courseName] is the course's name when
@@ -52,7 +59,58 @@ PendingClaimsFlow pendingClaimsFlowFor(BuildContext context, Client client) {
     },
     // Ids and bodies stay out: the error carries status + errcode.
     onError: _logError,
+    askConsent: (roomId) => _askConsent(context, roomId),
+    leaveCourse: (roomId) => _leaveCourse(context, client, roomId),
   );
+}
+
+/// The same question a course turned Protected asks
+/// (ProtectedCoursePrompt). Declining keeps the student out of the course,
+/// and takes out one who was already in it.
+Future<bool?> _askConsent(BuildContext context, String? roomId) async {
+  final l10n = L10n.of(context);
+  final name = roomId == null
+      ? l10n.course
+      : (await protectedCourseNames(context, [roomId]))[roomId]!;
+  if (!context.mounted) return null;
+  final result = await showOkCancelAlertDialog(
+    context: context,
+    title: l10n.protectedAskedToManage(name),
+    message: l10n.protectedDeclineLeaves(name),
+    okLabel: l10n.accept,
+    cancelLabel: l10n.decline,
+    // The invitation is already taken from storage, so a dismissed question
+    // would never be asked again: only Accept or Decline closes it.
+    barrierDismissible: false,
+  );
+  return result == null ? null : result == OkCancelResult.ok;
+}
+
+Future<void> _leaveCourse(
+  BuildContext context,
+  Client client,
+  String roomId,
+) async {
+  final room = client.getRoomById(roomId);
+  if (room == null || room.membership != Membership.join) return;
+  // They chose to leave, so the "removed from this course" notice must not
+  // follow; undone if the leave failed.
+  SpaceGoneGate.suppressFor(roomId);
+  final left = await showFutureLoadingDialog(
+    context: context,
+    future: room.leaveSpace,
+  );
+  if (left.isError) {
+    SpaceGoneGate.unsuppressFor(roomId);
+    return;
+  }
+  if (!context.mounted) return;
+  // Off the course they just left, if it is the one on screen.
+  final router = GoRouter.maybeOf(context);
+  if (router != null &&
+      activeSpaceIdFor(router.routeInformationProvider.value.uri) == roomId) {
+    router.go(WorkspaceNav.clearAll());
+  }
 }
 
 void _logError(Object e, StackTrace s) => ErrorHandler.logError(
@@ -112,7 +170,8 @@ class _PendingClaimsConsumerState extends State<PendingClaimsConsumer> {
 
   Future<void> _consume() async {
     if (!mounted || _running || !PendingClaimsFlow.hasPendingClaim) return;
-    // The auto-submitting class-code join is on screen: let it land first.
+    // The auto-submitting class-code join is on screen: it opens the
+    // invitation itself, before it joins (CourseCodePage).
     if (joinCodeFor(widget.uri) != null) return;
     final client = Matrix.of(context).client;
     if (!client.isLogged() ||

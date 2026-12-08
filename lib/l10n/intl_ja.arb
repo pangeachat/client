@@ -10771,7 +10771,7 @@
     "endActivityGoalsLeftTitle": "アクティビティを終了しますか？",
     "endActivityGoalsLeftMessage": "まだ達成していない目標があります。",
     "endActivityFinishedAllGoals": "目標をすべて達成しました",
-    "endActivityJustEnd": "終了する",
+    "endActivityJustEnd": "このまま終了",
     "endActivityClaimFailed": "目標達成の情報を送信できませんでした。",
     "emptyCoursePlan": "このコースにはまだアクティビティがありません",
     "practiceChooseAType": "練習タイプを選択して開始",

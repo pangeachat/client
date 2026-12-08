@@ -11,6 +11,7 @@ import 'package:fluffychat/routes/chat/activity_sessions/activity_user_summaries
 import 'package:fluffychat/routes/chat/chat.dart';
 import 'package:fluffychat/routes/chat/message.dart';
 import 'package:fluffychat/routes/chat/seen_by_row.dart';
+import 'package:fluffychat/routes/chat/typing_indicators.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/filtered_timeline_extension.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 
@@ -102,7 +103,7 @@ class ChatEventList extends StatelessWidget {
               : ScrollViewKeyboardDismissBehavior.manual,
           childrenDelegate: SliverChildBuilderDelegate(
             (BuildContext context, int i) {
-              // Footer to display read receipts:
+              // Footer to display read receipts and typing indicator:
               if (i == 0) {
                 if (timeline.canRequestFuture) {
                   return Center(
@@ -126,7 +127,13 @@ class ChatEventList extends StatelessWidget {
                     ),
                   );
                 }
-                return SeenByRow(controller);
+                return Column(
+                  mainAxisSize: .min,
+                  children: [
+                    SeenByRow(controller),
+                    TypingIndicators(controller),
+                  ],
+                );
               }
 
               // Request history button or progress indicator:

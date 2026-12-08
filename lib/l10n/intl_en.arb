@@ -5167,7 +5167,7 @@
     "endActivityGoalsLeftTitle": "End the activity?",
     "endActivityGoalsLeftMessage": "Some of your goals aren't marked as done.",
     "endActivityFinishedAllGoals": "I finished all my goals",
-    "endActivityJustEnd": "Just end it",
+    "endActivityJustEnd": "End anyways",
     "endActivityClaimFailed": "We couldn't send that you finished your goals.",
     "activityActions": "Activity actions",
     "goals": "Goals",
