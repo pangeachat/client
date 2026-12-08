@@ -1,3 +1,4 @@
+import 'package:fluffychat/features/navigation/token_params/settings_token.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 
 enum SettingsPageEnum {
@@ -14,6 +15,15 @@ enum SettingsPageEnum {
   password,
   managed,
   menu;
+
+  /// The page a settings token shows. A Managed by link without its course
+  /// shows the menu, so it takes the menu's header rather than none.
+  static SettingsPageEnum fromParam(SettingsTokenParam? param) {
+    final page = fromString(param?.subpage);
+    return page == SettingsPageEnum.managed && param?.roomId == null
+        ? SettingsPageEnum.menu
+        : page;
+  }
 
   static SettingsPageEnum fromString(String? path) {
     if (path != null && path.contains('security/ignorelist')) {

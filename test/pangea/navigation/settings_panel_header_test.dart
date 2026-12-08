@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fluffychat/features/navigation/token_params/settings_token.dart';
 import 'package:fluffychat/routes/world/settings_page_enum.dart';
 
 /// Every settings detail must end up with exactly ONE header: the shared
@@ -56,6 +57,20 @@ void main() {
   group('SettingsPageEnum.fromString', () {
     test('managed resolves to managed, not menu', () {
       expect(SettingsPageEnum.fromString('managed'), SettingsPageEnum.managed);
+    });
+
+    test('a managed link without its course shows the menu, with a header', () {
+      final page = SettingsPageEnum.fromParam(
+        const SettingsTokenParam(subpage: 'managed'),
+      );
+      expect(page, SettingsPageEnum.menu);
+      expect(page.addHeader, isTrue);
+      expect(
+        SettingsPageEnum.fromParam(
+          const SettingsTokenParam(subpage: 'managed', roomId: '!a:b'),
+        ),
+        SettingsPageEnum.managed,
+      );
     });
 
     test('subscription leaves all resolve to subscription, not menu', () {
