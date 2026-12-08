@@ -339,16 +339,21 @@ class BotCallController extends ChangeNotifier {
           _pumpCreates();
         }
       case 'input_audio_buffer.speech_started':
-        // Nothing heard while the bot's line plays starts a turn: the
-        // microphone is not sent then, so this is what reached the model
-        // just before (or the loudspeaker's own echo).
+        final startedItem = data['item_id'];
         if (_playingId != null) {
-          // Even if the microphone was not taken off (a failed gate), what
-          // started now is not a turn: its commit is dropped.
-          _speechDuringLine = true;
+          // Speech over the bot's line: an interruption only if it is still
+          // going after [interruptAfter]; a short sound (a "mm", a cough)
+          // is not, and leaves the bot talking.
+          if (startedItem is String) _overLine.add(startedItem);
+          _interruptTimer?.cancel();
+          _interruptItem = startedItem is String ? startedItem : null;
+          _interruptTimer = Timer(interruptAfter, () {
+            _interruptTimer = null;
+            _interruptItem = null;
+            if (startedItem is String) _interrupt(startedItem);
+          });
           return;
         }
-        _speechDuringLine = false;
         // The learner speaks: a hint shown is answered.
         _clearHint();
         // The model heard speech: from here, quiet for long enough ends the
@@ -359,20 +364,22 @@ class BotCallController extends ChangeNotifier {
         _armed = true;
         _heard = true;
         _quietSince = null;
+      case 'input_audio_buffer.speech_stopped':
+        // Stopped before it counted as an interruption: a short sound over
+        // the line, which goes on.
+        final stoppedItem = data['item_id'];
+        if (stoppedItem != null && stoppedItem == _interruptItem) {
+          _interruptTimer?.cancel();
+          _interruptTimer = null;
+          _interruptItem = null;
+        }
       case 'input_audio_buffer.committed':
         final itemId = data['item_id'];
-        if (_speechDuringLine && !_armed) {
-          // Speech that began while the bot's line played: no turn, no
-          // reply, and out of what the bot remembers, so it never answers
-          // it later.
-          _speechDuringLine = false;
-          if (itemId is String) {
-            engine.send({
-              'type': 'conversation.item.delete',
-              'item_id': itemId,
-            });
-            Logs().i('Bot call: dropped speech heard while the bot spoke');
-          }
+        if (itemId is String && _overLine.remove(itemId)) {
+          // A short sound over the bot's line: no turn, no reply, and out
+          // of what the bot remembers, so it never answers it later.
+          engine.send({'type': 'conversation.item.delete', 'item_id': itemId});
+          Logs().i('Bot call: dropped a short sound heard while the bot spoke');
           return;
         }
         _armed = false;
@@ -575,7 +582,9 @@ class BotCallController extends ChangeNotifier {
 
   /// Sends the next `response.create` when none is being answered.
   void _pumpCreates() {
-    if (_ended || _responding || _awaitingCreated.isNotEmpty) return;
+    if (_ended || _stopping || _responding || _awaitingCreated.isNotEmpty) {
+      return;
+    }
     // The bot's line plays to its end before the next reply is asked for.
     if (_playingId != null) return;
     // A hint asked for and not started yet: its start comes first, so the
@@ -749,8 +758,42 @@ class BotCallController extends ChangeNotifier {
   bool _hintStale = false;
   Timer? _hintStartTimer;
 
-  /// Speech began while the bot's line played: its commit is no turn.
-  bool _speechDuringLine = false;
+  // ------------------------------------------------------------ talking over
+
+  /// How long speech over the bot's line must go on to stop it.
+  static const interruptAfter = Duration(milliseconds: 700);
+
+  /// Items whose speech began over the bot's line and has not (yet) counted
+  /// as an interruption: their commit is dropped.
+  final Set<String> _overLine = {};
+  Timer? _interruptTimer;
+
+  /// The item whose speech [_interruptTimer] is timing.
+  String? _interruptItem;
+
+  /// The learner talks over the bot: its line stops now, and what they are
+  /// saying is a turn like any other.
+  void _interrupt(String itemId) {
+    if (_ended || !_overLine.remove(itemId)) return;
+    _speechIsTurn();
+    final playing = _playingId;
+    if (playing == null) return;
+    Logs().i('Bot call: the learner talked over the bot; its line stops');
+    if (_activeResponseId == playing) {
+      engine.send({'type': 'response.cancel', 'response_id': playing});
+    }
+    engine.send({'type': 'output_audio_buffer.clear'});
+  }
+
+  /// Speech now being said is the learner's turn: it is answered once it
+  /// ends.
+  void _speechIsTurn() {
+    _clearHint();
+    if (!_armed) _speechAt = nowMs();
+    _armed = true;
+    _heard = true;
+    _quietSince = null;
+  }
 
   /// Whether a started response says it is a hint: its metadata, or the
   /// marks of a written, out-of-conversation response.
@@ -770,8 +813,9 @@ class BotCallController extends ChangeNotifier {
 
   // ------------------------------------------------------------ playing
 
-  /// The reply whose line is playing; null when none is. While one plays,
-  /// the microphone is not sent to the model and no reply is asked for.
+  /// The reply whose line is playing; null when none is. While one plays, no
+  /// reply is asked for, and only speech that goes on past
+  /// [interruptAfter] stops it.
   String? _playingId;
   Timer? _playEndTimer;
 
@@ -779,7 +823,6 @@ class BotCallController extends ChangeNotifier {
     _playEndTimer?.cancel();
     _playEndTimer = null;
     _playingId = responseId;
-    engine.setUplinkOpen(false);
     _notify();
   }
 
@@ -795,13 +838,14 @@ class BotCallController extends ChangeNotifier {
     _playEndTimer?.cancel();
     _playEndTimer = Timer(playBoundFor(text), () {
       if (_playingId != playing) return;
-      Logs().w('Bot call: no end-of-audio signal; the microphone reopens');
+      Logs().w('Bot call: no end-of-audio signal; the line counts as played');
       _endPlaying();
     });
   }
 
   /// The playing line is over: it may leave for the session now (cut when
-  /// it was stopped), the microphone reopens, and the next reply is asked.
+  /// it was stopped), and the next reply is asked for. Speech begun over it
+  /// that is still going is now simply the learner's turn.
   void _endPlaying({bool cut = false}) {
     final playing = _playingId;
     if (playing == null) return;
@@ -813,7 +857,17 @@ class BotCallController extends ChangeNotifier {
     _playEndTimer?.cancel();
     _playEndTimer = null;
     _playingId = null;
-    if (!_ended) engine.setUplinkOpen(true);
+    if (_interruptTimer != null) {
+      // Speech begun over the line outlasted it: a turn, not an
+      // interruption.
+      _interruptTimer!.cancel();
+      _interruptTimer = null;
+      // Only that speech: short sounds before it are still dropped.
+      final item = _interruptItem;
+      _interruptItem = null;
+      if (item != null) _overLine.remove(item);
+      _speechIsTurn();
+    }
     _release();
     _pumpCreates();
     _notify();
@@ -867,12 +921,27 @@ class BotCallController extends ChangeNotifier {
 
   Future<void>? _closing;
 
+  /// Set the moment the call starts closing.
+  bool _stopping = false;
+
   /// Ends the call: waits up to [waitForTranscript] for a pending transcript
   /// on a hang-up, closes what is still open, sends what remains, and hangs
   /// up the engine. A dropped call's ledger row is held as a refund.
   Future<void> close(BotCallEnd end) => _closing ??= _close(end);
 
   Future<void> _close(BotCallEnd end) async {
+    // From here no reply is asked for, even while the learner's last words
+    // are awaited below.
+    _stopping = true;
+    // The bot stops at once, even while the learner's last words are still
+    // being transcribed below.
+    final playing = _playingId;
+    if (playing != null) {
+      if (_activeResponseId == playing) {
+        engine.send({'type': 'response.cancel', 'response_id': playing});
+      }
+      engine.send({'type': 'output_audio_buffer.clear'});
+    }
     if (end == BotCallEnd.hangUp && _transcriptPending) {
       final deadline = DateTime.now().add(waitForTranscript);
       while (_transcriptPending &&
@@ -931,6 +1000,7 @@ class BotCallController extends ChangeNotifier {
       _hintTimer,
       _hintStartTimer,
       _playEndTimer,
+      _interruptTimer,
     ]) {
       timer?.cancel();
     }
