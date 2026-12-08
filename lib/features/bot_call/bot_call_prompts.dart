@@ -7,9 +7,11 @@ class BotCallPrompts {
 
   /// "Say that again, slower": the bot's last line, the same words.
   static String repeat(String line) =>
-      'The learner asked you to say your last line again. Say exactly these '
-      'words again, slowly and clearly, with a short pause between phrases, '
-      'and add nothing before or after them: "$line"';
+      'The learner asked you to say your last line again. Say only the words '
+      'between the quotes below, slowly and clearly, with a short pause '
+      'between phrases. Start immediately with their first word and stop '
+      'after their last word: no introduction, no comment, nothing before or '
+      'after them. "$line"';
 
   /// The last reply asked for when the call is nearly out of time.
   static const wrapUp =

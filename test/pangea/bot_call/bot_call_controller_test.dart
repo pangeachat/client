@@ -733,4 +733,65 @@ void main() {
       async.flushMicrotasks();
     });
   });
+
+  // Run 30's opener, in the real order its events came (trace.json,
+  // response resp_EsiLHeTackOQk8vz49Xox): one content part, its transcript
+  // in deltas then done, four paragraphs. The line posted is all of it.
+  test('a reply of several paragraphs is posted whole, as one line', () {
+    const opener =
+        'Alright, hello there. Welcome to Gallagher\'s. Here’s the '
+        'menu—take a look at the boxty options.\n\nDo you want a '
+        'vegetarian boxty?\n\nOur special is on the menu too, and the price '
+        'is on there, but I can check if you’re not sure.\n\nWhen '
+        'you’re ready, say your order—one boxty and one drink, '
+        'yeah?';
+    const id = 'resp_EsiLHeTackOQk8vz49Xox';
+    engine.connection$.add(VoiceConnection.connected);
+    engine.emit('session.created');
+    engine.emit('session.updated');
+    engine.emit('response.created', {
+      'response': {
+        'id': id,
+        'status': 'in_progress',
+        'metadata': null,
+        'conversation_id': 'conv_EsiLGY1dhillUVg3rFlGO',
+        'output_modalities': ['audio'],
+      },
+    });
+    engine.emit('response.output_item.added');
+    engine.emit('conversation.item.added');
+    engine.emit('response.content_part.added');
+    engine.emit('output_audio_buffer.started', {'response_id': id});
+    // The transcript arrives in small deltas, blank lines among them.
+    for (var i = 0; i < opener.length; i += 7) {
+      engine.emit('response.output_audio_transcript.delta', {
+        'response_id': id,
+        'delta': opener.substring(
+          i,
+          i + 7 > opener.length ? opener.length : i + 7,
+        ),
+      });
+    }
+    engine.emit('response.output_audio.done');
+    engine.emit('response.output_audio_transcript.done', {
+      'response_id': id,
+      'transcript': opener,
+    });
+    engine.emit('response.content_part.done');
+    engine.emit('conversation.item.done');
+    engine.emit('response.output_item.done');
+    engine.emit('response.done', {
+      'response': {
+        'id': id,
+        'status': 'completed',
+        'metadata': null,
+        'conversation_id': 'conv_EsiLGY1dhillUVg3rFlGO',
+        'output_modalities': ['audio'],
+      },
+    });
+    engine.emit('rate_limits.updated');
+    engine.emit('output_audio_buffer.stopped', {'response_id': id});
+    expect(sent, hasLength(1));
+    expect((sent.single as BotCallLine).text, opener);
+  });
 }
