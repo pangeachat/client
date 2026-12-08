@@ -37,9 +37,7 @@ class ActivityGoalBand extends StatelessWidget {
         TextPainter(
           text: TextSpan(
             text: _closedText(L10n.of(context), model),
-            style: DefaultTextStyle.of(
-              context,
-            ).style.merge(GoalHeaderConstants.bandLabelStyle),
+            style: _textStyle(context),
           ),
           maxLines: _closedMaxLines,
           textDirection: Directionality.of(context),
@@ -56,6 +54,12 @@ class ActivityGoalBand extends StatelessWidget {
             ? textHeight + _textGap
             : _closedMinRow);
   }
+
+  /// The band's text style, the same when measured as when drawn.
+  static TextStyle _textStyle(BuildContext context) =>
+      (Theme.of(context).textTheme.bodyMedium ?? const TextStyle()).merge(
+        GoalHeaderConstants.bandLabelStyle,
+      );
 
   static const int _closedMaxLines = 3;
   static const double _closedMinRow = 32.0;
@@ -174,7 +178,7 @@ class ActivityGoalBand extends StatelessWidget {
                               maxLines: _closedMaxLines,
                               overflow: TextOverflow.ellipsis,
                               textAlign: TextAlign.center,
-                              style: GoalHeaderConstants.bandLabelStyle,
+                              style: _textStyle(context),
                             ),
                           ),
                         ),

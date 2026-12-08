@@ -11,7 +11,6 @@ import 'package:fluffychat/features/activity_sessions/activity_media_block.dart'
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/activity_goals_dropdown.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_state_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_start_hero.dart';
@@ -32,8 +31,6 @@ class _BareSession implements ActivitySessionStateController {
   List<ActivityRoleGoal>? get selectedRoleGoals => null;
   @override
   Set<String> get selectedRoleCompletedGoalIds => const {};
-  @override
-  bool get goalsStartCollapsed => false;
   @override
   bool get showDescriptionSection => false;
   @override
@@ -140,14 +137,12 @@ void main() {
   }
 
   void expectCollapsed(WidgetTester tester) {
-    expect(find.byType(ActivityGoalsDropdown), findsOneWidget);
     expect(close(), findsNothing);
     expect(imageFit(tester), BoxFit.cover);
     expect(announcedExpanded(tester), isFalse);
   }
 
   void expectExpanded(WidgetTester tester) {
-    expect(find.byType(ActivityGoalsDropdown), findsNothing);
     expect(close(), findsOneWidget);
     expect(imageFit(tester), BoxFit.contain);
     expect(announcedExpanded(tester), isTrue);

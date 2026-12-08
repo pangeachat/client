@@ -131,6 +131,16 @@ void main() {
     expect(find.text('5 classmates are in this discussion'), findsOneWidget);
   });
 
+  testWidgets('an empty room shows Join with no line above it', (tester) async {
+    answer = (uri) => _json({'students': 0});
+
+    await tester.pumpWidget(cta(courseSpace(courseA)));
+    await settle(tester);
+
+    expect(find.textContaining('discussion'), findsOneWidget);
+    expect(find.text('Join the discussion'), findsOneWidget);
+  });
+
   testWidgets('a learner removed from the room is told they can\'t join, '
       'with no Join and no more reads', (tester) async {
     answer = (_) => _json({'errcode': DiscussionRemovedException.errcode}, 403);

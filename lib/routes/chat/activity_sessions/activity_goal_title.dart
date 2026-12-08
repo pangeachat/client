@@ -4,11 +4,10 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
-import 'package:fluffychat/features/activity_sessions/activity_session_constants.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_media_jump_button.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/goal_diamond_row.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_model.dart';
-import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_status_widget.dart';
 
 /// A live session's title row (#9929): the media button at the start and the
 /// goal diamonds centred where a chat's name would be. Tapping the diamonds
@@ -34,7 +33,6 @@ class ActivityGoalTitle extends StatelessWidget {
     required this.onJumpToMedia,
   });
 
-  static const double _diamondSpacing = 6.0;
   static const double _gap = 8.0;
 
   @override
@@ -55,10 +53,7 @@ class ActivityGoalTitle extends StatelessWidget {
       return LayoutBuilder(
         builder: (context, constraints) {
           final width = constraints.maxWidth;
-          final diamondsWidth = goals.isEmpty
-              ? 0.0
-              : goals.length * GoalStatusWidget.diamondBox +
-                    (goals.length - 1) * _diamondSpacing;
+          final diamondsWidth = GoalDiamondRow.widthFor(goals.length);
           final fullWidth = ActivityMediaJumpButton.widthFor(
             context,
             label: label,
@@ -83,25 +78,11 @@ class ActivityGoalTitle extends StatelessWidget {
                   child: InkWell(
                     borderRadius: BorderRadius.circular(12.0),
                     onTap: () => setShowDropdown(!visibilityNotifier.value),
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        spacing: _diamondSpacing,
-                        children: [
-                          for (final g in goals)
-                            GoalStatusWidget(
-                              goal: g,
-                              complete: model.isGoalCompleted(g),
-                              isActive: g.id == activeId,
-                              showLabel: false,
-                              starTarget:
-                                  ActivitySessionConstants.goalMenuStarTargetId(
-                                    g.id,
-                                  ),
-                            ),
-                        ],
-                      ),
+                    child: GoalDiamondRow(
+                      goals: goals,
+                      isGoalCompleted: model.isGoalCompleted,
+                      activeGoalId: activeId,
+                      isStarTarget: true,
                     ),
                   ),
                 );

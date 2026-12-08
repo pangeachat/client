@@ -4,9 +4,10 @@ import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/activity_dropdown_content.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/goal_diamond_row.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_constants.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_progress_mixin.dart';
-import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_status_widget.dart';
 
 /// The start page's goals, in its call-to-action section (#9929): the brief
 /// before a session, where the chat's header is progress during one.
@@ -84,55 +85,19 @@ class _ActivityStartGoalsState extends State<ActivityStartGoals>
                 curve: GoalHeaderConstants.openCurve,
                 alignment: Alignment.bottomCenter,
                 child: _open
-                    ? Column(
-                        mainAxisSize: MainAxisSize.min,
-                        spacing: 6.0,
-                        children: [
-                          for (final g in goals)
-                            Row(
-                              spacing: 12.0,
-                              children: [
-                                GoalStatusWidget(
-                                  goal: g,
-                                  complete: _isComplete(g),
-                                  isActive: g.id == active?.id,
-                                  showLabel: false,
-                                ),
-                                Expanded(
-                                  child: Text(
-                                    g.description,
-                                    style: TextStyle(
-                                      fontSize: 15.0,
-                                      height: 1.2,
-                                      fontWeight: g.id == active?.id
-                                          ? FontWeight.w600
-                                          : FontWeight.normal,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                        ],
+                    ? ActivityDropdownContent(
+                        goals: goals,
+                        isGoalCompleted: _isComplete,
+                        activeGoalId: active?.id,
                       )
                     : Column(
                         mainAxisSize: MainAxisSize.min,
                         spacing: 4.0,
                         children: [
-                          FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              spacing: 6.0,
-                              children: [
-                                for (final g in goals)
-                                  GoalStatusWidget(
-                                    goal: g,
-                                    complete: _isComplete(g),
-                                    isActive: g.id == active?.id,
-                                    showLabel: false,
-                                  ),
-                              ],
-                            ),
+                          GoalDiamondRow(
+                            goals: goals,
+                            isGoalCompleted: _isComplete,
+                            activeGoalId: active?.id,
                           ),
                           if (active != null)
                             SizedBox(

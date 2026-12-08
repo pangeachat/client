@@ -52,21 +52,11 @@ class ActivityStatsMenu extends StatelessWidget {
 
   bool _isGoalCompleted(ActivityRoleGoal goal) => _model.isGoalCompleted(goal);
 
-  void _toggleShowDropdown() => setShowDropdown(!visibilityNotifier.value);
-
   /// Finishes only this learner's own role, early if they like. With goals
   /// not yet marked done it asks first: they finished them all (end, and send
   /// the team a claim for the unmarked ones), just end, or cancel
   /// (activity-session.instructions.md, "The goal header"; #9881).
-  ///
-  /// Static so the "I'm done!" in the chat's app bar ends the role the same
-  /// way the pull-down's button does.
-  static Future<void> finishActivityForMe(
-    BuildContext context, {
-    required Room room,
-    required void Function(bool) setShowDropdown,
-    ClaimGoals? claimGoals,
-  }) async {
+  Future<void> _finishActivityForMe(BuildContext context) async {
     final model = GoalHeaderModel(room);
     final unmarked = model.goals
         .where((g) => !model.isGoalCompleted(g))
@@ -109,14 +99,6 @@ class ActivityStatsMenu extends StatelessWidget {
       messenger?.showSnackBar(SnackBar(content: Text(failedText)));
     }
   }
-
-  Future<void> _finishActivityForMe(BuildContext context) =>
-      finishActivityForMe(
-        context,
-        room: room,
-        setShowDropdown: setShowDropdown,
-        claimGoals: claimGoals,
-      );
 
   /// "Wait, I'm not done": reopens this learner's own role. In a discussion
   /// it is a server call, so it waits and shows a failure like ending does.
@@ -181,8 +163,6 @@ class ActivityStatsMenu extends StatelessWidget {
             child: ActivityDropdownContent(
               goals: goals,
               isGoalCompleted: _isGoalCompleted,
-              onToggle: _toggleShowDropdown,
-              title: goals.isEmpty ? L10n.of(context).activityActions : null,
               activeGoalId: model.activeGoal?.id,
               showEndForAll: model.showEndForAll,
               showEndForMe: model.showEndForMe,
@@ -194,8 +174,6 @@ class ActivityStatsMenu extends StatelessWidget {
               continueActivity: () => _continueActivity(context),
               onReportStar: _onReportStar(context),
               goalXp: GoalHeaderSessionXp.shows(room) ? kGoalXp : null,
-              headerless: true,
-              listFirstGoal: true,
             ),
           ),
         );
