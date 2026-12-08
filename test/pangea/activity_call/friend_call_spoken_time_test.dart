@@ -52,8 +52,10 @@ void main() {
     test('the live path sums each timed word of every chunk; an untimed or '
         'out-of-chunk word adds nothing', () async {
       final responses = [
-        // 360 + 180 + 280; "eh" has no end and adds nothing.
+        // 360 + 180 + 280; "eh" has no end and adds nothing, and a timed
+        // blank entry is no word the transcript keeps.
         said([
+          (' ', 0, 100),
           ('Hola', 120, 480),
           ('qué', 520, 700),
           ('tal', 720, 1000),
@@ -109,7 +111,8 @@ void main() {
         sampleRate: 16000,
         channels: 1,
         durationMs: 1000,
-        transcribe: (_) async => said([('Hola', 120, 480), ('tal', 720, 1000)]),
+        transcribe: (_) async =>
+            said([('', 0, 100), ('Hola', 120, 480), ('tal', 720, 1000)]),
         l1: 'en',
         l2: 'es',
         onSpokenMs: (ms) => spoken = ms,
@@ -119,7 +122,7 @@ void main() {
       // The same second in two half-second pieces: each piece's words count
       // within that piece, and one past its piece adds nothing.
       final pieces = [
-        said([('Hola', 100, 400)]),
+        said([('Hola', 100, 400), (' ', 400, 500)]),
         said([('tal', 0, 250), ('ya', 300, 900)]),
       ];
       var call = 0;

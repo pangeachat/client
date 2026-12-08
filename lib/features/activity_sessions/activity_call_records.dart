@@ -45,6 +45,10 @@ class ActivityCallRecord {
 
   static const mergedCopyNone = 'none';
 
+  /// Whether the partner's own copy of this friend call has reached the
+  /// session, crediting its listening. Absent on an older record: not heard.
+  final bool partnerHeard;
+
   const ActivityCallRecord({
     required this.owner,
     required this.sessionRoomId,
@@ -56,6 +60,7 @@ class ActivityCallRecord {
     this.copyEventId,
     this.bot,
     this.mergedCopy,
+    this.partnerHeard = false,
   });
 
   /// Whether everything this call owes the session room is confirmed there:
@@ -73,6 +78,7 @@ class ActivityCallRecord {
     String? copyEventId,
     BotCallRecordState? bot,
     String? mergedCopy,
+    bool? partnerHeard,
   }) => ActivityCallRecord(
     owner: owner,
     sessionRoomId: sessionRoomId,
@@ -84,6 +90,7 @@ class ActivityCallRecord {
     copyEventId: copyEventId ?? this.copyEventId,
     bot: bot ?? this.bot,
     mergedCopy: mergedCopy ?? this.mergedCopy,
+    partnerHeard: partnerHeard ?? this.partnerHeard,
   );
 
   Map<String, dynamic> toJson() => {
@@ -97,6 +104,7 @@ class ActivityCallRecord {
     'copy_event_id': ?copyEventId,
     'bot': ?bot?.toJson(),
     'merged_copy': ?mergedCopy,
+    if (partnerHeard) 'partner_heard': true,
   };
 
   static ActivityCallRecord? fromJson(Object? json) {
@@ -131,6 +139,7 @@ class ActivityCallRecord {
       copyEventId: copy is String && copy.isNotEmpty ? copy : null,
       bot: bot,
       mergedCopy: merged is String && merged.isNotEmpty ? merged : null,
+      partnerHeard: json['partner_heard'] == true,
     );
   }
 }

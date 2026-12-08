@@ -342,7 +342,7 @@ List<String> _transcriptWords(String text) =>
 List<String>? _alignedToTranscript(List<WordTiming> timings, String text) {
   final spoken = <int>[];
   for (var i = 0; i < timings.length; i++) {
-    if (timings[i].word.trim().isNotEmpty) spoken.add(i);
+    if (isKeptWord(timings[i])) spoken.add(i);
   }
   final words = _transcriptWords(text);
   if (spoken.isEmpty || spoken.length != words.length) return null;
@@ -355,14 +355,22 @@ List<String>? _alignedToTranscript(List<WordTiming> timings, String text) {
   return aligned;
 }
 
+/// Whether a word timing is a word the transcript keeps: a blank entry is not
+/// a word, so no segment, alignment or speaking time counts it. The one test
+/// every reader of word timings here shares.
+bool isKeptWord(WordTiming timing) => timing.word.trim().isNotEmpty;
+
 /// How long the speaker spoke in [timings], in milliseconds: the sum of each
-/// timed word's own length (end minus start). A word without both times, or
-/// with times outside 0 .. [withinMs] (the audio the timings describe), adds
-/// nothing. Null when no word qualifies, never 0 for "unknown": the speaking
-/// time is only ever measured from word timings, with no estimate behind it.
+/// kept word's ([isKeptWord]) own length (end minus start). A word without
+/// both times, or with times outside 0 .. [withinMs] (the audio the timings
+/// describe), adds nothing. Null when no word qualifies, never 0 for
+/// "unknown". Text a segment builder keeps without a kept timed word (its
+/// whole-text fallbacks) has no measured length and adds nothing: speaking
+/// time is measured from word timings only, never estimated.
 int? spokenMsOf(Iterable<WordTiming> timings, {required int withinMs}) {
   int? total;
   for (final word in timings) {
+    if (!isKeptWord(word)) continue;
     final start = word.startTimeMs;
     final end = word.endTimeMs;
     if (start == null || end == null) continue;
@@ -719,8 +727,8 @@ List<TranscriptSegment> buildRecordingSegmentsFromTimings(
   }
 
   for (final timing in timings) {
+    if (!isKeptWord(timing)) continue;
     final word = timing.word.trim();
-    if (word.isEmpty) continue;
     final start = momentWithinChunk(timing.startTimeMs, durationMs);
     final gapOpens =
         start != null &&
@@ -923,7 +931,7 @@ int? _speechBeganAt(List<WordTiming> timings, int durationMs) {
   }
 
   for (final timing in timings) {
-    if (timing.word.trim().isEmpty) continue;
+    if (!isKeptWord(timing)) continue;
     consider(timing.startTimeMs);
     consider(timing.endTimeMs);
   }

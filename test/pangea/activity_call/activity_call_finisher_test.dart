@@ -57,6 +57,8 @@ void main() {
   late int mergedReads;
   late int sentBeforeUpload;
   late bool failUpload;
+  // How many passes reached the readiness check.
+  late int passes;
   late InMemoryActivityCallStore store;
   late ActivityCallFinisher finisher;
 
@@ -160,12 +162,16 @@ void main() {
     mergedReads = 0;
     sentBeforeUpload = -1;
     failUpload = false;
+    passes = 0;
     store = InMemoryActivityCallStore();
     finisher = ActivityCallFinisher(
       client: client,
       store: store,
       now: () => clock,
-      ready: () async => true,
+      ready: () async {
+        passes++;
+        return true;
+      },
       sessionGone: (_) => false,
       seatFinished: (_) => seatFinished,
       send: (room, type, txn, content) async {
@@ -731,7 +737,7 @@ void main() {
 
     // A copied friend call on a finished seat, its merge made by the friend:
     // nothing is owed the session but the partner's listening.
-    Future<void> copiedCall() async {
+    Future<void> copiedCall({bool seatFinishes = true}) async {
       halvesInDm = true;
       mergedBy = '@friend:x';
       final call = await startCall();
@@ -745,7 +751,7 @@ void main() {
       });
       await settle();
       expect(sentTypes().first, EventTypes.Message);
-      seatFinished = true;
+      seatFinished = seatFinishes;
       clock = clock.add(ActivityCallFinisher.mergedCheckEvery);
       await settle();
       finisher.start();
@@ -807,6 +813,99 @@ void main() {
       });
       expect(listened(), isEmpty);
       expect(await store.records(), isEmpty);
+    });
+
+    test('a record waiting only for the partner\'s copy starts no pass on a '
+        'sync without it; the partner\'s copy starts the one that lets it '
+        'go', () async {
+      await copiedCall();
+      expect(await store.records(), hasLength(1));
+      final before = passes;
+      client.onSync.add(
+        SyncUpdate(
+          nextBatch: 'next',
+          rooms: RoomsUpdate(
+            join: {
+              session: JoinedRoomUpdate(
+                timeline: TimelineUpdate(
+                  events: [copy(r'$own', sender: client.userID!)],
+                ),
+              ),
+            },
+          ),
+        ),
+      );
+      client.onSync.add(SyncUpdate(nextBatch: 'next'));
+      await pumpEventQueue();
+      expect(passes, before);
+
+      client.onSync.add(
+        SyncUpdate(
+          nextBatch: 'next',
+          rooms: RoomsUpdate(
+            join: {
+              session: JoinedRoomUpdate(
+                timeline: TimelineUpdate(
+                  events: [
+                    copy(r'$partnerCopy', sender: '@friend:x', spokenMs: 4200),
+                  ],
+                ),
+              ),
+            },
+          ),
+        ),
+      );
+      await pumpEventQueue();
+      expect(passes, greaterThan(before));
+      expect(listened(), hasLength(1));
+      expect(await store.records(), isEmpty);
+    });
+
+    test('the partner\'s copy heard is saved with the record: after a restart '
+        'it is not waited for again', () async {
+      // Heard while the seat is still open, so the record stays for now; the
+      // same copy delivered again while it stays is not credited twice: the
+      // record's own heard mark, not a list of copies, says so.
+      await copiedCall(seatFinishes: false);
+      final partner = copy(
+        r'$partnerCopy',
+        sender: '@friend:x',
+        spokenMs: 4200,
+      );
+      await sync({
+        session: [partner],
+      });
+      await sync({
+        session: [partner],
+      });
+      expect(listened(), hasLength(1));
+      final held = (await store.records()).single;
+      expect(held.partnerHeard, isTrue);
+      // Saved as a field of the record; an older record without it is not
+      // heard.
+      expect(ActivityCallRecord.fromJson(held.toJson())!.partnerHeard, isTrue);
+      expect(
+        ActivityCallRecord.fromJson(
+          held.toJson()..remove('partner_heard'),
+        )!.partnerHeard,
+        isFalse,
+      );
+
+      // The app restarts and the seat has finished meanwhile.
+      final again = ActivityCallFinisher(
+        client: client,
+        store: store,
+        now: () => clock,
+        ready: () async => true,
+        sessionGone: (_) => false,
+        seatFinished: (_) => true,
+        send: (room, type, txn, content) async => r'$x',
+        fetch: dmFetch,
+      );
+      await again.run();
+      again.dispose();
+      expect(await store.records(), isEmpty);
+      expect(listened(), hasLength(1));
     });
 
     test('a partner\'s copy that never comes is waited for no longer than '
