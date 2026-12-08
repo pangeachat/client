@@ -1,21 +1,46 @@
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/pangea/common/constants/default_power_level.dart';
 import 'package:fluffychat/widgets/users/member_actions.dart';
+import 'activity_session_fixtures.dart';
 import 'get_test_client.dart';
 
 /// pangea-bot#1598 — the bot writes session state (awarded goals, summaries)
 /// at its own power level, so a session admin lowering it from the bot's
-/// member menu silently lost the learner's goal credit. Kick and ban were
-/// already hidden for the bot in an activity; the permission item now is too.
+/// member menu silently lost the learner's goal credit. The bot's menu in an
+/// activity session offers no permission change, as it offers no kick or ban.
 
 void main() {
-  const userId = '@test:fakeServer.notExisting';
   const botId = '@bot:fakeServer.notExisting';
-  const roomId = '!session:fakeServer.notExisting';
+  const otherId = '@other:fakeServer.notExisting';
 
   late Client client;
+
+  setUpAll(() async {
+    // isBotInActivity reads BotName.byEnvironment, which needs GetStorage and
+    // dotenv.
+    final tempDir = await Directory.systemTemp.createTemp('set_role_bot');
+    TestWidgetsFlutterBinding.ensureInitialized();
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (methodCall) async => tempDir.path,
+        );
+    await GetStorage.init('env_override');
+    dotenv.testLoad(
+      mergeWith: {
+        'BOT_NAME': botId,
+        'SYNAPSE_URL': 'https://fakeServer.notExisting',
+      },
+    );
+  });
 
   setUp(() async {
     client = await getTestClient();
@@ -25,39 +50,70 @@ void main() {
     await client.dispose();
   });
 
-  User botInAdminRoom() {
-    final room = Room(id: roomId, client: client, membership: Membership.join);
+  /// Gives [room] the session power levels with the viewer as admin and the
+  /// bot at 50, as a session the viewer launched has them.
+  Room withAdminViewer(Room room) {
     room.setState(
-      Event(
+      activitySessionStateEvent(
+        room,
         type: EventTypes.RoomPowerLevels,
         content: {
           ...RoomDefaults.defaultPowerLevelsContent(),
-          'users': {userId: 100, botId: 50},
+          'users': {testSessionUserId: 100, botId: 50},
         },
-        stateKey: '',
-        senderId: userId,
-        eventId: '\$powerLevels',
-        originServerTs: DateTime.now(),
-        room: room,
       ),
     );
     client.rooms.add(room);
-    return User(botId, membership: 'join', room: room);
+    return room;
   }
 
-  test('hidden for the bot in an activity session', () {
-    final action = SetRoleMemberAction(
-      user: botInAdminRoom(),
-      isBotInActivity: true,
-    );
-    expect(action.visible(), false);
+  Room sessionRoom() => withAdminViewer(activitySessionRoom(client));
+
+  Room groupChat() => withAdminViewer(
+    Room(
+      id: '!group:fakeServer.notExisting',
+      client: client,
+      membership: Membership.join,
+    ),
+  );
+
+  User member(String id, Room room) => User(id, membership: 'join', room: room);
+
+  group('isBotInActivity', () {
+    test('true for the bot in a session room', () {
+      final room = sessionRoom();
+      expect(isBotInActivity(member(botId, room), room: room), true);
+    });
+
+    test("falls back to the member's own room when none is passed", () {
+      expect(isBotInActivity(member(botId, sessionRoom())), true);
+    });
+
+    test('false for another member of a session room', () {
+      final room = sessionRoom();
+      expect(isBotInActivity(member(otherId, room), room: room), false);
+    });
+
+    test('false for the bot in a group chat', () {
+      final room = groupChat();
+      expect(isBotInActivity(member(botId, room), room: room), false);
+    });
   });
 
-  test('still shown to an admin outside an activity session', () {
-    final action = SetRoleMemberAction(
-      user: botInAdminRoom(),
-      isBotInActivity: false,
-    );
-    expect(action.visible(), true);
+  group('SetRoleMemberAction', () {
+    SetRoleMemberAction actionFor(User user) =>
+        SetRoleMemberAction(user: user, isBotInActivity: isBotInActivity(user));
+
+    test('hidden for the bot in a session room', () {
+      expect(actionFor(member(botId, sessionRoom())).visible(), false);
+    });
+
+    test('shown for another member of a session room', () {
+      expect(actionFor(member(otherId, sessionRoom())).visible(), true);
+    });
+
+    test('shown for the bot in a group chat', () {
+      expect(actionFor(member(botId, groupChat())).visible(), true);
+    });
   });
 }

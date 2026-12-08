@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
@@ -70,6 +71,13 @@ class MentionMemberAction extends MemberAction {
   Future<void> execute(BuildContext _) async => onMention?.call();
 }
 
+/// Whether [user] is the bot inside an activity session. The bot writes
+/// session state (awarded goals, summaries) at its own level, so its menu
+/// offers no kick, ban or permission change there. Falls back to the member's
+/// own room when the caller passes none (the invite page).
+bool isBotInActivity(User user, {Room? room}) =>
+    user.id == BotName.byEnvironment && (room ?? user.room).showActivityChatUI;
+
 class SetRoleMemberAction extends MemberAction {
   final User user;
   final bool isBotInActivity;
@@ -85,8 +93,6 @@ class SetRoleMemberAction extends MemberAction {
   String text(L10n l10n) =>
       user.room.isSpace ? l10n.coursePermissions : l10n.chatPermissions;
 
-  // The bot writes session state (awarded goals, summaries) at its own level,
-  // so lowering it in an activity silently loses the learner's credit.
   @override
   bool visible() =>
       user.room.canChangePowerLevel &&
