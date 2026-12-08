@@ -67,7 +67,10 @@ Future<MemberAction?> _getAction(
     user: user,
     isBotInActivity: isBotInActivity,
   );
-  final setRoleAction = SetRoleMemberAction(user: user);
+  final setRoleAction = SetRoleMemberAction(
+    user: user,
+    isBotInActivity: isBotInActivity,
+  );
   final banAction = BanMemberAction(
     user: user,
     isBotInActivity: isBotInActivity,

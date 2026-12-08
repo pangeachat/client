@@ -72,7 +72,11 @@ class MentionMemberAction extends MemberAction {
 
 class SetRoleMemberAction extends MemberAction {
   final User user;
-  const SetRoleMemberAction({required this.user});
+  final bool isBotInActivity;
+  const SetRoleMemberAction({
+    required this.user,
+    required this.isBotInActivity,
+  });
 
   @override
   IconData get icon => Icons.admin_panel_settings_outlined;
@@ -81,9 +85,13 @@ class SetRoleMemberAction extends MemberAction {
   String text(L10n l10n) =>
       user.room.isSpace ? l10n.coursePermissions : l10n.chatPermissions;
 
+  // The bot writes session state (awarded goals, summaries) at its own level,
+  // so lowering it in an activity silently loses the learner's credit.
   @override
   bool visible() =>
-      user.room.canChangePowerLevel && user.canChangeUserPowerLevel;
+      user.room.canChangePowerLevel &&
+      user.canChangeUserPowerLevel &&
+      !isBotInActivity;
 
   @override
   bool enabled() =>
