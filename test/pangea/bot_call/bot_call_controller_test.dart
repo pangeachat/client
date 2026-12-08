@@ -863,4 +863,96 @@ void main() {
     expect(sent, hasLength(1));
     expect((sent.single as BotCallLine).text, opener);
   });
+
+  // Run 32 (trace.json, t 16.5 to 21.1, response resp_EsjoxBxz48ihrysrG2pA6):
+  // one response spoke TWO output items, each with its own transcript.done,
+  // and the learner cut in while the first was still playing. Recorded
+  // events in their real order; synthesised: the opener before it, the turn's
+  // transcript text and the transcription's item id (both absent from the
+  // trace). No deltas: the trace has none and this path needs none.
+  test('a reply spoken as two items is posted whole, both parts in order', () {
+    const id = 'resp_EsjoxBxz48ihrysrG2pA6';
+    const first =
+        'Nice, let’s get you set up for lunch. I’ll ask a quick question '
+        'about the menu.';
+    const second =
+        'Here’s the menu—have a look and see which boxty you fancy. If you '
+        'want a vegetarian one, that’s a good place to start.';
+    engine.connection$.add(VoiceConnection.connected);
+    engine.emit('session.created');
+    reply('r0', 'Hello, welcome in.');
+    engine.emit('input_audio_buffer.speech_stopped', {
+      'item_id': 'item_EsjotOZawcCg9810TsW0x',
+      'audio_end_ms': 15300,
+    });
+    engine.emit('input_audio_buffer.committed', {
+      'item_id': 'item_EsjotOZawcCg9810TsW0x',
+    });
+    engine.emit('conversation.item.added', {
+      'item': {'id': 'item_EsjotOZawcCg9810TsW0x', 'role': 'user'},
+    });
+    engine.emit('conversation.item.done', {
+      'item': {'id': 'item_EsjotOZawcCg9810TsW0x', 'role': 'user'},
+    });
+    engine.emit('response.created', {
+      'response': {
+        'id': id,
+        'status': 'in_progress',
+        'metadata': null,
+        'conversation_id': 'conv_EsjohRdE5HEVFnKf4V5PM',
+        'output_modalities': ['audio'],
+      },
+    });
+    engine.emit('conversation.item.input_audio_transcription.completed', {
+      'item_id': 'item_EsjotOZawcCg9810TsW0x',
+      'transcript': 'Hi, I would like some lunch.',
+    });
+    engine.emit('response.output_item.added');
+    engine.emit('conversation.item.added', {
+      'item': {'id': 'item_EsjoxQzElHDVvbrYiUBNj', 'role': 'assistant'},
+    });
+    engine.emit('response.content_part.added');
+    engine.emit('output_audio_buffer.started', {'response_id': id});
+    engine.emit('response.output_item.added');
+    engine.emit('conversation.item.added', {
+      'item': {'id': 'item_Esjoyl7x2mz8Tcup8QF6V', 'role': 'assistant'},
+    });
+    engine.emit('response.content_part.added');
+    engine.emit('response.output_audio.done');
+    engine.emit('response.output_audio_transcript.done', {
+      'transcript': first,
+      'item_id': 'item_EsjoxQzElHDVvbrYiUBNj',
+      'response_id': id,
+    });
+    engine.emit('response.content_part.done');
+    engine.emit('conversation.item.done');
+    engine.emit('response.output_item.done');
+    engine.emit('response.output_audio.done');
+    engine.emit('response.output_audio_transcript.done', {
+      'transcript': second,
+      'item_id': 'item_Esjoyl7x2mz8Tcup8QF6V',
+      'response_id': id,
+    });
+    engine.emit('response.content_part.done');
+    engine.emit('conversation.item.done');
+    engine.emit('response.output_item.done');
+    engine.emit('response.done', {
+      'response': {
+        'id': id,
+        'status': 'completed',
+        'metadata': null,
+        'conversation_id': 'conv_EsjohRdE5HEVFnKf4V5PM',
+        'output_modalities': ['audio'],
+      },
+    });
+    engine.emit('rate_limits.updated');
+    engine.emit('input_audio_buffer.speech_started', {
+      'item_id': 'item_Esjp1neLbj56hg61jR6MB',
+      'audio_start_ms': 19308,
+    });
+    engine.emit('output_audio_buffer.cleared', {'response_id': id});
+    final line = sent.whereType<BotCallLine>().last;
+    expect(line.text, '$first $second');
+    expect(line.cut, isTrue);
+  });
 }

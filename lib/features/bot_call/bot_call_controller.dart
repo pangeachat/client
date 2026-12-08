@@ -455,25 +455,26 @@ class BotCallController extends ChangeNotifier {
       case 'response.output_text.delta':
         final delta = data['delta'];
         if (data['response_id'] == _hintResponseId && delta is String) {
-          _hintText += delta;
+          _hintText.add(data, delta);
         }
       case 'response.output_text.done':
         final text = data['text'];
         if (data['response_id'] == _hintResponseId && text is String) {
-          _hintText = text;
+          _hintText.set(data, text);
         }
       case 'response.output_audio_transcript.delta':
         final reply = _replies[data['response_id']];
         final delta = data['delta'];
         if (reply != null && !reply.done && delta is String) {
-          reply.text += delta;
+          reply.parts.add(data, delta);
           _caption(reply);
         }
       case 'response.output_audio_transcript.done':
+        // Comes once per output item, holding that item's words alone.
         final reply = _replies[data['response_id']];
         final transcript = data['transcript'];
         if (reply != null && !reply.done && transcript is String) {
-          reply.text = transcript;
+          reply.parts.set(data, transcript);
           _caption(reply);
         }
       case 'output_audio_buffer.stopped':
@@ -502,7 +503,7 @@ class BotCallController extends ChangeNotifier {
         if (id is String && id == _hintResponseId) {
           _hintDone(
             response is Map && response['status'] == 'completed'
-                ? _hintText
+                ? _hintText.text
                 : null,
           );
           return;
@@ -677,7 +678,7 @@ class BotCallController extends ChangeNotifier {
   bool get hintPending => _hintPending;
   String? _hintEventId;
   String? _hintResponseId;
-  String _hintText = '';
+  final _hintText = _Parts();
   int _hints = 0;
   Timer? _hintTimer;
 
@@ -694,7 +695,7 @@ class BotCallController extends ChangeNotifier {
     _hintPending = true;
     _hintStale = false;
     _hintResponseId = null;
-    _hintText = '';
+    _hintText.clear();
     final eventId = _hintEventId = 'hint_${_hints++}';
     // Replies wait for its start (see [_pumpCreates]), so a start that never
     // comes must not hold them: past [hintStartWithin] it is given up on.
@@ -1070,11 +1071,38 @@ class _TurnSlot extends _Slot {
   }
 }
 
+/// The text of one response. A response can say several output items (and an
+/// item several content parts), each with its own deltas and its own `done`
+/// holding that part's text alone, so a `done` replaces only its own part:
+/// the text is every part, in the order the parts began.
+class _Parts {
+  final Map<String, String> _byPart = {};
+
+  static String _key(Map data) => '${data['item_id']}/${data['content_index']}';
+
+  void add(Map data, String delta) {
+    final key = _key(data);
+    _byPart[key] = (_byPart[key] ?? '') + delta;
+  }
+
+  void set(Map data, String text) => _byPart[_key(data)] = text;
+
+  void clear() => _byPart.clear();
+
+  String get text => _byPart.values
+      .map((part) => part.trim())
+      .where((part) => part.isNotEmpty)
+      .join(' ');
+}
+
 class _ReplySlot extends _Slot {
   /// Set when the model starts this reply (`response.created`).
   String? responseId;
   final int line;
-  String text = '';
+
+  /// Everything this response has said, every part in the order spoken.
+  final parts = _Parts();
+  String get text => parts.text;
   bool done = false;
   bool cut = false;
 
