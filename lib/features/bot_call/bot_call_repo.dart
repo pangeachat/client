@@ -1,9 +1,13 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
+
+import 'package:fluffychat/features/user/user_constants.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
 import 'package:fluffychat/pangea/common/network/urls.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 /// What choreo granted for one bot call (PHASE3-DESIGN section 2).
@@ -81,6 +85,33 @@ class BotCallRefused implements Exception {
 /// `POST /choreo/activity/bot-call`: this device's SDP offer for the voice
 /// model's answer. The request carries exactly the contract's fields.
 class BotCallRepo {
+  /// The request body. [cefr] is the learner's level, so the bot speaks to
+  /// it, written as writing assistance writes it; left out when unknown.
+  @visibleForTesting
+  static Map<String, Object?> body({
+    required String sessionRoomId,
+    required String offerSdp,
+    String? refundLedgerId,
+    LanguageLevelTypeEnum? cefr,
+  }) => {
+    'session_room_id': sessionRoomId,
+    'offer': {'kind': 'webrtc_sdp', 'sdp': offerSdp},
+    if (refundLedgerId != null) 'refund': {'ledger_id': refundLedgerId},
+    UserConstants.cefrLevel: ?cefr?.string,
+  };
+
+  /// The learner's level from their settings, the one writing assistance
+  /// sends; null when it cannot be read.
+  static LanguageLevelTypeEnum? _learnerCefr() {
+    try {
+      return MatrixState.pangeaController.userController.userCefrLevel;
+    } catch (e, s) {
+      // silent-ok: the call goes on with the level unknown; logged.
+      ErrorHandler.logError(e: e, s: s, data: {});
+      return null;
+    }
+  }
+
   static Future<BotCallGrant> start({
     required String sessionRoomId,
     required String offerSdp,
@@ -93,11 +124,12 @@ class BotCallRepo {
       final response = await requests.post(
         url: PApiUrls.activityBotCall,
         enrichBody: false,
-        body: {
-          'session_room_id': sessionRoomId,
-          'offer': {'kind': 'webrtc_sdp', 'sdp': offerSdp},
-          if (refundLedgerId != null) 'refund': {'ledger_id': refundLedgerId},
-        },
+        body: body(
+          sessionRoomId: sessionRoomId,
+          offerSdp: offerSdp,
+          refundLedgerId: refundLedgerId,
+          cefr: _learnerCefr(),
+        ),
       );
       final grant = BotCallGrant.fromJson(
         jsonDecode(utf8.decode(response.bodyBytes)),
