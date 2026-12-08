@@ -2530,7 +2530,7 @@
     "endActivityGoalsLeftTitle": "Да се заврши активноста?",
     "endActivityGoalsLeftMessage": "Некои од вашите цели не се означени како завршени.",
     "endActivityFinishedAllGoals": "Ги завршив сите мои цели",
-    "endActivityJustEnd": "Само заврши ја",
+    "endActivityJustEnd": "Сепак заврши",
     "endActivityClaimFailed": "Не можевме да испратиме дека сте ги завршиле целите.",
     "emptyCoursePlan": "Овој курс сè уште нема активности",
     "practiceChooseAType": "Изберете тип вежба за почеток",

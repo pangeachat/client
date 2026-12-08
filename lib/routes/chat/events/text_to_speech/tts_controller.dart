@@ -15,6 +15,7 @@ import 'package:fluffychat/features/analytics/listening_exposure_declaration.dar
 import 'package:fluffychat/features/dosage/dosage_tts_listening_probe.dart';
 import 'package:fluffychat/features/languages/language_constants.dart';
 import 'package:fluffychat/pangea/common/utils/strip_emojis.dart';
+import 'package:fluffychat/pangea/common/utils/unlocked_web_audio/unlocked_web_audio.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dart';
 import 'package:fluffychat/routes/chat/events/phonetic_transcription/pt_v2_disambiguation.dart';
@@ -280,6 +281,7 @@ class TtsController {
       // https://pub.dev/packages/flutter_tts
       final result = await (_tts.stop());
       audioPlayer?.stop();
+      UnlockedWebAudio.stop(UnlockedAudioChannel.tts);
 
       if (result != 1) {
         error_handler.ErrorHandler.logError(
@@ -953,6 +955,16 @@ class TtsController {
         _log('Skipping choreo playback for superseded request', tid);
         return false;
       }
+      if (UnlockedWebAudio.isAvailable) {
+        return await _playOnUnlockedWebAudio(
+          ttsRes.audioContent,
+          requestId: requestId,
+          tid: tid,
+          speed: speed,
+          onPlaybackStarted: onPlaybackStarted,
+          onPlaybackCompleted: onPlaybackCompleted,
+        );
+      }
       final audioContent = base64Decode(ttsRes.audioContent);
       if (audioPlayer != null) {
         await audioPlayer!.dispose();
@@ -1017,5 +1029,35 @@ class TtsController {
         audioPlayer = null;
       }
     }
+  }
+
+  /// Plays backend audio on the web page's unlocked element rather than a new
+  /// player. An iPhone browser refuses a new player that no tap started, and a
+  /// read-aloud starts from a sync event, not a tap (#9994).
+  ///
+  /// Errors propagate to [_speakFromChoreo], which reports them and lets the
+  /// device voice try instead.
+  static Future<bool> _playOnUnlockedWebAudio(
+    String base64Audio, {
+    required int requestId,
+    required String tid,
+    required double speed,
+    VoidCallback? onPlaybackStarted,
+    VoidCallback? onPlaybackCompleted,
+  }) async {
+    // Backend audio starts here; `play` resolves at playback end.
+    onPlaybackStarted?.call();
+    final reachedEnd = await UnlockedWebAudio.play(
+      UnlockedAudioChannel.tts,
+      'data:audio/mpeg;base64,$base64Audio',
+      speed: speed,
+    );
+    _log('Audio playback from choreo ended: reachedEnd=$reachedEnd', tid);
+    // As on the player path: `false` means `_stop` or a newer request cut it
+    // off, and a superseded request reports nothing.
+    if (reachedEnd && _isCurrentRequestId(requestId)) {
+      onPlaybackCompleted?.call();
+    }
+    return true;
   }
 }

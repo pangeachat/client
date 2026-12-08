@@ -37,7 +37,6 @@ import 'package:fluffychat/routes/chat/chat_input_bar.dart';
 import 'package:fluffychat/routes/chat/discussions/discussion_join_cta.dart';
 import 'package:fluffychat/routes/chat/pinned_events.dart';
 import 'package:fluffychat/routes/chat/protected_send_gate.dart';
-import 'package:fluffychat/routes/chat/typing_indicators.dart';
 import 'package:fluffychat/routes/chat_list/chat_list.dart';
 import 'package:fluffychat/routes/world/analytics_header_avatar.dart';
 import 'package:fluffychat/utils/account_config.dart';
@@ -364,18 +363,6 @@ class ChatView extends StatelessWidget {
                                 },
                               ),
                               // Pangea#
-                            ),
-                            // Drawn over the timeline, not in it, so that
-                            // someone typing never moves the messages
-                            // (#9928). Taps pass through to the message
-                            // underneath.
-                            Positioned(
-                              left: 0,
-                              right: 0,
-                              bottom: 0,
-                              child: IgnorePointer(
-                                child: TypingIndicators(controller),
-                              ),
                             ),
                             Positioned(
                               right: 8,

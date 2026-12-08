@@ -60,6 +60,14 @@
     "web": "e2e/scripts/carousel-images.spec.ts",
     "mobile": null
   },
+  "unlocked-audio": {
+    "globs": [
+      "web/index.html",
+      "e2e/scripts/unlocked-audio.spec.ts"
+    ],
+    "web": "e2e/scripts/unlocked-audio.spec.ts",
+    "mobile": null
+  },
   "sso-network-check": {
     "globs": [
       "lib/routes/home/p_sso_button.dart",

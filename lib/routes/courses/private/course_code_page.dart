@@ -7,6 +7,8 @@ import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/join_codes/space_code_controller.dart';
 import 'package:fluffychat/features/navigation/token_params/add_course_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/student_invitations/pending_claims_consumer.dart';
+import 'package:fluffychat/features/student_invitations/pending_claims_flow.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/network_svg.dart';
 import 'package:fluffychat/pangea/spaces/space_constants.dart';
@@ -42,6 +44,19 @@ class CourseCodePage extends StatefulWidget {
     final code = next?.trim();
     if (code == null || code.isEmpty) return false;
     return previous?.trim() != code;
+  }
+
+  /// Whether the code join may run. A seat invitation link opens its
+  /// invitation first: a Protected course asks an existing account before it
+  /// manages it, and the code join would make the account managed without
+  /// asking (managed-accounts.instructions.md). False when the student did
+  /// not consent.
+  static Future<bool> mayJoinByCode({
+    required bool inbound,
+    required Future<bool> Function() openInvitation,
+  }) async {
+    if (!inbound || !PendingClaimsFlow.hasPendingClaim) return true;
+    return openInvitation();
   }
 
   @override
@@ -111,6 +126,17 @@ class CourseCodePageState extends State<CourseCodePage> {
     }
 
     final client = Matrix.of(context).client;
+    final mayJoin = await CourseCodePage.mayJoinByCode(
+      inbound: consumeInboundCode,
+      openInvitation: pendingClaimsFlowFor(context, client).consumeInvitation,
+    );
+    if (!mounted) return;
+    if (!mayJoin) {
+      // Consume, then hop, in one tick (#7579).
+      _consumeInboundCode();
+      context.go(WorkspaceNav.clearAll());
+      return;
+    }
     final result = await SpaceCodeController.joinSpaceWithCode(
       _code,
       context: context,
