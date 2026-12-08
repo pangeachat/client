@@ -7,6 +7,8 @@ import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/join_codes/space_code_controller.dart';
 import 'package:fluffychat/features/navigation/token_params/add_course_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/student_invitations/pending_claims_consumer.dart';
+import 'package:fluffychat/features/student_invitations/pending_claims_flow.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/network_svg.dart';
 import 'package:fluffychat/pangea/spaces/space_constants.dart';
@@ -111,6 +113,23 @@ class CourseCodePageState extends State<CourseCodePage> {
     }
 
     final client = Matrix.of(context).client;
+    // A seat invitation link opens its invitation before the code join: a
+    // Protected course asks an existing account first, and the code join
+    // would make the account managed without asking
+    // (managed-accounts.instructions.md).
+    if (consumeInboundCode && PendingClaimsFlow.hasPendingClaim) {
+      final consented = await pendingClaimsFlowFor(
+        context,
+        client,
+      ).consumeInvitation();
+      if (!mounted) return;
+      if (!consented) {
+        // Consume, then hop, in one tick (#7579).
+        _consumeInboundCode();
+        context.go(WorkspaceNav.clearAll());
+        return;
+      }
+    }
     final result = await SpaceCodeController.joinSpaceWithCode(
       _code,
       context: context,

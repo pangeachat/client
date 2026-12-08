@@ -50,9 +50,10 @@ class PendingClaimsFlow {
   /// accept, false to decline, null when closed without an answer.
   final Future<bool?> Function(String? roomId) askConsent;
 
-  /// Takes a student who declined out of the course [roomId], if they are in
-  /// it: the invitation link's class code usually joined them already, and
-  /// being in a Protected course means being managed.
+  /// Takes a student who declined out of the course [roomId], if they are
+  /// already in it (an earlier class-code join): being in a Protected course
+  /// means being managed. A link's own class-code join waits for the answer
+  /// (CourseCodePage), so it never comes before the question.
   final Future<void> Function(String roomId) leaveCourse;
 
   const PendingClaimsFlow({
@@ -76,9 +77,13 @@ class PendingClaimsFlow {
   static void signalPending() => (pendingSignal as _Signal).fire();
 
   /// The invitation a class link carried (`?inv=`), if one is waiting.
-  Future<void> consumeInvitation() async {
+  ///
+  /// False when the student did not consent to a Protected course managing
+  /// the account: the link's class-code join must not run then, since that
+  /// join would make the account managed without asking.
+  Future<bool> consumeInvitation() async {
     final pending = SpaceCodeRepo.pendingInvitation;
-    if (pending == null) return;
+    if (pending == null) return true;
     // Unsettled until the module answers: onboarding must not offer the
     // trial while the open is in flight (TrialInfoProvider).
     await SpaceCodeRepo.setSeatApprovalPending(true);
@@ -96,7 +101,7 @@ class PendingClaimsFlow {
           await SpaceCodeRepo.setSeatApprovalPending(false);
           final roomId = opened.roomId;
           if (agreed == false && roomId != null) await leaveCourse(roomId);
-          return;
+          return false;
         }
         opened = await api.open(
           accessToken: accessToken,
@@ -137,6 +142,7 @@ class PendingClaimsFlow {
       onError?.call(e, s);
       notify(const ClaimNotice(ClaimNoticeKind.failed));
     }
+    return true;
   }
 }
 

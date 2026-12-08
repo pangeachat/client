@@ -65,8 +65,8 @@ PendingClaimsFlow pendingClaimsFlowFor(BuildContext context, Client client) {
 }
 
 /// The same question a course turned Protected asks
-/// (ProtectedCoursePrompt): the invitation's class code has usually joined
-/// the student already, so declining leaves the course.
+/// (ProtectedCoursePrompt). Declining keeps the student out of the course,
+/// and takes out one who was already in it.
 Future<bool?> _askConsent(BuildContext context, String? roomId) async {
   final l10n = L10n.of(context);
   final name = roomId == null
@@ -170,7 +170,8 @@ class _PendingClaimsConsumerState extends State<PendingClaimsConsumer> {
 
   Future<void> _consume() async {
     if (!mounted || _running || !PendingClaimsFlow.hasPendingClaim) return;
-    // The auto-submitting class-code join is on screen: let it land first.
+    // The auto-submitting class-code join is on screen: it opens the
+    // invitation itself, before it joins (CourseCodePage).
     if (joinCodeFor(widget.uri) != null) return;
     final client = Matrix.of(context).client;
     if (!client.isLogged() ||

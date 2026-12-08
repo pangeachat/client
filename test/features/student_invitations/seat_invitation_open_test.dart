@@ -113,8 +113,8 @@ void main() {
         'the entry is gone', () async {
       await SpaceCodeRepo.setPendingInvitation(const PendingInvitation(inv));
 
-      await flow().consumeInvitation();
-      await flow().consumeInvitation();
+      expect(await flow().consumeInvitation(), isTrue);
+      expect(await flow().consumeInvitation(), isTrue, reason: 'none left');
 
       final open = calls('student_invitations/$inv/open').single;
       expect(open.method, 'POST');
@@ -214,7 +214,7 @@ void main() {
     test('accepting opens it again with consent and claims', () async {
       consentAnswer = true;
 
-      await flow().consumeInvitation();
+      expect(await flow().consumeInvitation(), isTrue);
 
       expect(askedAbout, ['!c']);
       final opens = calls('student_invitations/$inv/open').toList();
@@ -248,7 +248,11 @@ void main() {
         'back the trial', () async {
       consentAnswer = false;
 
-      await flow().consumeInvitation();
+      expect(
+        await flow().consumeInvitation(),
+        isFalse,
+        reason: 'the link must not join by code after a decline',
+      );
 
       expect(calls('student_invitations/$inv/open'), hasLength(1));
       expect(left, ['!c']);
@@ -256,10 +260,10 @@ void main() {
       expect(SpaceCodeRepo.seatApprovalPending, isFalse);
     });
 
-    test('closing the question without an answer changes nothing', () async {
+    test('closing the question without an answer joins nothing', () async {
       consentAnswer = null;
 
-      await flow().consumeInvitation();
+      expect(await flow().consumeInvitation(), isFalse);
 
       expect(calls('student_invitations/$inv/open'), hasLength(1));
       expect(left, isEmpty);
@@ -275,7 +279,7 @@ void main() {
         'room_id': '!c',
       });
 
-      await flow().consumeInvitation();
+      expect(await flow().consumeInvitation(), isTrue);
 
       expect(calls('student_invitations/$inv/open'), hasLength(2));
       expect(notices.single.kind, ClaimNoticeKind.failed);
