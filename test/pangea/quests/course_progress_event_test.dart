@@ -397,6 +397,25 @@ void main() {
       );
     });
 
+    test('speaking by use reads back as written; an old entry has none', () {
+      final read = CanDoProgress.fromJson({
+        'xp': 32,
+        'speaking': 32,
+        'completed': false,
+        'speaking_by_use': {'pvm': 20, 'pvc': 12},
+      })!;
+      expect(read.speakingByUse, {'pvm': 20, 'pvc': 12});
+      expect(read.toJson()['speaking_by_use'], {'pvm': 20, 'pvc': 12});
+      final old = CanDoProgress.fromJson({
+        'xp': 32,
+        'speaking': 32,
+        'completed': false,
+      })!;
+      expect(old.breakdown.speaking, 32);
+      expect(old.speakingByUse, isNull);
+      expect(old.toJson(), isNot(contains('speaking_by_use')));
+    });
+
     test('practice by use keeps only whole figures by name', () {
       final read = CanDoProgress.fromJson({
         'xp': 10,
