@@ -29,6 +29,7 @@ void main() {
     const rendersOwnHeader = {
       SettingsPageEnum.email, // own PanelHeader (+ add-email action)
       SettingsPageEnum.subscription, // own AppBar per leaf
+      SettingsPageEnum.managed, // own AppBar titled "Managed by <course>"
     };
 
     for (final page in needsSharedHeader) {
@@ -53,6 +54,10 @@ void main() {
   });
 
   group('SettingsPageEnum.fromString', () {
+    test('managed resolves to managed, not menu', () {
+      expect(SettingsPageEnum.fromString('managed'), SettingsPageEnum.managed);
+    });
+
     test('subscription leaves all resolve to subscription, not menu', () {
       // A leaf falling through to `menu` (addHeader true) would take the shared
       // header on top of the AppBar it draws itself.

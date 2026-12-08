@@ -7,8 +7,15 @@ class SettingsTokenParam extends TokenParam {
   static const String discountPage = 'subscription/discount';
   static const String _selectedPage = 'subscription/selected';
 
+  /// The read-only Managed by page; the managing course's room id
+  /// rides this token's field (managed-accounts.instructions.md).
+  static const String managedPage = 'managed';
+
   final String subpage;
   final String? planId;
+
+  /// The managing course's room id on [managedPage].
+  final String? roomId;
 
   /// The promo code a gift link carried into [discountPage]. Never part of
   /// the screen name — see `SettingsPagePanelToken.screenName`.
@@ -17,6 +24,7 @@ class SettingsTokenParam extends TokenParam {
     required this.subpage,
     this.planId,
     this.promoCode,
+    this.roomId,
   });
 
   @override
@@ -33,6 +41,7 @@ class SettingsTokenParam extends TokenParam {
   String? get _field => switch (subpage) {
     _selectedPage => planId,
     discountPage => promoCode,
+    managedPage => roomId,
     _ => null,
   };
 
@@ -44,7 +53,7 @@ class SettingsTokenParam extends TokenParam {
   }
 
   factory SettingsTokenParam.parse(String param) {
-    for (final page in const [_selectedPage, discountPage]) {
+    for (final page in const [_selectedPage, discountPage, managedPage]) {
       if (!param.startsWith(page)) continue;
       final chunks = TokenFields.split(param);
       final field = chunks.length < 2 ? null : TokenFields.decode(chunks[1]);
@@ -52,6 +61,7 @@ class SettingsTokenParam extends TokenParam {
         subpage: page,
         planId: page == _selectedPage ? field : null,
         promoCode: page == discountPage ? field : null,
+        roomId: page == managedPage ? field : null,
       );
     }
     return SettingsTokenParam(subpage: param);
@@ -59,8 +69,10 @@ class SettingsTokenParam extends TokenParam {
 
   @override
   bool operator ==(Object other) =>
-      other is SettingsTokenParam && other.subpage == subpage;
+      other is SettingsTokenParam &&
+      other.subpage == subpage &&
+      other.roomId == roomId;
 
   @override
-  int get hashCode => Object.hashAll([subpage]);
+  int get hashCode => Object.hashAll([subpage, roomId]);
 }
