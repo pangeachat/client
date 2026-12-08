@@ -27,6 +27,7 @@ import 'package:fluffychat/routes/chat/activity_sessions/end_activity_dialog.dar
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_label.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_session_xp.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_progress_mixin.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/hard_session_call_bar.dart';
 import 'package:fluffychat/routes/chat/calls/call_session.dart' as call_ui;
 import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_claim_repo.dart';
@@ -210,6 +211,16 @@ class ActivityStatsMenu extends StatelessWidget with GoalProgressMixin {
       return const SizedBox.shrink();
     }
 
+    // A call that has ended is being saved: the header no longer offers an
+    // active "I'm done!" and says so, until the finish lands.
+    return CallSavingGap(
+      room: room,
+      builder: (context, callSaving) => _build(context, callSaving),
+    );
+  }
+
+  Widget _build(BuildContext context, bool callSaving) {
+    final showEndForMe = _showEndForMe && !callSaving;
     return ValueListenableBuilder(
       valueListenable: activeGoalNotifier,
       builder: (context, activeGoal, _) {
@@ -218,7 +229,8 @@ class ActivityStatsMenu extends StatelessWidget with GoalProgressMixin {
         final active = allComplete
             ? null
             : (activeGoal ?? firstIncompleteGoal(goals, _isGoalCompleted));
-        final hasActions = _showEndForMe || _showEndForAll || _showWaitNotDone;
+        final hasActions =
+            showEndForMe || _showEndForAll || _showWaitNotDone || callSaving;
 
         // A role with no goals — a role-less admin, or a legacy/unresolved plan —
         // still needs the end-activity buttons; otherwise there's nothing to show.
@@ -230,6 +242,8 @@ class ActivityStatsMenu extends StatelessWidget with GoalProgressMixin {
             final ownRoleDone = room.hasCompletedRole || _activityComplete;
             final Widget? subtitle = ownRoleDone
                 ? null
+                : callSaving
+                ? GoalHeaderLabel(L10n.of(context).activityCallSaving)
                 : _showDoneButtonHint
                 ? _DoneButton(onPressed: () => _finishActivityForMe(context))
                 : active != null
@@ -271,7 +285,7 @@ class ActivityStatsMenu extends StatelessWidget with GoalProgressMixin {
                 title: goals.isEmpty ? L10n.of(context).activityActions : null,
                 activeGoalId: active?.id,
                 showEndForAll: _showEndForAll,
-                showEndForMe: _showEndForMe,
+                showEndForMe: showEndForMe,
                 showWaitNotDone: _showWaitNotDone,
                 hasCompletedOwnGoals: room.hasCompletedOwnGoals,
                 haveAllRolesCompletedAllGoals:

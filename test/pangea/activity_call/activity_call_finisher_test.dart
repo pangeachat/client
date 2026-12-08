@@ -463,6 +463,9 @@ void main() {
       await settle();
       expect(sentTypes(), [EventTypes.Message, PangeaEventTypes.call]);
       expect(finisher.isSaving(session), isFalse);
+      // Nothing is being saved, so the goal header offers "I'm done!" as
+      // before, beside the bar's Call again.
+      expect(finisher.savingSince(session), isNull);
       expect(finisher.hadDroppedCall(session), isTrue);
     },
   );

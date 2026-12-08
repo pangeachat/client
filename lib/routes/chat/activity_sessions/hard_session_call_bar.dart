@@ -593,3 +593,60 @@ class _CallAFriendSheetState extends State<CallAFriendSheet> {
     );
   }
 }
+
+/// Whether this learner's call in [room] has ended and is being saved, for
+/// the parts of the screen besides [HardSessionCallBar] (the goal header):
+/// from a hang-up or the time limit until the finish lands, the session
+/// looks finished-in-progress, not open. Only until the bar says the save is
+/// taking longer than usual ([HardSessionCallBar.stillSavingAfter]): from
+/// then on the screen offers what it always has, so a save that never lands
+/// cannot leave the learner without "I'm done!".
+class CallSavingGap extends StatefulWidget {
+  final Room room;
+  final Widget Function(BuildContext context, bool saving) builder;
+
+  const CallSavingGap({required this.room, required this.builder, super.key});
+
+  @override
+  State<CallSavingGap> createState() => _CallSavingGapState();
+}
+
+class _CallSavingGapState extends State<CallSavingGap> {
+  ActivityCallFinisher? _finisher;
+  Timer? _until;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final finisher = ActivityCallFinisher.forClient(widget.room.client);
+    if (identical(finisher, _finisher)) return;
+    _finisher?.revision.removeListener(_changed);
+    _finisher = finisher?..revision.addListener(_changed);
+  }
+
+  void _changed() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _finisher?.revision.removeListener(_changed);
+    _until?.cancel();
+    super.dispose();
+  }
+
+  bool _saving() {
+    _until?.cancel();
+    _until = null;
+    final since = _finisher?.savingSince(widget.room.id);
+    if (since == null || widget.room.hasCompletedRole) return false;
+    final left =
+        HardSessionCallBar.stillSavingAfter - DateTime.now().difference(since);
+    if (left <= Duration.zero) return false;
+    _until = Timer(left, _changed);
+    return true;
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.builder(context, _saving());
+}
