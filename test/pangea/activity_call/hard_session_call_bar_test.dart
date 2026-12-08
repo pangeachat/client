@@ -14,6 +14,8 @@ import 'package:fluffychat/features/activity_sessions/activity_call_finisher.dar
 import 'package:fluffychat/features/activity_sessions/activity_call_records.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart';
+import 'package:fluffychat/features/bot_call/bot_call_recording.dart';
+import 'package:fluffychat/features/bot_call/bot_call_repo.dart';
 import 'package:fluffychat/features/bot_call/bot_call_session.dart';
 import 'package:fluffychat/features/bot_call/live_voice_engine.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -52,6 +54,23 @@ class _Engine extends LiveVoiceEngine {
   AudioTrack? get micTrack => null;
   @override
   AudioTrack? get botTrack => null;
+}
+
+/// Takes the grant and connects, as a real call does.
+class _ConnectingEngine extends _Engine {
+  @override
+  Future<void> start(NegotiateVoiceCall negotiate) async {
+    await negotiate('offer');
+    _connection.add(VoiceConnection.connected);
+  }
+}
+
+/// A recorder whose stop takes as long as the test says.
+class _SlowRecording extends BotCallRecording {
+  final stopped = Completer<BotCallRecordingResult?>();
+
+  @override
+  Future<BotCallRecordingResult?> stop() => stopped.future;
 }
 
 class _StubCalls extends CallService {
@@ -97,6 +116,23 @@ void main() {
           const MethodChannel('plugins.flutter.io/path_provider'),
           (methodCall) async => tempDir.path,
         );
+    // A call's start and end play cues; no sound here.
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    for (final channel in const [
+      'xyz.luan/audioplayers.global',
+      'xyz.luan/audioplayers',
+      'xyz.luan/audioplayers.global/events',
+    ]) {
+      messenger.setMockMethodCallHandler(
+        MethodChannel(channel),
+        (call) async => null,
+      );
+    }
+    messenger.setMockStreamHandler(
+      const EventChannel('xyz.luan/audioplayers.global/events'),
+      MockStreamHandler.inline(onListen: (arguments, events) {}),
+    );
     await GetStorage.init('env_override');
     dotenv.testLoad(
       mergeWith: {'BOT_NAME': '@bot:x', 'SYNAPSE_URL': 'https://example.com'},
@@ -303,5 +339,97 @@ void main() {
     BotCallSession.active.value = null;
     await tester.pumpAndSettle();
     expect(find.text(l10n.activityCallPangeaBot), findsOneWidget);
+  });
+
+  // The session looks finishing from the moment a bot call is hung up: not
+  // once its recorder has stopped and the finisher has been told.
+  testWidgets('right after a bot call hangs up, before its recorder has '
+      'stopped, no call is offered and the session is saving', (tester) async {
+    final room = Room(
+      id: '!session4:x',
+      client: client,
+      membership: Membership.join,
+    );
+    // In the account's rooms, as a joined session is: the finisher keeps
+    // only a session it can see.
+    client.rooms.add(room);
+    addTearDown(() => client.rooms.remove(room));
+    put(room, PangeaEventTypes.activityPlan, {
+      'activity_id': 'act',
+      'play_level': 'hard',
+    });
+    put(
+      room,
+      PangeaEventTypes.activityRole,
+      ActivityRolesModel({
+        'a': ActivityRoleModel(id: 'a', userId: client.userID!, role: 'A'),
+        'b': ActivityRoleModel(id: 'b', userId: '@bot:x', role: 'B'),
+      }).toJson(),
+    );
+    // Hanging up plays the call's end cue through a per-player event
+    // channel no test can name: the missing audio plugin is the test
+    // machine's, not the code's, and is the only error let through.
+    final reportError = FlutterError.onError;
+    FlutterError.onError = (details) {
+      if (details.exception is MissingPluginException) return;
+      reportError?.call(details);
+    };
+    addTearDown(() => FlutterError.onError = reportError);
+    final recording = _SlowRecording();
+    final call = BotCallSession.forTest(
+      '!session4:x',
+      finisher,
+      _ConnectingEngine(),
+      recording: recording,
+      grant: (offer, refund) async => const BotCallGrant(
+        answerSdp: 'answer',
+        callId: 'call_hang',
+        ledgerId: 'ledger_hang',
+        maxSeconds: 300,
+      ),
+    );
+    BotCallSession.active.value = call;
+    addTearDown(() => BotCallSession.active.value = null);
+    await tester.runAsync(call.controller.start);
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        home: Scaffold(
+          body: Column(
+            children: [
+              HardSessionCallBar(
+                room: room,
+                calls: ValueNotifier<call_ui.CallSession?>(null),
+              ),
+              CallSavingGap(
+                room: room,
+                builder: (context, saving) =>
+                    Text(saving ? 'header: saving' : 'header: open'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('header: open'), findsOneWidget);
+
+    await tester.runAsync(() async {
+      unawaited(call.hangUp());
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    });
+    await tester.pump();
+    expect(recording.stopped.isCompleted, isFalse);
+    expect(find.text(l10n.activityCallPangeaBot), findsNothing);
+    expect(find.text(l10n.activityCallSaving), findsOneWidget);
+    expect(find.text('header: saving'), findsOneWidget);
+
+    recording.stopped.complete(null);
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await tester.pump(const Duration(seconds: 1));
   });
 }

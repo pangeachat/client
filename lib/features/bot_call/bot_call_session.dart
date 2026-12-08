@@ -95,8 +95,11 @@ class BotCallSession extends ChangeNotifier implements ShellCall {
     this.labels,
     this.serviceBound = serviceKeptFor,
     CallAudioEncoder? encodeAudio,
+    BotCallRecording? recording,
+    RequestBotCall? grant,
   }) : _engine = engine ?? OpenAiRealtimeWebRtcEngine(),
-       _recording = BotCallRecording(encodeAudio: encodeAudio),
+       _recording = recording ?? BotCallRecording(encodeAudio: encodeAudio),
+       _grant = grant,
        _foreground =
            foreground ??
            (!kIsWeb && Platform.isAndroid
@@ -134,13 +137,20 @@ class BotCallSession extends ChangeNotifier implements ShellCall {
     LiveVoiceEngine engine, {
     CallForegroundControl? foreground,
     Duration serviceBound = serviceKeptFor,
+    BotCallRecording? recording,
+    RequestBotCall? grant,
   }) => BotCallSession._(
     sessionRoomId,
     finisher,
     engine: engine,
     foreground: foreground,
     serviceBound: serviceBound,
+    recording: recording,
+    grant: grant,
   );
+
+  /// Stands in for choreo's grant in tests.
+  final RequestBotCall? _grant;
 
   /// Android's ongoing-call service and notification, as a friend call's:
   /// what keeps the call alive in the background, with Hang up and Mute.
@@ -196,11 +206,13 @@ class BotCallSession extends ChangeNotifier implements ShellCall {
   }
 
   Future<BotCallGrant> _requestCall(String offerSdp, String? refund) async {
-    final grant = await BotCallRepo.start(
-      sessionRoomId: sessionRoomId,
-      offerSdp: offerSdp,
-      refundLedgerId: refund,
-    );
+    final grant =
+        await (_grant?.call(offerSdp, refund) ??
+            BotCallRepo.start(
+              sessionRoomId: sessionRoomId,
+              offerSdp: offerSdp,
+              refundLedgerId: refund,
+            ));
     try {
       _recordId = await _finisher.beginBotCall(
         sessionRoomId: sessionRoomId,
@@ -486,6 +498,23 @@ class BotCallSession extends ChangeNotifier implements ShellCall {
     );
     try {
       final id = _recordId;
+      // The finisher hears of the end first, so the session looks
+      // finishing (saving, no call, no "I'm done!") from the moment the
+      // call ends, not once the recorder has stopped. It holds the
+      // recording's copy until the recorder hands the file over.
+      if (id != null) {
+        // Not awaited: the recorder stops now, alongside, so the recording
+        // is not held open by the finisher's pass.
+        unawaited(
+          _finisher
+              .botCallEnded(id, end)
+              .then(
+                (_) => stage('finisher told'),
+                onError: (Object e, StackTrace s) =>
+                    ErrorHandler.logError(e: e, s: s, data: {}),
+              ),
+        );
+      }
       BotCallRecordingResult? result;
       final stopping = Stopwatch()..start();
       try {
@@ -504,8 +533,6 @@ class BotCallSession extends ChangeNotifier implements ShellCall {
             result,
             neverConnected: !_everConnected,
           );
-          await _finisher.botCallEnded(id, end);
-          stage('finisher told');
         } catch (e, s) {
           ErrorHandler.logError(e: e, s: s, data: {});
         }
