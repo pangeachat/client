@@ -20,6 +20,7 @@ import 'package:fluffychat/features/bot/widgets/bot_face_svg.dart';
 import 'package:fluffychat/features/bot_call/bot_call_session.dart';
 import 'package:fluffychat/features/bot_call/live_voice_engine.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_buffer.dart';
+import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_goal_header_card.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_goal_header_overlay.dart';
@@ -502,6 +503,70 @@ void main() {
       for (final body in posted) ...(body['calls'] as List? ?? const []),
     ], hasLength(1));
     expect(buffer.bufferedCalls, isEmpty);
+  });
+
+  // A Hard activity call is listening as well as speaking: what the learner
+  // heard of the bot is credited once, at the end, as call listening under
+  // the session.
+  test('a bot call credits the bot\'s spoken time once as call listening; '
+      'one where the bot never spoke credits none', () async {
+    dotenv.testLoad(
+      mergeWith: {
+        'BOT_NAME': '@bot:x',
+        'ANALYTICS_DUAL_WRITE_ENABLED': 'true',
+        'DOSAGE_SIGNALS_ENABLED': 'true',
+        'DOSAGE_VOICE_MESSAGES_ENABLED': 'true',
+        'TEACHER_BFF_API': 'https://bff.test.example',
+      },
+    );
+    addTearDown(() => dotenv.testLoad(mergeWith: {'BOT_NAME': '@bot:x'}));
+    final posted = <Map<String, dynamic>>[];
+    final buffer = DosageAudioBuffer(
+      httpClient: MockClient((req) async {
+        posted.add(jsonDecode(req.body) as Map<String, dynamic>);
+        return http.Response(jsonEncode({'coverage': 0}), 202);
+      }),
+    );
+    DosageAudioBuffer.debugPutAccount(client.userID!, buffer);
+    addTearDown(DosageAudioBuffer.debugResetAccounts);
+    List<Map<String, dynamic>> listened() => [
+      for (final body in posted)
+        for (final event in (body['events'] as List? ?? const []))
+          if (event['category'] == 'call_recording')
+            event as Map<String, dynamic>,
+      for (final event in buffer.bufferedEvents)
+        if (event.category == DosageListeningCategory.callRecording)
+          event.toJson(),
+    ];
+
+    final engine = _Engine();
+    final talked = BotCallSession.forTest('!session:x', finisher, engine);
+    await talked.controller.start();
+    engine.connect();
+    await pumpEventQueue();
+    engine.emit('session.created');
+    engine.emit('response.created', {
+      'response': {'id': 'r0'},
+    });
+    engine.emit('output_audio_buffer.started', {'response_id': 'r0'});
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    engine.emit('response.done', {
+      'response': {'id': 'r0', 'status': 'completed'},
+    });
+    engine.emit('output_audio_buffer.stopped', {'response_id': 'r0'});
+    await talked.hangUp();
+    await pumpEventQueue();
+    final spoken = talked.controller.botSpokenTime.inMilliseconds;
+    expect(spoken, greaterThan(0));
+    expect(listened(), hasLength(1));
+    expect(listened().single['room_id'], '!session:x');
+    expect(listened().single['elapsed_ms'], spoken);
+
+    final silent = BotCallSession.forTest('!session:x', finisher, _Engine());
+    await silent.controller.start();
+    await silent.hangUp();
+    await pumpEventQueue();
+    expect(listened(), hasLength(1));
   });
 
   test('the ongoing-call service starts when the call is up and stops with '

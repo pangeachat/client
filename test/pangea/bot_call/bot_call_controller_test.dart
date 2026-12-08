@@ -864,6 +864,98 @@ void main() {
     expect((sent.single as BotCallLine).text, opener);
   });
 
+  // The bot's spoken time is what the learner listened to: each line from
+  // when its audio started to where it stopped, a line talked over to the
+  // moment the app stopped it, a line
+  // still playing at hang-up to the hang-up, and a reply that failed before
+  // any audio not at all.
+  test(
+    'the bot\'s spoken time sums each line\'s audio to where it stopped',
+    () async {
+      final clocked = _FakeEngine();
+      var ms = 0;
+      final timed = BotCallController(
+        engine: clocked,
+        requestCall: (offer, refund) async => const BotCallGrant(
+          answerSdp: 'answer',
+          callId: 'call_3',
+          ledgerId: 'ledger_3',
+          maxSeconds: 300,
+        ),
+        onItem: (_) {},
+        onEnded: (_) {},
+        nowMs: () => ms,
+      );
+      await timed.start();
+      clocked.connection$.add(VoiceConnection.connected);
+      clocked.emit('session.created');
+      void line(String id, {required int created, required int started}) {
+        ms = created;
+        clocked.emit('response.created', {
+          'response': {'id': id},
+        });
+        ms = started;
+        clocked.emit('output_audio_buffer.started', {'response_id': id});
+        clocked.emit('response.done', {
+          'response': {'id': id, 'status': 'completed'},
+        });
+      }
+
+      void turn(String item) {
+        clocked.emit('input_audio_buffer.committed', {'item_id': item});
+        clocked.emit('conversation.item.input_audio_transcription.completed', {
+          'item_id': item,
+          'transcript': 'Hola',
+        });
+      }
+
+      // Played to its end: audio 1.2 s to 3.0 s.
+      line('r0', created: 1000, started: 1200);
+      ms = 3000;
+      clocked.emit('output_audio_buffer.stopped', {'response_id': 'r0'});
+      // Talked over: audio 4.2 s to 5.0 s, the moment the app stops it; the
+      // server's answers to the stop come after and change nothing.
+      turn('i1');
+      line('r1', created: 4000, started: 4200);
+      ms = 4300;
+      clocked.emit('input_audio_buffer.speech_started', {'item_id': 'i2'});
+      ms = 5000;
+      await Future<void>.delayed(
+        BotCallController.interruptAfter + const Duration(milliseconds: 100),
+      );
+      expect(
+        clocked.sentEvents.map((e) => e['type']),
+        contains('output_audio_buffer.clear'),
+      );
+      ms = 5200;
+      clocked.emit('response.done', {
+        'response': {'id': 'r1', 'status': 'cancelled'},
+      });
+      ms = 5500;
+      clocked.emit('output_audio_buffer.cleared', {'response_id': 'r1'});
+      // The speech that stopped it is a turn; its reply fails before any
+      // audio: nothing.
+      turn('i2');
+      ms = 5600;
+      clocked.emit('response.created', {
+        'response': {'id': 'r2'},
+      });
+      ms = 5900;
+      clocked.emit('response.done', {
+        'response': {'id': 'r2', 'status': 'failed'},
+      });
+      // Still playing at hang-up: audio 6.2 s to 7.0 s.
+      turn('i3');
+      line('r3', created: 6000, started: 6200);
+      ms = 7000;
+      await timed.close(BotCallEnd.hangUp);
+      // A late "cleared" for the line cut at hang-up changes nothing.
+      ms = 9000;
+      clocked.emit('output_audio_buffer.cleared', {'response_id': 'r3'});
+      expect(timed.botSpokenTime, const Duration(milliseconds: 3400));
+    },
+  );
+
   // Run 32 (trace.json, t 16.5 to 21.1, response resp_EsjoxBxz48ihrysrG2pA6):
   // one response spoke TWO output items, each with its own transcript.done,
   // and the learner cut in while the first was still playing. Recorded

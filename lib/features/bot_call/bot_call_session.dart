@@ -15,6 +15,7 @@ import 'package:fluffychat/features/bot_call/bot_call_recording.dart';
 import 'package:fluffychat/features/bot_call/bot_call_repo.dart';
 import 'package:fluffychat/features/bot_call/live_voice_engine.dart';
 import 'package:fluffychat/features/bot_call/openai_realtime_webrtc_engine.dart';
+import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_signals.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -445,6 +446,16 @@ class BotCallSession extends ChangeNotifier implements ShellCall {
     final talkStartedAt = connectedAt;
     if (talkStartedAt != null) {
       final client = _finisher.client;
+      // And what the learner heard of the bot, as call listening under the
+      // same session. Recorded first, so the flush the call time starts
+      // carries it. Nothing when the bot never spoke.
+      DosageAudioSignals.recordPlayback(
+        category: DosageListeningCategory.callRecording,
+        roomId: sessionRoomId,
+        elapsed: controller.botSpokenTime,
+        userId: client.userID,
+        accessToken: client.accessToken,
+      );
       DosageAudioSignals.recordCall(
         roomId: sessionRoomId,
         callKey: controller.callId,

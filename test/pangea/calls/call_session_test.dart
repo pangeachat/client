@@ -15,6 +15,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:fluffychat/features/activity_sessions/activity_call_finisher.dart';
 import 'package:fluffychat/features/activity_sessions/activity_call_records.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_buffer.dart';
+import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/features/dosage/dosage_call_time.dart';
 import 'package:fluffychat/l10n/l10n_en.dart';
 import 'package:fluffychat/routes/chat/calls/active_call.dart';
@@ -1896,6 +1897,29 @@ void main() {
       expect(reported(buffer).single.roomId, '!activity:server');
       session.dispose();
       await pumpEventQueue();
+    });
+
+    // Live listening is credited for a bot call only, for now: neither a
+    // friend's activity call nor a plain direct call writes call listening.
+    test('a friend activity call and a plain direct call write no call '
+        'listening', () async {
+      for (final activityRoomId in [null, '!activity:server']) {
+        final (buffer, session) = await up(
+          answered: true,
+          activityRoomId: activityRoomId,
+        );
+        expect(reported(buffer), hasLength(1), reason: 'the call time is');
+        expect(
+          [
+            ...buffer.bufferedEvents,
+            for (final batch in buffer.pendingBatches) ...batch.events,
+          ].where((e) => e.category == DosageListeningCategory.callRecording),
+          isEmpty,
+        );
+        session.dispose();
+        await pumpEventQueue();
+        DosageAudioBuffer.debugResetAccounts();
+      }
     });
 
     // The minutes used to wait on hang-up's teardown, which waits on

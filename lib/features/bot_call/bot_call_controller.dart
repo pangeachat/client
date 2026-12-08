@@ -477,6 +477,9 @@ class BotCallController extends ChangeNotifier {
           reply.parts.set(data, transcript);
           _caption(reply);
         }
+      case 'output_audio_buffer.started':
+        // The line's audio begins: what the learner hears is timed from here.
+        _replies[data['response_id']]?.audioAtMs ??= nowMs();
       case 'output_audio_buffer.stopped':
         // The line has finished playing: the microphone reopens and the
         // next reply may be asked for.
@@ -564,6 +567,21 @@ class BotCallController extends ChangeNotifier {
 
   String? _activeResponseId;
   _ReplySlot? _opener;
+
+  /// How long the bot spoke on this call: each line from when its audio
+  /// started to where it stopped (a cut line to its cut, a line playing at
+  /// hang-up to the hang-up). A reply whose audio never started (a failed
+  /// one) adds nothing. What the learner listened to, credited at the call's
+  /// end.
+  Duration get botSpokenTime {
+    var ms = 0;
+    for (final reply in _replies.values) {
+      final start = reply.audioAtMs;
+      final end = reply.endMs;
+      if (start != null && end != null && end > start) ms += end - start;
+    }
+    return Duration(milliseconds: ms);
+  }
 
   void _onResponseCreated(String responseId, _ReplySlot reply) {
     _responding = true;
@@ -780,6 +798,8 @@ class BotCallController extends ChangeNotifier {
     final playing = _playingId;
     if (playing == null) return;
     Logs().i('Bot call: the learner talked over the bot; its line stops');
+    // Its audio stops here, whichever answer to the stop arrives first.
+    _replies[playing]?.endMs ??= nowMs();
     if (_activeResponseId == playing) {
       engine.send({'type': 'response.cancel', 'response_id': playing});
     }
@@ -853,6 +873,7 @@ class BotCallController extends ChangeNotifier {
     final reply = _replies[playing];
     if (reply != null) {
       reply.played = true;
+      reply.endMs ??= nowMs();
       if (cut) reply.cut = true;
     }
     _playEndTimer?.cancel();
@@ -938,6 +959,8 @@ class BotCallController extends ChangeNotifier {
     // being transcribed below.
     final playing = _playingId;
     if (playing != null) {
+      // Its audio ends here, whatever arrives later.
+      _replies[playing]?.endMs ??= nowMs();
       if (_activeResponseId == playing) {
         engine.send({'type': 'response.cancel', 'response_id': playing});
       }
@@ -966,7 +989,10 @@ class BotCallController extends ChangeNotifier {
       if (!slot.played) {
         // Generated but still playing when the call closed: cut.
         slot.played = true;
-        if (slot.responseId != null) slot.cut = true;
+        if (slot.responseId != null) {
+          slot.cut = true;
+          slot.endMs ??= nowMs();
+        }
       }
     }
     _release();
@@ -1124,6 +1150,12 @@ class _ReplySlot extends _Slot {
 
   /// When the model started it (`response.created`), on the controller's clock.
   int? atMs;
+
+  /// When its audio started (`output_audio_buffer.started`), and when it
+  /// stopped: played to its end, stopped by the learner talking over it,
+  /// cleared, or cut by the hang-up; on the same clock.
+  int? audioAtMs;
+  int? endMs;
   _ReplySlot(this.line, {String? eventId}) : _eventId = eventId;
 
   /// The id its `response.create` is sent with, so an error naming it can be
