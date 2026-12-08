@@ -11,6 +11,7 @@ import 'package:fluffychat/config/routes.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/connection_status/widgets/connection_banner.dart';
+import 'package:fluffychat/features/languages/fallback_country_localizations_delegate.dart';
 import 'package:fluffychat/features/languages/fallback_cupertino_localizations_delegate.dart';
 import 'package:fluffychat/features/languages/fallback_material_localizations_delegate.dart';
 import 'package:fluffychat/features/languages/locale_provider.dart';
@@ -40,6 +41,17 @@ class FluffyChatApp extends StatelessWidget {
     required this.store,
     this.pincode,
   });
+
+  static const List<LocalizationsDelegate<Object?>> localizationsDelegates = [
+    L10n.delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+    CountryLocalizations.delegate,
+    FallbackMaterialLocalizationsDelegate(),
+    FallbackCupertinoLocalizationsDelegate(),
+    FallbackCountryLocalizationsDelegate(),
+  ];
 
   // Router must be outside of build method so that hot reload does not reset
   // the current path.
@@ -84,15 +96,7 @@ class FluffyChatApp extends StatelessWidget {
         // #Pangea
         locale: Provider.of<LocaleProvider>(context).locale,
         // localizationsDelegates: L10n.localizationsDelegates,
-        localizationsDelegates: const [
-          L10n.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          CountryLocalizations.delegate,
-          FallbackMaterialLocalizationsDelegate(),
-          FallbackCupertinoLocalizationsDelegate(),
-        ],
+        localizationsDelegates: localizationsDelegates,
         // Pangea#
         supportedLocales: L10n.supportedLocales,
         routerConfig: router,

@@ -1,12 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:country_picker/country_picker.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:fluffychat/features/languages/fallback_cupertino_localizations_delegate.dart';
-import 'package:fluffychat/features/languages/fallback_material_localizations_delegate.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/widgets/fluffy_chat_app.dart';
 
 void main() {
   Future<BuildContext> pumpApp(WidgetTester tester, Locale locale) async {
@@ -16,14 +15,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         locale: locale,
-        localizationsDelegates: const [
-          L10n.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          FallbackMaterialLocalizationsDelegate(),
-          FallbackCupertinoLocalizationsDelegate(),
-        ],
+        localizationsDelegates: FluffyChatApp.localizationsDelegates,
         supportedLocales: L10n.supportedLocales,
         home: Builder(
           builder: (context) {
@@ -44,6 +36,10 @@ void main() {
     expect(L10n.of(context).localeName, 'ha');
     expect(MaterialLocalizations.of(context).okButtonLabel, 'OK');
     expect(CupertinoLocalizations.of(context).todayLabel, 'Today');
+    expect(
+      CountryLocalizations.of(context)?.countryName(countryCode: 'NG'),
+      'Nigeria',
+    );
   });
 
   testWidgets('a language Flutter covers keeps its own widget strings', (
