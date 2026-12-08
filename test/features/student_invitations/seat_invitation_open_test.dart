@@ -17,6 +17,7 @@ import 'package:fluffychat/features/student_invitations/pending_claims.dart';
 import 'package:fluffychat/features/student_invitations/pending_claims_flow.dart';
 import 'package:fluffychat/features/student_invitations/student_invitation_api.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/routes/courses/private/course_code_page.dart';
 
 /// Spec amendment 2026-10-10 §1: no checkbox anywhere. After sign-in the
 /// app opens the stored invitation (`POST …/student_invitations/{id}/open`,
@@ -269,6 +270,99 @@ void main() {
       expect(left, isEmpty);
       expect(notices, isEmpty);
       expect(SpaceCodeRepo.seatApprovalPending, isFalse);
+    });
+
+    test('the invitation stays stored while the question is open, so a '
+        'reload asks again', () async {
+      PendingInvitation? storedWhileAsked;
+      final asking = PendingClaimsFlow(
+        api: api(),
+        accessToken: token,
+        notify: notices.add,
+        askConsent: (_) async {
+          storedWhileAsked = SpaceCodeRepo.pendingInvitation;
+          return false;
+        },
+        leaveCourse: (roomId) async => left.add(roomId),
+      );
+
+      await asking.consumeInvitation();
+
+      expect(storedWhileAsked?.invitationId, inv);
+      expect(SpaceCodeRepo.pendingInvitation, isNull);
+    });
+
+    test(
+      'a question that fails to show never lets the code join run',
+      () async {
+        final failing = PendingClaimsFlow(
+          api: api(),
+          accessToken: token,
+          notify: notices.add,
+          askConsent: (_) async => throw StateError('no dialog'),
+          leaveCourse: (roomId) async => left.add(roomId),
+        );
+
+        expect(await failing.consumeInvitation(), isFalse);
+        expect(notices.single.kind, ClaimNoticeKind.failed);
+        expect(SpaceCodeRepo.pendingInvitation, isNull);
+      },
+    );
+
+    group('a class link opens its invitation before the code join', () {
+      test('a decline or no answer stops the code join', () async {
+        for (final answer in [false, null]) {
+          await SpaceCodeRepo.setPendingInvitation(
+            const PendingInvitation(inv),
+          );
+          consentAnswer = answer;
+
+          final mayJoin = await CourseCodePage.mayJoinByCode(
+            inbound: true,
+            openInvitation: flow().consumeInvitation,
+          );
+
+          expect(mayJoin, isFalse, reason: '$answer');
+        }
+      });
+
+      test('accepting lets the code join run after the claim', () async {
+        consentAnswer = true;
+
+        final mayJoin = await CourseCodePage.mayJoinByCode(
+          inbound: true,
+          openInvitation: flow().consumeInvitation,
+        );
+
+        expect(mayJoin, isTrue);
+        expect(calls('student_invitations/$inv/open'), hasLength(2));
+      });
+
+      test('a typed code, or a link with no invitation, joins without '
+          'opening anything', () async {
+        var opened = 0;
+        Future<bool> open() async {
+          opened++;
+          return false;
+        }
+
+        expect(
+          await CourseCodePage.mayJoinByCode(
+            inbound: false,
+            openInvitation: open,
+          ),
+          isTrue,
+        );
+        await SpaceCodeRepo.clearPendingInvitation();
+        expect(
+          await CourseCodePage.mayJoinByCode(
+            inbound: true,
+            openInvitation: open,
+          ),
+          isTrue,
+        );
+        expect(opened, 0);
+      });
     });
 
     test('asked again after consenting is a failure', () async {

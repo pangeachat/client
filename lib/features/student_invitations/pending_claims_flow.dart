@@ -88,13 +88,25 @@ class PendingClaimsFlow {
     // trial while the open is in flight (TrialInfoProvider).
     await SpaceCodeRepo.setSeatApprovalPending(true);
     await SpaceCodeRepo.clearPendingInvitationIf(pending.invitationId);
+    // Set while a consent question has no answer: whatever happens then, the
+    // code join must not run.
+    var unanswered = false;
     try {
       var opened = await api.open(
         accessToken: accessToken,
         invitationId: pending.invitationId,
       );
       if (opened.outcome == OpenOutcome.needsConsent) {
-        final agreed = await askConsent(opened.roomId);
+        unanswered = true;
+        // Stored again while the question is open, so a page reload asks
+        // again instead of joining by code alone; taken once it is answered.
+        await SpaceCodeRepo.setPendingInvitation(pending);
+        final bool? agreed;
+        try {
+          agreed = await askConsent(opened.roomId);
+        } finally {
+          await SpaceCodeRepo.clearPendingInvitationIf(pending.invitationId);
+        }
         if (agreed != true) {
           // Not joining through the invitation settles it: no seat is coming,
           // so the trial is not held back, and a choice is not a failure.
@@ -103,6 +115,7 @@ class PendingClaimsFlow {
           if (agreed == false && roomId != null) await leaveCourse(roomId);
           return false;
         }
+        unanswered = false;
         opened = await api.open(
           accessToken: accessToken,
           invitationId: pending.invitationId,
@@ -142,7 +155,7 @@ class PendingClaimsFlow {
       onError?.call(e, s);
       notify(const ClaimNotice(ClaimNoticeKind.failed));
     }
-    return true;
+    return !unanswered;
   }
 }
 

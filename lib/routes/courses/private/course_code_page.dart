@@ -46,6 +46,19 @@ class CourseCodePage extends StatefulWidget {
     return previous?.trim() != code;
   }
 
+  /// Whether the code join may run. A seat invitation link opens its
+  /// invitation first: a Protected course asks an existing account before it
+  /// manages it, and the code join would make the account managed without
+  /// asking (managed-accounts.instructions.md). False when the student did
+  /// not consent.
+  static Future<bool> mayJoinByCode({
+    required bool inbound,
+    required Future<bool> Function() openInvitation,
+  }) async {
+    if (!inbound || !PendingClaimsFlow.hasPendingClaim) return true;
+    return openInvitation();
+  }
+
   @override
   State<CourseCodePage> createState() => CourseCodePageState();
 }
@@ -113,22 +126,16 @@ class CourseCodePageState extends State<CourseCodePage> {
     }
 
     final client = Matrix.of(context).client;
-    // A seat invitation link opens its invitation before the code join: a
-    // Protected course asks an existing account first, and the code join
-    // would make the account managed without asking
-    // (managed-accounts.instructions.md).
-    if (consumeInboundCode && PendingClaimsFlow.hasPendingClaim) {
-      final consented = await pendingClaimsFlowFor(
-        context,
-        client,
-      ).consumeInvitation();
-      if (!mounted) return;
-      if (!consented) {
-        // Consume, then hop, in one tick (#7579).
-        _consumeInboundCode();
-        context.go(WorkspaceNav.clearAll());
-        return;
-      }
+    final mayJoin = await CourseCodePage.mayJoinByCode(
+      inbound: consumeInboundCode,
+      openInvitation: pendingClaimsFlowFor(context, client).consumeInvitation,
+    );
+    if (!mounted) return;
+    if (!mayJoin) {
+      // Consume, then hop, in one tick (#7579).
+      _consumeInboundCode();
+      context.go(WorkspaceNav.clearAll());
+      return;
     }
     final result = await SpaceCodeController.joinSpaceWithCode(
       _code,
