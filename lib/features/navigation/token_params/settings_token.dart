@@ -53,9 +53,10 @@ class SettingsTokenParam extends TokenParam {
   }
 
   factory SettingsTokenParam.parse(String param) {
+    final chunks = TokenFields.split(param);
     for (final page in const [_selectedPage, discountPage, managedPage]) {
-      if (!param.startsWith(page)) continue;
-      final chunks = TokenFields.split(param);
+      // The page name is the whole first chunk: `managed-foo` is not `managed`.
+      if (chunks.first != page) continue;
       final field = chunks.length < 2 ? null : TokenFields.decode(chunks[1]);
       return SettingsTokenParam(
         subpage: page,
