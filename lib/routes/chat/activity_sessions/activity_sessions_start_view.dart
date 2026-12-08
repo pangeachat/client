@@ -129,67 +129,86 @@ class ActivitySessionStartView extends StatelessWidget {
                   ),
             centerTitle: false,
             titleSpacing: 4,
-            leading: Padding(
-              padding: const EdgeInsets.only(left: 4.0),
-              child: Center(
-                child:
-                    (embedded &&
-                        controller.widget.roomId != null &&
-                        activityInfoFor(uri)?.fromJoinList == true)
-                    // A session viewed from the join list → back to the list.
-                    ? IconButton(
-                        tooltip: MaterialLocalizations.of(
-                          context,
-                        ).backButtonTooltip,
-                        icon: const Icon(Icons.arrow_back),
-                        onPressed: controller.backToJoinList,
-                      )
-                    : (embedded && courseScoped)
-                    // Course still scoped → back-arrow reopens the course card.
-                    ? IconButton(
-                        tooltip: MaterialLocalizations.of(
-                          context,
-                        ).backButtonTooltip,
-                        icon: const Icon(Icons.arrow_back),
-                        onPressed: () =>
-                            NavigationUtil.backFromActivityPlan(context),
-                      )
-                    : embedded
-                    // Unscoped (pin entry) → X dismisses to the map.
-                    ? IconButton(
-                        tooltip: L10n.of(context).close,
-                        icon: const Icon(Icons.close),
-                        onPressed: () => GoRouter.of(
-                          context,
-                        ).go(WorkspaceNav.dropActivityOverlay(uri)),
-                      )
-                    // Opened as a room/session token (the chat list / a left
-                    // panel): drop ONLY that token so the rest of the workspace
-                    // — notably the chat list — survives (#7156). The standalone
-                    // `/<activityId>` route has no such token: it is the bottom
-                    // of the stack, so pop, or fall back to the home map.
-                    : IconButton(
-                        tooltip: L10n.of(context).close,
-                        icon: const Icon(Icons.close),
-                        onPressed: () {
-                          final close = roomTokenCloseLocation(
-                            uri,
-                            controller.widget.roomId,
-                          );
-                          if (close != null) {
-                            // A session the course card opened reopens the
-                            // card, which claims focus (#9632).
-                            if (closeReopensCourseCard(uri, close)) {
-                              PanelEntryIntent.instance.armForSwap();
-                            }
-                            GoRouter.of(context).go(close);
-                          } else if (Navigator.of(context).canPop()) {
-                            Navigator.of(context).pop();
-                          } else {
-                            GoRouter.of(context).go(PRoutes.world);
-                          }
-                        },
+            leading: ValueListenableBuilder<VoidCallback?>(
+              valueListenable: controller.stepBack,
+              // A step in (the level choice), back goes back that step; only
+              // the first step leaves the page.
+              builder: (context, stepBack, leave) => stepBack == null
+                  ? leave!
+                  : Padding(
+                      padding: const EdgeInsets.only(left: 4.0),
+                      child: Center(
+                        child: IconButton(
+                          tooltip: MaterialLocalizations.of(
+                            context,
+                          ).backButtonTooltip,
+                          icon: const Icon(Icons.arrow_back),
+                          onPressed: stepBack,
+                        ),
                       ),
+                    ),
+              child: Padding(
+                padding: const EdgeInsets.only(left: 4.0),
+                child: Center(
+                  child:
+                      (embedded &&
+                          controller.widget.roomId != null &&
+                          activityInfoFor(uri)?.fromJoinList == true)
+                      // A session viewed from the join list → back to the list.
+                      ? IconButton(
+                          tooltip: MaterialLocalizations.of(
+                            context,
+                          ).backButtonTooltip,
+                          icon: const Icon(Icons.arrow_back),
+                          onPressed: controller.backToJoinList,
+                        )
+                      : (embedded && courseScoped)
+                      // Course still scoped → back-arrow reopens the course card.
+                      ? IconButton(
+                          tooltip: MaterialLocalizations.of(
+                            context,
+                          ).backButtonTooltip,
+                          icon: const Icon(Icons.arrow_back),
+                          onPressed: () =>
+                              NavigationUtil.backFromActivityPlan(context),
+                        )
+                      : embedded
+                      // Unscoped (pin entry) → X dismisses to the map.
+                      ? IconButton(
+                          tooltip: L10n.of(context).close,
+                          icon: const Icon(Icons.close),
+                          onPressed: () => GoRouter.of(
+                            context,
+                          ).go(WorkspaceNav.dropActivityOverlay(uri)),
+                        )
+                      // Opened as a room/session token (the chat list / a left
+                      // panel): drop ONLY that token so the rest of the workspace
+                      // — notably the chat list — survives (#7156). The standalone
+                      // `/<activityId>` route has no such token: it is the bottom
+                      // of the stack, so pop, or fall back to the home map.
+                      : IconButton(
+                          tooltip: L10n.of(context).close,
+                          icon: const Icon(Icons.close),
+                          onPressed: () {
+                            final close = roomTokenCloseLocation(
+                              uri,
+                              controller.widget.roomId,
+                            );
+                            if (close != null) {
+                              // A session the course card opened reopens the
+                              // card, which claims focus (#9632).
+                              if (closeReopensCourseCard(uri, close)) {
+                                PanelEntryIntent.instance.armForSwap();
+                              }
+                              GoRouter.of(context).go(close);
+                            } else if (Navigator.of(context).canPop()) {
+                              Navigator.of(context).pop();
+                            } else {
+                              GoRouter.of(context).go(PRoutes.world);
+                            }
+                          },
+                        ),
+                ),
               ),
             ),
             actions: [

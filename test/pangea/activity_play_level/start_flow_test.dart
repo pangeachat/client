@@ -8,6 +8,7 @@ import 'package:fluffychat/features/protected_courses/protected_course_status_st
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_button_widget.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/not_started_session_controller.dart';
 import 'package:fluffychat/routes/chat/discussions/discussion_join_cta.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -318,6 +319,28 @@ void main() {
         await leave(tester);
       });
     }
+
+    // A step in, the page's top-left back goes back that step, as the level
+    // choice's own back does; only the first step leaves the page.
+    testWidgets('at the level choice the top-left back returns to the play '
+        'tiles and leaves the page open', (tester) async {
+      await h.openStartPage(tester, twoSeatId);
+      final before = h.location;
+      expect(find.byIcon(Icons.arrow_back), findsNothing);
+
+      await tapAction(tester, h.l10n(tester).playWithOthers);
+      expect(find.byType(PlayLevelChoices), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.arrow_back));
+      await h.settle(tester);
+      expect(find.byType(PlayLevelChoices), findsNothing);
+      expect(find.text(h.l10n(tester).playWithOthers), findsOneWidget);
+      expect(find.byType(ActivitySessionStartPage), findsOneWidget);
+      expect(h.location, before);
+      expect(h.launching, isFalse);
+      expect(find.byIcon(Icons.arrow_back), findsNothing);
+      await leave(tester);
+    });
 
     testWidgets('the level choice takes exactly the play buttons\' place and '
         'the footer does not grow', (tester) async {

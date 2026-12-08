@@ -139,6 +139,10 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     with AnalyticsUpdater {
   bool loading = true;
 
+  /// Set while the start is a step in (the level choice): the top-left back
+  /// goes back that one step instead of leaving the page.
+  final ValueNotifier<VoidCallback?> stepBack = ValueNotifier(null);
+
   /// Whether the open-session summaries are still being fetched (a cache miss —
   /// no data from the map's discovery). Drives the CTA's loading indicator so the
   /// join/start choice never flashes "Start" before the sessions land.
@@ -299,6 +303,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     ActivitySheetCtaHeight.set(ActivitySheetCtaHeight.defaultHeight);
     scrollController.dispose();
     pickedRoleNotifier.dispose();
+    stepBack.dispose();
     DiscoveredSessionsCache.instance.removeListener(
       _onDiscoveredSessionsChanged,
     );

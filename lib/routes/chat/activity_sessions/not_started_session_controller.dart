@@ -349,6 +349,8 @@ class NotStartedSessionController extends State<NotStartedSession>
     playLevelChoices.value = PlayLevel.offeredFor(
       activity.req.numberOfParticipants,
     );
+    // The page's top-left back now goes back to the play choice.
+    widget.controller.stepBack.value = _backToPlayChoice;
     final askedFor = widget.activityId;
     final level = await answer.future;
     // An answer about another activity than the one now shown starts nothing.
@@ -359,11 +361,19 @@ class NotStartedSessionController extends State<NotStartedSession>
   void choosePlayLevel(PlayLevel? level) {
     final answer = _playLevelAnswer;
     _playLevelAnswer = null;
-    if (!_disposedLevels) playLevelChoices.value = null;
+    if (!_disposedLevels) {
+      playLevelChoices.value = null;
+      final page = widget.controller;
+      if (page.mounted && page.stepBack.value == _backToPlayChoice) {
+        page.stepBack.value = null;
+      }
+    }
     if (answer != null && !answer.isCompleted) answer.complete(level);
   }
 
   bool _disposedLevels = false;
+
+  void _backToPlayChoice() => choosePlayLevel(null);
 
   /// Ask how to play, then pick a role; the session launches with the bot
   /// already added.
