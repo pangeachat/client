@@ -908,6 +908,31 @@ void main() {
       expect(listened(), hasLength(1));
     });
 
+    test('the partner\'s copy arriving after the own copy\'s upload is '
+        'uploaded at once, by one more upload', () async {
+      await copiedCall();
+      expect(uploads, 1);
+      client.onSync.add(
+        SyncUpdate(
+          nextBatch: 'next',
+          rooms: RoomsUpdate(
+            join: {
+              session: JoinedRoomUpdate(
+                timeline: TimelineUpdate(
+                  events: [
+                    copy(r'$partnerCopy', sender: '@friend:x', spokenMs: 4200),
+                  ],
+                ),
+              ),
+            },
+          ),
+        ),
+      );
+      await pumpEventQueue();
+      expect(listened(), hasLength(1));
+      expect(uploads, 2);
+    });
+
     test('a partner\'s copy that never comes is waited for no longer than '
         'the merged copy is', () async {
       await copiedCall();

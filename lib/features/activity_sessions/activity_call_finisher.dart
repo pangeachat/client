@@ -1531,6 +1531,10 @@ class ActivityCallFinisher {
             accessToken: client.accessToken,
             playbackId: DosageSignalIdentity.uuidV4From(event.eventId),
           );
+          // The teacher sees the listening when it happens, as the copy's
+          // own figures: the pass this sync starts (the record is heard, so
+          // it no longer waits only for the partner) ends with the upload.
+          _uploadDue = true;
         }
         break;
       }
