@@ -399,6 +399,37 @@ void main() {
       expect(next.keptFromAnotherCopy, isEmpty);
     });
 
+    test('an entry without the speaking split gains it at the same XP', () {
+      // An entry written before the speaking split existed has speaking XP
+      // and no split; a copy of the new version at the same XP writes it.
+      CanDoProgress spoken({Map<String, int>? speakingByUse}) => CanDoProgress(
+        xp: 400,
+        breakdown: MissionXpBreakdown(speaking: 400),
+        completed: false,
+        skills: const {'speaking': 400},
+        practiceByUse: const {},
+        speakingByUse: speakingByUse,
+      );
+      final old = CourseProgressEvent(
+        computedAt: t0,
+        appVersion: '5.1.1+1',
+        xpToComplete: 1000,
+        canDos: {'lo1': spoken()},
+      );
+      final next = CourseProgressEvent.after(
+        stored: old,
+        byAnotherCopy: {'lo1': t0},
+        xpToComplete: 1000,
+        canDos: {
+          'lo1': spoken(speakingByUse: const {'pvc': 400}),
+        },
+        now: t1,
+        appVersion: '5.1.2+1',
+      );
+      expect(next.canDos['lo1']!.speakingByUse, {'pvc': 400});
+      expect(next.keptFromAnotherCopy, isEmpty);
+    });
+
     test('a kept entry awaiting a replay is dated by it', () {
       final room = _Room();
       room.write(_Copy('5.0.20+1').check(room.record, {'lo1': 1200}, now: t1));

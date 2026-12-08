@@ -217,7 +217,8 @@ class CanDoProgress {
   /// field would stay missing until the XP rose.
   bool fillsFieldsOf(CanDoProgress other) =>
       (other.skills == null && skills != null) ||
-      (other.practiceByUse == null && practiceByUse != null);
+      (other.practiceByUse == null && practiceByUse != null) ||
+      (other.speakingByUse == null && speakingByUse != null);
 
   /// Complete, but completed before tracking with no date yet: its date is
   /// to be replayed from history.
