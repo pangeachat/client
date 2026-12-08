@@ -5171,6 +5171,16 @@
     "endActivityClaimFailed": "We couldn't send that you finished your goals.",
     "activityActions": "Activity actions",
     "goals": "Goals",
+    "yourGoals": "Your goals",
+    "goalXpEach": "+{xp} XP each",
+    "@goalXpEach": {
+        "placeholders": {
+            "xp": {
+                "type": "int",
+                "format": "decimalPattern"
+            }
+        }
+    },
     "jumpToActivityMedia": "Jump to the photo or video",
     "goToVideo": "Go to video",
     "goToPhoto": "Go to photo",
@@ -6496,10 +6506,6 @@
                 "type": "int"
             }
         }
-    },
-    "discussionStartIt": "Be the first to start this discussion",
-    "@discussionStartIt": {
-        "description": "Above the Join button when the learner will open a new, empty discussion room."
     },
     "discussionRemoved": "You can't join this discussion.",
     "@discussionRemoved": {

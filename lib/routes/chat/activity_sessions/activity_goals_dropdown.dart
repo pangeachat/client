@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 
+import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
+import 'package:fluffychat/features/activity_sessions/activity_session_constants.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
+import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_dropdown_content.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/activity_dropdown_header.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/activity_goal_header_card.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/goal_header_label.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/goal_header_constants.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_progress_mixin.dart';
+import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_status_widget.dart';
 
 /// Read-only goal header for the start page and the summary
 class ActivityGoalsDropdown extends StatefulWidget {
@@ -77,12 +79,17 @@ class _ActivityGoalsDropdownState extends State<ActivityGoalsDropdown>
     final active = firstIncompleteGoal(goals, _isGoalCompleted);
     final allComplete = goals.isNotEmpty && active == null;
     // A goal pays its XP into the session it is earned in; once any is
-    // earned here, each earned diamond carries its "+50". A page with none
-    // earned (a session not yet started) keeps the plain row.
+    // earned here, each earned goal's row in the list carries its "+50".
     final goalXp = widget.showGoalXp && goals.any(_isGoalCompleted)
         ? kGoalXp
         : null;
 
+    final theme = Theme.of(context);
+    final l10n = L10n.of(context);
+    final radius = BorderRadius.circular(AppConfig.borderRadius);
+
+    // Styled as the live session's header is (#9929): the diamonds, then the
+    // current goal beside the chevron; open, a "Goals" handle over the list.
     return ClipRect(
       child: AnimatedAlign(
         duration: FluffyThemes.animationDuration,
@@ -91,25 +98,96 @@ class _ActivityGoalsDropdownState extends State<ActivityGoalsDropdown>
         alignment: Alignment.topCenter,
         child: goals.isEmpty
             ? const SizedBox(width: double.infinity)
-            : ActivityGoalHeaderCard(
-                showDropdown: showDropdown,
-                isComplete: allComplete,
-                collapsed: ActivityDropdownHeader(
-                  goals: goals,
-                  isGoalCompleted: _isGoalCompleted,
-                  onToggle: _toggleShowDropdown,
-                  activeGoalId: active?.id,
-                  goalXp: goalXp,
-                  subtitle: allComplete
-                      ? null
-                      : GoalHeaderLabel(active?.description ?? '', maxLines: 4),
+            : Material(
+                color: GoalHeaderConstants.bandColor(
+                  theme,
+                  isComplete: allComplete,
                 ),
-                expanded: ActivityDropdownContent(
-                  goals: goals,
-                  isGoalCompleted: _isGoalCompleted,
-                  onToggle: _toggleShowDropdown,
-                  activeGoalId: active?.id,
-                  goalXp: goalXp,
+                elevation: 4.0,
+                surfaceTintColor: Colors.transparent,
+                borderRadius: radius,
+                clipBehavior: Clip.antiAlias,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    InkWell(
+                      onTap: _toggleShowDropdown,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12.0,
+                          vertical: 6.0,
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          spacing: 4.0,
+                          children: [
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                spacing: 6.0,
+                                children: [
+                                  for (final g in goals)
+                                    GoalStatusWidget(
+                                      goal: g,
+                                      complete: _isGoalCompleted(g),
+                                      isActive: g.id == active?.id,
+                                      showLabel: false,
+                                      starTarget:
+                                          ActivitySessionConstants.goalMenuStarTargetId(
+                                            g.id,
+                                          ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                            Row(
+                              children: [
+                                const SizedBox(
+                                  width: GoalHeaderConstants.chevronSlot,
+                                ),
+                                Expanded(
+                                  child: Text(
+                                    showDropdown || active == null
+                                        ? l10n.goals
+                                        : active.description,
+                                    maxLines: 4,
+                                    overflow: TextOverflow.ellipsis,
+                                    textAlign: TextAlign.center,
+                                    style: GoalHeaderConstants.bandLabelStyle,
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: GoalHeaderConstants.chevronSlot,
+                                  child: Icon(
+                                    showDropdown
+                                        ? Icons.expand_less
+                                        : Icons.expand_more,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    AnimatedSize(
+                      duration: FluffyThemes.animationDuration,
+                      curve: Curves.easeInOut,
+                      alignment: Alignment.topCenter,
+                      child: showDropdown
+                          ? ActivityDropdownContent(
+                              goals: goals,
+                              isGoalCompleted: _isGoalCompleted,
+                              onToggle: _toggleShowDropdown,
+                              activeGoalId: active?.id,
+                              goalXp: goalXp,
+                              headerless: true,
+                              listFirstGoal: true,
+                            )
+                          : const SizedBox(width: double.infinity),
+                    ),
+                  ],
                 ),
               ),
       ),

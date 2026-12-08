@@ -10,7 +10,6 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_constants.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_model.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_session_xp.dart';
-import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_status_widget.dart';
 
 /// A live session's goal band, tinted, under the chat's title row (#9929).
 /// The whole band opens and closes the goal list, and its chevron never
@@ -18,8 +17,9 @@ import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_
 ///
 /// Closed: the session's XP, then the current goal (or, once every goal is
 /// earned, a line saying to tap when done chatting). Open: a "Goals" label,
-/// then the list's first goal; the rest hang under the band in the same tint
-/// ([ActivityGoalPullDown]).
+/// with the goals hanging under the band in the same colour
+/// ([ActivityGoalPullDown]). The band keeps one height open and closed, so
+/// the app bar never jumps as the list moves.
 class ActivityGoalBand extends StatelessWidget {
   /// The band's height for a pane [width] wide. The app bar must know it
   /// before it lays out, so the closed band is measured: the diamond line,
@@ -29,19 +29,17 @@ class ActivityGoalBand extends StatelessWidget {
     BuildContext context, {
     required Room room,
     required ActivityRoleGoal? activeGoal,
-    required bool open,
     required double width,
   }) {
     final model = GoalHeaderModel(room, activeGoalOverride: activeGoal);
     const chrome = _verticalPadding * 2;
-    if (open && model.goals.isNotEmpty) {
-      return chrome + GoalStatusWidget.diamondBox * 2;
-    }
     final painter =
         TextPainter(
           text: TextSpan(
             text: _closedText(L10n.of(context), model),
-            style: DefaultTextStyle.of(context).style.merge(_labelStyle),
+            style: DefaultTextStyle.of(
+              context,
+            ).style.merge(GoalHeaderConstants.bandLabelStyle),
           ),
           maxLines: _closedMaxLines,
           textDirection: Directionality.of(context),
@@ -72,8 +70,9 @@ class ActivityGoalBand extends StatelessWidget {
       ? l10n.activityActions
       : model.showDoneButtonHint
       ? l10n.allGoalsCompletedHint
+      // A learner who has wrapped up has no current goal to name.
       : model.ownRoleDone
-      ? l10n.goals
+      ? ''
       : model.activeGoal?.description ?? l10n.goals;
 
   final double height;
@@ -91,12 +90,6 @@ class ActivityGoalBand extends StatelessWidget {
     required this.height,
   });
 
-  static const TextStyle _labelStyle = TextStyle(
-    fontSize: 14.0,
-    height: 1.2,
-    fontWeight: FontWeight.w600,
-  );
-
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: Listenable.merge([activeGoalNotifier, visibilityNotifier]),
@@ -112,38 +105,6 @@ class ActivityGoalBand extends StatelessWidget {
       final language = model.sessionLanguage;
 
       final showList = open && goals.isNotEmpty;
-      final Widget secondLine;
-      if (showList) {
-        // The list's first goal, laid out as the goals under the band are.
-        final first = goals.first;
-        final isActive = first.id == model.activeGoal?.id;
-        secondLine = Row(
-          children: [
-            GoalStatusWidget(
-              goal: first,
-              complete: model.isGoalCompleted(first),
-              isActive: isActive,
-              showLabel: false,
-            ),
-            const SizedBox(width: 12.0),
-            Expanded(
-              child: Text(
-                first.description,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 15.0,
-                  height: 1.2,
-                  fontWeight: isActive ? FontWeight.w600 : FontWeight.normal,
-                ),
-              ),
-            ),
-          ],
-        );
-      } else {
-        secondLine = const SizedBox.shrink();
-      }
-
       return Material(
         color: GoalHeaderConstants.bandColor(
           theme,
@@ -161,9 +122,7 @@ class ActivityGoalBand extends StatelessWidget {
               child: Column(
                 children: [
                   SizedBox(
-                    height: showList
-                        ? GoalStatusWidget.diamondBox
-                        : height - _verticalPadding * 2,
+                    height: height - _verticalPadding * 2,
                     // The session's XP at the far left and the chevron at
                     // the far right, each in a slot of the same width so the
                     // diamonds stay centred.
@@ -207,13 +166,15 @@ class ActivityGoalBand extends StatelessWidget {
                           ),
                         ),
                         Expanded(
-                          child: Center(
+                          child: AnimatedSwitcher(
+                            duration: GoalHeaderConstants.openDuration,
                             child: Text(
                               showList ? l10n.goals : _closedText(l10n, model),
+                              key: ValueKey(showList),
                               maxLines: _closedMaxLines,
                               overflow: TextOverflow.ellipsis,
                               textAlign: TextAlign.center,
-                              style: _labelStyle,
+                              style: GoalHeaderConstants.bandLabelStyle,
                             ),
                           ),
                         ),
@@ -229,7 +190,6 @@ class ActivityGoalBand extends StatelessWidget {
                       ],
                     ),
                   ),
-                  if (showList) Expanded(child: secondLine),
                 ],
               ),
             ),

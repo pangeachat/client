@@ -61,6 +61,10 @@ class ActivityDropdownContent extends StatelessWidget {
   /// row of its own and lists the goals after the first.
   final bool headerless;
 
+  /// With [headerless], lists the first goal too: the start and summary
+  /// pages, whose handle shows only "Goals".
+  final bool listFirstGoal;
+
   const ActivityDropdownContent({
     super.key,
     required this.goals,
@@ -80,6 +84,7 @@ class ActivityDropdownContent extends StatelessWidget {
     this.goalXp,
     this.sessionXp,
     this.headerless = false,
+    this.listFirstGoal = false,
   });
 
   @override
@@ -128,7 +133,9 @@ class ActivityDropdownContent extends StatelessWidget {
             goalXp: goalXp,
           );
 
-    final restGoals = headerless
+    final restGoals = headerless && listFirstGoal
+        ? goals
+        : headerless
         ? goals.skip(1).toList()
         : allGoalsScroll
         ? goals

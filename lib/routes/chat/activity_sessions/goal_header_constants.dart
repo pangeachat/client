@@ -6,16 +6,27 @@ import 'package:fluffychat/config/themes.dart';
 /// Shared layout metrics and text style for the goal header, used by both its
 /// faces (the collapsed header and the expanded content) and both wrappers.
 class GoalHeaderConstants {
-  /// The tint a live session's goal band and its open list share (#9929), so
-  /// they read as one block set apart from the title row above. Gold once
-  /// every goal is earned.
-  static Color bandColor(ThemeData theme, {required bool isComplete}) =>
-      Color.alphaBlend(
-        isComplete
-            ? theme.pangea.goldFixedDim.withAlpha(40)
-            : theme.colorScheme.onSurface.withAlpha(16),
-        theme.colorScheme.surface,
-      );
+  /// The colour a goal header's band and its open list share (#9929): the
+  /// app bar's own, so the goal line reads as one header with the diamonds
+  /// above it. Gold once every goal is earned.
+  static Color bandColor(ThemeData theme, {required bool isComplete}) {
+    final base = theme.appBarTheme.backgroundColor ?? theme.colorScheme.surface;
+    return isComplete
+        ? Color.alphaBlend(theme.pangea.goldFixedDim.withAlpha(40), base)
+        : base;
+  }
+
+  /// How long the goal list takes to open and close, and its easing: slower
+  /// than the app's default so the list settles rather than snaps (#9929).
+  static const Duration openDuration = Duration(milliseconds: 400);
+  static const Curve openCurve = Curves.easeInOutCubic;
+
+  /// The band's text: the current goal, or "Goals" while the list is open.
+  static const TextStyle bandLabelStyle = TextStyle(
+    fontSize: 14.0,
+    height: 1.2,
+    fontWeight: FontWeight.w600,
+  );
 
   /// Width reserved on each side of the top row so the centered content stays
   /// centered while the chevron sits flush right.

@@ -7,10 +7,12 @@ import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/bot/widgets/bot_face_svg.dart';
+import 'package:fluffychat/features/quests/course_language_scope.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_state_controller.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/activity_start_goals.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/archived_session_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/confirmed_role_session_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/coursemate_avatar_stack_widget.dart';
@@ -44,6 +46,14 @@ class ActivitySessionButtons extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final description = sessionController.descriptionText;
+    // The goals brief a learner while they choose: the role screen, and a
+    // discussion's questions before it starts. The waiting room and the
+    // read-only pages leave them out (#9929).
+    final goals =
+        sessionController is SelectRoleSessionController ||
+            sessionController is NotStartedSessionController
+        ? sessionController.selectedRoleGoals
+        : null;
 
     if (compact) {
       return _ReportsCtaHeight(
@@ -74,6 +84,17 @@ class ActivitySessionButtons extends StatelessWidget {
                 child: Column(
                   spacing: 16.0,
                   children: [
+                    if (goals != null && goals.isNotEmpty)
+                      ActivityStartGoals(
+                        goals: goals,
+                        completedGoalIds:
+                            sessionController.selectedRoleCompletedGoalIds,
+                        showGoalXp: switch (controller.activityRoom) {
+                          final room? =>
+                            CourseLanguageScope.sessionInTargetLanguage(room),
+                          null => true,
+                        },
+                      ),
                     if (description != null)
                       Semantics(
                         label: description,

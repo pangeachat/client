@@ -197,10 +197,6 @@ class ChatView extends StatelessWidget {
                         context,
                         room: controller.room,
                         activeGoal: controller.activeGoalNotifier.value,
-                        open: controller
-                            .activityController
-                            .showActivityDropdown
-                            .value,
                         width: constraints.maxWidth,
                       )
                     : 0.0;

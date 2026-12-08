@@ -2,12 +2,10 @@ import 'package:flutter/material.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_media_block.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
-import 'package:fluffychat/features/quests/course_language_scope.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/activity_goals_dropdown.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_media_play_badge.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_participant_list.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
@@ -257,24 +255,6 @@ class _ActivityStartHeroState extends State<ActivityStartHero> {
                 Center(child: _ActivityXpTotalBadge(_activity.activityId)),
               ),
             ),
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            child: _overlay(
-              ActivityGoalsDropdown(
-                goals: _session.selectedRoleGoals,
-                completedGoalIds: _session.selectedRoleCompletedGoalIds,
-                startCollapsed: _session.goalsStartCollapsed,
-                showGoalXp: switch (_controller.activityRoom) {
-                  final room? => CourseLanguageScope.sessionInTargetLanguage(
-                    room,
-                  ),
-                  null => true,
-                },
-              ),
-            ),
-          ),
         ],
       ],
     );

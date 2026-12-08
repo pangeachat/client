@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/app_config.dart';
-import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/pangea/common/widgets/embed_pointer_shield.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_constants.dart';
 
@@ -53,8 +52,8 @@ class ActivityGoalPullDown extends StatelessWidget {
               width: double.infinity,
               child: ClipRect(
                 child: AnimatedAlign(
-                  duration: FluffyThemes.animationDuration,
-                  curve: Curves.easeInOut,
+                  duration: GoalHeaderConstants.openDuration,
+                  curve: GoalHeaderConstants.openCurve,
                   alignment: Alignment.bottomCenter,
                   heightFactor: open ? 1.0 : 0.0,
                   child: Material(
