@@ -2,16 +2,23 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/features/bot_call/bot_call_prompts.dart';
 
-/// "Say that again" is the line itself, slowly: the instruction leaves the
-/// model no room for a preface or a comment.
+/// "Say that again" is the line itself, slowly: the reply is a reader given
+/// only the line, with no scene and no conversation, so it has nothing to
+/// answer in character.
 void main() {
-  test('the repeat instruction asks for only the line, from its first word '
-      'to its last, slowly and clearly', () {
-    final prompt = BotCallPrompts.repeat('Do you want a vegetarian boxty?');
-    expect(prompt, endsWith('"Do you want a vegetarian boxty?"'));
-    expect(prompt, contains('slowly and clearly'));
-    expect(prompt, contains('Start immediately with their first word'));
-    expect(prompt, contains('stop after their last word'));
-    expect(prompt, contains('no introduction, no comment'));
+  test('the reader reads the user\'s message word for word, slowly and '
+      'clearly, and says nothing else', () {
+    expect(BotCallPrompts.reader, contains('word for word'));
+    expect(BotCallPrompts.reader, contains('slowly and clearly'));
+    expect(BotCallPrompts.reader, contains('Say nothing else'));
+    expect(BotCallPrompts.readerInput('Do you want a vegetarian boxty?'), [
+      {
+        'type': 'message',
+        'role': 'user',
+        'content': [
+          {'type': 'input_text', 'text': 'Do you want a vegetarian boxty?'},
+        ],
+      },
+    ]);
   });
 }

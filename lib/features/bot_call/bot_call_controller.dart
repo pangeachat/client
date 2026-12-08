@@ -613,7 +613,8 @@ class BotCallController extends ChangeNotifier {
     engine.send({
       'type': 'response.create',
       'event_id': reply.createEventId,
-      if (instructions != null) 'response': {'instructions': instructions},
+      if (instructions != null || reply.input != null)
+        'response': {'instructions': ?instructions, 'input': ?reply.input},
     });
     // The help buttons' enablement turns with every reply asked, started
     // and finished.
@@ -650,15 +651,14 @@ class BotCallController extends ChangeNotifier {
     if (!canRepeat) return;
     final line = _lastLine!;
     _repeating = true;
-    if (_sceneInstructions == null) {
-      Logs().i('Bot call repeat: no scene instructions, self-contained prompt');
-    }
+    // A reader, not the character: only the line to read, with no scene
+    // and no conversation around it, so the model says the line and
+    // nothing of its own. It stays in the conversation, where its audio is
+    // certain to play on the call.
     final repeat = _ReplySlot(-1 - _repeats, eventId: 'repeat_${_repeats++}')
       ..repeat = true
-      ..instructions = BotCallPrompts.withScene(
-        _sceneInstructions,
-        BotCallPrompts.repeat(line),
-      );
+      ..instructions = BotCallPrompts.reader
+      ..input = BotCallPrompts.readerInput(line);
     // Next in line, ahead of any reply still to be asked for; never in the
     // conversation's order of what leaves for the session.
     _createQueue.insert(0, repeat);
@@ -1088,6 +1088,9 @@ class _ReplySlot extends _Slot {
 
   /// This reply's own instructions, if any.
   String? instructions;
+
+  /// This reply's own context, in place of the conversation, if any.
+  List<Map<String, Object?>>? input;
 
   final String? _eventId;
 

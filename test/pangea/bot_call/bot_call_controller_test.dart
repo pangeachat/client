@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:livekit_client/livekit_client.dart' show AudioTrack;
 
 import 'package:fluffychat/features/bot_call/bot_call_controller.dart';
+import 'package:fluffychat/features/bot_call/bot_call_prompts.dart';
 import 'package:fluffychat/features/bot_call/bot_call_repo.dart';
 import 'package:fluffychat/features/bot_call/live_voice_engine.dart';
 
@@ -277,10 +278,13 @@ void main() {
         controller.repeatLastLine();
         final create = lastCreate();
         expect(create['event_id'], 'repeat_0');
-        final instructions =
-            (create['response'] as Map)['instructions'] as String;
-        expect(instructions, startsWith('You are a waiter.'));
-        expect(instructions, contains('"Hola, que desea?"'));
+        // A reader given only the line: the reader's instructions alone (no
+        // scene), and the line as its whole context (no conversation).
+        expect(create['response'], {
+          'instructions': BotCallPrompts.reader,
+          'input': BotCallPrompts.readerInput('Hola, que desea?'),
+        });
+        expect(create['response'].toString(), isNot(contains('waiter')));
         expect(controller.canRepeat, isFalse, reason: 'one repeat at a time');
         reply('rr', 'Hola, que desea?');
         expect(described(), ['b0:Hola, que desea?']);
@@ -326,8 +330,8 @@ void main() {
         controller.repeatLastLine();
         expect(engine.responsesAsked, asked + 1);
         expect(
-          (lastCreate()['response'] as Map)['instructions'],
-          contains('"Con leche?"'),
+          (lastCreate()['response'] as Map)['input'],
+          BotCallPrompts.readerInput('Con leche?'),
         );
         reply('rr2', 'Con leche?');
         // The turn and its whole line, nothing for either repeat.

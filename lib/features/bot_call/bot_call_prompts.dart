@@ -5,13 +5,25 @@
 class BotCallPrompts {
   BotCallPrompts._();
 
-  /// "Say that again, slower": the bot's last line, the same words.
-  static String repeat(String line) =>
-      'The learner asked you to say your last line again. Say only the words '
-      'between the quotes below, slowly and clearly, with a short pause '
-      'between phrases. Start immediately with their first word and stop '
-      'after their last word: no introduction, no comment, nothing before or '
-      'after them. "$line"';
+  /// "Say that again": the instructions of a reply that only reads. They
+  /// replace the scene's for that reply, so the model is a reader, not the
+  /// character.
+  static const reader =
+      'Read the user\'s message aloud, word for word, slowly and clearly, '
+      'with a short pause between phrases. Say nothing else: no '
+      'introduction, no comment, nothing before or after it.';
+
+  /// The reader's whole context: one user message holding [line], in place
+  /// of the conversation.
+  static List<Map<String, Object?>> readerInput(String line) => [
+    {
+      'type': 'message',
+      'role': 'user',
+      'content': [
+        {'type': 'input_text', 'text': line},
+      ],
+    },
+  ];
 
   /// The last reply asked for when the call is nearly out of time.
   static const wrapUp =
