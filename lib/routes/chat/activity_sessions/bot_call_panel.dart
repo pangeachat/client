@@ -1,5 +1,6 @@
 import 'dart:ui' as ui show SemanticsHitTestBehavior;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/features/bot_call/bot_call_avatar.dart';
@@ -191,9 +192,13 @@ class _BotCallPanel extends StatelessWidget {
                             caption: session.controller.caption,
                             visible: session.captions,
                           ),
+                          _BotCallHint(hint: session.hint),
                         ],
                       ),
                     ),
+                    // Help for the learner, apart from the call's own
+                    // controls below, whose order is fixed.
+                    _BotCallHelp(session: session),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 24),
                       child: Text(
@@ -266,6 +271,89 @@ class _BotCallPanel extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// "Say that again" and "Hint": two quiet buttons above the call's controls.
+/// They wrap onto two lines rather than overflow.
+class _BotCallHelp extends StatelessWidget {
+  final BotCallSession session;
+  const _BotCallHelp({required this.session});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    final style = TextButton.styleFrom(foregroundColor: Colors.white);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 8,
+        runSpacing: 4,
+        children: [
+          Tooltip(
+            message: l10n.botCallRepeatTooltip,
+            child: TextButton.icon(
+              style: style,
+              icon: const Icon(Icons.replay),
+              label: Text(l10n.botCallRepeat),
+              onPressed: session.canRepeat ? session.repeatLastLine : null,
+            ),
+          ),
+          Tooltip(
+            message: l10n.botCallHintTooltip,
+            child: TextButton.icon(
+              style: style,
+              icon: const Icon(Icons.lightbulb_outline),
+              label: Text(l10n.botCallHint),
+              onPressed: session.canHint ? session.requestHint : null,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The hint, under the captions, until the learner or the bot next speaks.
+class _BotCallHint extends StatelessWidget {
+  final ValueListenable<String?> hint;
+  const _BotCallHint({required this.hint});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ValueListenableBuilder<String?>(
+      valueListenable: hint,
+      builder: (context, text, _) {
+        if (text == null) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(32, 8, 32, 0),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 480),
+            child: Column(
+              children: [
+                Text(
+                  L10n.of(context).botCallHintHeading,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: Colors.white60,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  text,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    color: Colors.white,
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

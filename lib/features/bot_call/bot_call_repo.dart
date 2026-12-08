@@ -102,7 +102,7 @@ class BotCallRepo {
 
   /// The learner's level from their settings, the one writing assistance
   /// sends; null when it cannot be read.
-  static LanguageLevelTypeEnum? _learnerCefr() {
+  static LanguageLevelTypeEnum? learnerCefr() {
     try {
       return MatrixState.pangeaController.userController.userCefrLevel;
     } catch (e, s) {
@@ -128,7 +128,7 @@ class BotCallRepo {
           sessionRoomId: sessionRoomId,
           offerSdp: offerSdp,
           refundLedgerId: refundLedgerId,
-          cefr: _learnerCefr(),
+          cefr: learnerCefr(),
         ),
       );
       final grant = BotCallGrant.fromJson(

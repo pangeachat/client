@@ -6706,6 +6706,26 @@
     "@botCallHideCaptions": {
         "description": "Button in a call with Pangea Bot, while captions are on; hides the text of the bot's words."
     },
+    "botCallRepeat": "Say that again",
+    "@botCallRepeat": {
+        "description": "Button in a call with Pangea Bot: the bot says its last line again, slowly and clearly, with the same words."
+    },
+    "botCallRepeatTooltip": "Pangea Bot says its last line again, more slowly",
+    "@botCallRepeatTooltip": {
+        "description": "Tooltip of the button in a call with Pangea Bot that makes the bot repeat its last line slowly."
+    },
+    "botCallHint": "Hint",
+    "@botCallHint": {
+        "description": "Button in a call with Pangea Bot: shows one short sentence the learner could say next."
+    },
+    "botCallHintTooltip": "Show a sentence you could say next",
+    "@botCallHintTooltip": {
+        "description": "Tooltip of the hint button in a call with Pangea Bot."
+    },
+    "botCallHintHeading": "You could say",
+    "@botCallHintHeading": {
+        "description": "Heading above the hint sentence shown in a call with Pangea Bot; the sentence is in the language the learner practises."
+    },
     "activityCallCoursemates": "Coursemates",
     "@activityCallCoursemates": {
         "description": "Section heading in \"Call a friend\" for members of the activity's course you have no direct chat with yet."

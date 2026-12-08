@@ -17,6 +17,7 @@ class _FakeEngine extends LiveVoiceEngine {
   final connection$ = StreamController<VoiceConnection>.broadcast(sync: true);
   int responsesAsked = 0;
   int commits = 0;
+  final sentEvents = <Map<String, dynamic>>[];
 
   @override
   Future<void> start(NegotiateVoiceCall negotiate) async {
@@ -25,6 +26,7 @@ class _FakeEngine extends LiveVoiceEngine {
 
   @override
   void send(Map<String, dynamic> event) {
+    sentEvents.add(event);
     if (event['type'] == 'response.create') responsesAsked++;
     if (event['type'] == 'input_audio_buffer.commit') commits++;
   }
@@ -244,4 +246,218 @@ void main() {
       async.flushMicrotasks();
     });
   });
+
+  group('help during the call', () {
+    Map<String, dynamic> lastCreate() =>
+        engine.sentEvents.lastWhere((e) => e['type'] == 'response.create');
+
+    // "Say that again" is the same line again: it is spoken, never posted
+    // as a line of its own, and answers no turn.
+    test(
+      'a repeat says the last line again and leaves nothing in the session',
+      () {
+        engine.connection$.add(VoiceConnection.connected);
+        engine.emit('session.created', {
+          'session': {'instructions': 'You are a waiter.'},
+        });
+        expect(controller.canRepeat, isFalse, reason: 'no line said yet');
+        reply('r0', 'Hola, que desea?');
+        expect(controller.canRepeat, isTrue);
+
+        controller.repeatLastLine();
+        final create = lastCreate();
+        expect(create['event_id'], 'repeat_0');
+        final instructions =
+            (create['response'] as Map)['instructions'] as String;
+        expect(instructions, startsWith('You are a waiter.'));
+        expect(instructions, contains('"Hola, que desea?"'));
+        expect(controller.canRepeat, isFalse, reason: 'one repeat at a time');
+        reply('rr', 'Hola, que desea?');
+        expect(described(), ['b0:Hola, que desea?']);
+
+        // While the bot speaks, a repeat stops it and says it again.
+        engine.emit('input_audio_buffer.committed', {'item_id': 'i1'});
+        engine.emit('conversation.item.input_audio_transcription.completed', {
+          'item_id': 'i1',
+          'transcript': 'Un cafe',
+        });
+        engine.emit('response.created', {
+          'response': {'id': 'r1'},
+        });
+        engine.emit('response.output_audio_transcript.delta', {
+          'response_id': 'r1',
+          'delta': 'Con leche',
+        });
+        final asked = engine.responsesAsked;
+        controller.repeatLastLine();
+        expect(
+          engine.sentEvents
+              .map((e) => e['type'])
+              .toList()
+              .sublist(engine.sentEvents.length - 2),
+          ['response.cancel', 'output_audio_buffer.clear'],
+        );
+        expect(
+          engine.sentEvents[engine.sentEvents.length - 2]['response_id'],
+          'r1',
+        );
+        engine.emit('response.done', {
+          'response': {'id': 'r1', 'status': 'cancelled'},
+        });
+        expect(engine.responsesAsked, asked + 1);
+        expect(
+          (lastCreate()['response'] as Map)['instructions'],
+          contains('"Con leche"'),
+        );
+        reply('rr2', 'Con leche?');
+        // The turn and the line it cut, nothing for either repeat.
+        expect(described(), [
+          'b0:Hola, que desea?',
+          't0:Un cafe',
+          'b1:Con leche (cut)',
+        ]);
+      },
+    );
+
+    // A hint is written beside the conversation: never spoken, never in the
+    // session, gone once either side speaks. Its start is told apart from a
+    // reply's by order (no reply is asked for until it starts), so it holds
+    // whether or not the model echoes its metadata.
+    test(
+      'a hint shows until the next speech and is never sent or answered',
+      () {
+        engine.connection$.add(VoiceConnection.connected);
+        engine.emit('session.created');
+        reply('r0', 'Hola');
+        final asked = engine.responsesAsked;
+
+        controller.requestHint();
+        final create = lastCreate();
+        expect(create['response'], containsPair('conversation', 'none'));
+        expect(create['response'], containsPair('output_modalities', ['text']));
+        expect(controller.canHint, isFalse, reason: 'one at a time');
+        // The learner finishes a turn meanwhile: its reply waits for the
+        // hint's start, then is asked for.
+        engine.emit('input_audio_buffer.committed', {'item_id': 'i1'});
+        expect(engine.responsesAsked, asked + 1);
+        engine.emit('response.created', {
+          'response': {
+            'id': 'h1',
+            'metadata': {'kind': 'hint'},
+          },
+        });
+        expect(engine.responsesAsked, asked + 2);
+        engine.emit('response.output_text.done', {
+          'response_id': 'h1',
+          'text': 'Quiero un cafe, por favor.',
+        });
+        engine.emit('response.done', {
+          'response': {'id': 'h1', 'status': 'completed'},
+        });
+        expect(controller.hint.value, 'Quiero un cafe, por favor.');
+        expect(described(), ['b0:Hola']);
+
+        // The learner speaks: the hint goes.
+        engine.emit('input_audio_buffer.speech_started');
+        expect(controller.hint.value, isNull);
+        engine.emit('conversation.item.input_audio_transcription.completed', {
+          'item_id': 'i1',
+          'transcript': 'Un cafe',
+        });
+        reply('r1', 'Claro.');
+
+        // Another, its metadata not echoed; the bot's next reply clears it.
+        controller.requestHint();
+        engine.emit('response.created', {
+          'response': {'id': 'h2'},
+        });
+        engine.emit('response.output_text.done', {
+          'response_id': 'h2',
+          'text': 'Gracias.',
+        });
+        engine.emit('response.done', {
+          'response': {'id': 'h2', 'status': 'completed'},
+        });
+        expect(controller.hint.value, 'Gracias.');
+        engine.emit('input_audio_buffer.committed', {'item_id': 'i2'});
+        engine.emit('conversation.item.input_audio_transcription.completed', {
+          'item_id': 'i2',
+          'transcript': 'Nada mas',
+        });
+        reply('r2', 'Adios.');
+        expect(controller.hint.value, isNull);
+        // Only turns and the bot's lines: no hint, every turn answered.
+        expect(described(), [
+          'b0:Hola',
+          't0:Un cafe',
+          'b1:Claro.',
+          't1:Nada mas',
+          'b2:Adios.',
+        ]);
+        expect(engine.responsesAsked, asked + 4);
+      },
+    );
+  });
+
+  // Nearly out of time, the next reply closes the scene: once.
+  // Without the scene's instructions a reply's own would replace them, so
+  // the wrap-up is skipped rather than lose the bot's role.
+  for (final scene in ['Scene.', null]) {
+    test('the wrap-up instruction goes with exactly one reply, once under 30 s '
+        'are left (scene ${scene == null ? 'unknown' : 'known'})', () async {
+      final clocked = _FakeEngine();
+      var now = DateTime(2026, 12, 7, 12);
+      final timed = BotCallController(
+        engine: clocked,
+        requestCall: (offer, refund) async => const BotCallGrant(
+          answerSdp: 'answer',
+          callId: 'call_2',
+          ledgerId: 'ledger_2',
+          maxSeconds: 300,
+        ),
+        onItem: (_) {},
+        onEnded: (_) {},
+        now: () => now,
+      );
+      await timed.start();
+      clocked.connection$.add(VoiceConnection.connected);
+      clocked.emit('session.created', {
+        if (scene != null) 'session': {'instructions': scene},
+      });
+      List<Map<String, dynamic>> creates() => [
+        for (final e in clocked.sentEvents)
+          if (e['type'] == 'response.create') e,
+      ];
+      void answer(String id) {
+        clocked.emit('response.created', {
+          'response': {'id': id},
+        });
+        clocked.emit('response.done', {
+          'response': {'id': id, 'status': 'completed'},
+        });
+      }
+
+      answer('r0');
+      clocked.emit('input_audio_buffer.committed', {'item_id': 'i1'});
+      answer('r1');
+      now = now.add(const Duration(minutes: 4, seconds: 31));
+      clocked.emit('input_audio_buffer.committed', {'item_id': 'i2'});
+      answer('r2');
+      clocked.emit('input_audio_buffer.committed', {'item_id': 'i3'});
+      answer('r3');
+      final instructed = [
+        for (final c in creates()) (c['response'] as Map?)?['instructions'],
+      ];
+      expect(instructed, [
+        null,
+        null,
+        scene == null
+            ? isNull
+            : allOf(startsWith('Scene.'), contains('close the scene')),
+        null,
+      ]);
+      await timed.close(BotCallEnd.hangUp);
+      timed.dispose();
+    });
+  }
 }

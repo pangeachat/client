@@ -23,6 +23,7 @@ import 'package:fluffychat/features/dosage/dosage_audio_buffer.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_goal_header_card.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_goal_header_overlay.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/bot_call_panel.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_constants.dart';
 import 'package:fluffychat/routes/chat/calls/call_panel.dart';
 import 'package:fluffychat/routes/chat/calls/call_service.dart';
@@ -179,6 +180,66 @@ void main() {
     expect(engine.hungUp, isTrue);
     // Lets the ending's own bounded waits run out.
     await tester.pump(const Duration(seconds: 10));
+  });
+
+  // The control row's order is the owner's (Minimize, Captions, Mute, Hang
+  // up): the help buttons sit above it, and go with the panel when it is
+  // minimized.
+  testWidgets('Say that again and Hint sit above the control row and are '
+      'gone when the call is minimized', (tester) async {
+    final own = ActivityCallFinisher(
+      client: client,
+      store: InMemoryActivityCallStore(),
+      ready: () async => false,
+    );
+    final session = BotCallSession.forTest('!session:x', own, _Engine());
+    BotCallSession.active.value = session;
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        home: const Scaffold(
+          body: Stack(
+            children: [
+              BotCallHost(roomId: '!session:x', docksUnderGoals: true),
+            ],
+          ),
+        ),
+      ),
+    );
+    await _frames(tester);
+    final repeat = find.text('Say that again');
+    final hint = find.text('Hint');
+    expect(repeat, findsOneWidget);
+    expect(hint, findsOneWidget);
+    // The row itself keeps its order: Minimize, Captions, Mute, Hang up.
+    final xs = [
+      for (final icon in [
+        Icons.expand_more,
+        Icons.closed_caption,
+        Icons.mic,
+        Icons.call_end,
+      ])
+        tester.getCenter(find.byIcon(icon)).dx,
+    ];
+    expect(xs, orderedEquals([...xs]..sort()));
+    final controlRow = find.ancestor(
+      of: find.byIcon(Icons.call_end),
+      matching: find.byType(Row),
+    );
+    for (final help in [repeat, hint]) {
+      expect(find.descendant(of: controlRow, matching: help), findsNothing);
+      expect(
+        tester.getRect(help).bottom,
+        lessThanOrEqualTo(tester.getRect(find.byIcon(Icons.call_end)).top),
+      );
+    }
+
+    session.minimize();
+    await _frames(tester);
+    expect(repeat, findsNothing);
+    expect(hint, findsNothing);
   });
 
   testWidgets('minimized, a bot call docks directly under the goals header '

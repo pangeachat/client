@@ -8,6 +8,7 @@ import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_call_finisher.dart';
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/bot_call/bot_call_controller.dart';
 import 'package:fluffychat/features/bot_call/bot_call_recording.dart';
@@ -15,6 +16,7 @@ import 'package:fluffychat/features/bot_call/bot_call_repo.dart';
 import 'package:fluffychat/features/bot_call/live_voice_engine.dart';
 import 'package:fluffychat/features/bot_call/openai_realtime_webrtc_engine.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_signals.dart';
+import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_opus.dart';
@@ -54,6 +56,24 @@ class BotCallSession extends ChangeNotifier implements ShellCall {
   DateTime? connectedAt;
   @override
   bool muted = false;
+
+  /// The activity's language by name, for a hint; its code when the name is
+  /// not known.
+  static String _languageName(Room room) {
+    final code = room.activityPlan?.req.targetLanguage;
+    if (code == null) return 'the language the learner is practising';
+    return PLanguageStore.byLangCode(code)?.displayName ?? code;
+  }
+
+  /// "Say that again, slower" (see [BotCallController.repeatLastLine]).
+  bool get canRepeat => controller.canRepeat;
+  void repeatLastLine() => controller.repeatLastLine();
+
+  /// A sentence the learner could say next (see
+  /// [BotCallController.requestHint]).
+  bool get canHint => controller.canHint;
+  void requestHint() => controller.requestHint();
+  ValueListenable<String?> get hint => controller.hint;
 
   /// Whether the bot's words show under its face. Kept for this call only.
   static const captionsOnByDefault = true;
@@ -96,6 +116,10 @@ class BotCallSession extends ChangeNotifier implements ShellCall {
       // Turns and lines stamped on the recording's clock, so each lands at
       // its place in the recording.
       nowMs: _recording.nowMs,
+      // A hint is written in the activity's language, at the learner's
+      // level.
+      hintLanguage: _languageName(room),
+      learnerLevel: BotCallRepo.learnerCefr()?.string,
     )..addListener(_onChange);
   }
 
