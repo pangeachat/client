@@ -62,6 +62,13 @@ abstract class LiveVoiceEngine {
   /// Mutes or unmutes the microphone.
   void setMuted(bool muted);
 
+  /// Whether the microphone is sent to the model. Closed while the bot's line
+  /// plays, so nothing the microphone hears then (speech, noise, the
+  /// loudspeaker's echo) reaches the model. Unlike [setMuted] it leaves the
+  /// microphone itself running, so the call's own recording and echo
+  /// cancellation are untouched.
+  void setUplinkOpen(bool open) {}
+
   /// Closes the connection and releases the microphone. Idempotent.
   Future<void> hangUp();
 

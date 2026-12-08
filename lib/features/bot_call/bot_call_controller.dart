@@ -336,6 +336,10 @@ class BotCallController extends ChangeNotifier {
           _pumpCreates();
         }
       case 'input_audio_buffer.speech_started':
+        // Nothing heard while the bot's line plays starts a turn: the
+        // microphone is not sent then, so this is what reached the model
+        // just before (or the loudspeaker's own echo).
+        if (_playingId != null) return;
         // The learner speaks: a hint shown is answered.
         _clearHint();
         // The model heard speech: from here, quiet for long enough ends the
@@ -405,6 +409,7 @@ class BotCallController extends ChangeNotifier {
           // The bot speaks: a hint shown is answered.
           _clearHint();
           _onResponseCreated(id, _awaitingCreated.removeAt(0));
+          _startPlaying(id);
         }
       case 'response.output_text.delta':
         final delta = data['delta'];
@@ -430,9 +435,29 @@ class BotCallController extends ChangeNotifier {
           reply.text = transcript;
           _caption(reply);
         }
+      case 'output_audio_buffer.stopped':
+        // The line has finished playing: the microphone reopens and the
+        // next reply may be asked for.
+        if (data['response_id'] == _playingId) _endPlaying();
+      case 'output_audio_buffer.cleared':
+        // Cut off ("Say that again"): the line leaves marked cut.
+        if (data['response_id'] == _playingId) _endPlaying(cut: true);
       case 'response.done':
         final response = data['response'];
         final id = response is Map ? response['id'] : null;
+        if (id is String && id == _playingId) {
+          final completed =
+              response is Map && response['status'] == 'completed';
+          final reply = _replies[id];
+          if (completed) {
+            // Its audio is still playing; it ends with the server's signal,
+            // or after a bound from the line's length if that never comes.
+            _awaitPlayEnd(reply?.text ?? '');
+          } else {
+            // Failed or cancelled: nothing more will play.
+            _endPlaying();
+          }
+        }
         if (id is String && id == _hintResponseId) {
           _hintDone(
             response is Map && response['status'] == 'completed'
@@ -471,6 +496,7 @@ class BotCallController extends ChangeNotifier {
         if (asked != null && refused == asked.createEventId) {
           _awaitingCreated.removeAt(0);
           asked.done = true;
+          asked.played = true;
           if (asked.repeat) {
             _repeating = false;
             _notify();
@@ -511,6 +537,8 @@ class BotCallController extends ChangeNotifier {
   /// Sends the next `response.create` when none is being answered.
   void _pumpCreates() {
     if (_ended || _responding || _awaitingCreated.isNotEmpty) return;
+    // The bot's line plays to its end before the next reply is asked for.
+    if (_playingId != null) return;
     // A hint asked for and not started yet: its start comes first, so the
     // two can never be mistaken for each other.
     if (_hintPending && _hintResponseId == null) return;
@@ -571,9 +599,14 @@ class BotCallController extends ChangeNotifier {
   void repeatLastLine() {
     if (!canRepeat) return;
     final line = _speaking ?? _lastLine!;
+    // A line still playing is stopped: its generation if it is still
+    // running, and its audio either way. Its end then comes from the
+    // cancelled reply or the cleared audio, and the repeat follows.
     final active = _activeResponseId;
     if (active != null) {
       engine.send({'type': 'response.cancel', 'response_id': active});
+    }
+    if (active != null || _playingId != null) {
       engine.send({'type': 'output_audio_buffer.clear'});
     }
     _repeating = true;
@@ -677,13 +710,64 @@ class BotCallController extends ChangeNotifier {
 
   bool _hintStale = false;
 
+  // ------------------------------------------------------------ playing
+
+  /// The reply whose line is playing; null when none is. While one plays,
+  /// the microphone is not sent to the model and no reply is asked for.
+  String? _playingId;
+  Timer? _playEndTimer;
+
+  void _startPlaying(String responseId) {
+    _playEndTimer?.cancel();
+    _playEndTimer = null;
+    _playingId = responseId;
+    engine.setUplinkOpen(false);
+  }
+
+  /// The longest a finished reply's audio is waited on, from its text: about
+  /// the time a slow reading takes, plus a margin.
+  static Duration playBoundFor(String text) {
+    final ms = 2000 + text.length * 90;
+    return Duration(milliseconds: ms > 30000 ? 30000 : ms);
+  }
+
+  void _awaitPlayEnd(String text) {
+    final playing = _playingId;
+    _playEndTimer?.cancel();
+    _playEndTimer = Timer(playBoundFor(text), () {
+      if (_playingId != playing) return;
+      Logs().w('Bot call: no end-of-audio signal; the microphone reopens');
+      _endPlaying();
+    });
+  }
+
+  /// The playing line is over: it may leave for the session now (cut when
+  /// it was stopped), the microphone reopens, and the next reply is asked.
+  void _endPlaying({bool cut = false}) {
+    final playing = _playingId;
+    if (playing == null) return;
+    final reply = _replies[playing];
+    if (reply != null) {
+      reply.played = true;
+      if (cut) reply.cut = true;
+    }
+    _playEndTimer?.cancel();
+    _playEndTimer = null;
+    _playingId = null;
+    if (!_ended) engine.setUplinkOpen(true);
+    _release();
+    _pumpCreates();
+  }
+
   bool _polling = false;
 
   /// One level reading at a time, so an older reading can never land after a
   /// newer one.
   Future<void> _checkSilence() async {
     // Not while the connection is down: a commit then could be lost.
-    if (!_armed || _ended || _polling || !_live) return;
+    if (!_armed || _ended || _polling || !_live || _playingId != null) {
+      return;
+    }
     _polling = true;
     final double? level;
     try {
@@ -691,8 +775,12 @@ class BotCallController extends ChangeNotifier {
     } finally {
       _polling = false;
     }
-    if (level == null || !_armed || _ended || !_live) return;
-    final now = DateTime.now();
+    // A line that began playing while the level was read: nothing heard
+    // now ends a turn.
+    if (level == null || !_armed || _ended || !_live || _playingId != null) {
+      return;
+    }
+    final now = _now();
     if (level >= speechLevel) {
       _heard = true;
       _quietSince = null;
@@ -738,11 +826,17 @@ class BotCallController extends ChangeNotifier {
       if (!turn.ready) turn.closed = true;
     }
     for (final slot in _slots) {
-      if (slot is _ReplySlot && !slot.done) {
+      if (slot is! _ReplySlot) continue;
+      if (!slot.done) {
         // A reply the model never started leaves nothing; one it was
         // speaking leaves what it said so far, cut.
         slot.done = true;
         slot.cut = slot.responseId != null;
+      }
+      if (!slot.played) {
+        // Generated but still playing when the call closed: cut.
+        slot.played = true;
+        if (slot.responseId != null) slot.cut = true;
       }
     }
     _release();
@@ -775,6 +869,7 @@ class BotCallController extends ChangeNotifier {
       _tick,
       _connectTimer,
       _hintTimer,
+      _playEndTimer,
     ]) {
       timer?.cancel();
     }
@@ -855,6 +950,11 @@ class _ReplySlot extends _Slot {
   /// "Say that again": the last line again, never a line of its own.
   bool repeat = false;
 
+  /// Its audio has finished playing (or it had none to play). Only then
+  /// does it leave for the session, so a line stopped while playing leaves
+  /// marked cut.
+  bool played = false;
+
   /// This reply's own instructions, if any.
   String? instructions;
 
@@ -869,7 +969,7 @@ class _ReplySlot extends _Slot {
   String get createEventId => _eventId ?? 'reply_$line';
 
   @override
-  bool get ready => done;
+  bool get ready => done && played;
 
   @override
   BotCallItem? get item {

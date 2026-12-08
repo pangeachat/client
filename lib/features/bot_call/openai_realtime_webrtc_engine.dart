@@ -101,7 +101,7 @@ class OpenAiRealtimeWebRtcEngine extends LiveVoiceEngine {
     final pc = _pc = await rtc.createPeerConnection({});
     pc.onConnectionState = _onConnectionState;
     pc.onTrack = _onTrack;
-    await pc.addTrack(mic.mediaStreamTrack, mic.mediaStream);
+    _sender = await pc.addTrack(mic.mediaStreamTrack, mic.mediaStream);
     if (_closed) return;
     final channel = _channel = await pc.createDataChannel(
       eventsChannel,
@@ -209,6 +209,51 @@ class OpenAiRealtimeWebRtcEngine extends LiveVoiceEngine {
   /// The learner's choice, kept so a mute made while the microphone is still
   /// opening applies once it is open.
   bool _muted = false;
+
+  /// What sends the microphone to the model.
+  rtc.RTCRtpSender? _sender;
+
+  /// The microphone is taken off the connection, not stopped: the local
+  /// track keeps capturing, so the recording (which taps it) and the
+  /// platform's echo canceller run on as before. Changes apply one at a
+  /// time, each to the latest wish, so a quick close-then-open can never
+  /// land closed; a failed change is tried once more.
+  @override
+  void setUplinkOpen(bool open) {
+    _uplinkWanted = open;
+    _uplinkChain = _uplinkChain.then((_) => _applyUplink());
+  }
+
+  bool _uplinkWanted = true;
+  bool _uplinkSent = true;
+  Future<void> _uplinkChain = Future.value();
+
+  Future<void> _applyUplink({bool retry = true}) async {
+    final sender = _sender;
+    final mic = _mic;
+    final open = _uplinkWanted;
+    if (sender == null || mic == null || _closed || open == _uplinkSent) {
+      return;
+    }
+    try {
+      await sender.replaceTrack(open ? mic.mediaStreamTrack : null);
+      _uplinkSent = open;
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: {'open': open});
+      if (retry) {
+        await _applyUplink(retry: false);
+      } else if (open && !_closed) {
+        // The microphone must never stay off: reopening is tried again
+        // until it works or the call ends.
+        Timer(const Duration(seconds: 1), () {
+          if (_uplinkWanted && !_closed) setUplinkOpen(true);
+        });
+      }
+    }
+    // A wish that changed meanwhile is applied in turn; a change that keeps
+    // failing is not retried for ever.
+    if (_uplinkWanted != open && !_closed) await _applyUplink();
+  }
 
   @override
   void setMuted(bool muted) {

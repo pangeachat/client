@@ -19,6 +19,15 @@ class _FakeEngine extends LiveVoiceEngine {
   int commits = 0;
   final sentEvents = <Map<String, dynamic>>[];
 
+  /// Each time the microphone was opened to or closed from the model.
+  final uplinks = <bool>[];
+
+  /// The microphone levels [micLevel] reads, in turn; null when none left.
+  final levels = <double>[];
+
+  @override
+  void setUplinkOpen(bool open) => uplinks.add(open);
+
   @override
   Future<void> start(NegotiateVoiceCall negotiate) async {
     await negotiate('offer');
@@ -37,8 +46,10 @@ class _FakeEngine extends LiveVoiceEngine {
   @override
   void setMuted(bool muted) {}
 
+  bool hungUp = false;
+
   @override
-  Future<void> hangUp() async {}
+  Future<void> hangUp() async => hungUp = true;
 
   @override
   Stream<VoiceEvent> get events => events$.stream;
@@ -47,7 +58,8 @@ class _FakeEngine extends LiveVoiceEngine {
   Stream<VoiceConnection> get connection => connection$.stream;
 
   @override
-  Future<double?> micLevel() async => null;
+  Future<double?> micLevel() async =>
+      levels.isEmpty ? null : levels.removeAt(0);
 
   @override
   Future<double?> botLevel() async => null;
@@ -103,6 +115,8 @@ void main() {
     engine.emit('response.done', {
       'response': {'id': id, 'status': status},
     });
+    // Its audio plays to the end, as the server reports over WebRTC.
+    engine.emit('output_audio_buffer.stopped', {'response_id': id});
   }
 
   List<String> described() => [
@@ -435,6 +449,7 @@ void main() {
         clocked.emit('response.done', {
           'response': {'id': id, 'status': 'completed'},
         });
+        clocked.emit('output_audio_buffer.stopped', {'response_id': id});
       }
 
       answer('r0');
@@ -460,4 +475,153 @@ void main() {
       timed.dispose();
     });
   }
+
+  // Once the bot starts a line it plays to the end: nothing the microphone
+  // hears stops it, and the microphone is not sent to the model meanwhile.
+  group('the bot finishes its line', () {
+    test('a turn that completes while the bot speaks does not cut the line and '
+        'is answered once it has played', () {
+      engine.connection$.add(VoiceConnection.connected);
+      engine.emit('session.created');
+      engine.emit('response.created', {
+        'response': {'id': 'r0'},
+      });
+      expect(engine.uplinks.last, isFalse, reason: 'closed while it plays');
+      engine.emit('input_audio_buffer.committed', {'item_id': 'i1'});
+      engine.emit('conversation.item.input_audio_transcription.completed', {
+        'item_id': 'i1',
+        'transcript': 'No.',
+      });
+      engine.emit('response.output_audio_transcript.done', {
+        'response_id': 'r0',
+        'transcript': 'Hola, bienvenido a la casa.',
+      });
+      engine.emit('response.done', {
+        'response': {'id': 'r0', 'status': 'completed'},
+      });
+      // Generated, still playing: no reply asked for, nothing cancelled.
+      expect(engine.responsesAsked, 1);
+      expect(
+        engine.sentEvents.where(
+          (e) =>
+              e['type'] == 'response.cancel' ||
+              e['type'] == 'output_audio_buffer.clear',
+        ),
+        isEmpty,
+      );
+      engine.emit('output_audio_buffer.stopped', {'response_id': 'r0'});
+      expect(engine.uplinks.last, isTrue);
+      expect(engine.responsesAsked, 2);
+      expect(described(), ['b0:Hola, bienvenido a la casa.', 't0:No.']);
+    });
+
+    BotCallController timed(_FakeEngine on, FakeAsync async) =>
+        BotCallController(
+          engine: on,
+          now: () => DateTime(2026, 12, 8).add(async.elapsed),
+          requestCall: (offer, refund) async => const BotCallGrant(
+            answerSdp: 'answer',
+            callId: 'call_4',
+            ledgerId: 'ledger_4',
+            maxSeconds: 300,
+          ),
+          onItem: (_) {},
+          onEnded: (_) {},
+        );
+
+    test(
+      'speech heard while the bot speaks starts no turn; after, it does',
+      () {
+        fakeAsync((async) {
+          final mic = _FakeEngine();
+          final c = timed(mic, async);
+          unawaited(c.start());
+          async.flushMicrotasks();
+          mic.connection$.add(VoiceConnection.connected);
+          mic.emit('session.created');
+          mic.emit('response.created', {
+            'response': {'id': 'r0'},
+          });
+          // Echo or noise reaches the model just as the line starts.
+          mic.emit('input_audio_buffer.speech_started');
+          mic.levels.addAll([0.5, ...List.filled(40, 0.0)]);
+          async.elapse(const Duration(seconds: 4));
+          expect(mic.commits, 0);
+
+          mic.emit('response.done', {
+            'response': {'id': 'r0', 'status': 'completed'},
+          });
+          mic.emit('output_audio_buffer.stopped', {'response_id': 'r0'});
+          mic.levels.clear();
+          mic.emit('input_audio_buffer.speech_started');
+          mic.levels.addAll([0.5, ...List.filled(40, 0.0)]);
+          async.elapse(const Duration(seconds: 4));
+          expect(mic.commits, 1);
+          unawaited(c.close(BotCallEnd.hangUp));
+          async.flushMicrotasks();
+          c.dispose();
+          async.flushMicrotasks();
+        });
+      },
+    );
+
+    test(
+      'the microphone reopens when the end of the audio is never reported',
+      () {
+        fakeAsync((async) {
+          final quiet = _FakeEngine();
+          final c = timed(quiet, async);
+          unawaited(c.start());
+          async.flushMicrotasks();
+          quiet.connection$.add(VoiceConnection.connected);
+          quiet.emit('session.created');
+          quiet.emit('response.created', {
+            'response': {'id': 'r0'},
+          });
+          quiet.emit('input_audio_buffer.committed', {'item_id': 'i1'});
+          quiet.emit('response.output_audio_transcript.done', {
+            'response_id': 'r0',
+            'transcript': 'Hola.',
+          });
+          quiet.emit('response.done', {
+            'response': {'id': 'r0', 'status': 'completed'},
+          });
+          expect(quiet.uplinks.last, isFalse);
+          async.elapse(
+            BotCallController.playBoundFor('Hola.') -
+                const Duration(milliseconds: 1),
+          );
+          expect(quiet.uplinks.last, isFalse);
+          expect(quiet.responsesAsked, 1);
+          async.elapse(const Duration(milliseconds: 2));
+          expect(quiet.uplinks.last, isTrue);
+          expect(quiet.responsesAsked, 2);
+          unawaited(c.close(BotCallEnd.hangUp));
+          async.flushMicrotasks();
+          c.dispose();
+          async.flushMicrotasks();
+        });
+      },
+    );
+
+    test('hanging up stops the bot at once, its line cut', () async {
+      engine.connection$.add(VoiceConnection.connected);
+      engine.emit('session.created');
+      engine.emit('response.created', {
+        'response': {'id': 'r0'},
+      });
+      engine.emit('response.output_audio_transcript.delta', {
+        'response_id': 'r0',
+        'delta': 'Hola, bienvenido',
+      });
+      // Generated in full, still playing when the learner hangs up.
+      engine.emit('response.done', {
+        'response': {'id': 'r0', 'status': 'completed'},
+      });
+      expect(described(), isEmpty, reason: 'it leaves once played');
+      await controller.close(BotCallEnd.hangUp);
+      expect(engine.hungUp, isTrue);
+      expect(described(), ['b0:Hola, bienvenido (cut)']);
+    });
+  });
 }
