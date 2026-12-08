@@ -1047,4 +1047,178 @@ void main() {
     expect(line.text, '$first $second');
     expect(line.cut, isTrue);
   });
+
+  // What a call used goes to the cost table once it ends, summed over every
+  // response, without ever holding up the end.
+  group('usage', () {
+    late _FakeEngine usageEngine;
+    late List<Map<String, Object?>> posted;
+    late List<BotCallEnd> ends;
+    late DateTime clock;
+
+    BotCallController usageController({
+      _FakeEngine? on,
+      Future<void> Function(Map<String, Object?> body)? post,
+    }) {
+      usageEngine = on ?? _FakeEngine();
+      return BotCallController(
+        engine: usageEngine,
+        requestCall: (offer, refund) async => const BotCallGrant(
+          answerSdp: 'answer',
+          callId: 'call_u',
+          ledgerId: 'ledger_u',
+          maxSeconds: 300,
+        ),
+        onItem: (_) {},
+        onEnded: ends.add,
+        now: () => clock,
+        postUsage:
+            post ??
+            (body) async {
+              posted.add(body);
+            },
+      );
+    }
+
+    // One response.done as the wire carries it (run 40), usage under
+    // `response.usage`.
+    Map<String, dynamic> usage({
+      int textIn = 0,
+      int audioIn = 0,
+      int textCached = 0,
+      int audioCached = 0,
+      int textOut = 0,
+      int audioOut = 0,
+    }) => {
+      'total_tokens': 1,
+      'input_token_details': {
+        'text_tokens': textIn,
+        'audio_tokens': audioIn,
+        'cached_tokens_details': {
+          'text_tokens': textCached,
+          'audio_tokens': audioCached,
+        },
+      },
+      'output_token_details': {
+        'text_tokens': textOut,
+        'audio_tokens': audioOut,
+        'reasoning_tokens': 56,
+      },
+    };
+
+    setUp(() {
+      posted = [];
+      ends = [];
+      clock = DateTime.utc(2026, 12, 8, 12);
+    });
+
+    test('every response, a hint and a malformed usage included, adds up to '
+        'one post at the end', () async {
+      final c = usageController();
+      await c.start();
+      usageEngine.connection$.add(VoiceConnection.connected);
+      usageEngine.emit('session.created');
+      usageEngine.emit('response.created', {
+        'response': {'id': 'r0'},
+      });
+      usageEngine.emit('response.done', {
+        'response': {
+          'id': 'r0',
+          'status': 'completed',
+          'usage': usage(textIn: 449, textOut: 115, audioOut: 161),
+        },
+      });
+      usageEngine.emit('output_audio_buffer.stopped', {'response_id': 'r0'});
+
+      c.requestHint();
+      usageEngine.emit('response.created', {
+        'response': {
+          'id': 'h1',
+          'metadata': {'kind': 'hint'},
+        },
+      });
+      usageEngine.emit('response.output_text.done', {
+        'response_id': 'h1',
+        'text': 'Quiero un cafe.',
+      });
+      usageEngine.emit('response.done', {
+        'response': {
+          'id': 'h1',
+          'status': 'completed',
+          'usage': usage(textIn: 472, audioIn: 37, textCached: 448, textOut: 9),
+        },
+      });
+
+      // Malformed: a string where a count goes, and a usage that is not a
+      // map; neither throws, and the second is not a reply that used tokens.
+      usageEngine.emit('response.done', {
+        'response': {
+          'id': 'x1',
+          'status': 'completed',
+          'usage': {
+            'input_token_details': {'text_tokens': 'many', 'audio_tokens': 5},
+            'output_token_details': null,
+          },
+        },
+      });
+      usageEngine.emit('response.done', {
+        'response': {'id': 'x2', 'status': 'failed', 'usage': 'none'},
+      });
+      expect(posted, isEmpty, reason: 'nothing is sent before the end');
+
+      clock = clock.add(const Duration(seconds: 42));
+      await c.close(BotCallEnd.hangUp);
+      await c.close(BotCallEnd.drop);
+      await pumpEventQueue();
+
+      expect(posted, [
+        {
+          'call_id': 'call_u',
+          'seconds': 42,
+          'replies': 3,
+          'text_in': 921,
+          'text_in_cached': 448,
+          'audio_in': 42,
+          'audio_in_cached': 0,
+          'text_out': 124,
+          'audio_out': 161,
+        },
+      ]);
+    });
+
+    test('a failing post does not hold up or break the end', () async {
+      final c = usageController(
+        post: (_) => Future<void>.error(StateError('choreo is down')),
+      );
+      await c.start();
+      usageEngine.connection$.add(VoiceConnection.connected);
+      usageEngine.emit('response.done', {
+        'response': {
+          'id': 'r0',
+          'status': 'completed',
+          'usage': usage(textIn: 1),
+        },
+      });
+      await c.close(BotCallEnd.hangUp);
+      await pumpEventQueue();
+      expect(ends, [BotCallEnd.hangUp]);
+      expect(usageEngine.hungUp, isTrue);
+    });
+
+    test('a call that never connected posts nothing', () async {
+      final c = usageController();
+      await c.start();
+      usageEngine.emit('response.done', {
+        'response': {
+          'id': 'r0',
+          'status': 'completed',
+          'usage': usage(textIn: 9),
+        },
+      });
+      await c.close(BotCallEnd.hangUp);
+      await pumpEventQueue();
+      expect(ends, [BotCallEnd.drop]);
+      expect(posted, isEmpty);
+    });
+  });
 }

@@ -124,6 +124,8 @@ class BotCallSession extends ChangeNotifier implements ShellCall {
       // level.
       hintLanguage: _languageName(room),
       learnerLevel: BotCallRepo.learnerCefr()?.string,
+      // What the call used, for the cost table; a test grant posts nothing.
+      postUsage: _grant == null ? BotCallRepo.postUsage : null,
     )..addListener(_onChange);
   }
 

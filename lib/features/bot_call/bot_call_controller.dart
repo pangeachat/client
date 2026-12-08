@@ -141,6 +141,7 @@ class BotCallController extends ChangeNotifier {
     this.hintWithin = const Duration(seconds: 20),
     this.hintLanguage = 'the language the learner is practising',
     this.learnerLevel,
+    this.postUsage,
     int Function()? nowMs,
     DateTime Function()? now,
   }) : nowMs = nowMs ?? _wallMs,
@@ -160,6 +161,13 @@ class BotCallController extends ChangeNotifier {
 
   /// The learner's CEFR level ("A1"), for a hint; null when unknown.
   final String? learnerLevel;
+
+  /// Sends what the call used ([BotCallUsage.body]) once it ends; null sends
+  /// nothing.
+  final Future<void> Function(Map<String, Object?> body)? postUsage;
+
+  /// What the call has used so far.
+  final BotCallUsage _usage = BotCallUsage();
 
   /// The wall clock the time left is read on.
   final DateTime Function() _now;
@@ -489,6 +497,9 @@ class BotCallController extends ChangeNotifier {
         if (data['response_id'] == _playingId) _endPlaying(cut: true);
       case 'response.done':
         final response = data['response'];
+        // Every response is billed, a hint's included, so it is counted
+        // before anything below returns.
+        _usage.add(response is Map ? response['usage'] : null);
         final id = response is Map ? response['id'] : null;
         if (id is String && id == _playingId) {
           final completed =
@@ -1011,8 +1022,33 @@ class BotCallController extends ChangeNotifier {
       // The end is still reported: the call is over either way.
       ErrorHandler.logError(e: e, s: s, data: {});
     }
+    _sendUsage();
     onEnded(reported);
     _notify();
+  }
+
+  /// Sends what a connected call used, once, without waiting: the end of the
+  /// call never waits on it, and a failure is logged and dropped.
+  void _sendUsage() {
+    final post = postUsage;
+    final callId = _grant?.callId;
+    final connectedAt = _connectedAt;
+    if (post == null ||
+        callId == null ||
+        connectedAt == null ||
+        _usage.isEmpty) {
+      return;
+    }
+    final body = _usage.body(
+      callId: callId,
+      seconds: _now().difference(connectedAt).inSeconds,
+    );
+    unawaited(
+      Future<void>.sync(() => post(body)).catchError((Object e, StackTrace s) {
+        // silent-ok: the cost table misses this call; logged, not retried.
+        ErrorHandler.logError(e: e, s: s, data: {});
+      }),
+    );
   }
 
   Future<void> _closeQuietly() async {

@@ -82,6 +82,64 @@ class BotCallRefused implements Exception {
   String toString() => 'Bot call refused: ${reason.name}';
 }
 
+/// The tokens one bot call used, summed over every `response.done` that
+/// carried a `usage` (replies, hints, repeats, the wrap-up), for the cost
+/// table. Text out already includes reasoning, so reasoning is not added.
+class BotCallUsage {
+  int replies = 0;
+  int textIn = 0;
+  int textInCached = 0;
+  int audioIn = 0;
+  int audioInCached = 0;
+  int textOut = 0;
+  int audioOut = 0;
+
+  bool get isEmpty =>
+      textIn == 0 &&
+      textInCached == 0 &&
+      audioIn == 0 &&
+      audioInCached == 0 &&
+      textOut == 0 &&
+      audioOut == 0;
+
+  /// Adds one `response.usage`. Anything that is not a map is skipped, and a
+  /// missing or non-integer count counts as 0, so a malformed usage never
+  /// throws.
+  void add(Object? usage) {
+    if (usage is! Map) return;
+    replies++;
+    final input = usage['input_token_details'];
+    final cached = input is Map ? input['cached_tokens_details'] : null;
+    final output = usage['output_token_details'];
+    textIn += _count(input, 'text_tokens');
+    audioIn += _count(input, 'audio_tokens');
+    textInCached += _count(cached, 'text_tokens');
+    audioInCached += _count(cached, 'audio_tokens');
+    textOut += _count(output, 'text_tokens');
+    audioOut += _count(output, 'audio_tokens');
+  }
+
+  static int _count(Object? details, String key) {
+    final value = details is Map ? details[key] : null;
+    return value is int && value > 0 ? value : 0;
+  }
+
+  /// The request body. The server refuses impossible numbers, so the call
+  /// length and reply count are held to its bounds and a cached count to its
+  /// input count.
+  Map<String, Object?> body({required String callId, required int seconds}) => {
+    'call_id': callId,
+    'seconds': seconds.clamp(0, 3600),
+    'replies': replies.clamp(0, 1000),
+    'text_in': textIn,
+    'text_in_cached': textInCached > textIn ? textIn : textInCached,
+    'audio_in': audioIn,
+    'audio_in_cached': audioInCached > audioIn ? audioIn : audioInCached,
+    'text_out': textOut,
+    'audio_out': audioOut,
+  };
+}
+
 /// `POST /choreo/activity/bot-call`: this device's SDP offer for the voice
 /// model's answer. The request carries exactly the contract's fields.
 class BotCallRepo {
@@ -150,5 +208,18 @@ class BotCallRepo {
       }
       throw BotCallRefused(reason);
     }
+  }
+
+  /// `POST /choreo/activity/bot-call/usage`: what an ended call used. Throws
+  /// on failure; the caller logs it.
+  static Future<void> postUsage(Map<String, Object?> body) async {
+    final requests = Requests(
+      accessToken: MatrixState.pangeaController.userController.accessToken,
+    );
+    await requests.post(
+      url: PApiUrls.activityBotCallUsage,
+      enrichBody: false,
+      body: body,
+    );
   }
 }
