@@ -2,8 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import 'package:matrix/matrix.dart';
-
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -33,73 +31,60 @@ class TypingIndicators extends StatelessWidget {
         return ListenableBuilder(
           listenable: controller.scrollController,
           builder: (context, _) {
-            // Shown only at the live end of the timeline: the indicator covers
-            // the foot of the message list, and a learner reading earlier
-            // messages should not have it drawn over them.
             final atLiveEnd =
                 TypingIndicatorSlot.isScrolledToBottom(
                   controller.scrollController,
                 ) &&
                 controller.timeline?.canRequestFuture != true;
-            final shownUsers = atLiveEnd ? typingUsers : const <User>[];
             final theme = Theme.of(context);
-            return Container(
-              width: double.infinity,
-              alignment: Alignment.center,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: FluffyThemes.maxTimelineWidth,
-                ),
-                child: TypingIndicatorSlot(
-                  indicator: shownUsers.isEmpty
-                      ? null
-                      : Row(
-                          children: [
-                            Container(
-                              alignment: Alignment.center,
-                              height: TypingIndicatorSlot.avatarSize,
-                              width: Avatar.defaultSize,
-                              child: Stack(
-                                children: [
-                                  Avatar(
+            return TypingIndicatorSlot(
+              atLiveEnd: atLiveEnd,
+              indicator: typingUsers.isEmpty
+                  ? null
+                  : Row(
+                      children: [
+                        Container(
+                          alignment: Alignment.center,
+                          height: TypingIndicatorSlot.avatarSize,
+                          width: Avatar.defaultSize,
+                          child: Stack(
+                            children: [
+                              Avatar(
+                                size: TypingIndicatorSlot.avatarSize,
+                                mxContent: typingUsers.first.avatarUrl,
+                                userId: typingUsers.first.id,
+                                name: typingUsers.first.localizedDisplayname(
+                                  L10n.of(context),
+                                ),
+                              ),
+                              if (typingUsers.length == 2)
+                                Padding(
+                                  padding: const EdgeInsets.only(left: 16),
+                                  child: Avatar(
                                     size: TypingIndicatorSlot.avatarSize,
-                                    mxContent: shownUsers.first.avatarUrl,
-                                    userId: shownUsers.first.id,
-                                    name: shownUsers.first.localizedDisplayname(
+                                    mxContent: typingUsers.last.avatarUrl,
+                                    userId: typingUsers.last.id,
+                                    name: typingUsers.last.localizedDisplayname(
                                       L10n.of(context),
                                     ),
                                   ),
-                                  if (shownUsers.length == 2)
-                                    Padding(
-                                      padding: const EdgeInsets.only(left: 16),
-                                      child: Avatar(
-                                        size: TypingIndicatorSlot.avatarSize,
-                                        mxContent: shownUsers.last.avatarUrl,
-                                        userId: shownUsers.last.id,
-                                        name: shownUsers.last
-                                            .localizedDisplayname(
-                                              L10n.of(context),
-                                            ),
-                                      ),
-                                    ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Material(
-                              color: theme.colorScheme.surfaceContainerHigh,
-                              borderRadius: const BorderRadius.all(
-                                Radius.circular(AppConfig.borderRadius),
-                              ),
-                              child: const Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 8),
-                                child: _TypingDots(),
-                              ),
-                            ),
-                          ],
+                                ),
+                            ],
+                          ),
                         ),
-                ),
-              ),
+                        const SizedBox(width: 8),
+                        Material(
+                          color: theme.colorScheme.surfaceContainerHigh,
+                          borderRadius: const BorderRadius.all(
+                            Radius.circular(AppConfig.borderRadius),
+                          ),
+                          child: const Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 8),
+                            child: _TypingDots(),
+                          ),
+                        ),
+                      ],
+                    ),
             );
           },
         );
@@ -108,16 +93,26 @@ class TypingIndicators extends StatelessWidget {
   }
 }
 
-/// The box the typing indicator fades in and out of.
+/// The bottom row of the message list, where the typing indicator shows.
 ///
-/// The chat draws the slot over the foot of the timeline instead of placing it
-/// in the message list. As a row of the list, each change of the typing state
-/// moved every message (#9928).
-class TypingIndicatorSlot extends StatelessWidget {
+/// At the live end of the timeline the row opens while someone is typing,
+/// sliding the messages up so the indicator sits below the latest one instead
+/// of over it (#9987), and closes when they stop. Once the learner has
+/// scrolled up at all, the row keeps the height it had: in the reversed list a
+/// change to this row's height moves every message, and a learner reading
+/// earlier messages must not have them move under them (#9928).
+class TypingIndicatorSlot extends StatefulWidget {
   /// The indicator to show, or null while nobody is typing.
   final Widget? indicator;
 
-  const TypingIndicatorSlot({required this.indicator, super.key});
+  /// Whether the timeline is at its live end, not scrolled up at all.
+  final bool atLiveEnd;
+
+  const TypingIndicatorSlot({
+    required this.indicator,
+    required this.atLiveEnd,
+    super.key,
+  });
 
   static const double avatarSize = Avatar.defaultSize / 2;
   static const double _verticalPadding = 4;
@@ -128,27 +123,49 @@ class TypingIndicatorSlot extends StatelessWidget {
       !scrollController.hasClients || scrollController.position.pixels <= 0;
 
   @override
+  State<TypingIndicatorSlot> createState() => _TypingIndicatorSlotState();
+}
+
+class _TypingIndicatorSlotState extends State<TypingIndicatorSlot> {
+  /// Whether the row has room for the indicator. Follows the typing state only
+  /// at the live end, and holds while the learner is scrolled up.
+  late bool _open = widget.atLiveEnd && widget.indicator != null;
+
+  @override
+  void didUpdateWidget(TypingIndicatorSlot oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.atLiveEnd) _open = widget.indicator != null;
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final indicator = this.indicator;
-    return SizedBox(
-      height: height,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 8,
-          vertical: _verticalPadding,
-        ),
-        child: AnimatedSwitcher(
-          duration: FluffyThemes.animationDuration,
-          switchInCurve: FluffyThemes.animationCurve,
-          switchOutCurve: FluffyThemes.animationCurve,
-          child: indicator == null
-              ? const SizedBox.expand()
-              : KeyedSubtree(
-                  key: const ValueKey('typing-indicator'),
-                  child: indicator,
+    final indicator = widget.indicator;
+    return AnimatedSize(
+      duration: FluffyThemes.animationDuration,
+      curve: FluffyThemes.animationCurve,
+      alignment: Alignment.topCenter,
+      child: _open
+          ? SizedBox(
+              height: TypingIndicatorSlot.height,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: TypingIndicatorSlot._verticalPadding,
                 ),
-        ),
-      ),
+                child: AnimatedSwitcher(
+                  duration: FluffyThemes.animationDuration,
+                  switchInCurve: FluffyThemes.animationCurve,
+                  switchOutCurve: FluffyThemes.animationCurve,
+                  child: indicator == null
+                      ? const SizedBox.expand()
+                      : KeyedSubtree(
+                          key: const ValueKey('typing-indicator'),
+                          child: indicator,
+                        ),
+                ),
+              ),
+            )
+          : const SizedBox(width: double.infinity),
     );
   }
 }
