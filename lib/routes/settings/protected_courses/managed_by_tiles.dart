@@ -82,7 +82,6 @@ class _ManagedByTilesState extends State<ManagedByTiles> {
           ListTile(
             leading: const Icon(Icons.shield_outlined),
             title: Text(managedByLabel(L10n.of(context), name)),
-            trailing: const Icon(Icons.chevron_right),
             onTap: () => context.go(
               WorkspaceNav.openSettings(uri, page: 'managed', roomId: roomId),
             ),
