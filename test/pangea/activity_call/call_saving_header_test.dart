@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_call_finisher.dart';
 import 'package:fluffychat/features/activity_sessions/activity_call_records.dart';
@@ -13,6 +15,7 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/activity_session_constants.dart';
 import 'package:fluffychat/features/overlay/any_state_holder.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_stats_menu.dart';
@@ -69,21 +72,28 @@ void main() {
     tester.view.devicePixelRatio = 1.0;
     tester.view.physicalSize = const Size(390.0, 900.0);
     addTearDown(tester.view.reset);
+    // A session played by call docks its minimized call under the goals,
+    // which reads the app's live call: none here.
+    SharedPreferences.setMockInitialValues({});
+    final store = await tester.runAsync(SharedPreferences.getInstance);
     await tester.pumpWidget(
-      MaterialApp(
-        locale: const Locale('en'),
-        localizationsDelegates: L10n.localizationsDelegates,
-        supportedLocales: L10n.supportedLocales,
-        home: Scaffold(
-          body: Stack(
-            children: [
-              ActivityStatsMenu(
-                visibilityNotifier: ValueNotifier(true),
-                setShowDropdown: (_) {},
-                activeGoalNotifier: ValueNotifier<ActivityRoleGoal?>(null),
-                room: room,
-              ),
-            ],
+      Provider<MatrixState>.value(
+        value: Matrix(clients: [client], store: store!).createState(),
+        child: MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: Scaffold(
+            body: Stack(
+              children: [
+                ActivityStatsMenu(
+                  visibilityNotifier: ValueNotifier(true),
+                  setShowDropdown: (_) {},
+                  activeGoalNotifier: ValueNotifier<ActivityRoleGoal?>(null),
+                  room: room,
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -108,6 +118,17 @@ void main() {
     final finisher = finisherWith(DateTime.now);
     addTearDown(finisher.dispose);
     final room = session();
+    // Played by call (Hard): the only kind of session the gap exists in.
+    room.setState(
+      activitySessionStateEvent(
+        room,
+        type: PangeaEventTypes.activityPlan,
+        content: {
+          ...twoRoleActivityPlan(activityId: testSessionActivityId).toJson(),
+          ActivitySessionConstants.playLevel: 'hard',
+        },
+      ),
+    );
     final l10n = await pumpHeader(tester, room);
     expect(find.text(l10n.completeActivityButton), findsWidgets);
 
@@ -150,6 +171,20 @@ void main() {
         HardSessionCallBar.stillSavingAfter + const Duration(seconds: 1),
       ),
     );
+    addTearDown(finisher.dispose);
+    final room = session();
+    await tester.runAsync(
+      () => finisher.requestFinish(room.id, reason: 'hangup'),
+    );
+    final l10n = await pumpHeader(tester, room);
+    expect(finisher.isSaving(room.id), isTrue);
+    expect(find.text(l10n.activityCallSaving), findsNothing);
+    expect(find.text(l10n.completeActivityButton), findsWidgets);
+  });
+
+  testWidgets('a session not played by call keeps "I\'m done!" whatever the '
+      'finisher holds', (tester) async {
+    final finisher = finisherWith(DateTime.now);
     addTearDown(finisher.dispose);
     final room = session();
     await tester.runAsync(

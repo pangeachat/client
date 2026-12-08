@@ -215,7 +215,10 @@ class ActivityStatsMenu extends StatelessWidget with GoalProgressMixin {
     // active "I'm done!" and says so, until the finish lands.
     return CallSavingGap(
       room: room,
-      builder: (context, callSaving) => _build(context, callSaving),
+      // Only a session played by call is ever saved this way: a record
+      // anywhere else is not this session's call.
+      builder: (context, callSaving) =>
+          _build(context, callSaving && _playedByCall),
     );
   }
 
