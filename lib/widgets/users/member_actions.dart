@@ -71,12 +71,12 @@ class MentionMemberAction extends MemberAction {
   Future<void> execute(BuildContext _) async => onMention?.call();
 }
 
-/// Whether [user] is the bot inside an activity session. The bot writes
-/// session state (awarded goals, summaries) at its own level, so its menu
-/// offers no kick, ban or permission change there. Falls back to the member's
-/// own room when the caller passes none (the invite page).
-bool isBotInActivity(User user, {Room? room}) =>
-    user.id == BotName.byEnvironment && (room ?? user.room).showActivityChatUI;
+extension BotInActivityUser on User {
+  /// The bot saves goals at its own level, so in an activity its menu offers
+  /// no kick, ban or permission change. [room] defaults to [User.room].
+  bool isBotInActivity({Room? room}) =>
+      id == BotName.byEnvironment && (room ?? this.room).showActivityChatUI;
+}
 
 class SetRoleMemberAction extends MemberAction {
   final User user;

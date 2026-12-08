@@ -55,7 +55,7 @@ Future<MemberAction?> _getAction(
 
   final displayname = user.localizedDisplayname(l10n);
   final dmRoomId = user.room.client.getDirectChatFromUserId(user.id);
-  final botInActivity = isBotInActivity(user, room: room);
+  final botInActivity = user.isBotInActivity(room: room);
 
   final infoAction = InfoMemberAction(user: user);
   final chatAction = ChatMemberAction(user: user, dmRoomId: dmRoomId);

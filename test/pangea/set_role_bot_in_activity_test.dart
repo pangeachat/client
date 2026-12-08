@@ -24,8 +24,8 @@ void main() {
   late Client client;
 
   setUpAll(() async {
-    // isBotInActivity reads BotName.byEnvironment, which needs GetStorage and
-    // dotenv.
+    // User.isBotInActivity reads BotName.byEnvironment, which needs
+    // GetStorage and dotenv.
     final tempDir = await Directory.systemTemp.createTemp('set_role_bot');
     TestWidgetsFlutterBinding.ensureInitialized();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -79,30 +79,32 @@ void main() {
 
   User member(String id, Room room) => User(id, membership: 'join', room: room);
 
-  group('isBotInActivity', () {
+  group('User.isBotInActivity', () {
     test('true for the bot in a session room', () {
       final room = sessionRoom();
-      expect(isBotInActivity(member(botId, room), room: room), true);
+      expect(member(botId, room).isBotInActivity(room: room), true);
     });
 
     test("falls back to the member's own room when none is passed", () {
-      expect(isBotInActivity(member(botId, sessionRoom())), true);
+      expect(member(botId, sessionRoom()).isBotInActivity(), true);
     });
 
     test('false for another member of a session room', () {
       final room = sessionRoom();
-      expect(isBotInActivity(member(otherId, room), room: room), false);
+      expect(member(otherId, room).isBotInActivity(room: room), false);
     });
 
     test('false for the bot in a group chat', () {
       final room = groupChat();
-      expect(isBotInActivity(member(botId, room), room: room), false);
+      expect(member(botId, room).isBotInActivity(room: room), false);
     });
   });
 
   group('SetRoleMemberAction', () {
-    SetRoleMemberAction actionFor(User user) =>
-        SetRoleMemberAction(user: user, isBotInActivity: isBotInActivity(user));
+    SetRoleMemberAction actionFor(User user) => SetRoleMemberAction(
+      user: user,
+      isBotInActivity: user.isBotInActivity(),
+    );
 
     test('hidden for the bot in a session room', () {
       expect(actionFor(member(botId, sessionRoom())).visible(), false);
