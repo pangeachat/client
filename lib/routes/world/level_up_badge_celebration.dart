@@ -111,6 +111,9 @@ class _LevelUpBadgeCelebrationState extends State<LevelUpBadgeCelebration>
     final url =
         "${AppConfig.assetsBaseURL}/${AnalyticsConstants.levelUpAudioFileName}";
     final volume = min(0.25, AppSettings.volume.value);
+    // Muted means silent on every path. An iPhone browser ignores a page's
+    // volume, so the unlocked element below would play at full volume.
+    if (volume <= 0) return;
     // The chime starts from an analytics update, not a tap, and an iPhone
     // browser refuses a new player that no tap started (#9994).
     if (UnlockedWebAudio.isAvailable) {

@@ -352,12 +352,28 @@
           var audio = channels[name];
           settle(name, false);
           return new Promise(function (resolve, reject) {
-            var entry = {};
+            var entry = { playing: false };
             function cleanup() {
+              audio.removeEventListener('playing', onPlaying);
+              audio.removeEventListener('pause', onPause);
               audio.removeEventListener('ended', onEnded);
               audio.removeEventListener('error', onError);
             }
-            function onEnded() { settle(name, true); }
+            function onPlaying() { entry.playing = true; }
+            // A pause nobody here asked for (a phone call, Control Center, a
+            // media key) cuts the sound off; without this the promise would
+            // wait for an end that never comes, and so would the app's
+            // read-aloud queue. Two pauses are not that: the one the browser
+            // fires as a clip reaches its end, and the one the previous clip
+            // leaves queued when a new source replaces it, which arrives
+            // before this clip is playing.
+            function onPause() {
+              if (pending[name] !== entry || !entry.playing || audio.ended) return;
+              settle(name, false);
+            }
+            function onEnded() {
+              if (pending[name] === entry) settle(name, true);
+            }
             function onError() {
               var error = audio.error;
               if (pending[name] !== entry) return;
@@ -370,6 +386,8 @@
               resolve(value);
             };
             pending[name] = entry;
+            audio.addEventListener('playing', onPlaying);
+            audio.addEventListener('pause', onPause);
             audio.addEventListener('ended', onEnded);
             audio.addEventListener('error', onError);
             audio.src = url;
