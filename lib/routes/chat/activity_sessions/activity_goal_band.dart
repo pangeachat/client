@@ -175,27 +175,36 @@ class ActivityGoalBand extends StatelessWidget {
                     ),
                   ),
                   Expanded(
-                    child: AnimatedSwitcher(
-                      duration: GoalHeaderConstants.openDuration,
-                      child: showList
-                          ? Text(
-                              _mode(room).goalsLabel(l10n),
-                              key: const ValueKey('goals'),
-                              textAlign: TextAlign.center,
-                              style: _textStyle(context),
-                            )
+                    // Both lines stay mounted and cross-fade. A switcher
+                    // that swaps them keeps the outgoing copies, and quick
+                    // taps left it holding two of the same line, which broke
+                    // the band's layout.
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        _BandLine(
+                          visible: showList,
+                          child: Text(
+                            _mode(room).goalsLabel(l10n),
+                            textAlign: TextAlign.center,
+                            style: _textStyle(context),
+                          ),
+                        ),
+                        _BandLine(
+                          visible: !showList,
                           // A long goal is cut with "Show more", which opens
                           // it in place, as the old header did.
-                          : ExpandableText(
-                              _closedText(l10n, model),
-                              key: const ValueKey('goal'),
-                              maxLines: _closedMaxLines,
-                              textAlign: TextAlign.center,
-                              style: _textStyle(context),
-                              expanded: expandedNotifier.value,
-                              onExpandedChanged: (expanded) =>
-                                  expandedNotifier.value = expanded,
-                            ),
+                          child: ExpandableText(
+                            _closedText(l10n, model),
+                            maxLines: _closedMaxLines,
+                            textAlign: TextAlign.center,
+                            style: _textStyle(context),
+                            expanded: expandedNotifier.value,
+                            onExpandedChanged: (expanded) =>
+                                expandedNotifier.value = expanded,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                   SizedBox(
@@ -217,5 +226,28 @@ class ActivityGoalBand extends StatelessWidget {
         ),
       );
     },
+  );
+}
+
+/// One of the band's two lines, faded in while [visible] and out of the way
+/// of taps and screen readers while not.
+class _BandLine extends StatelessWidget {
+  final bool visible;
+  final Widget child;
+
+  const _BandLine({required this.visible, required this.child});
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    ignoring: !visible,
+    child: ExcludeSemantics(
+      excluding: !visible,
+      child: AnimatedOpacity(
+        opacity: visible ? 1.0 : 0.0,
+        duration: GoalHeaderConstants.openDuration,
+        curve: GoalHeaderConstants.openCurve,
+        child: SizedBox(width: double.infinity, child: child),
+      ),
+    ),
   );
 }

@@ -240,4 +240,17 @@ void main() {
       greaterThan(closed),
     );
   });
+
+  testWidgets('quick taps leave the goal centred', (tester) async {
+    await pumpHeader(tester, roleplay());
+    for (var i = 0; i < 8; i++) {
+      await tester.tap(find.byType(ActivityGoalBand));
+      await tester.pump(const Duration(milliseconds: 40));
+    }
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(tester.takeException(), isNull);
+    final band = tester.getRect(find.byType(ActivityGoalBand));
+    final goal = tester.getRect(find.text('goal 1'));
+    expect(goal.center.dx, moreOrLessEquals(band.center.dx, epsilon: 0.5));
+  });
 }
