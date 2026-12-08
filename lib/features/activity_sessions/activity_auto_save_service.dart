@@ -127,9 +127,22 @@ class ActivityAutoSaveService {
     if (_disposed) return;
 
     _roleStateSub = client.onRoomState.stream
-        .where((event) => event.state.type == PangeaEventTypes.activityRole)
+        .where(
+          (event) =>
+              event.state.type == PangeaEventTypes.activityRole ||
+              event.state.type == PangeaEventTypes.orchestratorAwardedGoals,
+        )
         .listen((event) {
           final room = client.getRoomById(event.roomId);
+          if (event.state.type == PangeaEventTypes.orchestratorAwardedGoals) {
+            // A call is scored after hang-up, so its goals land on a session
+            // already saved; recount what they add to its stars and Missions.
+            if (room?.hasArchivedActivity ?? false) {
+              _publishStarTotal();
+              unawaited(analyticsService.updateService.updateCourseProgress());
+            }
+            return;
+          }
           _maybeSave(room);
           // Stars bank when the role archives, so the published total is
           // recounted on the same signal that banks them.
