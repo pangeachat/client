@@ -67,7 +67,6 @@ void main() {
     await tester.pumpWidget(_host(typing: true, atLiveEnd: false));
     await tester.pumpAndSettle();
     expect(_slotHeight(tester), 0);
-    expect(find.byKey(const Key('dots')), findsNothing);
     expect(_messageBottom(tester), restingBottom);
 
     // Back at the live end the row opens.
@@ -95,6 +94,70 @@ void main() {
     await tester.pumpWidget(_host(typing: false, atLiveEnd: true));
     await tester.pumpAndSettle();
     expect(_slotHeight(tester), 0);
+  });
+
+  testWidgets('scrolling up partway through opening stops the row there', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_host(typing: false, atLiveEnd: true));
+    await tester.pumpWidget(_host(typing: true, atLiveEnd: true));
+    await tester.pump(const Duration(milliseconds: 60));
+    final partHeight = _slotHeight(tester);
+    expect(partHeight, greaterThan(0));
+    expect(partHeight, lessThan(TypingIndicatorSlot.height));
+
+    await tester.pumpWidget(_host(typing: true, atLiveEnd: false));
+    final readingBottom = _messageBottom(tester);
+    await tester.pumpAndSettle();
+    expect(_slotHeight(tester), partHeight);
+    expect(_messageBottom(tester), readingBottom);
+  });
+
+  testWidgets('scrolling up partway through closing stops the row there', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_host(typing: true, atLiveEnd: true));
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(_host(typing: false, atLiveEnd: true));
+    await tester.pump(const Duration(milliseconds: 60));
+    final partHeight = _slotHeight(tester);
+    expect(partHeight, greaterThan(0));
+    expect(partHeight, lessThan(TypingIndicatorSlot.height));
+
+    await tester.pumpWidget(_host(typing: false, atLiveEnd: false));
+    final readingBottom = _messageBottom(tester);
+    await tester.pumpAndSettle();
+    expect(_slotHeight(tester), partHeight);
+    expect(_messageBottom(tester), readingBottom);
+  });
+
+  testWidgets('a row held open keeps its height when scrolled far away', (
+    tester,
+  ) async {
+    Widget longHost({required bool typing, required bool atLiveEnd}) =>
+        MaterialApp(
+          home: ListView(
+            reverse: true,
+            cacheExtent: 0,
+            children: [
+              TypingIndicatorSlot(
+                atLiveEnd: atLiveEnd,
+                indicator: typing ? const Text('typing') : null,
+              ),
+              for (var i = 0; i < 100; i++)
+                SizedBox(height: 40, child: Text('message $i')),
+            ],
+          ),
+        );
+    await tester.pumpWidget(longHost(typing: true, atLiveEnd: true));
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(longHost(typing: false, atLiveEnd: false));
+    // Far enough that the row leaves the list's cache, then back near it.
+    await tester.drag(find.byType(ListView), const Offset(0, 2000));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView), const Offset(0, -1990));
+    await tester.pumpAndSettle();
+    expect(_slotHeight(tester), TypingIndicatorSlot.height);
   });
 
   testWidgets('the timeline counts as at the bottom only when not scrolled', (

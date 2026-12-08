@@ -31,11 +31,11 @@ class TypingIndicators extends StatelessWidget {
         return ListenableBuilder(
           listenable: controller.scrollController,
           builder: (context, _) {
-            final atLiveEnd =
-                TypingIndicatorSlot.isScrolledToBottom(
-                  controller.scrollController,
-                ) &&
-                controller.timeline?.canRequestFuture != true;
+            // The list builds this row only when no newer messages are left
+            // to load, so the bottom of the scroll is the live end.
+            final atLiveEnd = TypingIndicatorSlot.isScrolledToBottom(
+              controller.scrollController,
+            );
             final theme = Theme.of(context);
             return TypingIndicatorSlot(
               atLiveEnd: atLiveEnd,
@@ -126,46 +126,72 @@ class TypingIndicatorSlot extends StatefulWidget {
   State<TypingIndicatorSlot> createState() => _TypingIndicatorSlotState();
 }
 
-class _TypingIndicatorSlotState extends State<TypingIndicatorSlot> {
-  /// Whether the row has room for the indicator. Follows the typing state only
-  /// at the live end, and holds while the learner is scrolled up.
-  late bool _open = widget.atLiveEnd && widget.indicator != null;
+class _TypingIndicatorSlotState extends State<TypingIndicatorSlot>
+    with SingleTickerProviderStateMixin, AutomaticKeepAliveClientMixin {
+  /// How open the row is, from closed (0) to room for the indicator (1).
+  /// Follows the typing state only at the live end. Once the learner scrolls
+  /// up it stops where it is, even partway through opening or closing.
+  late final AnimationController _openness = AnimationController(
+    vsync: this,
+    duration: FluffyThemes.animationDuration,
+    value: widget.atLiveEnd && widget.indicator != null ? 1 : 0,
+  );
+
+  late final Animation<double> _sizeFactor = CurvedAnimation(
+    parent: _openness,
+    curve: FluffyThemes.animationCurve,
+  );
+
+  // Kept when scrolled far off screen, so a row held open while the learner
+  // reads earlier messages is not rebuilt closed.
+  @override
+  bool get wantKeepAlive => true;
 
   @override
   void didUpdateWidget(TypingIndicatorSlot oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.atLiveEnd) _open = widget.indicator != null;
+    if (!widget.atLiveEnd) {
+      _openness.stop();
+    } else if (widget.indicator != null) {
+      _openness.forward();
+    } else {
+      _openness.reverse();
+    }
+  }
+
+  @override
+  void dispose() {
+    _openness.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     final indicator = widget.indicator;
-    return AnimatedSize(
-      duration: FluffyThemes.animationDuration,
-      curve: FluffyThemes.animationCurve,
-      alignment: Alignment.topCenter,
-      child: _open
-          ? SizedBox(
-              height: TypingIndicatorSlot.height,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 8,
-                  vertical: TypingIndicatorSlot._verticalPadding,
-                ),
-                child: AnimatedSwitcher(
-                  duration: FluffyThemes.animationDuration,
-                  switchInCurve: FluffyThemes.animationCurve,
-                  switchOutCurve: FluffyThemes.animationCurve,
-                  child: indicator == null
-                      ? const SizedBox.expand()
-                      : KeyedSubtree(
-                          key: const ValueKey('typing-indicator'),
-                          child: indicator,
-                        ),
-                ),
-              ),
-            )
-          : const SizedBox(width: double.infinity),
+    return SizeTransition(
+      sizeFactor: _sizeFactor,
+      axisAlignment: -1,
+      child: SizedBox(
+        height: TypingIndicatorSlot.height,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: 8,
+            vertical: TypingIndicatorSlot._verticalPadding,
+          ),
+          child: AnimatedSwitcher(
+            duration: FluffyThemes.animationDuration,
+            switchInCurve: FluffyThemes.animationCurve,
+            switchOutCurve: FluffyThemes.animationCurve,
+            child: indicator == null
+                ? const SizedBox.expand()
+                : KeyedSubtree(
+                    key: const ValueKey('typing-indicator'),
+                    child: indicator,
+                  ),
+          ),
+        ),
+      ),
     );
   }
 }
