@@ -70,6 +70,20 @@ enum PlayLevel {
     return chosen;
   }
 
+  /// The level an activity's card names, only where it is true: the
+  /// learner's own ongoing session's level ([own]); else, of the sessions
+  /// open to join ([open]), the one level they all share; else none (mixed
+  /// levels, or nothing open). A level belongs to a session, not to an
+  /// activity.
+  static PlayLevel? shownOnCard({
+    PlayLevel? own,
+    Iterable<PlayLevel> open = const [],
+  }) {
+    if (own != null) return own;
+    final levels = open.toSet();
+    return levels.length == 1 ? levels.single : null;
+  }
+
   /// Whether writing assistance runs in a session played at this level.
   bool get writingAssistanceOn => this == easy;
 

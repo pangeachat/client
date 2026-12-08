@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/discussions/discussion_standing.dart';
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
 import 'package:fluffychat/routes/chat/chat_details/activity_suggestion_card.dart';
@@ -45,6 +46,10 @@ class WorldMapActivityCard extends StatelessWidget {
   /// A coursemate pinged the course to fill its open session.
   final bool pinged;
 
+  /// The session level the card names after its mode, or null for none
+  /// ([PlayLevel.shownOnCard]).
+  final PlayLevel? playLevel;
+
   /// The course can't fill this activity's roles yet: the card dims to 50%,
   /// like its mid pin — purely cosmetic, it still taps and opens the plan
   /// (world-map.instructions.md, "Understaffed pins").
@@ -63,6 +68,7 @@ class WorldMapActivityCard extends StatelessWidget {
     required this.played,
     this.xpEarned = 0,
     this.pinged = false,
+    this.playLevel,
     this.understaffed = false,
     required this.onTap,
     this.isFocused = false,
@@ -142,6 +148,7 @@ class WorldMapActivityCard extends StatelessWidget {
               selected: isFocused,
               timesCompleted: played ? 1 : 0,
               xpEarned: played ? xpEarned : 0,
+              playLevel: playLevel,
             ),
           };
 
