@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-03 15:28:52.657552",
+    "@@last_modified": "2026-12-07 09:07:30.134583",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2555,5 +2555,10 @@
     "graduatedFromCourse": "ඔබ {course} අවසන් කළා",
     "graduatedYouKeep": "ඔබේ මට්ටම, තරු සහ වචන මාලාව ඔබ සතුවම පවතී. ඔබට තවමත් මෙම පාඨමාලාවේ කතාබස් කියවිය හැක.",
     "graduatedYouCanNow": "දැන් ඔබට ලැයිස්තුගත පාඨමාලාවලට එක් වී ඔබේම සැකසීම් වෙනස් කළ හැක.",
-    "graduatedNextCanDo": "ඔබේ ඊළඟ {canDo} වෙත යන්න"
+    "graduatedNextCanDo": "ඔබේ ඊළඟ {canDo} වෙත යන්න",
+    "seatInviteOtherEmailTitle": "{email} භාවිතා නොකරන්නේද?",
+    "seatInviteAppleApprovalNote": "ඔබ Apple සමඟ ඔබේ විද්‍යුත් තැපෑල සඟවන්නේ නම්, ඔබේ ගුරුවරයා එය අනුමත කළ යුතුය.",
+    "seatInviteOtherEmailApprovalMessage": "ඔබ තවමත් පාඨමාලාවට සම්බන්ධ වනු ඇත, නමුත් ඔබේ ගුරුවරයා මෙම ලිපිනය අනුමත කළ යුතුය.",
+    "seatInviteUseInvitedEmail": "{email} භාවිතා කරන්න",
+    "seatInviteContinueAnyway": "කෙසේ හෝ ඉදිරියට යන්න"
 }

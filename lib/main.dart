@@ -24,6 +24,7 @@ import 'package:fluffychat/pangea/common/config/env_loader.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
+import 'package:fluffychat/pangea/common/utils/p_vguard.dart';
 import 'package:fluffychat/utils/client_manager.dart';
 import 'package:fluffychat/utils/notification_background_handler.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
@@ -79,6 +80,8 @@ Future<void> _main() async {
   }
 
   if (PlatformInfos.isWeb) ShowMenuLongPressBridge.install();
+
+  await PAuthGaurd.stashInvitationAtStart();
 
   await Future.wait([
     ErrorHandler.initialize(),

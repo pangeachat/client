@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-03 15:28:57.663636",
+    "@@last_modified": "2026-12-07 09:07:32.924638",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2555,5 +2555,10 @@
     "graduatedFromCourse": "سىز {course} دىن پۈتتۈرۈپ چىقتىڭىز",
     "graduatedYouKeep": "دەرىجىڭىز، يۇلتۇزلىرىڭىز ۋە سۆزلۈكىڭىز سىزدە قالىدۇ. بۇ دەرسنىڭ پاراڭلىرىنى يەنىلا ئوقۇيالايسىز.",
     "graduatedYouCanNow": "ئەمدى تىزىملىكتىكى دەرسلەرگە قاتنىشالايسىز ۋە ئۆز تەڭشەكلىرىڭىزنى ئۆزگەرتەلەيسىز.",
-    "graduatedNextCanDo": "كېيىنكى {canDo} غا ئۆتۈڭ"
+    "graduatedNextCanDo": "كېيىنكى {canDo} غا ئۆتۈڭ",
+    "seatInviteOtherEmailTitle": "{email} نى ئىشلەتمەيۋاتامسىز؟",
+    "seatInviteAppleApprovalNote": "ئەگەر ئېلخەت ئادرېسىڭىزنى Apple ئارقىلىق يوشۇرغان بولسىڭىز، ئوقۇتقۇچىڭىزنىڭ تەستىقلىشىغا توغرا كېلىدۇ.",
+    "seatInviteOtherEmailApprovalMessage": "سىز يەنىلا دەرسكە قاتنىشىسىز، ئەمما ئوقۇتقۇچىڭىز بۇ ئادرېسنى تەستىقلىشى كېرەك.",
+    "seatInviteUseInvitedEmail": "{email} نى ئىشلىتىڭ",
+    "seatInviteContinueAnyway": "قانداقلا بولمىسۇن داۋاملاشتۇرۇڭ"
 }

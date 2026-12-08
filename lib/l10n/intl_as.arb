@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-03 15:28:28.197662",
+    "@@last_modified": "2026-12-07 09:07:20.711713",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2555,5 +2555,10 @@
     "graduatedFromCourse": "আপুনি {course}ৰ পৰা উত্তীৰ্ণ হ'ল",
     "graduatedYouKeep": "আপুনি আপোনাৰ স্তৰ, তৰা আৰু শব্দভাণ্ডাৰ ৰাখিব। আপুনি এতিয়াও এই পাঠ্যক্ৰমৰ চেটবোৰ পঢ়িব পাৰিব।",
     "graduatedYouCanNow": "আপুনি এতিয়া তালিকাভুক্ত পাঠ্যক্ৰমত যোগ দিব আৰু নিজৰ ছেটিংছ সলনি কৰিব পাৰে।",
-    "graduatedNextCanDo": "আপোনাৰ পৰৱৰ্তী {canDo}লৈ যাওক"
+    "graduatedNextCanDo": "আপোনাৰ পৰৱৰ্তী {canDo}লৈ যাওক",
+    "seatInviteOtherEmailTitle": "{email} ব্যৱহাৰ কৰা নাইনে?",
+    "seatInviteAppleApprovalNote": "যদি আপুনি আপোনাৰ ইমেইল Apple-ৰ সৈতে লুকুৱাই ৰাখে, তেন্তে আপোনাৰ শিক্ষকে ইয়াক অনুমোদন কৰিব লাগিব।",
+    "seatInviteOtherEmailApprovalMessage": "আপুনি এতিয়াও পাঠ্যক্ৰমত যোগদান কৰিব, কিন্তু আপোনাৰ শিক্ষকে এই ঠিকনাটো অনুমোদন কৰিব লাগিব।",
+    "seatInviteUseInvitedEmail": "{email} ব্যৱহাৰ কৰক",
+    "seatInviteContinueAnyway": "যি কি নহওক আগবাঢ়ক"
 }

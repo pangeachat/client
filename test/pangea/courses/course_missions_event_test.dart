@@ -723,6 +723,89 @@ void main() {
       );
     });
 
+    test('an emptied Can-Do shows its quest entry\'s markers, as the course '
+        'page does (#9988)', () {
+      final copy = CourseMissionsEvent.tryParse(
+        copyContent({
+          'lo-a': [],
+          'lo-b': ['gone'],
+          'lo-c': ['c1'],
+        }),
+      );
+      expect(
+        ids(
+          restrictCardsForCourse(
+            cards,
+            CourseListRules(missions: copy),
+            selections: {
+              'lo-a': ['a2'],
+            },
+          ),
+        ),
+        ['a2', 'b1', 'c1'],
+      );
+    });
+
+    test('an emptied Can-Do\'s markers leave out a course copy', () {
+      QuestActivityCard familyCard(String id, List<String> family) =>
+          QuestActivityCard.fromJson({
+            'res': {
+              'plan': {'activity_id': id},
+            },
+            'learningObjectiveRefs': ['lo-a'],
+            'family_ids': family,
+          });
+      final copy = CourseMissionsEvent.tryParse(copyContent({'lo-a': []}));
+      expect(
+        ids(
+          restrictCardsForCourse([
+            familyCard('a1', ['a1', 'a1-copy']),
+            familyCard('a1-copy', ['a1', 'a1-copy']),
+            card('a2', ['lo-a']),
+          ], CourseListRules(missions: copy)),
+        ),
+        ['a1', 'a2'],
+      );
+    });
+
+    test('restricts over the whole listing, so a Can-Do whose selected '
+        'activity is unplaced keeps it and shows no markers, as the course '
+        'page shows it (#9988)', () {
+      final unplaced = card('a-unplaced', ['lo-a']);
+      final placed = QuestActivityCard.fromJson({
+        'res': {
+          'plan': {
+            'activity_id': 'a-placed',
+            'coordinates': [2.35, 48.85],
+          },
+        },
+        'learningObjectiveRefs': ['lo-a'],
+      });
+      final copy = CourseMissionsEvent.tryParse(
+        copyContent({
+          'lo-a': ['a-unplaced'],
+        }),
+      );
+      final kept = restrictCardsForCourse([
+        unplaced,
+        placed,
+      ], CourseListRules(missions: copy));
+      expect(ids(kept), ['a-unplaced']);
+      // What the map then draws: the placed ones only, so none here.
+      expect(kept.where((c) => c.point != null), isEmpty);
+    });
+
+    test('a course listing entry carries its family ids onto the card', () {
+      final card = QuestActivityCard.fromJson(
+        QuestRepo.cmsDocShapeFromEntry({
+          'plan': {'activity_id': 'a1-copy'},
+          'learning_objective_refs': ['lo-a'],
+          'family_ids': ['a1', 'a1-copy'],
+        }),
+      );
+      expect(card.familyIds, ['a1', 'a1-copy']);
+    });
+
     test('no copy is exactly today: the fail-open pin rule', () {
       const pins = CourseListRules(
         pins: {

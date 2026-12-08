@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-03 15:28:31.927099",
+    "@@last_modified": "2026-12-07 09:07:22.606211",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10027,5 +10027,10 @@
     "graduatedFromCourse": "Oled kursuse {course} lõpetanud",
     "graduatedYouKeep": "Sinu tase, tähed ja sõnavara jäävad alles. Selle kursuse vestlusi saad endiselt lugeda.",
     "graduatedYouCanNow": "Nüüd saad liituda avalike kursustega ja muuta oma seadeid.",
-    "graduatedNextCanDo": "Mine järgmise {canDo} juurde"
+    "graduatedNextCanDo": "Mine järgmise {canDo} juurde",
+    "seatInviteOtherEmailTitle": "Ei kasuta {email}?",
+    "seatInviteAppleApprovalNote": "Kui peidad oma e-posti Apple'iga, peab õpetaja selle heaks kiitma.",
+    "seatInviteOtherEmailApprovalMessage": "Liitud kursusega ikkagi, kuid õpetaja peab selle aadressi heaks kiitma.",
+    "seatInviteUseInvitedEmail": "Kasuta {email}",
+    "seatInviteContinueAnyway": "Jätka ikkagi"
 }

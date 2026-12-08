@@ -2857,7 +2857,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-03 15:28:57.219535",
+    "@@last_modified": "2026-12-07 09:07:32.509328",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10034,5 +10034,10 @@
     "graduatedFromCourse": "Siz {course} kursini tamomladingiz",
     "graduatedYouKeep": "Darajangiz, yulduzlaringiz va lug‘atingiz o‘zingizda qoladi. Bu kurs suhbatlarini hamon o‘qishingiz mumkin.",
     "graduatedYouCanNow": "Endi ro‘yxatdagi kurslarga qo‘shilishingiz va o‘z sozlamalaringizni o‘zgartirishingiz mumkin.",
-    "graduatedNextCanDo": "Keyingi {canDo} maqsadingizga o‘ting"
+    "graduatedNextCanDo": "Keyingi {canDo} maqsadingizga o‘ting",
+    "seatInviteOtherEmailTitle": "{email} dan foydalanmayapsizmi?",
+    "seatInviteAppleApprovalNote": "Agar emailingizni Apple bilan yashirsangiz, oʻqituvchingiz uni tasdiqlashi kerak boʻladi.",
+    "seatInviteOtherEmailApprovalMessage": "Siz kursga qoʻshilasiz, lekin oʻqituvchingiz bu manzilni tasdiqlashi kerak boʻladi.",
+    "seatInviteUseInvitedEmail": "{email} dan foydalanish",
+    "seatInviteContinueAnyway": "Baribir davom etish"
 }

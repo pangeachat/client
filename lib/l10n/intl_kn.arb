@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-03 15:28:40.904072",
+    "@@last_modified": "2026-12-07 09:07:25.721580",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2555,5 +2555,10 @@
     "graduatedFromCourse": "ನೀವು {course} ಪೂರ್ಣಗೊಳಿಸಿದ್ದೀರಿ",
     "graduatedYouKeep": "ನಿಮ್ಮ ಮಟ್ಟ, ನಕ್ಷತ್ರಗಳು ಮತ್ತು ಶಬ್ದಕೋಶ ನಿಮ್ಮಲ್ಲೇ ಇರುತ್ತವೆ. ಈ ಕೋರ್ಸ್‌ನ ಚಾಟ್‌ಗಳನ್ನು ನೀವು ಈಗಲೂ ಓದಬಹುದು.",
     "graduatedYouCanNow": "ಈಗ ನೀವು ಪಟ್ಟಿ ಮಾಡಲಾದ ಕೋರ್ಸ್‌ಗಳಿಗೆ ಸೇರಬಹುದು ಮತ್ತು ನಿಮ್ಮ ಸ್ವಂತ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಬಹುದು.",
-    "graduatedNextCanDo": "ನಿಮ್ಮ ಮುಂದಿನ {canDo}ಗೆ ಹೋಗಿ"
+    "graduatedNextCanDo": "ನಿಮ್ಮ ಮುಂದಿನ {canDo}ಗೆ ಹೋಗಿ",
+    "seatInviteOtherEmailTitle": "{email} ಬಳಸುತ್ತಿಲ್ಲವೇ?",
+    "seatInviteAppleApprovalNote": "ನೀವು Apple ಮೂಲಕ ನಿಮ್ಮ ಇಮೇಲ್ ಅನ್ನು ಮರೆಮಾಡಿದರೆ, ನಿಮ್ಮ ಶಿಕ್ಷಕರು ಅದನ್ನು ಅನುಮೋದಿಸಬೇಕಾಗುತ್ತದೆ.",
+    "seatInviteOtherEmailApprovalMessage": "ನೀವು ಇನ್ನೂ ಕೋರ್ಸ್‌ಗೆ ಸೇರಿಕೊಳ್ಳುತ್ತೀರಿ, ಆದರೆ ನಿಮ್ಮ ಶಿಕ್ಷಕರು ಈ ವಿಳಾಸವನ್ನು ಅನುಮೋದಿಸಬೇಕಾಗುತ್ತದೆ.",
+    "seatInviteUseInvitedEmail": "{email} ಬಳಸಿ",
+    "seatInviteContinueAnyway": "ಹೇಗಾದರೂ ಮುಂದುವರಿಸಿ"
 }

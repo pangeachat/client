@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-03 15:28:56.628185",
+    "@@last_modified": "2026-12-07 09:07:32.575392",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10030,5 +10030,10 @@
     "graduatedFromCourse": "Ви завершили курс «{course}»",
     "graduatedYouKeep": "Ваш рівень, зірки й словник залишаються з вами. Чати цього курсу й надалі можна читати.",
     "graduatedYouCanNow": "Тепер ви можете приєднуватися до відкритих курсів і змінювати власні налаштування.",
-    "graduatedNextCanDo": "Перейти до наступного {canDo}"
+    "graduatedNextCanDo": "Перейти до наступного {canDo}",
+    "seatInviteOtherEmailTitle": "Не використовуєте {email}?",
+    "seatInviteAppleApprovalNote": "Якщо ви приховаєте свою електронну пошту за допомогою Apple, ваш викладач повинен буде її схвалити.",
+    "seatInviteOtherEmailApprovalMessage": "Ви все одно приєднаєтеся до курсу, але ваш викладач повинен буде схвалити цю адресу.",
+    "seatInviteUseInvitedEmail": "Використати {email}",
+    "seatInviteContinueAnyway": "Продовжити все одно"
 }

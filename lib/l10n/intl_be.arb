@@ -3517,7 +3517,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-03 15:28:27.820743",
+    "@@last_modified": "2026-12-07 09:07:20.313827",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10044,5 +10044,10 @@
     "graduatedFromCourse": "Вы скончылі {course}",
     "graduatedYouKeep": "Вы захоўваеце свой узровень, зоркі і слоўнік. Вы па-ранейшаму можаце чытаць чаты гэтага курса.",
     "graduatedYouCanNow": "Цяпер вы можаце далучацца да курсаў са спіса і змяняць уласныя налады.",
-    "graduatedNextCanDo": "Перайсці да наступнага {canDo}"
+    "graduatedNextCanDo": "Перайсці да наступнага {canDo}",
+    "seatInviteOtherEmailTitle": "Не выкарыстоўваеце {email}?",
+    "seatInviteAppleApprovalNote": "Калі вы схаваеце свой адрас электроннай пошты з дапамогай Apple, ваш настаўнік павінен будзе яго зацвердзіць.",
+    "seatInviteOtherEmailApprovalMessage": "Вы ўсё роўна далучыцеся да курсу, але ваш настаўнік павінен будзе зацвердзіць гэты адрас.",
+    "seatInviteUseInvitedEmail": "Выкарыстоўваць {email}",
+    "seatInviteContinueAnyway": "Усё роўна працягнуць"
 }

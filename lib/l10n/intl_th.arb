@@ -3071,7 +3071,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-03 15:28:55.200456",
+    "@@last_modified": "2026-12-07 09:07:31.496792",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10659,5 +10659,10 @@
     "graduatedFromCourse": "คุณจบหลักสูตร {course} แล้ว",
     "graduatedYouKeep": "คุณยังคงมีระดับ ดาว และคำศัพท์ของคุณ และยังอ่านแชทของหลักสูตรนี้ได้",
     "graduatedYouCanNow": "ตอนนี้คุณเข้าร่วมหลักสูตรที่เปิดเผยและเปลี่ยนการตั้งค่าของตัวเองได้แล้ว",
-    "graduatedNextCanDo": "ไปยัง {canDo} ถัดไปของคุณ"
+    "graduatedNextCanDo": "ไปยัง {canDo} ถัดไปของคุณ",
+    "seatInviteOtherEmailTitle": "ไม่ได้ใช้อีเมล {email} ใช่ไหม",
+    "seatInviteAppleApprovalNote": "หากคุณซ่อนอีเมลของคุณกับ Apple ครูของคุณจะต้องอนุมัติ",
+    "seatInviteOtherEmailApprovalMessage": "คุณจะยังคงเข้าร่วมหลักสูตร แต่ครูของคุณจะต้องอนุมัติที่อยู่นี้",
+    "seatInviteUseInvitedEmail": "ใช้อีเมล {email}",
+    "seatInviteContinueAnyway": "ดำเนินการต่อ"
 }

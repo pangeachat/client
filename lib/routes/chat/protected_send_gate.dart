@@ -10,7 +10,8 @@ import 'package:fluffychat/l10n/l10n.dart';
 /// The message box, or in its place the reason a Protected course's controls
 /// refuse sending in [room] (managed-accounts.instructions.md), so a student
 /// is not handed a box whose every message the server turns down. Follows
-/// the account's controls as `/mine` is read again.
+/// the account's controls as `/mine` is read again, and the course members
+/// they turn on as those load.
 class ProtectedSendGate extends StatelessWidget {
   final Room room;
   final double padding;
@@ -25,7 +26,10 @@ class ProtectedSendGate extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: ProtectedCourseStatusStore.instance,
+    listenable: Listenable.merge([
+      ProtectedCourseStatusStore.instance,
+      ProtectedRoomControls.membersLoaded,
+    ]),
     builder: (context, _) {
       final refusal = room.sendRefusal;
       if (refusal == null) return child;

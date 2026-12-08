@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:http/http.dart' as http;
-
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/features/student_invitations/pending_claims.dart';
@@ -10,8 +8,8 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/home/join_course_badge.dart';
 
 /// The seat invitation card on the sign-up and login pages (SPEC §4 Student
-/// 3): the course name and masked invited address from the public hint, so
-/// the student signs in with the invited address. Nothing is sent from here;
+/// 3): the course name and invited address from the public hint, so the
+/// student signs in with the invited address. Nothing is sent from here;
 /// the invitation is opened after sign-in.
 ///
 /// An invitation the module no longer knows (withdrawn, used) is dropped,
@@ -22,11 +20,16 @@ class InvitationNotice extends StatefulWidget {
   final StudentInvitationApi? api;
   final Widget fallback;
 
+  /// Called once the invitation has been dropped, so the page can stop
+  /// treating the visitor as invited.
+  final VoidCallback? onDropped;
+
   const InvitationNotice({
     super.key,
     required this.pending,
     this.api,
     this.fallback = const SizedBox.shrink(),
+    this.onDropped,
   });
 
   @override
@@ -35,11 +38,7 @@ class InvitationNotice extends StatefulWidget {
 
 class _InvitationNoticeState extends State<InvitationNotice> {
   late final StudentInvitationApi _api =
-      widget.api ??
-      StudentInvitationApi(
-        httpClient: http.Client(),
-        homeserver: Uri.parse(AppConfig.defaultHomeserver),
-      );
+      widget.api ?? StudentInvitationApi.signedOut();
 
   InvitationHint? _hint;
   bool _gone = false;
@@ -60,7 +59,9 @@ class _InvitationNoticeState extends State<InvitationNotice> {
         return;
       }
       await SpaceCodeRepo.clearPendingInvitationIf(widget.pending.invitationId);
-      if (mounted) setState(() => _gone = true);
+      if (!mounted) return;
+      setState(() => _gone = true);
+      widget.onDropped?.call();
     } catch (_) {
       _keepWithoutHint();
     }
@@ -78,7 +79,7 @@ class _InvitationNoticeState extends State<InvitationNotice> {
     final theme = Theme.of(context);
     final l10n = L10n.of(context);
     final hint = _hint;
-    final masked = hint?.maskedEmailHint;
+    final invitedEmail = hint?.invitedEmail;
     return MergeSemantics(
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 12.0),
@@ -104,9 +105,9 @@ class _InvitationNoticeState extends State<InvitationNotice> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  if (masked != null)
+                  if (invitedEmail != null)
                     Text(
-                      l10n.seatInviteEmailHint(masked),
+                      l10n.seatInviteEmailHint(invitedEmail),
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),

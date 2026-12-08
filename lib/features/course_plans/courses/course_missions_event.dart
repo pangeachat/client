@@ -278,6 +278,58 @@ extension CourseMissionsRoomExtension on Room {
   );
 }
 
+/// The activity ids a course's Can-Do shows, out of what the listing returns
+/// for it ([available], in listing order): [mission]'s own ids that are
+/// available, in its order. When none is — an empty selection, or every
+/// selected activity since hidden or deleted — the Can-Do shows its quest
+/// entry's activities instead, never nothing (content-lifecycle, "Course
+/// spaces"; client#9988): the entry's [entrySelection] that is available,
+/// else every available activity.
+///
+/// The fallback is the quest's, not the course's: it leaves out the course's
+/// own activity copies while any library activity is left, and anything the
+/// teacher removed from this Can-Do together with its family, since removing
+/// is for good. [familyIdsByActivity] is the listing's `family_ids` (root
+/// first).
+List<String> missionShownActivityIds(
+  CourseMission mission, {
+  required List<String> available,
+  required List<String>? entrySelection,
+  required Map<String, List<String>> familyIdsByActivity,
+}) {
+  final availableIds = available.toSet();
+  final listed = [
+    for (final id in mission.activityIds)
+      if (availableIds.contains(id)) id,
+  ];
+  if (listed.isNotEmpty) return listed;
+
+  List<String> familyOf(String id) => familyIdsByActivity[id] ?? [id];
+  bool isCourseCopy(String id) => familyOf(id).first != id;
+  final removed = {
+    for (final id in mission.removedActivityIds) ...familyOf(id),
+  };
+  final notRemoved = [
+    for (final id in available)
+      if (!familyOf(id).any(removed.contains)) id,
+  ];
+  final library = [
+    for (final id in notRemoved)
+      if (!isCourseCopy(id)) id,
+  ];
+  // Course copies only when nothing else is left, so the Can-Do still shows
+  // something. One with every activity removed shows none: the teacher's
+  // removal wins.
+  final candidates = library.isNotEmpty ? library : notRemoved;
+  // In the entry's selection order when it wins, else the listing's, as for
+  // a course with no list of its own ([QuestOutline.restrictedTo]).
+  return effectivePinnedActivityIds(
+    candidates.toSet(),
+    null,
+    selected: entrySelection,
+  ).toList();
+}
+
 extension QuestOutlineForCourse on QuestOutline {
   /// This outline as [room]'s course shows it — the one helper every reader of
   /// a course's Can-Dos goes through. Null [room] (previews, no joined course)
@@ -290,7 +342,8 @@ extension QuestOutlineForCourse on QuestOutline {
   ///
   /// With a copy: the copy's Can-Dos in its order (ones the quest no longer
   /// carries drop), each with the copy's activity ids that the library still
-  /// returns (in the copy's order), plus the note and due date. The
+  /// returns (in the copy's order), else its quest entry's
+  /// ([missionShownActivityIds]), plus the note and due date. The
   /// quest's sequence is reordered to match, so
   /// [QuestOutline.toCourseLoOutline]'s `orderedLoIds` follows the copy too.
   /// A Can-Do the copy lists that the quest does not carry (one a teacher
@@ -305,10 +358,21 @@ extension QuestOutlineForCourse on QuestOutline {
     final copy = rules.missions;
     if (copy == null) return restrictedTo(rules.pins);
 
-    final credit = _creditFor(copy);
     final groupsById = {
       for (final g in [...groups, ...addedGroups]) g.objective.id: g,
     };
+    final selections = quest.activitySelections;
+    final shownByLo = <String, List<String>>{
+      for (final mission in copy.missions)
+        if (groupsById[mission.loId] case final group?)
+          mission.loId: missionShownActivityIds(
+            mission,
+            available: [for (final a in group.activities) a.activityId],
+            entrySelection: selections[mission.loId],
+            familyIdsByActivity: familyIdsByActivity,
+          ),
+    };
+    final credit = _creditFor(copy, shownByLo);
     final stepsById = {for (final s in quest.sequence) s.objective.id: s};
     final nextGroups = <QuestObjectiveGroup>[];
     final nextSteps = <QuestObjectiveStep>[];
@@ -320,21 +384,20 @@ extension QuestOutlineForCourse on QuestOutline {
       // the library's order, so they read as they always did. An id the
       // listing no longer returns is dropped.
       final hidden = mission.removedActivityIds.toSet();
-      final listedIds = mission.activityIds.toSet();
+      final shownIds = shownByLo[mission.loId]!;
+      final shownIdSet = shownIds.toSet();
       // Family members of what this Can-Do shows (an original the record
       // does not name) are credited here too, so their words count.
       final creditedHere = {
         for (final id in [
           ...mission.activityIds,
+          ...shownIds,
           ...mission.removedActivityIds,
         ])
           credit.canonicalOf(id),
       };
       final available = {for (final a in group.activities) a.activityId: a};
-      final shown = [
-        for (final id in mission.activityIds)
-          if (available[id] != null) available[id]!,
-      ];
+      final shown = [for (final id in shownIds) available[id]!];
       final pacing = MissionPacing(
         note: mission.note,
         dueAt: mission.dueAt,
@@ -348,7 +411,7 @@ extension QuestOutlineForCourse on QuestOutline {
           credit: credit,
           hiddenActivities: [
             for (final a in group.activities)
-              if (!listedIds.contains(a.activityId) &&
+              if (!shownIdSet.contains(a.activityId) &&
                   (hidden.contains(a.activityId) ||
                       (credit.family.containsKey(a.activityId) &&
                           creditedHere.contains(
@@ -375,15 +438,27 @@ extension QuestOutlineForCourse on QuestOutline {
   /// families from the listing. [CourseCredit.none] when no activity has a
   /// copy and nothing is hidden or removed, so a course without copies reads
   /// exactly as it did before they existed.
-  CourseCredit _creditFor(CourseMissionsEvent copy) {
+  ///
+  /// [shownByLo] is what each Can-Do the outline carries shows
+  /// ([missionShownActivityIds]); a quest entry's activities shown in place
+  /// of an empty selection are credited as shown, after the ids the copy
+  /// names.
+  CourseCredit _creditFor(
+    CourseMissionsEvent copy,
+    Map<String, List<String>> shownByLo,
+  ) {
     ListedActivity listed(String id, {required bool shown}) => ListedActivity(
       activityId: id,
       familyIds: familyIdsByActivity[id] ?? const [],
       shown: shown,
     );
+    final shownIdsByLo = {
+      for (final m in copy.missions)
+        m.loId: {...m.activityIds, ...?shownByLo[m.loId]},
+    };
     final credited = <ListedActivity>[
       for (final m in copy.missions) ...[
-        for (final id in m.activityIds) listed(id, shown: true),
+        for (final id in shownIdsByLo[m.loId]!) listed(id, shown: true),
         for (final id in m.removedActivityIds) listed(id, shown: false),
       ],
       for (final rm in copy.removedMissions)
@@ -405,14 +480,17 @@ extension QuestOutlineForCourse on QuestOutline {
       removedMissionActivityIds: {
         for (final rm in copy.removedMissions) ...rm.activityIds,
       },
-      shownIds: {for (final m in copy.missions) ...m.activityIds},
+      shownIds: {for (final ids in shownIdsByLo.values) ...ids},
     );
   }
 }
 
 /// The course-scoped map's marker filter: the cards [rules] lets this course
-/// show. With a copy, a card stays when a listed Can-Do it satisfies lists it;
-/// without one, the fail-open rule over the pins and then the plan's
+/// show. With a copy, a card stays when a listed Can-Do it satisfies shows it
+/// ([missionShownActivityIds], so an empty selection falls back to the quest
+/// entry's [selections] exactly as on the course page; [cards] must be the
+/// whole listing, placed or not, for the two to agree); without one, the
+/// fail-open rule over the pins and then the plan's
 /// [selections] ([QuestPlan.activitySelections], [effectivePinnedActivityIds]).
 /// Without a copy, only the quest's Can-Dos ([listedLoIds]) decide, as on the
 /// course page: a card stays when one of them shows it, and a Can-Do the
@@ -427,8 +505,24 @@ List<QuestActivityCard> restrictCardsForCourse(
 }) {
   final copy = rules.missions;
   if (copy != null) {
+    final availableByLo = <String, List<String>>{};
+    for (final card in cards) {
+      for (final loId in card.learningObjectiveRefs) {
+        (availableByLo[loId] ??= []).add(card.activityId);
+      }
+    }
+    final familyIdsByActivity = {
+      for (final card in cards)
+        if (card.familyIds.isNotEmpty) card.activityId: card.familyIds,
+    };
     final allowedByLo = {
-      for (final m in copy.missions) m.loId: m.activityIds.toSet(),
+      for (final m in copy.missions)
+        m.loId: missionShownActivityIds(
+          m,
+          available: availableByLo[m.loId] ?? const [],
+          entrySelection: selections[m.loId],
+          familyIdsByActivity: familyIdsByActivity,
+        ).toSet(),
     };
     return cards
         .where(

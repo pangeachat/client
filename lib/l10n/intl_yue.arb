@@ -1245,7 +1245,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-03 15:28:57.103999",
+    "@@last_modified": "2026-12-07 09:07:32.614315",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -10984,5 +10984,10 @@
     "graduatedFromCourse": "你已經完成咗 {course}",
     "graduatedYouKeep": "你嘅等級、星星同詞彙都會保留。你仍然可以睇呢個課程嘅聊天。",
     "graduatedYouCanNow": "你而家可以加入公開課程，同埋自己改設定。",
-    "graduatedNextCanDo": "去下一個 {canDo}"
+    "graduatedNextCanDo": "去下一個 {canDo}",
+    "seatInviteOtherEmailTitle": "唔用 {email}？",
+    "seatInviteAppleApprovalNote": "如果你用 Apple 隱藏咗電郵，你嘅老師需要批准。",
+    "seatInviteOtherEmailApprovalMessage": "你仍然會加入課程，但你嘅老師需要批准呢個電郵地址。",
+    "seatInviteUseInvitedEmail": "使用 {email}",
+    "seatInviteContinueAnyway": "照樣繼續"
 }

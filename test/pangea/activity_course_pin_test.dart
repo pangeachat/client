@@ -151,6 +151,22 @@ void main() {
       expect(lists('a1', rules), isFalse, reason: 'its Can-Do was removed');
       expect(lists('a2', rules), isFalse);
     });
+
+    test('a Can-Do its list left with nothing lists its quest entry\'s, so a '
+        'session started from one is this course\'s (#9988)', () {
+      final rules = CourseListRules(
+        missions: CourseMissionsEvent.tryParse(
+          copyContent({
+            'lo-1': [],
+            'lo-2': ['gone'],
+          }),
+        ),
+      );
+      expect(lists('a2', rules), isTrue, reason: 'the entry selects a2');
+      expect(lists('a1', rules), isFalse);
+      expect(lists('b1', rules), isTrue, reason: 'lo-2 selects none');
+      expect(lists('b2', rules), isTrue);
+    });
   });
 
   /// The joined courses a session started from the map is shared into, and

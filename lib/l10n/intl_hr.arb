@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-03 15:28:36.903710",
+    "@@last_modified": "2026-12-07 09:07:23.678299",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10463,5 +10463,10 @@
     "graduatedFromCourse": "Završili ste {course}",
     "graduatedYouKeep": "Zadržavate svoju razinu, zvjezdice i vokabular. I dalje možete čitati razgovore ovog tečaja.",
     "graduatedYouCanNow": "Sada se možete pridružiti javnim tečajevima i mijenjati vlastite postavke.",
-    "graduatedNextCanDo": "Idi na sljedeći {canDo}"
+    "graduatedNextCanDo": "Idi na sljedeći {canDo}",
+    "seatInviteOtherEmailTitle": "Ne koristite {email}?",
+    "seatInviteAppleApprovalNote": "Ako sakrijete svoju e-poštu putem Applea, vaš će je učitelj morati odobriti.",
+    "seatInviteOtherEmailApprovalMessage": "I dalje ćete se pridružiti tečaju, ali vaš će učitelj morati odobriti ovu adresu.",
+    "seatInviteUseInvitedEmail": "Koristi {email}",
+    "seatInviteContinueAnyway": "Nastavi svejedno"
 }
