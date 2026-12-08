@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -8,12 +7,12 @@ import 'package:fluffychat/routes/chat/activity_sessions/activity_dropdown_conte
 import 'package:fluffychat/routes/chat/activity_sessions/goal_diamond_row.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_constants.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_progress_mixin.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/goal_xp_text.dart';
 
 /// The start page's goals, in its call-to-action section (#9929): the brief
 /// before a session, where the chat's header is progress during one.
 ///
-/// One row holds "Your goals", the diamonds in its middle and what each
-/// pays; closed, the next goal sits under it. Tapping opens the full list in
+/// One row holds the diamonds in its middle and what each pays at its end; closed, the next goal sits under it. Tapping opens the full list in
 /// the goal's place; the section is anchored to the bottom of the page, so it grows
 /// upward — the chat's pull-down, reversed.
 class ActivityStartGoals extends StatefulWidget {
@@ -43,8 +42,12 @@ class _ActivityStartGoalsState extends State<ActivityStartGoals>
     with GoalProgressMixin {
   bool _open = false;
 
-  /// Room for the words on either side of the diamonds.
-  static const double _sideWidth = 130.0;
+  static const double _gap = 8.0;
+
+  /// The side slots' width: no narrower than keeps the XP legible, no wider
+  /// than it needs.
+  static const double _minSide = 84.0;
+  static const double _maxSide = 120.0;
 
   @override
   void initState() {
@@ -59,7 +62,6 @@ class _ActivityStartGoalsState extends State<ActivityStartGoals>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final l10n = L10n.of(context);
     final goals = widget.goals;
     final active = firstIncompleteGoal(goals, _isComplete);
@@ -75,52 +77,43 @@ class _ActivityStartGoalsState extends State<ActivityStartGoals>
             mainAxisSize: MainAxisSize.min,
             spacing: 6.0,
             children: [
-              // The diamonds in the row's exact middle while the label and
-              // what a goal pays both fit beside them; on a narrow page the
-              // words keep their width and the diamonds shrink between them.
+              // The diamonds in the row's exact middle, as in the chat: what
+              // a goal pays sits at the end in a slot mirrored at the start,
+              // and on a narrow page both shrink rather than meet.
               LayoutBuilder(
                 builder: (context, constraints) {
-                  final roomy =
-                      constraints.maxWidth >=
-                      GoalDiamondRow.widthFor(goals.length) + _sideWidth * 2;
-                  final label = Text(
-                    l10n.yourGoals,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: GoalHeaderConstants.bandLabelStyle,
-                  );
-                  final diamonds = GoalDiamondRow(
-                    goals: goals,
-                    isGoalCompleted: _isComplete,
-                    activeGoalId: active?.id,
-                  );
-                  final pays = !widget.showGoalXp
-                      ? const SizedBox.shrink()
-                      : Text(
-                          l10n.goalXpEach(kGoalXp),
-                          maxLines: 1,
-                          style: GoalHeaderConstants.bandLabelStyle.copyWith(
-                            color: theme.pangea.gold,
-                          ),
-                        );
+                  final side =
+                      ((constraints.maxWidth -
+                                      GoalDiamondRow.widthFor(goals.length)) /
+                                  2 -
+                              _gap)
+                          .clamp(_minSide, _maxSide);
                   return Row(
-                    spacing: 8.0,
-                    children: roomy
-                        ? [
-                            Expanded(child: label),
-                            diamonds,
-                            Expanded(
-                              child: Align(
+                    spacing: _gap,
+                    children: [
+                      SizedBox(width: side),
+                      Expanded(
+                        child: Center(
+                          child: GoalDiamondRow(
+                            goals: goals,
+                            isGoalCompleted: _isComplete,
+                            activeGoalId: active?.id,
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        width: side,
+                        child: !widget.showGoalXp
+                            ? null
+                            : Align(
                                 alignment: AlignmentDirectional.centerEnd,
-                                child: pays,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: GoalXpText(l10n.goalXpEach(kGoalXp)),
+                                ),
                               ),
-                            ),
-                          ]
-                        : [
-                            label,
-                            Expanded(child: Center(child: diamonds)),
-                            pays,
-                          ],
+                      ),
+                    ],
                   );
                 },
               ),

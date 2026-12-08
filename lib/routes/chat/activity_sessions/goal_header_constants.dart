@@ -30,7 +30,7 @@ class GoalHeaderConstants {
   /// The width of each side slot in the goal band: the session's XP at its
   /// end (#9559), mirrored at its start so the text between stays centred.
   /// A longer total scales down to fit.
-  static const double xpSlot = 64.0;
+  static const double xpSlot = 76.0;
 
   /// Max height of the goal list's scrolling portion: room for ~4 two-line
   /// rows, so a 4-goal list never scrolls however long each goal is.

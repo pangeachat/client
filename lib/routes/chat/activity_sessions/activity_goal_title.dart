@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_media_jump_button.dart';
@@ -60,7 +61,8 @@ class ActivityGoalTitle extends StatelessWidget {
           final diamonds = goals.isEmpty
               ? const SizedBox.shrink()
               : Tooltip(
-                  message: l10n.goals,
+                  message: (room.activityMode ?? ActivityMode.roleplay)
+                      .goalsLabel(l10n),
                   child: InkWell(
                     borderRadius: BorderRadius.circular(12.0),
                     onTap: () => setShowDropdown(!visibilityNotifier.value),

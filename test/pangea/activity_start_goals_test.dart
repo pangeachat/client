@@ -7,6 +7,7 @@ import 'package:fluffychat/features/overlay/any_state_holder.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_dropdown_content.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_start_goals.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/goal_diamond_row.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_status_widget.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'fake_pangea_controller.dart';
@@ -57,9 +58,8 @@ void main() {
   testWidgets('closed, it shows the diamonds and the next unearned goal', (
     tester,
   ) async {
-    final l10n = await pump(tester);
+    await pump(tester);
 
-    expect(find.text(l10n.yourGoals), findsOneWidget);
     expect(find.byType(GoalStatusWidget), findsNWidgets(3));
     expect(find.text('Suggest a day'), findsOneWidget);
     expect(find.text('Greet each other'), findsNothing);
@@ -67,15 +67,15 @@ void main() {
   });
 
   testWidgets('a tap opens every goal, and another closes it', (tester) async {
-    final l10n = await pump(tester);
+    await pump(tester);
 
-    await tester.tap(find.text(l10n.yourGoals));
+    await tester.tap(find.byType(GoalDiamondRow));
     await tester.pumpAndSettle();
     for (final goal in goals) {
       expect(find.text(goal.description), findsOneWidget);
     }
 
-    await tester.tap(find.text(l10n.yourGoals));
+    await tester.tap(find.byType(GoalDiamondRow));
     await tester.pumpAndSettle();
     expect(find.text('Greet each other'), findsNothing);
   });

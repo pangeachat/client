@@ -71,6 +71,24 @@ enum ActivityMode {
     discussion => l10n.discussionJoined,
   };
 
+  /// What its goal list is called: the open goal band's label in the chat,
+  /// and the name of the diamonds that open it.
+  String goalsLabel(L10n l10n) => switch (this) {
+    roleplay => l10n.goals,
+    discussion => l10n.activityQuestions,
+  };
+
+  /// The goal band's line once every goal is earned, telling the learner
+  /// where to finish. [touch] words it for a finger rather than a pointer.
+  String allGoalsDoneHint(L10n l10n, {required bool touch}) => switch (this) {
+    roleplay =>
+      touch ? l10n.allGoalsCompletedHintTouch : l10n.allGoalsCompletedHint,
+    discussion =>
+      touch
+          ? l10n.allQuestionsAnsweredHintTouch
+          : l10n.allQuestionsAnsweredHint,
+  };
+
   /// The icon beside that tag, and the glyph on its map pins.
   IconData get icon => switch (this) {
     roleplay => Icons.theater_comedy_outlined,

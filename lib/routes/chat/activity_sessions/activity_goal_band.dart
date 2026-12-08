@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/pangea_colors.dart';
+import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/languages/context_language_switch_target.dart';
 import 'package:fluffychat/features/languages/language_flag_chip.dart';
@@ -82,13 +83,16 @@ class ActivityGoalBand extends StatelessWidget {
       model.goals.isEmpty
       ? l10n.activityActions
       : model.showDoneButtonHint
-      ? (PlatformInfos.isMobile
-            ? l10n.allGoalsCompletedHintTouch
-            : l10n.allGoalsCompletedHint)
+      ? _mode(model.room).allGoalsDoneHint(l10n, touch: PlatformInfos.isMobile)
       // A learner who has wrapped up has no current goal to name.
       : model.ownRoleDone
       ? ''
-      : model.activeGoal?.description ?? l10n.goals;
+      : model.activeGoal?.description ?? _mode(model.room).goalsLabel(l10n);
+
+  /// The room's mode, which words the band: goals in a roleplay, questions
+  /// in a discussion.
+  static ActivityMode _mode(Room room) =>
+      room.activityMode ?? ActivityMode.roleplay;
 
   final double height;
   final Room room;
@@ -175,7 +179,7 @@ class ActivityGoalBand extends StatelessWidget {
                       duration: GoalHeaderConstants.openDuration,
                       child: showList
                           ? Text(
-                              l10n.goals,
+                              _mode(room).goalsLabel(l10n),
                               key: const ValueKey('goals'),
                               textAlign: TextAlign.center,
                               style: _textStyle(context),
