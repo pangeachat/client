@@ -89,8 +89,14 @@ class RightPanelSettingsSubpage extends StatelessWidget {
       case SettingsTokenParam.managedPage:
         // A link without a course id has nothing to show: the menu.
         final roomId = param?.roomId;
+        // Keyed by course: moving between two managing courses rebuilds the
+        // page, so its name and teachers are never the previous course's.
         return roomId != null
-            ? ManagedByPage(roomId: roomId, closeButton: closeButton)
+            ? ManagedByPage(
+                key: ValueKey(roomId),
+                roomId: roomId,
+                closeButton: closeButton,
+              )
             : const Settings();
       case 'security':
         return const SettingsSecurity();
