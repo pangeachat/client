@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-08 17:30:09.274176",
+    "@@last_modified": "2026-12-09 10:23:43.259834",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -9055,28 +9055,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "발음 도구",
-    "audioTranscription": "AI 오디오 전사",
-    "visualLearnerSupport": "시각 학습자 지원",
-    "instantWritingTranslation": "즉각적인 글쓰기 번역",
     "personalizedPracticeExercises": "개인화된 연습 문제",
     "vocabularyFlashcards": "어휘 플래시카드",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10232,5 +10212,52 @@
     "protectedRefusedTheirMessages": "이 사람에 대한 메시지가 꺼져 있습니다.",
     "protectedRefusedTheirCalls": "이 사람에 대한 통화가 꺼져 있습니다.",
     "protectedRefusedTheirCourseChats": "이 사람에 대한 코스 채팅 및 세션이 꺼져 있습니다.",
-    "protectedRefusedTheirCourses": "이 사람에 대한 다른 코스 참여가 꺼져 있습니다."
+    "protectedRefusedTheirCourses": "이 사람에 대한 다른 코스 참여가 꺼져 있습니다.",
+    "callTranscriptReasonNotCarrier": "{name}님의 통화는 이 기기가 아닌 다른 기기에서 녹음되었으므로, 이 기기에서는 대화록이 생성되지 않았습니다.",
+    "callTranscriptReasonTapFailed": "{name}님의 기기에서 통화 중 오디오를 녹음할 수 없었으므로, 말씀하신 내용이 전혀 기록되지 않았습니다.",
+    "callTranscriptReasonTapFailedPartial": "{name}님의 기기에서 통화 도중 오디오 녹음이 중단되어, 그 이후의 말씀하신 내용이 누락되었습니다.",
+    "callTranscriptReasonRecoveredPartial": "통화 중 {name}님의 기기에서 앱이 종료되었습니다. 종료되기 전에 저장된 내용만 여기에 있습니다.",
+    "playLevelTitle": "어떻게 플레이하시겠어요?",
+    "playLevelEasy": "쉬움",
+    "playLevelMedium": "보통",
+    "playLevelHard": "어려움",
+    "activityCallFull": "이 활동은 이미 가득 찼으므로 통화가 거절되었습니다.",
+    "activityCallJoinFailed": "이 통화에 대한 활동을 열 수 없었으므로 통화가 거절되었습니다.",
+    "activityCallIncoming": "활동: {title}",
+    "activityCallRecordingNotice": "이 통화는 활동에 기록되고 저장됩니다. 선생님을 포함한 활동의 모든 사람이 읽고 들을 수 있습니다.",
+    "activityCallSaving": "통화 저장 및 목표 확인 중",
+    "activityCallStillSaving": "통화가 아직 저장 중입니다. 나가셔도 자동으로 완료됩니다.",
+    "activityCallPartner": "통화",
+    "activityCallAgain": "다시 통화하기",
+    "activityCallAFriend": "친구에게 전화하기",
+    "activityCallImDone": "완료",
+    "activityCallPangeaBot": "판게아 봇에게 전화하기",
+    "botCallSayHello": "시작하려면 인사하세요",
+    "botCallShowCaptions": "자막",
+    "botCallHideCaptions": "자막 숨기기",
+    "botCallRepeat": "다시 말해주세요",
+    "botCallRepeatTooltip": "판게아 봇이 마지막 대사를 더 천천히 다시 말합니다",
+    "botCallHint": "힌트",
+    "botCallHintTooltip": "다음에 말할 수 있는 문장을 보여줍니다",
+    "botCallHintHeading": "이렇게 말할 수 있습니다",
+    "activityCallCoursemates": "코스메이트",
+    "callTimeLeft": "{time} 남음",
+    "botCallDailyCap": "오늘의 봇 통화 3회를 모두 사용했습니다. 내일 다시 시도하거나 친구에게 전화하세요.",
+    "botCallNotThisActivity": "이 활동은 봇과 함께 플레이할 수 없습니다.",
+    "botCallUnavailable": "봇이 지금은 전화를 받을 수 없습니다. 잠시 후 다시 시도하세요.",
+    "activityCallNotScoredTitle": "음성은 채점되지 않습니다",
+    "activityCallNotScoredMessage": "통화 중 말하는 내용을 채점하려면 Pro가 필요합니다. 그래도 통화하고 플레이할 수 있습니다.",
+    "activityCallAnyway": "그래도 통화하기",
+    "activityCallNotReachable": "아직 전화를 걸 수 없습니다. 앱을 열면 다시 시도하세요.",
+    "activityCallNoFriends": "아직 통화할 연락처가 없습니다. 먼저 누군가와 대화를 시작하세요.",
+    "playLevelEasyDescription": "번역, 문법, 단어 도움말이 포함된 텍스트 및 음성 메시지입니다.",
+    "playLevelMediumDescription": "단어 도움말만 포함된 텍스트 및 음성 메시지입니다.",
+    "playLevelHardDescription": "실시간 음성 통화입니다.",
+    "tutorialSequenceTitlePlayLevels": "레벨 선택",
+    "tutorialPlayLevels": "난이도가 높을수록 더 많은 XP를 얻습니다.",
+    "proFeatureListening": "듣기 연습 및 발음 가이드",
+    "proFeatureSpeaking": "실제와 같은 말하기 연습",
+    "proFeatureVoiceCalls": "실시간 AI 음성 통화",
+    "proFeatureTranslationGrammar": "대화형 번역 및 문법 도움말",
+    "leaveThisActivity": "이 활동을 떠나시겠어요?"
 }

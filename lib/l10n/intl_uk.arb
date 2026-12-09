@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-08 17:30:18.913540",
+    "@@last_modified": "2026-12-09 10:23:46.797588",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -8862,28 +8862,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Інструменти вимови",
-    "audioTranscription": "AI транскрипція аудіо",
-    "visualLearnerSupport": "Підтримка візуальних учнів",
-    "instantWritingTranslation": "Миттєвий переклад письма",
     "personalizedPracticeExercises": "Персоналізовані практичні вправи",
     "vocabularyFlashcards": "Флеш-картки з словниковим запасом",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10039,5 +10019,52 @@
     "protectedRefusedTheirMessages": "Повідомлення для цієї особи вимкнено.",
     "protectedRefusedTheirCalls": "Дзвінки для цієї особи вимкнено.",
     "protectedRefusedTheirCourseChats": "Чати та сесії курсу для цієї особи вимкнено.",
-    "protectedRefusedTheirCourses": "Приєднання до інших курсів для цієї особи вимкнено."
+    "protectedRefusedTheirCourses": "Приєднання до інших курсів для цієї особи вимкнено.",
+    "callTranscriptReasonNotCarrier": "Дзвінок {name} було записано на іншому її пристрої, а не на цьому, тому розшифровки з цього пристрою немає.",
+    "callTranscriptReasonTapFailed": "Пристрій {name} не зміг записати власний звук під час цього дзвінка, тому нічого з того, що вона сказала, не було розшифровано.",
+    "callTranscriptReasonTapFailedPartial": "Пристрій {name} припинив записувати власний звук на середині дзвінка, тому решта сказаного відсутня.",
+    "callTranscriptReasonRecoveredPartial": "Додаток закрився на пристрої {name} під час дзвінка. Тут є лише те, що було збережено до його закриття.",
+    "playLevelTitle": "Як ви хочете грати?",
+    "playLevelEasy": "Легко",
+    "playLevelMedium": "Середньо",
+    "playLevelHard": "Важко",
+    "activityCallFull": "Ця активність вже заповнена, тому дзвінок було відхилено.",
+    "activityCallJoinFailed": "Активність для цього дзвінка не вдалося відкрити, тому дзвінок було відхилено.",
+    "activityCallIncoming": "Активність: {title}",
+    "activityCallRecordingNotice": "Цей дзвінок розшифровується та зберігається в активності. Усі учасники активності, включно з викладачами, можуть його прочитати та прослухати.",
+    "activityCallSaving": "Зберігаємо ваш дзвінок та перевіряємо ваші цілі",
+    "activityCallStillSaving": "Ваш дзвінок все ще зберігається. Ви можете вийти; він завершиться сам.",
+    "activityCallPartner": "Дзвінок",
+    "activityCallAgain": "Зателефонувати знову",
+    "activityCallAFriend": "Зателефонувати другу",
+    "activityCallImDone": "Я закінчив",
+    "activityCallPangeaBot": "Зателефонувати боту Pangea",
+    "botCallSayHello": "Привітайтеся, щоб почати",
+    "botCallShowCaptions": "Субтитри",
+    "botCallHideCaptions": "Приховати субтитри",
+    "botCallRepeat": "Повторіть це",
+    "botCallRepeatTooltip": "Бот Pangea повторює свою останню фразу повільніше",
+    "botCallHint": "Підказка",
+    "botCallHintTooltip": "Показати речення, яке ви могли б сказати далі",
+    "botCallHintHeading": "Ви могли б сказати",
+    "activityCallCoursemates": "Однокурсники",
+    "callTimeLeft": "Залишилося {time}",
+    "botCallDailyCap": "Ви використали сьогоднішні 3 дзвінки боту. Спробуйте знову завтра або зателефонуйте другу.",
+    "botCallNotThisActivity": "Цю активність не можна грати з ботом.",
+    "botCallUnavailable": "Бот не може приймати дзвінки зараз. Спробуйте знову незабаром.",
+    "activityCallNotScoredTitle": "Ваша мова не буде оцінена",
+    "activityCallNotScoredMessage": "Оцінювання того, що ви говорите під час дзвінка, потребує Pro. Ви все ще можете дзвонити та грати.",
+    "activityCallAnyway": "Все одно зателефонувати",
+    "activityCallNotReachable": "Їм ще не можна зателефонувати. Спробуйте ще раз, коли вони відкриють додаток.",
+    "activityCallNoFriends": "Поки що немає контактів для дзвінка. Спочатку почніть розмову з кимось.",
+    "playLevelEasyDescription": "Текстові та голосові повідомлення з перекладом, граматикою та допомогою зі словами.",
+    "playLevelMediumDescription": "Текстові та голосові повідомлення лише з допомогою зі словами.",
+    "playLevelHardDescription": "Голосові дзвінки в реальному часі.",
+    "tutorialSequenceTitlePlayLevels": "Вибір рівня",
+    "tutorialPlayLevels": "Заробляйте більше XP на вищих рівнях складності.",
+    "proFeatureListening": "Практика аудіювання та посібники з вимови",
+    "proFeatureSpeaking": "Справжня розмовна практика",
+    "proFeatureVoiceCalls": "Голосові дзвінки зі ШІ в реальному часі",
+    "proFeatureTranslationGrammar": "Інтерактивний переклад та допомога з граматикою",
+    "leaveThisActivity": "Залишити це заняття?"
 }

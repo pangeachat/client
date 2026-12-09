@@ -20,6 +20,7 @@ import 'package:fluffychat/features/activity_sessions/activity_summary_response_
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_vocab_matcher.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/languages/language_constants.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -222,7 +223,13 @@ class ActivityChatController {
   /// leaves it as written.
   ActivitySummaryView _withTranslations(ActivitySummaryView view) {
     final viewerL1 = MatrixState.pangeaController.userController.userL1Code;
-    if (viewerL1 == null) return view;
+    // An unknown first language ("unk" or empty) has nothing to translate
+    // into: the request fails every time and the card shows as written anyway.
+    if (viewerL1 == null ||
+        viewerL1.isEmpty ||
+        viewerL1 == LanguageKeys.unknownLanguage) {
+      return view;
+    }
 
     final cards = [
       for (final card in view.cards)

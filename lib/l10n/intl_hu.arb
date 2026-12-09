@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-08 17:30:06.503277",
+    "@@last_modified": "2026-12-09 10:23:42.539057",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -8965,28 +8965,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Kiejtési eszközök",
-    "audioTranscription": "AI hangátírás",
-    "visualLearnerSupport": "Vizuális tanulók támogatása",
-    "instantWritingTranslation": "Azonnali írásbeli fordítás",
     "personalizedPracticeExercises": "Személyre szabott gyakorlófeladatok",
     "vocabularyFlashcards": "Szókincs flashcardok",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10142,5 +10122,52 @@
     "protectedRefusedTheirMessages": "Az üzenetek ki vannak kapcsolva ennél a személynél.",
     "protectedRefusedTheirCalls": "A hívások ki vannak kapcsolva ennél a személynél.",
     "protectedRefusedTheirCourseChats": "A kurzusbeszélgetések és -foglalkozások ki vannak kapcsolva ennél a személynél.",
-    "protectedRefusedTheirCourses": "Más kurzusokhoz való csatlakozás ki van kapcsolva ennél a személynél."
+    "protectedRefusedTheirCourses": "Más kurzusokhoz való csatlakozás ki van kapcsolva ennél a személynél.",
+    "callTranscriptReasonNotCarrier": "{name} hívását egy másik eszközén rögzítették, nem ezen, így erről az eszközről nem készült átirat.",
+    "callTranscriptReasonTapFailed": "{name} eszköze nem tudta rögzíteni a saját hangját a hívás során, így semmi sem került átírásra abból, amit mondott.",
+    "callTranscriptReasonTapFailedPartial": "{name} eszköze a hívás közepén leállt a saját hangjának rögzítésével, így hiányzik a többi, amit mondott.",
+    "callTranscriptReasonRecoveredPartial": "Az alkalmazás bezáródott {name} eszközén a hívás során. Csak az van itt, ami a bezáródás előtt mentve lett.",
+    "playLevelTitle": "Hogyan szeretnél játszani?",
+    "playLevelEasy": "Könnyű",
+    "playLevelMedium": "Közepes",
+    "playLevelHard": "Nehéz",
+    "activityCallFull": "Ez a tevékenység már tele van, így a hívást elutasítottuk.",
+    "activityCallJoinFailed": "A híváshoz tartozó tevékenység nem nyitható meg, így a hívást elutasítottuk.",
+    "activityCallIncoming": "Tevékenység: {title}",
+    "activityCallRecordingNotice": "Ez a hívás átírásra kerül és mentve van a tevékenységben. Mindenki, aki részt vesz a tevékenységben, beleértve a tanárokat is, elolvashatja és meghallgathatja.",
+    "activityCallSaving": "Hívás mentése és célok ellenőrzése",
+    "activityCallStillSaving": "A hívás mentése még folyamatban van. Elhagyhatod; magától befejeződik.",
+    "activityCallPartner": "Hívás",
+    "activityCallAgain": "Hívás újra",
+    "activityCallAFriend": "Hívj egy barátot",
+    "activityCallImDone": "Kész vagyok",
+    "activityCallPangeaBot": "Hívd a Pangea Botot",
+    "botCallSayHello": "Köszönj, hogy elkezdhesd",
+    "botCallShowCaptions": "Feliratok",
+    "botCallHideCaptions": "Feliratok elrejtése",
+    "botCallRepeat": "Ismételd meg",
+    "botCallRepeatTooltip": "A Pangea Bot megismétli az utolsó mondatát, lassabban",
+    "botCallHint": "Tipp",
+    "botCallHintTooltip": "Mutass egy mondatot, amit mondhatnál legközelebb",
+    "botCallHintHeading": "Mondhatnád",
+    "activityCallCoursemates": "Kurzustársak",
+    "callTimeLeft": "{time} maradt",
+    "botCallDailyCap": "Felhasználtad a mai 3 bot hívásodat. Próbáld meg holnap újra, vagy hívj egy barátot.",
+    "botCallNotThisActivity": "Ez a tevékenység nem játszható a bottal.",
+    "botCallUnavailable": "A bot jelenleg nem tud hívásokat fogadni. Próbáld meg hamarosan újra.",
+    "activityCallNotScoredTitle": "A beszéded nem lesz pontozva",
+    "activityCallNotScoredMessage": "A hívás során elmondottak pontozásához Pro előfizetés szükséges. Továbbra is hívhatsz és játszhatsz.",
+    "activityCallAnyway": "Hívás így is",
+    "activityCallNotReachable": "Még nem hívhatók. Próbáld meg újra, miután megnyitották az alkalmazást.",
+    "activityCallNoFriends": "Még nincsenek hívható kontaktok. Először kezdj beszélgetést valakivel.",
+    "playLevelEasyDescription": "Szöveges és hangüzenetek fordítással, nyelvtani és szószintű segítséggel.",
+    "playLevelMediumDescription": "Szöveges és hangüzenetek csak szószintű segítséggel.",
+    "playLevelHardDescription": "Valós idejű hanghívások.",
+    "tutorialSequenceTitlePlayLevels": "Szintválasztás",
+    "tutorialPlayLevels": "Magasabb nehézségi szinteken több XP-t szerezhetsz.",
+    "proFeatureListening": "Hallás utáni értés és kiejtési útmutatók",
+    "proFeatureSpeaking": "Hiteles beszédgyakorlat",
+    "proFeatureVoiceCalls": "Valós idejű AI hanghívások",
+    "proFeatureTranslationGrammar": "Interaktív fordítási és nyelvtani segítség",
+    "leaveThisActivity": "Elhagyja ezt a tevékenységet?"
 }

@@ -56,6 +56,7 @@ class ExitingLargeMarkersLayer {
                       played: played,
                       xpEarned: snap.xpEarned,
                       pinged: snap.pinged,
+                      playLevel: snap.playLevel,
                       understaffed: snap.understaffed,
                       // No interaction on a card that's on its way out.
                       onTap: () {},

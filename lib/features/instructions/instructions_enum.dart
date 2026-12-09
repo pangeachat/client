@@ -43,6 +43,7 @@ enum InstructionsEnum {
   appTourTutorial,
   openSessionsTutorial,
   activityRolesTutorial,
+  playLevelsTutorial,
   listenFirst,
 }
 
@@ -84,6 +85,7 @@ extension InstructionsEnumExtension on InstructionsEnum {
       case InstructionsEnum.appTourTutorial:
       case InstructionsEnum.openSessionsTutorial:
       case InstructionsEnum.activityRolesTutorial:
+      case InstructionsEnum.playLevelsTutorial:
       case InstructionsEnum.listenFirst:
         ErrorHandler.logError(
           e: Exception("No title for this instruction"),
@@ -147,6 +149,7 @@ extension InstructionsEnumExtension on InstructionsEnum {
       case InstructionsEnum.appTourTutorial:
       case InstructionsEnum.openSessionsTutorial:
       case InstructionsEnum.activityRolesTutorial:
+      case InstructionsEnum.playLevelsTutorial:
         return "";
       case InstructionsEnum.disableLanguageTools:
         return l10n.disableLanguageToolsDesc;

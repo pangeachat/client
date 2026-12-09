@@ -5,9 +5,12 @@ import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/setting_keys.dart';
+import 'package:fluffychat/features/activity_sessions/activity_call_finisher.dart';
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
+import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/navigation/room_close_location.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -16,6 +19,7 @@ import 'package:fluffychat/pangea/extensions/leave_room_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/chat_details/delete_room_extension.dart';
 import 'package:fluffychat/routes/chat/chat_details/delete_space_dialog.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat_list/chat_list.dart';
 import 'package:fluffychat/utils/chat_download_provider.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
@@ -23,6 +27,7 @@ import 'package:fluffychat/utils/navigation_util.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
+import 'package:fluffychat/widgets/matrix.dart';
 
 /// Which surface a chat's action menu was opened from. All of them offer the
 /// same actions on the room and differ only at the ends: [chatList] leads with
@@ -36,12 +41,48 @@ import 'package:fluffychat/widgets/future_loading_dialog.dart';
 /// and there is no chat yet to search.
 enum ChatMenuSource { chatList, chatHeader, startPage }
 
+/// A Hard session the learner has not called in yet: there is no chat to
+/// search, download or end, so its menu is only Leave, and leaving it removes
+/// the session (see [_deletesOnLeave]). Read from the room, so another device's
+/// call counts once its copy lands, and from this device's call records, which
+/// cover a call that is live or still being saved.
+bool awaitsFirstCall(Room room) {
+  if (!room.isActivitySession ||
+      room.playLevel != PlayLevel.hard ||
+      room.membership != Membership.join ||
+      !room.hasPickedRole ||
+      room.hasCompletedRole) {
+    return false;
+  }
+  final last = room.lastEvent?.type;
+  if (last == EventTypes.Message || last == PangeaEventTypes.call) return false;
+  return !(ActivityCallFinisher.forClient(room.client)?.hasCallFor(room.id) ??
+      false);
+}
+
+/// Leaving a session that awaits its first call deletes it, when the learner
+/// may and no other person is in it: with only the bot there, a session left
+/// behind is one nobody will ever play.
+bool _deletesOnLeave(Room room) =>
+    awaitsFirstCall(room) &&
+    room.isRoomAdmin &&
+    !room.getParticipants().any(
+      (u) =>
+          u.id != room.client.userID &&
+          u.id != BotName.byEnvironment &&
+          u.membership == Membership.join,
+    );
+
 extension on ChatContextAction {
   bool enabled({
     required Room room,
     required Room? space,
     required ChatMenuSource source,
   }) {
+    if (awaitsFirstCall(room)) {
+      return this == ChatContextAction.leave ||
+          (this == ChatContextAction.open && source == ChatMenuSource.chatList);
+    }
     switch (this) {
       case ChatContextAction.open:
         return source == ChatMenuSource.chatList;
@@ -447,6 +488,23 @@ Future<void> handleChatContextAction(
         ),
       );
     case ChatContextAction.leave:
+      if (_deletesOnLeave(room)) {
+        final confirmed = await showOkCancelAlertDialog(
+          context: outerContext,
+          title: l10n.leaveThisActivity,
+          okLabel: l10n.confirm,
+          cancelLabel: l10n.cancel,
+          isDestructive: true,
+        );
+        if (confirmed != OkCancelResult.ok || !outerContext.mounted) return;
+        final resp = await showFutureLoadingDialog(
+          context: outerContext,
+          future: room.delete,
+        );
+        if (resp.isError || !await settled()) return;
+        closeRoom(outerContext);
+        return;
+      }
       final confirmed = await showOkCancelAlertDialog(
         context: outerContext,
         title: l10n.areYouSure,
@@ -505,7 +563,15 @@ Future<void> handleChatContextAction(
     case ChatContextAction.endActivity:
       await showFutureLoadingDialog(
         context: outerContext,
-        future: room.finishActivity,
+        // A session played by call is finished by the bot on the learner's
+        // finish request, never by a seat write from here; during a live call
+        // for it, by hanging that call up.
+        future: room.playLevel == PlayLevel.hard
+            ? () => ActivityCallFinisher.requestDone(
+                room,
+                liveCall: Matrix.of(outerContext).activeCall.value,
+              )
+            : room.finishActivity,
       );
       return;
   }

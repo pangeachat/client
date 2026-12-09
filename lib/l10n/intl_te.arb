@@ -1306,7 +1306,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-12-08 17:30:18.000023",
+    "@@last_modified": "2026-12-09 10:23:46.312371",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -9809,28 +9809,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "ఉచ్చారణ సాధనాలు",
-    "audioTranscription": "ఏఐ ఆడియో ట్రాన్స్క్రిప్షన్",
-    "visualLearnerSupport": "దృశ్య విద్యార్థి మద్దతు",
-    "instantWritingTranslation": "తక్షణ రచన అనువాదం",
     "personalizedPracticeExercises": "వ్యక్తిగత ప్రాక్టీస్ వ్యాయామాలు",
     "vocabularyFlashcards": "పదకోశ ఫ్లాష్‌కార్డులు",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10986,5 +10966,52 @@
     "protectedRefusedTheirMessages": "ఈ వ్యక్తికి సందేశాలు నిలిపివేయబడ్డాయి.",
     "protectedRefusedTheirCalls": "ఈ వ్యక్తికి కాల్‌లు నిలిపివేయబడ్డాయి.",
     "protectedRefusedTheirCourseChats": "ఈ వ్యక్తికి కోర్సు చాట్‌లు మరియు సెషన్‌లు నిలిపివేయబడ్డాయి.",
-    "protectedRefusedTheirCourses": "ఈ వ్యక్తికి ఇతర కోర్సులలో చేరడం నిలిపివేయబడింది."
+    "protectedRefusedTheirCourses": "ఈ వ్యక్తికి ఇతర కోర్సులలో చేరడం నిలిపివేయబడింది.",
+    "callTranscriptReasonNotCarrier": "{name} కాల్ వారి మరొక పరికరంలో రికార్డ్ చేయబడింది, ఈ పరికరంలో కాదు, కాబట్టి ఈ పరికరం నుండి ట్రాన్‌స్క్రిప్ట్ రాలేదు.",
+    "callTranscriptReasonTapFailed": "{name} పరికరం ఈ కాల్ సమయంలో దాని స్వంత ఆడియోను రికార్డ్ చేయలేకపోయింది, కాబట్టి వారు చెప్పినది ఏదీ ట్రాన్‌స్క్రైబ్ చేయబడలేదు.",
+    "callTranscriptReasonTapFailedPartial": "{name} పరికరం కాల్ మధ్యలో దాని స్వంత ఆడియోను రికార్డ్ చేయడం ఆపివేసింది, కాబట్టి వారు చెప్పిన మిగిలినవి లేవు.",
+    "callTranscriptReasonRecoveredPartial": "కాల్ సమయంలో {name} పరికరంలో యాప్ మూసివేయబడింది. అది మూసివేయబడటానికి ముందు సేవ్ చేయబడినది మాత్రమే ఇక్కడ ఉంది.",
+    "playLevelTitle": "మీరు ఎలా ఆడాలనుకుంటున్నారు?",
+    "playLevelEasy": "సులభం",
+    "playLevelMedium": "మధ్యస్థం",
+    "playLevelHard": "కఠినం",
+    "activityCallFull": "ఈ యాక్టివిటీ ఇప్పటికే నిండిపోయింది, కాబట్టి కాల్ తిరస్కరించబడింది.",
+    "activityCallJoinFailed": "ఈ కాల్ కోసం యాక్టివిటీని తెరవలేకపోయింది, కాబట్టి కాల్ తిరస్కరించబడింది.",
+    "activityCallIncoming": "యాక్టివిటీ: {title}",
+    "activityCallRecordingNotice": "ఈ కాల్ ట్రాన్‌స్క్రైబ్ చేయబడింది మరియు యాక్టివిటీలో సేవ్ చేయబడింది. ఉపాధ్యాయులతో సహా యాక్టివిటీలోని ప్రతి ఒక్కరూ దీనిని చదవగలరు మరియు వినగలరు.",
+    "activityCallSaving": "మీ కాల్‌ను సేవ్ చేస్తోంది మరియు మీ లక్ష్యాలను తనిఖీ చేస్తోంది",
+    "activityCallStillSaving": "మీ కాల్ ఇంకా సేవ్ చేయబడుతోంది. మీరు వెళ్ళవచ్చు; అది దానికదే పూర్తవుతుంది.",
+    "activityCallPartner": "కాల్",
+    "activityCallAgain": "మళ్ళీ కాల్ చేయండి",
+    "activityCallAFriend": "స్నేహితుడికి కాల్ చేయండి",
+    "activityCallImDone": "నేను పూర్తి చేశాను",
+    "activityCallPangeaBot": "పాంగియా బాట్‌కు కాల్ చేయండి",
+    "botCallSayHello": "ప్రారంభించడానికి హలో చెప్పండి",
+    "botCallShowCaptions": "శీర్షికలు",
+    "botCallHideCaptions": "శీర్షికలను దాచు",
+    "botCallRepeat": "మళ్ళీ చెప్పండి",
+    "botCallRepeatTooltip": "పాంగియా బాట్ దాని చివరి వాక్యాన్ని మళ్ళీ, నెమ్మదిగా చెబుతుంది",
+    "botCallHint": "సూచన",
+    "botCallHintTooltip": "మీరు తదుపరి చెప్పగల వాక్యాన్ని చూపండి",
+    "botCallHintHeading": "మీరు చెప్పవచ్చు",
+    "activityCallCoursemates": "కోర్స్‌మేట్స్",
+    "callTimeLeft": "{time} మిగిలి ఉంది",
+    "botCallDailyCap": "మీరు ఈరోజు 3 బాట్ కాల్‌లను ఉపయోగించారు. రేపు మళ్ళీ ప్రయత్నించండి లేదా స్నేహితుడికి కాల్ చేయండి.",
+    "botCallNotThisActivity": "ఈ యాక్టివిటీని బాట్‌తో ఆడలేరు.",
+    "botCallUnavailable": "బాట్ ప్రస్తుతం కాల్‌లను తీసుకోదు. త్వరలో మళ్ళీ ప్రయత్నించండి.",
+    "activityCallNotScoredTitle": "మీ ప్రసంగానికి స్కోర్ చేయబడదు",
+    "activityCallNotScoredMessage": "కాల్‌లో మీరు చెప్పిన దానికి స్కోర్ చేయడానికి ప్రో అవసరం. మీరు ఇప్పటికీ కాల్ చేసి ఆడవచ్చు.",
+    "activityCallAnyway": "ఏమైనా కాల్ చేయండి",
+    "activityCallNotReachable": "వారికి ఇంకా కాల్ చేయలేరు. వారు యాప్‌ను తెరిచిన తర్వాత మళ్ళీ ప్రయత్నించండి.",
+    "activityCallNoFriends": "ఇంకా కాల్ చేయడానికి పరిచయాలు లేవు. ముందుగా ఎవరితోనైనా సంభాషణను ప్రారంభించండి.",
+    "playLevelEasyDescription": "అనువాదం, వ్యాకరణం, పద సహాయంతో కూడిన వచన మరియు వాయిస్ సందేశాలు.",
+    "playLevelMediumDescription": "పద సహాయంతో కూడిన వచన మరియు వాయిస్ సందేశాలు.",
+    "playLevelHardDescription": "రియల్‌టైమ్ వాయిస్ కాల్స్.",
+    "tutorialSequenceTitlePlayLevels": "స్థాయిని ఎంచుకోవడం",
+    "tutorialPlayLevels": "అధిక కష్టతరమైన స్థాయిలలో ఎక్కువ XPని సంపాదించండి.",
+    "proFeatureListening": "వినడం ప్రాక్టీస్ మరియు ఉచ్చారణ గైడ్‌లు",
+    "proFeatureSpeaking": "ప్రామాణికమైన మాట్లాడే ప్రాక్టీస్",
+    "proFeatureVoiceCalls": "రియల్‌టైమ్ AI వాయిస్ కాల్స్",
+    "proFeatureTranslationGrammar": "ఇంటరాక్టివ్ అనువాదం మరియు వ్యాకరణ సహాయం",
+    "leaveThisActivity": "ఈ కార్యాచరణను వదిలివేయాలా?"
 }

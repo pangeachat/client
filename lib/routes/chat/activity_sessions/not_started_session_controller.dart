@@ -12,6 +12,7 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_preview_repo.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/activity_sessions/play_with_bot_intent.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/discussions/discussion_extensions.dart';
@@ -111,6 +112,9 @@ class NotStartedSessionController extends State<NotStartedSession>
   @override
   void didUpdateWidget(NotStartedSession oldWidget) {
     super.didUpdateWidget(oldWidget);
+    // A question asked about another activity is withdrawn, never answered
+    // for this one.
+    if (oldWidget.activityId != widget.activityId) choosePlayLevel(null);
     _participants.watch(_courseToCount);
     _openJoinedSessionIfFull();
   }
@@ -140,6 +144,9 @@ class NotStartedSessionController extends State<NotStartedSession>
   void dispose() {
     _goalsHandler.cancel();
     _participants.dispose();
+    choosePlayLevel(null);
+    _disposedLevels = true;
+    playLevelChoices.dispose();
     super.dispose();
   }
 
@@ -322,8 +329,68 @@ class NotStartedSessionController extends State<NotStartedSession>
   /// Bot"; larger ones need people, so they offer a single Start.
   bool get offersBot => (widget.activity?.req.numberOfParticipants ?? 0) == 2;
 
-  /// Pick a role, then the session launches with the bot already added.
-  void playWithBot() => startNewActivity(withBot: true);
+  /// The levels offered while the learner is being asked how to play, shown
+  /// in place of the play tiles on this screen; null when not asking.
+  final ValueNotifier<List<PlayLevel>?> playLevelChoices = ValueNotifier(null);
+  Completer<PlayLevel?>? _playLevelAnswer;
+
+  /// How the learner wants to play, asked before anything is matched, joined
+  /// or picked. Null when they go back. Every roleplay asks, offering Easy and
+  /// Medium (and Hard only to a two-seat one, while it is available). A discussion has no starter, so it never gets here and plays
+  /// at [PlayLevel.easy].
+  Future<PlayLevel?> _askPlayLevel() async {
+    final activity = widget.activity;
+    if (activity == null || activity.activityMode.opensSharedRoom) {
+      return PlayLevel.easy;
+    }
+    // A question still open is answered "back" before a new one is asked.
+    choosePlayLevel(null);
+    final answer = _playLevelAnswer = Completer<PlayLevel?>();
+    playLevelChoices.value = PlayLevel.offeredFor(
+      activity.req.numberOfParticipants,
+    );
+    // The page's top-left back now goes back to the play choice.
+    widget.controller.stepBack.value = _backToPlayChoice;
+    final askedFor = widget.activityId;
+    final level = await answer.future;
+    // An answer about another activity than the one now shown starts nothing.
+    return mounted && widget.activityId == askedFor ? level : null;
+  }
+
+  /// The learner's answer to [_askPlayLevel]: a level, or null for Back.
+  void choosePlayLevel(PlayLevel? level) {
+    final answer = _playLevelAnswer;
+    _playLevelAnswer = null;
+    if (!_disposedLevels) {
+      playLevelChoices.value = null;
+      final page = widget.controller;
+      if (page.mounted && page.stepBack.value == _backToPlayChoice) {
+        page.stepBack.value = null;
+      }
+    }
+    if (answer != null && !answer.isCompleted) answer.complete(level);
+  }
+
+  bool _disposedLevels = false;
+
+  void _backToPlayChoice() => choosePlayLevel(null);
+
+  /// Ask how to play, then pick a role; the session launches with the bot
+  /// already added.
+  Future<void> playWithBot() async {
+    final level = await _askPlayLevel();
+    if (level == null) return;
+    startNewActivity(withBot: true, playLevel: level);
+  }
+
+  /// "Start my own": a course's refusal is said first, then ask how to play,
+  /// then pick a role.
+  Future<void> startOwnSession() async {
+    if (_refusedInCourse()) return;
+    final level = await _askPlayLevel();
+    if (level == null) return;
+    startNewActivity(playLevel: level);
+  }
 
   /// Whether this account's Protected course controls refuse a session with
   /// other people in this course (managed-accounts.instructions.md): then the
@@ -350,8 +417,16 @@ class NotStartedSessionController extends State<NotStartedSession>
   /// when none is left, and starts a new session even if more are open.
   /// A failed read shows its error and joins nothing. See
   /// activity-start-page.instructions.md, "Open sessions".
+  ///
+  /// The learner is asked how to play first, and only a session played the
+  /// same way is joined: a session started as Medium or Hard is not the one
+  /// an Easy learner asked for.
   Future<void> playWithHuman() async {
+    // A Protected course's refusal first: no level is asked for a play the
+    // course keeps out.
     if (_refusedInCourse()) return;
+    final playLevel = await _askPlayLevel();
+    if (playLevel == null || !mounted) return;
     final resp = await showFutureLoadingDialog<({String roomId, bool seated})?>(
       context: context,
       future: () async {
@@ -359,7 +434,11 @@ class NotStartedSessionController extends State<NotStartedSession>
         for (var attempt = 0; attempt < _maxJoinAttempts; attempt++) {
           final fresh = await widget.controller.refreshSummaries();
           if (!mounted) return null;
-          final roomId = await bestOpenSessionId(fresh, exclude: tried);
+          final roomId = await bestOpenSessionId(
+            fresh,
+            playLevel: playLevel,
+            exclude: tried,
+          );
           if (roomId == null) return null;
           final outcome = await _joinAndClaimSeat(roomId);
           switch (outcome) {
@@ -378,7 +457,7 @@ class NotStartedSessionController extends State<NotStartedSession>
     if (resp.isError || !mounted) return;
     final joined = resp.result;
     if (joined == null) {
-      startNewActivity();
+      startNewActivity(playLevel: playLevel);
       return;
     }
     await ActivitySessionPreviewRepo.set(joined.roomId);
@@ -390,20 +469,34 @@ class NotStartedSessionController extends State<NotStartedSession>
     }
   }
 
-  /// The open session in [summaries] to join, skipping [exclude]: a course
-  /// ping's, else the most recently active (the list's top). Uses only
-  /// presence the client already holds, so the tap doesn't wait on a request.
+  /// The open sessions in [summaries] that are played at [playLevel], less
+  /// [exclude]: the only ones "Play with others" will join for a learner who
+  /// chose that level. A session whose level the preview did not carry reads
+  /// as easy.
+  @visibleForTesting
+  static Map<String, RoomSummaryResponse> openSessionsPlayedAt(
+    ActivitySessionSummariesModel summaries,
+    PlayLevel playLevel, {
+    Set<String> exclude = const {},
+  }) => {
+    for (final entry
+        in summaries.activitySessionStatuses
+            .getSessionsByStatus(ActivitySummaryStatus.notStarted)
+            .entries)
+      if (!exclude.contains(entry.key) && entry.value.playLevel == playLevel)
+        entry.key: entry.value,
+  };
+
+  /// The open session in [summaries] to join, skipping [exclude] and any
+  /// session not played at [playLevel]: a course ping's, else the most
+  /// recently active (the list's top). Uses only presence the client already
+  /// holds, so the tap doesn't wait on a request.
   Future<String?> bestOpenSessionId(
     ActivitySessionSummariesModel summaries, {
+    required PlayLevel playLevel,
     Set<String> exclude = const {},
   }) async {
-    final open = {
-      for (final entry
-          in summaries.activitySessionStatuses
-              .getSessionsByStatus(ActivitySummaryStatus.notStarted)
-              .entries)
-        if (!exclude.contains(entry.key)) entry.key: entry.value,
-    };
+    final open = openSessionsPlayedAt(summaries, playLevel, exclude: exclude);
     if (open.isEmpty) return null;
     final ping = CoursePingBadgeCache.instance.value;
     if (ping != null &&
@@ -433,10 +526,20 @@ class NotStartedSessionController extends State<NotStartedSession>
   }
 
   /// Every start says whether the bot comes along, so an earlier "Play with
-  /// Pangea Bot" that was backed out of can't carry into a later start.
-  void startNewActivity({bool withBot = false}) {
+  /// Pangea Bot" that was backed out of can't carry into a later start, and
+  /// how the session is played, which the session stores when it launches.
+  ///
+  /// A start with other people is refused here for every caller. The entry
+  /// points that ask a level ([playWithHuman], [startOwnSession]) also refuse
+  /// before asking it, and return without reaching this when they do, so one
+  /// tap says the refusal once.
+  void startNewActivity({
+    bool withBot = false,
+    PlayLevel playLevel = PlayLevel.easy,
+  }) {
     if (!withBot && _refusedInCourse()) return;
     PlayWithBotIntent.set(widget.activityId, withBot: withBot);
+    PlayLevelIntent.set(widget.activityId, playLevel);
     //Nothing to jump to if container is minimized, so skip
     if (widget.scrollController.hasClients) widget.scrollController.jumpTo(0);
     final course = widget.course;

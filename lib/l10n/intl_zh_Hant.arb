@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-08 17:30:20.086877",
+    "@@last_modified": "2026-12-09 10:23:47.567532",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -8968,28 +8968,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "發音工具",
-    "audioTranscription": "AI 音頻轉錄",
-    "visualLearnerSupport": "視覺學習者支持",
-    "instantWritingTranslation": "即時寫作翻譯",
     "personalizedPracticeExercises": "個性化練習題",
     "vocabularyFlashcards": "詞彙閃卡",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10145,5 +10125,52 @@
     "protectedRefusedTheirMessages": "此人的訊息已關閉。",
     "protectedRefusedTheirCalls": "此人的通話已關閉。",
     "protectedRefusedTheirCourseChats": "此人的課程聊天和課程已關閉。",
-    "protectedRefusedTheirCourses": "此人加入其他課程已關閉。"
+    "protectedRefusedTheirCourses": "此人加入其他課程已關閉。",
+    "callTranscriptReasonNotCarrier": "{name}的通話是在他們的另一部裝置上錄製的，而不是這部，所以這部裝置沒有產生通話記錄。",
+    "callTranscriptReasonTapFailed": "{name}的裝置在此通話期間無法錄製自己的音訊，所以他們說的內容都沒有被轉錄。",
+    "callTranscriptReasonTapFailedPartial": "{name}的裝置在通話中途停止錄製自己的音訊，所以他們說的其餘內容都遺失了。",
+    "callTranscriptReasonRecoveredPartial": "通話期間，{name}的裝置上的應用程式關閉了。這裡只有在關閉前儲存的內容。",
+    "playLevelTitle": "您想如何遊玩？",
+    "playLevelEasy": "簡單",
+    "playLevelMedium": "中等",
+    "playLevelHard": "困難",
+    "activityCallFull": "此活動已滿，因此通話被拒絕。",
+    "activityCallJoinFailed": "此通話的活動無法開啟，因此通話被拒絕。",
+    "activityCallIncoming": "活動：{title}",
+    "activityCallRecordingNotice": "此通話會被轉錄並儲存在活動中。活動中的所有人，包括老師，都可以閱讀和收聽。",
+    "activityCallSaving": "正在儲存您的通話並檢查您的目標",
+    "activityCallStillSaving": "您的通話仍在儲存中。您可以離開；它會自行完成。",
+    "activityCallPartner": "通話",
+    "activityCallAgain": "再打一次",
+    "activityCallAFriend": "打給朋友",
+    "activityCallImDone": "我完成了",
+    "activityCallPangeaBot": "打給Pangea Bot",
+    "botCallSayHello": "打聲招呼開始",
+    "botCallShowCaptions": "字幕",
+    "botCallHideCaptions": "隱藏字幕",
+    "botCallRepeat": "再說一次",
+    "botCallRepeatTooltip": "Pangea Bot會更慢地重複它最後說的話",
+    "botCallHint": "提示",
+    "botCallHintTooltip": "顯示您接下來可以說的一句話",
+    "botCallHintHeading": "您可以說",
+    "activityCallCoursemates": "同學",
+    "callTimeLeft": "剩餘{time}",
+    "botCallDailyCap": "您已用完今天的3次機器人通話。明天再試，或打給朋友。",
+    "botCallNotThisActivity": "此活動無法與機器人一起遊玩。",
+    "botCallUnavailable": "機器人目前無法接聽電話。請稍後再試。",
+    "activityCallNotScoredTitle": "您的語音將不被評分",
+    "activityCallNotScoredMessage": "評分您在通話中說的內容需要Pro。您仍然可以通話和遊玩。",
+    "activityCallAnyway": "仍然通話",
+    "activityCallNotReachable": "他們暫時無法接通。請在他們開啟應用程式後再試。",
+    "activityCallNoFriends": "還沒有可通話的聯絡人。請先與某人開始對話。",
+    "playLevelEasyDescription": "附帶翻譯、文法和單字輔助的文字和語音訊息。",
+    "playLevelMediumDescription": "附帶單字輔助的文字和語音訊息。",
+    "playLevelHardDescription": "即時語音通話。",
+    "tutorialSequenceTitlePlayLevels": "選擇等級",
+    "tutorialPlayLevels": "難度越高，獲得的經驗值越多。",
+    "proFeatureListening": "聽力練習與發音指南",
+    "proFeatureSpeaking": "道地的口說練習",
+    "proFeatureVoiceCalls": "即時 AI 語音通話",
+    "proFeatureTranslationGrammar": "互動式翻譯與文法協助",
+    "leaveThisActivity": "要離開此活動嗎？"
 }

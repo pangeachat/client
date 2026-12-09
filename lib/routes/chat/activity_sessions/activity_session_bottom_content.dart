@@ -136,7 +136,7 @@ class _NotStartedSessionBottomContent extends StatelessWidget {
                 // wants a session of their own for others to join gets a
                 // deliberately quiet way to start one.
                 TextButton(
-                  onPressed: controller.startNewActivity,
+                  onPressed: controller.startOwnSession,
                   style: TextButton.styleFrom(
                     textStyle: Theme.of(context).textTheme.labelMedium,
                     foregroundColor: Theme.of(
@@ -428,6 +428,15 @@ class _ActivitySessionDetailsTile extends StatelessWidget {
                       children: [
                         if (showLastActive)
                           SessionLastActiveLabel(lastActive: lastActive),
+                        // How this session is played, so a joiner knows what
+                        // they are choosing.
+                        if (showLastActive)
+                          Text(
+                            roomSummary.playLevel.title(L10n.of(context)),
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
                         for (final role in openRoles)
                           Row(
                             mainAxisSize: MainAxisSize.min,

@@ -17,6 +17,7 @@ import 'package:fluffychat/features/activity_sessions/activity_room_extension.da
 import 'package:fluffychat/features/activity_sessions/activity_session_discovery.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_preview_repo.dart';
 import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/analytics_data/analytics_updater_mixin.dart';
 import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
 import 'package:fluffychat/features/navigation/panel_focus.dart';
@@ -138,6 +139,10 @@ class ActivitySessionStartPage extends StatefulWidget {
 class ActivitySessionStartState extends State<ActivitySessionStartPage>
     with AnalyticsUpdater {
   bool loading = true;
+
+  /// Set while the start is a step in (the level choice): the top-left back
+  /// goes back that one step instead of leaving the page.
+  final ValueNotifier<VoidCallback?> stepBack = ValueNotifier(null);
 
   /// Whether the open-session summaries are still being fetched (a cache miss —
   /// no data from the map's discovery). Drives the CTA's loading indicator so the
@@ -299,6 +304,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     ActivitySheetCtaHeight.set(ActivitySheetCtaHeight.defaultHeight);
     scrollController.dispose();
     pickedRoleNotifier.dispose();
+    stepBack.dispose();
     DiscoveredSessionsCache.instance.removeListener(
       _onDiscoveredSessionsChanged,
     );
@@ -881,6 +887,10 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   String? get activityRolesTargetId =>
       _hostsTutorial ? TutorialTargetIds.activityRolesList : null;
 
+  /// A level tile's target id; same hosting rule as [openSessionsTargetId].
+  String? playLevelTargetId(PlayLevel level) =>
+      _hostsTutorial ? TutorialTargetIds.playLevel(level.name) : null;
+
   /// A tutorial surface changed below this state's own setState horizon —
   /// the sub-page switched ([NotStartedSessionController]), or a target
   /// finished mounting ([TutorialTarget.onMounted], which on mobile happens
@@ -911,6 +921,10 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
         TutorialEnum.activityRoles,
         _launchActivityRolesTutorial,
       );
+      _tutorials.registerLauncher(
+        TutorialEnum.playLevels,
+        _launchPlayLevelsTutorial,
+      );
     } else {
       _unregisterTutorialLaunchers();
       return;
@@ -926,6 +940,10 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     _tutorials.unregisterLauncher(
       TutorialEnum.activityRoles,
       _launchActivityRolesTutorial,
+    );
+    _tutorials.unregisterLauncher(
+      TutorialEnum.playLevels,
+      _launchPlayLevelsTutorial,
     );
     _tutorialLaunchersRegistered = false;
   }
@@ -983,6 +1001,16 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
       _requestOrResume(TutorialSequences.activityRolesSequence);
       return;
     }
+    // The level choice, where all three levels are offered: the cards are
+    // one per level, so a two-level choice waits for a two-seat activity.
+    if (state == SessionState.notStarted &&
+        _tutorials.isPending(TutorialEnum.playLevels) &&
+        PlayLevel.values.every(
+          (level) => _targetOnScreen(TutorialTargetIds.playLevel(level.name)),
+        )) {
+      _requestOrResume(TutorialSequences.playLevelsSequence);
+      return;
+    }
     if (state == SessionState.notStarted &&
         _tutorials.isPending(TutorialEnum.openSessions) &&
         _targetOnScreen(TutorialTargetIds.openSessionsList)) {
@@ -1027,6 +1055,34 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
       isSatisfied: () => pickedRoleNotifier.value != null,
     ),
   );
+
+  /// One card lighting all three tiles, then one per level, lighting each in
+  /// turn. The cards only show: tapping anywhere moves on, and the learner
+  /// picks a level once they end.
+  Future<void> _launchPlayLevelsTutorial() async {
+    if (!mounted) return;
+    final targets = [
+      for (final level in PlayLevel.values)
+        TutorialTargetIds.playLevel(level.name),
+    ];
+    await TutorialTarget.ensureVisible(targets.first);
+    if (!mounted) return;
+    _tutorials.launchTutorial(
+      context: context,
+      tutorial: TutorialModel(
+        tutorialType: TutorialEnum.playLevels,
+        stepsData: [
+          TutorialStepData(targetKeys: targets, canShowNextStep: () => true),
+          for (final target in targets)
+            TutorialStepData.single(
+              targetKey: target,
+              canShowNextStep: () => true,
+            ),
+        ],
+      ),
+      isFocused: _hostsTutorial,
+    );
+  }
 
   /// The joinable-sessions step's "done": the learner holds membership in a
   /// session room of this activity, which is what tapping a tile produces.

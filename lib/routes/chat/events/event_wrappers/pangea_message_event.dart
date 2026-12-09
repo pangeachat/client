@@ -9,6 +9,7 @@ import 'package:collection/collection.dart';
 import 'package:matrix/matrix.dart' hide Result;
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_call_copy.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
@@ -763,6 +764,17 @@ class PangeaMessageEvent {
   }) async {
     if (!isAudioMessage) {
       throw 'Calling getSpeechToText on non-audio message';
+    }
+    // A bot call's recording: its words are already in the session as turn
+    // and bot-line messages (and in its own copy), so it is never sent for
+    // transcription.
+    if (ActivityCallCopy.isSpokenInTurns(_event.content)) {
+      return SpeechToTextResponseModel(results: const []);
+    }
+    // A call's merged full-call recording: its words are in the learners'
+    // own copies, so it is never sent for transcription.
+    if (ActivityCallCopy.isMergedCopy(_event.content)) {
+      return SpeechToTextResponseModel(results: const []);
     }
 
     final speechToTextLocal = getSpeechToTextLocal(preferTokens: requireTokens);

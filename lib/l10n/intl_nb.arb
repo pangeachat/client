@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-08 17:30:13.945269",
+    "@@last_modified": "2026-12-09 10:23:44.387801",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -8919,28 +8919,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Uttaleverktøy",
-    "audioTranscription": "AI lydtranskripsjon",
-    "visualLearnerSupport": "Støtte for visuelle lærere",
-    "instantWritingTranslation": "Umiddelbar skriving oversettelse",
     "personalizedPracticeExercises": "Personlige øvelser",
     "vocabularyFlashcards": "Ordforråd flashkort",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10096,5 +10076,52 @@
     "protectedRefusedTheirMessages": "Meldinger er slått av for denne personen.",
     "protectedRefusedTheirCalls": "Anrop er slått av for denne personen.",
     "protectedRefusedTheirCourseChats": "Kurschatter og -økter er slått av for denne personen.",
-    "protectedRefusedTheirCourses": "Det er ikke mulig å bli med i andre kurs for denne personen."
+    "protectedRefusedTheirCourses": "Det er ikke mulig å bli med i andre kurs for denne personen.",
+    "callTranscriptReasonNotCarrier": "{name}s samtale ble tatt opp på en annen av enhetene deres, ikke denne, så ingen transkripsjon kom fra denne enheten.",
+    "callTranscriptReasonTapFailed": "{name}s enhet kunne ikke ta opp sin egen lyd under denne samtalen, så ingenting de sa ble transkribert.",
+    "callTranscriptReasonTapFailedPartial": "{name}s enhet sluttet å ta opp sin egen lyd et stykke ut i samtalen, så resten av det de sa mangler.",
+    "callTranscriptReasonRecoveredPartial": "Appen ble lukket på {name}s enhet under samtalen. Bare det som ble lagret før den ble lukket er her.",
+    "playLevelTitle": "Hvordan vil du spille?",
+    "playLevelEasy": "Enkel",
+    "playLevelMedium": "Middels",
+    "playLevelHard": "Vanskelig",
+    "activityCallFull": "Denne aktiviteten er allerede full, så samtalen ble avvist.",
+    "activityCallJoinFailed": "Aktiviteten for denne samtalen kunne ikke åpnes, så samtalen ble avvist.",
+    "activityCallIncoming": "Aktivitet: {title}",
+    "activityCallRecordingNotice": "Denne samtalen transkriberes og lagres i aktiviteten. Alle i aktiviteten, inkludert lærere, kan lese og lytte til den.",
+    "activityCallSaving": "Lagrer samtalen din og sjekker målene dine",
+    "activityCallStillSaving": "Samtalen din lagres fortsatt. Du kan dra; den vil fullføres av seg selv.",
+    "activityCallPartner": "Samtale",
+    "activityCallAgain": "Ring igjen",
+    "activityCallAFriend": "Ring en venn",
+    "activityCallImDone": "Jeg er ferdig",
+    "activityCallPangeaBot": "Ring Pangea Bot",
+    "botCallSayHello": "Si hei for å starte",
+    "botCallShowCaptions": "Teksting",
+    "botCallHideCaptions": "Skjul teksting",
+    "botCallRepeat": "Si det igjen",
+    "botCallRepeatTooltip": "Pangea Bot sier sin siste replikk igjen, saktere",
+    "botCallHint": "Hint",
+    "botCallHintTooltip": "Vis en setning du kan si videre",
+    "botCallHintHeading": "Du kan si",
+    "activityCallCoursemates": "Kurskamerater",
+    "callTimeLeft": "{time} igjen",
+    "botCallDailyCap": "Du har brukt dagens 3 botsamtaler. Prøv igjen i morgen, eller ring en venn.",
+    "botCallNotThisActivity": "Denne aktiviteten kan ikke spilles med boten.",
+    "botCallUnavailable": "Boten kan ikke ta samtaler akkurat nå. Prøv igjen snart.",
+    "activityCallNotScoredTitle": "Talemåten din blir ikke vurdert",
+    "activityCallNotScoredMessage": "Vurdering av det du sier i en samtale krever Pro. Du kan fortsatt ringe og spille.",
+    "activityCallAnyway": "Ring likevel",
+    "activityCallNotReachable": "De kan ikke ringes ennå. Prøv igjen når de åpner appen.",
+    "activityCallNoFriends": "Ingen kontakter å ringe ennå. Start en samtale med noen først.",
+    "playLevelEasyDescription": "Tekst- og talemeldinger med oversettelse, grammatikk og ordforklaringer.",
+    "playLevelMediumDescription": "Tekst- og talemeldinger med kun ordforklaringer.",
+    "playLevelHardDescription": "Sanntids taleanrop.",
+    "tutorialSequenceTitlePlayLevels": "Velg nivå",
+    "tutorialPlayLevels": "Tjen mer XP på høyere vanskelighetsgrader.",
+    "proFeatureListening": "Lytteøvelser og uttaleguider",
+    "proFeatureSpeaking": "Autentisk taleøvelse",
+    "proFeatureVoiceCalls": "AI-taleanrop i sanntid",
+    "proFeatureTranslationGrammar": "Interaktiv oversettelse og grammatikkhjelp",
+    "leaveThisActivity": "Forlate denne aktiviteten?"
 }

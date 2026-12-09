@@ -5,11 +5,12 @@ import 'package:collection/collection.dart';
 import 'package:scroll_to_index/scroll_to_index.dart';
 
 import 'package:fluffychat/config/themes.dart';
-import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_user_summaries_widget.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/goal_header_constants.dart';
+import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
 import 'package:fluffychat/routes/chat/message.dart';
 import 'package:fluffychat/routes/chat/seen_by_row.dart';
@@ -144,10 +145,19 @@ class ChatEventList extends StatelessWidget {
                 // Extra top spacer on activities so all content can scroll
                 // above the floating activity goals header. The header is gone
                 // once the summary carries the goals, and so is the spacer.
-                return controller.room.ownRole?.allGoals.isNotEmpty == true &&
-                        !controller.room.hasGeneratedActivitySummary
-                    ? SizedBox(height: 170)
-                    : SizedBox.shrink();
+                // A minimized call docked under the header adds its height.
+                if (!controller.room.showsFloatingGoalHeader) {
+                  return const SizedBox.shrink();
+                }
+                if (!controller.room.docksCallUnderGoals) {
+                  return const SizedBox(
+                    height: GoalHeaderConstants.contentClearance,
+                  );
+                }
+                return DockedCallSpacer(
+                  roomId: controller.room.id,
+                  clearance: GoalHeaderConstants.contentClearance,
+                );
               }
 
               // if (i == events.length + 1) {

@@ -5,6 +5,8 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/activity_sessions/play_with_bot_intent.dart';
 import 'package:fluffychat/features/room_summaries/room_summary_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -16,6 +18,7 @@ import 'package:fluffychat/routes/chat/activity_sessions/activity_session_state_
 import 'package:fluffychat/routes/chat/activity_sessions/activity_sessions_start_view.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/bot_join_error_dialog.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/launch_activity_session.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/utils/navigation_util.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -192,6 +195,10 @@ class SelectRoleSessionController extends State<SelectRoleSession>
 
     final activityRoom = this.activityRoom;
     String? roomId = widget.roomId;
+    // A session joined here keeps the level its starter chose; one launched
+    // here takes the level picked on the play screen.
+    PlayLevel? launchedLevel;
+    final sessionClient = Matrix.of(context).client;
     if (activityRoom != null && activityRoom.membership == Membership.join) {
       await showFutureLoadingDialog(
         context: context,
@@ -203,6 +210,9 @@ class SelectRoleSessionController extends State<SelectRoleSession>
     } else {
       final client = Matrix.of(context).client;
       final l10n = L10n.of(context);
+      // Peeked, not taken: a failed launch leaves Confirm retryable with the
+      // same choice.
+      final level = PlayLevelIntent.peek(activity.activityId);
       // Read once, so the course-link requirement and the bot's seat below
       // agree even if the intent expires during the launch.
       final withBot = PlayWithBotIntent.isPending(activity.activityId);
@@ -212,6 +222,7 @@ class SelectRoleSessionController extends State<SelectRoleSession>
           activity,
           activity.roles[selectedRoleId],
           primarySpace: widget.course,
+          playLevel: level,
           // A session with other people belongs in the course; one the
           // course's controls keep out is not left behind unlinked. Pangea
           // Bot's session is always allowed (owner).
@@ -227,6 +238,11 @@ class SelectRoleSessionController extends State<SelectRoleSession>
       }
 
       if (!resp.isError && resp.result != null) {
+        PlayLevelIntent.consume(activity.activityId);
+        launchedLevel = PlayLevel.storedFor(
+          level,
+          seats: activity.req.numberOfParticipants,
+        );
         roomId = resp.result;
         final room = client.getRoomById(roomId!);
         // The page can swap this picker for the waiting room before the launch
@@ -247,10 +263,26 @@ class SelectRoleSessionController extends State<SelectRoleSession>
     GoogleAnalytics.startActivity(
       activity.activityId,
       roomId ?? '',
+      // A failed launch has no room yet, and a failed join may not have the
+      // room's plan in the store; the event still says how the session is
+      // played.
+      playLevel:
+          launchedLevel ??
+          (roomId == null
+              ? PlayLevelIntent.peek(activity.activityId)
+              : _joinedPlayLevel(sessionClient.getRoomById(roomId))),
       versionPinHonored: !activity.usedFallbackVersion,
       fallbackCause: activity.fallbackCause,
     );
   }
+
+  /// How the session being joined is played: its room's own plan reference
+  /// when that has synced, else what its preview said, else easy (absent
+  /// reads as easy).
+  PlayLevel _joinedPlayLevel(Room? room) =>
+      room?.getState(PangeaEventTypes.activityPlan) != null
+      ? room!.playLevel
+      : widget.summary?.playLevel ?? PlayLevel.easy;
 
   Future<void> _joinActivity() async {
     if (widget.roomId == null) {

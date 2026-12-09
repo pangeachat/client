@@ -3865,6 +3865,38 @@
             }
         }
     },
+    "callTranscriptReasonNotCarrier": "{name}'s call was recorded on another of their devices, not this one, so no transcript came from this device.",
+    "@callTranscriptReasonNotCarrier": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "callTranscriptReasonTapFailed": "{name}'s device could not record its own audio during this call, so nothing they said was transcribed.",
+    "@callTranscriptReasonTapFailed": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "callTranscriptReasonTapFailedPartial": "{name}'s device stopped recording its own audio part way through the call, so the rest of what they said is missing.",
+    "@callTranscriptReasonTapFailedPartial": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "callTranscriptReasonRecoveredPartial": "The app closed on {name}'s device during the call. Only what was saved before it closed is here.",
+    "@callTranscriptReasonRecoveredPartial": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
     "callTranscriptDeviceNeverWrote": "Part of what {name} said was left to another of their devices to record, and that device did not record it, so that part is not known.",
     "@callTranscriptDeviceNeverWrote": {
         "placeholders": {
@@ -5067,6 +5099,13 @@
     "vocabLevelsDescSeed": "This is where new vocab words will appear!",
     "readingAssistanceTutorialCollectToken": "Select words to learn more about them",
     "playWithOthers": "Play with others",
+    "playLevelTitle": "How do you want to play?",
+    "playLevelEasy": "Easy",
+    "playLevelEasyDescription": "Text and voice messages with translation, grammar, and word help.",
+    "playLevelMedium": "Medium",
+    "playLevelMediumDescription": "Text and voice messages with just word help.",
+    "playLevelHard": "Hard",
+    "playLevelHardDescription": "Realtime voice calls.",
     "openRole": "Open: {role}",
     "@openRole": {
         "placeholders": {
@@ -5211,10 +5250,26 @@
     "playAgain": "Play again",
     "reviewActivity": "Review",
     "back": "Back",
-    "pronunciationTools": "Pronunciation tools",
-    "audioTranscription": "AI audio transcription",
-    "visualLearnerSupport": "Visual learner support",
-    "instantWritingTranslation": "Instant writing translation",
+    "proFeatureListening": "Listening practice and pronunciation guides",
+    "@proFeatureListening": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "proFeatureSpeaking": "Authentic speaking practice",
+    "@proFeatureSpeaking": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "proFeatureVoiceCalls": "Realtime AI voice calls",
+    "@proFeatureVoiceCalls": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "proFeatureTranslationGrammar": "Interactive translation and grammar help",
+    "@proFeatureTranslationGrammar": {
+        "type": "String",
+        "placeholders": {}
+    },
     "personalizedPracticeExercises": "Personalized practice exercises",
     "vocabularyFlashcards": "Vocabulary flashcards",
     "welcomeToPangeaChat": "Welcome to Pangea Chat",
@@ -5761,6 +5816,13 @@
     "tutorialSequenceTitleChat": "Language tools",
     "tutorialSequenceTitleOpenSessions": "Open sessions",
     "tutorialSequenceTitleActivityRoles": "Choosing a role",
+    "tutorialSequenceTitlePlayLevels": "Choosing a level",
+    "leaveThisActivity": "Leave this activity?",
+    "@leaveThisActivity": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "tutorialPlayLevels": "Earn more XP at higher levels of difficulty.",
     "tutorialOpenSessions": "These are activities other people are playing. Join one to chat, but be aware they might not respond right away.",
     "tutorialActivityRoles": "These are the roles you can play in this activity. Pick the one that interests you!",
     "analyticsSubscriptionWarningTitle": "Your progress isn't being tracked",
@@ -6651,5 +6713,131 @@
                 "type": "String"
             }
         }
+    },
+    "activityCallFull": "This activity is already full, so the call was turned down.",
+    "@activityCallFull": {
+        "description": "Shown when a learner answers a call for an activity whose other seat was taken first."
+    },
+    "activityCallJoinFailed": "The activity for this call could not be opened, so the call was turned down.",
+    "@activityCallJoinFailed": {
+        "description": "Shown when answering a call for an activity fails before the learner could take a seat."
+    },
+    "activityCallIncoming": "Activity: {title}",
+    "@activityCallIncoming": {
+        "description": "On the incoming call card, the title of the activity the call is played for.",
+        "placeholders": {
+            "title": {
+                "type": "String"
+            }
+        }
+    },
+    "activityCallRecordingNotice": "This call is transcribed and saved in the activity. Everyone in the activity, including teachers, can read it and listen to it.",
+    "@activityCallRecordingNotice": {
+        "description": "Recording notice on the call screen for a call played for an activity."
+    },
+    "activityCallSaving": "Saving your call and checking your goals",
+    "@activityCallSaving": {
+        "description": "Shown in an activity played by call while the call is saved and the learner's seat is finished."
+    },
+    "activityCallStillSaving": "Your call is still being saved. You can leave; it will finish on its own.",
+    "@activityCallStillSaving": {
+        "description": "Shown when saving an activity call takes longer than usual."
+    },
+    "activityCallPartner": "Call",
+    "@activityCallPartner": {
+        "description": "Button in an activity played by call that calls the other seated learner."
+    },
+    "activityCallAgain": "Call again",
+    "@activityCallAgain": {
+        "description": "Button in an activity played by call after a call dropped."
+    },
+    "activityCallAFriend": "Call a friend",
+    "@activityCallAFriend": {
+        "description": "Button in the waiting room of an activity played by call; lists the learner's contacts to call."
+    },
+    "activityCallImDone": "I'm done",
+    "@activityCallImDone": {
+        "description": "Button in an activity played by call after a call dropped; finishes the learner's part."
+    },
+    "activityCallPangeaBot": "Call Pangea Bot",
+    "@activityCallPangeaBot": {
+        "description": "Button in an activity played by call when the other seat is Pangea Bot; starts a live voice call with the bot."
+    },
+    "botCallSayHello": "Say hello to start",
+    "@botCallSayHello": {
+        "description": "Shown in a call with Pangea Bot when the bot has not started speaking a few seconds after connecting."
+    },
+    "botCallShowCaptions": "Captions",
+    "@botCallShowCaptions": {
+        "description": "Button in a call with Pangea Bot, while captions are off; shows the bot's words as text under its face."
+    },
+    "botCallHideCaptions": "Hide captions",
+    "@botCallHideCaptions": {
+        "description": "Button in a call with Pangea Bot, while captions are on; hides the text of the bot's words."
+    },
+    "botCallRepeat": "Say that again",
+    "@botCallRepeat": {
+        "description": "Button in a call with Pangea Bot: the bot says its last line again, slowly and clearly, with the same words."
+    },
+    "botCallRepeatTooltip": "Pangea Bot says its last line again, more slowly",
+    "@botCallRepeatTooltip": {
+        "description": "Tooltip of the button in a call with Pangea Bot that makes the bot repeat its last line slowly."
+    },
+    "botCallHint": "Hint",
+    "@botCallHint": {
+        "description": "Button in a call with Pangea Bot: shows one short sentence the learner could say next."
+    },
+    "botCallHintTooltip": "Show a sentence you could say next",
+    "@botCallHintTooltip": {
+        "description": "Tooltip of the hint button in a call with Pangea Bot."
+    },
+    "botCallHintHeading": "You could say",
+    "@botCallHintHeading": {
+        "description": "Heading above the hint sentence shown in a call with Pangea Bot; the sentence is in the language the learner practises."
+    },
+    "activityCallCoursemates": "Coursemates",
+    "@activityCallCoursemates": {
+        "description": "Section heading in \"Call a friend\" for members of the activity's course you have no direct chat with yet."
+    },
+    "callTimeLeft": "{time} left",
+    "@callTimeLeft": {
+        "description": "Time left in a call that has a time limit, shown in its last minute.",
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "botCallDailyCap": "You've used today's 3 bot calls. Try again tomorrow, or call a friend.",
+    "@botCallDailyCap": {
+        "description": "Shown when a learner has used all of today's calls with Pangea Bot."
+    },
+    "botCallNotThisActivity": "This activity can't be played with the bot.",
+    "@botCallNotThisActivity": {
+        "description": "Shown when a call with Pangea Bot is refused for this activity."
+    },
+    "botCallUnavailable": "The bot can't take calls right now. Try again soon.",
+    "@botCallUnavailable": {
+        "description": "Shown when a call with Pangea Bot could not start for any other reason."
+    },
+    "activityCallNotScoredTitle": "Your speech will not be scored",
+    "@activityCallNotScoredTitle": {
+        "description": "Title of the notice before a call for an activity, for a learner without Pro."
+    },
+    "activityCallNotScoredMessage": "Scoring what you say on a call needs Pro. You can still call and play.",
+    "@activityCallNotScoredMessage": {
+        "description": "Notice before a call for an activity, for a learner without Pro."
+    },
+    "activityCallAnyway": "Call anyway",
+    "@activityCallAnyway": {
+        "description": "Confirms calling for an activity without Pro."
+    },
+    "activityCallNotReachable": "They cannot be called yet. Try again once they open the app.",
+    "@activityCallNotReachable": {
+        "description": "Shown when the other learner has not joined the direct chat a call needs."
+    },
+    "activityCallNoFriends": "No contacts to call yet. Start a conversation with someone first.",
+    "@activityCallNoFriends": {
+        "description": "Shown in the Call a friend list when the learner has no contacts whose chat both have joined."
     }
 }

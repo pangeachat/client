@@ -157,6 +157,11 @@ class CallTranscriptContent {
   /// reader to test, and reads as a gap.
   final List<CaptureSpan> discardedSpans;
 
+  /// How long this half's speaker spoke, in milliseconds: the sum of their
+  /// transcribed words' own lengths. Written only on an own half; absent
+  /// reads as null (not measured), never as 0.
+  final int? spokenMs;
+
   const CallTranscriptContent({
     required this.callKey,
     required this.segments,
@@ -171,6 +176,7 @@ class CallTranscriptContent {
     this.positionsMarked = false,
     this.keptSpans = const [],
     this.discardedSpans = const [],
+    this.spokenMs,
   });
 
   /// The relation type and the event type are the same string: a transcript
@@ -217,6 +223,12 @@ class CallTranscriptContent {
       raw is String && raw.isNotEmpty && raw.length <= maxDeviceIdChars
       ? raw
       : null;
+
+  /// [raw] when it is a speaking time this reader will act on (a whole,
+  /// non-negative number of milliseconds), and null otherwise. Guards the wire
+  /// in both directions, like [usableDeviceId].
+  static int? usableSpokenMs(Object? raw) =>
+      raw is int && raw >= 0 ? raw : null;
 
   /// The longest [spokenBy] this reader will key a half by.
   ///
@@ -357,6 +369,7 @@ class CallTranscriptContent {
     if (positionsMarked) 'positions_marked': true,
     'kept_spans': ?_wireSpans(keptSpans),
     'discarded_spans': ?_wireSpans(discardedSpans),
+    'spoken_ms': ?usableSpokenMs(spokenMs),
     ...?clockAnchor?.toJson(),
     'm.relates_to': {'rel_type': relType, 'event_id': callKey},
   };
@@ -572,6 +585,7 @@ class CallTranscriptContent {
       // decides only where these words sit against the OTHER speaker's, and
       // refusing an event over it would cost every word to save an ordering.
       clockAnchor: ClockAnchor.fromJson(content),
+      spokenMs: usableSpokenMs(content['spoken_ms']),
     );
   }
 

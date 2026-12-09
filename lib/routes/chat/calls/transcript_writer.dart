@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/routes/chat/calls/call_half_reason.dart';
 import 'package:fluffychat/routes/chat/calls/call_transcript_event.dart';
 import 'package:fluffychat/routes/chat/calls/transcript_assembly.dart';
 import 'package:fluffychat/routes/chat/calls/transcript_segments.dart';
@@ -84,6 +85,11 @@ Future<bool> writeCallTranscript({
   required bool drainComplete,
   String? langCode,
 
+  /// How long this device's own speaker spoke, from the word timings of the
+  /// transcription the segments came from. Null writes nothing; a peer half
+  /// (the whole-call transcriber's) never passes it.
+  int? spokenMs,
+
   /// The same-sender devices this half's stretch continued from / was handed
   /// over to, when the learner moved the call (client#9173). Fixed for the
   /// whole publish, like every other part of the half's identity.
@@ -113,6 +119,11 @@ Future<bool> writeCallTranscript({
   /// recording), so the peer's turns land on the peer's clock exactly as if they
   /// had written the half themselves.
   ClockAnchor? clockAnchor,
+
+  /// Why this device's recording or transcript is short or missing, for the
+  /// causes no count here states (see [CallHalfReason.writtenOnHalf]). Null
+  /// writes nothing, so every existing caller's half is unchanged.
+  CallHalfReason? reason,
   bool encrypted = false,
   int maxBytes = kMaxHalfBytes,
 }) async {
@@ -146,8 +157,10 @@ Future<bool> writeCallTranscript({
           // Our own halves always carry a full accounting, so a round-trip of
           // one never reads back as a writer that asserted nothing.
           declared: true,
+          reason: reason != null && reason.writtenOnHalf ? reason : null,
         ),
         langCode: langCode,
+        spokenMs: spokenMs,
         deviceId: deviceId,
         continuedFrom: continuedFrom,
         handedOverTo: handedOverTo,

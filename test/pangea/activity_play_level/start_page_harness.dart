@@ -1,0 +1,452 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:go_router/go_router.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:matrix/matrix.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:fluffychat/config/setting_keys.dart';
+import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
+import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
+import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
+import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
+import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
+import 'package:fluffychat/features/analytics_data/derived_analytics_data_model.dart';
+import 'package:fluffychat/features/navigation/route_facts.dart';
+import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/room_summaries/room_summary_extension.dart';
+import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
+import 'package:fluffychat/routes/chat/chat.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/widgets/matrix.dart';
+import '../activity_session_fixtures.dart';
+import '../fake_pangea_controller.dart';
+import '../get_test_client.dart';
+import 'ready_pangea_controller.dart';
+
+const twoSeatId = 'two-seat-activity';
+const threeSeatId = 'three-seat-activity';
+const discussionId = 'discussion-activity';
+
+const ana = '@ana:fakeServer.notExisting';
+
+/// The Matrix server as the start page meets it: everything is answered by
+/// [FakeMatrixApi] except a join, which answers at once and puts the joined
+/// room in the client. Every request is recorded, so a test can say which
+/// room was joined and whether a room was created.
+class RecordingMatrixApi extends http.BaseClient {
+  final FakeMatrixApi _inner = FakeMatrixApi();
+  Client? client;
+  final List<String> requests = [];
+
+  static const _joinPrefix = '/_matrix/client/v3/join/';
+
+  /// The rooms a join request named, in order.
+  List<String> get joinedRoomIds => [
+    for (final request in requests)
+      if (request.startsWith('POST $_joinPrefix'))
+        request.substring('POST $_joinPrefix'.length),
+  ];
+
+  /// The body of the last createRoom request, or null when none was made.
+  Map<String, dynamic>? createRoomBody() {
+    final calls = FakeMatrixApi.calledEndpoints['/client/v3/createRoom'];
+    if (calls == null || calls.isEmpty) return null;
+    final recorded = calls.last;
+    return Map<String, dynamic>.from(
+      recorded is String ? jsonDecode(recorded) as Map : recorded as Map,
+    );
+  }
+
+  /// The text of every message the app sent, in order.
+  final List<String> sentTexts = [];
+
+  static http.StreamedResponse _json(Map<String, Object?> body) =>
+      http.StreamedResponse(
+        Stream.value(utf8.encode(jsonEncode(body))),
+        200,
+        headers: {'content-type': 'application/json'},
+      );
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) {
+    final path = Uri.decodeComponent(request.url.path);
+    requests.add('${request.method} $path');
+    if (request.method == 'PUT' && path.contains('/typing/')) {
+      return Future.value(_json({}));
+    }
+    if (path.contains('/send/')) {
+      // ignore: avoid_print
+      print('SENDREQ ${request.runtimeType} $path');
+    }
+    if (request.method == 'PUT' &&
+        path.contains('/send/m.room.message/') &&
+        request is http.Request) {
+      sentTexts.add(
+        (jsonDecode(request.body) as Map<String, dynamic>)['body'] as String,
+      );
+      return Future.value(_json({'event_id': '\$sent${sentTexts.length}'}));
+    }
+    if (request.method == 'POST' && path.startsWith(_joinPrefix)) {
+      final roomId = path.substring(_joinPrefix.length);
+      final client = this.client!;
+      client.rooms.add(
+        Room(id: roomId, client: client, membership: Membership.join),
+      );
+      return Future.value(
+        http.StreamedResponse(
+          Stream.value(utf8.encode(jsonEncode({'room_id': roomId}))),
+          200,
+          headers: {'content-type': 'application/json'},
+        ),
+      );
+    }
+    return _inner.send(request);
+  }
+}
+
+/// The activity start page, standalone (no course), with its plans in the plan
+/// cache and its open sessions seeded into the discovery cache the page reads
+/// them from.
+class StartPageHarness {
+  late RecordingMatrixApi api;
+  late Client client;
+  late SharedPreferences store;
+  GoRouter? router;
+
+  static Map<String, dynamic> _plan(
+    String activityId,
+    String mode,
+    List<String> roles,
+  ) => {
+    'activity_id': activityId,
+    'title': 'Order at a cafe',
+    'mode': mode,
+    'l2': 'es',
+    'cefr_level': 'A1',
+    'user_id': '@teacher:fakeServer.notExisting',
+    'roles': [
+      for (final role in roles) {'role_id': role, 'name': role},
+    ],
+  };
+
+  /// Once per test file: the temp storage, dotenv, and the three plans read
+  /// into the plan cache (there is no server, so a mock client serves them).
+  Future<void> setUpAll() async {
+    final tempDir = Directory.systemTemp.createTempSync('start_flow');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (methodCall) async => tempDir.path,
+        );
+    // The chat holds the screen awake while a voice message plays.
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMessageHandler(
+          'dev.flutter.pigeon.wakelock_plus_platform_interface.WakelockPlusApi.toggle',
+          (message) async =>
+              const StandardMessageCodec().encodeMessage(<Object?>[null]),
+        );
+    // A finished check plays a sound; nothing here plays one.
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    for (final channel in const [
+      'xyz.luan/audioplayers.global',
+      'xyz.luan/audioplayers',
+      'xyz.luan/audioplayers.global/events',
+    ]) {
+      messenger.setMockMethodCallHandler(MethodChannel(channel), (call) async {
+        return null;
+      });
+    }
+    dotenv.testLoad(
+      mergeWith: {
+        'SYNAPSE_URL': 'https://fakeServer.notExisting',
+        'CHOREO_API': 'https://choreo.test',
+        'BOT_NAME': '@bot:fakeServer.notExisting',
+      },
+    );
+    await GetStorage.init('env_override');
+    await GetStorage.init('activity_plan_storage');
+    SharedPreferences.setMockInitialValues({});
+    store = await SharedPreferences.getInstance();
+    await AppSettings.init(loadWebConfigFile: false);
+
+    MatrixState.pangeaController = FakePangeaController(
+      accessToken: 'test-token',
+    );
+    final plans = {
+      twoSeatId: _plan(twoSeatId, 'Roleplay', ['Waiter', 'Customer']),
+      threeSeatId: _plan(threeSeatId, 'Roleplay', ['A', 'B', 'C']),
+      discussionId: _plan(discussionId, 'Discussion', ['participant']),
+    };
+    await http.runWithClient(
+      () async {
+        for (final id in plans.keys) {
+          final lookup = await ActivityPlanRepo.instance.lookup(id);
+          expect(lookup.status, ActivityPlanLookupStatus.found);
+        }
+      },
+      () => MockClient(
+        (request) async => http.Response(
+          jsonEncode({
+            'plan': plans[request.url.pathSegments.last],
+            'l1': 'en',
+            'version_id': 'v1',
+          }),
+          200,
+          headers: {'content-type': 'application/json'},
+        ),
+      ),
+    );
+  }
+
+  Future<void> setUp() async {
+    api = RecordingMatrixApi();
+    client = await getTestClient(
+      httpClient: api,
+      importantStateEvents: {'pangea.activity_plan'},
+    );
+    api.client = client;
+    MatrixState.pangeaController = FakePangeaController(client: client);
+    FakeMatrixApi.calledEndpoints.clear();
+    DiscoveredSessionsCache.instance.clear();
+    PlayLevelIntent.clear();
+  }
+
+  Future<void> tearDown() async {
+    DiscoveredSessionsCache.instance.clear();
+    PlayLevelIntent.clear();
+    await client.dispose();
+  }
+
+  /// An open session of [activityId] played at [level]: one learner seated,
+  /// one seat free.
+  static RoomSummaryResponse openSession(String activityId, PlayLevel level) =>
+      RoomSummaryResponse.fromJson({
+        'pangea.activity_plan': {
+          'default': {
+            'content': {'activity_id': activityId, 'play_level': level.value},
+          },
+        },
+        'pangea.activity_roles': {
+          'default': {
+            'content': {
+              'Waiter': {'id': 'Waiter', 'user_id': ana, 'role': 'Waiter'},
+            },
+          },
+        },
+        'membership_summary': {ana: 'join'},
+      }, l1Code: 'en');
+
+  /// Puts the open sessions the page will offer into the discovery cache.
+  void seedOpenSessions(
+    String activityId,
+    Map<String, RoomSummaryResponse> sessions,
+  ) => DiscoveredSessionsCache.instance.updateActivity(activityId, sessions);
+
+  /// Opens [activityId]'s start page and waits for its plan. A launch token in
+  /// the address (what Play with Pangea Bot and Start my own add) opens the
+  /// role picker, as in the app.
+  /// [parentId] opens it in that course, as the course plan does.
+  Future<void> openStartPage(
+    WidgetTester tester,
+    String activityId, {
+    String? parentId,
+  }) async {
+    router = GoRouter(
+      initialLocation: WorkspaceNav.openActivity(Uri.parse('/'), activityId),
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (context, state) => ActivitySessionStartPage(
+            activityId: activityId,
+            parentId: parentId,
+            launch: activityFor(state)?.launch ?? false,
+          ),
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      _TestMatrix(
+        clients: [client],
+        store: store,
+        child: MaterialApp.router(
+          locale: const Locale('en'),
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          routerConfig: router,
+        ),
+      ),
+    );
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    // The plan comes out of the plan cache through file reads, which finish
+    // only on the real clock, never on the test's fake one.
+    final page = tester.state<ActivitySessionStartState>(
+      find.byType(ActivitySessionStartPage),
+    );
+    for (var i = 0; i < 100 && page.loading; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pump();
+    }
+    expect(page.activity?.activityId, activityId);
+    await settle(tester);
+  }
+
+  /// The chat page of [room], as a route of its own.
+  Future<void> mountChat(WidgetTester tester, Room room) {
+    MatrixState.pangeaController = ReadyPangeaController(client);
+    router = GoRouter(
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (context, state) => ChatPageWithRoom(room: room),
+        ),
+      ],
+    );
+    return tester.pumpWidget(
+      _TestMatrix(
+        clients: [client],
+        store: store,
+        child: MaterialApp.router(
+          locale: const Locale('en'),
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          routerConfig: router,
+        ),
+      ),
+    );
+  }
+
+  /// A started session of the two-seat activity, as the chat shows it, played
+  /// at [level] (no `play_level` key at all when null), with the learner and
+  /// a classmate seated, and the chat mounted on it. Waits for the timeline.
+  Future<Room> mountSession(WidgetTester tester, PlayLevel? level) async {
+    final room = activitySessionRoom(
+      client,
+      roles: {
+        'r1': ActivityRoleModel(id: 'r1', userId: client.userID!, role: 'Fan'),
+        'r2': ActivityRoleModel(id: 'r2', userId: ana, role: 'Visitor'),
+      },
+    );
+    final plan = Map<String, dynamic>.from(
+      room.getState(PangeaEventTypes.activityPlan)!.content,
+    );
+    if (level != null) plan['play_level'] = level.value;
+    room.setState(
+      activitySessionStateEvent(
+        room,
+        type: PangeaEventTypes.activityPlan,
+        content: plan,
+      ),
+    );
+    for (final id in [client.userID!, ana]) {
+      room.setState(
+        activitySessionStateEvent(
+          room,
+          type: EventTypes.RoomMember,
+          stateKey: id,
+          senderId: id,
+          content: {'membership': 'join'},
+        ),
+      );
+    }
+    room.setState(
+      activitySessionStateEvent(
+        room,
+        type: EventTypes.RoomPowerLevels,
+        content: {
+          'users': {client.userID!: 100},
+          'events': {
+            PangeaEventTypes.activityRole: 0,
+            PangeaEventTypes.activitySummary: 0,
+          },
+        },
+      ),
+    );
+    client.rooms.add(room);
+    await mountChat(tester, room);
+    // The timeline loads on the real clock.
+    for (var i = 0; i < 40; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 25)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    return room;
+  }
+
+  /// Frames for a second, enough for dialogs and route changes to land. The
+  /// page never settles (its spinners run), so `pumpAndSettle` is not used.
+  Future<void> settle(WidgetTester tester) async {
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+  }
+
+  L10n l10n(WidgetTester tester) => L10n.of(
+    tester.element(find.byType(ActivitySessionStartPage, skipOffstage: false)),
+  );
+
+  Uri get location => router!.routeInformationProvider.value.uri;
+
+  /// Whether the address asks for the role picker (a launch).
+  bool get launching => activityInfoFor(location)?.launch ?? false;
+}
+
+/// Skips `initMatrix()`: the page reads the client and the analytics service
+/// back out of the tree, nothing else.
+class _TestMatrixState extends MatrixState {
+  final AnalyticsDataService _service = _FakeAnalyticsDataService();
+
+  @override
+  // ignore: must_call_super
+  void initState() {}
+
+  @override
+  AnalyticsDataService get analyticsDataService => _service;
+}
+
+class _TestMatrix extends Matrix {
+  const _TestMatrix({
+    required super.clients,
+    required super.store,
+    required super.child,
+  });
+
+  @override
+  MatrixState createState() => _TestMatrixState();
+}
+
+class _FakeAnalyticsDataService implements AnalyticsDataService {
+  @override
+  final Completer<void> initCompleter = Completer<void>()..complete();
+
+  @override
+  DerivedAnalyticsDataModel? cachedDerivedDataFor(String language) => null;
+
+  @override
+  Future<DerivedAnalyticsDataModel> derivedData(String language) async =>
+      DerivedAnalyticsDataModel();
+
+  @override
+  late final AnalyticsUpdateDispatcher updateDispatcher =
+      AnalyticsUpdateDispatcher(this);
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
+}

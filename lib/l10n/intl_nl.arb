@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-08 17:30:13.366523",
+    "@@last_modified": "2026-12-09 10:23:44.768072",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -8862,28 +8862,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Uitspraaktools",
-    "audioTranscription": "AI-audiotranscriptie",
-    "visualLearnerSupport": "Ondersteuning voor visuele leerlingen",
-    "instantWritingTranslation": "Directe vertaling van schrijven",
     "personalizedPracticeExercises": "Gepersonaliseerde oefenopdrachten",
     "vocabularyFlashcards": "Woordenkaartjes",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10039,5 +10019,52 @@
     "protectedRefusedTheirMessages": "Berichten zijn uitgeschakeld voor deze persoon.",
     "protectedRefusedTheirCalls": "Oproepen zijn uitgeschakeld voor deze persoon.",
     "protectedRefusedTheirCourseChats": "Cursuschats en -sessies zijn uitgeschakeld voor deze persoon.",
-    "protectedRefusedTheirCourses": "Deelname aan andere cursussen is uitgeschakeld voor deze persoon."
+    "protectedRefusedTheirCourses": "Deelname aan andere cursussen is uitgeschakeld voor deze persoon.",
+    "callTranscriptReasonNotCarrier": "Het gesprek van {name} is opgenomen op een ander apparaat, niet dit apparaat, dus er is geen transcript van dit apparaat.",
+    "callTranscriptReasonTapFailed": "Het apparaat van {name} kon zijn eigen audio niet opnemen tijdens dit gesprek, dus niets van wat ze zeiden is getranscribeerd.",
+    "callTranscriptReasonTapFailedPartial": "Het apparaat van {name} stopte halverwege het gesprek met het opnemen van zijn eigen audio, dus de rest van wat ze zeiden ontbreekt.",
+    "callTranscriptReasonRecoveredPartial": "De app is gesloten op het apparaat van {name} tijdens het gesprek. Alleen wat is opgeslagen voordat het werd gesloten, staat hier.",
+    "playLevelTitle": "Hoe wil je spelen?",
+    "playLevelEasy": "Makkelijk",
+    "playLevelMedium": "Gemiddeld",
+    "playLevelHard": "Moeilijk",
+    "activityCallFull": "Deze activiteit is al vol, dus het gesprek is geweigerd.",
+    "activityCallJoinFailed": "De activiteit voor dit gesprek kon niet worden geopend, dus het gesprek is geweigerd.",
+    "activityCallIncoming": "Activiteit: {title}",
+    "activityCallRecordingNotice": "Dit gesprek wordt getranscribeerd en opgeslagen in de activiteit. Iedereen in de activiteit, inclusief docenten, kan het lezen en beluisteren.",
+    "activityCallSaving": "Je gesprek opslaan en je doelen controleren",
+    "activityCallStillSaving": "Je gesprek wordt nog steeds opgeslagen. Je kunt weggaan; het wordt vanzelf voltooid.",
+    "activityCallPartner": "Bellen",
+    "activityCallAgain": "Opnieuw bellen",
+    "activityCallAFriend": "Bel een vriend",
+    "activityCallImDone": "Ik ben klaar",
+    "activityCallPangeaBot": "Bel Pangea Bot",
+    "botCallSayHello": "Zeg hallo om te beginnen",
+    "botCallShowCaptions": "Ondertiteling",
+    "botCallHideCaptions": "Ondertiteling verbergen",
+    "botCallRepeat": "Zeg dat nog eens",
+    "botCallRepeatTooltip": "Pangea Bot herhaalt zijn laatste zin, langzamer",
+    "botCallHint": "Hint",
+    "botCallHintTooltip": "Toon een zin die je hierna zou kunnen zeggen",
+    "botCallHintHeading": "Je zou kunnen zeggen",
+    "activityCallCoursemates": "Klasgenoten",
+    "callTimeLeft": "{time} over",
+    "botCallDailyCap": "Je hebt de 3 botgesprekken van vandaag gebruikt. Probeer het morgen opnieuw, of bel een vriend.",
+    "botCallNotThisActivity": "Deze activiteit kan niet met de bot worden gespeeld.",
+    "botCallUnavailable": "De bot kan nu geen gesprekken aannemen. Probeer het snel opnieuw.",
+    "activityCallNotScoredTitle": "Je spraak wordt niet beoordeeld",
+    "activityCallNotScoredMessage": "Het beoordelen van wat je zegt tijdens een gesprek vereist Pro. Je kunt nog steeds bellen en spelen.",
+    "activityCallAnyway": "Toch bellen",
+    "activityCallNotReachable": "Ze kunnen nog niet worden gebeld. Probeer het opnieuw zodra ze de app openen.",
+    "activityCallNoFriends": "Nog geen contacten om te bellen. Begin eerst een gesprek met iemand.",
+    "playLevelEasyDescription": "Tekst- en spraakberichten met vertaal-, grammatica- en woordhulp.",
+    "playLevelMediumDescription": "Tekst- en spraakberichten met alleen woordhulp.",
+    "playLevelHardDescription": "Realtime spraakoproepen.",
+    "tutorialSequenceTitlePlayLevels": "Een niveau kiezen",
+    "tutorialPlayLevels": "Verdien meer XP op hogere moeilijkheidsgraden.",
+    "proFeatureListening": "Luisteroefeningen en uitspraakgidsen",
+    "proFeatureSpeaking": "Authentieke spreekvaardigheidsoefeningen",
+    "proFeatureVoiceCalls": "Realtime AI-spraakoproepen",
+    "proFeatureTranslationGrammar": "Interactieve vertaling en grammatica-hulp",
+    "leaveThisActivity": "Deze activiteit verlaten?"
 }

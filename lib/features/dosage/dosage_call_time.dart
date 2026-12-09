@@ -22,7 +22,8 @@ class DosageCallTime {
   /// call reported twice, is one row. See [idFor].
   final String callId;
 
-  /// The direct chat the call happened in.
+  /// The direct chat the call happened in, or the activity session it was
+  /// played for.
   final String roomId;
 
   /// The learner's own connected time, in milliseconds.

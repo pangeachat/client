@@ -7,12 +7,14 @@ import 'package:livekit_client/livekit_client.dart' as lk;
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/features/subscription/widgets/unlock_button.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/extensions/localized_display_name_extension.dart';
 import 'package:fluffychat/routes/chat/calls/active_call.dart';
 import 'package:fluffychat/routes/chat/calls/call_media.dart';
 import 'package:fluffychat/routes/chat/calls/call_ownership.dart';
 import 'package:fluffychat/routes/chat/calls/call_service.dart';
 import 'package:fluffychat/routes/chat/calls/call_session.dart';
 import 'package:fluffychat/routes/chat/calls/call_token_repo.dart';
+import 'package:fluffychat/routes/chat/calls/shell_call.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -27,7 +29,22 @@ import 'package:fluffychat/widgets/matrix.dart';
 class CallPanel extends StatefulWidget {
   final CallSession session;
 
-  const CallPanel({required this.session, super.key});
+  /// How far below the panel's top its face-and-name content starts, clear of
+  /// a header floating over the panel (an activity's goal header). The panel
+  /// still fills its space edge to edge; the controls stay at the bottom, and
+  /// a short space scrolls the content rather than dropping any of it.
+  final double contentTopInset;
+
+  /// Whether an activity call's panel offers Minimize: only where minimizing
+  /// docks the call under the activity's goals ([ChatCallHost.docksUnderGoals]).
+  final bool canMinimize;
+
+  const CallPanel({
+    required this.session,
+    this.contentTopInset = 0,
+    this.canMinimize = false,
+    super.key,
+  });
 
   @override
   State<CallPanel> createState() => _CallPanelState();
@@ -61,106 +78,143 @@ class _CallPanelState extends State<CallPanel> {
     return Semantics(
       container: true,
       hitTestBehavior: ui.SemanticsHitTestBehavior.opaque,
-      child: ListenableBuilder(
-        listenable: session,
-        builder: (context, _) {
-          if (session.showingSummary) return _summary(context, l10n, theme);
-          final layout = CallVideoLayout.from(session.videoFeeds());
-          // Live video anywhere puts the panel in its video layout; when every
-          // camera is off -- or none was ever on -- it is the voice panel, the
-          // same face-and-name screen a call that never turned a camera on
-          // shows. A camera switched off mid-call lands there, not on a frozen
-          // last frame (#8795).
-          final hasVideo = layout.hasVideo;
-          return Material(
-            // Its own dark surface: every calling product darkens the call
-            // area, and a flat container colour reads as an unfinished page.
-            color: const Color(0xFF14131A),
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                if (hasVideo) _videoLayer(layout) else _voiceBackdrop(theme),
-                SafeArea(
-                  child: Column(
-                    children: [
-                      _topBar(l10n),
-                      Expanded(
-                        child: hasVideo
-                            ? const SizedBox.shrink()
-                            // Scrollable so a short pane shrinks the panel
-                            // rather than pushing the controls off the bottom.
-                            : Center(
-                                child: SingleChildScrollView(
-                                  child: _peerPanel(context, l10n, theme),
-                                ),
+      child: _belowHeader(
+        context,
+        ListenableBuilder(
+          listenable: session,
+          builder: (context, _) {
+            if (session.showingSummary) return _summary(context, l10n, theme);
+            final layout = CallVideoLayout.from(session.videoFeeds());
+            // Live video anywhere puts the panel in its video layout; when every
+            // camera is off -- or none was ever on -- it is the voice panel, the
+            // same face-and-name screen a call that never turned a camera on
+            // shows. A camera switched off mid-call lands there, not on a frozen
+            // last frame (#8795).
+            final hasVideo = layout.hasVideo;
+            return Material(
+              // Its own dark surface: every calling product darkens the call
+              // area, and a flat container colour reads as an unfinished page.
+              color: const Color(0xFF14131A),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  if (hasVideo) _videoLayer(layout) else _voiceBackdrop(theme),
+                  SafeArea(
+                    child: Column(
+                      children: [
+                        // #Pangea
+                        // A call played for an activity lives on its
+                        // activity's screen: the learner can neither minimize
+                        // it to a tile over the session nor make it full
+                        // screen. Only when the app itself has put it full
+                        // screen is the way back out shown. The row keeps its
+                        // height so the panel lays out as before.
+                        if (session.activityRoomId == null)
+                          _topBar(l10n)
+                        else if (session.fullscreen)
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: _fullscreenButton(l10n),
+                          )
+                        else
+                          const SizedBox(height: kMinInteractiveDimension),
+                        // Pangea#
+                        Expanded(
+                          child: hasVideo
+                              ? const SizedBox.shrink()
+                              // A short pane takes its space from the avatar,
+                              // never from the name or the timer, and never
+                              // pushes the controls off the bottom.
+                              : _peerPanel(context, l10n, theme),
+                        ),
+                        if (hasVideo)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: Text(
+                              callStatusLine(l10n, session),
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: Colors.white70,
                               ),
-                      ),
-                      if (hasVideo)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 8),
-                          child: Text(
-                            callStatusLine(l10n, session),
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: Colors.white70,
                             ),
                           ),
-                        ),
-                      if (!session.isFailed)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 24),
-                          child: Column(
-                            children: [
-                              // Says what happens to the words (transcribed,
-                              // saved, readable by both), not only that they
-                              // are counted: knowing that is what makes
-                              // capturing the other speaker's audio legitimate
-                              // (voice-video-calls.instructions.md, "Recording").
-                              Text(
-                                l10n.callTranscriptSharedNotice,
-                                textAlign: TextAlign.center,
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                  color: Colors.white38,
-                                ),
-                              ),
-                              // Task 4 (#8792): an unsubscribed local user gets
-                              // a way to unlock the whole-call transcript
-                              // right where the notice tells them this call is
-                              // being saved, rather than only discovering the
-                              // gate later inside the transcript reader.
-                              // Read live, never cached -- the same "checked
-                              // at read time" rule the reader's own paywall
-                              // follows.
-                              if (!MatrixState
-                                  .pangeaController
-                                  .subscriptionController
-                                  .showSubscriptionGatedContent) ...[
-                                const SizedBox(height: 8),
-                                UnlockButton(
-                                  label: l10n
-                                      .callTranscriptSubscribeForTranscription,
-                                  fontSize: 13,
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 16,
-                                    vertical: 8,
+                        if (!session.isFailed)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 24),
+                            child: Column(
+                              children: [
+                                // Says what happens to the words (transcribed,
+                                // saved, readable by both), not only that they
+                                // are counted: knowing that is what makes
+                                // capturing the other speaker's audio legitimate
+                                // (voice-video-calls.instructions.md, "Recording").
+                                Text(
+                                  // A call played for an activity is saved in
+                                  // the activity too, where everyone in it,
+                                  // teachers included, can read and hear it.
+                                  session.activityRoomId != null
+                                      ? l10n.activityCallRecordingNotice
+                                      : l10n.callTranscriptSharedNotice,
+                                  textAlign: TextAlign.center,
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    color: Colors.white38,
                                   ),
                                 ),
+                                // Task 4 (#8792): an unsubscribed local user gets
+                                // a way to unlock the whole-call transcript
+                                // right where the notice tells them this call is
+                                // being saved, rather than only discovering the
+                                // gate later inside the transcript reader.
+                                // Read live, never cached -- the same "checked
+                                // at read time" rule the reader's own paywall
+                                // follows.
+                                if (!MatrixState
+                                    .pangeaController
+                                    .subscriptionController
+                                    .showSubscriptionGatedContent) ...[
+                                  const SizedBox(height: 8),
+                                  UnlockButton(
+                                    label: l10n
+                                        .callTranscriptSubscribeForTranscription,
+                                    fontSize: 13,
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 16,
+                                      vertical: 8,
+                                    ),
+                                  ),
+                                ],
                               ],
-                            ],
+                            ),
                           ),
-                        ),
-                      _ownershipBanner(l10n, theme),
-                      if (session.isFailed)
-                        _failedControls(l10n)
-                      else
-                        _controls(l10n),
-                    ],
+                        _ownershipBanner(l10n, theme),
+                        if (session.isFailed)
+                          _failedControls(l10n)
+                        else
+                          _controls(l10n),
+                      ],
+                    ),
                   ),
-                ),
-              ],
-            ),
-          );
-        },
+                ],
+              ),
+            );
+          },
+        ),
       ),
+    );
+  }
+
+  /// Everything the panel shows (live call, ringing, the ended or declined
+  /// summary, an error) starts below a header floating over it
+  /// ([CallPanel.contentTopInset]), corner controls included: every state
+  /// keeps its content in a SafeArea, so the inset is given once, as top
+  /// padding. The backgrounds still fill the panel edge to edge.
+  Widget _belowHeader(BuildContext context, Widget child) {
+    final inset = widget.contentTopInset;
+    if (inset <= 0) return child;
+    final media = MediaQuery.of(context);
+    if (media.padding.top >= inset) return child;
+    return MediaQuery(
+      data: media.copyWith(padding: media.padding.copyWith(top: inset)),
+      child: child,
     );
   }
 
@@ -283,40 +337,67 @@ class _CallPanelState extends State<CallPanel> {
         icon: const Icon(Icons.expand_more, color: Colors.white),
         onPressed: session.minimize,
       ),
-      _OverlayFreeIconButton(
-        label: session.fullscreen
-            ? l10n.callExitFullscreen
-            : l10n.callFullscreen,
-        icon: Icon(
-          session.fullscreen ? Icons.fullscreen_exit : Icons.fullscreen,
-          color: Colors.white,
-        ),
-        onPressed: session.toggleFullscreen,
-      ),
+      _fullscreenButton(l10n),
     ],
   );
 
+  Widget _fullscreenButton(L10n l10n) => _OverlayFreeIconButton(
+    label: session.fullscreen ? l10n.callExitFullscreen : l10n.callFullscreen,
+    icon: Icon(
+      session.fullscreen ? Icons.fullscreen_exit : Icons.fullscreen,
+      color: Colors.white,
+    ),
+    onPressed: session.toggleFullscreen,
+  );
+
+  static const double _fullAvatar = 108;
+  static const double _minAvatar = 40;
+  static const double _avatarGap = 20;
+
   Widget _peerPanel(BuildContext context, L10n l10n, ThemeData theme) {
     final peer = session.peer;
+    // The avatar is the one flexible part: it takes what height is left after
+    // the name and the status line, up to its full size, shrinking first and
+    // leaving altogether when too little is left to read as a face.
     return Column(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Avatar(
-              mxContent: peer?.avatarUrl,
-              name:
-                  peer?.calcDisplayname() ??
-                  session.room.getLocalizedDisplayname(),
-              size: 108,
-              showPresence: false,
-            ),
-            if (session.peerMuted)
-              Positioned(right: -2, bottom: -2, child: _MuteBadge()),
-          ],
+        Flexible(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final room = constraints.maxHeight - _avatarGap;
+              if (room < _minAvatar) return const SizedBox.shrink();
+              final size = room < _fullAvatar ? room : _fullAvatar;
+              return Padding(
+                padding: const EdgeInsets.only(bottom: _avatarGap),
+                child: SizedBox.square(
+                  dimension: size,
+                  child: FittedBox(
+                    child: Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        Avatar(
+                          mxContent: peer?.avatarUrl,
+                          name:
+                              peer?.calcDisplayname() ??
+                              session.room.getLocalizedDisplayname(),
+                          size: _fullAvatar,
+                          showPresence: false,
+                        ),
+                        if (session.peerMuted)
+                          Positioned(
+                            right: -2,
+                            bottom: -2,
+                            child: _MuteBadge(),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
         ),
-        const SizedBox(height: 20),
         Text(
           peer?.calcDisplayname() ?? session.room.getLocalizedDisplayname(),
           style: theme.textTheme.headlineSmall?.copyWith(
@@ -355,13 +436,18 @@ class _CallPanelState extends State<CallPanel> {
       // with no live camera shows their avatar here, not a frozen frame.
       _slotTile(layout.peer, isLocal: false),
       if (session.peerMuted)
-        const Positioned(left: 14, top: 72, child: _MuteBadge()),
+        Positioned(
+          left: 14,
+          top: 72 + widget.contentTopInset,
+          child: const _MuteBadge(),
+        ),
       // This device's inset, shown only once it has published a camera of its
       // own -- its video while on, its avatar the moment it is switched off.
       if (layout.self != null)
         Positioned(
           right: 16,
-          top: 72,
+          // Below a header floating over the panel, like the rest of it.
+          top: 72 + widget.contentTopInset,
           width: 108,
           height: 160,
           child: ClipRRect(
@@ -394,37 +480,58 @@ class _CallPanelState extends State<CallPanel> {
   Widget _controls(L10n l10n) {
     final live =
         session.stage == CallStage.connected && !session.isReconnecting;
+    final mute = CallButton(
+      icon: session.muted ? Icons.mic_off : Icons.mic,
+      label: session.muted ? l10n.callUnmute : l10n.callMute,
+      background: Colors.white.withValues(alpha: 0.14),
+      foreground: Colors.white,
+      onPressed: (live && !session.mediaHeld) ? session.toggleMute : null,
+    );
+    final hangUp = CallButton(
+      icon: Icons.call_end,
+      label: l10n.callHangUp,
+      background: const Color(0xFFD32F2F),
+      foreground: Colors.white,
+      large: true,
+      onPressed: session.endCall,
+    );
+    final camera = CallButton(
+      icon: session.cameraOn ? Icons.videocam : Icons.videocam_off,
+      label: session.cameraOn ? l10n.callCameraOff : l10n.callCameraOn,
+      background: Colors.white.withValues(alpha: 0.14),
+      foreground: Colors.white,
+      onPressed: (live && !session.mediaHeld) ? session.toggleCamera : null,
+    );
+    // #Pangea
+    // A call played for an activity is minimized from here, to the tile
+    // under the activity's goals, so the learner can see the activity and
+    // its vocabulary while they talk. Never while the app holds it full
+    // screen, and only where minimizing shows the session with the call
+    // docked under its goals ([CallPanel.canMinimize]).
+    final inActivity = session.activityRoomId != null;
+    final minimize = inActivity && !session.fullscreen && widget.canMinimize
+        ? CallButton(
+            icon: Icons.expand_more,
+            label: l10n.callMinimize,
+            background: Colors.white.withValues(alpha: 0.14),
+            foreground: Colors.white,
+            onPressed: session.minimize,
+          )
+        : null;
+    // One order for every call in the app, a direct chat's, an activity's
+    // with a friend or with Pangea Bot, and the one WhatsApp and Discord
+    // use: the extras first, then mute, and the red button last.
+    final buttons = [?minimize, camera, mute, hangUp];
+    // Pangea#
     return Padding(
       padding: const EdgeInsets.only(bottom: 28, top: 16),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          _CallButton(
-            icon: session.muted ? Icons.mic_off : Icons.mic,
-            label: session.muted ? l10n.callUnmute : l10n.callMute,
-            background: Colors.white.withValues(alpha: 0.14),
-            foreground: Colors.white,
-            onPressed: (live && !session.mediaHeld) ? session.toggleMute : null,
-          ),
-          const SizedBox(width: 22),
-          _CallButton(
-            icon: Icons.call_end,
-            label: l10n.callHangUp,
-            background: const Color(0xFFD32F2F),
-            foreground: Colors.white,
-            large: true,
-            onPressed: session.endCall,
-          ),
-          const SizedBox(width: 22),
-          _CallButton(
-            icon: session.cameraOn ? Icons.videocam : Icons.videocam_off,
-            label: session.cameraOn ? l10n.callCameraOff : l10n.callCameraOn,
-            background: Colors.white.withValues(alpha: 0.14),
-            foreground: Colors.white,
-            onPressed: (live && !session.mediaHeld)
-                ? session.toggleCamera
-                : null,
-          ),
+          for (final (index, button) in buttons.indexed) ...[
+            if (index > 0) const SizedBox(width: 22),
+            button,
+          ],
         ],
       ),
     );
@@ -493,7 +600,7 @@ class _CallPanelState extends State<CallPanel> {
   /// error indistinguishable from a crash — until the user dismisses it.
   Widget _failedControls(L10n l10n) => Padding(
     padding: const EdgeInsets.only(bottom: 28, top: 16),
-    child: _CallButton(
+    child: CallButton(
       icon: Icons.close,
       label: l10n.close,
       background: Colors.white.withValues(alpha: 0.14),
@@ -551,6 +658,11 @@ String callStatusLine(L10n l10n, CallSession session) {
       return session.placedCall ? l10n.callRinging : l10n.callConnecting;
     case CallStage.connected:
       if (!session.hadPeer) return l10n.callRinging;
+      // An activity call's last minute shows the time left before its cap.
+      final left = session.activityTimeLeft;
+      if (left != null && left <= const Duration(minutes: 1)) {
+        return l10n.callTimeLeft(formatCallDuration(left));
+      }
       return formatCallDuration(_elapsed(session));
     case CallStage.failed:
       return callFailureLine(
@@ -626,20 +738,32 @@ String formatCallDuration(Duration d) {
 /// pane while its room is open; floating (via the global host) when the user
 /// has navigated elsewhere.
 class CallMiniTile extends StatelessWidget {
-  final CallSession session;
+  /// The live call, a friend call or one with Pangea Bot.
+  final ShellCall call;
 
   /// What tapping the tile body does — expand in place (in the chat) or
   /// navigate back to the call's room first (global).
   final VoidCallback onOpen;
 
-  const CallMiniTile({required this.session, required this.onOpen, super.key});
+  CallMiniTile({required CallSession session, required this.onOpen, super.key})
+    : call = CallSessionShell(session);
+
+  const CallMiniTile.shell({
+    required this.call,
+    required this.onOpen,
+    super.key,
+  });
+
+  /// Pangea Bot goes by its own name here as everywhere else in the app.
+  String _name(L10n l10n) =>
+      localizedPangeaUserName(call.userId, l10n) ?? call.name;
 
   @override
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
     final theme = Theme.of(context);
     return ListenableBuilder(
-      listenable: session,
+      listenable: call,
       // The tile floats over the app, so it has to WIN the clicks it covers.
       // On web with the semantics tree on (staging forces it via
       // ENABLE_SEMANTICS) a click is dispatched by the `flt-semantics` DOM
@@ -684,10 +808,9 @@ class CallMiniTile extends StatelessWidget {
                 child: Row(
                   children: [
                     Avatar(
-                      mxContent: session.peer?.avatarUrl,
-                      name:
-                          session.peer?.calcDisplayname() ??
-                          session.room.getLocalizedDisplayname(),
+                      mxContent: call.avatarUrl,
+                      name: _name(l10n),
+                      userId: call.userId,
                       size: 32,
                       showPresence: false,
                     ),
@@ -698,8 +821,7 @@ class CallMiniTile extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            session.peer?.calcDisplayname() ??
-                                session.room.getLocalizedDisplayname(),
+                            _name(l10n),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.bodyMedium?.copyWith(
@@ -708,7 +830,7 @@ class CallMiniTile extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            callStatusLine(l10n, session),
+                            call.statusLine(l10n),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.bodySmall?.copyWith(
@@ -720,7 +842,7 @@ class CallMiniTile extends StatelessWidget {
                     ),
                     const SizedBox(width: 6),
                     Semantics(
-                      label: session.muted ? l10n.callUnmute : l10n.callMute,
+                      label: call.muted ? l10n.callUnmute : l10n.callMute,
                       button: true,
                       // a11y-ignore: the name is on the Semantics above. This
                       // tile also renders from GlobalCallTile, which sits above
@@ -731,16 +853,11 @@ class CallMiniTile extends StatelessWidget {
                         // a11y-ignore: named by the Semantics above
                         visualDensity: VisualDensity.compact,
                         icon: Icon(
-                          session.muted ? Icons.mic_off : Icons.mic,
+                          call.muted ? Icons.mic_off : Icons.mic,
                           size: 20,
                           color: Colors.white,
                         ),
-                        onPressed:
-                            session.stage == CallStage.connected &&
-                                !session.isReconnecting &&
-                                !session.mediaHeld
-                            ? session.toggleMute
-                            : null,
+                        onPressed: call.canToggleMute ? call.toggleMute : null,
                       ),
                     ),
                     Semantics(
@@ -756,9 +873,7 @@ class CallMiniTile extends StatelessWidget {
                           size: 20,
                           color: Color(0xFFEF5350),
                         ),
-                        onPressed: session.isFailed
-                            ? session.dismissFailed
-                            : session.endCall,
+                        onPressed: call.hangUp,
                       ),
                     ),
                   ],
@@ -773,7 +888,7 @@ class CallMiniTile extends StatelessWidget {
 }
 
 /// A round call control with its name under it.
-class _CallButton extends StatelessWidget {
+class CallButton extends StatelessWidget {
   final IconData icon;
   final String label;
   final Color background;
@@ -781,7 +896,8 @@ class _CallButton extends StatelessWidget {
   final bool large;
   final VoidCallback? onPressed;
 
-  const _CallButton({
+  const CallButton({
+    super.key,
     required this.icon,
     required this.label,
     required this.background,

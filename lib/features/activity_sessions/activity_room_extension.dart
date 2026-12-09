@@ -5,6 +5,7 @@ import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_constants.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
@@ -77,6 +78,15 @@ extension ActivityRoomExtension on Room {
             PangeaEventTypes.activityPlan,
           )?.content[ActivitySessionConstants.versionId]
           as String?;
+
+  /// How this session is played, as its starter chose (`play_level` on the
+  /// `pangea.activity_plan` state event). Absent or unknown reads as easy, so
+  /// every room that is not an activity session reads as easy too.
+  PlayLevel get playLevel => PlayLevel.fromValue(
+    getState(
+      PangeaEventTypes.activityPlan,
+    )?.content[ActivitySessionConstants.playLevel],
+  );
 
   /// The course-space id this session pinned at creation (the `source_course_id`
   /// on the `pangea.activity_plan` state event), or null when it was launched

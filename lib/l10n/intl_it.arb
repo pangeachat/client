@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-08 17:30:08.032951",
+    "@@last_modified": "2026-12-09 10:23:42.671991",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -8935,28 +8935,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Strumenti di pronuncia",
-    "audioTranscription": "Trascrizione audio AI",
-    "visualLearnerSupport": "Supporto per apprendenti visivi",
-    "instantWritingTranslation": "Traduzione istantanea della scrittura",
     "personalizedPracticeExercises": "Esercizi di pratica personalizzati",
     "vocabularyFlashcards": "Flashcard di vocabolario",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10112,5 +10092,52 @@
     "protectedRefusedTheirMessages": "I messaggi sono disattivati per questa persona.",
     "protectedRefusedTheirCalls": "Le chiamate sono disattivate per questa persona.",
     "protectedRefusedTheirCourseChats": "Le chat e le sessioni del corso sono disattivate per questa persona.",
-    "protectedRefusedTheirCourses": "L'iscrizione ad altri corsi è disattivata per questa persona."
+    "protectedRefusedTheirCourses": "L'iscrizione ad altri corsi è disattivata per questa persona.",
+    "callTranscriptReasonNotCarrier": "La chiamata di {name} è stata registrata su un altro dei suoi dispositivi, non su questo, quindi non è stata generata alcuna trascrizione da questo dispositivo.",
+    "callTranscriptReasonTapFailed": "Il dispositivo di {name} non è riuscito a registrare il proprio audio durante questa chiamata, quindi nulla di ciò che ha detto è stato trascritto.",
+    "callTranscriptReasonTapFailedPartial": "Il dispositivo di {name} ha smesso di registrare il proprio audio a metà della chiamata, quindi il resto di ciò che ha detto è mancante.",
+    "callTranscriptReasonRecoveredPartial": "L'app si è chiusa sul dispositivo di {name} durante la chiamata. Qui è presente solo ciò che è stato salvato prima della chiusura.",
+    "playLevelTitle": "Come vuoi giocare?",
+    "playLevelEasy": "Facile",
+    "playLevelMedium": "Medio",
+    "playLevelHard": "Difficile",
+    "activityCallFull": "Questa attività è già piena, quindi la chiamata è stata rifiutata.",
+    "activityCallJoinFailed": "L'attività per questa chiamata non è stata aperta, quindi la chiamata è stata rifiutata.",
+    "activityCallIncoming": "Attività: {title}",
+    "activityCallRecordingNotice": "Questa chiamata viene trascritta e salvata nell'attività. Tutti i partecipanti all'attività, inclusi gli insegnanti, possono leggerla e ascoltarla.",
+    "activityCallSaving": "Salvataggio della chiamata e verifica dei tuoi obiettivi",
+    "activityCallStillSaving": "La tua chiamata è ancora in fase di salvataggio. Puoi uscire; finirà da sola.",
+    "activityCallPartner": "Chiama",
+    "activityCallAgain": "Chiama di nuovo",
+    "activityCallAFriend": "Chiama un amico",
+    "activityCallImDone": "Ho finito",
+    "activityCallPangeaBot": "Chiama Pangea Bot",
+    "botCallSayHello": "Saluta per iniziare",
+    "botCallShowCaptions": "Sottotitoli",
+    "botCallHideCaptions": "Nascondi sottotitoli",
+    "botCallRepeat": "Ripeti",
+    "botCallRepeatTooltip": "Pangea Bot ripete la sua ultima frase, più lentamente",
+    "botCallHint": "Suggerimento",
+    "botCallHintTooltip": "Mostra una frase che potresti dire dopo",
+    "botCallHintHeading": "Potresti dire",
+    "activityCallCoursemates": "Compagni di corso",
+    "callTimeLeft": "{time} rimanente",
+    "botCallDailyCap": "Hai usato le 3 chiamate bot di oggi. Riprova domani o chiama un amico.",
+    "botCallNotThisActivity": "Questa attività non può essere giocata con il bot.",
+    "botCallUnavailable": "Il bot non può ricevere chiamate in questo momento. Riprova presto.",
+    "activityCallNotScoredTitle": "Il tuo parlato non verrà valutato",
+    "activityCallNotScoredMessage": "La valutazione del tuo parlato in una chiamata richiede Pro. Puoi comunque chiamare e giocare.",
+    "activityCallAnyway": "Chiama comunque",
+    "activityCallNotReachable": "Non possono essere chiamati ancora. Riprova una volta che aprono l'app.",
+    "activityCallNoFriends": "Nessun contatto da chiamare ancora. Inizia prima una conversazione con qualcuno.",
+    "playLevelEasyDescription": "Messaggi di testo e vocali con traduzione, grammatica e aiuto per le parole.",
+    "playLevelMediumDescription": "Messaggi di testo e vocali con solo aiuto per le parole.",
+    "playLevelHardDescription": "Chiamate vocali in tempo reale.",
+    "tutorialSequenceTitlePlayLevels": "Scegliere un livello",
+    "tutorialPlayLevels": "Guadagna più XP a livelli di difficoltà più alti.",
+    "proFeatureListening": "Pratica di ascolto e guide alla pronuncia",
+    "proFeatureSpeaking": "Autentica pratica di conversazione",
+    "proFeatureVoiceCalls": "Chiamate vocali AI in tempo reale",
+    "proFeatureTranslationGrammar": "Traduzione interattiva e aiuto grammaticale",
+    "leaveThisActivity": "Vuoi lasciare questa attività?"
 }

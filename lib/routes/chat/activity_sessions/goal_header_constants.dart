@@ -32,6 +32,11 @@ class GoalHeaderConstants {
   static double topPadding(BuildContext context) =>
       FluffyThemes.isColumnMode(context) ? 14.0 : 8.0;
 
+  /// How far content under the floating goal header starts below the top of
+  /// the chat pane, so its first content is clear of the collapsed header:
+  /// the timeline's top spacer, and the call panel hosted in an activity.
+  static const double contentClearance = 170.0;
+
   /// Max height of the scrolling portion of the goal list (the goals below the
   /// pinned top row). Sized to hold ~3 two-line rows, so a 4-goal list — one
   /// pinned plus three here — never scrolls however long each goal is.

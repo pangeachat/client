@@ -3,8 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/calls/call_record.dart';
+import 'package:fluffychat/routes/chat/calls/session_call_card.dart';
+import 'package:fluffychat/routes/chat/calls/session_call_view.dart';
 import 'package:fluffychat/routes/chat/calls/transcript_view.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
@@ -564,7 +567,23 @@ class CallTimelineEvent extends StatelessWidget {
   void _openTranscript(BuildContext context) {
     final key = _callKey;
     if (key == null) return;
-    showCallTranscript(context, room: event.room, callKey: key);
+    // In an activity session the call opens where it was recorded, the
+    // participants' direct chat, as its DM card opens it.
+    final room = !event.room.isActivitySession
+        ? event.room
+        : sessionCallDm(event.room, key, timeline?.events ?? const []);
+    if (room == null) {
+      // Someone not on the call (a teacher), and every call with Pangea Bot:
+      // the call read from its copies in the session.
+      showSessionCall(
+        context,
+        session: event.room,
+        callKey: key,
+        events: timeline?.events ?? const [],
+      );
+      return;
+    }
+    showCallTranscript(context, room: room, callKey: key);
   }
 
   IconData _icon(bool missed) {

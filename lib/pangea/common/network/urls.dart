@@ -149,6 +149,14 @@ class PApiUrls {
   /// `POST /choreo/orchestrate/goal_claim` — a learner ending an activity
   /// with goals unmarked says they finished them all. Recorded for the team;
   /// no diamond or XP changes (pangeachat/client#9881).
+  /// `POST /choreo/activity/bot-call`: a live voice call with the bot,
+  /// negotiated through choreo (activities-by-call phase 3).
+  static String activityBotCall = "${PApiUrls._choreoRoute}/activity/bot-call";
+
+  /// `POST /choreo/activity/bot-call/usage`: what an ended bot call used.
+  static String activityBotCallUsage =
+      "${PApiUrls._choreoRoute}/activity/bot-call/usage";
+
   static String orchestratorGoalClaim =
       "${PApiUrls._choreoRoute}/orchestrate/goal_claim";
 
