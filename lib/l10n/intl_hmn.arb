@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-09 10:23:42.135208",
+    "@@last_modified": "2026-12-09 14:46:44.819699",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "Kev xyaum hais lus tiag tiag",
     "proFeatureVoiceCalls": "Hu xov tooj AI tiag tiag",
     "proFeatureTranslationGrammar": "Kev txhais lus sib tham thiab pab txog kev sau ntawv",
-    "leaveThisActivity": "Tso qhov kev ua no tseg?"
+    "leaveThisActivity": "Tso qhov kev ua no tseg?",
+    "subscriptionFreeUntilNoCard": "Pub dawb txog rau {date}. Tsis muaj daim npav nyob hauv, yog li koj txoj kev npaj yuav xaus rau hnub ntawd.",
+    "subscriptionNoCardEndsOn": "Tsis muaj daim npav nyob hauv, yog li koj txoj kev npaj yuav xaus rau {date}.",
+    "subscriptionFullPriceFrom": "Tus nqi tag nrho ({price}) txij {date}",
+    "subscriptionFullPriceFromDate": "Tus nqi tag nrho txij {date}",
+    "addACard": "Ntxiv daim npav",
+    "fullPriceStruck": "Tus nqi tag nrho {price}"
 }

@@ -1245,7 +1245,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-09 10:23:47.476538",
+    "@@last_modified": "2026-12-09 14:46:53.164616",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -11020,5 +11020,11 @@
     "proFeatureSpeaking": "地道口語練習",
     "proFeatureVoiceCalls": "實時AI語音通話",
     "proFeatureTranslationGrammar": "互動翻譯同語法幫助",
-    "leaveThisActivity": "要離開此活動嗎？"
+    "leaveThisActivity": "要離開此活動嗎？",
+    "subscriptionFreeUntilNoCard": "免費至 {date}。未有信用卡資料，您的訂閱將於該日結束。",
+    "subscriptionNoCardEndsOn": "未有信用卡資料，您的訂閱將於 {date} 結束。",
+    "subscriptionFullPriceFrom": "由 {date} 起全價 ({price})",
+    "subscriptionFullPriceFromDate": "由 {date} 起全價",
+    "addACard": "新增信用卡",
+    "fullPriceStruck": "全價 {price}"
 }

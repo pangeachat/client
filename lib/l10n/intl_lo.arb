@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-09 10:23:43.618463",
+    "@@last_modified": "2026-12-09 14:46:47.488322",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "ການຝຶກເວົ້າແບບຕົ້ນສະບັບ",
     "proFeatureVoiceCalls": "ການໂທດ້ວຍສຽງ AI ແບບສົດໆ",
     "proFeatureTranslationGrammar": "ການແປພາສາແບບໂຕ້ຕອບ ແລະ ການຊ່ວຍເຫຼືອດ້ານໄວຍາກອນ",
-    "leaveThisActivity": "ອອກຈາກກິດຈະກຳນີ້ບໍ?"
+    "leaveThisActivity": "ອອກຈາກກິດຈະກຳນີ້ບໍ?",
+    "subscriptionFreeUntilNoCard": "ຟຣີຈົນເຖິງ {date}. ບໍ່ມີບັດໃນລະບົບ, ສະນັ້ນແຜນຂອງທ່ານຈະສິ້ນສຸດລົງໃນເວລານັ້ນ.",
+    "subscriptionNoCardEndsOn": "ບໍ່ມີບັດໃນລະບົບ, ສະນັ້ນແຜນຂອງທ່ານຈະສິ້ນສຸດລົງໃນວັນທີ {date}.",
+    "subscriptionFullPriceFrom": "ລາຄາເຕັມ ({price}) ຕັ້ງແຕ່ວັນທີ {date}",
+    "subscriptionFullPriceFromDate": "ລາຄາເຕັມຕັ້ງແຕ່ວັນທີ {date}",
+    "addACard": "ເພີ່ມບັດ",
+    "fullPriceStruck": "ລາຄາເຕັມ {price}"
 }

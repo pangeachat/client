@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-09 10:23:44.314561",
+    "@@last_modified": "2026-12-09 14:46:47.880233",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "Latihan pertuturan tulen",
     "proFeatureVoiceCalls": "Panggilan suara AI masa nyata",
     "proFeatureTranslationGrammar": "Terjemahan interaktif dan bantuan tatabahasa",
-    "leaveThisActivity": "Tinggalkan aktiviti ini?"
+    "leaveThisActivity": "Tinggalkan aktiviti ini?",
+    "subscriptionFreeUntilNoCard": "Percuma sehingga {date}. Tiada kad dalam fail, jadi pelan anda tamat pada masa itu.",
+    "subscriptionNoCardEndsOn": "Tiada kad dalam fail, jadi pelan anda tamat pada {date}.",
+    "subscriptionFullPriceFrom": "Harga penuh ({price}) dari {date}",
+    "subscriptionFullPriceFromDate": "Harga penuh dari {date}",
+    "addACard": "Tambah kad",
+    "fullPriceStruck": "Harga penuh {price}"
 }

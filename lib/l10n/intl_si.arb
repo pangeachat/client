@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-09 10:23:45.642519",
+    "@@last_modified": "2026-12-09 14:46:50.733599",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "සත්‍ය කථන පුහුණුව",
     "proFeatureVoiceCalls": "තත්‍ය කාලීන AI හඬ ඇමතුම්",
     "proFeatureTranslationGrammar": "අන්තර්ක්‍රියාකාරී පරිවර්තන සහ ව්‍යාකරණ උපකාර",
-    "leaveThisActivity": "මෙම ක්‍රියාකාරකමෙන් ඉවත් වෙනවාද?"
+    "leaveThisActivity": "මෙම ක්‍රියාකාරකමෙන් ඉවත් වෙනවාද?",
+    "subscriptionFreeUntilNoCard": "{date} දක්වා නොමිලේ. ගොනුවේ කාඩ්පතක් නොමැති බැවින්, ඔබගේ සැලැස්ම එතැනින් අවසන් වේ.",
+    "subscriptionNoCardEndsOn": "ගොනුවේ කාඩ්පතක් නොමැති බැවින්, ඔබගේ සැලැස්ම {date} දිනෙන් අවසන් වේ.",
+    "subscriptionFullPriceFrom": "{date} සිට සම්පූර්ණ මිල ({price})",
+    "subscriptionFullPriceFromDate": "{date} සිට සම්පූර්ණ මිල",
+    "addACard": "කාඩ්පතක් එක් කරන්න",
+    "fullPriceStruck": "සම්පූර්ණ මිල {price}"
 }

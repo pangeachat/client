@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-09 10:23:47.273642",
+    "@@last_modified": "2026-12-09 14:46:53.286047",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "Ìṣe sísọ̀rọ̀ gidi",
     "proFeatureVoiceCalls": "Àwọn ìpe ohùn AI ní àkókò gidi",
     "proFeatureTranslationGrammar": "Ìtumọ̀ ìbáṣepọ̀ àti ìrànlọ́wọ́ gírámà",
-    "leaveThisActivity": "Fi iṣẹ́ yìí sílẹ̀?"
+    "leaveThisActivity": "Fi iṣẹ́ yìí sílẹ̀?",
+    "subscriptionFreeUntilNoCard": "Ọfẹ titi di {date}. Ko si kaadi lori faili, nitorinaa eto rẹ pari ni akoko yẹn.",
+    "subscriptionNoCardEndsOn": "Ko si kaadi lori faili, nitorinaa eto rẹ pari ni {date}.",
+    "subscriptionFullPriceFrom": "Iye owo kikun ({price}) lati {date}",
+    "subscriptionFullPriceFromDate": "Iye owo kikun lati {date}",
+    "addACard": "Fi kaadi kun",
+    "fullPriceStruck": "Iye owo kikun {price}"
 }

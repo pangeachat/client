@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-09 10:23:42.090562",
+    "@@last_modified": "2026-12-09 14:46:44.073545",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "Hoʻomaʻamaʻa ʻōlelo maoli",
     "proFeatureVoiceCalls": "Kelepona leo AI manawa maoli",
     "proFeatureTranslationGrammar": "Unuhi launa pū a me ke kōkua kālaileo",
-    "leaveThisActivity": "Haʻalele i kēia hana?"
+    "leaveThisActivity": "Haʻalele i kēia hana?",
+    "subscriptionFreeUntilNoCard": "Noa a hiki i {date}. ʻAʻohe kāleka ma ka waihona, no laila e pau kāu hoʻolālā i ia manawa.",
+    "subscriptionNoCardEndsOn": "ʻAʻohe kāleka ma ka waihona, no laila e pau kāu hoʻolālā ma {date}.",
+    "subscriptionFullPriceFrom": "Kūʻai piha ({price}) mai {date}",
+    "subscriptionFullPriceFromDate": "Kūʻai piha mai {date}",
+    "addACard": "Hoʻohui i kahi kāleka",
+    "fullPriceStruck": "Kūʻai piha {price}"
 }

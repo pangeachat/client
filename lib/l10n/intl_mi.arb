@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-09 10:23:44.089538",
+    "@@last_modified": "2026-12-09 14:46:47.462888",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "Whakaharatau kōrero tūturu",
     "proFeatureVoiceCalls": "Waea reo AI tūturu",
     "proFeatureTranslationGrammar": "Whakawhiti reo tauwhitiwhiti me te āwhina wetereo",
-    "leaveThisActivity": "Waiho tēnei mahi?"
+    "leaveThisActivity": "Waiho tēnei mahi?",
+    "subscriptionFreeUntilNoCard": "Kore utu ā te {date}. Kāore he kāri i te kōnae, nō reira ka mutu tō mahere i taua wā.",
+    "subscriptionNoCardEndsOn": "Kāore he kāri i te kōnae, nō reira ka mutu tō mahere ā te {date}.",
+    "subscriptionFullPriceFrom": "Utu katoa ({price}) mai i te {date}",
+    "subscriptionFullPriceFromDate": "Utu katoa mai i te {date}",
+    "addACard": "Tāpiri kāri",
+    "fullPriceStruck": "Utu katoa {price}"
 }

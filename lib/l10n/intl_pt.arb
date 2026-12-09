@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:23:44.965318",
+    "@@last_modified": "2026-12-09 14:46:49.705366",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -11007,5 +11007,11 @@
     "proFeatureSpeaking": "Prática de conversação autêntica",
     "proFeatureVoiceCalls": "Chamadas de voz com IA em tempo real",
     "proFeatureTranslationGrammar": "Tradução interativa e ajuda gramatical",
-    "leaveThisActivity": "Sair desta atividade?"
+    "leaveThisActivity": "Sair desta atividade?",
+    "subscriptionFreeUntilNoCard": "Grátis até {date}. Nenhum cartão arquivado, então seu plano termina nessa data.",
+    "subscriptionNoCardEndsOn": "Nenhum cartão arquivado, então seu plano termina em {date}.",
+    "subscriptionFullPriceFrom": "Preço total ({price}) a partir de {date}",
+    "subscriptionFullPriceFromDate": "Preço total a partir de {date}",
+    "addACard": "Adicionar um cartão",
+    "fullPriceStruck": "Preço total {price}"
 }

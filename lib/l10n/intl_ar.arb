@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-09 10:23:40.207509",
+    "@@last_modified": "2026-12-09 14:46:40.912159",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10369,5 +10369,11 @@
     "proFeatureSpeaking": "تدريب أصيل على التحدث",
     "proFeatureVoiceCalls": "مكالمات صوتية بالذكاء الاصطناعي في الوقت الفعلي",
     "proFeatureTranslationGrammar": "مساعدة تفاعلية في الترجمة والقواعد",
-    "leaveThisActivity": "مغادرة هذا النشاط؟"
+    "leaveThisActivity": "مغادرة هذا النشاط؟",
+    "subscriptionFreeUntilNoCard": "مجاني حتى {date}. لا توجد بطاقة مسجلة، لذلك تنتهي خطتك في ذلك الوقت.",
+    "subscriptionNoCardEndsOn": "لا توجد بطاقة مسجلة، لذلك تنتهي خطتك في {date}.",
+    "subscriptionFullPriceFrom": "السعر الكامل ({price}) اعتبارًا من {date}",
+    "subscriptionFullPriceFromDate": "السعر الكامل اعتبارًا من {date}",
+    "addACard": "إضافة بطاقة",
+    "fullPriceStruck": "السعر الكامل {price}"
 }

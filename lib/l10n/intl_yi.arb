@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-09 10:23:47.037569",
+    "@@last_modified": "2026-12-09 14:46:53.335336",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "עכטע רעדן פּראַקטיס",
     "proFeatureVoiceCalls": "רעאַלטיים אַי קול רופן",
     "proFeatureTranslationGrammar": "ינטעראַקטיווע איבערזעצונג און גראַמאַטיק הילף",
-    "leaveThisActivity": "פֿאַרלאָזן די אַקטיוויטעט?"
+    "leaveThisActivity": "פֿאַרלאָזן די אַקטיוויטעט?",
+    "subscriptionFreeUntilNoCard": "פֿריי ביז {date}. קיין קאַרטל אויף טעקע, אַזוי דיין פּלאַן ענדיקט זיך דעמאָלט.",
+    "subscriptionNoCardEndsOn": "קיין קאַרטל אויף טעקע, אַזוי דיין פּלאַן ענדיקט זיך דעם {date}.",
+    "subscriptionFullPriceFrom": "פֿולע פּרייז ({price}) פֿון {date}",
+    "subscriptionFullPriceFromDate": "פֿולע פּרייז פֿון {date}",
+    "addACard": "לייג צו אַ קאַרטל",
+    "fullPriceStruck": "פֿולע פּרייז {price}"
 }

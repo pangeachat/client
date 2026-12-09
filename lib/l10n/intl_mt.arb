@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-09 10:23:44.289970",
+    "@@last_modified": "2026-12-09 14:46:48.306764",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "Prattika awtentika tat-taħdit",
     "proFeatureVoiceCalls": "Sejħiet bil-vuċi bl-AI f'ħin reali",
     "proFeatureTranslationGrammar": "Traduzzjoni interattiva u għajnuna fil-grammatika",
-    "leaveThisActivity": "Tħalli din l-attività?"
+    "leaveThisActivity": "Tħalli din l-attività?",
+    "subscriptionFreeUntilNoCard": "B'xejn sa {date}. M'hemmx karta rreġistrata, allura l-pjan tiegħek jintemm dakinhar.",
+    "subscriptionNoCardEndsOn": "M'hemmx karta rreġistrata, allura l-pjan tiegħek jintemm fil-{date}.",
+    "subscriptionFullPriceFrom": "Prezz sħiħ ({price}) minn {date}",
+    "subscriptionFullPriceFromDate": "Prezz sħiħ minn {date}",
+    "addACard": "Żid karta",
+    "fullPriceStruck": "Prezz sħiħ {price}"
 }

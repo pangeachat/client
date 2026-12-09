@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-09 10:23:40.247744",
+    "@@last_modified": "2026-12-09 14:46:41.065757",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "Orijinal danışıq təcrübəsi",
     "proFeatureVoiceCalls": "Real vaxt rejimində süni intellekt səsli zənglər",
     "proFeatureTranslationGrammar": "İnteraktiv tərcümə və qrammatika köməyi",
-    "leaveThisActivity": "Bu fəaliyyətdən çıxmaq istəyirsiniz?"
+    "leaveThisActivity": "Bu fəaliyyətdən çıxmaq istəyirsiniz?",
+    "subscriptionFreeUntilNoCard": "{date} tarixinədək pulsuz. Kart qeydə alınmayıb, buna görə də planınız o vaxt başa çatacaq.",
+    "subscriptionNoCardEndsOn": "Kart qeydə alınmayıb, buna görə də planınız {date} tarixində başa çatacaq.",
+    "subscriptionFullPriceFrom": "{date} tarixindən etibarən tam qiymət ({price})",
+    "subscriptionFullPriceFromDate": "{date} tarixindən etibarən tam qiymət",
+    "addACard": "Kart əlavə edin",
+    "fullPriceStruck": "Tam qiymət {price}"
 }

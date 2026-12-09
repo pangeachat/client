@@ -1919,7 +1919,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-09 10:23:42.985288",
+    "@@last_modified": "2026-12-09 14:46:45.864960",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10963,5 +10963,11 @@
     "proFeatureSpeaking": "ნამდვილი სალაპარაკო პრაქტიკა",
     "proFeatureVoiceCalls": "AI ხმოვანი ზარები რეალურ დროში",
     "proFeatureTranslationGrammar": "ინტერაქტიული თარგმანი და გრამატიკის დახმარება",
-    "leaveThisActivity": "დატოვებთ ამ აქტივობას?"
+    "leaveThisActivity": "დატოვებთ ამ აქტივობას?",
+    "subscriptionFreeUntilNoCard": "უფასოა {date}-მდე. ბარათი არ არის დამატებული, ამიტომ თქვენი გეგმა მაშინ დასრულდება.",
+    "subscriptionNoCardEndsOn": "ბარათი არ არის დამატებული, ამიტომ თქვენი გეგმა {date}-ს დასრულდება.",
+    "subscriptionFullPriceFrom": "სრული ფასი ({price}) {date}-დან",
+    "subscriptionFullPriceFromDate": "სრული ფასი {date}-დან",
+    "addACard": "ბარათის დამატება",
+    "fullPriceStruck": "სრული ფასი {price}"
 }

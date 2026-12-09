@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-09 10:23:44.205995",
+    "@@last_modified": "2026-12-09 14:46:48.179619",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "वास्तविक बोलण्याचा सराव",
     "proFeatureVoiceCalls": "रिअलटाइम एआय व्हॉइस कॉल",
     "proFeatureTranslationGrammar": "परस्परसंवादी भाषांतर आणि व्याकरण मदत",
-    "leaveThisActivity": "हा क्रियाकलाप सोडा?"
+    "leaveThisActivity": "हा क्रियाकलाप सोडा?",
+    "subscriptionFreeUntilNoCard": "{date} पर्यंत विनामूल्य. कोणतीही कार्ड माहिती नसल्यामुळे, तुमची योजना तेव्हा संपेल.",
+    "subscriptionNoCardEndsOn": "कोणतीही कार्ड माहिती नसल्यामुळे, तुमची योजना {date} रोजी संपेल.",
+    "subscriptionFullPriceFrom": "{date} पासून पूर्ण किंमत ({price})",
+    "subscriptionFullPriceFromDate": "{date} पासून पूर्ण किंमत",
+    "addACard": "कार्ड जोडा",
+    "fullPriceStruck": "पूर्ण किंमत {price}"
 }

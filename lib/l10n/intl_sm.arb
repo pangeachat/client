@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-09 10:23:45.731453",
+    "@@last_modified": "2026-12-09 14:46:51.108276",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "Fa'ata'ita'iga tautala moni",
     "proFeatureVoiceCalls": "Vala'au leo AI i le taimi moni",
     "proFeatureTranslationGrammar": "Fa'aliliuga feso'ota'i ma fesoasoani i le kalama",
-    "leaveThisActivity": "Tu'ua lenei gaioiga?"
+    "leaveThisActivity": "Tu'ua lenei gaioiga?",
+    "subscriptionFreeUntilNoCard": "Saoloto seia oo i le {date}. Leai se pepa o loo i le faila, o lea e muta ai lau fuafuaga i lena taimi.",
+    "subscriptionNoCardEndsOn": "Leai se pepa o loo i le faila, o lea e muta ai lau fuafuaga i le {date}.",
+    "subscriptionFullPriceFrom": "Tau atoa ({price}) mai le {date}",
+    "subscriptionFullPriceFromDate": "Tau atoa mai le {date}",
+    "addACard": "Faaopoopo se pepa",
+    "fullPriceStruck": "Tau atoa {price}"
 }

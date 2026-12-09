@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-09 10:23:45.806096",
+    "@@last_modified": "2026-12-09 14:46:51.173983",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "Ku celcelinta hadalka dhabta ah",
     "proFeatureVoiceCalls": "Wicitaanada codka AI ee waqtiga dhabta ah",
     "proFeatureTranslationGrammar": "Turjumaad isdhexgal ah iyo caawinta naxwaha",
-    "leaveThisActivity": "Ka bax hawshan?"
+    "leaveThisActivity": "Ka bax hawshan?",
+    "subscriptionFreeUntilNoCard": "Bilaash ilaa {date}. Ma jiro kaar diiwaan gashan, sidaa darteed qorshahaagu wuu dhammaanayaa markaas.",
+    "subscriptionNoCardEndsOn": "Ma jiro kaar diiwaan gashan, sidaa darteed qorshahaagu wuxuu dhammaanayaa {date}.",
+    "subscriptionFullPriceFrom": "Qiimo buuxa ({price}) laga bilaabo {date}",
+    "subscriptionFullPriceFromDate": "Qiimo buuxa laga bilaabo {date}",
+    "addACard": "Ku dar kaar",
+    "fullPriceStruck": "Qiimo buuxa {price}"
 }

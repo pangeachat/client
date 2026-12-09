@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:23:47.567532",
+    "@@last_modified": "2026-12-09 14:46:53.119980",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10172,5 +10172,11 @@
     "proFeatureSpeaking": "道地的口說練習",
     "proFeatureVoiceCalls": "即時 AI 語音通話",
     "proFeatureTranslationGrammar": "互動式翻譯與文法協助",
-    "leaveThisActivity": "要離開此活動嗎？"
+    "leaveThisActivity": "要離開此活動嗎？",
+    "subscriptionFreeUntilNoCard": "免費至 {date}。未登記信用卡，您的方案將於該日結束。",
+    "subscriptionNoCardEndsOn": "未登記信用卡，您的方案將於 {date} 結束。",
+    "subscriptionFullPriceFrom": "從 {date} 起恢復原價 ({price})",
+    "subscriptionFullPriceFromDate": "從 {date} 起恢復原價",
+    "addACard": "新增信用卡",
+    "fullPriceStruck": "原價 {price}"
 }

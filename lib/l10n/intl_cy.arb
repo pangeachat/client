@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-09 10:23:40.817200",
+    "@@last_modified": "2026-12-09 14:46:41.908489",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "Ymarfer siarad dilys",
     "proFeatureVoiceCalls": "Galwadau llais AI amser real",
     "proFeatureTranslationGrammar": "Cyfieithu rhyngweithiol a chymorth gramadeg",
-    "leaveThisActivity": "Gadael y gweithgaredd hwn?"
+    "leaveThisActivity": "Gadael y gweithgaredd hwn?",
+    "subscriptionFreeUntilNoCard": "Am ddim tan {date}. Dim cerdyn ar ffeil, felly daw eich cynllun i ben bryd hynny.",
+    "subscriptionNoCardEndsOn": "Dim cerdyn ar ffeil, felly daw eich cynllun i ben ar {date}.",
+    "subscriptionFullPriceFrom": "Pris llawn ({price}) o {date}",
+    "subscriptionFullPriceFromDate": "Pris llawn o {date}",
+    "addACard": "Ychwanegu cerdyn",
+    "fullPriceStruck": "Pris llawn {price}"
 }

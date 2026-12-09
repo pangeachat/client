@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-09 10:23:42.539057",
+    "@@last_modified": "2026-12-09 14:46:44.682057",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10169,5 +10169,11 @@
     "proFeatureSpeaking": "Hiteles beszédgyakorlat",
     "proFeatureVoiceCalls": "Valós idejű AI hanghívások",
     "proFeatureTranslationGrammar": "Interaktív fordítási és nyelvtani segítség",
-    "leaveThisActivity": "Elhagyja ezt a tevékenységet?"
+    "leaveThisActivity": "Elhagyja ezt a tevékenységet?",
+    "subscriptionFreeUntilNoCard": "Ingyenes {date} dátumig. Nincs kártya a rendszerben, így a csomagod akkor lejár.",
+    "subscriptionNoCardEndsOn": "Nincs kártya a rendszerben, így a csomagod {date} dátumon lejár.",
+    "subscriptionFullPriceFrom": "Teljes ár ({price}) {date} dátumtól",
+    "subscriptionFullPriceFromDate": "Teljes ár {date} dátumtól",
+    "addACard": "Kártya hozzáadása",
+    "fullPriceStruck": "Teljes ár {price}"
 }

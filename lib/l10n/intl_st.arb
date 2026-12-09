@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-09 10:23:56.255085",
+    "@@last_modified": "2026-12-09 14:46:51.516236",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "Boithuto ba nnete ba ho bua",
     "proFeatureVoiceCalls": "Ditshebeletso tsa mohala tsa AI tsa nako ya nnete",
     "proFeatureTranslationGrammar": "Phetolelo e kopanetsweng le thuso ya sebōpeho-puo",
-    "leaveThisActivity": "Tlohela mosebetsi ona?"
+    "leaveThisActivity": "Tlohela mosebetsi ona?",
+    "subscriptionFreeUntilNoCard": "Mahala ho fihlela ka la {date}. Ha ho karete e tlalehiloeng, kahoo moralo oa hau o fela ka nako eo.",
+    "subscriptionNoCardEndsOn": "Ha ho karete e tlalehiloeng, kahoo moralo oa hau o fela ka la {date}.",
+    "subscriptionFullPriceFrom": "Theko e felletseng ({price}) ho tloha ka la {date}",
+    "subscriptionFullPriceFromDate": "Theko e felletseng ho tloha ka la {date}",
+    "addACard": "Kenya karete",
+    "fullPriceStruck": "Theko e felletseng {price}"
 }

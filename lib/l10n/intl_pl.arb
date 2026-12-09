@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-09 10:23:45.012327",
+    "@@last_modified": "2026-12-09 14:46:49.532971",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10151,5 +10151,11 @@
     "proFeatureSpeaking": "Autentyczne ćwiczenia mówienia",
     "proFeatureVoiceCalls": "Rozmowy głosowe z AI w czasie rzeczywistym",
     "proFeatureTranslationGrammar": "Interaktywne tłumaczenie i pomoc gramatyczna",
-    "leaveThisActivity": "Opuścić tę aktywność?"
+    "leaveThisActivity": "Opuścić tę aktywność?",
+    "subscriptionFreeUntilNoCard": "Bezpłatnie do {date}. Brak karty w pliku, więc Twój plan kończy się w tym terminie.",
+    "subscriptionNoCardEndsOn": "Brak karty w pliku, więc Twój plan kończy się {date}.",
+    "subscriptionFullPriceFrom": "Pełna cena ({price}) od {date}",
+    "subscriptionFullPriceFromDate": "Pełna cena od {date}",
+    "addACard": "Dodaj kartę",
+    "fullPriceStruck": "Pełna cena {price}"
 }

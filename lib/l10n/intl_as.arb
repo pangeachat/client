@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-09 10:23:40.270271",
+    "@@last_modified": "2026-12-09 14:46:41.062662",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "প্ৰামাণিক কথা কোৱাৰ অনুশীলন",
     "proFeatureVoiceCalls": "ৰিয়েলটাইম AI ভইচ কল",
     "proFeatureTranslationGrammar": "ইণ্টাৰেক্টিভ অনুবাদ আৰু ব্যাকৰণৰ সহায়",
-    "leaveThisActivity": "এই কাৰ্য্যকলাপ এৰিবনে?"
+    "leaveThisActivity": "এই কাৰ্য্যকলাপ এৰিবনে?",
+    "subscriptionFreeUntilNoCard": "{date} লৈকে বিনামূলীয়া। কোনো কাৰ্ড ফাইলত নাই, সেয়েহে আপোনাৰ পৰিকল্পনা তেতিয়া শেষ হ'ব।",
+    "subscriptionNoCardEndsOn": "কোনো কাৰ্ড ফাইলত নাই, সেয়েহে আপোনাৰ পৰিকল্পনা {date} তাৰিখে শেষ হ'ব।",
+    "subscriptionFullPriceFrom": "{date} তাৰিখৰ পৰা সম্পূৰ্ণ মূল্য ({price})",
+    "subscriptionFullPriceFromDate": "{date} তাৰিখৰ পৰা সম্পূৰ্ণ মূল্য",
+    "addACard": "এটা কাৰ্ড যোগ কৰক",
+    "fullPriceStruck": "সম্পূৰ্ণ মূল্য {price}"
 }
