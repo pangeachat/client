@@ -11,7 +11,7 @@ A learner's profile has two parts: private settings that only the learner sees, 
 
 ### Private settings
 
-One record per account, the `profile` account-data event, kept with the learner's Matrix account and seen only by them. It holds `user_settings`, `tool_settings` and `instructions_settings`.
+One record per account, the `profile` account-data event, kept with the learner's Matrix account and not shown to other people. It holds `user_settings`, `tool_settings` and `instructions_settings`.
 
 - **Target language** (`target_language`, what they are learning) and **base language** (`source_language`, what they already speak). The base language is also the language of the app's menus and buttons, unless **app in target language** (`app_language_is_target`) is on, which shows the menus in the target language instead.
 - **Self-reported level** (`user_cefr`). The bot and the AI tools pitch their language to it.
@@ -20,6 +20,7 @@ One record per account, the `profile` account-data event, kept with the learner'
 - **Country and bio** (`country`, `about`), shown on their profile page and copied to the public profile.
 - **Find me in search** (`public_profile`), a switch on the profile page. When it is off or unset, the account appears in other people's name searches, for a new chat or an invite, only if they already share a room with it ([finding-people.instructions.md](finding-people.instructions.md#who-is-findable-under-public)). Despite its stored name, it only decides who can find the account by name; what others can read about the account is the public profile below.
 - **The date the account was created** (`created_at`), which sets the [free-trial window](subscriptions.instructions.md#trial-window).
+- **Date of birth** (`date_of_birth`), still saved with the record but no longer asked for or read.
 - **Tool settings** (`tool_settings`):
   - Check a message for mistakes on send (`auto_igc`); when off, the learner taps the writing-assistance button to check.
   - Play a word's audio when it is tapped (`audioWords`), and play audio for answer choices in practice (`audioChoices`).
@@ -27,12 +28,12 @@ One record per account, the `profile` account-data event, kept with the learner'
   - Hear it first (`hearItFirst`): play the sentence before the learner records in read-aloud practice.
   - Read new messages aloud (`audioOnNewMessage`), and read a message aloud when it is tapped (`audioOnMessageClick`) ([message-read-aloud.instructions.md](message-read-aloud.instructions.md)).
   - Device autocorrect (`enableAutocorrect`) ([target-language-keyboard.instructions.md](target-language-keyboard.instructions.md#when-autocorrect-turns-on)).
-  - Developer options (`showDeveloperOptions`), which show extra tools in settings.
+  - Developer options (`showDeveloperOptions`), which show extra tools throughout the app.
 - **Tutorials** (`instructions_settings`): which tips the learner has dismissed, and how far they are through each tutorial ([tutorials.instructions.md](tutorials.instructions.md)).
 
 ### Public profile
 
-Kept on the learner's Matrix user profile, in its `pangea.analytics_profile` field beside `country` and `about`, published by the app from the private settings and the learner's progress.
+Kept on the learner's Matrix user profile, in its `pangea.analytics_profile` field, which also holds `country` and `about`, published by the app from the private settings and the learner's progress.
 
 - **Per language** (`analytics`): their level (`level`), the XP offset that keeps a level they have seen from dropping (`xp_offset`, [analytics-system.instructions.md](analytics-system.instructions.md#level-protection)), their banked goal total (`stars`, a name kept from before a star meant a completed Can-Do), and the id of that language's analytics room (`analytics_room_id`).
 - **Their current target and base language** (`target_language`, `source_language`).
@@ -55,7 +56,7 @@ Inside a room, one more place changes the same profile:
 
 5. **The bot's settings**, opened from the bot's member profile, apply in that room at once.
 
-Country, bio and the find-me-in-search switch are changed on the profile page.
+Country, bio, gender, developer options and the find-me-in-search switch are changed on the profile page.
 
 ### Changing the base language
 
@@ -63,7 +64,7 @@ The app's menus and buttons are shown in the base language, so a new base langua
 
 ### The teacher or learner role
 
-The self-identified role, teacher or learner, is chosen in onboarding ([onboarding](onboarding.instructions.md)), and any account can set or change it in learning settings. Outreach outside the app reads it to tell teachers from learners, so an account that did not choose one has no role rather than counting as a learner.
+The self-identified role, teacher or learner, is chosen in onboarding ([onboarding](onboarding.instructions.md)), and any account can set or change it in learning settings. Outreach outside the app reads it to tell teachers from learners, so an account that did not choose one has no role and does not count as a learner.
 
 When the app opens, an account with no role is asked for one, at most once a day, until it picks one; skipping waits until the next day. The question waits until onboarding is over, since onboarding asks for the role itself, and it waits for the world-map greeting if that is still to come; an app open where it waits does not count as that day's question.
 
@@ -71,7 +72,7 @@ When the app opens, an account with no role is asked for one, at most once a day
 
 Course and activity content is language-specific, but the learner's language is one setting, so a learner in several courses often meets content in another language. Switching out of that mismatch should be easy and low-stakes, so it happens **on the surface the learner is already looking at**, without a trip to settings.
 
-6. **The language chip is the switch.** Every surface that shows its content's language (the activity start page, a joined or previewed course's info chips, and a running session's [goal header](activity-session.instructions.md#the-goal-header)) draws it as a chip. When it differs from the learner's target, the chip is tinted in the warning colour, caution rather than achievement or failure, and tapping it opens the switcher. Nothing opens unasked: these panels reopen on nearly every move, so an automatic offer would be a notification the learner cannot turn off.
+6. **The language chip is the switch.** Every surface that shows its content's language (the activity start page, a joined or previewed course's info chips, and a running session's [goal header](activity-session.instructions.md#the-goal-header)) draws it as a chip. When it differs from the learner's target, the chip is tinted in the warning colour, which signals caution, and tapping it opens the switcher. Nothing opens unasked: these panels reopen on nearly every move, so an automatic offer would be a notification the learner cannot turn off.
 7. **The language switcher** is the same list of every target language that learning settings uses, so it behaves the same wherever it opens. The chip's language and the languages the learner has progress in come first, so the few they move between need no scrolling or search. Picking one switches at once.
 8. **The send-time popup** is the backstop. Sending a message in an activity whose language differs from the learner's target offers to switch, at most once per 30 minutes per room so it does not nag, and confirming switches and sends the message. It stays because the chip is deliberately quiet: only this reaches a learner who has not noticed the mismatch.
 9. **The reading toolbar.** Tapping a message in another language when the chosen mode cannot work there shows a snackbar saying learning tools are off for messages not in the target language, with a link that makes that language the target. The link is left out when the message is in the learner's base language.
@@ -92,14 +93,12 @@ The public profile is a copy the app publishes from the learner's own settings a
 
 - **INVARIANT: NEVER publish a profile under an account other than the one it was loaded for.**
 - **Country and bio** are copied on every settings change, exactly: clearing one removes it.
-- **Level** is published for a language when the learner earns XP in it. The one exception is startup: when the published copy has no level data, the current language's level is worked out on this device and published. Otherwise nothing republishes a level at startup, so a level left wrong by an earlier bug stays wrong until the learner next earns XP in that language, a gap accepted deliberately. A level belongs to the language as a whole: every regional variant of French shares French's one level, shown on French's row only, since a level beside each variant would read as separate progress the learner does not have.
+- **Level** is published for a language whenever the app recomputes its XP: when the learner earns XP in it, when analytics this device had not seen arrive (from another device, or while catching up at startup), when the learner switches to it, and when they hide or restore a word. Startup also publishes the current language's level, worked out on this device, when the published copy has no level data. A level left wrong by an earlier bug stays wrong until one of these happens, a gap accepted deliberately. A level belongs to the language as a whole: every regional variant of French shares French's one level, shown on French's row only, since a level beside each variant would read as separate progress the learner does not have.
 - **The banked goal total** counts activity goals, drawn as a goal diamond ([quests.instructions.md](quests.instructions.md#stars-and-goal-diamonds)): each activity's best saved run, in the language it was played in. It spans every course, because what a course total means depends on the course. It is republished for the language being studied; the others stay as they are until the learner studies them again. It only rises, so a count that comes out low on one device leaves it as it was. It also keeps the stars from a session room the learner has left, so classmates can see more than the learner's own count. That is accepted, because those stars were earned.
 
 ## What other people can see
 
-Only the learner sees their private settings. The homeserver serves the whole public profile to anyone who asks, signed in or not and whether or not they share a room with the learner: their level and XP in each language, their banked goal total, their country and bio, their current languages and their analytics room ids. The level shown is the one computed from their activity; the self-reported level stays private.
-
-Someone who does not share a room with the learner can find them by name, to start a chat or send an invite, only if the learner turned on find me in search.
+Other people do not see the private settings, though the homeserver reads the search switch and outreach reads the role. The homeserver serves the whole public profile to anyone who asks, signed in or not and whether or not they share a room with the learner: their level in each language, their banked goal total, their country and bio, their current languages and their analytics room ids. The level shown is the one computed from their activity; the self-reported level stays private.
 
 ## Open questions
 
