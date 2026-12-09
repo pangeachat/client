@@ -101,6 +101,7 @@ void main() {
     List<PangeaToken>? tokens,
     bool embedTokens = true,
     DateTime? sentAt,
+    String relatesTo = _replyId,
   }) => Event(
     type: PangeaEventTypes.representation,
     eventId: eventId,
@@ -109,7 +110,7 @@ void main() {
     content: {
       'm.relates_to': {
         'rel_type': PangeaEventTypes.representation,
-        'event_id': _replyId,
+        'event_id': relatesTo,
       },
       PangeaEventTypes.representation: {
         'lang': langCode,
@@ -209,6 +210,68 @@ void main() {
       );
 
       expect(_texts(message().sentTokens), ['El', 'gato', 'duerme']);
+    });
+  });
+
+  group('a reply the bot sent as an edit', () {
+    const editId = r'$edit:fakeServer.notExisting';
+    const editedText = 'El perro duerme';
+    final editedTokens = [
+      _token('El', 0),
+      _token('perro', 3),
+      _token('duerme', 9),
+    ];
+
+    Event edit() => Event(
+      type: EventTypes.Message,
+      eventId: editId,
+      senderId: _botId,
+      originServerTs: DateTime(2026, 12, 9, 12, 0, 1),
+      content: {
+        'msgtype': MessageTypes.Text,
+        'body': '* $editedText',
+        'm.new_content': {
+          'msgtype': MessageTypes.Text,
+          'body': editedText,
+          MessageConstants.tokensSent: _wireTokens(const []),
+        },
+        'm.relates_to': {
+          'rel_type': RelationshipTypes.edit,
+          'event_id': _replyId,
+        },
+      },
+      room: room,
+    );
+
+    Event lateTokensForEdit() => representation(
+      text: editedText,
+      tokens: editedTokens,
+      relatesTo: editId,
+    );
+
+    test('reads the late tokens posted for the edit', () {
+      timeline.addAggregatedEvent(edit());
+      timeline.addAggregatedEvent(lateTokensForEdit());
+
+      expect(_texts(message().sentTokens), ['El', 'perro', 'duerme']);
+    });
+
+    test('a cached reply picks them up when they arrive', () {
+      final cache = PangeaMessageEventCache();
+      final event = reply();
+      timeline.addAggregatedEvent(edit());
+      final before = cache.get(event, timeline, ownMessage: false);
+      expect(before.messageDisplayRepresentation?.tokens, isEmpty);
+
+      timeline.addAggregatedEvent(lateTokensForEdit());
+      final after = cache.get(event, timeline, ownMessage: false);
+
+      expect(after, same(before));
+      expect(_texts(after.messageDisplayRepresentation?.tokens), [
+        'El',
+        'perro',
+        'duerme',
+      ]);
     });
   });
 

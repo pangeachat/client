@@ -218,7 +218,7 @@ class PangeaMessageEvent {
             content: original,
             tokens: hasUsableRepresentationTokens(tokens.tokens)
                 ? tokens
-                : lateSentTokens(
+                : _lateSentTokens(
                         related,
                         senderId: _latestEdit.senderId,
                         langCode: original.langCode,
@@ -272,9 +272,9 @@ class PangeaMessageEvent {
   /// embedded in the newest of [related] that is the sender's own sent text,
   /// in the message's language. Embedded only, because the chat redraws a
   /// message when a representation of it arrives, and not when a tokens event
-  /// under one does. [related] is newest first. Pure -> unit-testable.
-  @visibleForTesting
-  static PangeaMessageTokens? lateSentTokens(
+  /// under one does. [related] is newest first. An edited message reads them
+  /// from its latest edit, like its other representations.
+  static PangeaMessageTokens? _lateSentTokens(
     List<RepresentationEvent> related, {
     required String senderId,
     required String langCode,
@@ -295,7 +295,6 @@ class PangeaMessageEvent {
       } catch (_) {
         // silent-ok: a malformed representation supplies no tokens, and an
         // older one may.
-        continue;
       }
     }
     return null;
