@@ -1,150 +1,50 @@
 ---
 applyTo: "lib/routes/chat/events/**,lib/pangea/extensions/**"
+description: "The information the app keeps about a chat message — representations, tokens, the choreo record and audio — where each is stored, and how tokens are corrected or arrive late."
 ---
 
 # Events & Tokens — Matrix Event Data Model
 
-Messages in Pangea carry rich metadata stored as Matrix events related to the main message. This doc covers custom event types, the token model, event wrappers, and how they connect.
+The app uses a variety of information about messages: detected languages, tokens, records of the writing assistance used to compose them, audio and transcriptions. This doc covers where that information is stored and how it is used.
 
-## Event Hierarchy for a Message
+## Where message information is stored
 
-Custom events are either embedded within the content of the original `m.room.message` or stored as child events linked to the message. These include:
+Each part is either embedded in the message's own content, so it arrives with the message, or posted later as a separate event related to the message.
 
-1. **PangeaRepresentation** (`pangea.representation`): Representation (either text or speech-to-text transcription) of the message. The original sent text and orignal written text can be embedded within the original message content. Subsequent representations are sent as child events.
-    
-    1. **Tokens** (`pangea.tokens`): Tokens in the message. Should be embedded in the original message content, unless an error occured
-    2. **ChoreoRecord** (`pangea.record`): Choreographer editing history for the message. Should be embedded in the original message content, if it exists.
-2. **TextToSpeech** (`pangea.text_to_speech`): Text-to-speech audio for the message, stored as a child event.
-3. **SpeechToText** (`pangea.translation`): Speech-to-text transcription of the message, usually embedded in original message contet, but can be sent as a child event of message.
-4. **SttTranslation** (`pangea.stt_translation`): Translation of speech-to-text transcription, stored as a child event.
+- **Representations** (`pangea.representation`): a version of the message's text with its language. The message embeds a representation of the text that was sent. When writing assistance or translation changed what the writer typed, the message also embeds a representation of the text as typed. Later versions, such as translations or corrections, are separate events.
+- **Tokens** (`pangea.tokens`): the message's words, each with its lemma, part of speech and grammar features. The sent text's tokens are embedded in the message, unless tokenizing failed at send.
+- **Choreo record** (`pangea.record`): the writing assistance and translation steps the writer went through, embedded in the message if there were any.
+- **Speech**: a voice message's transcript is usually embedded; text-to-speech audio (`pangea.text_to_speech`) and a transcript's translation (`pangea.stt_translation`) are separate events.
 
-In a room where the user's power level does not allow them, such as a course's Announcements chat for a learner, the client sends no representation, tokens, text-to-speech audio or speech-to-text translation, because the server would refuse them. A representation, its tokens or a token correction the toolbar needs is kept in memory for that user instead (see Token-centric in [toolbar-reading-assistance](toolbar-reading-assistance.instructions.md#key-contracts)).
+Two flags on a representation say whose words it holds. "Original sent" marks the text that was actually sent; "original written" marks what the writer first typed. Both set means the writer sent what they typed. Sent but not written means the text went through writing assistance or translation first. Written but not sent is the writer's own L1 text that was then translated.
 
-## Other Custom Event Types (`PangeaEventTypes`)
+Embedding matters because the message is then complete the moment it arrives: no reader waits for, or misses, a separate event.
 
-Defined in `lib/routes/chat/events/constants/pangea_event_types.dart`:
+The other Pangea event types, for activities, analytics and course settings, are defined in the event-type constants in code.
 
-### Activities
+## Tokens
 
-| Type | Constant | Purpose |
-|---|---|---|
-| `pangea.activity_plan` | `activityPlan` | Activity plan definition |
-| `pangea.activity_roles` | `activityRole` | Roles in a structured activity |
-| `pangea.activity_summary` | `activitySummary` | Post-activity summary |
+A token is one word or unit of the message, with its position in the text, its lemma (dictionary form), its part of speech and its grammar features. Parts of speech and features follow [Universal Dependencies](https://universaldependencies.org/u/pos/). A lemma also says whether the word counts toward the learner's vocabulary.
 
-### Analytics & Learning
+Tokens come from the choreographer's tokenizer ([llm-tokens](../../../2-step-choreographer/.github/instructions/llm-tokens.instructions.md)), with per-span language detections alongside. The sender's client usually requests them at send, but they can also arrive later: from a sender that posts them after the message (below), from the toolbar for a message that has none, or from a correction.
 
-| Type | Constant | Purpose |
-|---|---|---|
-| `pangea.construct` | `construct` | A tracked learning construct |
-| `pangea.construct_summary` | `constructSummary` | Aggregate construct data |
-| `p.user_lemma_info` | `userSetLemmaInfo` | User-customized lemma info |
-| `p.emoji` | `userChosenEmoji` | User-chosen emoji for a word |
-| `p.analytics_settings` | `analyticsSettings` | Analytics display settings |
-| `pangea.activity_room_ids` | `activityRoomIds` | List of saved activity room IDs |
+### Tokens that arrive after the message
 
-### Room/Course Settings
+A sender may also send the message with an empty token list and post its tokens a moment later, so the message does not wait for them. The tokens then come embedded in a sent-text representation (`snt`) of the message, from the same sender, with the same language and text, and the client reads them as the message's own. If the message has been edited, the sender posts the tokens for its newest version, attached to that edit, and the client reads them from there.
 
-| Type | Constant | Purpose |
-|---|---|---|
-| `pangea.bot_options` | `botOptions` | Bot behavior configuration |
-| `pangea.capacity` | `capacity` | Room capacity limit |
-| `pangea.course_plan` | `coursePlan` | The quest a course space runs (`uuid`) and the course's target language (`l2`). The public course catalog's eligibility and language filtering read this event — see [public-courses.instructions.md](../../../synapse-pangea-chat/.github/instructions/public-courses.instructions.md). Write it through [`CoursePlanEvent`](../../lib/features/course_plans/courses/course_plan_event.dart), never as a raw map. |
-| `pangea.teacher_mode` | `teacherMode` | Teacher mode toggle |
-| `pangea.course_chat_list` | `courseChatList` | Course chat list default chat settings |
+## Rooms where the learner may not post
 
-## Core Data Models
+In a room where the learner's power level does not allow it, such as a course's Announcements chat, the client posts no representations, tokens, audio or translations, because the server would refuse them. What the toolbar needs is kept in memory for that learner instead (see Token-centric in [toolbar-reading-assistance](toolbar-reading-assistance.instructions.md#key-contracts)).
 
-### PangeaToken (`events/models/pangea_token_model.dart`)
+## Correcting tokens after the fact
 
-The fundamental unit of linguistic analysis. Each token represents one word/unit.
+When token-info feedback re-tokenizes a message or re-detects its language, the client posts one correction: a representation marked as a correction (`crctn`), with the corrected tokens embedded in it (`tkns`). Embedded tokens make a correction, or a sender's late tokens, one event, with no separate tokens event to race or go missing.
 
-```
-PangeaToken
-├── text: PangeaTokenText      ← {content: "running", offset: 5}
-├── lemma: Lemma               ← {text: "run", saveVocab: true, form: "run"}
-├── pos: String                ← "VERB" (Universal Dependencies POS tag)
-└── morph: Map<MorphFeaturesEnum, String>  ← {Tense: "Pres", VerbForm: "Part"}
-```
+Invariant: a correction is never an edit (`m.replace`) of the message. Anyone in the room may post one, not only the sender.
 
-- POS tags follow [Universal Dependencies](https://universaldependencies.org/u/pos/)
-- Morph features follow [Universal Dependencies features](https://universaldependencies.org/u/feat/)
-- Lemma includes `saveVocab` flag for vocab tracking
+Which version a reader uses:
 
-### PangeaMessageTokens (`events/models/tokens_event_content_model.dart`)
+- The display uses the newest correction that has usable tokens, else the sent text. A correction without usable tokens is ignored, so a partial correction cannot override a token-rich original. The display prefers a correction in the message's language; one in another language does not displace a language match.
+- Invariant: provenance, the choreo record and analytics read the original sent text. A correction refines what the message is, its language and interactive tokens; it never rewrites what the sender produced, such as construct uses, activity summaries, chat export or choreo history.
 
-Container for a tokenized message, stored as `pangea.tokens` event:
-
-- `tokens: List<PangeaToken>` — tokenized words
-- `detections: List<LanguageDetectionModel>?` — per-span language detection
-
-### PangeaRepresentation (`events/models/representation_content_model.dart`)
-
-A text representation of a message, stored as `pangea.representation` event:
-
-- `text` — the text content
-- `langCode` — detected language
-- `originalSent` — true if this is the text that was actually sent
-- `originalWritten` — true if this is what the user originally typed
-- `isCorrection` - true if this is a correction of an inaccurate representation event
-- `tokens` - embedded PangeaMessageTokens for this representation, used to keep correction representation events atomic
-
-Interpretation matrix:
-
-| `originalSent` | `originalWritten` | Meaning |
-|:-:|:-:|---|
-| ✓ | ✗ | Text went through writing assistance / interactive translation before sending |
-| ✗ | ✗ | Added by another user (e.g., translation) |
-| ✓ | ✓ | User wrote and sent as-is (L1 or perfect L2) |
-| ✗ | ✓ | User's original L1 that was then translated via IT |
-
-## Event Wrappers
-
-### PangeaMessageEvent (`events/event_wrappers/pangea_message_event.dart`)
-
-Wraps a Matrix `Event` of type `m.room.message` and provides access to all Pangea child events (representations, tokens, choreo records, translations, activities, etc.). This is the primary object used by the toolbar and reading assistance.
-
-Key capabilities:
-
-- Access tokens for the message
-- Get translations and representations
-- Trigger TTS/STT
-- Get associated practice exercises
-
-PangeaMessageEvent exposes many different accessors for message representations. These include:
-- **originalSent**: the original representation that the user sent, with the embedded choreo record and original tokens
-- **correctedSent**: the corrected version of the originalSent representation, used for display (see [Correcting tokens after the fact](#correcting-tokens-after-the-fact) for more info on representation corrections)
-
-### PangeaRepresentationEvent (`events/event_wrappers/pangea_representation_event.dart`)
-
-Wraps a `pangea.representation` event. Provides typed access to `PangeaRepresentation` content.
-
-### PangeaChoreoEvent (`events/event_wrappers/pangea_choreo_event.dart`)
-
-Wraps a `pangea.record` event. Provides typed access to `ChoreoRecordModel` (editing history).
-
-## Room Extensions for Events
-
-`lib/pangea/extensions/room_events_extension.dart` extends Matrix `Room` with methods to:
-
-- Query child events by type
-- Find representations and tokens for a message
-- Access pangea-specific event data
-
-## Token Flow: Writing → Saving → Reading
-
-1. **Writing**: Choreographer gets tokens from `/tokenize` on send
-2. **Saving**: `PangeaMessageContentModel` bundles tokens + choreo record + representations → embedded in the message's own content; later representations and corrections are saved as Matrix child events
-3. **Reading**: `PangeaMessageEvent` reads the embedded content and any child events → toolbar uses `PangeaToken` list for word cards, practice exercises, analytics
-
-### Correcting tokens after the fact
-
-A token-info-feedback correction (re-tokenization or language re-detection) is persisted as a single child pangea.representation event with the isCorrection flag (crctn) and the corrected tokens embedded in its content (tkns) — one atomic event, no separate child tokens event to race or orphan.
-
-Invariant: a correction is never an m.replace edit. Anyone in the room may author a correction; authorship is not restricted to the message sender.
-
-Read resolution: correctedSent = newest correction with usable tokens, else the embedded originalSent. A correction without usable tokens is ignored (a partial correction can never override a token-rich original); when multiple exist, newest wins. The display path prefers a same-language token-rich correction; a correction in a different language never hijacks a language match.
-
-Invariant: provenance, choreo, and analytics consumers always read originalSent. A correction refines what the message is (language identity, interactive tokens); it never rewrites what the sender actually produced (construct uses, activity summaries, chat export, choreo history).
-
-See [token-info-feedback-v2](token-info-feedback-v2.instructions.md) for more details on token corrections.
+See [token-info-feedback-v2](token-info-feedback-v2.instructions.md) for the feedback flow.
