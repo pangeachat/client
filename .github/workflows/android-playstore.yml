@@ -144,7 +144,10 @@ jobs:
 
   notify_failure:
     needs: deploy_playstore_internal
-    if: failure()
+    # Not failure(): a build GitHub cancels itself (no runner, or a timeout)
+    # ends `cancelled`, which failure() skips. !cancelled() keeps a run
+    # someone cancelled by hand quiet.
+    if: ${{ !cancelled() && needs.deploy_playstore_internal.result != 'success' }}
     permissions:
       id-token: write
       contents: read
@@ -154,7 +157,7 @@ jobs:
     with:
       service_name: "Pangea Chat Android"
       version: ${{ needs.deploy_playstore_internal.outputs.version || github.ref_name }}
-      headline: "(${{ inputs.environment }}) Play Store build FAILED: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+      headline: "(${{ inputs.environment }}) Play Store build ${{ needs.deploy_playstore_internal.result == 'cancelled' && 'CANCELLED' || 'FAILED' }}: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       failed: true
     secrets:
       aws_role_arn: ${{ secrets.AWS_ROLE_ARN_PROD }}
