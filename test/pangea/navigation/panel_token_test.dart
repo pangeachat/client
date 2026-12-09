@@ -193,6 +193,13 @@ void main() {
       expect((tokens.single.param as SettingsTokenParam).promoCode, 'a.b c');
     });
 
+    test('a page name matches only exactly, not by prefix', () {
+      final param = SettingsTokenParam.parse('managed-foo.x');
+      expect(param.subpage, 'managed-foo.x');
+      expect(param.roomId, isNull);
+      expect(SettingsTokenParam.parse('managed.x').roomId, 'x');
+    });
+
     test('the selected page still carries its plan id', () {
       final param = SettingsTokenParam.parse('subscription/selected.plan_1');
       expect(param.planId, 'plan_1');

@@ -1,3 +1,4 @@
+import 'package:fluffychat/features/navigation/token_params/settings_token.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 
 enum SettingsPageEnum {
@@ -12,7 +13,17 @@ enum SettingsPageEnum {
   ignore,
   email,
   password,
+  managed,
   menu;
+
+  /// The page a settings token shows. A Managed by link without its course
+  /// shows the menu, so it takes the menu's header rather than none.
+  static SettingsPageEnum fromParam(SettingsTokenParam? param) {
+    final page = fromString(param?.subpage);
+    return page == SettingsPageEnum.managed && param?.roomId == null
+        ? SettingsPageEnum.menu
+        : page;
+  }
 
   static SettingsPageEnum fromString(String? path) {
     if (path != null && path.contains('security/ignorelist')) {
@@ -26,6 +37,7 @@ enum SettingsPageEnum {
     if (path != null && path.startsWith('subscription')) {
       return SettingsPageEnum.subscription;
     }
+    if (path == 'managed') return SettingsPageEnum.managed;
     switch (path) {
       case 'learning':
         return SettingsPageEnum.learning;
@@ -77,6 +89,9 @@ enum SettingsPageEnum {
         return l10n.changeEmail;
       case SettingsPageEnum.password:
         return l10n.changePassword;
+      // Names the page's close control only: the page draws its own header
+      // titled "Managed by <course>".
+      case SettingsPageEnum.managed:
       case SettingsPageEnum.menu:
         return l10n.settings;
     }
@@ -94,6 +109,9 @@ enum SettingsPageEnum {
     // The subscription family: each leaf builds its own AppBar so it can carry
     // a leaf-specific title (e.g. the selected plan) the token can't express.
     SettingsPageEnum.subscription => false,
+    // "Managed by <course>": the title carries the course name, which the
+    // token cannot, so the page builds its own AppBar.
+    SettingsPageEnum.managed => false,
     _ => true,
   };
 }
