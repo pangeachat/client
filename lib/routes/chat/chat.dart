@@ -930,7 +930,13 @@ class ChatController extends State<ChatPageWithRoom>
       (e) => e.senderId == room.client.userID && e.type == EventTypes.Message,
     );
     if (earningMessage != null && GoalHeaderSessionXp.shows(room)) {
-      PointsGainedAnimation.show(earningMessage.eventId, kGoalXp);
+      // Its own overlay, since the message's analytics burst is usually still
+      // up on the same anchor; one burst for every goal the message earned.
+      PointsGainedAnimation.show(
+        earningMessage.eventId,
+        goals.length * kGoalXp,
+        tag: 'goal_points',
+      );
     }
 
     final completer = Completer();
