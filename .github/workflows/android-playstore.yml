@@ -157,7 +157,7 @@ jobs:
     with:
       service_name: "Pangea Chat Android"
       version: ${{ needs.deploy_playstore_internal.outputs.version || github.ref_name }}
-      headline: "(${{ inputs.environment }}) Play Store build ${{ needs.deploy_playstore_internal.result == 'cancelled' && 'CANCELLED' || 'FAILED' }}: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+      headline: "(${{ inputs.environment }}) Play Store build ${{ needs.deploy_playstore_internal.result == 'cancelled' && 'CANCELLED BY GITHUB (no runner or timeout)' || 'FAILED' }}: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       failed: true
     secrets:
       aws_role_arn: ${{ secrets.AWS_ROLE_ARN_PROD }}
