@@ -5,7 +5,7 @@ import 'package:fluffychat/features/user/user_constants.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
 /// The part of a learner's profile that other people can read: their level
-/// and XP in each language, banked goal total, country and bio. Stored on the
+/// and XP offset in each language, banked goal total, country and bio. Stored on the
 /// Matrix user profile, which the homeserver serves to anyone who asks, unlike
 /// the account data that holds [Profile] (profile.instructions.md, "What other
 /// people can see").
