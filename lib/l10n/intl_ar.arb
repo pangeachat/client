@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-07 09:07:20.265607",
+    "@@last_modified": "2026-12-08 17:30:00.517093",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10312,17 +10312,6 @@
     "endActivityClaimFailed": "تعذر علينا إرسال أنك أنجزت أهدافك.",
     "emptyCoursePlan": "لا توجد أنشطة في هذه الدورة بعد",
     "practiceChooseAType": "اختر نوع التدريب لتبدأ",
-    "protectedRefusedMessagesOutside": "لقد أوقف معلمك الرسائل خارج هذه الدورة التدريبية.",
-    "protectedRefusedCallsOutside": "لقد أوقف معلمك المكالمات خارج هذه الدورة التدريبية.",
-    "protectedRefusedCoursesOutside": "لقد أوقف معلمك الانضمام إلى دورات تدريبية أخرى.",
-    "protectedRefusedMessages": "لقد أوقف معلمك الرسائل.",
-    "protectedRefusedCalls": "لقد أوقف معلمك المكالمات.",
-    "protectedRefusedCourseChats": "لقد أوقف معلمك محادثات وجلسات الدورة التدريبية.",
-    "courseChatsTurnedOff": "أوقف معلمك محادثات الدورة. وستبقى مقفلة حتى يعيد معلمك تشغيلها أو تتخرج.",
-    "protectedRefusedTheirMessages": "لقد أوقف معلم هذا الشخص الرسائل.",
-    "protectedRefusedTheirCalls": "لقد أوقف معلم هذا الشخص المكالمات.",
-    "protectedRefusedTheirCourseChats": "لقد أوقف معلم هذا الشخص محادثات وجلسات الدورة التدريبية.",
-    "protectedRefusedTheirCourses": "لقد أوقف معلم هذا الشخص الانضمام إلى دورات تدريبية أخرى.",
     "protectedUnavailable": "هذا غير متاح حاليًا، حاول مرة أخرى لاحقًا.",
     "protectedAskedToManage": "طلب معلمك إدارة حسابك في {course}",
     "protectedDeclineLeaves": "إذا رفضت، ستغادر {course}.",
@@ -10342,5 +10331,16 @@
     "seatInviteAppleApprovalNote": "إذا أخفيت بريدك الإلكتروني باستخدام Apple، فسيحتاج معلمك إلى الموافقة عليه.",
     "seatInviteOtherEmailApprovalMessage": "ستنضم إلى الدورة التدريبية، ولكن سيتعين على معلمك الموافقة على هذا العنوان.",
     "seatInviteUseInvitedEmail": "استخدم {email}",
-    "seatInviteContinueAnyway": "المتابعة على أي حال"
+    "seatInviteContinueAnyway": "المتابعة على أي حال",
+    "protectedRefusedMessagesOutside": "الرسائل خارج هذه الدورة متوقفة.",
+    "protectedRefusedCallsOutside": "المكالمات خارج هذه الدورة متوقفة.",
+    "protectedRefusedCoursesOutside": "الانضمام إلى دورات أخرى متوقف.",
+    "protectedRefusedMessages": "الرسائل متوقفة.",
+    "protectedRefusedCalls": "المكالمات متوقفة.",
+    "protectedRefusedCourseChats": "محادثات وجلسات الدورة متوقفة.",
+    "courseChatsTurnedOff": "محادثات الدورة متوقفة. ستظل مغلقة حتى يتم تشغيلها مرة أخرى أو تتخرج.",
+    "protectedRefusedTheirMessages": "الرسائل متوقفة لهذا الشخص.",
+    "protectedRefusedTheirCalls": "المكالمات متوقفة لهذا الشخص.",
+    "protectedRefusedTheirCourseChats": "محادثات وجلسات الدورة متوقفة لهذا الشخص.",
+    "protectedRefusedTheirCourses": "الانضمام إلى دورات أخرى متوقف لهذا الشخص."
 }

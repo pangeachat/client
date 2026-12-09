@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-07 09:07:30.055265",
+    "@@last_modified": "2026-12-08 17:30:16.121627",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -10951,17 +10951,6 @@
     "endActivityClaimFailed": "Nepodarilo sa nám odoslať informáciu, že ste dokončili svoje ciele.",
     "emptyCoursePlan": "Tento kurz zatiaľ nemá žiadne aktivity",
     "practiceChooseAType": "Vyberte typ cvičenia, ktorým chcete začať",
-    "protectedRefusedMessagesOutside": "Váš učiteľ vypol správy mimo tohto kurzu.",
-    "protectedRefusedCallsOutside": "Váš učiteľ vypol hovory mimo tohto kurzu.",
-    "protectedRefusedCoursesOutside": "Váš učiteľ vypol pripájanie sa k iným kurzom.",
-    "protectedRefusedMessages": "Váš učiteľ vypol správy.",
-    "protectedRefusedCalls": "Váš učiteľ vypol hovory.",
-    "protectedRefusedCourseChats": "Váš učiteľ vypol chaty a stretnutia v kurze.",
-    "courseChatsTurnedOff": "Váš učiteľ vypol konverzácie kurzu. Zostanú zamknuté, kým ich učiteľ nezapne alebo kým kurz neabsolvujete.",
-    "protectedRefusedTheirMessages": "Učiteľ tejto osoby vypol správy.",
-    "protectedRefusedTheirCalls": "Učiteľ tejto osoby vypol hovory.",
-    "protectedRefusedTheirCourseChats": "Učiteľ tejto osoby vypol chaty a stretnutia v kurze.",
-    "protectedRefusedTheirCourses": "Učiteľ tejto osoby vypol pripájanie sa k iným kurzom.",
     "protectedUnavailable": "Toto momentálne nie je k dispozícii, skúste to neskôr.",
     "protectedAskedToManage": "Váš učiteľ požiadal o správu vášho účtu v kurze {course}",
     "protectedDeclineLeaves": "Ak odmietnete, opustíte kurz {course}.",
@@ -10981,5 +10970,16 @@
     "seatInviteAppleApprovalNote": "Ak skryjete svoj e-mail pomocou Apple, váš učiteľ ho bude musieť schváliť.",
     "seatInviteOtherEmailApprovalMessage": "Stále sa pripojíte k kurzu, ale váš učiteľ bude musieť schváliť túto adresu.",
     "seatInviteUseInvitedEmail": "Použiť {email}",
-    "seatInviteContinueAnyway": "Pokračovať aj tak"
+    "seatInviteContinueAnyway": "Pokračovať aj tak",
+    "protectedRefusedMessagesOutside": "Správy mimo tohto kurzu sú vypnuté.",
+    "protectedRefusedCallsOutside": "Hovory mimo tohto kurzu sú vypnuté.",
+    "protectedRefusedCoursesOutside": "Pripojenie k iným kurzom je vypnuté.",
+    "protectedRefusedMessages": "Správy sú vypnuté.",
+    "protectedRefusedCalls": "Hovory sú vypnuté.",
+    "protectedRefusedCourseChats": "Chaty a stretnutia kurzu sú vypnuté.",
+    "courseChatsTurnedOff": "Chaty kurzu sú vypnuté. Sú uzamknuté, kým sa znova nezapnú alebo kým neabsolvujete kurz.",
+    "protectedRefusedTheirMessages": "Správy sú pre túto osobu vypnuté.",
+    "protectedRefusedTheirCalls": "Hovory sú pre túto osobu vypnuté.",
+    "protectedRefusedTheirCourseChats": "Chaty a stretnutia kurzu sú pre túto osobu vypnuté.",
+    "protectedRefusedTheirCourses": "Pripojenie k iným kurzom je pre túto osobu vypnuté."
 }

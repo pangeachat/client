@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-07 09:07:32.431846",
+    "@@last_modified": "2026-12-08 17:30:19.314350",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7328,17 +7328,6 @@
     "endActivityClaimFailed": "Chúng tôi không thể gửi thông báo bạn đã hoàn thành mục tiêu của mình.",
     "emptyCoursePlan": "Khóa học này chưa có hoạt động nào",
     "practiceChooseAType": "Chọn một kiểu luyện tập để bắt đầu",
-    "protectedRefusedMessagesOutside": "Giáo viên của bạn đã tắt tin nhắn bên ngoài khóa học này.",
-    "protectedRefusedCallsOutside": "Giáo viên của bạn đã tắt cuộc gọi bên ngoài khóa học này.",
-    "protectedRefusedCoursesOutside": "Giáo viên của bạn đã tắt tính năng tham gia các khóa học khác.",
-    "protectedRefusedMessages": "Giáo viên của bạn đã tắt tin nhắn.",
-    "protectedRefusedCalls": "Giáo viên của bạn đã tắt cuộc gọi.",
-    "protectedRefusedCourseChats": "Giáo viên của bạn đã tắt trò chuyện và phiên học của khóa học.",
-    "courseChatsTurnedOff": "Giáo viên của bạn đã tắt trò chuyện của khóa học. Chúng bị khóa cho đến khi giáo viên bật lại hoặc bạn hoàn thành khóa học.",
-    "protectedRefusedTheirMessages": "Giáo viên của người này đã tắt tin nhắn.",
-    "protectedRefusedTheirCalls": "Giáo viên của người này đã tắt cuộc gọi.",
-    "protectedRefusedTheirCourseChats": "Giáo viên của người này đã tắt trò chuyện và phiên học của khóa học.",
-    "protectedRefusedTheirCourses": "Giáo viên của người này đã tắt tính năng tham gia các khóa học khác.",
     "protectedUnavailable": "Tính năng này hiện không khả dụng, vui lòng thử lại sau.",
     "protectedAskedToManage": "Giáo viên của bạn đã yêu cầu quản lý tài khoản của bạn trong {course}",
     "protectedDeclineLeaves": "Nếu bạn từ chối, bạn sẽ rời khỏi {course}.",
@@ -7358,5 +7347,16 @@
     "seatInviteAppleApprovalNote": "Nếu bạn ẩn email của mình với Apple, giáo viên của bạn sẽ cần phê duyệt.",
     "seatInviteOtherEmailApprovalMessage": "Bạn vẫn sẽ tham gia khóa học, nhưng giáo viên của bạn sẽ cần phê duyệt địa chỉ này.",
     "seatInviteUseInvitedEmail": "Sử dụng {email}",
-    "seatInviteContinueAnyway": "Vẫn tiếp tục"
+    "seatInviteContinueAnyway": "Vẫn tiếp tục",
+    "protectedRefusedMessagesOutside": "Tin nhắn bên ngoài khóa học này đã bị tắt.",
+    "protectedRefusedCallsOutside": "Cuộc gọi bên ngoài khóa học này đã bị tắt.",
+    "protectedRefusedCoursesOutside": "Tham gia các khóa học khác đã bị tắt.",
+    "protectedRefusedMessages": "Tin nhắn đã bị tắt.",
+    "protectedRefusedCalls": "Cuộc gọi đã bị tắt.",
+    "protectedRefusedCourseChats": "Trò chuyện và phiên học của khóa học đã bị tắt.",
+    "courseChatsTurnedOff": "Trò chuyện khóa học đã bị tắt. Chúng sẽ bị khóa cho đến khi được bật lại hoặc bạn tốt nghiệp.",
+    "protectedRefusedTheirMessages": "Tin nhắn đã bị tắt đối với người này.",
+    "protectedRefusedTheirCalls": "Cuộc gọi đã bị tắt đối với người này.",
+    "protectedRefusedTheirCourseChats": "Trò chuyện và phiên học của khóa học đã bị tắt đối với người này.",
+    "protectedRefusedTheirCourses": "Tham gia các khóa học khác đã bị tắt đối với người này."
 }

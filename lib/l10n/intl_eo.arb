@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-07 09:07:21.989485",
+    "@@last_modified": "2026-12-08 17:30:03.008836",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10951,17 +10951,6 @@
     "endActivityClaimFailed": "Ni ne povis sendi, ke vi finis viajn celojn.",
     "emptyCoursePlan": "Ĉi tiu kurso ankoraŭ ne havas agadojn",
     "practiceChooseAType": "Elektu ekzerctipon por komenci",
-    "protectedRefusedMessagesOutside": "Via instruisto malŝaltis mesaĝojn ekster ĉi tiu kurso.",
-    "protectedRefusedCallsOutside": "Via instruisto malŝaltis vokojn ekster ĉi tiu kurso.",
-    "protectedRefusedCoursesOutside": "Via instruisto malŝaltis aliĝon al aliaj kursoj.",
-    "protectedRefusedMessages": "Via instruisto malŝaltis mesaĝojn.",
-    "protectedRefusedCalls": "Via instruisto malŝaltis vokojn.",
-    "protectedRefusedCourseChats": "Via instruisto malŝaltis kursajn babilojn kaj sesiojn.",
-    "courseChatsTurnedOff": "Via instruisto malŝaltis la kursajn babilejojn. Ili restas ŝlositaj ĝis via instruisto ŝaltos ilin aŭ vi diplomiĝos.",
-    "protectedRefusedTheirMessages": "La instruisto de ĉi tiu persono malŝaltis mesaĝojn.",
-    "protectedRefusedTheirCalls": "La instruisto de ĉi tiu persono malŝaltis vokojn.",
-    "protectedRefusedTheirCourseChats": "La instruisto de ĉi tiu persono malŝaltis kursajn babilojn kaj sesiojn.",
-    "protectedRefusedTheirCourses": "La instruisto de ĉi tiu persono malŝaltis aliĝon al aliaj kursoj.",
     "protectedUnavailable": "Ĉi tio ne disponeblas nun, provu denove poste.",
     "protectedAskedToManage": "Via instruisto petis administri vian konton en {course}",
     "protectedDeclineLeaves": "Se vi rifuzas, vi forlasos {course}.",
@@ -10981,5 +10970,16 @@
     "seatInviteAppleApprovalNote": "Se vi kaŝas vian retpoŝton per Apple, via instruisto devos aprobi ĝin.",
     "seatInviteOtherEmailApprovalMessage": "Vi ankoraŭ aliĝos al la kurso, sed via instruisto devos aprobi ĉi tiun adreson.",
     "seatInviteUseInvitedEmail": "Uzu {email}",
-    "seatInviteContinueAnyway": "Daŭrigu ĉiuokaze"
+    "seatInviteContinueAnyway": "Daŭrigu ĉiuokaze",
+    "protectedRefusedMessagesOutside": "Mesaĝoj ekster ĉi tiu kurso estas malŝaltitaj.",
+    "protectedRefusedCallsOutside": "Vokoj ekster ĉi tiu kurso estas malŝaltitaj.",
+    "protectedRefusedCoursesOutside": "Aliĝo al aliaj kursoj estas malŝaltita.",
+    "protectedRefusedMessages": "Mesaĝoj estas malŝaltitaj.",
+    "protectedRefusedCalls": "Vokoj estas malŝaltitaj.",
+    "protectedRefusedCourseChats": "Kursaj babilejoj kaj sesioj estas malŝaltitaj.",
+    "courseChatsTurnedOff": "Kursaj babilejoj estas malŝaltitaj. Ili estas ŝlositaj ĝis ili estas reŝaltitaj aŭ vi diplomiĝas.",
+    "protectedRefusedTheirMessages": "Mesaĝoj estas malŝaltitaj por ĉi tiu persono.",
+    "protectedRefusedTheirCalls": "Vokoj estas malŝaltitaj por ĉi tiu persono.",
+    "protectedRefusedTheirCourseChats": "Kursaj babilejoj kaj sesioj estas malŝaltitaj por ĉi tiu persono.",
+    "protectedRefusedTheirCourses": "Aliĝo al aliaj kursoj estas malŝaltita por ĉi tiu persono."
 }

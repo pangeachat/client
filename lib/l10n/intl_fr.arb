@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-07 09:07:22.531367",
+    "@@last_modified": "2026-12-08 17:30:07.105001",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10361,17 +10361,6 @@
     "endActivityClaimFailed": "Nous n'avons pas pu envoyer que vous avez terminé vos objectifs.",
     "emptyCoursePlan": "Ce cours n'a pas encore d'activités",
     "practiceChooseAType": "Choisissez un type de pratique pour commencer",
-    "protectedRefusedMessagesOutside": "Votre professeur a désactivé les messages en dehors de ce cours.",
-    "protectedRefusedCallsOutside": "Votre professeur a désactivé les appels en dehors de ce cours.",
-    "protectedRefusedCoursesOutside": "Votre professeur a désactivé la participation à d'autres cours.",
-    "protectedRefusedMessages": "Votre professeur a désactivé les messages.",
-    "protectedRefusedCalls": "Votre professeur a désactivé les appels.",
-    "protectedRefusedCourseChats": "Votre professeur a désactivé les discussions et les sessions de cours.",
-    "courseChatsTurnedOff": "Votre enseignant a désactivé les discussions du cours. Elles restent verrouillées jusqu'à ce qu'il les réactive ou que vous terminiez le cours.",
-    "protectedRefusedTheirMessages": "Le professeur de cette personne a désactivé les messages.",
-    "protectedRefusedTheirCalls": "Le professeur de cette personne a désactivé les appels.",
-    "protectedRefusedTheirCourseChats": "Le professeur de cette personne a désactivé les discussions et les sessions de cours.",
-    "protectedRefusedTheirCourses": "Le professeur de cette personne a désactivé la participation à d'autres cours.",
     "protectedUnavailable": "Ce n'est pas disponible pour le moment, veuillez réessayer plus tard.",
     "protectedAskedToManage": "Votre professeur a demandé à gérer votre compte dans {course}",
     "protectedDeclineLeaves": "Si vous refusez, vous quitterez {course}.",
@@ -10391,5 +10380,16 @@
     "seatInviteAppleApprovalNote": "Si vous masquez votre e-mail avec Apple, votre professeur devra l'approuver.",
     "seatInviteOtherEmailApprovalMessage": "Vous rejoindrez quand même le cours, mais votre professeur devra approuver cette adresse.",
     "seatInviteUseInvitedEmail": "Utiliser {email}",
-    "seatInviteContinueAnyway": "Continuer quand même"
+    "seatInviteContinueAnyway": "Continuer quand même",
+    "protectedRefusedMessagesOutside": "Les messages en dehors de ce cours sont désactivés.",
+    "protectedRefusedCallsOutside": "Les appels en dehors de ce cours sont désactivés.",
+    "protectedRefusedCoursesOutside": "Rejoindre d'autres cours est désactivé.",
+    "protectedRefusedMessages": "Les messages sont désactivés.",
+    "protectedRefusedCalls": "Les appels sont désactivés.",
+    "protectedRefusedCourseChats": "Les discussions et sessions de cours sont désactivées.",
+    "courseChatsTurnedOff": "Les discussions de cours sont désactivées. Elles sont verrouillées jusqu'à ce qu'elles soient réactivées ou que vous obteniez votre diplôme.",
+    "protectedRefusedTheirMessages": "Les messages sont désactivés pour cette personne.",
+    "protectedRefusedTheirCalls": "Les appels sont désactivés pour cette personne.",
+    "protectedRefusedTheirCourseChats": "Les discussions et sessions de cours sont désactivées pour cette personne.",
+    "protectedRefusedTheirCourses": "Rejoindre d'autres cours est désactivé pour cette personne."
 }

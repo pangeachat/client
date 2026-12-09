@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-07 09:07:24.933985",
+    "@@last_modified": "2026-12-08 17:30:07.930751",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10775,17 +10775,6 @@
     "endActivityClaimFailed": "目標達成の情報を送信できませんでした。",
     "emptyCoursePlan": "このコースにはまだアクティビティがありません",
     "practiceChooseAType": "練習タイプを選択して開始",
-    "protectedRefusedMessagesOutside": "先生がこのコース外のメッセージをオフにしました。",
-    "protectedRefusedCallsOutside": "先生がこのコース外の通話をオフにしました。",
-    "protectedRefusedCoursesOutside": "先生が他のコースへの参加をオフにしました。",
-    "protectedRefusedMessages": "先生がメッセージをオフにしました。",
-    "protectedRefusedCalls": "先生が通話をオフにしました。",
-    "protectedRefusedCourseChats": "先生がコースチャットとセッションをオフにしました。",
-    "courseChatsTurnedOff": "先生がコースのチャットをオフにしました。先生がオンにするか、あなたが修了するまでロックされます。",
-    "protectedRefusedTheirMessages": "この人の先生がメッセージをオフにしました。",
-    "protectedRefusedTheirCalls": "この人の先生が通話をオフにしました。",
-    "protectedRefusedTheirCourseChats": "この人の先生がコースチャットとセッションをオフにしました。",
-    "protectedRefusedTheirCourses": "この人の先生が他のコースへの参加をオフにしました。",
     "protectedUnavailable": "現在利用できません。後でもう一度お試しください。",
     "protectedAskedToManage": "先生が{course}であなたのアカウントを管理するよう求めました",
     "protectedDeclineLeaves": "拒否すると、{course}を退会します。",
@@ -10805,5 +10794,16 @@
     "seatInviteAppleApprovalNote": "Appleでメールアドレスを非公開にした場合、先生の承認が必要です。",
     "seatInviteOtherEmailApprovalMessage": "コースには参加できますが、このアドレスは先生の承認が必要です。",
     "seatInviteUseInvitedEmail": "{email}を使用",
-    "seatInviteContinueAnyway": "このまま続行"
+    "seatInviteContinueAnyway": "このまま続行",
+    "protectedRefusedMessagesOutside": "このコース外のメッセージはオフになっています。",
+    "protectedRefusedCallsOutside": "このコース外の通話はオフになっています。",
+    "protectedRefusedCoursesOutside": "他のコースへの参加はオフになっています。",
+    "protectedRefusedMessages": "メッセージはオフになっています。",
+    "protectedRefusedCalls": "通話はオフになっています。",
+    "protectedRefusedCourseChats": "コースチャットとセッションはオフになっています。",
+    "courseChatsTurnedOff": "コースチャットはオフになっています。オンに戻されるか、卒業するまでロックされます。",
+    "protectedRefusedTheirMessages": "このユーザーのメッセージはオフになっています。",
+    "protectedRefusedTheirCalls": "このユーザーの通話はオフになっています。",
+    "protectedRefusedTheirCourseChats": "このユーザーのコースチャットとセッションはオフになっています。",
+    "protectedRefusedTheirCourses": "このユーザーの他のコースへの参加はオフになっています。"
 }

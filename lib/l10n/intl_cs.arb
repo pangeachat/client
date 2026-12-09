@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-07 09:07:21.393208",
+    "@@last_modified": "2026-12-08 17:30:02.314065",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10500,17 +10500,6 @@
     "endActivityClaimFailed": "Nepodařilo se odeslat, že jste splnil(a) své cíle.",
     "emptyCoursePlan": "Tento kurz zatím nemá žádné aktivity",
     "practiceChooseAType": "Vyberte typ cvičení, kterým chcete začít",
-    "protectedRefusedMessagesOutside": "Váš učitel vypnul zprávy mimo tento kurz.",
-    "protectedRefusedCallsOutside": "Váš učitel vypnul hovory mimo tento kurz.",
-    "protectedRefusedCoursesOutside": "Váš učitel vypnul připojování k jiným kurzům.",
-    "protectedRefusedMessages": "Váš učitel vypnul zprávy.",
-    "protectedRefusedCalls": "Váš učitel vypnul hovory.",
-    "protectedRefusedCourseChats": "Váš učitel vypnul chaty a lekce kurzu.",
-    "courseChatsTurnedOff": "Váš učitel vypnul konverzace kurzu. Zůstanou zamčené, dokud je učitel nezapne nebo dokud kurz neabsolvujete.",
-    "protectedRefusedTheirMessages": "Učitel této osoby vypnul zprávy.",
-    "protectedRefusedTheirCalls": "Učitel této osoby vypnul hovory.",
-    "protectedRefusedTheirCourseChats": "Učitel této osoby vypnul chaty a lekce kurzu.",
-    "protectedRefusedTheirCourses": "Učitel této osoby vypnul připojování k jiným kurzům.",
     "protectedUnavailable": "Toto momentálně není k dispozici, zkuste to prosím později.",
     "protectedAskedToManage": "Váš učitel požádal o správu vašeho účtu v kurzu {course}",
     "protectedDeclineLeaves": "Pokud odmítnete, opustíte kurz {course}.",
@@ -10530,5 +10519,16 @@
     "seatInviteAppleApprovalNote": "Pokud skryjete svůj e-mail pomocí Apple, váš učitel jej bude muset schválit.",
     "seatInviteOtherEmailApprovalMessage": "Do kurzu se stále připojíte, ale váš učitel bude muset tuto adresu schválit.",
     "seatInviteUseInvitedEmail": "Použít {email}",
-    "seatInviteContinueAnyway": "Přesto pokračovat"
+    "seatInviteContinueAnyway": "Přesto pokračovat",
+    "protectedRefusedMessagesOutside": "Zprávy mimo tento kurz jsou vypnuté.",
+    "protectedRefusedCallsOutside": "Hovory mimo tento kurz jsou vypnuté.",
+    "protectedRefusedCoursesOutside": "Připojování k jiným kurzům je vypnuté.",
+    "protectedRefusedMessages": "Zprávy jsou vypnuté.",
+    "protectedRefusedCalls": "Hovory jsou vypnuté.",
+    "protectedRefusedCourseChats": "Chaty a lekce kurzu jsou vypnuté.",
+    "courseChatsTurnedOff": "Chaty kurzu jsou vypnuté. Jsou uzamčené, dokud se znovu nezapnou nebo dokud kurz nedokončíte.",
+    "protectedRefusedTheirMessages": "Zprávy jsou pro tuto osobu vypnuté.",
+    "protectedRefusedTheirCalls": "Hovory jsou pro tuto osobu vypnuté.",
+    "protectedRefusedTheirCourseChats": "Chaty a lekce kurzu jsou pro tuto osobu vypnuté.",
+    "protectedRefusedTheirCourses": "Připojování k jiným kurzům je pro tuto osobu vypnuté."
 }

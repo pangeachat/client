@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-07 09:07:22.606211",
+    "@@last_modified": "2026-12-08 17:30:03.429472",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10006,17 +10006,6 @@
     "endActivityClaimFailed": "Me ei saanud saata teadet, et oled oma eesmärgid täitnud.",
     "emptyCoursePlan": "Sellel kursusel pole veel tegevusi",
     "practiceChooseAType": "Vali harjutuse tüüp, et alustada",
-    "protectedRefusedMessagesOutside": "Sinu õpetaja on väljaspool seda kursust sõnumid välja lülitanud.",
-    "protectedRefusedCallsOutside": "Sinu õpetaja on väljaspool seda kursust kõned välja lülitanud.",
-    "protectedRefusedCoursesOutside": "Sinu õpetaja on teiste kursustega liitumise välja lülitanud.",
-    "protectedRefusedMessages": "Sinu õpetaja on sõnumid välja lülitanud.",
-    "protectedRefusedCalls": "Sinu õpetaja on kõned välja lülitanud.",
-    "protectedRefusedCourseChats": "Sinu õpetaja on kursuse vestlused ja sessioonid välja lülitanud.",
-    "courseChatsTurnedOff": "Sinu õpetaja on kursuse vestlused välja lülitanud. Need on lukus, kuni õpetaja need sisse lülitab või sa kursuse lõpetad.",
-    "protectedRefusedTheirMessages": "Selle inimese õpetaja on sõnumid välja lülitanud.",
-    "protectedRefusedTheirCalls": "Selle inimese õpetaja on kõned välja lülitanud.",
-    "protectedRefusedTheirCourseChats": "Selle inimese õpetaja on kursuse vestlused ja sessioonid välja lülitanud.",
-    "protectedRefusedTheirCourses": "Selle inimese õpetaja on teiste kursustega liitumise välja lülitanud.",
     "protectedUnavailable": "See pole praegu saadaval, proovi hiljem uuesti.",
     "protectedAskedToManage": "Sinu õpetaja palus hallata sinu kontot kursusel {course}",
     "protectedDeclineLeaves": "Kui keeldud, lahkud kursuselt {course}.",
@@ -10036,5 +10025,16 @@
     "seatInviteAppleApprovalNote": "Kui peidad oma e-posti Apple'iga, peab õpetaja selle heaks kiitma.",
     "seatInviteOtherEmailApprovalMessage": "Liitud kursusega ikkagi, kuid õpetaja peab selle aadressi heaks kiitma.",
     "seatInviteUseInvitedEmail": "Kasuta {email}",
-    "seatInviteContinueAnyway": "Jätka ikkagi"
+    "seatInviteContinueAnyway": "Jätka ikkagi",
+    "protectedRefusedMessagesOutside": "Väljaspool seda kursust on sõnumid välja lülitatud.",
+    "protectedRefusedCallsOutside": "Väljaspool seda kursust on kõned välja lülitatud.",
+    "protectedRefusedCoursesOutside": "Teiste kursustega liitumine on välja lülitatud.",
+    "protectedRefusedMessages": "Sõnumid on välja lülitatud.",
+    "protectedRefusedCalls": "Kõned on välja lülitatud.",
+    "protectedRefusedCourseChats": "Kursuse vestlused ja sessioonid on välja lülitatud.",
+    "courseChatsTurnedOff": "Kursuse vestlused on välja lülitatud. Need on lukustatud, kuni need uuesti sisse lülitatakse või te kursuse lõpetate.",
+    "protectedRefusedTheirMessages": "Selle isiku jaoks on sõnumid välja lülitatud.",
+    "protectedRefusedTheirCalls": "Selle isiku jaoks on kõned välja lülitatud.",
+    "protectedRefusedTheirCourseChats": "Selle isiku jaoks on kursuse vestlused ja sessioonid välja lülitatud.",
+    "protectedRefusedTheirCourses": "Selle isiku jaoks on teiste kursustega liitumine välja lülitatud."
 }

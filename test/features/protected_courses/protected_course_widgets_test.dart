@@ -905,7 +905,7 @@ void main() {
     expect(result.isError, isTrue);
     expect(
       SpaceCodeController.joinErrorMessage(context, result.asError!.error),
-      'Your teacher has turned off joining other courses.',
+      'Joining other courses is turned off.',
     );
   });
 
@@ -950,7 +950,7 @@ void main() {
     ) async {
       expect(
         await joinRefused(tester, 'them'),
-        "This person's teacher has turned off messages.",
+        "Messages are turned off for this person.",
       );
     });
 
@@ -961,14 +961,14 @@ void main() {
       );
       expect(
         await joinRefused(tester, 'you'),
-        'Your teacher has turned off messages outside this course.',
+        'Messages outside this course are turned off.',
       );
     });
 
     testWidgets('not said: their own management decides', (tester) async {
       expect(
         await joinRefused(tester, null),
-        'Your teacher has turned off messages outside this course.',
+        'Messages outside this course are turned off.',
       );
     });
   });
@@ -992,7 +992,7 @@ void main() {
     );
     expect(
       _refusal('outside.dms').toLocalizedString(context),
-      "This person's teacher has turned off messages.",
+      "Messages are turned off for this person.",
     );
     expect(
       callFailureLine(
@@ -1000,7 +1000,7 @@ void main() {
         _refusal('outside.calls'),
         viewer: client.userID,
       ),
-      "This person's teacher has turned off calls.",
+      "Calls are turned off for this person.",
     );
   });
 
@@ -1326,7 +1326,7 @@ void main() {
         ),
       );
       expect(
-        find.text('Your teacher has turned off course chats and sessions.'),
+        find.text('Course chats and sessions are turned off.'),
         findsOneWidget,
       );
       expect(find.widgetWithText(ElevatedButton, 'Join'), findsNothing);
@@ -1338,8 +1338,8 @@ void main() {
 
   group('course chats turned off', () {
     const notice =
-        "Your teacher has turned off course chats. They're locked until your "
-        'teacher turns them on or you graduate.';
+        "Course chats are turned off. They're locked until they are turned on "
+        'again or you graduate.';
     const chatA = '!chatA:fakeServer.notExisting';
     const chatB = '!chatB:fakeServer.notExisting';
 
@@ -1498,7 +1498,7 @@ void main() {
         },
       ),
     );
-    const courses = 'Your teacher has turned off joining other courses.';
+    const courses = 'Joining other courses is turned off.';
     expect(
       SpaceCodeController.joinErrorMessage(
         context,
@@ -1508,11 +1508,11 @@ void main() {
     );
     expect(
       _refusal('outside.dms').toLocalizedString(context),
-      'Your teacher has turned off messages outside this course.',
+      'Messages outside this course are turned off.',
     );
     expect(
       callFailureLine(L10n.of(context), _refusal('outside.calls')),
-      'Your teacher has turned off calls outside this course.',
+      'Calls outside this course are turned off.',
     );
     expect(
       _refusal('unavailable').toLocalizedString(context),

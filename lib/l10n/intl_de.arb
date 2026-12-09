@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-07 09:07:21.658751",
+    "@@last_modified": "2026-12-08 17:30:02.370315",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -9996,17 +9996,6 @@
     "endActivityClaimFailed": "Wir konnten nicht übermitteln, dass du deine Ziele erreicht hast.",
     "emptyCoursePlan": "Dieser Kurs hat noch keine Aktivitäten",
     "practiceChooseAType": "Wähle eine Übungsart, um zu beginnen",
-    "protectedRefusedMessagesOutside": "Dein Lehrer hat Nachrichten außerhalb dieses Kurses deaktiviert.",
-    "protectedRefusedCallsOutside": "Dein Lehrer hat Anrufe außerhalb dieses Kurses deaktiviert.",
-    "protectedRefusedCoursesOutside": "Dein Lehrer hat das Beitreten zu anderen Kursen deaktiviert.",
-    "protectedRefusedMessages": "Dein Lehrer hat Nachrichten deaktiviert.",
-    "protectedRefusedCalls": "Dein Lehrer hat Anrufe deaktiviert.",
-    "protectedRefusedCourseChats": "Dein Lehrer hat Kurs-Chats und -Sitzungen deaktiviert.",
-    "courseChatsTurnedOff": "Dein Lehrer hat die Kurschats deaktiviert. Sie bleiben gesperrt, bis dein Lehrer sie wieder aktiviert oder du den Kurs abschließt.",
-    "protectedRefusedTheirMessages": "Der Lehrer dieser Person hat Nachrichten deaktiviert.",
-    "protectedRefusedTheirCalls": "Der Lehrer dieser Person hat Anrufe deaktiviert.",
-    "protectedRefusedTheirCourseChats": "Der Lehrer dieser Person hat Kurs-Chats und -Sitzungen deaktiviert.",
-    "protectedRefusedTheirCourses": "Der Lehrer dieser Person hat das Beitreten zu anderen Kursen deaktiviert.",
     "protectedUnavailable": "Dies ist im Moment nicht verfügbar, versuche es später noch einmal.",
     "protectedAskedToManage": "Dein Lehrer hat angefragt, dein Konto in {course} zu verwalten.",
     "protectedDeclineLeaves": "Wenn du ablehnst, verlässt du {course}.",
@@ -10026,5 +10015,16 @@
     "seatInviteAppleApprovalNote": "Wenn du deine E-Mail-Adresse bei Apple verbirgst, muss dein Lehrer sie genehmigen.",
     "seatInviteOtherEmailApprovalMessage": "Du nimmst trotzdem am Kurs teil, aber dein Lehrer muss diese Adresse genehmigen.",
     "seatInviteUseInvitedEmail": "{email} verwenden",
-    "seatInviteContinueAnyway": "Trotzdem fortfahren"
+    "seatInviteContinueAnyway": "Trotzdem fortfahren",
+    "protectedRefusedMessagesOutside": "Nachrichten außerhalb dieses Kurses sind deaktiviert.",
+    "protectedRefusedCallsOutside": "Anrufe außerhalb dieses Kurses sind deaktiviert.",
+    "protectedRefusedCoursesOutside": "Der Beitritt zu anderen Kursen ist deaktiviert.",
+    "protectedRefusedMessages": "Nachrichten sind deaktiviert.",
+    "protectedRefusedCalls": "Anrufe sind deaktiviert.",
+    "protectedRefusedCourseChats": "Kurs-Chats und -Sitzungen sind deaktiviert.",
+    "courseChatsTurnedOff": "Kurs-Chats sind deaktiviert. Sie sind gesperrt, bis sie wieder aktiviert werden oder du den Kurs abschließt.",
+    "protectedRefusedTheirMessages": "Nachrichten sind für diese Person deaktiviert.",
+    "protectedRefusedTheirCalls": "Anrufe sind für diese Person deaktiviert.",
+    "protectedRefusedTheirCourseChats": "Kurs-Chats und -Sitzungen sind für diese Person deaktiviert.",
+    "protectedRefusedTheirCourses": "Der Beitritt zu anderen Kursen ist für diese Person deaktiviert."
 }

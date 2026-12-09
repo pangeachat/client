@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-07 09:07:20.900872",
+    "@@last_modified": "2026-12-08 17:30:01.868003",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10136,17 +10136,6 @@
     "endActivityClaimFailed": "No hem pogut enviar que has acabat els teus objectius.",
     "emptyCoursePlan": "Aquest curs encara no té activitats",
     "practiceChooseAType": "Tria un tipus de pràctica per començar",
-    "protectedRefusedMessagesOutside": "El teu professor ha desactivat els missatges fora d'aquest curs.",
-    "protectedRefusedCallsOutside": "El teu professor ha desactivat les trucades fora d'aquest curs.",
-    "protectedRefusedCoursesOutside": "El teu professor ha desactivat la unió a altres cursos.",
-    "protectedRefusedMessages": "El teu professor ha desactivat els missatges.",
-    "protectedRefusedCalls": "El teu professor ha desactivat les trucades.",
-    "protectedRefusedCourseChats": "El teu professor ha desactivat els xats i les sessions del curs.",
-    "courseChatsTurnedOff": "El teu professor ha desactivat els xats del curs. Estan bloquejats fins que el teu professor els activi o et graduïs.",
-    "protectedRefusedTheirMessages": "El professor d'aquesta persona ha desactivat els missatges.",
-    "protectedRefusedTheirCalls": "El professor d'aquesta persona ha desactivat les trucades.",
-    "protectedRefusedTheirCourseChats": "El professor d'aquesta persona ha desactivat els xats i les sessions del curs.",
-    "protectedRefusedTheirCourses": "El professor d'aquesta persona ha desactivat la unió a altres cursos.",
     "protectedUnavailable": "Això no està disponible ara mateix, torna-ho a provar més tard.",
     "protectedAskedToManage": "El teu professor ha demanat gestionar el teu compte a {course}",
     "protectedDeclineLeaves": "Si ho rebutges, deixaràs {course}.",
@@ -10166,5 +10155,16 @@
     "seatInviteAppleApprovalNote": "Si amagues el teu correu electrònic amb Apple, el teu professor haurà d'aprovar-lo.",
     "seatInviteOtherEmailApprovalMessage": "Et podràs unir al curs, però el teu professor haurà d'aprovar aquesta adreça.",
     "seatInviteUseInvitedEmail": "Utilitza {email}",
-    "seatInviteContinueAnyway": "Continua igualment"
+    "seatInviteContinueAnyway": "Continua igualment",
+    "protectedRefusedMessagesOutside": "Els missatges fora d'aquest curs estan desactivats.",
+    "protectedRefusedCallsOutside": "Les trucades fora d'aquest curs estan desactivades.",
+    "protectedRefusedCoursesOutside": "Unir-se a altres cursos està desactivat.",
+    "protectedRefusedMessages": "Els missatges estan desactivats.",
+    "protectedRefusedCalls": "Les trucades estan desactivades.",
+    "protectedRefusedCourseChats": "Els xats i les sessions del curs estan desactivats.",
+    "courseChatsTurnedOff": "Els xats del curs estan desactivats. Estan bloquejats fins que es tornin a activar o et graduïs.",
+    "protectedRefusedTheirMessages": "Els missatges estan desactivats per a aquesta persona.",
+    "protectedRefusedTheirCalls": "Les trucades estan desactivades per a aquesta persona.",
+    "protectedRefusedTheirCourseChats": "Els xats i les sessions del curs estan desactivats per a aquesta persona.",
+    "protectedRefusedTheirCourses": "Unir-se a altres cursos està desactivat per a aquesta persona."
 }

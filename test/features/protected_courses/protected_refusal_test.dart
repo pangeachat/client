@@ -71,30 +71,24 @@ void main() {
     test('outside the course names what is off and where', () {
       expect(
         messageFor(refusal('outside.dms')),
-        'Your teacher has turned off messages outside this course.',
+        'Messages outside this course are turned off.',
       );
       expect(
         messageFor(refusal('outside.calls')),
-        'Your teacher has turned off calls outside this course.',
+        'Calls outside this course are turned off.',
       );
       expect(
         messageFor(refusal('outside.other_courses')),
-        'Your teacher has turned off joining other courses.',
+        'Joining other courses is turned off.',
       );
     });
 
     test('inside the course drops "outside this course"', () {
-      expect(
-        messageFor(refusal('in_course.dms')),
-        'Your teacher has turned off messages.',
-      );
-      expect(
-        messageFor(refusal('in_course.calls')),
-        'Your teacher has turned off calls.',
-      );
+      expect(messageFor(refusal('in_course.dms')), 'Messages are turned off.');
+      expect(messageFor(refusal('in_course.calls')), 'Calls are turned off.');
       expect(
         messageFor(refusal('in_course.other_courses')),
-        'Your teacher has turned off course chats and sessions.',
+        'Course chats and sessions are turned off.',
       );
     });
 
@@ -170,19 +164,19 @@ void main() {
     test("reads the other person's teacher's control", () {
       expect(
         to(outsider, 'outside.dms'),
-        "This person's teacher has turned off messages.",
+        "Messages are turned off for this person.",
       );
       expect(
         to(outsider, 'in_course.dms'),
-        "This person's teacher has turned off messages.",
+        "Messages are turned off for this person.",
       );
       expect(
         to(outsider, 'outside.calls'),
-        "This person's teacher has turned off calls.",
+        "Calls are turned off for this person.",
       );
       expect(
         to(outsider, 'outside.other_courses'),
-        "This person's teacher has turned off joining other courses.",
+        "Joining other courses is turned off for this person.",
       );
       expect(
         to(outsider, 'unavailable'),
@@ -193,33 +187,28 @@ void main() {
     test('the managed student reads their own teacher\'s', () {
       expect(
         to(student, 'outside.dms'),
-        'Your teacher has turned off messages outside this course.',
+        'Messages outside this course are turned off.',
       );
     });
   });
 
   test('every control reads its own sentence, for you and for them', () {
     const expected = {
-      ('outside.dms', 'you'):
-          'Your teacher has turned off messages outside this course.',
-      ('outside.calls', 'you'):
-          'Your teacher has turned off calls outside this course.',
-      ('outside.other_courses', 'you'):
-          'Your teacher has turned off joining other courses.',
-      ('in_course.dms', 'you'): 'Your teacher has turned off messages.',
-      ('in_course.calls', 'you'): 'Your teacher has turned off calls.',
+      ('outside.dms', 'you'): 'Messages outside this course are turned off.',
+      ('outside.calls', 'you'): 'Calls outside this course are turned off.',
+      ('outside.other_courses', 'you'): 'Joining other courses is turned off.',
+      ('in_course.dms', 'you'): 'Messages are turned off.',
+      ('in_course.calls', 'you'): 'Calls are turned off.',
       ('in_course.other_courses', 'you'):
-          'Your teacher has turned off course chats and sessions.',
-      ('outside.dms', 'them'): "This person's teacher has turned off messages.",
-      ('outside.calls', 'them'): "This person's teacher has turned off calls.",
+          'Course chats and sessions are turned off.',
+      ('outside.dms', 'them'): "Messages are turned off for this person.",
+      ('outside.calls', 'them'): "Calls are turned off for this person.",
       ('outside.other_courses', 'them'):
-          "This person's teacher has turned off joining other courses.",
-      ('in_course.dms', 'them'):
-          "This person's teacher has turned off messages.",
-      ('in_course.calls', 'them'):
-          "This person's teacher has turned off calls.",
+          "Joining other courses is turned off for this person.",
+      ('in_course.dms', 'them'): "Messages are turned off for this person.",
+      ('in_course.calls', 'them'): "Calls are turned off for this person.",
       ('in_course.other_courses', 'them'):
-          "This person's teacher has turned off course chats and sessions.",
+          "Course chats and sessions are turned off for this person.",
       ('unavailable', 'you'):
           "This isn't available right now, try again later.",
       ('unavailable', 'them'):

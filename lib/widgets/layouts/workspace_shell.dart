@@ -21,6 +21,7 @@ import 'package:fluffychat/features/navigation/token_params/activity_token.dart'
 import 'package:fluffychat/features/navigation/token_params/add_course_token.dart';
 import 'package:fluffychat/features/navigation/token_params/room_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/features/student_invitations/pending_claims_consumer.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/course_avatar.dart';
@@ -34,6 +35,7 @@ import 'package:fluffychat/pangea/spaces/knocking_users_badge.dart';
 import 'package:fluffychat/pangea/spaces/knocking_users_builder.dart';
 import 'package:fluffychat/routes/chat_list/dm_list_tile.dart';
 import 'package:fluffychat/routes/chat_list/friend_dm_prompt.dart';
+import 'package:fluffychat/routes/courses/add_course_options.dart';
 import 'package:fluffychat/routes/settings/protected_courses/protected_course_prompt.dart';
 import 'package:fluffychat/routes/settings/settings_learning/user_type_prompt.dart';
 import 'package:fluffychat/routes/world/course_context_bar.dart';
@@ -734,14 +736,26 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
   static const double _coursesSheetRowEstimate = 84.0;
   static const double _coursesSheetAddOptionsAllowance = 236.0;
 
+  /// The empty hub of a managed student who may not add a course: one line
+  /// saying so in place of the buttons block.
+  static const double _coursesSheetAddHiddenAllowance = 72.0;
+
   /// The hub's search bar and role filter pill rows, each with its 8px gap
   /// below, when the hub shows them (#9207).
   static const double _coursesSheetSearchBarEstimate = 64.0;
   static const double _coursesSheetFilterPillsEstimate = 56.0;
 
+  /// The shortcut slot and the empty hub's height both depend on whether
+  /// adding a course is hidden for a managed student, which a `/mine` read
+  /// can change without any room update.
+  void _onProtectedStatus() {
+    if (mounted) setState(() {});
+  }
+
   @override
   void initState() {
     super.initState();
+    ProtectedCourseStatusStore.instance.addListener(_onProtectedStatus);
     // The activity plan's minimized rest (its opening stop — there is no
     // taller mid-level: its only extra over minimized was a sliver of the
     // media, not worth a stop) fits the CTA area the start page measures
@@ -756,6 +770,7 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
 
   @override
   void dispose() {
+    ProtectedCourseStatusStore.instance.removeListener(_onProtectedStatus);
     ActivitySheetCtaHeight.notifier.removeListener(_onCtaHeightChanged);
     super.dispose();
   }
@@ -944,7 +959,9 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
       preferredCavityHeight =
           _chatsSheetHeaderAllowance +
           (courses.isEmpty
-              ? _coursesSheetAddOptionsAllowance
+              ? (AddCourseHiddenBuilder.hiddenFor(client.userID)
+                    ? _coursesSheetAddHiddenAllowance
+                    : _coursesSheetAddOptionsAllowance)
               : courses.length * _coursesSheetRowEstimate +
                     (LeftPanelCoursesListView.showsSearchBar(courses)
                         ? _coursesSheetSearchBarEstimate
@@ -1025,6 +1042,9 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
             client,
             activeSpaceId: activeSpaceId,
           );
+          // With no course and adding one turned off for a managed student,
+          // the slot does not offer "Add course": it shows a lock and says so.
+          final addHidden = AddCourseHiddenBuilder.hiddenFor(client.userID);
           return MobileNavWidget(
             activeSection: sectionFor(uri),
             courseShortcutIcon: shortcutCourse != null
@@ -1051,9 +1071,11 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
                             );
                     },
                   )
-                : const Icon(Icons.add),
+                : Icon(addHidden ? Icons.lock_outline : Icons.add),
             courseShortcutLabel: shortcutCourse != null
                 ? shortcutCourse.getLocalizedDisplayname(MatrixLocals(l10n))
+                : addHidden
+                ? l10n.protectedRefusedCoursesOutside
                 : l10n.addCourse,
             // Not while the Courses hub is open: the hub keeps the `?c=` context
             // it was opened over, and the Courses item — not the shortcut — is
