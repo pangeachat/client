@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-09 08:37:06.366000",
+    "@@last_modified": "2026-12-09 10:23:42.171310",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "Pratike koute ak gid pwononsyasyon",
     "proFeatureSpeaking": "Pratike pale otantik",
     "proFeatureVoiceCalls": "Apèl vwa AI an tan reyèl",
-    "proFeatureTranslationGrammar": "Tradiksyon entèaktif ak èd gramè"
+    "proFeatureTranslationGrammar": "Tradiksyon entèaktif ak èd gramè",
+    "leaveThisActivity": "Kite aktivite sa a?"
 }

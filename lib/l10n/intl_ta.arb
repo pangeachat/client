@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 08:37:13.716924",
+    "@@last_modified": "2026-12-09 10:23:46.271559",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -10153,5 +10153,6 @@
     "proFeatureListening": "கேட்கும் பயிற்சி மற்றும் உச்சரிப்பு வழிகாட்டிகள்",
     "proFeatureSpeaking": "உண்மையான பேசும் பயிற்சி",
     "proFeatureVoiceCalls": "நிகழ்நேர AI குரல் அழைப்புகள்",
-    "proFeatureTranslationGrammar": "ஊடாடும் மொழிபெயர்ப்பு மற்றும் இலக்கண உதவி"
+    "proFeatureTranslationGrammar": "ஊடாடும் மொழிபெயர்ப்பு மற்றும் இலக்கண உதவி",
+    "leaveThisActivity": "இந்தச் செயல்பாட்டிலிருந்து வெளியேறவா?"
 }

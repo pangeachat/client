@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-09 08:37:10.952226",
+    "@@last_modified": "2026-12-09 10:23:44.804737",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "Kuchita kumvetsera ndi chitsogozo cha katchulidwe",
     "proFeatureSpeaking": "Kuchita kulankhula kwenikweni",
     "proFeatureVoiceCalls": "Maimbidwe a mawu a AI nthawi yeniyeni",
-    "proFeatureTranslationGrammar": "Kumasulira kogwirizana ndi thandizo la galamala"
+    "proFeatureTranslationGrammar": "Kumasulira kogwirizana ndi thandizo la galamala",
+    "leaveThisActivity": "Kuchoka pa ntchito iyi?"
 }

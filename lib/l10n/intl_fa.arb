@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 08:37:04.599136",
+    "@@last_modified": "2026-12-09 10:23:41.366136",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10149,5 +10149,6 @@
     "proFeatureListening": "تمرین شنیداری و راهنمای تلفظ",
     "proFeatureSpeaking": "تمرین مکالمه واقعی",
     "proFeatureVoiceCalls": "تماس صوتی هوش مصنوعی بلادرنگ",
-    "proFeatureTranslationGrammar": "ترجمه تعاملی و کمک گرامری"
+    "proFeatureTranslationGrammar": "ترجمه تعاملی و کمک گرامری",
+    "leaveThisActivity": "این فعالیت را ترک می‌کنید؟"
 }

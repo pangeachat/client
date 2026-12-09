@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-09 08:37:10.425836",
+    "@@last_modified": "2026-12-09 10:23:44.542791",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "सुन्ने अभ्यास र उच्चारण गाइड",
     "proFeatureSpeaking": "प्रामाणिक बोल्ने अभ्यास",
     "proFeatureVoiceCalls": "वास्तविक समय AI भ्वाइस कलहरू",
-    "proFeatureTranslationGrammar": "अन्तरक्रियात्मक अनुवाद र व्याकरण मद्दत"
+    "proFeatureTranslationGrammar": "अन्तरक्रियात्मक अनुवाद र व्याकरण मद्दत",
+    "leaveThisActivity": "यो गतिविधि छोड्ने?"
 }

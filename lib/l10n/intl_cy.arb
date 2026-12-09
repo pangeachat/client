@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-09 08:37:03.949121",
+    "@@last_modified": "2026-12-09 10:23:40.817200",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "Ymarfer gwrando a chanllawiau ynganu",
     "proFeatureSpeaking": "Ymarfer siarad dilys",
     "proFeatureVoiceCalls": "Galwadau llais AI amser real",
-    "proFeatureTranslationGrammar": "Cyfieithu rhyngweithiol a chymorth gramadeg"
+    "proFeatureTranslationGrammar": "Cyfieithu rhyngweithiol a chymorth gramadeg",
+    "leaveThisActivity": "Gadael y gweithgaredd hwn?"
 }

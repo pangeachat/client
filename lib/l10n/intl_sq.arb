@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-09 08:37:12.542618",
+    "@@last_modified": "2026-12-09 10:23:45.855044",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "Praktikë dëgjimi dhe udhëzues shqiptimi",
     "proFeatureSpeaking": "Praktikë autentike e të folurit",
     "proFeatureVoiceCalls": "Thirrje zanore me AI në kohë reale",
-    "proFeatureTranslationGrammar": "Përkthim interaktiv dhe ndihmë për gramatikën"
+    "proFeatureTranslationGrammar": "Përkthim interaktiv dhe ndihmë për gramatikën",
+    "leaveThisActivity": "Të largohesh nga ky aktivitet?"
 }

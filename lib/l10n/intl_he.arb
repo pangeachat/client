@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 08:37:05.829442",
+    "@@last_modified": "2026-12-09 10:23:42.067405",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10972,5 +10972,6 @@
     "proFeatureListening": "תרגול הקשבה ומדריכי הגייה",
     "proFeatureSpeaking": "תרגול דיבור אותנטי",
     "proFeatureVoiceCalls": "שיחות קוליות עם AI בזמן אמת",
-    "proFeatureTranslationGrammar": "תרגום אינטראקטיבי ועזרה בדקדוק"
+    "proFeatureTranslationGrammar": "תרגום אינטראקטיבי ועזרה בדקדוק",
+    "leaveThisActivity": "לצאת מהפעילות הזו?"
 }

@@ -384,6 +384,10 @@ class ActivityCallFinisher {
   /// When each call this run followed ended, by record id.
   final Map<String, DateTime> _endedAt = {};
 
+  /// Whether this device has placed or answered any call for [sessionRoomId],
+  /// live or ended.
+  bool hasCallFor(String sessionRoomId) => _recordsOf(sessionRoomId).isNotEmpty;
+
   /// Whether a call of [sessionRoomId] was talked on and then ended without
   /// finishing being asked for: the screen offers "Call again".
   bool hadDroppedCall(String sessionRoomId) =>

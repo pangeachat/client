@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-09 08:37:11.610012",
+    "@@last_modified": "2026-12-09 10:23:45.655178",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11033,5 +11033,6 @@
     "proFeatureListening": "Практика аудирования и руководства по произношению",
     "proFeatureSpeaking": "Практика разговорной речи",
     "proFeatureVoiceCalls": "Голосовые вызовы с ИИ в реальном времени",
-    "proFeatureTranslationGrammar": "Интерактивный перевод и помощь с грамматикой"
+    "proFeatureTranslationGrammar": "Интерактивный перевод и помощь с грамматикой",
+    "leaveThisActivity": "Покинуть это занятие?"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 08:37:02.258896",
+    "@@last_modified": "2026-12-09 10:23:40.117993",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10686,5 +10686,6 @@
     "proFeatureListening": "শোনার অনুশীলন এবং উচ্চারণ নির্দেশিকা",
     "proFeatureSpeaking": "প্রামাণিক কথা বলার অনুশীলন",
     "proFeatureVoiceCalls": "রিয়েলটাইম এআই ভয়েস কল",
-    "proFeatureTranslationGrammar": "ইন্টারেক্টিভ অনুবাদ এবং ব্যাকরণ সহায়তা"
+    "proFeatureTranslationGrammar": "ইন্টারেক্টিভ অনুবাদ এবং ব্যাকরণ সহায়তা",
+    "leaveThisActivity": "এই কার্যকলাপ ছেড়ে দেবেন?"
 }

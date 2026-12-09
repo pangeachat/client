@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-09 08:37:15.154479",
+    "@@last_modified": "2026-12-09 10:23:47.037569",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "הערן פּראַקטיס און פּראָונאַנסייישאַן פירער",
     "proFeatureSpeaking": "עכטע רעדן פּראַקטיס",
     "proFeatureVoiceCalls": "רעאַלטיים אַי קול רופן",
-    "proFeatureTranslationGrammar": "ינטעראַקטיווע איבערזעצונג און גראַמאַטיק הילף"
+    "proFeatureTranslationGrammar": "ינטעראַקטיווע איבערזעצונג און גראַמאַטיק הילף",
+    "leaveThisActivity": "פֿאַרלאָזן די אַקטיוויטעט?"
 }

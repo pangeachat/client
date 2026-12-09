@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-09 08:37:09.568841",
+    "@@last_modified": "2026-12-09 10:23:44.079585",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "കേൾവി പരിശീലനവും ഉച്ചാരണ വഴികാട്ടികളും",
     "proFeatureSpeaking": "ആധികാരികമായ സംഭാഷണ പരിശീലനം",
     "proFeatureVoiceCalls": "തത്സമയ AI വോയിസ് കോളുകൾ",
-    "proFeatureTranslationGrammar": "സംവേദനാത്മക വിവർത്തനവും വ്യാകരണ സഹായവും"
+    "proFeatureTranslationGrammar": "സംവേദനാത്മക വിവർത്തനവും വ്യാകരണ സഹായവും",
+    "leaveThisActivity": "ഈ പ്രവർത്തനം ഉപേക്ഷിക്കണോ?"
 }

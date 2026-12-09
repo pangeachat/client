@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-09 08:37:02.385999",
+    "@@last_modified": "2026-12-09 10:23:40.207509",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10364,5 +10364,6 @@
     "proFeatureListening": "التدريب على الاستماع وأدلة النطق",
     "proFeatureSpeaking": "تدريب أصيل على التحدث",
     "proFeatureVoiceCalls": "مكالمات صوتية بالذكاء الاصطناعي في الوقت الفعلي",
-    "proFeatureTranslationGrammar": "مساعدة تفاعلية في الترجمة والقواعد"
+    "proFeatureTranslationGrammar": "مساعدة تفاعلية في الترجمة والقواعد",
+    "leaveThisActivity": "مغادرة هذا النشاط؟"
 }

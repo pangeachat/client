@@ -1316,7 +1316,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-09 08:37:03.744993",
+    "@@last_modified": "2026-12-09 10:23:40.779776",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10978,5 +10978,6 @@
     "proFeatureListening": "Lytteøvelser og udtalevejledninger",
     "proFeatureSpeaking": "Autentisk taleøvelse",
     "proFeatureVoiceCalls": "AI-stemmeopkald i realtid",
-    "proFeatureTranslationGrammar": "Interaktiv oversættelse og grammatikhjælp"
+    "proFeatureTranslationGrammar": "Interaktiv oversættelse og grammatikhjælp",
+    "leaveThisActivity": "Forlad denne aktivitet?"
 }

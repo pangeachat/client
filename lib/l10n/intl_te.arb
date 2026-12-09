@@ -1306,7 +1306,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-12-09 08:37:13.691246",
+    "@@last_modified": "2026-12-09 10:23:46.312371",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -11008,5 +11008,6 @@
     "proFeatureListening": "వినడం ప్రాక్టీస్ మరియు ఉచ్చారణ గైడ్‌లు",
     "proFeatureSpeaking": "ప్రామాణికమైన మాట్లాడే ప్రాక్టీస్",
     "proFeatureVoiceCalls": "రియల్‌టైమ్ AI వాయిస్ కాల్స్",
-    "proFeatureTranslationGrammar": "ఇంటరాక్టివ్ అనువాదం మరియు వ్యాకరణ సహాయం"
+    "proFeatureTranslationGrammar": "ఇంటరాక్టివ్ అనువాదం మరియు వ్యాకరణ సహాయం",
+    "leaveThisActivity": "ఈ కార్యాచరణను వదిలివేయాలా?"
 }

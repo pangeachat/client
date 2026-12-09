@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-09 08:37:02.739456",
+    "@@last_modified": "2026-12-09 10:23:40.247744",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "Dinləmə təcrübəsi və tələffüz bələdçiləri",
     "proFeatureSpeaking": "Orijinal danışıq təcrübəsi",
     "proFeatureVoiceCalls": "Real vaxt rejimində süni intellekt səsli zənglər",
-    "proFeatureTranslationGrammar": "İnteraktiv tərcümə və qrammatika köməyi"
+    "proFeatureTranslationGrammar": "İnteraktiv tərcümə və qrammatika köməyi",
+    "leaveThisActivity": "Bu fəaliyyətdən çıxmaq istəyirsiniz?"
 }

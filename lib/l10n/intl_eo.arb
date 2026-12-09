@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 08:37:03.957495",
+    "@@last_modified": "2026-12-09 10:23:41.113611",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -11003,5 +11003,6 @@
     "proFeatureListening": "Aŭskultaj ekzercoj kaj prononcaj gvidiloj",
     "proFeatureSpeaking": "Aŭtentika parolpraktiko",
     "proFeatureVoiceCalls": "Realtempaj AI-voĉvokoj",
-    "proFeatureTranslationGrammar": "Interaga tradukado kaj gramatika helpo"
+    "proFeatureTranslationGrammar": "Interaga tradukado kaj gramatika helpo",
+    "leaveThisActivity": "Ĉu forlasi ĉi tiun agadon?"
 }

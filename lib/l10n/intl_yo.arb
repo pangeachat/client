@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-09 08:37:15.174488",
+    "@@last_modified": "2026-12-09 10:23:47.273642",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "Ìṣe ìgbọ́ràn àti àwọn ìtọ́sọ̀nà pípè",
     "proFeatureSpeaking": "Ìṣe sísọ̀rọ̀ gidi",
     "proFeatureVoiceCalls": "Àwọn ìpe ohùn AI ní àkókò gidi",
-    "proFeatureTranslationGrammar": "Ìtumọ̀ ìbáṣepọ̀ àti ìrànlọ́wọ́ gírámà"
+    "proFeatureTranslationGrammar": "Ìtumọ̀ ìbáṣepọ̀ àti ìrànlọ́wọ́ gírámà",
+    "leaveThisActivity": "Fi iṣẹ́ yìí sílẹ̀?"
 }

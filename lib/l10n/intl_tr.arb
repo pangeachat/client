@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-09 08:37:13.610299",
+    "@@last_modified": "2026-12-09 10:23:46.661728",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10359,5 +10359,6 @@
     "proFeatureListening": "Dinleme alıştırması ve telaffuz rehberleri",
     "proFeatureSpeaking": "Otantik konuşma pratiği",
     "proFeatureVoiceCalls": "Gerçek zamanlı yapay zeka sesli aramaları",
-    "proFeatureTranslationGrammar": "Etkileşimli çeviri ve dil bilgisi yardımı"
+    "proFeatureTranslationGrammar": "Etkileşimli çeviri ve dil bilgisi yardımı",
+    "leaveThisActivity": "Bu aktiviteden ayrılsın mı?"
 }

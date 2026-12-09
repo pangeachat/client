@@ -2945,7 +2945,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-09 08:37:08.581401",
+    "@@last_modified": "2026-12-09 10:23:43.726119",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10839,5 +10839,6 @@
     "proFeatureListening": "Klausymo praktika ir tarimo vadovai",
     "proFeatureSpeaking": "Autentiška kalbėjimo praktika",
     "proFeatureVoiceCalls": "Realaus laiko AI balso skambučiai",
-    "proFeatureTranslationGrammar": "Interaktyvus vertimas ir gramatikos pagalba"
+    "proFeatureTranslationGrammar": "Interaktyvus vertimas ir gramatikos pagalba",
+    "leaveThisActivity": "Palikti šią veiklą?"
 }

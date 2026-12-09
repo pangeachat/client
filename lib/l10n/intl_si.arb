@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-09 08:37:12.362104",
+    "@@last_modified": "2026-12-09 10:23:45.642519",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "සවන් දීමේ පුහුණුව සහ උච්චාරණ මාර්ගෝපදේශ",
     "proFeatureSpeaking": "සත්‍ය කථන පුහුණුව",
     "proFeatureVoiceCalls": "තත්‍ය කාලීන AI හඬ ඇමතුම්",
-    "proFeatureTranslationGrammar": "අන්තර්ක්‍රියාකාරී පරිවර්තන සහ ව්‍යාකරණ උපකාර"
+    "proFeatureTranslationGrammar": "අන්තර්ක්‍රියාකාරී පරිවර්තන සහ ව්‍යාකරණ උපකාර",
+    "leaveThisActivity": "මෙම ක්‍රියාකාරකමෙන් ඉවත් වෙනවාද?"
 }

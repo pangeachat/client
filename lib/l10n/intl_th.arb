@@ -3071,7 +3071,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-09 08:37:13.575626",
+    "@@last_modified": "2026-12-09 10:23:46.406975",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10690,5 +10690,6 @@
     "proFeatureListening": "ฝึกฟังและคู่มือการออกเสียง",
     "proFeatureSpeaking": "ฝึกพูดแบบเจ้าของภาษา",
     "proFeatureVoiceCalls": "โทรคุยกับ AI แบบเรียลไทม์",
-    "proFeatureTranslationGrammar": "การแปลแบบโต้ตอบและความช่วยเหลือด้านไวยากรณ์"
+    "proFeatureTranslationGrammar": "การแปลแบบโต้ตอบและความช่วยเหลือด้านไวยากรณ์",
+    "leaveThisActivity": "ออกจากกิจกรรมนี้หรือไม่"
 }

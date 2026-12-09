@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-09 08:37:12.686615",
+    "@@last_modified": "2026-12-09 10:23:45.731453",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "Fa'ata'ita'iga fa'alogologo ma ta'iala mo le faaleoga",
     "proFeatureSpeaking": "Fa'ata'ita'iga tautala moni",
     "proFeatureVoiceCalls": "Vala'au leo AI i le taimi moni",
-    "proFeatureTranslationGrammar": "Fa'aliliuga feso'ota'i ma fesoasoani i le kalama"
+    "proFeatureTranslationGrammar": "Fa'aliliuga feso'ota'i ma fesoasoani i le kalama",
+    "leaveThisActivity": "Tu'ua lenei gaioiga?"
 }

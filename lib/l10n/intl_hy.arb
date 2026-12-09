@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-09 08:37:06.722290",
+    "@@last_modified": "2026-12-09 10:23:42.433368",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "Լսելու պրակտիկա և արտասանության ուղեցույցներ",
     "proFeatureSpeaking": "Խոսելու իսկական պրակտիկա",
     "proFeatureVoiceCalls": "Իրական ժամանակի AI ձայնային զանգեր",
-    "proFeatureTranslationGrammar": "Ինտերակտիվ թարգմանություն և քերականության օգնություն"
+    "proFeatureTranslationGrammar": "Ինտերակտիվ թարգմանություն և քերականության օգնություն",
+    "leaveThisActivity": "Դուրս գա՞լ այս ակտիվությունից"
 }

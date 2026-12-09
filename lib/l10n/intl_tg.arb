@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-09 08:37:13.780335",
+    "@@last_modified": "2026-12-09 10:23:46.421116",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "Машқи гӯш кардан ва дастурҳои талаффуз",
     "proFeatureSpeaking": "Машқи аслии гуфтугӯ",
     "proFeatureVoiceCalls": "Зангҳои овозии AI дар вақти воқеӣ",
-    "proFeatureTranslationGrammar": "Тарҷумаи интерактивӣ ва кӯмаки грамматикӣ"
+    "proFeatureTranslationGrammar": "Тарҷумаи интерактивӣ ва кӯмаки грамматикӣ",
+    "leaveThisActivity": "Ин машғулиятро тарк мекунед?"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-09 08:37:05.824975",
+    "@@last_modified": "2026-12-09 10:23:42.080084",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10494,5 +10494,6 @@
     "proFeatureListening": "Vježba slušanja i vodiči za izgovor",
     "proFeatureSpeaking": "Autentična vježba govora",
     "proFeatureVoiceCalls": "Glasovni pozivi s umjetnom inteligencijom u stvarnom vremenu",
-    "proFeatureTranslationGrammar": "Interaktivni prijevod i pomoć s gramatikom"
+    "proFeatureTranslationGrammar": "Interaktivni prijevod i pomoć s gramatikom",
+    "leaveThisActivity": "Napustiti ovu aktivnost?"
 }

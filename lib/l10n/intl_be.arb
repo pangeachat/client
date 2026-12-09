@@ -3517,7 +3517,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-09 08:37:02.547995",
+    "@@last_modified": "2026-12-09 10:23:40.143148",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10075,5 +10075,6 @@
     "proFeatureListening": "Практыкаванне аўдзіравання і кіраўніцтва па вымаўленні",
     "proFeatureSpeaking": "Аўтэнтычная практыка маўлення",
     "proFeatureVoiceCalls": "Галасавыя выклікі AI у рэжыме рэальнага часу",
-    "proFeatureTranslationGrammar": "Інтэрактыўны пераклад і дапамога па граматыцы"
+    "proFeatureTranslationGrammar": "Інтэрактыўны пераклад і дапамога па граматыцы",
+    "leaveThisActivity": "Пакінуць гэтае заданне?"
 }

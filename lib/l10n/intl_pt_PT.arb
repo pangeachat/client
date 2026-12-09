@@ -2541,7 +2541,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-09 08:37:11.309353",
+    "@@last_modified": "2026-12-09 10:23:45.154439",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10975,5 +10975,6 @@
     "proFeatureListening": "Prática de escuta e guias de pronúncia",
     "proFeatureSpeaking": "Prática de conversação autêntica",
     "proFeatureVoiceCalls": "Chamadas de voz com IA em tempo real",
-    "proFeatureTranslationGrammar": "Tradução interativa e ajuda gramatical"
+    "proFeatureTranslationGrammar": "Tradução interativa e ajuda gramatical",
+    "leaveThisActivity": "Sair desta atividade?"
 }

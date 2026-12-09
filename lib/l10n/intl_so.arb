@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-09 08:37:13.182071",
+    "@@last_modified": "2026-12-09 10:23:45.806096",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "Ku celcelinta dhageysiga iyo hagayaasha ku dhawaaqista",
     "proFeatureSpeaking": "Ku celcelinta hadalka dhabta ah",
     "proFeatureVoiceCalls": "Wicitaanada codka AI ee waqtiga dhabta ah",
-    "proFeatureTranslationGrammar": "Turjumaad isdhexgal ah iyo caawinta naxwaha"
+    "proFeatureTranslationGrammar": "Turjumaad isdhexgal ah iyo caawinta naxwaha",
+    "leaveThisActivity": "Ka bax hawshan?"
 }

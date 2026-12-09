@@ -3071,7 +3071,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-09 08:37:07.588306",
+    "@@last_modified": "2026-12-09 10:23:42.800238",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10690,5 +10690,6 @@
     "proFeatureListening": "Cleachtadh éisteachta agus treoracha fuaimnithe",
     "proFeatureSpeaking": "Cleachtadh cainte barántúil",
     "proFeatureVoiceCalls": "Glaonna gutha AI fíor-ama",
-    "proFeatureTranslationGrammar": "Aistriúchán idirghníomhach agus cabhair ghramadaí"
+    "proFeatureTranslationGrammar": "Aistriúchán idirghníomhach agus cabhair ghramadaí",
+    "leaveThisActivity": "An bhfuil tú ag iarraidh an ghníomhaíocht seo a fhágáil?"
 }

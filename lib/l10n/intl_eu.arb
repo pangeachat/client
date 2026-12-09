@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-09 08:37:04.971126",
+    "@@last_modified": "2026-12-09 10:23:41.419656",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10061,5 +10061,6 @@
     "proFeatureListening": "Entzuteko praktikak eta ahoskatze-gidak",
     "proFeatureSpeaking": "Benetako ahozko praktikak",
     "proFeatureVoiceCalls": "AI ahots-deiak denbora errealean",
-    "proFeatureTranslationGrammar": "Itzulpen interaktiboa eta gramatika-laguntza"
+    "proFeatureTranslationGrammar": "Itzulpen interaktiboa eta gramatika-laguntza",
+    "leaveThisActivity": "Jarduera hau utzi?"
 }

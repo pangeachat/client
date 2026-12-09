@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-09 08:37:09.730497",
+    "@@last_modified": "2026-12-09 10:23:43.806186",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "Fampiharana fihainoana sy torolalana fanononana",
     "proFeatureSpeaking": "Fampiharana fitenenana tena izy",
     "proFeatureVoiceCalls": "Antso an-tariby AI amin'ny fotoana tena izy",
-    "proFeatureTranslationGrammar": "Fandikana sy fanampiana amin'ny fitsipi-pitenenana ifanakalozan-kevitra"
+    "proFeatureTranslationGrammar": "Fandikana sy fanampiana amin'ny fitsipi-pitenenana ifanakalozan-kevitra",
+    "leaveThisActivity": "Hiala amin'ity asa ity ve?"
 }

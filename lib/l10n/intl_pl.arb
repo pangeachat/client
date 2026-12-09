@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-09 08:37:11.483993",
+    "@@last_modified": "2026-12-09 10:23:45.012327",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10146,5 +10146,6 @@
     "proFeatureListening": "Ćwiczenia słuchania i przewodniki wymowy",
     "proFeatureSpeaking": "Autentyczne ćwiczenia mówienia",
     "proFeatureVoiceCalls": "Rozmowy głosowe z AI w czasie rzeczywistym",
-    "proFeatureTranslationGrammar": "Interaktywne tłumaczenie i pomoc gramatyczna"
+    "proFeatureTranslationGrammar": "Interaktywne tłumaczenie i pomoc gramatyczna",
+    "leaveThisActivity": "Opuścić tę aktywność?"
 }

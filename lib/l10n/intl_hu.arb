@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-09 08:37:06.564272",
+    "@@last_modified": "2026-12-09 10:23:42.539057",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10164,5 +10164,6 @@
     "proFeatureListening": "Hallás utáni értés és kiejtési útmutatók",
     "proFeatureSpeaking": "Hiteles beszédgyakorlat",
     "proFeatureVoiceCalls": "Valós idejű AI hanghívások",
-    "proFeatureTranslationGrammar": "Interaktív fordítási és nyelvtani segítség"
+    "proFeatureTranslationGrammar": "Interaktív fordítási és nyelvtani segítség",
+    "leaveThisActivity": "Elhagyja ezt a tevékenységet?"
 }

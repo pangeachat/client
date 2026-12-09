@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-09 08:37:14.110163",
+    "@@last_modified": "2026-12-09 10:23:46.797588",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10061,5 +10061,6 @@
     "proFeatureListening": "Практика аудіювання та посібники з вимови",
     "proFeatureSpeaking": "Справжня розмовна практика",
     "proFeatureVoiceCalls": "Голосові дзвінки зі ШІ в реальному часі",
-    "proFeatureTranslationGrammar": "Інтерактивний переклад та допомога з граматикою"
+    "proFeatureTranslationGrammar": "Інтерактивний переклад та допомога з граматикою",
+    "leaveThisActivity": "Залишити це заняття?"
 }

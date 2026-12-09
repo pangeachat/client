@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 08:37:10.354743",
+    "@@last_modified": "2026-12-09 10:23:44.387801",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10118,5 +10118,6 @@
     "proFeatureListening": "Lytteøvelser og uttaleguider",
     "proFeatureSpeaking": "Autentisk taleøvelse",
     "proFeatureVoiceCalls": "AI-taleanrop i sanntid",
-    "proFeatureTranslationGrammar": "Interaktiv oversettelse og grammatikkhjelp"
+    "proFeatureTranslationGrammar": "Interaktiv oversettelse og grammatikkhjelp",
+    "leaveThisActivity": "Forlate denne aktiviteten?"
 }

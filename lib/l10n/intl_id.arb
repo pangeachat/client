@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 08:37:06.583827",
+    "@@last_modified": "2026-12-09 10:23:42.580676",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10134,5 +10134,6 @@
     "proFeatureListening": "Latihan mendengarkan dan panduan pengucapan",
     "proFeatureSpeaking": "Latihan berbicara otentik",
     "proFeatureVoiceCalls": "Panggilan suara AI waktu nyata",
-    "proFeatureTranslationGrammar": "Terjemahan interaktif dan bantuan tata bahasa"
+    "proFeatureTranslationGrammar": "Terjemahan interaktif dan bantuan tata bahasa",
+    "leaveThisActivity": "Tinggalkan aktivitas ini?"
 }

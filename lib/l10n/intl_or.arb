@@ -1,6 +1,6 @@
 {
     "@@locale": "or",
-    "@@last_modified": "2026-12-09 08:37:11.971325",
+    "@@last_modified": "2026-12-09 10:23:44.989188",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ପାସୱାର୍ଡ ପୁନରାବୃତ୍ତି କରନ୍ତୁ",
     "notAnImage": "ଏକ ଛବି ଫାଇଲ୍ ନୁହେଁ।",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "ଶ୍ରବଣ ଅଭ୍ୟାସ ଏବଂ ଉଚ୍ଚାରଣ ଗାଇଡ୍‌",
     "proFeatureSpeaking": "ପ୍ରାମାଣିକ କଥାବାର୍ତ୍ତା ଅଭ୍ୟାସ",
     "proFeatureVoiceCalls": "ରିଅଲ୍‌ଟାଇମ୍‌ AI ଭଏସ୍‌ କଲ୍‌",
-    "proFeatureTranslationGrammar": "ଇଣ୍ଟରାକ୍ଟିଭ୍‌ ଅନୁବାଦ ଏବଂ ବ୍ୟାକରଣ ସହାୟତା"
+    "proFeatureTranslationGrammar": "ଇଣ୍ଟରାକ୍ଟିଭ୍‌ ଅନୁବାଦ ଏବଂ ବ୍ୟାକରଣ ସହାୟତା",
+    "leaveThisActivity": "ଏହି କାର୍ଯ୍ୟକଳାପ ଛାଡିବେ କି?"
 }

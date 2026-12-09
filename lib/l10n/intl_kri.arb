@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-09 08:37:09.953481",
+    "@@last_modified": "2026-12-09 10:23:43.419428",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "Fɔ ɛnjo ɛn tɔk prɔpa",
     "proFeatureSpeaking": "Fɔ tɔk lɛk di wan dɛn we gɛt di langwej",
     "proFeatureVoiceCalls": "Kɔl wit AI insay rial tɛm",
-    "proFeatureTranslationGrammar": "Fɔ translet ɛn lan grama"
+    "proFeatureTranslationGrammar": "Fɔ translet ɛn lan grama",
+    "leaveThisActivity": "Go komot insai dis wok?"
 }

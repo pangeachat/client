@@ -1784,7 +1784,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-09 08:37:12.693931",
+    "@@last_modified": "2026-12-09 10:23:45.601550",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11003,5 +11003,6 @@
     "proFeatureListening": "Vadba poslušanja in vodniki za izgovorjavo",
     "proFeatureSpeaking": "Pristna govorna praksa",
     "proFeatureVoiceCalls": "Glasovni klici z umetno inteligenco v realnem času",
-    "proFeatureTranslationGrammar": "Interaktivno prevajanje in pomoč pri slovnici"
+    "proFeatureTranslationGrammar": "Interaktivno prevajanje in pomoč pri slovnici",
+    "leaveThisActivity": "Zapustiti to dejavnost?"
 }

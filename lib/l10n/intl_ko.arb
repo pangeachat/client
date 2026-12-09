@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 08:37:07.945695",
+    "@@last_modified": "2026-12-09 10:23:43.259834",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10254,5 +10254,6 @@
     "proFeatureListening": "듣기 연습 및 발음 가이드",
     "proFeatureSpeaking": "실제와 같은 말하기 연습",
     "proFeatureVoiceCalls": "실시간 AI 음성 통화",
-    "proFeatureTranslationGrammar": "대화형 번역 및 문법 도움말"
+    "proFeatureTranslationGrammar": "대화형 번역 및 문법 도움말",
+    "leaveThisActivity": "이 활동을 떠나시겠어요?"
 }

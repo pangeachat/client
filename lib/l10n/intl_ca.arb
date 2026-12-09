@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 08:37:03.057044",
+    "@@last_modified": "2026-12-09 10:23:40.593730",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10188,5 +10188,6 @@
     "proFeatureListening": "Pràctica d'escolta i guies de pronunciació",
     "proFeatureSpeaking": "Pràctica de conversa autèntica",
     "proFeatureVoiceCalls": "Trucades de veu amb IA en temps real",
-    "proFeatureTranslationGrammar": "Traducció interactiva i ajuda gramatical"
+    "proFeatureTranslationGrammar": "Traducció interactiva i ajuda gramatical",
+    "leaveThisActivity": "Vols sortir d'aquesta activitat?"
 }

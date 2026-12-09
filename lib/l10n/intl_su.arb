@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-09 08:37:12.961750",
+    "@@last_modified": "2026-12-09 10:23:46.424844",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "Latihan ngupingkeun sareng panduan ngucapkeun",
     "proFeatureSpeaking": "Latihan nyarios otentik",
     "proFeatureVoiceCalls": "Telepon sora AI sacara real-time",
-    "proFeatureTranslationGrammar": "Tarjamahan interaktif sareng bantosan tata basa"
+    "proFeatureTranslationGrammar": "Tarjamahan interaktif sareng bantosan tata basa",
+    "leaveThisActivity": "Badé kaluar tina kagiatan ieu?"
 }

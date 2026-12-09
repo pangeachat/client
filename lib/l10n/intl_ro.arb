@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 08:37:11.628115",
+    "@@last_modified": "2026-12-09 10:23:45.166872",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10790,5 +10790,6 @@
     "proFeatureListening": "Exerciții de ascultare și ghiduri de pronunție",
     "proFeatureSpeaking": "Exerciții autentice de vorbire",
     "proFeatureVoiceCalls": "Apeluri vocale AI în timp real",
-    "proFeatureTranslationGrammar": "Traducere interactivă și ajutor gramatical"
+    "proFeatureTranslationGrammar": "Traducere interactivă și ajutor gramatical",
+    "leaveThisActivity": "Părăsești această activitate?"
 }

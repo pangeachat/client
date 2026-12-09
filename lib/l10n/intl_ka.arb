@@ -1919,7 +1919,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-09 08:37:07.765648",
+    "@@last_modified": "2026-12-09 10:23:42.985288",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10958,5 +10958,6 @@
     "proFeatureListening": "მოსმენის პრაქტიკა და გამოთქმის სახელმძღვანელოები",
     "proFeatureSpeaking": "ნამდვილი სალაპარაკო პრაქტიკა",
     "proFeatureVoiceCalls": "AI ხმოვანი ზარები რეალურ დროში",
-    "proFeatureTranslationGrammar": "ინტერაქტიული თარგმანი და გრამატიკის დახმარება"
+    "proFeatureTranslationGrammar": "ინტერაქტიული თარგმანი და გრამატიკის დახმარება",
+    "leaveThisActivity": "დატოვებთ ამ აქტივობას?"
 }

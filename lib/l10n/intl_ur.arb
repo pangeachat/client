@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-09 08:37:14.811873",
+    "@@last_modified": "2026-12-09 10:23:46.874482",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "سننے کی مشق اور تلفظ کی رہنمائی",
     "proFeatureSpeaking": "مستند بولنے کی مشق",
     "proFeatureVoiceCalls": "ریئل ٹائم AI وائس کالز",
-    "proFeatureTranslationGrammar": "انٹرایکٹو ترجمہ اور گرامر کی مدد"
+    "proFeatureTranslationGrammar": "انٹرایکٹو ترجمہ اور گرامر کی مدد",
+    "leaveThisActivity": "یہ سرگرمی چھوڑ دیں؟"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-09 08:37:05.381723",
+    "@@last_modified": "2026-12-09 10:23:41.714312",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10061,5 +10061,6 @@
     "proFeatureListening": "Práctica de escoita e guías de pronuncia",
     "proFeatureSpeaking": "Práctica de fala auténtica",
     "proFeatureVoiceCalls": "Chamadas de voz con IA en tempo real",
-    "proFeatureTranslationGrammar": "Tradución interactiva e axuda gramatical"
+    "proFeatureTranslationGrammar": "Tradución interactiva e axuda gramatical",
+    "leaveThisActivity": "Queres saír desta actividade?"
 }

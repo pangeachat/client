@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-09 08:37:15.054145",
+    "@@last_modified": "2026-12-09 10:23:47.162856",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "Ukuqhelisela ukuphulaphula kunye nezikhokelo zokubiza amagama",
     "proFeatureSpeaking": "Ukuqhelisela ukuthetha okuyinyani",
     "proFeatureVoiceCalls": "Iifowuni zezwi ze-AI ngexesha lokwenyani",
-    "proFeatureTranslationGrammar": "Ukuguqulela okusebenzisanayo kunye noncedo lwegrama"
+    "proFeatureTranslationGrammar": "Ukuguqulela okusebenzisanayo kunye noncedo lwegrama",
+    "leaveThisActivity": "Ufuna ukuyishiya le ngxoxo?"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-09 08:37:02.271892",
+    "@@last_modified": "2026-12-09 10:23:40.063886",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "Практика за слушане и ръководства за произношение",
     "proFeatureSpeaking": "Автентична практика за говорене",
     "proFeatureVoiceCalls": "Гласови разговори с изкуствен интелект в реално време",
-    "proFeatureTranslationGrammar": "Интерактивен превод и помощ за граматика"
+    "proFeatureTranslationGrammar": "Интерактивен превод и помощ за граматика",
+    "leaveThisActivity": "Да напуснете тази дейност?"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-09 08:37:09.799336",
+    "@@last_modified": "2026-12-09 10:23:44.137778",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "Сонсох дадлага болон дуудлагын заавар",
     "proFeatureSpeaking": "Жинхэнэ ярианы дадлага",
     "proFeatureVoiceCalls": "Бодит цагийн хиймэл оюун ухааны дуут дуудлага",
-    "proFeatureTranslationGrammar": "Интерактив орчуулга болон дүрмийн тусламж"
+    "proFeatureTranslationGrammar": "Интерактив орчуулга болон дүрмийн тусламж",
+    "leaveThisActivity": "Энэ үйлдлээс гарах уу?"
 }

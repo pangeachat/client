@@ -1245,7 +1245,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-09 08:37:15.087719",
+    "@@last_modified": "2026-12-09 10:23:47.476538",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -11015,5 +11015,6 @@
     "proFeatureListening": "聽力練習同發音指南",
     "proFeatureSpeaking": "地道口語練習",
     "proFeatureVoiceCalls": "實時AI語音通話",
-    "proFeatureTranslationGrammar": "互動翻譯同語法幫助"
+    "proFeatureTranslationGrammar": "互動翻譯同語法幫助",
+    "leaveThisActivity": "要離開此活動嗎？"
 }

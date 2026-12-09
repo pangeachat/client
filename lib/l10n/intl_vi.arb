@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 08:37:14.411727",
+    "@@last_modified": "2026-12-09 10:23:47.016397",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7380,5 +7380,6 @@
     "proFeatureListening": "Luyện nghe và hướng dẫn phát âm",
     "proFeatureSpeaking": "Luyện nói chuẩn như người bản xứ",
     "proFeatureVoiceCalls": "Gọi thoại AI theo thời gian thực",
-    "proFeatureTranslationGrammar": "Dịch thuật và hỗ trợ ngữ pháp tương tác"
+    "proFeatureTranslationGrammar": "Dịch thuật và hỗ trợ ngữ pháp tương tác",
+    "leaveThisActivity": "Rời khỏi hoạt động này?"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-09 08:37:10.021208",
+    "@@last_modified": "2026-12-09 10:23:44.289970",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "Prattika tas-smigħ u gwidi tal-pronunzja",
     "proFeatureSpeaking": "Prattika awtentika tat-taħdit",
     "proFeatureVoiceCalls": "Sejħiet bil-vuċi bl-AI f'ħin reali",
-    "proFeatureTranslationGrammar": "Traduzzjoni interattiva u għajnuna fil-grammatika"
+    "proFeatureTranslationGrammar": "Traduzzjoni interattiva u għajnuna fil-grammatika",
+    "leaveThisActivity": "Tħalli din l-attività?"
 }

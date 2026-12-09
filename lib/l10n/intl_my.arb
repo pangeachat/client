@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-09 08:37:10.705250",
+    "@@last_modified": "2026-12-09 10:23:44.485762",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "နားထောင်လေ့ကျင့်ခန်းများနှင့် အသံထွက်လမ်းညွှန်များ",
     "proFeatureSpeaking": "စစ်မှန်သော စကားပြောလေ့ကျင့်ခန်း",
     "proFeatureVoiceCalls": "အချိန်နှင့်တစ်ပြေးညီ AI အသံခေါ်ဆိုမှုများ",
-    "proFeatureTranslationGrammar": "အပြန်အလှန်ဘာသာပြန်ဆိုခြင်းနှင့် သဒ္ဒါအကူအညီ"
+    "proFeatureTranslationGrammar": "အပြန်အလှန်ဘာသာပြန်ဆိုခြင်းနှင့် သဒ္ဒါအကူအညီ",
+    "leaveThisActivity": "ဤလုပ်ဆောင်ချက်မှ ထွက်မည်လား။"
 }

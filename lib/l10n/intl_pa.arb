@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-09 08:37:11.573971",
+    "@@last_modified": "2026-12-09 10:23:56.429516",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "ਸੁਣਨ ਦਾ ਅਭਿਆਸ ਅਤੇ ਉਚਾਰਨ ਗਾਈਡ",
     "proFeatureSpeaking": "ਪ੍ਰਮਾਣਿਕ ਬੋਲਣ ਦਾ ਅਭਿਆਸ",
     "proFeatureVoiceCalls": "ਰੀਅਲਟਾਈਮ AI ਵੌਇਸ ਕਾਲਾਂ",
-    "proFeatureTranslationGrammar": "ਇੰਟਰਐਕਟਿਵ ਅਨੁਵਾਦ ਅਤੇ ਵਿਆਕਰਨ ਸਹਾਇਤਾ"
+    "proFeatureTranslationGrammar": "ਇੰਟਰਐਕਟਿਵ ਅਨੁਵਾਦ ਅਤੇ ਵਿਆਕਰਨ ਸਹਾਇਤਾ",
+    "leaveThisActivity": "ਇਹ ਗਤੀਵਿਧੀ ਛੱਡਣੀ ਹੈ?"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-09 08:37:04.226853",
+    "@@last_modified": "2026-12-09 10:23:41.296069",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10058,5 +10058,6 @@
     "proFeatureListening": "Kuulamispraktika ja hääldusjuhendid",
     "proFeatureSpeaking": "Autentne rääkimispraktika",
     "proFeatureVoiceCalls": "Reaalajas tehisintellekti kõned",
-    "proFeatureTranslationGrammar": "Interaktiivne tõlke- ja grammatikaabi"
+    "proFeatureTranslationGrammar": "Interaktiivne tõlke- ja grammatikaabi",
+    "leaveThisActivity": "Lahku sellest tegevusest?"
 }

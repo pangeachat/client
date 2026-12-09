@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-09 08:37:02.345945",
+    "@@last_modified": "2026-12-09 10:23:40.030247",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2602,5 +2602,6 @@
     "proFeatureListening": "Luisteroefening en uitspraakgidse",
     "proFeatureSpeaking": "Outentieke spraakoefening",
     "proFeatureVoiceCalls": "Intydse KI-stemoproepe",
-    "proFeatureTranslationGrammar": "Interaktiewe vertaling en grammatikahulp"
+    "proFeatureTranslationGrammar": "Interaktiewe vertaling en grammatikahulp",
+    "leaveThisActivity": "Verlaat hierdie aktiwiteit?"
 }

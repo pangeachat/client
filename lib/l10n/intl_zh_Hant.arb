@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 08:37:15.077620",
+    "@@last_modified": "2026-12-09 10:23:47.567532",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10167,5 +10167,6 @@
     "proFeatureListening": "聽力練習與發音指南",
     "proFeatureSpeaking": "道地的口說練習",
     "proFeatureVoiceCalls": "即時 AI 語音通話",
-    "proFeatureTranslationGrammar": "互動式翻譯與文法協助"
+    "proFeatureTranslationGrammar": "互動式翻譯與文法協助",
+    "leaveThisActivity": "要離開此活動嗎？"
 }
