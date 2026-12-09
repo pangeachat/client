@@ -163,15 +163,22 @@ class AnalyticsDataService {
   bool _storeDeleted = false;
 
   _AnalyticsClient get _analyticsClientGetter {
-    if (_storeDeleted) {
-      throw AnalyticsDatabaseClosedException(
-        '${_accountClient.clientName}_analytics',
-        closedBySignOut: true,
-      );
+    if (_storeDeleted) throw _closedBySignOut;
+    final analyticsClient = _analyticsClient;
+    // Null until the store opens, and still null after init ends because the
+    // store failed to open. The builder reported that failure, and a reload
+    // opens the store again.
+    if (analyticsClient == null) {
+      throw AnalyticsDatabaseClosedException(_storeName);
     }
-    assert(_analyticsClient != null);
-    return _analyticsClient!;
+    return analyticsClient;
   }
+
+  String get _storeName => '${_accountClient.clientName}_analytics';
+
+  /// What a read or a reload gets once sign-out has deleted the store.
+  AnalyticsDatabaseClosedException get _closedBySignOut =>
+      AnalyticsDatabaseClosedException(_storeName, closedBySignOut: true);
 
   bool get isInitializing => !initCompleter.isCompleted;
   bool get hasInitError => initError != null;
@@ -245,19 +252,22 @@ class AnalyticsDataService {
     final thisRun = _initRunEnded = Completer<void>();
     try {
       if (!previousRun.isCompleted) await previousRun.future;
+      // A reload asked for while this run waited replaces it, and loads what
+      // this run would have. So a burst of reloads costs two runs at most: the
+      // one under way and the newest.
+      if (run != _initRuns) return;
       // Sign-out can delete the store while this run waits. Opening it then
-      // would make it again, empty, for an account that has gone. Instead the
-      // run ends init with the error a read gets after sign-out, which
-      // releases the readers waiting on it, and throws that error.
-      if (_storeDeleted) {
-        final closed = AnalyticsDatabaseClosedException(
-          '${_accountClient.clientName}_analytics',
-          closedBySignOut: true,
-        );
-        _endInit(run, error: closed);
-        throw closed;
-      }
+      // would make it again, empty, for an account that has gone.
+      if (_storeDeleted) throw _closedBySignOut;
       await _initDatabase(client, run);
+    } catch (e) {
+      // This run failed before _initAnalytics, which ends init itself: the
+      // store did not open, or sign-out deleted it. Ending init with the error
+      // releases the readers waiting on this run, and lets a screen that
+      // reloads on an init error try again. If init has already ended, it was
+      // this run that ended it, and only sending the updates after that threw.
+      if (!initCompleter.isCompleted) _endInit(run, error: e);
+      rethrow;
     } finally {
       thisRun.complete();
     }
@@ -278,6 +288,12 @@ class AnalyticsDataService {
     );
 
     final database = await _databaseBuilder("${client.clientName}_analytics");
+    // Sign-out can delete the store while this run opens it, and the open
+    // makes it again: delete it again, and stop.
+    if (_storeDeleted) {
+      await database.delete();
+      throw _closedBySignOut;
+    }
     _analyticsClient = _AnalyticsClient(client: client, database: database);
     if (!databaseReady.isCompleted) databaseReady.complete();
 
@@ -447,7 +463,10 @@ class AnalyticsDataService {
     // Notify listeners immediately so the UI transitions from error to loading.
     updateDispatcher.sendEmptyAnalyticsUpdate();
     updateDispatcher.sendActivityAnalyticsUpdate(null);
-    await _runInit(_analyticsClientGetter.client);
+    // The account's own client, which every run opens the store with. Not the
+    // open store's: there is none during the first open, or after a failed
+    // one, and a reload is how init tries that open again.
+    await _runInit(_accountClient);
   }
 
   void _clearLocalCaches() {
