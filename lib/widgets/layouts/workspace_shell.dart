@@ -7,7 +7,6 @@ import 'package:badges/badges.dart' show BadgePosition;
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
-import 'package:fluffychat/routes/courses/add_course_options.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/dm_invite/dm_invite_ferry_consumer.dart';
@@ -35,6 +34,7 @@ import 'package:fluffychat/pangea/spaces/knocking_users_badge.dart';
 import 'package:fluffychat/pangea/spaces/knocking_users_builder.dart';
 import 'package:fluffychat/routes/chat_list/dm_list_tile.dart';
 import 'package:fluffychat/routes/chat_list/friend_dm_prompt.dart';
+import 'package:fluffychat/routes/courses/add_course_options.dart';
 import 'package:fluffychat/routes/settings/protected_courses/protected_course_prompt.dart';
 import 'package:fluffychat/routes/settings/settings_learning/user_type_prompt.dart';
 import 'package:fluffychat/routes/world/course_context_bar.dart';
