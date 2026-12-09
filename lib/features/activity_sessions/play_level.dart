@@ -2,11 +2,10 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 
 /// Whether the play screen offers Hard and a session may be created as Hard.
-/// This is the one place that decides it. Hard ships with the call phases
-/// (activities-by-call plan, phases 2 and 3); until both are live it stays
-/// false, so the screen shows Easy and Medium and nothing in the app writes
-/// `hard` into a session.
-const bool hardAvailable = false;
+/// This is the one place that decides it. Set it to false to hide Hard again:
+/// the screen then shows Easy and Medium and nothing in the app writes `hard`
+/// into a session.
+const bool hardAvailable = true;
 
 /// How a learner chose to play an activity session: what the starter picked
 /// on the "How do you want to play?" screen, stored on the session as

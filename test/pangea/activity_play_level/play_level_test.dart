@@ -46,14 +46,28 @@ void main() {
       expect(PlayLevel.fromValue(<String>['medium']), PlayLevel.easy);
     });
 
-    test('Hard is not offered while hardAvailable is false', () {
-      expect(hardAvailable, isFalse);
-      expect(PlayLevel.offeredFor(2), [PlayLevel.easy, PlayLevel.medium]);
+    test('Hard is offered to two seats while hardAvailable is true', () {
+      expect(hardAvailable, isTrue);
+      expect(PlayLevel.offeredFor(2), [
+        PlayLevel.easy,
+        PlayLevel.medium,
+        PlayLevel.hard,
+      ]);
       expect(PlayLevel.offeredFor(3), [PlayLevel.easy, PlayLevel.medium]);
     });
 
+    test('Hard is not offered when it is not available', () {
+      expect(PlayLevel.offeredFor(2, available: false), [
+        PlayLevel.easy,
+        PlayLevel.medium,
+      ]);
+    });
+
     test('Hard cannot be stored while it is not offered', () {
-      expect(PlayLevel.storedFor(PlayLevel.hard, seats: 2), PlayLevel.easy);
+      expect(
+        PlayLevel.storedFor(PlayLevel.hard, seats: 2, hardAvailableNow: false),
+        PlayLevel.easy,
+      );
       expect(PlayLevel.storedFor(PlayLevel.medium, seats: 2), PlayLevel.medium);
       expect(PlayLevel.storedFor(PlayLevel.medium, seats: 3), PlayLevel.medium);
       expect(PlayLevel.storedFor(PlayLevel.easy, seats: 3), PlayLevel.easy);
@@ -64,7 +78,7 @@ void main() {
       expect(PlayLevel.hardOffered(2, available: true), isTrue);
       expect(PlayLevel.hardOffered(3, available: true), isFalse);
       expect(PlayLevel.hardOffered(4, available: true), isFalse);
-      expect(PlayLevel.hardOffered(2), isFalse);
+      expect(PlayLevel.hardOffered(2, available: false), isFalse);
       expect(
         PlayLevel.storedFor(PlayLevel.hard, seats: 2, hardAvailableNow: true),
         PlayLevel.hard,
@@ -198,14 +212,13 @@ void main() {
       expect(planContentSent()['play_level'], 'easy');
     });
 
-    test('a Hard that reaches creation is written as easy while Hard is not '
-        'offered', () async {
+    test('a Hard for a two-seat plan is written as hard', () async {
       await client.launchActivitySession(
         plan(),
         null,
         playLevel: PlayLevel.hard,
       );
-      expect(planContentSent()['play_level'], 'easy');
+      expect(planContentSent()['play_level'], 'hard');
     });
 
     test('a plan reference with no play_level reads as easy', () async {
