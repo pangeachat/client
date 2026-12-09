@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-09 10:23:44.804737",
+    "@@last_modified": "2026-12-09 14:46:49.528519",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "Kuchita kulankhula kwenikweni",
     "proFeatureVoiceCalls": "Maimbidwe a mawu a AI nthawi yeniyeni",
     "proFeatureTranslationGrammar": "Kumasulira kogwirizana ndi thandizo la galamala",
-    "leaveThisActivity": "Kuchoka pa ntchito iyi?"
+    "leaveThisActivity": "Kuchoka pa ntchito iyi?",
+    "subscriptionFreeUntilNoCard": "Zaulere mpaka {date}. Palibe khadi yosungidwa, choncho dongosolo lanu litha nthawi imeneyo.",
+    "subscriptionNoCardEndsOn": "Palibe khadi yosungidwa, choncho dongosolo lanu litha pa {date}.",
+    "subscriptionFullPriceFrom": "Mtengo wonse ({price}) kuyambira {date}",
+    "subscriptionFullPriceFromDate": "Mtengo wonse kuyambira {date}",
+    "addACard": "Onjezani khadi",
+    "fullPriceStruck": "Mtengo wonse {price}"
 }

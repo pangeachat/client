@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-09 10:23:44.079585",
+    "@@last_modified": "2026-12-09 14:46:48.173680",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "ആധികാരികമായ സംഭാഷണ പരിശീലനം",
     "proFeatureVoiceCalls": "തത്സമയ AI വോയിസ് കോളുകൾ",
     "proFeatureTranslationGrammar": "സംവേദനാത്മക വിവർത്തനവും വ്യാകരണ സഹായവും",
-    "leaveThisActivity": "ഈ പ്രവർത്തനം ഉപേക്ഷിക്കണോ?"
+    "leaveThisActivity": "ഈ പ്രവർത്തനം ഉപേക്ഷിക്കണോ?",
+    "subscriptionFreeUntilNoCard": "{date} വരെ സൗജന്യം. കാർഡ് വിവരങ്ങൾ ഇല്ലാത്തതിനാൽ നിങ്ങളുടെ പ്ലാൻ അപ്പോൾ അവസാനിക്കും.",
+    "subscriptionNoCardEndsOn": "കാർഡ് വിവരങ്ങൾ ഇല്ലാത്തതിനാൽ നിങ്ങളുടെ പ്ലാൻ {date}ന് അവസാനിക്കും.",
+    "subscriptionFullPriceFrom": "{date} മുതൽ മുഴുവൻ വില ({price})",
+    "subscriptionFullPriceFromDate": "{date} മുതൽ മുഴുവൻ വില",
+    "addACard": "ഒരു കാർഡ് ചേർക്കുക",
+    "fullPriceStruck": "മുഴുവൻ വില {price}"
 }

@@ -2897,7 +2897,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-09 10:23:40.283952",
+    "@@last_modified": "2026-12-09 14:46:41.271663",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9678,5 +9678,11 @@
     "proFeatureSpeaking": "ངོ་མ་བཤད་པའི་སྦྱོང་བརྡར།",
     "proFeatureVoiceCalls": "དུས་ཐོག་གི་རང་བྱུང་བློ་རིག་གི་སྐད་འཕྲིན།",
     "proFeatureTranslationGrammar": "ཕན་ཚུན་འབྲེལ་བའི་འགྱུར་དང་བརྡ་སྤྲོད་ཀྱི་རོགས་རམ།",
-    "leaveThisActivity": "བྱེད་སྒོ་འདི་ནས་འགྲོ་དགོས་སམ།"
+    "leaveThisActivity": "བྱེད་སྒོ་འདི་ནས་འགྲོ་དགོས་སམ།",
+    "subscriptionFreeUntilNoCard": "{date}བར་རིན་མེད་ཡིན། དེའི་རྗེས་སུ་ཁྱེད་ཀྱི་འཆར་གཞི་མཇུག་རྫོགས་རྒྱུ་རེད།",
+    "subscriptionNoCardEndsOn": "ཁྱེད་ཀྱི་འཆར་གཞི་{date}ཉིན་མཇུག་རྫོགས་རྒྱུ་རེད།",
+    "subscriptionFullPriceFrom": "{date}ནས་རིན་གོང་ཆ་ཚང་({price})",
+    "subscriptionFullPriceFromDate": "{date}ནས་རིན་གོང་ཆ་ཚང་",
+    "addACard": "ཁ་པར་ཨང་གྲངས་འགོད་པ།",
+    "fullPriceStruck": "རིན་གོང་ཆ་ཚང་ {price}"
 }

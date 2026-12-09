@@ -3505,7 +3505,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-09 10:23:41.447194",
+    "@@last_modified": "2026-12-09 14:46:42.922860",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10103,5 +10103,11 @@
     "proFeatureSpeaking": "Aitoja puheharjoituksia",
     "proFeatureVoiceCalls": "Reaaliaikaiset tekoälypuhelut",
     "proFeatureTranslationGrammar": "Interaktiivinen käännös- ja kielioppiapu",
-    "leaveThisActivity": "Haluatko poistua tästä aktiviteetista?"
+    "leaveThisActivity": "Haluatko poistua tästä aktiviteetista?",
+    "subscriptionFreeUntilNoCard": "Ilmainen {date} asti. Korttitietoja ei ole, joten tilauksesi päättyy silloin.",
+    "subscriptionNoCardEndsOn": "Korttitietoja ei ole, joten tilauksesi päättyy {date}.",
+    "subscriptionFullPriceFrom": "Täysi hinta ({price}) alkaen {date}",
+    "subscriptionFullPriceFromDate": "Täysi hinta alkaen {date}",
+    "addACard": "Lisää kortti",
+    "fullPriceStruck": "Täysi hinta {price}"
 }

@@ -1784,7 +1784,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-09 10:23:45.601550",
+    "@@last_modified": "2026-12-09 14:46:50.829804",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11008,5 +11008,11 @@
     "proFeatureSpeaking": "Pristna govorna praksa",
     "proFeatureVoiceCalls": "Glasovni klici z umetno inteligenco v realnem času",
     "proFeatureTranslationGrammar": "Interaktivno prevajanje in pomoč pri slovnici",
-    "leaveThisActivity": "Zapustiti to dejavnost?"
+    "leaveThisActivity": "Zapustiti to dejavnost?",
+    "subscriptionFreeUntilNoCard": "Brezplačno do {date}. Kartica ni shranjena, zato se takrat vaš načrt izteče.",
+    "subscriptionNoCardEndsOn": "Kartica ni shranjena, zato se vaš načrt izteče {date}.",
+    "subscriptionFullPriceFrom": "Polna cena ({price}) od {date}",
+    "subscriptionFullPriceFromDate": "Polna cena od {date}",
+    "addACard": "Dodaj kartico",
+    "fullPriceStruck": "Polna cena {price}"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-09 10:23:42.086256",
+    "@@last_modified": "2026-12-09 14:46:43.923584",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "Aikin magana na gaske",
     "proFeatureVoiceCalls": "Kiran murya na AI kai tsaye",
     "proFeatureTranslationGrammar": "Fassarar mu'amala da taimakon nahawu",
-    "leaveThisActivity": "Bar wannan aikin?"
+    "leaveThisActivity": "Bar wannan aikin?",
+    "subscriptionFreeUntilNoCard": "Kyauta har zuwa {date}. Babu katin biya, don haka shirin ka zai ƙare a lokacin.",
+    "subscriptionNoCardEndsOn": "Babu katin biya, don haka shirin ka zai ƙare a ranar {date}.",
+    "subscriptionFullPriceFrom": "Cikakken farashi ({price}) daga {date}",
+    "subscriptionFullPriceFromDate": "Cikakken farashi daga {date}",
+    "addACard": "Ƙara katin biya",
+    "fullPriceStruck": "Cikakken farashi {price}"
 }

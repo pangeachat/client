@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fluffychat/features/subscription/enums/manage_account_kind_enum.dart';
 import 'package:fluffychat/features/subscription/enums/subscription_access_level_enum.dart';
 import 'package:fluffychat/features/subscription/enums/subscription_type_enum.dart';
+import 'package:fluffychat/features/subscription/repo_v2/products_response.dart';
 import 'package:fluffychat/features/subscription/repo_v2/subscription_status_response.dart';
 import 'package:fluffychat/l10n/l10n_en.dart';
 
@@ -294,6 +295,163 @@ void main() {
           entitlements: [entitlement],
         ).hasGracePeriodWithoutEnd,
         isTrue,
+      );
+    });
+  });
+
+  group('the plan card with a discount (#9728)', () {
+    final l10n = L10nEn();
+    const plan = ProductPlan(
+      planId: "month",
+      amount: 999,
+      currency: "usd",
+      interval: "month",
+      intervalCount: 1,
+    );
+
+    SubscriptionEntitlement paid({
+      Map<String, dynamic>? discount,
+      bool? hasPaymentMethod = true,
+      String? fullPriceFrom,
+      bool cancelAtPeriodEnd = false,
+    }) => SubscriptionEntitlement.fromJson({
+      "entitlementRef": "ent_123",
+      "type": "paid",
+      "provider": "stripe",
+      "cancelable": true,
+      "status": "active",
+      "ends_at": "2027-01-09T00:00:00+00:00",
+      "planId": "month",
+      "cancel_at_period_end": cancelAtPeriodEnd,
+      "discount": discount,
+      "has_payment_method": hasPaymentMethod,
+      "full_price_from": fullPriceFrom,
+    });
+
+    const freeYear = {
+      "percent_off": 100,
+      "duration": "repeating",
+      "ends_at": "2027-12-09T00:00:00+00:00",
+    };
+    const halfOff = {
+      "percent_off": 50,
+      "duration": "repeating",
+      "ends_at": "2027-03-01T00:00:00+00:00",
+    };
+
+    test('reads the new fields and writes them back', () {
+      final e = paid(
+        discount: halfOff,
+        fullPriceFrom: "2027-03-09T00:00:00+00:00",
+      );
+      expect(e.discount!.percentOff, 50);
+      expect(e.discount!.duration, "repeating");
+      expect(e.hasPaymentMethod, isTrue);
+      expect(e.fullPriceFrom, DateTime.parse("2027-03-09T00:00:00+00:00"));
+      final again = SubscriptionEntitlement.fromJson(e.toJson());
+      expect(again.discount!.endsAt, e.discount!.endsAt);
+      expect(again.fullPriceFrom, e.fullPriceFrom);
+    });
+
+    test('an older server without the fields keeps the plain card', () {
+      final e = paid(hasPaymentMethod: null);
+      expect(
+        e.paymentPeriodDescription(l10n, plan: plan),
+        l10n.subscriptionRenewsOn("2027-01-09"),
+      );
+      final price = e.planCardPrice(l10n, plan)!;
+      expect(price.price, plan.priceDisplay);
+      expect(price.struckPrice, isNull);
+    });
+
+    test('a free period with no card says the plan ends then', () {
+      final e = paid(
+        discount: freeYear,
+        hasPaymentMethod: false,
+        fullPriceFrom: "2027-12-09T00:00:00+00:00",
+      );
+      expect(
+        e.paymentPeriodDescription(l10n, plan: plan),
+        l10n.subscriptionFreeUntilNoCard("2027-12-09"),
+      );
+      // A 100% discount reads as free even before the plan price loads.
+      expect(
+        e.paymentPeriodDescription(l10n),
+        l10n.subscriptionFreeUntilNoCard("2027-12-09"),
+      );
+      final price = e.planCardPrice(l10n, plan)!;
+      expect(price.price, l10n.freeSubscription);
+      expect(price.struckPrice, plan.priceDisplay);
+    });
+
+    test('a discount with a card shows the full price and its date', () {
+      final e = paid(
+        discount: halfOff,
+        fullPriceFrom: "2027-03-09T00:00:00+00:00",
+      );
+      expect(
+        e.paymentPeriodDescription(l10n, plan: plan),
+        l10n.subscriptionFullPriceFrom(plan.priceDisplay, "2027-03-09"),
+      );
+      expect(
+        e.paymentPeriodDescription(l10n),
+        l10n.subscriptionFullPriceFromDate("2027-03-09"),
+      );
+      final price = e.planCardPrice(l10n, plan)!;
+      expect(price.price, r"$4.99");
+      expect(price.struckPrice, plan.priceDisplay);
+    });
+
+    test('a discount that ends at the next renewal shows full price', () {
+      final e = paid(
+        discount: halfOff,
+        fullPriceFrom: "2027-01-09T00:00:00+00:00",
+      );
+      expect(
+        e.paymentPeriodDescription(l10n, plan: plan),
+        l10n.subscriptionRenewsOn("2027-01-09"),
+      );
+      expect(e.planCardPrice(l10n, plan)!.struckPrice, isNull);
+    });
+
+    test('a forever discount keeps the renewal line, discounted', () {
+      final e = paid(discount: {"percent_off": 20, "duration": "forever"});
+      expect(
+        e.paymentPeriodDescription(l10n, plan: plan),
+        l10n.subscriptionRenewsOn("2027-01-09"),
+      );
+      expect(e.planCardPrice(l10n, plan)!.price, r"$7.99");
+    });
+
+    test('an amount off in another currency is not applied', () {
+      final e = paid(
+        discount: {"amount_off": 300, "currency": "eur", "duration": "forever"},
+      );
+      expect(e.planCardPrice(l10n, plan)!.struckPrice, isNull);
+      final usd = paid(
+        discount: {"amount_off": 300, "currency": "usd", "duration": "forever"},
+      );
+      expect(usd.planCardPrice(l10n, plan)!.price, r"$6.99");
+    });
+
+    test('a paid next payment with no card says when the plan ends', () {
+      expect(
+        paid(
+          hasPaymentMethod: false,
+        ).paymentPeriodDescription(l10n, plan: plan),
+        l10n.subscriptionNoCardEndsOn("2027-01-09"),
+      );
+    });
+
+    test('a cancelled plan still says when it ends', () {
+      expect(
+        paid(
+          discount: freeYear,
+          hasPaymentMethod: false,
+          fullPriceFrom: "2027-12-09T00:00:00+00:00",
+          cancelAtPeriodEnd: true,
+        ).paymentPeriodDescription(l10n, plan: plan),
+        l10n.subscriptionEndsOn("2027-01-09"),
       );
     });
   });

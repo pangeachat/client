@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-12-09 10:23:43.162742",
+    "@@last_modified": "2026-12-09 14:46:46.012402",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "ការអនុវត្តការនិយាយពិតប្រាកដ",
     "proFeatureVoiceCalls": "ការហៅជាសំឡេង AI តាមពេលវេលាជាក់ស្តែង",
     "proFeatureTranslationGrammar": "ការបកប្រែអន្តរកម្ម និងជំនួយវេយ្យាករណ៍",
-    "leaveThisActivity": "ចាកចេញពីសកម្មភាពនេះ?"
+    "leaveThisActivity": "ចាកចេញពីសកម្មភាពនេះ?",
+    "subscriptionFreeUntilNoCard": "ឥតគិតថ្លៃរហូតដល់ {date}។ មិនមានកាតនៅក្នុងឯកសារទេ ដូច្នេះគម្រោងរបស់អ្នកនឹងបញ្ចប់នៅពេលនោះ។",
+    "subscriptionNoCardEndsOn": "មិនមានកាតនៅក្នុងឯកសារទេ ដូច្នេះគម្រោងរបស់អ្នកនឹងបញ្ចប់នៅថ្ងៃទី {date}។",
+    "subscriptionFullPriceFrom": "តម្លៃពេញ ({price}) ចាប់ពី {date}",
+    "subscriptionFullPriceFromDate": "តម្លៃពេញចាប់ពី {date}",
+    "addACard": "បន្ថែមប័ណ្ណ",
+    "fullPriceStruck": "តម្លៃពេញ {price}"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-09 10:23:40.769160",
+    "@@last_modified": "2026-12-09 14:46:42.047478",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "Pratica di parlà autentica",
     "proFeatureVoiceCalls": "Chjamate vocali AI in tempu reale",
     "proFeatureTranslationGrammar": "Traduzzione interattiva è aiutu grammaticale",
-    "leaveThisActivity": "Lascià sta attività?"
+    "leaveThisActivity": "Lascià sta attività?",
+    "subscriptionFreeUntilNoCard": "Gratuitu finu à u {date}. Nisuna carta arregistrata, dunque u vostru pianu finisce tandu.",
+    "subscriptionNoCardEndsOn": "Nisuna carta arregistrata, dunque u vostru pianu finisce u {date}.",
+    "subscriptionFullPriceFrom": "Prezzu pienu ({price}) da u {date}",
+    "subscriptionFullPriceFromDate": "Prezzu pienu da u {date}",
+    "addACard": "Aghjunghje una carta",
+    "fullPriceStruck": "Prezzu pienu {price}"
 }

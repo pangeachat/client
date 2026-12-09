@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-09 10:23:41.296069",
+    "@@last_modified": "2026-12-09 14:46:42.792491",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10063,5 +10063,11 @@
     "proFeatureSpeaking": "Autentne rääkimispraktika",
     "proFeatureVoiceCalls": "Reaalajas tehisintellekti kõned",
     "proFeatureTranslationGrammar": "Interaktiivne tõlke- ja grammatikaabi",
-    "leaveThisActivity": "Lahku sellest tegevusest?"
+    "leaveThisActivity": "Lahku sellest tegevusest?",
+    "subscriptionFreeUntilNoCard": "Tasuta kuni {date}. Kaarti pole lisatud, seega teie pakett lõpeb siis.",
+    "subscriptionNoCardEndsOn": "Kaarti pole lisatud, seega teie pakett lõpeb {date}.",
+    "subscriptionFullPriceFrom": "Täishind ({price}) alates {date}",
+    "subscriptionFullPriceFromDate": "Täishind alates {date}",
+    "addACard": "Lisa kaart",
+    "fullPriceStruck": "Täishind {price}"
 }

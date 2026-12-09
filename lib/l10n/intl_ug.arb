@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-09 10:23:47.000415",
+    "@@last_modified": "2026-12-09 14:46:52.911730",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "ھەقىقىي سۆزلەش مەشىقى",
     "proFeatureVoiceCalls": "ھەقىقىي ۋاقىتتىكى سۈنئىي ئەقلىي ئىقتىدارلىق ئاۋازلىق تېلېفون",
     "proFeatureTranslationGrammar": "ئۆز-ئارا تەرجىمە ۋە گرامماتىكا ياردىمى",
-    "leaveThisActivity": "بۇ پائالىيەتتىن ئايرىلامسىز؟"
+    "leaveThisActivity": "بۇ پائالىيەتتىن ئايرىلامسىز؟",
+    "subscriptionFreeUntilNoCard": "{date} غىچە ھەقسىز. ھېچقانداق كارتىڭىز يوق، شۇڭا پىلانىڭىز شۇ چاغدا ئاخىرلىشىدۇ.",
+    "subscriptionNoCardEndsOn": "ھېچقانداق كارتىڭىز يوق، شۇڭا پىلانىڭىز {date} كۈنى ئاخىرلىشىدۇ.",
+    "subscriptionFullPriceFrom": "{date} دىن باشلاپ تولۇق باھا ({price})",
+    "subscriptionFullPriceFromDate": "{date} دىن باشلاپ تولۇق باھا",
+    "addACard": "كارتىنى قوشۇش",
+    "fullPriceStruck": "تولۇق باھا {price}"
 }

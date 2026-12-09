@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:23:47.016397",
+    "@@last_modified": "2026-12-09 14:46:52.628631",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7385,5 +7385,11 @@
     "proFeatureSpeaking": "Luyện nói chuẩn như người bản xứ",
     "proFeatureVoiceCalls": "Gọi thoại AI theo thời gian thực",
     "proFeatureTranslationGrammar": "Dịch thuật và hỗ trợ ngữ pháp tương tác",
-    "leaveThisActivity": "Rời khỏi hoạt động này?"
+    "leaveThisActivity": "Rời khỏi hoạt động này?",
+    "subscriptionFreeUntilNoCard": "Miễn phí đến {date}. Không có thẻ trong hồ sơ, vì vậy gói của bạn sẽ kết thúc vào ngày đó.",
+    "subscriptionNoCardEndsOn": "Không có thẻ trong hồ sơ, vì vậy gói của bạn sẽ kết thúc vào {date}.",
+    "subscriptionFullPriceFrom": "Giá đầy đủ ({price}) từ {date}",
+    "subscriptionFullPriceFromDate": "Giá đầy đủ từ {date}",
+    "addACard": "Thêm thẻ",
+    "fullPriceStruck": "Giá đầy đủ {price}"
 }

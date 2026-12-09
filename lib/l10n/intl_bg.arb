@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-09 10:23:40.063886",
+    "@@last_modified": "2026-12-09 14:46:40.956621",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "Автентична практика за говорене",
     "proFeatureVoiceCalls": "Гласови разговори с изкуствен интелект в реално време",
     "proFeatureTranslationGrammar": "Интерактивен превод и помощ за граматика",
-    "leaveThisActivity": "Да напуснете тази дейност?"
+    "leaveThisActivity": "Да напуснете тази дейност?",
+    "subscriptionFreeUntilNoCard": "Безплатно до {date}. Няма запазена карта, така че планът ви приключва тогава.",
+    "subscriptionNoCardEndsOn": "Няма запазена карта, така че планът ви приключва на {date}.",
+    "subscriptionFullPriceFrom": "Пълна цена ({price}) от {date}",
+    "subscriptionFullPriceFromDate": "Пълна цена от {date}",
+    "addACard": "Добавяне на карта",
+    "fullPriceStruck": "Пълна цена {price}"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-09 10:23:46.797588",
+    "@@last_modified": "2026-12-09 14:46:52.262120",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10066,5 +10066,11 @@
     "proFeatureSpeaking": "Справжня розмовна практика",
     "proFeatureVoiceCalls": "Голосові дзвінки зі ШІ в реальному часі",
     "proFeatureTranslationGrammar": "Інтерактивний переклад та допомога з граматикою",
-    "leaveThisActivity": "Залишити це заняття?"
+    "leaveThisActivity": "Залишити це заняття?",
+    "subscriptionFreeUntilNoCard": "Безкоштовно до {date}. Картки немає, тому ваш план закінчується тоді.",
+    "subscriptionNoCardEndsOn": "Картки немає, тому ваш план закінчується {date}.",
+    "subscriptionFullPriceFrom": "Повна ціна ({price}) з {date}",
+    "subscriptionFullPriceFromDate": "Повна ціна з {date}",
+    "addACard": "Додати картку",
+    "fullPriceStruck": "Повна ціна {price}"
 }

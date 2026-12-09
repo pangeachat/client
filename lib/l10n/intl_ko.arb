@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:23:43.259834",
+    "@@last_modified": "2026-12-09 14:46:46.274481",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10259,5 +10259,11 @@
     "proFeatureSpeaking": "실제와 같은 말하기 연습",
     "proFeatureVoiceCalls": "실시간 AI 음성 통화",
     "proFeatureTranslationGrammar": "대화형 번역 및 문법 도움말",
-    "leaveThisActivity": "이 활동을 떠나시겠어요?"
+    "leaveThisActivity": "이 활동을 떠나시겠어요?",
+    "subscriptionFreeUntilNoCard": "{date}까지 무료입니다. 등록된 카드가 없으므로, 그때 플랜이 종료됩니다.",
+    "subscriptionNoCardEndsOn": "등록된 카드가 없으므로, {date}에 플랜이 종료됩니다.",
+    "subscriptionFullPriceFrom": "{date}부터 정가({price})",
+    "subscriptionFullPriceFromDate": "{date}부터 정가",
+    "addACard": "카드 추가",
+    "fullPriceStruck": "정가 {price}"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-09 10:23:41.714312",
+    "@@last_modified": "2026-12-09 14:46:43.471180",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10066,5 +10066,11 @@
     "proFeatureSpeaking": "Práctica de fala auténtica",
     "proFeatureVoiceCalls": "Chamadas de voz con IA en tempo real",
     "proFeatureTranslationGrammar": "Tradución interactiva e axuda gramatical",
-    "leaveThisActivity": "Queres saír desta actividade?"
+    "leaveThisActivity": "Queres saír desta actividade?",
+    "subscriptionFreeUntilNoCard": "Gratis ata o {date}. Non hai ningunha tarxeta rexistrada, polo que o teu plan remata nesa data.",
+    "subscriptionNoCardEndsOn": "Non hai ningunha tarxeta rexistrada, polo que o teu plan remata o {date}.",
+    "subscriptionFullPriceFrom": "Prezo completo ({price}) a partir do {date}",
+    "subscriptionFullPriceFromDate": "Prezo completo a partir do {date}",
+    "addACard": "Engadir unha tarxeta",
+    "fullPriceStruck": "Prezo completo {price}"
 }

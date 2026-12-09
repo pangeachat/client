@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-09 10:23:45.432225",
+    "@@last_modified": "2026-12-09 14:46:50.586898",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "حقيقي ڳالهائڻ جي مشق",
     "proFeatureVoiceCalls": "ريئل ٽائيم AI وائس ڪالز",
     "proFeatureTranslationGrammar": "انٽرايڪٽو ترجمو ۽ گرامر جي مدد",
-    "leaveThisActivity": "هن سرگرمي کي ڇڏي ڏيو؟"
+    "leaveThisActivity": "هن سرگرمي کي ڇڏي ڏيو؟",
+    "subscriptionFreeUntilNoCard": "{date} تائين مفت. ڪارڊ رجسٽرڊ ناهي، تنهنڪري توهان جو پلان پوءِ ختم ٿي ويندو.",
+    "subscriptionNoCardEndsOn": "ڪارڊ رجسٽرڊ ناهي، تنهنڪري توهان جو پلان {date} تي ختم ٿي ويندو.",
+    "subscriptionFullPriceFrom": "{date} کان پوري قيمت ({price})",
+    "subscriptionFullPriceFromDate": "{date} کان پوري قيمت",
+    "addACard": "ڪارڊ شامل ڪريو",
+    "fullPriceStruck": "پوري قيمت {price}"
 }

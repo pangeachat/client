@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-09 10:23:46.421116",
+    "@@last_modified": "2026-12-09 14:46:52.298466",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "Машқи аслии гуфтугӯ",
     "proFeatureVoiceCalls": "Зангҳои овозии AI дар вақти воқеӣ",
     "proFeatureTranslationGrammar": "Тарҷумаи интерактивӣ ва кӯмаки грамматикӣ",
-    "leaveThisActivity": "Ин машғулиятро тарк мекунед?"
+    "leaveThisActivity": "Ин машғулиятро тарк мекунед?",
+    "subscriptionFreeUntilNoCard": "То {date} ройгон. Корт дар файл нест, аз ин рӯ нақшаи шумо дар он вақт ба итмом мерасад.",
+    "subscriptionNoCardEndsOn": "Корт дар файл нест, аз ин рӯ нақшаи шумо дар {date} ба итмом мерасад.",
+    "subscriptionFullPriceFrom": "Нархи пурра ({price}) аз {date}",
+    "subscriptionFullPriceFromDate": "Нархи пурра аз {date}",
+    "addACard": "Корт илова кунед",
+    "fullPriceStruck": "Нархи пурра {price}"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-09 10:23:40.030247",
+    "@@last_modified": "2026-12-09 14:46:40.776671",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "Outentieke spraakoefening",
     "proFeatureVoiceCalls": "Intydse KI-stemoproepe",
     "proFeatureTranslationGrammar": "Interaktiewe vertaling en grammatikahulp",
-    "leaveThisActivity": "Verlaat hierdie aktiwiteit?"
+    "leaveThisActivity": "Verlaat hierdie aktiwiteit?",
+    "subscriptionFreeUntilNoCard": "Gratis tot {date}. Geen kaart op lêer nie, so jou plan eindig dan.",
+    "subscriptionNoCardEndsOn": "Geen kaart op lêer nie, so jou plan eindig op {date}.",
+    "subscriptionFullPriceFrom": "Volle prys ({price}) vanaf {date}",
+    "subscriptionFullPriceFromDate": "Volle prys vanaf {date}",
+    "addACard": "Voeg 'n kaart by",
+    "fullPriceStruck": "Volle prys {price}"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-09 10:23:41.377714",
+    "@@last_modified": "2026-12-09 14:46:42.961549",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10418,5 +10418,11 @@
     "proFeatureSpeaking": "Pratique authentique de l'expression orale",
     "proFeatureVoiceCalls": "Appels vocaux IA en temps réel",
     "proFeatureTranslationGrammar": "Traduction interactive et aide grammaticale",
-    "leaveThisActivity": "Quitter cette activité ?"
+    "leaveThisActivity": "Quitter cette activité ?",
+    "subscriptionFreeUntilNoCard": "Gratuit jusqu'au {date}. Aucune carte enregistrée, votre abonnement se termine à cette date.",
+    "subscriptionNoCardEndsOn": "Aucune carte enregistrée, votre abonnement se termine le {date}.",
+    "subscriptionFullPriceFrom": "Plein tarif ({price}) à partir du {date}",
+    "subscriptionFullPriceFromDate": "Plein tarif à partir du {date}",
+    "addACard": "Ajouter une carte",
+    "fullPriceStruck": "Plein tarif {price}"
 }

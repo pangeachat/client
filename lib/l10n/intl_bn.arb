@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:23:40.117993",
+    "@@last_modified": "2026-12-09 14:46:40.782922",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10691,5 +10691,11 @@
     "proFeatureSpeaking": "প্রামাণিক কথা বলার অনুশীলন",
     "proFeatureVoiceCalls": "রিয়েলটাইম এআই ভয়েস কল",
     "proFeatureTranslationGrammar": "ইন্টারেক্টিভ অনুবাদ এবং ব্যাকরণ সহায়তা",
-    "leaveThisActivity": "এই কার্যকলাপ ছেড়ে দেবেন?"
+    "leaveThisActivity": "এই কার্যকলাপ ছেড়ে দেবেন?",
+    "subscriptionFreeUntilNoCard": "{date} পর্যন্ত বিনামূল্যে। কোনো কার্ড নেই, তাই আপনার প্ল্যান তখন শেষ হবে।",
+    "subscriptionNoCardEndsOn": "কোনো কার্ড নেই, তাই আপনার প্ল্যান {date}-এ শেষ হবে।",
+    "subscriptionFullPriceFrom": "{date} থেকে সম্পূর্ণ মূল্য ({price})",
+    "subscriptionFullPriceFromDate": "{date} থেকে সম্পূর্ণ মূল্য",
+    "addACard": "একটি কার্ড যোগ করুন",
+    "fullPriceStruck": "সম্পূর্ণ মূল্য {price}"
 }

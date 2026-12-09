@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-09 10:23:56.429516",
+    "@@last_modified": "2026-12-09 14:46:49.648237",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "ਪ੍ਰਮਾਣਿਕ ਬੋਲਣ ਦਾ ਅਭਿਆਸ",
     "proFeatureVoiceCalls": "ਰੀਅਲਟਾਈਮ AI ਵੌਇਸ ਕਾਲਾਂ",
     "proFeatureTranslationGrammar": "ਇੰਟਰਐਕਟਿਵ ਅਨੁਵਾਦ ਅਤੇ ਵਿਆਕਰਨ ਸਹਾਇਤਾ",
-    "leaveThisActivity": "ਇਹ ਗਤੀਵਿਧੀ ਛੱਡਣੀ ਹੈ?"
+    "leaveThisActivity": "ਇਹ ਗਤੀਵਿਧੀ ਛੱਡਣੀ ਹੈ?",
+    "subscriptionFreeUntilNoCard": "{date} ਤੱਕ ਮੁਫ਼ਤ। ਕੋਈ ਕਾਰਡ ਫਾਈਲ ਵਿੱਚ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਤੁਹਾਡੀ ਯੋਜਨਾ ਉਦੋਂ ਖਤਮ ਹੋ ਜਾਵੇਗੀ।",
+    "subscriptionNoCardEndsOn": "ਕੋਈ ਕਾਰਡ ਫਾਈਲ ਵਿੱਚ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਤੁਹਾਡੀ ਯੋਜਨਾ {date} ਨੂੰ ਖਤਮ ਹੋ ਜਾਵੇਗੀ।",
+    "subscriptionFullPriceFrom": "{date} ਤੋਂ ਪੂਰੀ ਕੀਮਤ ({price})",
+    "subscriptionFullPriceFromDate": "{date} ਤੋਂ ਪੂਰੀ ਕੀਮਤ",
+    "addACard": "ਇੱਕ ਕਾਰਡ ਸ਼ਾਮਲ ਕਰੋ",
+    "fullPriceStruck": "ਪੂਰੀ ਕੀਮਤ {price}"
 }

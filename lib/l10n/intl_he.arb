@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:23:42.067405",
+    "@@last_modified": "2026-12-09 14:46:43.908226",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10977,5 +10977,11 @@
     "proFeatureSpeaking": "תרגול דיבור אותנטי",
     "proFeatureVoiceCalls": "שיחות קוליות עם AI בזמן אמת",
     "proFeatureTranslationGrammar": "תרגום אינטראקטיבי ועזרה בדקדוק",
-    "leaveThisActivity": "לצאת מהפעילות הזו?"
+    "leaveThisActivity": "לצאת מהפעילות הזו?",
+    "subscriptionFreeUntilNoCard": "חינם עד {date}. אין כרטיס שמור, אז התוכנית שלך תסתיים אז.",
+    "subscriptionNoCardEndsOn": "אין כרטיס שמור, אז התוכנית שלך תסתיים ב-{date}.",
+    "subscriptionFullPriceFrom": "מחיר מלא ({price}) מ-{date}",
+    "subscriptionFullPriceFromDate": "מחיר מלא מ-{date}",
+    "addACard": "הוסף כרטיס",
+    "fullPriceStruck": "מחיר מלא {price}"
 }

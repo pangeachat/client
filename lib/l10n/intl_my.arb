@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-09 10:23:44.485762",
+    "@@last_modified": "2026-12-09 14:46:48.845453",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "စစ်မှန်သော စကားပြောလေ့ကျင့်ခန်း",
     "proFeatureVoiceCalls": "အချိန်နှင့်တစ်ပြေးညီ AI အသံခေါ်ဆိုမှုများ",
     "proFeatureTranslationGrammar": "အပြန်အလှန်ဘာသာပြန်ဆိုခြင်းနှင့် သဒ္ဒါအကူအညီ",
-    "leaveThisActivity": "ဤလုပ်ဆောင်ချက်မှ ထွက်မည်လား။"
+    "leaveThisActivity": "ဤလုပ်ဆောင်ချက်မှ ထွက်မည်လား။",
+    "subscriptionFreeUntilNoCard": "{date} အထိ အခမဲ့။ ကတ်မရှိသောကြောင့် သင်၏အစီအစဉ်သည် ထိုအချိန်တွင် ပြီးဆုံးပါမည်။",
+    "subscriptionNoCardEndsOn": "ကတ်မရှိသောကြောင့် သင်၏အစီအစဉ်သည် {date} တွင် ပြီးဆုံးပါမည်။",
+    "subscriptionFullPriceFrom": "{date} မှစ၍ အပြည့်အဝစျေးနှုန်း ({price})",
+    "subscriptionFullPriceFromDate": "{date} မှစ၍ အပြည့်အဝစျေးနှုန်း",
+    "addACard": "ကတ်ထည့်ပါ",
+    "fullPriceStruck": "အပြည့်အဝစျေးနှုန်း {price}"
 }

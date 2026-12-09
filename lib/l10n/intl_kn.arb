@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-09 10:23:43.202982",
+    "@@last_modified": "2026-12-09 14:46:45.877116",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2607,5 +2607,11 @@
     "proFeatureSpeaking": "ನಿಜವಾದ ಮಾತನಾಡುವ ಅಭ್ಯಾಸ",
     "proFeatureVoiceCalls": "ನೈಜ-ಸಮಯದ AI ಧ್ವನಿ ಕರೆಗಳು",
     "proFeatureTranslationGrammar": "ಸಂವಾದಾತ್ಮಕ ಅನುವಾದ ಮತ್ತು ವ್ಯಾಕರಣ ಸಹಾಯ",
-    "leaveThisActivity": "ಈ ಚಟುವಟಿಕೆಯಿಂದ ಹೊರಬರಬೇಕೆ?"
+    "leaveThisActivity": "ಈ ಚಟುವಟಿಕೆಯಿಂದ ಹೊರಬರಬೇಕೆ?",
+    "subscriptionFreeUntilNoCard": "{date} ರವರೆಗೆ ಉಚಿತ. ಯಾವುದೇ ಕಾರ್ಡ್ ಫೈಲ್‌ನಲ್ಲಿಲ್ಲ, ಆದ್ದರಿಂದ ನಿಮ್ಮ ಯೋಜನೆ ಆಗ ಕೊನೆಗೊಳ್ಳುತ್ತದೆ.",
+    "subscriptionNoCardEndsOn": "ಯಾವುದೇ ಕಾರ್ಡ್ ಫೈಲ್‌ನಲ್ಲಿಲ್ಲ, ಆದ್ದರಿಂದ ನಿಮ್ಮ ಯೋಜನೆ {date} ರಂದು ಕೊನೆಗೊಳ್ಳುತ್ತದೆ.",
+    "subscriptionFullPriceFrom": "{date} ರಿಂದ ಪೂರ್ಣ ಬೆಲೆ ({price})",
+    "subscriptionFullPriceFromDate": "{date} ರಿಂದ ಪೂರ್ಣ ಬೆಲೆ",
+    "addACard": "ಕಾರ್ಡ್ ಸೇರಿಸಿ",
+    "fullPriceStruck": "ಪೂರ್ಣ ಬೆಲೆ {price}"
 }

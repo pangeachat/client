@@ -3071,7 +3071,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-09 10:23:46.406975",
+    "@@last_modified": "2026-12-09 14:46:52.247526",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10695,5 +10695,11 @@
     "proFeatureSpeaking": "ฝึกพูดแบบเจ้าของภาษา",
     "proFeatureVoiceCalls": "โทรคุยกับ AI แบบเรียลไทม์",
     "proFeatureTranslationGrammar": "การแปลแบบโต้ตอบและความช่วยเหลือด้านไวยากรณ์",
-    "leaveThisActivity": "ออกจากกิจกรรมนี้หรือไม่"
+    "leaveThisActivity": "ออกจากกิจกรรมนี้หรือไม่",
+    "subscriptionFreeUntilNoCard": "ฟรีจนถึงวันที่ {date} ไม่มีบัตรในระบบ แผนของคุณจะสิ้นสุดในวันนั้น",
+    "subscriptionNoCardEndsOn": "ไม่มีบัตรในระบบ แผนของคุณจะสิ้นสุดในวันที่ {date}",
+    "subscriptionFullPriceFrom": "ราคาเต็ม ({price}) ตั้งแต่วันที่ {date}",
+    "subscriptionFullPriceFromDate": "ราคาเต็มตั้งแต่วันที่ {date}",
+    "addACard": "เพิ่มบัตร",
+    "fullPriceStruck": "ราคาเต็ม {price}"
 }
