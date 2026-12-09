@@ -56,13 +56,18 @@ class CoursesHubPanel extends StatelessWidget {
         final unreadRooms = client.unreadRooms;
         return Column(
           children: [
-            PanelHeader(
-              leading: closeButton,
-              title: l10n.courses,
-              // With courses present, the three add-course actions ride the
-              // header as right-justified icons; when empty they stay as full
-              // buttons in the body below (the empty state).
-              trailing: courses.isEmpty ? null : const AddCourseHeaderActions(),
+            AddCourseHiddenBuilder(
+              userId: client.userID,
+              builder: (context, hidden) => PanelHeader(
+                leading: closeButton,
+                title: l10n.courses,
+                // With courses present, the three add-course actions ride the
+                // header as right-justified icons; when empty they stay as
+                // full buttons in the body below (the empty state).
+                trailing: courses.isEmpty || hidden
+                    ? null
+                    : const AddCourseHeaderActions(),
+              ),
             ),
             Expanded(
               child: LeftPanelCoursesListView(
@@ -323,51 +328,57 @@ class _LeftPanelCoursesListViewState extends State<LeftPanelCoursesListView> {
                   );
                 }
 
-                return Semantics(
-                  label: l10n.joinedCourseListLabel,
-                  container: true,
-                  child: AddCourseTileList(
-                    content: courses
-                        .map(
-                          (c) =>
-                              RoomAddCourseTileContent(c, widget.unreadRooms),
-                        )
-                        .toList(),
-                    onTap: (index) => onTapCourse(context, courses[index]),
-                    extraContent: allCourses.isEmpty
-                        ? [
-                            const SizedBox(height: 4.0),
-                            // "Add new course" section divider + the full
-                            // add-course buttons.
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: Divider(
-                                    color: theme.colorScheme.outlineVariant,
-                                  ),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 12.0,
-                                  ),
-                                  child: Text(
-                                    l10n.addNewCourse,
-                                    style: theme.textTheme.labelLarge?.copyWith(
-                                      color: theme.colorScheme.onSurfaceVariant,
+                return AddCourseHiddenBuilder(
+                  userId: Matrix.of(context).client.userID,
+                  builder: (context, hidden) => Semantics(
+                    label: l10n.joinedCourseListLabel,
+                    container: true,
+                    child: AddCourseTileList(
+                      content: courses
+                          .map(
+                            (c) =>
+                                RoomAddCourseTileContent(c, widget.unreadRooms),
+                          )
+                          .toList(),
+                      onTap: (index) => onTapCourse(context, courses[index]),
+                      extraContent: allCourses.isEmpty && !hidden
+                          ? [
+                              const SizedBox(height: 4.0),
+                              // "Add new course" section divider + the full
+                              // add-course buttons.
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: Divider(
+                                      color: theme.colorScheme.outlineVariant,
                                     ),
                                   ),
-                                ),
-                                Expanded(
-                                  child: Divider(
-                                    color: theme.colorScheme.outlineVariant,
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 12.0,
+                                    ),
+                                    child: Text(
+                                      l10n.addNewCourse,
+                                      style: theme.textTheme.labelLarge
+                                          ?.copyWith(
+                                            color: theme
+                                                .colorScheme
+                                                .onSurfaceVariant,
+                                          ),
+                                    ),
                                   ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 12.0),
-                            const AddCourseOptions(),
-                          ]
-                        : null,
+                                  Expanded(
+                                    child: Divider(
+                                      color: theme.colorScheme.outlineVariant,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 12.0),
+                              const AddCourseOptions(),
+                            ]
+                          : null,
+                    ),
                   ),
                 );
               },

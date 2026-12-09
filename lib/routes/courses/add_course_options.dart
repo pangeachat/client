@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:fluffychat/features/navigation/token_params/add_course_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 
 /// The three add-course steps, in display order, each with its icon. One list
@@ -27,6 +28,33 @@ String _addCourseLabel(L10n l10n, AddCourseSubpageEnum step) => switch (step) {
 void _goToStep(BuildContext context, AddCourseSubpageEnum step) => context.go(
   WorkspaceNav.openAddCoursePage(GoRouterState.of(context).uri, step),
 );
+
+/// Builds with whether the add-course actions are hidden for [userId]: a
+/// managed student whose teacher has turned off joining other courses is not
+/// offered them at all, since the server refuses all three
+/// (managed-accounts.instructions.md). Read again whenever `/mine` is, so the
+/// actions return when the teacher turns the control on or the student
+/// graduates.
+class AddCourseHiddenBuilder extends StatelessWidget {
+  final String? userId;
+  final Widget Function(BuildContext context, bool hidden) builder;
+
+  const AddCourseHiddenBuilder({
+    super.key,
+    required this.userId,
+    required this.builder,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final store = ProtectedCourseStatusStore.instance;
+    return ListenableBuilder(
+      listenable: store,
+      builder: (context, _) =>
+          builder(context, store.statusOf(userId)?.hidesAddCourse ?? false),
+    );
+  }
+}
 
 /// The three add-course options — Start my own / Enter code for a private
 /// course / Browse public courses — as full-width tonal buttons. This is the

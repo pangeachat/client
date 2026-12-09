@@ -1,0 +1,86 @@
+import 'package:flutter/material.dart';
+
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
+import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
+import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/routes/courses/add_course_options.dart';
+
+ProtectedCourseStatus _status({
+  required bool managed,
+  required bool? otherCourses,
+  bool admin = false,
+}) => ProtectedCourseStatus.fromJson({
+  'courses': [
+    if (managed) {'room_id': '!course:x', 'admin': admin},
+  ],
+  'controls': {
+    'outside': {'other_courses': ?otherCourses},
+  },
+});
+
+void main() {
+  const userId = '@student:x';
+  final store = ProtectedCourseStatusStore.instance;
+
+  tearDown(store.clear);
+
+  group('ProtectedCourseStatus.hidesAddCourse', () {
+    test('a managed student with other courses off is not offered them', () {
+      expect(_status(managed: true, otherCourses: false).hidesAddCourse, true);
+    });
+
+    test('the actions stay once the teacher turns other courses on', () {
+      expect(_status(managed: true, otherCourses: true).hidesAddCourse, false);
+    });
+
+    test('an unmanaged account always keeps them', () {
+      expect(
+        _status(managed: false, otherCourses: false).hidesAddCourse,
+        false,
+      );
+    });
+
+    test('a course the account admins does not hide them', () {
+      expect(
+        _status(managed: true, admin: true, otherCourses: false).hidesAddCourse,
+        false,
+      );
+    });
+
+    test('a control /mine did not give hides nothing', () {
+      expect(_status(managed: true, otherCourses: null).hidesAddCourse, false);
+    });
+  });
+
+  // Managed-accounts: while joining other courses is off, Start my own, Enter
+  // code and Browse public courses are not shown; they return when `/mine`
+  // says the control is on.
+  testWidgets('the add-course actions follow the status store', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        home: Scaffold(
+          body: AddCourseHiddenBuilder(
+            userId: userId,
+            builder: (context, hidden) =>
+                hidden ? const SizedBox.shrink() : const AddCourseOptions(),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    // No read yet: nothing is hidden.
+    expect(find.byType(FilledButton), findsNWidgets(3));
+
+    store.debugSet(userId, _status(managed: true, otherCourses: false));
+    await tester.pumpAndSettle();
+    expect(find.byType(FilledButton), findsNothing);
+
+    store.debugSet(userId, _status(managed: true, otherCourses: true));
+    await tester.pumpAndSettle();
+    expect(find.byType(FilledButton), findsNWidgets(3));
+  });
+}

@@ -26,12 +26,23 @@ class ProtectedCourseStatus {
   /// did not say.
   final bool? courseChatsAllowed;
 
+  /// Whether the account may browse, join or start other courses (the
+  /// effective `outside.other_courses`); null when `/mine` did not say.
+  final bool? otherCoursesAllowed;
+
+  /// Whether a managing course has turned off joining other courses, so the
+  /// app does not offer what the server would refuse. False until `/mine`
+  /// says so: an unread control hides nothing.
+  bool get hidesAddCourse =>
+      managedBy.isNotEmpty && otherCoursesAllowed == false;
+
   const ProtectedCourseStatus({
     this.managedBy = const [],
     this.courses = const [],
     this.graduations = const [],
     this.asked = const [],
     this.courseChatsAllowed,
+    this.otherCoursesAllowed,
   });
 
   static List<Map> _entries(Object? list) =>
@@ -54,6 +65,10 @@ class ProtectedCourseStatus {
         asked: _roomIds(_entries(json['asked'])),
         courseChatsAllowed: switch (json['controls']) {
           {'in_course': {'other_courses': final bool allowed}} => allowed,
+          _ => null,
+        },
+        otherCoursesAllowed: switch (json['controls']) {
+          {'outside': {'other_courses': final bool allowed}} => allowed,
           _ => null,
         },
       );
