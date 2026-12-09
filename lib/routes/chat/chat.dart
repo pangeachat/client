@@ -53,6 +53,7 @@ import 'package:fluffychat/features/overlay/overlay_position.dart';
 import 'package:fluffychat/features/overlay/transparent_backdrop.dart';
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/features/subscription/widgets/paywall_card.dart';
+import 'package:fluffychat/features/tutorials/chat_tutorial_trigger.dart';
 import 'package:fluffychat/features/tutorials/tutorial_constants.dart';
 import 'package:fluffychat/features/tutorials/tutorial_enum.dart';
 import 'package:fluffychat/features/tutorials/tutorial_model.dart';
@@ -752,36 +753,17 @@ class ChatController extends State<ChatPageWithRoom>
         MatrixState.pangeaController.userController.userL2?.langCodeShort;
     if (timeline == null || l2 == null) return;
 
-    // The timeline's own head, not the sync payload: the listener used to
+    // Read from the timeline, not the sync payload: the listener used to
     // require the sync batch's event to equal the timeline head, and lost the
     // message whenever the timeline hadn't absorbed it yet.
-    final event = timeline.events.firstOrNull;
-    if (event == null) return;
-    if (event.type != EventTypes.Message) return;
-    if (event.messageType != MessageTypes.Text) return;
-    if (event.redacted || !event.status.isSynced) return;
-
-    final pangeaMessageEvent = PangeaMessageEvent(
-      event: event,
-      timeline: timeline,
-      ownMessage: event.senderId == Matrix.of(context).client.userID,
+    final trigger = ChatTutorialTrigger.find(
+      timeline,
+      targetLanguage: l2,
+      userId: Matrix.of(context).client.userID,
     );
+    if (trigger == null) return;
 
-    final msgLang = pangeaMessageEvent.correctedSent?.langCode.split('-').first;
-
-    if (msgLang != l2) return;
-
-    final newTokens = TokensUtil.instance.getNewTokensByEvent(
-      pangeaMessageEvent,
-    );
-    if (newTokens.isEmpty) return;
-    final newTokenText = newTokens.first;
-    final token = pangeaMessageEvent.correctedSent?.tokens?.firstWhereOrNull(
-      (t) => newTokenText == t.text,
-    );
-    if (token == null) return;
-
-    _startAssistanceTutorialSequence(event, token);
+    _startAssistanceTutorialSequence(trigger.event, trigger.token);
   }
 
   /// Registers what this chat can put on screen. Each launcher owns its own
