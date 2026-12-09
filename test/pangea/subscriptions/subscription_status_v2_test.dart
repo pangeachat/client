@@ -443,6 +443,115 @@ void main() {
       );
     });
 
+    test('a once discount on the next payment shows it, then full price', () {
+      final e = paid(
+        discount: {"percent_off": 100, "duration": "once"},
+        hasPaymentMethod: false,
+        fullPriceFrom: "2027-02-09T00:00:00+00:00",
+      );
+      expect(
+        e.paymentPeriodDescription(l10n, plan: plan),
+        l10n.subscriptionFreeUntilNoCard("2027-02-09"),
+      );
+      expect(e.planCardPrice(l10n, plan)!.price, l10n.freeSubscription);
+    });
+
+    test('a forever 100% discount with no card simply renews', () {
+      final e = paid(
+        discount: {"percent_off": 100, "duration": "forever"},
+        hasPaymentMethod: false,
+      );
+      expect(
+        e.paymentPeriodDescription(l10n, plan: plan),
+        l10n.subscriptionRenewsOn("2027-01-09"),
+      );
+      expect(e.planCardPrice(l10n, plan)!.price, l10n.freeSubscription);
+    });
+
+    test('a part-discounted payment with no card says the plan ends', () {
+      final e = paid(
+        discount: halfOff,
+        hasPaymentMethod: false,
+        fullPriceFrom: "2027-03-09T00:00:00+00:00",
+      );
+      expect(
+        e.paymentPeriodDescription(l10n, plan: plan),
+        l10n.subscriptionNoCardEndsOn("2027-01-09"),
+      );
+    });
+
+    test('an amount off covering the price is free', () {
+      final e = paid(
+        discount: {
+          "amount_off": 1500,
+          "currency": "usd",
+          "duration": "repeating",
+          "ends_at": "2027-03-01T00:00:00+00:00",
+        },
+        hasPaymentMethod: false,
+        fullPriceFrom: "2027-03-09T00:00:00+00:00",
+      );
+      expect(e.planCardPrice(l10n, plan)!.price, l10n.freeSubscription);
+      expect(
+        e.paymentPeriodDescription(l10n, plan: plan),
+        l10n.subscriptionFreeUntilNoCard("2027-03-09"),
+      );
+      // Without the plan price the cost is unknown: no warning.
+      expect(
+        e.paymentPeriodDescription(l10n),
+        l10n.subscriptionRenewsOn("2027-01-09"),
+      );
+    });
+
+    test('an ending discount with no full-price date gives no warning', () {
+      final e = paid(discount: halfOff, hasPaymentMethod: false);
+      expect(
+        e.paymentPeriodDescription(l10n, plan: plan),
+        l10n.subscriptionRenewsOn("2027-01-09"),
+      );
+      expect(e.planCardPrice(l10n, plan)!.struckPrice, isNull);
+    });
+
+    test('a cancelling or past-due plan shows no discounted price', () {
+      const forever = {"percent_off": 20, "duration": "forever"};
+      expect(
+        paid(
+          discount: forever,
+          cancelAtPeriodEnd: true,
+        ).planCardPrice(l10n, plan)!.struckPrice,
+        isNull,
+      );
+      final pastDue = SubscriptionEntitlement.fromJson({
+        ...paid(discount: forever).toJson(),
+        "status": "past_due",
+        "grace_ends_at": "2027-01-23T00:00:00+00:00",
+      });
+      expect(pastDue.planCardPrice(l10n, plan)!.struckPrice, isNull);
+      expect(
+        pastDue.paymentPeriodDescription(l10n, plan: plan),
+        l10n.subscriptionGracePeriodEndsOn("2027-01-23"),
+      );
+    });
+
+    test('a discount without a duration still parses', () {
+      final e = paid(discount: {"percent_off": 10});
+      expect(e.discount!.duration, isNull);
+      expect(
+        e.paymentPeriodDescription(l10n, plan: plan),
+        l10n.subscriptionRenewsOn("2027-01-09"),
+      );
+    });
+
+    test('a card is offered only to a renewing plan without one', () {
+      expect(paid(hasPaymentMethod: false).needsCard, isTrue);
+      expect(paid(hasPaymentMethod: true).needsCard, isFalse);
+      expect(paid(hasPaymentMethod: null).needsCard, isFalse);
+      expect(
+        paid(hasPaymentMethod: false, cancelAtPeriodEnd: true).needsCard,
+        isFalse,
+      );
+    });
+
     test('a cancelled plan still says when it ends', () {
       expect(
         paid(

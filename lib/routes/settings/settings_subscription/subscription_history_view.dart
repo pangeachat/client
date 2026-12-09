@@ -158,8 +158,8 @@ class SubscriptionHistoryView extends StatelessWidget {
                                               // card when none is on file.
                                               manageLabel:
                                                   displayEntitlement
-                                                          ?.hasPaymentMethod ==
-                                                      false
+                                                          ?.needsCard ==
+                                                      true
                                                   ? l10n.addACard
                                                   : null,
                                               showCancel: true,

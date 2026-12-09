@@ -357,17 +357,22 @@ class SubscriptionEntitlement {
     final fullPriceFrom = this.fullPriceFrom;
     if (hasPaymentMethod == false) {
       // With no card, the first payment that costs something fails and the
-      // plan ends. A free next payment means that is the full-price one.
-      final nextFree = _nextPaymentFree(plan);
-      if (fullPriceFrom != null && nextFree) {
-        return l10n.subscriptionFreeUntilNoCard(
-          DateFormatter.format(fullPriceFrom),
-        );
+      // plan ends. When the next payment's cost can't be told, the plain
+      // renewal line stands rather than a warning that may be wrong.
+      if (_nextPaymentDiscounted == false) {
+        return l10n.subscriptionNoCardEndsOn(DateFormatter.format(nextRenewal));
       }
-      if (fullPriceFrom == null && nextFree) {
-        return null; // free for good: never charged, so it renews
+      final amount = _nextPaymentAmount(plan);
+      if (amount == null) return null;
+      if (amount > 0) {
+        return l10n.subscriptionNoCardEndsOn(DateFormatter.format(nextRenewal));
       }
-      return l10n.subscriptionNoCardEndsOn(DateFormatter.format(nextRenewal));
+      // Free next payment: the plan ends at full price, or never if the
+      // discount never ends.
+      if (fullPriceFrom == null) return null;
+      return l10n.subscriptionFreeUntilNoCard(
+        DateFormatter.format(fullPriceFrom),
+      );
     }
     if (fullPriceFrom == null || !fullPriceFrom.isAfter(nextRenewal)) {
       return null;
@@ -382,32 +387,32 @@ class SubscriptionEntitlement {
           );
   }
 
-  /// Whether the next payment gets the discount: always for a discount that
-  /// never ends, otherwise only when full price starts after the next renewal.
-  bool get _nextPaymentDiscounted {
+  /// Whether the next payment gets the discount, or null when it can't be
+  /// told: a discount that ends, with no full-price date from the server.
+  bool? get _nextPaymentDiscounted {
+    final discount = this.discount;
     if (discount == null || type != SubscriptionType.paid) return false;
     final fullPriceFrom = this.fullPriceFrom;
-    if (fullPriceFrom == null) return discount!.duration == 'forever';
     final endsAt = this.endsAt;
-    return endsAt != null && fullPriceFrom.isAfter(endsAt);
+    if (fullPriceFrom != null && endsAt != null) {
+      return fullPriceFrom.isAfter(endsAt);
+    }
+    if (discount.duration == 'forever') return true;
+    return null;
   }
 
-  /// Whether the next payment costs nothing; a 100% discount needs no plan
-  /// price to tell.
-  bool _nextPaymentFree(ProductPlan? plan) =>
-      (_nextPaymentDiscounted && discount!.percentOff == 100) ||
-      _discountedAmount(plan) == 0;
-
-  /// The next payment's amount in [plan]'s minor units with the discount
-  /// taken off, or null when it gets no discount or can't be worked out (no
-  /// plan price, or an amount off in another currency).
-  int? _discountedAmount(ProductPlan? plan) {
-    final discount = this.discount;
-    if (plan == null || discount == null || !_nextPaymentDiscounted) {
-      return null;
-    }
+  /// The next payment's amount in [plan]'s minor units, or null when it can't
+  /// be worked out (no plan price, an amount off in another currency, or a
+  /// discount whose end is unknown). A 100% discount needs no plan price.
+  int? _nextPaymentAmount(ProductPlan? plan) {
+    final discounted = _nextPaymentDiscounted;
+    if (discounted == null) return null;
+    if (!discounted) return plan?.amount;
+    final discount = this.discount!;
     final percentOff = discount.percentOff;
     final amountOff = discount.amountOff;
+    if (percentOff == 100) return 0;
+    if (plan == null) return null;
     if (percentOff != null) {
       // Stripe rounds the amount taken off, then subtracts it.
       final off = (plan.amount * percentOff / 100).round();
@@ -420,19 +425,29 @@ class SubscriptionEntitlement {
     return null;
   }
 
+  /// Whether to offer adding a card: a renewing paid plan with none on file.
+  /// A plan set to cancel renews no more, so a card changes nothing.
+  bool get needsCard =>
+      type == SubscriptionType.paid &&
+      hasPaymentMethod == false &&
+      !cancelAtPeriodEnd;
+
   /// The next payment's price for the plan card, and the full price to strike
   /// through beside it when a discount lowers it; null for a paid plan with
-  /// no plan price.
+  /// no plan price. A plan that is cancelling or past due shows its plain
+  /// price, since no discounted payment is coming.
   PlanCardPrice? planCardPrice(L10n l10n, ProductPlan? plan) {
-    final discounted = _discountedAmount(plan);
-    if (plan != null && discounted != null && discounted < plan.amount) {
+    final renewing = !cancelAtPeriodEnd && !isInGracePeriod;
+    final amount = _nextPaymentAmount(plan);
+    if (renewing &&
+        plan != null &&
+        _nextPaymentDiscounted == true &&
+        amount != null &&
+        amount < plan.amount) {
       return PlanCardPrice(
-        price: discounted == 0
+        price: amount == 0
             ? l10n.freeSubscription
-            : PriceFormatter.format(
-                currency: plan.currency,
-                amount: discounted,
-              ),
+            : PriceFormatter.format(currency: plan.currency, amount: amount),
         struckPrice: plan.priceDisplay,
       );
     }
@@ -458,14 +473,14 @@ class EntitlementDiscount {
   final double? percentOff;
   final int? amountOff;
   final String? currency;
-  final String duration;
+  final String? duration;
   final DateTime? endsAt;
 
   const EntitlementDiscount({
     this.percentOff,
     this.amountOff,
     this.currency,
-    required this.duration,
+    this.duration,
     this.endsAt,
   });
 
@@ -474,7 +489,7 @@ class EntitlementDiscount {
       percentOff: (json['percent_off'] as num?)?.toDouble(),
       amountOff: json['amount_off'] as int?,
       currency: json['currency'] as String?,
-      duration: json['duration'] as String,
+      duration: json['duration'] as String?,
       endsAt: json['ends_at'] != null
           ? DateTime.tryParse(json['ends_at'] as String)
           : null,
