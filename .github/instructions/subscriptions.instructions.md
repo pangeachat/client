@@ -10,7 +10,7 @@ The client shows a learner whether they have paid AI access, takes them to check
 ## The experience
 
 1. When the app starts, it checks the learner's subscription and starts a free trial for a new learner in their [trial window](#trial-window).
-2. An unsubscribed learner outside the trial window finds paid features locked, and sees the paywall unless they have dismissed it (`dismissedPaywall`).
+2. An unsubscribed learner outside the trial window finds paid features locked and sees the paywall; dismissing it (`dismissedPaywall`) hides it for a while, longer each time.
 3. They choose a plan, with a discount code if they have one, and pay on Stripe's checkout page.
 4. Back in the app, the purchase is picked up at once.
 
@@ -24,19 +24,19 @@ An account's trial window is the first days after its creation date, for as long
 
 ## Checkout and discount codes
 
-Checkout opens in the system browser, and returning counts as a purchase once the subscription shows up.
+Checkout opens in the system browser, or in the same tab on the web, and returning counts as a purchase once the subscription shows up.
 
 A discount code is checked first, so a bad code shows its error in the app and a good one reaches Stripe already applied. The button to the discount-code page appears only where the paywall may appear, except on iOS, where App Review rejected it.
 
 ## Gift link
 
-A promo code can arrive as a link, which opens the discount page with the code, on web and in the app, iOS included, and a signed-out visitor's link survives login, signup and onboarding ([routing](routing.instructions.md#a-signed-out-visitors-destination)).
+A promo code can arrive as a link, which opens the discount page with the code on every platform, iOS included, and a signed-out visitor's link survives login, signup and onboarding ([routing](routing.instructions.md#a-signed-out-visitors-destination)).
 
 Signed in, the page checks the code at once and opens on the plans with the discount applied. A code that fails (invalid, expired, or already used, since each works once) shows the usual error with the field on every platform. Analytics and error reports name the page without the code ([google-analytics.instructions.md](google-analytics.instructions.md)).
 
 ## When status refreshes
 
-The app fetches status at startup and keeps it until something may change it. It fetches again when a learner logs in; when a new account is created, so the free trial can start; when checkout is refused because the learner already has a subscription (the app's copy was out of date); when the learner cancels; and when the learner taps refresh after a failed load. After a return from checkout or the Stripe billing page, which the device stores as `beganPayment` or `launchedBillingPortal`, it checks a few times, waiting longer each time. Settings shows the current copy.
+The app fetches status at startup and keeps it until something may change it. It fetches again when a learner logs in; when a new account is created, so the free trial can start; when checkout is refused because the learner already has a subscription; when the learner cancels; and when the learner taps refresh after a failed load. After a return from checkout or the Stripe billing page, which the device stores as `beganWebPayment` or `launchedBillingPortal`, it checks a few times, waiting longer each time.
 
 ## Managing a subscription
 
