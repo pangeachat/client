@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 
+import 'package:async/async.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
@@ -135,9 +136,12 @@ void main() {
   /// only way to see anything init awaits.
   ///
   /// [seed] fills the client and the store before the service starts.
+  /// [reopen] runs before every open of the store after the first. Only a
+  /// reload opens it again, so a test can hold a reload there.
   Future<(AnalyticsDataService, _GatedProfileApi, AnalyticsDatabase)>
   loggedInService({
     Future<void> Function(Client client, AnalyticsDatabase db)? seed,
+    Future<void> Function()? reopen,
   }) async {
     // A distinct store per call — a shared one carries the previous test's seed.
     final storeName = 'analytics_init_${storeSeq++}';
@@ -190,10 +194,73 @@ void main() {
     await db.updateCurrentLanguage(testLang);
     await seed?.call(client, db);
 
+    var opened = false;
     return (
-      AnalyticsDataService(client, databaseBuilder: (_) async => db),
+      AnalyticsDataService(
+        client,
+        databaseBuilder: (_) async {
+          if (opened) await reopen?.call();
+          opened = true;
+          return db;
+        },
+      ),
       api,
       db,
+    );
+  }
+
+  /// Two reloads, the second asked for while the first runs: on production,
+  /// two language updates reached the service 3 ms apart (#10008). Returns
+  /// once the first reload has ended, with the second held at the store until
+  /// [heldOpen] completes.
+  ///
+  /// [readerOfFirst] began waiting during the first reload. [initEnded] has
+  /// one entry for each construct update sent from the first reload on:
+  /// whether init had ended when the update arrived.
+  Future<
+    ({
+      AnalyticsDataService service,
+      Future<void> second,
+      Future<void> readerOfFirst,
+      Completer<void> heldOpen,
+      List<bool> initEnded,
+    })
+  >
+  secondReloadHeld() async {
+    final reopens = StreamController<Completer<void>>();
+    final heldReopens = StreamQueue(reopens.stream);
+    final (service, _, _) = await loggedInService(
+      reopen: () {
+        final gate = Completer<void>();
+        reopens.add(gate);
+        return gate.future;
+      },
+    );
+    await service.initCompleter.future.timeout(const Duration(seconds: 10));
+
+    final initEnded = <bool>[];
+    service.updateDispatcher.constructUpdateStream.stream.listen(
+      (_) => initEnded.add(!service.isInitializing),
+    );
+
+    final first = service.reinitialize();
+    final readerOfFirst = service.initCompleter.future;
+    (await heldReopens.next).complete();
+    final second = service.reinitialize();
+    await first.timeout(const Duration(seconds: 10));
+
+    final heldOpen = await heldReopens.next.timeout(
+      const Duration(seconds: 10),
+      onTimeout: () => fail('the second reload never reached the store'),
+    );
+    // Updates arrive a turn after they are sent.
+    await pumpEventQueue();
+    return (
+      service: service,
+      second: second,
+      readerOfFirst: readerOfFirst,
+      heldOpen: heldOpen,
+      initEnded: initEnded,
     );
   }
 
@@ -245,6 +312,84 @@ void main() {
       service.getAggregatedConstructs(ConstructTypeEnum.vocab, testLang),
       closedBySignOut,
     );
+  });
+
+  test('a reload asked for while another runs keeps init open until it has '
+      'run', () async {
+    // The first reload to end released every reader while the second was
+    // still to rebuild the store (#10008).
+    final reloads = await secondReloadHeld();
+
+    expect(reloads.service.isInitializing, isTrue);
+    expect(
+      reloads.initEnded,
+      isNot(contains(isTrue)),
+      reason:
+          'no update may tell the UI init has ended while a reload is '
+          'still to run',
+    );
+
+    reloads.heldOpen.complete();
+    await reloads.second.timeout(const Duration(seconds: 10));
+  });
+
+  test('overlapping reloads end init once, and release every reader', () async {
+    // The second reload completed init a second time and threw "Future
+    // already completed", and a reader of the first reload's completer
+    // waited for good (#10008, CLIENT-F91).
+    final reloads = await secondReloadHeld();
+    reloads.heldOpen.complete();
+
+    await reloads.second.timeout(const Duration(seconds: 10));
+    await reloads.readerOfFirst.timeout(
+      const Duration(seconds: 10),
+      onTimeout: () => fail('a reader of the first reload was never released'),
+    );
+    await pumpEventQueue();
+    expect(
+      reloads.initEnded,
+      contains(isTrue),
+      reason: 'the UI must hear that init has ended',
+    );
+    expect(reloads.service.initError, isNull);
+    expect(reloads.service.initializedLanguage, testLang);
+  });
+
+  test('a reload queued when sign-out deletes the store does not reopen it, '
+      'and releases its readers', () async {
+    // Opening it would make the store again, empty, for an account that has
+    // gone.
+    final firstAtStore = Completer<void>();
+    final heldOpen = Completer<void>();
+    var reopens = 0;
+    final (service, _, _) = await loggedInService(
+      reopen: () {
+        if (reopens++ > 0) return Future.value();
+        firstAtStore.complete();
+        return heldOpen.future;
+      },
+    );
+    await service.initCompleter.future.timeout(const Duration(seconds: 10));
+
+    unawaited(service.reinitialize());
+    final reader = service.initCompleter.future;
+    await firstAtStore.future.timeout(const Duration(seconds: 10));
+    final second = service.reinitialize();
+    await service.dispose();
+    heldOpen.complete();
+
+    final closedBySignOut = isA<AnalyticsDatabaseClosedException>().having(
+      (e) => e.closedBySignOut,
+      'closedBySignOut',
+      isTrue,
+    );
+    await expectLater(second, throwsA(closedBySignOut));
+    expect(reopens, 1);
+    await reader.timeout(
+      const Duration(seconds: 10),
+      onTimeout: () => fail('a reader of the reloads was never released'),
+    );
+    expect(service.initError, closedBySignOut);
   });
 
   for (final (start, storedRoomId) in [
