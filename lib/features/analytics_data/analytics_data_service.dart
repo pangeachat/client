@@ -137,9 +137,9 @@ class AnalyticsDataService {
   /// Completes when the init run under way ends, however it ends.
   Completer<void> _initRunEnded = Completer<void>()..complete();
 
-  /// Completes when [dispose] starts. From then on an init run stops instead
-  /// of opening the store or waiting for a login: the account is signing out,
-  /// and its store is about to be deleted.
+  /// Completes when [dispose] starts, on sign-out or when the app tears down.
+  /// From then on an init run stops instead of opening the store or waiting
+  /// for a login, because dispose deletes the store.
   final Completer<void> _disposing = Completer<void>();
 
   AnalyticsDataService(
