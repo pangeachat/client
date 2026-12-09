@@ -137,13 +137,25 @@ class AnalyticsDataService {
   /// Completes when the init run under way ends, however it ends.
   Completer<void> _initRunEnded = Completer<void>()..complete();
 
+  /// Completes when [dispose] starts. From then on an init run stops instead
+  /// of opening the store or waiting for a login: the account is signing out,
+  /// and its store is about to be deleted.
+  final Completer<void> _disposing = Completer<void>();
+
   AnalyticsDataService(
     this._accountClient, {
     Future<AnalyticsDatabase> Function(String name)? databaseBuilder,
   }) : _databaseBuilder = databaseBuilder ?? analyticsDatabaseBuilder {
     updateDispatcher = AnalyticsUpdateDispatcher(this);
     updateService = AnalyticsUpdateService(this);
-    _runInit(_accountClient);
+    // Sign-out can stop this run, which then ends init with the sign-out error
+    // and throws it. Nothing awaits this run, so any other error it throws
+    // reaches the uncaught-error handler and is reported.
+    // silent-ok: the sign-out error is never reported, and init already has it.
+    _runInit(_accountClient).onError<AnalyticsDatabaseClosedException>(
+      (_, _) {},
+      test: (e) => e.closedBySignOut,
+    );
   }
 
   static const int _morphUnlockXP = AnalyticsConstants.xpForGreens;
@@ -165,9 +177,10 @@ class AnalyticsDataService {
   _AnalyticsClient get _analyticsClientGetter {
     if (_storeDeleted) throw _closedBySignOut;
     final analyticsClient = _analyticsClient;
-    // Null until the store opens, and still null after init ends because the
-    // store failed to open. The builder reported that failure, and a reload
-    // opens the store again.
+    // Null until the store first opens, and still null if that open failed:
+    // init then ends with the failure, which the builder reported, and a
+    // reload opens the store again. A reload whose open fails leaves the
+    // store before it in place.
     if (analyticsClient == null) {
       throw AnalyticsDatabaseClosedException(_storeName);
     }
@@ -215,6 +228,7 @@ class AnalyticsDataService {
   final Map<String, Future<Room?>> _analyticsRoomLookups = {};
 
   Future<void> dispose() async {
+    if (!_disposing.isCompleted) _disposing.complete();
     _syncController?.dispose();
     updateDispatcher.dispose();
     // Await the final dosage engagement-span flush BEFORE releasing this
@@ -256,13 +270,13 @@ class AnalyticsDataService {
       // this run would have. So a burst of reloads costs two runs at most: the
       // one under way and the newest.
       if (run != _initRuns) return;
-      // Sign-out can delete the store while this run waits. Opening it then
-      // would make it again, empty, for an account that has gone.
-      if (_storeDeleted) throw _closedBySignOut;
+      // Sign-out can start while this run waits. Opening the store then would
+      // make it again, empty, for an account that has gone.
+      if (_disposing.isCompleted) throw _closedBySignOut;
       await _initDatabase(client, run);
     } catch (e) {
       // This run failed before _initAnalytics, which ends init itself: the
-      // store did not open, or sign-out deleted it. Ending init with the error
+      // store did not open, or sign-out started. Ending init with the error
       // releases the readers waiting on this run, and lets a screen that
       // reloads on an init error try again. If init has already ended, it was
       // this run that ended it, and only sending the updates after that threw.
@@ -288,9 +302,10 @@ class AnalyticsDataService {
     );
 
     final database = await _databaseBuilder("${client.clientName}_analytics");
-    // Sign-out can delete the store while this run opens it, and the open
-    // makes it again: delete it again, and stop.
-    if (_storeDeleted) {
+    // Sign-out can start while this run opens the store, and an open that ends
+    // after sign-out deleted the store makes it again: delete what was opened,
+    // and stop.
+    if (_disposing.isCompleted) {
       await database.delete();
       throw _closedBySignOut;
     }
@@ -304,9 +319,16 @@ class AnalyticsDataService {
       updateService.pinAccountId();
       await _initAnalytics(run);
     } else {
-      await client.onLoginStateChanged.stream.firstWhere(
-        (state) => state == LoginState.loggedIn,
-      );
+      // Sign-out ends the wait. Sign-out logs the client out before it starts
+      // to delete the store, so without this, this run, every run queued
+      // behind it and their readers would wait for good.
+      await Future.any<void>([
+        client.onLoginStateChanged.stream.firstWhere(
+          (state) => state == LoginState.loggedIn,
+        ),
+        _disposing.future,
+      ]);
+      if (_disposing.isCompleted) throw _closedBySignOut;
       updateService.pinAccountId();
       await _initAnalytics(run);
     }

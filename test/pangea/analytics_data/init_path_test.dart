@@ -366,55 +366,102 @@ void main() {
     expect(reloads.service.initializedLanguage, testLang);
   });
 
-  test('a reload opening the store when sign-out deletes it deletes what it '
-      'opened, and a reload queued behind it does not open it', () async {
-    // Opening the store makes it again, empty, for an account that has gone.
-    // Sign-out logs the client out before it deletes the store, so the reload
-    // then waited for a login that never came, and the queued reload and its
-    // readers waited behind it for good.
-    final firstAtStore = Completer<void>();
-    final heldOpen = Completer<void>();
-    var reopens = 0;
-    final reopened = await freshDatabase(name: 'analytics_reopened');
-    final (service, _, _) = await loggedInService(
-      reopen: () {
-        if (reopens++ > 0) return Future.value();
-        firstAtStore.complete();
-        return heldOpen.future;
+  // Sign-out logs the client out, then deletes the store. Each entry ends a
+  // held store open at another point of that.
+  for (final (moment, signOut)
+      in <
+        (
+          String,
+          Future<void> Function(
+            AnalyticsDataService service,
+            AnalyticsDatabase store,
+            Completer<void> heldOpen,
+          ),
+        )
+      >[
+        (
+          'after logout, before sign-out starts',
+          (service, _, heldOpen) async {
+            heldOpen.complete();
+            // The reload attaches what it opened, and waits for a login.
+            await pumpEventQueue();
+            await service.dispose();
+          },
+        ),
+        (
+          'while sign-out deletes the store',
+          (service, store, heldOpen) async {
+            final signedOut = service.dispose();
+            for (var turn = 0; !store.isClosed && turn < 1000; turn++) {
+              await Future<void>.delayed(Duration.zero);
+            }
+            expect(store.isClosed, isTrue, reason: 'sign-out never deleted it');
+            heldOpen.complete();
+            await signedOut;
+          },
+        ),
+        (
+          'once sign-out has deleted the store',
+          (service, _, heldOpen) async {
+            await service.dispose();
+            heldOpen.complete();
+          },
+        ),
+      ]) {
+    test(
+      'a reload whose store open ends $moment stops and deletes what it '
+      'opened, and a reload queued behind it does not open the store',
+      () async {
+        // The open makes the store again, empty, for an account that has gone.
+        // A reload that found the client logged out waited for a login that
+        // never came, and the reload queued behind it and their readers waited
+        // for good.
+        final firstAtStore = Completer<void>();
+        final heldOpen = Completer<void>();
+        var reopens = 0;
+        final reopened = await freshDatabase(name: 'analytics_reopened');
+        final (service, _, store) = await loggedInService(
+          reopen: () {
+            if (reopens++ > 0) return Future.value();
+            firstAtStore.complete();
+            return heldOpen.future;
+          },
+          reopenedStore: reopened,
+        );
+        await service.initCompleter.future.timeout(const Duration(seconds: 10));
+
+        final first = service.reinitialize();
+        final reader = service.initCompleter.future;
+        await firstAtStore.future.timeout(const Duration(seconds: 10));
+        final second = service.reinitialize();
+        final closedBySignOut = isA<AnalyticsDatabaseClosedException>().having(
+          (e) => e.closedBySignOut,
+          'closedBySignOut',
+          isTrue,
+        );
+        // Listened to before sign-out, which they can end during.
+        final reloadsEnd = [
+          for (final reload in [first, second])
+            expectLater(
+              reload.timeout(const Duration(seconds: 10)),
+              throwsA(closedBySignOut),
+            ),
+        ];
+
+        await MatrixState.pangeaController.matrixState.client.logout();
+        await signOut(service, store, heldOpen);
+
+        await Future.wait(reloadsEnd);
+        expect(reopens, 1, reason: 'the queued reload must not open the store');
+        expect(reopened.isClosed, isTrue, reason: 'what it opened is deleted');
+        await reader.timeout(
+          const Duration(seconds: 10),
+          onTimeout: () => fail('a reader of the reloads was never released'),
+        );
+        expect(service.initError, closedBySignOut);
       },
-      reopenedStore: reopened,
     );
-    await service.initCompleter.future.timeout(const Duration(seconds: 10));
-
-    final first = service.reinitialize();
-    final reader = service.initCompleter.future;
-    await firstAtStore.future.timeout(const Duration(seconds: 10));
-    final second = service.reinitialize();
-    await MatrixState.pangeaController.matrixState.client.logout();
-    await service.dispose();
-    heldOpen.complete();
-
-    final closedBySignOut = isA<AnalyticsDatabaseClosedException>().having(
-      (e) => e.closedBySignOut,
-      'closedBySignOut',
-      isTrue,
-    );
-    await expectLater(
-      first.timeout(const Duration(seconds: 10)),
-      throwsA(closedBySignOut),
-    );
-    expect(reopened.isClosed, isTrue, reason: 'what it opened is deleted');
-    await expectLater(
-      second.timeout(const Duration(seconds: 10)),
-      throwsA(closedBySignOut),
-    );
-    expect(reopens, 1);
-    await reader.timeout(
-      const Duration(seconds: 10),
-      onTimeout: () => fail('a reader of the reloads was never released'),
-    );
-    expect(service.initError, closedBySignOut);
-  });
+  }
 
   test('a store that fails to open at start ends init with that error, a read '
       'says the store is closed, and a reload opens it', () async {
