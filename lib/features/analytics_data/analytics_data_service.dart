@@ -130,13 +130,32 @@ class AnalyticsDataService {
   @visibleForTesting
   final Completer<void> databaseReady = Completer<void>();
 
+  /// Counts init runs: one when the service starts and one per
+  /// [reinitialize]. Only the newest run ends init.
+  int _initRuns = 0;
+
+  /// Completes when the init run under way ends, however it ends.
+  Completer<void> _initRunEnded = Completer<void>()..complete();
+
+  /// Completes when [dispose] starts, on sign-out or when the app tears down.
+  /// From then on an init run stops instead of opening the store or waiting
+  /// for a login, because dispose deletes the store.
+  final Completer<void> _disposing = Completer<void>();
+
   AnalyticsDataService(
     this._accountClient, {
     Future<AnalyticsDatabase> Function(String name)? databaseBuilder,
   }) : _databaseBuilder = databaseBuilder ?? analyticsDatabaseBuilder {
     updateDispatcher = AnalyticsUpdateDispatcher(this);
     updateService = AnalyticsUpdateService(this);
-    _initDatabase(_accountClient);
+    // Sign-out can stop this run, which then ends init with the sign-out error
+    // and throws it. Nothing awaits this run, so any other error it throws
+    // reaches the uncaught-error handler and is reported.
+    // silent-ok: the sign-out error is never reported, and init already has it.
+    _runInit(_accountClient).onError<AnalyticsDatabaseClosedException>(
+      (_, _) {},
+      test: (e) => e.closedBySignOut,
+    );
   }
 
   static const int _morphUnlockXP = AnalyticsConstants.xpForGreens;
@@ -156,15 +175,23 @@ class AnalyticsDataService {
   bool _storeDeleted = false;
 
   _AnalyticsClient get _analyticsClientGetter {
-    if (_storeDeleted) {
-      throw AnalyticsDatabaseClosedException(
-        '${_accountClient.clientName}_analytics',
-        closedBySignOut: true,
-      );
+    if (_storeDeleted) throw _closedBySignOut;
+    final analyticsClient = _analyticsClient;
+    // Null until the store first opens, and still null if that open failed:
+    // init then ends with the failure, which the builder reported, and a
+    // reload opens the store again. A reload whose open fails leaves the
+    // store before it in place.
+    if (analyticsClient == null) {
+      throw AnalyticsDatabaseClosedException(_storeName);
     }
-    assert(_analyticsClient != null);
-    return _analyticsClient!;
+    return analyticsClient;
   }
+
+  String get _storeName => '${_accountClient.clientName}_analytics';
+
+  /// What a read or a reload gets once sign-out has deleted the store.
+  AnalyticsDatabaseClosedException get _closedBySignOut =>
+      AnalyticsDatabaseClosedException(_storeName, closedBySignOut: true);
 
   bool get isInitializing => !initCompleter.isCompleted;
   bool get hasInitError => initError != null;
@@ -201,6 +228,7 @@ class AnalyticsDataService {
   final Map<String, Future<Room?>> _analyticsRoomLookups = {};
 
   Future<void> dispose() async {
+    if (!_disposing.isCompleted) _disposing.complete();
     _syncController?.dispose();
     updateDispatcher.dispose();
     // Await the final dosage engagement-span flush BEFORE releasing this
@@ -226,7 +254,40 @@ class AnalyticsDataService {
     _cachedDerivedLanguage = null;
   }
 
-  Future<void> _initDatabase(Client client) async {
+  /// Starts an init run once the run before it has ended. Two runs at once
+  /// each reopened the store and rebuilt the same caches, and the first to
+  /// end completed the second's [initCompleter]: readers were released onto a
+  /// store still being rebuilt, the second run then threw "Future already
+  /// completed", and a reader still waiting on the first completer was never
+  /// released (#10008).
+  Future<void> _runInit(Client client) async {
+    final run = ++_initRuns;
+    final previousRun = _initRunEnded;
+    final thisRun = _initRunEnded = Completer<void>();
+    try {
+      if (!previousRun.isCompleted) await previousRun.future;
+      // A reload asked for while this run waited replaces it, and loads what
+      // this run would have. So a burst of reloads costs two runs at most: the
+      // one under way and the newest.
+      if (run != _initRuns) return;
+      // Sign-out can start while this run waits. Opening the store then would
+      // make it again, empty, for an account that has gone.
+      if (_disposing.isCompleted) throw _closedBySignOut;
+      await _initDatabase(client, run);
+    } catch (e) {
+      // This run failed before _initAnalytics, which ends init itself: the
+      // store did not open, or sign-out started. Ending init with the error
+      // releases the readers waiting on this run, and lets a screen that
+      // reloads on an init error try again. If init has already ended, it was
+      // this run that ended it, and only sending the updates after that threw.
+      if (!initCompleter.isCompleted) _endInit(run, error: e);
+      rethrow;
+    } finally {
+      thisRun.complete();
+    }
+  }
+
+  Future<void> _initDatabase(Client client, int run) async {
     _invalidateCaches();
 
     // #8525: pairs with the _closeDatabase crumb. Reopening REPLACES
@@ -241,6 +302,13 @@ class AnalyticsDataService {
     );
 
     final database = await _databaseBuilder("${client.clientName}_analytics");
+    // Sign-out can start while this run opens the store, and an open that ends
+    // after sign-out deleted the store makes it again: delete what was opened,
+    // and stop.
+    if (_disposing.isCompleted) {
+      await database.delete();
+      throw _closedBySignOut;
+    }
     _analyticsClient = _AnalyticsClient(client: client, database: database);
     if (!databaseReady.isCompleted) databaseReady.complete();
 
@@ -249,17 +317,26 @@ class AnalyticsDataService {
       // the fallible analytics init below — otherwise an init failure would
       // leave the id unpinned and teardown would resolve '' and leak the tracker.
       updateService.pinAccountId();
-      await _initAnalytics();
+      await _initAnalytics(run);
     } else {
-      await client.onLoginStateChanged.stream.firstWhere(
-        (state) => state == LoginState.loggedIn,
-      );
+      // Sign-out ends the wait. Sign-out logs the client out before it starts
+      // to delete the store, so without this, this run, every run queued
+      // behind it and their readers would wait for good.
+      await Future.any<void>([
+        client.onLoginStateChanged.stream.firstWhere(
+          (state) => state == LoginState.loggedIn,
+        ),
+        _disposing.future,
+      ]);
+      if (_disposing.isCompleted) throw _closedBySignOut;
       updateService.pinAccountId();
-      await _initAnalytics();
+      await _initAnalytics(run);
     }
   }
 
-  Future<void> _initAnalytics() async {
+  Future<void> _initAnalytics(int run) async {
+    String? loadedLanguage;
+    Object? error;
     try {
       Logs().i("Initializing analytics database.");
       final client = _analyticsClientGetter.client;
@@ -357,16 +434,26 @@ class AnalyticsDataService {
         await _initMergeTable(l2.langCodeShort);
         await client.combineAnalyticsRooms(l2);
       }
-      _initializedLanguage = l2?.langCodeShort;
+      loadedLanguage = l2?.langCodeShort;
     } catch (e, s) {
       Logs().e("Error initializing analytics: $e, $s");
-      initError = e;
+      error = e;
     } finally {
-      Logs().i("Analytics database initialized.");
-      initCompleter.complete();
-      updateDispatcher.sendEmptyAnalyticsUpdate();
-      updateDispatcher.sendActivityAnalyticsUpdate(null);
+      _endInit(run, language: loadedLanguage, error: error);
     }
+  }
+
+  /// Ends init, unless [run] is no longer the newest. A reinitialize asked
+  /// for during a run queues a run of its own, which ends init instead:
+  /// readers are released once, by the last run, onto what it loaded.
+  void _endInit(int run, {String? language, Object? error}) {
+    if (run != _initRuns) return;
+    _initializedLanguage = language;
+    initError = error;
+    Logs().i("Analytics database initialized.");
+    initCompleter.complete();
+    updateDispatcher.sendEmptyAnalyticsUpdate();
+    updateDispatcher.sendActivityAnalyticsUpdate(null);
   }
 
   /// Seed the merge table from the stored aggregates. Reads identifiers only
@@ -391,12 +478,17 @@ class AnalyticsDataService {
     );
     initError = null;
     _initializedLanguage = null;
-    initCompleter = Completer<void>();
+    // A run still under way keeps its completer, so a reader already waiting
+    // on it is released when the run this call queues ends.
+    if (initCompleter.isCompleted) initCompleter = Completer<void>();
     _clearLocalCaches();
     // Notify listeners immediately so the UI transitions from error to loading.
     updateDispatcher.sendEmptyAnalyticsUpdate();
     updateDispatcher.sendActivityAnalyticsUpdate(null);
-    await _initDatabase(_analyticsClientGetter.client);
+    // The account's own client, which every run opens the store with. Not the
+    // open store's: there is none during the first open, or after a failed
+    // one, and a reload is how init tries that open again.
+    await _runInit(_accountClient);
   }
 
   void _clearLocalCaches() {
