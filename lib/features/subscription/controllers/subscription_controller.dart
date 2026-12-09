@@ -200,9 +200,9 @@ class SubscriptionController {
     );
   }
 
-  /// The one path that refreshes the cached status: every refresh goes
-  /// through here and bypasses the cache (subscriptions.instructions.md
-  /// § When status refreshes).
+  /// Refetches the status past the cache, for startup, trial activation and
+  /// [reinitialize]. The resume poll and the cancel flow poll the repo
+  /// themselves (subscriptions.instructions.md § When status refreshes).
   Future<void> _updateCurrentSubscription(String userID) async {
     final result = await SubscriptionStatusRepo.instance.get(
       SubscriptionStatusRequest(userID: userID),
