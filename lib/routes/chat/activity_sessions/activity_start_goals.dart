@@ -12,7 +12,8 @@ import 'package:fluffychat/routes/chat/activity_sessions/goal_xp_text.dart';
 /// The start page's goals, in its call-to-action section (#9929): the brief
 /// before a session, where the chat's header is progress during one.
 ///
-/// One row holds the diamonds in its middle and what each pays at its end; closed, the next goal sits under it. Tapping opens the full list in
+/// One row holds the diamonds in its middle and what each pays at its end (above
+/// them on a page too narrow for both at full size); closed, the next goal sits under it. Tapping opens the full list in
 /// the goal's place; the section is anchored to the bottom of the page, so it grows
 /// upward — the chat's pull-down, reversed.
 class ActivityStartGoals extends StatefulWidget {
@@ -78,40 +79,52 @@ class _ActivityStartGoalsState extends State<ActivityStartGoals>
             spacing: 6.0,
             children: [
               // The diamonds in the row's exact middle, as in the chat: what
-              // a goal pays sits at the end in a slot mirrored at the start,
-              // and on a narrow page both shrink rather than meet.
+              // a goal pays sits at the end in a slot mirrored at the start.
+              // When those slots would squeeze the diamonds below full size,
+              // what a goal pays moves above them and the diamonds take the
+              // whole width, shrinking only past that.
               LayoutBuilder(
                 builder: (context, constraints) {
+                  final diamondsWidth = GoalDiamondRow.widthFor(goals.length);
+                  final diamonds = GoalDiamondRow(
+                    goals: goals,
+                    isGoalCompleted: _isComplete,
+                    activeGoalId: active?.id,
+                  );
+                  if (!widget.showGoalXp) return Center(child: diamonds);
+                  final xp = FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: GoalXpText(l10n.goalXpEach(kGoalXp)),
+                  );
+                  final sidesFit =
+                      constraints.maxWidth >=
+                      diamondsWidth + 2 * (_minSide + _gap);
+                  if (!sidesFit) {
+                    return Column(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: 4.0,
+                      children: [
+                        Center(child: xp),
+                        Center(child: diamonds),
+                      ],
+                    );
+                  }
                   final side =
-                      ((constraints.maxWidth -
-                                      GoalDiamondRow.widthFor(goals.length)) /
-                                  2 -
-                              _gap)
-                          .clamp(_minSide, _maxSide);
+                      ((constraints.maxWidth - diamondsWidth) / 2 - _gap).clamp(
+                        _minSide,
+                        _maxSide,
+                      );
                   return Row(
                     spacing: _gap,
                     children: [
                       SizedBox(width: side),
-                      Expanded(
-                        child: Center(
-                          child: GoalDiamondRow(
-                            goals: goals,
-                            isGoalCompleted: _isComplete,
-                            activeGoalId: active?.id,
-                          ),
-                        ),
-                      ),
+                      Expanded(child: Center(child: diamonds)),
                       SizedBox(
                         width: side,
-                        child: !widget.showGoalXp
-                            ? null
-                            : Align(
-                                alignment: AlignmentDirectional.centerEnd,
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: GoalXpText(l10n.goalXpEach(kGoalXp)),
-                                ),
-                              ),
+                        child: Align(
+                          alignment: AlignmentDirectional.centerEnd,
+                          child: xp,
+                        ),
                       ),
                     ],
                   );
