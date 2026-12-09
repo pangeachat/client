@@ -216,6 +216,10 @@ class _PowerupsRow extends StatelessWidget {
           builder: (context, _) {
             final vocab = viewModel.numVocabConstructs;
             final grammar = viewModel.numGrammarConstruct;
+            // While analytics load, the pill shimmers over placeholders: zero
+            // counts and level 1. Every control in it is named as loading
+            // instead, so a screen reader never speaks them (#10014).
+            final loading = viewModel.isAnalyticsInitializing;
 
             final content = FutureBuilder<DerivedAnalyticsDataModel>(
               future: viewModel.derivedAnalyticsData,
@@ -282,7 +286,8 @@ class _PowerupsRow extends StatelessWidget {
                                       return ClusterTrackerButton(
                                         indicator: ProgressIndicatorEnum.stars,
                                         count: stars,
-                                        loading: viewModel.starsLoading,
+                                        loading:
+                                            loading || viewModel.starsLoading,
                                         selected:
                                             selectedTab ==
                                             ProgressIndicatorEnum.stars,
@@ -296,6 +301,7 @@ class _PowerupsRow extends StatelessWidget {
                                   ClusterTrackerButton(
                                     indicator: ProgressIndicatorEnum.morphsUsed,
                                     count: grammar,
+                                    loading: loading,
                                     selected:
                                         selectedTab ==
                                         ProgressIndicatorEnum.morphsUsed,
@@ -309,6 +315,7 @@ class _PowerupsRow extends StatelessWidget {
                                     tutorialTargetId:
                                         TutorialTargetIds.analyticsVocabTracker,
                                     count: vocab,
+                                    loading: loading,
                                     selected:
                                         selectedTab ==
                                         ProgressIndicatorEnum.wordsUsed,
@@ -347,6 +354,7 @@ class _PowerupsRow extends StatelessWidget {
                           chipBelow: true,
                           child: HexLevelBadge(
                             level: level,
+                            loading: loading,
                             selected:
                                 selectedTab == ProgressIndicatorEnum.level,
                             onTap: () => viewModel.openLevel(context),
@@ -361,7 +369,7 @@ class _PowerupsRow extends StatelessWidget {
                 );
               },
             );
-            return viewModel.isAnalyticsInitializing
+            return loading
                 ? Shimmer.fromColors(
                     baseColor: Theme.of(
                       context,

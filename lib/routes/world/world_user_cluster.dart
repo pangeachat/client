@@ -195,6 +195,10 @@ class _PowerupsPill extends StatelessWidget {
       builder: (context, _) {
         final vocab = viewModel.numVocabConstructs;
         final grammar = viewModel.numGrammarConstruct;
+        // While analytics load, the pill shimmers over placeholders: zero
+        // counts and level 1. Every control in it is named as loading
+        // instead, so a screen reader never speaks them (#10014).
+        final loading = viewModel.isAnalyticsInitializing;
 
         final content = FutureBuilder<DerivedAnalyticsDataModel>(
           future: viewModel.derivedAnalyticsData,
@@ -254,7 +258,8 @@ class _PowerupsPill extends StatelessWidget {
                                     return ClusterTrackerButton(
                                       indicator: ProgressIndicatorEnum.stars,
                                       count: stars,
-                                      loading: viewModel.starsLoading,
+                                      loading:
+                                          loading || viewModel.starsLoading,
                                       selected:
                                           selectedTab ==
                                           ProgressIndicatorEnum.stars,
@@ -268,6 +273,7 @@ class _PowerupsPill extends StatelessWidget {
                                 ClusterTrackerButton(
                                   indicator: ProgressIndicatorEnum.morphsUsed,
                                   count: grammar,
+                                  loading: loading,
                                   selected:
                                       selectedTab ==
                                       ProgressIndicatorEnum.morphsUsed,
@@ -281,6 +287,7 @@ class _PowerupsPill extends StatelessWidget {
                                   tutorialTargetId:
                                       TutorialTargetIds.analyticsVocabTracker,
                                   count: vocab,
+                                  loading: loading,
                                   selected:
                                       selectedTab ==
                                       ProgressIndicatorEnum.wordsUsed,
@@ -306,6 +313,7 @@ class _PowerupsPill extends StatelessWidget {
                       levelUpdates: viewModel.levelUpdates,
                       child: ClusterLevelMedal(
                         level: level,
+                        loading: loading,
                         selected: selectedTab == ProgressIndicatorEnum.level,
                         onTap: () => viewModel.openLevel(context),
                       ),
@@ -317,7 +325,7 @@ class _PowerupsPill extends StatelessWidget {
           },
         );
 
-        return viewModel.isAnalyticsInitializing
+        return loading
             ? Shimmer.fromColors(
                 baseColor: Theme.of(
                   context,
@@ -524,12 +532,25 @@ class ClusterLevelMedal extends StatefulWidget {
   /// deepened gold, the sticky counterpart of hover (#7977, #8067).
   final bool selected;
 
+  /// Analytics are still loading, so [level] is a placeholder under the
+  /// pill's shimmer: the medal is named as loading instead (#10014).
+  final bool loading;
+
   const ClusterLevelMedal({
     required this.level,
     required this.onTap,
     this.selected = false,
+    this.loading = false,
     super.key,
   });
+
+  /// The name and tooltip of a level control: this medal, and the narrow
+  /// bar's [HexLevelBadge]. While [loading], it says so in the trackers'
+  /// `<stat>: <count>` form instead of naming the placeholder level.
+  static String label(L10n l10n, {required int level, required bool loading}) =>
+      loading
+      ? '${l10n.level}: ${l10n.loadingPleaseWait}'
+      : '${l10n.level} $level';
 
   @override
   State<ClusterLevelMedal> createState() => _ClusterLevelMedalState();
@@ -546,7 +567,11 @@ class _ClusterLevelMedalState extends State<ClusterLevelMedal> {
 
   @override
   Widget build(BuildContext context) {
-    final label = '${L10n.of(context).level} ${widget.level}';
+    final label = ClusterLevelMedal.label(
+      L10n.of(context),
+      level: widget.level,
+      loading: widget.loading,
+    );
     final lit = _hovered || widget.selected;
     return Tooltip(
       message: label,

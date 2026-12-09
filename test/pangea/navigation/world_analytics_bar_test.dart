@@ -71,21 +71,33 @@ void main() {
   /// content. A plain bounded `body:` mount stretches those Aligns to fill
   /// the screen — a constraint regime production never uses (and one that
   /// voids any height measurement).
-  Future<void> pumpShellMounted(WidgetTester tester, Widget child) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: L10n.localizationsDelegates,
-        supportedLocales: L10n.supportedLocales,
-        home: Scaffold(
-          body: Stack(
-            children: [Positioned(top: 0, left: 0, right: 0, child: child)],
-          ),
+  Future<void> pumpShellMounted(
+    WidgetTester tester,
+    Widget child, {
+    bool settle = true,
+  }) async {
+    Widget shell(Widget child) => MaterialApp(
+      localizationsDelegates: L10n.localizationsDelegates,
+      supportedLocales: L10n.supportedLocales,
+      home: Scaffold(
+        body: Stack(
+          children: [Positioned(top: 0, left: 0, right: 0, child: child)],
         ),
       ),
     );
     // The L10n delegates load asynchronously, so one pump isn't enough for
     // the home to mount (same as the other mobile-chrome tests).
+    if (settle) {
+      await tester.pumpWidget(shell(child));
+      await tester.pumpAndSettle();
+      return;
+    }
+    // A bar that shimmers while analytics load never settles. The delegates
+    // load under an empty shell instead, which does settle, and the bar then
+    // mounts in one frame.
+    await tester.pumpWidget(shell(const SizedBox.shrink()));
     await tester.pumpAndSettle();
+    await tester.pumpWidget(shell(child));
   }
 
   Future<void> pumpBar(
@@ -736,5 +748,149 @@ void main() {
         closeTo(gained.levelProgress, 1e-9),
       );
     });
+  });
+
+  /// While analytics load, at app start and on every reload, the pill
+  /// shimmers over placeholder values: zero counts and level 1. A screen
+  /// reader must hear that the bar is loading, never those placeholders, and
+  /// the real values once loading ends (#10014; accessibility.instructions.md,
+  /// "Visible label = accessible name" and "Announce what changes"). Both
+  /// renderings of the pill are pinned.
+  group('while analytics load (#10014)', () {
+    final layouts = <(String, bool, Widget Function(UserClusterViewModel))>[
+      (
+        'full bar',
+        true,
+        (viewModel) => WorldAnalyticsBarInternal(
+          flagBuilder: flagStandIn,
+          viewModel: viewModel,
+        ),
+      ),
+      // No L2: the cluster has no offline flag seam (see the #8437 group).
+      (
+        'web cluster',
+        false,
+        (viewModel) => Align(
+          alignment: Alignment.topRight,
+          child: WorldUserClusterInternal(viewModel: viewModel),
+        ),
+      ),
+    ];
+
+    /// Every label a screen reader can reach.
+    Iterable<String> spokenLabels() => find.semantics
+        .byPredicate((node) => node.label.isNotEmpty)
+        .evaluate()
+        .map((node) => node.label);
+
+    void expectNamedAsLoading(WidgetTester tester) {
+      final l10n = l10nOf(tester);
+      final context = tester.element(find.byType(Scaffold));
+      for (final stat in [
+        ProgressIndicatorEnum.stars,
+        ProgressIndicatorEnum.morphsUsed,
+        ProgressIndicatorEnum.wordsUsed,
+        ProgressIndicatorEnum.level,
+      ]) {
+        expect(
+          find.semantics.byLabel(
+            '${stat.tooltip(context)}: ${l10n.loadingPleaseWait}',
+          ),
+          findsOneWidget,
+          reason: 'the ${stat.name} control must say it is loading',
+        );
+      }
+      expect(
+        spokenLabels().where((label) => label.contains(RegExp(r'\d'))),
+        isEmpty,
+        reason:
+            'the shimmer hides every number, so none may be spoken: no zero '
+            'count and no level 1',
+      );
+    }
+
+    void expectNamedBy(
+      WidgetTester tester, {
+      required int grammar,
+      required int vocab,
+      required int level,
+    }) {
+      final l10n = l10nOf(tester);
+      expect(
+        find.semantics.byLabel('${l10n.grammar}: $grammar'),
+        findsOneWidget,
+      );
+      expect(find.semantics.byLabel('${l10n.vocab}: $vocab'), findsOneWidget);
+      expect(find.semantics.byLabel('${l10n.level} $level'), findsOneWidget);
+      expect(
+        spokenLabels().where((label) => label.contains(l10n.loadingPleaseWait)),
+        isEmpty,
+        reason: 'nothing may still say it is loading once loading ends',
+      );
+    }
+
+    for (final (name, hasL2, build) in layouts) {
+      testWidgets('$name: named as loading at the first load and on a reload, '
+          'then by the loaded values', (tester) async {
+        final semantics = tester.ensureSemantics();
+        final constructUpdates =
+            StreamController<AnalyticsStreamUpdate>.broadcast();
+        addTearDown(constructUpdates.close);
+        final viewModel = MockUserClusterViewModel(
+          constructUpdateStream: constructUpdates.stream,
+          hasL2: hasL2,
+          initializing: true,
+        );
+
+        /// A load ends the way the service ends init: the counts and the
+        /// derived data are in place, init is over, and the construct
+        /// stream ticks.
+        Future<void> endLoad({
+          required int grammar,
+          required int vocab,
+          required DerivedAnalyticsDataModel derived,
+        }) async {
+          viewModel
+            ..grammar = grammar
+            ..vocab = vocab
+            ..derived = derived
+            ..initializing = false;
+          constructUpdates.add(AnalyticsStreamUpdate());
+          await tester.pumpAndSettle();
+        }
+
+        // App start: the bar mounts before the first load ends, over zero
+        // counts and empty derived data, which reads as level 1.
+        await pumpShellMounted(tester, build(viewModel), settle: false);
+        expectNamedAsLoading(tester);
+
+        // Past the level-2 floor (38 XP), short of level 3 (263 XP).
+        await endLoad(
+          grammar: 12,
+          vocab: 340,
+          derived: DerivedAnalyticsDataModel(totalXP: 100),
+        );
+        expectNamedBy(tester, grammar: 12, vocab: 340, level: 2);
+
+        // A reload (a new target language, or a retry) starts the way
+        // `AnalyticsDataService.reinitialize` does: init starts over, the
+        // caches are cleared, and the construct stream ticks.
+        viewModel
+          ..grammar = 0
+          ..vocab = 0
+          ..derived = DerivedAnalyticsDataModel()
+          ..initializing = true;
+        constructUpdates.add(AnalyticsStreamUpdate());
+        await tester.pump();
+        await tester.pump();
+        expectNamedAsLoading(tester);
+
+        final newLanguage = DerivedAnalyticsDataModel(totalXP: 300);
+        await endLoad(grammar: 4, vocab: 25, derived: newLanguage);
+        expectNamedBy(tester, grammar: 4, vocab: 25, level: newLanguage.level);
+
+        semantics.dispose();
+      });
+    }
   });
 }

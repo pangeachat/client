@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
+import 'package:fluffychat/routes/world/world_user_cluster.dart';
 
 /// The narrow bar's level badge: the Figma hexagon (pointy left/right, flat
 /// top/bottom) with a darker gold border and the level number centered —
@@ -22,6 +23,10 @@ class HexLevelBadge extends StatefulWidget {
   /// deepened gold, the sticky counterpart of hover (#8062, #8067).
   final bool selected;
 
+  /// Analytics are still loading, so [level] is a placeholder under the
+  /// bar's shimmer: the badge is named as loading instead (#10014).
+  final bool loading;
+
   const HexLevelBadge({
     super.key,
     required this.level,
@@ -30,6 +35,7 @@ class HexLevelBadge extends StatefulWidget {
     this.height = 42.0,
     this.fontSize = 18.0,
     this.selected = false,
+    this.loading = false,
   });
 
   @override
@@ -41,7 +47,11 @@ class _HexLevelBadgeState extends State<HexLevelBadge> {
 
   @override
   Widget build(BuildContext context) {
-    final label = '${L10n.of(context).level} ${widget.level}';
+    final label = ClusterLevelMedal.label(
+      L10n.of(context),
+      level: widget.level,
+      loading: widget.loading,
+    );
     final lit = _hovered || widget.selected;
     final fill = lit
         ? Theme.of(context).pangea.goldHighlight
