@@ -152,8 +152,14 @@ void main() {
     routes[_profileRoute] = (_) => {'avatar_url': 'mxc://server/second'};
 
     // Someone else's change leaves our circle alone.
+    // A wrong reload would take the same slow path as a right one, so give it
+    // time to land before deciding it never came.
+    final noReload = _nextChange(
+      viewModel.avatarUrl,
+      timeout: const Duration(seconds: 2),
+    );
     client.onUserProfileUpdate.add('@someone:else.invalid');
-    await pumpEventQueue();
+    await noReload;
     expect(viewModel.avatarUrl.value.toString(), 'mxc://server/first');
 
     final reload = _nextChange(viewModel.avatarUrl);
