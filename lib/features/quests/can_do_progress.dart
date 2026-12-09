@@ -39,6 +39,12 @@ class CanDoProgress {
   /// negative. Null on an entry stored before the record carried it.
   final Map<String, int>? practiceByUse;
 
+  /// The Mission's speaking XP by construct use type, encoded as
+  /// [practiceByUse] is, so the teacher dashboard can tell call speech from
+  /// voice messages. Adds up to [MissionXpBreakdown.speaking]. Null when
+  /// there is none, and on an entry stored before the record carried it.
+  final Map<String, int>? speakingByUse;
+
   const CanDoProgress({
     required this.xp,
     required this.breakdown,
@@ -48,6 +54,7 @@ class CanDoProgress {
     this.xpToCompleteAtFirstCompletion,
     this.skills,
     this.practiceByUse,
+    this.speakingByUse,
   });
 
   static const _xpKey = 'xp';
@@ -62,6 +69,7 @@ class CanDoProgress {
       'xp_to_complete_at_first_completion';
   static const _skillsKey = 'skills';
   static const _practiceByUseKey = 'practice_by_use';
+  static const _speakingByUseKey = 'speaking_by_use';
 
   /// The record's skills and their JSON names: goals are no skill, and XP no
   /// skill claims ([LearningSkillsEnum.other]) is not stored.
@@ -84,6 +92,22 @@ class CanDoProgress {
           if (entry.value != 0) entry.key.name: entry.value,
       };
 
+  /// [xp] as an entry's [speakingByUse]: encoded as [practiceByUseOf], and
+  /// null when no type has XP, so the key is left out.
+  static Map<String, int>? speakingByUseOf(Map<ConstructUseTypeEnum, int> xp) {
+    final byUse = practiceByUseOf(xp);
+    return byUse.isEmpty ? null : byUse;
+  }
+
+  /// Whole figures by name out of a stored by-use map; null for anything else.
+  static Map<String, int>? _byUseFrom(Object? json) => json is Map
+      ? {
+          for (final entry in json.entries)
+            if (entry.key is String && entry.value is num)
+              entry.key as String: (entry.value as num).toInt(),
+        }
+      : null;
+
   /// Null for anything that isn't an entry: the record is read from room
   /// state another device may have written.
   static CanDoProgress? fromJson(Object? json) {
@@ -92,7 +116,6 @@ class CanDoProgress {
     final xpToCompleteAtFirstCompletion =
         json[_xpToCompleteAtFirstCompletionKey];
     final skills = json[_skillsKey];
-    final practiceByUse = json[_practiceByUseKey];
     return CanDoProgress(
       xp: _intOf(json[_xpKey]),
       breakdown: MissionXpBreakdown(
@@ -112,13 +135,8 @@ class CanDoProgress {
       skills: skills is Map
           ? {for (final key in _skillKeys.values) key: _intOf(skills[key])}
           : null,
-      practiceByUse: practiceByUse is Map
-          ? {
-              for (final entry in practiceByUse.entries)
-                if (entry.key is String && entry.value is num)
-                  entry.key as String: (entry.value as num).toInt(),
-            }
-          : null,
+      practiceByUse: _byUseFrom(json[_practiceByUseKey]),
+      speakingByUse: _byUseFrom(json[_speakingByUseKey]),
     );
   }
 
@@ -137,6 +155,7 @@ class CanDoProgress {
       _xpToCompleteAtFirstCompletionKey: xpToCompleteAtFirstCompletion,
     if (skills != null) _skillsKey: skills,
     if (practiceByUse != null) _practiceByUseKey: practiceByUse,
+    if (speakingByUse != null) _speakingByUseKey: speakingByUse,
   };
 
   /// This entry with its completion date carried over from [before], the
@@ -198,7 +217,8 @@ class CanDoProgress {
   /// field would stay missing until the XP rose.
   bool fillsFieldsOf(CanDoProgress other) =>
       (other.skills == null && skills != null) ||
-      (other.practiceByUse == null && practiceByUse != null);
+      (other.practiceByUse == null && practiceByUse != null) ||
+      (other.speakingByUse == null && speakingByUse != null);
 
   /// Complete, but completed before tracking with no date yet: its date is
   /// to be replayed from history.
@@ -225,5 +245,6 @@ class CanDoProgress {
     xpToCompleteAtFirstCompletion: xpToCompleteAtFirstCompletion,
     skills: skills,
     practiceByUse: practiceByUse,
+    speakingByUse: speakingByUse,
   );
 }

@@ -5,9 +5,11 @@ import 'package:collection/collection.dart';
 import 'package:scroll_to_index/scroll_to_index.dart';
 
 import 'package:fluffychat/config/themes.dart';
+import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_user_summaries_widget.dart';
+import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
 import 'package:fluffychat/routes/chat/message.dart';
 import 'package:fluffychat/routes/chat/seen_by_row.dart';
@@ -141,8 +143,15 @@ class ChatEventList extends StatelessWidget {
               if (i == events.length + 3) {
                 // Once a spacer that let an activity's content scroll clear
                 // of the floating goal header. That header now sits in the
-                // app bar and covers no chat, so nothing is reserved (#9929).
-                return const SizedBox.shrink();
+                // app bar and covers no chat (#9929), so only a minimized
+                // call docked at the top of the chat is cleared.
+                if (!controller.room.docksCallUnderGoals) {
+                  return const SizedBox.shrink();
+                }
+                return DockedCallSpacer(
+                  roomId: controller.room.id,
+                  clearance: 0,
+                );
               }
 
               // if (i == events.length + 1) {

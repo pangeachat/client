@@ -297,6 +297,57 @@ void main() {
     await client.dispose();
   });
 
+  test('a posted entry\'s speaking by use splits its speaking, calls apart '
+      'from voice messages', () async {
+    final client = await getTestClient();
+    OneConstructUse spoke(ConstructUseTypeEnum type, int xp) => OneConstructUse(
+      useType: type,
+      lemma: 'casa',
+      constructType: ConstructTypeEnum.vocab,
+      metadata: ConstructUseMetaData(
+        roomId: 'r1',
+        timeStamp: DateTime(2026, 11, 30),
+      ),
+      category: 'NOUN',
+      form: 'casa',
+      xp: xp,
+    );
+    // Through the cache's own read of the uses, as the writer posts it.
+    MissionXpCache.instance.seedUses([
+      spoke(ConstructUseTypeEnum.pvm, 20),
+      spoke(ConstructUseTypeEnum.pvc, 12),
+    ]);
+    final entry = client.canDoProgress(
+      outline,
+      xpToComplete: 1000,
+      xpByActivity: const {'a1': 32},
+      byActivity: const {'a1': MissionXpBreakdown(speaking: 32)},
+      sessionsByActivity: {
+        'a1': [Room(id: 'r1', client: client)],
+      },
+    )['shown']!;
+    expect(entry.speakingByUse, {'pvm': 20, 'pvc': 12});
+    expect(
+      entry.speakingByUse!.values.fold<int>(0, (a, b) => a + b),
+      entry.breakdown.speaking,
+    );
+    expect(entry.toJson()['speaking_by_use'], {'pvm': 20, 'pvc': 12});
+    // No speaking: the key is left out.
+    final silent = client.canDoProgress(
+      outline,
+      xpToComplete: 1000,
+      xpByActivity: const {'a1': 5},
+      byActivity: const {'a1': MissionXpBreakdown(practice: 5)},
+      sessionsByActivity: {
+        'a1': [Room(id: 'r1', client: client)],
+      },
+      speakingXpByUseByRoom: const {},
+    )['shown']!;
+    expect(silent.speakingByUse, isNull);
+    expect(silent.toJson(), isNot(contains('speaking_by_use')));
+    await client.dispose();
+  });
+
   test('below the threshold is not complete', () async {
     final client = await getTestClient();
     final canDos = client.canDoProgress(

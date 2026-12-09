@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
-import 'package:matrix/matrix.dart';
+import 'package:matrix/matrix.dart' show User;
 
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/bot/widgets/bot_face_svg.dart';
 import 'package:fluffychat/features/quests/course_language_scope.dart';
+import 'package:fluffychat/features/tutorials/tutorial_target.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
@@ -17,6 +20,7 @@ import 'package:fluffychat/routes/chat/activity_sessions/archived_session_contro
 import 'package:fluffychat/routes/chat/activity_sessions/confirmed_role_session_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/coursemate_avatar_stack_widget.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/full_session_controller.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/hard_session_call_bar.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/not_started_session_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/select_role_session_controller.dart';
 import 'package:fluffychat/routes/chat/calls/call_panel.dart';
@@ -307,6 +311,53 @@ class _NotStartedSessionCTAButtons extends StatelessWidget {
       );
     }
 
+    return _browseChoices(context);
+  }
+
+  /// [choice], or while the learner is asked how to play, the level choice in
+  /// exactly its place: the play buttons keep their space (laid out, unseen)
+  /// and the level tiles fill that same rectangle, so nothing around them
+  /// moves or grows. System back answers "back" (returns to the play
+  /// buttons). A level picked opens the next step, which is where the sheet
+  /// expands ([expand]), as a play button tap did before levels existed.
+  Widget _inPlaceOfChoice(Widget choice, VoidCallback? expand) =>
+      ValueListenableBuilder<List<PlayLevel>?>(
+        valueListenable: controller.playLevelChoices,
+        builder: (context, levels, _) {
+          if (levels == null) return choice;
+          return PopScope(
+            canPop: false,
+            onPopInvokedWithResult: (didPop, _) {
+              if (!didPop) controller.choosePlayLevel(null);
+            },
+            child: Stack(
+              children: [
+                Visibility(
+                  visible: false,
+                  maintainSize: true,
+                  maintainAnimation: true,
+                  maintainState: true,
+                  child: choice,
+                ),
+                Positioned.fill(
+                  child: PlayLevelChoices(
+                    levels: levels,
+                    targetIdFor: controller.widget.controller.playLevelTargetId,
+                    onTargetMounted:
+                        controller.widget.controller.onTutorialSurfaceChanged,
+                    onChosen: (level) {
+                      if (level != null) expand?.call();
+                      controller.choosePlayLevel(level);
+                    },
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      );
+
+  Widget _browseChoices(BuildContext context) {
     return ValueListenableBuilder(
       valueListenable: controller.availableParticipants,
       builder: (context, availableParticipants, _) {
@@ -380,29 +431,34 @@ class _NotStartedSessionCTAButtons extends StatelessWidget {
               // An open session to join is the encouraged choice, so it leads
               // and "start my own" drops to a de-emphasized option; with none to
               // join, starting is the single primary action.
-              if (controller.offersBot)
-                _PlayChoiceTiles(
-                  playWithBot: expandThen(controller.playWithBot),
-                  playWithOthers: expandThen(controller.playWithHuman),
-                  // Only a member list that loaded gives a true count.
-                  coursemates: availableParticipants is AsyncLoaded<int>
-                      ? controller.coursemates
-                      : const [],
-                )
-              // A larger activity's single button joins a waiting session when
-              // there is one, so it says so; otherwise it starts a new one.
-              else if (controller.openSessionCount > 0)
-                ActivitySessionCTAButton(
-                  L10n.of(context).joinOpenSession,
-                  expandThen(controller.playWithHuman),
-                  icon: ActivityPinState.joinable.icon,
-                )
-              else
-                ActivitySessionCTAButton(
-                  L10n.of(context).start,
-                  expandThen(controller.playWithHuman),
-                  icon: ActivityPinState.available.icon,
-                ),
+              // The play choice asks the level first, in its own place; the
+              // sheet expands once a level is picked (see [_inPlaceOfChoice]).
+              _inPlaceOfChoice(
+                controller.offersBot
+                    ? _PlayChoiceTiles(
+                        playWithBot: controller.playWithBot,
+                        playWithOthers: controller.playWithHuman,
+                        // Only a member list that loaded gives a true count.
+                        coursemates: availableParticipants is AsyncLoaded<int>
+                            ? controller.coursemates
+                            : const [],
+                      )
+                    // A larger activity's single button joins a waiting
+                    // session when there is one, so it says so; otherwise it
+                    // starts a new one.
+                    : controller.openSessionCount > 0
+                    ? ActivitySessionCTAButton(
+                        L10n.of(context).joinOpenSession,
+                        controller.playWithHuman,
+                        icon: ActivityPinState.joinable.icon,
+                      )
+                    : ActivitySessionCTAButton(
+                        L10n.of(context).start,
+                        controller.playWithHuman,
+                        icon: ActivityPinState.available.icon,
+                      ),
+                expand,
+              ),
             ],
             // Completed sits below the start/join choice, de-emphasized, for any
             // viewer with sessions to review (see [hasCompletedSessions]).
@@ -449,12 +505,21 @@ class _ConfirmedRoleSessionCTAButtons extends StatelessWidget {
         icon: ActivityPinState.ongoingActive.icon,
       );
     }
+    // A session played by call (Hard) starts by calling a friend, and has no
+    // bot to play with until playing the bot by call exists.
+    final room = controller.widget.room;
+    final playedByCall = room.playLevel == PlayLevel.hard;
     // Bringing people in leads; the bot is the quieter fallback at the bottom.
     return Column(
       mainAxisSize: .min,
       spacing: 16.0,
       children: [
         _WaitingStatusLine(controller),
+        if (playedByCall && room.canInvite)
+          ActivitySessionCTAButton(
+            l10n.activityCallAFriend,
+            () => showCallAFriend(context, room),
+          ),
         if (controller.showInviteOptions)
           ActivitySessionCTAButton(
             l10n.inviteFriends,
@@ -468,7 +533,7 @@ class _ConfirmedRoleSessionCTAButtons extends StatelessWidget {
               snapshot.data == true ? controller.pingCourse : null,
             ),
           ),
-        if (controller.showInviteOptions)
+        if (controller.showInviteOptions && !playedByCall)
           ActivitySessionCTAButton(
             l10n.playWithBot,
             controller.enablePlayWithBot ? controller.playWithBot : null,
@@ -499,19 +564,110 @@ class _PlayChoiceTiles extends StatelessWidget {
     required this.coursemates,
   });
 
-  /// The least a tile takes; it grows (both tiles together) when a label
-  /// wraps onto a second line under the glyph.
+  @override
+  Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    final wide = FluffyThemes.isColumnMode(context);
+    // Both glyphs sit in the same height of slot, so the two labels line up.
+    final glyphSlot = wide ? 32.0 : 28.0;
+    return _ChoiceTiles(
+      choices: [
+        (
+          label: l10n.playWithBot,
+          glyph: _BotAvatarGlyph(size: wide ? 40.0 : 36.0, slot: glyphSlot),
+          action: playWithBot,
+        ),
+        (
+          label: l10n.playWithOthers,
+          glyph: SizedBox(
+            height: glyphSlot,
+            child: coursemates.isEmpty
+                ? Icon(Icons.group_outlined, size: wide ? 28.0 : 24.0)
+                : CoursemateAvatarStack(
+                    coursemates: coursemates,
+                    avatarSize: glyphSlot,
+                    // The tiles' own fill ([_ChoiceTiles]).
+                    ringColor: Theme.of(context).colorScheme.primary,
+                  ),
+          ),
+          action: playWithOthers,
+        ),
+      ],
+    );
+  }
+}
+
+/// The level choice: the play buttons' own tiles ([_ChoiceTiles]), one per
+/// level offered, label only, filling the rectangle it is given (the play
+/// buttons' place). A tap goes straight on.
+class PlayLevelChoices extends StatelessWidget {
+  final List<PlayLevel> levels;
+  final ValueChanged<PlayLevel?> onChosen;
+
+  /// Each tile's tutorial target id, or null where this mount is not the
+  /// claimant ([TutorialTarget]): the level tutorial lights them in turn.
+  final String? Function(PlayLevel level)? targetIdFor;
+
+  /// Called once a tile's target has mounted, so the tutorial check re-asks.
+  final VoidCallback? onTargetMounted;
+
+  const PlayLevelChoices({
+    super.key,
+    required this.levels,
+    required this.onChosen,
+    this.targetIdFor,
+    this.onTargetMounted,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    return _ChoiceTiles(
+      minHeight: 0,
+      targetIds: [for (final level in levels) targetIdFor?.call(level)],
+      onTargetMounted: onTargetMounted,
+      choices: [
+        for (final level in levels)
+          (
+            label: level.title(l10n),
+            glyph: null,
+            action: () => onChosen(level),
+          ),
+      ],
+    );
+  }
+}
+
+/// Equal, tall tiles side by side: the activity start page's main choice.
+/// The label (and an optional glyph above it) wraps
+/// rather than scrolls.
+class _ChoiceTiles extends StatelessWidget {
+  final List<({String label, Widget? glyph, VoidCallback action})> choices;
+
+  /// Overrides the least height, for tiles filling a given rectangle.
+  final double? minHeight;
+
+  /// Tutorial target ids, one per choice in order (null: not a target).
+  final List<String?> targetIds;
+  final VoidCallback? onTargetMounted;
+
+  const _ChoiceTiles({
+    required this.choices,
+    this.minHeight,
+    this.targetIds = const [],
+    this.onTargetMounted,
+  });
+
+  /// The least a tile takes; it grows (all tiles together) when a label
+  /// wraps onto a second line.
   static const double _minHeight = 88.0;
   static const double _phoneMinHeight = 84.0;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = L10n.of(context);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final wide = FluffyThemes.isColumnMode(context);
-    // Both glyphs sit in the same height of slot, so the two labels line up.
-    final glyphSlot = wide ? 32.0 : 28.0;
     final fill = scheme.primary;
     final style = ElevatedButton.styleFrom(
       backgroundColor: fill,
@@ -521,60 +677,42 @@ class _PlayChoiceTiles extends StatelessWidget {
           : const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.0)),
     );
-    final choices = [
-      (
-        l10n.playWithBot,
-        _BotAvatarGlyph(size: wide ? 40.0 : 36.0, slot: glyphSlot) as Widget,
-        playWithBot,
-      ),
-      (
-        l10n.playWithOthers,
-        SizedBox(
-              height: glyphSlot,
-              child: coursemates.isEmpty
-                  ? Icon(Icons.group_outlined, size: wide ? 28.0 : 24.0)
-                  : CoursemateAvatarStack(
-                      coursemates: coursemates,
-                      avatarSize: glyphSlot,
-                      ringColor: fill,
-                    ),
-            )
-            as Widget,
-        playWithOthers,
-      ),
-    ];
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 12.0,
         children: [
-          for (final (label, glyph, action) in choices)
+          for (final (i, choice) in choices.indexed)
             Expanded(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: wide ? _minHeight : _phoneMinHeight,
-                ),
-                child: ElevatedButton(
-                  style: style,
-                  onPressed: action,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    spacing: wide ? 6.0 : 4.0,
-                    children: [
-                      glyph,
-                      Text(
-                        label,
-                        textAlign: TextAlign.center,
-                        // "Play with others" takes three at twice the text
-                        // size on a narrow phone.
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          color: scheme.onPrimary,
-                          fontWeight: FontWeight.bold,
+              child: _maybeTarget(
+                i < targetIds.length ? targetIds[i] : null,
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minHeight:
+                        minHeight ?? (wide ? _minHeight : _phoneMinHeight),
+                  ),
+                  child: ElevatedButton(
+                    style: style,
+                    onPressed: choice.action,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      spacing: wide ? 6.0 : 4.0,
+                      children: [
+                        ?choice.glyph,
+                        Text(
+                          choice.label,
+                          textAlign: TextAlign.center,
+                          // "Play with others" takes three at twice the text
+                          // size on a narrow phone.
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            color: scheme.onPrimary,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -583,6 +721,14 @@ class _PlayChoiceTiles extends StatelessWidget {
       ),
     );
   }
+
+  Widget _maybeTarget(String? targetId, Widget child) => targetId == null
+      ? child
+      : TutorialTarget(
+          targetId: targetId,
+          onMounted: onTargetMounted,
+          child: child,
+        );
 }
 
 /// The Pangea Bot's face on a filled `primary` tile, with no avatar circle: at

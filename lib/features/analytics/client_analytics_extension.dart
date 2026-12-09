@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer';
 import 'dart:math';
 
@@ -26,14 +27,28 @@ extension AnalyticsClientExtension on Client {
   List<Room> get allMyAnalyticsRooms =>
       rooms.where((e) => e.isAnalyticsRoomOfUser(userID!)).toList();
 
+  /// Creations in flight, by account and language.
+  static final Map<String, Future<Room?>> _analyticsRoomsBeingMade = {};
+
   /// Get the logged in user's analytics room matching
   /// a given langCode. If not present, create it.
+  ///
+  /// Callers that find no room while one is being made share that creation.
+  /// The upload and the activity save each call this, and both running before
+  /// the first room existed made two rooms for one language.
   Future<Room?> getMyAnalyticsRoom(LanguageModel lang) async {
     if (prevBatch == null) await onSync.stream.first;
 
     final Room? analyticsRoom = ownAnalyticsRoomLocal(lang: lang);
     if (analyticsRoom != null) return analyticsRoom;
-    return _makeAnalyticsRoom(lang);
+
+    final key = '$userID ${lang.langCodeShort}';
+    // A block body: `remove` returns this same future, and whenComplete waits
+    // on a future its callback returns, so an arrow body would wait on itself.
+    return _analyticsRoomsBeingMade[key] ??= _makeAnalyticsRoom(lang)
+        .whenComplete(() {
+          _analyticsRoomsBeingMade.remove(key);
+        });
   }
 
   List<Room> _analyticsRoomsLocal({
@@ -158,7 +173,22 @@ extension AnalyticsClientExtension on Client {
 
     addAnalyticsRoomsToSpaces();
     grantAnalyticsAccessByAnalyticsRoom(roomID, lang.langCodeShort);
+    _publishAnalyticsRoomId();
     return getRoomById(roomID)!;
+  }
+
+  /// The teacher dashboard finds a learner's analytics room only through the id
+  /// in their public profile. The level is usually published before the room
+  /// exists, since the room is made by the first upload or activity save, so
+  /// the new id is published here rather than waiting for the next app start.
+  void _publishAnalyticsRoomId() {
+    // silent-ok: no app state (contract tests drive this extension directly).
+    if (!MatrixState.isPangeaControllerInitialized) return;
+    final userController = MatrixState.pangeaController.userController;
+    // silent-ok: the profile loaded is the active account's; another account's
+    // id is published by its own startup repair.
+    if (userController.client.userID != userID) return;
+    unawaited(userController.addAnalyticsRoomIdsToPublicProfile());
   }
 
   /// Update the join rules of all analytics rooms to 'knock'.

@@ -6,6 +6,7 @@ import 'package:fluffychat/features/activity_sessions/activity_roles_room_extens
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/bot_activty_role_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
@@ -22,7 +23,18 @@ class GoalHeaderModel with GoalProgressMixin {
   /// otherwise the first unfinished goal is current.
   final ActivityRoleGoal? activeGoalOverride;
 
-  const GoalHeaderModel(this.room, {this.activeGoalOverride});
+  /// Whether this learner's call for a session played by call has ended
+  /// and is being saved ([CallSavingGap]): until the finish lands the header
+  /// says so and offers no "I'm done!".
+  final bool callSaving;
+
+  GoalHeaderModel(this.room, {this.activeGoalOverride, bool callSaving = false})
+    : callSaving = callSaving && room.playLevel == PlayLevel.hard;
+
+  /// A session played by call (Hard): its seats are finished by the bot on
+  /// the learner's finish request, so "I'm done" asks for that, and the two
+  /// actions that would write seats from here are not offered.
+  bool get playedByCall => room.playLevel == PlayLevel.hard;
 
   List<ActivityRoleGoal> get goals => room.ownRole?.allGoals ?? [];
 
@@ -32,19 +44,27 @@ class GoalHeaderModel with GoalProgressMixin {
   bool get activityComplete => room.isActivityFinished;
 
   bool get showWaitNotDone =>
-      !activityComplete && room.hasPickedRole && room.hasCompletedRole;
+      !playedByCall &&
+      !activityComplete &&
+      room.hasPickedRole &&
+      room.hasCompletedRole;
 
   bool get showEndForMe =>
-      !activityComplete && room.hasPickedRole && !room.hasCompletedRole;
+      !callSaving &&
+      !activityComplete &&
+      room.hasPickedRole &&
+      !room.hasCompletedRole;
 
   /// Never in a discussion, where each student ends their own seat.
   bool get showEndForAll =>
+      !playedByCall &&
       !activityComplete &&
       room.isRoomAdmin &&
       !room.isTwoPersonBotActivity &&
       !(room.activityMode?.endsPerSeat ?? false);
 
-  bool get hasActions => showEndForMe || showEndForAll || showWaitNotDone;
+  bool get hasActions =>
+      showEndForMe || showEndForAll || showWaitNotDone || callSaving;
 
   bool get showDoneButtonHint => showEndForMe && room.hasCompletedOwnGoals;
 

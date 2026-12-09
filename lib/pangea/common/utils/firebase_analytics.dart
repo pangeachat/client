@@ -5,6 +5,7 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/user/user_constants.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
@@ -277,6 +278,7 @@ class GoogleAnalytics {
     String roomId, {
     bool? versionPinHonored,
     String? fallbackCause,
+    PlayLevel? playLevel,
   }) {
     logEvent(
       'start_activity',
@@ -285,6 +287,7 @@ class GoogleAnalytics {
         'room_id': roomId,
         'version_pin_honored': ?versionPinHonored,
         'fallback_cause': ?fallbackCause,
+        'play_level': ?playLevel?.value,
       },
     );
   }
@@ -294,6 +297,7 @@ class GoogleAnalytics {
     String roomId, {
     bool? versionPinHonored,
     String? fallbackCause,
+    PlayLevel? playLevel,
   }) {
     logEvent(
       'complete_activity',
@@ -302,6 +306,7 @@ class GoogleAnalytics {
         'room_id': roomId,
         'version_pin_honored': ?versionPinHonored,
         'fallback_cause': ?fallbackCause,
+        'play_level': ?playLevel?.value,
       },
     );
   }

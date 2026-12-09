@@ -32,12 +32,17 @@ class ActivityGoalBand extends StatelessWidget {
     BuildContext context, {
     required Room room,
     required ActivityRoleGoal? activeGoal,
+    required bool callSaving,
     required double width,
     bool expanded = false,
     double maxHeight = double.infinity,
   }) {
     final l10n = L10n.of(context);
-    final model = GoalHeaderModel(room, activeGoalOverride: activeGoal);
+    final model = GoalHeaderModel(
+      room,
+      activeGoalOverride: activeGoal,
+      callSaving: callSaving,
+    );
     const chrome = _verticalPadding * 2;
     final text = _closedText(l10n, model);
     final maxWidth =
@@ -88,6 +93,8 @@ class ActivityGoalBand extends StatelessWidget {
   static String _closedText(L10n l10n, GoalHeaderModel model) =>
       model.goals.isEmpty
       ? l10n.activityActions
+      : model.callSaving && !model.ownRoleDone
+      ? l10n.activityCallSaving
       : model.showDoneButtonHint
       ? _mode(model.room).allGoalsDoneHint(l10n, touch: PlatformInfos.isMobile)
       // A learner who has wrapped up has no current goal to name.
@@ -106,6 +113,10 @@ class ActivityGoalBand extends StatelessWidget {
   final ValueNotifier<bool> visibilityNotifier;
   final void Function(bool) setShowDropdown;
 
+  /// Whether this learner's call is being saved ([CallSavingGap]), read by
+  /// the screen so the band's [height] was measured for the same text.
+  final bool callSaving;
+
   /// Whether a long goal's "Show more" has been tapped.
   final ValueNotifier<bool> expandedNotifier;
 
@@ -116,6 +127,7 @@ class ActivityGoalBand extends StatelessWidget {
     required this.visibilityNotifier,
     required this.setShowDropdown,
     required this.expandedNotifier,
+    required this.callSaving,
     required this.height,
   });
 
@@ -132,6 +144,7 @@ class ActivityGoalBand extends StatelessWidget {
       final model = GoalHeaderModel(
         room,
         activeGoalOverride: activeGoalNotifier.value,
+        callSaving: callSaving,
       );
       final open = visibilityNotifier.value;
       final goals = model.goals;

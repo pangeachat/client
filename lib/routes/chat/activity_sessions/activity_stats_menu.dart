@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_call_finisher.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -12,11 +13,14 @@ import 'package:fluffychat/routes/chat/activity_sessions/activity_dropdown_conte
 import 'package:fluffychat/routes/chat/activity_sessions/activity_goal_pull_down.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/end_activity_dialog.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_model.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/hard_session_call_bar.dart';
+import 'package:fluffychat/routes/chat/calls/call_session.dart' as call_ui;
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_claim_repo.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_report_dialog.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_report_repo.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
+import 'package:fluffychat/widgets/matrix.dart';
 
 /// Sends a learner's end-of-activity claim that they finished [goalIds].
 typedef ClaimGoals =
@@ -71,10 +75,15 @@ class ActivityStatsMenu extends StatelessWidget {
     final roleId = room.ownAwardKey;
     final messenger = ScaffoldMessenger.maybeOf(context);
     final failedText = L10n.of(context).endActivityClaimFailed;
+    final liveCall = model.playedByCall
+        ? Matrix.of(context).activeCall.value
+        : null;
 
     final resp = await showFutureLoadingDialog(
       context: context,
-      future: room.finishActivity,
+      future: model.playedByCall
+          ? () => _requestFinishByCall(liveCall)
+          : room.finishActivity,
     );
     if (resp.isError) return;
     setShowDropdown(false);
@@ -97,6 +106,12 @@ class ActivityStatsMenu extends StatelessWidget {
       messenger?.showSnackBar(SnackBar(content: Text(failedText)));
     }
   }
+
+  /// "I'm done" in a session played by call: during a live call for it, hangs
+  /// up as the Hang up button does; otherwise records the intent and the
+  /// finisher sends the finish request once this learner's call copies are in.
+  Future<void> _requestFinishByCall(call_ui.CallSession? liveCall) =>
+      ActivityCallFinisher.requestDone(room, liveCall: liveCall);
 
   /// "Wait, I'm not done": reopens this learner's own role. In a discussion
   /// it is a server call, so it waits and shows a failure like ending does.
@@ -146,10 +161,23 @@ class ActivityStatsMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!_model.visible) return const SizedBox.shrink();
 
+    // A call that has ended is being saved: the list no longer offers an
+    // active "I'm done!" until the finish lands.
+    return CallSavingGap(
+      room: room,
+      builder: (context, callSaving) => _build(context, callSaving),
+    );
+  }
+
+  Widget _build(BuildContext context, bool callSaving) {
     return ValueListenableBuilder(
       valueListenable: activeGoalNotifier,
       builder: (context, activeGoal, _) {
-        final model = GoalHeaderModel(room, activeGoalOverride: activeGoal);
+        final model = GoalHeaderModel(
+          room,
+          activeGoalOverride: activeGoal,
+          callSaving: callSaving,
+        );
         final goals = model.goals;
 
         return ValueListenableBuilder(

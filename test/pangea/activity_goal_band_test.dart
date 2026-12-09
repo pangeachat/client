@@ -9,6 +9,7 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
+import 'package:fluffychat/features/activity_sessions/activity_session_constants.dart';
 import 'package:fluffychat/features/overlay/any_state_holder.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_goal_band.dart';
@@ -85,6 +86,7 @@ void main() {
     Room room, {
     double width = 390.0,
     ActivityRoleGoal? active,
+    bool callSaving = false,
   }) async {
     tester.view.devicePixelRatio = 1.0;
     tester.view.physicalSize = Size(width, 900.0);
@@ -125,10 +127,12 @@ void main() {
                     visibilityNotifier: open,
                     setShowDropdown: setOpen,
                     expandedNotifier: expanded,
+                    callSaving: callSaving,
                     height: ActivityGoalBand.heightFor(
                       context,
                       room: room,
                       activeGoal: active,
+                      callSaving: callSaving,
                       width: width,
                       expanded: expanded.value,
                     ),
@@ -269,6 +273,7 @@ void main() {
           context,
           room: roleplay(),
           activeGoal: goal,
+          callSaving: false,
           width: 360.0,
           expanded: expanded,
           maxHeight: cap,
@@ -291,5 +296,34 @@ void main() {
     final band = tester.getRect(find.byType(ActivityGoalBand));
     final goal = tester.getRect(find.text('goal 1'));
     expect(goal.center.dx, moreOrLessEquals(band.center.dx, epsilon: 0.5));
+  });
+
+  // A session played by call (Hard), once its call has ended and is being
+  // saved: the band says so in place of the current goal, and is sized for
+  // that text. Any other session ignores the saving state.
+  testWidgets('while a Hard call is being saved the band says so', (
+    tester,
+  ) async {
+    final room = roleplay();
+    room.setState(
+      activitySessionStateEvent(
+        room,
+        type: PangeaEventTypes.activityPlan,
+        content: {
+          ...twoRoleActivityPlan(activityId: testSessionActivityId).toJson(),
+          ActivitySessionConstants.playLevel: 'hard',
+        },
+      ),
+    );
+    final l10n = await pumpHeader(tester, room, callSaving: true);
+    // Long text is cut with "Show more", as a long goal is.
+    final saving = l10n.activityCallSaving.split(' ').take(3).join(' ');
+    expect(find.textContaining(saving), findsOneWidget);
+    expect(find.text('goal 1'), findsNothing);
+    expect(tester.takeException(), isNull);
+
+    await pumpHeader(tester, roleplay(), callSaving: true);
+    expect(find.textContaining(saving), findsNothing);
+    expect(find.text('goal 1'), findsOneWidget);
   });
 }

@@ -12,6 +12,8 @@ import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/extensions/unread_rooms_client_extension.dart';
@@ -21,7 +23,9 @@ import 'package:fluffychat/routes/chat/activity_sessions/activity_goal_band.dart
 import 'package:fluffychat/routes/chat/activity_sessions/activity_rating_card.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_stats_menu.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/bot_call_panel.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_model.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/hard_session_call_bar.dart';
 import 'package:fluffychat/routes/chat/calls/chat_call_buttons.dart';
 import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
@@ -120,12 +124,15 @@ class ChatView extends StatelessWidget {
           controller.activityController.showActivityDropdown,
           controller.activityController.goalTextExpanded,
         ]),
-        builder: (context, _) => _buildContent(context),
+        // A Hard session's call being saved changes what the band says, and
+        // so its height: read once here for both.
+        builder: (context, _) =>
+            CallSavingGap(room: controller.room, builder: _buildContent),
       ),
     );
   }
 
-  Widget _buildContent(BuildContext context) {
+  Widget _buildContent(BuildContext context, bool callSaving) {
     final theme = Theme.of(context);
     if (controller.room.membership == Membership.invite) {
       showFutureLoadingDialog(
@@ -197,6 +204,7 @@ class ChatView extends StatelessWidget {
                         context,
                         room: controller.room,
                         activeGoal: controller.activeGoalNotifier.value,
+                        callSaving: callSaving,
                         width: constraints.maxWidth,
                         expanded: controller
                             .activityController
@@ -328,6 +336,7 @@ class ChatView extends StatelessWidget {
                               expandedNotifier: controller
                                   .activityController
                                   .goalTextExpanded,
+                              callSaving: callSaving,
                               height: goalBandHeight,
                             ),
                           if (!showGoalBand) ...barRows,
@@ -427,6 +436,19 @@ class ChatView extends StatelessWidget {
                                   ),
                                   // Pangea#
                                 ),
+                                // #Pangea
+                                // A minimized call of this session docks at
+                                // the top of the chat, under the goal header.
+                                if (controller.room.docksCallUnderGoals)
+                                  Positioned(
+                                    top: 0,
+                                    left: 0,
+                                    right: 0,
+                                    child: DockedCallTile(
+                                      roomId: controller.room.id,
+                                    ),
+                                  ),
+                                // Pangea#
                                 Positioned(
                                   right: 8,
                                   bottom: 8,
@@ -524,6 +546,21 @@ class ChatView extends StatelessWidget {
                           //             ),
                           //     ),
                           //   ),
+                          // #Pangea
+                          // A Hard session is played by call with typing
+                          // off, so a seated learner whose seat is not
+                          // finished gets the call bar in place of the
+                          // composer (text and voice messages both off),
+                          // whatever their send permission.
+                          else if (controller.room.membership ==
+                                  Membership.join &&
+                              controller.room.playLevel == PlayLevel.hard &&
+                              controller.room.isActiveInActivity)
+                            HardSessionCallBar(
+                              key: ValueKey(controller.room.id),
+                              room: controller.room,
+                            )
+                          // Pangea#
                           else if (controller.room.canSendMessages &&
                               controller.room.membership == Membership.join &&
                               (controller.room.activityPlan == null ||
@@ -566,14 +603,6 @@ class ChatView extends StatelessWidget {
                         ],
                       ),
                       // #Pangea
-                      ActivityStatsMenu(
-                        room: controller.room,
-                        visibilityNotifier:
-                            controller.activityController.showActivityDropdown,
-                        setShowDropdown:
-                            controller.activityController.setShowDropdown,
-                        activeGoalNotifier: controller.activeGoalNotifier,
-                      ),
                       // if (controller.dragging)
                       //   Container(
                       //     color: theme.scaffoldBackgroundColor.withAlpha(230),
@@ -583,8 +612,28 @@ class ChatView extends StatelessWidget {
                       // Pangea#
                       // #Pangea
                       // The active call, rendered inside this chat's pane —
-                      // expanded panel or minimized top tile.
-                      ChatCallHost(roomId: controller.room.id),
+                      // expanded panel or minimized top tile. The goal
+                      // header sits in the app bar above the pane (#9929),
+                      // so the call's content starts at the pane's top.
+                      ChatCallHost(
+                        roomId: controller.room.id,
+                        docksUnderGoals: controller.room.docksCallUnderGoals,
+                      ),
+                      // A call with Pangea Bot, in the same place (Phase 3).
+                      BotCallHost(
+                        roomId: controller.room.id,
+                        docksUnderGoals: controller.room.docksCallUnderGoals,
+                      ),
+                      // The goal list drops over the chat, and over a call
+                      // played for this activity.
+                      ActivityStatsMenu(
+                        room: controller.room,
+                        visibilityNotifier:
+                            controller.activityController.showActivityDropdown,
+                        setShowDropdown:
+                            controller.activityController.setShowDropdown,
+                        activeGoalNotifier: controller.activeGoalNotifier,
+                      ),
                       // Pangea#
                     ],
                   ),

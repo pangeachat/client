@@ -2,12 +2,16 @@ import 'package:collection/collection.dart';
 import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_call_copy.dart';
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_analytics_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_response_model.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
+import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
@@ -332,6 +336,18 @@ extension ActivitySummaryRoomExtension on Room {
   /// True once the whole activity has finished and a card is in the room.
   /// The cards carry the learners' goals from then on, so the goal header
   /// steps aside (#8289). Until then the header stays, with its end-for-all.
+  /// Whether the activity's goal header shows in this chat's app bar: the
+  /// learner has goals and the summary has not taken the header's place.
+  bool get showsGoalHeader =>
+      ownRole?.allGoals.isNotEmpty == true && !hasGeneratedActivitySummary;
+
+  /// Whether this session's screen docks a minimized call under its goal
+  /// header: a session played by call whose header is on screen. The one
+  /// decision both the call hosts and the docked tile read, so they never
+  /// disagree.
+  bool get docksCallUnderGoals =>
+      showsGoalHeader && showActivityChatUI && playLevel == PlayLevel.hard;
+
   bool get hasGeneratedActivitySummary {
     if (!isActivityFinished) return false;
     final roomWide = _roomWideSlot;
@@ -454,6 +470,25 @@ extension ActivitySummaryRoomExtension on Room {
         analytics.addMessageConstructs(messageEvent);
       }
     }
+    // A session played by call: the learner's call copies carry no tokens, so
+    // their words are counted from the uses the call already credited.
+    // Those uses carry the session's room (or, for a call from before calls
+    // credited the session, the DM's) and the call's own anchor in the DM;
+    // a use anchored to a message here was counted with its message above.
+    await countOwnCallCopies(
+      analytics,
+      userId: userId,
+      copies: [
+        for (final event in events)
+          if (event.senderId == userId &&
+              event.type == EventTypes.Message &&
+              event.content[ActivityCallCopy.marker] != null)
+            event.content,
+      ],
+      creditedSince: _callUsesSince,
+      anchorsOf: _callAnchors,
+      countedWithMessages: {for (final event in events) event.eventId},
+    );
     // An entry even with no uses, so readers know it was counted.
     analytics.constructs[userId] ??= UserConstructAnalytics(userId);
     await client.setRoomStateWithKey(
@@ -462,6 +497,76 @@ extension ActivitySummaryRoomExtension on Room {
       ActivitySummaryStateKeys.learnerAnalytics(userId),
       analytics.toJson(),
     );
+  }
+
+  /// The events in the direct chat with the other seated learner that the
+  /// call [callKey] credited its words against: its card (which names the
+  /// key) and its ring (which points at it). Read from this device's own
+  /// timeline; empty when it holds neither.
+  Future<Set<String>> _callAnchors(String callKey) async {
+    final dm = callPartnerDm;
+    if (dm == null) return const {};
+    try {
+      final timeline = await dm.getTimeline();
+      final anchors = <String>{};
+      for (final event in timeline.events) {
+        final relation = event.content['m.relates_to'];
+        final isCard =
+            event.type == EventTypes.Message &&
+            event.content['msgtype'] == PangeaEventTypes.call &&
+            event.content['call_key'] == callKey;
+        final isRing =
+            event.type == PangeaEventTypes.callNotification &&
+            relation is Map &&
+            relation['event_id'] == callKey;
+        if (isCard || isRing) anchors.add(event.eventId);
+      }
+      timeline.cancelSubscriptions();
+      return anchors;
+    } catch (e, s) {
+      // silent-ok: the count falls back to the call's time span; logged.
+      ErrorHandler.logError(e: e, s: s, data: {'roomID': id});
+      return const {};
+    }
+  }
+
+  /// The direct chat with the other seated learner, if this device has it.
+  Room? get callPartnerDm {
+    final me = client.userID;
+    final partner = assignedRoles?.values
+        .map((r) => r.userId)
+        .firstWhereOrNull((id) => id != me && id != BotName.byEnvironment);
+    final dmId = partner == null
+        ? null
+        : client.getDirectChatFromUserId(partner);
+    return dmId == null ? null : client.getRoomById(dmId);
+  }
+
+  /// This learner's construct uses credited since [since] in this session
+  /// (where a call played for it credits) and in their direct chat with the
+  /// other seated learner (where such a call credited before), read from this
+  /// device's analytics. Each room is read on its own, so one that could not
+  /// be read costs only its own uses.
+  Future<List<OneConstructUse>> _callUsesSince(DateTime since) async {
+    final language = activityPlan?.req.targetLanguage;
+    if (language == null) return const [];
+    final code = language.split('-').first;
+    final dmId = callPartnerDm?.id;
+    Future<List<OneConstructUse>> read(String roomId) async {
+      try {
+        return await MatrixState
+            .pangeaController
+            .matrixState
+            .analyticsDataService
+            .getUses(code, roomId: roomId, since: since);
+      } catch (e, s) {
+        // silent-ok: the count is then without this room's uses; logged.
+        ErrorHandler.logError(e: e, s: s, data: {'roomID': roomId});
+        return const [];
+      }
+    }
+
+    return [...await read(id), if (dmId != null) ...await read(dmId)];
   }
 
   /// Asks the bot to retry [userId]'s card, or to regenerate it with

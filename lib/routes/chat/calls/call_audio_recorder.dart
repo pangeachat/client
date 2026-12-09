@@ -9,9 +9,11 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_event.dart';
+import 'package:fluffychat/routes/chat/calls/call_audio_opus.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_pending_store.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_writer.dart';
 import 'package:fluffychat/routes/chat/calls/call_half_in_flight.dart';
+import 'package:fluffychat/routes/chat/calls/pcm_resample.dart';
 import 'package:fluffychat/routes/chat/calls/recording_transcription.dart';
 import 'package:fluffychat/routes/chat/calls/transcript_assembly.dart';
 import 'package:fluffychat/routes/chat/calls/transcript_segments.dart';
@@ -260,6 +262,27 @@ class _AudioGeneration {
   /// can never spend the duration cap on it).
   int? endElapsedMs;
 
+  /// How many of this generation's bytes are on disk (see
+  /// [CallAudioRecorder.spoolInterval]). The spool writes from here on its
+  /// next tick, or from the tail if a reconcile trimmed below it.
+  int spooledBytes = 0;
+
+  /// Whether a mid-call write for this generation failed. The generation then
+  /// stops writing and lives in memory only, exactly as before the spool.
+  bool spoolFailed = false;
+
+  /// Set when [CallAudioRecorder.prepare] begins for this generation: from
+  /// then on its finished WAV owns the saved copy and nothing mid-call writes
+  /// or discards it. Per generation, so a replacement always saves.
+  bool spoolClosed = false;
+
+  /// The lowest byte offset a tail trim has reached since the last mid-call
+  /// write copied its bytes. A trim below [spooledBytes] makes what is on
+  /// disk past here stale, so the next write starts no later than this.
+  /// Null when nothing was trimmed since the last copy. Nullable rather
+  /// than a large sentinel: `1 << 62` is zero on the web.
+  int? trimmedTo;
+
   int get _bytesPerFrame => 2 * channels;
 
   /// The number of whole (interleaved) sample frames currently written -- the
@@ -317,6 +340,8 @@ class _AudioGeneration {
     if (frames <= 0) return;
     final drop = frames * _bytesPerFrame;
     _length = drop >= _length ? 0 : _length - drop;
+    final mark = trimmedTo;
+    if (mark == null || _length < mark) trimmedTo = _length;
   }
 
   Uint8List takeBytes() => _bytes.sublist(0, _length);
@@ -341,13 +366,16 @@ class _AudioRecordingCanceled implements Exception {
 /// LOCAL PROTOTYPE, deliberately narrower than the transcript path it sits
 /// beside:
 ///
-/// * Saved at finish, not progressive. Nothing here is durable DURING the
-///   call, so a crash mid-call loses the whole half, not just its tail.
-///   `CallTranscriptSink` avoids this by shipping each chunk as it completes;
-///   this does not, because a WAV file has one header describing the whole of
-///   its data. From [prepare] on -- before the credit and before any upload
-///   -- the finished WAV is kept by [pendingStore] when one is wired, so a
-///   kill or a parked upload after hangup resumes on the next launch.
+/// * Saved during the call as well as at finish, when [pendingStore] and
+///   [spoolCallKey] are wired. Every [spoolInterval] the bytes added since the
+///   last write are appended to a `recording` item beside the live
+///   transcript so far (see [liveTranscriptSnapshot]); only the delta is
+///   copied, never a second whole recording. A kill mid-call then leaves
+///   everything up to the last write, which the next launch closes into a WAV
+///   and sends (see `CallAudioPendingStore.recover`). A failed write is
+///   logged and that generation goes on in memory only. From [prepare] on --
+///   before the credit and before any upload -- the finished WAV replaces it,
+///   so a kill or a parked upload after hangup resumes on the next launch.
 /// * One generation survives at a time. See [onRunStarted] -- a device
 ///   displaced and re-elected mid-call sends only its LAST stretch of
 ///   carrying, never a splice of several.
@@ -364,7 +392,7 @@ class _AudioRecordingCanceled implements Exception {
 ///   own. Accepted on the same terms `finish`'s own class docs already
 ///   accept a crash losing the whole half: a real limitation of a
 ///   prototype with no server-side deletion story, not a silent one.
-/// * Accumulated in memory, not spooled to a temp file. `StreamingSttSession`
+/// * Accumulated in memory as well. `StreamingSttSession`
 ///   (`streaming_stt_session.dart`) already accumulates a call's retained WAV
 ///   the same way for the same reason: [pcm16ToWav] needs the whole byte
 ///   range to compute a header, `Client.uploadContent` needs the whole range
@@ -384,6 +412,10 @@ class CallAudioRecorder implements CallAudioRecordingSink {
   ({String? continuedFrom, String? handedOverTo})? halfLinks;
   final CallAudioSender send;
   final CallAudioUploader upload;
+
+  /// Encodes a finished half for upload ([encodeCallAudioOpus] in the app);
+  /// null uploads the WAV.
+  final CallAudioEncoder? encodeAudio;
 
   /// Read FRESH at [finish], not at [onRunStarted]: the SFU's join stamp can
   /// arrive after the recording has already started (a slow handshake, a
@@ -497,6 +529,11 @@ class CallAudioRecorder implements CallAudioRecordingSink {
   /// live-chunk transcript is published unchanged.
   List<TranscriptSegment> recordingSegments = const [];
 
+  /// This device's speaking time measured from the same whole-recording
+  /// transcription as [recordingSegments] (`spokenMsOf`), set with them; null
+  /// when there are none or no word carried a usable timing.
+  int? recordingSpokenMs;
+
   /// The STT piece cap ([_maxSttPieceBytes]); injectable so a test can force the
   /// multi-piece chunking path without a minutes-long recording.
   @visibleForTesting
@@ -526,6 +563,31 @@ class CallAudioRecorder implements CallAudioRecordingSink {
   /// How long delivery waits for the durable copy before uploading anyway.
   final Duration persistWait;
 
+  /// How often the recording is written to [pendingStore] DURING the call.
+  /// Zero turns the mid-call write off.
+  final Duration spoolInterval;
+
+  /// Creates the mid-call write timer; injected ONLY by tests, which then
+  /// drive [spoolNow] directly. See [periodicTimerFactory] for the pattern.
+  @visibleForTesting
+  final Timer Function(Duration interval, void Function() onTick)?
+  spoolTimerFactory;
+
+  /// The call's key, read on each mid-call write. Set by the session once the
+  /// recorder exists; null (every test that does not set it) keeps the
+  /// recording in memory during the call exactly as before. Nothing is written
+  /// until it returns a usable key, because the key names the half.
+  String? Function()? spoolCallKey;
+
+  /// The live transcript half as it stands now, built exactly as the hangup
+  /// half is but marked `recovered_partial` and not drained -- what a resume
+  /// publishes if the app dies before hangup. Set by the session; null saves
+  /// the audio alone.
+  Future<({Map<String, dynamic> content, String txnId})?> Function(
+    String callKey,
+  )?
+  liveTranscriptSnapshot;
+
   CallAudioRecorder({
     required this.senderId,
     required this.deviceId,
@@ -551,6 +613,9 @@ class CallAudioRecorder implements CallAudioRecordingSink {
     this.uploadSessionBudget = kCallAudioUploadSessionBudget,
     this.uploadAttemptBound = callAudioUploadAttemptBound,
     this.persistWait = const Duration(seconds: 15),
+    this.spoolInterval = const Duration(seconds: 5),
+    this.spoolTimerFactory,
+    this.encodeAudio,
   }) : clockAnchor = clockAnchor ?? _noAnchor,
        uploadStateStore =
            uploadStateStore ?? InMemoryCallAudioUploadStateStore() {
@@ -708,6 +773,7 @@ class CallAudioRecorder implements CallAudioRecordingSink {
       runStartElapsedMs: _elapsedMs(),
     );
     _startReanchorTimer();
+    _startSpoolTimer();
   }
 
   void _startReanchorTimer() {
@@ -907,9 +973,13 @@ class CallAudioRecorder implements CallAudioRecordingSink {
     // needed and is cancelled here. The pending [finish] reconciles the tail to
     // the end anchor on its own, so no auto-checkpoint is required in the gap.
     // Kept as an explicit method (rather than folded away) because it is where
-    // mid-call spooling would start flushing -- see the class-level docs on
-    // what is durable when.
+    // mid-call spooling flushes -- see the class-level docs on what is
+    // durable when.
     _cancelReanchorTimer();
+    // The stretch's tail goes to disk now rather than on the next tick. The
+    // tick itself keeps running until [prepare] or a cancel: the record's
+    // time is how another tab or process knows the call is still alive.
+    spoolNow();
   }
 
   /// Completes the moment ownership is lost, for a network step in
@@ -923,6 +993,19 @@ class CallAudioRecorder implements CallAudioRecordingSink {
     // A superseded or revoked generation must never be reconciled again -- its
     // self-tick stops here, before a fresh generation (if any) arms its own.
     _cancelReanchorTimer();
+    // Nor may it stay on disk, where a launch after a kill would send it: the
+    // same "one generation survives" rule, applied to the saved copy. Once
+    // [prepare] has begun the finished WAV owns that copy, so a cancel landing
+    // after it leaves the copy alone, as it leaves the in-memory one.
+    _spoolTimer?.cancel();
+    _spoolTimer = null;
+    // Queued now, before any write a replacement generation makes under the
+    // same transaction id.
+    if (gen != null && identical(gen, _preparedGen)) {
+      _discardFinishedCopy(gen);
+    } else {
+      _queueSpoolDiscard();
+    }
     final signal = _cancelSignal;
     if (signal != null && !signal.isCompleted) signal.complete();
   }
@@ -934,6 +1017,243 @@ class CallAudioRecorder implements CallAudioRecordingSink {
   /// the case where ownership is lost and never regained before the call
   /// ends, so nothing else would ever flip it.
   void cancelOwnership() => _cancelCurrent();
+
+  // ------------------------------------------------------------ mid-call
+
+  Timer? _spoolTimer;
+
+  /// Every mid-call store operation, in order: a discard queued after a write
+  /// runs after it, so a canceled generation's write cannot land after its
+  /// discard and leave it on disk.
+  Future<void> _spoolChain = Future.value();
+  bool _spoolWriting = false;
+
+  /// The transaction id the saved copy is filed under, once one was written.
+  String? _spoolTxnId;
+  DateTime? _spoolCreatedAt;
+
+  bool get _spoolWired =>
+      pendingStore != null &&
+      roomId != null &&
+      spoolCallKey != null &&
+      spoolInterval > Duration.zero;
+
+  /// Whether the current generation hit its length or size ceiling.
+  bool get recordingCapped => _current?.cappedLogged ?? false;
+
+  void _startSpoolTimer() {
+    _spoolTimer?.cancel();
+    _spoolTimer = null;
+    if (!_spoolWired || (_current?.spoolClosed ?? true)) return;
+    final factory = spoolTimerFactory;
+    _spoolTimer = factory != null
+        ? factory(spoolInterval, spoolNow)
+        : Timer.periodic(spoolInterval, (_) => spoolNow());
+  }
+
+  /// Writes what the current generation gained since its last write. Returns
+  /// at once: the write runs behind [_spoolChain], and a tick that finds one
+  /// still running is skipped. Exposed so a test can drive it.
+  @visibleForTesting
+  Future<void> spoolNow() {
+    if (!_spoolWired || _spoolWriting) return _spoolChain;
+    final gen = _current;
+    if (gen == null || gen.canceled || gen.spoolFailed || gen.spoolClosed) {
+      return _spoolChain;
+    }
+    final key = spoolCallKey?.call();
+    if (key == null || key.isEmpty) return _spoolChain;
+    _spoolWriting = true;
+    return _chainSpool(() async {
+      try {
+        await _spoolOnce(gen, key);
+      } finally {
+        _spoolWriting = false;
+      }
+    });
+  }
+
+  Future<void> _spoolOnce(_AudioGeneration gen, String key) async {
+    try {
+      if (gen.spoolClosed || gen.canceled || !identical(gen, _current)) return;
+      final store = pendingStore!;
+      final txnId = CallAudioContent.txnId(key, senderId, deviceId);
+      final previous = _spoolTxnId;
+      if (previous != null && previous != txnId) {
+        // The call's key changed under us: what was saved names another half.
+        await store.discardRecording(previous);
+        gen.spooledBytes = 0;
+      }
+      final end = gen._length;
+      if (end == 0) return;
+      // Written on every tick even with no new bytes (a capped recording, a
+      // pause): the record's time is what tells another tab or process this
+      // call is still alive, and the transcript keeps growing.
+      //
+      // From the lowest point a reconcile trimmed to since the last copy, so
+      // bytes it replaced are rewritten; the store drops anything past the
+      // offset. A copy of the delta only, taken with the trim mark reset in
+      // the same synchronous step, so a trim during the write is caught next
+      // time.
+      var offset = gen.spooledBytes < end ? gen.spooledBytes : end;
+      final trimmedTo = gen.trimmedTo;
+      if (trimmedTo != null && trimmedTo < offset) offset = trimmedTo;
+      gen.trimmedTo = null;
+      final bytes = gen._bytes.sublist(offset, end);
+      // The last snapshot is reused only for the same generation and key: a
+      // transcript built for another names another half.
+      var live = _lastLiveSnapshotFor == (gen.id, key)
+          ? _lastLiveSnapshot
+          : null;
+      final snapshot = liveTranscriptSnapshot;
+      if (snapshot != null) {
+        try {
+          // Bounded: it holds the chain every discard and the finished WAV
+          // wait behind.
+          final built = await snapshot(key).timeout(const Duration(seconds: 5));
+          // Cached only for a generation still current: a snapshot that
+          // finishes after its generation was canceled must not be reused.
+          if (built != null && !gen.canceled && identical(gen, _current)) {
+            live = _lastLiveSnapshot = built;
+            _lastLiveSnapshotFor = (gen.id, key);
+          }
+        } catch (e, s) {
+          // The last snapshot that worked stays: dropping it would lose
+          // transcript already saved.
+          Logs().w('Could not snapshot the live transcript mid-call', e, s);
+        }
+      }
+      final anchor = clockAnchor();
+      final now = DateTime.now();
+      final item = PendingCallAudio.inProgress(
+        audioTxnId: txnId,
+        transcriptTxnId: live?.txnId,
+        roomId: roomId!,
+        owner: senderId,
+        deviceId: deviceId,
+        generationId: gen.id,
+        callKey: key,
+        audioContent: CallAudioContent(
+          callKey: key,
+          deviceId: deviceId,
+          url: '',
+          mimetype: 'audio/wav',
+          size: 0,
+          durationMs: 0,
+          sampleRate: gen.sampleRate,
+          channels: gen.channels,
+          codec: kCallAudioCodec,
+          clockAnchor: anchor,
+          recordingStartedOffsetFromDeviceJoinMs: anchor == null
+              ? null
+              : gen.runStartedAtMs - anchor.deviceMs,
+          truncated: gen.cappedLogged,
+        ).toJson(),
+        liveTranscriptContent: live?.content,
+        spooledBytes: offset + bytes.length,
+        createdAt: _spoolCreatedAt ??= now,
+        spooledAt: now,
+      );
+      // Checked again after the awaits above: a cancel queued its discard
+      // behind this write, but a closed spool must not be written at all.
+      if (gen.spoolClosed || gen.canceled) return;
+      _spoolTxnId = txnId;
+      if (await store.appendRecording(item, offset, bytes)) {
+        gen.spooledBytes = offset + bytes.length;
+      } else {
+        _spoolFailed(gen);
+      }
+    } catch (e, s) {
+      Logs().w('A mid-call recording write threw', e, s);
+      _spoolFailed(gen);
+    }
+  }
+
+  /// The last live transcript snapshot that was built, reused when a later
+  /// one fails.
+  ({Map<String, dynamic> content, String txnId})? _lastLiveSnapshot;
+  (String, String)? _lastLiveSnapshotFor;
+
+  /// A failed write ends saving for [gen], and what it saved goes too: a copy
+  /// no longer written to would look, after two minutes, like a call that
+  /// died, and another tab could post it while this call is still running.
+  /// The call goes on in memory exactly as before the mid-call save existed.
+  void _spoolFailed(_AudioGeneration gen) {
+    gen.spoolFailed = true;
+    Logs().w(
+      'Saving the call recording during the call failed; this stretch is '
+      'kept in memory only until hangup',
+    );
+    // A failure that lands after [prepare] closed the copy leaves it to the
+    // finished WAV, which is already queued behind this write.
+    if (!gen.spoolClosed) _queueSpoolDiscard();
+  }
+
+  /// Queues the deletion of the saved copy behind any write still running.
+  void _queueSpoolDiscard() {
+    final txnId = _spoolTxnId;
+    final store = pendingStore;
+    if (txnId == null || store == null) return;
+    _spoolTxnId = null;
+    _chainSpool(() => store.discardRecording(txnId));
+  }
+
+  /// Stops every mid-call write and waits, bounded, for the one in flight, so
+  /// the finished WAV is written over a settled copy. See
+  /// [_AudioGeneration.spoolClosed].
+  Future<void> _closeSpool(_AudioGeneration? gen) async {
+    gen?.spoolClosed = true;
+    if (identical(gen, _current)) {
+      _spoolTimer?.cancel();
+      _spoolTimer = null;
+    }
+    // Nothing was ever written: no await, so the hangup path keeps the exact
+    // timing it had before the mid-call write existed.
+    if (!_spoolUsed) return;
+    try {
+      await boundedLocal(_spoolChain, 'finish the mid-call recording write');
+    } catch (e, s) {
+      Logs().w('A mid-call recording write was still running at hangup', e, s);
+    }
+  }
+
+  /// The generation [prepare] built a half for, and that half's transaction
+  /// id: what a cancel after [prepare] must take off disk.
+  _AudioGeneration? _preparedGen;
+  String? _preparedTxnId;
+
+  /// A generation canceled after [prepare] sends nothing (see [_deliver]), so
+  /// its finished WAV, or its in-progress copy if that WAV never landed, must
+  /// not stay where a later launch would resume and post it. Queued behind
+  /// the chain, so it runs after the finished WAV's own write. A half already
+  /// confirmed sent is left to the ordinary cleanup.
+  void _discardFinishedCopy(_AudioGeneration? gen) {
+    final store = pendingStore;
+    final txnId = _preparedTxnId;
+    if (gen == null || store == null || txnId == null) return;
+    if (!identical(gen, _preparedGen) || gen.sent) return;
+    _spoolTxnId = null;
+    _chainSpool(() => store.delete(txnId));
+  }
+
+  /// [prepare] found nothing this device should send: the saved copy goes too.
+  void _discardSpoolAtFinish() => _queueSpoolDiscard();
+
+  /// Appends [op] to [_spoolChain]. Never leaves the chain failed: every
+  /// operation on it is local and its failure is logged here, so a later
+  /// write, discard or the finished WAV still runs.
+  Future<void> _chainSpool(Future<void> Function() op) {
+    _spoolUsed = true;
+    return _spoolChain = _spoolChain.then((_) => op()).catchError((
+      Object e,
+      StackTrace s,
+    ) {
+      Logs().w('A mid-call recording store operation failed', e, s);
+    });
+  }
+
+  /// Whether anything was ever put on [_spoolChain] this call.
+  bool _spoolUsed = false;
 
   // ------------------------------------------------------------------ send
 
@@ -1019,7 +1339,9 @@ class CallAudioRecorder implements CallAudioRecordingSink {
       wasCarrier: wasCarrier,
       callKey: callKey,
     );
-    final gen = wasCarrier ? (prepared?.gen ?? _current) : null;
+    // The generation the preparation worked on, never a fresh read of the
+    // current one, which may have replaced it during the awaits.
+    final gen = wasCarrier ? prepared?.gen : null;
     if (gen == null) return;
     // From here on every exit path -- a cancellation, a park, every delivery
     // attempt failing, or a confirmed send -- has to be checked for an upload
@@ -1085,9 +1407,10 @@ class CallAudioRecorder implements CallAudioRecordingSink {
   final Completer<List<TranscriptSegment>> _segmentsReady =
       Completer<List<TranscriptSegment>>();
 
-  void _settleSegments(List<TranscriptSegment> segments) {
+  void _settleSegments(List<TranscriptSegment> segments, {int? spokenMs}) {
     if (_segmentsReady.isCompleted) return;
     recordingSegments = segments;
+    recordingSpokenMs = segments.isEmpty ? null : spokenMs;
     _segmentsReady.complete(segments);
   }
 
@@ -1103,17 +1426,35 @@ class CallAudioRecorder implements CallAudioRecordingSink {
     // The end anchor, captured BEFORE any await, so the drain and the
     // persisted-state read below never fold their latency into the recording
     // as trailing silence. A no-op when [onRunEnded] already set it.
-    _current?.endElapsedMs ??= _elapsedMs();
+    //
+    // The generation is taken HERE, before the first await, and kept: every
+    // step below works on the generation this preparation started with, and
+    // a replacement started meanwhile is never finished on its behalf (it
+    // cancels this one, which the checks below then honour).
+    final gen = _current;
+    gen?.endElapsedMs ??= _elapsedMs();
+    // Nor may a mid-call write run from here: the finished WAV owns the copy.
+    await _closeSpool(gen);
     // A generation's bytes are not final until every frame handed to
     // [onFrame] has been applied to it.
     await _drainPending();
 
-    final gen = _current;
+    // Re-validated after the awaits above, ahead of any cleanup: a generation
+    // canceled or superseded meanwhile had its copy handled by the cancel,
+    // and a discard here could take the replacement's.
+    if (gen != null && gen.canceled) {
+      _logAbandonment(
+        'the recording generation was superseded before it could be sent',
+      );
+      _settleSegments(const []);
+      return null;
+    }
     if (!wasCarrier) {
       Logs().i(
         'No call audio half sent: this device was not carrying the '
         'recording when the call ended',
       );
+      _discardSpoolAtFinish();
       _settleSegments(const []);
       return null;
     }
@@ -1121,10 +1462,14 @@ class CallAudioRecorder implements CallAudioRecordingSink {
       Logs().i(
         'No call audio half sent: this device never recorded audio this call',
       );
+      _discardSpoolAtFinish();
       _settleSegments(const []);
       return null;
     }
     if (gen.canceled) {
+      // Its saved copy was discarded when it was canceled, queued ahead of
+      // anything a replacement writes; discarding again here could take the
+      // replacement's.
       _logAbandonment(
         'the recording generation was superseded before it could be sent',
       );
@@ -1133,6 +1478,7 @@ class CallAudioRecorder implements CallAudioRecordingSink {
     }
     if (callKey == null || callKey.isEmpty) {
       Logs().w('No call audio half sent: the call has no anchor to relate to');
+      _discardSpoolAtFinish();
       _settleSegments(const []);
       return null;
     }
@@ -1150,11 +1496,16 @@ class CallAudioRecorder implements CallAudioRecordingSink {
     } catch (e, s) {
       Logs().w('Could not read the persisted call-audio upload state', e, s);
     }
+    // A generation canceled during the read still builds its half below, so
+    // an upload already on record is traced as an orphan at exit; but it
+    // discards nothing, transcribes nothing and writes nothing: the cancel
+    // handled its copy, and a replacement may be saving under the same id.
     if (persisted?['status'] == 'sent') {
       Logs().i(
         'No call audio half sent: this call\'s half was already sent '
         '(persisted state)',
       );
+      if (!gen.canceled) _discardSpoolAtFinish();
       _settleSegments(const []);
       return null;
     }
@@ -1191,11 +1542,21 @@ class CallAudioRecorder implements CallAudioRecordingSink {
     // Taken once and reused by the upload, the durable copy and the
     // recording-based transcription.
     final pcm = gen.takeBytes();
-    final wav = pcm16ToWav(
-      pcm,
-      sampleRate: gen.sampleRate,
+    // #Pangea
+    // Uploaded at 16 kHz (a 48 kHz Android half is three times the size);
+    // [pcm], at the recorded rate, still feeds the transcription below.
+    // Encoded as Ogg Opus (about a tenth of the WAV), or the WAV when the
+    // codec fails.
+    final uploadRate = uploadSampleRateFor(gen.sampleRate, gen.channels);
+    final upload = await callAudioForUpload(
+      uploadRate == gen.sampleRate
+          ? pcm
+          : await downsamplePcm16MonoForUpload(pcm, gen.sampleRate),
+      sampleRate: uploadRate,
       channels: gen.channels,
+      encode: encodeAudio,
     );
+    // Pangea#
     final durationMs = gen.duration.inMilliseconds;
 
     // The recording-based transcription, started now so it overlaps the credit
@@ -1205,8 +1566,9 @@ class CallAudioRecorder implements CallAudioRecordingSink {
     // Bounded by [recordingTranscriptBudget]: no piece starts after it, so a
     // slow STT cannot keep the transcript decision waiting.
     final sttClock = Stopwatch()..start();
+    int? spokenMs;
     final Future<List<TranscriptSegment>>? segments =
-        transcribe == null || gen.cappedLogged
+        transcribe == null || gen.cappedLogged || gen.canceled
         ? null
         : _recordingSegmentsFrom(
             pcm,
@@ -1215,13 +1577,18 @@ class CallAudioRecorder implements CallAudioRecordingSink {
             gen.channels,
             durationMs,
             overBudget: () => sttClock.elapsed >= recordingTranscriptBudget,
+            onSpokenMs: (ms) => spokenMs = ms,
           );
     if (segments == null) {
       _settleSegments(const []);
     } else {
       unawaited(
         segments.then(
-          _settleSegments,
+          // A generation canceled while transcribing publishes no words.
+          (words) => _settleSegments(
+            gen.canceled ? const [] : words,
+            spokenMs: spokenMs,
+          ),
           onError: (Object e, StackTrace s) {
             // Not expected -- the transcription reports its own failures as an
             // empty list -- but a throw must still release the decision.
@@ -1236,14 +1603,33 @@ class CallAudioRecorder implements CallAudioRecordingSink {
       gen: gen,
       callKey: callKey,
       txnId: txnId,
-      wav: wav,
+      audio: upload,
+      sampleRate: uploadRate,
       durationMs: durationMs,
       anchor: anchor,
       offsetMs: offsetMs,
       segments: segments,
     );
+    // A copy saved mid-call under another key names another half.
+    if (!gen.canceled && _spoolTxnId != null && _spoolTxnId != txnId) {
+      _discardSpoolAtFinish();
+    }
+    if (gen.canceled) {
+      // Canceled during the awaits above: nothing of it is written, and its
+      // in-progress copy was discarded by the cancel itself.
+      prepared.settlePersist();
+      return prepared;
+    }
+    _preparedGen = gen;
+    _preparedTxnId = txnId;
     if (pendingStore != null && roomId != null && !gen.sent) {
-      unawaited(_persist(prepared, liveTranscriptContent, transcriptTxnId));
+      // Behind the mid-call chain, so it never races a write, a discard, or
+      // the deletion a cancel or a confirmed send queues after it.
+      unawaited(
+        _chainSpool(
+          () => _persist(prepared, liveTranscriptContent, transcriptTxnId),
+        ),
+      );
     } else {
       prepared.settlePersist();
     }
@@ -1258,12 +1644,12 @@ class CallAudioRecorder implements CallAudioRecordingSink {
         continuedFrom: halfLinks?.continuedFrom,
         handedOverTo: halfLinks?.handedOverTo,
         url: url,
-        mimetype: 'audio/wav',
-        size: p.wav.length,
+        mimetype: p.audio.mimetype,
+        size: p.audio.bytes.length,
         durationMs: p.durationMs,
-        sampleRate: p.gen.sampleRate,
+        sampleRate: p.sampleRate,
         channels: p.gen.channels,
-        codec: kCallAudioCodec,
+        codec: p.audio.codec,
         clockAnchor: p.anchor,
         recordingStartedOffsetFromDeviceJoinMs: p.offsetMs,
         truncated: p.gen.cappedLogged,
@@ -1278,7 +1664,7 @@ class CallAudioRecorder implements CallAudioRecordingSink {
   ) async {
     final store = pendingStore!;
     try {
-      final hash = await callAudioSha256(p.wav);
+      final hash = await callAudioSha256(p.audio.bytes);
       final item = PendingCallAudio.create(
         audioTxnId: p.txnId,
         transcriptTxnId: transcriptTxnId,
@@ -1287,12 +1673,12 @@ class CallAudioRecorder implements CallAudioRecordingSink {
         deviceId: deviceId,
         generationId: p.gen.id,
         callKey: p.callKey,
-        expectedBytes: p.wav.length,
+        expectedBytes: p.audio.bytes.length,
         contentSha256: hash,
         audioContent: _audioContent(p, ''),
         liveTranscriptContent: liveTranscriptContent,
       );
-      if (await store.persist(item, p.wav)) {
+      if (await store.persist(item, p.audio.bytes)) {
         p.pending = item.withStatus(PendingCallAudio.persisted);
         // The live send can confirm while this was still writing; the record
         // is then stale and goes straight away.
@@ -1314,6 +1700,10 @@ class CallAudioRecorder implements CallAudioRecordingSink {
   Future<void> _markPending(_PreparedHalf p, String status, Uri url) async {
     final item = p.pending;
     if (item == null || !p.persistDone) return;
+    // A canceled generation no longer owns the record: its copy was removed
+    // (a confirmed send queues that removal before these bounded steps) and
+    // a replacement may be saving under the same id.
+    if (p.gen.canceled) return;
     final next = item.withStatus(status, mxcUrl: url.toString());
     try {
       await boundedLocal(pendingStore!.update(next), 'mark $status');
@@ -1328,7 +1718,11 @@ class CallAudioRecorder implements CallAudioRecordingSink {
   /// The half is sent: the durable record says so, then goes.
   Future<void> _finishPending(_PreparedHalf p, Uri url) async {
     if (p.pending == null || !p.persistDone) return;
+    // See [_markPending]: the removal was already queued, behind the chain.
+    if (p.gen.canceled) return;
     await _markPending(p, PendingCallAudio.sent, url);
+    // Re-validated after that await, for the same reason.
+    if (p.gen.canceled) return;
     try {
       await boundedLocal(pendingStore!.delete(p.txnId), 'delete sent');
       p.pending = null;
@@ -1437,9 +1831,9 @@ class CallAudioRecorder implements CallAudioRecordingSink {
               throw const CallHalfParked('upload budget spent');
             }
             final uploadFuture = upload(
-              p.wav,
-              filename: 'call_audio.wav',
-              contentType: 'audio/wav',
+              p.audio.bytes,
+              filename: p.audio.filename,
+              contentType: p.audio.mimetype,
             );
             // The ONLY thing attached to the upload future, and it writes
             // nothing: an upload that lands after its attempt was abandoned
@@ -1451,7 +1845,7 @@ class CallAudioRecorder implements CallAudioRecordingSink {
             );
             final landed = await raceBounded<Uri>(
               uploadFuture,
-              deadline: budget.cap(uploadAttemptBound(p.wav.length)),
+              deadline: budget.cap(uploadAttemptBound(p.audio.bytes.length)),
               step: 'upload',
               canceled: cancelSignal.future,
               onCanceled: () => const _AudioRecordingCanceled(),
@@ -1476,10 +1870,11 @@ class CallAudioRecorder implements CallAudioRecordingSink {
               senderId: senderId,
               deviceId: deviceId,
               url: url.toString(),
-              mimetype: 'audio/wav',
-              size: p.wav.length,
+              mimetype: p.audio.mimetype,
+              codec: p.audio.codec,
+              size: p.audio.bytes.length,
               durationMs: p.durationMs,
-              sampleRate: gen.sampleRate,
+              sampleRate: p.sampleRate,
               channels: gen.channels,
               clockAnchor: p.anchor,
               recordingStartedOffsetFromDeviceJoinMs: p.offsetMs,
@@ -1504,6 +1899,15 @@ class CallAudioRecorder implements CallAudioRecordingSink {
           }
           // In memory FIRST: this is what the exit-guard reads.
           gen.sent = true;
+          // Whatever is on disk for this half goes, behind any write still
+          // running: queued before the bounded steps below, so a deadline in
+          // them cannot keep it -- an in-progress copy the finished WAV failed
+          // to replace, or a record [_finishPending] cannot reach.
+          final store = pendingStore;
+          if (store != null) {
+            _spoolTxnId = null;
+            unawaited(_chainSpool(() => store.delete(p.txnId)));
+          }
           await _writeHint(p, url, 'sent', eventId: eventId);
           await _finishPending(p, url);
           return;
@@ -1553,9 +1957,9 @@ class CallAudioRecorder implements CallAudioRecordingSink {
         e: lastError ?? Exception('This call\'s audio half was never sent'),
         s: lastStack,
         data: {
-          'bytes': p.wav.length,
+          'bytes': p.audio.bytes.length,
           'durationMs': p.durationMs,
-          'sampleRate': gen.sampleRate,
+          'sampleRate': p.sampleRate,
           'channels': gen.channels,
         },
       );
@@ -1598,6 +2002,7 @@ class CallAudioRecorder implements CallAudioRecordingSink {
     int channels,
     int durationMs, {
     bool Function()? overBudget,
+    void Function(int? spokenMs)? onSpokenMs,
   }) async {
     final transcribe = this.transcribe;
     final l1 = userL1;
@@ -1616,6 +2021,7 @@ class CallAudioRecorder implements CallAudioRecordingSink {
       l2: l2,
       maxSttPieceBytes: maxSttPieceBytes,
       overBudget: overBudget,
+      onSpokenMs: onSpokenMs,
     );
   }
 }
@@ -1626,7 +2032,12 @@ class _PreparedHalf {
   final _AudioGeneration gen;
   final String callKey;
   final String txnId;
-  final Uint8List wav;
+
+  /// The half as uploaded: Ogg Opus, or the WAV when the codec failed.
+  final CallAudioUpload audio;
+
+  /// [audio]'s rate: the upload rate, which can be below the recorded one.
+  final int sampleRate;
   final int durationMs;
   final ClockAnchor? anchor;
   final int? offsetMs;
@@ -1648,7 +2059,8 @@ class _PreparedHalf {
     required this.gen,
     required this.callKey,
     required this.txnId,
-    required this.wav,
+    required this.audio,
+    required this.sampleRate,
     required this.durationMs,
     required this.anchor,
     required this.offsetMs,

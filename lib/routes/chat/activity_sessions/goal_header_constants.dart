@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/pangea_colors.dart';
+import 'package:fluffychat/config/themes.dart';
 
 /// Shared layout metrics, colour and motion for the goal header: the chat's
 /// band and pull-down, and the start page's goals.
@@ -35,4 +36,9 @@ class GoalHeaderConstants {
   /// Max height of the goal list's scrolling portion: room for ~4 two-line
   /// rows, so a 4-goal list never scrolls however long each goal is.
   static const double goalsScrollMaxHeight = 250.0;
+
+  /// The margin around a minimized call docked under the goal header
+  /// ([DockedCallTile]): tighter on a phone, where the chat has least room.
+  static double dockedCallMargin(BuildContext context) =>
+      FluffyThemes.isColumnMode(context) ? 8.0 : 4.0;
 }

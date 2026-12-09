@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart' show Logs;
 
 import 'package:fluffychat/routes/chat/calls/call_audio_event.dart';
+import 'package:fluffychat/routes/chat/calls/call_audio_opus.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_recorder.dart';
 import 'package:fluffychat/routes/chat/calls/transcript_assembly.dart';
 import '../sentry_capture_harness.dart';
@@ -239,8 +240,11 @@ void main() {
     // non-zero interval sizes the drift budget without arming a real
     // `Timer.periodic` that could fire mid-test and race `checkpoint()`.
     Timer Function(Duration, void Function())? periodicTimerFactory,
+    // The codec. Null (every existing test) uploads the WAV, as before.
+    CallAudioEncoder? encodeAudio,
   }) => CallAudioRecorder(
     senderId: _sender,
+    encodeAudio: encodeAudio,
     deviceId: _device,
     clockAnchor: clockAnchor,
     elapsedMs: elapsedMs ?? () => 0,
@@ -326,6 +330,70 @@ void main() {
         await r.finish(wasCarrier: true, callKey: _callKey);
         expect(uploads, isEmpty);
         expect(sent, isEmpty);
+      },
+    );
+
+    // The half goes up in the codec the encoder gave it, and its event says
+    // so; a codec failure uploads the WAV under the WAV's name.
+    test(
+      'an encoded half goes up as Ogg Opus; a failed encode as the WAV',
+      () async {
+        final ogg = Uint8List.fromList([0x4f, 0x67, 0x67, 0x53, 9, 9]);
+        var r = recorder(encodeAudio: (_, _) async => ogg);
+        r.onRunStarted(1000, 16000, 1);
+        r.onFrame(_tone(1600));
+        r.onRunEnded();
+        await r.finish(wasCarrier: true, callKey: _callKey);
+        expect(uploads.single.bytes, ogg);
+        expect(uploads.single.contentType, 'audio/ogg');
+        expect(uploads.single.filename, endsWith('.ogg'));
+        expect(sent.single['codec'], 'opus');
+        expect(sent.single['mimetype'], 'audio/ogg');
+        expect(sent.single['size'], ogg.length);
+
+        uploads.clear();
+        sent.clear();
+        r = recorder(
+          encodeAudio: (_, _) async => throw StateError('libopus did not load'),
+        );
+        r.onRunStarted(1000, 16000, 1);
+        r.onFrame(_tone(1600));
+        r.onRunEnded();
+        await r.finish(wasCarrier: true, callKey: _callKey);
+        expect(uploads.single.contentType, 'audio/wav');
+        expect(
+          String.fromCharCodes(uploads.single.bytes.sublist(0, 4)),
+          'RIFF',
+        );
+        expect(sent.single['codec'], 'pcm16');
+        expect(sent.single['mimetype'], 'audio/wav');
+      },
+    );
+
+    test(
+      'a 48 kHz half is uploaded at 16 kHz with the same duration',
+      () async {
+        final r = recorder();
+        r.onRunStarted(1000, 48000, 1);
+        for (var i = 0; i < 10; i++) {
+          r.onFrame(_tone(4800));
+        }
+        r.onRunEnded();
+        await r.finish(wasCarrier: true, callKey: _callKey);
+        final wav = ByteData.sublistView(uploads.single.bytes);
+        expect(wav.getUint32(24, Endian.little), 16000, reason: 'header rate');
+        expect(wav.getUint32(28, Endian.little), 32000, reason: 'byte rate');
+        final dataBytes = wav.getUint32(40, Endian.little);
+        expect(dataBytes, uploads.single.bytes.length - 44);
+        expect(wav.getUint32(4, Endian.little), 36 + dataBytes);
+        final content = sent.single;
+        expect(content['sample_rate'], 16000);
+        // The duration is the recording's, in milliseconds, as before.
+        expect(
+          (dataBytes ~/ 2) * 1000 ~/ 16000,
+          closeTo(content['duration_ms'] as int, 1),
+        );
+        expect(content['duration_ms'], greaterThanOrEqualTo(1000));
       },
     );
 
@@ -1774,16 +1842,18 @@ void main() {
   group('the duration cap lands on a whole PCM frame', () {
     test('a mono cap whose byte bound is odd is floored to a whole sample, so '
         'the WAV is never truncated mid-sample', () async {
-      // 44.1kHz mono at a 15ms bound is 44100 * 1 * 2 * 15 / 1000 = 1323 bytes
-      // -- an ODD number, half of a final PCM16 sample. A byte-granular cap
-      // would stop `takeBytes()` at 1323 bytes, which `pcm16ToWav` writes as a
-      // data chunk of 1323 bytes: 661.5 samples, a malformed WAV. The cap must
-      // floor to a whole frame (1322 bytes here).
+      // 11.025kHz mono at a 21ms bound is 11025 * 1 * 2 * 21 / 1000 = 463
+      // bytes (floored) -- an ODD number, half of a final PCM16 sample. A
+      // byte-granular cap would stop `takeBytes()` at 463 bytes, which
+      // `pcm16ToWav` writes as a data chunk of 463 bytes: 231.5 samples, a
+      // malformed WAV. The cap must floor to a whole frame (462 bytes here).
+      // A rate at or below the 16kHz upload rate, so the uploaded WAV is the
+      // capped recording itself, not a resampled copy of it.
       final r = recorder(
-        maxBytes: 60 * 1024 * 1024, // huge, so the 15ms duration bound binds
-        maxDuration: const Duration(milliseconds: 15),
+        maxBytes: 60 * 1024 * 1024, // huge, so the 21ms duration bound binds
+        maxDuration: const Duration(milliseconds: 21),
       );
-      r.onRunStarted(0, 44100, 1);
+      r.onRunStarted(0, 11025, 1);
       // One frame well past the cap (1000 samples = 2000 bytes > 1323): the cap
       // is what truncates it, so the cap's own alignment is what is under test.
       r.onFrame(_tone(1000));
@@ -1797,8 +1867,8 @@ void main() {
         0,
         reason: 'PCM16 mono: the data chunk must be a whole number of samples',
       );
-      expect(dataLen, 1322, reason: '1323 floored to the 2-byte frame');
-      expect(_wavSampleCount(wav), 661);
+      expect(dataLen, 462, reason: '463 floored to the 2-byte frame');
+      expect(_wavSampleCount(wav), 231);
     });
 
     test('a stereo cap whose byte bound is not a multiple of the 4-byte frame '
@@ -1906,14 +1976,16 @@ void main() {
         r.onRunEnded();
         await r.finish(wasCarrier: true, callKey: _callKey);
 
-        // The STT copy is 16kHz -- a third of the samples -- while the uploaded
-        // recording stays at the native 48kHz.
+        // The STT copy is 16kHz -- a third of the samples. (The uploaded
+        // recording is 16kHz too since uploads were capped at 16kHz.)
         expect(reqRate, 16000);
-        final uploadedWav = uploads.single.bytes.length;
-        expect(reqBytes, lessThan(uploadedWav));
+        const nativeWav = 48000 * 2 + 44;
         // ~1s at 16kHz mono PCM16 is ~32KB of samples; well under the native
         // ~96KB. Assert it is roughly a third (allow WAV-header slack).
-        expect(reqBytes, lessThan(uploadedWav ~/ 2));
+        expect(reqBytes, lessThan(nativeWav ~/ 2));
+        expect(reqBytes, greaterThan(nativeWav ~/ 4));
+        final uploaded = ByteData.sublistView(uploads.single.bytes);
+        expect(uploaded.getUint32(24, Endian.little), 16000);
         expect(r.recordingSegments.map((s) => s.text).toList(), ['hola']);
       },
     );

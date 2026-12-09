@@ -58,6 +58,7 @@ typedef TranscriptPublisher =
       required bool captureRefused,
       required bool drainComplete,
       String? langCode,
+      int? spokenMs,
     });
 
 /// Publishes this device's call-audio half, if it recorded one. See
@@ -102,6 +103,7 @@ typedef TranscriptContentBuilder =
       required bool captureRefused,
       required bool drainComplete,
       String? langCode,
+      int? spokenMs,
     });
 
 /// Supplies this device's whole-recording transcript segments when the
@@ -138,6 +140,12 @@ class CallRecord {
   /// construction of a record keeps working unchanged, and with it null the
   /// class behaves exactly as it did before the feature existed.
   final RecordingTranscriptSource? recordingSegments;
+
+  /// This device's speaking time from the same recording-based transcription
+  /// as [recordingSegments] (`CallAudioRecorder.recordingSpokenMs`), read only
+  /// when the half is published from the recording. The live half's comes
+  /// from [transcripts].
+  final int? Function()? recordingSpokenMs;
 
   /// Runs the whole-call transcriber (#8792) for this call once this device's
   /// OWN half has been published -- the "post own half first" step. Optional and
@@ -177,6 +185,14 @@ class CallRecord {
   final CallTranscriptSink transcripts;
   final String roomId;
 
+  /// The room the learner's words are credited under, when it is not [roomId]:
+  /// a call played as an activity credits them to the activity session, as
+  /// what is typed or said to the bot there is, so the session's progress
+  /// counts the call. Credited once either way; only the room on each use
+  /// changes. Null for an ordinary call, whose words stay with the direct
+  /// chat.
+  final String? creditRoomId;
+
   /// The card actually written to the timeline by THIS device, once it has
   /// been. Split from [_anchorId] deliberately: on the side that does not
   /// write, analytics still need an event to credit against, and folding both
@@ -207,9 +223,11 @@ class CallRecord {
     required this.analytics,
     required this.transcripts,
     required this.roomId,
+    this.creditRoomId,
     this.publishTranscript,
     this.publishCallAudio,
     this.recordingSegments,
+    this.recordingSpokenMs,
     this.backfillPeerTranscripts,
     this.prepareCallAudio,
     this.buildLiveTranscript,
@@ -498,6 +516,7 @@ class CallRecord {
             captureRefused: captureRefused,
             drainComplete: transcripts.drainComplete,
             langCode: transcripts.langCode,
+            spokenMs: transcripts.spokenMs,
           ),
           'freeze the live transcript half',
         );
@@ -655,7 +674,10 @@ class CallRecord {
     final language = transcripts.langCode;
     final uses = language == null
         ? const <OneConstructUse>[]
-        : transcripts.constructs(roomId: roomId, eventId: eventId);
+        : transcripts.constructs(
+            roomId: creditRoomId ?? roomId,
+            eventId: eventId,
+          );
 
     if (uses.isEmpty) {
       // Nothing was said that speech-to-text could read. The call is in the
@@ -766,6 +788,11 @@ class CallRecord {
     }
     final fromRecording = recorded.isNotEmpty;
     final segments = fromRecording ? recorded : transcripts.segments;
+    // Measured from whichever transcription the segments came from, never
+    // mixed: a half's speaking time describes the words it carries.
+    final spokenMs = fromRecording
+        ? recordingSpokenMs?.call()
+        : transcripts.spokenMs;
     // Nothing says how much of the call a recording covers: a dead tap or a call
     // moved to another device leaves a short one. So what the live chunks
     // declared stays declared, and a recording only ever adds itself, as one
@@ -806,6 +833,7 @@ class CallRecord {
         captureRefused: captureRefused,
         drainComplete: drainComplete,
         langCode: langCode,
+        spokenMs: spokenMs,
       );
       final attemptToken = AttemptToken();
       try {
@@ -1002,6 +1030,13 @@ class CallRecord {
   /// everything that reads or writes the field.
   static String? usableKey(String? key) =>
       key != null && key.isNotEmpty ? key : null;
+
+  /// Whether a card's content records a call nobody answered and nobody
+  /// turned down: a missed call. The same test as the missed-call push rule
+  /// (`answered` and `declined` both exactly false), so what notifies and what
+  /// shows as a missed call agree.
+  static bool isMissed(Map<String, Object?> content) =>
+      content['answered'] == false && content['declined'] == false;
 
   /// The usable call key a card's content carries, or null.
   ///
