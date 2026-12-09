@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-07 09:07:28.981292",
+    "@@last_modified": "2026-12-08 17:30:14.935370",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10094,17 +10094,6 @@
     "endActivityClaimFailed": "Nie udało nam się wysłać informacji o ukończeniu Twoich celów.",
     "emptyCoursePlan": "Ten kurs nie ma jeszcze żadnych aktywności",
     "practiceChooseAType": "Wybierz rodzaj ćwiczenia, aby rozpocząć",
-    "protectedRefusedMessagesOutside": "Twój nauczyciel wyłączył wiadomości spoza tego kursu.",
-    "protectedRefusedCallsOutside": "Twój nauczyciel wyłączył połączenia spoza tego kursu.",
-    "protectedRefusedCoursesOutside": "Twój nauczyciel wyłączył możliwość dołączania do innych kursów.",
-    "protectedRefusedMessages": "Twój nauczyciel wyłączył wiadomości.",
-    "protectedRefusedCalls": "Twój nauczyciel wyłączył połączenia.",
-    "protectedRefusedCourseChats": "Twój nauczyciel wyłączył czaty i sesje kursowe.",
-    "courseChatsTurnedOff": "Twój nauczyciel wyłączył czaty kursu. Pozostaną zablokowane, dopóki nauczyciel ich nie włączy albo nie ukończysz kursu.",
-    "protectedRefusedTheirMessages": "Nauczyciel tej osoby wyłączył wiadomości.",
-    "protectedRefusedTheirCalls": "Nauczyciel tej osoby wyłączył połączenia.",
-    "protectedRefusedTheirCourseChats": "Nauczyciel tej osoby wyłączył czaty i sesje kursowe.",
-    "protectedRefusedTheirCourses": "Nauczyciel tej osoby wyłączył możliwość dołączania do innych kursów.",
     "protectedUnavailable": "Ta funkcja jest obecnie niedostępna. Spróbuj ponownie później.",
     "protectedAskedToManage": "Twój nauczyciel poprosił o zarządzanie Twoim kontem w kursie {course}",
     "protectedDeclineLeaves": "Jeśli odrzucisz, opuścisz kurs {course}.",
@@ -10124,5 +10113,16 @@
     "seatInviteAppleApprovalNote": "Jeśli ukryjesz swój adres e-mail za pomocą Apple, Twój nauczyciel będzie musiał go zatwierdzić.",
     "seatInviteOtherEmailApprovalMessage": "Nadal dołączysz do kursu, ale Twój nauczyciel będzie musiał zatwierdzić ten adres.",
     "seatInviteUseInvitedEmail": "Użyj {email}",
-    "seatInviteContinueAnyway": "Kontynuuj mimo to"
+    "seatInviteContinueAnyway": "Kontynuuj mimo to",
+    "protectedRefusedMessagesOutside": "Wiadomości spoza tego kursu są wyłączone.",
+    "protectedRefusedCallsOutside": "Połączenia spoza tego kursu są wyłączone.",
+    "protectedRefusedCoursesOutside": "Dołączanie do innych kursów jest wyłączone.",
+    "protectedRefusedMessages": "Wiadomości są wyłączone.",
+    "protectedRefusedCalls": "Połączenia są wyłączone.",
+    "protectedRefusedCourseChats": "Czaty i sesje kursu są wyłączone.",
+    "courseChatsTurnedOff": "Czaty kursu są wyłączone. Są zablokowane, dopóki nie zostaną ponownie włączone lub nie ukończysz kursu.",
+    "protectedRefusedTheirMessages": "Wiadomości dla tej osoby są wyłączone.",
+    "protectedRefusedTheirCalls": "Połączenia dla tej osoby są wyłączone.",
+    "protectedRefusedTheirCourseChats": "Czaty i sesje kursu dla tej osoby są wyłączone.",
+    "protectedRefusedTheirCourses": "Dołączanie do innych kursów dla tej osoby jest wyłączone."
 }

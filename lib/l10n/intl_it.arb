@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-07 09:07:24.689787",
+    "@@last_modified": "2026-12-08 17:30:08.032951",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10082,17 +10082,6 @@
     "endActivityClaimFailed": "Non è stato possibile inviare il completamento dei tuoi obiettivi.",
     "emptyCoursePlan": "Questo corso non ha ancora attività",
     "practiceChooseAType": "Scegli un tipo di esercizio per iniziare",
-    "protectedRefusedMessagesOutside": "Il tuo insegnante ha disattivato i messaggi al di fuori di questo corso.",
-    "protectedRefusedCallsOutside": "Il tuo insegnante ha disattivato le chiamate al di fuori di questo corso.",
-    "protectedRefusedCoursesOutside": "Il tuo insegnante ha disattivato la possibilità di partecipare ad altri corsi.",
-    "protectedRefusedMessages": "Il tuo insegnante ha disattivato i messaggi.",
-    "protectedRefusedCalls": "Il tuo insegnante ha disattivato le chiamate.",
-    "protectedRefusedCourseChats": "Il tuo insegnante ha disattivato le chat e le sessioni del corso.",
-    "courseChatsTurnedOff": "Il tuo insegnante ha disattivato le chat del corso. Restano bloccate finché l'insegnante non le riattiva o non completi il corso.",
-    "protectedRefusedTheirMessages": "L'insegnante di questa persona ha disattivato i messaggi.",
-    "protectedRefusedTheirCalls": "L'insegnante di questa persona ha disattivato le chiamate.",
-    "protectedRefusedTheirCourseChats": "L'insegnante di questa persona ha disattivato le chat e le sessioni del corso.",
-    "protectedRefusedTheirCourses": "L'insegnante di questa persona ha disattivato la possibilità di partecipare ad altri corsi.",
     "protectedUnavailable": "Questo non è disponibile al momento, riprova più tardi.",
     "protectedAskedToManage": "Il tuo insegnante ha chiesto di gestire il tuo account in {course}",
     "protectedDeclineLeaves": "Se rifiuti, lascerai {course}.",
@@ -10112,5 +10101,16 @@
     "seatInviteAppleApprovalNote": "Se nascondi la tua email con Apple, il tuo insegnante dovrà approvarla.",
     "seatInviteOtherEmailApprovalMessage": "Ti unirai comunque al corso, ma il tuo insegnante dovrà approvare questo indirizzo.",
     "seatInviteUseInvitedEmail": "Usa {email}",
-    "seatInviteContinueAnyway": "Continua comunque"
+    "seatInviteContinueAnyway": "Continua comunque",
+    "protectedRefusedMessagesOutside": "I messaggi al di fuori di questo corso sono disattivati.",
+    "protectedRefusedCallsOutside": "Le chiamate al di fuori di questo corso sono disattivate.",
+    "protectedRefusedCoursesOutside": "L'iscrizione ad altri corsi è disattivata.",
+    "protectedRefusedMessages": "I messaggi sono disattivati.",
+    "protectedRefusedCalls": "Le chiamate sono disattivate.",
+    "protectedRefusedCourseChats": "Le chat e le sessioni del corso sono disattivate.",
+    "courseChatsTurnedOff": "Le chat del corso sono disattivate. Sono bloccate finché non vengono riattivate o non ti diplomi.",
+    "protectedRefusedTheirMessages": "I messaggi sono disattivati per questa persona.",
+    "protectedRefusedTheirCalls": "Le chiamate sono disattivate per questa persona.",
+    "protectedRefusedTheirCourseChats": "Le chat e le sessioni del corso sono disattivate per questa persona.",
+    "protectedRefusedTheirCourses": "L'iscrizione ad altri corsi è disattivata per questa persona."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-07 09:07:30.536807",
+    "@@last_modified": "2026-12-08 17:30:16.413455",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -10955,17 +10955,6 @@
     "endActivityClaimFailed": "Nismo mogli da pošaljemo da si završio/la svoje ciljeve.",
     "emptyCoursePlan": "Ovaj kurs još nema aktivnosti",
     "practiceChooseAType": "Izaberite vrstu vežbe za početak",
-    "protectedRefusedMessagesOutside": "Vaš nastavnik je isključio poruke van ovog kursa.",
-    "protectedRefusedCallsOutside": "Vaš nastavnik je isključio pozive van ovog kursa.",
-    "protectedRefusedCoursesOutside": "Vaš nastavnik je isključio pridruživanje drugim kursevima.",
-    "protectedRefusedMessages": "Vaš nastavnik je isključio poruke.",
-    "protectedRefusedCalls": "Vaš nastavnik je isključio pozive.",
-    "protectedRefusedCourseChats": "Vaš nastavnik je isključio ćaskanja i sesije kursa.",
-    "courseChatsTurnedOff": "Vaš nastavnik je isključio razgovore kursa. Zaključani su dok ih nastavnik ne uključi ili dok ne završite kurs.",
-    "protectedRefusedTheirMessages": "Nastavnik ove osobe je isključio poruke.",
-    "protectedRefusedTheirCalls": "Nastavnik ove osobe je isključio pozive.",
-    "protectedRefusedTheirCourseChats": "Nastavnik ove osobe je isključio ćaskanja i sesije kursa.",
-    "protectedRefusedTheirCourses": "Nastavnik ove osobe je isključio pridruživanje drugim kursevima.",
     "protectedUnavailable": "Ovo trenutno nije dostupno, pokušajte ponovo kasnije.",
     "protectedAskedToManage": "Vaš nastavnik je zatražio da upravlja vašim nalogom u {course}",
     "protectedDeclineLeaves": "Ako odbijete, napustićete {course}.",
@@ -10985,5 +10974,16 @@
     "seatInviteAppleApprovalNote": "Ako sakrijete svoju e-poštu pomoću Apple-a, vaš nastavnik će morati da je odobri.",
     "seatInviteOtherEmailApprovalMessage": "I dalje ćete se pridružiti kursu, ali vaš nastavnik će morati da odobri ovu adresu.",
     "seatInviteUseInvitedEmail": "Koristite {email}",
-    "seatInviteContinueAnyway": "Nastavi svejedno"
+    "seatInviteContinueAnyway": "Nastavi svejedno",
+    "protectedRefusedMessagesOutside": "Poruke van ovog kursa su isključene.",
+    "protectedRefusedCallsOutside": "Pozivi van ovog kursa su isključeni.",
+    "protectedRefusedCoursesOutside": "Pridruživanje drugim kursevima je isključeno.",
+    "protectedRefusedMessages": "Poruke su isključene.",
+    "protectedRefusedCalls": "Pozivi su isključeni.",
+    "protectedRefusedCourseChats": "Ćaskanja i sesije kursa su isključeni.",
+    "courseChatsTurnedOff": "Ćaskanja kursa su isključena. Zaključana su dok se ponovo ne uključe ili dok ne diplomirate.",
+    "protectedRefusedTheirMessages": "Poruke su isključene za ovu osobu.",
+    "protectedRefusedTheirCalls": "Pozivi su isključeni za ovu osobu.",
+    "protectedRefusedTheirCourseChats": "Ćaskanja i sesije kursa su isključeni za ovu osobu.",
+    "protectedRefusedTheirCourses": "Pridruživanje drugim kursevima je isključeno za ovu osobu."
 }

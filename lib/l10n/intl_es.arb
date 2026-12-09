@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-07 09:07:21.932449",
+    "@@last_modified": "2026-12-08 17:30:03.276677",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8250,17 +8250,6 @@
     "endActivityClaimFailed": "No pudimos enviar que terminaste tus metas.",
     "emptyCoursePlan": "Este curso aún no tiene actividades",
     "practiceChooseAType": "Elige un tipo de práctica para empezar",
-    "protectedRefusedMessagesOutside": "Tu profesor ha desactivado los mensajes fuera de este curso.",
-    "protectedRefusedCallsOutside": "Tu profesor ha desactivado las llamadas fuera de este curso.",
-    "protectedRefusedCoursesOutside": "Tu profesor ha desactivado la opción de unirse a otros cursos.",
-    "protectedRefusedMessages": "Tu profesor ha desactivado los mensajes.",
-    "protectedRefusedCalls": "Tu profesor ha desactivado las llamadas.",
-    "protectedRefusedCourseChats": "Tu profesor ha desactivado los chats y sesiones del curso.",
-    "courseChatsTurnedOff": "Tu profesor ha desactivado los chats del curso. Están bloqueados hasta que tu profesor los active o te gradúes.",
-    "protectedRefusedTheirMessages": "El profesor de esta persona ha desactivado los mensajes.",
-    "protectedRefusedTheirCalls": "El profesor de esta persona ha desactivado las llamadas.",
-    "protectedRefusedTheirCourseChats": "El profesor de esta persona ha desactivado los chats y sesiones del curso.",
-    "protectedRefusedTheirCourses": "El profesor de esta persona ha desactivado la opción de unirse a otros cursos.",
     "protectedUnavailable": "Esto no está disponible ahora mismo, inténtalo de nuevo más tarde.",
     "protectedAskedToManage": "Tu profesor pidió gestionar tu cuenta en {course}",
     "protectedDeclineLeaves": "Si rechazas, abandonarás {course}.",
@@ -8280,5 +8269,16 @@
     "seatInviteAppleApprovalNote": "Si ocultas tu correo electrónico con Apple, tu profesor deberá aprobarlo.",
     "seatInviteOtherEmailApprovalMessage": "Te unirás al curso igualmente, pero tu profesor deberá aprobar esta dirección.",
     "seatInviteUseInvitedEmail": "Usar {email}",
-    "seatInviteContinueAnyway": "Continuar de todos modos"
+    "seatInviteContinueAnyway": "Continuar de todos modos",
+    "protectedRefusedMessagesOutside": "Los mensajes fuera de este curso están desactivados.",
+    "protectedRefusedCallsOutside": "Las llamadas fuera de este curso están desactivadas.",
+    "protectedRefusedCoursesOutside": "Unirse a otros cursos está desactivado.",
+    "protectedRefusedMessages": "Los mensajes están desactivados.",
+    "protectedRefusedCalls": "Las llamadas están desactivadas.",
+    "protectedRefusedCourseChats": "Los chats y sesiones del curso están desactivados.",
+    "courseChatsTurnedOff": "Los chats del curso están desactivados. Permanecerán bloqueados hasta que se vuelvan a activar o te gradúes.",
+    "protectedRefusedTheirMessages": "Los mensajes están desactivados para esta persona.",
+    "protectedRefusedTheirCalls": "Las llamadas están desactivadas para esta persona.",
+    "protectedRefusedTheirCourseChats": "Los chats y sesiones del curso están desactivados para esta persona.",
+    "protectedRefusedTheirCourses": "Unirse a otros cursos está desactivado para esta persona."
 }

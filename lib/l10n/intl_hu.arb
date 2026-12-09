@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-07 09:07:24.014084",
+    "@@last_modified": "2026-12-08 17:30:06.503277",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10112,17 +10112,6 @@
     "endActivityClaimFailed": "Nem tudtuk elküldeni, hogy befejezted a céljaidat.",
     "emptyCoursePlan": "Ez a kurzus még nem tartalmaz tevékenységeket",
     "practiceChooseAType": "Válassz gyakorlási típust a kezdéshez",
-    "protectedRefusedMessagesOutside": "A tanárod kikapcsolta az üzeneteket ezen a kurzuson kívül.",
-    "protectedRefusedCallsOutside": "A tanárod kikapcsolta a hívásokat ezen a kurzuson kívül.",
-    "protectedRefusedCoursesOutside": "A tanárod kikapcsolta a más kurzusokhoz való csatlakozást.",
-    "protectedRefusedMessages": "A tanárod kikapcsolta az üzeneteket.",
-    "protectedRefusedCalls": "A tanárod kikapcsolta a hívásokat.",
-    "protectedRefusedCourseChats": "A tanárod kikapcsolta a kurzusbeszélgetéseket és a foglalkozásokat.",
-    "courseChatsTurnedOff": "A tanárod kikapcsolta a kurzus csevegéseit. Zárolva maradnak, amíg a tanárod be nem kapcsolja őket, vagy el nem végzed a kurzust.",
-    "protectedRefusedTheirMessages": "Ennek a személynek a tanára kikapcsolta az üzeneteket.",
-    "protectedRefusedTheirCalls": "Ennek a személynek a tanára kikapcsolta a hívásokat.",
-    "protectedRefusedTheirCourseChats": "Ennek a személynek a tanára kikapcsolta a kurzusbeszélgetéseket és a foglalkozásokat.",
-    "protectedRefusedTheirCourses": "Ennek a személynek a tanára kikapcsolta a más kurzusokhoz való csatlakozást.",
     "protectedUnavailable": "Ez most nem érhető el, próbáld újra később.",
     "protectedAskedToManage": "A tanárod kérte, hogy kezelhesse a fiókodat a(z) {course} kurzuson",
     "protectedDeclineLeaves": "Ha elutasítod, elhagyod a(z) {course} kurzust.",
@@ -10142,5 +10131,16 @@
     "seatInviteAppleApprovalNote": "Ha elrejti e-mail címét az Apple-lel, tanárának jóvá kell hagynia azt.",
     "seatInviteOtherEmailApprovalMessage": "Továbbra is csatlakozhat a kurzushoz, de tanárának jóvá kell hagynia ezt a címet.",
     "seatInviteUseInvitedEmail": "{email} használata",
-    "seatInviteContinueAnyway": "Folytatás"
+    "seatInviteContinueAnyway": "Folytatás",
+    "protectedRefusedMessagesOutside": "Az ezen a kurzuson kívüli üzenetek ki vannak kapcsolva.",
+    "protectedRefusedCallsOutside": "Az ezen a kurzuson kívüli hívások ki vannak kapcsolva.",
+    "protectedRefusedCoursesOutside": "Más kurzusokhoz való csatlakozás ki van kapcsolva.",
+    "protectedRefusedMessages": "Az üzenetek ki vannak kapcsolva.",
+    "protectedRefusedCalls": "A hívások ki vannak kapcsolva.",
+    "protectedRefusedCourseChats": "A kurzusbeszélgetések és -foglalkozások ki vannak kapcsolva.",
+    "courseChatsTurnedOff": "A kurzusbeszélgetések ki vannak kapcsolva. Zárolva maradnak, amíg újra be nem kapcsolják őket, vagy amíg le nem diplomázol.",
+    "protectedRefusedTheirMessages": "Az üzenetek ki vannak kapcsolva ennél a személynél.",
+    "protectedRefusedTheirCalls": "A hívások ki vannak kapcsolva ennél a személynél.",
+    "protectedRefusedTheirCourseChats": "A kurzusbeszélgetések és -foglalkozások ki vannak kapcsolva ennél a személynél.",
+    "protectedRefusedTheirCourses": "Más kurzusokhoz való csatlakozás ki van kapcsolva ennél a személynél."
 }

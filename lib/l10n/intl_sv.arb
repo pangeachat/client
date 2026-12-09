@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-07 09:07:31.229851",
+    "@@last_modified": "2026-12-08 17:30:17.555852",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10524,17 +10524,6 @@
     "endActivityClaimFailed": "Vi kunde inte skicka att du klarade dina mål.",
     "emptyCoursePlan": "Den här kursen har inga aktiviteter än",
     "practiceChooseAType": "Välj en övningstyp att börja med",
-    "protectedRefusedMessagesOutside": "Din lärare har stängt av meddelanden utanför den här kursen.",
-    "protectedRefusedCallsOutside": "Din lärare har stängt av samtal utanför den här kursen.",
-    "protectedRefusedCoursesOutside": "Din lärare har stängt av möjligheten att gå med i andra kurser.",
-    "protectedRefusedMessages": "Din lärare har stängt av meddelanden.",
-    "protectedRefusedCalls": "Din lärare har stängt av samtal.",
-    "protectedRefusedCourseChats": "Din lärare har stängt av kurschattar och sessioner.",
-    "courseChatsTurnedOff": "Din lärare har stängt av kurschattarna. De är låsta tills din lärare slår på dem igen eller du slutför kursen.",
-    "protectedRefusedTheirMessages": "Den här personens lärare har stängt av meddelanden.",
-    "protectedRefusedTheirCalls": "Den här personens lärare har stängt av samtal.",
-    "protectedRefusedTheirCourseChats": "Den här personens lärare har stängt av kurschattar och sessioner.",
-    "protectedRefusedTheirCourses": "Den här personens lärare har stängt av möjligheten att gå med i andra kurser.",
     "protectedUnavailable": "Det här är inte tillgängligt just nu, försök igen senare.",
     "protectedAskedToManage": "Din lärare bad om att få hantera ditt konto i {course}",
     "protectedDeclineLeaves": "Om du tackar nej lämnar du {course}.",
@@ -10554,5 +10543,16 @@
     "seatInviteAppleApprovalNote": "Om du döljer din e-post med Apple måste din lärare godkänna den.",
     "seatInviteOtherEmailApprovalMessage": "Du kommer fortfarande att gå med i kursen, men din lärare måste godkänna den här adressen.",
     "seatInviteUseInvitedEmail": "Använd {email}",
-    "seatInviteContinueAnyway": "Fortsätt ändå"
+    "seatInviteContinueAnyway": "Fortsätt ändå",
+    "protectedRefusedMessagesOutside": "Meddelanden utanför den här kursen är avstängda.",
+    "protectedRefusedCallsOutside": "Samtal utanför den här kursen är avstängda.",
+    "protectedRefusedCoursesOutside": "Att gå med i andra kurser är avstängt.",
+    "protectedRefusedMessages": "Meddelanden är avstängda.",
+    "protectedRefusedCalls": "Samtal är avstängda.",
+    "protectedRefusedCourseChats": "Kurschattar och sessioner är avstängda.",
+    "courseChatsTurnedOff": "Kurschattar är avstängda. De är låsta tills de slås på igen eller du tar examen.",
+    "protectedRefusedTheirMessages": "Meddelanden är avstängda för den här personen.",
+    "protectedRefusedTheirCalls": "Samtal är avstängda för den här personen.",
+    "protectedRefusedTheirCourseChats": "Kurschattar och sessioner är avstängda för den här personen.",
+    "protectedRefusedTheirCourses": "Att gå med i andra kurser är avstängt för den här personen."
 }
