@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-08 17:30:06.152542",
+    "@@last_modified": "2026-12-09 10:23:42.080084",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -9295,28 +9295,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Alati za izgovor",
-    "audioTranscription": "AI transkripcija zvuka",
-    "visualLearnerSupport": "Podrška za vizualne učenike",
-    "instantWritingTranslation": "Instantna prijevod pisanja",
     "personalizedPracticeExercises": "Personalizirane vježbe",
     "vocabularyFlashcards": "Rječničke kartice",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10472,5 +10452,52 @@
     "protectedRefusedTheirMessages": "Poruke su isključene za ovu osobu.",
     "protectedRefusedTheirCalls": "Pozivi su isključeni za ovu osobu.",
     "protectedRefusedTheirCourseChats": "Razgovori i sesije tečaja su isključeni za ovu osobu.",
-    "protectedRefusedTheirCourses": "Pridruživanje drugim tečajevima je isključeno za ovu osobu."
+    "protectedRefusedTheirCourses": "Pridruživanje drugim tečajevima je isključeno za ovu osobu.",
+    "callTranscriptReasonNotCarrier": "Poziv {name} snimljen je na drugom uređaju, ne na ovom, tako da s ovog uređaja nema transkripta.",
+    "callTranscriptReasonTapFailed": "Uređaj {name} nije mogao snimiti vlastiti zvuk tijekom ovog poziva, tako da ništa što su rekli nije transkribirano.",
+    "callTranscriptReasonTapFailedPartial": "Uređaj {name} prestao je snimati vlastiti zvuk usred poziva, tako da ostatak onoga što su rekli nedostaje.",
+    "callTranscriptReasonRecoveredPartial": "Aplikacija se zatvorila na uređaju {name} tijekom poziva. Ovdje je samo ono što je spremljeno prije nego što se zatvorila.",
+    "playLevelTitle": "Kako želite igrati?",
+    "playLevelEasy": "Lako",
+    "playLevelMedium": "Srednje",
+    "playLevelHard": "Teško",
+    "activityCallFull": "Ova aktivnost je već puna, tako da je poziv odbijen.",
+    "activityCallJoinFailed": "Aktivnost za ovaj poziv nije se mogla otvoriti, tako da je poziv odbijen.",
+    "activityCallIncoming": "Aktivnost: {title}",
+    "activityCallRecordingNotice": "Ovaj poziv je transkribiran i spremljen u aktivnosti. Svi u aktivnosti, uključujući učitelje, mogu ga pročitati i poslušati.",
+    "activityCallSaving": "Spremanje poziva i provjera vaših ciljeva",
+    "activityCallStillSaving": "Vaš poziv se još uvijek sprema. Možete otići; završit će sam od sebe.",
+    "activityCallPartner": "Poziv",
+    "activityCallAgain": "Nazovi ponovno",
+    "activityCallAFriend": "Nazovi prijatelja",
+    "activityCallImDone": "Gotov sam",
+    "activityCallPangeaBot": "Nazovi Pangea Bota",
+    "botCallSayHello": "Recite zdravo za početak",
+    "botCallShowCaptions": "Titlovi",
+    "botCallHideCaptions": "Sakrij titlove",
+    "botCallRepeat": "Ponovi to",
+    "botCallRepeatTooltip": "Pangea Bot ponavlja svoju posljednju rečenicu, sporije",
+    "botCallHint": "Savjet",
+    "botCallHintTooltip": "Prikaži rečenicu koju biste mogli reći sljedeću",
+    "botCallHintHeading": "Mogli biste reći",
+    "activityCallCoursemates": "Kolege s tečaja",
+    "callTimeLeft": "Preostalo {time}",
+    "botCallDailyCap": "Iskoristili ste današnja 3 poziva bota. Pokušajte ponovno sutra ili nazovite prijatelja.",
+    "botCallNotThisActivity": "Ova aktivnost se ne može igrati s botom.",
+    "botCallUnavailable": "Bot trenutno ne može primati pozive. Pokušajte ponovno uskoro.",
+    "activityCallNotScoredTitle": "Vaš govor neće biti ocijenjen",
+    "activityCallNotScoredMessage": "Ocjenjivanje onoga što kažete u pozivu zahtijeva Pro. I dalje možete zvati i igrati.",
+    "activityCallAnyway": "Ipak nazovi",
+    "activityCallNotReachable": "Još ih se ne može nazvati. Pokušajte ponovno kada otvore aplikaciju.",
+    "activityCallNoFriends": "Još nema kontakata za pozivanje. Prvo započnite razgovor s nekim.",
+    "playLevelEasyDescription": "Tekstualne i glasovne poruke s prijevodom, gramatikom i pomoći za riječi.",
+    "playLevelMediumDescription": "Tekstualne i glasovne poruke samo s pomoći za riječi.",
+    "playLevelHardDescription": "Glasovni pozivi u stvarnom vremenu.",
+    "tutorialSequenceTitlePlayLevels": "Odabir razine",
+    "tutorialPlayLevels": "Zaradite više XP-a na višim razinama težine.",
+    "proFeatureListening": "Vježba slušanja i vodiči za izgovor",
+    "proFeatureSpeaking": "Autentična vježba govora",
+    "proFeatureVoiceCalls": "Glasovni pozivi s umjetnom inteligencijom u stvarnom vremenu",
+    "proFeatureTranslationGrammar": "Interaktivni prijevod i pomoć s gramatikom",
+    "leaveThisActivity": "Napustiti ovu aktivnost?"
 }

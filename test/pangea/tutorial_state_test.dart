@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/tutorials/tutorial_copy.dart';
 import 'package:fluffychat/features/tutorials/tutorial_enum.dart';
 import 'package:fluffychat/features/tutorials/tutorial_model.dart';
@@ -459,6 +460,7 @@ void main() {
           TutorialEnum.appTour: 6,
           TutorialEnum.openSessions: 1,
           TutorialEnum.activityRoles: 1,
+          TutorialEnum.playLevels: 4,
         },
       );
     });
@@ -736,6 +738,7 @@ void main() {
         'seen, and best usability wins there', () {
       for (final tutorial in [
         TutorialEnum.openSessions,
+        TutorialEnum.playLevels,
         TutorialEnum.coursePlan,
         TutorialEnum.readingAssistance,
         TutorialEnum.selectModeButtons,
@@ -792,6 +795,16 @@ void main() {
         expect(tutorial.isOrientation, isTrue, reason: '$tutorial');
         expect(tutorial.stepCount, 1, reason: '$tutorial');
       }
+    });
+
+    test('the level tutorial is free orientation: one card for all the '
+        'levels, then one per level in the order the tiles sit', () {
+      expect(TutorialEnum.playLevels.isOrientation, isTrue);
+      expect(TutorialEnum.playLevels.stepCount, PlayLevel.values.length + 1);
+      expect(
+        TutorialSequenceKind.of(TutorialSequences.playLevelsSequence),
+        TutorialSequenceKind.playLevels,
+      );
     });
 
     test('activeSequenceKind survives the seen-filter dropping a tutorial — '

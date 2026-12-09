@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:async/async.dart';
 import 'package:matrix/matrix.dart' hide Result;
 
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/journey_checklist/journey_moments.dart';
 import 'package:fluffychat/features/subscription/enums/subscription_paywall_status_enum.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -241,6 +242,15 @@ class Choreographer extends ChangeNotifier {
 
   Future<void> requestWritingAssistance({bool manual = false}) async {
     if (assistanceState != AssistanceStateEnum.notFetched) return;
+
+    // The one place a check is requested — by the typing pause, the ring and
+    // the send — so a session played without help runs none. Callers that
+    // were sending go on to send.
+    if (!room.playLevel.writingAssistanceOn) {
+      Logs().d("Writing assistance is off in a ${room.playLevel.name} session");
+      return;
+    }
+
     final SubscriptionPaywallStatus canSendStatus =
         MatrixState.pangeaController.subscriptionController.paywallStatus;
 

@@ -62,6 +62,7 @@ class LargeMarkersLayer {
                       played: played,
                       xpEarned: snap.xpEarned,
                       pinged: snap.pinged,
+                      playLevel: snap.playLevel,
                       understaffed: snap.understaffed,
                       isFocused: card.activityId == focusedId,
                       onTap: () => onTap(card),

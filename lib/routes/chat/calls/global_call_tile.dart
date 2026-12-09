@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/themes.dart';
+import 'package:fluffychat/features/bot_call/bot_call_session.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/routes/chat/calls/call_panel.dart';
-import 'package:fluffychat/routes/chat/calls/call_session.dart';
+import 'package:fluffychat/routes/chat/calls/shell_call.dart';
 import 'package:fluffychat/widgets/fluffy_chat_app.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -28,7 +29,9 @@ class GlobalCallTile extends StatelessWidget {
       valueListenable: matrix.activeCall,
       builder: (context, session, _) {
         final content = child ?? const SizedBox.shrink();
-        if (session == null) return content;
+        // A call with Pangea Bot when no friend call is up (one call at a
+        // time, whichever kind): the same tile, returning to its session.
+        if (session == null) return BotCallFloatingTile(child: content);
         return Stack(
           children: [
             content,
@@ -61,7 +64,10 @@ class GlobalCallTile extends StatelessWidget {
                         constraints: const BoxConstraints(maxWidth: 460),
                         child: CallMiniTile(
                           session: session,
-                          onOpen: () => _openCall(context, session),
+                          onOpen: () => GlobalCallTile.openCall(
+                            context,
+                            CallSessionShell(session),
+                          ),
                         ),
                       ),
                     ),
@@ -85,7 +91,26 @@ class GlobalCallTile extends StatelessWidget {
   /// the route. This tile only renders while the session is NOT fullscreen
   /// (the fullscreen branch returns above it), so the toggle here is always
   /// off-to-on.
-  void _openCall(BuildContext context, CallSession session) {
+  /// Where the floating tile sits over the app.
+  static Widget place(BuildContext context, Widget tile) {
+    final wide = FluffyThemes.isColumnMode(context);
+    return Positioned(
+      top: 8,
+      left: wide ? FluffyThemes.columnWidth : 8,
+      right: 8,
+      child: SafeArea(
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 460),
+            child: tile,
+          ),
+        ),
+      ),
+    );
+  }
+
+  static void openCall(BuildContext context, ShellCall session) {
     session.expand();
     if (!identical(session.room.client, Matrix.of(context).client)) {
       // Not a toggle: two taps arriving before this tile rebuilds would turn
@@ -96,6 +121,45 @@ class GlobalCallTile extends StatelessWidget {
     }
     final router = FluffyChatApp.router;
     final uri = router.routeInformationProvider.value.uri;
-    router.go(WorkspaceNav.openRoomById(uri, session.room.id));
+    // #Pangea
+    // Back to the call's one home: its activity when it is played for one.
+    router.go(WorkspaceNav.openRoomById(uri, session.homeRoomId));
+    // Pangea#
   }
+}
+
+/// The floating tile for a live call with Pangea Bot while its session screen
+/// is not showing it: the friend call's own tile, returning to the session.
+class BotCallFloatingTile extends StatelessWidget {
+  final Widget child;
+
+  const BotCallFloatingTile({required this.child, super.key});
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<BotCallSession?>(
+    valueListenable: BotCallSession.active,
+    builder: (context, bot, _) {
+      if (bot == null) return child;
+      return Stack(
+        children: [
+          child,
+          ListenableBuilder(
+            listenable: bot,
+            builder: (context, _) {
+              if (bot.isOver || bot.hasPresenter) {
+                return const SizedBox.shrink();
+              }
+              return GlobalCallTile.place(
+                context,
+                CallMiniTile.shell(
+                  call: bot,
+                  onOpen: () => GlobalCallTile.openCall(context, bot),
+                ),
+              );
+            },
+          ),
+        ],
+      );
+    },
+  );
 }

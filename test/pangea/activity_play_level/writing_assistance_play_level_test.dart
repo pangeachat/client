@@ -1,0 +1,187 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:matrix/matrix.dart' hide Profile;
+
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
+import 'package:fluffychat/routes/chat/choreographer/choreographer.dart';
+import 'package:fluffychat/routes/chat/choreographer/writing_assistance_ring_gate.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/widgets/matrix.dart';
+import '../get_test_client.dart';
+import 'ready_pangea_controller.dart';
+
+/// Writing assistance does not run in a Medium or Hard session and its ring
+/// is not built there; in an Easy session both work as they always did.
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  late Client client;
+
+  setUpAll(() {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(const MethodChannel('flutter_tts'), (
+          call,
+        ) async {
+          return call.method.startsWith('get') ? [] : 1;
+        });
+  });
+
+  setUp(() async {
+    client = await getTestClient(
+      importantStateEvents: {PangeaEventTypes.activityPlan},
+    );
+    MatrixState.pangeaController = ReadyPangeaController(
+      client,
+      loggedIn: false,
+    );
+  });
+  tearDown(() => client.dispose());
+
+  var roomCount = 0;
+
+  /// A joined room whose plan reference carries [level], or none.
+  Future<Room> room(PlayLevel? level) async {
+    final roomId = '!wa${roomCount++}:fakeServer.notExisting';
+    await client.handleSync(
+      SyncUpdate(
+        nextBatch: 'wa-$roomId',
+        rooms: RoomsUpdate(
+          join: {
+            roomId: JoinedRoomUpdate(
+              state: [
+                MatrixEvent(
+                  type: PangeaEventTypes.activityPlan,
+                  content: {
+                    'activity_id': 'act-1',
+                    'play_level': ?level?.value,
+                  },
+                  stateKey: '',
+                  senderId: client.userID!,
+                  eventId: '\$plan-$roomId',
+                  originServerTs: DateTime.now(),
+                ),
+              ],
+            ),
+          },
+        ),
+      ),
+    );
+    return client.getRoomById(roomId)!;
+  }
+
+  /// A choreographer for [room] holding text a check would be asked about.
+  /// Its orchestrator reads the room's timeline on construction; waiting that
+  /// read out keeps it from outliving the client.
+  Future<Choreographer> choreographerFor(Room room) async {
+    final choreographer = Choreographer(inputFocus: FocusNode(), room: room);
+    addTearDown(choreographer.dispose);
+    await room.getTimeline();
+    // Text set all at once reads as a paste, which does not start the typing
+    // pause's timer.
+    choreographer.textController.text = 'hola me llamo ana';
+    return choreographer;
+  }
+
+  /// Whether a check was started by [request]: a started check turns the
+  /// choreographer's fetching flag on. The request itself then ends in the
+  /// test client's failure to reach the server, which is no concern here.
+  Future<bool> startsACheck(
+    Choreographer choreographer,
+    Future<void> Function(Choreographer) request,
+  ) async {
+    var started = false;
+    choreographer.isFetching.addListener(() {
+      if (choreographer.isFetching.value) started = true;
+    });
+    await request(choreographer);
+    return started;
+  }
+
+  group('Choreographer.requestWritingAssistance', () {
+    testWidgets('runs a check in an easy session (the test setup does reach '
+        'the check)', (tester) async {
+      await tester.runAsync(() async {
+        final c = await choreographerFor(await room(PlayLevel.easy));
+        expect(
+          await startsACheck(
+            c,
+            (c) => c.requestWritingAssistance(manual: true),
+          ),
+          isTrue,
+        );
+      });
+    });
+
+    testWidgets('runs a check in a room with no play_level (a session made '
+        'before the choice existed)', (tester) async {
+      await tester.runAsync(() async {
+        final c = await choreographerFor(await room(null));
+        expect(
+          await startsACheck(
+            c,
+            (c) => c.requestWritingAssistance(manual: true),
+          ),
+          isTrue,
+        );
+      });
+    });
+
+    for (final level in [PlayLevel.medium, PlayLevel.hard]) {
+      testWidgets('runs no check in a ${level.name} session, whether asked '
+          'by the ring or by the typing pause', (tester) async {
+        await tester.runAsync(() async {
+          final c = await choreographerFor(await room(level));
+          expect(
+            await startsACheck(
+              c,
+              (c) => c.requestWritingAssistance(manual: true),
+            ),
+            isFalse,
+          );
+          expect(
+            await startsACheck(c, (c) => c.requestWritingAssistance()),
+            isFalse,
+          );
+        });
+      });
+    }
+  });
+
+  group('WritingAssistanceRingGate', () {
+    Future<void> pump(WidgetTester tester, Room room) async {
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: WritingAssistanceRingGate(
+            room: room,
+            builder: (_) => const Text('ring'),
+          ),
+        ),
+      );
+    }
+
+    testWidgets('builds the ring in an easy session', (tester) async {
+      await pump(
+        tester,
+        await tester.runAsync(() => room(PlayLevel.easy)) as Room,
+      );
+      expect(find.text('ring'), findsOneWidget);
+    });
+
+    testWidgets('builds the ring in a room with no play_level', (tester) async {
+      await pump(tester, await tester.runAsync(() => room(null)) as Room);
+      expect(find.text('ring'), findsOneWidget);
+    });
+
+    for (final level in [PlayLevel.medium, PlayLevel.hard]) {
+      testWidgets('does not build the ring in a ${level.name} session', (
+        tester,
+      ) async {
+        await pump(tester, await tester.runAsync(() => room(level)) as Room);
+        expect(find.text('ring'), findsNothing);
+      });
+    }
+  });
+}

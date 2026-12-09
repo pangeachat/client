@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-08 17:30:15.382206",
+    "@@last_modified": "2026-12-09 10:23:45.166872",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -9591,28 +9591,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Instrumente de pronunție",
-    "audioTranscription": "Transcriere audio AI",
-    "visualLearnerSupport": "Suport pentru învățarea vizuală",
-    "instantWritingTranslation": "Traducere instantanee a scrisului",
     "personalizedPracticeExercises": "Exerciții de practică personalizate",
     "vocabularyFlashcards": "Carduri de vocabular",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10768,5 +10748,52 @@
     "protectedRefusedTheirMessages": "Mesajele sunt dezactivate pentru această persoană.",
     "protectedRefusedTheirCalls": "Apelurile sunt dezactivate pentru această persoană.",
     "protectedRefusedTheirCourseChats": "Chat-urile și sesiunile de curs sunt dezactivate pentru această persoană.",
-    "protectedRefusedTheirCourses": "Înscrierea la alte cursuri este dezactivată pentru această persoană."
+    "protectedRefusedTheirCourses": "Înscrierea la alte cursuri este dezactivată pentru această persoană.",
+    "callTranscriptReasonNotCarrier": "Apelul lui {name} a fost înregistrat pe un alt dispozitiv al său, nu pe acesta, așa că nu a fost generată nicio transcriere de pe acest dispozitiv.",
+    "callTranscriptReasonTapFailed": "Dispozitivul lui {name} nu a putut înregistra propriul audio în timpul acestui apel, așa că nimic din ce a spus nu a fost transcris.",
+    "callTranscriptReasonTapFailedPartial": "Dispozitivul lui {name} a oprit înregistrarea propriului audio la jumătatea apelului, așa că restul a ceea ce a spus lipsește.",
+    "callTranscriptReasonRecoveredPartial": "Aplicația s-a închis pe dispozitivul lui {name} în timpul apelului. Doar ce a fost salvat înainte de închidere este aici.",
+    "playLevelTitle": "Cum vrei să te joci?",
+    "playLevelEasy": "Ușor",
+    "playLevelMedium": "Mediu",
+    "playLevelHard": "Dificil",
+    "activityCallFull": "Această activitate este deja plină, așa că apelul a fost refuzat.",
+    "activityCallJoinFailed": "Activitatea pentru acest apel nu a putut fi deschisă, așa că apelul a fost refuzat.",
+    "activityCallIncoming": "Activitate: {title}",
+    "activityCallRecordingNotice": "Acest apel este transcris și salvat în activitate. Toți participanții la activitate, inclusiv profesorii, îl pot citi și asculta.",
+    "activityCallSaving": "Se salvează apelul și se verifică obiectivele",
+    "activityCallStillSaving": "Apelul tău este încă în curs de salvare. Poți pleca; se va finaliza singur.",
+    "activityCallPartner": "Apel",
+    "activityCallAgain": "Sună din nou",
+    "activityCallAFriend": "Sună un prieten",
+    "activityCallImDone": "Am terminat",
+    "activityCallPangeaBot": "Sună Pangea Bot",
+    "botCallSayHello": "Spune „Bună” pentru a începe",
+    "botCallShowCaptions": "Subtitrări",
+    "botCallHideCaptions": "Ascunde subtitrările",
+    "botCallRepeat": "Repetă asta",
+    "botCallRepeatTooltip": "Pangea Bot repetă ultima sa replică, mai lent",
+    "botCallHint": "Sugestie",
+    "botCallHintTooltip": "Arată o propoziție pe care ai putea-o spune în continuare",
+    "botCallHintHeading": "Ai putea spune",
+    "activityCallCoursemates": "Colegi de curs",
+    "callTimeLeft": "Mai sunt {time}",
+    "botCallDailyCap": "Ai folosit cele 3 apeluri bot de astăzi. Încearcă din nou mâine sau sună un prieten.",
+    "botCallNotThisActivity": "Această activitate nu poate fi jucată cu botul.",
+    "botCallUnavailable": "Botul nu poate prelua apeluri chiar acum. Încearcă din nou în curând.",
+    "activityCallNotScoredTitle": "Discursul tău nu va fi punctat",
+    "activityCallNotScoredMessage": "Punctarea a ceea ce spui într-un apel necesită Pro. Poți totuși să suni și să te joci.",
+    "activityCallAnyway": "Sună oricum",
+    "activityCallNotReachable": "Nu pot fi apelați încă. Încearcă din nou după ce deschid aplicația.",
+    "activityCallNoFriends": "Nu ai încă contacte de apelat. Începe mai întâi o conversație cu cineva.",
+    "playLevelEasyDescription": "Mesaje text și vocale cu traducere, gramatică și ajutor pentru cuvinte.",
+    "playLevelMediumDescription": "Mesaje text și vocale doar cu ajutor pentru cuvinte.",
+    "playLevelHardDescription": "Apeluri vocale în timp real.",
+    "tutorialSequenceTitlePlayLevels": "Alegerea unui nivel",
+    "tutorialPlayLevels": "Câștigă mai mult XP la niveluri de dificultate mai ridicate.",
+    "proFeatureListening": "Exerciții de ascultare și ghiduri de pronunție",
+    "proFeatureSpeaking": "Exerciții autentice de vorbire",
+    "proFeatureVoiceCalls": "Apeluri vocale AI în timp real",
+    "proFeatureTranslationGrammar": "Traducere interactivă și ajutor gramatical",
+    "leaveThisActivity": "Părăsești această activitate?"
 }

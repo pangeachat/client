@@ -28,7 +28,10 @@ class DosageAudioEvent {
   /// Client-minted opaque UUIDv4. This is the idempotency key: the ingest table
   /// is `PRIMARY KEY (sender_mxid, playback_id)` with `ON CONFLICT DO NOTHING`,
   /// which is what makes the retry buffer safe by construction. It is NOT a
-  /// Matrix event id and must never be derived from one.
+  /// Matrix event id and never carries one. The one exception to a random id
+  /// is a friend call's listening, credited from the partner's call copy:
+  /// its id is a one-way hash of that copy's event id, so crediting the same
+  /// copy twice keeps one row (`DosageSignalIdentity.uuidV4From`).
   final String playbackId;
 
   /// The room the playback happened in, or null when the surface has none.

@@ -3532,7 +3532,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-08 17:30:04.727992",
+    "@@last_modified": "2026-12-09 10:23:41.498145",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -8873,28 +8873,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Uirlisí fuaime",
-    "audioTranscription": "Trascríobhadh fuaime AI",
-    "visualLearnerSupport": "Tacaíocht do learners amhairc",
-    "instantWritingTranslation": "Aistriúchán scríbhneoireachta láithreach",
     "personalizedPracticeExercises": "Cleachtaí cleachtais pearsanta",
     "vocabularyFlashcards": "Cártaí cuimhneachta foclóra",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10050,5 +10030,52 @@
     "protectedRefusedTheirMessages": "Tá teachtaireachtaí múchta don duine seo.",
     "protectedRefusedTheirCalls": "Tá glaonna múchta don duine seo.",
     "protectedRefusedTheirCourseChats": "Tá comhráite agus seisiúin cúrsa múchta don duine seo.",
-    "protectedRefusedTheirCourses": "Tá sé múchta don duine seo dul isteach i gcúrsaí eile."
+    "protectedRefusedTheirCourses": "Tá sé múchta don duine seo dul isteach i gcúrsaí eile.",
+    "callTranscriptReasonNotCarrier": "Taifeadadh glao {name} ar ghléas eile dá gcuid, ní ar an gceann seo, mar sin níor tháinig aon tras-scríbhinn ón ngléas seo.",
+    "callTranscriptReasonTapFailed": "Níorbh fhéidir le gléas {name} a fhuaim féin a thaifeadadh le linn an ghlao seo, mar sin níor tras-scríobhadh aon rud a dúirt siad.",
+    "callTranscriptReasonTapFailedPartial": "Stop gléas {name} a fhuaim féin a thaifeadadh le linn an ghlao, mar sin tá an chuid eile dá ndúirt siad in easnamh.",
+    "callTranscriptReasonRecoveredPartial": "Dhún an aip ar ghléas {name} le linn an ghlao. Níl anseo ach an méid a sábháladh sular dhún sé.",
+    "playLevelTitle": "Conas is mian leat imirt?",
+    "playLevelEasy": "Éasca",
+    "playLevelMedium": "Meánach",
+    "playLevelHard": "Deacair",
+    "activityCallFull": "Tá an ghníomhaíocht seo lán cheana féin, mar sin diúltaíodh don ghlao.",
+    "activityCallJoinFailed": "Níorbh fhéidir an ghníomhaíocht don ghlao seo a oscailt, mar sin diúltaíodh don ghlao.",
+    "activityCallIncoming": "Gníomhaíocht: {title}",
+    "activityCallRecordingNotice": "Déantar an glao seo a thras-scríobh agus a shábháil sa ghníomhaíocht. Is féidir le gach duine sa ghníomhaíocht, múinteoirí san áireamh, é a léamh agus éisteacht leis.",
+    "activityCallSaving": "Ag sábháil do ghlao agus ag seiceáil do spriocanna",
+    "activityCallStillSaving": "Tá do ghlao fós á shábháil. Is féidir leat imeacht; críochnóidh sé leis féin.",
+    "activityCallPartner": "Glao",
+    "activityCallAgain": "Glaoigh arís",
+    "activityCallAFriend": "Glaoigh ar chara",
+    "activityCallImDone": "Táim críochnaithe",
+    "activityCallPangeaBot": "Glaoigh ar Pangea Bot",
+    "botCallSayHello": "Abair Dia duit chun tús a chur leis",
+    "botCallShowCaptions": "Fotheidil",
+    "botCallHideCaptions": "Folaigh fotheidil",
+    "botCallRepeat": "Abair sin arís",
+    "botCallRepeatTooltip": "Deir Pangea Bot a líne dheireanach arís, níos moille",
+    "botCallHint": "Leid",
+    "botCallHintTooltip": "Taispeáin abairt a d'fhéadfá a rá ina dhiaidh sin",
+    "botCallHintHeading": "D'fhéadfá a rá",
+    "activityCallCoursemates": "Comhghleacaithe Cúrsa",
+    "callTimeLeft": "{time} fágtha",
+    "botCallDailyCap": "Tá na 3 ghlao róbait atá agat inniu úsáidte agat. Bain triail eile as amárach, nó glaoigh ar chara.",
+    "botCallNotThisActivity": "Ní féidir an ghníomhaíocht seo a imirt leis an róbat.",
+    "botCallUnavailable": "Ní féidir leis an róbat glaonna a ghlacadh faoi láthair. Bain triail eile as go luath.",
+    "activityCallNotScoredTitle": "Ní scórálfar do chuid cainte",
+    "activityCallNotScoredMessage": "Teastaíonn Pro chun an méid a deir tú ar ghlao a scóráil. Is féidir leat glaoch agus imirt fós.",
+    "activityCallAnyway": "Glaoigh ar aon nós",
+    "activityCallNotReachable": "Ní féidir glaoch orthu fós. Bain triail eile as nuair a osclaíonn siad an aip.",
+    "activityCallNoFriends": "Níl aon teagmhálacha le glaoch orthu fós. Tosaigh comhrá le duine éigin ar dtús.",
+    "playLevelEasyDescription": "Teachtaireachtaí téacs agus guth le haistriú, gramadach, agus cabhair focal.",
+    "playLevelMediumDescription": "Teachtaireachtaí téacs agus guth le cabhair focal amháin.",
+    "playLevelHardDescription": "Glaonna gutha fíor-ama.",
+    "tutorialSequenceTitlePlayLevels": "Leibhéal a roghnú",
+    "tutorialPlayLevels": "Tuilleamh níos mó XP ag leibhéil deacrachta níos airde.",
+    "proFeatureListening": "Cleachtadh éisteachta agus treoracha fuaimnithe",
+    "proFeatureSpeaking": "Cleachtadh cainte barántúil",
+    "proFeatureVoiceCalls": "Glaonna gutha AI fíor-ama",
+    "proFeatureTranslationGrammar": "Aistriúchán idirghníomhach agus cabhair ghramadaí",
+    "leaveThisActivity": "An bhfuil tú ag iarraidh an ghníomhaíocht seo a fhágáil?"
 }

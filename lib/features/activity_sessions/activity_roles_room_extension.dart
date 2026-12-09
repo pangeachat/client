@@ -12,6 +12,7 @@ import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_filled_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/discussions/discussion_seat_room_extension.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
@@ -333,7 +334,18 @@ extension ActivityRolesRoomExtension on Room {
         plan.roles.length;
   }
 
+  /// In a session played by call (Hard) only the bot writes a seat's finish,
+  /// on the learner's finish request (activities-by-call contract, section
+  /// 4): two phones rewriting the one roles event lose each other's writes
+  /// (#8258). Every client-side finish write refuses there.
+  void _refuseFinishWriteWhenPlayedByCall() {
+    if (playLevel == PlayLevel.hard) {
+      throw StateError('A Hard session seat is finished by its finish request');
+    }
+  }
+
   Future<void> continueActivity() async {
+    _refuseFinishWriteWhenPlayedByCall();
     if (activityMode?.endsPerSeat ?? false) return setOwnSeatEnded(false);
     final currentRoles = activityRoles ?? ActivityRolesModel.empty;
     final role = ownRoleState;
@@ -350,6 +362,7 @@ extension ActivityRolesRoomExtension on Room {
   }
 
   Future<void> finishActivity() async {
+    _refuseFinishWriteWhenPlayedByCall();
     if (activityMode?.endsPerSeat ?? false) return setOwnSeatEnded(true);
     final currentRoles = activityRoles ?? ActivityRolesModel.empty;
     final role = ownRoleState;
@@ -367,6 +380,7 @@ extension ActivityRolesRoomExtension on Room {
 
   /// Never offered in a discussion, where each student ends their own seat.
   Future<void> finishActivityForAll() async {
+    _refuseFinishWriteWhenPlayedByCall();
     if (activityMode?.endsPerSeat ?? false) {
       throw StateError('A discussion has no End for all');
     }

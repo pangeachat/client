@@ -135,6 +135,24 @@ class CallTranscriptSink implements CallAudioSink {
       ),
   ]);
 
+  /// How long this speaker spoke across the chunks that came back, from their
+  /// word timings ([spokenMsOf]), each chunk's timings bounded by its own
+  /// audio. Null when no chunk carried a usable timed word.
+  int? get spokenMs {
+    int? total;
+    for (final MapEntry(key: index, value: result) in _byIndex.entries) {
+      if (!result.hasUsableTranscript) continue;
+      final timings = result.transcript.wordTimings;
+      if (timings == null) continue;
+      final spoken = spokenMsOf(
+        timings,
+        withinMs: _placements[index]!.durationMs,
+      );
+      if (spoken != null) total = (total ?? 0) + spoken;
+    }
+    return total;
+  }
+
   /// Whether [close] settled everything it still had in flight.
   ///
   /// Optimistic until [close] runs, because nothing has been abandoned before

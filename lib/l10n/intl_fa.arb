@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-08 17:30:03.754832",
+    "@@last_modified": "2026-12-09 10:23:41.366136",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -8950,28 +8950,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "ابزارهای تلفظ",
-    "audioTranscription": "تبدیل صوت به متن با هوش مصنوعی",
-    "visualLearnerSupport": "پشتیبانی از یادگیرندگان بصری",
-    "instantWritingTranslation": "ترجمه فوری نوشتار",
     "personalizedPracticeExercises": "تمرینات شخصی‌سازی شده",
     "vocabularyFlashcards": "کارت‌های واژگان",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10127,5 +10107,52 @@
     "protectedRefusedTheirMessages": "پیام‌ها برای این شخص غیرفعال شده‌اند.",
     "protectedRefusedTheirCalls": "تماس‌ها برای این شخص غیرفعال شده‌اند.",
     "protectedRefusedTheirCourseChats": "چت‌ها و جلسات دوره برای این شخص غیرفعال شده‌اند.",
-    "protectedRefusedTheirCourses": "پیوستن به دوره‌های دیگر برای این شخص غیرفعال شده است."
+    "protectedRefusedTheirCourses": "پیوستن به دوره‌های دیگر برای این شخص غیرفعال شده است.",
+    "callTranscriptReasonNotCarrier": "تماس {name} در یکی دیگر از دستگاه‌هایش ضبط شده است، نه در این دستگاه، بنابراین هیچ رونوشتی از این دستگاه دریافت نشد.",
+    "callTranscriptReasonTapFailed": "دستگاه {name} نتوانست صدای خود را در طول این تماس ضبط کند، بنابراین هیچ یک از گفته‌های او رونویسی نشد.",
+    "callTranscriptReasonTapFailedPartial": "دستگاه {name} در میانه تماس ضبط صدای خود را متوقف کرد، بنابراین بقیه گفته‌های او از دست رفته است.",
+    "callTranscriptReasonRecoveredPartial": "برنامه در دستگاه {name} در طول تماس بسته شد. فقط آنچه قبل از بسته شدن ذخیره شده بود، در اینجا موجود است.",
+    "playLevelTitle": "چگونه می‌خواهید بازی کنید؟",
+    "playLevelEasy": "آسان",
+    "playLevelMedium": "متوسط",
+    "playLevelHard": "سخت",
+    "activityCallFull": "این فعالیت از قبل پر است، بنابراین تماس رد شد.",
+    "activityCallJoinFailed": "فعالیت مربوط به این تماس باز نشد، بنابراین تماس رد شد.",
+    "activityCallIncoming": "فعالیت: {title}",
+    "activityCallRecordingNotice": "این تماس رونویسی شده و در فعالیت ذخیره می‌شود. همه افراد در فعالیت، از جمله معلمان، می‌توانند آن را بخوانند و گوش دهند.",
+    "activityCallSaving": "در حال ذخیره تماس شما و بررسی اهدافتان",
+    "activityCallStillSaving": "تماس شما هنوز در حال ذخیره شدن است. می‌توانید خارج شوید؛ خودش تمام خواهد شد.",
+    "activityCallPartner": "تماس",
+    "activityCallAgain": "دوباره تماس بگیرید",
+    "activityCallAFriend": "با یک دوست تماس بگیرید",
+    "activityCallImDone": "من تمام کردم",
+    "activityCallPangeaBot": "با ربات پانگه‌آ تماس بگیرید",
+    "botCallSayHello": "برای شروع سلام کنید",
+    "botCallShowCaptions": "زیرنویس",
+    "botCallHideCaptions": "پنهان کردن زیرنویس",
+    "botCallRepeat": "دوباره بگو",
+    "botCallRepeatTooltip": "ربات پانگه‌آ آخرین جمله خود را دوباره و آهسته‌تر می‌گوید",
+    "botCallHint": "راهنمایی",
+    "botCallHintTooltip": "جمله‌ای را که می‌توانید در ادامه بگویید، نشان دهید",
+    "botCallHintHeading": "می‌توانید بگویید",
+    "activityCallCoursemates": "هم‌دوره‌ای‌ها",
+    "callTimeLeft": "{time} باقی مانده",
+    "botCallDailyCap": "شما امروز از ۳ تماس ربات خود استفاده کرده‌اید. فردا دوباره امتحان کنید یا با یک دوست تماس بگیرید.",
+    "botCallNotThisActivity": "این فعالیت را نمی‌توان با ربات انجام داد.",
+    "botCallUnavailable": "ربات در حال حاضر نمی‌تواند تماس بگیرد. به زودی دوباره امتحان کنید.",
+    "activityCallNotScoredTitle": "گفتار شما نمره‌دهی نخواهد شد",
+    "activityCallNotScoredMessage": "نمره‌دهی به آنچه در تماس می‌گویید نیاز به نسخه حرفه‌ای دارد. شما همچنان می‌توانید تماس بگیرید و بازی کنید.",
+    "activityCallAnyway": "به هر حال تماس بگیرید",
+    "activityCallNotReachable": "هنوز نمی‌توان با آنها تماس گرفت. پس از باز کردن برنامه توسط آنها، دوباره امتحان کنید.",
+    "activityCallNoFriends": "هنوز هیچ مخاطبی برای تماس وجود ندارد. ابتدا با کسی مکالمه را شروع کنید.",
+    "playLevelEasyDescription": "پیام‌های متنی و صوتی همراه با ترجمه، گرامر و کمک واژگان.",
+    "playLevelMediumDescription": "پیام‌های متنی و صوتی فقط با کمک واژگان.",
+    "playLevelHardDescription": "تماس‌های صوتی بی‌درنگ.",
+    "tutorialSequenceTitlePlayLevels": "انتخاب سطح",
+    "tutorialPlayLevels": "با سطوح دشواری بالاتر، XP بیشتری کسب کنید.",
+    "proFeatureListening": "تمرین شنیداری و راهنمای تلفظ",
+    "proFeatureSpeaking": "تمرین مکالمه واقعی",
+    "proFeatureVoiceCalls": "تماس صوتی هوش مصنوعی بلادرنگ",
+    "proFeatureTranslationGrammar": "ترجمه تعاملی و کمک گرامری",
+    "leaveThisActivity": "این فعالیت را ترک می‌کنید؟"
 }

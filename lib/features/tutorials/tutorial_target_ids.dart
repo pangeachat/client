@@ -39,4 +39,8 @@ class TutorialTargetIds {
   /// page instance only — the activity summary mounts the same grid and never
   /// claims it.
   static const String activityRolesList = 'tutorial_activity_roles_list';
+
+  /// One level tile in the "How do you want to play?" choice, by the level's
+  /// name. Claimed by the focused start page instance only, as above.
+  static String playLevel(String levelName) => 'tutorial_play_level_$levelName';
 }

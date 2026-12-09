@@ -13,6 +13,7 @@ import 'package:fluffychat/routes/chat/choreographer/choreo_constants.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreographer_send_button.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreographer_state_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/start_igc_button.dart';
+import 'package:fluffychat/routes/chat/choreographer/writing_assistance_ring_gate.dart';
 import 'package:fluffychat/routes/chat/input_bar.dart';
 import 'package:fluffychat/routes/chat/recording_input_row.dart';
 import 'package:fluffychat/routes/chat/recording_view_model.dart';
@@ -308,14 +309,18 @@ class PangeaChatInputRow extends StatelessWidget {
                           ),
                         ),
                       ),
-                      CompositedTransformTarget(
-                        link: controller.igcButtonLink.link,
-                        child: StartIGCButton(
-                          key: controller.igcButtonLink.key,
-                          onPressed: controller.onManualWritingAssistance,
-                          choreographer: controller.choreographer,
-                          initialState: state,
-                          initialForegroundColor: state.stateColor(context),
+                      // A session played without help has no check to show.
+                      WritingAssistanceRingGate(
+                        room: controller.room,
+                        builder: (context) => CompositedTransformTarget(
+                          link: controller.igcButtonLink.link,
+                          child: StartIGCButton(
+                            key: controller.igcButtonLink.key,
+                            onPressed: controller.onManualWritingAssistance,
+                            choreographer: controller.choreographer,
+                            initialState: state,
+                            initialForegroundColor: state.stateColor(context),
+                          ),
                         ),
                       ),
                       ValueListenableBuilder(

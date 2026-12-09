@@ -594,9 +594,16 @@ void main() {
     );
   });
 
-  group('a saved call is listening, a live one is not', () {
-    test('call recordings are named ONLY by the transcript', () {
+  group('a saved call is listening, and so is the other side of a Hard '
+      'activity call; a plain live call is not', () {
+    test('call listening is named ONLY by the transcript and the two Hard '
+        'activity call endings', () {
+      // The transcript plays a saved call. A bot call credits the bot's spoken
+      // time at its end; a friend call credits the friend's, read from their
+      // call copy in the session. Nothing else may name it.
       expect(callersOf('DosageListeningCategory.callRecording'), [
+        'lib/features/activity_sessions/activity_call_finisher.dart',
+        'lib/features/bot_call/bot_call_session.dart',
         'lib/routes/chat/calls/transcript_view.dart',
       ]);
       expect(callersOf('DosageListeningCategory.forCallRecording'), [

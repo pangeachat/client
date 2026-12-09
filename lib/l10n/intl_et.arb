@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-08 17:30:03.429472",
+    "@@last_modified": "2026-12-09 10:23:41.296069",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -8859,28 +8859,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Hääldustööriistad",
-    "audioTranscription": "AI helisalvestus",
-    "visualLearnerSupport": "Visuaalse õppija tugi",
-    "instantWritingTranslation": "Kohene kirjutamise tõlge",
     "personalizedPracticeExercises": "Isikupärastatud harjutused",
     "vocabularyFlashcards": "Sõnavara mälukaardid",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10036,5 +10016,52 @@
     "protectedRefusedTheirMessages": "Selle isiku jaoks on sõnumid välja lülitatud.",
     "protectedRefusedTheirCalls": "Selle isiku jaoks on kõned välja lülitatud.",
     "protectedRefusedTheirCourseChats": "Selle isiku jaoks on kursuse vestlused ja sessioonid välja lülitatud.",
-    "protectedRefusedTheirCourses": "Selle isiku jaoks on teiste kursustega liitumine välja lülitatud."
+    "protectedRefusedTheirCourses": "Selle isiku jaoks on teiste kursustega liitumine välja lülitatud.",
+    "callTranscriptReasonNotCarrier": "{name}'i kõne salvestati nende teises seadmes, mitte selles, seega sellest seadmest transkriptsiooni ei tulnud.",
+    "callTranscriptReasonTapFailed": "{name}'i seade ei suutnud selle kõne ajal oma heli salvestada, seega ei transkribeeritud midagi, mida nad ütlesid.",
+    "callTranscriptReasonTapFailedPartial": "{name}'i seade lõpetas kõne ajal oma heli salvestamise poole pealt, seega puudub ülejäänud osa sellest, mida nad ütlesid.",
+    "callTranscriptReasonRecoveredPartial": "Rakendus sulgus {name}'i seadmes kõne ajal. Siin on ainult see, mis salvestati enne selle sulgumist.",
+    "playLevelTitle": "Kuidas soovid mängida?",
+    "playLevelEasy": "Lihtne",
+    "playLevelMedium": "Keskmine",
+    "playLevelHard": "Raske",
+    "activityCallFull": "See tegevus on juba täis, seega kõnest keelduti.",
+    "activityCallJoinFailed": "Selle kõne tegevust ei saanud avada, seega kõnest keelduti.",
+    "activityCallIncoming": "Tegevus: {title}",
+    "activityCallRecordingNotice": "See kõne transkribeeritakse ja salvestatakse tegevusse. Kõik tegevuses osalejad, sealhulgas õpetajad, saavad seda lugeda ja kuulata.",
+    "activityCallSaving": "Kõne salvestamine ja eesmärkide kontrollimine",
+    "activityCallStillSaving": "Teie kõne salvestatakse endiselt. Võite lahkuda; see lõpetab iseseisvalt.",
+    "activityCallPartner": "Kõne",
+    "activityCallAgain": "Helista uuesti",
+    "activityCallAFriend": "Helista sõbrale",
+    "activityCallImDone": "Olen valmis",
+    "activityCallPangeaBot": "Helista Pangea Botile",
+    "botCallSayHello": "Alustamiseks ütle tere",
+    "botCallShowCaptions": "Subtiitrid",
+    "botCallHideCaptions": "Peida subtiitrid",
+    "botCallRepeat": "Ütle seda uuesti",
+    "botCallRepeatTooltip": "Pangea Bot kordab oma viimast lauset uuesti, aeglasemalt",
+    "botCallHint": "Vihje",
+    "botCallHintTooltip": "Näita lauset, mida saaksid järgmisena öelda",
+    "botCallHintHeading": "Võiksid öelda",
+    "activityCallCoursemates": "Kursusekaaslased",
+    "callTimeLeft": "{time} jäänud",
+    "botCallDailyCap": "Olete tänased 3 botikõnet ära kasutanud. Proovige homme uuesti või helistage sõbrale.",
+    "botCallNotThisActivity": "Seda tegevust ei saa botiga mängida.",
+    "botCallUnavailable": "Bot ei saa praegu kõnesid vastu võtta. Proovige varsti uuesti.",
+    "activityCallNotScoredTitle": "Teie kõnet ei hinnata",
+    "activityCallNotScoredMessage": "Kõnes öeldu hindamiseks on vaja Pro-versiooni. Saate siiski helistada ja mängida.",
+    "activityCallAnyway": "Helista ikkagi",
+    "activityCallNotReachable": "Neile ei saa veel helistada. Proovige uuesti, kui nad rakenduse avavad.",
+    "activityCallNoFriends": "Kontakte, kellele helistada, pole veel. Alustage kõigepealt kellegagi vestlust.",
+    "playLevelEasyDescription": "Teksti- ja häälsõnumid tõlke-, grammatika- ja sõnaabiga.",
+    "playLevelMediumDescription": "Teksti- ja häälsõnumid ainult sõnaabiga.",
+    "playLevelHardDescription": "Reaalajas häälkõned.",
+    "tutorialSequenceTitlePlayLevels": "Taseme valimine",
+    "tutorialPlayLevels": "Kõrgematel raskusastmetel teenid rohkem XP-d.",
+    "proFeatureListening": "Kuulamispraktika ja hääldusjuhendid",
+    "proFeatureSpeaking": "Autentne rääkimispraktika",
+    "proFeatureVoiceCalls": "Reaalajas tehisintellekti kõned",
+    "proFeatureTranslationGrammar": "Interaktiivne tõlke- ja grammatikaabi",
+    "leaveThisActivity": "Lahku sellest tegevusest?"
 }

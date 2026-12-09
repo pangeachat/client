@@ -3505,7 +3505,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-08 17:30:04.061859",
+    "@@last_modified": "2026-12-09 10:23:41.447194",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -8899,28 +8899,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Äänteentunnistustyökalut",
-    "audioTranscription": "AI-äänitallennus",
-    "visualLearnerSupport": "Visuaalisen oppijan tuki",
-    "instantWritingTranslation": "Välitön kirjoitustulkkaus",
     "personalizedPracticeExercises": "Personoidut harjoitustehtävät",
     "vocabularyFlashcards": "Sanastokortit",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10076,5 +10056,52 @@
     "protectedRefusedTheirMessages": "Viestit on poistettu käytöstä tälle henkilölle.",
     "protectedRefusedTheirCalls": "Puhelut on poistettu käytöstä tälle henkilölle.",
     "protectedRefusedTheirCourseChats": "Kurssikeskustelut ja -istunnot on poistettu käytöstä tälle henkilölle.",
-    "protectedRefusedTheirCourses": "Muiden kurssien liittyminen on poistettu käytöstä tälle henkilölle."
+    "protectedRefusedTheirCourses": "Muiden kurssien liittyminen on poistettu käytöstä tälle henkilölle.",
+    "callTranscriptReasonNotCarrier": "{name}n puhelu nauhoitettiin toisella laitteella, ei tällä, joten puhtaaksikirjoitusta ei saatu tältä laitteelta.",
+    "callTranscriptReasonTapFailed": "{name}n laite ei pystynyt nauhoittamaan omaa ääntään tämän puhelun aikana, joten mitään sanottua ei litteroitu.",
+    "callTranscriptReasonTapFailedPartial": "{name}n laite lopetti oman äänensä nauhoittamisen kesken puhelun, joten loppu puheesta puuttuu.",
+    "callTranscriptReasonRecoveredPartial": "Sovellus sulkeutui {name}n laitteella puhelun aikana. Tässä on vain se, mikä tallennettiin ennen sulkeutumista.",
+    "playLevelTitle": "Miten haluat pelata?",
+    "playLevelEasy": "Helppo",
+    "playLevelMedium": "Keskitaso",
+    "playLevelHard": "Vaikea",
+    "activityCallFull": "Tämä aktiviteetti on jo täynnä, joten puhelu hylättiin.",
+    "activityCallJoinFailed": "Tämän puhelun aktiviteettia ei voitu avata, joten puhelu hylättiin.",
+    "activityCallIncoming": "Aktiviteetti: {title}",
+    "activityCallRecordingNotice": "Tämä puhelu litteroidaan ja tallennetaan aktiviteettiin. Kaikki aktiviteetissa olevat, mukaan lukien opettajat, voivat lukea ja kuunnella sen.",
+    "activityCallSaving": "Tallennetaan puheluasi ja tarkistetaan tavoitteitasi",
+    "activityCallStillSaving": "Puheluasi tallennetaan edelleen. Voit poistua; se valmistuu itsestään.",
+    "activityCallPartner": "Puhelu",
+    "activityCallAgain": "Soita uudelleen",
+    "activityCallAFriend": "Soita ystävälle",
+    "activityCallImDone": "Olen valmis",
+    "activityCallPangeaBot": "Soita Pangea Botille",
+    "botCallSayHello": "Aloita sanomalla hei",
+    "botCallShowCaptions": "Tekstitykset",
+    "botCallHideCaptions": "Piilota tekstitykset",
+    "botCallRepeat": "Sano se uudelleen",
+    "botCallRepeatTooltip": "Pangea Bot sanoo viimeisen lauseensa uudelleen, hitaammin",
+    "botCallHint": "Vihje",
+    "botCallHintTooltip": "Näytä lause, jonka voisit sanoa seuraavaksi",
+    "botCallHintHeading": "Voisit sanoa",
+    "activityCallCoursemates": "Kurssikaverit",
+    "callTimeLeft": "Aikaa jäljellä: {time}",
+    "botCallDailyCap": "Olet käyttänyt tämän päivän 3 bottipuhelua. Yritä uudelleen huomenna tai soita ystävälle.",
+    "botCallNotThisActivity": "Tätä aktiviteettia ei voi pelata botin kanssa.",
+    "botCallUnavailable": "Botti ei voi ottaa puheluita juuri nyt. Yritä pian uudelleen.",
+    "activityCallNotScoredTitle": "Puhettasi ei pisteytetä",
+    "activityCallNotScoredMessage": "Puhelun puheen pisteytys vaatii Pron. Voit silti soittaa ja pelata.",
+    "activityCallAnyway": "Soita silti",
+    "activityCallNotReachable": "Heille ei voi vielä soittaa. Yritä uudelleen, kun he avaavat sovelluksen.",
+    "activityCallNoFriends": "Ei vielä yhteystietoja, joille soittaa. Aloita ensin keskustelu jonkun kanssa.",
+    "playLevelEasyDescription": "Teksti- ja ääniviestit käännös-, kielioppi- ja sanastoavun kera.",
+    "playLevelMediumDescription": "Teksti- ja ääniviestit sanastoavun kera.",
+    "playLevelHardDescription": "Reaaliaikaiset äänipuhelut.",
+    "tutorialSequenceTitlePlayLevels": "Tason valitseminen",
+    "tutorialPlayLevels": "Ansaitse enemmän XP:tä korkeammilla vaikeustasoilla.",
+    "proFeatureListening": "Kuunteluharjoituksia ja ääntämisoppaita",
+    "proFeatureSpeaking": "Aitoja puheharjoituksia",
+    "proFeatureVoiceCalls": "Reaaliaikaiset tekoälypuhelut",
+    "proFeatureTranslationGrammar": "Interaktiivinen käännös- ja kielioppiapu",
+    "leaveThisActivity": "Haluatko poistua tästä aktiviteetista?"
 }

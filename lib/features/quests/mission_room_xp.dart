@@ -16,6 +16,11 @@ class MissionRoomXp {
   /// practice nets to zero or less has none.
   final Map<String, Map<ConstructUseTypeEnum, int>> practiceByUse = {};
 
+  /// Each room's [speaking] split by use type (voice messages, call speech,
+  /// read-aloud), the same way, so a room's figures add up to its [speaking]
+  /// and the teacher dashboard can tell calls from voice messages.
+  final Map<String, Map<ConstructUseTypeEnum, int>> speakingByUse = {};
+
   /// [uses]' in-room XP, each part kept only where it nets above zero in a
   /// room: wrong answers in one part never take XP earned in another, and no
   /// Mission shows a negative share. Only the parts that count keep their
@@ -40,6 +45,7 @@ class MissionRoomXp {
       if (!part.containsKey(roomId)) continue;
       addSkill(skills, roomId, use);
       if (identical(part, practice)) addUse(practiceByUse, roomId, use);
+      if (identical(part, speaking)) addUse(speakingByUse, roomId, use);
     }
   }
 

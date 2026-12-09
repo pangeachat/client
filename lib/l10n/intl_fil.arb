@@ -2062,7 +2062,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-08 17:30:07.834843",
+    "@@last_modified": "2026-12-09 10:23:41.386925",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -9719,28 +9719,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Mga kasangkapan sa pagbigkas",
-    "audioTranscription": "AI na transkripsyon ng audio",
-    "visualLearnerSupport": "Suporta para sa mga visual na mag-aaral",
-    "instantWritingTranslation": "Agad na pagsasalin ng pagsusulat",
     "personalizedPracticeExercises": "Naka-personalize na mga ehersisyo sa pagsasanay",
     "vocabularyFlashcards": "Mga flashcard ng bokabularyo",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10896,5 +10876,52 @@
     "protectedRefusedTheirMessages": "Naka-off ang mga mensahe para sa taong ito.",
     "protectedRefusedTheirCalls": "Naka-off ang mga tawag para sa taong ito.",
     "protectedRefusedTheirCourseChats": "Naka-off ang mga chat at session ng kurso para sa taong ito.",
-    "protectedRefusedTheirCourses": "Naka-off ang pagsali sa ibang kurso para sa taong ito."
+    "protectedRefusedTheirCourses": "Naka-off ang pagsali sa ibang kurso para sa taong ito.",
+    "callTranscriptReasonNotCarrier": "Na-record ang tawag ni {name} sa isa pa nilang device, hindi sa isang ito, kaya walang transcript na nakuha mula sa device na ito.",
+    "callTranscriptReasonTapFailed": "Hindi na-record ng device ni {name} ang sarili nitong audio sa tawag na ito, kaya walang na-transcribe sa sinabi nila.",
+    "callTranscriptReasonTapFailedPartial": "Huminto ang device ni {name} sa pag-record ng sarili nitong audio sa kalagitnaan ng tawag, kaya nawawala ang natitira sa sinabi nila.",
+    "callTranscriptReasonRecoveredPartial": "Nagsara ang app sa device ni {name} habang tumatawag. Ang na-save lang bago ito nagsara ang narito.",
+    "playLevelTitle": "Paano mo gustong maglaro?",
+    "playLevelEasy": "Madali",
+    "playLevelMedium": "Katamtaman",
+    "playLevelHard": "Mahirap",
+    "activityCallFull": "Puno na ang aktibidad na ito, kaya hindi natuloy ang tawag.",
+    "activityCallJoinFailed": "Hindi mabuksan ang aktibidad para sa tawag na ito, kaya hindi natuloy ang tawag.",
+    "activityCallIncoming": "Aktibidad: {title}",
+    "activityCallRecordingNotice": "Ang tawag na ito ay na-transcribe at na-save sa aktibidad. Lahat ng nasa aktibidad, kasama ang mga guro, ay maaaring basahin at pakinggan ito.",
+    "activityCallSaving": "Sinisave ang iyong tawag at tinitingnan ang iyong mga layunin",
+    "activityCallStillSaving": "Sinisave pa rin ang iyong tawag. Maaari kang umalis; matatapos ito nang kusa.",
+    "activityCallPartner": "Tawag",
+    "activityCallAgain": "Tumawag muli",
+    "activityCallAFriend": "Tumawag sa isang kaibigan",
+    "activityCallImDone": "Tapos na ako",
+    "activityCallPangeaBot": "Tumawag sa Pangea Bot",
+    "botCallSayHello": "Batiin para magsimula",
+    "botCallShowCaptions": "Mga Caption",
+    "botCallHideCaptions": "Itago ang mga caption",
+    "botCallRepeat": "Sabihin ulit iyan",
+    "botCallRepeatTooltip": "Uulitin ng Pangea Bot ang huling linya nito, nang mas mabagal",
+    "botCallHint": "Pahiwatig",
+    "botCallHintTooltip": "Magpakita ng pangungusap na maaari mong sabihin sa susunod",
+    "botCallHintHeading": "Maaari mong sabihin",
+    "activityCallCoursemates": "Mga kaklase",
+    "callTimeLeft": "{time} natitira",
+    "botCallDailyCap": "Naubos mo na ang 3 bot call ngayong araw. Subukan ulit bukas, o tawagan ang isang kaibigan.",
+    "botCallNotThisActivity": "Hindi maaaring laruin ang aktibidad na ito gamit ang bot.",
+    "botCallUnavailable": "Hindi makatanggap ng tawag ang bot sa ngayon. Subukan ulit sa lalong madaling panahon.",
+    "activityCallNotScoredTitle": "Hindi isko-skoran ang iyong pagsasalita",
+    "activityCallNotScoredMessage": "Kailangan ng Pro para ma-iskoran ang sinasabi mo sa isang tawag. Maaari ka pa ring tumawag at maglaro.",
+    "activityCallAnyway": "Tumawag pa rin",
+    "activityCallNotReachable": "Hindi pa sila matatawagan. Subukan ulit kapag binuksan na nila ang app.",
+    "activityCallNoFriends": "Wala pang contact na matatawagan. Magsimula muna ng pag-uusap sa isang tao.",
+    "playLevelEasyDescription": "Mga text at voice message na may tulong sa pagsasalin, grammar, at salita.",
+    "playLevelMediumDescription": "Mga text at voice message na may tulong lang sa salita.",
+    "playLevelHardDescription": "Realtime na voice call.",
+    "tutorialSequenceTitlePlayLevels": "Pagpili ng level",
+    "tutorialPlayLevels": "Makakuha ng mas maraming XP sa mas matataas na antas ng kahirapan.",
+    "proFeatureListening": "Pagsasanay sa pakikinig at gabay sa pagbigkas",
+    "proFeatureSpeaking": "Tunay na pagsasanay sa pagsasalita",
+    "proFeatureVoiceCalls": "Mga tawag gamit ang AI sa real-time",
+    "proFeatureTranslationGrammar": "Interactive na pagsasalin at tulong sa grammar",
+    "leaveThisActivity": "Umalis sa aktibidad na ito?"
 }

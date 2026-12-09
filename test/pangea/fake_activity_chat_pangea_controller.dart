@@ -16,9 +16,10 @@ class ActivityChatTestPangeaController implements PangeaController {
   ActivityChatTestPangeaController({
     bool subscribed = true,
     String? accessToken,
+    String userL1Code = 'en',
   }) : subscriptionController = _FakeSubscriptionController(subscribed),
        _delegate = FakePangeaController(
-         userL1Code: 'en',
+         userL1Code: userL1Code,
          accessToken: accessToken,
        );
 

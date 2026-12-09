@@ -85,6 +85,11 @@ Future<List<TranscriptSegment>> transcribeRecordingPcm(
   /// recording-based half is spent: the result is an empty list -- never a
   /// partial half -- and the live half stands.
   bool Function()? overBudget,
+
+  /// Told this recording's speaking time ([spokenMsOf] over its word timings,
+  /// on the recording's own timeline) just before the segments are returned;
+  /// not called when the result is empty for a failure or the budget.
+  void Function(int? spokenMs)? onSpokenMs,
 }) async {
   try {
     // Downsample only the STT copy, and only for mono (every recording here is
@@ -136,11 +141,16 @@ Future<List<TranscriptSegment>> transcribeRecordingPcm(
         Logs().i('Recording-based call transcription skipped: over budget');
         return const [];
       }
-      return buildRecordingSegments(
-        await transcribePiece(sttPcm),
-        startedAtMs,
-        durationMs,
+      final response = await transcribePiece(sttPcm);
+      onSpokenMs?.call(
+        response.hasUsableTranscript
+            ? spokenMsOf(
+                response.transcript.wordTimings ?? const [],
+                withinMs: durationMs,
+              )
+            : null,
       );
+      return buildRecordingSegments(response, startedAtMs, durationMs);
     }
 
     // A long call: transcribe it in cap-sized pieces and merge their word
@@ -196,6 +206,7 @@ Future<List<TranscriptSegment>> transcribeRecordingPcm(
       }
       texts.add(transcript.text);
     }
+    onSpokenMs?.call(spokenMsOf(merged, withinMs: durationMs));
     return buildRecordingSegmentsFromTimings(
       merged,
       texts.join(' '),
@@ -339,6 +350,9 @@ bool _tagEquals(Uint8List bytes, int offset, String tag) {
 /// [ByteData.getInt16] rather than an `Int16List` view, whose endianness is the
 /// host's and breaks on the web. Returns [pcm] unchanged when [fromRate] <=
 /// [toRate].
+///
+/// Not the upload resampler (pcm_resample.dart): this one only feeds
+/// speech-to-text, and stays until transcription is checked against that one.
 Uint8List _downsamplePcm16Mono(Uint8List pcm, int fromRate, int toRate) {
   if (fromRate <= toRate) return pcm;
   final input = ByteData.sublistView(pcm);

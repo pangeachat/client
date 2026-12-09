@@ -23,6 +23,7 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_constants.dart';
+import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
@@ -73,6 +74,7 @@ import 'package:fluffychat/pangea/spaces/load_participants_builder.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_background.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_extension.dart';
+import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 import 'package:fluffychat/routes/chat/chat_view.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_star_animation.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
@@ -852,6 +854,9 @@ class ChatController extends State<ChatPageWithRoom>
       await Future.delayed(FluffyThemes.animationDuration);
       if (!mounted) return;
     }
+    // Requested before a call's panel came over this chat: it stays queued
+    // and launches when a host next asks, never over the call.
+    if (_callPanelShowing) return;
 
     tutorialOverlayController.launchTutorial(
       context: context,
@@ -876,7 +881,7 @@ class ChatController extends State<ChatPageWithRoom>
   }
 
   Future<void> _launchWritingAssistanceTutorial() async {
-    if (!mounted) return;
+    if (!mounted || _callPanelShowing) return;
     tutorialOverlayController.launchTutorial(
       context: context,
       tutorial: TutorialModel(
@@ -974,7 +979,19 @@ class ChatController extends State<ChatPageWithRoom>
     }
   }
 
+  /// A call's panel covers this chat: the chat tutorial and the message
+  /// toolbar must not open over it. They are not marked done, so they still
+  /// come once the call is gone.
+  bool get _callPanelShowing =>
+      callPanelCovers(
+        roomId,
+        Matrix.of(context).activeCall.value,
+        docksUnderGoals: room.docksCallUnderGoals,
+      ) ||
+      botCallPanelCovers(roomId, docksUnderGoals: room.docksCallUnderGoals);
+
   bool get _canLaunchTutorialSequence {
+    if (_callPanelShowing) return false;
     // This trigger — a message carrying a word new to the learner — is the
     // reading-assistance step's own moment. Once that step is seen, the rest of
     // the sequence resumes from its own surfaces (the toolbar, the input bar),
@@ -3065,6 +3082,7 @@ class ChatController extends State<ChatPageWithRoom>
     // Shared with the message select overlay's semantics gate (#8721): a
     // message this returns on must announce no select button.
     if (!event.canOpenToolbar) return;
+    if (_callPanelShowing) return;
 
     // Close emoji picker, if open
     if (showEmojiPicker) {

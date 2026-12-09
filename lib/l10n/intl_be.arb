@@ -3517,7 +3517,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-08 17:30:01.141515",
+    "@@last_modified": "2026-12-09 10:23:40.143148",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -8876,28 +8876,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Інструменты вымаўлення",
-    "audioTranscription": "Аўдыё транскрыпцыя AI",
-    "visualLearnerSupport": "Падтрымка візуальных вучняў",
-    "instantWritingTranslation": "Мгненная пераклад пісьма",
     "personalizedPracticeExercises": "Персаналізаваныя практыкаванні",
     "vocabularyFlashcards": "Слоўнікавыя карткі",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10053,5 +10033,52 @@
     "protectedRefusedTheirMessages": "Паведамленні для гэтага чалавека адключаны.",
     "protectedRefusedTheirCalls": "Званкі для гэтага чалавека адключаны.",
     "protectedRefusedTheirCourseChats": "Чаты і сесіі курса для гэтага чалавека адключаны.",
-    "protectedRefusedTheirCourses": "Далучэнне да іншых курсаў для гэтага чалавека адключана."
+    "protectedRefusedTheirCourses": "Далучэнне да іншых курсаў для гэтага чалавека адключана.",
+    "callTranscriptReasonNotCarrier": "Званок {name} быў запісаны на іншай прыладзе, а не на гэтай, таму расшыфроўка з гэтай прылады не была атрымана.",
+    "callTranscriptReasonTapFailed": "Прылада {name} не змагла запісаць свой уласны аўдыё падчас гэтага званка, таму нічога з таго, што яны сказалі, не было расшыфравана.",
+    "callTranscriptReasonTapFailedPartial": "Прылада {name} спыніла запіс свайго ўласнага аўдыё на паўдарозе званка, таму астатняя частка таго, што яны сказалі, адсутнічае.",
+    "callTranscriptReasonRecoveredPartial": "Праграма закрылася на прыладзе {name} падчас званка. Тут ёсць толькі тое, што было захавана да яе закрыцця.",
+    "playLevelTitle": "Як вы хочаце гуляць?",
+    "playLevelEasy": "Лёгка",
+    "playLevelMedium": "Сярэдне",
+    "playLevelHard": "Складана",
+    "activityCallFull": "Гэтае заданне ўжо запоўнена, таму званок быў адхілены.",
+    "activityCallJoinFailed": "Заданне для гэтага званка не магло быць адкрыта, таму званок быў адхілены.",
+    "activityCallIncoming": "Заданне: {title}",
+    "activityCallRecordingNotice": "Гэты званок расшыфроўваецца і захоўваецца ў заданні. Усе ўдзельнікі задання, уключаючы настаўнікаў, могуць яго прачытаць і праслухаць.",
+    "activityCallSaving": "Захоўваем ваш званок і правяраем вашыя мэты",
+    "activityCallStillSaving": "Ваш званок усё яшчэ захоўваецца. Вы можаце выйсці; ён завершыцца сам па сабе.",
+    "activityCallPartner": "Званок",
+    "activityCallAgain": "Патэлефанаваць зноў",
+    "activityCallAFriend": "Патэлефанаваць сябру",
+    "activityCallImDone": "Я скончыў",
+    "activityCallPangeaBot": "Патэлефанаваць боту Pangea",
+    "botCallSayHello": "Скажыце «прывітанне», каб пачаць",
+    "botCallShowCaptions": "Субтытры",
+    "botCallHideCaptions": "Схаваць субтытры",
+    "botCallRepeat": "Паўтарыце гэта",
+    "botCallRepeatTooltip": "Бот Pangea паўтарае сваю апошнюю фразу яшчэ раз, павольней",
+    "botCallHint": "Падказка",
+    "botCallHintTooltip": "Паказаць сказ, які вы маглі б сказаць далей",
+    "botCallHintHeading": "Вы маглі б сказаць",
+    "activityCallCoursemates": "Аднакурснікі",
+    "callTimeLeft": "Засталося {time}",
+    "botCallDailyCap": "Вы выкарысталі сённяшнія 3 званкі боту. Паспрабуйце зноў заўтра або патэлефануйце сябру.",
+    "botCallNotThisActivity": "Гэтае заданне нельга гуляць з ботам.",
+    "botCallUnavailable": "Бот не можа прымаць званкі зараз. Паспрабуйце зноў хутка.",
+    "activityCallNotScoredTitle": "Ваша прамова не будзе ацэньвацца",
+    "activityCallNotScoredMessage": "Ацэнка таго, што вы кажаце падчас званка, патрабуе Pro. Вы ўсё яшчэ можаце тэлефанаваць і гуляць.",
+    "activityCallAnyway": "Усё роўна патэлефанаваць",
+    "activityCallNotReachable": "Ім пакуль нельга патэлефанаваць. Паспрабуйце зноў, як толькі яны адкрыюць праграму.",
+    "activityCallNoFriends": "Пакуль няма кантактаў для званка. Спачатку пачніце размову з кімсьці.",
+    "playLevelEasyDescription": "Тэкставыя і галасавыя паведамленні з перакладам, граматыкай і дапамогай са словамі.",
+    "playLevelMediumDescription": "Тэкставыя і галасавыя паведамленні толькі з дапамогай са словамі.",
+    "playLevelHardDescription": "Галасавыя выклікі ў рэжыме рэальнага часу.",
+    "tutorialSequenceTitlePlayLevels": "Выбар узроўню",
+    "tutorialPlayLevels": "Зарабляйце больш XP на больш высокіх узроўнях складанасці.",
+    "proFeatureListening": "Практыкаванне аўдзіравання і кіраўніцтва па вымаўленні",
+    "proFeatureSpeaking": "Аўтэнтычная практыка маўлення",
+    "proFeatureVoiceCalls": "Галасавыя выклікі AI у рэжыме рэальнага часу",
+    "proFeatureTranslationGrammar": "Інтэрактыўны пераклад і дапамога па граматыцы",
+    "leaveThisActivity": "Пакінуць гэтае заданне?"
 }

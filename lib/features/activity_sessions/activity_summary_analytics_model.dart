@@ -1,7 +1,13 @@
+import 'package:matrix/matrix.dart';
+
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
+import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
+import 'package:fluffychat/routes/chat/events/speech_to_text/speech_to_text_response_model.dart';
 
 class ActivitySummaryAnalyticsModel {
   final Map<String, UserConstructAnalytics> constructs = {};
@@ -47,8 +53,31 @@ class ActivitySummaryAnalyticsModel {
   }
 
   void addMessageConstructs(PangeaMessageEvent event) {
-    final uses = event.originalSent?.vocabAndMorphUses;
-    if (uses == null || uses.isEmpty) return;
+    final sent = event.originalSent;
+    if (sent == null) return;
+    final List<OneConstructUse> uses;
+    if (event.room.playLevel == PlayLevel.hard &&
+        event.event.messageType == MessageTypes.Text) {
+      // Typing is off in a Hard session, so a learner's text there is a turn
+      // spoken on a bot call: call speech, as a friend call's words are.
+      // Accepted: an older build without the call bar can type in a Hard
+      // session, and its text counts as call speech too.
+      final tokens = sent.tokens;
+      if (tokens == null) return;
+      final message = sent.parentMessageEvent;
+      uses = SpeechToTextResponseModel.spokenUses(
+        tokens,
+        ConstructUseMetaData(
+          roomId: message.room.id,
+          timeStamp: message.originServerTs,
+          eventId: message.eventId,
+        ),
+        ConstructUseTypeEnum.pvc,
+      );
+    } else {
+      uses = sent.vocabAndMorphUses;
+    }
+    if (uses.isEmpty) return;
     addConstructs(event.senderId, uses);
   }
 

@@ -6,12 +6,14 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/config/themes.dart';
+import 'package:fluffychat/features/activity_sessions/activity_call_finisher.dart';
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/bot_activty_role_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
@@ -25,11 +27,15 @@ import 'package:fluffychat/routes/chat/activity_sessions/end_activity_dialog.dar
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_label.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_session_xp.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_progress_mixin.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/hard_session_call_bar.dart';
+import 'package:fluffychat/routes/chat/calls/call_session.dart' as call_ui;
+import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_claim_repo.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_report_dialog.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_report_repo.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
+import 'package:fluffychat/widgets/matrix.dart';
 
 /// Sends a learner's end-of-activity claim that they finished [goalIds].
 typedef ClaimGoals =
@@ -68,14 +74,23 @@ class ActivityStatsMenu extends StatelessWidget with GoalProgressMixin {
 
   bool get _activityComplete => room.isActivityFinished;
 
+  /// A session played by call (Hard): its seats are finished by the bot on the
+  /// learner's finish request, so "I'm done" asks for that, and the two
+  /// actions that would write seats from here are not offered.
+  bool get _playedByCall => room.playLevel == PlayLevel.hard;
+
   bool get _showWaitNotDone =>
-      !_activityComplete && room.hasPickedRole && room.hasCompletedRole;
+      !_playedByCall &&
+      !_activityComplete &&
+      room.hasPickedRole &&
+      room.hasCompletedRole;
 
   bool get _showEndForMe =>
       !_activityComplete && room.hasPickedRole && !room.hasCompletedRole;
 
   /// Never in a discussion, where each student ends their own seat.
   bool get _showEndForAll =>
+      !_playedByCall &&
       !_activityComplete &&
       room.isRoomAdmin &&
       !room.isTwoPersonBotActivity &&
@@ -108,10 +123,13 @@ class ActivityStatsMenu extends StatelessWidget with GoalProgressMixin {
     final roleId = room.ownAwardKey;
     final messenger = ScaffoldMessenger.maybeOf(context);
     final failedText = L10n.of(context).endActivityClaimFailed;
+    final liveCall = _playedByCall ? Matrix.of(context).activeCall.value : null;
 
     final resp = await showFutureLoadingDialog(
       context: context,
-      future: room.finishActivity,
+      future: _playedByCall
+          ? () => _requestFinishByCall(liveCall)
+          : room.finishActivity,
     );
     if (resp.isError) return;
     setShowDropdown(false);
@@ -134,6 +152,12 @@ class ActivityStatsMenu extends StatelessWidget with GoalProgressMixin {
       messenger?.showSnackBar(SnackBar(content: Text(failedText)));
     }
   }
+
+  /// "I'm done" in a session played by call: during a live call for it, hangs
+  /// up as the Hang up button does; otherwise records the intent and the
+  /// finisher sends the finish request once this learner's call copies are in.
+  Future<void> _requestFinishByCall(call_ui.CallSession? liveCall) =>
+      ActivityCallFinisher.requestDone(room, liveCall: liveCall);
 
   /// "Wait, I'm not done": reopens this learner's own role. In a discussion
   /// it is a server call, so it waits and shows a failure like ending does.
@@ -187,6 +211,19 @@ class ActivityStatsMenu extends StatelessWidget with GoalProgressMixin {
       return const SizedBox.shrink();
     }
 
+    // A call that has ended is being saved: the header no longer offers an
+    // active "I'm done!" and says so, until the finish lands.
+    return CallSavingGap(
+      room: room,
+      // Only a session played by call is ever saved this way: a record
+      // anywhere else is not this session's call.
+      builder: (context, callSaving) =>
+          _build(context, callSaving && _playedByCall),
+    );
+  }
+
+  Widget _build(BuildContext context, bool callSaving) {
+    final showEndForMe = _showEndForMe && !callSaving;
     return ValueListenableBuilder(
       valueListenable: activeGoalNotifier,
       builder: (context, activeGoal, _) {
@@ -195,7 +232,8 @@ class ActivityStatsMenu extends StatelessWidget with GoalProgressMixin {
         final active = allComplete
             ? null
             : (activeGoal ?? firstIncompleteGoal(goals, _isGoalCompleted));
-        final hasActions = _showEndForMe || _showEndForAll || _showWaitNotDone;
+        final hasActions =
+            showEndForMe || _showEndForAll || _showWaitNotDone || callSaving;
 
         // A role with no goals — a role-less admin, or a legacy/unresolved plan —
         // still needs the end-activity buttons; otherwise there's nothing to show.
@@ -207,6 +245,8 @@ class ActivityStatsMenu extends StatelessWidget with GoalProgressMixin {
             final ownRoleDone = room.hasCompletedRole || _activityComplete;
             final Widget? subtitle = ownRoleDone
                 ? null
+                : callSaving
+                ? GoalHeaderLabel(L10n.of(context).activityCallSaving)
                 : _showDoneButtonHint
                 ? _DoneButton(onPressed: () => _finishActivityForMe(context))
                 : active != null
@@ -236,6 +276,10 @@ class ActivityStatsMenu extends StatelessWidget with GoalProgressMixin {
               showDropdown: showDropdown,
               isComplete: allComplete,
               onDismiss: () => setShowDropdown(false),
+              // A minimized call of this session docks under the goals.
+              below: room.docksCallUnderGoals
+                  ? DockedCallTile(roomId: room.id)
+                  : null,
               collapsed: collapsed,
               expanded: ActivityDropdownContent(
                 goals: goals,
@@ -244,7 +288,7 @@ class ActivityStatsMenu extends StatelessWidget with GoalProgressMixin {
                 title: goals.isEmpty ? L10n.of(context).activityActions : null,
                 activeGoalId: active?.id,
                 showEndForAll: _showEndForAll,
-                showEndForMe: _showEndForMe,
+                showEndForMe: showEndForMe,
                 showWaitNotDone: _showWaitNotDone,
                 hasCompletedOwnGoals: room.hasCompletedOwnGoals,
                 haveAllRolesCompletedAllGoals:

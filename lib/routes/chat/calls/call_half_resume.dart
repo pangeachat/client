@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:matrix/matrix.dart' show Logs;
 
 import 'package:fluffychat/routes/chat/calls/call_audio_event.dart';
+import 'package:fluffychat/routes/chat/calls/call_audio_opus.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_pending_store.dart';
 import 'package:fluffychat/routes/chat/calls/call_half_in_flight.dart';
+import 'package:fluffychat/routes/chat/calls/call_half_reason.dart';
 import 'package:fluffychat/routes/chat/calls/call_transcript_event.dart';
 import 'package:fluffychat/routes/chat/calls/call_transcript_outbox.dart';
 import 'package:fluffychat/routes/chat/calls/transcript_repo.dart';
@@ -247,11 +249,16 @@ class CallHalfResumer {
         }
         final attempt = AttemptToken();
         try {
+          // #Pangea
+          // As its event says: Ogg Opus, or a WAV (made before Opus, or
+          // whose encode failed).
+          final opus = current.audioContent['codec'] == kCallAudioOpusCodec;
           final uploadFuture = upload(
             wav,
-            filename: 'call_audio.wav',
-            contentType: 'audio/wav',
+            filename: opus ? 'call_audio.ogg' : 'call_audio.wav',
+            contentType: opus ? kCallAudioOggMimetype : kCallAudioWavMimetype,
           );
+          // Pangea#
           // Log-only: an upload that lands after its attempt was abandoned is
           // an orphan, and nothing here writes on its behalf.
           unawaited(
@@ -292,6 +299,22 @@ class CallHalfResumer {
       if (eventId == null) {
         Logs().w('A resumed call-audio half did not land; kept for later');
         return;
+      }
+      // A half rebuilt from what a dead call left is reported once, with how
+      // long after the last saved moment it finally landed. Only when THIS
+      // pass sent it (a half found in the room above was sent by the call
+      // itself), and before the cleanup below, which can fail.
+      if (current.recovered) {
+        final lastSaved = current.spooledAt ?? current.createdAt;
+        unawaited(
+          reportCallHalfOutcome(
+            CallHalfReason.recoveredPartial,
+            onceKey: current.audioTxnId,
+            hangupToPostedMs: DateTime.now()
+                .difference(lastSaved)
+                .inMilliseconds,
+          ),
+        );
       }
       await _close(current);
       onAudioPosted?.call(

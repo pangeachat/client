@@ -1919,7 +1919,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-08 17:30:08.866380",
+    "@@last_modified": "2026-12-09 10:23:42.985288",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9759,28 +9759,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "გამოთქმის ინსტრუმენტები",
-    "audioTranscription": "AI აუდიო ტრანსკრიფცია",
-    "visualLearnerSupport": "ვიზუალური სწავლების მხარდაჭერა",
-    "instantWritingTranslation": "მყისიერი წერის თარგმანი",
     "personalizedPracticeExercises": "პერსონალიზებული სავარჯიშოები",
     "vocabularyFlashcards": "სიტყვების ფლეშკარტები",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10936,5 +10916,52 @@
     "protectedRefusedTheirMessages": "ამ მომხმარებლისთვის შეტყობინებები გამორთულია.",
     "protectedRefusedTheirCalls": "ამ მომხმარებლისთვის ზარები გამორთულია.",
     "protectedRefusedTheirCourseChats": "ამ მომხმარებლისთვის კურსის ჩეთები და სესიები გამორთულია.",
-    "protectedRefusedTheirCourses": "ამ მომხმარებლისთვის სხვა კურსებზე გაწევრიანება გამორთულია."
+    "protectedRefusedTheirCourses": "ამ მომხმარებლისთვის სხვა კურსებზე გაწევრიანება გამორთულია.",
+    "callTranscriptReasonNotCarrier": "{name}-ის ზარი ჩაიწერა მის სხვა მოწყობილობაზე და არა ამაზე, ამიტომ ამ მოწყობილობიდან ჩანაწერი არ არის.",
+    "callTranscriptReasonTapFailed": "{name}-ის მოწყობილობამ ვერ ჩაწერა საკუთარი აუდიო ამ ზარის განმავლობაში, ამიტომ არაფერი, რაც მან თქვა, არ ჩაიწერა.",
+    "callTranscriptReasonTapFailedPartial": "{name}-ის მოწყობილობამ შეწყვიტა საკუთარი აუდიოს ჩაწერა ზარის შუა ნაწილში, ამიტომ მისი ნათქვამის დანარჩენი ნაწილი აკლია.",
+    "callTranscriptReasonRecoveredPartial": "აპლიკაცია დაიხურა {name}-ის მოწყობილობაზე ზარის განმავლობაში. აქ მხოლოდ ის არის, რაც შენახული იყო დახურვამდე.",
+    "playLevelTitle": "როგორ გსურთ თამაში?",
+    "playLevelEasy": "მარტივი",
+    "playLevelMedium": "საშუალო",
+    "playLevelHard": "რთული",
+    "activityCallFull": "ეს აქტივობა უკვე სავსეა, ამიტომ ზარი უარყოფილია.",
+    "activityCallJoinFailed": "ამ ზარისთვის აქტივობის გახსნა ვერ მოხერხდა, ამიტომ ზარი უარყოფილია.",
+    "activityCallIncoming": "აქტივობა: {title}",
+    "activityCallRecordingNotice": "ეს ზარი ტრანსკრიბირებულია და შენახულია აქტივობაში. აქტივობის ყველა მონაწილეს, მასწავლებლების ჩათვლით, შეუძლია მისი წაკითხვა და მოსმენა.",
+    "activityCallSaving": "თქვენი ზარის შენახვა და თქვენი მიზნების შემოწმება",
+    "activityCallStillSaving": "თქვენი ზარი ჯერ კიდევ ინახება. შეგიძლიათ წახვიდეთ; ის თავისით დასრულდება.",
+    "activityCallPartner": "ზარი",
+    "activityCallAgain": "კიდევ დარეკვა",
+    "activityCallAFriend": "დაურეკე მეგობარს",
+    "activityCallImDone": "მოვრჩი",
+    "activityCallPangeaBot": "დაურეკე Pangea Bot-ს",
+    "botCallSayHello": "თქვით გამარჯობა დასაწყებად",
+    "botCallShowCaptions": "სუბტიტრები",
+    "botCallHideCaptions": "სუბტიტრების დამალვა",
+    "botCallRepeat": "კიდევ ერთხელ თქვი",
+    "botCallRepeatTooltip": "Pangea Bot კიდევ ერთხელ ამბობს თავის ბოლო ფრაზას, უფრო ნელა",
+    "botCallHint": "მინიშნება",
+    "botCallHintTooltip": "აჩვენე წინადადება, რომლის თქმაც შეგიძლია შემდეგ",
+    "botCallHintHeading": "შეგიძლიათ თქვათ",
+    "activityCallCoursemates": "კურსელები",
+    "callTimeLeft": "დარჩა {time}",
+    "botCallDailyCap": "თქვენ გამოიყენეთ დღევანდელი 3 ბოტის ზარი. სცადეთ ხვალ, ან დაურეკეთ მეგობარს.",
+    "botCallNotThisActivity": "ამ აქტივობის თამაში ბოტთან შეუძლებელია.",
+    "botCallUnavailable": "ბოტს ახლა არ შეუძლია ზარების მიღება. სცადეთ მალე.",
+    "activityCallNotScoredTitle": "თქვენი მეტყველება არ შეფასდება",
+    "activityCallNotScoredMessage": "ზარზე ნათქვამის შეფასება Pro-ს მოითხოვს. მაინც შეგიძლიათ დარეკოთ და ითამაშოთ.",
+    "activityCallAnyway": "მაინც დარეკვა",
+    "activityCallNotReachable": "მათთან ჯერ ვერ დარეკავთ. სცადეთ კიდევ ერთხელ, როგორც კი აპლიკაციას გახსნიან.",
+    "activityCallNoFriends": "ჯერ არ არის კონტაქტები დასარეკად. ჯერ ვინმესთან დაიწყეთ საუბარი.",
+    "playLevelEasyDescription": "ტექსტური და ხმოვანი შეტყობინებები თარგმანით, გრამატიკითა და სიტყვების დახმარებით.",
+    "playLevelMediumDescription": "ტექსტური და ხმოვანი შეტყობინებები მხოლოდ სიტყვების დახმარებით.",
+    "playLevelHardDescription": "რეალურ დროში ხმოვანი ზარები.",
+    "tutorialSequenceTitlePlayLevels": "დონის არჩევა",
+    "tutorialPlayLevels": "მეტი XP-ის მიღება სირთულის მაღალ დონეებზე.",
+    "proFeatureListening": "მოსმენის პრაქტიკა და გამოთქმის სახელმძღვანელოები",
+    "proFeatureSpeaking": "ნამდვილი სალაპარაკო პრაქტიკა",
+    "proFeatureVoiceCalls": "AI ხმოვანი ზარები რეალურ დროში",
+    "proFeatureTranslationGrammar": "ინტერაქტიული თარგმანი და გრამატიკის დახმარება",
+    "leaveThisActivity": "დატოვებთ ამ აქტივობას?"
 }

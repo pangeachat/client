@@ -1,0 +1,132 @@
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:matrix/matrix.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+import 'package:fluffychat/features/activity_sessions/activity_auto_save_service.dart';
+import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
+import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart';
+import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
+import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
+import 'package:fluffychat/features/analytics_data/analytics_update_service.dart';
+import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_awarded_goals.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'get_test_client.dart';
+
+/// A call is scored after hang-up: the orchestrator's awarded goals land after
+/// the seat is already archived, so the course progress written at archive
+/// counted none of them. Run 37 (friend call): progress written with 0 goals,
+/// awards 31 s later, nothing rewritten until the app reopened.
+class _FakeUpdateService implements AnalyticsUpdateService {
+  int progressChecks = 0;
+
+  @override
+  Future<void> updateCourseProgress() async => progressChecks++;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
+}
+
+class _FakeAnalyticsService implements AnalyticsDataService {
+  _FakeAnalyticsService(this.updateService);
+
+  @override
+  final AnalyticsUpdateService updateService;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  sqfliteFfiInit();
+
+  // start() touches ActivityPlanRepo.instance, whose storage reaches for
+  // path_provider on construction.
+  final tempDir = Directory.systemTemp.createTempSync('autosave_goals');
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(
+        const MethodChannel('plugins.flutter.io/path_provider'),
+        (methodCall) async => tempDir.path,
+      );
+
+  setUpAll(() => GetStorage.init('activity_plan_storage'));
+
+  const userId = '@test:fakeServer.notExisting';
+  const roomId = '!session:fakeServer.notExisting';
+
+  Event stateEvent(Room room, String type, Map<String, dynamic> content) =>
+      Event(
+        type: type,
+        content: content,
+        stateKey: '',
+        senderId: userId,
+        eventId: '\$$type',
+        originServerTs: DateTime.utc(2026, 12, 8, 13, 37),
+        room: room,
+      );
+
+  Future<int> progressChecksAfterAward({required bool saved}) async {
+    final client = await getTestClient(name: 'autosave-goals-$saved');
+    addTearDown(client.dispose);
+
+    final updates = _FakeUpdateService();
+    final service = ActivityAutoSaveService(
+      client: client,
+      analyticsService: _FakeAnalyticsService(updates),
+    );
+    addTearDown(service.dispose);
+
+    // The seat is archived BEFORE the service listens: `setState` emits on
+    // `onRoomState`, and the archive's own role event already recounts.
+    final room = Room(id: roomId, client: client, membership: Membership.join);
+    room.setState(
+      stateEvent(
+        room,
+        PangeaEventTypes.activityRole,
+        ActivityRolesModel({
+          'r1': ActivityRoleModel(
+            id: 'r1',
+            userId: userId,
+            role: 'Caller',
+            finishedAt: saved ? DateTime.utc(2026, 12, 8, 13, 36) : null,
+            archivedAt: saved ? DateTime.utc(2026, 12, 8, 13, 36, 44) : null,
+          ),
+        }).toJson(),
+      ),
+    );
+    client.rooms.add(room);
+    expect(room.hasArchivedActivity, saved);
+    await service.start();
+    await pumpEventQueue();
+    expect(updates.progressChecks, 0, reason: 'nothing recounted before');
+
+    // The award arrives as room state; `setState` is what sync calls, and it
+    // emits on `onRoomState`.
+    final award = stateEvent(
+      room,
+      PangeaEventTypes.orchestratorAwardedGoals,
+      OrchestratorAwardedGoals(
+        awards: {
+          'r1': ['g1'],
+        },
+      ).toJson(),
+    );
+    room.setState(award);
+    await pumpEventQueue();
+
+    return updates.progressChecks;
+  }
+
+  test('a goal awarded on a saved session recounts course progress', () async {
+    expect(await progressChecksAfterAward(saved: true), 1);
+  });
+
+  test('a goal awarded on an unsaved session does not', () async {
+    expect(await progressChecksAfterAward(saved: false), 0);
+  });
+}

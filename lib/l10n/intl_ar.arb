@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-08 17:30:00.517093",
+    "@@last_modified": "2026-12-09 10:23:40.207509",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -9169,28 +9169,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "أدوات النطق",
-    "audioTranscription": "نسخ صوتي بالذكاء الاصطناعي",
-    "visualLearnerSupport": "دعم المتعلمين البصريين",
-    "instantWritingTranslation": "ترجمة الكتابة الفورية",
     "personalizedPracticeExercises": "تمارين ممارسة مخصصة",
     "vocabularyFlashcards": "بطاقات المفردات",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10342,5 +10322,52 @@
     "protectedRefusedTheirMessages": "الرسائل متوقفة لهذا الشخص.",
     "protectedRefusedTheirCalls": "المكالمات متوقفة لهذا الشخص.",
     "protectedRefusedTheirCourseChats": "محادثات وجلسات الدورة متوقفة لهذا الشخص.",
-    "protectedRefusedTheirCourses": "الانضمام إلى دورات أخرى متوقف لهذا الشخص."
+    "protectedRefusedTheirCourses": "الانضمام إلى دورات أخرى متوقف لهذا الشخص.",
+    "callTranscriptReasonNotCarrier": "تم تسجيل مكالمة {name} على جهاز آخر خاص بهم، وليس هذا الجهاز، لذلك لم يتم إنشاء نسخة نصية من هذا الجهاز.",
+    "callTranscriptReasonTapFailed": "لم يتمكن جهاز {name} من تسجيل الصوت الخاص به أثناء هذه المكالمة، لذلك لم يتم نسخ أي شيء قالوه.",
+    "callTranscriptReasonTapFailedPartial": "توقف جهاز {name} عن تسجيل الصوت الخاص به في منتصف المكالمة، لذلك الجزء المتبقي مما قالوه مفقود.",
+    "callTranscriptReasonRecoveredPartial": "أُغلق التطبيق على جهاز {name} أثناء المكالمة. ما تم حفظه قبل الإغلاق هو الموجود هنا فقط.",
+    "playLevelTitle": "كيف تريد اللعب؟",
+    "playLevelEasy": "سهل",
+    "playLevelMedium": "متوسط",
+    "playLevelHard": "صعب",
+    "activityCallFull": "هذا النشاط ممتلئ بالفعل، لذلك تم رفض المكالمة.",
+    "activityCallJoinFailed": "تعذر فتح النشاط لهذه المكالمة، لذلك تم رفض المكالمة.",
+    "activityCallIncoming": "النشاط: {title}",
+    "activityCallRecordingNotice": "يتم نسخ هذه المكالمة وحفظها في النشاط. يمكن للجميع في النشاط، بما في ذلك المعلمون، قراءتها والاستماع إليها.",
+    "activityCallSaving": "جارٍ حفظ مكالمتك والتحقق من أهدافك",
+    "activityCallStillSaving": "لا تزال مكالمتك قيد الحفظ. يمكنك المغادرة؛ ستنتهي من تلقاء نفسها.",
+    "activityCallPartner": "مكالمة",
+    "activityCallAgain": "اتصل مرة أخرى",
+    "activityCallAFriend": "اتصل بصديق",
+    "activityCallImDone": "لقد انتهيت",
+    "activityCallPangeaBot": "اتصل بروبوت بانجيا",
+    "botCallSayHello": "قل مرحباً للبدء",
+    "botCallShowCaptions": "التعليقات التوضيحية",
+    "botCallHideCaptions": "إخفاء التعليقات التوضيحية",
+    "botCallRepeat": "قل ذلك مرة أخرى",
+    "botCallRepeatTooltip": "يقول روبوت بانجيا جملته الأخيرة مرة أخرى، ببطء أكثر",
+    "botCallHint": "تلميح",
+    "botCallHintTooltip": "اعرض جملة يمكنك قولها بعد ذلك",
+    "botCallHintHeading": "يمكنك أن تقول",
+    "activityCallCoursemates": "زملاء الدورة",
+    "callTimeLeft": "{time} متبقية",
+    "botCallDailyCap": "لقد استخدمت مكالمات الروبوت الثلاثة اليومية. حاول مرة أخرى غدًا، أو اتصل بصديق.",
+    "botCallNotThisActivity": "لا يمكن لعب هذا النشاط مع الروبوت.",
+    "botCallUnavailable": "لا يمكن للروبوت إجراء مكالمات في الوقت الحالي. حاول مرة أخرى قريبًا.",
+    "activityCallNotScoredTitle": "لن يتم تسجيل كلامك",
+    "activityCallNotScoredMessage": "يتطلب تسجيل ما تقوله في مكالمة اشتراك Pro. لا يزال بإمكانك الاتصال واللعب.",
+    "activityCallAnyway": "اتصل على أي حال",
+    "activityCallNotReachable": "لا يمكن الاتصال بهم بعد. حاول مرة أخرى بمجرد فتحهم للتطبيق.",
+    "activityCallNoFriends": "لا توجد جهات اتصال للاتصال بها بعد. ابدأ محادثة مع شخص ما أولاً.",
+    "playLevelEasyDescription": "رسائل نصية وصوتية مع ترجمة ومساعدة في القواعد والمفردات.",
+    "playLevelMediumDescription": "رسائل نصية وصوتية مع مساعدة في المفردات فقط.",
+    "playLevelHardDescription": "مكالمات صوتية في الوقت الفعلي.",
+    "tutorialSequenceTitlePlayLevels": "اختيار المستوى",
+    "tutorialPlayLevels": "اكسب المزيد من نقاط الخبرة في مستويات الصعوبة الأعلى.",
+    "proFeatureListening": "التدريب على الاستماع وأدلة النطق",
+    "proFeatureSpeaking": "تدريب أصيل على التحدث",
+    "proFeatureVoiceCalls": "مكالمات صوتية بالذكاء الاصطناعي في الوقت الفعلي",
+    "proFeatureTranslationGrammar": "مساعدة تفاعلية في الترجمة والقواعد",
+    "leaveThisActivity": "مغادرة هذا النشاط؟"
 }

@@ -1310,6 +1310,7 @@ void main() {
           reason: 'a retraction is a departure, not a disconnection',
         );
         expect(call.stage, CallStage.ended);
+        expect(call.peerEndedCall, isTrue, reason: 'they pressed end');
       },
     );
   });
@@ -2258,6 +2259,7 @@ void main() {
       expect(call.hadPeer, isTrue, reason: 'answered, not missed');
       expect(call.wasDeclined, isFalse);
       expect(trace.steps, contains('retract'));
+      expect(call.peerEndedCall, isFalse, reason: 'a drop, not a hang-up');
     });
 
     test(
