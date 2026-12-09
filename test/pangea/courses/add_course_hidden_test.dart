@@ -84,27 +84,38 @@ void main() {
     expect(find.byType(FilledButton), findsNWidgets(3));
   });
 
-  testWidgets('asks for a fresh read on opening only while hidden', (
-    tester,
-  ) async {
-    const userId = '@student:example.org';
-    final store = ProtectedCourseStatusStore.instance;
-    addTearDown(store.clear);
-    var reads = 0;
-    Widget page() => MaterialApp(
-      home: AddCourseHiddenBuilder(
-        key: UniqueKey(),
-        userId: userId,
-        refresh: () async => reads++,
-        builder: (context, hidden) => const SizedBox(),
-      ),
-    );
+  testWidgets(
+    'asks for a fresh read on opening unless no course manages the account',
+    (tester) async {
+      const userId = '@student:example.org';
+      final store = ProtectedCourseStatusStore.instance;
+      addTearDown(store.clear);
+      var reads = 0;
+      Widget page() => MaterialApp(
+        home: AddCourseHiddenBuilder(
+          key: UniqueKey(),
+          userId: userId,
+          refresh: () async => reads++,
+          builder: (context, hidden) => const SizedBox(),
+        ),
+      );
 
-    await tester.pumpWidget(page());
-    expect(reads, 0);
+      // Not read yet: ask.
+      await tester.pumpWidget(page());
+      expect(reads, 1);
 
-    store.debugSet(userId, _status(managed: true, otherCourses: false));
-    await tester.pumpWidget(page());
-    expect(reads, 1);
-  });
+      // Known to be unmanaged: nothing to re-check.
+      store.debugSet(userId, _status(managed: false, otherCourses: null));
+      await tester.pumpWidget(page());
+      expect(reads, 1);
+
+      // Managed, whatever the control last said: it may have changed.
+      store.debugSet(userId, _status(managed: true, otherCourses: true));
+      await tester.pumpWidget(page());
+      expect(reads, 2);
+      store.debugSet(userId, _status(managed: true, otherCourses: false));
+      await tester.pumpWidget(page());
+      expect(reads, 3);
+    },
+  );
 }

@@ -38,9 +38,9 @@ void _goToStep(BuildContext context, AddCourseSubpageEnum step) => context.go(
 /// graduates.
 ///
 /// A student who left the managing course stays managed but no longer hears
-/// its changes over sync, so while the actions are hidden [refresh] is called
-/// once each time this builder is mounted: opening the page is what shows
-/// them a control that was turned back on.
+/// its changes over sync, so [refresh] is called once each time this builder
+/// is mounted, unless the last read says no course manages the account:
+/// opening the page is what shows them a control turned on or off since.
 class AddCourseHiddenBuilder extends StatefulWidget {
   final String? userId;
   final Future<void> Function()? refresh;
@@ -67,9 +67,10 @@ class _AddCourseHiddenBuilderState extends State<AddCourseHiddenBuilder> {
   void initState() {
     super.initState();
     final refresh = widget.refresh;
-    if (refresh == null || !AddCourseHiddenBuilder.hiddenFor(widget.userId)) {
-      return;
-    }
+    final managed = ProtectedCourseStatusStore.instance.isManaged(
+      widget.userId,
+    );
+    if (refresh == null || managed == false) return;
     refresh().then<void>(
       (_) {},
       onError: (Object e, StackTrace s) =>
