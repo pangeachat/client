@@ -6642,6 +6642,22 @@
     "@graduatedYouCanNow": {
         "description": "On the graduation notice: what the graduate can now do that their teacher's controls stopped before."
     },
+    "protectedInCourse": "In this course",
+    "@protectedInCourse": {
+        "description": "Heading over a Protected course's controls that apply between members of the course, on the read-only 'Managed by' page."
+    },
+    "protectedOutsideCourse": "Outside this course",
+    "@protectedOutsideCourse": {
+        "description": "Heading over a Protected course's controls that apply with people and courses outside the course, on the read-only 'Managed by' page."
+    },
+    "protectedCourseChatsControl": "Course chats and sessions",
+    "@protectedCourseChatsControl": {
+        "description": "A Protected course's control over taking part in the course's chats and activity sessions, as the teacher's dashboard names it."
+    },
+    "protectedOtherCoursesControl": "Joining other courses",
+    "@protectedOtherCoursesControl": {
+        "description": "A Protected course's control over browsing and joining other courses."
+    },
     "graduatedNextCanDo": "Go to your next {canDo}",
     "@graduatedNextCanDo": {
         "description": "On the graduation notice: the button that opens the course the student graduated from, whose Can-Do card is their next Can-Do. canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",

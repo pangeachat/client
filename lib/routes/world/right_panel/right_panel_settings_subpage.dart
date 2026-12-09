@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:fluffychat/features/navigation/token_params/settings_token.dart';
 import 'package:fluffychat/routes/profile/user_home_page.dart';
+import 'package:fluffychat/routes/settings/protected_courses/managed_by_page.dart';
 import 'package:fluffychat/routes/settings/settings.dart';
 import 'package:fluffychat/routes/settings/settings_chat/settings_chat.dart';
 import 'package:fluffychat/routes/settings/settings_device/device_settings.dart';
@@ -85,6 +86,18 @@ class RightPanelSettingsSubpage extends StatelessWidget {
         return planId != null
             ? SelectedSubscriptionPage(closeButton: closeButton, planId: planId)
             : SizedBox.shrink();
+      case SettingsTokenParam.managedPage:
+        // A link without a course id has nothing to show: the menu.
+        final roomId = param?.roomId;
+        // Keyed by course: moving between two managing courses rebuilds the
+        // page, so its name and teachers are never the previous course's.
+        return roomId != null
+            ? ManagedByPage(
+                key: ValueKey(roomId),
+                roomId: roomId,
+                closeButton: closeButton,
+              )
+            : const Settings();
       case 'security':
         return const SettingsSecurity();
       case 'security/password':

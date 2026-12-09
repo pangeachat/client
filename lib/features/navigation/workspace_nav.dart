@@ -886,6 +886,7 @@ abstract class WorkspaceNav {
     Uri current, {
     String? page,
     String? planId,
+    String? roomId,
     bool closeSections = false,
     bool seatMenu = true,
   }) {
@@ -900,7 +901,7 @@ abstract class WorkspaceNav {
       });
     } else {
       final detail = SettingsPagePanelToken(
-        SettingsTokenParam(subpage: page, planId: planId),
+        SettingsTokenParam(subpage: page, planId: planId, roomId: roomId),
       );
       next = _mutate(current, 'right', (tokens) {
         final result = tokens
@@ -924,6 +925,16 @@ abstract class WorkspaceNav {
       (left) => left.where((t) => !t.type.isLeftSection).toList(),
     );
   }
+
+  /// The room id of the course whose "Managed by" settings page is open in
+  /// [current], or null.
+  static String? openManagedRoomId(Uri current) => parseOpenPanels(current)
+      .right
+      .whereType<SettingsPagePanelToken>()
+      .map((t) => t.param)
+      .where((p) => p?.subpage == SettingsTokenParam.managedPage)
+      .map((p) => p?.roomId)
+      .firstOrNull;
 
   /// Close the settings/profile MENU master, dropping only the `settings`
   /// token — closing a panel drops its token and nothing else

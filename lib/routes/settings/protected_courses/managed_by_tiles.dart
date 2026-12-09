@@ -1,6 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import 'package:go_router/go_router.dart';
+
+import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -9,7 +12,8 @@ import 'package:fluffychat/widgets/matrix.dart';
 
 /// One settings line per Protected course managing the account, "Managed by
 /// Spanish 2", for as long as it is managed (managed-accounts.instructions.md).
-/// Nothing shows for an account no course manages, or while the read is out.
+/// Tapping it opens the read-only `managed` settings page, like Subscription
+/// Management. Nothing shows for an account no course manages, or while the read is out.
 class ManagedByTiles extends StatefulWidget {
   const ManagedByTiles({super.key});
 
@@ -68,14 +72,24 @@ class _ManagedByTilesState extends State<ManagedByTiles> {
   }
 
   @override
-  Widget build(BuildContext context) => Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      for (final name in _managedBy.values)
-        ListTile(
-          leading: const Icon(Icons.shield_outlined),
-          title: Text(managedByLabel(L10n.of(context), name)),
-        ),
-    ],
-  );
+  Widget build(BuildContext context) {
+    final uri = GoRouterState.of(context).uri;
+    final active = WorkspaceNav.openManagedRoomId(uri);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final MapEntry(key: roomId, value: name) in _managedBy.entries)
+          ListTile(
+            leading: const Icon(Icons.shield_outlined),
+            title: Text(managedByLabel(L10n.of(context), name)),
+            onTap: () => context.go(
+              WorkspaceNav.openSettings(uri, page: 'managed', roomId: roomId),
+            ),
+            tileColor: active == roomId
+                ? Theme.of(context).colorScheme.surfaceContainerHigh
+                : null,
+          ),
+      ],
+    );
+  }
 }

@@ -155,7 +155,10 @@ jobs:
 
   notify_failure:
     needs: build_ios_testflight
-    if: failure()
+    # Not failure(): a build GitHub cancels itself (no macOS runner within 15
+    # minutes) ends `cancelled`, which failure() skips. !cancelled() keeps a
+    # run someone cancelled by hand quiet.
+    if: ${{ !cancelled() && needs.build_ios_testflight.result != 'success' }}
     permissions:
       id-token: write
       contents: read
@@ -165,7 +168,7 @@ jobs:
     with:
       service_name: "Pangea Chat iOS"
       version: ${{ needs.build_ios_testflight.outputs.version || github.ref_name }}
-      headline: "(${{ inputs.environment }}) TestFlight build FAILED: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+      headline: "(${{ inputs.environment }}) TestFlight build ${{ needs.build_ios_testflight.result == 'cancelled' && 'CANCELLED BY GITHUB (no runner or timeout)' || 'FAILED' }}: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       failed: true
     secrets:
       aws_role_arn: ${{ secrets.AWS_ROLE_ARN_PROD }}

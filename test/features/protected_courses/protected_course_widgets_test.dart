@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:matrix/matrix.dart' hide Profile;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -18,6 +19,9 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart';
 import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
 import 'package:fluffychat/features/join_codes/space_code_controller.dart';
+import 'package:fluffychat/features/navigation/panel_token.dart';
+import 'package:fluffychat/features/navigation/route_facts.dart';
+import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/protected_courses/course_chats_notice_repo.dart';
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
@@ -39,6 +43,7 @@ import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat_list/activity_template_chat_list_item.dart';
 import 'package:fluffychat/routes/chat_list/extended_space_rooms_chunk.dart';
+import 'package:fluffychat/routes/settings/protected_courses/managed_by_page.dart';
 import 'package:fluffychat/routes/settings/protected_courses/managed_by_tiles.dart';
 import 'package:fluffychat/routes/settings/protected_courses/protected_course_prompt.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
@@ -311,6 +316,32 @@ void main() {
       ),
     );
     await settle(tester);
+  }
+
+  /// [open] under a router, for what reads or sets the workspace URL.
+  Future<GoRouter> openRouted(WidgetTester tester, Widget child) async {
+    final router = GoRouter(
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (_, _) => Scaffold(body: child),
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      _TestMatrix(
+        clients: [client],
+        store: store,
+        child: MaterialApp.router(
+          routerConfig: router,
+          locale: const Locale('en'),
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+        ),
+      ),
+    );
+    await settle(tester);
+    return router;
   }
 
   Future<void> tap(WidgetTester tester, String text) async {
@@ -757,9 +788,77 @@ void main() {
         {'room_id': adminCourse, 'admin': true},
       ],
     };
-    await open(tester, const ManagedByTiles());
+    await openRouted(tester, const ManagedByTiles());
     expect(find.text('Managed by Spanish 2'), findsOneWidget);
     expect(find.textContaining('French 1'), findsNothing);
+  });
+
+  testWidgets('tapping Managed by opens its settings page, room id intact', (
+    tester,
+  ) async {
+    server.mine = {
+      'courses': [
+        {'room_id': course, 'admin': false},
+      ],
+    };
+    final router = await openRouted(tester, const ManagedByTiles());
+    await tap(tester, 'Managed by Spanish 2');
+    final uri = router.routeInformationProvider.value.uri;
+    final page = parseOpenPanels(
+      uri,
+    ).right.whereType<SettingsPagePanelToken>().single;
+    expect(page.param?.subpage, 'managed');
+    expect(page.param?.roomId, course);
+    expect(WorkspaceNav.openManagedRoomId(uri), course);
+  });
+
+  testWidgets('the Managed by page shows the course controls read-only', (
+    tester,
+  ) async {
+    server.mine = {
+      'courses': [
+        {
+          'room_id': course,
+          'admin': false,
+          'management': {
+            'in_course': {'dms': true, 'calls': false, 'other_courses': true},
+            'outside': {'dms': false, 'calls': true, 'other_courses': false},
+          },
+        },
+      ],
+    };
+    await openRouted(
+      tester,
+      ManagedByPage(roomId: course, closeButton: const CloseButton()),
+    );
+    expect(find.text('Managed by Spanish 2'), findsOneWidget);
+    final switches = tester
+        .widgetList<SwitchListTile>(find.byType(SwitchListTile))
+        .toList();
+    expect(switches.map((s) => s.value), [
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+    ]);
+    expect(switches.every((s) => s.onChanged == null), isTrue);
+  });
+
+  testWidgets('the Managed by page for an unknown course does not crash', (
+    tester,
+  ) async {
+    server.mine = {'courses': []};
+    await openRouted(
+      tester,
+      ManagedByPage(
+        roomId: '!gone:fakeServer.notExisting',
+        closeButton: const CloseButton(),
+      ),
+    );
+    expect(find.byType(SwitchListTile), findsNothing);
+    expect(find.text('Managed by Course'), findsOneWidget);
   });
 
   test('a refused knock-approved join reaches the caller\'s dialog', () async {
@@ -1032,7 +1131,7 @@ void main() {
       await tester.runAsync(
         () => ProtectedCourseStatusStore.instance.refresh(client),
       );
-      await open(tester, const ManagedByTiles());
+      await openRouted(tester, const ManagedByTiles());
       expect(find.text('Managed by Spanish 2'), findsOneWidget);
     });
 
@@ -1080,7 +1179,7 @@ void main() {
 
     testWidgets('Managed by follows the latest read', (tester) async {
       server.mine = {'courses': []};
-      await open(tester, const ManagedByTiles());
+      await openRouted(tester, const ManagedByTiles());
       expect(find.textContaining('Managed by'), findsNothing);
 
       server.mine = {
