@@ -202,6 +202,7 @@ class ChatView extends StatelessWidget {
                             .activityController
                             .goalTextExpanded
                             .value,
+                        maxHeight: constraints.maxHeight * 0.3,
                       )
                     : 0.0;
                 final barRows = <Widget>[

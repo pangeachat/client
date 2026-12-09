@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_dropdown_content.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_diamond_row.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_constants.dart';
@@ -24,8 +26,12 @@ class ActivityStartGoals extends StatefulWidget {
   /// current language, where its XP counts (#9559).
   final bool showGoalXp;
 
-  /// Called once the block is on the page, having taken some of its height.
+  /// Called once the block is on the page, having taken some of its height,
+  /// and again once it has opened and grown.
   final VoidCallback? onShown;
+
+  /// Names the block for assistive tech: goals or questions.
+  final ActivityMode mode;
 
   const ActivityStartGoals({
     super.key,
@@ -33,6 +39,7 @@ class ActivityStartGoals extends StatefulWidget {
     required this.completedGoalIds,
     this.showGoalXp = true,
     this.onShown,
+    this.mode = ActivityMode.roleplay,
   });
 
   @override
@@ -58,6 +65,15 @@ class _ActivityStartGoalsState extends State<ActivityStartGoals>
     });
   }
 
+  void _toggle() {
+    setState(() => _open = !_open);
+    if (!_open) return;
+    // Once the list has grown upward, bring the role cards back into view.
+    Future.delayed(GoalHeaderConstants.openDuration, () {
+      if (mounted) widget.onShown?.call();
+    });
+  }
+
   bool _isComplete(ActivityRoleGoal goal) =>
       widget.completedGoalIds.contains(goal.id);
 
@@ -69,9 +85,14 @@ class _ActivityStartGoalsState extends State<ActivityStartGoals>
 
     return Material(
       type: MaterialType.transparency,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(12.0),
-        onTap: () => setState(() => _open = !_open),
+      child: FocusRingTapTarget(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12.0),
+        ),
+        label: widget.mode.goalsLabel(l10n),
+        expanded: _open,
+        excludeChildSemantics: false,
+        onTap: _toggle,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 6.0),
           child: Column(

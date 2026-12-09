@@ -65,7 +65,11 @@ class ActivityGoalPullDown extends StatelessWidget {
                     surfaceTintColor: Colors.transparent,
                     clipBehavior: Clip.antiAlias,
                     borderRadius: const BorderRadius.vertical(bottom: radius),
-                    child: SingleChildScrollView(child: child),
+                    // Closed, its controls are out of the Tab order too.
+                    child: ExcludeFocus(
+                      excluding: !open,
+                      child: SingleChildScrollView(child: child),
+                    ),
                   ),
                 ),
               ),

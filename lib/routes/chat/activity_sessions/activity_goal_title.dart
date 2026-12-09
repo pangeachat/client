@@ -5,6 +5,7 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_media_jump_button.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_diamond_row.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_model.dart';
@@ -58,13 +59,18 @@ class ActivityGoalTitle extends StatelessWidget {
             room: room,
             onJumpToMedia: onJumpToMedia,
           );
+          final goalsLabel = (room.activityMode ?? ActivityMode.roleplay)
+              .goalsLabel(l10n);
           final diamonds = goals.isEmpty
               ? const SizedBox.shrink()
               : Tooltip(
-                  message: (room.activityMode ?? ActivityMode.roleplay)
-                      .goalsLabel(l10n),
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(12.0),
+                  message: goalsLabel,
+                  child: FocusRingTapTarget(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12.0),
+                    ),
+                    label: goalsLabel,
+                    expanded: visibilityNotifier.value,
                     onTap: () => setShowDropdown(!visibilityNotifier.value),
                     child: GoalDiamondRow(
                       goals: goals,

@@ -241,6 +241,45 @@ void main() {
     );
   });
 
+  testWidgets('the header controls are named buttons', (tester) async {
+    final handle = tester.ensureSemantics();
+    final l10n = await pumpHeader(tester, roleplay());
+    expect(find.bySemanticsLabel(l10n.jumpToActivityMedia), findsOneWidget);
+    final goals = tester.getSemantics(
+      find.descendant(
+        of: find.byType(ActivityGoalTitle),
+        matching: find.bySemanticsLabel(l10n.goals),
+      ),
+    );
+    expect(goals.flagsCollection.isButton, isTrue);
+    handle.dispose();
+  });
+
+  testWidgets('an opened long goal is capped and scrolls rather than growing '
+      'past its share of the screen', (tester) async {
+    final l10n = await pumpHeader(tester, roleplay(), width: 360.0);
+    final context = tester.element(find.byType(ActivityGoalBand));
+    final goal = ActivityRoleGoal(
+      id: 'g1',
+      goalSlug: 'slug-1',
+      description: List.filled(200, 'a long goal').join(' '),
+    );
+    double height({required bool expanded, double cap = double.infinity}) =>
+        ActivityGoalBand.heightFor(
+          context,
+          room: roleplay(),
+          activeGoal: goal,
+          width: 360.0,
+          expanded: expanded,
+          maxHeight: cap,
+        );
+    expect(height(expanded: true), greaterThan(200.0));
+    expect(height(expanded: true, cap: 200.0), 200.0);
+    // The cap only bounds an opened goal.
+    expect(height(expanded: false, cap: 10.0), height(expanded: false));
+    expect(l10n, isNotNull);
+  });
+
   testWidgets('quick taps leave the goal centred', (tester) async {
     await pumpHeader(tester, roleplay());
     for (var i = 0; i < 8; i++) {

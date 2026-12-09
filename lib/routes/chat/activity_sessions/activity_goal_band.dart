@@ -8,6 +8,7 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/languages/context_language_switch_target.dart';
 import 'package:fluffychat/features/languages/language_flag_chip.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_constants.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_model.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_session_xp.dart';
@@ -33,6 +34,7 @@ class ActivityGoalBand extends StatelessWidget {
     required ActivityRoleGoal? activeGoal,
     required double width,
     bool expanded = false,
+    double maxHeight = double.infinity,
   }) {
     final l10n = L10n.of(context);
     final model = GoalHeaderModel(room, activeGoalOverride: activeGoal);
@@ -59,10 +61,14 @@ class ActivityGoalBand extends StatelessWidget {
       final full = measure('$text ${l10n.showLess}', null);
       if (full > textHeight) textHeight = full;
     }
-    return chrome +
+    final height =
+        chrome +
         (textHeight + _textGap > _closedMinRow
             ? textHeight + _textGap
             : _closedMinRow);
+    // An opened long goal never takes the chat from the composer: past
+    // [maxHeight] its text scrolls inside the band.
+    return expanded && height > maxHeight ? maxHeight : height;
   }
 
   /// The band's text style, the same when measured as when drawn.
@@ -137,7 +143,13 @@ class ActivityGoalBand extends StatelessWidget {
           theme,
           isComplete: model.allComplete,
         ),
-        child: InkWell(
+        child: FocusRingTapTarget(
+          shape: const RoundedRectangleBorder(),
+          label: _mode(room).goalsLabel(l10n),
+          expanded: open,
+          // The "Show more" and the language offer inside stay their own
+          // controls.
+          excludeChildSemantics: false,
           onTap: () => setShowDropdown(!open),
           child: SizedBox(
             height: height,
@@ -194,14 +206,27 @@ class ActivityGoalBand extends StatelessWidget {
                           visible: !showList,
                           // A long goal is cut with "Show more", which opens
                           // it in place, as the old header did.
-                          child: ExpandableText(
-                            _closedText(l10n, model),
-                            maxLines: _closedMaxLines,
-                            textAlign: TextAlign.center,
-                            style: _textStyle(context),
-                            expanded: expandedNotifier.value,
-                            onExpandedChanged: (expanded) =>
-                                expandedNotifier.value = expanded,
+                          // Scrolls when an opened goal is taller than the
+                          // band's capped height ([heightFor]'s maxHeight).
+                          child: LayoutBuilder(
+                            builder: (context, line) => SingleChildScrollView(
+                              child: ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  minHeight: line.maxHeight,
+                                ),
+                                child: Center(
+                                  child: ExpandableText(
+                                    _closedText(l10n, model),
+                                    maxLines: _closedMaxLines,
+                                    textAlign: TextAlign.center,
+                                    style: _textStyle(context),
+                                    expanded: expandedNotifier.value,
+                                    onExpandedChanged: (expanded) =>
+                                        expandedNotifier.value = expanded,
+                                  ),
+                                ),
+                              ),
+                            ),
                           ),
                         ),
                       ],
@@ -242,11 +267,14 @@ class _BandLine extends StatelessWidget {
     ignoring: !visible,
     child: ExcludeSemantics(
       excluding: !visible,
-      child: AnimatedOpacity(
-        opacity: visible ? 1.0 : 0.0,
-        duration: GoalHeaderConstants.openDuration,
-        curve: GoalHeaderConstants.openCurve,
-        child: SizedBox(width: double.infinity, child: child),
+      child: ExcludeFocus(
+        excluding: !visible,
+        child: AnimatedOpacity(
+          opacity: visible ? 1.0 : 0.0,
+          duration: GoalHeaderConstants.openDuration,
+          curve: GoalHeaderConstants.openCurve,
+          child: SizedBox(width: double.infinity, child: child),
+        ),
       ),
     ),
   );

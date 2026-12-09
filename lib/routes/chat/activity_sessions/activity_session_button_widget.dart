@@ -95,6 +95,11 @@ class ActivitySessionButtons extends StatelessWidget {
                           null => true,
                         },
                         onShown: controller.revealRoleCards,
+                        mode:
+                            controller.activity?.modeIn(
+                              controller.activityRoom,
+                            ) ??
+                            ActivityMode.roleplay,
                       ),
                     if (description != null)
                       Semantics(
