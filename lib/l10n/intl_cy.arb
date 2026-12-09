@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-09 10:57:33.665103",
+    "@@last_modified": "2026-12-09 08:27:35.980477",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Caeodd yr ap ar ddyfais {name} yn ystod yr alwad. Dim ond yr hyn a arbedwyd cyn iddo gau sydd yma.",
     "playLevelTitle": "Sut ydych chi am chwarae?",
     "playLevelEasy": "Hawdd",
-    "playLevelEasyDescription": "Sgwrsio drwy destun neu neges llais. Mae cymorth ysgrifennu ymlaen.",
     "playLevelMedium": "Canolig",
-    "playLevelMediumDescription": "Sgwrsio drwy destun neu neges llais. Dim cymorth ysgrifennu.",
     "playLevelHard": "Anodd",
-    "playLevelHardDescription": "Siarad ar alwad llais neu fideo. Dim cymorth.",
     "activityCallFull": "Mae'r gweithgaredd hwn eisoes yn llawn, felly gwrthodwyd yr alwad.",
     "activityCallJoinFailed": "Ni ellid agor y gweithgaredd ar gyfer yr alwad hon, felly gwrthodwyd yr alwad.",
     "activityCallIncoming": "Gweithgaredd: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Mae sgorio'r hyn rydych chi'n ei ddweud ar alwad angen Pro. Gallwch ddal i alw a chwarae.",
     "activityCallAnyway": "Galw beth bynnag",
     "activityCallNotReachable": "Ni ellir eu galw eto. Rhowch gynnig arall arni unwaith y byddant yn agor yr ap.",
-    "activityCallNoFriends": "Dim cysylltiadau i'w galw eto. Dechreuwch sgwrs gyda rhywun yn gyntaf."
+    "activityCallNoFriends": "Dim cysylltiadau i'w galw eto. Dechreuwch sgwrs gyda rhywun yn gyntaf.",
+    "playLevelEasyDescription": "Negeseuon testun a llais gyda chymorth cyfieithu, gramadeg a geiriau.",
+    "playLevelMediumDescription": "Negeseuon testun a llais gyda chymorth geiriau yn unig.",
+    "playLevelHardDescription": "Galwadau llais amser real.",
+    "tutorialSequenceTitlePlayLevels": "Dewis lefel",
+    "tutorialPlayLevels": "Ennill mwy o XP ar lefelau anawsterau uwch."
 }

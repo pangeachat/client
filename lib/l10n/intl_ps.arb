@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-09 10:58:14.465141",
+    "@@last_modified": "2026-12-09 08:27:43.609202",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "اپلیکیشن د زنګ پرمهال د {name} په وسیله بند شو. یوازې هغه څه چې د بندیدو دمخه خوندي شوي وو، دلته دي.",
     "playLevelTitle": "تاسو څنګه غواړئ لوبه وکړئ؟",
     "playLevelEasy": "اسانه",
-    "playLevelEasyDescription": "د متن یا غږ پیغام له لارې خبرې وکړئ. د لیکلو مرسته فعاله ده.",
     "playLevelMedium": "منځنۍ",
-    "playLevelMediumDescription": "د متن یا غږ پیغام له لارې خبرې وکړئ. د لیکلو مرسته نشته.",
     "playLevelHard": "سخته",
-    "playLevelHardDescription": "په غږ یا ویډیو زنګ خبرې وکړئ. هیڅ مرسته نشته.",
     "activityCallFull": "دا فعالیت لا دمخه ډک دی، نو زنګ رد شو.",
     "activityCallJoinFailed": "د دې زنګ لپاره فعالیت خلاص نه شو، نو زنګ رد شو.",
     "activityCallIncoming": "فعالیت: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "په زنګ کې ستاسو د خبرو نمره کول پرو ته اړتیا لري. تاسو لاهم کولی شئ زنګ ووهئ او لوبه وکړئ.",
     "activityCallAnyway": "په هرصورت زنګ ووهئ",
     "activityCallNotReachable": "دوی لا تر اوسه زنګ نشي وهل کیدی. یوځل چې دوی اپلیکیشن خلاص کړي بیا هڅه وکړئ.",
-    "activityCallNoFriends": "تر اوسه د زنګ وهلو لپاره هیڅ اړیکې نشته. لومړی له چا سره خبرې پیل کړئ."
+    "activityCallNoFriends": "تر اوسه د زنګ وهلو لپاره هیڅ اړیکې نشته. لومړی له چا سره خبرې پیل کړئ.",
+    "playLevelEasyDescription": "متني او غږیز پیغامونه د ژباړې، ګرامر او کلمو مرستې سره.",
+    "playLevelMediumDescription": "متني او غږیز پیغامونه یوازې د کلمو مرستې سره.",
+    "playLevelHardDescription": "په ریښتیني وخت کې غږیزې اړیکې.",
+    "tutorialSequenceTitlePlayLevels": "د کچې انتخاب",
+    "tutorialPlayLevels": "په لوړو کچو کې ډیر XP ترلاسه کړئ."
 }

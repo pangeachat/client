@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-09 10:58:13.014605",
+    "@@last_modified": "2026-12-09 08:27:43.241674",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "ਕਾਲ ਦੌਰਾਨ {name} ਦੇ ਡਿਵਾਈਸ 'ਤੇ ਐਪ ਬੰਦ ਹੋ ਗਈ। ਇੱਥੇ ਸਿਰਫ਼ ਉਹੀ ਹੈ ਜੋ ਬੰਦ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਸੁਰੱਖਿਅਤ ਕੀਤਾ ਗਿਆ ਸੀ।",
     "playLevelTitle": "ਤੁਸੀਂ ਕਿਵੇਂ ਖੇਡਣਾ ਚਾਹੁੰਦੇ ਹੋ?",
     "playLevelEasy": "ਆਸਾਨ",
-    "playLevelEasyDescription": "ਟੈਕਸਟ ਜਾਂ ਵੌਇਸ ਸੁਨੇਹੇ ਰਾਹੀਂ ਚੈਟ ਕਰੋ। ਲਿਖਣ ਵਿੱਚ ਮਦਦ ਚਾਲੂ ਹੈ।",
     "playLevelMedium": "ਮੱਧਮ",
-    "playLevelMediumDescription": "ਟੈਕਸਟ ਜਾਂ ਵੌਇਸ ਸੁਨੇਹੇ ਰਾਹੀਂ ਚੈਟ ਕਰੋ। ਲਿਖਣ ਵਿੱਚ ਕੋਈ ਮਦਦ ਨਹੀਂ।",
     "playLevelHard": "ਔਖਾ",
-    "playLevelHardDescription": "ਵੌਇਸ ਜਾਂ ਵੀਡੀਓ ਕਾਲ 'ਤੇ ਗੱਲ ਕਰੋ। ਕੋਈ ਮਦਦ ਨਹੀਂ।",
     "activityCallFull": "ਇਹ ਗਤੀਵਿਧੀ ਪਹਿਲਾਂ ਹੀ ਭਰੀ ਹੋਈ ਹੈ, ਇਸ ਲਈ ਕਾਲ ਨੂੰ ਰੱਦ ਕਰ ਦਿੱਤਾ ਗਿਆ ਸੀ।",
     "activityCallJoinFailed": "ਇਸ ਕਾਲ ਲਈ ਗਤੀਵਿਧੀ ਖੋਲ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ, ਇਸ ਲਈ ਕਾਲ ਨੂੰ ਰੱਦ ਕਰ ਦਿੱਤਾ ਗਿਆ ਸੀ।",
     "activityCallIncoming": "ਗਤੀਵਿਧੀ: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "ਕਾਲ 'ਤੇ ਜੋ ਤੁਸੀਂ ਕਹਿੰਦੇ ਹੋ ਉਸਨੂੰ ਸਕੋਰ ਕਰਨ ਲਈ ਪ੍ਰੋ ਦੀ ਲੋੜ ਹੈ। ਤੁਸੀਂ ਅਜੇ ਵੀ ਕਾਲ ਕਰ ਸਕਦੇ ਹੋ ਅਤੇ ਖੇਡ ਸਕਦੇ ਹੋ।",
     "activityCallAnyway": "ਫਿਰ ਵੀ ਕਾਲ ਕਰੋ",
     "activityCallNotReachable": "ਉਹਨਾਂ ਨੂੰ ਅਜੇ ਕਾਲ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ। ਇੱਕ ਵਾਰ ਜਦੋਂ ਉਹ ਐਪ ਖੋਲ੍ਹਦੇ ਹਨ ਤਾਂ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-    "activityCallNoFriends": "ਕਾਲ ਕਰਨ ਲਈ ਅਜੇ ਕੋਈ ਸੰਪਰਕ ਨਹੀਂ। ਪਹਿਲਾਂ ਕਿਸੇ ਨਾਲ ਗੱਲਬਾਤ ਸ਼ੁਰੂ ਕਰੋ।"
+    "activityCallNoFriends": "ਕਾਲ ਕਰਨ ਲਈ ਅਜੇ ਕੋਈ ਸੰਪਰਕ ਨਹੀਂ। ਪਹਿਲਾਂ ਕਿਸੇ ਨਾਲ ਗੱਲਬਾਤ ਸ਼ੁਰੂ ਕਰੋ।",
+    "playLevelEasyDescription": "ਅਨੁਵਾਦ, ਵਿਆਕਰਨ ਅਤੇ ਸ਼ਬਦਾਂ ਦੀ ਮਦਦ ਨਾਲ ਟੈਕਸਟ ਅਤੇ ਵੌਇਸ ਸੁਨੇਹੇ।",
+    "playLevelMediumDescription": "ਸਿਰਫ਼ ਸ਼ਬਦਾਂ ਦੀ ਮਦਦ ਨਾਲ ਟੈਕਸਟ ਅਤੇ ਵੌਇਸ ਸੁਨੇਹੇ।",
+    "playLevelHardDescription": "ਰੀਅਲਟਾਈਮ ਵੌਇਸ ਕਾਲਾਂ।",
+    "tutorialSequenceTitlePlayLevels": "ਇੱਕ ਪੱਧਰ ਚੁਣਨਾ",
+    "tutorialPlayLevels": "ਵੱਧ ਮੁਸ਼ਕਲ ਪੱਧਰਾਂ 'ਤੇ ਵਧੇਰੇ XP ਕਮਾਓ।"
 }

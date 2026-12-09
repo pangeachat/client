@@ -3071,7 +3071,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-12-09 10:57:43.679490",
+    "@@last_modified": "2026-12-09 08:27:37.790343",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10671,11 +10671,8 @@
     "callTranscriptReasonRecoveredPartial": "कॉल के दौरान {name} के डिवाइस पर ऐप बंद हो गया। बंद होने से पहले जो कुछ भी सहेजा गया था, वह यहीं है।",
     "playLevelTitle": "आप कैसे खेलना चाहते हैं?",
     "playLevelEasy": "आसान",
-    "playLevelEasyDescription": "टेक्स्ट या वॉइस मैसेज से चैट करें। लिखने में मदद चालू है।",
     "playLevelMedium": "मध्यम",
-    "playLevelMediumDescription": "टेक्स्ट या वॉइस मैसेज से चैट करें। लिखने में कोई मदद नहीं।",
     "playLevelHard": "कठिन",
-    "playLevelHardDescription": "वॉइस या वीडियो कॉल पर बात करें। कोई मदद नहीं।",
     "activityCallFull": "यह गतिविधि पहले से ही भरी हुई है, इसलिए कॉल अस्वीकार कर दी गई।",
     "activityCallJoinFailed": "इस कॉल के लिए गतिविधि नहीं खोली जा सकी, इसलिए कॉल अस्वीकार कर दी गई।",
     "activityCallIncoming": "गतिविधि: {title}",
@@ -10704,5 +10701,10 @@
     "activityCallNotScoredMessage": "कॉल पर आप जो कहते हैं उसे स्कोर करने के लिए प्रो की आवश्यकता है। आप अभी भी कॉल कर सकते हैं और खेल सकते हैं।",
     "activityCallAnyway": "फिर भी कॉल करें",
     "activityCallNotReachable": "उन्हें अभी कॉल नहीं किया जा सकता है। एक बार जब वे ऐप खोलते हैं तो फिर से प्रयास करें।",
-    "activityCallNoFriends": "अभी तक कॉल करने के लिए कोई संपर्क नहीं है। पहले किसी के साथ बातचीत शुरू करें।"
+    "activityCallNoFriends": "अभी तक कॉल करने के लिए कोई संपर्क नहीं है। पहले किसी के साथ बातचीत शुरू करें।",
+    "playLevelEasyDescription": "अनुवाद, व्याकरण और शब्द सहायता के साथ टेक्स्ट और वॉइस मैसेज।",
+    "playLevelMediumDescription": "केवल शब्द सहायता के साथ टेक्स्ट और वॉइस मैसेज।",
+    "playLevelHardDescription": "रीयलटाइम वॉइस कॉल।",
+    "tutorialSequenceTitlePlayLevels": "एक स्तर चुनना",
+    "tutorialPlayLevels": "उच्च कठिनाई स्तरों पर अधिक XP अर्जित करें।"
 }

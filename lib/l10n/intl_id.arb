@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:57:50.781812",
+    "@@last_modified": "2026-12-09 08:27:38.732713",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10115,11 +10115,8 @@
     "callTranscriptReasonRecoveredPartial": "Aplikasi tertutup di perangkat {name} selama panggilan. Hanya yang disimpan sebelum tertutup yang ada di sini.",
     "playLevelTitle": "Bagaimana Anda ingin bermain?",
     "playLevelEasy": "Mudah",
-    "playLevelEasyDescription": "Mengobrol melalui teks atau pesan suara. Bantuan menulis aktif.",
     "playLevelMedium": "Sedang",
-    "playLevelMediumDescription": "Mengobrol melalui teks atau pesan suara. Tanpa bantuan menulis.",
     "playLevelHard": "Sulit",
-    "playLevelHardDescription": "Berbicara melalui panggilan suara atau video. Tanpa bantuan.",
     "activityCallFull": "Aktivitas ini sudah penuh, jadi panggilan ditolak.",
     "activityCallJoinFailed": "Aktivitas untuk panggilan ini tidak dapat dibuka, jadi panggilan ditolak.",
     "activityCallIncoming": "Aktivitas: {title}",
@@ -10148,5 +10145,10 @@
     "activityCallNotScoredMessage": "Penilaian ucapan Anda dalam panggilan membutuhkan Pro. Anda masih bisa menelepon dan bermain.",
     "activityCallAnyway": "Telepon saja",
     "activityCallNotReachable": "Mereka belum bisa dihubungi. Coba lagi setelah mereka membuka aplikasi.",
-    "activityCallNoFriends": "Belum ada kontak untuk dihubungi. Mulai percakapan dengan seseorang terlebih dahulu."
+    "activityCallNoFriends": "Belum ada kontak untuk dihubungi. Mulai percakapan dengan seseorang terlebih dahulu.",
+    "playLevelEasyDescription": "Pesan teks dan suara dengan bantuan terjemahan, tata bahasa, dan kata.",
+    "playLevelMediumDescription": "Pesan teks dan suara hanya dengan bantuan kata.",
+    "playLevelHardDescription": "Panggilan suara waktu nyata.",
+    "tutorialSequenceTitlePlayLevels": "Memilih level",
+    "tutorialPlayLevels": "Dapatkan lebih banyak XP di level kesulitan yang lebih tinggi."
 }

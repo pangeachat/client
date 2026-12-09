@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-09 10:58:26.840774",
+    "@@last_modified": "2026-12-09 08:27:46.421395",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Барнома дар дастгоҳи {name} ҳангоми занг баста шуд. Танҳо он чизе, ки пеш аз баста шуданаш захира шуда буд, дар ин ҷост.",
     "playLevelTitle": "Чӣ тавр бозӣ кардан мехоҳед?",
     "playLevelEasy": "Осон",
-    "playLevelEasyDescription": "Бо паёмҳои матнӣ ё овозӣ сӯҳбат кунед. Кӯмаки хаттӣ фаъол аст.",
     "playLevelMedium": "Миёна",
-    "playLevelMediumDescription": "Бо паёмҳои матнӣ ё овозӣ сӯҳбат кунед. Кӯмаки хаттӣ нест.",
     "playLevelHard": "Душвор",
-    "playLevelHardDescription": "Бо занги овозӣ ё видеоӣ сӯҳбат кунед. Кӯмак нест.",
     "activityCallFull": "Ин фаъолият аллакай пур аст, аз ин рӯ, занг рад карда шуд.",
     "activityCallJoinFailed": "Фаъолият барои ин занг кушода нашуд, аз ин рӯ, занг рад карда шуд.",
     "activityCallIncoming": "Фаъолият: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Баҳогузории гуфтаҳои шумо дар занг Pro-ро талаб мекунад. Шумо ҳанӯз ҳам метавонед занг занед ва бозӣ кунед.",
     "activityCallAnyway": "Ба ҳар ҳол занг занед",
     "activityCallNotReachable": "Ба онҳо ҳанӯз занг задан мумкин нест. Пас аз кушодани барнома аз ҷониби онҳо боз кӯшиш кунед.",
-    "activityCallNoFriends": "Ҳанӯз тамосҳо барои занг задан вуҷуд надоранд. Аввал бо касе сӯҳбат оғоз кунед."
+    "activityCallNoFriends": "Ҳанӯз тамосҳо барои занг задан вуҷуд надоранд. Аввал бо касе сӯҳбат оғоз кунед.",
+    "playLevelEasyDescription": "Паёмҳои матнӣ ва овозӣ бо тарҷума, грамматика ва кӯмаки калимаҳо.",
+    "playLevelMediumDescription": "Паёмҳои матнӣ ва овозӣ танҳо бо кӯмаки калимаҳо.",
+    "playLevelHardDescription": "Зангҳои овозии воқеӣ.",
+    "tutorialSequenceTitlePlayLevels": "Интихоби сатҳ",
+    "tutorialPlayLevels": "Дар сатҳҳои душвортар XP бештар ба даст оред."
 }

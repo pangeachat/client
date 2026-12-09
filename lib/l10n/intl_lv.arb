@@ -3506,7 +3506,7 @@
     "playWithAI": "Tagad spēlējiet ar AI",
     "courseStartDesc": "Pangea bots ir gatavs jebkurā laikā!\n\n...bet mācīties ir labāk ar draugiem!",
     "@@locale": "lv",
-    "@@last_modified": "2026-12-09 10:58:02.473866",
+    "@@last_modified": "2026-12-09 08:27:41.174462",
     "accessRequestedTitle": "Pieprasījums piekļūt analītikai",
     "accessRequestedDesc": "Pieprasītāji admin(i): {admin} \n\nAdmini no „{space}” pieprasa iespēju apskatīt jūsu mācību analītiku.\n\nJa jūs piekrītat, viņi varēs apskatīt jūsu:\n    • kopējais vārdu krājums\n    • kopējie gramatikas jēdzieni\n    • kopējās aktivitātes sesijas\n    • konkrētie gramatikas jēdzieni, kas izmantoti pareizi un nepareizi\n\nViņi nevarēs apskatīt jūsu:\n    • ziņojumi čatos ārpus kursa\n    • vārdu krājuma saraksts",
     "adminRequestedAccess": "Administratori ir pieprasījuši skatīt jūsu analītiku.",
@@ -10042,11 +10042,8 @@
     "callTranscriptReasonRecoveredPartial": "Lietotne aizvērās {name} ierīcē zvana laikā. Šeit ir tikai tas, kas tika saglabāts pirms tās aizvēršanās.",
     "playLevelTitle": "Kā vēlaties spēlēt?",
     "playLevelEasy": "Viegli",
-    "playLevelEasyDescription": "Tērzējiet ar tekstu vai balss ziņojumu. Rakstīšanas palīdzība ir ieslēgta.",
     "playLevelMedium": "Vidēji",
-    "playLevelMediumDescription": "Tērzējiet ar tekstu vai balss ziņojumu. Bez rakstīšanas palīdzības.",
     "playLevelHard": "Grūti",
-    "playLevelHardDescription": "Runājiet balss vai video zvanā. Bez palīdzības.",
     "activityCallFull": "Šī aktivitāte jau ir pilna, tāpēc zvans tika atteikts.",
     "activityCallJoinFailed": "Šī zvana aktivitāti nevarēja atvērt, tāpēc zvans tika atteikts.",
     "activityCallIncoming": "Aktivitāte: {title}",
@@ -10075,5 +10072,10 @@
     "activityCallNotScoredMessage": "Lai vērtētu jūsu teikto zvanā, ir nepieciešams Pro. Jūs joprojām varat zvanīt un spēlēt.",
     "activityCallAnyway": "Zvanīt tik un tā",
     "activityCallNotReachable": "Viņiem vēl nevar zvanīt. Mēģiniet vēlreiz, kad viņi atvērs lietotni.",
-    "activityCallNoFriends": "Vēl nav kontaktu, kam zvanīt. Vispirms sāciet sarunu ar kādu."
+    "activityCallNoFriends": "Vēl nav kontaktu, kam zvanīt. Vispirms sāciet sarunu ar kādu.",
+    "playLevelEasyDescription": "Teksta un balss ziņas ar tulkojumu, gramatikas un vārdu palīdzību.",
+    "playLevelMediumDescription": "Teksta un balss ziņas tikai ar vārdu palīdzību.",
+    "playLevelHardDescription": "Reāllaika balss zvani.",
+    "tutorialSequenceTitlePlayLevels": "Līmeņa izvēle",
+    "tutorialPlayLevels": "Nopelniet vairāk XP augstākos grūtības līmeņos."
 }

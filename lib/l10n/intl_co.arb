@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-09 10:57:31.154120",
+    "@@last_modified": "2026-12-09 08:27:35.766862",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "L'app s'hè chjusa nant'à l'apparechju di {name} durante a chjama. Solu ciò chì hè statu salvatu prima ch'ella si chjudessi hè quì.",
     "playLevelTitle": "Cumu vulete ghjucà?",
     "playLevelEasy": "Facile",
-    "playLevelEasyDescription": "Chatta per testu o messagiu vocale. L'aiutu à a scrittura hè attivatu.",
     "playLevelMedium": "Mediu",
-    "playLevelMediumDescription": "Chatta per testu o messagiu vocale. Nisun aiutu à a scrittura.",
     "playLevelHard": "Difficiule",
-    "playLevelHardDescription": "Parla in una chjama vocale o video. Nisun aiutu.",
     "activityCallFull": "Sta attività hè digià piena, dunque a chjama hè stata ricusata.",
     "activityCallJoinFailed": "L'attività per sta chjama ùn hà pussutu esse aperta, dunque a chjama hè stata ricusata.",
     "activityCallIncoming": "Attività: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "A puntuazione di ciò chì dite in una chjama richiede Pro. Pudete sempre chjamà è ghjucà.",
     "activityCallAnyway": "Chjama quantunque",
     "activityCallNotReachable": "Ùn ponu micca esse chjamati ancu. Pruvate di novu una volta ch'elli aprenu l'app.",
-    "activityCallNoFriends": "Nisun cuntattu da chjamà ancu. Iniziate una cunversazione cù qualchissia prima."
+    "activityCallNoFriends": "Nisun cuntattu da chjamà ancu. Iniziate una cunversazione cù qualchissia prima.",
+    "playLevelEasyDescription": "Missaghji di testu è vucali cù traduzzione, grammatica è aiutu di parolle.",
+    "playLevelMediumDescription": "Missaghji di testu è vucali solu cù aiutu di parolle.",
+    "playLevelHardDescription": "Chjamate vucali in tempu reale.",
+    "tutorialSequenceTitlePlayLevels": "Sceglie un livellu",
+    "tutorialPlayLevels": "Guadagnate più XP à livelli di difficultà più alti."
 }

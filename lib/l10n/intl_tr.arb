@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-09 10:59:24.603929",
+    "@@last_modified": "2026-12-09 08:27:46.326840",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10340,11 +10340,8 @@
     "callTranscriptReasonRecoveredPartial": "Uygulama, arama sırasında {name} adlı kullanıcının cihazında kapandı. Yalnızca kapanmadan önce kaydedilenler burada.",
     "playLevelTitle": "Nasıl oynamak istersin?",
     "playLevelEasy": "Kolay",
-    "playLevelEasyDescription": "Metin veya sesli mesajla sohbet et. Yazma yardımı açık.",
     "playLevelMedium": "Orta",
-    "playLevelMediumDescription": "Metin veya sesli mesajla sohbet et. Yazma yardımı yok.",
     "playLevelHard": "Zor",
-    "playLevelHardDescription": "Sesli veya görüntülü arama yap. Yardım yok.",
     "activityCallFull": "Bu etkinlik zaten dolu, bu yüzden arama reddedildi.",
     "activityCallJoinFailed": "Bu arama için etkinlik açılamadı, bu yüzden arama reddedildi.",
     "activityCallIncoming": "Etkinlik: {title}",
@@ -10373,5 +10370,10 @@
     "activityCallNotScoredMessage": "Bir aramada söylediklerinizi puanlamak için Pro gerekir. Yine de arayabilir ve oynayabilirsiniz.",
     "activityCallAnyway": "Yine de ara",
     "activityCallNotReachable": "Henüz aranamıyorlar. Uygulamayı açtıklarında tekrar deneyin.",
-    "activityCallNoFriends": "Henüz aranacak kişi yok. Önce biriyle sohbet başlatın."
+    "activityCallNoFriends": "Henüz aranacak kişi yok. Önce biriyle sohbet başlatın.",
+    "playLevelEasyDescription": "Çeviri, dil bilgisi ve kelime yardımı içeren yazılı ve sesli mesajlar.",
+    "playLevelMediumDescription": "Yalnızca kelime yardımı içeren yazılı ve sesli mesajlar.",
+    "playLevelHardDescription": "Gerçek zamanlı sesli aramalar.",
+    "tutorialSequenceTitlePlayLevels": "Seviye seçimi",
+    "tutorialPlayLevels": "Daha yüksek zorluk seviyelerinde daha fazla XP kazanın."
 }

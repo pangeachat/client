@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:57:43.427541",
+    "@@last_modified": "2026-12-09 08:27:37.934857",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10953,11 +10953,8 @@
     "callTranscriptReasonRecoveredPartial": "האפליקציה נסגרה במכשיר של {name} במהלך השיחה. רק מה שנשמר לפני שהיא נסגרה נמצא כאן.",
     "playLevelTitle": "איך תרצה לשחק?",
     "playLevelEasy": "קל",
-    "playLevelEasyDescription": "שוחח באמצעות הודעות טקסט או קוליות. עזרה בכתיבה מופעלת.",
     "playLevelMedium": "בינוני",
-    "playLevelMediumDescription": "שוחח באמצעות הודעות טקסט או קוליות. ללא עזרה בכתיבה.",
     "playLevelHard": "קשה",
-    "playLevelHardDescription": "שוחח בשיחת קול או וידאו. ללא עזרה.",
     "activityCallFull": "פעילות זו כבר מלאה, ולכן השיחה נדחתה.",
     "activityCallJoinFailed": "לא ניתן היה לפתוח את הפעילות עבור שיחה זו, ולכן השיחה נדחתה.",
     "activityCallIncoming": "פעילות: {title}",
@@ -10986,5 +10983,10 @@
     "activityCallNotScoredMessage": "ניקוד הדיבור שלך בשיחה דורש Pro. אתה עדיין יכול להתקשר ולשחק.",
     "activityCallAnyway": "התקשר בכל זאת",
     "activityCallNotReachable": "לא ניתן להתקשר אליהם עדיין. נסה שוב לאחר שיפתחו את האפליקציה.",
-    "activityCallNoFriends": "אין אנשי קשר להתקשר אליהם עדיין. התחל שיחה עם מישהו קודם."
+    "activityCallNoFriends": "אין אנשי קשר להתקשר אליהם עדיין. התחל שיחה עם מישהו קודם.",
+    "playLevelEasyDescription": "הודעות טקסט וקול עם עזרה בתרגום, דקדוק ומילים.",
+    "playLevelMediumDescription": "הודעות טקסט וקול עם עזרה במילים בלבד.",
+    "playLevelHardDescription": "שיחות קוליות בזמן אמת.",
+    "tutorialSequenceTitlePlayLevels": "בחירת רמה",
+    "tutorialPlayLevels": "צברו יותר נקודות ניסיון ברמות קושי גבוהות יותר."
 }

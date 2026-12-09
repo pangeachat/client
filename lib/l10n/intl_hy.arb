@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-09 10:57:50.649943",
+    "@@last_modified": "2026-12-09 08:27:39.085861",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Հավելվածը փակվեց {name}-ի սարքի վրա զանգի ընթացքում։ Միայն այն, ինչ պահպանվել էր մինչև փակվելը, այստեղ է։",
     "playLevelTitle": "Ինչպե՞ս եք ուզում խաղալ։",
     "playLevelEasy": "Հեշտ",
-    "playLevelEasyDescription": "Զրուցեք տեքստային կամ ձայնային հաղորդագրությամբ։ Գրելու օգնությունը միացված է։",
     "playLevelMedium": "Միջին",
-    "playLevelMediumDescription": "Զրուցեք տեքստային կամ ձայնային հաղորդագրությամբ։ Գրելու օգնություն չկա։",
     "playLevelHard": "Դժվար",
-    "playLevelHardDescription": "Խոսեք ձայնային կամ տեսազանգով։ Օգնություն չկա։",
     "activityCallFull": "Այս ակտիվությունն արդեն լի է, ուստի զանգը մերժվեց։",
     "activityCallJoinFailed": "Այս զանգի համար նախատեսված ակտիվությունը չհաջողվեց բացել, ուստի զանգը մերժվեց։",
     "activityCallIncoming": "Ակտիվություն՝ {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Զանգի ժամանակ ձեր ասածը գնահատելու համար անհրաժեշտ է Pro։ Դուք դեռ կարող եք զանգել և խաղալ։",
     "activityCallAnyway": "Միևնույն է՝ զանգել",
     "activityCallNotReachable": "Նրանց դեռ չի կարելի զանգել։ Փորձեք նորից, երբ նրանք բացեն հավելվածը։",
-    "activityCallNoFriends": "Դեռևս չկան կոնտակտներ զանգելու համար։ Նախ սկսեք զրույց ինչ-որ մեկի հետ։"
+    "activityCallNoFriends": "Դեռևս չկան կոնտակտներ զանգելու համար։ Նախ սկսեք զրույց ինչ-որ մեկի հետ։",
+    "playLevelEasyDescription": "Տեքստային և ձայնային հաղորդագրություններ՝ թարգմանությամբ, քերականությամբ և բառային օգնությամբ։",
+    "playLevelMediumDescription": "Տեքստային և ձայնային հաղորդագրություններ՝ միայն բառային օգնությամբ։",
+    "playLevelHardDescription": "Իրական ժամանակի ձայնային զանգեր։",
+    "tutorialSequenceTitlePlayLevels": "Մակարդակի ընտրություն",
+    "tutorialPlayLevels": "Ավելի շատ XP վաստակեք դժվարության բարձր մակարդակներում։"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-09 10:57:37.050742",
+    "@@last_modified": "2026-12-09 08:27:36.889324",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10394,11 +10394,8 @@
     "callTranscriptReasonRecoveredPartial": "L'application s'est fermée sur l'appareil de {name} pendant l'appel. Seul ce qui a été sauvegardé avant la fermeture est disponible ici.",
     "playLevelTitle": "Comment voulez-vous jouer ?",
     "playLevelEasy": "Facile",
-    "playLevelEasyDescription": "Discutez par texte ou message vocal. L'aide à l'écriture est activée.",
     "playLevelMedium": "Moyen",
-    "playLevelMediumDescription": "Discutez par texte ou message vocal. Pas d'aide à l'écriture.",
     "playLevelHard": "Difficile",
-    "playLevelHardDescription": "Parlez lors d'un appel vocal ou vidéo. Pas d'aide.",
     "activityCallFull": "Cette activité est déjà pleine, donc l'appel a été refusé.",
     "activityCallJoinFailed": "L'activité pour cet appel n'a pas pu être ouverte, donc l'appel a été refusé.",
     "activityCallIncoming": "Activité : {title}",
@@ -10427,5 +10424,10 @@
     "activityCallNotScoredMessage": "La notation de ce que vous dites lors d'un appel nécessite Pro. Vous pouvez toujours appeler et jouer.",
     "activityCallAnyway": "Appeler quand même",
     "activityCallNotReachable": "Ils ne peuvent pas encore être appelés. Réessayez une fois qu'ils auront ouvert l'application.",
-    "activityCallNoFriends": "Aucun contact à appeler pour l'instant. Commencez d'abord une conversation avec quelqu'un."
+    "activityCallNoFriends": "Aucun contact à appeler pour l'instant. Commencez d'abord une conversation avec quelqu'un.",
+    "playLevelEasyDescription": "Messages texte et vocaux avec aide à la traduction, à la grammaire et au vocabulaire.",
+    "playLevelMediumDescription": "Messages texte et vocaux avec juste une aide au vocabulaire.",
+    "playLevelHardDescription": "Appels vocaux en temps réel.",
+    "tutorialSequenceTitlePlayLevels": "Choisir un niveau",
+    "tutorialPlayLevels": "Gagnez plus d'XP à des niveaux de difficulté plus élevés."
 }

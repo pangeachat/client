@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:57:25.180795",
+    "@@last_modified": "2026-12-09 08:27:34.557406",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10667,11 +10667,8 @@
     "callTranscriptReasonRecoveredPartial": "কলের সময় {name}-এর ডিভাইসে অ্যাপটি বন্ধ হয়ে গিয়েছিল। বন্ধ হওয়ার আগে যা সেভ করা হয়েছিল কেবল সেটিই এখানে আছে।",
     "playLevelTitle": "আপনি কিভাবে খেলতে চান?",
     "playLevelEasy": "সহজ",
-    "playLevelEasyDescription": "টেক্সট বা ভয়েস মেসেজের মাধ্যমে চ্যাট করুন। লেখার সাহায্য চালু আছে।",
     "playLevelMedium": "মাঝারি",
-    "playLevelMediumDescription": "টেক্সট বা ভয়েস মেসেজের মাধ্যমে চ্যাট করুন। লেখার সাহায্য নেই।",
     "playLevelHard": "কঠিন",
-    "playLevelHardDescription": "ভয়েস বা ভিডিও কলে কথা বলুন। কোনো সাহায্য নেই।",
     "activityCallFull": "এই কার্যকলাপটি ইতিমধ্যেই পূর্ণ, তাই কলটি প্রত্যাখ্যান করা হয়েছে।",
     "activityCallJoinFailed": "এই কলের জন্য কার্যকলাপটি খোলা যায়নি, তাই কলটি প্রত্যাখ্যান করা হয়েছে।",
     "activityCallIncoming": "কার্যকলাপ: {title}",
@@ -10700,5 +10697,10 @@
     "activityCallNotScoredMessage": "একটি কলে আপনি যা বলেন তা স্কোর করার জন্য প্রো প্রয়োজন। আপনি এখনও কল করতে এবং খেলতে পারবেন।",
     "activityCallAnyway": "যাইহোক কল করুন",
     "activityCallNotReachable": "তাদের এখনও কল করা যাবে না। তারা অ্যাপটি খোলার পর আবার চেষ্টা করুন।",
-    "activityCallNoFriends": "কল করার জন্য এখনও কোনো পরিচিতি নেই। প্রথমে কারো সাথে কথোপকথন শুরু করুন।"
+    "activityCallNoFriends": "কল করার জন্য এখনও কোনো পরিচিতি নেই। প্রথমে কারো সাথে কথোপকথন শুরু করুন।",
+    "playLevelEasyDescription": "অনুবাদ, ব্যাকরণ এবং শব্দ সহায়তা সহ পাঠ্য এবং ভয়েস বার্তা।",
+    "playLevelMediumDescription": "শুধুমাত্র শব্দ সহায়তা সহ পাঠ্য এবং ভয়েস বার্তা।",
+    "playLevelHardDescription": "রিয়েলটাইম ভয়েস কল।",
+    "tutorialSequenceTitlePlayLevels": "একটি স্তর নির্বাচন করা হচ্ছে",
+    "tutorialPlayLevels": "উচ্চতর স্তরের অসুবিধায় আরও XP অর্জন করুন।"
 }

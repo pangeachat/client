@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-09 10:57:52.188522",
+    "@@last_modified": "2026-12-09 08:27:39.138637",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Ngwa ahụ mechiri na ngwaọrụ {name} n'oge oku ahụ. Naanị ihe echekwara tupu ya emechi dị ebe a.",
     "playLevelTitle": "Kedu ka ị chọrọ isi gwuo egwu?",
     "playLevelEasy": "Dị mfe",
-    "playLevelEasyDescription": "Soro ederede ma ọ bụ ozi olu kparịta ụka. Enyemaka ide ihe dị na ya.",
     "playLevelMedium": "Ọkara",
-    "playLevelMediumDescription": "Soro ederede ma ọ bụ ozi olu kparịta ụka. Enweghị enyemaka ide ihe.",
     "playLevelHard": "Siri ike",
-    "playLevelHardDescription": "Kwuo okwu na oku olu ma ọ bụ vidiyo. Enweghị enyemaka.",
     "activityCallFull": "Ihe omume a ejupụtalarị, yabụ na agbanyụrụ oku ahụ.",
     "activityCallJoinFailed": "Enweghị ike imepe ihe omume maka oku a, yabụ na agbanyụrụ oku ahụ.",
     "activityCallIncoming": "Ihe omume: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Ịtụle ihe ị na-ekwu na oku chọrọ Pro. Ị ka nwere ike ịkpọ ma gwuo egwu.",
     "activityCallAnyway": "Kpọọ agbanyeghị",
     "activityCallNotReachable": "Enweghị ike ịkpọ ha ugbu a. Gbalịa ọzọ ozugbo ha mepere ngwa ahụ.",
-    "activityCallNoFriends": "Enweghị kọntaktị ịkpọ ugbu a. Bido mkparịta ụka na mmadụ mbụ."
+    "activityCallNoFriends": "Enweghị kọntaktị ịkpọ ugbu a. Bido mkparịta ụka na mmadụ mbụ.",
+    "playLevelEasyDescription": "Ozi ederede na olu nwere ntụgharị asụsụ, ụtọasụsụ, na enyemaka okwu.",
+    "playLevelMediumDescription": "Ozi ederede na olu nwere naanị enyemaka okwu.",
+    "playLevelHardDescription": "Oku olu ozugbo.",
+    "tutorialSequenceTitlePlayLevels": "Ịhọrọ ọkwa",
+    "tutorialPlayLevels": "Nweta XP karịa n'ọkwa dị elu nke ihe isi ike."
 }

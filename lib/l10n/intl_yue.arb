@@ -1245,7 +1245,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-09 10:58:30.101122",
+    "@@last_modified": "2026-12-09 08:27:47.337570",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -10996,11 +10996,8 @@
     "callTranscriptReasonRecoveredPartial": "{name}嘅裝置喺通話期間應用程式關閉咗。只係儲存咗關閉之前嘅內容。",
     "playLevelTitle": "你想點玩？",
     "playLevelEasy": "簡單",
-    "playLevelEasyDescription": "透過文字或語音訊息聊天。寫作輔助已開啟。",
     "playLevelMedium": "中等",
-    "playLevelMediumDescription": "透過文字或語音訊息聊天。冇寫作輔助。",
     "playLevelHard": "困難",
-    "playLevelHardDescription": "透過語音或視像通話傾偈。冇任何輔助。",
     "activityCallFull": "呢個活動已經滿咗，所以通話被拒絕咗。",
     "activityCallJoinFailed": "呢次通話嘅活動開唔到，所以通話被拒絕咗。",
     "activityCallIncoming": "活動：{title}",
@@ -11029,5 +11026,10 @@
     "activityCallNotScoredMessage": "要為你通話時講嘅嘢評分需要 Pro 版。你仍然可以通話同玩。",
     "activityCallAnyway": "照樣打",
     "activityCallNotReachable": "佢哋仲未可以打到。等佢哋開咗應用程式之後再試。",
-    "activityCallNoFriends": "仲未有聯絡人可以打。首先同人開始對話。"
+    "activityCallNoFriends": "仲未有聯絡人可以打。首先同人開始對話。",
+    "playLevelEasyDescription": "文字同語音訊息，附有翻譯、文法同詞彙協助。",
+    "playLevelMediumDescription": "文字同語音訊息，淨係得詞彙協助。",
+    "playLevelHardDescription": "即時語音通話。",
+    "tutorialSequenceTitlePlayLevels": "選擇難度",
+    "tutorialPlayLevels": "難度越高，賺到嘅經驗值就越多。"
 }

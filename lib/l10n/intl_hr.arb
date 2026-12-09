@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-09 10:57:45.168160",
+    "@@last_modified": "2026-12-09 08:27:38.240861",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10475,11 +10475,8 @@
     "callTranscriptReasonRecoveredPartial": "Aplikacija se zatvorila na uređaju {name} tijekom poziva. Ovdje je samo ono što je spremljeno prije nego što se zatvorila.",
     "playLevelTitle": "Kako želite igrati?",
     "playLevelEasy": "Lako",
-    "playLevelEasyDescription": "Razgovarajte tekstualnom ili glasovnom porukom. Pomoć pri pisanju je uključena.",
     "playLevelMedium": "Srednje",
-    "playLevelMediumDescription": "Razgovarajte tekstualnom ili glasovnom porukom. Nema pomoći pri pisanju.",
     "playLevelHard": "Teško",
-    "playLevelHardDescription": "Razgovarajte putem glasovnog ili video poziva. Nema pomoći.",
     "activityCallFull": "Ova aktivnost je već puna, tako da je poziv odbijen.",
     "activityCallJoinFailed": "Aktivnost za ovaj poziv nije se mogla otvoriti, tako da je poziv odbijen.",
     "activityCallIncoming": "Aktivnost: {title}",
@@ -10508,5 +10505,10 @@
     "activityCallNotScoredMessage": "Ocjenjivanje onoga što kažete u pozivu zahtijeva Pro. I dalje možete zvati i igrati.",
     "activityCallAnyway": "Ipak nazovi",
     "activityCallNotReachable": "Još ih se ne može nazvati. Pokušajte ponovno kada otvore aplikaciju.",
-    "activityCallNoFriends": "Još nema kontakata za pozivanje. Prvo započnite razgovor s nekim."
+    "activityCallNoFriends": "Još nema kontakata za pozivanje. Prvo započnite razgovor s nekim.",
+    "playLevelEasyDescription": "Tekstualne i glasovne poruke s prijevodom, gramatikom i pomoći za riječi.",
+    "playLevelMediumDescription": "Tekstualne i glasovne poruke samo s pomoći za riječi.",
+    "playLevelHardDescription": "Glasovni pozivi u stvarnom vremenu.",
+    "tutorialSequenceTitlePlayLevels": "Odabir razine",
+    "tutorialPlayLevels": "Zaradite više XP-a na višim razinama težine."
 }

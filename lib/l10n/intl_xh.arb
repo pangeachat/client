@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-09 10:58:42.139297",
+    "@@last_modified": "2026-12-09 08:27:47.138026",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "I-app ivalekile kwisixhobo sika-{name} ngexesha lomnxeba. Kuphela yile nto igcinwe ngaphambi kokuba ivaleke elapha.",
     "playLevelTitle": "Ufuna ukudlala njani?",
     "playLevelEasy": "Lula",
-    "playLevelEasyDescription": "Ncokola ngombhalo okanye ngomyalezo welizwi. Uncedo lokubhala luvuliwe.",
     "playLevelMedium": "Phakathi",
-    "playLevelMediumDescription": "Ncokola ngombhalo okanye ngomyalezo welizwi. Akukho ncedo lokubhala.",
     "playLevelHard": "Nzima",
-    "playLevelHardDescription": "Thetha ngelizwi okanye ngomnxeba wevidiyo. Akukho ncedo.",
     "activityCallFull": "Lo msebenzi sele ugcwele, ngoko umnxeba uvaliwe.",
     "activityCallJoinFailed": "Umsebenzi walo mnxeba awukwazanga ukuvulwa, ngoko umnxeba uvaliwe.",
     "activityCallIncoming": "Umsebenzi: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Ukufumana amanqaku kwinto oyithethayo kumxeba kufuna i-Pro. Usenokufowuna kwaye udlale.",
     "activityCallAnyway": "Fowuna nangona kunjalo",
     "activityCallNotReachable": "Abakwazi ukufowunelwa okwangoku. Zama kwakhona xa bevula i-app.",
-    "activityCallNoFriends": "Akukho baqhagamshelani bangafowunelwa okwangoku. Qala incoko nomntu kuqala."
+    "activityCallNoFriends": "Akukho baqhagamshelani bangafowunelwa okwangoku. Qala incoko nomntu kuqala.",
+    "playLevelEasyDescription": "Imibhalo kunye nemiyalezo yelizwi enenguqulelo, igrama, kunye noncedo lwamagama.",
+    "playLevelMediumDescription": "Imibhalo kunye nemiyalezo yelizwi enoncedo lwamagama kuphela.",
+    "playLevelHardDescription": "Iifowuni zezwi ngexesha lokwenyani.",
+    "tutorialSequenceTitlePlayLevels": "Ukukhetha inqanaba",
+    "tutorialPlayLevels": "Fumana i-XP eninzi kumanqanaba aphezulu obunzima."
 }

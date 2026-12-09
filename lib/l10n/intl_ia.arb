@@ -1344,7 +1344,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-09 10:57:48.779328",
+    "@@last_modified": "2026-12-09 08:27:38.929094",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10975,11 +10975,8 @@
     "callTranscriptReasonRecoveredPartial": "Le app se claudeva in le apparato de {name} durante le appello. Solmente lo que esseva salvate ante que illo se claudeva es hic.",
     "playLevelTitle": "Como vole tu jocar?",
     "playLevelEasy": "Facile",
-    "playLevelEasyDescription": "Chat per texto o message vocal. Adjuta de scriptura es active.",
     "playLevelMedium": "Medie",
-    "playLevelMediumDescription": "Chat per texto o message vocal. Nulle adjuta de scriptura.",
     "playLevelHard": "Difficile",
-    "playLevelHardDescription": "Parla in un appello vocal o video. Nulle adjuta.",
     "activityCallFull": "Iste activitate es ja plen, dunque le appello esseva refusate.",
     "activityCallJoinFailed": "Le activitate pro iste appello non poteva esser aperite, dunque le appello esseva refusate.",
     "activityCallIncoming": "Activitate: {title}",
@@ -11008,5 +11005,10 @@
     "activityCallNotScoredMessage": "Punctuation de lo que tu dice in un appello require Pro. Tu pote ancora appellar e jocar.",
     "activityCallAnyway": "Appellar de tote modos",
     "activityCallNotReachable": "Illes non pote esser appellate ancora. Prova de novo un vice que illes aperi le app.",
-    "activityCallNoFriends": "Nulle contactos a appellar ancora. Comencia un conversation con alcuno primo."
+    "activityCallNoFriends": "Nulle contactos a appellar ancora. Comencia un conversation con alcuno primo.",
+    "playLevelEasyDescription": "Messages de texto e vocal con traduction, grammatica e adjuta de vocabulario.",
+    "playLevelMediumDescription": "Messages de texto e vocal solmente con adjuta de vocabulario.",
+    "playLevelHardDescription": "Appellos vocal in tempore real.",
+    "tutorialSequenceTitlePlayLevels": "Seliger un nivello",
+    "tutorialPlayLevels": "Gania plus XP a nivellos de difficultate superior."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-09 10:57:38.889140",
+    "@@last_modified": "2026-12-09 08:27:34.520139",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Приложението се затвори на устройството на {name} по време на разговора. Тук е само това, което е запазено преди затварянето му.",
     "playLevelTitle": "Как искате да играете?",
     "playLevelEasy": "Лесно",
-    "playLevelEasyDescription": "Разговаряйте чрез текст или гласово съобщение. Помощта за писане е включена.",
     "playLevelMedium": "Средно",
-    "playLevelMediumDescription": "Разговаряйте чрез текст или гласово съобщение. Без помощ за писане.",
     "playLevelHard": "Трудно",
-    "playLevelHardDescription": "Разговаряйте чрез гласово или видео повикване. Без помощ.",
     "activityCallFull": "Тази дейност вече е пълна, така че обаждането беше отхвърлено.",
     "activityCallJoinFailed": "Дейността за това обаждане не можа да бъде отворена, така че обаждането беше отхвърлено.",
     "activityCallIncoming": "Дейност: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Оценяването на това, което казвате по време на разговор, изисква Pro. Все още можете да се обаждате и да играете.",
     "activityCallAnyway": "Обадете се все пак",
     "activityCallNotReachable": "Все още не може да им се обадите. Опитайте отново, след като отворят приложението.",
-    "activityCallNoFriends": "Все още няма контакти за обаждане. Първо започнете разговор с някого."
+    "activityCallNoFriends": "Все още няма контакти за обаждане. Първо започнете разговор с някого.",
+    "playLevelEasyDescription": "Текстови и гласови съобщения с превод, граматика и помощ за думи.",
+    "playLevelMediumDescription": "Текстови и гласови съобщения само с помощ за думи.",
+    "playLevelHardDescription": "Гласови повиквания в реално време.",
+    "tutorialSequenceTitlePlayLevels": "Избор на ниво",
+    "tutorialPlayLevels": "Печелете повече XP на по-високи нива на трудност."
 }

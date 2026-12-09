@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-09 10:58:09.213091",
+    "@@last_modified": "2026-12-09 08:27:42.721216",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "कलको समयमा {name}को यन्त्रमा एप बन्द भयो। बन्द हुनुअघि बचत गरिएको मात्र यहाँ छ।",
     "playLevelTitle": "तपाईं कसरी खेल्न चाहनुहुन्छ?",
     "playLevelEasy": "सजिलो",
-    "playLevelEasyDescription": "पाठ वा भ्वाइस सन्देशद्वारा च्याट गर्नुहोस्। लेखन सहायता अन छ।",
     "playLevelMedium": "मध्यम",
-    "playLevelMediumDescription": "पाठ वा भ्वाइस सन्देशद्वारा च्याट गर्नुहोस्। लेखन सहायता छैन।",
     "playLevelHard": "कठिन",
-    "playLevelHardDescription": "भ्वाइस वा भिडियो कलमा कुरा गर्नुहोस्। कुनै सहायता छैन।",
     "activityCallFull": "यो गतिविधि पहिले नै भरिएको छ, त्यसैले कल अस्वीकार गरियो।",
     "activityCallJoinFailed": "यो कलको लागि गतिविधि खोल्न सकिएन, त्यसैले कल अस्वीकार गरियो।",
     "activityCallIncoming": "गतिविधि: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "कलमा तपाईंले भन्नुभएको कुराको मूल्याङ्कन गर्न प्रो चाहिन्छ। तपाईं अझै कल गर्न र खेल्न सक्नुहुन्छ।",
     "activityCallAnyway": "जे भए पनि कल गर्नुहोस्",
     "activityCallNotReachable": "उनीहरूलाई अझै कल गर्न सकिँदैन। उनीहरूले एप खोलेपछि फेरि प्रयास गर्नुहोस्।",
-    "activityCallNoFriends": "अझै कल गर्न कुनै सम्पर्कहरू छैनन्। पहिले कसैसँग कुराकानी सुरु गर्नुहोस्।"
+    "activityCallNoFriends": "अझै कल गर्न कुनै सम्पर्कहरू छैनन्। पहिले कसैसँग कुराकानी सुरु गर्नुहोस्।",
+    "playLevelEasyDescription": "अनुवाद, व्याकरण, र शब्द सहायता सहितको पाठ र भ्वाइस सन्देशहरू।",
+    "playLevelMediumDescription": "शब्द सहायता मात्र भएको पाठ र भ्वाइस सन्देशहरू।",
+    "playLevelHardDescription": "वास्तविक समयको भ्वाइस कलहरू।",
+    "tutorialSequenceTitlePlayLevels": "स्तर छनौट गर्दै",
+    "tutorialPlayLevels": "उच्च कठिनाई स्तरहरूमा थप XP कमाउनुहोस्।"
 }

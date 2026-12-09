@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-09 10:57:33.779938",
+    "@@last_modified": "2026-12-09 08:27:36.242536",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8283,11 +8283,8 @@
     "callTranscriptReasonRecoveredPartial": "La aplicación se cerró en el dispositivo de {name} durante la llamada. Solo lo que se guardó antes de que se cerrara está aquí.",
     "playLevelTitle": "¿Cómo quieres jugar?",
     "playLevelEasy": "Fácil",
-    "playLevelEasyDescription": "Chatea por texto o mensaje de voz. La ayuda para escribir está activada.",
     "playLevelMedium": "Medio",
-    "playLevelMediumDescription": "Chatea por texto o mensaje de voz. Sin ayuda para escribir.",
     "playLevelHard": "Difícil",
-    "playLevelHardDescription": "Habla en una llamada de voz o video. Sin ayuda.",
     "activityCallFull": "Esta actividad ya está llena, por lo que la llamada fue rechazada.",
     "activityCallJoinFailed": "La actividad para esta llamada no pudo abrirse, por lo que la llamada fue rechazada.",
     "activityCallIncoming": "Actividad: {title}",
@@ -8316,5 +8313,10 @@
     "activityCallNotScoredMessage": "Calificar lo que dices en una llamada requiere Pro. Aún puedes llamar y jugar.",
     "activityCallAnyway": "Llamar de todos modos",
     "activityCallNotReachable": "Todavía no se les puede llamar. Inténtalo de nuevo una vez que abran la aplicación.",
-    "activityCallNoFriends": "Aún no hay contactos para llamar. Primero inicia una conversación con alguien."
+    "activityCallNoFriends": "Aún no hay contactos para llamar. Primero inicia una conversación con alguien.",
+    "playLevelEasyDescription": "Mensajes de texto y voz con ayuda de traducción, gramática y vocabulario.",
+    "playLevelMediumDescription": "Mensajes de texto y voz solo con ayuda de vocabulario.",
+    "playLevelHardDescription": "Llamadas de voz en tiempo real.",
+    "tutorialSequenceTitlePlayLevels": "Elegir un nivel",
+    "tutorialPlayLevels": "Gana más XP en niveles de dificultad más altos."
 }

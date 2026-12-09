@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-09 10:57:55.286337",
+    "@@last_modified": "2026-12-09 08:27:40.034906",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Қоңырау кезінде {name} құрылғысында қолданба жабылды. Тек жабылғанға дейін сақталған нәрсе ғана осында.",
     "playLevelTitle": "Қалай ойнағыңыз келеді?",
     "playLevelEasy": "Оңай",
-    "playLevelEasyDescription": "Мәтін немесе дауыстық хабарлама арқылы сөйлесіңіз. Жазуға көмек қосылған.",
     "playLevelMedium": "Орташа",
-    "playLevelMediumDescription": "Мәтін немесе дауыстық хабарлама арқылы сөйлесіңіз. Жазуға көмек жоқ.",
     "playLevelHard": "Қиын",
-    "playLevelHardDescription": "Дауыстық немесе бейне қоңырау арқылы сөйлесіңіз. Көмек жоқ.",
     "activityCallFull": "Бұл әрекет толық, сондықтан қоңырау қабылданбады.",
     "activityCallJoinFailed": "Бұл қоңырауға арналған әрекетті ашу мүмкін болмады, сондықтан қоңырау қабылданбады.",
     "activityCallIncoming": "Әрекет: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Қоңырауда айтқандарыңызды бағалау үшін Pro қажет. Сіз әлі де қоңырау шалып, ойнай аласыз.",
     "activityCallAnyway": "Бәрібір қоңырау шалу",
     "activityCallNotReachable": "Оларға әлі қоңырау шалу мүмкін емес. Олар қолданбаны ашқаннан кейін қайталап көріңіз.",
-    "activityCallNoFriends": "Әлі қоңырау шалатын контактілер жоқ. Алдымен біреумен әңгіме бастаңыз."
+    "activityCallNoFriends": "Әлі қоңырау шалатын контактілер жоқ. Алдымен біреумен әңгіме бастаңыз.",
+    "playLevelEasyDescription": "Аудармасы, грамматикасы және сөздік көмегі бар мәтіндік және дауыстық хабарламалар.",
+    "playLevelMediumDescription": "Тек сөздік көмегі бар мәтіндік және дауыстық хабарламалар.",
+    "playLevelHardDescription": "Нақты уақыттағы дауыстық қоңыраулар.",
+    "tutorialSequenceTitlePlayLevels": "Деңгей таңдау",
+    "tutorialPlayLevels": "Қиындық деңгейі жоғары болған сайын, XP ұпайларын көбірек алыңыз."
 }

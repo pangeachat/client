@@ -1316,7 +1316,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-09 10:57:31.148936",
+    "@@last_modified": "2026-12-09 08:27:35.869486",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10959,11 +10959,8 @@
     "callTranscriptReasonRecoveredPartial": "Appen lukkede på {name}s enhed under opkaldet. Kun det, der blev gemt, før den lukkede, er her.",
     "playLevelTitle": "Hvordan vil du spille?",
     "playLevelEasy": "Nem",
-    "playLevelEasyDescription": "Chat via tekst eller talebesked. Skrivehjælp er slået til.",
     "playLevelMedium": "Medium",
-    "playLevelMediumDescription": "Chat via tekst eller talebesked. Ingen skrivehjælp.",
     "playLevelHard": "Svær",
-    "playLevelHardDescription": "Tal via et tale- eller videoopkald. Ingen hjælp.",
     "activityCallFull": "Denne aktivitet er allerede fuld, så opkaldet blev afvist.",
     "activityCallJoinFailed": "Aktiviteten for dette opkald kunne ikke åbnes, så opkaldet blev afvist.",
     "activityCallIncoming": "Aktivitet: {title}",
@@ -10992,5 +10989,10 @@
     "activityCallNotScoredMessage": "At bedømme, hvad du siger på et opkald, kræver Pro. Du kan stadig ringe og spille.",
     "activityCallAnyway": "Ring alligevel",
     "activityCallNotReachable": "De kan ikke ringes op endnu. Prøv igen, når de åbner appen.",
-    "activityCallNoFriends": "Ingen kontakter at ringe til endnu. Start en samtale med nogen først."
+    "activityCallNoFriends": "Ingen kontakter at ringe til endnu. Start en samtale med nogen først.",
+    "playLevelEasyDescription": "Tekst- og talebeskeder med oversættelse, grammatik og ordforklaring.",
+    "playLevelMediumDescription": "Tekst- og talebeskeder med kun ordforklaring.",
+    "playLevelHardDescription": "Realtids taleopkald.",
+    "tutorialSequenceTitlePlayLevels": "Vælg et niveau",
+    "tutorialPlayLevels": "Optjen mere XP på højere sværhedsgrader."
 }

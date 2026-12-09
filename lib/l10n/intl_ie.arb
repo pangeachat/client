@@ -3071,7 +3071,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-09 10:57:50.443769",
+    "@@last_modified": "2026-12-09 08:27:39.231441",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10671,11 +10671,8 @@
     "callTranscriptReasonRecoveredPartial": "Dhún an aip ar ghléas {name} le linn an ghlao. Níl anseo ach an méid a sábháladh sular dhún sé.",
     "playLevelTitle": "Conas is mian leat imirt?",
     "playLevelEasy": "Éasca",
-    "playLevelEasyDescription": "Comhrá trí théacs nó teachtaireacht ghutha. Tá cabhair scríbhneoireachta ar siúl.",
     "playLevelMedium": "Meánach",
-    "playLevelMediumDescription": "Comhrá trí théacs nó teachtaireacht ghutha. Gan cabhair scríbhneoireachta.",
     "playLevelHard": "Deacair",
-    "playLevelHardDescription": "Labhair ar ghlao gutha nó físe. Gan cabhair.",
     "activityCallFull": "Tá an ghníomhaíocht seo lán cheana féin, mar sin diúltaíodh don ghlao.",
     "activityCallJoinFailed": "Níorbh fhéidir an ghníomhaíocht don ghlao seo a oscailt, mar sin diúltaíodh don ghlao.",
     "activityCallIncoming": "Gníomhaíocht: {title}",
@@ -10704,5 +10701,10 @@
     "activityCallNotScoredMessage": "Teastaíonn Pro chun an méid a deir tú ar ghlao a scóráil. Is féidir leat glaoch agus imirt fós.",
     "activityCallAnyway": "Glaoigh ar aon nós",
     "activityCallNotReachable": "Ní féidir glaoch orthu fós. Bain triail as arís nuair a osclaíonn siad an aip.",
-    "activityCallNoFriends": "Gan aon teagmhálacha le glaoch orthu fós. Cuir tús le comhrá le duine éigin ar dtús."
+    "activityCallNoFriends": "Gan aon teagmhálacha le glaoch orthu fós. Cuir tús le comhrá le duine éigin ar dtús.",
+    "playLevelEasyDescription": "Teachtaireachtaí téacs agus guth le haistriúchán, gramadach, agus cabhair focal.",
+    "playLevelMediumDescription": "Teachtaireachtaí téacs agus guth le cabhair focal amháin.",
+    "playLevelHardDescription": "Glaonna gutha fíor-ama.",
+    "tutorialSequenceTitlePlayLevels": "Leibhéal a roghnú",
+    "tutorialPlayLevels": "Tuilleamh níos mó XP ag leibhéil deacrachta níos airde."
 }

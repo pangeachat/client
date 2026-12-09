@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-09 10:58:01.938857",
+    "@@last_modified": "2026-12-09 08:27:41.027973",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "D'App gouf um {name} sengem Apparat während dem Uruff zougemaach. Nëmmen dat wat gespäichert gouf ier se zougemaach gouf, ass hei.",
     "playLevelTitle": "Wéi wëlls du spillen?",
     "playLevelEasy": "Einfach",
-    "playLevelEasyDescription": "Chat iwwer Text oder Stëmmmeldung. Schreifhëllef ass aktiv.",
     "playLevelMedium": "Mëttel",
-    "playLevelMediumDescription": "Chat iwwer Text oder Stëmmmeldung. Keng Schreifhëllef.",
     "playLevelHard": "Schwéier",
-    "playLevelHardDescription": "Schwätz iwwer Stëmm- oder Videoanruff. Keng Hëllef.",
     "activityCallFull": "Dës Aktivitéit ass scho voll, dofir gouf den Uruff ofgeleent.",
     "activityCallJoinFailed": "D'Aktivitéit fir dësen Uruff konnt net opgemaach ginn, dofir gouf den Uruff ofgeleent.",
     "activityCallIncoming": "Aktivitéit: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "D'Bewäertung vun deem wat Dir an engem Uruff seet, brauch Pro. Dir kënnt ëmmer nach uruffen a spillen.",
     "activityCallAnyway": "Trotzdem uruffen",
     "activityCallNotReachable": "Si kënnen nach net ugeruff ginn. Probéiert et nach eng Kéier wann se d'App opmaachen.",
-    "activityCallNoFriends": "Nach keng Kontakter fir unzeruffen. Start fir d'éischt eng Gespréich mat engem."
+    "activityCallNoFriends": "Nach keng Kontakter fir unzeruffen. Start fir d'éischt eng Gespréich mat engem.",
+    "playLevelEasyDescription": "Text- a Sproochnoriichte mat Iwwersetzung, Grammatik an Wuert-Hëllef.",
+    "playLevelMediumDescription": "Text- a Sproochnoriichte mat just Wuert-Hëllef.",
+    "playLevelHardDescription": "Echtzäit Stëmmuriff.",
+    "tutorialSequenceTitlePlayLevels": "En Niveau wielen",
+    "tutorialPlayLevels": "Verdéngs méi XP op méi héijen Schwieregkeetsgraden."
 }

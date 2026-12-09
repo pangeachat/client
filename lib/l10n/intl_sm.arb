@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-09 10:58:20.515600",
+    "@@last_modified": "2026-12-09 08:27:44.923019",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Na tapunia le app i le masini a {name} i le taimi o le valaau. Na'o mea na fa'asaoina a'o le'i tapunia o lo'o i ai i'i.",
     "playLevelTitle": "E fa'apefea ona e mana'o e ta'alo?",
     "playLevelEasy": "Faigofie",
-    "playLevelEasyDescription": "Talanoa e ala i tusitusiga po'o fe'au leo. O lo'o ola le fesoasoani tusitusi.",
     "playLevelMedium": "Feololo",
-    "playLevelMediumDescription": "Talanoa e ala i tusitusiga po'o fe'au leo. Leai se fesoasoani tusitusi.",
     "playLevelHard": "Faigata",
-    "playLevelHardDescription": "Talanoa i se valaau leo po'o vitiō. Leai se fesoasoani.",
     "activityCallFull": "Ua tumu lenei gaioiga, o lea na teena ai le valaau.",
     "activityCallJoinFailed": "E le'i mafai ona tatalaina le gaioiga mo lenei valaau, o lea na teena ai le valaau.",
     "activityCallIncoming": "Gaioiga: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "O le fa'atatauina o mea e te fai mai ai i se valaau e mana'omia ai le Pro. E mafai lava ona e valaau ma ta'alo.",
     "activityCallAnyway": "Valaau lava",
     "activityCallNotReachable": "E le'i mafai ona valaauina i latou. Toe taumafai pe a latou tatalaina le app.",
-    "activityCallNoFriends": "Leai ni feso'ota'iga e valaauina. Amata muamua se talanoaga ma se tasi."
+    "activityCallNoFriends": "Leai ni feso'ota'iga e valaauina. Amata muamua se talanoaga ma se tasi.",
+    "playLevelEasyDescription": "Feau tusitusia ma leo fa'atasi ai ma fa'aliliuga, kalama, ma fesoasoani upu.",
+    "playLevelMediumDescription": "Feau tusitusia ma leo fa'atasi ai ma na'o fesoasoani upu.",
+    "playLevelHardDescription": "Valaau leo i le taimi moni.",
+    "tutorialSequenceTitlePlayLevels": "Filifilia o se tulaga",
+    "tutorialPlayLevels": "Maua atili XP i tulaga maualuga o le faigata."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:57:50.061797",
+    "@@last_modified": "2026-12-09 08:27:38.918941",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10115,11 +10115,8 @@
     "callTranscriptReasonRecoveredPartial": "L'app si è chiusa sul dispositivo di {name} durante la chiamata. Qui è presente solo ciò che è stato salvato prima della chiusura.",
     "playLevelTitle": "Come vuoi giocare?",
     "playLevelEasy": "Facile",
-    "playLevelEasyDescription": "Chatta tramite testo o messaggio vocale. L'aiuto alla scrittura è attivo.",
     "playLevelMedium": "Medio",
-    "playLevelMediumDescription": "Chatta tramite testo o messaggio vocale. Nessun aiuto alla scrittura.",
     "playLevelHard": "Difficile",
-    "playLevelHardDescription": "Parla in una chiamata vocale o video. Nessun aiuto.",
     "activityCallFull": "Questa attività è già piena, quindi la chiamata è stata rifiutata.",
     "activityCallJoinFailed": "L'attività per questa chiamata non è stata aperta, quindi la chiamata è stata rifiutata.",
     "activityCallIncoming": "Attività: {title}",
@@ -10148,5 +10145,10 @@
     "activityCallNotScoredMessage": "La valutazione del tuo parlato in una chiamata richiede Pro. Puoi comunque chiamare e giocare.",
     "activityCallAnyway": "Chiama comunque",
     "activityCallNotReachable": "Non possono essere chiamati ancora. Riprova una volta che aprono l'app.",
-    "activityCallNoFriends": "Nessun contatto da chiamare ancora. Inizia prima una conversazione con qualcuno."
+    "activityCallNoFriends": "Nessun contatto da chiamare ancora. Inizia prima una conversazione con qualcuno.",
+    "playLevelEasyDescription": "Messaggi di testo e vocali con traduzione, grammatica e aiuto per le parole.",
+    "playLevelMediumDescription": "Messaggi di testo e vocali con solo aiuto per le parole.",
+    "playLevelHardDescription": "Chiamate vocali in tempo reale.",
+    "tutorialSequenceTitlePlayLevels": "Scegliere un livello",
+    "tutorialPlayLevels": "Guadagna più XP a livelli di difficoltà più alti."
 }

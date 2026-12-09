@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-09 10:57:37.375454",
+    "@@last_modified": "2026-12-09 08:27:36.788952",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10042,11 +10042,8 @@
     "callTranscriptReasonRecoveredPartial": "Aplikazioa itxi egin zen {name}ren gailuan deian zehar. Itxi aurretik gordetakoa bakarrik dago hemen.",
     "playLevelTitle": "Nola jokatu nahi duzu?",
     "playLevelEasy": "Erraza",
-    "playLevelEasyDescription": "Txateatu testu edo ahots-mezuen bidez. Idazteko laguntza aktibatuta dago.",
     "playLevelMedium": "Ertaina",
-    "playLevelMediumDescription": "Txateatu testu edo ahots-mezuen bidez. Ez dago idazteko laguntzarik.",
     "playLevelHard": "Zaila",
-    "playLevelHardDescription": "Hitz egin ahots- edo bideo-dei bidez. Ez dago laguntzarik.",
     "activityCallFull": "Jarduera hau beteta dago jada, beraz, deia baztertu egin da.",
     "activityCallJoinFailed": "Dei honetarako jarduera ezin izan da ireki, beraz, deia baztertu egin da.",
     "activityCallIncoming": "Jarduera: {title}",
@@ -10075,5 +10072,10 @@
     "activityCallNotScoredMessage": "Dei batean esaten duzuna puntuatu ahal izateko Pro behar da. Hala ere, deitu eta jolastu dezakezu.",
     "activityCallAnyway": "Deitu hala ere",
     "activityCallNotReachable": "Oraindik ezin zaie deitu. Saiatu berriro aplikazioa irekitzen dutenean.",
-    "activityCallNoFriends": "Oraindik ez dago kontakturik deitzeko. Hasi elkarrizketa bat norbaitekin lehenik."
+    "activityCallNoFriends": "Oraindik ez dago kontakturik deitzeko. Hasi elkarrizketa bat norbaitekin lehenik.",
+    "playLevelEasyDescription": "Testu- eta ahots-mezuak itzulpen, gramatika eta hitz-laguntzarekin.",
+    "playLevelMediumDescription": "Testu- eta ahots-mezuak hitz-laguntzarekin soilik.",
+    "playLevelHardDescription": "Denbora errealeko ahots-deiak.",
+    "tutorialSequenceTitlePlayLevels": "Maila bat aukeratzea",
+    "tutorialPlayLevels": "Irabazi XP gehiago zailtasun-maila altuagoetan."
 }

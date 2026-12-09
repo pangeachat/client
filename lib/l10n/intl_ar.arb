@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-09 10:57:25.175259",
+    "@@last_modified": "2026-12-09 08:27:34.549712",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10345,11 +10345,8 @@
     "callTranscriptReasonRecoveredPartial": "أُغلق التطبيق على جهاز {name} أثناء المكالمة. ما تم حفظه قبل الإغلاق هو الموجود هنا فقط.",
     "playLevelTitle": "كيف تريد اللعب؟",
     "playLevelEasy": "سهل",
-    "playLevelEasyDescription": "الدردشة عن طريق الرسائل النصية أو الصوتية. المساعدة الكتابية قيد التشغيل.",
     "playLevelMedium": "متوسط",
-    "playLevelMediumDescription": "الدردشة عن طريق الرسائل النصية أو الصوتية. لا توجد مساعدة كتابية.",
     "playLevelHard": "صعب",
-    "playLevelHardDescription": "تحدث عبر مكالمة صوتية أو فيديو. لا توجد مساعدة.",
     "activityCallFull": "هذا النشاط ممتلئ بالفعل، لذلك تم رفض المكالمة.",
     "activityCallJoinFailed": "تعذر فتح النشاط لهذه المكالمة، لذلك تم رفض المكالمة.",
     "activityCallIncoming": "النشاط: {title}",
@@ -10378,5 +10375,10 @@
     "activityCallNotScoredMessage": "يتطلب تسجيل ما تقوله في مكالمة اشتراك Pro. لا يزال بإمكانك الاتصال واللعب.",
     "activityCallAnyway": "اتصل على أي حال",
     "activityCallNotReachable": "لا يمكن الاتصال بهم بعد. حاول مرة أخرى بمجرد فتحهم للتطبيق.",
-    "activityCallNoFriends": "لا توجد جهات اتصال للاتصال بها بعد. ابدأ محادثة مع شخص ما أولاً."
+    "activityCallNoFriends": "لا توجد جهات اتصال للاتصال بها بعد. ابدأ محادثة مع شخص ما أولاً.",
+    "playLevelEasyDescription": "رسائل نصية وصوتية مع ترجمة ومساعدة في القواعد والمفردات.",
+    "playLevelMediumDescription": "رسائل نصية وصوتية مع مساعدة في المفردات فقط.",
+    "playLevelHardDescription": "مكالمات صوتية في الوقت الفعلي.",
+    "tutorialSequenceTitlePlayLevels": "اختيار المستوى",
+    "tutorialPlayLevels": "اكسب المزيد من نقاط الخبرة في مستويات الصعوبة الأعلى."
 }

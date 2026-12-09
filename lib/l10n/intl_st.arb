@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-09 10:58:25.246245",
+    "@@last_modified": "2026-12-09 08:27:45.472432",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Sesebelisoa se koetsoe sesebelisoa sa {name} nakong ea mohala. Ke se bolokiloeng pele se koala se teng mona.",
     "playLevelTitle": "U batla ho bapala joang?",
     "playLevelEasy": "Bonolo",
-    "playLevelEasyDescription": "Buisana ka molaetsa kapa lentsoe. Thuso ea ho ngola e buletsoe.",
     "playLevelMedium": "Bohareng",
-    "playLevelMediumDescription": "Buisana ka molaetsa kapa lentsoe. Ha ho thuso ea ho ngola.",
     "playLevelHard": "Boima",
-    "playLevelHardDescription": "Buisana ka mohala oa lentsoe kapa video. Ha ho thuso.",
     "activityCallFull": "Ketsahalo ena e se e tletse, kahoo mohala o hanetsoe.",
     "activityCallJoinFailed": "Ketsahalo ea mohala ona e sitiloe ho buloa, kahoo mohala o hanetsoe.",
     "activityCallIncoming": "Ketsahalo: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Ho bala seo u se buang mohala ho hloka Pro. U ntse u ka letsetsa le ho bapala.",
     "activityCallAnyway": "Bitsa leha ho le joalo",
     "activityCallNotReachable": "Ha ba khone ho letsetsoa hajoale. Leka hape hang ha ba bula sesebelisoa.",
-    "activityCallNoFriends": "Ha ho mabitso a ka letsetsoang hajoale. Qala moqoqo le motho e mong pele."
+    "activityCallNoFriends": "Ha ho mabitso a ka letsetsoang hajoale. Qala moqoqo le motho e mong pele.",
+    "playLevelEasyDescription": "Melaetsa ea mongolo le ea lentsoe e nang le phetolelo, sebōpeho-puo le thuso ea mantsoe.",
+    "playLevelMediumDescription": "Melaetsa ea mongolo le ea lentsoe e nang le thuso ea mantsoe feela.",
+    "playLevelHardDescription": "Mehala ea lentsoe ea nako ea sebele.",
+    "tutorialSequenceTitlePlayLevels": "Ho khetha boemo",
+    "tutorialPlayLevels": "Fumana XP e ngata maemong a holimo a bothata."
 }

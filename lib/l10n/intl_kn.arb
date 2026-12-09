@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-09 10:57:56.336636",
+    "@@last_modified": "2026-12-09 08:27:40.123665",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "ಕರೆಯ ಸಮಯದಲ್ಲಿ {name} ಅವರ ಸಾಧನದಲ್ಲಿ ಅಪ್ಲಿಕೇಶನ್ ಮುಚ್ಚಲ್ಪಟ್ಟಿದೆ. ಅದು ಮುಚ್ಚುವ ಮೊದಲು ಉಳಿಸಿದ ವಿಷಯ ಮಾತ್ರ ಇಲ್ಲಿದೆ.",
     "playLevelTitle": "ನೀವು ಹೇಗೆ ಆಡಲು ಬಯಸುತ್ತೀರಿ?",
     "playLevelEasy": "ಸುಲಭ",
-    "playLevelEasyDescription": "ಪಠ್ಯ ಅಥವಾ ಧ್ವನಿ ಸಂದೇಶದ ಮೂಲಕ ಚಾಟ್ ಮಾಡಿ. ಬರವಣಿಗೆ ಸಹಾಯ ಆನ್ ಆಗಿದೆ.",
     "playLevelMedium": "ಮಧ್ಯಮ",
-    "playLevelMediumDescription": "ಪಠ್ಯ ಅಥವಾ ಧ್ವನಿ ಸಂದೇಶದ ಮೂಲಕ ಚಾಟ್ ಮಾಡಿ. ಬರವಣಿಗೆ ಸಹಾಯ ಇಲ್ಲ.",
     "playLevelHard": "ಕಠಿಣ",
-    "playLevelHardDescription": "ಧ್ವನಿ ಅಥವಾ ವೀಡಿಯೊ ಕರೆಯಲ್ಲಿ ಮಾತನಾಡಿ. ಯಾವುದೇ ಸಹಾಯ ಇಲ್ಲ.",
     "activityCallFull": "ಈ ಚಟುವಟಿಕೆ ಈಗಾಗಲೇ ತುಂಬಿದೆ, ಆದ್ದರಿಂದ ಕರೆಯನ್ನು ತಿರಸ್ಕರಿಸಲಾಗಿದೆ.",
     "activityCallJoinFailed": "ಈ ಕರೆಯ ಚಟುವಟಿಕೆಯನ್ನು ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಕರೆಯನ್ನು ತಿರಸ್ಕರಿಸಲಾಗಿದೆ.",
     "activityCallIncoming": "ಚಟುವಟಿಕೆ: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "ಕರೆಯಲ್ಲಿ ನೀವು ಹೇಳುವುದನ್ನು ಸ್ಕೋರ್ ಮಾಡಲು ಪ್ರೊ ಅಗತ್ಯವಿದೆ. ನೀವು ಇನ್ನೂ ಕರೆ ಮಾಡಿ ಆಡಬಹುದು.",
     "activityCallAnyway": "ಹೇಗಾದರೂ ಕರೆ ಮಾಡಿ",
     "activityCallNotReachable": "ಅವರನ್ನು ಇನ್ನೂ ಕರೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ. ಅವರು ಅಪ್ಲಿಕೇಶನ್ ತೆರೆದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-    "activityCallNoFriends": "ಇನ್ನೂ ಕರೆ ಮಾಡಲು ಯಾವುದೇ ಸಂಪರ್ಕಗಳಿಲ್ಲ. ಮೊದಲು ಯಾರೊಂದಿಗಾದರೂ ಸಂಭಾಷಣೆ ಪ್ರಾರಂಭಿಸಿ."
+    "activityCallNoFriends": "ಇನ್ನೂ ಕರೆ ಮಾಡಲು ಯಾವುದೇ ಸಂಪರ್ಕಗಳಿಲ್ಲ. ಮೊದಲು ಯಾರೊಂದಿಗಾದರೂ ಸಂಭಾಷಣೆ ಪ್ರಾರಂಭಿಸಿ.",
+    "playLevelEasyDescription": "ಅನುವಾದ, ವ್ಯಾಕರಣ ಮತ್ತು ಪದ ಸಹಾಯದೊಂದಿಗೆ ಪಠ್ಯ ಮತ್ತು ಧ್ವನಿ ಸಂದೇಶಗಳು.",
+    "playLevelMediumDescription": "ಪದ ಸಹಾಯದೊಂದಿಗೆ ಪಠ್ಯ ಮತ್ತು ಧ್ವನಿ ಸಂದೇಶಗಳು.",
+    "playLevelHardDescription": "ನೈಜ-ಸಮಯದ ಧ್ವನಿ ಕರೆಗಳು.",
+    "tutorialSequenceTitlePlayLevels": "ಮಟ್ಟವನ್ನು ಆರಿಸುವುದು",
+    "tutorialPlayLevels": "ಹೆಚ್ಚಿನ ಕಷ್ಟದ ಹಂತಗಳಲ್ಲಿ ಹೆಚ್ಚು XP ಗಳಿಸಿ."
 }

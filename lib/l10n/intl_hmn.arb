@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-09 10:57:47.154866",
+    "@@last_modified": "2026-12-09 08:27:38.034282",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Lub app kaw rau {name} lub cuab yeej thaum lub sijhawm hu. Tsuas yog qhov tau txais ua ntej nws kaw xwb thiaj nyob ntawm no.",
     "playLevelTitle": "Koj xav ua si li cas?",
     "playLevelEasy": "Yooj yim",
-    "playLevelEasyDescription": "Sib tham los ntawm ntawv lossis lus hais. Kev pab sau ntawv qhib.",
     "playLevelMedium": "Nruab nrab",
-    "playLevelMediumDescription": "Sib tham los ntawm ntawv lossis lus hais. Tsis muaj kev pab sau ntawv.",
     "playLevelHard": "Nyuj",
-    "playLevelHardDescription": "Tham hauv xov tooj lossis video hu. Tsis muaj kev pab.",
     "activityCallFull": "Qhov kev ua si no puv lawm, yog li kev hu xov tooj raug tsis kam.",
     "activityCallJoinFailed": "Qhov kev ua si rau kev hu no tsis tuaj yeem qhib, yog li kev hu xov tooj raug tsis kam.",
     "activityCallIncoming": "Kev ua si: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Kev qhab nia qhov koj hais hauv kev hu xov tooj xav tau Pro. Koj tseem tuaj yeem hu thiab ua si.",
     "activityCallAnyway": "Hu txawm li cas los xij",
     "activityCallNotReachable": "Lawv tseem tsis tuaj yeem hu tau. Sim dua thaum lawv qhib lub app.",
-    "activityCallNoFriends": "Tsis muaj kev sib cuag los hu tseem. Pib sib tham nrog ib tus neeg ua ntej."
+    "activityCallNoFriends": "Tsis muaj kev sib cuag los hu tseem. Pib sib tham nrog ib tus neeg ua ntej.",
+    "playLevelEasyDescription": "Cov lus sau thiab hais nrog kev txhais, ntsiab lus, thiab pab cov lus.",
+    "playLevelMediumDescription": "Cov lus sau thiab hais nrog kev pab cov lus xwb.",
+    "playLevelHardDescription": "Hu xov tooj tiag tiag.",
+    "tutorialSequenceTitlePlayLevels": "Xaiv qib",
+    "tutorialPlayLevels": "Tau XP ntau dua ntawm cov qib nyuaj dua."
 }

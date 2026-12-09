@@ -2857,7 +2857,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-09 10:58:31.141521",
+    "@@last_modified": "2026-12-09 08:27:46.815905",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10046,11 +10046,8 @@
     "callTranscriptReasonRecoveredPartial": "Qoʻngʻiroq paytida {name}ning qurilmasida ilova yopildi. Faqat yopilishidan oldin saqlangan narsalar shu yerda.",
     "playLevelTitle": "Qanday oʻynashni xohlaysiz?",
     "playLevelEasy": "Oson",
-    "playLevelEasyDescription": "Matn yoki ovozli xabar orqali suhbatlashing. Yozish yordami yoqilgan.",
     "playLevelMedium": "Oʻrta",
-    "playLevelMediumDescription": "Matn yoki ovozli xabar orqali suhbatlashing. Yozish yordami yoʻq.",
     "playLevelHard": "Qiyin",
-    "playLevelHardDescription": "Ovozli yoki video qoʻngʻiroq orqali gaplashing. Yordam yoʻq.",
     "activityCallFull": "Bu faoliyat allaqachon toʻla, shuning uchun qoʻngʻiroq rad etildi.",
     "activityCallJoinFailed": "Bu qoʻngʻiroq uchun faoliyat ochilmadi, shuning uchun qoʻngʻiroq rad etildi.",
     "activityCallIncoming": "Faoliyat: {title}",
@@ -10079,5 +10076,10 @@
     "activityCallNotScoredMessage": "Qoʻngʻiroqda aytganlaringizni baholash uchun Pro kerak. Siz hali ham qoʻngʻiroq qilib oʻynashingiz mumkin.",
     "activityCallAnyway": "Baribir qoʻngʻiroq qilish",
     "activityCallNotReachable": "Ularga hali qoʻngʻiroq qilib boʻlmaydi. Ular ilovani ochgandan keyin yana urinib koʻring.",
-    "activityCallNoFriends": "Hali qoʻngʻiroq qilish uchun kontaktlar yoʻq. Avval kimdir bilan suhbatni boshlang."
+    "activityCallNoFriends": "Hali qoʻngʻiroq qilish uchun kontaktlar yoʻq. Avval kimdir bilan suhbatni boshlang.",
+    "playLevelEasyDescription": "Tarjima, grammatika va soʻz yordami bilan matnli va ovozli xabarlar.",
+    "playLevelMediumDescription": "Faqat soʻz yordami bilan matnli va ovozli xabarlar.",
+    "playLevelHardDescription": "Haqiqiy vaqtdagi ovozli qoʻngʻiroqlar.",
+    "tutorialSequenceTitlePlayLevels": "Darajani tanlash",
+    "tutorialPlayLevels": "Qiyinroq darajalarda koʻproq XP ishlang."
 }

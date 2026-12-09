@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:58:12.660687",
+    "@@last_modified": "2026-12-09 08:27:43.481063",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -10983,11 +10983,8 @@
     "callTranscriptReasonRecoveredPartial": "O aplicativo fechou no dispositivo de {name} durante a chamada. Apenas o que foi salvo antes de fechar está aqui.",
     "playLevelTitle": "Como você quer jogar?",
     "playLevelEasy": "Fácil",
-    "playLevelEasyDescription": "Converse por texto ou mensagem de voz. A ajuda de escrita está ativada.",
     "playLevelMedium": "Médio",
-    "playLevelMediumDescription": "Converse por texto ou mensagem de voz. Sem ajuda de escrita.",
     "playLevelHard": "Difícil",
-    "playLevelHardDescription": "Converse por chamada de voz ou vídeo. Sem ajuda.",
     "activityCallFull": "Esta atividade já está cheia, então a chamada foi recusada.",
     "activityCallJoinFailed": "A atividade para esta chamada não pôde ser aberta, então a chamada foi recusada.",
     "activityCallIncoming": "Atividade: {title}",
@@ -11016,5 +11013,10 @@
     "activityCallNotScoredMessage": "Pontuar o que você diz em uma chamada requer o Pro. Você ainda pode ligar e jogar.",
     "activityCallAnyway": "Ligar mesmo assim",
     "activityCallNotReachable": "Eles ainda não podem ser chamados. Tente novamente assim que abrirem o aplicativo.",
-    "activityCallNoFriends": "Nenhum contato para ligar ainda. Comece uma conversa com alguém primeiro."
+    "activityCallNoFriends": "Nenhum contato para ligar ainda. Comece uma conversa com alguém primeiro.",
+    "playLevelEasyDescription": "Mensagens de texto e voz com tradução, gramática e ajuda com palavras.",
+    "playLevelMediumDescription": "Mensagens de texto e voz apenas com ajuda com palavras.",
+    "playLevelHardDescription": "Chamadas de voz em tempo real.",
+    "tutorialSequenceTitlePlayLevels": "Escolhendo um nível",
+    "tutorialPlayLevels": "Ganhe mais XP em níveis de dificuldade mais altos."
 }

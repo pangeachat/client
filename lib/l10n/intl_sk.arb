@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-09 10:58:17.812996",
+    "@@last_modified": "2026-12-09 08:27:44.302809",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -10984,11 +10984,8 @@
     "callTranscriptReasonRecoveredPartial": "Aplikácia sa na zariadení používateľa {name} počas hovoru zatvorila. Je tu len to, čo bolo uložené predtým, ako sa zatvorila.",
     "playLevelTitle": "Ako chceš hrať?",
     "playLevelEasy": "Jednoduché",
-    "playLevelEasyDescription": "Chatujte textom alebo hlasovou správou. Pomoc pri písaní je zapnutá.",
     "playLevelMedium": "Stredné",
-    "playLevelMediumDescription": "Chatujte textom alebo hlasovou správou. Žiadna pomoc pri písaní.",
     "playLevelHard": "Ťažké",
-    "playLevelHardDescription": "Hovorte hlasovým alebo videohovorom. Žiadna pomoc.",
     "activityCallFull": "Táto aktivita je už plná, takže hovor bol odmietnutý.",
     "activityCallJoinFailed": "Aktivitu pre tento hovor sa nepodarilo otvoriť, takže hovor bol odmietnutý.",
     "activityCallIncoming": "Aktivita: {title}",
@@ -11017,5 +11014,10 @@
     "activityCallNotScoredMessage": "Hodnotenie toho, čo poviete počas hovoru, vyžaduje Pro. Stále môžete volať a hrať.",
     "activityCallAnyway": "Aj tak zavolať",
     "activityCallNotReachable": "Zatiaľ im nie je možné zavolať. Skúste to znova, keď otvoria aplikáciu.",
-    "activityCallNoFriends": "Zatiaľ žiadne kontakty na zavolanie. Najprv začnite konverzáciu s niekým."
+    "activityCallNoFriends": "Zatiaľ žiadne kontakty na zavolanie. Najprv začnite konverzáciu s niekým.",
+    "playLevelEasyDescription": "Textové a hlasové správy s prekladom, gramatikou a pomocou so slovíčkami.",
+    "playLevelMediumDescription": "Textové a hlasové správy len s pomocou so slovíčkami.",
+    "playLevelHardDescription": "Hlasové hovory v reálnom čase.",
+    "tutorialSequenceTitlePlayLevels": "Výber úrovne",
+    "tutorialPlayLevels": "Získajte viac XP na vyšších úrovniach obtiažnosti."
 }

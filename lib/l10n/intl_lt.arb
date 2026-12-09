@@ -2945,7 +2945,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-09 10:58:00.716512",
+    "@@last_modified": "2026-12-09 08:27:41.367317",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10820,11 +10820,8 @@
     "callTranscriptReasonRecoveredPartial": "Programėlė užsidarė {name} įrenginyje skambučio metu. Čia yra tik tai, kas buvo išsaugota prieš jai užsidarant.",
     "playLevelTitle": "Kaip norite žaisti?",
     "playLevelEasy": "Lengva",
-    "playLevelEasyDescription": "Bendraukite tekstu arba balso žinute. Rašymo pagalba įjungta.",
     "playLevelMedium": "Vidutinė",
-    "playLevelMediumDescription": "Bendraukite tekstu arba balso žinute. Be rašymo pagalbos.",
     "playLevelHard": "Sunku",
-    "playLevelHardDescription": "Kalbėkite balso ar vaizdo skambučiu. Be pagalbos.",
     "activityCallFull": "Ši veikla jau pilna, todėl skambutis buvo atmestas.",
     "activityCallJoinFailed": "Šio skambučio veikla negalėjo būti atidaryta, todėl skambutis buvo atmestas.",
     "activityCallIncoming": "Veikla: {title}",
@@ -10853,5 +10850,10 @@
     "activityCallNotScoredMessage": "Jūsų kalbos vertinimui skambučio metu reikalingas Pro. Vis tiek galite skambinti ir žaisti.",
     "activityCallAnyway": "Vis tiek skambinti",
     "activityCallNotReachable": "Jiems dar negalima skambinti. Bandykite dar kartą, kai jie atidarys programėlę.",
-    "activityCallNoFriends": "Dar nėra kontaktų, kuriems būtų galima skambinti. Pirmiausia pradėkite pokalbį su kuo nors."
+    "activityCallNoFriends": "Dar nėra kontaktų, kuriems būtų galima skambinti. Pirmiausia pradėkite pokalbį su kuo nors.",
+    "playLevelEasyDescription": "Tekstiniai ir balso pranešimai su vertimu, gramatika ir žodžių pagalba.",
+    "playLevelMediumDescription": "Tekstiniai ir balso pranešimai tik su žodžių pagalba.",
+    "playLevelHardDescription": "Balso skambučiai realiuoju laiku.",
+    "tutorialSequenceTitlePlayLevels": "Lygio pasirinkimas",
+    "tutorialPlayLevels": "Uždirbkite daugiau XP aukštesniuose sudėtingumo lygiuose."
 }

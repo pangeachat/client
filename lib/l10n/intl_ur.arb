@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-09 10:58:28.674847",
+    "@@last_modified": "2026-12-09 08:27:46.470458",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "کال کے دوران {name} کے آلے پر ایپ بند ہو گئی۔ صرف وہی یہاں ہے جو بند ہونے سے پہلے محفوظ کیا گیا تھا۔",
     "playLevelTitle": "آپ کیسے کھیلنا چاہتے ہیں؟",
     "playLevelEasy": "آسان",
-    "playLevelEasyDescription": "ٹیکسٹ یا وائس میسج کے ذریعے چیٹ کریں۔ لکھنے میں مدد آن ہے۔",
     "playLevelMedium": "درمیانہ",
-    "playLevelMediumDescription": "ٹیکسٹ یا وائس میسج کے ذریعے چیٹ کریں۔ لکھنے میں کوئی مدد نہیں۔",
     "playLevelHard": "مشکل",
-    "playLevelHardDescription": "وائس یا ویڈیو کال پر بات کریں۔ کوئی مدد نہیں۔",
     "activityCallFull": "یہ سرگرمی پہلے ہی مکمل ہے، اس لیے کال مسترد کر دی گئی۔",
     "activityCallJoinFailed": "اس کال کے لیے سرگرمی نہیں کھولی جا سکی، اس لیے کال مسترد کر دی گئی۔",
     "activityCallIncoming": "سرگرمی: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "کال پر آپ جو کہتے ہیں اسے اسکور کرنے کے لیے پرو کی ضرورت ہے۔ آپ پھر بھی کال کر کے کھیل سکتے ہیں۔",
     "activityCallAnyway": "پھر بھی کال کریں",
     "activityCallNotReachable": "انہیں ابھی کال نہیں کیا جا سکتا۔ ایک بار جب وہ ایپ کھولیں تو دوبارہ کوشش کریں۔",
-    "activityCallNoFriends": "ابھی کال کرنے کے لیے کوئی رابطہ نہیں ہے۔ پہلے کسی کے ساتھ گفتگو شروع کریں۔"
+    "activityCallNoFriends": "ابھی کال کرنے کے لیے کوئی رابطہ نہیں ہے۔ پہلے کسی کے ساتھ گفتگو شروع کریں۔",
+    "playLevelEasyDescription": "ترجمہ، گرامر اور الفاظ کی مدد کے ساتھ ٹیکسٹ اور صوتی پیغامات۔",
+    "playLevelMediumDescription": "صرف الفاظ کی مدد کے ساتھ ٹیکسٹ اور صوتی پیغامات۔",
+    "playLevelHardDescription": "ریئل ٹائم صوتی کالز۔",
+    "tutorialSequenceTitlePlayLevels": "ایک لیول کا انتخاب",
+    "tutorialPlayLevels": "مشکل کے اعلیٰ درجوں پر مزید XP حاصل کریں۔"
 }

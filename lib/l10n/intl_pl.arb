@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-09 10:58:12.091532",
+    "@@last_modified": "2026-12-09 08:27:43.230206",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10127,11 +10127,8 @@
     "callTranscriptReasonRecoveredPartial": "Aplikacja zamknęła się na urządzeniu {name} podczas rozmowy. Jest tu tylko to, co zostało zapisane przed jej zamknięciem.",
     "playLevelTitle": "Jak chcesz grać?",
     "playLevelEasy": "Łatwy",
-    "playLevelEasyDescription": "Czatuj za pomocą wiadomości tekstowych lub głosowych. Pomoc w pisaniu jest włączona.",
     "playLevelMedium": "Średni",
-    "playLevelMediumDescription": "Czatuj za pomocą wiadomości tekstowych lub głosowych. Brak pomocy w pisaniu.",
     "playLevelHard": "Trudny",
-    "playLevelHardDescription": "Rozmawiaj przez połączenie głosowe lub wideo. Brak pomocy.",
     "activityCallFull": "To zadanie jest już pełne, więc połączenie zostało odrzucone.",
     "activityCallJoinFailed": "Nie można było otworzyć zadania dla tego połączenia, więc połączenie zostało odrzucone.",
     "activityCallIncoming": "Aktywność: {title}",
@@ -10160,5 +10157,10 @@
     "activityCallNotScoredMessage": "Ocenianie tego, co mówisz podczas rozmowy, wymaga wersji Pro. Nadal możesz dzwonić i grać.",
     "activityCallAnyway": "Zadzwoń mimo to",
     "activityCallNotReachable": "Nie można jeszcze do nich zadzwonić. Spróbuj ponownie, gdy otworzą aplikację.",
-    "activityCallNoFriends": "Brak kontaktów do połączenia. Najpierw rozpocznij rozmowę z kimś."
+    "activityCallNoFriends": "Brak kontaktów do połączenia. Najpierw rozpocznij rozmowę z kimś.",
+    "playLevelEasyDescription": "Wiadomości tekstowe i głosowe z tłumaczeniem, gramatyką i pomocą słowną.",
+    "playLevelMediumDescription": "Wiadomości tekstowe i głosowe tylko z pomocą słowną.",
+    "playLevelHardDescription": "Rozmowy głosowe w czasie rzeczywistym.",
+    "tutorialSequenceTitlePlayLevels": "Wybór poziomu",
+    "tutorialPlayLevels": "Zdobywaj więcej PD na wyższych poziomach trudności."
 }

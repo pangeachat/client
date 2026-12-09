@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:57:29.252228",
+    "@@last_modified": "2026-12-09 08:27:35.672513",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10169,11 +10169,8 @@
     "callTranscriptReasonRecoveredPartial": "L'aplicació es va tancar al dispositiu de {name} durant la trucada. Només hi ha el que es va desar abans que es tanqués.",
     "playLevelTitle": "Com vols jugar?",
     "playLevelEasy": "Fàcil",
-    "playLevelEasyDescription": "Xateja per missatge de text o de veu. L'ajuda per escriure està activada.",
     "playLevelMedium": "Mitjà",
-    "playLevelMediumDescription": "Xateja per missatge de text o de veu. Sense ajuda per escriure.",
     "playLevelHard": "Difícil",
-    "playLevelHardDescription": "Parla en una trucada de veu o vídeo. Sense ajuda.",
     "activityCallFull": "Aquesta activitat ja està plena, així que la trucada ha estat rebutjada.",
     "activityCallJoinFailed": "No s'ha pogut obrir l'activitat per a aquesta trucada, així que la trucada ha estat rebutjada.",
     "activityCallIncoming": "Activitat: {title}",
@@ -10202,5 +10199,10 @@
     "activityCallNotScoredMessage": "Puntuar el que dius en una trucada requereix Pro. Encara pots trucar i jugar.",
     "activityCallAnyway": "Truca igualment",
     "activityCallNotReachable": "Encara no se'ls pot trucar. Torna-ho a provar un cop obrin l'aplicació.",
-    "activityCallNoFriends": "Encara no hi ha contactes per trucar. Comença una conversa amb algú primer."
+    "activityCallNoFriends": "Encara no hi ha contactes per trucar. Comença una conversa amb algú primer.",
+    "playLevelEasyDescription": "Missatges de text i de veu amb traducció, gramàtica i ajuda amb paraules.",
+    "playLevelMediumDescription": "Missatges de text i de veu només amb ajuda amb paraules.",
+    "playLevelHardDescription": "Trucades de veu en temps real.",
+    "tutorialSequenceTitlePlayLevels": "Escollir un nivell",
+    "tutorialPlayLevels": "Guanya més XP en nivells de dificultat més alts."
 }

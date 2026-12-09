@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-09 10:58:05.011559",
+    "@@last_modified": "2026-12-09 08:27:41.511797",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "I kati te taupānga i runga i te pūrere a {name} i te wā o te waea. Ko ngā mea anake i tiakina i mua i te katia kei konei.",
     "playLevelTitle": "Me pēhea koe e hiahia ana ki te tākaro?",
     "playLevelEasy": "Māmā",
-    "playLevelEasyDescription": "Kōrero mā te karere kuputuhi, reo rānei. Kei te āwhina tuhi.",
     "playLevelMedium": "Waenga",
-    "playLevelMediumDescription": "Kōrero mā te karere kuputuhi, reo rānei. Kāore he āwhina tuhi.",
     "playLevelHard": "Taumaha",
-    "playLevelHardDescription": "Kōrero mā te waea reo, ataata rānei. Kāore he āwhina.",
     "activityCallFull": "Kua ki tonu tēnei mahi, nō reira i whakakorehia te waea.",
     "activityCallJoinFailed": "Kāore i taea te whakatuwhera i te mahi mō tēnei waea, nō reira i whakakorehia te waea.",
     "activityCallIncoming": "Mahi: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Me Pro kia whakatauria ai ō kōrero i runga i te waea. Ka taea tonu e koe te waea me te tākaro.",
     "activityCallAnyway": "Waea ahakoa he aha",
     "activityCallNotReachable": "Kāore e taea te waea atu ki a rātou i tēnei wā. Whakamātauria anō ina whakatuwheratia e rātou te taupānga.",
-    "activityCallNoFriends": "Kāore anō he hoapā hei waea atu. Me tīmata he kōrero ki tētahi i te tuatahi."
+    "activityCallNoFriends": "Kāore anō he hoapā hei waea atu. Me tīmata he kōrero ki tētahi i te tuatahi.",
+    "playLevelEasyDescription": "Ngā karere kuputuhi me te reo me te whakamaoritanga, wetereo, me te āwhina kupu.",
+    "playLevelMediumDescription": "Ngā karere kuputuhi me te reo me te āwhina kupu anake.",
+    "playLevelHardDescription": "Waea reo tūturu.",
+    "tutorialSequenceTitlePlayLevels": "Te kōwhiri taumata",
+    "tutorialPlayLevels": "Ka whiwhi XP anō koe i ngā taumata uaua ake."
 }

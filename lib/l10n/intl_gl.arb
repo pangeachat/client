@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-09 10:57:41.796174",
+    "@@last_modified": "2026-12-09 08:27:37.603674",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10042,11 +10042,8 @@
     "callTranscriptReasonRecoveredPartial": "A aplicación pechouse no dispositivo de {name} durante a chamada. Aquí só está o que se gardou antes de que se pechase.",
     "playLevelTitle": "Como queres xogar?",
     "playLevelEasy": "Fácil",
-    "playLevelEasyDescription": "Chatea por texto ou mensaxe de voz. A axuda para escribir está activada.",
     "playLevelMedium": "Medio",
-    "playLevelMediumDescription": "Chatea por texto ou mensaxe de voz. Sen axuda para escribir.",
     "playLevelHard": "Difícil",
-    "playLevelHardDescription": "Fala nunha chamada de voz ou vídeo. Sen axuda.",
     "activityCallFull": "Esta actividade xa está completa, polo que a chamada foi rexeitada.",
     "activityCallJoinFailed": "Non se puido abrir a actividade para esta chamada, polo que a chamada foi rexeitada.",
     "activityCallIncoming": "Actividade: {title}",
@@ -10075,5 +10072,10 @@
     "activityCallNotScoredMessage": "Puntuar o que dis nunha chamada require Pro. Aínda podes chamar e xogar.",
     "activityCallAnyway": "Chamar de todos os xeitos",
     "activityCallNotReachable": "Aínda non se pode chamar. Téntao de novo cando abran a aplicación.",
-    "activityCallNoFriends": "Aínda non hai contactos aos que chamar. Inicia unha conversa con alguén primeiro."
+    "activityCallNoFriends": "Aínda non hai contactos aos que chamar. Inicia unha conversa con alguén primeiro.",
+    "playLevelEasyDescription": "Mensaxes de texto e voz con tradución, gramática e axuda de palabras.",
+    "playLevelMediumDescription": "Mensaxes de texto e voz só con axuda de palabras.",
+    "playLevelHardDescription": "Chamadas de voz en tempo real.",
+    "tutorialSequenceTitlePlayLevels": "Escoller un nivel",
+    "tutorialPlayLevels": "Gaña máis XP nos niveis de dificultade máis altos."
 }

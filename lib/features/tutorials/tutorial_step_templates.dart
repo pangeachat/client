@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/tutorials/tutorial_step_model.dart';
 
 /// The one declaration of every tutorial's steps: their copy, tooltip size,
@@ -165,6 +166,26 @@ class TutorialStepTemplates {
       borderRadius: AppConfig.borderRadius,
       padding: 4.0,
     ),
+  ];
+
+  /// First all three level tiles together, then one step per level in the
+  /// order the tiles sit (Easy, Medium, Hard), each lit in turn with what that
+  /// level means. Shown only where all three are offered, so the step count
+  /// always matches the tiles.
+  static final List<TutorialStepTemplate> playLevels = [
+    TutorialStepTemplate(
+      tooltip: (l10n, _) => l10n.tutorialPlayLevels,
+      tooltipSize: _standard,
+      borderRadius: 16.0,
+      padding: 4.0,
+    ),
+    for (final level in PlayLevel.values)
+      TutorialStepTemplate(
+        tooltip: (l10n, _) => level.description(l10n),
+        tooltipSize: _standard,
+        borderRadius: 16.0,
+        padding: 4.0,
+      ),
   ];
 
   static final List<TutorialStepTemplate> selectModeButtons = [

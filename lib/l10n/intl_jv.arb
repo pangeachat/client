@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-09 10:57:59.174047",
+    "@@last_modified": "2026-12-09 08:27:39.622120",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Aplikasi ditutup ing piranti {name} sajrone telpon. Mung sing disimpen sadurunge ditutup sing ana ing kene.",
     "playLevelTitle": "Kowe arep dolanan kepiye?",
     "playLevelEasy": "Gampang",
-    "playLevelEasyDescription": "Ngobrol nganggo teks utawa pesen swara. Bantuan nulis diuripake.",
     "playLevelMedium": "Sedheng",
-    "playLevelMediumDescription": "Ngobrol nganggo teks utawa pesen swara. Ora ana bantuan nulis.",
     "playLevelHard": "Angel",
-    "playLevelHardDescription": "Ngomong ing telpon swara utawa video. Ora ana bantuan.",
     "activityCallFull": "Kegiatan iki wis kebak, mula telpon ditolak.",
     "activityCallJoinFailed": "Kegiatan kanggo telpon iki ora bisa dibukak, mula telpon ditolak.",
     "activityCallIncoming": "Kegiatan: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Nilai apa sing kowe ucapake ing telpon mbutuhake Pro. Kowe isih bisa nelpon lan dolanan.",
     "activityCallAnyway": "Telpon wae",
     "activityCallNotReachable": "Dheweke durung bisa ditelpon. Coba maneh yen dheweke mbukak aplikasi.",
-    "activityCallNoFriends": "Durung ana kontak sing bisa ditelpon. Miwiti obrolan karo wong liya dhisik."
+    "activityCallNoFriends": "Durung ana kontak sing bisa ditelpon. Miwiti obrolan karo wong liya dhisik.",
+    "playLevelEasyDescription": "Pesen teks lan swara kanthi pertalan, tata basa, lan pitulungan tembung.",
+    "playLevelMediumDescription": "Pesen teks lan swara mung kanthi pitulungan tembung.",
+    "playLevelHardDescription": "Telpon swara wektu nyata.",
+    "tutorialSequenceTitlePlayLevels": "Milih level",
+    "tutorialPlayLevels": "Entuk XP luwih akeh ing level kangelan sing luwih dhuwur."
 }

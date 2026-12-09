@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-09 10:57:31.647039",
+    "@@last_modified": "2026-12-09 08:27:35.544465",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Ang app gisirhan sa device ni {name} atol sa tawag. Ang na-save lang sa wala pa kini gisirhan ang ania dinhi.",
     "playLevelTitle": "Unsaon nimo pagdula?",
     "playLevelEasy": "Sayon",
-    "playLevelEasyDescription": "Chat pinaagi sa text o voice message. Ang tabang sa pagsulat naka-on.",
     "playLevelMedium": "Medium",
-    "playLevelMediumDescription": "Chat pinaagi sa text o voice message. Walay tabang sa pagsulat.",
     "playLevelHard": "Lisud",
-    "playLevelHardDescription": "Pakigsulti pinaagi sa voice o video call. Walay tabang.",
     "activityCallFull": "Puno na kini nga kalihokan, busa ang tawag gibalibaran.",
     "activityCallJoinFailed": "Ang kalihokan alang niini nga tawag dili maablihan, busa ang tawag gibalibaran.",
     "activityCallIncoming": "Kalihokan: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Ang pag-score sa imong gisulti sa usa ka tawag nagkinahanglan og Pro. Mahimo ka gihapon motawag ug magdula.",
     "activityCallAnyway": "Tawag gihapon",
     "activityCallNotReachable": "Dili pa sila matawagan. Sulayi pag-usab kung maablihan na nila ang app.",
-    "activityCallNoFriends": "Wala pay kontak nga matawagan. Sugdi una ang usa ka panag-istoryahanay sa usa ka tawo."
+    "activityCallNoFriends": "Wala pay kontak nga matawagan. Sugdi una ang usa ka panag-istoryahanay sa usa ka tawo.",
+    "playLevelEasyDescription": "Mga text ug voice message nga naay hubad, grammar, ug tabang sa pulong.",
+    "playLevelMediumDescription": "Mga text ug voice message nga naay tabang lang sa pulong.",
+    "playLevelHardDescription": "Realtime voice calls.",
+    "tutorialSequenceTitlePlayLevels": "Pagpili og lebel",
+    "tutorialPlayLevels": "Makakuha og dugang XP sa mas taas nga lebel sa kalisud."
 }

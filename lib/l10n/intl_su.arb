@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-09 10:58:24.012581",
+    "@@last_modified": "2026-12-09 08:27:45.539831",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Aplikasi nutup dina alat {name} nalika nelepon. Ngan anu disimpen sateuacan nutup anu aya di dieu.",
     "playLevelTitle": "Kumaha anjeun hoyong maén?",
     "playLevelEasy": "Gampang",
-    "playLevelEasyDescription": "Ngobrol ku téks atanapi pesen sora. Bantuan nulis dihurungkeun.",
     "playLevelMedium": "Sedeng",
-    "playLevelMediumDescription": "Ngobrol ku téks atanapi pesen sora. Teu aya bantuan nulis.",
     "playLevelHard": "Hésé",
-    "playLevelHardDescription": "Ngobrol dina telepon sora atanapi video. Teu aya bantuan.",
     "activityCallFull": "Kagiatan ieu parantos pinuh, janten telepon ditolak.",
     "activityCallJoinFailed": "Kagiatan pikeun telepon ieu teu tiasa dibuka, janten telepon ditolak.",
     "activityCallIncoming": "Kagiatan: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Niley naon anu anjeun ucapkeun dina telepon peryogi Pro. Anjeun masih tiasa nelepon sareng maén.",
     "activityCallAnyway": "Telepon waé",
     "activityCallNotReachable": "Aranjeunna teu acan tiasa ditelepon. Cobi deui saatos aranjeunna muka aplikasi.",
-    "activityCallNoFriends": "Teu aya kontak anu tiasa ditelepon acan. Mimitian paguneman sareng batur heula."
+    "activityCallNoFriends": "Teu aya kontak anu tiasa ditelepon acan. Mimitian paguneman sareng batur heula.",
+    "playLevelEasyDescription": "Pesen téks jeung sora kalawan tarjamahan, tatabasa, jeung bantuan kecap.",
+    "playLevelMediumDescription": "Pesen téks jeung sora kalawan bantuan kecap wungkul.",
+    "playLevelHardDescription": "Telepon sora sacara langsung.",
+    "tutorialSequenceTitlePlayLevels": "Milih tingkat",
+    "tutorialPlayLevels": "Meunangkeun XP leuwih loba dina tingkat kasusah nu leuwih luhur."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-09 10:58:03.544711",
+    "@@last_modified": "2026-12-09 08:27:41.678495",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Nikatona ny fampiharana tamin'ny fitaovan'i {name} nandritra ny antso. Izay voatahiry talohan'ny nikatonany ihany no eto.",
     "playLevelTitle": "Ahoana no tianao hilalaovana?",
     "playLevelEasy": "Mora",
-    "playLevelEasyDescription": "Miresaka amin'ny alalan'ny lahatsoratra na hafatra an-peo. Misy fanampiana amin'ny fanoratana.",
     "playLevelMedium": "Antenatenany",
-    "playLevelMediumDescription": "Miresaka amin'ny alalan'ny lahatsoratra na hafatra an-peo. Tsy misy fanampiana amin'ny fanoratana.",
     "playLevelHard": "Sarotra",
-    "playLevelHardDescription": "Miresaka amin'ny antso an-peo na video. Tsy misy fanampiana.",
     "activityCallFull": "Efa feno ity hetsika ity, ka nolavina ny antso.",
     "activityCallJoinFailed": "Tsy afaka nosokafana ny hetsika ho an'ity antso ity, ka nolavina ny antso.",
     "activityCallIncoming": "Hetsika: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Mila Pro ny fanamarihana izay lazainao amin'ny antso. Mbola afaka miantso sy milalao ianao.",
     "activityCallAnyway": "Miantso ihany",
     "activityCallNotReachable": "Tsy mbola azo antsoina izy ireo. Andramo indray rehefa manokatra ny fampiharana izy ireo.",
-    "activityCallNoFriends": "Tsy misy fifandraisana azo antsoina aloha. Atombohy amin'ny resaka amin'olona aloha."
+    "activityCallNoFriends": "Tsy misy fifandraisana azo antsoina aloha. Atombohy amin'ny resaka amin'olona aloha.",
+    "playLevelEasyDescription": "Hafatra an-tsoratra sy feo miaraka amin'ny fandikana, fitsipiky ny fitsipi-pitenenana, ary fanampiana amin'ny teny.",
+    "playLevelMediumDescription": "Hafatra an-tsoratra sy feo miaraka amin'ny fanampiana amin'ny teny fotsiny.",
+    "playLevelHardDescription": "Antso an-peo mivantana.",
+    "tutorialSequenceTitlePlayLevels": "Mifidy ambaratonga",
+    "tutorialPlayLevels": "Mahazo XP bebe kokoa amin'ny ambaratonga sarotra kokoa."
 }

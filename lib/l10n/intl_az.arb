@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-09 10:57:26.487579",
+    "@@last_modified": "2026-12-09 08:27:34.917585",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Zəng zamanı {name} cihazında proqram bağlandı. Yalnız bağlanmadan əvvəl yadda saxlanılanlar buradadır.",
     "playLevelTitle": "Necə oynamaq istəyirsiniz?",
     "playLevelEasy": "Asan",
-    "playLevelEasyDescription": "Mətn və ya səsli mesajla söhbət edin. Yazı köməyi aktivdir.",
     "playLevelMedium": "Orta",
-    "playLevelMediumDescription": "Mətn və ya səsli mesajla söhbət edin. Yazı köməyi yoxdur.",
     "playLevelHard": "Çətin",
-    "playLevelHardDescription": "Səsli və ya görüntülü zənglə danışın. Kömək yoxdur.",
     "activityCallFull": "Bu fəaliyyət artıq doludur, ona görə də zəng rədd edildi.",
     "activityCallJoinFailed": "Bu zəng üçün fəaliyyət açıla bilmədi, ona görə də zəng rədd edildi.",
     "activityCallIncoming": "Fəaliyyət: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Zəngdə dediklərinizi qiymətləndirmək üçün Pro lazımdır. Hələ də zəng edib oynaya bilərsiniz.",
     "activityCallAnyway": "Hər halda zəng et",
     "activityCallNotReachable": "Onlara hələ zəng etmək mümkün deyil. Proqramı açdıqdan sonra yenidən cəhd edin.",
-    "activityCallNoFriends": "Hələ zəng etmək üçün heç bir kontakt yoxdur. Əvvəlcə kimsə ilə söhbətə başlayın."
+    "activityCallNoFriends": "Hələ zəng etmək üçün heç bir kontakt yoxdur. Əvvəlcə kimsə ilə söhbətə başlayın.",
+    "playLevelEasyDescription": "Tərcümə, qrammatika və söz köməyi ilə mətn və səsli mesajlar.",
+    "playLevelMediumDescription": "Yalnız söz köməyi ilə mətn və səsli mesajlar.",
+    "playLevelHardDescription": "Real vaxt rejimində səsli zənglər.",
+    "tutorialSequenceTitlePlayLevels": "Səviyyə seçimi",
+    "tutorialPlayLevels": "Daha yüksək çətinlik səviyyələrində daha çox XP qazanın."
 }

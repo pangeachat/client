@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:58:22.067797",
+    "@@last_modified": "2026-12-09 08:27:45.258373",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10557,11 +10557,8 @@
     "callTranscriptReasonRecoveredPartial": "Appen stängdes på {name}s enhet under samtalet. Bara det som sparades innan den stängdes finns här.",
     "playLevelTitle": "Hur vill du spela?",
     "playLevelEasy": "Lätt",
-    "playLevelEasyDescription": "Chatta via text eller röstmeddelande. Skrivhjälp är på.",
     "playLevelMedium": "Medel",
-    "playLevelMediumDescription": "Chatta via text eller röstmeddelande. Ingen skrivhjälp.",
     "playLevelHard": "Svår",
-    "playLevelHardDescription": "Prata i ett röst- eller videosamtal. Ingen hjälp.",
     "activityCallFull": "Denna aktivitet är redan full, så samtalet avvisades.",
     "activityCallJoinFailed": "Aktiviteten för detta samtal kunde inte öppnas, så samtalet avvisades.",
     "activityCallIncoming": "Aktivitet: {title}",
@@ -10590,5 +10587,10 @@
     "activityCallNotScoredMessage": "Att bedöma vad du säger i ett samtal kräver Pro. Du kan fortfarande ringa och spela.",
     "activityCallAnyway": "Ring ändå",
     "activityCallNotReachable": "De kan inte ringas ännu. Försök igen när de öppnar appen.",
-    "activityCallNoFriends": "Inga kontakter att ringa ännu. Börja en konversation med någon först."
+    "activityCallNoFriends": "Inga kontakter att ringa ännu. Börja en konversation med någon först.",
+    "playLevelEasyDescription": "Text- och röstmeddelanden med översättning, grammatik och ordhjälp.",
+    "playLevelMediumDescription": "Text- och röstmeddelanden med endast ordhjälp.",
+    "playLevelHardDescription": "Röstsamtal i realtid.",
+    "tutorialSequenceTitlePlayLevels": "Välja nivå",
+    "tutorialPlayLevels": "Tjäna mer XP på högre svårighetsnivåer."
 }

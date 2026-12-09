@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-09 10:58:20.940975",
+    "@@last_modified": "2026-12-09 08:27:45.100544",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Aplikacioni u mbyll në pajisjen e {name} gjatë thirrjes. Këtu është vetëm ajo që u ruajt para se të mbyllej.",
     "playLevelTitle": "Si dëshiron të luash?",
     "playLevelEasy": "Lehtë",
-    "playLevelEasyDescription": "Bisedo me mesazh tekst ose zanor. Ndihma për shkrim është e aktivizuar.",
     "playLevelMedium": "Mesatare",
-    "playLevelMediumDescription": "Bisedo me mesazh tekst ose zanor. Pa ndihmë për shkrim.",
     "playLevelHard": "Vështirë",
-    "playLevelHardDescription": "Bisedo me thirrje zanore ose video. Pa ndihmë.",
     "activityCallFull": "Ky aktivitet është tashmë plot, prandaj thirrja u refuzua.",
     "activityCallJoinFailed": "Aktiviteti për këtë thirrje nuk mund të hapej, prandaj thirrja u refuzua.",
     "activityCallIncoming": "Aktiviteti: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Vlerësimi i asaj që thua në një thirrje kërkon Pro. Mund të bësh thirrje dhe të luash gjithsesi.",
     "activityCallAnyway": "Thirr gjithsesi",
     "activityCallNotReachable": "Ata nuk mund të thirren ende. Provo përsëri pasi të hapin aplikacionin.",
-    "activityCallNoFriends": "Nuk ka kontakte për të thirrur ende. Fillo një bisedë me dikë së pari."
+    "activityCallNoFriends": "Nuk ka kontakte për të thirrur ende. Fillo një bisedë me dikë së pari.",
+    "playLevelEasyDescription": "Mesazhe me tekst dhe zë me përkthim, gramatikë dhe ndihmë për fjalët.",
+    "playLevelMediumDescription": "Mesazhe me tekst dhe zë vetëm me ndihmë për fjalët.",
+    "playLevelHardDescription": "Thirrje zanore në kohë reale.",
+    "tutorialSequenceTitlePlayLevels": "Zgjedhja e një niveli",
+    "tutorialPlayLevels": "Fitoni më shumë XP në nivele më të larta vështirësie."
 }

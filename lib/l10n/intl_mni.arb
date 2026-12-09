@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-09 10:58:09.870819",
+    "@@last_modified": "2026-12-09 08:27:41.715024",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "{name}গী দেভাইসতা কল অদু তৌরিঙৈদা এপ অদু থিংখ্রে। থিংদ্রিঙৈ মমাংদা সেভ তৌখিবা অদু খক্তা মসিদা লৈরি।",
     "playLevelTitle": "নখোইনা করম্না প্লে তৌবা পাম্মি?",
     "playLevelEasy": "লাইনা",
-    "playLevelEasyDescription": "তেক্সট নত্ত্রগা ভয়েস মেসেজনা চ্যাট তৌ। ইবগী মতেং লৈরি।",
     "playLevelMedium": "মাঝাম",
-    "playLevelMediumDescription": "তেক্সট নত্ত্রগা ভয়েস মেসেজনা চ্যাট তৌ। ইবগী মতেং লৈতে।",
     "playLevelHard": "চাওনা",
-    "playLevelHardDescription": "ভয়েস নত্ত্রগা ভিদিও কলদা ৱা ঙাং। মতেং লৈতে।",
     "activityCallFull": "মসিগী এক্টিভিটি অসি মপুং ফারে, অদুনদি কল অদু থিংখ্রে।",
     "activityCallJoinFailed": "মসিগী কল অসিগী এক্টিভিটি অদু হাংবা ঙমখিদ্রে, অদুনদি কল অদু থিংখ্রে।",
     "activityCallIncoming": "এক্টিভিটি: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "কল অমদা নখোইনা হায়বা অদু স্কোর তৌবগীদমক প্রো পাম্মি। নখোইনা অদুমক কল তৌদুনা প্লে তৌবা য়াই।",
     "activityCallAnyway": "অদুমক কল তৌ",
     "activityCallNotReachable": "মখোয়দা হৌজিক ফাওবদা কল তৌবা ঙমদে। মখোয়না এপ অদু হাংবা মতমদা অমুক ট্রাই তৌ।",
-    "activityCallNoFriends": "হৌজিক ফাওবদা কল তৌনবা কন্টাক্ট লৈতে। অহানবদা মীওই অমগা ৱারী শানবা হৌ।"
+    "activityCallNoFriends": "হৌজিক ফাওবদা কল তৌনবা কন্টাক্ট লৈতে। অহানবদা মীওই অমগা ৱারী শানবা হৌ।",
+    "playLevelEasyDescription": "Text অমসুং voice messages translation, grammar, অমসুং word help ওল্লো।",
+    "playLevelMediumDescription": "Text অমসুং voice messages word help ওল্লো।",
+    "playLevelHardDescription": "Realtime voice calls।",
+    "tutorialSequenceTitlePlayLevels": "Level অমা খল্লুবা",
+    "tutorialPlayLevels": "অৱাবা levelশিংদা হেন্না XP ফংগনি।"
 }

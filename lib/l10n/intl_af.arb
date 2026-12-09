@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-09 10:57:24.154690",
+    "@@last_modified": "2026-12-09 08:27:34.650176",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Die toepassing het op {name} se toestel gesluit tydens die oproep. Slegs wat gestoor is voordat dit gesluit het, is hier.",
     "playLevelTitle": "Hoe wil jy speel?",
     "playLevelEasy": "Maklik",
-    "playLevelEasyDescription": "Gesels per teks of stempos. Skryfhulp is aan.",
     "playLevelMedium": "Medium",
-    "playLevelMediumDescription": "Gesels per teks of stempos. Geen skryfhulp nie.",
     "playLevelHard": "Moeilik",
-    "playLevelHardDescription": "Praat op 'n stem- of video-oproep. Geen hulp nie.",
     "activityCallFull": "Hierdie aktiwiteit is reeds vol, so die oproep is afgekeur.",
     "activityCallJoinFailed": "Die aktiwiteit vir hierdie oproep kon nie oopgemaak word nie, so die oproep is afgekeur.",
     "activityCallIncoming": "Aktiwiteit: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Om te behaal wat jy op 'n oproep sê, benodig Pro. Jy kan steeds bel en speel.",
     "activityCallAnyway": "Bel in elk geval",
     "activityCallNotReachable": "Hulle kan nog nie gebel word nie. Probeer weer sodra hulle die toepassing oopmaak.",
-    "activityCallNoFriends": "Nog geen kontakte om te bel nie. Begin eers 'n gesprek met iemand."
+    "activityCallNoFriends": "Nog geen kontakte om te bel nie. Begin eers 'n gesprek met iemand.",
+    "playLevelEasyDescription": "Teks- en stem boodskappe met vertaling, grammatika en woordhulp.",
+    "playLevelMediumDescription": "Teks- en stemboodskappe met slegs woordhulp.",
+    "playLevelHardDescription": "Intydse stemoproepe.",
+    "tutorialSequenceTitlePlayLevels": "Kies 'n vlak",
+    "tutorialPlayLevels": "Verdien meer XP op hoër moeilikheidsgraad."
 }

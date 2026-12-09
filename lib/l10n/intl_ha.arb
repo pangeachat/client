@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-09 10:57:44.067221",
+    "@@last_modified": "2026-12-09 08:27:37.944562",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Manhajar ta rufe a na'urar {name} yayin kiran. Abin da aka adana kafin ta rufe ne kawai yake nan.",
     "playLevelTitle": "Yaya kake son yin wasa?",
     "playLevelEasy": "Mai sauƙi",
-    "playLevelEasyDescription": "Yi hira ta rubutu ko saƙon murya. Taimakon rubutu yana kunne.",
     "playLevelMedium": "Matsakaici",
-    "playLevelMediumDescription": "Yi hira ta rubutu ko saƙon murya. Babu taimakon rubutu.",
     "playLevelHard": "Mai wuya",
-    "playLevelHardDescription": "Yi magana ta murya ko kiran bidiyo. Babu taimako.",
     "activityCallFull": "Wannan aikin ya riga ya cika, don haka an ƙi kiran.",
     "activityCallJoinFailed": "Ba a iya buɗe aikin don wannan kiran ba, don haka an ƙi kiran.",
     "activityCallIncoming": "Aiki: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Don ci maki abin da kuka faɗa a kira yana buƙatar Pro. Har yanzu kuna iya kira da yin wasa.",
     "activityCallAnyway": "Kira ko ta yaya",
     "activityCallNotReachable": "Ba za a iya kiran su ba tukuna. Gwada sake da zarar sun buɗe manhajar.",
-    "activityCallNoFriends": "Babu lambobin sadarwa da za a kira tukuna. Fara tattaunawa da wani da farko."
+    "activityCallNoFriends": "Babu lambobin sadarwa da za a kira tukuna. Fara tattaunawa da wani da farko.",
+    "playLevelEasyDescription": "Saƙonnin rubutu da murya tare da fassarar, nahawu, da taimakon kalmomi.",
+    "playLevelMediumDescription": "Saƙonnin rubutu da murya tare da taimakon kalmomi kawai.",
+    "playLevelHardDescription": "Kiran murya kai tsaye.",
+    "tutorialSequenceTitlePlayLevels": "Zaɓin mataki",
+    "tutorialPlayLevels": "Samu ƙarin XP a manyan matakan wahala."
 }

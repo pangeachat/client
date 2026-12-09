@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-09 10:57:50.680653",
+    "@@last_modified": "2026-12-09 08:27:39.093467",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10808,11 +10808,8 @@
     "callTranscriptReasonRecoveredPartial": "通話中に{name}さんのデバイスでアプリが閉じました。閉じられる前に保存されたものだけがここにあります。",
     "playLevelTitle": "どうやってプレイしますか？",
     "playLevelEasy": "簡単",
-    "playLevelEasyDescription": "テキストまたは音声メッセージでチャット。ライティングヘルプがオンです。",
     "playLevelMedium": "普通",
-    "playLevelMediumDescription": "テキストまたは音声メッセージでチャット。ライティングヘルプはありません。",
     "playLevelHard": "難しい",
-    "playLevelHardDescription": "音声またはビデオ通話で話す。ヘルプはありません。",
     "activityCallFull": "このアクティビティはすでに満員のため、通話は拒否されました。",
     "activityCallJoinFailed": "この通話のアクティビティを開けなかったため、通話は拒否されました。",
     "activityCallIncoming": "アクティビティ: {title}",
@@ -10841,5 +10838,10 @@
     "activityCallNotScoredMessage": "通話での発言の採点にはProが必要です。引き続き通話してプレイすることはできます。",
     "activityCallAnyway": "とにかく電話する",
     "activityCallNotReachable": "まだ電話をかけることができません。相手がアプリを開いてからもう一度お試しください。",
-    "activityCallNoFriends": "まだ電話をかける連絡先がありません。まず誰かと会話を始めてください。"
+    "activityCallNoFriends": "まだ電話をかける連絡先がありません。まず誰かと会話を始めてください。",
+    "playLevelEasyDescription": "翻訳、文法、単語のヘルプ付きテキストおよび音声メッセージ。",
+    "playLevelMediumDescription": "単語のヘルプのみのテキストおよび音声メッセージ。",
+    "playLevelHardDescription": "リアルタイム音声通話。",
+    "tutorialSequenceTitlePlayLevels": "レベルの選択",
+    "tutorialPlayLevels": "難易度の高いレベルほど、より多くのXPを獲得できます。"
 }

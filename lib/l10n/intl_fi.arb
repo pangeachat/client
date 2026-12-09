@@ -3505,7 +3505,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-09 10:57:36.373097",
+    "@@last_modified": "2026-12-09 08:27:36.894705",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10079,11 +10079,8 @@
     "callTranscriptReasonRecoveredPartial": "Sovellus sulkeutui {name}n laitteella puhelun aikana. Tässä on vain se, mikä tallennettiin ennen sulkeutumista.",
     "playLevelTitle": "Miten haluat pelata?",
     "playLevelEasy": "Helppo",
-    "playLevelEasyDescription": "Keskustele teksti- tai ääniviestillä. Kirjoitusapu on päällä.",
     "playLevelMedium": "Keskitaso",
-    "playLevelMediumDescription": "Keskustele teksti- tai ääniviestillä. Ei kirjoitusapua.",
     "playLevelHard": "Vaikea",
-    "playLevelHardDescription": "Puhu ääni- tai videopuhelussa. Ei apua.",
     "activityCallFull": "Tämä aktiviteetti on jo täynnä, joten puhelu hylättiin.",
     "activityCallJoinFailed": "Tämän puhelun aktiviteettia ei voitu avata, joten puhelu hylättiin.",
     "activityCallIncoming": "Aktiviteetti: {title}",
@@ -10112,5 +10109,10 @@
     "activityCallNotScoredMessage": "Puhelun puheen pisteytys vaatii Pron. Voit silti soittaa ja pelata.",
     "activityCallAnyway": "Soita silti",
     "activityCallNotReachable": "Heille ei voi vielä soittaa. Yritä uudelleen, kun he avaavat sovelluksen.",
-    "activityCallNoFriends": "Ei vielä yhteystietoja, joille soittaa. Aloita ensin keskustelu jonkun kanssa."
+    "activityCallNoFriends": "Ei vielä yhteystietoja, joille soittaa. Aloita ensin keskustelu jonkun kanssa.",
+    "playLevelEasyDescription": "Teksti- ja ääniviestit käännös-, kielioppi- ja sanastoavun kera.",
+    "playLevelMediumDescription": "Teksti- ja ääniviestit sanastoavun kera.",
+    "playLevelHardDescription": "Reaaliaikaiset äänipuhelut.",
+    "tutorialSequenceTitlePlayLevels": "Tason valitseminen",
+    "tutorialPlayLevels": "Ansaitse enemmän XP:tä korkeammilla vaikeustasoilla."
 }

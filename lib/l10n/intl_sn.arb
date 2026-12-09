@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-09 10:58:21.290308",
+    "@@last_modified": "2026-12-09 08:27:44.688259",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "App yakavhara pachishandiso cha {name} panguva yekufona. Zvakachengetwa chete isati yavhara ndizvo zviripo.",
     "playLevelTitle": "Unoda kutamba sei?",
     "playLevelEasy": "Zviri nyore",
-    "playLevelEasyDescription": "Kukurukurirana nemameseji kana meseji yezwi. Rubatsiro rwekunyora rwuripo.",
     "playLevelMedium": "Zviri pakati",
-    "playLevelMediumDescription": "Kukurukurirana nemameseji kana meseji yezwi. Hapana rubatsiro rwekunyora.",
     "playLevelHard": "Zvakaoma",
-    "playLevelHardDescription": "Kukurukurirana nekufona kwezwi kana vhidhiyo. Hapana rubatsiro.",
     "activityCallFull": "Chiitiko ichi chatova chizere, saka kufona kwakarambwa.",
     "activityCallJoinFailed": "Chiitiko chekufona uku hachina kukwanisa kuvhurwa, saka kufona kwakarambwa.",
     "activityCallIncoming": "Chiitiko: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Kuverenga zvaunotaura pakufona kunoda Pro. Unogona kuramba uchifona nekutamba.",
     "activityCallAnyway": "Fona zvakadaro",
     "activityCallNotReachable": "Havasati vakwanisa kufonwa. Edza zvakare kana vachinge vavhura app.",
-    "activityCallNoFriends": "Hapana vanhu vekufona parizvino. Tanga kukurukurirana nemunhu kutanga."
+    "activityCallNoFriends": "Hapana vanhu vekufona parizvino. Tanga kukurukurirana nemunhu kutanga.",
+    "playLevelEasyDescription": "Mameseji akanyorwa neezwi ane shanduro, girama, nerubatsiro rwemazwi.",
+    "playLevelMediumDescription": "Mameseji akanyorwa neezwi ane rubatsiro rwemazwi chete.",
+    "playLevelHardDescription": "Kufona kwezwi munguva chaiyo.",
+    "tutorialSequenceTitlePlayLevels": "Kusarudza nhanho",
+    "tutorialPlayLevels": "Wana XP yakawanda panhanho dzakaoma."
 }

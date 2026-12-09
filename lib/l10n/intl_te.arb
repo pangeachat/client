@@ -1306,7 +1306,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-12-09 10:58:25.442426",
+    "@@last_modified": "2026-12-09 08:27:45.805144",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10989,11 +10989,8 @@
     "callTranscriptReasonRecoveredPartial": "కాల్ సమయంలో {name} పరికరంలో యాప్ మూసివేయబడింది. అది మూసివేయబడటానికి ముందు సేవ్ చేయబడినది మాత్రమే ఇక్కడ ఉంది.",
     "playLevelTitle": "మీరు ఎలా ఆడాలనుకుంటున్నారు?",
     "playLevelEasy": "సులభం",
-    "playLevelEasyDescription": "టెక్స్ట్ లేదా వాయిస్ మెసేజ్ ద్వారా చాట్ చేయండి. రైటింగ్ సహాయం ఆన్‌లో ఉంది.",
     "playLevelMedium": "మధ్యస్థం",
-    "playLevelMediumDescription": "టెక్స్ట్ లేదా వాయిస్ మెసేజ్ ద్వారా చాట్ చేయండి. రైటింగ్ సహాయం లేదు.",
     "playLevelHard": "కఠినం",
-    "playLevelHardDescription": "వాయిస్ లేదా వీడియో కాల్‌లో మాట్లాడండి. సహాయం లేదు.",
     "activityCallFull": "ఈ యాక్టివిటీ ఇప్పటికే నిండిపోయింది, కాబట్టి కాల్ తిరస్కరించబడింది.",
     "activityCallJoinFailed": "ఈ కాల్ కోసం యాక్టివిటీని తెరవలేకపోయింది, కాబట్టి కాల్ తిరస్కరించబడింది.",
     "activityCallIncoming": "యాక్టివిటీ: {title}",
@@ -11022,5 +11019,10 @@
     "activityCallNotScoredMessage": "కాల్‌లో మీరు చెప్పిన దానికి స్కోర్ చేయడానికి ప్రో అవసరం. మీరు ఇప్పటికీ కాల్ చేసి ఆడవచ్చు.",
     "activityCallAnyway": "ఏమైనా కాల్ చేయండి",
     "activityCallNotReachable": "వారికి ఇంకా కాల్ చేయలేరు. వారు యాప్‌ను తెరిచిన తర్వాత మళ్ళీ ప్రయత్నించండి.",
-    "activityCallNoFriends": "ఇంకా కాల్ చేయడానికి పరిచయాలు లేవు. ముందుగా ఎవరితోనైనా సంభాషణను ప్రారంభించండి."
+    "activityCallNoFriends": "ఇంకా కాల్ చేయడానికి పరిచయాలు లేవు. ముందుగా ఎవరితోనైనా సంభాషణను ప్రారంభించండి.",
+    "playLevelEasyDescription": "అనువాదం, వ్యాకరణం, పద సహాయంతో కూడిన వచన మరియు వాయిస్ సందేశాలు.",
+    "playLevelMediumDescription": "పద సహాయంతో కూడిన వచన మరియు వాయిస్ సందేశాలు.",
+    "playLevelHardDescription": "రియల్‌టైమ్ వాయిస్ కాల్స్.",
+    "tutorialSequenceTitlePlayLevels": "స్థాయిని ఎంచుకోవడం",
+    "tutorialPlayLevels": "అధిక కష్టతరమైన స్థాయిలలో ఎక్కువ XPని సంపాదించండి."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-09 10:58:08.958747",
+    "@@last_modified": "2026-12-09 08:27:42.272455",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "L-app għalqet fuq l-apparat ta' {name} waqt is-sejħa. Hawn biss dak li ġie ssejvjat qabel ma għalqet.",
     "playLevelTitle": "Kif trid tilgħab?",
     "playLevelEasy": "Faċli",
-    "playLevelEasyDescription": "Iċċettja permezz ta' test jew messaġġ bil-vuċi. L-għajnuna fil-kitba hija mixgħula.",
     "playLevelMedium": "Medju",
-    "playLevelMediumDescription": "Iċċettja permezz ta' test jew messaġġ bil-vuċi. L-ebda għajnuna fil-kitba.",
     "playLevelHard": "Diffiċli",
-    "playLevelHardDescription": "Kellem permezz ta' sejħa bil-vuċi jew bil-vidjo. L-ebda għajnuna.",
     "activityCallFull": "Din l-attività diġà hija mimlija, għalhekk is-sejħa ġiet irrifjutata.",
     "activityCallJoinFailed": "L-attività għal din is-sejħa ma setgħetx tinfetaħ, għalhekk is-sejħa ġiet irrifjutata.",
     "activityCallIncoming": "Attività: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "L-iskorjar ta' dak li tgħid f'sejħa jeħtieġ Pro. Xorta tista' ċċempel u tilgħab.",
     "activityCallAnyway": "Ċempel xorta waħda",
     "activityCallNotReachable": "Ma jistgħux jiġu ċċempelhom għadhom. Erġa' pprova ladarba jiftħu l-app.",
-    "activityCallNoFriends": "Għad m'hemmx kuntatti biex iċċempel. Ibda konverżazzjoni ma' xi ħadd l-ewwel."
+    "activityCallNoFriends": "Għad m'hemmx kuntatti biex iċċempel. Ibda konverżazzjoni ma' xi ħadd l-ewwel.",
+    "playLevelEasyDescription": "Messaġġi bil-kitba u bil-vuċi bi traduzzjoni, grammatika, u għajnuna fil-kliem.",
+    "playLevelMediumDescription": "Messaġġi bil-kitba u bil-vuċi b'għajnuna fil-kliem biss.",
+    "playLevelHardDescription": "Sejħiet bil-vuċi f'ħin reali.",
+    "tutorialSequenceTitlePlayLevels": "Għażla ta' livell",
+    "tutorialPlayLevels": "Aqla' aktar XP f'livelli ogħla ta' diffikultà."
 }

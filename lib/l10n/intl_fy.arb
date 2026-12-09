@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-09 10:57:39.788044",
+    "@@last_modified": "2026-12-09 08:27:37.077603",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "De app waard sluten op it apparaat fan {name} tidens de oprop. Allinnich wat bewarre waard foardat it sluten is hjir.",
     "playLevelTitle": "Hoe wolle jo spylje?",
     "playLevelEasy": "Maklik",
-    "playLevelEasyDescription": "Petear fia tekst of stimberjocht. Skriuwhelp is oan.",
     "playLevelMedium": "Middel",
-    "playLevelMediumDescription": "Petear fia tekst of stimberjocht. Gjin skriuwhelp.",
     "playLevelHard": "Swier",
-    "playLevelHardDescription": "Prate fia stim- of fideoproppen. Gjin help.",
     "activityCallFull": "Dizze aktiviteit is al fol, dus de oprop waard ôfwiisd.",
     "activityCallJoinFailed": "De aktiviteit foar dizze oprop koe net iepene wurde, dus de oprop waard ôfwiisd.",
     "activityCallIncoming": "Aktiviteit: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "It beoardieljen fan wat jo sizze yn in oprop fereasket Pro. Jo kinne noch altyd belje en spylje.",
     "activityCallAnyway": "Dochs belje",
     "activityCallNotReachable": "Se kinne noch net belle wurde. Besykje it nochris as se de app iepenje.",
-    "activityCallNoFriends": "Noch gjin kontakten om te beljen. Begjin earst in petear mei immen."
+    "activityCallNoFriends": "Noch gjin kontakten om te beljen. Begjin earst in petear mei immen.",
+    "playLevelEasyDescription": "Tekst- en stimberjochten mei oersetting, grammatika en wurdhulp.",
+    "playLevelMediumDescription": "Tekst- en stimberjochten mei allinich wurdhulp.",
+    "playLevelHardDescription": "Realtime stimoproppen.",
+    "tutorialSequenceTitlePlayLevels": "In nivo kieze",
+    "tutorialPlayLevels": "Fertsjinje mear XP op hegere swierrichheidsnivo's."
 }

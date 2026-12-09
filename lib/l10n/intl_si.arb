@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-09 10:58:19.169354",
+    "@@last_modified": "2026-12-09 08:27:44.776058",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "ඇමතුම අතරතුර {name}ගේ උපාංගයේ යෙදුම වැසී ගියේය. එය වැසීමට පෙර සුරකින ලද දේ පමණක් මෙහි ඇත.",
     "playLevelTitle": "ඔබට සෙල්ලම් කිරීමට අවශ්‍ය කෙසේද?",
     "playLevelEasy": "පහසුයි",
-    "playLevelEasyDescription": "පෙළ හෝ හඬ පණිවිඩ මගින් කතාබස් කරන්න. ලිවීමේ උපකාරය ක්‍රියාත්මකයි.",
     "playLevelMedium": "මධ්‍යම",
-    "playLevelMediumDescription": "පෙළ හෝ හඬ පණිවිඩ මගින් කතාබස් කරන්න. ලිවීමේ උපකාරයක් නැත.",
     "playLevelHard": "අමාරුයි",
-    "playLevelHardDescription": "හඬ හෝ වීඩියෝ ඇමතුමකින් කතා කරන්න. උපකාරයක් නැත.",
     "activityCallFull": "මෙම ක්‍රියාකාරකම දැනටමත් පිරී ඇත, එබැවින් ඇමතුම ප්‍රතික්ෂේප කරන ලදී.",
     "activityCallJoinFailed": "මෙම ඇමතුම සඳහා ක්‍රියාකාරකම විවෘත කිරීමට නොහැකි විය, එබැවින් ඇමතුම ප්‍රතික්ෂේප කරන ලදී.",
     "activityCallIncoming": "ක්‍රියාකාරකම: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "ඇමතුමකදී ඔබ පවසන දේ ලකුණු කිරීමට Pro අවශ්‍ය වේ. ඔබට තවමත් ඇමතීමට සහ ක්‍රීඩා කිරීමට හැකිය.",
     "activityCallAnyway": "කෙසේ හෝ අමතන්න",
     "activityCallNotReachable": "ඔවුන්ට තවම ඇමතීමට නොහැක. ඔවුන් යෙදුම විවෘත කළ පසු නැවත උත්සාහ කරන්න.",
-    "activityCallNoFriends": "තවම ඇමතීමට සම්බන්ධතා නොමැත. පළමුව යමෙකු සමඟ සංවාදයක් ආරම්භ කරන්න."
+    "activityCallNoFriends": "තවම ඇමතීමට සම්බන්ධතා නොමැත. පළමුව යමෙකු සමඟ සංවාදයක් ආරම්භ කරන්න.",
+    "playLevelEasyDescription": "පරිවර්තන, ව්‍යාකරණ සහ වචන ආධාර සහිතව කෙටි පණිවිඩ සහ හඬ පණිවිඩ.",
+    "playLevelMediumDescription": "වචන ආධාර පමණක් සහිතව කෙටි පණිවිඩ සහ හඬ පණිවිඩ.",
+    "playLevelHardDescription": "තත්‍ය කාලීන හඬ ඇමතුම්.",
+    "tutorialSequenceTitlePlayLevels": "මට්ටමක් තෝරාගැනීම",
+    "tutorialPlayLevels": "ඉහළ දුෂ්කරතා මට්ටම්වලදී වැඩි XP උපයන්න."
 }

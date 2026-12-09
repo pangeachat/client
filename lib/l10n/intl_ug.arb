@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-09 10:58:31.024603",
+    "@@last_modified": "2026-12-09 08:27:46.821923",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "تېلېفون جەريانىدا {name} نىڭ ئۈسكۈنىسىدىكى ئەپ تاقىلىپ قالدى. پەقەت تاقىلىشتىن بۇرۇن ساقلانغانلىرىلا بۇ يەردە.",
     "playLevelTitle": "قانداق ئوينىماقچى؟",
     "playLevelEasy": "ئاسان",
-    "playLevelEasyDescription": "تېكىست ياكى ئاۋازلىق ئۇچۇر ئارقىلىق پاراڭلىشىڭ. يېزىش ياردىمى ئېچىق.",
     "playLevelMedium": "ئوتتۇرا",
-    "playLevelMediumDescription": "تېكىست ياكى ئاۋازلىق ئۇچۇر ئارقىلىق پاراڭلىشىڭ. يېزىش ياردىمى يوق.",
     "playLevelHard": "تەس",
-    "playLevelHardDescription": "ئاۋازلىق ياكى سىنلىق تېلېفوندا پاراڭلىشىڭ. ياردەم يوق.",
     "activityCallFull": "بۇ پائالىيەت توشۇپ كەتتى، شۇڭا تېلېفون رەت قىلىندى.",
     "activityCallJoinFailed": "بۇ تېلېفوننىڭ پائالىيىتىنى ئېچىش مۇمكىن بولمىدى، شۇڭا تېلېفون رەت قىلىندى.",
     "activityCallIncoming": "پائالىيەت: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "تېلېفوندا دېگەنلىرىڭىزنى نومۇرلاشقا Pro كېرەك. سىز يەنىلا تېلېفون قىلىپ ئوينىيالايسىز.",
     "activityCallAnyway": "ھەر ھالدا تېلېفون قىلىڭ",
     "activityCallNotReachable": "ئۇلارغا تېخى تېلېفون قىلغىلى بولمايدۇ. ئۇلار ئەپنى ئاچقاندىن كېيىن قايتا سىناڭ.",
-    "activityCallNoFriends": "تېخى تېلېفون قىلىدىغان ئالاقىداش يوق. ئالدى بىلەن بىرەر كىشى بىلەن پاراڭلىشىڭ."
+    "activityCallNoFriends": "تېخى تېلېفون قىلىدىغان ئالاقىداش يوق. ئالدى بىلەن بىرەر كىشى بىلەن پاراڭلىشىڭ.",
+    "playLevelEasyDescription": "تەرجىمە، گرامماتىكا ۋە سۆز ياردىمى بىلەن تېكىست ۋە ئاۋازلىق ئۇچۇرلار.",
+    "playLevelMediumDescription": "پەقەت سۆز ياردىمى بىلەن تېكىست ۋە ئاۋازلىق ئۇچۇرلار.",
+    "playLevelHardDescription": "نەق مەيدان ئاۋازلىق تېلېفون سۆھبەتلىرى.",
+    "tutorialSequenceTitlePlayLevels": "سەۋىيە تاللاش",
+    "tutorialPlayLevels": "تېخىمۇ يۇقىرى قىيىنلىق دەرىجىسىدە تېخىمۇ كۆپ XP غا ئېرىشىڭ."
 }

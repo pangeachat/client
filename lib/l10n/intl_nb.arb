@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:58:06.793217",
+    "@@last_modified": "2026-12-09 08:27:42.649335",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10099,11 +10099,8 @@
     "callTranscriptReasonRecoveredPartial": "Appen ble lukket på {name}s enhet under samtalen. Bare det som ble lagret før den ble lukket er her.",
     "playLevelTitle": "Hvordan vil du spille?",
     "playLevelEasy": "Enkel",
-    "playLevelEasyDescription": "Chat via tekst eller talemelding. Skrivehjelp er på.",
     "playLevelMedium": "Middels",
-    "playLevelMediumDescription": "Chat via tekst eller talemelding. Ingen skrivehjelp.",
     "playLevelHard": "Vanskelig",
-    "playLevelHardDescription": "Snakk på en tale- eller videosamtale. Ingen hjelp.",
     "activityCallFull": "Denne aktiviteten er allerede full, så samtalen ble avvist.",
     "activityCallJoinFailed": "Aktiviteten for denne samtalen kunne ikke åpnes, så samtalen ble avvist.",
     "activityCallIncoming": "Aktivitet: {title}",
@@ -10132,5 +10129,10 @@
     "activityCallNotScoredMessage": "Vurdering av det du sier i en samtale krever Pro. Du kan fortsatt ringe og spille.",
     "activityCallAnyway": "Ring likevel",
     "activityCallNotReachable": "De kan ikke ringes ennå. Prøv igjen når de åpner appen.",
-    "activityCallNoFriends": "Ingen kontakter å ringe ennå. Start en samtale med noen først."
+    "activityCallNoFriends": "Ingen kontakter å ringe ennå. Start en samtale med noen først.",
+    "playLevelEasyDescription": "Tekst- og talemeldinger med oversettelse, grammatikk og ordforklaringer.",
+    "playLevelMediumDescription": "Tekst- og talemeldinger med kun ordforklaringer.",
+    "playLevelHardDescription": "Sanntids taleanrop.",
+    "tutorialSequenceTitlePlayLevels": "Velg nivå",
+    "tutorialPlayLevels": "Tjen mer XP på høyere vanskelighetsgrader."
 }

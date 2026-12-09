@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-09 10:58:24.776738",
+    "@@last_modified": "2026-12-09 08:27:45.946274",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Programu ilifungwa kwenye kifaa cha {name} wakati wa simu. Ni kile tu kilichohifadhiwa kabla haijafungwa ndicho kilichopo hapa.",
     "playLevelTitle": "Unataka kucheza vipi?",
     "playLevelEasy": "Rahisi",
-    "playLevelEasyDescription": "Piga gumzo kwa ujumbe wa maandishi au sauti. Usaidizi wa kuandika umewashwa.",
     "playLevelMedium": "Kawaida",
-    "playLevelMediumDescription": "Piga gumzo kwa ujumbe wa maandishi au sauti. Hakuna usaidizi wa kuandika.",
     "playLevelHard": "Ngumu",
-    "playLevelHardDescription": "Ongea kwa simu ya sauti au video. Hakuna usaidizi.",
     "activityCallFull": "Shughuli hii tayari imejaa, kwa hivyo simu ilikataliwa.",
     "activityCallJoinFailed": "Shughuli ya simu hii haikuweza kufunguliwa, kwa hivyo simu ilikataliwa.",
     "activityCallIncoming": "Shughuli: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Kufunga alama unachosema kwenye simu kunahitaji Pro. Bado unaweza kupiga simu na kucheza.",
     "activityCallAnyway": "Piga simu hata hivyo",
     "activityCallNotReachable": "Hawawezi kupigiwa simu bado. Jaribu tena mara tu watakapofungua programu.",
-    "activityCallNoFriends": "Hakuna anwani za kupiga bado. Anzisha mazungumzo na mtu kwanza."
+    "activityCallNoFriends": "Hakuna anwani za kupiga bado. Anzisha mazungumzo na mtu kwanza.",
+    "playLevelEasyDescription": "Ujumbe wa maandishi na sauti wenye tafsiri, sarufi, na usaidizi wa maneno.",
+    "playLevelMediumDescription": "Ujumbe wa maandishi na sauti wenye usaidizi wa maneno pekee.",
+    "playLevelHardDescription": "Simu za sauti za wakati halisi.",
+    "tutorialSequenceTitlePlayLevels": "Kuchagua kiwango",
+    "tutorialPlayLevels": "Pata XP zaidi katika viwango vya juu vya ugumu."
 }

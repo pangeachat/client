@@ -1784,7 +1784,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-09 10:58:18.267966",
+    "@@last_modified": "2026-12-09 08:27:44.346288",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10984,11 +10984,8 @@
     "callTranscriptReasonRecoveredPartial": "Aplikacija se je zaprla na napravi {name} med klicem. Tukaj je le tisto, kar je bilo shranjeno, preden se je zaprla.",
     "playLevelTitle": "Kako želite igrati?",
     "playLevelEasy": "Enostavno",
-    "playLevelEasyDescription": "Klepetajte z besedilnim ali glasovnim sporočilom. Pomoč pri pisanju je vklopljena.",
     "playLevelMedium": "Srednje",
-    "playLevelMediumDescription": "Klepetajte z besedilnim ali glasovnim sporočilom. Brez pomoči pri pisanju.",
     "playLevelHard": "Težko",
-    "playLevelHardDescription": "Pogovarjajte se z glasovnim ali video klicem. Brez pomoči.",
     "activityCallFull": "Ta dejavnost je že polna, zato je bil klic zavrnjen.",
     "activityCallJoinFailed": "Dejavnosti za ta klic ni bilo mogoče odpreti, zato je bil klic zavrnjen.",
     "activityCallIncoming": "Dejavnost: {title}",
@@ -11017,5 +11014,10 @@
     "activityCallNotScoredMessage": "Ocenjevanje vašega govora med klicem zahteva Pro. Še vedno lahko kličete in igrate.",
     "activityCallAnyway": "Kliči vseeno",
     "activityCallNotReachable": "Trenutno jih ni mogoče poklicati. Poskusite znova, ko odprejo aplikacijo.",
-    "activityCallNoFriends": "Še nimate stikov za klicanje. Najprej začnite pogovor z nekom."
+    "activityCallNoFriends": "Še nimate stikov za klicanje. Najprej začnite pogovor z nekom.",
+    "playLevelEasyDescription": "Besedilna in glasovna sporočila s pomočjo za prevajanje, slovnico in besede.",
+    "playLevelMediumDescription": "Besedilna in glasovna sporočila s pomočjo samo za besede.",
+    "playLevelHardDescription": "Glasovni klici v realnem času.",
+    "tutorialSequenceTitlePlayLevels": "Izbira ravni",
+    "tutorialPlayLevels": "Zaslužite več XP-jev na višjih težavnostnih ravneh."
 }

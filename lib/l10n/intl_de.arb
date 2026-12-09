@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-09 10:57:31.017321",
+    "@@last_modified": "2026-12-09 08:27:36.627590",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10029,11 +10029,8 @@
     "callTranscriptReasonRecoveredPartial": "Die App auf dem Gerät von {name} wurde während des Anrufs geschlossen. Nur das, was vor dem Schließen gespeichert wurde, ist hier verfügbar.",
     "playLevelTitle": "Wie möchtest du spielen?",
     "playLevelEasy": "Einfach",
-    "playLevelEasyDescription": "Chatte per Text- oder Sprachnachricht. Schreibhilfe ist aktiviert.",
     "playLevelMedium": "Mittel",
-    "playLevelMediumDescription": "Chatte per Text- oder Sprachnachricht. Keine Schreibhilfe.",
     "playLevelHard": "Schwer",
-    "playLevelHardDescription": "Sprich in einem Sprach- oder Videoanruf. Keine Hilfe.",
     "activityCallFull": "Diese Aktivität ist bereits voll, daher wurde der Anruf abgelehnt.",
     "activityCallJoinFailed": "Die Aktivität für diesen Anruf konnte nicht geöffnet werden, daher wurde der Anruf abgelehnt.",
     "activityCallIncoming": "Aktivität: {title}",
@@ -10062,5 +10059,10 @@
     "activityCallNotScoredMessage": "Die Bewertung deiner Sprache in einem Anruf erfordert Pro. Du kannst trotzdem anrufen und spielen.",
     "activityCallAnyway": "Trotzdem anrufen",
     "activityCallNotReachable": "Sie können noch nicht angerufen werden. Versuche es erneut, sobald sie die App geöffnet haben.",
-    "activityCallNoFriends": "Noch keine Kontakte zum Anrufen. Beginne zuerst ein Gespräch mit jemandem."
+    "activityCallNoFriends": "Noch keine Kontakte zum Anrufen. Beginne zuerst ein Gespräch mit jemandem.",
+    "playLevelEasyDescription": "Text- und Sprachnachrichten mit Übersetzungs-, Grammatik- und Wort-Hilfe.",
+    "playLevelMediumDescription": "Text- und Sprachnachrichten nur mit Wort-Hilfe.",
+    "playLevelHardDescription": "Sprachanrufe in Echtzeit.",
+    "tutorialSequenceTitlePlayLevels": "Wähle ein Level",
+    "tutorialPlayLevels": "Verdiene mehr XP in höheren Schwierigkeitsgraden."
 }

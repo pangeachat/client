@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-09 10:57:27.589378",
+    "@@last_modified": "2026-12-09 08:27:34.875594",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "কলটোৰ সময়ত {name}ৰ ডিভাইচত এপটো বন্ধ হৈ গৈছিল। বন্ধ হোৱাৰ আগতে যিমানখিনি সংৰক্ষণ কৰা হৈছিল, সিমানখিনিহে ইয়াত আছে।",
     "playLevelTitle": "আপুনি কেনেকৈ খেলিব বিচাৰে?",
     "playLevelEasy": "সহজ",
-    "playLevelEasyDescription": "টেক্সট বা ভইচ মেছেজৰ দ্বাৰা চেট কৰক। লিখাৰ সহায় উপলব্ধ।",
     "playLevelMedium": "মধ্যম",
-    "playLevelMediumDescription": "টেক্সট বা ভইচ মেছেজৰ দ্বাৰা চেট কৰক। লিখাৰ সহায় নাই।",
     "playLevelHard": "কঠিন",
-    "playLevelHardDescription": "ভইচ বা ভিডিঅ' কলত কথা পাতক। কোনো সহায় নাই।",
     "activityCallFull": "এই কাৰ্যকলাপটো ইতিমধ্যে পূৰ্ণ হৈ আছে, সেয়েহে কলটো নাকচ কৰা হৈছিল।",
     "activityCallJoinFailed": "এই কলটোৰ বাবে কাৰ্যকলাপটো খুলিব পৰা নগ'ল, সেয়েহে কলটো নাকচ কৰা হৈছিল।",
     "activityCallIncoming": "কাৰ্যকলাপ: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "কলত আপুনি কোৱা কথা স্ক'ৰ কৰিবলৈ প্ৰ'ৰ প্ৰয়োজন। আপুনি এতিয়াও কল কৰি খেলিব পাৰে।",
     "activityCallAnyway": "যি নহওক কল কৰক",
     "activityCallNotReachable": "তেওঁলোকক এতিয়াও কল কৰিব নোৱাৰি। তেওঁলোকে এপটো খোলাৰ পিছত পুনৰ চেষ্টা কৰক।",
-    "activityCallNoFriends": "এতিয়ালৈকে কল কৰিবলৈ কোনো যোগাযোগ নাই। প্ৰথমে কাৰোবাৰ সৈতে কথা-বতৰা আৰম্ভ কৰক।"
+    "activityCallNoFriends": "এতিয়ালৈকে কল কৰিবলৈ কোনো যোগাযোগ নাই। প্ৰথমে কাৰোবাৰ সৈতে কথা-বতৰা আৰম্ভ কৰক।",
+    "playLevelEasyDescription": "অনুবাদ, ব্যাকৰণ, আৰু শব্দৰ সহায়ৰ সৈতে পাঠ্য আৰু ভইচ মেছেজ।",
+    "playLevelMediumDescription": "কেৱল শব্দৰ সহায়ৰ সৈতে পাঠ্য আৰু ভইচ মেছেজ।",
+    "playLevelHardDescription": "ৰিয়েলটাইম ভইচ কল।",
+    "tutorialSequenceTitlePlayLevels": "এটা স্তৰ বাছনি কৰা",
+    "tutorialPlayLevels": "উচ্চ কঠিনতাৰ স্তৰত অধিক XP উপাৰ্জন কৰক।"
 }

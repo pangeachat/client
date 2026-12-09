@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:57:34.449046",
+    "@@last_modified": "2026-12-09 08:27:35.961489",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10984,11 +10984,8 @@
     "callTranscriptReasonRecoveredPartial": "La aplikaĵo fermiĝis sur la aparato de {name} dum la voko. Nur tio, kio estis konservita antaŭ ol ĝi fermiĝis, estas ĉi tie.",
     "playLevelTitle": "Kiel vi volas ludi?",
     "playLevelEasy": "Facila",
-    "playLevelEasyDescription": "Babilejo per teksto aŭ voĉmesaĝo. Skribhelpo estas ŝaltita.",
     "playLevelMedium": "Meza",
-    "playLevelMediumDescription": "Babilejo per teksto aŭ voĉmesaĝo. Neniu skribhelpo.",
     "playLevelHard": "Malfacila",
-    "playLevelHardDescription": "Parolu per voĉa aŭ videovoko. Neniu helpo.",
     "activityCallFull": "Ĉi tiu agado jam estas plena, do la voko estis malakceptita.",
     "activityCallJoinFailed": "La agado por ĉi tiu voko ne povis esti malfermita, do la voko estis malakceptita.",
     "activityCallIncoming": "Agado: {title}",
@@ -11017,5 +11014,10 @@
     "activityCallNotScoredMessage": "Poentado de tio, kion vi diras dum voko, postulas Pro. Vi ankoraŭ povas voki kaj ludi.",
     "activityCallAnyway": "Voki ĉiukaze",
     "activityCallNotReachable": "Ili ankoraŭ ne estas vokeblaj. Provu denove post kiam ili malfermos la apon.",
-    "activityCallNoFriends": "Neniuj kontaktoj por voki ankoraŭ. Komencu konversacion kun iu unue."
+    "activityCallNoFriends": "Neniuj kontaktoj por voki ankoraŭ. Komencu konversacion kun iu unue.",
+    "playLevelEasyDescription": "Tekstaj kaj voĉaj mesaĝoj kun traduko, gramatiko kaj vorthelpo.",
+    "playLevelMediumDescription": "Tekstaj kaj voĉaj mesaĝoj kun nur vorthelpo.",
+    "playLevelHardDescription": "Realtempaj voĉvokoj.",
+    "tutorialSequenceTitlePlayLevels": "Elekti nivelon",
+    "tutorialPlayLevels": "Gajnu pli da XP je pli altaj malfacilecniveloj."
 }

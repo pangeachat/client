@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-09 10:57:25.136233",
+    "@@last_modified": "2026-12-09 08:27:34.554443",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Aplikacija se zatvorila na uređaju korisnika {name} tokom poziva. Ovdje je samo ono što je sačuvano prije nego što se zatvorila.",
     "playLevelTitle": "Kako želite igrati?",
     "playLevelEasy": "Lako",
-    "playLevelEasyDescription": "Razgovarajte tekstualnom ili glasovnom porukom. Pomoć pri pisanju je uključena.",
     "playLevelMedium": "Srednje",
-    "playLevelMediumDescription": "Razgovarajte tekstualnom ili glasovnom porukom. Nema pomoći pri pisanju.",
     "playLevelHard": "Teško",
-    "playLevelHardDescription": "Razgovarajte putem glasovnog ili video poziva. Nema pomoći.",
     "activityCallFull": "Ova aktivnost je već puna, tako da je poziv odbijen.",
     "activityCallJoinFailed": "Aktivnost za ovaj poziv nije se mogla otvoriti, tako da je poziv odbijen.",
     "activityCallIncoming": "Aktivnost: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Ocjenjivanje onoga što kažete u pozivu zahtijeva Pro. I dalje možete zvati i igrati.",
     "activityCallAnyway": "Ipak pozovi",
     "activityCallNotReachable": "Još ih nije moguće pozvati. Pokušajte ponovo kada otvore aplikaciju.",
-    "activityCallNoFriends": "Još nema kontakata za pozivanje. Prvo započnite razgovor s nekim."
+    "activityCallNoFriends": "Još nema kontakata za pozivanje. Prvo započnite razgovor s nekim.",
+    "playLevelEasyDescription": "Tekstualne i glasovne poruke s prijevodom, gramatikom i pomoći za riječi.",
+    "playLevelMediumDescription": "Tekstualne i glasovne poruke samo uz pomoć za riječi.",
+    "playLevelHardDescription": "Glasovni pozivi u stvarnom vremenu.",
+    "tutorialSequenceTitlePlayLevels": "Odabir nivoa",
+    "tutorialPlayLevels": "Zaradite više XP-a na višim nivoima težine."
 }

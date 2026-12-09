@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-09 10:57:51.194413",
+    "@@last_modified": "2026-12-09 08:27:39.058508",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Forritið lokaðist á tæki {name} meðan á símtalinu stóð. Aðeins það sem var vistað áður en það lokaðist er hér.",
     "playLevelTitle": "Hvernig viltu spila?",
     "playLevelEasy": "Auðvelt",
-    "playLevelEasyDescription": "Spjallaðu með texta eða raddskilaboðum. Ritunaraðstoð er á.",
     "playLevelMedium": "Miðlungs",
-    "playLevelMediumDescription": "Spjallaðu með texta eða raddskilaboðum. Engin ritunaraðstoð.",
     "playLevelHard": "Erfitt",
-    "playLevelHardDescription": "Talaðu í símtali eða myndsímtali. Engin hjálp.",
     "activityCallFull": "Þessi virkni er þegar full, svo símtalinu var hafnað.",
     "activityCallJoinFailed": "Ekki tókst að opna virknina fyrir þetta símtal, svo símtalinu var hafnað.",
     "activityCallIncoming": "Virkni: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Til að meta það sem þú segir í símtali þarf Pro. Þú getur samt hringt og spilað.",
     "activityCallAnyway": "Hringja samt",
     "activityCallNotReachable": "Ekki er hægt að hringja í þau ennþá. Reyndu aftur þegar þau opna forritið.",
-    "activityCallNoFriends": "Engir tengiliðir til að hringja í ennþá. Byrjaðu samtal við einhvern fyrst."
+    "activityCallNoFriends": "Engir tengiliðir til að hringja í ennþá. Byrjaðu samtal við einhvern fyrst.",
+    "playLevelEasyDescription": "Texta- og raddskilaboð með þýðingum, málfræði- og orðahjálp.",
+    "playLevelMediumDescription": "Texta- og raddskilaboð með aðeins orðahjálp.",
+    "playLevelHardDescription": "Rauntíma raddsamtöl.",
+    "tutorialSequenceTitlePlayLevels": "Að velja erfiðleikastig",
+    "tutorialPlayLevels": "Fáðu meiri XP á hærri erfiðleikastigum."
 }

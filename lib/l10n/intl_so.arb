@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-09 10:58:22.098547",
+    "@@last_modified": "2026-12-09 08:27:45.075080",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "App-ka wuu xirmay qalabka {name} intii lagu jiray wicitaanka. Kaliya wixii la keydiyay ka hor inta uusan xirmin ayaa halkan ku jira.",
     "playLevelTitle": "Sidee rabtaa inaad u ciyaarto?",
     "playLevelEasy": "Fudud",
-    "playLevelEasyDescription": "Ku sheekayso qoraal ama fariin cod ah. Caawinta qoraalka waa shidan tahay.",
     "playLevelMedium": "Dhexdhexaad",
-    "playLevelMediumDescription": "Ku sheekayso qoraal ama fariin cod ah. Ma jirto caawin qoraal ah.",
     "playLevelHard": "Adag",
-    "playLevelHardDescription": "Ku hadal wicitaan cod ama muuqaal ah. Ma jirto caawin.",
     "activityCallFull": "Hawshan horeyba way u buuxsantay, sidaa darteed wicitaanka waa la diiday.",
     "activityCallJoinFailed": "Hawsha wicitaankan lama furi karin, sidaa darteed wicitaanka waa la diiday.",
     "activityCallIncoming": "Hawl: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Dhibcinta waxaad ku tiraahdo wicitaan waxay u baahan tahay Pro. Wali waad wici kartaa oo ciyaari kartaa.",
     "activityCallAnyway": "Si kastaba ha ahaatee wac",
     "activityCallNotReachable": "Wali lama wici karo. Isku day mar kale marka ay furaan app-ka.",
-    "activityCallNoFriends": "Wali ma jiraan xiriirro la waco. Marka hore la bilow sheeko qof."
+    "activityCallNoFriends": "Wali ma jiraan xiriirro la waco. Marka hore la bilow sheeko qof.",
+    "playLevelEasyDescription": "Fariimaha qoraalka iyo codka oo wata turjumaad, naxwe, iyo caawinta ereyada.",
+    "playLevelMediumDescription": "Fariimaha qoraalka iyo codka oo wata caawinta ereyada oo kaliya.",
+    "playLevelHardDescription": "Wicitaanada codka ee waqtiga dhabta ah.",
+    "tutorialSequenceTitlePlayLevels": "Doorashada heerka",
+    "tutorialPlayLevels": "Kasbo XP badan heerarka adag."
 }

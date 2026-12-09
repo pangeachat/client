@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-09 10:57:46.193223",
+    "@@last_modified": "2026-12-09 08:27:38.597790",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Aplikasyon an te fèmen sou aparèy {name} pandan apèl la. Se sèlman sa ki te sove anvan li te fèmen ki la.",
     "playLevelTitle": "Kijan ou vle jwe?",
     "playLevelEasy": "Fasil",
-    "playLevelEasyDescription": "Chat pa tèks oswa mesaj vokal. Èd pou ekri aktif.",
     "playLevelMedium": "Mwayen",
-    "playLevelMediumDescription": "Chat pa tèks oswa mesaj vokal. Pa gen èd pou ekri.",
     "playLevelHard": "Difisil",
-    "playLevelHardDescription": "Pale nan yon apèl vokal oswa videyo. Pa gen èd.",
     "activityCallFull": "Aktivite sa a deja plen, kidonk apèl la te refize.",
     "activityCallJoinFailed": "Aktivite pou apèl sa a pa t' kapab louvri, kidonk apèl la te refize.",
     "activityCallIncoming": "Aktivite: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Pou note sa ou di nan yon apèl, ou bezwen Pro. Ou ka toujou rele epi jwe.",
     "activityCallAnyway": "Rele kanmenm",
     "activityCallNotReachable": "Yo pa ka rele yo ankò. Eseye ankò yon fwa yo louvri aplikasyon an.",
-    "activityCallNoFriends": "Pa gen kontak pou rele ankò. Kòmanse yon konvèsasyon ak yon moun anvan."
+    "activityCallNoFriends": "Pa gen kontak pou rele ankò. Kòmanse yon konvèsasyon ak yon moun anvan.",
+    "playLevelEasyDescription": "Mesaj tèks ak vwa avèk tradiksyon, gramè, ak èd mo.",
+    "playLevelMediumDescription": "Mesaj tèks ak vwa avèk èd mo sèlman.",
+    "playLevelHardDescription": "Apèl vwa an tan reyèl.",
+    "tutorialSequenceTitlePlayLevels": "Chwazi yon nivo",
+    "tutorialPlayLevels": "Ou touche plis XP nan nivo difikilte ki pi wo yo."
 }

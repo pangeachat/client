@@ -2062,7 +2062,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-09 10:57:37.045153",
+    "@@last_modified": "2026-12-09 08:27:36.784459",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10899,11 +10899,8 @@
     "callTranscriptReasonRecoveredPartial": "Nagsara ang app sa device ni {name} habang tumatawag. Ang na-save lang bago ito nagsara ang narito.",
     "playLevelTitle": "Paano mo gustong maglaro?",
     "playLevelEasy": "Madali",
-    "playLevelEasyDescription": "Makipag-chat sa text o voice message. Naka-on ang tulong sa pagsusulat.",
     "playLevelMedium": "Katamtaman",
-    "playLevelMediumDescription": "Makipag-chat sa text o voice message. Walang tulong sa pagsusulat.",
     "playLevelHard": "Mahirap",
-    "playLevelHardDescription": "Makipag-usap sa voice o video call. Walang tulong.",
     "activityCallFull": "Puno na ang aktibidad na ito, kaya hindi natuloy ang tawag.",
     "activityCallJoinFailed": "Hindi mabuksan ang aktibidad para sa tawag na ito, kaya hindi natuloy ang tawag.",
     "activityCallIncoming": "Aktibidad: {title}",
@@ -10932,5 +10929,10 @@
     "activityCallNotScoredMessage": "Kailangan ng Pro para ma-iskoran ang sinasabi mo sa isang tawag. Maaari ka pa ring tumawag at maglaro.",
     "activityCallAnyway": "Tumawag pa rin",
     "activityCallNotReachable": "Hindi pa sila matatawagan. Subukan ulit kapag binuksan na nila ang app.",
-    "activityCallNoFriends": "Wala pang contact na matatawagan. Magsimula muna ng pag-uusap sa isang tao."
+    "activityCallNoFriends": "Wala pang contact na matatawagan. Magsimula muna ng pag-uusap sa isang tao.",
+    "playLevelEasyDescription": "Mga text at voice message na may tulong sa pagsasalin, grammar, at salita.",
+    "playLevelMediumDescription": "Mga text at voice message na may tulong lang sa salita.",
+    "playLevelHardDescription": "Realtime na voice call.",
+    "tutorialSequenceTitlePlayLevels": "Pagpili ng level",
+    "tutorialPlayLevels": "Makakuha ng mas maraming XP sa mas matataas na antas ng kahirapan."
 }

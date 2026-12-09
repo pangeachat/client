@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-09 10:57:35.680732",
+    "@@last_modified": "2026-12-09 08:27:36.658557",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10039,11 +10039,8 @@
     "callTranscriptReasonRecoveredPartial": "Rakendus sulgus {name}'i seadmes kõne ajal. Siin on ainult see, mis salvestati enne selle sulgumist.",
     "playLevelTitle": "Kuidas soovid mängida?",
     "playLevelEasy": "Lihtne",
-    "playLevelEasyDescription": "Vestle teksti või häälsõnumiga. Kirjutamisabi on sisse lülitatud.",
     "playLevelMedium": "Keskmine",
-    "playLevelMediumDescription": "Vestle teksti või häälsõnumiga. Kirjutamisabi puudub.",
     "playLevelHard": "Raske",
-    "playLevelHardDescription": "Räägi hääle- või videokõnes. Abi puudub.",
     "activityCallFull": "See tegevus on juba täis, seega kõnest keelduti.",
     "activityCallJoinFailed": "Selle kõne tegevust ei saanud avada, seega kõnest keelduti.",
     "activityCallIncoming": "Tegevus: {title}",
@@ -10072,5 +10069,10 @@
     "activityCallNotScoredMessage": "Kõnes öeldu hindamiseks on vaja Pro-versiooni. Saate siiski helistada ja mängida.",
     "activityCallAnyway": "Helista ikkagi",
     "activityCallNotReachable": "Neile ei saa veel helistada. Proovige uuesti, kui nad rakenduse avavad.",
-    "activityCallNoFriends": "Kontakte, kellele helistada, pole veel. Alustage kõigepealt kellegagi vestlust."
+    "activityCallNoFriends": "Kontakte, kellele helistada, pole veel. Alustage kõigepealt kellegagi vestlust.",
+    "playLevelEasyDescription": "Teksti- ja häälsõnumid tõlke-, grammatika- ja sõnaabiga.",
+    "playLevelMediumDescription": "Teksti- ja häälsõnumid ainult sõnaabiga.",
+    "playLevelHardDescription": "Reaalajas häälkõned.",
+    "tutorialSequenceTitlePlayLevels": "Taseme valimine",
+    "tutorialPlayLevels": "Kõrgematel raskusastmetel teenid rohkem XP-d."
 }

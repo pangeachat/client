@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-12-09 10:57:56.206374",
+    "@@last_modified": "2026-12-09 08:27:40.228207",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "កម្មវិធីបានបិទនៅលើឧបករណ៍របស់ {name} អំឡុងពេលហៅ។ មានតែអ្វីដែលត្រូវបានរក្សាទុកមុនពេលវាបិទប៉ុណ្ណោះដែលនៅទីនេះ។",
     "playLevelTitle": "តើអ្នកចង់លេងដោយរបៀបណា?",
     "playLevelEasy": "ងាយស្រួល",
-    "playLevelEasyDescription": "ជជែកដោយសារអក្សរ ឬសារជាសំឡេង។ ជំនួយការសរសេរត្រូវបានបើក។",
     "playLevelMedium": "មធ្យម",
-    "playLevelMediumDescription": "ជជែកដោយសារអក្សរ ឬសារជាសំឡេង។ គ្មានជំនួយការសរសេរទេ។",
     "playLevelHard": "ពិបាក",
-    "playLevelHardDescription": "និយាយតាមការហៅជាសំឡេង ឬវីដេអូ។ គ្មានជំនួយទេ។",
     "activityCallFull": "សកម្មភាពនេះពេញហើយ ដូច្នេះការហៅត្រូវបានបដិសេធ។",
     "activityCallJoinFailed": "សកម្មភាពសម្រាប់ការហៅនេះមិនអាចបើកបានទេ ដូច្នេះការហៅត្រូវបានបដិសេធ។",
     "activityCallIncoming": "សកម្មភាព៖ {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "ការដាក់ពិន្ទុអ្វីដែលអ្នកនិយាយនៅលើការហៅទាមទារ Pro។ អ្នកនៅតែអាចហៅ និងលេងបាន។",
     "activityCallAnyway": "ហៅទោះជាយ៉ាងណា",
     "activityCallNotReachable": "ពួកគេមិនអាចហៅបាននៅឡើយទេ។ ព្យាយាមម្តងទៀតនៅពេលដែលពួកគេបើកកម្មវិធី។",
-    "activityCallNoFriends": "មិនទាន់មានទំនាក់ទំនងដើម្បីហៅនៅឡើយទេ។ ចាប់ផ្តើមការសន្ទនាជាមួយនរណាម្នាក់ជាមុនសិន។"
+    "activityCallNoFriends": "មិនទាន់មានទំនាក់ទំនងដើម្បីហៅនៅឡើយទេ។ ចាប់ផ្តើមការសន្ទនាជាមួយនរណាម្នាក់ជាមុនសិន។",
+    "playLevelEasyDescription": "សារជាអក្សរ និងសំឡេង ជាមួយនឹងការបកប្រែ វេយ្យាករណ៍ និងជំនួយពាក្យ។",
+    "playLevelMediumDescription": "សារជាអក្សរ និងសំឡេង ជាមួយនឹងជំនួយពាក្យ។",
+    "playLevelHardDescription": "ការហៅជាសំឡេងតាមពេលវេលាជាក់ស្តែង។",
+    "tutorialSequenceTitlePlayLevels": "ការជ្រើសរើសកម្រិត",
+    "tutorialPlayLevels": "ទទួលបាន XP កាន់តែច្រើននៅកម្រិតលំបាកខ្ពស់។"
 }

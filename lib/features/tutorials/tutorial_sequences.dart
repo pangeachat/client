@@ -44,6 +44,9 @@ class TutorialSequences {
   static TutorialSequence get activityRolesSequence => [
     TutorialEnum.activityRoles,
   ];
+
+  /// The level choice, the first time the learner is asked how to play.
+  static TutorialSequence get playLevelsSequence => [TutorialEnum.playLevels];
 }
 
 /// Sequence-level presentation: the display title under the card's progress
@@ -57,7 +60,8 @@ enum TutorialSequenceKind {
   appTour,
   chat,
   openSessions,
-  activityRoles;
+  activityRoles,
+  playLevels;
 
   String title(L10n l10n) => switch (this) {
     TutorialSequenceKind.worldOrientation =>
@@ -69,6 +73,7 @@ enum TutorialSequenceKind {
     TutorialSequenceKind.openSessions => l10n.tutorialSequenceTitleOpenSessions,
     TutorialSequenceKind.activityRoles =>
       l10n.tutorialSequenceTitleActivityRoles,
+    TutorialSequenceKind.playLevels => l10n.tutorialSequenceTitlePlayLevels,
   };
 
   TutorialSequence get sequence => switch (this) {
@@ -81,6 +86,7 @@ enum TutorialSequenceKind {
     TutorialSequenceKind.openSessions => TutorialSequences.openSessionsSequence,
     TutorialSequenceKind.activityRoles =>
       TutorialSequences.activityRolesSequence,
+    TutorialSequenceKind.playLevels => TutorialSequences.playLevelsSequence,
   };
 
   /// The kind of [sequence], matched by content against the catalog — the

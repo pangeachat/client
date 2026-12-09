@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-09 10:58:30.605456",
+    "@@last_modified": "2026-12-09 08:27:47.314410",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10042,11 +10042,8 @@
     "callTranscriptReasonRecoveredPartial": "通话期间，{name}设备上的应用程序关闭了。这里只显示关闭前保存的内容。",
     "playLevelTitle": "你想怎么玩？",
     "playLevelEasy": "简单",
-    "playLevelEasyDescription": "通过文字或语音消息聊天。写作辅助已开启。",
     "playLevelMedium": "中等",
-    "playLevelMediumDescription": "通过文字或语音消息聊天。无写作辅助。",
     "playLevelHard": "困难",
-    "playLevelHardDescription": "进行语音或视频通话。无辅助。",
     "activityCallFull": "此活动已满员，因此通话被拒绝。",
     "activityCallJoinFailed": "此通话的活动无法打开，因此通话被拒绝。",
     "activityCallIncoming": "活动：{title}",
@@ -10075,5 +10072,10 @@
     "activityCallNotScoredMessage": "通话口语评分需要专业版。您仍然可以通话和玩耍。",
     "activityCallAnyway": "仍然通话",
     "activityCallNotReachable": "他们暂时无法接通。请在他们打开应用程序后重试。",
-    "activityCallNoFriends": "还没有可通话的联系人。请先与某人开始对话。"
+    "activityCallNoFriends": "还没有可通话的联系人。请先与某人开始对话。",
+    "playLevelEasyDescription": "文本和语音消息，带翻译、语法和单词帮助。",
+    "playLevelMediumDescription": "文本和语音消息，仅带单词帮助。",
+    "playLevelHardDescription": "实时语音通话。",
+    "tutorialSequenceTitlePlayLevels": "选择难度级别",
+    "tutorialPlayLevels": "难度级别越高，获得的经验值越多。"
 }

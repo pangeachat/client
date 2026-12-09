@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-09 10:57:41.993038",
+    "@@last_modified": "2026-12-09 08:27:37.821105",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Dhùin an aplacaid air inneal {name} tron ghairm. Chan eil an seo ach na chaidh a shàbhaladh mus do dhùin e.",
     "playLevelTitle": "Ciamar a tha thu airson cluich?",
     "playLevelEasy": "Furasta",
-    "playLevelEasyDescription": "Còmhradh le teacsa no teachdaireachd-gutha. Tha cuideachadh sgrìobhaidh air.",
     "playLevelMedium": "Meadhanach",
-    "playLevelMediumDescription": "Còmhradh le teacsa no teachdaireachd-gutha. Gun chuideachadh sgrìobhaidh.",
     "playLevelHard": "Doirbh",
-    "playLevelHardDescription": "Bruidhinn air gairm-gutha no bhidio. Gun chuideachadh.",
     "activityCallFull": "Tha an gnìomhachd seo làn mu thràth, agus mar sin chaidh a' ghairm a dhiùltadh.",
     "activityCallJoinFailed": "Cha b' urrainn an gnìomhachd airson na gairme seo fhosgladh, agus mar sin chaidh a' ghairm a dhiùltadh.",
     "activityCallIncoming": "Gnìomhachd: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Feumaidh sgòradh na tha thu ag ràdh air gairm Pro. Faodaidh tu fhathast gairm agus cluich.",
     "activityCallAnyway": "Gairm co-dhiù",
     "activityCallNotReachable": "Chan urrainnear an gairm fhathast. Feuch a-rithist aon uair 's gun fosgail iad an aplacaid.",
-    "activityCallNoFriends": "Gun luchd-fios ri ghairm fhathast. Tòisich còmhradh le cuideigin an toiseach."
+    "activityCallNoFriends": "Gun luchd-fios ri ghairm fhathast. Tòisich còmhradh le cuideigin an toiseach.",
+    "playLevelEasyDescription": "Teachdaireachdan teacsa is guth le eadar-theangachadh, gràmar, is cuideachadh fhaclan.",
+    "playLevelMediumDescription": "Teachdaireachdan teacsa is guth le cuideachadh fhaclan a-mhàin.",
+    "playLevelHardDescription": "Glaodhan guth fìor-ùine.",
+    "tutorialSequenceTitlePlayLevels": "A' taghadh ìre",
+    "tutorialPlayLevels": "Cosnadh barrachd XP aig ìrean duilgheadas nas àirde."
 }

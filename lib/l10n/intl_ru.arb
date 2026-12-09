@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-09 10:58:14.767332",
+    "@@last_modified": "2026-12-09 08:27:44.132579",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11014,11 +11014,8 @@
     "callTranscriptReasonRecoveredPartial": "Приложение закрылось на устройстве {name} во время звонка. Здесь есть только то, что было сохранено до закрытия.",
     "playLevelTitle": "Как вы хотите играть?",
     "playLevelEasy": "Легко",
-    "playLevelEasyDescription": "Общайтесь текстом или голосовыми сообщениями. Помощь в написании включена.",
     "playLevelMedium": "Средне",
-    "playLevelMediumDescription": "Общайтесь текстом или голосовыми сообщениями. Помощь в написании отключена.",
     "playLevelHard": "Сложно",
-    "playLevelHardDescription": "Общайтесь по голосовому или видеозвонку. Без помощи.",
     "activityCallFull": "Это занятие уже заполнено, поэтому звонок был отклонен.",
     "activityCallJoinFailed": "Не удалось открыть занятие для этого звонка, поэтому звонок был отклонен.",
     "activityCallIncoming": "Занятие: {title}",
@@ -11047,5 +11044,10 @@
     "activityCallNotScoredMessage": "Оценка вашей речи во время звонка требует Pro. Вы все еще можете звонить и играть.",
     "activityCallAnyway": "Все равно позвонить",
     "activityCallNotReachable": "Им пока нельзя позвонить. Попробуйте снова, как только они откроют приложение.",
-    "activityCallNoFriends": "Пока нет контактов для звонка. Сначала начните разговор с кем-нибудь."
+    "activityCallNoFriends": "Пока нет контактов для звонка. Сначала начните разговор с кем-нибудь.",
+    "playLevelEasyDescription": "Текстовые и голосовые сообщения с переводом, грамматикой и помощью со словами.",
+    "playLevelMediumDescription": "Текстовые и голосовые сообщения только с помощью со словами.",
+    "playLevelHardDescription": "Голосовые вызовы в реальном времени.",
+    "tutorialSequenceTitlePlayLevels": "Выбор уровня",
+    "tutorialPlayLevels": "Зарабатывайте больше XP на более высоких уровнях сложности."
 }

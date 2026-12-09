@@ -3071,7 +3071,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-09 10:58:24.793121",
+    "@@last_modified": "2026-12-09 08:27:46.045021",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10671,11 +10671,8 @@
     "callTranscriptReasonRecoveredPartial": "แอปปิดบนอุปกรณ์ของ {name} ระหว่างการโทร มีเพียงสิ่งที่บันทึกไว้ก่อนที่แอปจะปิดเท่านั้นที่อยู่ที่นี่",
     "playLevelTitle": "คุณต้องการเล่นอย่างไร?",
     "playLevelEasy": "ง่าย",
-    "playLevelEasyDescription": "แชทด้วยข้อความหรือข้อความเสียง ความช่วยเหลือในการเขียนเปิดอยู่",
     "playLevelMedium": "ปานกลาง",
-    "playLevelMediumDescription": "แชทด้วยข้อความหรือข้อความเสียง ไม่มีตัวช่วยในการเขียน",
     "playLevelHard": "ยาก",
-    "playLevelHardDescription": "โทรด้วยเสียงหรือวิดีโอคอล ไม่มีตัวช่วย",
     "activityCallFull": "กิจกรรมนี้เต็มแล้ว ดังนั้นการโทรจึงถูกปฏิเสธ",
     "activityCallJoinFailed": "ไม่สามารถเปิดกิจกรรมสำหรับการโทรนี้ได้ ดังนั้นการโทรจึงถูกปฏิเสธ",
     "activityCallIncoming": "กิจกรรม: {title}",
@@ -10704,5 +10701,10 @@
     "activityCallNotScoredMessage": "การให้คะแนนสิ่งที่คุณพูดในการโทรต้องใช้ Pro คุณยังคงสามารถโทรและเล่นได้",
     "activityCallAnyway": "โทรต่อไป",
     "activityCallNotReachable": "ยังไม่สามารถโทรหาพวกเขาได้ ลองอีกครั้งเมื่อพวกเขาเปิดแอป",
-    "activityCallNoFriends": "ยังไม่มีผู้ติดต่อให้โทร เริ่มการสนทนากับใครบางคนก่อน"
+    "activityCallNoFriends": "ยังไม่มีผู้ติดต่อให้โทร เริ่มการสนทนากับใครบางคนก่อน",
+    "playLevelEasyDescription": "ข้อความและข้อความเสียงพร้อมการแปล ไวยากรณ์ และตัวช่วยคำศัพท์",
+    "playLevelMediumDescription": "ข้อความและข้อความเสียงพร้อมตัวช่วยคำศัพท์",
+    "playLevelHardDescription": "การโทรด้วยเสียงแบบเรียลไทม์",
+    "tutorialSequenceTitlePlayLevels": "การเลือกระดับ",
+    "tutorialPlayLevels": "รับ XP มากขึ้นในระดับความยากที่สูงขึ้น"
 }

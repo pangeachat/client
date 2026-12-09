@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-09 10:58:38.234033",
+    "@@last_modified": "2026-12-09 08:27:47.700742",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Uhlelo lokusebenza luvalwe kudivayisi ka-{name} ngesikhathi socingo. Okwalondolozwa ngaphambi kokuba luvale kuphela okukhona lapha.",
     "playLevelTitle": "Ufuna ukudlala kanjani?",
     "playLevelEasy": "Kulula",
-    "playLevelEasyDescription": "Xoxa ngombhalo noma ngomlayezo wezwi. Usizo lokubhala luvuliwe.",
     "playLevelMedium": "Okuphakathi",
-    "playLevelMediumDescription": "Xoxa ngombhalo noma ngomlayezo wezwi. Akukho usizo lokubhala.",
     "playLevelHard": "Kunzima",
-    "playLevelHardDescription": "Khuluma ocingweni lwezwi noma lwevidiyo. Akukho usizo.",
     "activityCallFull": "Lo msebenzi usuvele ugcwele, ngakho-ke ucingo lwenqatshwa.",
     "activityCallJoinFailed": "Umsebenzi walolu cingo awukwazanga ukuvulwa, ngakho-ke ucingo lwenqatshwa.",
     "activityCallIncoming": "Umsebenzi: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Ukuhlola okushoyo ocingweni kudinga i-Pro. Usengakwazi ukushaya ucingo futhi udlale.",
     "activityCallAnyway": "Shayela noma kunjalo",
     "activityCallNotReachable": "Abakwazi ukushayelwa okwamanje. Zama futhi uma sebevule uhlelo lokusebenza.",
-    "activityCallNoFriends": "Abukho oxhumana nabo abangashayelwa okwamanje. Qala ingxoxo nomuntu kuqala."
+    "activityCallNoFriends": "Abukho oxhumana nabo abangashayelwa okwamanje. Qala ingxoxo nomuntu kuqala.",
+    "playLevelEasyDescription": "Imilayezo ebhaliwe neyezwi enokuhumusha, uhlelo lolimi, nosizo lwamagama.",
+    "playLevelMediumDescription": "Imilayezo ebhaliwe neyezwi enosizo lwamagama kuphela.",
+    "playLevelHardDescription": "Izingcingo zezwi zesikhathi sangempela.",
+    "tutorialSequenceTitlePlayLevels": "Ukukhetha izinga",
+    "tutorialPlayLevels": "Thola i-XP eningi emazingeni aphezulu obunzima."
 }

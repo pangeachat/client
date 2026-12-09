@@ -1919,7 +1919,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-09 10:57:55.326175",
+    "@@last_modified": "2026-12-09 08:27:39.736739",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10939,11 +10939,8 @@
     "callTranscriptReasonRecoveredPartial": "აპლიკაცია დაიხურა {name}-ის მოწყობილობაზე ზარის განმავლობაში. აქ მხოლოდ ის არის, რაც შენახული იყო დახურვამდე.",
     "playLevelTitle": "როგორ გსურთ თამაში?",
     "playLevelEasy": "მარტივი",
-    "playLevelEasyDescription": "ესაუბრეთ ტექსტური ან ხმოვანი შეტყობინებით. წერის დახმარება ჩართულია.",
     "playLevelMedium": "საშუალო",
-    "playLevelMediumDescription": "ესაუბრეთ ტექსტური ან ხმოვანი შეტყობინებით. წერის დახმარების გარეშე.",
     "playLevelHard": "რთული",
-    "playLevelHardDescription": "ისაუბრეთ ხმოვანი ან ვიდეო ზარით. დახმარების გარეშე.",
     "activityCallFull": "ეს აქტივობა უკვე სავსეა, ამიტომ ზარი უარყოფილია.",
     "activityCallJoinFailed": "ამ ზარისთვის აქტივობის გახსნა ვერ მოხერხდა, ამიტომ ზარი უარყოფილია.",
     "activityCallIncoming": "აქტივობა: {title}",
@@ -10972,5 +10969,10 @@
     "activityCallNotScoredMessage": "ზარზე ნათქვამის შეფასება Pro-ს მოითხოვს. მაინც შეგიძლიათ დარეკოთ და ითამაშოთ.",
     "activityCallAnyway": "მაინც დარეკვა",
     "activityCallNotReachable": "მათთან ჯერ ვერ დარეკავთ. სცადეთ კიდევ ერთხელ, როგორც კი აპლიკაციას გახსნიან.",
-    "activityCallNoFriends": "ჯერ არ არის კონტაქტები დასარეკად. ჯერ ვინმესთან დაიწყეთ საუბარი."
+    "activityCallNoFriends": "ჯერ არ არის კონტაქტები დასარეკად. ჯერ ვინმესთან დაიწყეთ საუბარი.",
+    "playLevelEasyDescription": "ტექსტური და ხმოვანი შეტყობინებები თარგმანით, გრამატიკითა და სიტყვების დახმარებით.",
+    "playLevelMediumDescription": "ტექსტური და ხმოვანი შეტყობინებები მხოლოდ სიტყვების დახმარებით.",
+    "playLevelHardDescription": "რეალურ დროში ხმოვანი ზარები.",
+    "tutorialSequenceTitlePlayLevels": "დონის არჩევა",
+    "tutorialPlayLevels": "მეტი XP-ის მიღება სირთულის მაღალ დონეებზე."
 }

@@ -9,6 +9,7 @@ import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/bot/widgets/bot_face_svg.dart';
+import 'package:fluffychat/features/tutorials/tutorial_target.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
@@ -314,6 +315,9 @@ class _NotStartedSessionCTAButtons extends StatelessWidget {
                 Positioned.fill(
                   child: PlayLevelChoices(
                     levels: levels,
+                    targetIdFor: controller.widget.controller.playLevelTargetId,
+                    onTargetMounted:
+                        controller.widget.controller.onTutorialSurfaceChanged,
                     onChosen: (level) {
                       if (level != null) expand?.call();
                       controller.choosePlayLevel(level);
@@ -573,10 +577,19 @@ class PlayLevelChoices extends StatelessWidget {
   final List<PlayLevel> levels;
   final ValueChanged<PlayLevel?> onChosen;
 
+  /// Each tile's tutorial target id, or null where this mount is not the
+  /// claimant ([TutorialTarget]): the level tutorial lights them in turn.
+  final String? Function(PlayLevel level)? targetIdFor;
+
+  /// Called once a tile's target has mounted, so the tutorial check re-asks.
+  final VoidCallback? onTargetMounted;
+
   const PlayLevelChoices({
     super.key,
     required this.levels,
     required this.onChosen,
+    this.targetIdFor,
+    this.onTargetMounted,
   });
 
   @override
@@ -584,6 +597,8 @@ class PlayLevelChoices extends StatelessWidget {
     final l10n = L10n.of(context);
     return _ChoiceTiles(
       minHeight: 0,
+      targetIds: [for (final level in levels) targetIdFor?.call(level)],
+      onTargetMounted: onTargetMounted,
       choices: [
         for (final level in levels)
           (
@@ -605,7 +620,16 @@ class _ChoiceTiles extends StatelessWidget {
   /// Overrides the least height, for tiles filling a given rectangle.
   final double? minHeight;
 
-  const _ChoiceTiles({required this.choices, this.minHeight});
+  /// Tutorial target ids, one per choice in order (null: not a target).
+  final List<String?> targetIds;
+  final VoidCallback? onTargetMounted;
+
+  const _ChoiceTiles({
+    required this.choices,
+    this.minHeight,
+    this.targetIds = const [],
+    this.onTargetMounted,
+  });
 
   /// The least a tile takes; it grows (all tiles together) when a label
   /// wraps onto a second line.
@@ -631,33 +655,37 @@ class _ChoiceTiles extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 12.0,
         children: [
-          for (final choice in choices)
+          for (final (i, choice) in choices.indexed)
             Expanded(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: minHeight ?? (wide ? _minHeight : _phoneMinHeight),
-                ),
-                child: ElevatedButton(
-                  style: style,
-                  onPressed: choice.action,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    spacing: wide ? 6.0 : 4.0,
-                    children: [
-                      ?choice.glyph,
-                      Text(
-                        choice.label,
-                        textAlign: TextAlign.center,
-                        // "Play with others" takes three at twice the text
-                        // size on a narrow phone.
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          color: scheme.onPrimary,
-                          fontWeight: FontWeight.bold,
+              child: _maybeTarget(
+                i < targetIds.length ? targetIds[i] : null,
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minHeight:
+                        minHeight ?? (wide ? _minHeight : _phoneMinHeight),
+                  ),
+                  child: ElevatedButton(
+                    style: style,
+                    onPressed: choice.action,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      spacing: wide ? 6.0 : 4.0,
+                      children: [
+                        ?choice.glyph,
+                        Text(
+                          choice.label,
+                          textAlign: TextAlign.center,
+                          // "Play with others" takes three at twice the text
+                          // size on a narrow phone.
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            color: scheme.onPrimary,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -666,6 +694,14 @@ class _ChoiceTiles extends StatelessWidget {
       ),
     );
   }
+
+  Widget _maybeTarget(String? targetId, Widget child) => targetId == null
+      ? child
+      : TutorialTarget(
+          targetId: targetId,
+          onMounted: onTargetMounted,
+          child: child,
+        );
 }
 
 /// The Pangea Bot's face on a filled `primary` tile, with no avatar circle: at

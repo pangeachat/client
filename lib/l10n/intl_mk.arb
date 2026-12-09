@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-09 10:58:02.490069",
+    "@@last_modified": "2026-12-09 08:27:41.463679",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Апликацијата се затвори на уредот на {name} за време на повикот. Овде е само она што беше зачувано пред да се затвори.",
     "playLevelTitle": "Како сакате да играте?",
     "playLevelEasy": "Лесно",
-    "playLevelEasyDescription": "Разговарајте преку текст или говорна порака. Помошта за пишување е вклучена.",
     "playLevelMedium": "Средно",
-    "playLevelMediumDescription": "Разговарајте преку текст или говорна порака. Без помош за пишување.",
     "playLevelHard": "Тешко",
-    "playLevelHardDescription": "Разговарајте преку гласовен или видео повик. Без помош.",
     "activityCallFull": "Оваа активност е веќе полна, така што повикот беше одбиен.",
     "activityCallJoinFailed": "Активноста за овој повик не можеше да се отвори, така што повикот беше одбиен.",
     "activityCallIncoming": "Активност: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Оценувањето на она што го кажувате на повик бара Pro. Сè уште можете да повикувате и да играте.",
     "activityCallAnyway": "Сепак повикај",
     "activityCallNotReachable": "Тие сè уште не можат да бидат повикани. Обидете се повторно откако ќе ја отворат апликацијата.",
-    "activityCallNoFriends": "Сè уште нема контакти за повикување. Прво започнете разговор со некого."
+    "activityCallNoFriends": "Сè уште нема контакти за повикување. Прво започнете разговор со некого.",
+    "playLevelEasyDescription": "Текст и говорни пораки со превод, граматика и помош за зборови.",
+    "playLevelMediumDescription": "Текст и говорни пораки само со помош за зборови.",
+    "playLevelHardDescription": "Гласовни повици во реално време.",
+    "tutorialSequenceTitlePlayLevels": "Избор на ниво",
+    "tutorialPlayLevels": "Заработете повеќе XP на повисоки нивоа на тежина."
 }

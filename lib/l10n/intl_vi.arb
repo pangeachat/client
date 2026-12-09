@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:58:29.191674",
+    "@@last_modified": "2026-12-09 08:27:46.690515",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7361,11 +7361,8 @@
     "callTranscriptReasonRecoveredPartial": "Ứng dụng đã đóng trên thiết bị của {name} trong cuộc gọi. Chỉ những gì đã được lưu trước khi đóng mới có ở đây.",
     "playLevelTitle": "Bạn muốn chơi như thế nào?",
     "playLevelEasy": "Dễ",
-    "playLevelEasyDescription": "Trò chuyện bằng tin nhắn văn bản hoặc giọng nói. Hỗ trợ viết đang bật.",
     "playLevelMedium": "Trung bình",
-    "playLevelMediumDescription": "Trò chuyện bằng tin nhắn văn bản hoặc giọng nói. Không có hỗ trợ viết.",
     "playLevelHard": "Khó",
-    "playLevelHardDescription": "Nói chuyện qua cuộc gọi thoại hoặc video. Không có trợ giúp.",
     "activityCallFull": "Hoạt động này đã đầy, nên cuộc gọi đã bị từ chối.",
     "activityCallJoinFailed": "Không thể mở hoạt động cho cuộc gọi này, nên cuộc gọi đã bị từ chối.",
     "activityCallIncoming": "Hoạt động: {title}",
@@ -7394,5 +7391,10 @@
     "activityCallNotScoredMessage": "Chấm điểm những gì bạn nói trong cuộc gọi cần có Pro. Bạn vẫn có thể gọi và chơi.",
     "activityCallAnyway": "Vẫn gọi",
     "activityCallNotReachable": "Chưa thể gọi cho họ. Hãy thử lại khi họ mở ứng dụng.",
-    "activityCallNoFriends": "Chưa có liên hệ nào để gọi. Hãy bắt đầu một cuộc trò chuyện với ai đó trước."
+    "activityCallNoFriends": "Chưa có liên hệ nào để gọi. Hãy bắt đầu một cuộc trò chuyện với ai đó trước.",
+    "playLevelEasyDescription": "Tin nhắn văn bản và tin nhắn thoại có hỗ trợ dịch, ngữ pháp và từ vựng.",
+    "playLevelMediumDescription": "Tin nhắn văn bản và tin nhắn thoại chỉ có hỗ trợ từ vựng.",
+    "playLevelHardDescription": "Cuộc gọi thoại thời gian thực.",
+    "tutorialSequenceTitlePlayLevels": "Chọn cấp độ",
+    "tutorialPlayLevels": "Kiếm thêm XP ở các cấp độ khó hơn."
 }

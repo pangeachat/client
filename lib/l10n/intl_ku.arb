@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-09 10:57:59.748640",
+    "@@last_modified": "2026-12-09 08:27:40.543912",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "ئەپەکە لەسەر ئامێرەکەی {name} لە کاتی پەیوەندییەکەدا داخرا. تەنها ئەوەی پێش داخستنی پاشەکەوت کرابوو لێرەیە.",
     "playLevelTitle": "چۆن دەتەوێت یاری بکەیت؟",
     "playLevelEasy": "ئاسان",
-    "playLevelEasyDescription": "بە پەیامی نووسین یان دەنگی چات بکە. یارمەتیی نووسین کارایە.",
     "playLevelMedium": "مامناوەند",
-    "playLevelMediumDescription": "بە پەیامی نووسین یان دەنگی چات بکە. هیچ یارمەتییەکی نووسین نییە.",
     "playLevelHard": "قورس",
-    "playLevelHardDescription": "بە پەیوەندیی دەنگی یان ڤیدیۆیی قسە بکە. هیچ یارمەتییەک نییە.",
     "activityCallFull": "ئەم چالاکییە پڕ بووە، بۆیە پەیوەندییەکە ڕەت کرایەوە.",
     "activityCallJoinFailed": "چالاکیی ئەم پەیوەندییە نەتوانرا بکرێتەوە، بۆیە پەیوەندییەکە ڕەت کرایەوە.",
     "activityCallIncoming": "چالاکی: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "نمرەدان بەوەی کە لە پەیوەندییەکدا دەیڵێیت پێویستی بە پرۆیە. هێشتا دەتوانیت پەیوەندی بکەیت و یاری بکەیت.",
     "activityCallAnyway": "هەر پەیوەندی بکە",
     "activityCallNotReachable": "هێشتا ناتوانرێت پەیوەندییان پێوە بکرێت. دووبارە هەوڵ بدە کاتێک ئەپەکە دەکەنەوە.",
-    "activityCallNoFriends": "هێشتا هیچ پەیوەندییەک نییە بۆ پەیوەندیکردن. سەرەتا گفتوگۆیەک لەگەڵ کەسێک دەستپێبکە."
+    "activityCallNoFriends": "هێشتا هیچ پەیوەندییەک نییە بۆ پەیوەندیکردن. سەرەتا گفتوگۆیەک لەگەڵ کەسێک دەستپێبکە.",
+    "playLevelEasyDescription": "نامە و دەنگییەکان لەگەڵ وەرگێڕان، ڕێزمان، و یارمەتی وشە.",
+    "playLevelMediumDescription": "نامە و دەنگییەکان تەنها لەگەڵ یارمەتی وشە.",
+    "playLevelHardDescription": "پەیوەندی دەنگی ڕاستەقینە.",
+    "tutorialSequenceTitlePlayLevels": "هەڵبژاردنی ئاستێک",
+    "tutorialPlayLevels": "خاڵی ئەزموونی زیاتر بەدەست بهێنە لە ئاستە بەرزەکانی سەختیدا."
 }

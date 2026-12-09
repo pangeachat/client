@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-09 10:58:34.443539",
+    "@@last_modified": "2026-12-09 08:27:47.370107",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "די אַפּ האָט זיך פֿאַרמאַכט אויף {name}'ס מיטל בעת דעם רוף. נאָר וואָס איז געראַטעוועט געוואָרן איידער עס האָט זיך פֿאַרמאַכט איז דאָ.",
     "playLevelTitle": "ווי ווילסטו שפּילן?",
     "playLevelEasy": "לייכט",
-    "playLevelEasyDescription": "טשאַט דורך טעקסט אָדער שטימע מעסעדזש. שרייבן הילף איז אָן.",
     "playLevelMedium": "מיטל",
-    "playLevelMediumDescription": "טשאַט דורך טעקסט אָדער שטימע מעסעדזש. קיין שרייבן הילף.",
     "playLevelHard": "שווער",
-    "playLevelHardDescription": "רעדן אויף אַ שטימע אָדער ווידעאָ רוף. קיין הילף.",
     "activityCallFull": "די אַקטיוויטעט איז שוין פול, אַזוי דער רוף איז אָפּגעזאָגט געוואָרן.",
     "activityCallJoinFailed": "די אַקטיוויטעט פֿאַר דעם רוף האָט זיך נישט געקענט עפֿענען, אַזוי דער רוף איז אָפּגעזאָגט געוואָרן.",
     "activityCallIncoming": "אַקטיוויטעט: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "סקאָרירן וואָס דו זאָגסט אויף אַ רוף דאַרף פּראָ. דו קענסט נאָך רופן און שפּילן.",
     "activityCallAnyway": "רוף סײַ ווי סײַ",
     "activityCallNotReachable": "זיי קענען נאָך נישט גערופן ווערן. פּרוּוו ווידער אַמאָל זיי עפֿענען די אַפּ.",
-    "activityCallNoFriends": "קיין קאָנטאַקטן צו רופן נאָך נישט. הייב אָן אַ שמועס מיט עמעצן ערשט."
+    "activityCallNoFriends": "קיין קאָנטאַקטן צו רופן נאָך נישט. הייב אָן אַ שמועס מיט עמעצן ערשט.",
+    "playLevelEasyDescription": "טעקסט און קול מעסעדזשעס מיט איבערזעצונג, גראַמאַטיק, און וואָרט הילף.",
+    "playLevelMediumDescription": "טעקסט און קול מעסעדזשעס נאָר מיט וואָרט הילף.",
+    "playLevelHardDescription": "קול רופן אין רעאַלצייט.",
+    "tutorialSequenceTitlePlayLevels": "אויסקלייבן אַ ניוואָ",
+    "tutorialPlayLevels": "פאַרדינען מער עקס-פּי אויף העכערע שוועריקייט ניוואָען."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-09 10:58:04.449483",
+    "@@last_modified": "2026-12-09 08:27:42.045304",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "कॉलदरम्यान {name} च्या डिव्हाइसवरील ॲप बंद झाले. बंद होण्यापूर्वी जे काही सेव्ह झाले होते तेच येथे आहे.",
     "playLevelTitle": "तुम्हाला कसे खेळायचे आहे?",
     "playLevelEasy": "सोपे",
-    "playLevelEasyDescription": "मजकूर किंवा व्हॉइस मेसेजद्वारे चॅट करा. लेखनासाठी मदत चालू आहे.",
     "playLevelMedium": "मध्यम",
-    "playLevelMediumDescription": "मजकूर किंवा व्हॉइस मेसेजद्वारे चॅट करा. लेखनासाठी मदत नाही.",
     "playLevelHard": "कठीण",
-    "playLevelHardDescription": "व्हॉइस किंवा व्हिडिओ कॉलवर बोला. कोणतीही मदत नाही.",
     "activityCallFull": "ही ॲक्टिव्हिटी आधीच पूर्ण आहे, त्यामुळे कॉल नाकारण्यात आला.",
     "activityCallJoinFailed": "या कॉलसाठी ॲक्टिव्हिटी उघडता आली नाही, त्यामुळे कॉल नाकारण्यात आला.",
     "activityCallIncoming": "ॲक्टिव्हिटी: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "कॉलवर तुम्ही जे काही बोलता त्याला गुण देण्यासाठी प्रो आवश्यक आहे. तुम्ही तरीही कॉल करू शकता आणि खेळू शकता.",
     "activityCallAnyway": "तरीही कॉल करा",
     "activityCallNotReachable": "त्यांना अजून कॉल करता येत नाही. त्यांनी ॲप उघडल्यानंतर पुन्हा प्रयत्न करा.",
-    "activityCallNoFriends": "अजून कॉल करण्यासाठी संपर्क नाहीत. प्रथम कोणाशीतरी संभाषण सुरू करा."
+    "activityCallNoFriends": "अजून कॉल करण्यासाठी संपर्क नाहीत. प्रथम कोणाशीतरी संभाषण सुरू करा.",
+    "playLevelEasyDescription": "भाषांतर, व्याकरण आणि शब्द मदतीसह मजकूर आणि व्हॉइस संदेश.",
+    "playLevelMediumDescription": "केवळ शब्द मदतीसह मजकूर आणि व्हॉइस संदेश.",
+    "playLevelHardDescription": "रिअलटाइम व्हॉइस कॉल.",
+    "tutorialSequenceTitlePlayLevels": "एक स्तर निवडत आहे",
+    "tutorialPlayLevels": "उच्च स्तरांवर अधिक XP मिळवा."
 }

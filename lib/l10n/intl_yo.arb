@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-09 10:58:32.069468",
+    "@@last_modified": "2026-12-09 08:27:47.799758",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Ohun elo naa ti pari lori ẹrọ {name} lakoko ipe. Ohun ti o ti fipamọ ṣaaju ki o to pari nikan ni o wa nibi.",
     "playLevelTitle": "Bawo ni o ṣe fẹ lati ṣere?",
     "playLevelEasy": "Rọrun",
-    "playLevelEasyDescription": "Sọrọ nipasẹ ọrọ tabi ifiranṣẹ ohun. Iranlọwọ kikọ wa ni titan.",
     "playLevelMedium": "Alabọde",
-    "playLevelMediumDescription": "Sọrọ nipasẹ ọrọ tabi ifiranṣẹ ohun. Ko si iranlọwọ kikọ.",
     "playLevelHard": "Lile",
-    "playLevelHardDescription": "Sọrọ lori ipe ohun tabi fidio. Ko si iranlọwọ.",
     "activityCallFull": "Iṣẹ yii ti kun tẹlẹ, nitorinaa a ti kọ ipe naa silẹ.",
     "activityCallJoinFailed": "Iṣẹ fun ipe yii ko le ṣii, nitorinaa a ti kọ ipe naa silẹ.",
     "activityCallIncoming": "Iṣẹ: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Gbigba ami-ami ohun ti o sọ lori ipe nilo Pro. O tun le pe ati ṣere.",
     "activityCallAnyway": "Pe lonakona",
     "activityCallNotReachable": "Ko le pe wọn sibẹsibẹ. Gbiyanju lẹẹkansi ni kete ti wọn ba ṣii ohun elo naa.",
-    "activityCallNoFriends": "Ko si awọn olubasọrọ lati pe sibẹsibẹ. Bẹrẹ ibaraẹnisọrọ pẹlu ẹnikan ni akọkọ."
+    "activityCallNoFriends": "Ko si awọn olubasọrọ lati pe sibẹsibẹ. Bẹrẹ ibaraẹnisọrọ pẹlu ẹnikan ni akọkọ.",
+    "playLevelEasyDescription": "Àwọn ọ̀rọ̀ àti ìránṣẹ́ ohùn pẹ̀lú ìtumọ̀, gírámà, àti ìrànlọ́wọ́ ọ̀rọ̀.",
+    "playLevelMediumDescription": "Àwọn ọ̀rọ̀ àti ìránṣẹ́ ohùn pẹ̀lú ìrànlọ́wọ́ ọ̀rọ̀ nìkan.",
+    "playLevelHardDescription": "Àwọn ìpe ohùn ní àkókò gidi.",
+    "tutorialSequenceTitlePlayLevels": "Yíyan ìpele kan",
+    "tutorialPlayLevels": "Jẹ́ kí o jèrè XP púpọ̀ síi ní àwọn ìpele ìṣòro tó ga julọ."
 }

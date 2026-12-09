@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-09 10:57:57.230569",
+    "@@last_modified": "2026-12-09 08:27:40.297555",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Applicatio in artificio {name} in vocatione clausa est. Solum quod ante claudendum servatum est hic est.",
     "playLevelTitle": "Quomodo vis ludere?",
     "playLevelEasy": "Facile",
-    "playLevelEasyDescription": "Colloquium per textum vel nuntium vocis. Auxilium scribendi inest.",
     "playLevelMedium": "Medium",
-    "playLevelMediumDescription": "Colloquium per textum vel nuntium vocis. Nullum auxilium scribendi.",
     "playLevelHard": "Difficile",
-    "playLevelHardDescription": "Colloquium per vocem vel video. Nullum auxilium.",
     "activityCallFull": "Haec actio iam plena est, ergo vocatio recusata est.",
     "activityCallJoinFailed": "Actio huius vocationis aperiri non potuit, ergo vocatio recusata est.",
     "activityCallIncoming": "Actio: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Aestimare quod dicis in vocatione Pro requirit. Adhuc vocare et ludere potes.",
     "activityCallAnyway": "Nihilominus voca",
     "activityCallNotReachable": "Nondum vocari possunt. Iterum tenta cum applicationem aperuerint.",
-    "activityCallNoFriends": "Nulli contactus vocandi adhuc. Primum colloquium cum aliquo incipe."
+    "activityCallNoFriends": "Nulli contactus vocandi adhuc. Primum colloquium cum aliquo incipe.",
+    "playLevelEasyDescription": "Nuntii textus et vocis cum translatione, grammatica, et auxilio verborum.",
+    "playLevelMediumDescription": "Nuntii textus et vocis cum auxilio verborum tantum.",
+    "playLevelHardDescription": "Voces in tempore reali.",
+    "tutorialSequenceTitlePlayLevels": "Gradum eligere",
+    "tutorialPlayLevels": "Plus XP merere in gradibus difficultatis altioribus."
 }

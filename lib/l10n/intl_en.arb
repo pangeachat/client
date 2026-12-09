@@ -5101,11 +5101,11 @@
     "playWithOthers": "Play with others",
     "playLevelTitle": "How do you want to play?",
     "playLevelEasy": "Easy",
-    "playLevelEasyDescription": "Chat by text or voice message. Writing help is on.",
+    "playLevelEasyDescription": "Text and voice messages with translation, grammar, and word help.",
     "playLevelMedium": "Medium",
-    "playLevelMediumDescription": "Chat by text or voice message. No writing help.",
+    "playLevelMediumDescription": "Text and voice messages with just word help.",
     "playLevelHard": "Hard",
-    "playLevelHardDescription": "Talk on a voice or video call. No help.",
+    "playLevelHardDescription": "Realtime voice calls.",
     "openRole": "Open: {role}",
     "@openRole": {
         "placeholders": {
@@ -5800,6 +5800,8 @@
     "tutorialSequenceTitleChat": "Language tools",
     "tutorialSequenceTitleOpenSessions": "Open sessions",
     "tutorialSequenceTitleActivityRoles": "Choosing a role",
+    "tutorialSequenceTitlePlayLevels": "Choosing a level",
+    "tutorialPlayLevels": "Earn more XP at higher levels of difficulty.",
     "tutorialOpenSessions": "These are activities other people are playing. Join one to chat, but be aware they might not respond right away.",
     "tutorialActivityRoles": "These are the roles you can play in this activity. Pick the one that interests you!",
     "analyticsSubscriptionWarningTitle": "Your progress isn't being tracked",

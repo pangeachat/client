@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-09 10:57:44.327841",
+    "@@last_modified": "2026-12-09 08:27:38.072156",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Ua pani ʻia ka polokalamu ma ka mea hana a {name} i ka wā o ke kelepona ʻana. ʻO nā mea i mālama ʻia ma mua o ka pani ʻana aia ma ʻaneʻi.",
     "playLevelTitle": "Pehea ʻoe e makemake ai e pāʻani?",
     "playLevelEasy": "Māmā",
-    "playLevelEasyDescription": "Kūkākūkā ma ka leka uila a i ʻole ka leka leo. Ua hoʻā ʻia ke kōkua kākau.",
     "playLevelMedium": "Waena",
-    "playLevelMediumDescription": "Kūkākūkā ma ka leka uila a i ʻole ka leka leo. ʻAʻohe kōkua kākau.",
     "playLevelHard": "Paʻakikī",
-    "playLevelHardDescription": "Kūkākūkā ma ke kelepona leo a wikiō paha. ʻAʻohe kōkua.",
     "activityCallFull": "Ua piha kēia hana, no laila ua hōʻole ʻia ke kelepona.",
     "activityCallJoinFailed": "ʻAʻole hiki ke wehe ʻia ka hana no kēia kelepona, no laila ua hōʻole ʻia ke kelepona.",
     "activityCallIncoming": "Hana: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Pono ka helu ʻana i kāu mea e ʻōlelo ai ma ke kelepona iā Pro. Hiki nō iā ʻoe ke kelepona a pāʻani.",
     "activityCallAnyway": "Kelepona naʻe",
     "activityCallNotReachable": "ʻAʻole hiki ke kelepona ʻia lākou i kēia manawa. E hoʻāʻo hou ke wehe lākou i ka polokalamu.",
-    "activityCallNoFriends": "ʻAʻohe mea pili e kelepona ai i kēia manawa. E hoʻomaka mua i kahi kamaʻilio me kekahi."
+    "activityCallNoFriends": "ʻAʻohe mea pili e kelepona ai i kēia manawa. E hoʻomaka mua i kahi kamaʻilio me kekahi.",
+    "playLevelEasyDescription": "Nā leka uila a me nā leka leo me ka unuhi ʻana, ka grammar, a me ke kōkua huaʻōlelo.",
+    "playLevelMediumDescription": "Nā leka uila a me nā leka leo me ke kōkua huaʻōlelo wale nō.",
+    "playLevelHardDescription": "Nā kelepona leo manawa maoli.",
+    "tutorialSequenceTitlePlayLevels": "Ke koho ʻana i kahi pae",
+    "tutorialPlayLevels": "E loaʻa hou aku ka XP ma nā pae kiʻekiʻe o ka paʻakikī."
 }

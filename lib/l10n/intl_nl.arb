@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:58:07.633919",
+    "@@last_modified": "2026-12-09 08:27:42.605892",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10042,11 +10042,8 @@
     "callTranscriptReasonRecoveredPartial": "De app is gesloten op het apparaat van {name} tijdens het gesprek. Alleen wat is opgeslagen voordat het werd gesloten, staat hier.",
     "playLevelTitle": "Hoe wil je spelen?",
     "playLevelEasy": "Makkelijk",
-    "playLevelEasyDescription": "Chat via tekst of spraakbericht. Schrijfhulp is ingeschakeld.",
     "playLevelMedium": "Gemiddeld",
-    "playLevelMediumDescription": "Chat via tekst of spraakbericht. Geen schrijfhulp.",
     "playLevelHard": "Moeilijk",
-    "playLevelHardDescription": "Praat via een spraak- of videogesprek. Geen hulp.",
     "activityCallFull": "Deze activiteit is al vol, dus het gesprek is geweigerd.",
     "activityCallJoinFailed": "De activiteit voor dit gesprek kon niet worden geopend, dus het gesprek is geweigerd.",
     "activityCallIncoming": "Activiteit: {title}",
@@ -10075,5 +10072,10 @@
     "activityCallNotScoredMessage": "Het beoordelen van wat je zegt tijdens een gesprek vereist Pro. Je kunt nog steeds bellen en spelen.",
     "activityCallAnyway": "Toch bellen",
     "activityCallNotReachable": "Ze kunnen nog niet worden gebeld. Probeer het opnieuw zodra ze de app openen.",
-    "activityCallNoFriends": "Nog geen contacten om te bellen. Begin eerst een gesprek met iemand."
+    "activityCallNoFriends": "Nog geen contacten om te bellen. Begin eerst een gesprek met iemand.",
+    "playLevelEasyDescription": "Tekst- en spraakberichten met vertaal-, grammatica- en woordhulp.",
+    "playLevelMediumDescription": "Tekst- en spraakberichten met alleen woordhulp.",
+    "playLevelHardDescription": "Realtime spraakoproepen.",
+    "tutorialSequenceTitlePlayLevels": "Een niveau kiezen",
+    "tutorialPlayLevels": "Verdien meer XP op hogere moeilijkheidsgraden."
 }

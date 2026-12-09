@@ -3517,7 +3517,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-09 10:57:26.837076",
+    "@@last_modified": "2026-12-09 08:27:34.866829",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10056,11 +10056,8 @@
     "callTranscriptReasonRecoveredPartial": "Праграма закрылася на прыладзе {name} падчас званка. Тут ёсць толькі тое, што было захавана да яе закрыцця.",
     "playLevelTitle": "Як вы хочаце гуляць?",
     "playLevelEasy": "Лёгка",
-    "playLevelEasyDescription": "Размаўляйце тэкстам або галасавым паведамленнем. Дапамога ў напісанні ўключана.",
     "playLevelMedium": "Сярэдне",
-    "playLevelMediumDescription": "Размаўляйце тэкстам або галасавым паведамленнем. Без дапамогі ў напісанні.",
     "playLevelHard": "Складана",
-    "playLevelHardDescription": "Размаўляйце па галасавым або відэавыкліку. Без дапамогі.",
     "activityCallFull": "Гэтае заданне ўжо запоўнена, таму званок быў адхілены.",
     "activityCallJoinFailed": "Заданне для гэтага званка не магло быць адкрыта, таму званок быў адхілены.",
     "activityCallIncoming": "Заданне: {title}",
@@ -10089,5 +10086,10 @@
     "activityCallNotScoredMessage": "Ацэнка таго, што вы кажаце падчас званка, патрабуе Pro. Вы ўсё яшчэ можаце тэлефанаваць і гуляць.",
     "activityCallAnyway": "Усё роўна патэлефанаваць",
     "activityCallNotReachable": "Ім пакуль нельга патэлефанаваць. Паспрабуйце зноў, як толькі яны адкрыюць праграму.",
-    "activityCallNoFriends": "Пакуль няма кантактаў для званка. Спачатку пачніце размову з кімсьці."
+    "activityCallNoFriends": "Пакуль няма кантактаў для званка. Спачатку пачніце размову з кімсьці.",
+    "playLevelEasyDescription": "Тэкставыя і галасавыя паведамленні з перакладам, граматыкай і дапамогай са словамі.",
+    "playLevelMediumDescription": "Тэкставыя і галасавыя паведамленні толькі з дапамогай са словамі.",
+    "playLevelHardDescription": "Галасавыя выклікі ў рэжыме рэальнага часу.",
+    "tutorialSequenceTitlePlayLevels": "Выбар узроўню",
+    "tutorialPlayLevels": "Зарабляйце больш XP на больш высокіх узроўнях складанасці."
 }

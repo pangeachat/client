@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-09 10:58:07.496575",
+    "@@last_modified": "2026-12-09 08:27:41.699069",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Апп {name}-ийн төхөөрөмж дээр дуудлагын үеэр хаагдсан. Хаагдахаас өмнө хадгалагдсан зүйл л энд байна.",
     "playLevelTitle": "Та хэрхэн тоглохыг хүсэж байна вэ?",
     "playLevelEasy": "Хялбар",
-    "playLevelEasyDescription": "Текст эсвэл дуут мессежээр чатлана. Бичих тусламж идэвхтэй.",
     "playLevelMedium": "Дунд",
-    "playLevelMediumDescription": "Текст эсвэл дуут мессежээр чатлана. Бичих тусламжгүй.",
     "playLevelHard": "Хүнд",
-    "playLevelHardDescription": "Дуут эсвэл видео дуудлагаар ярина. Тусламжгүй.",
     "activityCallFull": "Энэ үйл ажиллагаа дүүрсэн тул дуудлагыг татгалзсан.",
     "activityCallJoinFailed": "Энэ дуудлагын үйл ажиллагааг нээх боломжгүй байсан тул дуудлагыг татгалзсан.",
     "activityCallIncoming": "Үйл ажиллагаа: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Дуудлагаар хэлсэн үгээ үнэлэхэд Pro хэрэгтэй. Та одоо ч дуудаж, тоглох боломжтой.",
     "activityCallAnyway": "Ямар ч байсан дуудах",
     "activityCallNotReachable": "Тэдэнтэй одоогоор холбогдох боломжгүй байна. Тэд апп-аа нээсний дараа дахин оролдоорой.",
-    "activityCallNoFriends": "Одоогоор дуудах харилцагч байхгүй байна. Эхлээд хэн нэгэнтэй яриа эхлүүлээрэй."
+    "activityCallNoFriends": "Одоогоор дуудах харилцагч байхгүй байна. Эхлээд хэн нэгэнтэй яриа эхлүүлээрэй.",
+    "playLevelEasyDescription": "Орчуулга, дүрмийн болон үгийн тусламжтай текст болон дуут мессеж.",
+    "playLevelMediumDescription": "Зөвхөн үгийн тусламжтай текст болон дуут мессеж.",
+    "playLevelHardDescription": "Бодит цагийн дуут дуудлага.",
+    "tutorialSequenceTitlePlayLevels": "Түвшин сонгох",
+    "tutorialPlayLevels": "Хүндрэлийн өндөр түвшинд илүү их XP аваарай."
 }

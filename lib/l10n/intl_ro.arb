@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:58:14.215006",
+    "@@last_modified": "2026-12-09 08:27:43.815353",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10771,11 +10771,8 @@
     "callTranscriptReasonRecoveredPartial": "Aplicația s-a închis pe dispozitivul lui {name} în timpul apelului. Doar ce a fost salvat înainte de închidere este aici.",
     "playLevelTitle": "Cum vrei să te joci?",
     "playLevelEasy": "Ușor",
-    "playLevelEasyDescription": "Conversează prin text sau mesaj vocal. Ajutorul la scriere este activat.",
     "playLevelMedium": "Mediu",
-    "playLevelMediumDescription": "Conversează prin text sau mesaj vocal. Fără ajutor la scriere.",
     "playLevelHard": "Dificil",
-    "playLevelHardDescription": "Vorbește într-un apel vocal sau video. Fără ajutor.",
     "activityCallFull": "Această activitate este deja plină, așa că apelul a fost refuzat.",
     "activityCallJoinFailed": "Activitatea pentru acest apel nu a putut fi deschisă, așa că apelul a fost refuzat.",
     "activityCallIncoming": "Activitate: {title}",
@@ -10804,5 +10801,10 @@
     "activityCallNotScoredMessage": "Punctarea a ceea ce spui într-un apel necesită Pro. Poți totuși să suni și să te joci.",
     "activityCallAnyway": "Sună oricum",
     "activityCallNotReachable": "Nu pot fi apelați încă. Încearcă din nou după ce deschid aplicația.",
-    "activityCallNoFriends": "Nu ai încă contacte de apelat. Începe mai întâi o conversație cu cineva."
+    "activityCallNoFriends": "Nu ai încă contacte de apelat. Începe mai întâi o conversație cu cineva.",
+    "playLevelEasyDescription": "Mesaje text și vocale cu traducere, gramatică și ajutor pentru cuvinte.",
+    "playLevelMediumDescription": "Mesaje text și vocale doar cu ajutor pentru cuvinte.",
+    "playLevelHardDescription": "Apeluri vocale în timp real.",
+    "tutorialSequenceTitlePlayLevels": "Alegerea unui nivel",
+    "tutorialPlayLevels": "Câștigă mai mult XP la niveluri de dificultate mai ridicate."
 }

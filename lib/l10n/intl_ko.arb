@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:57:55.044244",
+    "@@last_modified": "2026-12-09 08:27:40.182132",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10235,11 +10235,8 @@
     "callTranscriptReasonRecoveredPartial": "통화 중 {name}님의 기기에서 앱이 종료되었습니다. 종료되기 전에 저장된 내용만 여기에 있습니다.",
     "playLevelTitle": "어떻게 플레이하시겠어요?",
     "playLevelEasy": "쉬움",
-    "playLevelEasyDescription": "텍스트 또는 음성 메시지로 채팅하세요. 쓰기 도우미가 켜져 있습니다.",
     "playLevelMedium": "보통",
-    "playLevelMediumDescription": "텍스트 또는 음성 메시지로 채팅하세요. 쓰기 도우미가 없습니다.",
     "playLevelHard": "어려움",
-    "playLevelHardDescription": "음성 또는 영상 통화로 대화하세요. 도움말이 없습니다.",
     "activityCallFull": "이 활동은 이미 가득 찼으므로 통화가 거절되었습니다.",
     "activityCallJoinFailed": "이 통화에 대한 활동을 열 수 없었으므로 통화가 거절되었습니다.",
     "activityCallIncoming": "활동: {title}",
@@ -10268,5 +10265,10 @@
     "activityCallNotScoredMessage": "통화 중 말하는 내용을 채점하려면 Pro가 필요합니다. 그래도 통화하고 플레이할 수 있습니다.",
     "activityCallAnyway": "그래도 통화하기",
     "activityCallNotReachable": "아직 전화를 걸 수 없습니다. 앱을 열면 다시 시도하세요.",
-    "activityCallNoFriends": "아직 통화할 연락처가 없습니다. 먼저 누군가와 대화를 시작하세요."
+    "activityCallNoFriends": "아직 통화할 연락처가 없습니다. 먼저 누군가와 대화를 시작하세요.",
+    "playLevelEasyDescription": "번역, 문법, 단어 도움말이 포함된 텍스트 및 음성 메시지입니다.",
+    "playLevelMediumDescription": "단어 도움말만 포함된 텍스트 및 음성 메시지입니다.",
+    "playLevelHardDescription": "실시간 음성 통화입니다.",
+    "tutorialSequenceTitlePlayLevels": "레벨 선택",
+    "tutorialPlayLevels": "난이도가 높을수록 더 많은 XP를 얻습니다."
 }

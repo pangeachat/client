@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-09 10:58:10.577747",
+    "@@last_modified": "2026-12-09 08:27:43.323482",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2567,11 +2567,8 @@
     "callTranscriptReasonRecoveredPartial": "Pulogalamu idatseka pa chipangizo cha {name} pa kuyimba. Zomwe zidapulumutsidwa zisanatseke zili pano.",
     "playLevelTitle": "Mukufuna kusewera bwanji?",
     "playLevelEasy": "Zosavuta",
-    "playLevelEasyDescription": "Cheza ndi mawu kapena uthenga wamawu. Thandizo lolemba lili pa.",
     "playLevelMedium": "Zapakatikati",
-    "playLevelMediumDescription": "Cheza ndi mawu kapena uthenga wamawu. Palibe thandizo lolemba.",
     "playLevelHard": "Zovuta",
-    "playLevelHardDescription": "Lankhulani pa kuyimba kwamawu kapena kanema. Palibe thandizo.",
     "activityCallFull": "Ntchito iyi yadzaza kale, choncho kuyimba kudakanidwa.",
     "activityCallJoinFailed": "Ntchito ya kuyimba uku sinathe kutsegulidwa, choncho kuyimba kudakanidwa.",
     "activityCallIncoming": "Ntchito: {title}",
@@ -2600,5 +2597,10 @@
     "activityCallNotScoredMessage": "Kupeza mawu anu pa kuyimba kumafuna Pro. Mutha kuyimbabe ndikusewera.",
     "activityCallAnyway": "Imbani mulimonse",
     "activityCallNotReachable": "Satha kuyimbidwa pano. Yesaninso akatsegula pulogalamuyo.",
-    "activityCallNoFriends": "Palibe anzanu oyimbira pano. Yambani kukambirana ndi wina kaye."
+    "activityCallNoFriends": "Palibe anzanu oyimbira pano. Yambani kukambirana ndi wina kaye.",
+    "playLevelEasyDescription": "Mameseji olembedwa ndi omveka okhala ndi kumasulira, galamala, ndi thandizo la mawu.",
+    "playLevelMediumDescription": "Mameseji olembedwa ndi omveka okhala ndi thandizo la mawu okha.",
+    "playLevelHardDescription": "Maimbidwe amawu nthawi yomweyo.",
+    "tutorialSequenceTitlePlayLevels": "Kusankha mulingo",
+    "tutorialPlayLevels": "Pezani XP yambiri pamilingo yapamwamba ya zovuta."
 }
