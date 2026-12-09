@@ -40,10 +40,11 @@ class PangeaRepresentation {
   // a representation can be create via speech to text on the original message
   SpeechToTextResponseModel? speechToText;
 
-  /// tokens embedded directly in the representation content, so a correction
-  /// is a single atomic event — no separate child tokens event to race or
-  /// orphan. non-correction representations keep tokens in child
-  /// [PangeaTokensEvent]s.
+  /// tokens embedded directly in the representation content, so the event is
+  /// complete on arrival — no separate child tokens event to race or orphan.
+  /// corrections embed their tokens, and so does a sender that posts its sent
+  /// text's tokens after the message (#10012). other representations, such as
+  /// translations, keep tokens in child [PangeaTokensEvent]s.
   PangeaMessageTokens? tokens;
 
   // how do we know which representation was sent by author?

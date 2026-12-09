@@ -4,6 +4,9 @@
 /// See `public-courses.instructions.md` in synapse-pangea-chat for the rule
 /// this event feeds — a room is a course if, and only if, it is published and
 /// carries one of these with a usable plan id.
+///
+/// Write the event through this class, not as a raw map, so its keys match
+/// what the catalog reads.
 class CoursePlanEvent {
   final String uuid;
 

@@ -20,8 +20,6 @@ Two flags on a representation say whose words it holds. "Original sent" marks th
 
 Embedding matters because the message is then complete the moment it arrives: no reader waits for, or misses, a separate event.
 
-The other Pangea event types, for activities, analytics and course settings, are defined in the event-type constants in code.
-
 ## Tokens
 
 A token is one word or unit of the message, with its position in the text, its lemma (dictionary form), its part of speech and its grammar features. Parts of speech and features follow [Universal Dependencies](https://universaldependencies.org/u/pos/). A lemma also says whether the word counts toward the learner's vocabulary.
@@ -30,7 +28,7 @@ Tokens come from the choreographer's tokenizer ([llm-tokens](../../../2-step-cho
 
 ### Tokens that arrive after the message
 
-A sender may also send the message with an empty token list and post its tokens a moment later, so the message does not wait for them. The tokens then come embedded in a sent-text representation (`snt`) of the message, from the same sender, with the same language and text, and the client reads them as the message's own. If the message has been edited, the sender posts the tokens for its newest version, attached to that edit, and the client reads them from there.
+A sender may also send the message with an empty token list and post its tokens a moment later, so the message does not wait for them. The empty list must still name the message's language. The tokens then come embedded in a sent-text representation (`snt`) of the message, from the same sender, with the same base language and text, and the client reads them as the message's own. Tokens in a separate event under it are not read, because the chat redraws a message when a representation arrives, not when tokens arrive under one. If the message has been edited, the sender posts the tokens for its newest version, attached to that edit, and the client reads them from there.
 
 ## Rooms where the learner may not post
 
@@ -44,7 +42,7 @@ Invariant: a correction is never an edit (`m.replace`) of the message. Anyone in
 
 Which version a reader uses:
 
-- The display uses the newest correction that has usable tokens, else the sent text. A correction without usable tokens is ignored, so a partial correction cannot override a token-rich original. The display prefers a correction in the message's language; one in another language does not displace a language match.
+- The message's corrected version is the newest correction that has usable tokens, else the sent text. A correction without usable tokens is ignored, so a partial correction cannot override a token-rich original. The display shows the representation in the reader's display language, preferring a correction in that language.
 - Invariant: provenance, the choreo record and analytics read the original sent text. A correction refines what the message is, its language and interactive tokens; it never rewrites what the sender produced, such as construct uses, activity summaries, chat export or choreo history.
 
 See [token-info-feedback-v2](token-info-feedback-v2.instructions.md) for the feedback flow.
