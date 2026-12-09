@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-09 08:27:34.549712",
+    "@@last_modified": "2026-12-09 08:37:02.385999",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -9169,28 +9169,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "أدوات النطق",
-    "audioTranscription": "نسخ صوتي بالذكاء الاصطناعي",
-    "visualLearnerSupport": "دعم المتعلمين البصريين",
-    "instantWritingTranslation": "ترجمة الكتابة الفورية",
     "personalizedPracticeExercises": "تمارين ممارسة مخصصة",
     "vocabularyFlashcards": "بطاقات المفردات",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10380,5 +10360,9 @@
     "playLevelMediumDescription": "رسائل نصية وصوتية مع مساعدة في المفردات فقط.",
     "playLevelHardDescription": "مكالمات صوتية في الوقت الفعلي.",
     "tutorialSequenceTitlePlayLevels": "اختيار المستوى",
-    "tutorialPlayLevels": "اكسب المزيد من نقاط الخبرة في مستويات الصعوبة الأعلى."
+    "tutorialPlayLevels": "اكسب المزيد من نقاط الخبرة في مستويات الصعوبة الأعلى.",
+    "proFeatureListening": "التدريب على الاستماع وأدلة النطق",
+    "proFeatureSpeaking": "تدريب أصيل على التحدث",
+    "proFeatureVoiceCalls": "مكالمات صوتية بالذكاء الاصطناعي في الوقت الفعلي",
+    "proFeatureTranslationGrammar": "مساعدة تفاعلية في الترجمة والقواعد"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-09 08:27:38.597790",
+    "@@last_modified": "2026-12-09 08:37:06.366000",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Revize",
     "back": "Retounen",
     "viewCurrentOrFinished": "Gade sa ki aktyèl oswa sa ki fini",
-    "pronunciationTools": "Zouti pwononsyasyon",
-    "audioTranscription": "Transkripsyon odyo AI",
-    "visualLearnerSupport": "Sipò pou aprann vizyèl",
-    "instantWritingTranslation": "Tradiksyon ekriti enstantane",
     "personalizedPracticeExercises": "Egzèsis pratik pèsonalize",
     "vocabularyFlashcards": "Kat vokabilè",
     "welcomeToPangeaChat": "Byenveni nan Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Mesaj tèks ak vwa avèk èd mo sèlman.",
     "playLevelHardDescription": "Apèl vwa an tan reyèl.",
     "tutorialSequenceTitlePlayLevels": "Chwazi yon nivo",
-    "tutorialPlayLevels": "Ou touche plis XP nan nivo difikilte ki pi wo yo."
+    "tutorialPlayLevels": "Ou touche plis XP nan nivo difikilte ki pi wo yo.",
+    "proFeatureListening": "Pratike koute ak gid pwononsyasyon",
+    "proFeatureSpeaking": "Pratike pale otantik",
+    "proFeatureVoiceCalls": "Apèl vwa AI an tan reyèl",
+    "proFeatureTranslationGrammar": "Tradiksyon entèaktif ak èd gramè"
 }

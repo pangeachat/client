@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-09 08:27:36.788952",
+    "@@last_modified": "2026-12-09 08:37:04.971126",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -8862,28 +8862,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Ahotsaren tresnak",
-    "audioTranscription": "AI audio transkripzioa",
-    "visualLearnerSupport": "Ikusizko ikaslearen laguntza",
-    "instantWritingTranslation": "Idazketa itzulpen instantanea",
     "personalizedPracticeExercises": "Pertsonalizatutako praktika ariketak",
     "vocabularyFlashcards": "Hiztegi flashcards",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10077,5 +10057,9 @@
     "playLevelMediumDescription": "Testu- eta ahots-mezuak hitz-laguntzarekin soilik.",
     "playLevelHardDescription": "Denbora errealeko ahots-deiak.",
     "tutorialSequenceTitlePlayLevels": "Maila bat aukeratzea",
-    "tutorialPlayLevels": "Irabazi XP gehiago zailtasun-maila altuagoetan."
+    "tutorialPlayLevels": "Irabazi XP gehiago zailtasun-maila altuagoetan.",
+    "proFeatureListening": "Entzuteko praktikak eta ahoskatze-gidak",
+    "proFeatureSpeaking": "Benetako ahozko praktikak",
+    "proFeatureVoiceCalls": "AI ahots-deiak denbora errealean",
+    "proFeatureTranslationGrammar": "Itzulpen interaktiboa eta gramatika-laguntza"
 }

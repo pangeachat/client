@@ -3506,7 +3506,7 @@
     "playWithAI": "Tagad spēlējiet ar AI",
     "courseStartDesc": "Pangea bots ir gatavs jebkurā laikā!\n\n...bet mācīties ir labāk ar draugiem!",
     "@@locale": "lv",
-    "@@last_modified": "2026-12-09 08:27:41.174462",
+    "@@last_modified": "2026-12-09 08:37:08.892286",
     "accessRequestedTitle": "Pieprasījums piekļūt analītikai",
     "accessRequestedDesc": "Pieprasītāji admin(i): {admin} \n\nAdmini no „{space}” pieprasa iespēju apskatīt jūsu mācību analītiku.\n\nJa jūs piekrītat, viņi varēs apskatīt jūsu:\n    • kopējais vārdu krājums\n    • kopējie gramatikas jēdzieni\n    • kopējās aktivitātes sesijas\n    • konkrētie gramatikas jēdzieni, kas izmantoti pareizi un nepareizi\n\nViņi nevarēs apskatīt jūsu:\n    • ziņojumi čatos ārpus kursa\n    • vārdu krājuma saraksts",
     "adminRequestedAccess": "Administratori ir pieprasījuši skatīt jūsu analītiku.",
@@ -8862,28 +8862,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Izruna rīki",
-    "audioTranscription": "AI audio transkripcija",
-    "visualLearnerSupport": "Vizuālo mācīšanās atbalsts",
-    "instantWritingTranslation": "Instantā rakstīšanas tulkošana",
     "personalizedPracticeExercises": "Personalizēti praktiskie uzdevumi",
     "vocabularyFlashcards": "Vārdu krājuma kartītes",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10077,5 +10057,9 @@
     "playLevelMediumDescription": "Teksta un balss ziņas tikai ar vārdu palīdzību.",
     "playLevelHardDescription": "Reāllaika balss zvani.",
     "tutorialSequenceTitlePlayLevels": "Līmeņa izvēle",
-    "tutorialPlayLevels": "Nopelniet vairāk XP augstākos grūtības līmeņos."
+    "tutorialPlayLevels": "Nopelniet vairāk XP augstākos grūtības līmeņos.",
+    "proFeatureListening": "Klausīšanās prakse un izrunas ceļveži",
+    "proFeatureSpeaking": "Autentiska runas prakse",
+    "proFeatureVoiceCalls": "Reāllaika AI balss zvani",
+    "proFeatureTranslationGrammar": "Interaktīvs tulkošanas un gramatikas atbalsts"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-09 08:27:41.511797",
+    "@@last_modified": "2026-12-09 08:37:09.570399",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Arotake",
     "back": "Hoki",
     "viewCurrentOrFinished": "Tirohia ngā mea o nāianei, kua oti rānei",
-    "pronunciationTools": "Ngā taputapu whakahua",
-    "audioTranscription": "Tuhi ororongo AI",
-    "visualLearnerSupport": "Tautoko ākonga mātakitaki",
-    "instantWritingTranslation": "Whakamaoritanga tuhi inamata",
     "personalizedPracticeExercises": "Ngā mahi whakaharatau whaiaro",
     "vocabularyFlashcards": "Ngā kāri kupu ako",
     "welcomeToPangeaChat": "Nau mai ki Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Ngā karere kuputuhi me te reo me te āwhina kupu anake.",
     "playLevelHardDescription": "Waea reo tūturu.",
     "tutorialSequenceTitlePlayLevels": "Te kōwhiri taumata",
-    "tutorialPlayLevels": "Ka whiwhi XP anō koe i ngā taumata uaua ake."
+    "tutorialPlayLevels": "Ka whiwhi XP anō koe i ngā taumata uaua ake.",
+    "proFeatureListening": "Whakarongo me ngā aratohu whakahua",
+    "proFeatureSpeaking": "Whakaharatau kōrero tūturu",
+    "proFeatureVoiceCalls": "Waea reo AI tūturu",
+    "proFeatureTranslationGrammar": "Whakawhiti reo tauwhitiwhiti me te āwhina wetereo"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 08:27:38.732713",
+    "@@last_modified": "2026-12-09 08:37:06.583827",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -8935,28 +8935,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Alat pengucapan",
-    "audioTranscription": "Transkripsi audio AI",
-    "visualLearnerSupport": "Dukungan pembelajar visual",
-    "instantWritingTranslation": "Terjemahan tulisan instan",
     "personalizedPracticeExercises": "Latihan praktik yang dipersonalisasi",
     "vocabularyFlashcards": "Kartu flash kosakata",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10150,5 +10130,9 @@
     "playLevelMediumDescription": "Pesan teks dan suara hanya dengan bantuan kata.",
     "playLevelHardDescription": "Panggilan suara waktu nyata.",
     "tutorialSequenceTitlePlayLevels": "Memilih level",
-    "tutorialPlayLevels": "Dapatkan lebih banyak XP di level kesulitan yang lebih tinggi."
+    "tutorialPlayLevels": "Dapatkan lebih banyak XP di level kesulitan yang lebih tinggi.",
+    "proFeatureListening": "Latihan mendengarkan dan panduan pengucapan",
+    "proFeatureSpeaking": "Latihan berbicara otentik",
+    "proFeatureVoiceCalls": "Panggilan suara AI waktu nyata",
+    "proFeatureTranslationGrammar": "Terjemahan interaktif dan bantuan tata bahasa"
 }

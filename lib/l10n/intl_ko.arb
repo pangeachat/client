@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 08:27:40.182132",
+    "@@last_modified": "2026-12-09 08:37:07.945695",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -9055,28 +9055,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "발음 도구",
-    "audioTranscription": "AI 오디오 전사",
-    "visualLearnerSupport": "시각 학습자 지원",
-    "instantWritingTranslation": "즉각적인 글쓰기 번역",
     "personalizedPracticeExercises": "개인화된 연습 문제",
     "vocabularyFlashcards": "어휘 플래시카드",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10270,5 +10250,9 @@
     "playLevelMediumDescription": "단어 도움말만 포함된 텍스트 및 음성 메시지입니다.",
     "playLevelHardDescription": "실시간 음성 통화입니다.",
     "tutorialSequenceTitlePlayLevels": "레벨 선택",
-    "tutorialPlayLevels": "난이도가 높을수록 더 많은 XP를 얻습니다."
+    "tutorialPlayLevels": "난이도가 높을수록 더 많은 XP를 얻습니다.",
+    "proFeatureListening": "듣기 연습 및 발음 가이드",
+    "proFeatureSpeaking": "실제와 같은 말하기 연습",
+    "proFeatureVoiceCalls": "실시간 AI 음성 통화",
+    "proFeatureTranslationGrammar": "대화형 번역 및 문법 도움말"
 }

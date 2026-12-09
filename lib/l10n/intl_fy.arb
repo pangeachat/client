@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-09 08:27:37.077603",
+    "@@last_modified": "2026-12-09 08:37:05.320551",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Neisjen",
     "back": "Werom",
     "viewCurrentOrFinished": "Besjoch aktuele of foltôge",
-    "pronunciationTools": "Helpmiddels foar útspraak",
-    "audioTranscription": "AI-audiotranskripsje",
-    "visualLearnerSupport": "Fisuele stipe foar learders",
-    "instantWritingTranslation": "Direkte skriuwfertaling",
     "personalizedPracticeExercises": "Persoanlike oefeningen",
     "vocabularyFlashcards": "Wurdskatkaarten",
     "welcomeToPangeaChat": "Wolkom by Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Tekst- en stimberjochten mei allinich wurdhulp.",
     "playLevelHardDescription": "Realtime stimoproppen.",
     "tutorialSequenceTitlePlayLevels": "In nivo kieze",
-    "tutorialPlayLevels": "Fertsjinje mear XP op hegere swierrichheidsnivo's."
+    "tutorialPlayLevels": "Fertsjinje mear XP op hegere swierrichheidsnivo's.",
+    "proFeatureListening": "Harkje oefenje en útspraakgidsen",
+    "proFeatureSpeaking": "Autentyk sprekke oefenje",
+    "proFeatureVoiceCalls": "Realtime AI stimoproppen",
+    "proFeatureTranslationGrammar": "Ynteraktive oersetting en grammatika help"
 }

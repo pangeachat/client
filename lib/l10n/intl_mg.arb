@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-09 08:27:41.678495",
+    "@@last_modified": "2026-12-09 08:37:09.730497",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Hojerena",
     "back": "Miverina",
     "viewCurrentOrFinished": "Jereo ny ankehitriny na ny vita",
-    "pronunciationTools": "Fitaovana fanononana",
-    "audioTranscription": "Fanoratana feo AI",
-    "visualLearnerSupport": "Fanohanana ho an'ny mpianatra mijery sary",
-    "instantWritingTranslation": "Fandikana soratra eo no ho eo",
     "personalizedPracticeExercises": "Fanazaran-tena manokana",
     "vocabularyFlashcards": "Karatra tsianjery voambolana",
     "welcomeToPangeaChat": "Tongasoa eto amin'ny Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Hafatra an-tsoratra sy feo miaraka amin'ny fanampiana amin'ny teny fotsiny.",
     "playLevelHardDescription": "Antso an-peo mivantana.",
     "tutorialSequenceTitlePlayLevels": "Mifidy ambaratonga",
-    "tutorialPlayLevels": "Mahazo XP bebe kokoa amin'ny ambaratonga sarotra kokoa."
+    "tutorialPlayLevels": "Mahazo XP bebe kokoa amin'ny ambaratonga sarotra kokoa.",
+    "proFeatureListening": "Fampiharana fihainoana sy torolalana fanononana",
+    "proFeatureSpeaking": "Fampiharana fitenenana tena izy",
+    "proFeatureVoiceCalls": "Antso an-tariby AI amin'ny fotoana tena izy",
+    "proFeatureTranslationGrammar": "Fandikana sy fanampiana amin'ny fitsipi-pitenenana ifanakalozan-kevitra"
 }

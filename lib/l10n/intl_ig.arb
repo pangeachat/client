@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-09 08:27:39.138637",
+    "@@last_modified": "2026-12-09 08:37:07.514972",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Nyochaa",
     "back": "Laghachi",
     "viewCurrentOrFinished": "Lelee nke dị ugbu a ma ọ bụ nke agwụla",
-    "pronunciationTools": "Ngwa ịkpọ okwu",
-    "audioTranscription": "Ntụgharị asụsụ ọdịyo AI",
-    "visualLearnerSupport": "Nkwado onye mmụta anya",
-    "instantWritingTranslation": "Ntụgharị asụsụ ederede ozugbo",
     "personalizedPracticeExercises": "Mmega ahụ omume ahaziri ahazi",
     "vocabularyFlashcards": "Kaadị okwu",
     "welcomeToPangeaChat": "Nnọọ na Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Ozi ederede na olu nwere naanị enyemaka okwu.",
     "playLevelHardDescription": "Oku olu ozugbo.",
     "tutorialSequenceTitlePlayLevels": "Ịhọrọ ọkwa",
-    "tutorialPlayLevels": "Nweta XP karịa n'ọkwa dị elu nke ihe isi ike."
+    "tutorialPlayLevels": "Nweta XP karịa n'ọkwa dị elu nke ihe isi ike.",
+    "proFeatureListening": "Omume ige ntị na ntuziaka ịkpọ okwu",
+    "proFeatureSpeaking": "Omume ikwu okwu n'ezie",
+    "proFeatureVoiceCalls": "Oku olu AI n'ezie",
+    "proFeatureTranslationGrammar": "Ntụgharị asụsụ na enyemaka ụtọ asụsụ na-emekọrịta ihe"
 }

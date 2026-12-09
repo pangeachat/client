@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-09 08:27:41.463679",
+    "@@last_modified": "2026-12-09 08:37:09.390265",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Преглед",
     "back": "Назад",
     "viewCurrentOrFinished": "Погледнете ги тековните или завршените",
-    "pronunciationTools": "Алатки за изговор",
-    "audioTranscription": "AI аудио транскрипција",
-    "visualLearnerSupport": "Поддршка за визуелни ученици",
-    "instantWritingTranslation": "Инстант превод на пишување",
     "personalizedPracticeExercises": "Персонализирани вежби за вежбање",
     "vocabularyFlashcards": "Флеш-картички за вокабулар",
     "welcomeToPangeaChat": "Добредојдовте во Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Текст и говорни пораки само со помош за зборови.",
     "playLevelHardDescription": "Гласовни повици во реално време.",
     "tutorialSequenceTitlePlayLevels": "Избор на ниво",
-    "tutorialPlayLevels": "Заработете повеќе XP на повисоки нивоа на тежина."
+    "tutorialPlayLevels": "Заработете повеќе XP на повисоки нивоа на тежина.",
+    "proFeatureListening": "Вежби за слушање и водичи за изговор",
+    "proFeatureSpeaking": "Автентична вежба за зборување",
+    "proFeatureVoiceCalls": "Гласовни повици со вештачка интелигенција во реално време",
+    "proFeatureTranslationGrammar": "Интерактивен превод и помош за граматика"
 }

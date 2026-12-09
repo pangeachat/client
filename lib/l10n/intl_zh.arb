@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-09 08:27:47.314410",
+    "@@last_modified": "2026-12-09 08:37:14.937599",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -8862,28 +8862,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "发音工具",
-    "audioTranscription": "AI音频转录",
-    "visualLearnerSupport": "视觉学习者支持",
-    "instantWritingTranslation": "即时写作翻译",
     "personalizedPracticeExercises": "个性化练习",
     "vocabularyFlashcards": "词汇闪卡",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10077,5 +10057,9 @@
     "playLevelMediumDescription": "文本和语音消息，仅带单词帮助。",
     "playLevelHardDescription": "实时语音通话。",
     "tutorialSequenceTitlePlayLevels": "选择难度级别",
-    "tutorialPlayLevels": "难度级别越高，获得的经验值越多。"
+    "tutorialPlayLevels": "难度级别越高，获得的经验值越多。",
+    "proFeatureListening": "听力练习和发音指导",
+    "proFeatureSpeaking": "地道的口语练习",
+    "proFeatureVoiceCalls": "实时AI语音通话",
+    "proFeatureTranslationGrammar": "互动翻译和语法帮助"
 }

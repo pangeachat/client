@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-09 08:27:41.699069",
+    "@@last_modified": "2026-12-09 08:37:09.799336",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Шалгах",
     "back": "Буцах",
     "viewCurrentOrFinished": "Одоогийн эсвэл дууссаныг харах",
-    "pronunciationTools": "Дуудлагын хэрэгслүүд",
-    "audioTranscription": "Хиймэл оюун ухааны дууны хуулбар",
-    "visualLearnerSupport": "Харааны суралцагчдад дэмжлэг үзүүлэх",
-    "instantWritingTranslation": "Бичгийн шуурхай орчуулга",
     "personalizedPracticeExercises": "Хувийн дасгалууд",
     "vocabularyFlashcards": "Үгийн сангийн флаш карт",
     "welcomeToPangeaChat": "Pangea Chat-д тавтай морил",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Зөвхөн үгийн тусламжтай текст болон дуут мессеж.",
     "playLevelHardDescription": "Бодит цагийн дуут дуудлага.",
     "tutorialSequenceTitlePlayLevels": "Түвшин сонгох",
-    "tutorialPlayLevels": "Хүндрэлийн өндөр түвшинд илүү их XP аваарай."
+    "tutorialPlayLevels": "Хүндрэлийн өндөр түвшинд илүү их XP аваарай.",
+    "proFeatureListening": "Сонсох дадлага болон дуудлагын заавар",
+    "proFeatureSpeaking": "Жинхэнэ ярианы дадлага",
+    "proFeatureVoiceCalls": "Бодит цагийн хиймэл оюун ухааны дуут дуудлага",
+    "proFeatureTranslationGrammar": "Интерактив орчуулга болон дүрмийн тусламж"
 }

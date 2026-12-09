@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-09 08:27:40.543912",
+    "@@last_modified": "2026-12-09 08:37:08.749095",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "پێداچوونەوە",
     "back": "گەڕانەوە",
     "viewCurrentOrFinished": "بینینی ئێستا یان تەواوکراو",
-    "pronunciationTools": "ئامرازەکانی دەربڕین",
-    "audioTranscription": "گۆڕینی دەنگی AI بۆ نووسین",
-    "visualLearnerSupport": "پشتگیری فێرخوازانی بینراو",
-    "instantWritingTranslation": "وەرگێڕانی نووسینی دەستبەجێ",
     "personalizedPracticeExercises": "ڕاهێنانی تایبەتمەندکراو",
     "vocabularyFlashcards": "فلاشکارتی وشەکان",
     "welcomeToPangeaChat": "بەخێربێیت بۆ چاتی پانجیا",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "نامە و دەنگییەکان تەنها لەگەڵ یارمەتی وشە.",
     "playLevelHardDescription": "پەیوەندی دەنگی ڕاستەقینە.",
     "tutorialSequenceTitlePlayLevels": "هەڵبژاردنی ئاستێک",
-    "tutorialPlayLevels": "خاڵی ئەزموونی زیاتر بەدەست بهێنە لە ئاستە بەرزەکانی سەختیدا."
+    "tutorialPlayLevels": "خاڵی ئەزموونی زیاتر بەدەست بهێنە لە ئاستە بەرزەکانی سەختیدا.",
+    "proFeatureListening": "ڕاهێنانی گوێگرتن و ڕێنماییەکانی خوێندنەوە",
+    "proFeatureSpeaking": "ڕاهێنانی قسەکردنی ڕەسەن",
+    "proFeatureVoiceCalls": "پەیوەندی دەنگی AI بە کاتی ڕاستەقینە",
+    "proFeatureTranslationGrammar": "وەرگێڕانی کارلێککار و یارمەتی ڕێزمان"
 }

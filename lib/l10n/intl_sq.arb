@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-09 08:27:45.100544",
+    "@@last_modified": "2026-12-09 08:37:12.542618",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Rishiko",
     "back": "Prapa",
     "viewCurrentOrFinished": "Shiko aktualet ose të përfunduarat",
-    "pronunciationTools": "Mjete shqiptimi",
-    "audioTranscription": "Transkriptim audio me AI",
-    "visualLearnerSupport": "Mbështetje për nxënësit vizualë",
-    "instantWritingTranslation": "Përkthim i menjëhershëm i shkrimit",
     "personalizedPracticeExercises": "Ushtrime praktike të personalizuara",
     "vocabularyFlashcards": "Kartela fjalori",
     "welcomeToPangeaChat": "Mirësevini në Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Mesazhe me tekst dhe zë vetëm me ndihmë për fjalët.",
     "playLevelHardDescription": "Thirrje zanore në kohë reale.",
     "tutorialSequenceTitlePlayLevels": "Zgjedhja e një niveli",
-    "tutorialPlayLevels": "Fitoni më shumë XP në nivele më të larta vështirësie."
+    "tutorialPlayLevels": "Fitoni më shumë XP në nivele më të larta vështirësie.",
+    "proFeatureListening": "Praktikë dëgjimi dhe udhëzues shqiptimi",
+    "proFeatureSpeaking": "Praktikë autentike e të folurit",
+    "proFeatureVoiceCalls": "Thirrje zanore me AI në kohë reale",
+    "proFeatureTranslationGrammar": "Përkthim interaktiv dhe ndihmë për gramatikën"
 }

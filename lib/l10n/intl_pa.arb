@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-09 08:27:43.241674",
+    "@@last_modified": "2026-12-09 08:37:11.573971",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "ਸਮੀਖਿਆ",
     "back": "ਪਿੱਛੇ",
     "viewCurrentOrFinished": "ਮੌਜੂਦਾ ਜਾਂ ਪੂਰਾ ਹੋਇਆ ਦੇਖੋ",
-    "pronunciationTools": "ਉਚਾਰਨ ਦੇ ਸੰਦ",
-    "audioTranscription": "AI ਆਡੀਓ ਟ੍ਰਾਂਸਕ੍ਰਿਪਸ਼ਨ",
-    "visualLearnerSupport": "ਵਿਜ਼ੂਅਲ ਸਿੱਖਿਆਰਥੀ ਸਹਾਇਤਾ",
-    "instantWritingTranslation": "ਤੁਰੰਤ ਲਿਖਤ ਅਨੁਵਾਦ",
     "personalizedPracticeExercises": "ਨਿੱਜੀ ਅਭਿਆਸ ਅਭਿਆਸ",
     "vocabularyFlashcards": "ਸ਼ਬਦਾਵਲੀ ਫਲੈਸ਼ਕਾਰਡ",
     "welcomeToPangeaChat": "Pangea Chat ਵਿੱਚ ਤੁਹਾਡਾ ਸੁਆਗਤ ਹੈ",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "ਸਿਰਫ਼ ਸ਼ਬਦਾਂ ਦੀ ਮਦਦ ਨਾਲ ਟੈਕਸਟ ਅਤੇ ਵੌਇਸ ਸੁਨੇਹੇ।",
     "playLevelHardDescription": "ਰੀਅਲਟਾਈਮ ਵੌਇਸ ਕਾਲਾਂ।",
     "tutorialSequenceTitlePlayLevels": "ਇੱਕ ਪੱਧਰ ਚੁਣਨਾ",
-    "tutorialPlayLevels": "ਵੱਧ ਮੁਸ਼ਕਲ ਪੱਧਰਾਂ 'ਤੇ ਵਧੇਰੇ XP ਕਮਾਓ।"
+    "tutorialPlayLevels": "ਵੱਧ ਮੁਸ਼ਕਲ ਪੱਧਰਾਂ 'ਤੇ ਵਧੇਰੇ XP ਕਮਾਓ।",
+    "proFeatureListening": "ਸੁਣਨ ਦਾ ਅਭਿਆਸ ਅਤੇ ਉਚਾਰਨ ਗਾਈਡ",
+    "proFeatureSpeaking": "ਪ੍ਰਮਾਣਿਕ ਬੋਲਣ ਦਾ ਅਭਿਆਸ",
+    "proFeatureVoiceCalls": "ਰੀਅਲਟਾਈਮ AI ਵੌਇਸ ਕਾਲਾਂ",
+    "proFeatureTranslationGrammar": "ਇੰਟਰਐਕਟਿਵ ਅਨੁਵਾਦ ਅਤੇ ਵਿਆਕਰਨ ਸਹਾਇਤਾ"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-09 08:27:44.302809",
+    "@@last_modified": "2026-12-09 08:37:12.332312",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -9804,28 +9804,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Nástroje na výslovnosť",
-    "audioTranscription": "AI prepis zvuku",
-    "visualLearnerSupport": "Podpora vizuálnych žiakov",
-    "instantWritingTranslation": "Okamžitý preklad písania",
     "personalizedPracticeExercises": "Personalizované cvičenia",
     "vocabularyFlashcards": "Slovné kartičky",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -11019,5 +10999,9 @@
     "playLevelMediumDescription": "Textové a hlasové správy len s pomocou so slovíčkami.",
     "playLevelHardDescription": "Hlasové hovory v reálnom čase.",
     "tutorialSequenceTitlePlayLevels": "Výber úrovne",
-    "tutorialPlayLevels": "Získajte viac XP na vyšších úrovniach obtiažnosti."
+    "tutorialPlayLevels": "Získajte viac XP na vyšších úrovniach obtiažnosti.",
+    "proFeatureListening": "Cvičenie počúvania a sprievodcovia výslovnosťou",
+    "proFeatureSpeaking": "Autentické cvičenie rozprávania",
+    "proFeatureVoiceCalls": "Hlasové hovory s AI v reálnom čase",
+    "proFeatureTranslationGrammar": "Interaktívny preklad a pomoc s gramatikou"
 }

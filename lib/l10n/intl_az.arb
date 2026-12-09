@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-09 08:27:34.917585",
+    "@@last_modified": "2026-12-09 08:37:02.739456",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Yoxla",
     "back": "Geri",
     "viewCurrentOrFinished": "Hazırkı və ya bitmişlərə bax",
-    "pronunciationTools": "Tələffüz alətləri",
-    "audioTranscription": "Süni intellekt ilə səs transkripsiyası",
-    "visualLearnerSupport": "Vizual öyrənən dəstəyi",
-    "instantWritingTranslation": "Ani yazılı tərcümə",
     "personalizedPracticeExercises": "Fərdiləşdirilmiş məşq tapşırıqları",
     "vocabularyFlashcards": "Lüğət kartları",
     "welcomeToPangeaChat": "Pangea Chat-a xoş gəlmisiniz",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Yalnız söz köməyi ilə mətn və səsli mesajlar.",
     "playLevelHardDescription": "Real vaxt rejimində səsli zənglər.",
     "tutorialSequenceTitlePlayLevels": "Səviyyə seçimi",
-    "tutorialPlayLevels": "Daha yüksək çətinlik səviyyələrində daha çox XP qazanın."
+    "tutorialPlayLevels": "Daha yüksək çətinlik səviyyələrində daha çox XP qazanın.",
+    "proFeatureListening": "Dinləmə təcrübəsi və tələffüz bələdçiləri",
+    "proFeatureSpeaking": "Orijinal danışıq təcrübəsi",
+    "proFeatureVoiceCalls": "Real vaxt rejimində süni intellekt səsli zənglər",
+    "proFeatureTranslationGrammar": "İnteraktiv tərcümə və qrammatika köməyi"
 }

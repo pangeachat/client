@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 08:27:43.815353",
+    "@@last_modified": "2026-12-09 08:37:11.628115",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -9591,28 +9591,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Instrumente de pronunție",
-    "audioTranscription": "Transcriere audio AI",
-    "visualLearnerSupport": "Suport pentru învățarea vizuală",
-    "instantWritingTranslation": "Traducere instantanee a scrisului",
     "personalizedPracticeExercises": "Exerciții de practică personalizate",
     "vocabularyFlashcards": "Carduri de vocabular",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10806,5 +10786,9 @@
     "playLevelMediumDescription": "Mesaje text și vocale doar cu ajutor pentru cuvinte.",
     "playLevelHardDescription": "Apeluri vocale în timp real.",
     "tutorialSequenceTitlePlayLevels": "Alegerea unui nivel",
-    "tutorialPlayLevels": "Câștigă mai mult XP la niveluri de dificultate mai ridicate."
+    "tutorialPlayLevels": "Câștigă mai mult XP la niveluri de dificultate mai ridicate.",
+    "proFeatureListening": "Exerciții de ascultare și ghiduri de pronunție",
+    "proFeatureSpeaking": "Exerciții autentice de vorbire",
+    "proFeatureVoiceCalls": "Apeluri vocale AI în timp real",
+    "proFeatureTranslationGrammar": "Traducere interactivă și ajutor gramatical"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 08:27:37.934857",
+    "@@last_modified": "2026-12-09 08:37:05.829442",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -9773,28 +9773,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "כלי הגייה",
-    "audioTranscription": "תמלול אודיו בעזרת AI",
-    "visualLearnerSupport": "תמיכה בלומדים חזותיים",
-    "instantWritingTranslation": "תרגום כתיבה מיידי",
     "personalizedPracticeExercises": "תרגילים מותאמים אישית",
     "vocabularyFlashcards": "כרטיסיות אוצר מילים",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10988,5 +10968,9 @@
     "playLevelMediumDescription": "הודעות טקסט וקול עם עזרה במילים בלבד.",
     "playLevelHardDescription": "שיחות קוליות בזמן אמת.",
     "tutorialSequenceTitlePlayLevels": "בחירת רמה",
-    "tutorialPlayLevels": "צברו יותר נקודות ניסיון ברמות קושי גבוהות יותר."
+    "tutorialPlayLevels": "צברו יותר נקודות ניסיון ברמות קושי גבוהות יותר.",
+    "proFeatureListening": "תרגול הקשבה ומדריכי הגייה",
+    "proFeatureSpeaking": "תרגול דיבור אותנטי",
+    "proFeatureVoiceCalls": "שיחות קוליות עם AI בזמן אמת",
+    "proFeatureTranslationGrammar": "תרגום אינטראקטיבי ועזרה בדקדוק"
 }

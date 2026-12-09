@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-09 08:27:41.715024",
+    "@@last_modified": "2026-12-09 08:37:10.071377",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "য়েংশিনবা",
     "back": "হাল্লকপা",
     "viewCurrentOrFinished": "হৌজিক ওইরিবা নত্ত্রগা লোইশিনখ্রবশিং উবা",
-    "pronunciationTools": "ফোংদোক্নবা থোংলানশিং",
-    "audioTranscription": "AI অডিও ত্রান্সক্রিপ্সন",
-    "visualLearnerSupport": "উবা ঙম্বশিংগীদমক মতেং",
-    "instantWritingTranslation": "খুদক্তা ইবগী লোন অতোপ্পদা অহোংবা",
     "personalizedPracticeExercises": "পনখাইদগী প্রেক্টিস এক্সারসাইজশিং",
     "vocabularyFlashcards": "ৱাহৈগী ফ্লাসকার্দশিং",
     "welcomeToPangeaChat": "Pangea চ্যাট্তা তরাম্না ওকচরি",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Text অমসুং voice messages word help ওল্লো।",
     "playLevelHardDescription": "Realtime voice calls।",
     "tutorialSequenceTitlePlayLevels": "Level অমা খল্লুবা",
-    "tutorialPlayLevels": "অৱাবা levelশিংদা হেন্না XP ফংগনি।"
+    "tutorialPlayLevels": "অৱাবা levelশিংদা হেন্না XP ফংগনি।",
+    "proFeatureListening": "তাঞ্জবা অমসুং ফোংদোকপগী গাইডশিং",
+    "proFeatureSpeaking": "অসলী ওইবা ৱা ঙাংবগী প্র্যাকটিস",
+    "proFeatureVoiceCalls": "রিয়েলটাইম AI ভয়েস কলশিং",
+    "proFeatureTranslationGrammar": "ইন্টারএক্টিভ ট্রান্সলেশন অমসুং গ্রামারগী মতেং"
 }

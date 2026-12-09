@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-09 08:27:45.075080",
+    "@@last_modified": "2026-12-09 08:37:13.182071",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Dib u eegis",
     "back": "Dib u noqo",
     "viewCurrentOrFinished": "Eeg kuwa hadda socda ama dhammaaday",
-    "pronunciationTools": "Qalabka ku dhawaaqidda",
-    "audioTranscription": "Qoraal codka AI",
-    "visualLearnerSupport": "Taageerada ardayga ee muuqaalka ah",
-    "instantWritingTranslation": "Turjumaad qoraal oo degdeg ah",
     "personalizedPracticeExercises": "Layliyo tababar oo shakhsi ah",
     "vocabularyFlashcards": "Kaararka erayada",
     "welcomeToPangeaChat": "Ku soo dhowow Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Fariimaha qoraalka iyo codka oo wata caawinta ereyada oo kaliya.",
     "playLevelHardDescription": "Wicitaanada codka ee waqtiga dhabta ah.",
     "tutorialSequenceTitlePlayLevels": "Doorashada heerka",
-    "tutorialPlayLevels": "Kasbo XP badan heerarka adag."
+    "tutorialPlayLevels": "Kasbo XP badan heerarka adag.",
+    "proFeatureListening": "Ku celcelinta dhageysiga iyo hagayaasha ku dhawaaqista",
+    "proFeatureSpeaking": "Ku celcelinta hadalka dhabta ah",
+    "proFeatureVoiceCalls": "Wicitaanada codka AI ee waqtiga dhabta ah",
+    "proFeatureTranslationGrammar": "Turjumaad isdhexgal ah iyo caawinta naxwaha"
 }

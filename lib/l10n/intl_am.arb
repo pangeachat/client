@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-09 08:27:34.942774",
+    "@@last_modified": "2026-12-09 08:37:03.016795",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "ይከልሱ",
     "back": "ተመለስ",
     "viewCurrentOrFinished": "የአሁኑን ወይም የተጠናቀቀውን ይመልከቱ",
-    "pronunciationTools": "የአነባበብ መሳሪያዎች",
-    "audioTranscription": "የድምጽ ግልባጭ በሰው ሰራሽ አስተውሎት",
-    "visualLearnerSupport": "ለእይታ ተማሪዎች ድጋፍ",
-    "instantWritingTranslation": "ፈጣን የጽሑፍ ትርጉም",
     "personalizedPracticeExercises": "ለግል የተበጁ የተግባር ልምምዶች",
     "vocabularyFlashcards": "የቃላት መማሪያ ካርዶች",
     "welcomeToPangeaChat": "ወደ ፓንጂያ ቻት እንኳን በደህና መጡ",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "የጽሑፍ እና የድምጽ መልዕክቶች ከቃላት እገዛ ጋር።",
     "playLevelHardDescription": "በቅጽበት የድምጽ ጥሪዎች።",
     "tutorialSequenceTitlePlayLevels": "ደረጃ መምረጥ",
-    "tutorialPlayLevels": "ከፍተኛ የችግር ደረጃዎች ላይ ብዙ XP ያግኙ።"
+    "tutorialPlayLevels": "ከፍተኛ የችግር ደረጃዎች ላይ ብዙ XP ያግኙ።",
+    "proFeatureListening": "የማዳመጥ ልምምድ እና የአነባበብ መመሪያዎች",
+    "proFeatureSpeaking": "ትክክለኛ የንግግር ልምምድ",
+    "proFeatureVoiceCalls": "በቅጽበት የሚደረጉ የAI የድምጽ ጥሪዎች",
+    "proFeatureTranslationGrammar": "በይነተገናኝ ትርጉም እና ሰዋሰው እገዛ"
 }

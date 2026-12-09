@@ -3378,7 +3378,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-09 08:27:36.250926",
+    "@@last_modified": "2026-12-09 08:37:03.809899",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -9734,28 +9734,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Εργαλεία προφοράς",
-    "audioTranscription": "Αυτόματη μεταγραφή ήχου",
-    "visualLearnerSupport": "Υποστήριξη οπτικών μαθητών",
-    "instantWritingTranslation": "Άμεση μετάφραση γραπτού κειμένου",
     "personalizedPracticeExercises": "Προσωποποιημένες ασκήσεις πρακτικής",
     "vocabularyFlashcards": "Κάρτες λεξιλογίου",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10949,5 +10929,9 @@
     "playLevelMediumDescription": "Μηνύματα κειμένου και φωνής μόνο με βοήθεια λέξεων.",
     "playLevelHardDescription": "Φωνητικές κλήσεις σε πραγματικό χρόνο.",
     "tutorialSequenceTitlePlayLevels": "Επιλογή επιπέδου",
-    "tutorialPlayLevels": "Κερδίστε περισσότερους Πόντους Εμπειρίας σε υψηλότερα επίπεδα δυσκολίας."
+    "tutorialPlayLevels": "Κερδίστε περισσότερους Πόντους Εμπειρίας σε υψηλότερα επίπεδα δυσκολίας.",
+    "proFeatureListening": "Εξάσκηση ακρόασης και οδηγοί προφοράς",
+    "proFeatureSpeaking": "Πρακτική εξάσκηση αυθεντικής ομιλίας",
+    "proFeatureVoiceCalls": "Φωνητικές κλήσεις AI σε πραγματικό χρόνο",
+    "proFeatureTranslationGrammar": "Διαδραστική μετάφραση και βοήθεια γραμματικής"
 }

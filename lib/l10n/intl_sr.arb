@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 08:27:44.952059",
+    "@@last_modified": "2026-12-09 08:37:12.426040",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -9808,28 +9808,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Alati za izgovor",
-    "audioTranscription": "AI transkripcija zvuka",
-    "visualLearnerSupport": "Podrška za vizuelne učenike",
-    "instantWritingTranslation": "Instantna prevodna pisanja",
     "personalizedPracticeExercises": "Personalizovane vežbe",
     "vocabularyFlashcards": "Rečničke kartice",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -11023,5 +11003,9 @@
     "playLevelMediumDescription": "Tekstualne i glasovne poruke samo sa pomoći za reči.",
     "playLevelHardDescription": "Glasovni pozivi u realnom vremenu.",
     "tutorialSequenceTitlePlayLevels": "Odabir nivoa",
-    "tutorialPlayLevels": "Zaradite više XP-a na višim nivoima težine."
+    "tutorialPlayLevels": "Zaradite više XP-a na višim nivoima težine.",
+    "proFeatureListening": "Vežbe slušanja i vodiči za izgovor",
+    "proFeatureSpeaking": "Autentična vežba govora",
+    "proFeatureVoiceCalls": "AI glasovni pozivi u realnom vremenu",
+    "proFeatureTranslationGrammar": "Interaktivni prevod i pomoć pri gramatici"
 }

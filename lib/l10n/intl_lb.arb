@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-09 08:27:41.027973",
+    "@@last_modified": "2026-12-09 08:37:08.889760",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Iwwerpréiwen",
     "back": "Zréck",
     "viewCurrentOrFinished": "Aktuell oder fäerdeg ukucken",
-    "pronunciationTools": "Aussprooch-Tools",
-    "audioTranscription": "AI Audio-Transkriptioun",
-    "visualLearnerSupport": "Visuell Léierhëllef",
-    "instantWritingTranslation": "Direkt Schreif-Iwwersetzung",
     "personalizedPracticeExercises": "Personaliséiert Übungen",
     "vocabularyFlashcards": "Vokabulär-Flashkaarten",
     "welcomeToPangeaChat": "Wëllkomm bei Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Text- a Sproochnoriichte mat just Wuert-Hëllef.",
     "playLevelHardDescription": "Echtzäit Stëmmuriff.",
     "tutorialSequenceTitlePlayLevels": "En Niveau wielen",
-    "tutorialPlayLevels": "Verdéngs méi XP op méi héijen Schwieregkeetsgraden."
+    "tutorialPlayLevels": "Verdéngs méi XP op méi héijen Schwieregkeetsgraden.",
+    "proFeatureListening": "Nolauschterübungen an Aussproochguiden",
+    "proFeatureSpeaking": "Authentesch Schwätzübungen",
+    "proFeatureVoiceCalls": "Echtzäit AI Stëmmuriff",
+    "proFeatureTranslationGrammar": "Interaktiv Iwwersetzung a Grammatik Hëllef"
 }

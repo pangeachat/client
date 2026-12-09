@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-09 08:27:42.748381",
+    "@@last_modified": "2026-12-09 08:37:10.669051",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Gå gjennom",
     "back": "Tilbake",
     "viewCurrentOrFinished": "Vis nåværende eller fullførte",
-    "pronunciationTools": "Uttaleverktøy",
-    "audioTranscription": "AI-lydtranskripsjon",
-    "visualLearnerSupport": "Visuell læringsstøtte",
-    "instantWritingTranslation": "Øyeblikkelig skrivetranslasjon",
     "personalizedPracticeExercises": "Personlige øvelser",
     "vocabularyFlashcards": "Ordforråds-flashcards",
     "welcomeToPangeaChat": "Velkommen til Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Tekst- og talemeldinger med kun ordbokshjelp.",
     "playLevelHardDescription": "Sanntids taleanrop.",
     "tutorialSequenceTitlePlayLevels": "Velg nivå",
-    "tutorialPlayLevels": "Tjen mer XP på høyere vanskelighetsgrader."
+    "tutorialPlayLevels": "Tjen mer XP på høyere vanskelighetsgrader.",
+    "proFeatureListening": "Lytteøvelser og uttaleguider",
+    "proFeatureSpeaking": "Autentisk taleøvelse",
+    "proFeatureVoiceCalls": "AI-taleanrop i sanntid",
+    "proFeatureTranslationGrammar": "Interaktiv oversettelse og grammatikkhjelp"
 }

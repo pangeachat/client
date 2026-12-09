@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-09 08:27:47.138026",
+    "@@last_modified": "2026-12-09 08:37:15.054145",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Hlola kwakhona",
     "back": "Buyela umva",
     "viewCurrentOrFinished": "Jonga okwangoku okanye okugqityiweyo",
-    "pronunciationTools": "Izixhobo zokubiza amagama",
-    "audioTranscription": "Ukubhalwa kwelizwi yi-AI",
-    "visualLearnerSupport": "Inkxaso yomfundi obonayo",
-    "instantWritingTranslation": "Ukuguqulelwa okukhawulezileyo kokubhaliweyo",
     "personalizedPracticeExercises": "Izifundo zokuziqhelanisa ezenzelwe wena",
     "vocabularyFlashcards": "Amakhadi okukhumbula amagama",
     "welcomeToPangeaChat": "Wamkelekile kwiPangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Imibhalo kunye nemiyalezo yelizwi enoncedo lwamagama kuphela.",
     "playLevelHardDescription": "Iifowuni zezwi ngexesha lokwenyani.",
     "tutorialSequenceTitlePlayLevels": "Ukukhetha inqanaba",
-    "tutorialPlayLevels": "Fumana i-XP eninzi kumanqanaba aphezulu obunzima."
+    "tutorialPlayLevels": "Fumana i-XP eninzi kumanqanaba aphezulu obunzima.",
+    "proFeatureListening": "Ukuqhelisela ukuphulaphula kunye nezikhokelo zokubiza amagama",
+    "proFeatureSpeaking": "Ukuqhelisela ukuthetha okuyinyani",
+    "proFeatureVoiceCalls": "Iifowuni zezwi ze-AI ngexesha lokwenyani",
+    "proFeatureTranslationGrammar": "Ukuguqulela okusebenzisanayo kunye noncedo lwegrama"
 }

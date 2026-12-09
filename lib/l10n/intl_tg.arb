@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-09 08:27:46.421395",
+    "@@last_modified": "2026-12-09 08:37:13.780335",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Баррасӣ",
     "back": "Бозгашт",
     "viewCurrentOrFinished": "Ҷориро ё анҷомёфтаро дидан",
-    "pronunciationTools": "Асбобҳои талаффуз",
-    "audioTranscription": "Транскрипсияи аудиоии AI",
-    "visualLearnerSupport": "Дастгирии омӯзандагони визуалӣ",
-    "instantWritingTranslation": "Тарҷумаи фаврии хаттӣ",
     "personalizedPracticeExercises": "Машқҳои инфиродии амалӣ",
     "vocabularyFlashcards": "Флешкартҳои луғат",
     "welcomeToPangeaChat": "Хуш омадед ба Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Паёмҳои матнӣ ва овозӣ танҳо бо кӯмаки калимаҳо.",
     "playLevelHardDescription": "Зангҳои овозии воқеӣ.",
     "tutorialSequenceTitlePlayLevels": "Интихоби сатҳ",
-    "tutorialPlayLevels": "Дар сатҳҳои душвортар XP бештар ба даст оред."
+    "tutorialPlayLevels": "Дар сатҳҳои душвортар XP бештар ба даст оред.",
+    "proFeatureListening": "Машқи гӯш кардан ва дастурҳои талаффуз",
+    "proFeatureSpeaking": "Машқи аслии гуфтугӯ",
+    "proFeatureVoiceCalls": "Зангҳои овозии AI дар вақти воқеӣ",
+    "proFeatureTranslationGrammar": "Тарҷумаи интерактивӣ ва кӯмаки грамматикӣ"
 }

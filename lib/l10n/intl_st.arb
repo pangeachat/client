@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-09 08:27:45.472432",
+    "@@last_modified": "2026-12-09 08:37:13.493227",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Hlahloba",
     "back": "Morao",
     "viewCurrentOrFinished": "Sheba tse teng kapa tse felileng",
-    "pronunciationTools": "Lisebelisoa tsa ho bitsa mantsoe",
-    "audioTranscription": "Sengoloa sa molumo sa AI",
-    "visualLearnerSupport": "Tšehetso ea pono bakeng sa moithuti",
-    "instantWritingTranslation": "Phetolelo e potlakileng ea mongolo",
     "personalizedPracticeExercises": "Boikoetliso bo ikhethileng",
     "vocabularyFlashcards": "Likarata tsa mantsoe a macha",
     "welcomeToPangeaChat": "O amohelehile ho Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Melaetsa ea mongolo le ea lentsoe e nang le thuso ea mantsoe feela.",
     "playLevelHardDescription": "Mehala ea lentsoe ea nako ea sebele.",
     "tutorialSequenceTitlePlayLevels": "Ho khetha boemo",
-    "tutorialPlayLevels": "Fumana XP e ngata maemong a holimo a bothata."
+    "tutorialPlayLevels": "Fumana XP e ngata maemong a holimo a bothata.",
+    "proFeatureListening": "Boithuto ba ho mamela le tataiso ya ho bitsa mantswe",
+    "proFeatureSpeaking": "Boithuto ba nnete ba ho bua",
+    "proFeatureVoiceCalls": "Ditshebeletso tsa mohala tsa AI tsa nako ya nnete",
+    "proFeatureTranslationGrammar": "Phetolelo e kopanetsweng le thuso ya sebōpeho-puo"
 }

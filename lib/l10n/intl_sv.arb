@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 08:27:45.258373",
+    "@@last_modified": "2026-12-09 08:37:13.721917",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -9377,28 +9377,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Uttalsverktyg",
-    "audioTranscription": "AI ljudtranskription",
-    "visualLearnerSupport": "Stöd för visuella inlärare",
-    "instantWritingTranslation": "Omedelbar skrivöversättning",
     "personalizedPracticeExercises": "Personliga övningar",
     "vocabularyFlashcards": "Ordförråds flashcards",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10592,5 +10572,9 @@
     "playLevelMediumDescription": "Text- och röstmeddelanden med endast ordhjälp.",
     "playLevelHardDescription": "Röstsamtal i realtid.",
     "tutorialSequenceTitlePlayLevels": "Välja nivå",
-    "tutorialPlayLevels": "Tjäna mer XP på högre svårighetsnivåer."
+    "tutorialPlayLevels": "Tjäna mer XP på högre svårighetsnivåer.",
+    "proFeatureListening": "Lyssningsträning och uttalsguider",
+    "proFeatureSpeaking": "Autentisk talövning",
+    "proFeatureVoiceCalls": "AI-röstsamtal i realtid",
+    "proFeatureTranslationGrammar": "Interaktiv översättning och grammatikhjälp"
 }

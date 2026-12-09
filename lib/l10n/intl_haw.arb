@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-09 08:27:38.072156",
+    "@@last_modified": "2026-12-09 08:37:05.989393",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Nānā hou",
     "back": "I hope",
     "viewCurrentOrFinished": "Nānā i nā mea o kēia manawa a i ʻole nā mea i pau",
-    "pronunciationTools": "Nā mea hana puana",
-    "audioTranscription": "Palapala leo AI",
-    "visualLearnerSupport": "Kōkua ʻike maka no ka mea aʻo",
-    "instantWritingTranslation": "Unuhi kākau koke",
     "personalizedPracticeExercises": "Nā hoʻomaʻamaʻa pilikino",
     "vocabularyFlashcards": "Nā kāleka huaʻōlelo",
     "welcomeToPangeaChat": "Welina mai i Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Nā leka uila a me nā leka leo me ke kōkua huaʻōlelo wale nō.",
     "playLevelHardDescription": "Nā kelepona leo manawa maoli.",
     "tutorialSequenceTitlePlayLevels": "Ke koho ʻana i kahi pae",
-    "tutorialPlayLevels": "E loaʻa hou aku ka XP ma nā pae kiʻekiʻe o ka paʻakikī."
+    "tutorialPlayLevels": "E loaʻa hou aku ka XP ma nā pae kiʻekiʻe o ka paʻakikī.",
+    "proFeatureListening": "Hoʻomaʻamaʻa hoʻolohe a me nā alakaʻi puana ʻana",
+    "proFeatureSpeaking": "Hoʻomaʻamaʻa ʻōlelo maoli",
+    "proFeatureVoiceCalls": "Kelepona leo AI manawa maoli",
+    "proFeatureTranslationGrammar": "Unuhi launa pū a me ke kōkua kālaileo"
 }

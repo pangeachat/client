@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-09 08:27:39.093467",
+    "@@last_modified": "2026-12-09 08:37:07.106173",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -9628,28 +9628,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "発音ツール",
-    "audioTranscription": "AI音声転写",
-    "visualLearnerSupport": "視覚学習者サポート",
-    "instantWritingTranslation": "即時書き込み翻訳",
     "personalizedPracticeExercises": "パーソナライズされた練習問題",
     "vocabularyFlashcards": "語彙フラッシュカード",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10843,5 +10823,9 @@
     "playLevelMediumDescription": "単語のヘルプのみのテキストおよび音声メッセージ。",
     "playLevelHardDescription": "リアルタイム音声通話。",
     "tutorialSequenceTitlePlayLevels": "レベルの選択",
-    "tutorialPlayLevels": "難易度の高いレベルほど、より多くのXPを獲得できます。"
+    "tutorialPlayLevels": "難易度の高いレベルほど、より多くのXPを獲得できます。",
+    "proFeatureListening": "リスニング練習と発音ガイド",
+    "proFeatureSpeaking": "実践的なスピーキング練習",
+    "proFeatureVoiceCalls": "リアルタイムAI音声通話",
+    "proFeatureTranslationGrammar": "インタラクティブな翻訳と文法ヘルプ"
 }

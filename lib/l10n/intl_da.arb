@@ -1316,7 +1316,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-09 08:27:35.869486",
+    "@@last_modified": "2026-12-09 08:37:03.744993",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -9779,28 +9779,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Udtale værktøjer",
-    "audioTranscription": "AI lydtranskription",
-    "visualLearnerSupport": "Visuel læringsstøtte",
-    "instantWritingTranslation": "Øjeblikkelig skrivetranslation",
     "personalizedPracticeExercises": "Personlige øvelser",
     "vocabularyFlashcards": "Ordforråd flashcards",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10994,5 +10974,9 @@
     "playLevelMediumDescription": "Tekst- og talebeskeder med kun ordforklaring.",
     "playLevelHardDescription": "Realtids taleopkald.",
     "tutorialSequenceTitlePlayLevels": "Vælg et niveau",
-    "tutorialPlayLevels": "Optjen mere XP på højere sværhedsgrader."
+    "tutorialPlayLevels": "Optjen mere XP på højere sværhedsgrader.",
+    "proFeatureListening": "Lytteøvelser og udtalevejledninger",
+    "proFeatureSpeaking": "Autentisk taleøvelse",
+    "proFeatureVoiceCalls": "AI-stemmeopkald i realtid",
+    "proFeatureTranslationGrammar": "Interaktiv oversættelse og grammatikhjælp"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 08:27:35.961489",
+    "@@last_modified": "2026-12-09 08:37:03.957495",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -9804,28 +9804,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Prononcaj iloj",
-    "audioTranscription": "AI aŭdtranskribo",
-    "visualLearnerSupport": "Subteno por vizualaj lernantoj",
-    "instantWritingTranslation": "Instantan skriban tradukon",
     "personalizedPracticeExercises": "Personigitaj praktikaj ekzercoj",
     "vocabularyFlashcards": "Vortprovaj kartoj",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -11019,5 +10999,9 @@
     "playLevelMediumDescription": "Tekstaj kaj voĉaj mesaĝoj kun nur vorthelpo.",
     "playLevelHardDescription": "Realtempaj voĉvokoj.",
     "tutorialSequenceTitlePlayLevels": "Elekti nivelon",
-    "tutorialPlayLevels": "Gajnu pli da XP je pli altaj malfacilecniveloj."
+    "tutorialPlayLevels": "Gajnu pli da XP je pli altaj malfacilecniveloj.",
+    "proFeatureListening": "Aŭskultaj ekzercoj kaj prononcaj gvidiloj",
+    "proFeatureSpeaking": "Aŭtentika parolpraktiko",
+    "proFeatureVoiceCalls": "Realtempaj AI-voĉvokoj",
+    "proFeatureTranslationGrammar": "Interaga tradukado kaj gramatika helpo"
 }

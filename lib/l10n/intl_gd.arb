@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-09 08:27:37.821105",
+    "@@last_modified": "2026-12-09 08:37:05.911737",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Dèan lèirmheas",
     "back": "Air ais",
     "viewCurrentOrFinished": "Seall gnìomhach no crìochnaichte",
-    "pronunciationTools": "Innealan fuaimneachaidh",
-    "audioTranscription": "Tar-sgrìobhadh claisneachd AI",
-    "visualLearnerSupport": "Taic do luchd-ionnsachaidh lèirsinneach",
-    "instantWritingTranslation": "Eadar-theangachadh sgrìobhaidh sa bhad",
     "personalizedPracticeExercises": "Eacarsaichean cleachdaidh pearsanaichte",
     "vocabularyFlashcards": "Cairtean-dhealbh briathrachais",
     "welcomeToPangeaChat": "Fàilte gu Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Teachdaireachdan teacsa is guth le cuideachadh fhaclan a-mhàin.",
     "playLevelHardDescription": "Glaodhan guth fìor-ùine.",
     "tutorialSequenceTitlePlayLevels": "A' taghadh ìre",
-    "tutorialPlayLevels": "Cosnadh barrachd XP aig ìrean duilgheadas nas àirde."
+    "tutorialPlayLevels": "Cosnadh barrachd XP aig ìrean duilgheadas nas àirde.",
+    "proFeatureListening": "Cleachdadh èisteachd agus stiùiridhean fuaimneachaidh",
+    "proFeatureSpeaking": "Fìor chleachdadh labhairt",
+    "proFeatureVoiceCalls": "Glaodhan guth AI ann an àm fìor",
+    "proFeatureTranslationGrammar": "Eadar-theangachadh eadar-ghnìomhach agus cuideachadh gràmair"
 }

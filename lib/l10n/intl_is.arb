@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-09 08:27:39.058508",
+    "@@last_modified": "2026-12-09 08:37:07.430741",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Yfirlit",
     "back": "Til baka",
     "viewCurrentOrFinished": "Skoða núverandi eða lokið",
-    "pronunciationTools": "Framburðartól",
-    "audioTranscription": "AI hljóðritun",
-    "visualLearnerSupport": "Stuðningur fyrir sjónræna nemendur",
-    "instantWritingTranslation": "Augnabliksþýðing á texta",
     "personalizedPracticeExercises": "Sérsniðnar æfingar",
     "vocabularyFlashcards": "Orðaforða spjöld",
     "welcomeToPangeaChat": "Velkomin í Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Texta- og raddskilaboð með aðeins orðahjálp.",
     "playLevelHardDescription": "Rauntíma raddsamtöl.",
     "tutorialSequenceTitlePlayLevels": "Að velja erfiðleikastig",
-    "tutorialPlayLevels": "Fáðu meiri XP á hærri erfiðleikastigum."
+    "tutorialPlayLevels": "Fáðu meiri XP á hærri erfiðleikastigum.",
+    "proFeatureListening": "Hlustunaræfingar og framburðarleiðbeiningar",
+    "proFeatureSpeaking": "Raunverulegar talæfingar",
+    "proFeatureVoiceCalls": "Gervigreindarsímtöl í rauntíma",
+    "proFeatureTranslationGrammar": "Gagnvirk þýðingar- og málfræðihjálp"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-09 08:27:38.599050",
+    "@@last_modified": "2026-12-09 08:37:06.564272",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -8965,28 +8965,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Kiejtési eszközök",
-    "audioTranscription": "AI hangátírás",
-    "visualLearnerSupport": "Vizuális tanulók támogatása",
-    "instantWritingTranslation": "Azonnali írásbeli fordítás",
     "personalizedPracticeExercises": "Személyre szabott gyakorlófeladatok",
     "vocabularyFlashcards": "Szókincs flashcardok",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10180,5 +10160,9 @@
     "playLevelMediumDescription": "Szöveges és hangüzenetek csak szószintű segítséggel.",
     "playLevelHardDescription": "Valós idejű hanghívások.",
     "tutorialSequenceTitlePlayLevels": "Szintválasztás",
-    "tutorialPlayLevels": "Magasabb nehézségi szinteken több XP-t szerezhetsz."
+    "tutorialPlayLevels": "Magasabb nehézségi szinteken több XP-t szerezhetsz.",
+    "proFeatureListening": "Hallás utáni értés és kiejtési útmutatók",
+    "proFeatureSpeaking": "Hiteles beszédgyakorlat",
+    "proFeatureVoiceCalls": "Valós idejű AI hanghívások",
+    "proFeatureTranslationGrammar": "Interaktív fordítási és nyelvtani segítség"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-09 08:27:47.700742",
+    "@@last_modified": "2026-12-09 08:37:15.707238",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Buyekeza",
     "back": "Emuva",
     "viewCurrentOrFinished": "Buka okwamanje noma okuqediwe",
-    "pronunciationTools": "Amathuluzi okuphimisa",
-    "audioTranscription": "Ukuloba okulalelwayo kwe-AI",
-    "visualLearnerSupport": "Ukusekelwa komfundi obonayo",
-    "instantWritingTranslation": "Ukuhumusha okusheshayo kokubhala",
     "personalizedPracticeExercises": "Izivivinyo zokuzijwayeza ezenziwe zaba ngezakho",
     "vocabularyFlashcards": "Amakhadi okufunda amagama",
     "welcomeToPangeaChat": "Siyakwamukela ku-Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Imilayezo ebhaliwe neyezwi enosizo lwamagama kuphela.",
     "playLevelHardDescription": "Izingcingo zezwi zesikhathi sangempela.",
     "tutorialSequenceTitlePlayLevels": "Ukukhetha izinga",
-    "tutorialPlayLevels": "Thola i-XP eningi emazingeni aphezulu obunzima."
+    "tutorialPlayLevels": "Thola i-XP eningi emazingeni aphezulu obunzima.",
+    "proFeatureListening": "Ukuzijwayeza ukulalela kanye nemihlahlandlela yokubiza amagama",
+    "proFeatureSpeaking": "Ukuzijwayeza ukukhuluma kwangempela",
+    "proFeatureVoiceCalls": "Izingcingo zezwi ze-AI zesikhathi sangempela",
+    "proFeatureTranslationGrammar": "Ukuhumusha okusebenzisanayo nosizo lolimi"
 }

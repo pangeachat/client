@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 08:27:47.552064",
+    "@@last_modified": "2026-12-09 08:37:15.077620",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -8968,28 +8968,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "發音工具",
-    "audioTranscription": "AI 音頻轉錄",
-    "visualLearnerSupport": "視覺學習者支持",
-    "instantWritingTranslation": "即時寫作翻譯",
     "personalizedPracticeExercises": "個性化練習題",
     "vocabularyFlashcards": "詞彙閃卡",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10183,5 +10163,9 @@
     "playLevelMediumDescription": "附帶單字輔助的文字和語音訊息。",
     "playLevelHardDescription": "即時語音通話。",
     "tutorialSequenceTitlePlayLevels": "選擇等級",
-    "tutorialPlayLevels": "難度越高，獲得的經驗值越多。"
+    "tutorialPlayLevels": "難度越高，獲得的經驗值越多。",
+    "proFeatureListening": "聽力練習與發音指南",
+    "proFeatureSpeaking": "道地的口說練習",
+    "proFeatureVoiceCalls": "即時 AI 語音通話",
+    "proFeatureTranslationGrammar": "互動式翻譯與文法協助"
 }

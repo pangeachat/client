@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-09 08:27:46.326840",
+    "@@last_modified": "2026-12-09 08:37:13.610299",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -9160,28 +9160,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Telaffuz araçları",
-    "audioTranscription": "Yapay zeka ses transkripsiyonu",
-    "visualLearnerSupport": "Görsel öğrenici desteği",
-    "instantWritingTranslation": "Anlık yazılı çeviri",
     "personalizedPracticeExercises": "Kişiselleştirilmiş pratik egzersizler",
     "vocabularyFlashcards": "Kelime kartları",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10375,5 +10355,9 @@
     "playLevelMediumDescription": "Yalnızca kelime yardımı içeren yazılı ve sesli mesajlar.",
     "playLevelHardDescription": "Gerçek zamanlı sesli aramalar.",
     "tutorialSequenceTitlePlayLevels": "Seviye seçimi",
-    "tutorialPlayLevels": "Daha yüksek zorluk seviyelerinde daha fazla XP kazanın."
+    "tutorialPlayLevels": "Daha yüksek zorluk seviyelerinde daha fazla XP kazanın.",
+    "proFeatureListening": "Dinleme alıştırması ve telaffuz rehberleri",
+    "proFeatureSpeaking": "Otantik konuşma pratiği",
+    "proFeatureVoiceCalls": "Gerçek zamanlı yapay zeka sesli aramaları",
+    "proFeatureTranslationGrammar": "Etkileşimli çeviri ve dil bilgisi yardımı"
 }

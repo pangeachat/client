@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-09 08:27:45.539831",
+    "@@last_modified": "2026-12-09 08:37:12.961750",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Tilik deui",
     "back": "Balik",
     "viewCurrentOrFinished": "Témbongkeun nu ayeuna atanapi nu réngsé",
-    "pronunciationTools": "Parabot ngucapkeun",
-    "audioTranscription": "Transkripsi audio AI",
-    "visualLearnerSupport": "Dukungan diajar visual",
-    "instantWritingTranslation": "Tarjamahan tulisan instan",
     "personalizedPracticeExercises": "Latihan prakték pribadi",
     "vocabularyFlashcards": "Kartu flash kosakata",
     "welcomeToPangeaChat": "Wilujeng sumping di Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Pesen téks jeung sora kalawan bantuan kecap wungkul.",
     "playLevelHardDescription": "Telepon sora sacara langsung.",
     "tutorialSequenceTitlePlayLevels": "Milih tingkat",
-    "tutorialPlayLevels": "Meunangkeun XP leuwih loba dina tingkat kasusah nu leuwih luhur."
+    "tutorialPlayLevels": "Meunangkeun XP leuwih loba dina tingkat kasusah nu leuwih luhur.",
+    "proFeatureListening": "Latihan ngupingkeun sareng panduan ngucapkeun",
+    "proFeatureSpeaking": "Latihan nyarios otentik",
+    "proFeatureVoiceCalls": "Telepon sora AI sacara real-time",
+    "proFeatureTranslationGrammar": "Tarjamahan interaktif sareng bantosan tata basa"
 }

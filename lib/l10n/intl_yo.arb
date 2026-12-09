@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-09 08:27:47.799758",
+    "@@last_modified": "2026-12-09 08:37:15.174488",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Ṣàyẹ̀wò",
     "back": "Padà",
     "viewCurrentOrFinished": "Wo èyí tó wà lọ́wọ́ tàbí èyí tó ti parí",
-    "pronunciationTools": "Àwọn ohun èlò pípè",
-    "audioTranscription": "Ìṣàkọsílẹ̀ ohùn AI",
-    "visualLearnerSupport": "Ìtìlẹ́yìn akẹ́kọ̀ọ́ tó máa ń fi ojú ríran kọ́",
-    "instantWritingTranslation": "Ìtumọ̀ ìkọ̀wé lẹ́sẹ̀kẹsẹ̀",
     "personalizedPracticeExercises": "Àwọn ìdánilẹ́kọ̀ọ́ ìdánilẹ́kọ̀ọ́ ti ara ẹni",
     "vocabularyFlashcards": "Àwọn kaadi ọ̀rọ̀-ìtumọ̀",
     "welcomeToPangeaChat": "Ẹ kú àbọ̀ sí Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Àwọn ọ̀rọ̀ àti ìránṣẹ́ ohùn pẹ̀lú ìrànlọ́wọ́ ọ̀rọ̀ nìkan.",
     "playLevelHardDescription": "Àwọn ìpe ohùn ní àkókò gidi.",
     "tutorialSequenceTitlePlayLevels": "Yíyan ìpele kan",
-    "tutorialPlayLevels": "Jẹ́ kí o jèrè XP púpọ̀ síi ní àwọn ìpele ìṣòro tó ga julọ."
+    "tutorialPlayLevels": "Jẹ́ kí o jèrè XP púpọ̀ síi ní àwọn ìpele ìṣòro tó ga julọ.",
+    "proFeatureListening": "Ìṣe ìgbọ́ràn àti àwọn ìtọ́sọ̀nà pípè",
+    "proFeatureSpeaking": "Ìṣe sísọ̀rọ̀ gidi",
+    "proFeatureVoiceCalls": "Àwọn ìpe ohùn AI ní àkókò gidi",
+    "proFeatureTranslationGrammar": "Ìtumọ̀ ìbáṣepọ̀ àti ìrànlọ́wọ́ gírámà"
 }

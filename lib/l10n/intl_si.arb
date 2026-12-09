@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-09 08:27:44.776058",
+    "@@last_modified": "2026-12-09 08:37:12.362104",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "සමාලෝචනය",
     "back": "ආපසු",
     "viewCurrentOrFinished": "වත්මන් හෝ අවසන් කළ දේ බලන්න",
-    "pronunciationTools": "උච්චාරණ මෙවලම්",
-    "audioTranscription": "AI ශ්‍රව්‍ය පිටපත් කිරීම",
-    "visualLearnerSupport": "දෘශ්‍ය ඉගෙනුම්කරු සහාය",
-    "instantWritingTranslation": "ක්ෂණික ලිවීමේ පරිවර්තනය",
     "personalizedPracticeExercises": "පුද්ගලීකරණය කළ පුහුණු අභ්‍යාස",
     "vocabularyFlashcards": "වචන මාලා ෆ්ලෑෂ් කාඩ්පත්",
     "welcomeToPangeaChat": "Pangea Chat වෙත සාදරයෙන් පිළිගනිමු",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "වචන ආධාර පමණක් සහිතව කෙටි පණිවිඩ සහ හඬ පණිවිඩ.",
     "playLevelHardDescription": "තත්‍ය කාලීන හඬ ඇමතුම්.",
     "tutorialSequenceTitlePlayLevels": "මට්ටමක් තෝරාගැනීම",
-    "tutorialPlayLevels": "ඉහළ දුෂ්කරතා මට්ටම්වලදී වැඩි XP උපයන්න."
+    "tutorialPlayLevels": "ඉහළ දුෂ්කරතා මට්ටම්වලදී වැඩි XP උපයන්න.",
+    "proFeatureListening": "සවන් දීමේ පුහුණුව සහ උච්චාරණ මාර්ගෝපදේශ",
+    "proFeatureSpeaking": "සත්‍ය කථන පුහුණුව",
+    "proFeatureVoiceCalls": "තත්‍ය කාලීන AI හඬ ඇමතුම්",
+    "proFeatureTranslationGrammar": "අන්තර්ක්‍රියාකාරී පරිවර්තන සහ ව්‍යාකරණ උපකාර"
 }

@@ -3517,7 +3517,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-09 08:27:34.866829",
+    "@@last_modified": "2026-12-09 08:37:02.547995",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -8876,28 +8876,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Інструменты вымаўлення",
-    "audioTranscription": "Аўдыё транскрыпцыя AI",
-    "visualLearnerSupport": "Падтрымка візуальных вучняў",
-    "instantWritingTranslation": "Мгненная пераклад пісьма",
     "personalizedPracticeExercises": "Персаналізаваныя практыкаванні",
     "vocabularyFlashcards": "Слоўнікавыя карткі",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10091,5 +10071,9 @@
     "playLevelMediumDescription": "Тэкставыя і галасавыя паведамленні толькі з дапамогай са словамі.",
     "playLevelHardDescription": "Галасавыя выклікі ў рэжыме рэальнага часу.",
     "tutorialSequenceTitlePlayLevels": "Выбар узроўню",
-    "tutorialPlayLevels": "Зарабляйце больш XP на больш высокіх узроўнях складанасці."
+    "tutorialPlayLevels": "Зарабляйце больш XP на больш высокіх узроўнях складанасці.",
+    "proFeatureListening": "Практыкаванне аўдзіравання і кіраўніцтва па вымаўленні",
+    "proFeatureSpeaking": "Аўтэнтычная практыка маўлення",
+    "proFeatureVoiceCalls": "Галасавыя выклікі AI у рэжыме рэальнага часу",
+    "proFeatureTranslationGrammar": "Інтэрактыўны пераклад і дапамога па граматыцы"
 }

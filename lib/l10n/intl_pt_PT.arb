@@ -2541,7 +2541,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-09 08:27:43.685837",
+    "@@last_modified": "2026-12-09 08:37:11.309353",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9776,28 +9776,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Ferramentas de pronúncia",
-    "audioTranscription": "Transcrição de áudio com IA",
-    "visualLearnerSupport": "Apoio a aprendizes visuais",
-    "instantWritingTranslation": "Tradução instantânea de escrita",
     "personalizedPracticeExercises": "Exercícios de prática personalizados",
     "vocabularyFlashcards": "Flashcards de vocabulário",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10991,5 +10971,9 @@
     "playLevelMediumDescription": "Mensagens de texto e voz apenas com ajuda de vocabulário.",
     "playLevelHardDescription": "Chamadas de voz em tempo real.",
     "tutorialSequenceTitlePlayLevels": "Escolher um nível",
-    "tutorialPlayLevels": "Ganhe mais XP em níveis de dificuldade mais altos."
+    "tutorialPlayLevels": "Ganhe mais XP em níveis de dificuldade mais altos.",
+    "proFeatureListening": "Prática de escuta e guias de pronúncia",
+    "proFeatureSpeaking": "Prática de conversação autêntica",
+    "proFeatureVoiceCalls": "Chamadas de voz com IA em tempo real",
+    "proFeatureTranslationGrammar": "Tradução interativa e ajuda gramatical"
 }

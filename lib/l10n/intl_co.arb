@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-09 08:27:35.766862",
+    "@@last_modified": "2026-12-09 08:37:03.825481",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Rivede",
     "back": "Daretu",
     "viewCurrentOrFinished": "Vede l'attività in corsu o compie",
-    "pronunciationTools": "Strumenti di pronunzia",
-    "audioTranscription": "Trascrizzione audio per IA",
-    "visualLearnerSupport": "Sustegnu visuale à l'amparera",
-    "instantWritingTranslation": "Traduzzione scritta istantanea",
     "personalizedPracticeExercises": "Esercizii pratichi persunalizati",
     "vocabularyFlashcards": "Schede di vucabulariu",
     "welcomeToPangeaChat": "Benvenutu in Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Missaghji di testu è vucali solu cù aiutu di parolle.",
     "playLevelHardDescription": "Chjamate vucali in tempu reale.",
     "tutorialSequenceTitlePlayLevels": "Sceglie un livellu",
-    "tutorialPlayLevels": "Guadagnate più XP à livelli di difficultà più alti."
+    "tutorialPlayLevels": "Guadagnate più XP à livelli di difficultà più alti.",
+    "proFeatureListening": "Pratica d'ascoltu è guide di prununcia",
+    "proFeatureSpeaking": "Pratica di parlà autentica",
+    "proFeatureVoiceCalls": "Chjamate vocali AI in tempu reale",
+    "proFeatureTranslationGrammar": "Traduzzione interattiva è aiutu grammaticale"
 }

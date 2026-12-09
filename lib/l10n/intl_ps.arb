@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-09 08:27:43.609202",
+    "@@last_modified": "2026-12-09 08:37:11.398075",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "بیا کتنه",
     "back": "شاته",
     "viewCurrentOrFinished": "اوسني یا بشپړ شوي وګورئ",
-    "pronunciationTools": "د تلفظ وسایل",
-    "audioTranscription": "د AI آډیو لیکنه",
-    "visualLearnerSupport": "د بصري زده کونکي ملاتړ",
-    "instantWritingTranslation": "د فوري لیکلو ژباړه",
     "personalizedPracticeExercises": "شخصي تمرینونه",
     "vocabularyFlashcards": "د لغتونو فلش کارډونه",
     "welcomeToPangeaChat": "پنګیا چټ ته ښه راغلاست",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "متني او غږیز پیغامونه یوازې د کلمو مرستې سره.",
     "playLevelHardDescription": "په ریښتیني وخت کې غږیزې اړیکې.",
     "tutorialSequenceTitlePlayLevels": "د کچې انتخاب",
-    "tutorialPlayLevels": "په لوړو کچو کې ډیر XP ترلاسه کړئ."
+    "tutorialPlayLevels": "په لوړو کچو کې ډیر XP ترلاسه کړئ.",
+    "proFeatureListening": "د اوریدلو تمرین او د تلفظ لارښود",
+    "proFeatureSpeaking": "د خبرو کولو ریښتینی تمرین",
+    "proFeatureVoiceCalls": "د AI ریښتیني وخت غږیز زنګونه",
+    "proFeatureTranslationGrammar": "متقابل ژباړه او ګرامر مرسته"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-09 08:27:42.503267",
+    "@@last_modified": "2026-12-09 08:37:09.716731",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Semak",
     "back": "Kembali",
     "viewCurrentOrFinished": "Lihat semasa atau selesai",
-    "pronunciationTools": "Alat sebutan",
-    "audioTranscription": "Transkripsi audio AI",
-    "visualLearnerSupport": "Sokongan pelajar visual",
-    "instantWritingTranslation": "Terjemahan tulisan segera",
     "personalizedPracticeExercises": "Latihan amali yang diperibadikan",
     "vocabularyFlashcards": "Kad imbas kosa kata",
     "welcomeToPangeaChat": "Selamat datang ke Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Mesej teks dan suara dengan bantuan perkataan sahaja.",
     "playLevelHardDescription": "Panggilan suara masa nyata.",
     "tutorialSequenceTitlePlayLevels": "Memilih tahap",
-    "tutorialPlayLevels": "Dapatkan lebih banyak XP pada tahap kesukaran yang lebih tinggi."
+    "tutorialPlayLevels": "Dapatkan lebih banyak XP pada tahap kesukaran yang lebih tinggi.",
+    "proFeatureListening": "Latihan mendengar dan panduan sebutan",
+    "proFeatureSpeaking": "Latihan pertuturan tulen",
+    "proFeatureVoiceCalls": "Panggilan suara AI masa nyata",
+    "proFeatureTranslationGrammar": "Terjemahan interaktif dan bantuan tatabahasa"
 }

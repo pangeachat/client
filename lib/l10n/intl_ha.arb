@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-09 08:27:37.944562",
+    "@@last_modified": "2026-12-09 08:37:05.609591",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Dubawa",
     "back": "Baya",
     "viewCurrentOrFinished": "Duba na yanzu ko wanda aka gama",
-    "pronunciationTools": "Kayan aikin furuci",
-    "audioTranscription": "Rubutun sauti na AI",
-    "visualLearnerSupport": "Taimakon gani ga mai koyo",
-    "instantWritingTranslation": "Fassarar rubutu nan take",
     "personalizedPracticeExercises": "Atisayen gwaji na keɓaɓɓu",
     "vocabularyFlashcards": "Katin kalmomi",
     "welcomeToPangeaChat": "Barka da zuwa Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Saƙonnin rubutu da murya tare da taimakon kalmomi kawai.",
     "playLevelHardDescription": "Kiran murya kai tsaye.",
     "tutorialSequenceTitlePlayLevels": "Zaɓin mataki",
-    "tutorialPlayLevels": "Samu ƙarin XP a manyan matakan wahala."
+    "tutorialPlayLevels": "Samu ƙarin XP a manyan matakan wahala.",
+    "proFeatureListening": "Aikin sauraro da jagororin furta kalmomi",
+    "proFeatureSpeaking": "Aikin magana na gaske",
+    "proFeatureVoiceCalls": "Kiran murya na AI kai tsaye",
+    "proFeatureTranslationGrammar": "Fassarar mu'amala da taimakon nahawu"
 }

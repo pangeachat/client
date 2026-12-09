@@ -2062,7 +2062,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-09 08:27:36.784459",
+    "@@last_modified": "2026-12-09 08:37:04.604773",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -9719,28 +9719,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Mga kasangkapan sa pagbigkas",
-    "audioTranscription": "AI na transkripsyon ng audio",
-    "visualLearnerSupport": "Suporta para sa mga visual na mag-aaral",
-    "instantWritingTranslation": "Agad na pagsasalin ng pagsusulat",
     "personalizedPracticeExercises": "Naka-personalize na mga ehersisyo sa pagsasanay",
     "vocabularyFlashcards": "Mga flashcard ng bokabularyo",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10934,5 +10914,9 @@
     "playLevelMediumDescription": "Mga text at voice message na may tulong lang sa salita.",
     "playLevelHardDescription": "Realtime na voice call.",
     "tutorialSequenceTitlePlayLevels": "Pagpili ng level",
-    "tutorialPlayLevels": "Makakuha ng mas maraming XP sa mas matataas na antas ng kahirapan."
+    "tutorialPlayLevels": "Makakuha ng mas maraming XP sa mas matataas na antas ng kahirapan.",
+    "proFeatureListening": "Pagsasanay sa pakikinig at gabay sa pagbigkas",
+    "proFeatureSpeaking": "Tunay na pagsasanay sa pagsasalita",
+    "proFeatureVoiceCalls": "Mga tawag gamit ang AI sa real-time",
+    "proFeatureTranslationGrammar": "Interactive na pagsasalin at tulong sa grammar"
 }

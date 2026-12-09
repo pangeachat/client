@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-09 08:27:42.045304",
+    "@@last_modified": "2026-12-09 08:37:09.610619",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "पुनरावलोकन करा",
     "back": "मागे",
     "viewCurrentOrFinished": "सध्याचे किंवा पूर्ण झालेले पहा",
-    "pronunciationTools": "उच्चार साधने",
-    "audioTranscription": "AI ऑडिओ ट्रान्सक्रिप्शन",
-    "visualLearnerSupport": "व्हिज्युअल शिकणाऱ्यांसाठी समर्थन",
-    "instantWritingTranslation": "झटपट लेखन भाषांतर",
     "personalizedPracticeExercises": "वैयक्तिकृत सराव व्यायाम",
     "vocabularyFlashcards": "शब्दसंग्रह फ्लॅशकार्ड्स",
     "welcomeToPangeaChat": "पँजिया चॅटमध्ये आपले स्वागत आहे",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "केवळ शब्द मदतीसह मजकूर आणि व्हॉइस संदेश.",
     "playLevelHardDescription": "रिअलटाइम व्हॉइस कॉल.",
     "tutorialSequenceTitlePlayLevels": "एक स्तर निवडत आहे",
-    "tutorialPlayLevels": "उच्च स्तरांवर अधिक XP मिळवा."
+    "tutorialPlayLevels": "उच्च स्तरांवर अधिक XP मिळवा.",
+    "proFeatureListening": "ऐकण्याचा सराव आणि उच्चार मार्गदर्शक",
+    "proFeatureSpeaking": "वास्तविक बोलण्याचा सराव",
+    "proFeatureVoiceCalls": "रिअलटाइम एआय व्हॉइस कॉल",
+    "proFeatureTranslationGrammar": "परस्परसंवादी भाषांतर आणि व्याकरण मदत"
 }

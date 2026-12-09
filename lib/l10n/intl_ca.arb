@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 08:27:35.672513",
+    "@@last_modified": "2026-12-09 08:37:03.057044",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -8989,28 +8989,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Eines de pronunciació",
-    "audioTranscription": "Transcripció d'àudio AI",
-    "visualLearnerSupport": "Suport per a aprenents visuals",
-    "instantWritingTranslation": "Traducció instantània de textos",
     "personalizedPracticeExercises": "Exercicis de pràctica personalitzats",
     "vocabularyFlashcards": "Targetes de vocabulari",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10204,5 +10184,9 @@
     "playLevelMediumDescription": "Missatges de text i de veu només amb ajuda amb paraules.",
     "playLevelHardDescription": "Trucades de veu en temps real.",
     "tutorialSequenceTitlePlayLevels": "Escollir un nivell",
-    "tutorialPlayLevels": "Guanya més XP en nivells de dificultat més alts."
+    "tutorialPlayLevels": "Guanya més XP en nivells de dificultat més alts.",
+    "proFeatureListening": "Pràctica d'escolta i guies de pronunciació",
+    "proFeatureSpeaking": "Pràctica de conversa autèntica",
+    "proFeatureVoiceCalls": "Trucades de veu amb IA en temps real",
+    "proFeatureTranslationGrammar": "Traducció interactiva i ajuda gramatical"
 }

@@ -1306,7 +1306,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-12-09 08:27:45.805144",
+    "@@last_modified": "2026-12-09 08:37:13.691246",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -9809,28 +9809,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "ఉచ్చారణ సాధనాలు",
-    "audioTranscription": "ఏఐ ఆడియో ట్రాన్స్క్రిప్షన్",
-    "visualLearnerSupport": "దృశ్య విద్యార్థి మద్దతు",
-    "instantWritingTranslation": "తక్షణ రచన అనువాదం",
     "personalizedPracticeExercises": "వ్యక్తిగత ప్రాక్టీస్ వ్యాయామాలు",
     "vocabularyFlashcards": "పదకోశ ఫ్లాష్‌కార్డులు",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -11024,5 +11004,9 @@
     "playLevelMediumDescription": "పద సహాయంతో కూడిన వచన మరియు వాయిస్ సందేశాలు.",
     "playLevelHardDescription": "రియల్‌టైమ్ వాయిస్ కాల్స్.",
     "tutorialSequenceTitlePlayLevels": "స్థాయిని ఎంచుకోవడం",
-    "tutorialPlayLevels": "అధిక కష్టతరమైన స్థాయిలలో ఎక్కువ XPని సంపాదించండి."
+    "tutorialPlayLevels": "అధిక కష్టతరమైన స్థాయిలలో ఎక్కువ XPని సంపాదించండి.",
+    "proFeatureListening": "వినడం ప్రాక్టీస్ మరియు ఉచ్చారణ గైడ్‌లు",
+    "proFeatureSpeaking": "ప్రామాణికమైన మాట్లాడే ప్రాక్టీస్",
+    "proFeatureVoiceCalls": "రియల్‌టైమ్ AI వాయిస్ కాల్స్",
+    "proFeatureTranslationGrammar": "ఇంటరాక్టివ్ అనువాదం మరియు వ్యాకరణ సహాయం"
 }

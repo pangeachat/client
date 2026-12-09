@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-09 08:27:46.166226",
+    "@@last_modified": "2026-12-09 08:37:14.110163",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -8862,28 +8862,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Інструменти вимови",
-    "audioTranscription": "AI транскрипція аудіо",
-    "visualLearnerSupport": "Підтримка візуальних учнів",
-    "instantWritingTranslation": "Миттєвий переклад письма",
     "personalizedPracticeExercises": "Персоналізовані практичні вправи",
     "vocabularyFlashcards": "Флеш-картки з словниковим запасом",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10077,5 +10057,9 @@
     "playLevelMediumDescription": "Текстові та голосові повідомлення лише з допомогою зі словами.",
     "playLevelHardDescription": "Голосові дзвінки в реальному часі.",
     "tutorialSequenceTitlePlayLevels": "Вибір рівня",
-    "tutorialPlayLevels": "Заробляйте більше XP на вищих рівнях складності."
+    "tutorialPlayLevels": "Заробляйте більше XP на вищих рівнях складності.",
+    "proFeatureListening": "Практика аудіювання та посібники з вимови",
+    "proFeatureSpeaking": "Справжня розмовна практика",
+    "proFeatureVoiceCalls": "Голосові дзвінки зі ШІ в реальному часі",
+    "proFeatureTranslationGrammar": "Інтерактивний переклад та допомога з граматикою"
 }

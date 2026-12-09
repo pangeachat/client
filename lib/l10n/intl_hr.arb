@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-09 08:27:38.240861",
+    "@@last_modified": "2026-12-09 08:37:05.824975",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -9295,28 +9295,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Alati za izgovor",
-    "audioTranscription": "AI transkripcija zvuka",
-    "visualLearnerSupport": "Podrška za vizualne učenike",
-    "instantWritingTranslation": "Instantna prijevod pisanja",
     "personalizedPracticeExercises": "Personalizirane vježbe",
     "vocabularyFlashcards": "Rječničke kartice",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10510,5 +10490,9 @@
     "playLevelMediumDescription": "Tekstualne i glasovne poruke samo s pomoći za riječi.",
     "playLevelHardDescription": "Glasovni pozivi u stvarnom vremenu.",
     "tutorialSequenceTitlePlayLevels": "Odabir razine",
-    "tutorialPlayLevels": "Zaradite više XP-a na višim razinama težine."
+    "tutorialPlayLevels": "Zaradite više XP-a na višim razinama težine.",
+    "proFeatureListening": "Vježba slušanja i vodiči za izgovor",
+    "proFeatureSpeaking": "Autentična vježba govora",
+    "proFeatureVoiceCalls": "Glasovni pozivi s umjetnom inteligencijom u stvarnom vremenu",
+    "proFeatureTranslationGrammar": "Interaktivni prijevod i pomoć s gramatikom"
 }

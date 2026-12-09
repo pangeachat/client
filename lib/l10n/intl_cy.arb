@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-09 08:27:35.980477",
+    "@@last_modified": "2026-12-09 08:37:03.949121",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Adolygu",
     "back": "Yn ôl",
     "viewCurrentOrFinished": "Gweld rhai cyfredol neu wedi'u gorffen",
-    "pronunciationTools": "Offer ynganu",
-    "audioTranscription": "Trawsgrifio sain AI",
-    "visualLearnerSupport": "Cefnogaeth i ddysgwyr gweledol",
-    "instantWritingTranslation": "Cyfieithu ysgrifennu ar unwaith",
     "personalizedPracticeExercises": "Ymarferion ymarfer personol",
     "vocabularyFlashcards": "Cardiau fflach geirfa",
     "welcomeToPangeaChat": "Croeso i Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Negeseuon testun a llais gyda chymorth geiriau yn unig.",
     "playLevelHardDescription": "Galwadau llais amser real.",
     "tutorialSequenceTitlePlayLevels": "Dewis lefel",
-    "tutorialPlayLevels": "Ennill mwy o XP ar lefelau anawsterau uwch."
+    "tutorialPlayLevels": "Ennill mwy o XP ar lefelau anawsterau uwch.",
+    "proFeatureListening": "Ymarfer gwrando a chanllawiau ynganu",
+    "proFeatureSpeaking": "Ymarfer siarad dilys",
+    "proFeatureVoiceCalls": "Galwadau llais AI amser real",
+    "proFeatureTranslationGrammar": "Cyfieithu rhyngweithiol a chymorth gramadeg"
 }

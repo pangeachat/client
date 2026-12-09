@@ -3532,7 +3532,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-09 08:27:37.567565",
+    "@@last_modified": "2026-12-09 08:37:05.015171",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -8873,28 +8873,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Uirlisí fuaime",
-    "audioTranscription": "Trascríobhadh fuaime AI",
-    "visualLearnerSupport": "Tacaíocht do learners amhairc",
-    "instantWritingTranslation": "Aistriúchán scríbhneoireachta láithreach",
     "personalizedPracticeExercises": "Cleachtaí cleachtais pearsanta",
     "vocabularyFlashcards": "Cártaí cuimhneachta foclóra",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10088,5 +10068,9 @@
     "playLevelMediumDescription": "Teachtaireachtaí téacs agus guth le cabhair focal amháin.",
     "playLevelHardDescription": "Glaonna gutha fíor-ama.",
     "tutorialSequenceTitlePlayLevels": "Leibhéal a roghnú",
-    "tutorialPlayLevels": "Tuilleamh níos mó XP ag leibhéil deacrachta níos airde."
+    "tutorialPlayLevels": "Tuilleamh níos mó XP ag leibhéil deacrachta níos airde.",
+    "proFeatureListening": "Cleachtadh éisteachta agus treoracha fuaimnithe",
+    "proFeatureSpeaking": "Cleachtadh cainte barántúil",
+    "proFeatureVoiceCalls": "Glaonna gutha AI fíor-ama",
+    "proFeatureTranslationGrammar": "Aistriúchán idirghníomhach agus cabhair ghramadaí"
 }

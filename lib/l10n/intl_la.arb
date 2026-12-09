@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-09 08:27:40.297555",
+    "@@last_modified": "2026-12-09 08:37:08.565136",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Recense",
     "back": "Redi",
     "viewCurrentOrFinished": "Vide praesentia aut perfecta",
-    "pronunciationTools": "Instrumenta pronuntiatus",
-    "audioTranscription": "Transscriptio soni per IA",
-    "visualLearnerSupport": "Auxilium visuale discenti",
-    "instantWritingTranslation": "Translatio scripti momentanea",
     "personalizedPracticeExercises": "Exercitationes propriae",
     "vocabularyFlashcards": "Chartulae vocabulorum",
     "welcomeToPangeaChat": "Gratus in Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Nuntii textus et vocis cum auxilio verborum tantum.",
     "playLevelHardDescription": "Voces in tempore reali.",
     "tutorialSequenceTitlePlayLevels": "Gradum eligere",
-    "tutorialPlayLevels": "Plus XP merere in gradibus difficultatis altioribus."
+    "tutorialPlayLevels": "Plus XP merere in gradibus difficultatis altioribus.",
+    "proFeatureListening": "Exercitatio audiendi et duces pronuntiationis",
+    "proFeatureSpeaking": "Exercitatio loquendi vera",
+    "proFeatureVoiceCalls": "Voces AI in tempore reali",
+    "proFeatureTranslationGrammar": "Interpres interactivus et auxilium grammaticae"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-09 08:27:40.502546",
+    "@@last_modified": "2026-12-09 08:37:08.527628",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Кайталоо",
     "back": "Артка",
     "viewCurrentOrFinished": "Учурдагы же аяктаганды көрүү",
-    "pronunciationTools": "Айтылыш куралдары",
-    "audioTranscription": "Жасалма интеллекттин аудио транскрипциясы",
-    "visualLearnerSupport": "Визуалдык окуучуну колдоо",
-    "instantWritingTranslation": "Тез жазуу котормосу",
     "personalizedPracticeExercises": "Жекелештирилген практикалык көнүгүүлөр",
     "vocabularyFlashcards": "Сөздүк флешкарталары",
     "welcomeToPangeaChat": "Pangea Chat'ка кош келиңиз",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Жөн гана сөз жардамы менен тексттик жана үн билдирүүлөрү.",
     "playLevelHardDescription": "Реалдуу убакыттагы үн чалуулар.",
     "tutorialSequenceTitlePlayLevels": "Деңгээл тандоо",
-    "tutorialPlayLevels": "Кыйынчылыктын жогорку деңгээлдеринде көбүрөөк XP табыңыз."
+    "tutorialPlayLevels": "Кыйынчылыктын жогорку деңгээлдеринде көбүрөөк XP табыңыз.",
+    "proFeatureListening": "Угуу практикасы жана айтылыш боюнча көрсөтмөлөр",
+    "proFeatureSpeaking": "Чыныгы сүйлөө практикасы",
+    "proFeatureVoiceCalls": "Реалдуу убакыттагы AI үн чалуулары",
+    "proFeatureTranslationGrammar": "Интерактивдүү котормо жана грамматикалык жардам"
 }

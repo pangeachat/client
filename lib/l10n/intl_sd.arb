@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-09 08:27:44.497826",
+    "@@last_modified": "2026-12-09 08:37:11.942986",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "جائزو وٺو",
     "back": "واپس",
     "viewCurrentOrFinished": "موجوده يا مڪمل ٿيل ڏسو",
-    "pronunciationTools": "اُچار جا اوزار",
-    "audioTranscription": "AI آڊيو ٽرانسڪرپشن",
-    "visualLearnerSupport": "بصري سکندڙن جي مدد",
-    "instantWritingTranslation": "فوري لکڻ جي ترجمي",
     "personalizedPracticeExercises": "ذاتي مشقون",
     "vocabularyFlashcards": "لفظن جا فليش ڪارڊ",
     "welcomeToPangeaChat": "پينگيا چيٽ ۾ ڀليڪار",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "صرف لفظن جي مدد سان لکت ۽ آواز جا پيغام.",
     "playLevelHardDescription": "ريئل ٽائيم آواز ڪالون.",
     "tutorialSequenceTitlePlayLevels": "سطح چونڊڻ",
-    "tutorialPlayLevels": "وڌيڪ مشڪل سطحن تي وڌيڪ XP حاصل ڪريو."
+    "tutorialPlayLevels": "وڌيڪ مشڪل سطحن تي وڌيڪ XP حاصل ڪريو.",
+    "proFeatureListening": "ٻڌڻ جي مشق ۽ تلفظ جي رهنمائي",
+    "proFeatureSpeaking": "حقيقي ڳالهائڻ جي مشق",
+    "proFeatureVoiceCalls": "ريئل ٽائيم AI وائس ڪالز",
+    "proFeatureTranslationGrammar": "انٽرايڪٽو ترجمو ۽ گرامر جي مدد"
 }

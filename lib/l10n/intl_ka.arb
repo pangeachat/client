@@ -1919,7 +1919,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-09 08:27:39.736739",
+    "@@last_modified": "2026-12-09 08:37:07.765648",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9759,28 +9759,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "გამოთქმის ინსტრუმენტები",
-    "audioTranscription": "AI აუდიო ტრანსკრიფცია",
-    "visualLearnerSupport": "ვიზუალური სწავლების მხარდაჭერა",
-    "instantWritingTranslation": "მყისიერი წერის თარგმანი",
     "personalizedPracticeExercises": "პერსონალიზებული სავარჯიშოები",
     "vocabularyFlashcards": "სიტყვების ფლეშკარტები",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10974,5 +10954,9 @@
     "playLevelMediumDescription": "ტექსტური და ხმოვანი შეტყობინებები მხოლოდ სიტყვების დახმარებით.",
     "playLevelHardDescription": "რეალურ დროში ხმოვანი ზარები.",
     "tutorialSequenceTitlePlayLevels": "დონის არჩევა",
-    "tutorialPlayLevels": "მეტი XP-ის მიღება სირთულის მაღალ დონეებზე."
+    "tutorialPlayLevels": "მეტი XP-ის მიღება სირთულის მაღალ დონეებზე.",
+    "proFeatureListening": "მოსმენის პრაქტიკა და გამოთქმის სახელმძღვანელოები",
+    "proFeatureSpeaking": "ნამდვილი სალაპარაკო პრაქტიკა",
+    "proFeatureVoiceCalls": "AI ხმოვანი ზარები რეალურ დროში",
+    "proFeatureTranslationGrammar": "ინტერაქტიული თარგმანი და გრამატიკის დახმარება"
 }

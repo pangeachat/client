@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-09 08:27:40.123665",
+    "@@last_modified": "2026-12-09 08:37:07.673046",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "ಪರಿಶೀಲಿಸಿ",
     "back": "ಹಿಂದೆ",
     "viewCurrentOrFinished": "ಪ್ರಸ್ತುತ ಅಥವಾ ಮುಗಿದಿರುವುದನ್ನು ವೀಕ್ಷಿಸಿ",
-    "pronunciationTools": "ಉಚ್ಚಾರಣಾ ಪರಿಕರಗಳು",
-    "audioTranscription": "AI ಆಡಿಯೋ ಪ್ರತಿಲೇಖನ",
-    "visualLearnerSupport": "ದೃಶ್ಯ ಕಲಿಯುವವರ ಬೆಂಬಲ",
-    "instantWritingTranslation": "ತತ್‌ಕ್ಷಣದ ಬರವಣಿಗೆ ಅನುವಾದ",
     "personalizedPracticeExercises": "ವೈಯಕ್ತಿಕಗೊಳಿಸಿದ ಅಭ್ಯಾಸ ವ್ಯಾಯಾಮಗಳು",
     "vocabularyFlashcards": "ಪದಸಂಪತ್ತಿನ ಫ್ಲಾಶ್‌ಕಾರ್ಡ್‌ಗಳು",
     "welcomeToPangeaChat": "ಪ್ಯಾಂಗಿಯಾ ಚಾಟ್‌ಗೆ ಸುಸ್ವಾಗತ",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "ಪದ ಸಹಾಯದೊಂದಿಗೆ ಪಠ್ಯ ಮತ್ತು ಧ್ವನಿ ಸಂದೇಶಗಳು.",
     "playLevelHardDescription": "ನೈಜ-ಸಮಯದ ಧ್ವನಿ ಕರೆಗಳು.",
     "tutorialSequenceTitlePlayLevels": "ಮಟ್ಟವನ್ನು ಆರಿಸುವುದು",
-    "tutorialPlayLevels": "ಹೆಚ್ಚಿನ ಕಷ್ಟದ ಹಂತಗಳಲ್ಲಿ ಹೆಚ್ಚು XP ಗಳಿಸಿ."
+    "tutorialPlayLevels": "ಹೆಚ್ಚಿನ ಕಷ್ಟದ ಹಂತಗಳಲ್ಲಿ ಹೆಚ್ಚು XP ಗಳಿಸಿ.",
+    "proFeatureListening": "ಕೇಳುವ ಅಭ್ಯಾಸ ಮತ್ತು ಉಚ್ಚಾರಣಾ ಮಾರ್ಗದರ್ಶಿಗಳು",
+    "proFeatureSpeaking": "ನಿಜವಾದ ಮಾತನಾಡುವ ಅಭ್ಯಾಸ",
+    "proFeatureVoiceCalls": "ನೈಜ-ಸಮಯದ AI ಧ್ವನಿ ಕರೆಗಳು",
+    "proFeatureTranslationGrammar": "ಸಂವಾದಾತ್ಮಕ ಅನುವಾದ ಮತ್ತು ವ್ಯಾಕರಣ ಸಹಾಯ"
 }

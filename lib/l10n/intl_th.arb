@@ -3071,7 +3071,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-09 08:27:46.045021",
+    "@@last_modified": "2026-12-09 08:37:13.575626",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9491,28 +9491,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "เครื่องมือการออกเสียง",
-    "audioTranscription": "การถอดเสียง AI",
-    "visualLearnerSupport": "การสนับสนุนผู้เรียนแบบมองเห็น",
-    "instantWritingTranslation": "การแปลการเขียนทันที",
     "personalizedPracticeExercises": "แบบฝึกหัดการฝึกฝนที่ปรับให้เหมาะสม",
     "vocabularyFlashcards": "แฟลชการ์ดคำศัพท์",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10706,5 +10686,9 @@
     "playLevelMediumDescription": "ข้อความและข้อความเสียงพร้อมตัวช่วยคำศัพท์",
     "playLevelHardDescription": "การโทรด้วยเสียงแบบเรียลไทม์",
     "tutorialSequenceTitlePlayLevels": "การเลือกระดับ",
-    "tutorialPlayLevels": "รับ XP มากขึ้นในระดับความยากที่สูงขึ้น"
+    "tutorialPlayLevels": "รับ XP มากขึ้นในระดับความยากที่สูงขึ้น",
+    "proFeatureListening": "ฝึกฟังและคู่มือการออกเสียง",
+    "proFeatureSpeaking": "ฝึกพูดแบบเจ้าของภาษา",
+    "proFeatureVoiceCalls": "โทรคุยกับ AI แบบเรียลไทม์",
+    "proFeatureTranslationGrammar": "การแปลแบบโต้ตอบและความช่วยเหลือด้านไวยากรณ์"
 }

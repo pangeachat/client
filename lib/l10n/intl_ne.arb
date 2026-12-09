@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-09 08:27:42.721216",
+    "@@last_modified": "2026-12-09 08:37:10.425836",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "समीक्षा गर्नुहोस्",
     "back": "पछाडि",
     "viewCurrentOrFinished": "हालको वा समाप्त भएको हेर्नुहोस्",
-    "pronunciationTools": "उच्चारण उपकरणहरू",
-    "audioTranscription": "एआई अडियो ट्रान्सक्रिप्शन",
-    "visualLearnerSupport": "दृश्य सिक्नेलाई सहयोग",
-    "instantWritingTranslation": "तत्काल लेखन अनुवाद",
     "personalizedPracticeExercises": "व्यक्तिगत अभ्यास अभ्यासहरू",
     "vocabularyFlashcards": "शब्दावली फ्ल्यासकार्डहरू",
     "welcomeToPangeaChat": "Pangea Chat मा स्वागत छ",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "शब्द सहायता मात्र भएको पाठ र भ्वाइस सन्देशहरू।",
     "playLevelHardDescription": "वास्तविक समयको भ्वाइस कलहरू।",
     "tutorialSequenceTitlePlayLevels": "स्तर छनौट गर्दै",
-    "tutorialPlayLevels": "उच्च कठिनाई स्तरहरूमा थप XP कमाउनुहोस्।"
+    "tutorialPlayLevels": "उच्च कठिनाई स्तरहरूमा थप XP कमाउनुहोस्।",
+    "proFeatureListening": "सुन्ने अभ्यास र उच्चारण गाइड",
+    "proFeatureSpeaking": "प्रामाणिक बोल्ने अभ्यास",
+    "proFeatureVoiceCalls": "वास्तविक समय AI भ्वाइस कलहरू",
+    "proFeatureTranslationGrammar": "अन्तरक्रियात्मक अनुवाद र व्याकरण मद्दत"
 }

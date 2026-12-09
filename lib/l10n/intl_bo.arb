@@ -2897,7 +2897,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-09 08:27:35.334482",
+    "@@last_modified": "2026-12-09 08:37:03.143246",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -8474,28 +8474,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Tukang sebutan",
-    "audioTranscription": "Transkripsi audio AI",
-    "visualLearnerSupport": "Dukungan pembelajar visual",
-    "instantWritingTranslation": "Terjemahan tulisan instan",
     "personalizedPracticeExercises": "Latihan praktik yang dipersonalisasi",
     "vocabularyFlashcards": "Kartu flash kosakata",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -9689,5 +9669,9 @@
     "playLevelMediumDescription": "སྐད་ཆ་དང་སྐད་གདངས་ཀྱི་འཕྲིན་ཡིག་དང་ཚིག་རོགས་བྱེད་པ་ཙམ་ཡོད།",
     "playLevelHardDescription": "དུས་ཐོག་སྐད་གདངས་བརྒྱུད་འབྲེལ་བྱེད་པ།",
     "tutorialSequenceTitlePlayLevels": "རིམ་པ་འདེམས་པ།",
-    "tutorialPlayLevels": "དཀའ་ངལ་ཆེ་བའི་རིམ་པ་ནས་ XP མང་བ་བླངས་པ།"
+    "tutorialPlayLevels": "དཀའ་ངལ་ཆེ་བའི་རིམ་པ་ནས་ XP མང་བ་བླངས་པ།",
+    "proFeatureListening": "ཉན་པའི་སྦྱོང་བརྡར་དང་སྒྲ་གདངས་ཀྱི་ལམ་སྟོན།",
+    "proFeatureSpeaking": "ངོ་མ་བཤད་པའི་སྦྱོང་བརྡར།",
+    "proFeatureVoiceCalls": "དུས་ཐོག་གི་རང་བྱུང་བློ་རིག་གི་སྐད་འཕྲིན།",
+    "proFeatureTranslationGrammar": "ཕན་ཚུན་འབྲེལ་བའི་འགྱུར་དང་བརྡ་སྤྲོད་ཀྱི་རོགས་རམ།"
 }

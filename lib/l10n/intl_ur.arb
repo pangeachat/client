@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-09 08:27:46.470458",
+    "@@last_modified": "2026-12-09 08:37:14.811873",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "جائزہ لیں",
     "back": "واپس",
     "viewCurrentOrFinished": "موجودہ یا مکمل شدہ دیکھیں",
-    "pronunciationTools": "تلفظ کے اوزار",
-    "audioTranscription": "AI آڈیو ٹرانسکرپشن",
-    "visualLearnerSupport": "بصری سیکھنے والے کی معاونت",
-    "instantWritingTranslation": "فوری تحریری ترجمہ",
     "personalizedPracticeExercises": "ذاتی نوعیت کی مشقیں",
     "vocabularyFlashcards": "الفاظ کے فلیش کارڈز",
     "welcomeToPangeaChat": "Pangea چیٹ میں خوش آمدید",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "صرف الفاظ کی مدد کے ساتھ ٹیکسٹ اور صوتی پیغامات۔",
     "playLevelHardDescription": "ریئل ٹائم صوتی کالز۔",
     "tutorialSequenceTitlePlayLevels": "ایک لیول کا انتخاب",
-    "tutorialPlayLevels": "مشکل کے اعلیٰ درجوں پر مزید XP حاصل کریں۔"
+    "tutorialPlayLevels": "مشکل کے اعلیٰ درجوں پر مزید XP حاصل کریں۔",
+    "proFeatureListening": "سننے کی مشق اور تلفظ کی رہنمائی",
+    "proFeatureSpeaking": "مستند بولنے کی مشق",
+    "proFeatureVoiceCalls": "ریئل ٹائم AI وائس کالز",
+    "proFeatureTranslationGrammar": "انٹرایکٹو ترجمہ اور گرامر کی مدد"
 }

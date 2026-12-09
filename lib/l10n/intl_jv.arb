@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-09 08:27:39.622120",
+    "@@last_modified": "2026-12-09 08:37:07.276091",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Tinjau",
     "back": "Bali",
     "viewCurrentOrFinished": "Deleng sing saiki utawa sing wis rampung",
-    "pronunciationTools": "Piranti pangucapan",
-    "audioTranscription": "Transkripsi audio AI",
-    "visualLearnerSupport": "Dhukungan kanggo siswa visual",
-    "instantWritingTranslation": "Terjemahan tulisan instan",
     "personalizedPracticeExercises": "Latihan praktik sing dipersonalisasi",
     "vocabularyFlashcards": "Kartu flash kosakata",
     "welcomeToPangeaChat": "Sugeng rawuh ing Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Pesen teks lan swara mung kanthi pitulungan tembung.",
     "playLevelHardDescription": "Telpon swara wektu nyata.",
     "tutorialSequenceTitlePlayLevels": "Milih level",
-    "tutorialPlayLevels": "Entuk XP luwih akeh ing level kangelan sing luwih dhuwur."
+    "tutorialPlayLevels": "Entuk XP luwih akeh ing level kangelan sing luwih dhuwur.",
+    "proFeatureListening": "Latihan ngrungokake lan pandhuan pocapan",
+    "proFeatureSpeaking": "Latihan ngomong asli",
+    "proFeatureVoiceCalls": "Telpon swara AI wektu nyata",
+    "proFeatureTranslationGrammar": "Terjemahan interaktif lan pitulungan tata basa"
 }

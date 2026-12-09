@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 08:27:45.740831",
+    "@@last_modified": "2026-12-09 08:37:13.716924",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -8954,28 +8954,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "உச்சரிப்பு கருவிகள்",
-    "audioTranscription": "ஏ.ஐ. ஒலிப்பதிவு",
-    "visualLearnerSupport": "காணொளி கற்றல் ஆதரவு",
-    "instantWritingTranslation": "உடனடி எழுத்து மொழிபெயர்ப்பு",
     "personalizedPracticeExercises": "தனிப்பயனாக்கப்பட்ட பயிற்சி பயிற்சிகள்",
     "vocabularyFlashcards": "வார்த்தை ஃபிளாஷ்கார்டுகள்",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10169,5 +10149,9 @@
     "playLevelMediumDescription": "வார்த்தை உதவியுடன் உரை மற்றும் குரல் செய்திகள்.",
     "playLevelHardDescription": "நிகழ்நேர குரல் அழைப்புகள்.",
     "tutorialSequenceTitlePlayLevels": "ஒரு நிலையைத் தேர்ந்தெடுப்பது",
-    "tutorialPlayLevels": "அதிக சிரம நிலைகளில் அதிக XP ஐப் பெறுங்கள்."
+    "tutorialPlayLevels": "அதிக சிரம நிலைகளில் அதிக XP ஐப் பெறுங்கள்.",
+    "proFeatureListening": "கேட்கும் பயிற்சி மற்றும் உச்சரிப்பு வழிகாட்டிகள்",
+    "proFeatureSpeaking": "உண்மையான பேசும் பயிற்சி",
+    "proFeatureVoiceCalls": "நிகழ்நேர AI குரல் அழைப்புகள்",
+    "proFeatureTranslationGrammar": "ஊடாடும் மொழிபெயர்ப்பு மற்றும் இலக்கண உதவி"
 }

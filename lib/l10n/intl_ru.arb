@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-09 08:27:44.132579",
+    "@@last_modified": "2026-12-09 08:37:11.610012",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -9834,28 +9834,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Инструменты произношения",
-    "audioTranscription": "AI транскрипция аудио",
-    "visualLearnerSupport": "Поддержка визуальных учащихся",
-    "instantWritingTranslation": "Мгновенный перевод написанного",
     "personalizedPracticeExercises": "Персонализированные практические упражнения",
     "vocabularyFlashcards": "Карточки со словарным запасом",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -11049,5 +11029,9 @@
     "playLevelMediumDescription": "Текстовые и голосовые сообщения только с помощью со словами.",
     "playLevelHardDescription": "Голосовые вызовы в реальном времени.",
     "tutorialSequenceTitlePlayLevels": "Выбор уровня",
-    "tutorialPlayLevels": "Зарабатывайте больше XP на более высоких уровнях сложности."
+    "tutorialPlayLevels": "Зарабатывайте больше XP на более высоких уровнях сложности.",
+    "proFeatureListening": "Практика аудирования и руководства по произношению",
+    "proFeatureSpeaking": "Практика разговорной речи",
+    "proFeatureVoiceCalls": "Голосовые вызовы с ИИ в реальном времени",
+    "proFeatureTranslationGrammar": "Интерактивный перевод и помощь с грамматикой"
 }

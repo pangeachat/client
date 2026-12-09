@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-09 08:27:38.034282",
+    "@@last_modified": "2026-12-09 08:37:06.162080",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Rov Saib",
     "back": "Rov Qab",
     "viewCurrentOrFinished": "Saib cov tam sim no lossis cov tiav lawm",
-    "pronunciationTools": "Cov cuab yeej hais lus",
-    "audioTranscription": "AI sau suab",
-    "visualLearnerSupport": "Kev txhawb nqa rau cov neeg kawm pom",
-    "instantWritingTranslation": "Txhais ntawv tam sim",
     "personalizedPracticeExercises": "Kev tawm dag zog rau tus kheej",
     "vocabularyFlashcards": "Cov lus flashcards",
     "welcomeToPangeaChat": "Txais tos rau Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Cov lus sau thiab hais nrog kev pab cov lus xwb.",
     "playLevelHardDescription": "Hu xov tooj tiag tiag.",
     "tutorialSequenceTitlePlayLevels": "Xaiv qib",
-    "tutorialPlayLevels": "Tau XP ntau dua ntawm cov qib nyuaj dua."
+    "tutorialPlayLevels": "Tau XP ntau dua ntawm cov qib nyuaj dua.",
+    "proFeatureListening": "Kev xyaum mloog thiab qhia kev hais lus",
+    "proFeatureSpeaking": "Kev xyaum hais lus tiag tiag",
+    "proFeatureVoiceCalls": "Hu xov tooj AI tiag tiag",
+    "proFeatureTranslationGrammar": "Kev txhais lus sib tham thiab pab txog kev sau ntawv"
 }

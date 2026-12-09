@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-09 08:27:41.632836",
+    "@@last_modified": "2026-12-09 08:37:09.568841",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "പുനരവലോകനം ചെയ്യുക",
     "back": "തിരികെ",
     "viewCurrentOrFinished": "നിലവിലുള്ളതോ പൂർത്തിയാക്കിയതോ ആയവ കാണുക",
-    "pronunciationTools": "ഉച്ചാരണ ഉപകരണങ്ങൾ",
-    "audioTranscription": "AI ഓഡിയോ ട്രാൻസ്ക്രിപ്ഷൻ",
-    "visualLearnerSupport": "വിഷ്വൽ പഠിതാക്കൾക്കുള്ള പിന്തുണ",
-    "instantWritingTranslation": "തൽക്ഷണ എഴുത്ത് വിവർത്തനം",
     "personalizedPracticeExercises": "വ്യക്തിഗതമാക്കിയ പരിശീലന വ്യായാമങ്ങൾ",
     "vocabularyFlashcards": "പദാവലി ഫ്ലാഷ് കാർഡുകൾ",
     "welcomeToPangeaChat": "പാഞ്ചിയ ചാറ്റിലേക്ക് സ്വാഗതം",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "പദസഹായം മാത്രമുള്ള ടെക്‌സ്‌റ്റ്, വോയിസ് സന്ദേശങ്ങൾ.",
     "playLevelHardDescription": "തത്സമയ വോയിസ് കോളുകൾ.",
     "tutorialSequenceTitlePlayLevels": "ഒരു ലെവൽ തിരഞ്ഞെടുക്കുന്നു",
-    "tutorialPlayLevels": "കൂടിയ ബുദ്ധിമുട്ടുള്ള ലെവലുകളിൽ കൂടുതൽ XP നേടുക."
+    "tutorialPlayLevels": "കൂടിയ ബുദ്ധിമുട്ടുള്ള ലെവലുകളിൽ കൂടുതൽ XP നേടുക.",
+    "proFeatureListening": "കേൾവി പരിശീലനവും ഉച്ചാരണ വഴികാട്ടികളും",
+    "proFeatureSpeaking": "ആധികാരികമായ സംഭാഷണ പരിശീലനം",
+    "proFeatureVoiceCalls": "തത്സമയ AI വോയിസ് കോളുകൾ",
+    "proFeatureTranslationGrammar": "സംവേദനാത്മക വിവർത്തനവും വ്യാകരണ സഹായവും"
 }

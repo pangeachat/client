@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-09 08:27:34.650176",
+    "@@last_modified": "2026-12-09 08:37:02.345945",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Hersien",
     "back": "Terug",
     "viewCurrentOrFinished": "Bekyk huidige of voltooide",
-    "pronunciationTools": "Uitspraakhulpmiddels",
-    "audioTranscription": "KI-oudiotranskripsie",
-    "visualLearnerSupport": "Visuele leerderondersteuning",
-    "instantWritingTranslation": "Onmiddellike skryfvertaling",
     "personalizedPracticeExercises": "Gepersonaliseerde oefeninge",
     "vocabularyFlashcards": "Woordeskatflitskaarte",
     "welcomeToPangeaChat": "Welkom by Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Teks- en stemboodskappe met slegs woordhulp.",
     "playLevelHardDescription": "Intydse stemoproepe.",
     "tutorialSequenceTitlePlayLevels": "Kies 'n vlak",
-    "tutorialPlayLevels": "Verdien meer XP op hoër moeilikheidsgraad."
+    "tutorialPlayLevels": "Verdien meer XP op hoër moeilikheidsgraad.",
+    "proFeatureListening": "Luisteroefening en uitspraakgidse",
+    "proFeatureSpeaking": "Outentieke spraakoefening",
+    "proFeatureVoiceCalls": "Intydse KI-stemoproepe",
+    "proFeatureTranslationGrammar": "Interaktiewe vertaling en grammatikahulp"
 }

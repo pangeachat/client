@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-09 08:27:42.272455",
+    "@@last_modified": "2026-12-09 08:37:10.021208",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Reviżjoni",
     "back": "Lura",
     "viewCurrentOrFinished": "Ara dawk kurrenti jew lesti",
-    "pronunciationTools": "Għodod tal-pronunzja",
-    "audioTranscription": "Traskrizzjoni awdjo bl-AI",
-    "visualLearnerSupport": "Appoġġ għal min jitgħallem viżwalment",
-    "instantWritingTranslation": "Traduzzjoni tal-kitba immedjata",
     "personalizedPracticeExercises": "Eżerċizzji ta' prattika personalizzati",
     "vocabularyFlashcards": "Flashcards tal-vokabularju",
     "welcomeToPangeaChat": "Merħba f'Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Messaġġi bil-kitba u bil-vuċi b'għajnuna fil-kliem biss.",
     "playLevelHardDescription": "Sejħiet bil-vuċi f'ħin reali.",
     "tutorialSequenceTitlePlayLevels": "Għażla ta' livell",
-    "tutorialPlayLevels": "Aqla' aktar XP f'livelli ogħla ta' diffikultà."
+    "tutorialPlayLevels": "Aqla' aktar XP f'livelli ogħla ta' diffikultà.",
+    "proFeatureListening": "Prattika tas-smigħ u gwidi tal-pronunzja",
+    "proFeatureSpeaking": "Prattika awtentika tat-taħdit",
+    "proFeatureVoiceCalls": "Sejħiet bil-vuċi bl-AI f'ħin reali",
+    "proFeatureTranslationGrammar": "Traduzzjoni interattiva u għajnuna fil-grammatika"
 }

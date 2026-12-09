@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 08:27:34.557406",
+    "@@last_modified": "2026-12-09 08:37:02.258896",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -9487,28 +9487,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "উচ্চারণের সরঞ্জাম",
-    "audioTranscription": "এআই অডিও ট্রান্সক্রিপশন",
-    "visualLearnerSupport": "ভিজ্যুয়াল লার্নার সাপোর্ট",
-    "instantWritingTranslation": "তাত্ক্ষণিক লেখার অনুবাদ",
     "personalizedPracticeExercises": "ব্যক্তিগতকৃত অনুশীলন কার্যক্রম",
     "vocabularyFlashcards": "শব্দভাণ্ডার ফ্ল্যাশকার্ড",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10702,5 +10682,9 @@
     "playLevelMediumDescription": "শুধুমাত্র শব্দ সহায়তা সহ পাঠ্য এবং ভয়েস বার্তা।",
     "playLevelHardDescription": "রিয়েলটাইম ভয়েস কল।",
     "tutorialSequenceTitlePlayLevels": "একটি স্তর নির্বাচন করা হচ্ছে",
-    "tutorialPlayLevels": "উচ্চতর স্তরের অসুবিধায় আরও XP অর্জন করুন।"
+    "tutorialPlayLevels": "উচ্চতর স্তরের অসুবিধায় আরও XP অর্জন করুন।",
+    "proFeatureListening": "শোনার অনুশীলন এবং উচ্চারণ নির্দেশিকা",
+    "proFeatureSpeaking": "প্রামাণিক কথা বলার অনুশীলন",
+    "proFeatureVoiceCalls": "রিয়েলটাইম এআই ভয়েস কল",
+    "proFeatureTranslationGrammar": "ইন্টারেক্টিভ অনুবাদ এবং ব্যাকরণ সহায়তা"
 }

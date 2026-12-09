@@ -2945,7 +2945,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-09 08:27:41.367317",
+    "@@last_modified": "2026-12-09 08:37:08.581401",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9640,28 +9640,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Tariamojo įrankiai",
-    "audioTranscription": "AI garso transkripcija",
-    "visualLearnerSupport": "Vizualių mokinių palaikymas",
-    "instantWritingTranslation": "Momentinė rašymo vertimas",
     "personalizedPracticeExercises": "Pritaikyti praktikos pratimai",
     "vocabularyFlashcards": "Žodyno kortelės",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10855,5 +10835,9 @@
     "playLevelMediumDescription": "Tekstiniai ir balso pranešimai tik su žodžių pagalba.",
     "playLevelHardDescription": "Balso skambučiai realiuoju laiku.",
     "tutorialSequenceTitlePlayLevels": "Lygio pasirinkimas",
-    "tutorialPlayLevels": "Uždirbkite daugiau XP aukštesniuose sudėtingumo lygiuose."
+    "tutorialPlayLevels": "Uždirbkite daugiau XP aukštesniuose sudėtingumo lygiuose.",
+    "proFeatureListening": "Klausymo praktika ir tarimo vadovai",
+    "proFeatureSpeaking": "Autentiška kalbėjimo praktika",
+    "proFeatureVoiceCalls": "Realaus laiko AI balso skambučiai",
+    "proFeatureTranslationGrammar": "Interaktyvus vertimas ir gramatikos pagalba"
 }

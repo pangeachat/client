@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-09 08:27:47.370107",
+    "@@last_modified": "2026-12-09 08:37:15.154479",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "איבערקוקן",
     "back": "צוריק",
     "viewCurrentOrFinished": "זען איצטיקע אָדער פאַרענדיקטע",
-    "pronunciationTools": "אַרויסרעדן מכשירים",
-    "audioTranscription": "ק״ק אַודיאָ טראַנסקריפּציע",
-    "visualLearnerSupport": "וויזועל לערנער שטיצע",
-    "instantWritingTranslation": "רעגע שרייבן איבערזעצונג",
     "personalizedPracticeExercises": "פערזענליכע פּראַקטיש עקסערסייזן",
     "vocabularyFlashcards": "וואָקאַבולאַר פלאַשקאַרדס",
     "welcomeToPangeaChat": "ברוכים הבאים צו פּאַנגעאַ טשאַט",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "טעקסט און קול מעסעדזשעס נאָר מיט וואָרט הילף.",
     "playLevelHardDescription": "קול רופן אין רעאַלצייט.",
     "tutorialSequenceTitlePlayLevels": "אויסקלייבן אַ ניוואָ",
-    "tutorialPlayLevels": "פאַרדינען מער עקס-פּי אויף העכערע שוועריקייט ניוואָען."
+    "tutorialPlayLevels": "פאַרדינען מער עקס-פּי אויף העכערע שוועריקייט ניוואָען.",
+    "proFeatureListening": "הערן פּראַקטיס און פּראָונאַנסייישאַן פירער",
+    "proFeatureSpeaking": "עכטע רעדן פּראַקטיס",
+    "proFeatureVoiceCalls": "רעאַלטיים אַי קול רופן",
+    "proFeatureTranslationGrammar": "ינטעראַקטיווע איבערזעצונג און גראַמאַטיק הילף"
 }

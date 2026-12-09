@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-09 08:27:43.323482",
+    "@@last_modified": "2026-12-09 08:37:10.952226",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Unikani",
     "back": "Bwerera",
     "viewCurrentOrFinished": "Onani zomwe zikuchitika kapena zomalizidwa",
-    "pronunciationTools": "Zida zolankhulira",
-    "audioTranscription": "Kulemba mawu a AI",
-    "visualLearnerSupport": "Thandizo la ophunzira owona",
-    "instantWritingTranslation": "Kumasulira nthawi yomweyo",
     "personalizedPracticeExercises": "Zochita zolimbitsa thupi zosinthidwa",
     "vocabularyFlashcards": "Makhadi a mawu",
     "welcomeToPangeaChat": "Takulandirani ku Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Mameseji olembedwa ndi omveka okhala ndi thandizo la mawu okha.",
     "playLevelHardDescription": "Maimbidwe amawu nthawi yomweyo.",
     "tutorialSequenceTitlePlayLevels": "Kusankha mulingo",
-    "tutorialPlayLevels": "Pezani XP yambiri pamilingo yapamwamba ya zovuta."
+    "tutorialPlayLevels": "Pezani XP yambiri pamilingo yapamwamba ya zovuta.",
+    "proFeatureListening": "Kuchita kumvetsera ndi chitsogozo cha katchulidwe",
+    "proFeatureSpeaking": "Kuchita kulankhula kwenikweni",
+    "proFeatureVoiceCalls": "Maimbidwe a mawu a AI nthawi yeniyeni",
+    "proFeatureTranslationGrammar": "Kumasulira kogwirizana ndi thandizo la galamala"
 }

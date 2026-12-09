@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 08:27:42.649335",
+    "@@last_modified": "2026-12-09 08:37:10.354743",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -8919,28 +8919,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Uttaleverktøy",
-    "audioTranscription": "AI lydtranskripsjon",
-    "visualLearnerSupport": "Støtte for visuelle lærere",
-    "instantWritingTranslation": "Umiddelbar skriving oversettelse",
     "personalizedPracticeExercises": "Personlige øvelser",
     "vocabularyFlashcards": "Ordforråd flashkort",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10134,5 +10114,9 @@
     "playLevelMediumDescription": "Tekst- og talemeldinger med kun ordforklaringer.",
     "playLevelHardDescription": "Sanntids taleanrop.",
     "tutorialSequenceTitlePlayLevels": "Velg nivå",
-    "tutorialPlayLevels": "Tjen mer XP på høyere vanskelighetsgrader."
+    "tutorialPlayLevels": "Tjen mer XP på høyere vanskelighetsgrader.",
+    "proFeatureListening": "Lytteøvelser og uttaleguider",
+    "proFeatureSpeaking": "Autentisk taleøvelse",
+    "proFeatureVoiceCalls": "AI-taleanrop i sanntid",
+    "proFeatureTranslationGrammar": "Interaktiv oversettelse og grammatikkhjelp"
 }

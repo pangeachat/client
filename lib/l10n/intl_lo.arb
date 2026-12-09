@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-09 08:27:41.185429",
+    "@@last_modified": "2026-12-09 08:37:08.780933",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "ທົບທວນ",
     "back": "ກັບຄືນ",
     "viewCurrentOrFinished": "ເບິ່ງປະຈຸບັນ ຫຼື ສໍາເລັດແລ້ວ",
-    "pronunciationTools": "ເຄື່ອງມືການອອກສຽງ",
-    "audioTranscription": "ການຖອດສຽງສຽງ AI",
-    "visualLearnerSupport": "ການຊ່ວຍເຫຼືອຜູ້ຮຽນທີ່ເບິ່ງເຫັນ",
-    "instantWritingTranslation": "ການແປການຂຽນທັນທີ",
     "personalizedPracticeExercises": "ແບບຝຶກຫັດການປະຕິບັດສ່ວນບຸກຄົນ",
     "vocabularyFlashcards": "ບັດຄໍາສັບ",
     "welcomeToPangeaChat": "ຍິນດີຕ້ອນຮັບສູ່ Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "ຂໍ້ຄວາມ ແລະ ສຽງພ້ອມຕົວຊ່ວຍຄຳສັບເທົ່ານັ້ນ.",
     "playLevelHardDescription": "ການໂທດ້ວຍສຽງແບບສົດໆ.",
     "tutorialSequenceTitlePlayLevels": "ການເລືອກລະດັບ",
-    "tutorialPlayLevels": "ຮັບ XP ຫຼາຍຂຶ້ນໃນລະດັບຄວາມຍາກທີ່ສູງຂຶ້ນ."
+    "tutorialPlayLevels": "ຮັບ XP ຫຼາຍຂຶ້ນໃນລະດັບຄວາມຍາກທີ່ສູງຂຶ້ນ.",
+    "proFeatureListening": "ການຝຶກຟັງ ແລະ ຄູ່ມືການອອກສຽງ",
+    "proFeatureSpeaking": "ການຝຶກເວົ້າແບບຕົ້ນສະບັບ",
+    "proFeatureVoiceCalls": "ການໂທດ້ວຍສຽງ AI ແບບສົດໆ",
+    "proFeatureTranslationGrammar": "ການແປພາສາແບບໂຕ້ຕອບ ແລະ ການຊ່ວຍເຫຼືອດ້ານໄວຍາກອນ"
 }

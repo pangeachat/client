@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-09 08:27:39.085861",
+    "@@last_modified": "2026-12-09 08:37:06.722290",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Վերանայել",
     "back": "Ետ",
     "viewCurrentOrFinished": "Դիտել ընթացիկ կամ ավարտված",
-    "pronunciationTools": "Արտասանության գործիքներ",
-    "audioTranscription": "AI աուդիո տառադարձում",
-    "visualLearnerSupport": "Տեսողական սովորողի աջակցություն",
-    "instantWritingTranslation": "Գրավոր թարգմանության ակնթարթային թարգմանություն",
     "personalizedPracticeExercises": "Անհատականացված պրակտիկ վարժություններ",
     "vocabularyFlashcards": "Բառապաշարի ֆլեշ քարտեր",
     "welcomeToPangeaChat": "Բարի գալուստ Pangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Տեքստային և ձայնային հաղորդագրություններ՝ միայն բառային օգնությամբ։",
     "playLevelHardDescription": "Իրական ժամանակի ձայնային զանգեր։",
     "tutorialSequenceTitlePlayLevels": "Մակարդակի ընտրություն",
-    "tutorialPlayLevels": "Ավելի շատ XP վաստակեք դժվարության բարձր մակարդակներում։"
+    "tutorialPlayLevels": "Ավելի շատ XP վաստակեք դժվարության բարձր մակարդակներում։",
+    "proFeatureListening": "Լսելու պրակտիկա և արտասանության ուղեցույցներ",
+    "proFeatureSpeaking": "Խոսելու իսկական պրակտիկա",
+    "proFeatureVoiceCalls": "Իրական ժամանակի AI ձայնային զանգեր",
+    "proFeatureTranslationGrammar": "Ինտերակտիվ թարգմանություն և քերականության օգնություն"
 }

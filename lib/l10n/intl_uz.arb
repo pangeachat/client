@@ -2857,7 +2857,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-09 08:27:46.815905",
+    "@@last_modified": "2026-12-09 08:37:14.932759",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -8866,28 +8866,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Talaffuz vositalari",
-    "audioTranscription": "AI audio transkriptsiyasi",
-    "visualLearnerSupport": "Vizual o'quvchilarni qo'llab-quvvatlash",
-    "instantWritingTranslation": "Zudlik bilan yozuv tarjimasi",
     "personalizedPracticeExercises": "Shaxsiylashtirilgan mashq vazifalari",
     "vocabularyFlashcards": "Lug'at kartochkalari",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10081,5 +10061,9 @@
     "playLevelMediumDescription": "Faqat soʻz yordami bilan matnli va ovozli xabarlar.",
     "playLevelHardDescription": "Haqiqiy vaqtdagi ovozli qoʻngʻiroqlar.",
     "tutorialSequenceTitlePlayLevels": "Darajani tanlash",
-    "tutorialPlayLevels": "Qiyinroq darajalarda koʻproq XP ishlang."
+    "tutorialPlayLevels": "Qiyinroq darajalarda koʻproq XP ishlang.",
+    "proFeatureListening": "Tinglash amaliyoti va talaffuz boʻyicha qoʻllanmalar",
+    "proFeatureSpeaking": "Haqiqiy gapirish amaliyoti",
+    "proFeatureVoiceCalls": "Haqiqiy vaqt rejimida AI ovozli qoʻngʻiroqlar",
+    "proFeatureTranslationGrammar": "Interaktiv tarjima va grammatika yordami"
 }

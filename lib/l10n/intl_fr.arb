@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-09 08:27:36.889324",
+    "@@last_modified": "2026-12-09 08:37:04.771735",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -9214,28 +9214,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Outils de prononciation",
-    "audioTranscription": "Transcription audio IA",
-    "visualLearnerSupport": "Soutien aux apprenants visuels",
-    "instantWritingTranslation": "Traduction instantanée de l'écriture",
     "personalizedPracticeExercises": "Exercices de pratique personnalisés",
     "vocabularyFlashcards": "Cartes mémoire de vocabulaire",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10429,5 +10409,9 @@
     "playLevelMediumDescription": "Messages texte et vocaux avec juste une aide au vocabulaire.",
     "playLevelHardDescription": "Appels vocaux en temps réel.",
     "tutorialSequenceTitlePlayLevels": "Choisir un niveau",
-    "tutorialPlayLevels": "Gagnez plus d'XP à des niveaux de difficulté plus élevés."
+    "tutorialPlayLevels": "Gagnez plus d'XP à des niveaux de difficulté plus élevés.",
+    "proFeatureListening": "Pratique de l'écoute et guides de prononciation",
+    "proFeatureSpeaking": "Pratique authentique de l'expression orale",
+    "proFeatureVoiceCalls": "Appels vocaux IA en temps réel",
+    "proFeatureTranslationGrammar": "Traduction interactive et aide grammaticale"
 }

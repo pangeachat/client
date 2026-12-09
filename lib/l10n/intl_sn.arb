@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-09 08:27:44.688259",
+    "@@last_modified": "2026-12-09 08:37:12.646751",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "Wongorora",
     "back": "Dzokera",
     "viewCurrentOrFinished": "Ona zvazvino kana zvapera",
-    "pronunciationTools": "Zvombo zvekutaura",
-    "audioTranscription": "AI kunyora odhiyo",
-    "visualLearnerSupport": "Rubatsiro rwevadzidzi vanoona",
-    "instantWritingTranslation": "Kushandura kunyora nekukasira",
     "personalizedPracticeExercises": "Maekisesaizi ekudzidzira akagadzirirwa munhu",
     "vocabularyFlashcards": "Makhadhi emazwi",
     "welcomeToPangeaChat": "Tikugashirei kuPangea Chat",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "Mameseji akanyorwa neezwi ane rubatsiro rwemazwi chete.",
     "playLevelHardDescription": "Kufona kwezwi munguva chaiyo.",
     "tutorialSequenceTitlePlayLevels": "Kusarudza nhanho",
-    "tutorialPlayLevels": "Wana XP yakawanda panhanho dzakaoma."
+    "tutorialPlayLevels": "Wana XP yakawanda panhanho dzakaoma.",
+    "proFeatureListening": "Kudzidzira kuteerera uye magwaro ekutaura",
+    "proFeatureSpeaking": "Kudzidzira kutaura kwechokwadi",
+    "proFeatureVoiceCalls": "Kufona kweAI kwechokwadi",
+    "proFeatureTranslationGrammar": "Kushandura kunoenderana uye rubatsiro rwegirama"
 }

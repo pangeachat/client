@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-09 08:27:43.225998",
+    "@@last_modified": "2026-12-09 08:37:10.705250",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "ပြန်လည်သုံးသပ်မည်",
     "back": "နောက်သို့",
     "viewCurrentOrFinished": "လက်ရှိ သို့မဟုတ် ပြီးဆုံးသွားသည်များကို ကြည့်ရန်",
-    "pronunciationTools": "အသံထွက် ကိရိယာများ",
-    "audioTranscription": "AI အသံမှတ်သားခြင်း",
-    "visualLearnerSupport": "အမြင်အာရုံဖြင့် သင်ယူသူများအတွက် အထောက်အပံ့",
-    "instantWritingTranslation": "ချက်ချင်းရေးသားဘာသာပြန်ဆိုခြင်း",
     "personalizedPracticeExercises": "ကိုယ်ပိုင်လေ့ကျင့်ခန်းများ",
     "vocabularyFlashcards": "ဝေါဟာရကတ်ပြားများ",
     "welcomeToPangeaChat": "Pangea Chat မှ ကြိုဆိုပါသည်",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "စကားလုံးအကူအညီသက်သက်ပါရှိသော စာသားနှင့် အသံမက်ဆေ့ချ်များ။",
     "playLevelHardDescription": "အချိန်နှင့်တစ်ပြေးညီ အသံခေါ်ဆိုမှုများ။",
     "tutorialSequenceTitlePlayLevels": "အဆင့်တစ်ခုကို ရွေးချယ်ခြင်း",
-    "tutorialPlayLevels": "အခက်အခဲအဆင့်မြင့်လေ XP ပိုရလေဖြစ်သည်။"
+    "tutorialPlayLevels": "အခက်အခဲအဆင့်မြင့်လေ XP ပိုရလေဖြစ်သည်။",
+    "proFeatureListening": "နားထောင်လေ့ကျင့်ခန်းများနှင့် အသံထွက်လမ်းညွှန်များ",
+    "proFeatureSpeaking": "စစ်မှန်သော စကားပြောလေ့ကျင့်ခန်း",
+    "proFeatureVoiceCalls": "အချိန်နှင့်တစ်ပြေးညီ AI အသံခေါ်ဆိုမှုများ",
+    "proFeatureTranslationGrammar": "အပြန်အလှန်ဘာသာပြန်ဆိုခြင်းနှင့် သဒ္ဒါအကူအညီ"
 }

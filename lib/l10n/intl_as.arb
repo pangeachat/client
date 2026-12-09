@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-09 08:27:34.875594",
+    "@@last_modified": "2026-12-09 08:37:02.595221",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -1886,10 +1886,6 @@
     "reviewActivity": "পৰ্যালোচনা",
     "back": "পিছলৈ যাওক",
     "viewCurrentOrFinished": "বৰ্তমানৰ বা সমাপ্ত হোৱা চাওক",
-    "pronunciationTools": "উচ্চাৰণৰ সঁজুলি",
-    "audioTranscription": "AI অডিঅ' ট্ৰান্সক্ৰিপশ্বন",
-    "visualLearnerSupport": "দৃশ্যমান শিকাৰুৰ সহায়",
-    "instantWritingTranslation": "तत्क्षणাত লিখাৰ অনুবাদ",
     "personalizedPracticeExercises": "ব্যক্তিগত অনুশীলন",
     "vocabularyFlashcards": "শব্দভাণ্ডাৰৰ ফ্লেছকাৰ্ড",
     "welcomeToPangeaChat": "Pangea Chat-লৈ স্বাগতম",
@@ -2602,5 +2598,9 @@
     "playLevelMediumDescription": "কেৱল শব্দৰ সহায়ৰ সৈতে পাঠ্য আৰু ভইচ মেছেজ।",
     "playLevelHardDescription": "ৰিয়েলটাইম ভইচ কল।",
     "tutorialSequenceTitlePlayLevels": "এটা স্তৰ বাছনি কৰা",
-    "tutorialPlayLevels": "উচ্চ কঠিনতাৰ স্তৰত অধিক XP উপাৰ্জন কৰক।"
+    "tutorialPlayLevels": "উচ্চ কঠিনতাৰ স্তৰত অধিক XP উপাৰ্জন কৰক।",
+    "proFeatureListening": "শুনাৰ অনুশীলন আৰু উচ্চাৰণৰ নিৰ্দেশনা",
+    "proFeatureSpeaking": "প্ৰামাণিক কথা কোৱাৰ অনুশীলন",
+    "proFeatureVoiceCalls": "ৰিয়েলটাইম AI ভইচ কল",
+    "proFeatureTranslationGrammar": "ইণ্টাৰেক্টিভ অনুবাদ আৰু ব্যাকৰণৰ সহায়"
 }
