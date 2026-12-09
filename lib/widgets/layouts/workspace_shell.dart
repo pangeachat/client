@@ -21,6 +21,7 @@ import 'package:fluffychat/features/navigation/token_params/activity_token.dart'
 import 'package:fluffychat/features/navigation/token_params/add_course_token.dart';
 import 'package:fluffychat/features/navigation/token_params/room_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/features/student_invitations/pending_claims_consumer.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/course_avatar.dart';
@@ -744,9 +745,17 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
   static const double _coursesSheetSearchBarEstimate = 64.0;
   static const double _coursesSheetFilterPillsEstimate = 56.0;
 
+  /// The shortcut slot and the empty hub's height both depend on whether
+  /// adding a course is hidden for a managed student, which a `/mine` read
+  /// can change without any room update.
+  void _onProtectedStatus() {
+    if (mounted) setState(() {});
+  }
+
   @override
   void initState() {
     super.initState();
+    ProtectedCourseStatusStore.instance.addListener(_onProtectedStatus);
     // The activity plan's minimized rest (its opening stop — there is no
     // taller mid-level: its only extra over minimized was a sliver of the
     // media, not worth a stop) fits the CTA area the start page measures
@@ -761,6 +770,7 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
 
   @override
   void dispose() {
+    ProtectedCourseStatusStore.instance.removeListener(_onProtectedStatus);
     ActivitySheetCtaHeight.notifier.removeListener(_onCtaHeightChanged);
     super.dispose();
   }
