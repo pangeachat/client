@@ -21,11 +21,21 @@ class MockUserClusterViewModel implements UserClusterViewModel {
   /// mock reports no L2 and the surface skips the flag.
   final bool hasL2;
 
+  /// Whether analytics are still loading, and the counts the trackers read.
+  /// Mutable so a test can end a load and then tick [constructUpdateStream],
+  /// the way the live service ends init.
+  bool initializing;
+  int vocab;
+  int grammar;
+
   MockUserClusterViewModel({
     Stream<LevelUpdate>? levelUpdates,
     Stream<AnalyticsStreamUpdate>? constructUpdateStream,
     DerivedAnalyticsDataModel? derived,
     this.hasL2 = true,
+    this.initializing = false,
+    this.vocab = 0,
+    this.grammar = 0,
   }) : _levelUpdates = levelUpdates ?? const Stream.empty(),
        _constructUpdateStream = constructUpdateStream ?? const Stream.empty(),
        derived = derived ?? DerivedAnalyticsDataModel();
@@ -56,7 +66,7 @@ class MockUserClusterViewModel implements UserClusterViewModel {
   Stream<void> get starsUpdateStream => Stream.empty();
 
   @override
-  bool get isAnalyticsInitializing => false;
+  bool get isAnalyticsInitializing => initializing;
 
   @override
   LanguageModel? get userL2 =>
@@ -69,10 +79,10 @@ class MockUserClusterViewModel implements UserClusterViewModel {
   bool get starsLoading => false;
 
   @override
-  int get numVocabConstructs => 0;
+  int get numVocabConstructs => vocab;
 
   @override
-  int get numGrammarConstruct => 0;
+  int get numGrammarConstruct => grammar;
 
   @override
   DerivedAnalyticsDataModel? get cachedDerivedAnalyticsData => derived;

@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 
 import 'package:fluffychat/features/navigation/token_params/add_course_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 
 /// The three add-course steps, in display order, each with its icon. One list
 /// keeps the two presentations in lockstep: the full-width buttons
@@ -27,6 +29,64 @@ String _addCourseLabel(L10n l10n, AddCourseSubpageEnum step) => switch (step) {
 void _goToStep(BuildContext context, AddCourseSubpageEnum step) => context.go(
   WorkspaceNav.openAddCoursePage(GoRouterState.of(context).uri, step),
 );
+
+/// Builds with whether the add-course actions are hidden for [userId]: a
+/// managed student whose teacher has turned off joining other courses is not
+/// offered them at all, since the server refuses all three
+/// (managed-accounts.instructions.md). Read again whenever `/mine` is, so the
+/// actions return when the teacher turns the control on or the student
+/// graduates.
+///
+/// A student who left the managing course stays managed but no longer hears
+/// its changes over sync, so [refresh] is called once each time this builder
+/// is mounted, unless the last read says no course manages the account:
+/// opening the page is what shows them a control turned on or off since.
+class AddCourseHiddenBuilder extends StatefulWidget {
+  final String? userId;
+  final Future<void> Function()? refresh;
+  final Widget Function(BuildContext context, bool hidden) builder;
+
+  const AddCourseHiddenBuilder({
+    super.key,
+    required this.userId,
+    required this.builder,
+    this.refresh,
+  });
+
+  /// Whether the add-course actions are hidden for [userId] as last read.
+  static bool hiddenFor(String? userId) =>
+      ProtectedCourseStatusStore.instance.statusOf(userId)?.hidesAddCourse ??
+      false;
+
+  @override
+  State<AddCourseHiddenBuilder> createState() => _AddCourseHiddenBuilderState();
+}
+
+class _AddCourseHiddenBuilderState extends State<AddCourseHiddenBuilder> {
+  @override
+  void initState() {
+    super.initState();
+    final refresh = widget.refresh;
+    final managed = ProtectedCourseStatusStore.instance.isManaged(
+      widget.userId,
+    );
+    if (refresh == null || managed == false) return;
+    refresh().then<void>(
+      (_) {},
+      onError: (Object e, StackTrace s) =>
+          ErrorHandler.logError(e: e, s: s, data: {}),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: ProtectedCourseStatusStore.instance,
+    builder: (context, _) => widget.builder(
+      context,
+      AddCourseHiddenBuilder.hiddenFor(widget.userId),
+    ),
+  );
+}
 
 /// The three add-course options — Start my own / Enter code for a private
 /// course / Browse public courses — as full-width tonal buttons. This is the
