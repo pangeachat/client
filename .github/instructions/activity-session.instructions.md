@@ -13,7 +13,7 @@ What a learner sees while playing a conversation activity and when it ends. Find
 
 1. The chat opens with the activity's media on top. The chat's header carries the goals: diamonds in the title's place, the current goal under them, session XP at its end.
 2. Target vocab the learner uses turns gold, in messages and in the vocab chips.
-3. Earning a goal fills its diamond and shows its XP on the learner's message; earning them all turns the goal line gold.
+3. Earning a goal fills its diamond and shows its XP on the learner's message that earned it, when there is one; earning them all turns the goal line gold.
 4. The learner taps "I'm done!" and their summary appears at once, with a rating card. In a roleplay, others' summaries join as each finishes.
 5. The session saves itself and leaves Chats. Its transcript downloads from the chat's menu.
 
@@ -25,7 +25,7 @@ What a learner sees while playing a conversation activity and when it ends. Find
 ## The goal header
 
 - The goals sit in the chat's header, in its colour, so the media stays the focus. Tapping the diamonds or the centred goal under them drops the list over the chat, covering pinned messages. No analytics avatar shows here.
-- Session XP is a number, so the eye stays on the goal, gold at the line's end, shown only to a role-holder in their current language; what one goal pays shows only on the start page.
+- Session XP is a number, so the eye stays on the goal, gold at the line's end, shown only to a role-holder in their current language; the "+50" each goal pays is written only on the start page.
 - The header's media thumbnail returns to it.
 - Diamonds keep the goals' order; the active goal, highlighted, is the first unfinished. An earned diamond flies to the active goal's slot, except while a tutorial card is open: the diamond still fills, and the card has the learner's attention.
 - The goal line's start offers to switch to the session's language when the learner can.
