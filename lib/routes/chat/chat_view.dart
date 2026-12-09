@@ -119,9 +119,10 @@ class ChatView extends StatelessWidget {
           ActivityPlanRepo.instance,
           AppSettings.changes,
           // The goal band is sized to what it shows, which follows the
-          // current goal and whether the list is open.
+          // current goal and whether its text is expanded. Opening the list
+          // does not change it: the band and the list listen to that
+          // themselves, so the chat does not rebuild.
           controller.activeGoalNotifier,
-          controller.activityController.showActivityDropdown,
           controller.activityController.goalTextExpanded,
         ]),
         // A Hard session's call being saved changes what the band says, and

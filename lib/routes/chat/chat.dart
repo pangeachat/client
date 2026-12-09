@@ -76,10 +76,12 @@ import 'package:fluffychat/pangea/spaces/load_participants_builder.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_background.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_extension.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/goal_earning_message.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_session_xp.dart';
 import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 import 'package:fluffychat/routes/chat/chat_view.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_star_animation.dart';
+import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_output.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/suggestion_card.dart';
 import 'package:fluffychat/routes/chat/choreographer/assistance_state_enum.dart';
@@ -900,6 +902,53 @@ class ChatController extends State<ChatPageWithRoom>
     activeGoalNotifier.value = room.currentGoal;
   }
 
+  /// What the goals paid bursts on the learner's own message that earned
+  /// them, rather than under the diamond (#9929). With no such message in
+  /// view (a goal awarded at the summary or during a call, or judged on
+  /// someone else's message) there is no burst: the diamond and the session
+  /// XP still show it.
+  void _burstGoalXp(Set<ActivityRoleGoal> goals) {
+    final awardKey = room.ownAwardKey;
+    final events = timeline?.events;
+    if (awardKey == null || events == null) return;
+    if (!GoalHeaderSessionXp.shows(room)) return;
+
+    final latestOutputEvent = events.firstWhereOrNull(
+      (e) => e.type == PangeaEventTypes.orchestratorOutput,
+    );
+    OrchestratorOutput? latestOutput;
+    if (latestOutputEvent != null) {
+      try {
+        latestOutput = OrchestratorOutput.fromJson(latestOutputEvent.content);
+      } catch (e, s) {
+        ErrorHandler.logError(e: e, s: s, data: latestOutputEvent.content);
+      }
+    }
+
+    final eventId = goalEarningEventId(
+      goals: goals,
+      awardKey: awardKey,
+      awarded: room.orchestratorAwardedGoals,
+      latestOutput: latestOutput,
+    );
+    final earningMessage = eventId == null
+        ? null
+        : events.firstWhereOrNull((e) => e.eventId == eventId);
+    if (earningMessage == null ||
+        earningMessage.senderId != room.client.userID ||
+        earningMessage.type != EventTypes.Message) {
+      return;
+    }
+    // Its own overlay, since the message's analytics burst is usually still
+    // up on the same anchor. The burst caps its particles below one goal's
+    // XP, so several goals at once look the same as one.
+    PointsGainedAnimation.show(
+      earningMessage.eventId,
+      kGoalXp,
+      tag: 'goal_points',
+    );
+  }
+
   Future<void> _goalCompletionListener(Set<ActivityRoleGoal> goals) async {
     if (goals.isEmpty) return;
 
@@ -911,20 +960,7 @@ class ChatController extends State<ChatPageWithRoom>
       return;
     }
 
-    // What the goal paid bursts on the learner's message that earned it — the
-    // latest one they sent — rather than sitting under the diamond (#9929).
-    final earningMessage = timeline?.events.firstWhereOrNull(
-      (e) => e.senderId == room.client.userID && e.type == EventTypes.Message,
-    );
-    if (earningMessage != null && GoalHeaderSessionXp.shows(room)) {
-      // Its own overlay, since the message's analytics burst is usually still
-      // up on the same anchor; one burst for every goal the message earned.
-      PointsGainedAnimation.show(
-        earningMessage.eventId,
-        goals.length * kGoalXp,
-        tag: 'goal_points',
-      );
-    }
+    _burstGoalXp(goals);
 
     final completer = Completer();
     GoalStarAnimation.show(
