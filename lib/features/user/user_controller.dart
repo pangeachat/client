@@ -264,8 +264,8 @@ class UserController {
   /// True when [language] is the learner's base language, short-code
   /// compared (so 'es' matches a base of 'es-MX') — the rule
   /// [IdenticalLanguageException] enforces inside the profile write
-  /// (profile.instructions.md, "Switching to the learner's base language is
-  /// refused, not attempted"). Callers that offer a switch before it's
+  /// (profile.instructions.md, "A switch to the learner's base language is
+  /// refused before it starts"). Callers that offer a switch before it's
   /// attempted — the language switcher sheet's row list — use this to know
   /// up front, rather than reacting to the throw.
   static bool isBaseLanguage(LanguageModel language, String? baseLangCode) {

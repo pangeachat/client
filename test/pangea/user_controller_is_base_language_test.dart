@@ -4,8 +4,8 @@ import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 
 /// #8495 — [UserController.isBaseLanguage] is the guard behind
-/// profile.instructions.md, "Switching to the learner's base language is
-/// refused, not attempted": [UserController.updateTargetLanguage] throws on
+/// profile.instructions.md, "A switch to the learner's base language is
+/// refused before it starts": [UserController.updateTargetLanguage] throws on
 /// it, and the language switcher sheet disables that row before it's ever
 /// tapped, using this same predicate so the two can't disagree.
 void main() {
