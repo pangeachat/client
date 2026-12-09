@@ -7,6 +7,7 @@ import 'package:badges/badges.dart' show BadgePosition;
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/routes/courses/add_course_options.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/dm_invite/dm_invite_ferry_consumer.dart';
@@ -734,6 +735,10 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
   static const double _coursesSheetRowEstimate = 84.0;
   static const double _coursesSheetAddOptionsAllowance = 236.0;
 
+  /// The empty hub of a managed student who may not add a course: one line
+  /// saying so in place of the buttons block.
+  static const double _coursesSheetAddHiddenAllowance = 72.0;
+
   /// The hub's search bar and role filter pill rows, each with its 8px gap
   /// below, when the hub shows them (#9207).
   static const double _coursesSheetSearchBarEstimate = 64.0;
@@ -944,7 +949,9 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
       preferredCavityHeight =
           _chatsSheetHeaderAllowance +
           (courses.isEmpty
-              ? _coursesSheetAddOptionsAllowance
+              ? (AddCourseHiddenBuilder.hiddenFor(client.userID)
+                    ? _coursesSheetAddHiddenAllowance
+                    : _coursesSheetAddOptionsAllowance)
               : courses.length * _coursesSheetRowEstimate +
                     (LeftPanelCoursesListView.showsSearchBar(courses)
                         ? _coursesSheetSearchBarEstimate
@@ -1025,6 +1032,9 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
             client,
             activeSpaceId: activeSpaceId,
           );
+          // With no course and adding one turned off for a managed student,
+          // the slot does not offer "Add course": it shows a lock and says so.
+          final addHidden = AddCourseHiddenBuilder.hiddenFor(client.userID);
           return MobileNavWidget(
             activeSection: sectionFor(uri),
             courseShortcutIcon: shortcutCourse != null
@@ -1051,9 +1061,11 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
                             );
                     },
                   )
-                : const Icon(Icons.add),
+                : Icon(addHidden ? Icons.lock_outline : Icons.add),
             courseShortcutLabel: shortcutCourse != null
                 ? shortcutCourse.getLocalizedDisplayname(MatrixLocals(l10n))
+                : addHidden
+                ? l10n.protectedRefusedCoursesOutside
                 : l10n.addCourse,
             // Not while the Courses hub is open: the hub keeps the `?c=` context
             // it was opened over, and the Courses item — not the shortcut — is

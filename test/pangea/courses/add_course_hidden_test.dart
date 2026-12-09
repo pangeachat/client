@@ -83,4 +83,28 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(FilledButton), findsNWidgets(3));
   });
+
+  testWidgets('asks for a fresh read on opening only while hidden', (
+    tester,
+  ) async {
+    const userId = '@student:example.org';
+    final store = ProtectedCourseStatusStore.instance;
+    addTearDown(store.clear);
+    var reads = 0;
+    Widget page() => MaterialApp(
+      home: AddCourseHiddenBuilder(
+        key: UniqueKey(),
+        userId: userId,
+        refresh: () async => reads++,
+        builder: (context, hidden) => const SizedBox(),
+      ),
+    );
+
+    await tester.pumpWidget(page());
+    expect(reads, 0);
+
+    store.debugSet(userId, _status(managed: true, otherCourses: false));
+    await tester.pumpWidget(page());
+    expect(reads, 1);
+  });
 }

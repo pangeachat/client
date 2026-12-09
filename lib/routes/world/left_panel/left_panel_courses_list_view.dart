@@ -16,6 +16,7 @@ import 'package:fluffychat/pangea/extensions/unread_rooms_client_extension.dart'
 import 'package:fluffychat/pangea/spaces/client_spaces_extension.dart';
 import 'package:fluffychat/pangea/spaces/course_role_filter.dart';
 import 'package:fluffychat/pangea/spaces/course_search.dart';
+import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/routes/courses/add_course_options.dart';
 import 'package:fluffychat/routes/courses/add_course_tile_content.dart';
 import 'package:fluffychat/routes/courses/add_course_tile_list.dart';
@@ -328,8 +329,11 @@ class _LeftPanelCoursesListViewState extends State<LeftPanelCoursesListView> {
                   );
                 }
 
+                final client = Matrix.of(context).client;
                 return AddCourseHiddenBuilder(
-                  userId: Matrix.of(context).client.userID,
+                  userId: client.userID,
+                  refresh: () =>
+                      ProtectedCourseStatusStore.instance.refresh(client),
                   builder: (context, hidden) => Semantics(
                     label: l10n.joinedCourseListLabel,
                     container: true,
@@ -341,7 +345,22 @@ class _LeftPanelCoursesListViewState extends State<LeftPanelCoursesListView> {
                           )
                           .toList(),
                       onTap: (index) => onTapCourse(context, courses[index]),
-                      extraContent: allCourses.isEmpty && !hidden
+                      extraContent: allCourses.isEmpty && hidden
+                          // No courses and none to add: say why the page is
+                          // empty instead of leaving it blank.
+                          ? [
+                              Padding(
+                                padding: const EdgeInsets.all(16.0),
+                                child: Text(
+                                  l10n.protectedRefusedCoursesOutside,
+                                  textAlign: TextAlign.center,
+                                  style: theme.textTheme.bodyMedium?.copyWith(
+                                    color: theme.colorScheme.onSurfaceVariant,
+                                  ),
+                                ),
+                              ),
+                            ]
+                          : allCourses.isEmpty
                           ? [
                               const SizedBox(height: 4.0),
                               // "Add new course" section divider + the full
