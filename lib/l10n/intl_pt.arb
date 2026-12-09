@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-07 09:07:28.840169",
+    "@@last_modified": "2026-12-09 13:45:08.792652",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -10980,5 +10980,13 @@
     "seatInviteAppleApprovalNote": "Se você ocultar seu e-mail com a Apple, seu professor precisará aprová-lo.",
     "seatInviteOtherEmailApprovalMessage": "Você ainda entrará no curso, mas seu professor precisará aprovar este endereço.",
     "seatInviteUseInvitedEmail": "Usar {email}",
-    "seatInviteContinueAnyway": "Continuar mesmo assim"
+    "seatInviteContinueAnyway": "Continuar mesmo assim",
+    "goals": "Metas",
+    "activityQuestions": "Perguntas",
+    "goalXpEach": "+{xp} XP cada",
+    "jumpToActivityMedia": "Ir para a foto ou vídeo",
+    "allGoalsCompletedHint": "Todas as metas concluídas. Clique aqui quando terminar de conversar.",
+    "allGoalsCompletedHintTouch": "Todas as metas concluídas. Toque aqui quando terminar de conversar.",
+    "allQuestionsAnsweredHint": "Todas as perguntas respondidas. Clique aqui quando terminar de conversar.",
+    "allQuestionsAnsweredHintTouch": "Todas as perguntas respondidas. Toque aqui quando terminar de conversar."
 }

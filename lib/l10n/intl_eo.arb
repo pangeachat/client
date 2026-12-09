@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-07 09:07:21.989485",
+    "@@last_modified": "2026-12-09 13:44:59.407247",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10981,5 +10981,13 @@
     "seatInviteAppleApprovalNote": "Se vi kaŝas vian retpoŝton per Apple, via instruisto devos aprobi ĝin.",
     "seatInviteOtherEmailApprovalMessage": "Vi ankoraŭ aliĝos al la kurso, sed via instruisto devos aprobi ĉi tiun adreson.",
     "seatInviteUseInvitedEmail": "Uzu {email}",
-    "seatInviteContinueAnyway": "Daŭrigu ĉiuokaze"
+    "seatInviteContinueAnyway": "Daŭrigu ĉiuokaze",
+    "goals": "Celoj",
+    "activityQuestions": "Demandoj",
+    "goalXpEach": "+{xp} SPer ĉiu",
+    "jumpToActivityMedia": "Saltu al la foto aŭ video",
+    "allGoalsCompletedHint": "Ĉiuj celoj plenumitaj. Alklaku ĉi tie kiam vi finos babili.",
+    "allGoalsCompletedHintTouch": "Ĉiuj celoj plenumitaj. Frapu ĉi tie kiam vi finos babili.",
+    "allQuestionsAnsweredHint": "Ĉiuj demandoj responditaj. Alklaku ĉi tie kiam vi finos babili.",
+    "allQuestionsAnsweredHintTouch": "Ĉiuj demandoj responditaj. Frapu ĉi tie kiam vi finos babili."
 }

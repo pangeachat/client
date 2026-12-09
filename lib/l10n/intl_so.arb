@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-07 09:07:30.675069",
+    "@@last_modified": "2026-12-09 13:45:10.441869",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Haddii aad emailkaaga ku qariso Apple, macallinkaagu wuxuu u baahan doonaa inuu ansixiyo.",
     "seatInviteOtherEmailApprovalMessage": "Weli waxaad ku biiri doontaa koorsada, laakiin macallinkaagu wuxuu u baahan doonaa inuu ansixiyo ciwaankan.",
     "seatInviteUseInvitedEmail": "Isticmaal {email}",
-    "seatInviteContinueAnyway": "Sii wad si kastaba"
+    "seatInviteContinueAnyway": "Sii wad si kastaba",
+    "goals": "Hadafyo",
+    "activityQuestions": "Su'aalo",
+    "goalXpEach": "+{xp} XP midkiiba",
+    "jumpToActivityMedia": "U bood sawirka ama fiidyowga",
+    "allGoalsCompletedHint": "Dhammaan hadafyadii waa la dhammaystiray. Halkan guji marka aad sheekaysiga dhammayso.",
+    "allGoalsCompletedHintTouch": "Dhammaan hadafyadii waa la dhammaystiray. Halkan taabo marka aad sheekaysiga dhammayso.",
+    "allQuestionsAnsweredHint": "Dhammaan su'aalihii waa la jawaabay. Halkan guji marka aad sheekaysiga dhammayso.",
+    "allQuestionsAnsweredHintTouch": "Dhammaan su'aalihii waa la jawaabay. Halkan taabo marka aad sheekaysiga dhammayso."
 }

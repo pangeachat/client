@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-07 09:07:30.134583",
+    "@@last_modified": "2026-12-09 13:45:10.051958",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "ඔබ Apple සමඟ ඔබේ විද්‍යුත් තැපෑල සඟවන්නේ නම්, ඔබේ ගුරුවරයා එය අනුමත කළ යුතුය.",
     "seatInviteOtherEmailApprovalMessage": "ඔබ තවමත් පාඨමාලාවට සම්බන්ධ වනු ඇත, නමුත් ඔබේ ගුරුවරයා මෙම ලිපිනය අනුමත කළ යුතුය.",
     "seatInviteUseInvitedEmail": "{email} භාවිතා කරන්න",
-    "seatInviteContinueAnyway": "කෙසේ හෝ ඉදිරියට යන්න"
+    "seatInviteContinueAnyway": "කෙසේ හෝ ඉදිරියට යන්න",
+    "goals": "ඉලක්ක",
+    "activityQuestions": "ප්‍රශ්න",
+    "goalXpEach": "එක් එක් සඳහා +{xp} XP",
+    "jumpToActivityMedia": "ඡායාරූපයට හෝ වීඩියෝවට යන්න",
+    "allGoalsCompletedHint": "සියලු ඉලක්ක සම්පූර්ණයි. කතාබස් කිරීම අවසන් වූ විට මෙතන ක්ලික් කරන්න.",
+    "allGoalsCompletedHintTouch": "සියලු ඉලක්ක සම්පූර්ණයි. කතාබස් කිරීම අවසන් වූ විට මෙතන තට්ටු කරන්න.",
+    "allQuestionsAnsweredHint": "සියලු ප්‍රශ්නවලට පිළිතුරු දී ඇත. කතාබස් කිරීම අවසන් වූ විට මෙතන ක්ලික් කරන්න.",
+    "allQuestionsAnsweredHintTouch": "සියලු ප්‍රශ්නවලට පිළිතුරු දී ඇත. කතාබස් කිරීම අවසන් වූ විට මෙතන තට්ටු කරන්න."
 }

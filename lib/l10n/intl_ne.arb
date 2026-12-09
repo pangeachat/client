@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-07 09:07:28.013341",
+    "@@last_modified": "2026-12-09 13:45:07.701903",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "यदि तपाईंले आफ्नो इमेल Apple सँग लुकाउनुभयो भने, तपाईंको शिक्षकले यसलाई अनुमोदन गर्नुपर्नेछ।",
     "seatInviteOtherEmailApprovalMessage": "तपाईं पाठ्यक्रममा सामेल हुनुहुनेछ, तर तपाईंको शिक्षकले यो ठेगाना अनुमोदन गर्नुपर्नेछ।",
     "seatInviteUseInvitedEmail": "{email} प्रयोग गर्नुहोस्",
-    "seatInviteContinueAnyway": "जे भए पनि जारी राख्नुहोस्"
+    "seatInviteContinueAnyway": "जे भए पनि जारी राख्नुहोस्",
+    "goals": "लक्ष्यहरू",
+    "activityQuestions": "प्रश्नहरू",
+    "goalXpEach": "प्रत्येक +{xp} XP",
+    "jumpToActivityMedia": "फोटो वा भिडियोमा जानुहोस्",
+    "allGoalsCompletedHint": "सबै लक्ष्यहरू पूरा भए। च्याट गरिसकेपछि यहाँ क्लिक गर्नुहोस्।",
+    "allGoalsCompletedHintTouch": "सबै लक्ष्यहरू पूरा भए। च्याट गरिसकेपछि यहाँ ट्याप गर्नुहोस्।",
+    "allQuestionsAnsweredHint": "सबै प्रश्नहरूको जवाफ दिइयो। च्याट गरिसकेपछि यहाँ क्लिक गर्नुहोस्।",
+    "allQuestionsAnsweredHintTouch": "सबै प्रश्नहरूको जवाफ दिइयो। च्याट गरिसकेपछि यहाँ ट्याप गर्नुहोस्।"
 }

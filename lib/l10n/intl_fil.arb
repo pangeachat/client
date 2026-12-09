@@ -2062,7 +2062,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-07 09:07:22.757019",
+    "@@last_modified": "2026-12-09 13:45:00.224168",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10896,5 +10896,13 @@
     "seatInviteAppleApprovalNote": "Kung itatago mo ang iyong email sa Apple, kailangan itong aprubahan ng iyong guro.",
     "seatInviteOtherEmailApprovalMessage": "Makakasali ka pa rin sa kurso, ngunit kailangan aprubahan ng iyong guro ang email address na ito.",
     "seatInviteUseInvitedEmail": "Gamitin ang {email}",
-    "seatInviteContinueAnyway": "Magpatuloy pa rin"
+    "seatInviteContinueAnyway": "Magpatuloy pa rin",
+    "goals": "Mga Layunin",
+    "activityQuestions": "Mga Tanong",
+    "goalXpEach": "+{xp} XP bawat isa",
+    "jumpToActivityMedia": "Tumalon sa larawan o video",
+    "allGoalsCompletedHint": "Kumpleto na ang lahat ng layunin. Mag-click dito kapag tapos ka nang makipag-chat.",
+    "allGoalsCompletedHintTouch": "Kumpleto na ang lahat ng layunin. I-tap dito kapag tapos ka nang makipag-chat.",
+    "allQuestionsAnsweredHint": "Nasagot na ang lahat ng tanong. Mag-click dito kapag tapos ka nang makipag-chat.",
+    "allQuestionsAnsweredHintTouch": "Nasagot na ang lahat ng tanong. I-tap dito kapag tapos ka nang makipag-chat."
 }

@@ -2857,7 +2857,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-07 09:07:32.509328",
+    "@@last_modified": "2026-12-09 13:45:12.553167",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10043,5 +10043,13 @@
     "seatInviteAppleApprovalNote": "Agar emailingizni Apple bilan yashirsangiz, oʻqituvchingiz uni tasdiqlashi kerak boʻladi.",
     "seatInviteOtherEmailApprovalMessage": "Siz kursga qoʻshilasiz, lekin oʻqituvchingiz bu manzilni tasdiqlashi kerak boʻladi.",
     "seatInviteUseInvitedEmail": "{email} dan foydalanish",
-    "seatInviteContinueAnyway": "Baribir davom etish"
+    "seatInviteContinueAnyway": "Baribir davom etish",
+    "goals": "Maqsadlar",
+    "activityQuestions": "Savollar",
+    "goalXpEach": "Har biri uchun +{xp} XP",
+    "jumpToActivityMedia": "Rasm yoki videoga oʻtish",
+    "allGoalsCompletedHint": "Barcha maqsadlar bajarildi. Suhbatni tugatganingizda shu yerni bosing.",
+    "allGoalsCompletedHintTouch": "Barcha maqsadlar bajarildi. Suhbatni tugatganingizda shu yerni bosing.",
+    "allQuestionsAnsweredHint": "Barcha savollarga javob berildi. Suhbatni tugatganingizda shu yerni bosing.",
+    "allQuestionsAnsweredHintTouch": "Barcha savollarga javob berildi. Suhbatni tugatganingizda shu yerni bosing."
 }

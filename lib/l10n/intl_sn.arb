@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-07 09:07:30.726289",
+    "@@last_modified": "2026-12-09 13:45:10.286156",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Kana ukavanza email yako neApple, mudzidzisi wako achafanira kuibvumidza.",
     "seatInviteOtherEmailApprovalMessage": "Uchabatana nechikoro, asi mudzidzisi wako achafanira kubvumidza kero iyi.",
     "seatInviteUseInvitedEmail": "Shandisa {email}",
-    "seatInviteContinueAnyway": "Enderera zvakadaro"
+    "seatInviteContinueAnyway": "Enderera zvakadaro",
+    "goals": "Zvinangwa",
+    "activityQuestions": "Mibvunzo",
+    "goalXpEach": "+{xp} XP imwe neimwe",
+    "jumpToActivityMedia": "Svetukira kumufananidzo kana vhidhiyo",
+    "allGoalsCompletedHint": "Zvinangwa zvose zvapera. Dzvanya pano kana wapedza kutaura.",
+    "allGoalsCompletedHintTouch": "Zvinangwa zvose zvapera. Baya pano kana wapedza kutaura.",
+    "allQuestionsAnsweredHint": "Mibvunzo yose yapindurwa. Dzvanya pano kana wapedza kutaura.",
+    "allQuestionsAnsweredHintTouch": "Mibvunzo yose yapindurwa. Baya pano kana wapedza kutaura."
 }

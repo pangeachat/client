@@ -3378,7 +3378,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-07 09:07:21.541631",
+    "@@last_modified": "2026-12-09 13:44:59.273277",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -10911,5 +10911,13 @@
     "seatInviteAppleApprovalNote": "Εάν αποκρύψετε το email σας με την Apple, ο καθηγητής σας θα πρέπει να το εγκρίνει.",
     "seatInviteOtherEmailApprovalMessage": "Θα εγγραφείτε κανονικά στο μάθημα, αλλά ο καθηγητής σας θα πρέπει να εγκρίνει αυτήν τη διεύθυνση.",
     "seatInviteUseInvitedEmail": "Χρησιμοποιήστε το {email}",
-    "seatInviteContinueAnyway": "Συνέχεια ούτως ή άλλως"
+    "seatInviteContinueAnyway": "Συνέχεια ούτως ή άλλως",
+    "goals": "Στόχοι",
+    "activityQuestions": "Ερωτήσεις",
+    "goalXpEach": "+{xp} XP το καθένα",
+    "jumpToActivityMedia": "Μετάβαση στη φωτογραφία ή το βίντεο",
+    "allGoalsCompletedHint": "Όλοι οι στόχοι ολοκληρώθηκαν. Κάντε κλικ εδώ όταν τελειώσετε τη συνομιλία.",
+    "allGoalsCompletedHintTouch": "Όλοι οι στόχοι ολοκληρώθηκαν. Πατήστε εδώ όταν τελειώσετε τη συνομιλία.",
+    "allQuestionsAnsweredHint": "Όλες οι ερωτήσεις απαντήθηκαν. Κάντε κλικ εδώ όταν τελειώσετε τη συνομιλία.",
+    "allQuestionsAnsweredHintTouch": "Όλες οι ερωτήσεις απαντήθηκαν. Πατήστε εδώ όταν τελειώσετε τη συνομιλία."
 }

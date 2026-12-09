@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-07 09:07:31.801838",
+    "@@last_modified": "2026-12-09 13:45:11.536124",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10337,5 +10337,13 @@
     "seatInviteAppleApprovalNote": "E-postanızı Apple ile gizlerseniz, öğretmeninizin onaylaması gerekir.",
     "seatInviteOtherEmailApprovalMessage": "Yine de kursa katılacaksınız, ancak öğretmeninizin bu adresi onaylaması gerekecek.",
     "seatInviteUseInvitedEmail": "{email} kullan",
-    "seatInviteContinueAnyway": "Yine de devam et"
+    "seatInviteContinueAnyway": "Yine de devam et",
+    "goals": "Hedefler",
+    "activityQuestions": "Sorular",
+    "goalXpEach": "Her biri +{xp} XP",
+    "jumpToActivityMedia": "Fotoğrafa veya videoya atla",
+    "allGoalsCompletedHint": "Tüm hedefler tamamlandı. Sohbeti bitirdiğinizde buraya tıklayın.",
+    "allGoalsCompletedHintTouch": "Tüm hedefler tamamlandı. Sohbeti bitirdiğinizde buraya dokunun.",
+    "allQuestionsAnsweredHint": "Tüm sorular yanıtlandı. Sohbeti bitirdiğinizde buraya tıklayın.",
+    "allQuestionsAnsweredHintTouch": "Tüm sorular yanıtlandı. Sohbeti bitirdiğinizde buraya dokunun."
 }

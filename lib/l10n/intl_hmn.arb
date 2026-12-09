@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-07 09:07:24.149590",
+    "@@last_modified": "2026-12-09 13:45:02.112528",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Yog koj zais koj tus email nrog Apple, koj tus xibfwb yuav tsum tau pom zoo.",
     "seatInviteOtherEmailApprovalMessage": "Koj tseem yuav koom nrog chav kawm, tiam sis koj tus xibfwb yuav tsum tau pom zoo tus email no.",
     "seatInviteUseInvitedEmail": "Siv {email}",
-    "seatInviteContinueAnyway": "Mus ntxiv"
+    "seatInviteContinueAnyway": "Mus ntxiv",
+    "goals": "Lub Hom Phiaj",
+    "activityQuestions": "Lus Nug",
+    "goalXpEach": "+{xp} XP ib qho",
+    "jumpToActivityMedia": "Mus rau daim duab lossis yeeb yaj kiab",
+    "allGoalsCompletedHint": "Tag nrho cov hom phiaj tiav lawm. Nyem qhov no thaum koj tham tiav.",
+    "allGoalsCompletedHintTouch": "Tag nrho cov hom phiaj tiav lawm. Coj qhov no thaum koj tham tiav.",
+    "allQuestionsAnsweredHint": "Tag nrho cov lus nug teb tiav lawm. Nyem qhov no thaum koj tham tiav.",
+    "allQuestionsAnsweredHintTouch": "Tag nrho cov lus nug teb tiav lawm. Coj qhov no thaum koj tham tiav."
 }

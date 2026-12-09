@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-07 09:07:21.658751",
+    "@@last_modified": "2026-12-09 13:44:58.825176",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10026,5 +10026,13 @@
     "seatInviteAppleApprovalNote": "Wenn du deine E-Mail-Adresse bei Apple verbirgst, muss dein Lehrer sie genehmigen.",
     "seatInviteOtherEmailApprovalMessage": "Du nimmst trotzdem am Kurs teil, aber dein Lehrer muss diese Adresse genehmigen.",
     "seatInviteUseInvitedEmail": "{email} verwenden",
-    "seatInviteContinueAnyway": "Trotzdem fortfahren"
+    "seatInviteContinueAnyway": "Trotzdem fortfahren",
+    "goals": "Ziele",
+    "activityQuestions": "Fragen",
+    "goalXpEach": "+{xp} EP pro",
+    "jumpToActivityMedia": "Zum Foto oder Video springen",
+    "allGoalsCompletedHint": "Alle Ziele erreicht. Klicken Sie hier, wenn Sie mit dem Chatten fertig sind.",
+    "allGoalsCompletedHintTouch": "Alle Ziele erreicht. Tippen Sie hier, wenn Sie mit dem Chatten fertig sind.",
+    "allQuestionsAnsweredHint": "Alle Fragen beantwortet. Klicken Sie hier, wenn Sie mit dem Chatten fertig sind.",
+    "allQuestionsAnsweredHintTouch": "Alle Fragen beantwortet. Tippen Sie hier, wenn Sie mit dem Chatten fertig sind."
 }

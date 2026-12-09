@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-07 09:07:28.976113",
+    "@@last_modified": "2026-12-09 13:45:08.572109",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "ਜੇਕਰ ਤੁਸੀਂ ਐਪਲ ਨਾਲ ਆਪਣੀ ਈਮੇਲ ਲੁਕਾਉਂਦੇ ਹੋ, ਤਾਂ ਤੁਹਾਡੇ ਅਧਿਆਪਕ ਨੂੰ ਇਸਨੂੰ ਮਨਜ਼ੂਰ ਕਰਨਾ ਪਵੇਗਾ।",
     "seatInviteOtherEmailApprovalMessage": "ਤੁਸੀਂ ਫਿਰ ਵੀ ਕੋਰਸ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋਗੇ, ਪਰ ਤੁਹਾਡੇ ਅਧਿਆਪਕ ਨੂੰ ਇਸ ਪਤੇ ਨੂੰ ਮਨਜ਼ੂਰ ਕਰਨਾ ਪਵੇਗਾ।",
     "seatInviteUseInvitedEmail": "{email} ਦੀ ਵਰਤੋਂ ਕਰੋ",
-    "seatInviteContinueAnyway": "ਫਿਰ ਵੀ ਜਾਰੀ ਰੱਖੋ"
+    "seatInviteContinueAnyway": "ਫਿਰ ਵੀ ਜਾਰੀ ਰੱਖੋ",
+    "goals": "ਟੀਚੇ",
+    "activityQuestions": "ਸਵਾਲ",
+    "goalXpEach": "ਹਰੇਕ ਲਈ +{xp} XP",
+    "jumpToActivityMedia": "ਫੋਟੋ ਜਾਂ ਵੀਡੀਓ 'ਤੇ ਜਾਓ",
+    "allGoalsCompletedHint": "ਸਾਰੇ ਟੀਚੇ ਪੂਰੇ ਹੋ ਗਏ ਹਨ। ਜਦੋਂ ਤੁਸੀਂ ਗੱਲਬਾਤ ਕਰ ਲਓ ਤਾਂ ਇੱਥੇ ਕਲਿੱਕ ਕਰੋ।",
+    "allGoalsCompletedHintTouch": "ਸਾਰੇ ਟੀਚੇ ਪੂਰੇ ਹੋ ਗਏ ਹਨ। ਜਦੋਂ ਤੁਸੀਂ ਗੱਲਬਾਤ ਕਰ ਲਓ ਤਾਂ ਇੱਥੇ ਟੈਪ ਕਰੋ।",
+    "allQuestionsAnsweredHint": "ਸਾਰੇ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਦਿੱਤੇ ਗਏ ਹਨ। ਜਦੋਂ ਤੁਸੀਂ ਗੱਲਬਾਤ ਕਰ ਲਓ ਤਾਂ ਇੱਥੇ ਕਲਿੱਕ ਕਰੋ।",
+    "allQuestionsAnsweredHintTouch": "ਸਾਰੇ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਦਿੱਤੇ ਗਏ ਹਨ। ਜਦੋਂ ਤੁਸੀਂ ਗੱਲਬਾਤ ਕਰ ਲਓ ਤਾਂ ਇੱਥੇ ਟੈਪ ਕਰੋ।"
 }

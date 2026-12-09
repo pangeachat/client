@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-07 09:07:33.413478",
+    "@@last_modified": "2026-12-09 13:45:13.440656",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "אויב איר באַהאַלטן אייער בליצבריוו מיט עפּל, וועט אייער לערער דאַרפֿן עס צו באַשטעטיקן.",
     "seatInviteOtherEmailApprovalMessage": "איר וועט נאָך אַלץ זיך באַהעפֿטן צום קורס, אָבער אייער לערער וועט דאַרפֿן צו באַשטעטיקן דעם אַדרעס.",
     "seatInviteUseInvitedEmail": "ניצן {email}",
-    "seatInviteContinueAnyway": "פאָרזעצן סייַ ווי סייַ"
+    "seatInviteContinueAnyway": "פאָרזעצן סייַ ווי סייַ",
+    "goals": "צילן",
+    "activityQuestions": "פֿראַגן",
+    "goalXpEach": "+{xp} עקספּ יעדער",
+    "jumpToActivityMedia": "שפּרינג צו די פֿאָטאָ אָדער ווידעאָ",
+    "allGoalsCompletedHint": "אַלע צילן פֿאַרענדיקט. דריקט דאָ ווען איר זענט פֿאַרטיק מיט שמועסן.",
+    "allGoalsCompletedHintTouch": "אַלע צילן פֿאַרענדיקט. קלאַפּט דאָ ווען איר זענט פֿאַרטיק מיט שמועסן.",
+    "allQuestionsAnsweredHint": "אַלע פֿראַגן געענטפֿערט. דריקט דאָ ווען איר זענט פֿאַרטיק מיט שמועסן.",
+    "allQuestionsAnsweredHintTouch": "אַלע פֿראַגן געענטפֿערט. קלאַפּט דאָ ווען איר זענט פֿאַרטיק מיט שמועסן."
 }

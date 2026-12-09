@@ -1245,7 +1245,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-07 09:07:32.614315",
+    "@@last_modified": "2026-12-09 13:45:12.651685",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -10993,5 +10993,13 @@
     "seatInviteAppleApprovalNote": "如果你用 Apple 隱藏咗電郵，你嘅老師需要批准。",
     "seatInviteOtherEmailApprovalMessage": "你仍然會加入課程，但你嘅老師需要批准呢個電郵地址。",
     "seatInviteUseInvitedEmail": "使用 {email}",
-    "seatInviteContinueAnyway": "照樣繼續"
+    "seatInviteContinueAnyway": "照樣繼續",
+    "goals": "目標",
+    "activityQuestions": "問題",
+    "goalXpEach": "每個 +{xp} 經驗值",
+    "jumpToActivityMedia": "跳到相片或影片",
+    "allGoalsCompletedHint": "所有目標已完成。傾偈結束後請點擊這裡。",
+    "allGoalsCompletedHintTouch": "所有目標已完成。傾偈結束後請點按這裡。",
+    "allQuestionsAnsweredHint": "所有問題已回答。傾偈結束後請點擊這裡。",
+    "allQuestionsAnsweredHintTouch": "所有問題已回答。傾偈結束後請點按這裡。"
 }

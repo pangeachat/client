@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-07 09:07:29.712148",
+    "@@last_modified": "2026-12-09 13:45:09.032955",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10768,5 +10768,13 @@
     "seatInviteAppleApprovalNote": "Dacă îți ascunzi e-mailul cu Apple, profesorul tău va trebui să-l aprobe.",
     "seatInviteOtherEmailApprovalMessage": "Te vei alătura cursului, dar profesorul tău va trebui să aprobe această adresă.",
     "seatInviteUseInvitedEmail": "Folosește {email}",
-    "seatInviteContinueAnyway": "Continuă oricum"
+    "seatInviteContinueAnyway": "Continuă oricum",
+    "goals": "Obiective",
+    "activityQuestions": "Întrebări",
+    "goalXpEach": "+{xp} XP fiecare",
+    "jumpToActivityMedia": "Salt la fotografie sau videoclip",
+    "allGoalsCompletedHint": "Toate obiectivele au fost îndeplinite. Apasă aici când ai terminat de discutat.",
+    "allGoalsCompletedHintTouch": "Toate obiectivele au fost îndeplinite. Atinge aici când ai terminat de discutat.",
+    "allQuestionsAnsweredHint": "Toate întrebările au primit răspuns. Apasă aici când ai terminat de discutat.",
+    "allQuestionsAnsweredHintTouch": "Toate întrebările au primit răspuns. Atinge aici când ai terminat de discutat."
 }

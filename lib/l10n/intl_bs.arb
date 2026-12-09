@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-07 09:07:20.237921",
+    "@@last_modified": "2026-12-09 13:44:57.451015",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Ako sakrijete svoju e-poštu putem Applea, vaš nastavnik će je morati odobriti.",
     "seatInviteOtherEmailApprovalMessage": "I dalje ćete se pridružiti kursu, ali vaš nastavnik će morati odobriti ovu adresu.",
     "seatInviteUseInvitedEmail": "Koristite {email}",
-    "seatInviteContinueAnyway": "Nastavite svejedno"
+    "seatInviteContinueAnyway": "Nastavite svejedno",
+    "goals": "Ciljevi",
+    "activityQuestions": "Pitanja",
+    "goalXpEach": "+{xp} XP svaki",
+    "jumpToActivityMedia": "Skoči na fotografiju ili video",
+    "allGoalsCompletedHint": "Svi ciljevi ispunjeni. Kliknite ovdje kada završite s razgovorom.",
+    "allGoalsCompletedHintTouch": "Svi ciljevi ispunjeni. Dodirnite ovdje kada završite s razgovorom.",
+    "allQuestionsAnsweredHint": "Sva pitanja odgovorena. Kliknite ovdje kada završite s razgovorom.",
+    "allQuestionsAnsweredHintTouch": "Sva pitanja odgovorena. Dodirnite ovdje kada završite s razgovorom."
 }

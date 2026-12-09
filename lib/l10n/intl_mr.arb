@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-07 09:07:27.262716",
+    "@@last_modified": "2026-12-09 13:45:06.983109",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "तुम्ही Apple सह तुमचा ईमेल लपवल्यास, तुमच्या शिक्षकांना तो मंजूर करावा लागेल.",
     "seatInviteOtherEmailApprovalMessage": "तुम्ही कोर्समध्ये सामील व्हाल, परंतु तुमच्या शिक्षकांना हा पत्ता मंजूर करावा लागेल.",
     "seatInviteUseInvitedEmail": "{email} वापरा",
-    "seatInviteContinueAnyway": "तरीही सुरू ठेवा"
+    "seatInviteContinueAnyway": "तरीही सुरू ठेवा",
+    "goals": "ध्येये",
+    "activityQuestions": "प्रश्न",
+    "goalXpEach": "प्रत्येकी +{xp} XP",
+    "jumpToActivityMedia": "फोटो किंवा व्हिडिओवर जा",
+    "allGoalsCompletedHint": "सर्व ध्येये पूर्ण झाली. चॅट करणे झाल्यावर येथे क्लिक करा.",
+    "allGoalsCompletedHintTouch": "सर्व ध्येये पूर्ण झाली. चॅट करणे झाल्यावर येथे टॅप करा.",
+    "allQuestionsAnsweredHint": "सर्व प्रश्नांची उत्तरे दिली. चॅट करणे झाल्यावर येथे क्लिक करा.",
+    "allQuestionsAnsweredHintTouch": "सर्व प्रश्नांची उत्तरे दिली. चॅट करणे झाल्यावर येथे टॅप करा."
 }

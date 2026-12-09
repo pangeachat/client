@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-07 09:07:23.484498",
+    "@@last_modified": "2026-12-09 13:45:01.264107",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Ma chleachdas tu am feart “Falaich post-d” aig Apple, feumaidh an tidsear agad aontachadh ris.",
     "seatInviteOtherEmailApprovalMessage": "Thèid thu a-steach don chùrsa fhathast, ach feumaidh an tidsear agad aontachadh ris an t-seòladh seo.",
     "seatInviteUseInvitedEmail": "Cleachd {email}",
-    "seatInviteContinueAnyway": "Lean air adhart co-dhiù"
+    "seatInviteContinueAnyway": "Lean air adhart co-dhiù",
+    "goals": "Amasan",
+    "activityQuestions": "Ceistean",
+    "goalXpEach": "+{xp} XP gach fear",
+    "jumpToActivityMedia": "Leum chun an deilbh no a’ bhidio",
+    "allGoalsCompletedHint": "Na h-amasan uile deiseil. Briog an-seo nuair a bhios tu deiseil a’ còmhradh.",
+    "allGoalsCompletedHintTouch": "Na h-amasan uile deiseil. Tap an-seo nuair a bhios tu deiseil a’ còmhradh.",
+    "allQuestionsAnsweredHint": "Na ceistean uile freagairte. Briog an-seo nuair a bhios tu deiseil a’ còmhradh.",
+    "allQuestionsAnsweredHintTouch": "Na ceistean uile freagairte. Tap an-seo nuair a bhios tu deiseil a’ còmhradh."
 }

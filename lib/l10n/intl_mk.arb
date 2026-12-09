@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-07 09:07:27.143611",
+    "@@last_modified": "2026-12-09 13:45:06.232763",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Ако ја скриете вашата е-пошта со Apple, вашиот наставник ќе треба да ја одобри.",
     "seatInviteOtherEmailApprovalMessage": "Сепак ќе се приклучите на курсот, но вашиот наставник ќе треба да ја одобри оваа адреса.",
     "seatInviteUseInvitedEmail": "Користи {email}",
-    "seatInviteContinueAnyway": "Продолжи сепак"
+    "seatInviteContinueAnyway": "Продолжи сепак",
+    "goals": "Цели",
+    "activityQuestions": "Прашања",
+    "goalXpEach": "+{xp} XP за секоја",
+    "jumpToActivityMedia": "Скокни до фотографијата или видеото",
+    "allGoalsCompletedHint": "Сите цели се завршени. Кликнете овде кога ќе завршите со разговор.",
+    "allGoalsCompletedHintTouch": "Сите цели се завршени. Допрете овде кога ќе завршите со разговор.",
+    "allQuestionsAnsweredHint": "Одговорени се сите прашања. Кликнете овде кога ќе завршите со разговор.",
+    "allQuestionsAnsweredHintTouch": "Одговорени се сите прашања. Допрете овде кога ќе завршите со разговор."
 }

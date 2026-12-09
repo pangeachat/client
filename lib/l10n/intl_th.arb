@@ -3071,7 +3071,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-07 09:07:31.496792",
+    "@@last_modified": "2026-12-09 13:45:11.415107",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10668,5 +10668,13 @@
     "seatInviteAppleApprovalNote": "หากคุณซ่อนอีเมลของคุณกับ Apple ครูของคุณจะต้องอนุมัติ",
     "seatInviteOtherEmailApprovalMessage": "คุณจะยังคงเข้าร่วมหลักสูตร แต่ครูของคุณจะต้องอนุมัติที่อยู่นี้",
     "seatInviteUseInvitedEmail": "ใช้อีเมล {email}",
-    "seatInviteContinueAnyway": "ดำเนินการต่อ"
+    "seatInviteContinueAnyway": "ดำเนินการต่อ",
+    "goals": "เป้าหมาย",
+    "activityQuestions": "คำถาม",
+    "goalXpEach": "+{xp} XP ต่อชิ้น",
+    "jumpToActivityMedia": "ข้ามไปยังรูปภาพหรือวิดีโอ",
+    "allGoalsCompletedHint": "ทำเป้าหมายครบแล้ว คลิกที่นี่เมื่อคุณสนทนาเสร็จ",
+    "allGoalsCompletedHintTouch": "ทำเป้าหมายครบแล้ว แตะที่นี่เมื่อคุณสนทนาเสร็จ",
+    "allQuestionsAnsweredHint": "ตอบคำถามครบแล้ว คลิกที่นี่เมื่อคุณสนทนาเสร็จ",
+    "allQuestionsAnsweredHintTouch": "ตอบคำถามครบแล้ว แตะที่นี่เมื่อคุณสนทนาเสร็จ"
 }

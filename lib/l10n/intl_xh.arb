@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-07 09:07:32.721757",
+    "@@last_modified": "2026-12-09 13:45:12.706587",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Ukuba ufihla i-imeyile yakho nge-Apple, utitshala wakho kuya kufuneka ayivume.",
     "seatInviteOtherEmailApprovalMessage": "Uya kujoyina ikhosi, kodwa utitshala wakho kuya kufuneka avume le dilesi.",
     "seatInviteUseInvitedEmail": "Sebenzisa {email}",
-    "seatInviteContinueAnyway": "Qhubeka kunjalo"
+    "seatInviteContinueAnyway": "Qhubeka kunjalo",
+    "goals": "Iinjongo",
+    "activityQuestions": "Imibuzo",
+    "goalXpEach": "+{xp} XP nganye",
+    "jumpToActivityMedia": "Yiya kwifoto okanye ividiyo",
+    "allGoalsCompletedHint": "Zonke iinjongo zigqityiwe. Cofa apha xa ugqibile ukuncokola.",
+    "allGoalsCompletedHintTouch": "Zonke iinjongo zigqityiwe. Thepha apha xa ugqibile ukuncokola.",
+    "allQuestionsAnsweredHint": "Yonke imibuzo iphendulwe. Cofa apha xa ugqibile ukuncokola.",
+    "allQuestionsAnsweredHintTouch": "Yonke imibuzo iphendulwe. Thepha apha xa ugqibile ukuncokola."
 }

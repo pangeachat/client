@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-07 09:07:24.933985",
+    "@@last_modified": "2026-12-09 13:45:03.365877",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10805,5 +10805,13 @@
     "seatInviteAppleApprovalNote": "Appleでメールアドレスを非公開にした場合、先生の承認が必要です。",
     "seatInviteOtherEmailApprovalMessage": "コースには参加できますが、このアドレスは先生の承認が必要です。",
     "seatInviteUseInvitedEmail": "{email}を使用",
-    "seatInviteContinueAnyway": "このまま続行"
+    "seatInviteContinueAnyway": "このまま続行",
+    "goals": "目標",
+    "activityQuestions": "質問",
+    "goalXpEach": "+{xp} XP",
+    "jumpToActivityMedia": "写真または動画に移動",
+    "allGoalsCompletedHint": "すべての目標を達成しました。チャットが終了したらここをクリックしてください。",
+    "allGoalsCompletedHintTouch": "すべての目標を達成しました。チャットが終了したらここをタップしてください。",
+    "allQuestionsAnsweredHint": "すべての質問に回答しました。チャットが終了したらここをクリックしてください。",
+    "allQuestionsAnsweredHintTouch": "すべての質問に回答しました。チャットが終了したらここをタップしてください。"
 }

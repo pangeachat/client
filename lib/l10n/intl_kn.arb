@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-07 09:07:25.721580",
+    "@@last_modified": "2026-12-09 13:45:04.722334",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "ನೀವು Apple ಮೂಲಕ ನಿಮ್ಮ ಇಮೇಲ್ ಅನ್ನು ಮರೆಮಾಡಿದರೆ, ನಿಮ್ಮ ಶಿಕ್ಷಕರು ಅದನ್ನು ಅನುಮೋದಿಸಬೇಕಾಗುತ್ತದೆ.",
     "seatInviteOtherEmailApprovalMessage": "ನೀವು ಇನ್ನೂ ಕೋರ್ಸ್‌ಗೆ ಸೇರಿಕೊಳ್ಳುತ್ತೀರಿ, ಆದರೆ ನಿಮ್ಮ ಶಿಕ್ಷಕರು ಈ ವಿಳಾಸವನ್ನು ಅನುಮೋದಿಸಬೇಕಾಗುತ್ತದೆ.",
     "seatInviteUseInvitedEmail": "{email} ಬಳಸಿ",
-    "seatInviteContinueAnyway": "ಹೇಗಾದರೂ ಮುಂದುವರಿಸಿ"
+    "seatInviteContinueAnyway": "ಹೇಗಾದರೂ ಮುಂದುವರಿಸಿ",
+    "goals": "ಗುರಿಗಳು",
+    "activityQuestions": "ಪ್ರಶ್ನೆಗಳು",
+    "goalXpEach": "ಪ್ರತಿಯೊಂದಕ್ಕೂ +{xp} XP",
+    "jumpToActivityMedia": "ಫೋಟೋ ಅಥವಾ ವೀಡಿಯೊಗೆ ಹೋಗಿ",
+    "allGoalsCompletedHint": "ಎಲ್ಲಾ ಗುರಿಗಳು ಪೂರ್ಣಗೊಂಡಿವೆ. ಚಾಟ್ ಮಾಡುವುದು ಮುಗಿದ ನಂತರ ಇಲ್ಲಿ ಕ್ಲಿಕ್ ಮಾಡಿ.",
+    "allGoalsCompletedHintTouch": "ಎಲ್ಲಾ ಗುರಿಗಳು ಪೂರ್ಣಗೊಂಡಿವೆ. ಚಾಟ್ ಮಾಡುವುದು ಮುಗಿದ ನಂತರ ಇಲ್ಲಿ ಟ್ಯಾಪ್ ಮಾಡಿ.",
+    "allQuestionsAnsweredHint": "ಎಲ್ಲಾ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಲಾಗಿದೆ. ಚಾಟ್ ಮಾಡುವುದು ಮುಗಿದ ನಂತರ ಇಲ್ಲಿ ಕ್ಲಿಕ್ ಮಾಡಿ.",
+    "allQuestionsAnsweredHintTouch": "ಎಲ್ಲಾ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಲಾಗಿದೆ. ಚಾಟ್ ಮಾಡುವುದು ಮುಗಿದ ನಂತರ ಇಲ್ಲಿ ಟ್ಯಾಪ್ ಮಾಡಿ."
 }

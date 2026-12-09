@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-07 09:07:24.763735",
+    "@@last_modified": "2026-12-09 13:45:03.308764",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Եթե թաքցնեք Ձեր էլ. փոստը Apple-ի միջոցով, Ձեր ուսուցիչը պետք է հաստատի այն։",
     "seatInviteOtherEmailApprovalMessage": "Դուք, միևնույն է, կմիանաք դասընթացին, բայց Ձեր ուսուցիչը պետք է հաստատի այս հասցեն։",
     "seatInviteUseInvitedEmail": "Օգտագործել {email}",
-    "seatInviteContinueAnyway": "Միևնույն է՝ շարունակել"
+    "seatInviteContinueAnyway": "Միևնույն է՝ շարունակել",
+    "goals": "Նպատակներ",
+    "activityQuestions": "Հարցեր",
+    "goalXpEach": "+{xp} Փորձի միավոր յուրաքանչյուրից",
+    "jumpToActivityMedia": "Անցնել լուսանկարին կամ տեսանյութին",
+    "allGoalsCompletedHint": "Բոլոր նպատակները կատարված են։ Սեղմեք այստեղ, երբ ավարտեք զրույցը։",
+    "allGoalsCompletedHintTouch": "Բոլոր նպատակները կատարված են։ Հպեք այստեղ, երբ ավարտեք զրույցը։",
+    "allQuestionsAnsweredHint": "Բոլոր հարցերին պատասխանված է։ Սեղմեք այստեղ, երբ ավարտեք զրույցը։",
+    "allQuestionsAnsweredHintTouch": "Բոլոր հարցերին պատասխանված է։ Հպեք այստեղ, երբ ավարտեք զրույցը։"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "or",
-    "@@last_modified": "2026-12-07 09:07:29.536999",
+    "@@last_modified": "2026-12-09 13:45:08.905781",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ପାସୱାର୍ଡ ପୁନରାବୃତ୍ତି କରନ୍ତୁ",
     "notAnImage": "ଏକ ଛବି ଫାଇଲ୍ ନୁହେଁ।",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "ଯଦି ଆପଣ ଆପଣଙ୍କ ଇମେଲକୁ Apple ସହିତ ଲୁଚାନ୍ତି, ତେବେ ଆପଣଙ୍କ ଶିକ୍ଷକଙ୍କୁ ଏହାକୁ ଅନୁମୋଦନ କରିବାକୁ ପଡିବ।",
     "seatInviteOtherEmailApprovalMessage": "ଆପଣ ଏବେ ମଧ୍ୟ କୋର୍ସରେ ଯୋଗଦେବେ, କିନ୍ତୁ ଆପଣଙ୍କ ଶିକ୍ଷକଙ୍କୁ ଏହି ଠିକଣାକୁ ଅନୁମୋଦନ କରିବାକୁ ପଡିବ।",
     "seatInviteUseInvitedEmail": "{email} ବ୍ୟବହାର କରନ୍ତୁ",
-    "seatInviteContinueAnyway": "ଯେକୌଣସି ପରିସ୍ଥିତିରେ ଜାରି ରଖନ୍ତୁ"
+    "seatInviteContinueAnyway": "ଯେକୌଣସି ପରିସ୍ଥିତିରେ ଜାରି ରଖନ୍ତୁ",
+    "goals": "ଲକ୍ଷ୍ୟଗୁଡ଼ିକ",
+    "activityQuestions": "ପ୍ରଶ୍ନଗୁଡ଼ିକ",
+    "goalXpEach": "ପ୍ରତ୍ୟେକ +{xp} XP",
+    "jumpToActivityMedia": "ଫଟୋ କିମ୍ବା ଭିଡିଓକୁ ଯାଆନ୍ତୁ",
+    "allGoalsCompletedHint": "ସମସ୍ତ ଲକ୍ଷ୍ୟ ସମ୍ପୂର୍ଣ୍ଣ ହୋଇଛି। ଆପଣଙ୍କ ଚାଟିଂ ସରିଗଲେ ଏଠାରେ କ୍ଲିକ୍ କରନ୍ତୁ।",
+    "allGoalsCompletedHintTouch": "ସମସ୍ତ ଲକ୍ଷ୍ୟ ସମ୍ପୂର୍ଣ୍ଣ ହୋଇଛି। ଆପଣଙ୍କ ଚାଟିଂ ସରିଗଲେ ଏଠାରେ ଟ୍ୟାପ୍ କରନ୍ତୁ।",
+    "allQuestionsAnsweredHint": "ସମସ୍ତ ପ୍ରଶ୍ନର ଉତ୍ତର ଦିଆଯାଇଛି। ଆପଣଙ୍କ ଚାଟିଂ ସରିଗଲେ ଏଠାରେ କ୍ଲିକ୍ କରନ୍ତୁ।",
+    "allQuestionsAnsweredHintTouch": "ସମସ୍ତ ପ୍ରଶ୍ନର ଉତ୍ତର ଦିଆଯାଇଛି। ଆପଣଙ୍କ ଚାଟିଂ ସରିଗଲେ ଏଠାରେ ଟ୍ୟାପ୍ କରନ୍ତୁ।"
 }

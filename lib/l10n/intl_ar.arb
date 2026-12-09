@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-07 09:07:20.265607",
+    "@@last_modified": "2026-12-09 13:44:57.695984",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10342,5 +10342,13 @@
     "seatInviteAppleApprovalNote": "إذا أخفيت بريدك الإلكتروني باستخدام Apple، فسيحتاج معلمك إلى الموافقة عليه.",
     "seatInviteOtherEmailApprovalMessage": "ستنضم إلى الدورة التدريبية، ولكن سيتعين على معلمك الموافقة على هذا العنوان.",
     "seatInviteUseInvitedEmail": "استخدم {email}",
-    "seatInviteContinueAnyway": "المتابعة على أي حال"
+    "seatInviteContinueAnyway": "المتابعة على أي حال",
+    "goals": "الأهداف",
+    "activityQuestions": "الأسئلة",
+    "goalXpEach": "+{xp} نقطة خبرة لكل منها",
+    "jumpToActivityMedia": "الانتقال إلى الصورة أو الفيديو",
+    "allGoalsCompletedHint": "تم إكمال جميع الأهداف. انقر هنا عند الانتهاء من الدردشة.",
+    "allGoalsCompletedHintTouch": "تم إكمال جميع الأهداف. اضغط هنا عند الانتهاء من الدردشة.",
+    "allQuestionsAnsweredHint": "تمت الإجابة على جميع الأسئلة. انقر هنا عند الانتهاء من الدردشة.",
+    "allQuestionsAnsweredHintTouch": "تمت الإجابة على جميع الأسئلة. اضغط هنا عند الانتهاء من الدردشة."
 }

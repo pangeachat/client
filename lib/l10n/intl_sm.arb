@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-07 09:07:30.775769",
+    "@@last_modified": "2026-12-09 13:45:10.162365",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Afai e te natia lau imeli ma Apple, e mana'omia e lau faia'oga ona fa'amaonia.",
     "seatInviteOtherEmailApprovalMessage": "E te auai pea i le kosi, ae e mana'omia e lau faia'oga ona fa'amaonia lenei tuatusi.",
     "seatInviteUseInvitedEmail": "Fa'aaoga {email}",
-    "seatInviteContinueAnyway": "Fa'aauau pea"
+    "seatInviteContinueAnyway": "Fa'aauau pea",
+    "goals": "Sini",
+    "activityQuestions": "Fesili",
+    "goalXpEach": "+{xp} XP taʻitasi",
+    "jumpToActivityMedia": "Alu i le ata poʻo le vitiō",
+    "allGoalsCompletedHint": "Ua maeʻa sini uma. Kiliki iinei pe a uma lau talanoaga.",
+    "allGoalsCompletedHintTouch": "Ua maeʻa sini uma. Paʻi iinei pe a uma lau talanoaga.",
+    "allQuestionsAnsweredHint": "Ua taliina fesili uma. Kiliki iinei pe a uma lau talanoaga.",
+    "allQuestionsAnsweredHintTouch": "Ua taliina fesili uma. Paʻi iinei pe a uma lau talanoaga."
 }

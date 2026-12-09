@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-07 09:07:33.354093",
+    "@@last_modified": "2026-12-09 13:45:13.241318",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Tí o bá fi imeeli rẹ pamọ́ pẹ̀lú Apple, olùkọ́ rẹ yóò ní láti fọwọ́ sí i.",
     "seatInviteOtherEmailApprovalMessage": "Wàá ṣì darapọ̀ mọ́ kọ́ọ̀sì náà, ṣùgbọ́n olùkọ́ rẹ yóò ní láti fọwọ́ sí àdírẹ́sì yìí.",
     "seatInviteUseInvitedEmail": "Lo {email}",
-    "seatInviteContinueAnyway": "Tẹ̀síwájú lọ́nàkọnà"
+    "seatInviteContinueAnyway": "Tẹ̀síwájú lọ́nàkọnà",
+    "goals": "Àwọn Àfojúsùn",
+    "activityQuestions": "Àwọn Ìbéèrè",
+    "goalXpEach": "+{xp} XP ọkọ̀ọ̀kan",
+    "jumpToActivityMedia": "Fò lọ sí fọ́tò tàbí fídíò",
+    "allGoalsCompletedHint": "Gbogbo àwọn àfojúsùn ti parí. Tẹ níbí nígbàtí o bá parí ìjíròrò.",
+    "allGoalsCompletedHintTouch": "Gbogbo àwọn àfojúsùn ti parí. Fọwọ́ tẹ̀ níbí nígbàtí o bá parí ìjíròrò.",
+    "allQuestionsAnsweredHint": "Gbogbo àwọn ìbéèrè ti dáhùn. Tẹ níbí nígbàtí o bá parí ìjíròrò.",
+    "allQuestionsAnsweredHintTouch": "Gbogbo àwọn ìbéèrè ti dáhùn. Fọwọ́ tẹ̀ níbí nígbàtí o bá parí ìjíròrò."
 }

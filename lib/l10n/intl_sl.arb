@@ -1784,7 +1784,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-07 09:07:30.262816",
+    "@@last_modified": "2026-12-09 13:45:09.890369",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10981,5 +10981,13 @@
     "seatInviteAppleApprovalNote": "Če skrijete svoj e-poštni naslov z Apple, ga bo moral vaš učitelj odobriti.",
     "seatInviteOtherEmailApprovalMessage": "Še vedno se boste pridružili tečaju, vendar bo moral vaš učitelj odobriti ta naslov.",
     "seatInviteUseInvitedEmail": "Uporabi {email}",
-    "seatInviteContinueAnyway": "Vseeno nadaljuj"
+    "seatInviteContinueAnyway": "Vseeno nadaljuj",
+    "goals": "Cilji",
+    "activityQuestions": "Vprašanja",
+    "goalXpEach": "+{xp} XP vsak",
+    "jumpToActivityMedia": "Skoči na fotografijo ali video",
+    "allGoalsCompletedHint": "Vsi cilji so doseženi. Kliknite tukaj, ko končate s klepetom.",
+    "allGoalsCompletedHintTouch": "Vsi cilji so doseženi. Dotaknite se tukaj, ko končate s klepetom.",
+    "allQuestionsAnsweredHint": "Vsa vprašanja so odgovorjena. Kliknite tukaj, ko končate s klepetom.",
+    "allQuestionsAnsweredHintTouch": "Vsa vprašanja so odgovorjena. Dotaknite se tukaj, ko končate s klepetom."
 }

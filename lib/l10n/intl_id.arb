@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-07 09:07:24.733399",
+    "@@last_modified": "2026-12-09 13:45:02.624773",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10112,5 +10112,13 @@
     "seatInviteAppleApprovalNote": "Jika Anda menyembunyikan email Anda dengan Apple, guru Anda perlu menyetujuinya.",
     "seatInviteOtherEmailApprovalMessage": "Anda akan tetap bergabung dengan kursus, tetapi guru Anda perlu menyetujui alamat ini.",
     "seatInviteUseInvitedEmail": "Gunakan {email}",
-    "seatInviteContinueAnyway": "Lanjutkan saja"
+    "seatInviteContinueAnyway": "Lanjutkan saja",
+    "goals": "Tujuan",
+    "activityQuestions": "Pertanyaan",
+    "goalXpEach": "+{xp} XP setiap",
+    "jumpToActivityMedia": "Lompat ke foto atau video",
+    "allGoalsCompletedHint": "Semua tujuan selesai. Klik di sini setelah Anda selesai mengobrol.",
+    "allGoalsCompletedHintTouch": "Semua tujuan selesai. Ketuk di sini setelah Anda selesai mengobrol.",
+    "allQuestionsAnsweredHint": "Semua pertanyaan terjawab. Klik di sini setelah Anda selesai mengobrol.",
+    "allQuestionsAnsweredHintTouch": "Semua pertanyaan terjawab. Ketuk di sini setelah Anda selesai mengobrol."
 }

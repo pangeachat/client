@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-07 09:07:26.137301",
+    "@@last_modified": "2026-12-09 13:45:05.398048",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "ئەگەر ئیمەیڵەکەت بە ئەپڵ بشاریتەوە، پێویستە مامۆستاکەت پەسەندی بکات.",
     "seatInviteOtherEmailApprovalMessage": "تۆ هێشتا بەشداری خولەکە دەبیت، بەڵام مامۆستاکەت پێویستە ئەم ناونیشانە پەسەند بکات.",
     "seatInviteUseInvitedEmail": "بەکارھێنانی {email}",
-    "seatInviteContinueAnyway": "بەردەوام بە"
+    "seatInviteContinueAnyway": "بەردەوام بە",
+    "goals": "ئامانجەکان",
+    "activityQuestions": "پرسیارەکان",
+    "goalXpEach": "+{xp} خاڵی ئەزموون بۆ هەر یەکێک",
+    "jumpToActivityMedia": "بازدان بۆ وێنە یان ڤیدیۆ",
+    "allGoalsCompletedHint": "هەموو ئامانجەکان تەواو بوون. لێرە کلیک بکە کاتێک قسەکردنت تەواو بوو.",
+    "allGoalsCompletedHintTouch": "هەموو ئامانجەکان تەواو بوون. لێرە دەست لێبدە کاتێک قسەکردنت تەواو بوو.",
+    "allQuestionsAnsweredHint": "هەموو پرسیارەکان وەڵام درانەوە. لێرە کلیک بکە کاتێک قسەکردنت تەواو بوو.",
+    "allQuestionsAnsweredHintTouch": "هەموو پرسیارەکان وەڵام درانەوە. لێرە دەست لێبدە کاتێک قسەکردنت تەواو بوو."
 }

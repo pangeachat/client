@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-07 09:07:28.693194",
+    "@@last_modified": "2026-12-09 13:45:08.390879",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Ngati mubisa imelo yanu ndi Apple, mphunzitsi wanu adzafunika kuivomereza.",
     "seatInviteOtherEmailApprovalMessage": "Mudzalowabe mu kosi, koma mphunzitsi wanu adzafunika kuvomereza adilesi iyi.",
     "seatInviteUseInvitedEmail": "Gwiritsani ntchito {email}",
-    "seatInviteContinueAnyway": "Pitirizani basi"
+    "seatInviteContinueAnyway": "Pitirizani basi",
+    "goals": "Zolinga",
+    "activityQuestions": "Mafunso",
+    "goalXpEach": "+{xp} XP iliyonse",
+    "jumpToActivityMedia": "Pitani ku chithunzi kapena vidiyo",
+    "allGoalsCompletedHint": "Zolinga zonse zakwaniritsidwa. Dinani apa mukamaliza kucheza.",
+    "allGoalsCompletedHintTouch": "Zolinga zonse zakwaniritsidwa. Dinani apa mukamaliza kucheza.",
+    "allQuestionsAnsweredHint": "Mafunso onse ayankhidwa. Dinani apa mukamaliza kucheza.",
+    "allQuestionsAnsweredHintTouch": "Mafunso onse ayankhidwa. Dinani apa mukamaliza kucheza."
 }

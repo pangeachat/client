@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-07 09:07:20.075134",
+    "@@last_modified": "2026-12-09 13:44:57.686593",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10664,5 +10664,13 @@
     "seatInviteAppleApprovalNote": "আপনি যদি Apple দিয়ে আপনার ইমেল লুকিয়ে রাখেন, তাহলে আপনার শিক্ষককে এটি অনুমোদন করতে হবে।",
     "seatInviteOtherEmailApprovalMessage": "আপনি কোর্সে যোগ দেবেন, তবে আপনার শিক্ষককে এই ঠিকানাটি অনুমোদন করতে হবে।",
     "seatInviteUseInvitedEmail": "{email} ব্যবহার করুন",
-    "seatInviteContinueAnyway": "যাইহোক চালিয়ে যান"
+    "seatInviteContinueAnyway": "যাইহোক চালিয়ে যান",
+    "goals": "লক্ষ্য",
+    "activityQuestions": "প্রশ্নাবলী",
+    "goalXpEach": "প্রতিটিতে +{xp} XP",
+    "jumpToActivityMedia": "ছবি বা ভিডিওতে যান",
+    "allGoalsCompletedHint": "সব লক্ষ্য সম্পন্ন হয়েছে। চ্যাটিং শেষ হলে এখানে ক্লিক করুন।",
+    "allGoalsCompletedHintTouch": "সব লক্ষ্য সম্পন্ন হয়েছে। চ্যাটিং শেষ হলে এখানে ট্যাপ করুন।",
+    "allQuestionsAnsweredHint": "সব প্রশ্নের উত্তর দেওয়া হয়েছে। চ্যাটিং শেষ হলে এখানে ক্লিক করুন।",
+    "allQuestionsAnsweredHintTouch": "সব প্রশ্নের উত্তর দেওয়া হয়েছে। চ্যাটিং শেষ হলে এখানে ট্যাপ করুন।"
 }

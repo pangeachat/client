@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-07 09:07:20.007901",
+    "@@last_modified": "2026-12-09 13:44:57.661965",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Ако скриете имейла си с Apple, учителят ви ще трябва да го одобри.",
     "seatInviteOtherEmailApprovalMessage": "Все пак ще се присъедините към курса, но учителят ви ще трябва да одобри този адрес.",
     "seatInviteUseInvitedEmail": "Използвайте {email}",
-    "seatInviteContinueAnyway": "Продължи въпреки това"
+    "seatInviteContinueAnyway": "Продължи въпреки това",
+    "goals": "Цели",
+    "activityQuestions": "Въпроси",
+    "goalXpEach": "+{xp} XP за всяка",
+    "jumpToActivityMedia": "Към снимката или видеото",
+    "allGoalsCompletedHint": "Всички цели са изпълнени. Натиснете тук, когато приключите с чата.",
+    "allGoalsCompletedHintTouch": "Всички цели са изпълнени. Докоснете тук, когато приключите с чата.",
+    "allQuestionsAnsweredHint": "Всички въпроси са отговорени. Натиснете тук, когато приключите с чата.",
+    "allQuestionsAnsweredHintTouch": "Всички въпроси са отговорени. Докоснете тук, когато приключите с чата."
 }

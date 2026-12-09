@@ -3517,7 +3517,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-07 09:07:20.313827",
+    "@@last_modified": "2026-12-09 13:44:57.667565",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10053,5 +10053,13 @@
     "seatInviteAppleApprovalNote": "Калі вы схаваеце свой адрас электроннай пошты з дапамогай Apple, ваш настаўнік павінен будзе яго зацвердзіць.",
     "seatInviteOtherEmailApprovalMessage": "Вы ўсё роўна далучыцеся да курсу, але ваш настаўнік павінен будзе зацвердзіць гэты адрас.",
     "seatInviteUseInvitedEmail": "Выкарыстоўваць {email}",
-    "seatInviteContinueAnyway": "Усё роўна працягнуць"
+    "seatInviteContinueAnyway": "Усё роўна працягнуць",
+    "goals": "Мэты",
+    "activityQuestions": "Пытанні",
+    "goalXpEach": "+{xp} XP за кожны",
+    "jumpToActivityMedia": "Перайсці да фота ці відэа",
+    "allGoalsCompletedHint": "Усе мэты выкананы. Націсніце тут, калі скончыце чат.",
+    "allGoalsCompletedHintTouch": "Усе мэты выкананы. Націсніце тут, калі скончыце чат.",
+    "allQuestionsAnsweredHint": "На ўсе пытанні дадзены адказы. Націсніце тут, калі скончыце чат.",
+    "allQuestionsAnsweredHintTouch": "На ўсе пытанні дадзены адказы. Націсніце тут, калі скончыце чат."
 }

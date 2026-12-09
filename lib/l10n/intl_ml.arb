@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-07 09:07:27.145261",
+    "@@last_modified": "2026-12-09 13:45:06.558848",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "നിങ്ങൾ Apple ഉപയോഗിച്ച് നിങ്ങളുടെ ഇമെയിൽ മറച്ചുവെക്കുകയാണെങ്കിൽ, നിങ്ങളുടെ അധ്യാപകൻ അത് അംഗീകരിക്കേണ്ടിവരും.",
     "seatInviteOtherEmailApprovalMessage": "നിങ്ങൾ കോഴ്‌സിൽ ചേരും, പക്ഷേ നിങ്ങളുടെ അധ്യാപകൻ ഈ വിലാസം അംഗീകരിക്കേണ്ടിവരും.",
     "seatInviteUseInvitedEmail": "{email} ഉപയോഗിക്കുക",
-    "seatInviteContinueAnyway": "എന്തായാലും തുടരുക"
+    "seatInviteContinueAnyway": "എന്തായാലും തുടരുക",
+    "goals": "ലക്ഷ്യങ്ങൾ",
+    "activityQuestions": "ചോദ്യങ്ങൾ",
+    "goalXpEach": "ഓരോന്നിനും +{xp} XP",
+    "jumpToActivityMedia": "ഫോട്ടോയിലേക്കോ വീഡിയോയിലേക്കോ പോകുക",
+    "allGoalsCompletedHint": "എല്ലാ ലക്ഷ്യങ്ങളും പൂർത്തിയാക്കി. ചാറ്റ് ചെയ്യുന്നത് പൂർത്തിയാകുമ്പോൾ ഇവിടെ ക്ലിക്ക് ചെയ്യുക.",
+    "allGoalsCompletedHintTouch": "എല്ലാ ലക്ഷ്യങ്ങളും പൂർത്തിയാക്കി. ചാറ്റ് ചെയ്യുന്നത് പൂർത്തിയാകുമ്പോൾ ഇവിടെ ടാപ്പ് ചെയ്യുക.",
+    "allQuestionsAnsweredHint": "എല്ലാ ചോദ്യങ്ങൾക്കും ഉത്തരം നൽകി. ചാറ്റ് ചെയ്യുന്നത് പൂർത്തിയാകുമ്പോൾ ഇവിടെ ക്ലിക്ക് ചെയ്യുക.",
+    "allQuestionsAnsweredHintTouch": "എല്ലാ ചോദ്യങ്ങൾക്കും ഉത്തരം നൽകി. ചാറ്റ് ചെയ്യുന്നത് പൂർത്തിയാകുമ്പോൾ ഇവിടെ ടാപ്പ് ചെയ്യുക."
 }

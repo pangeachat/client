@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-07 09:07:26.271087",
+    "@@last_modified": "2026-12-09 13:45:04.878694",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "If yu day hayd yu email wit Apple, yu ticha go nid fɔ apruv am.",
     "seatInviteOtherEmailApprovalMessage": "Yu go stil jɔyn di kos, bɔt yu ticha go nid fɔ apruv dis adres.",
     "seatInviteUseInvitedEmail": "Yuz {email}",
-    "seatInviteContinueAnyway": "Kɔntinyu ɛniwe"
+    "seatInviteContinueAnyway": "Kɔntinyu ɛniwe",
+    "goals": "Gols",
+    "activityQuestions": "Kwɛstyɔn dɛn",
+    "goalXpEach": "+{xp} XP ɛni wan",
+    "jumpToActivityMedia": "Go na di foto ɔ vidio",
+    "allGoalsCompletedHint": "Yu dɔn du ɔl di gols dɛn. Klik ya we yu dɔn chat.",
+    "allGoalsCompletedHintTouch": "Yu dɔn du ɔl di gols dɛn. Tap ya we yu dɔn chat.",
+    "allQuestionsAnsweredHint": "Yu dɔn ansa ɔl di kwɛstyɔn dɛn. Klik ya we yu dɔn chat.",
+    "allQuestionsAnsweredHintTouch": "Yu dɔn ansa ɔl di kwɛstyɔn dɛn. Tap ya we yu dɔn chat."
 }

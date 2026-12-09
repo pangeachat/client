@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-07 09:07:20.189025",
+    "@@last_modified": "2026-12-09 13:44:57.664427",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "E-poçtunuzu Apple ilə gizlətsəniz, müəlliminiz onu təsdiqləməlidir.",
     "seatInviteOtherEmailApprovalMessage": "Siz kursa qoşulacaqsınız, lakin müəlliminiz bu ünvanı təsdiqləməlidir.",
     "seatInviteUseInvitedEmail": "{email} istifadə edin",
-    "seatInviteContinueAnyway": "Hər halda davam et"
+    "seatInviteContinueAnyway": "Hər halda davam et",
+    "goals": "Məqsədlər",
+    "activityQuestions": "Suallar",
+    "goalXpEach": "Hər biri +{xp} XP",
+    "jumpToActivityMedia": "Şəkilə və ya videoya keçin",
+    "allGoalsCompletedHint": "Bütün məqsədlər tamamlandı. Sohbeti bitirdikdə buraya klikləyin.",
+    "allGoalsCompletedHintTouch": "Bütün məqsədlər tamamlandı. Sohbeti bitirdikdə buraya toxunun.",
+    "allQuestionsAnsweredHint": "Bütün suallar cavablandırıldı. Sohbeti bitirdikdə buraya klikləyin.",
+    "allQuestionsAnsweredHintTouch": "Bütün suallar cavablandırıldı. Sohbeti bitirdikdə buraya toxunun."
 }

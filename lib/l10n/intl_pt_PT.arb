@@ -2541,7 +2541,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-07 09:07:29.666065",
+    "@@last_modified": "2026-12-09 13:45:08.787878",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10953,5 +10953,13 @@
     "seatInviteAppleApprovalNote": "Se ocultar o seu e-mail com a Apple, o seu professor terá de o aprovar.",
     "seatInviteOtherEmailApprovalMessage": "Continuará a participar no curso, mas o seu professor terá de aprovar este endereço.",
     "seatInviteUseInvitedEmail": "Usar {email}",
-    "seatInviteContinueAnyway": "Continuar mesmo assim"
+    "seatInviteContinueAnyway": "Continuar mesmo assim",
+    "goals": "Objetivos",
+    "activityQuestions": "Perguntas",
+    "goalXpEach": "+{xp} XP cada",
+    "jumpToActivityMedia": "Ir para a foto ou vídeo",
+    "allGoalsCompletedHint": "Todos os objetivos concluídos. Clique aqui quando terminar de conversar.",
+    "allGoalsCompletedHintTouch": "Todos os objetivos concluídos. Toque aqui quando terminar de conversar.",
+    "allQuestionsAnsweredHint": "Todas as perguntas respondidas. Clique aqui quando terminar de conversar.",
+    "allQuestionsAnsweredHintTouch": "Todas as perguntas respondidas. Toque aqui quando terminar de conversar."
 }

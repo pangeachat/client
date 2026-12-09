@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-07 09:07:27.469003",
+    "@@last_modified": "2026-12-09 13:45:06.275379",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Raha afeninao amin'ny Apple ny mailakao, dia mila manaiky izany ny mpampianatra anao.",
     "seatInviteOtherEmailApprovalMessage": "Mbola hiditra amin'ny taranja ihany ianao, saingy mila manaiky ity adiresy ity ny mpampianatra anao.",
     "seatInviteUseInvitedEmail": "Ampiasao ny {email}",
-    "seatInviteContinueAnyway": "Tohizo ihany"
+    "seatInviteContinueAnyway": "Tohizo ihany",
+    "goals": "Tanjona",
+    "activityQuestions": "Fanontaniana",
+    "goalXpEach": "+{xp} XP isaky ny",
+    "jumpToActivityMedia": "Mitsambikina mankany amin'ny sary na horonan-tsary",
+    "allGoalsCompletedHint": "Tanjona rehetra vita. Tsindrio eto rehefa vita ny resaka.",
+    "allGoalsCompletedHintTouch": "Tanjona rehetra vita. Tsindrio eto rehefa vita ny resaka.",
+    "allQuestionsAnsweredHint": "Fanontaniana rehetra voavaly. Tsindrio eto rehefa vita ny resaka.",
+    "allQuestionsAnsweredHintTouch": "Fanontaniana rehetra voavaly. Tsindrio eto rehefa vita ny resaka."
 }

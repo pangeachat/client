@@ -1306,7 +1306,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-12-07 09:07:31.789216",
+    "@@last_modified": "2026-12-09 13:45:11.597218",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10986,5 +10986,13 @@
     "seatInviteAppleApprovalNote": "మీరు Appleతో మీ ఇమెయిల్‌ను దాచిపెడితే, మీ ఉపాధ్యాయుడు దానిని ఆమోదించవలసి ఉంటుంది.",
     "seatInviteOtherEmailApprovalMessage": "మీరు కోర్సులో చేరతారు, కానీ మీ ఉపాధ్యాయుడు ఈ చిరునామాను ఆమోదించవలసి ఉంటుంది.",
     "seatInviteUseInvitedEmail": "{email} ఉపయోగించండి",
-    "seatInviteContinueAnyway": "ఏమైనా కొనసాగించు"
+    "seatInviteContinueAnyway": "ఏమైనా కొనసాగించు",
+    "goals": "లక్ష్యాలు",
+    "activityQuestions": "ప్రశ్నలు",
+    "goalXpEach": "ఒక్కొక్కదానికి +{xp} XP",
+    "jumpToActivityMedia": "ఫోటో లేదా వీడియోకు వెళ్ళండి",
+    "allGoalsCompletedHint": "అన్ని లక్ష్యాలు పూర్తయ్యాయి. మీరు చాట్ చేయడం పూర్తయినప్పుడు ఇక్కడ క్లిక్ చేయండి.",
+    "allGoalsCompletedHintTouch": "అన్ని లక్ష్యాలు పూర్తయ్యాయి. మీరు చాట్ చేయడం పూర్తయినప్పుడు ఇక్కడ నొక్కండి.",
+    "allQuestionsAnsweredHint": "అన్ని ప్రశ్నలకు సమాధానం ఇవ్వబడింది. మీరు చాట్ చేయడం పూర్తయినప్పుడు ఇక్కడ క్లిక్ చేయండి.",
+    "allQuestionsAnsweredHintTouch": "అన్ని ప్రశ్నలకు సమాధానం ఇవ్వబడింది. మీరు చాట్ చేయడం పూర్తయినప్పుడు ఇక్కడ నొక్కండి."
 }

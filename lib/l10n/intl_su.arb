@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-07 09:07:31.674098",
+    "@@last_modified": "2026-12-09 13:45:11.462296",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Upami anjeun nyumputkeun email anjeun nganggo Apple, guru anjeun kedah nyatujuanana.",
     "seatInviteOtherEmailApprovalMessage": "Anjeun tetep bakal ngiringan kursus, tapi guru anjeun kedah nyatujuan alamat ieu.",
     "seatInviteUseInvitedEmail": "Anggo {email}",
-    "seatInviteContinueAnyway": "Teraskeun waé"
+    "seatInviteContinueAnyway": "Teraskeun waé",
+    "goals": "Tujuan",
+    "activityQuestions": "Patarosan",
+    "goalXpEach": "+{xp} XP unggal",
+    "jumpToActivityMedia": "Lumpat ka poto atawa vidéo",
+    "allGoalsCompletedHint": "Sadaya tujuan parantos réngsé. Pencét di dieu upami anjeun parantos réngsé ngobrol.",
+    "allGoalsCompletedHintTouch": "Sadaya tujuan parantos réngsé. Ketok di dieu upami anjeun parantos réngsé ngobrol.",
+    "allQuestionsAnsweredHint": "Sadaya patarosan parantos dijawab. Pencét di dieu upami anjeun parantos réngsé ngobrol.",
+    "allQuestionsAnsweredHintTouch": "Sadaya patarosan parantos dijawab. Ketok di dieu upami anjeun parantos réngsé ngobrol."
 }

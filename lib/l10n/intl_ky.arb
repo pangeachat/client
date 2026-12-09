@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-07 09:07:26.153100",
+    "@@last_modified": "2026-12-09 13:45:05.093607",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Эгер электрондук почтаңызды Apple менен жашырсаңыз, мугалимиңиз аны жактырышы керек болот.",
     "seatInviteOtherEmailApprovalMessage": "Сиз курска кошуласыз, бирок мугалимиңиз бул даректи жактырышы керек.",
     "seatInviteUseInvitedEmail": "{email} колдонуу",
-    "seatInviteContinueAnyway": "Баары бир улантуу"
+    "seatInviteContinueAnyway": "Баары бир улантуу",
+    "goals": "Максаттар",
+    "activityQuestions": "Суроолор",
+    "goalXpEach": "Ар бири +{xp} XP",
+    "jumpToActivityMedia": "Сүрөткө же видеого өтүү",
+    "allGoalsCompletedHint": "Бардык максаттар аткарылды. Чатты бүтүргөндө бул жерди басыңыз.",
+    "allGoalsCompletedHintTouch": "Бардык максаттар аткарылды. Чатты бүтүргөндө бул жерди таптаңыз.",
+    "allQuestionsAnsweredHint": "Бардык суроолорго жооп берилди. Чатты бүтүргөндө бул жерди басыңыз.",
+    "allQuestionsAnsweredHintTouch": "Бардык суроолорго жооп берилди. Чатты бүтүргөндө бул жерди таптаңыз."
 }

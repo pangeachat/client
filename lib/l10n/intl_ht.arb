@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-07 09:07:24.122165",
+    "@@last_modified": "2026-12-09 13:45:02.216926",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Si ou kache imèl ou ak Apple, pwofesè ou ap bezwen apwouve li.",
     "seatInviteOtherEmailApprovalMessage": "Ou ap toujou rantre nan kou a, men pwofesè ou ap bezwen apwouve adrès sa a.",
     "seatInviteUseInvitedEmail": "Itilize {email}",
-    "seatInviteContinueAnyway": "Kontinye kanmenm"
+    "seatInviteContinueAnyway": "Kontinye kanmenm",
+    "goals": "Objektif",
+    "activityQuestions": "Kesyon",
+    "goalXpEach": "+{xp} XP chak",
+    "jumpToActivityMedia": "Ale nan foto a oswa videyo a",
+    "allGoalsCompletedHint": "Tout objektif yo fini. Klike la a lè w fin chat.",
+    "allGoalsCompletedHintTouch": "Tout objektif yo fini. Tape la a lè w fin chat.",
+    "allQuestionsAnsweredHint": "Tout kesyon yo reponn. Klike la a lè w fin chat.",
+    "allQuestionsAnsweredHintTouch": "Tout kesyon yo reponn. Tape la a lè w fin chat."
 }

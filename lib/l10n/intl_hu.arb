@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-07 09:07:24.014084",
+    "@@last_modified": "2026-12-09 13:45:02.331510",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10142,5 +10142,13 @@
     "seatInviteAppleApprovalNote": "Ha elrejti e-mail címét az Apple-lel, tanárának jóvá kell hagynia azt.",
     "seatInviteOtherEmailApprovalMessage": "Továbbra is csatlakozhat a kurzushoz, de tanárának jóvá kell hagynia ezt a címet.",
     "seatInviteUseInvitedEmail": "{email} használata",
-    "seatInviteContinueAnyway": "Folytatás"
+    "seatInviteContinueAnyway": "Folytatás",
+    "goals": "Célok",
+    "activityQuestions": "Kérdések",
+    "goalXpEach": "+{xp} XP minden",
+    "jumpToActivityMedia": "Ugrás a fotóra vagy videóra",
+    "allGoalsCompletedHint": "Minden cél teljesítve. Kattints ide, ha befejezted a csevegést.",
+    "allGoalsCompletedHintTouch": "Minden cél teljesítve. Koppints ide, ha befejezted a csevegést.",
+    "allQuestionsAnsweredHint": "Minden kérdés megválaszolva. Kattints ide, ha befejezted a csevegést.",
+    "allQuestionsAnsweredHintTouch": "Minden kérdés megválaszolva. Koppints ide, ha befejezted a csevegést."
 }

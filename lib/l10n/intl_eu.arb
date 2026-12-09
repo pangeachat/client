@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-07 09:07:22.348487",
+    "@@last_modified": "2026-12-09 13:45:00.196639",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10039,5 +10039,13 @@
     "seatInviteAppleApprovalNote": "Apple-rekin zure helbide elektronikoa ezkutatzen baduzu, zure irakasleak onartu beharko du.",
     "seatInviteOtherEmailApprovalMessage": "Ikastaroan sartuko zara hala ere, baina zure irakasleak helbide hau onartu beharko du.",
     "seatInviteUseInvitedEmail": "{email} erabili",
-    "seatInviteContinueAnyway": "Jarraitu hala ere"
+    "seatInviteContinueAnyway": "Jarraitu hala ere",
+    "goals": "Helburuak",
+    "activityQuestions": "Galderak",
+    "goalXpEach": "+{xp} esperientzia puntu bakoitzeko",
+    "jumpToActivityMedia": "Joan argazkira edo bideora",
+    "allGoalsCompletedHint": "Helburu guztiak osatuta. Egin klik hemen txateatzen amaitzen duzunean.",
+    "allGoalsCompletedHintTouch": "Helburu guztiak osatuta. Sakatu hemen txateatzen amaitzen duzunean.",
+    "allQuestionsAnsweredHint": "Galdera guztiak erantzunda. Egin klik hemen txateatzen amaitzen duzunean.",
+    "allQuestionsAnsweredHintTouch": "Galdera guztiak erantzunda. Sakatu hemen txateatzen amaitzen duzunean."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-07 09:07:28.057813",
+    "@@last_modified": "2026-12-09 13:45:07.742537",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Jekk taħbi l-email tiegħek ma' Apple, l-għalliem tiegħek ikollu japprovaha.",
     "seatInviteOtherEmailApprovalMessage": "Xorta waħda se tingħaqad mal-kors, iżda l-għalliem tiegħek ikollu japprova dan l-indirizz.",
     "seatInviteUseInvitedEmail": "Uża {email}",
-    "seatInviteContinueAnyway": "Kompli xorta waħda"
+    "seatInviteContinueAnyway": "Kompli xorta waħda",
+    "goals": "Għanijiet",
+    "activityQuestions": "Mistoqsijiet",
+    "goalXpEach": "+{xp} XP kull wieħed",
+    "jumpToActivityMedia": "Aqbeż għar-ritratt jew vidjo",
+    "allGoalsCompletedHint": "L-għanijiet kollha tlestew. Ikklikkja hawn meta tispiċċa tiċċettja.",
+    "allGoalsCompletedHintTouch": "L-għanijiet kollha tlestew. Taptap hawn meta tispiċċa tiċċettja.",
+    "allQuestionsAnsweredHint": "Il-mistoqsijiet kollha mwieġba. Ikklikkja hawn meta tispiċċa tiċċettja.",
+    "allQuestionsAnsweredHintTouch": "Il-mistoqsijiet kollha mwieġba. Taptap hawn meta tispiċċa tiċċettja."
 }

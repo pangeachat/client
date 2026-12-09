@@ -2945,7 +2945,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-07 09:07:26.670565",
+    "@@last_modified": "2026-12-09 13:45:05.764125",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10817,5 +10817,13 @@
     "seatInviteAppleApprovalNote": "Jei paslėpsite savo el. paštą naudodami „Apple“, mokytojas turės jį patvirtinti.",
     "seatInviteOtherEmailApprovalMessage": "Vis tiek prisijungsite prie kurso, tačiau mokytojas turės patvirtinti šį adresą.",
     "seatInviteUseInvitedEmail": "Naudoti {email}",
-    "seatInviteContinueAnyway": "Vis tiek tęsti"
+    "seatInviteContinueAnyway": "Vis tiek tęsti",
+    "goals": "Tikslai",
+    "activityQuestions": "Klausimai",
+    "goalXpEach": "+{xp} XP už kiekvieną",
+    "jumpToActivityMedia": "Pereiti prie nuotraukos ar vaizdo įrašo",
+    "allGoalsCompletedHint": "Visi tikslai pasiekti. Spustelėkite čia, kai baigsite pokalbį.",
+    "allGoalsCompletedHintTouch": "Visi tikslai pasiekti. Bakstelėkite čia, kai baigsite pokalbį.",
+    "allQuestionsAnsweredHint": "Į visus klausimus atsakyta. Spustelėkite čia, kai baigsite pokalbį.",
+    "allQuestionsAnsweredHintTouch": "Į visus klausimus atsakyta. Bakstelėkite čia, kai baigsite pokalbį."
 }

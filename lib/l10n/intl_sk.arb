@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-07 09:07:30.055265",
+    "@@last_modified": "2026-12-09 13:45:09.874488",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -10981,5 +10981,13 @@
     "seatInviteAppleApprovalNote": "Ak skryjete svoj e-mail pomocou Apple, váš učiteľ ho bude musieť schváliť.",
     "seatInviteOtherEmailApprovalMessage": "Stále sa pripojíte k kurzu, ale váš učiteľ bude musieť schváliť túto adresu.",
     "seatInviteUseInvitedEmail": "Použiť {email}",
-    "seatInviteContinueAnyway": "Pokračovať aj tak"
+    "seatInviteContinueAnyway": "Pokračovať aj tak",
+    "goals": "Ciele",
+    "activityQuestions": "Otázky",
+    "goalXpEach": "+{xp} XP za každú",
+    "jumpToActivityMedia": "Prejsť na fotku alebo video",
+    "allGoalsCompletedHint": "Všetky ciele splnené. Kliknite sem, keď skončíte s chatovaním.",
+    "allGoalsCompletedHintTouch": "Všetky ciele splnené. Ťuknite sem, keď skončíte s chatovaním.",
+    "allQuestionsAnsweredHint": "Všetky otázky zodpovedané. Kliknite sem, keď skončíte s chatovaním.",
+    "allQuestionsAnsweredHintTouch": "Všetky otázky zodpovedané. Ťuknite sem, keď skončíte s chatovaním."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-07 09:07:20.900872",
+    "@@last_modified": "2026-12-09 13:44:58.599171",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10166,5 +10166,13 @@
     "seatInviteAppleApprovalNote": "Si amagues el teu correu electrònic amb Apple, el teu professor haurà d'aprovar-lo.",
     "seatInviteOtherEmailApprovalMessage": "Et podràs unir al curs, però el teu professor haurà d'aprovar aquesta adreça.",
     "seatInviteUseInvitedEmail": "Utilitza {email}",
-    "seatInviteContinueAnyway": "Continua igualment"
+    "seatInviteContinueAnyway": "Continua igualment",
+    "goals": "Objectius",
+    "activityQuestions": "Preguntes",
+    "goalXpEach": "+{xp} XP cadascun",
+    "jumpToActivityMedia": "Ves a la foto o el vídeo",
+    "allGoalsCompletedHint": "Tots els objectius completats. Fes clic aquí quan hagis acabat de xatejar.",
+    "allGoalsCompletedHintTouch": "Tots els objectius completats. Toca aquí quan hagis acabat de xatejar.",
+    "allQuestionsAnsweredHint": "Totes les preguntes contestades. Fes clic aquí quan hagis acabat de xatejar.",
+    "allQuestionsAnsweredHintTouch": "Totes les preguntes contestades. Toca aquí quan hagis acabat de xatejar."
 }

@@ -1919,7 +1919,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-07 09:07:25.461451",
+    "@@last_modified": "2026-12-09 13:45:04.331167",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10936,5 +10936,13 @@
     "seatInviteAppleApprovalNote": "თუ თქვენს ელფოსტას Apple-ის მეშვეობით დამალავთ, თქვენს მასწავლებელს მისი დამტკიცება დასჭირდება.",
     "seatInviteOtherEmailApprovalMessage": "თქვენ მაინც შეუერთდებით კურსს, მაგრამ თქვენს მასწავლებელს ამ მისამართის დამტკიცება დასჭირდება.",
     "seatInviteUseInvitedEmail": "გამოიყენეთ {email}",
-    "seatInviteContinueAnyway": "მაინც გაგრძელება"
+    "seatInviteContinueAnyway": "მაინც გაგრძელება",
+    "goals": "მიზნები",
+    "activityQuestions": "კითხვები",
+    "goalXpEach": "+{xp} XP თითოეული",
+    "jumpToActivityMedia": "გადადით ფოტოზე ან ვიდეოზე",
+    "allGoalsCompletedHint": "ყველა მიზანი შესრულებულია. დააწკაპუნეთ აქ, როცა ჩეთს დაასრულებთ.",
+    "allGoalsCompletedHintTouch": "ყველა მიზანი შესრულებულია. შეეხეთ აქ, როცა ჩეთს დაასრულებთ.",
+    "allQuestionsAnsweredHint": "ყველა კითხვაზე გაცემულია პასუხი. დააწკაპუნეთ აქ, როცა ჩეთს დაასრულებთ.",
+    "allQuestionsAnsweredHintTouch": "ყველა კითხვაზე გაცემულია პასუხი. შეეხეთ აქ, როცა ჩეთს დაასრულებთ."
 }

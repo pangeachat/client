@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-07 09:07:22.765333",
+    "@@last_modified": "2026-12-09 13:45:00.448256",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "As jo jo e-mailadres ferbergje mei Apple, moat jo learaar it goedkarre.",
     "seatInviteOtherEmailApprovalMessage": "Jo sille noch meidwaan oan de kursus, mar jo learaar moat dit adres goedkarre.",
     "seatInviteUseInvitedEmail": "Brûk {email}",
-    "seatInviteContinueAnyway": "Dochs trochgean"
+    "seatInviteContinueAnyway": "Dochs trochgean",
+    "goals": "Doelen",
+    "activityQuestions": "Fragen",
+    "goalXpEach": "+{xp} XP elk",
+    "jumpToActivityMedia": "Gean nei de foto of fideo",
+    "allGoalsCompletedHint": "Alle doelen foltôge. Klik hjir as jo klear binne mei petearjen.",
+    "allGoalsCompletedHintTouch": "Alle doelen foltôge. Tik hjir as jo klear binne mei petearjen.",
+    "allQuestionsAnsweredHint": "Alle fragen beäntwurde. Klik hjir as jo klear binne mei petearjen.",
+    "allQuestionsAnsweredHintTouch": "Alle fragen beäntwurde. Tik hjir as jo klear binne mei petearjen."
 }

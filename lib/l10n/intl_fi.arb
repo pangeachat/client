@@ -3505,7 +3505,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-07 09:07:22.477084",
+    "@@last_modified": "2026-12-09 13:45:00.270264",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10076,5 +10076,13 @@
     "seatInviteAppleApprovalNote": "Jos piilotat sähköpostiosoitteesi Applella, opettajasi täytyy hyväksyä se.",
     "seatInviteOtherEmailApprovalMessage": "Liityt kurssille, mutta opettajasi täytyy hyväksyä tämä osoite.",
     "seatInviteUseInvitedEmail": "Käytä osoitetta {email}",
-    "seatInviteContinueAnyway": "Jatka silti"
+    "seatInviteContinueAnyway": "Jatka silti",
+    "goals": "Tavoitteet",
+    "activityQuestions": "Kysymykset",
+    "goalXpEach": "+{xp} XP kukin",
+    "jumpToActivityMedia": "Siirry kuvaan tai videoon",
+    "allGoalsCompletedHint": "Kaikki tavoitteet suoritettu. Napsauta tästä, kun olet lopettanut keskustelun.",
+    "allGoalsCompletedHintTouch": "Kaikki tavoitteet suoritettu. Napauta tästä, kun olet lopettanut keskustelun.",
+    "allQuestionsAnsweredHint": "Kaikkiin kysymyksiin vastattu. Napsauta tästä, kun olet lopettanut keskustelun.",
+    "allQuestionsAnsweredHintTouch": "Kaikkiin kysymyksiin vastattu. Napauta tästä, kun olet lopettanut keskustelun."
 }

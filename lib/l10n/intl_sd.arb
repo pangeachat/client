@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-07 09:07:30.478276",
+    "@@last_modified": "2026-12-09 13:45:10.114732",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "جيڪڏهن توهان ايپل سان پنهنجي اي ميل لڪايو ٿا، ته توهان جي استاد کي ان کي منظور ڪرڻو پوندو.",
     "seatInviteOtherEmailApprovalMessage": "توهان اڃا به ڪورس ۾ شامل ٿيندا، پر توهان جي استاد کي هن ايڊريس کي منظور ڪرڻو پوندو.",
     "seatInviteUseInvitedEmail": "{email} استعمال ڪريو",
-    "seatInviteContinueAnyway": "بهرحال جاري رکو"
+    "seatInviteContinueAnyway": "بهرحال جاري رکو",
+    "goals": "هدف",
+    "activityQuestions": "سوال",
+    "goalXpEach": "+{xp} ايڪس پي هر هڪ",
+    "jumpToActivityMedia": "تصوير يا وڊيو ڏانهن وڃو",
+    "allGoalsCompletedHint": "سڀئي مقصد پورا ٿي ويا. چيٽنگ ختم ڪرڻ کان پوءِ هتي ڪلڪ ڪريو.",
+    "allGoalsCompletedHintTouch": "سڀئي مقصد پورا ٿي ويا. چيٽنگ ختم ڪرڻ کان پوءِ هتي ٽيپ ڪريو.",
+    "allQuestionsAnsweredHint": "سڀني سوالن جا جواب ڏنا ويا. چيٽنگ ختم ڪرڻ کان پوءِ هتي ڪلڪ ڪريو.",
+    "allQuestionsAnsweredHintTouch": "سڀني سوالن جا جواب ڏنا ويا. چيٽنگ ختم ڪرڻ کان پوءِ هتي ٽيپ ڪريو."
 }

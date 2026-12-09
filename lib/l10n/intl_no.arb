@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-07 09:07:28.552260",
+    "@@last_modified": "2026-12-09 13:45:07.754037",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Hvis du skjuler e-posten din med Apple, må læreren din godkjenne den.",
     "seatInviteOtherEmailApprovalMessage": "Du blir fortsatt med på kurset, men læreren din må godkjenne denne adressen.",
     "seatInviteUseInvitedEmail": "Bruk {email}",
-    "seatInviteContinueAnyway": "Fortsett likevel"
+    "seatInviteContinueAnyway": "Fortsett likevel",
+    "goals": "Mål",
+    "activityQuestions": "Spørsmål",
+    "goalXpEach": "+{xp} XP hver",
+    "jumpToActivityMedia": "Gå til bildet eller videoen",
+    "allGoalsCompletedHint": "Alle mål fullført. Klikk her når du er ferdig med å chatte.",
+    "allGoalsCompletedHintTouch": "Alle mål fullført. Trykk her når du er ferdig med å chatte.",
+    "allQuestionsAnsweredHint": "Alle spørsmål besvart. Klikk her når du er ferdig med å chatte.",
+    "allQuestionsAnsweredHintTouch": "Alle spørsmål besvart. Trykk her når du er ferdig med å chatte."
 }

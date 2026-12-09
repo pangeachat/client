@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-07 09:07:28.981292",
+    "@@last_modified": "2026-12-09 13:45:08.576577",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10124,5 +10124,13 @@
     "seatInviteAppleApprovalNote": "Jeśli ukryjesz swój adres e-mail za pomocą Apple, Twój nauczyciel będzie musiał go zatwierdzić.",
     "seatInviteOtherEmailApprovalMessage": "Nadal dołączysz do kursu, ale Twój nauczyciel będzie musiał zatwierdzić ten adres.",
     "seatInviteUseInvitedEmail": "Użyj {email}",
-    "seatInviteContinueAnyway": "Kontynuuj mimo to"
+    "seatInviteContinueAnyway": "Kontynuuj mimo to",
+    "goals": "Cele",
+    "activityQuestions": "Pytania",
+    "goalXpEach": "+{xp} PD za każdy",
+    "jumpToActivityMedia": "Przejdź do zdjęcia lub wideo",
+    "allGoalsCompletedHint": "Wszystkie cele osiągnięte. Kliknij tutaj, gdy skończysz czatować.",
+    "allGoalsCompletedHintTouch": "Wszystkie cele osiągnięte. Dotknij tutaj, gdy skończysz czatować.",
+    "allQuestionsAnsweredHint": "Wszystkie pytania odpowiedziane. Kliknij tutaj, gdy skończysz czatować.",
+    "allQuestionsAnsweredHintTouch": "Wszystkie pytania odpowiedziane. Dotknij tutaj, gdy skończysz czatować."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-07 09:07:27.697765",
+    "@@last_modified": "2026-12-09 13:45:06.807104",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Хэрэв та Apple-аар имэйлээ нуувал, багш тань үүнийг зөвшөөрөх шаардлагатай болно.",
     "seatInviteOtherEmailApprovalMessage": "Та хичээлд нэгдэх боловч, багш тань энэ хаягийг зөвшөөрөх шаардлагатай болно.",
     "seatInviteUseInvitedEmail": "{email} хаягийг ашиглах",
-    "seatInviteContinueAnyway": "Ямартай ч үргэлжлүүлэх"
+    "seatInviteContinueAnyway": "Ямартай ч үргэлжлүүлэх",
+    "goals": "Зорилго",
+    "activityQuestions": "Асуултууд",
+    "goalXpEach": "тус бүр +{xp} XP",
+    "jumpToActivityMedia": "Зураг эсвэл видео руу үсрэх",
+    "allGoalsCompletedHint": "Бүх зорилго биелсэн. Чатаа дуусгаад энд дарна уу.",
+    "allGoalsCompletedHintTouch": "Бүх зорилго биелсэн. Чатаа дуусгаад энд товшино уу.",
+    "allQuestionsAnsweredHint": "Бүх асуултад хариулсан. Чатаа дуусгаад энд дарна уу.",
+    "allQuestionsAnsweredHintTouch": "Бүх асуултад хариулсан. Чатаа дуусгаад энд товшино уу."
 }

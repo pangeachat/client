@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-07 09:07:31.460610",
+    "@@last_modified": "2026-12-09 13:45:11.454882",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -10131,5 +10131,13 @@
     "seatInviteAppleApprovalNote": "நீங்கள் உங்கள் மின்னஞ்சலை Apple உடன் மறைத்தால், உங்கள் ஆசிரியர் அதை அங்கீகரிக்க வேண்டும்.",
     "seatInviteOtherEmailApprovalMessage": "நீங்கள் பாடத்திட்டத்தில் இணைவீர்கள், ஆனால் உங்கள் ஆசிரியர் இந்த முகவரியை அங்கீகரிக்க வேண்டும்.",
     "seatInviteUseInvitedEmail": "{email} ஐப் பயன்படுத்து",
-    "seatInviteContinueAnyway": "எப்படியும் தொடரவும்"
+    "seatInviteContinueAnyway": "எப்படியும் தொடரவும்",
+    "goals": "இலக்குகள்",
+    "activityQuestions": "கேள்விகள்",
+    "goalXpEach": "ஒவ்வொன்றிற்கும் +{xp} XP",
+    "jumpToActivityMedia": "புகைப்படம் அல்லது வீடியோவிற்குச் செல்லவும்",
+    "allGoalsCompletedHint": "அனைத்து இலக்குகளும் நிறைவடைந்தன. நீங்கள் உரையாடி முடித்ததும் இங்கே கிளிக் செய்யவும்.",
+    "allGoalsCompletedHintTouch": "அனைத்து இலக்குகளும் நிறைவடைந்தன. நீங்கள் உரையாடி முடித்ததும் இங்கே தட்டவும்.",
+    "allQuestionsAnsweredHint": "அனைத்து கேள்விகளுக்கும் பதிலளிக்கப்பட்டது. நீங்கள் உரையாடி முடித்ததும் இங்கே கிளிக் செய்யவும்.",
+    "allQuestionsAnsweredHintTouch": "அனைத்து கேள்விகளுக்கும் பதிலளிக்கப்பட்டது. நீங்கள் உரையாடி முடித்ததும் இங்கே தட்டவும்."
 }

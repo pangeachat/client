@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-07 09:07:20.130884",
+    "@@last_modified": "2026-12-09 13:44:57.962201",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "ኢሜልዎን በአፕል ከደበቁት፣ አስተማሪዎ ማጽደቅ አለበት።",
     "seatInviteOtherEmailApprovalMessage": "ኮርሱን ይቀላቀላሉ፣ ነገር ግን አስተማሪዎ ይህንን አድራሻ ማጽደቅ አለበት።",
     "seatInviteUseInvitedEmail": "{email} ይጠቀሙ",
-    "seatInviteContinueAnyway": "በማንኛውም ሁኔታ ይቀጥሉ"
+    "seatInviteContinueAnyway": "በማንኛውም ሁኔታ ይቀጥሉ",
+    "goals": "ግቦች",
+    "activityQuestions": "ጥያቄዎች",
+    "goalXpEach": "+{xp} XP ለእያንዳንዱ",
+    "jumpToActivityMedia": "ወደ ፎቶው ወይም ቪዲዮው ይዝለሉ",
+    "allGoalsCompletedHint": "ሁሉም ግቦች ተጠናቀዋል። ማውራት ሲጨርሱ እዚህ ጠቅ ያድርጉ።",
+    "allGoalsCompletedHintTouch": "ሁሉም ግቦች ተጠናቀዋል። ማውራት ሲጨርሱ እዚህ ይንኩ።",
+    "allQuestionsAnsweredHint": "ሁሉም ጥያቄዎች ተመልሰዋል። ማውራት ሲጨርሱ እዚህ ጠቅ ያድርጉ።",
+    "allQuestionsAnsweredHintTouch": "ሁሉም ጥያቄዎች ተመልሰዋል። ማውራት ሲጨርሱ እዚህ ይንኩ።"
 }

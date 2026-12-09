@@ -3071,7 +3071,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-07 09:07:24.800750",
+    "@@last_modified": "2026-12-09 13:45:03.248158",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10668,5 +10668,13 @@
     "seatInviteAppleApprovalNote": "If you hide your email with Apple, your teacher will need to approve it.",
     "seatInviteOtherEmailApprovalMessage": "You'll still join the course, but your teacher will need to approve this address.",
     "seatInviteUseInvitedEmail": "Use {email}",
-    "seatInviteContinueAnyway": "Continue anyway"
+    "seatInviteContinueAnyway": "Continue anyway",
+    "goals": "Spriocanna",
+    "activityQuestions": "Ceisteanna",
+    "goalXpEach": "+{xp} XP an ceann",
+    "jumpToActivityMedia": "Léim chuig an ngrianghraf nó an físeán",
+    "allGoalsCompletedHint": "Gach sprioc críochnaithe. Cliceáil anseo nuair a bheidh tú críochnaithe ag comhrá.",
+    "allGoalsCompletedHintTouch": "Gach sprioc críochnaithe. Beartaigh anseo nuair a bheidh tú críochnaithe ag comhrá.",
+    "allQuestionsAnsweredHint": "Gach ceist freagartha. Cliceáil anseo nuair a bheidh tú críochnaithe ag comhrá.",
+    "allQuestionsAnsweredHintTouch": "Gach ceist freagartha. Beartaigh anseo nuair a bheidh tú críochnaithe ag comhrá."
 }

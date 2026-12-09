@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-07 09:07:22.885829",
+    "@@last_modified": "2026-12-09 13:45:07.497389",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10039,5 +10039,13 @@
     "seatInviteAppleApprovalNote": "Se ocultas o teu correo electrónico con Apple, o teu profesor terá que aprobalo.",
     "seatInviteOtherEmailApprovalMessage": "Uniraste igual ao curso, pero o teu profesor terá que aprobar este enderezo.",
     "seatInviteUseInvitedEmail": "Usar {email}",
-    "seatInviteContinueAnyway": "Continuar de todos os xeitos"
+    "seatInviteContinueAnyway": "Continuar de todos os xeitos",
+    "goals": "Obxectivos",
+    "activityQuestions": "Preguntas",
+    "goalXpEach": "+{xp} XP cada un",
+    "jumpToActivityMedia": "Ir á foto ou vídeo",
+    "allGoalsCompletedHint": "Todos os obxectivos completados. Fai clic aquí cando remates de falar.",
+    "allGoalsCompletedHintTouch": "Todos os obxectivos completados. Toca aquí cando remates de falar.",
+    "allQuestionsAnsweredHint": "Todas as preguntas respondidas. Fai clic aquí cando remates de falar.",
+    "allQuestionsAnsweredHintTouch": "Todas as preguntas respondidas. Toca aquí cando remates de falar."
 }

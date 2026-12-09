@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-07 09:07:28.846313",
+    "@@last_modified": "2026-12-09 13:45:07.912896",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Apple ဖြင့် သင့်အီးမေးလ်ကို ဝှက်ထားပါက သင့်ဆရာက အတည်ပြုပေးရပါမည်။",
     "seatInviteOtherEmailApprovalMessage": "သင်သည် သင်တန်းသို့ ဆက်လက်ဝင်ရောက်နိုင်မည်ဖြစ်သော်လည်း သင့်ဆရာက ဤလိပ်စာကို အတည်ပြုပေးရပါမည်။",
     "seatInviteUseInvitedEmail": "{email} ကို အသုံးပြုပါ",
-    "seatInviteContinueAnyway": "မည်သို့ပင်ဖြစ်စေ ဆက်လုပ်ပါ"
+    "seatInviteContinueAnyway": "မည်သို့ပင်ဖြစ်စေ ဆက်လုပ်ပါ",
+    "goals": "ပန်းတိုင်များ",
+    "activityQuestions": "မေးခွန်းများ",
+    "goalXpEach": "+{xp} XP စီ",
+    "jumpToActivityMedia": "ဓာတ်ပုံ သို့မဟုတ် ဗီဒီယိုသို့ သွားရန်",
+    "allGoalsCompletedHint": "ပန်းတိုင်များအားလုံး ပြီးစီးပါပြီ။ စကားပြောပြီးပါက ဤနေရာကို နှိပ်ပါ။",
+    "allGoalsCompletedHintTouch": "ပန်းတိုင်များအားလုံး ပြီးစီးပါပြီ။ စကားပြောပြီးပါက ဤနေရာကို နှိပ်ပါ။",
+    "allQuestionsAnsweredHint": "မေးခွန်းများအားလုံး ဖြေဆိုပြီးပါပြီ။ စကားပြောပြီးပါက ဤနေရာကို နှိပ်ပါ။",
+    "allQuestionsAnsweredHintTouch": "မေးခွန်းများအားလုံး ဖြေဆိုပြီးပါပြီ။ စကားပြောပြီးပါက ဤနေရာကို နှိပ်ပါ။"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-07 09:07:29.428128",
+    "@@last_modified": "2026-12-09 13:45:09.038676",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "که تاسو خپل بریښنالیک د ایپل سره پټ کړئ، ستاسو ښوونکی به یې تایید ته اړتیا ولري.",
     "seatInviteOtherEmailApprovalMessage": "تاسو به بیا هم کورس کې شامل شئ، مګر ستاسو ښوونکی به دا پته تایید ته اړتیا ولري.",
     "seatInviteUseInvitedEmail": "{email} وکاروئ",
-    "seatInviteContinueAnyway": "په هر حال دوام ورکړئ"
+    "seatInviteContinueAnyway": "په هر حال دوام ورکړئ",
+    "goals": "هدفونه",
+    "activityQuestions": "پوښتنې",
+    "goalXpEach": "هره یوه +{xp} XP",
+    "jumpToActivityMedia": "عکس یا ویډیو ته لاړ شئ",
+    "allGoalsCompletedHint": "ټول هدفونه بشپړ شول. کله چې خبرې مو خلاصې شي، دلته کلیک وکړئ.",
+    "allGoalsCompletedHintTouch": "ټول هدفونه بشپړ شول. کله چې خبرې مو خلاصې شي، دلته ټایپ کړئ.",
+    "allQuestionsAnsweredHint": "ټولې پوښتنې ځواب شوې. کله چې خبرې مو خلاصې شي، دلته کلیک وکړئ.",
+    "allQuestionsAnsweredHintTouch": "ټولې پوښتنې ځواب شوې. کله چې خبرې مو خلاصې شي، دلته ټایپ کړئ."
 }

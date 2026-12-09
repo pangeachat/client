@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-07 09:07:22.606211",
+    "@@last_modified": "2026-12-09 13:45:00.040765",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10036,5 +10036,13 @@
     "seatInviteAppleApprovalNote": "Kui peidad oma e-posti Apple'iga, peab õpetaja selle heaks kiitma.",
     "seatInviteOtherEmailApprovalMessage": "Liitud kursusega ikkagi, kuid õpetaja peab selle aadressi heaks kiitma.",
     "seatInviteUseInvitedEmail": "Kasuta {email}",
-    "seatInviteContinueAnyway": "Jätka ikkagi"
+    "seatInviteContinueAnyway": "Jätka ikkagi",
+    "goals": "Eesmärgid",
+    "activityQuestions": "Küsimused",
+    "goalXpEach": "+{xp} XP iga",
+    "jumpToActivityMedia": "Hüppa foto või video juurde",
+    "allGoalsCompletedHint": "Kõik eesmärgid täidetud. Klõpsa siia, kui oled vestluse lõpetanud.",
+    "allGoalsCompletedHintTouch": "Kõik eesmärgid täidetud. Puuduta siia, kui oled vestluse lõpetanud.",
+    "allQuestionsAnsweredHint": "Kõikidele küsimustele on vastatud. Klõpsa siia, kui oled vestluse lõpetanud.",
+    "allQuestionsAnsweredHintTouch": "Kõikidele küsimustele on vastatud. Puuduta siia, kui oled vestluse lõpetanud."
 }

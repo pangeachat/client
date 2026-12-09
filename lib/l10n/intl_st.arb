@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-07 09:07:31.414052",
+    "@@last_modified": "2026-12-09 13:45:11.138066",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Haeba o pata imeile ya hao ka Apple, tichere ya hao e tla hloka ho e dumella.",
     "seatInviteOtherEmailApprovalMessage": "O ntse o tla kenela thupelo, empa tichere ya hao e tla hloka ho dumella aterese ena.",
     "seatInviteUseInvitedEmail": "Sebelisa {email}",
-    "seatInviteContinueAnyway": "Tswela pele feela"
+    "seatInviteContinueAnyway": "Tswela pele feela",
+    "goals": "Maikemisetso",
+    "activityQuestions": "Dipotso",
+    "goalXpEach": "+{xp} XP e nngwe le e nngwe",
+    "jumpToActivityMedia": "Tlolela ho senepe kapa video",
+    "allGoalsCompletedHint": "Maikemisetso ohle a phethehiloe. Tobetsa mona ha o qetile ho qoqa.",
+    "allGoalsCompletedHintTouch": "Maikemisetso ohle a phethehiloe. Tlanya mona ha o qetile ho qoqa.",
+    "allQuestionsAnsweredHint": "Dipotso tsohle di arabilwe. Tobetsa mona ha o qetile ho qoqa.",
+    "allQuestionsAnsweredHintTouch": "Dipotso tsohle di arabilwe. Tlanya mona ha o qetile ho qoqa."
 }

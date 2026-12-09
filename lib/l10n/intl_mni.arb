@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-07 09:07:29.263986",
+    "@@last_modified": "2026-12-09 13:45:09.804378",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "ꯑꯦꯄꯜ ꯁꯤꯟꯗꯥ ꯅꯍꯥꯛꯀꯤ ꯏꯃꯦꯜ ꯃꯨꯠꯊꯠꯂꯕꯗꯤ, ꯅꯍꯥꯛꯀꯤ ꯑꯣꯖꯥꯅꯥ ꯑꯗꯨ ꯑꯅꯨꯃꯣꯗ ꯇꯧꯒꯗꯕꯅꯤ꯫",
     "seatInviteOtherEmailApprovalMessage": "ꯅꯍꯥꯛ ꯀꯣꯔꯁ ꯑꯗꯨꯗ ꯌꯥꯎꯔꯤꯒꯅꯤ, ꯑꯗꯨꯕꯨ ꯅꯍꯥꯛꯀꯤ ꯑꯣꯖꯥꯅꯥ ꯑꯦꯗ꯭ꯔꯦꯁ ꯑꯁꯤ ꯑꯅꯨꯃꯣꯗ ꯇꯧꯒꯗꯕꯅꯤ꯫",
     "seatInviteUseInvitedEmail": "{email} ꯁꯤꯖꯤꯟꯅꯧ",
-    "seatInviteContinueAnyway": "ꯀꯔꯤꯒꯨꯝꯕꯥ ꯑꯃꯠꯇꯥ ꯊꯤꯡꯗꯅꯥ ꯆꯠꯊꯣꯛꯎ"
+    "seatInviteContinueAnyway": "ꯀꯔꯤꯒꯨꯝꯕꯥ ꯑꯃꯠꯇꯥ ꯊꯤꯡꯗꯅꯥ ꯆꯠꯊꯣꯛꯎ",
+    "goals": "ꯂꯛꯁꯛꯁꯤꯡ",
+    "activityQuestions": "ꯀꯔꯤ ꯀꯔꯤ ꯍꯥꯡꯒꯗꯒꯦ",
+    "goalXpEach": "+{xp} XP ꯑꯃꯃꯗ",
+    "jumpToActivityMedia": "ꯐꯣꯇꯣ ꯅꯠꯠꯔꯒꯥ ꯕꯤꯗꯤꯑꯣꯗ ꯆꯠꯇꯨꯅ ꯌꯦꯡꯎ",
+    "allGoalsCompletedHint": "ꯂꯛꯁꯛ ꯈꯨꯗꯤꯡꯃꯛ ꯃꯄꯨꯡ ꯐꯥꯔꯦ꯫ ꯅꯈꯣꯌꯅ ꯋꯥꯔꯤ ꯁꯥꯕ ꯂꯣꯏꯔꯕꯗ ꯃꯈꯥꯗ ꯄꯤꯔꯤꯕꯁꯤ ꯀ꯭ꯂꯤꯛ ꯇꯧꯕꯤꯌꯨ",
+    "allGoalsCompletedHintTouch": "ꯂꯛꯁꯛ ꯈꯨꯗꯤꯡꯃꯛ ꯃꯄꯨꯡ ꯐꯥꯔꯦ꯫ ꯅꯈꯣꯌꯅ ꯋꯥꯔꯤ ꯁꯥꯕ ꯂꯣꯏꯔꯕꯗ ꯃꯈꯥꯗ ꯄꯤꯔꯤꯕꯁꯤ ꯇꯦꯞ ꯇꯧꯕꯤꯌꯨ",
+    "allQuestionsAnsweredHint": "ꯍꯪꯂꯤꯕ ꯋꯥꯍꯪ ꯈꯨꯗꯤꯡꯃꯛꯀꯤ ꯈꯨꯃꯟ ꯄꯤꯔꯦ꯫ ꯅꯈꯣꯌꯅ ꯋꯥꯔꯤ ꯁꯥꯕ ꯂꯣꯏꯔꯕꯗ ꯃꯈꯥꯗ ꯄꯤꯔꯤꯕꯁꯤ ꯀ꯭ꯂꯤꯛ ꯇꯧꯕꯤꯌꯨ",
+    "allQuestionsAnsweredHintTouch": "ꯍꯪꯂꯤꯕ ꯋꯥꯍꯪ ꯈꯨꯗꯤꯡꯃꯛꯀꯤ ꯈꯨꯃꯟ ꯄꯤꯔꯦ꯫ ꯅꯈꯣꯌꯅ ꯋꯥꯔꯤ ꯁꯥꯕ ꯂꯣꯏꯔꯕꯗ ꯃꯈꯥꯗ ꯄꯤꯔꯤꯕꯁꯤ ꯇꯦꯞ ꯇꯧꯕꯤꯌꯨ"
 }

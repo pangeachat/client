@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-07 09:07:22.083655",
+    "@@last_modified": "2026-12-09 13:45:00.500191",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10127,5 +10127,13 @@
     "seatInviteAppleApprovalNote": "اگر ایمیل خود را با اپل پنهان کنید، معلم شما باید آن را تأیید کند.",
     "seatInviteOtherEmailApprovalMessage": "شما همچنان به دوره ملحق خواهید شد، اما معلم شما باید این آدرس را تأیید کند.",
     "seatInviteUseInvitedEmail": "استفاده از {email}",
-    "seatInviteContinueAnyway": "به هر حال ادامه بده"
+    "seatInviteContinueAnyway": "به هر حال ادامه بده",
+    "goals": "اهداف",
+    "activityQuestions": "سوالات",
+    "goalXpEach": "+{xp} امتیاز تجربه برای هر کدام",
+    "jumpToActivityMedia": "رفتن به عکس یا ویدیو",
+    "allGoalsCompletedHint": "همه اهداف تکمیل شد. وقتی چتتان تمام شد، اینجا کلیک کنید.",
+    "allGoalsCompletedHintTouch": "همه اهداف تکمیل شد. وقتی چتتان تمام شد، اینجا ضربه بزنید.",
+    "allQuestionsAnsweredHint": "همه سوالات پاسخ داده شد. وقتی چتتان تمام شد، اینجا کلیک کنید.",
+    "allQuestionsAnsweredHintTouch": "همه سوالات پاسخ داده شد. وقتی چتتان تمام شد، اینجا ضربه بزنید."
 }

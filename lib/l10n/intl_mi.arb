@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-07 09:07:27.538157",
+    "@@last_modified": "2026-12-09 13:45:06.576324",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Ki te huna koe i tō īmēra ki a Apple, me whakaae tō kaiako ki tēnā.",
     "seatInviteOtherEmailApprovalMessage": "Ka uru tonu koe ki te akoranga, engari me whakaae tō kaiako ki tēnei wāhitau.",
     "seatInviteUseInvitedEmail": "Whakamahia {email}",
-    "seatInviteContinueAnyway": "Haere tonu ahakoa he aha"
+    "seatInviteContinueAnyway": "Haere tonu ahakoa he aha",
+    "goals": "Ngā Whāinga",
+    "activityQuestions": "Ngā Pātai",
+    "goalXpEach": "+{xp} XP ia ia",
+    "jumpToActivityMedia": "Peke ki te whakaahua, ataata rānei",
+    "allGoalsCompletedHint": "Kua oti katoa ngā whāinga. Pāwhiri ki konei ina oti i a koe te kōrero.",
+    "allGoalsCompletedHintTouch": "Kua oti katoa ngā whāinga. Paoa ki konei ina oti i a koe te kōrero.",
+    "allQuestionsAnsweredHint": "Kua whakautua katoatia ngā pātai. Pāwhiri ki konei ina oti i a koe te kōrero.",
+    "allQuestionsAnsweredHintTouch": "Kua whakautua katoatia ngā pātai. Paoa ki konei ina oti i a koe te kōrero."
 }

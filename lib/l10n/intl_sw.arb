@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-07 09:07:31.289186",
+    "@@last_modified": "2026-12-09 13:45:11.377156",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Ukificha barua pepe yako na Apple, mwalimu wako atahitaji kuidhinisha.",
     "seatInviteOtherEmailApprovalMessage": "Bado utajiunga na kozi, lakini mwalimu wako atahitaji kuidhinisha anwani hii.",
     "seatInviteUseInvitedEmail": "Tumia {email}",
-    "seatInviteContinueAnyway": "Endelea tu"
+    "seatInviteContinueAnyway": "Endelea tu",
+    "goals": "Malengo",
+    "activityQuestions": "Maswali",
+    "goalXpEach": "+{xp} XP kila moja",
+    "jumpToActivityMedia": "Ruka kwenye picha au video",
+    "allGoalsCompletedHint": "Malengo yote yametimizwa. Bofya hapa ukimaliza kupiga gumzo.",
+    "allGoalsCompletedHintTouch": "Malengo yote yametimizwa. Gonga hapa ukimaliza kupiga gumzo.",
+    "allQuestionsAnsweredHint": "Maswali yote yamejibiwa. Bofya hapa ukimaliza kupiga gumzo.",
+    "allQuestionsAnsweredHintTouch": "Maswali yote yamejibiwa. Gonga hapa ukimaliza kupiga gumzo."
 }

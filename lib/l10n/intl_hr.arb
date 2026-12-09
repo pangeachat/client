@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-07 09:07:23.678299",
+    "@@last_modified": "2026-12-09 13:45:01.797424",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10472,5 +10472,13 @@
     "seatInviteAppleApprovalNote": "Ako sakrijete svoju e-poštu putem Applea, vaš će je učitelj morati odobriti.",
     "seatInviteOtherEmailApprovalMessage": "I dalje ćete se pridružiti tečaju, ali vaš će učitelj morati odobriti ovu adresu.",
     "seatInviteUseInvitedEmail": "Koristi {email}",
-    "seatInviteContinueAnyway": "Nastavi svejedno"
+    "seatInviteContinueAnyway": "Nastavi svejedno",
+    "goals": "Ciljevi",
+    "activityQuestions": "Pitanja",
+    "goalXpEach": "+{xp} XP svaki",
+    "jumpToActivityMedia": "Skoči na fotografiju ili videozapis",
+    "allGoalsCompletedHint": "Svi ciljevi ispunjeni. Kliknite ovdje kada završite s čavrljanjem.",
+    "allGoalsCompletedHintTouch": "Svi ciljevi ispunjeni. Dodirnite ovdje kada završite s čavrljanjem.",
+    "allQuestionsAnsweredHint": "Sva pitanja odgovorena. Kliknite ovdje kada završite s čavrljanjem.",
+    "allQuestionsAnsweredHintTouch": "Sva pitanja odgovorena. Dodirnite ovdje kada završite s čavrljanjem."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-07 09:07:27.473567",
+    "@@last_modified": "2026-12-09 13:45:07.155937",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Jika anda menyembunyikan e-mel anda dengan Apple, guru anda perlu meluluskannya.",
     "seatInviteOtherEmailApprovalMessage": "Anda akan tetap menyertai kursus, tetapi guru anda perlu meluluskan alamat ini.",
     "seatInviteUseInvitedEmail": "Gunakan {email}",
-    "seatInviteContinueAnyway": "Teruskan juga"
+    "seatInviteContinueAnyway": "Teruskan juga",
+    "goals": "Matlamat",
+    "activityQuestions": "Soalan",
+    "goalXpEach": "+{xp} XP setiap satu",
+    "jumpToActivityMedia": "Lompat ke foto atau video",
+    "allGoalsCompletedHint": "Semua matlamat selesai. Klik di sini apabila anda selesai berbual.",
+    "allGoalsCompletedHintTouch": "Semua matlamat selesai. Ketik di sini apabila anda selesai berbual.",
+    "allQuestionsAnsweredHint": "Semua soalan dijawab. Klik di sini apabila anda selesai berbual.",
+    "allQuestionsAnsweredHintTouch": "Semua soalan dijawab. Ketik di sini apabila anda selesai berbual."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-07 09:07:23.528506",
+    "@@last_modified": "2026-12-09 13:45:02.291687",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Idan ka ɓoye imel ɗinka da Apple, malamin ka zai buƙaci ya amince da shi.",
     "seatInviteOtherEmailApprovalMessage": "Har yanzu za ka shiga kwas ɗin, amma malamin ka zai buƙaci ya amince da wannan adireshin.",
     "seatInviteUseInvitedEmail": "Yi amfani da {email}",
-    "seatInviteContinueAnyway": "Ci gaba duk da haka"
+    "seatInviteContinueAnyway": "Ci gaba duk da haka",
+    "goals": "Manufofi",
+    "activityQuestions": "Tambayoyi",
+    "goalXpEach": "+{xp} XP kowanne",
+    "jumpToActivityMedia": "Tsallaka zuwa hoton ko bidiyon",
+    "allGoalsCompletedHint": "An kammala dukkan manufofi. Danna nan idan ka gama hira.",
+    "allGoalsCompletedHintTouch": "An kammala dukkan manufofi. Danna nan idan ka gama hira.",
+    "allQuestionsAnsweredHint": "An amsa dukkan tambayoyi. Danna nan idan ka gama hira.",
+    "allQuestionsAnsweredHintTouch": "An amsa dukkan tambayoyi. Danna nan idan ka gama hira."
 }

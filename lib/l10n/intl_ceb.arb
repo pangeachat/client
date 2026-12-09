@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-07 09:07:21.262217",
+    "@@last_modified": "2026-12-09 13:44:58.846361",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Kung itago nimo ang imong email sa Apple, kinahanglan kini aprobahan sa imong magtutudlo.",
     "seatInviteOtherEmailApprovalMessage": "Makasulod ka gihapon sa kurso, apan kinahanglan aprobahan sa imong magtutudlo kining adres.",
     "seatInviteUseInvitedEmail": "Gamita ang {email}",
-    "seatInviteContinueAnyway": "Padayon gihapon"
+    "seatInviteContinueAnyway": "Padayon gihapon",
+    "goals": "Mga Tumong",
+    "activityQuestions": "Mga Pangutana",
+    "goalXpEach": "+{xp} XP matag usa",
+    "jumpToActivityMedia": "Ambaka sa litrato o video",
+    "allGoalsCompletedHint": "Nahuman na ang tanang tumong. Pag-klik dinhi kung nahuman na ka og chat.",
+    "allGoalsCompletedHintTouch": "Nahuman na ang tanang tumong. Pag-tap dinhi kung nahuman na ka og chat.",
+    "allQuestionsAnsweredHint": "Natubag na ang tanang pangutana. Pag-klik dinhi kung nahuman na ka og chat.",
+    "allQuestionsAnsweredHintTouch": "Natubag na ang tanang pangutana. Pag-tap dinhi kung nahuman na ka og chat."
 }

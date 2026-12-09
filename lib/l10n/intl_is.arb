@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-07 09:07:25.225543",
+    "@@last_modified": "2026-12-09 13:45:03.819398",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Ef þú felur netfangið þitt með Apple þarf kennarinn þinn að samþykkja það.",
     "seatInviteOtherEmailApprovalMessage": "Þú munt samt taka þátt í námskeiðinu, en kennarinn þinn þarf að samþykkja þetta netfang.",
     "seatInviteUseInvitedEmail": "Nota {email}",
-    "seatInviteContinueAnyway": "Halda áfram samt"
+    "seatInviteContinueAnyway": "Halda áfram samt",
+    "goals": "Markmið",
+    "activityQuestions": "Spurningar",
+    "goalXpEach": "+{xp} XP hvert",
+    "jumpToActivityMedia": "Fara á myndina eða myndbandið",
+    "allGoalsCompletedHint": "Öllum markmiðum lokið. Smelltu hér þegar þú ert búinn að spjalla.",
+    "allGoalsCompletedHintTouch": "Öllum markmiðum lokið. Bankaðu hér þegar þú ert búinn að spjalla.",
+    "allQuestionsAnsweredHint": "Öllum spurningum svarað. Smelltu hér þegar þú ert búinn að spjalla.",
+    "allQuestionsAnsweredHintTouch": "Öllum spurningum svarað. Bankaðu hér þegar þú ert búinn að spjalla."
 }

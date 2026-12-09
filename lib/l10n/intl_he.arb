@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-07 09:07:23.582642",
+    "@@last_modified": "2026-12-09 13:45:01.566689",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10950,5 +10950,13 @@
     "seatInviteAppleApprovalNote": "אם תסתיר את המייל שלך מ-Apple, המורה שלך יצטרך לאשר אותו.",
     "seatInviteOtherEmailApprovalMessage": "עדיין תצטרף לקורס, אבל המורה שלך יצטרך לאשר את הכתובת הזו.",
     "seatInviteUseInvitedEmail": "השתמש ב-{email}",
-    "seatInviteContinueAnyway": "המשך בכל זאת"
+    "seatInviteContinueAnyway": "המשך בכל זאת",
+    "goals": "מטרות",
+    "activityQuestions": "שאלות",
+    "goalXpEach": "+{xp} נקודות ניסיון כל אחד",
+    "jumpToActivityMedia": "קפוץ לתמונה או לווידאו",
+    "allGoalsCompletedHint": "כל המטרות הושלמו. לחץ כאן כשתסיים לשוחח.",
+    "allGoalsCompletedHintTouch": "כל המטרות הושלמו. הקש כאן כשתסיים לשוחח.",
+    "allQuestionsAnsweredHint": "כל השאלות נענו. לחץ כאן כשתסיים לשוחח.",
+    "allQuestionsAnsweredHintTouch": "כל השאלות נענו. הקש כאן כשתסיים לשוחח."
 }

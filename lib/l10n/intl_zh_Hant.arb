@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-07 09:07:33.441531",
+    "@@last_modified": "2026-12-09 13:45:13.382383",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10145,5 +10145,13 @@
     "seatInviteAppleApprovalNote": "如果您使用 Apple 隱藏電子郵件，您的老師需要核准。",
     "seatInviteOtherEmailApprovalMessage": "您仍會加入課程，但您的老師需要核准此地址。",
     "seatInviteUseInvitedEmail": "使用 {email}",
-    "seatInviteContinueAnyway": "仍要繼續"
+    "seatInviteContinueAnyway": "仍要繼續",
+    "goals": "目標",
+    "activityQuestions": "問題",
+    "goalXpEach": "各 +{xp} 經驗值",
+    "jumpToActivityMedia": "跳至相片或影片",
+    "allGoalsCompletedHint": "所有目標已完成。聊天結束後請點擊這裡。",
+    "allGoalsCompletedHintTouch": "所有目標已完成。聊天結束後請點擊這裡。",
+    "allQuestionsAnsweredHint": "所有問題已回答。聊天結束後請點擊這裡。",
+    "allQuestionsAnsweredHintTouch": "所有問題已回答。聊天結束後請點擊這裡。"
 }

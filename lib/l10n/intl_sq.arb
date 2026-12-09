@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-07 09:07:30.737677",
+    "@@last_modified": "2026-12-09 13:45:10.775684",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Nëse e fshehni emailin tuaj me Apple, mësuesi juaj do të duhet ta miratojë atë.",
     "seatInviteOtherEmailApprovalMessage": "Do t'i bashkoheni kursit, por mësuesi juaj do të duhet ta miratojë këtë adresë.",
     "seatInviteUseInvitedEmail": "Përdorni {email}",
-    "seatInviteContinueAnyway": "Vazhdoni gjithsesi"
+    "seatInviteContinueAnyway": "Vazhdoni gjithsesi",
+    "goals": "Objektivat",
+    "activityQuestions": "Pyetje",
+    "goalXpEach": "+{xp} XP secila",
+    "jumpToActivityMedia": "Shko te fotoja ose videoja",
+    "allGoalsCompletedHint": "Të gjithë objektivat u plotësuan. Kliko këtu kur të kesh mbaruar së biseduari.",
+    "allGoalsCompletedHintTouch": "Të gjithë objektivat u plotësuan. Trokit këtu kur të kesh mbaruar së biseduari.",
+    "allQuestionsAnsweredHint": "Të gjitha pyetjet u përgjigjën. Kliko këtu kur të kesh mbaruar së biseduari.",
+    "allQuestionsAnsweredHintTouch": "Të gjitha pyetjet u përgjigjën. Trokit këtu kur të kesh mbaruar së biseduari."
 }

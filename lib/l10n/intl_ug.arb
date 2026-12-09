@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-07 09:07:32.924638",
+    "@@last_modified": "2026-12-09 13:45:12.527479",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "ئەگەر ئېلخەت ئادرېسىڭىزنى Apple ئارقىلىق يوشۇرغان بولسىڭىز، ئوقۇتقۇچىڭىزنىڭ تەستىقلىشىغا توغرا كېلىدۇ.",
     "seatInviteOtherEmailApprovalMessage": "سىز يەنىلا دەرسكە قاتنىشىسىز، ئەمما ئوقۇتقۇچىڭىز بۇ ئادرېسنى تەستىقلىشى كېرەك.",
     "seatInviteUseInvitedEmail": "{email} نى ئىشلىتىڭ",
-    "seatInviteContinueAnyway": "قانداقلا بولمىسۇن داۋاملاشتۇرۇڭ"
+    "seatInviteContinueAnyway": "قانداقلا بولمىسۇن داۋاملاشتۇرۇڭ",
+    "goals": "نىشانلار",
+    "activityQuestions": "سوئاللار",
+    "goalXpEach": "ھەر بىرىگە +{xp} تەجرىبە",
+    "jumpToActivityMedia": "رەسىم ياكى سىنغا سەكرەش",
+    "allGoalsCompletedHint": "بارلىق نىشانلار تاماملىنىپ بولدى. پاراڭلىشىپ بولغاندا بۇ يەرنى چېكىڭ.",
+    "allGoalsCompletedHintTouch": "بارلىق نىشانلار تاماملىنىپ بولدى. پاراڭلىشىپ بولغاندا بۇ يەرنى بېسىڭ.",
+    "allQuestionsAnsweredHint": "بارلىق سوئاللارغا جاۋاب بېرىلدى. پاراڭلىشىپ بولغاندا بۇ يەرنى چېكىڭ.",
+    "allQuestionsAnsweredHintTouch": "بارلىق سوئاللارغا جاۋاب بېرىلدى. پاراڭلىشىپ بولغاندا بۇ يەرنى بېسىڭ."
 }

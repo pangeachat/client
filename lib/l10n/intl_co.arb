@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-07 09:07:21.561969",
+    "@@last_modified": "2026-12-09 13:44:59.000633",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Sè vo piattate u vostru email cù Apple, u vostru prufessore duverà appruvà lu.",
     "seatInviteOtherEmailApprovalMessage": "Vi unirete quantunque à u corsu, ma u vostru prufessore duverà appruvà st'indirizzu.",
     "seatInviteUseInvitedEmail": "Aduprà {email}",
-    "seatInviteContinueAnyway": "Cuntinuà quantunque"
+    "seatInviteContinueAnyway": "Cuntinuà quantunque",
+    "goals": "Scopi",
+    "activityQuestions": "Dumande",
+    "goalXpEach": "+{xp} XP ognunu",
+    "jumpToActivityMedia": "Saltà à a foto o à u video",
+    "allGoalsCompletedHint": "Tutti i scopi compii. Cliccate quì quandu avete finitu di chjachjarà.",
+    "allGoalsCompletedHintTouch": "Tutti i scopi compii. Toccate quì quandu avete finitu di chjachjarà.",
+    "allQuestionsAnsweredHint": "Tutte e dumande risposte. Cliccate quì quandu avete finitu di chjachjarà.",
+    "allQuestionsAnsweredHintTouch": "Tutte e dumande risposte. Toccate quì quandu avete finitu di chjachjarà."
 }

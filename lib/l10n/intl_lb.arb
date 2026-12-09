@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-07 09:07:26.384489",
+    "@@last_modified": "2026-12-09 13:45:05.459978",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "Wann Dir Är E-Mail mat Apple verstoppt, muss Ären Enseignant se approuvéieren.",
     "seatInviteOtherEmailApprovalMessage": "Dir gitt nach ëmmer an de Cours, awer Ären Enseignant muss dës Adress approuvéieren.",
     "seatInviteUseInvitedEmail": "{email} benotzen",
-    "seatInviteContinueAnyway": "Trotzdem weidergoen"
+    "seatInviteContinueAnyway": "Trotzdem weidergoen",
+    "goals": "Ziler",
+    "activityQuestions": "Froen",
+    "goalXpEach": "+{xp} XP all Kéier",
+    "jumpToActivityMedia": "Op d'Foto oder de Video sprangen",
+    "allGoalsCompletedHint": "All Ziler erreecht. Klickt hei wann Dir fäerdeg sidd mam Chatten.",
+    "allGoalsCompletedHintTouch": "All Ziler erreecht. Tippt hei wann Dir fäerdeg sidd mam Chatten.",
+    "allQuestionsAnsweredHint": "All Froe beäntwert. Klickt hei wann Dir fäerdeg sidd mam Chatten.",
+    "allQuestionsAnsweredHintTouch": "All Froe beäntwert. Tippt hei wann Dir fäerdeg sidd mam Chatten."
 }

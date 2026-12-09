@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-07 09:07:20.124875",
+    "@@last_modified": "2026-12-09 13:44:57.416628",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "As jy jou e-pos met Apple versteek, sal jou onderwyser dit moet goedkeur.",
     "seatInviteOtherEmailApprovalMessage": "Jy sal steeds by die kursus aansluit, maar jou onderwyser sal hierdie adres moet goedkeur.",
     "seatInviteUseInvitedEmail": "Gebruik {email}",
-    "seatInviteContinueAnyway": "Gaan in elk geval voort"
+    "seatInviteContinueAnyway": "Gaan in elk geval voort",
+    "goals": "Doelwitte",
+    "activityQuestions": "Vrae",
+    "goalXpEach": "+{xp} XP elk",
+    "jumpToActivityMedia": "Gaan na die foto of video",
+    "allGoalsCompletedHint": "Alle doelwitte voltooi. Klik hier wanneer jy klaar geklets het.",
+    "allGoalsCompletedHintTouch": "Alle doelwitte voltooi. Tik hier wanneer jy klaar geklets het.",
+    "allQuestionsAnsweredHint": "Alle vrae beantwoord. Klik hier wanneer jy klaar geklets het.",
+    "allQuestionsAnsweredHintTouch": "Alle vrae beantwoord. Tik hier wanneer jy klaar geklets het."
 }

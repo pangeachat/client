@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-07 09:07:20.711713",
+    "@@last_modified": "2026-12-09 13:44:57.680684",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2564,5 +2564,13 @@
     "seatInviteAppleApprovalNote": "যদি আপুনি আপোনাৰ ইমেইল Apple-ৰ সৈতে লুকুৱাই ৰাখে, তেন্তে আপোনাৰ শিক্ষকে ইয়াক অনুমোদন কৰিব লাগিব।",
     "seatInviteOtherEmailApprovalMessage": "আপুনি এতিয়াও পাঠ্যক্ৰমত যোগদান কৰিব, কিন্তু আপোনাৰ শিক্ষকে এই ঠিকনাটো অনুমোদন কৰিব লাগিব।",
     "seatInviteUseInvitedEmail": "{email} ব্যৱহাৰ কৰক",
-    "seatInviteContinueAnyway": "যি কি নহওক আগবাঢ়ক"
+    "seatInviteContinueAnyway": "যি কি নহওক আগবাঢ়ক",
+    "goals": "লক্ষ্যসমূহ",
+    "activityQuestions": "প্ৰশ্নসমূহ",
+    "goalXpEach": "প্ৰতিটোত +{xp} XP",
+    "jumpToActivityMedia": "ফটো বা ভিডিঅ'লৈ যাওক",
+    "allGoalsCompletedHint": "সকলো লক্ষ্য সম্পূৰ্ণ হৈছে। আপোনাৰ কথা পতা শেষ হ'লে ইয়াত ক্লিক কৰক।",
+    "allGoalsCompletedHintTouch": "সকলো লক্ষ্য সম্পূৰ্ণ হৈছে। আপোনাৰ কথা পতা শেষ হ'লে ইয়াত টেপ কৰক।",
+    "allQuestionsAnsweredHint": "সকলো প্ৰশ্নৰ উত্তৰ দিয়া হৈছে। আপোনাৰ কথা পতা শেষ হ'লে ইয়াত ক্লিক কৰক।",
+    "allQuestionsAnsweredHintTouch": "সকলো প্ৰশ্নৰ উত্তৰ দিয়া হৈছে। আপোনাৰ কথা পতা শেষ হ'লে ইয়াত টেপ কৰক।"
 }
