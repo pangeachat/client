@@ -3,6 +3,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'package:fake_async/fake_async.dart';
@@ -70,6 +71,28 @@ class _ManualProfileClient extends Client {
   }
 }
 
+/// Waits for [notifier] to change, then returns. The reload it waits on goes
+/// through the fake HTTP server and the SDK's sqflite cache on real async, which
+/// under `--concurrency=4` on a loaded CI runner can outlast one
+/// `pumpEventQueue()` (#10020). Returns at the timeout without a change, so the
+/// caller's own expect reports the value the notifier was left on.
+Future<void> _nextChange(
+  ValueListenable<Object?> notifier, {
+  Duration timeout = const Duration(seconds: 10),
+}) async {
+  final changed = Completer<void>();
+  void listener() {
+    if (!changed.isCompleted) changed.complete();
+  }
+
+  notifier.addListener(listener);
+  try {
+    await changed.future.timeout(timeout, onTimeout: () {});
+  } finally {
+    notifier.removeListener(listener);
+  }
+}
+
 Future<MatrixSdkDatabase> _inMemoryDatabase() async => MatrixSdkDatabase.init(
   'test',
   // sqflite hands the same open instance back per path, so without this
@@ -120,8 +143,9 @@ void main() {
     );
     addTearDown(viewModel.dispose);
 
+    final firstLoad = _nextChange(viewModel.avatarUrl);
     viewModel.reloadProfile();
-    await pumpEventQueue();
+    await firstLoad;
     expect(viewModel.avatarUrl.value.toString(), 'mxc://server/first');
 
     // Only the server has the new picture — the SDK's cache still says first.
@@ -132,8 +156,9 @@ void main() {
     await pumpEventQueue();
     expect(viewModel.avatarUrl.value.toString(), 'mxc://server/first');
 
+    final reload = _nextChange(viewModel.avatarUrl);
     client.onUserProfileUpdate.add(client.userID!);
-    await pumpEventQueue();
+    await reload;
     expect(viewModel.avatarUrl.value.toString(), 'mxc://server/second');
   });
 
