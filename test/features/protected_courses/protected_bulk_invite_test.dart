@@ -127,7 +127,7 @@ void main() {
       );
     }
 
-    const sentence = "This person's teacher has turned off messages.";
+    const sentence = "Messages are turned off for this person.";
     // The loading dialog says it first.
     expect(find.text(sentence), findsOneWidget);
     await tester.tap(find.text('Close'));

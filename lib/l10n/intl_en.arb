@@ -6530,49 +6530,49 @@
     "@onboardingOfflineError": {
         "description": "Shown above the forward button in onboarding when saving a page fails because the device is offline."
     },
-    "protectedRefusedMessagesOutside": "Your teacher has turned off messages outside this course.",
+    "protectedRefusedMessagesOutside": "Messages outside this course are turned off.",
     "@protectedRefusedMessagesOutside": {
-        "description": "Shown when a Protected course's teacher has turned off direct messages with people outside the course."
+        "description": "Shown when a Protected course's teacher has turned off direct messages with people outside the course. The wording does not name the teacher: say what is turned off, not who turned it off."
     },
-    "protectedRefusedCallsOutside": "Your teacher has turned off calls outside this course.",
+    "protectedRefusedCallsOutside": "Calls outside this course are turned off.",
     "@protectedRefusedCallsOutside": {
-        "description": "Shown when a Protected course's teacher has turned off calls with people outside the course."
+        "description": "Shown when a Protected course's teacher has turned off calls with people outside the course. The wording does not name the teacher: say what is turned off, not who turned it off."
     },
-    "protectedRefusedCoursesOutside": "Your teacher has turned off joining other courses.",
+    "protectedRefusedCoursesOutside": "Joining other courses is turned off.",
     "@protectedRefusedCoursesOutside": {
-        "description": "Shown when a Protected course's teacher has turned off joining other courses."
+        "description": "Shown when a Protected course's teacher has turned off joining other courses. The wording does not name the teacher: say what is turned off, not who turned it off."
     },
-    "protectedRefusedMessages": "Your teacher has turned off messages.",
+    "protectedRefusedMessages": "Messages are turned off.",
     "@protectedRefusedMessages": {
-        "description": "Shown when a Protected course's teacher has turned off direct messages between members of the course."
+        "description": "Shown when a Protected course's teacher has turned off direct messages between members of the course. The wording does not name the teacher: say what is turned off, not who turned it off."
     },
-    "protectedRefusedCalls": "Your teacher has turned off calls.",
+    "protectedRefusedCalls": "Calls are turned off.",
     "@protectedRefusedCalls": {
-        "description": "Shown when a Protected course's teacher has turned off calls between members of the course."
+        "description": "Shown when a Protected course's teacher has turned off calls between members of the course. The wording does not name the teacher: say what is turned off, not who turned it off."
     },
-    "protectedRefusedCourseChats": "Your teacher has turned off course chats and sessions.",
+    "protectedRefusedCourseChats": "Course chats and sessions are turned off.",
     "@protectedRefusedCourseChats": {
-        "description": "Shown when a Protected course's teacher has turned off taking part in the course's chats and activity sessions (the dashboard's 'Course chats and sessions' control)."
+        "description": "Shown when a Protected course's teacher has turned off taking part in the course's chats and activity sessions (the dashboard's 'Course chats and sessions' control). The wording does not name the teacher: say what is turned off, not who turned it off."
     },
-    "courseChatsTurnedOff": "Your teacher has turned off course chats. They're locked until your teacher turns them on or you graduate.",
+    "courseChatsTurnedOff": "Course chats are turned off. They're locked until they are turned on again or you graduate.",
     "@courseChatsTurnedOff": {
-        "description": "Shown once when a managed student's teacher turns off 'Course chats and sessions': the student stays in the course's chats but cannot take part until it is turned on again or they graduate."
+        "description": "Shown once when a managed student's teacher turns off 'Course chats and sessions': the student stays in the course's chats but cannot take part until it is turned on again or they graduate. The wording does not name the teacher: say what is turned off, not who turned it off."
     },
-    "protectedRefusedTheirMessages": "This person's teacher has turned off messages.",
+    "protectedRefusedTheirMessages": "Messages are turned off for this person.",
     "@protectedRefusedTheirMessages": {
-        "description": "Shown to someone who is not a managed student when the person they tried to message is a managed student whose teacher turned messages off."
+        "description": "Shown to someone who is not a managed student when the person they tried to message is a managed student whose teacher turned messages off. The wording does not name the teacher: say what is turned off, not who turned it off."
     },
-    "protectedRefusedTheirCalls": "This person's teacher has turned off calls.",
+    "protectedRefusedTheirCalls": "Calls are turned off for this person.",
     "@protectedRefusedTheirCalls": {
-        "description": "Shown to someone who is not a managed student when the person they tried to call is a managed student whose teacher turned calls off."
+        "description": "Shown to someone who is not a managed student when the person they tried to call is a managed student whose teacher turned calls off. The wording does not name the teacher: say what is turned off, not who turned it off."
     },
-    "protectedRefusedTheirCourseChats": "This person's teacher has turned off course chats and sessions.",
+    "protectedRefusedTheirCourseChats": "Course chats and sessions are turned off for this person.",
     "@protectedRefusedTheirCourseChats": {
-        "description": "Shown when the other person is a managed student whose teacher turned off taking part in the course's chats and activity sessions (the dashboard's 'Course chats and sessions' control)."
+        "description": "Shown when the other person is a managed student whose teacher turned off taking part in the course's chats and activity sessions (the dashboard's 'Course chats and sessions' control). The wording does not name the teacher: say what is turned off, not who turned it off."
     },
-    "protectedRefusedTheirCourses": "This person's teacher has turned off joining other courses.",
+    "protectedRefusedTheirCourses": "Joining other courses is turned off for this person.",
     "@protectedRefusedTheirCourses": {
-        "description": "Shown to someone who is not a managed student when a managed student's teacher refused joining them to another course."
+        "description": "Shown to someone who is not a managed student when a managed student's teacher refused joining them to another course. The wording does not name the teacher: say what is turned off, not who turned it off."
     },
     "protectedUnavailable": "This isn't available right now, try again later.",
     "@protectedUnavailable": {

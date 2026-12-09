@@ -76,10 +76,11 @@ class ProtectedRefusal {
   }
 
   /// The refusal in the app language, for the account [viewer] that met it.
-  /// Whoever's teacher refused, as the server says ([controlBy]): `you` reads
-  /// "Your teacher has turned off ..." (outside the course naming where,
-  /// inside ending at what is off, as the dashboard names the controls);
-  /// `them` reads "This person's teacher has turned off ...". A student in
+  /// The sentence says what is turned off and never who turned it off, so
+  /// it does not blame the teacher. Whoever's course refused, as the server
+  /// says ([controlBy]): `you` reads "Messages ... are turned off." (outside
+  /// the course naming where, inside ending at what is off, as the dashboard
+  /// names the controls); `them` adds "for this person". A student in
   /// two courses can be refused by the other person's teacher though they are
   /// managed too, so only when the server does not say does the viewer's own
   /// management decide: someone no course manages reads the other person's
