@@ -187,6 +187,7 @@ class PangeaMessageEvent {
   List<RepresentationEvent> get representations {
     if (_representations != null) return _representations!;
     _representations = [..._localRepresentations];
+    final related = _repEvents;
     try {
       final tokens = _tokensSafe(
         _latestEdit.content[MessageConstants.tokensSent]
@@ -216,7 +217,15 @@ class PangeaMessageEvent {
           RepresentationEvent(
             parentMessageEvent: _latestEdit,
             content: original,
-            tokens: tokens,
+            tokens: hasUsableRepresentationTokens(tokens.tokens)
+                ? tokens
+                : _lateSentTokens(
+                        related,
+                        senderId: _latestEdit.senderId,
+                        langCode: original.langCode,
+                        text: original.text,
+                      ) ??
+                      tokens,
             choreo: _embeddedChoreo,
             timeline: timeline,
           ),
@@ -255,8 +264,41 @@ class PangeaMessageEvent {
       }
     }
 
-    _representations!.addAll(_repEvents);
+    _representations!.addAll(related);
     return _representations!;
+  }
+
+  /// The tokens a sender posted after sending its message with an empty token
+  /// list, so the message went out without waiting for them (#10012): those
+  /// embedded in the newest of [related] that is the sender's own sent text,
+  /// in the message's language. Embedded only, because the chat redraws a
+  /// message when a representation of it arrives, and not when a tokens event
+  /// under one does. [related] is newest first. An edited message reads them
+  /// from its latest edit, like its other representations.
+  static PangeaMessageTokens? _lateSentTokens(
+    List<RepresentationEvent> related, {
+    required String senderId,
+    required String langCode,
+    required String text,
+  }) {
+    for (final rep in related) {
+      try {
+        final content = rep.content;
+        final matches =
+            rep.event?.senderId == senderId &&
+            content.originalSent &&
+            !content.isCorrection &&
+            content.text == text &&
+            content.langCode.split('-').first == langCode.split('-').first;
+        if (matches && hasUsableRepresentationTokens(content.tokens?.tokens)) {
+          return content.tokens;
+        }
+      } catch (_) {
+        // silent-ok: a malformed representation supplies no tokens, and an
+        // older one may.
+      }
+    }
+    return null;
   }
 
   RepresentationEvent? get originalSent => representations.firstWhereOrNull(

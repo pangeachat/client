@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:23:45.166872",
+    "@@last_modified": "2026-12-09 14:46:50.125373",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10796,6 +10796,12 @@
     "proFeatureVoiceCalls": "Apeluri vocale AI în timp real",
     "proFeatureTranslationGrammar": "Traducere interactivă și ajutor gramatical",
     "leaveThisActivity": "Părăsești această activitate?",
+    "subscriptionFreeUntilNoCard": "Gratuit până la {date}. Nu există un card înregistrat, așa că abonamentul tău se încheie atunci.",
+    "subscriptionNoCardEndsOn": "Nu există un card înregistrat, așa că abonamentul tău se încheie pe {date}.",
+    "subscriptionFullPriceFrom": "Preț întreg ({price}) de la {date}",
+    "subscriptionFullPriceFromDate": "Preț întreg de la {date}",
+    "addACard": "Adaugă un card",
+    "fullPriceStruck": "Preț întreg {price}",
     "goals": "Obiective",
     "activityQuestions": "Întrebări",
     "goalXpEach": "+{xp} XP fiecare",

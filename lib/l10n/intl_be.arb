@@ -3517,7 +3517,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-09 10:23:40.143148",
+    "@@last_modified": "2026-12-09 14:46:40.743287",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10081,6 +10081,12 @@
     "proFeatureVoiceCalls": "Галасавыя выклікі AI у рэжыме рэальнага часу",
     "proFeatureTranslationGrammar": "Інтэрактыўны пераклад і дапамога па граматыцы",
     "leaveThisActivity": "Пакінуць гэтае заданне?",
+    "subscriptionFreeUntilNoCard": "Бясплатна да {date}. Карта не захавана, таму ваш план скончыцца тады.",
+    "subscriptionNoCardEndsOn": "Карта не захавана, таму ваш план скончыцца {date}.",
+    "subscriptionFullPriceFrom": "Поўны кошт ({price}) з {date}",
+    "subscriptionFullPriceFromDate": "Поўны кошт з {date}",
+    "addACard": "Дадаць карту",
+    "fullPriceStruck": "Поўны кошт {price}",
     "goals": "Мэты",
     "activityQuestions": "Пытанні",
     "goalXpEach": "+{xp} XP за кожны",

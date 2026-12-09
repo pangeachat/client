@@ -2945,7 +2945,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-09 10:23:43.726119",
+    "@@last_modified": "2026-12-09 14:46:47.057148",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10845,6 +10845,12 @@
     "proFeatureVoiceCalls": "Realaus laiko AI balso skambučiai",
     "proFeatureTranslationGrammar": "Interaktyvus vertimas ir gramatikos pagalba",
     "leaveThisActivity": "Palikti šią veiklą?",
+    "subscriptionFreeUntilNoCard": "Nemokamai iki {date}. Kortelės duomenų nėra, todėl jūsų planas baigsis tada.",
+    "subscriptionNoCardEndsOn": "Kortelės duomenų nėra, todėl jūsų planas baigsis {date}.",
+    "subscriptionFullPriceFrom": "Visa kaina ({price}) nuo {date}",
+    "subscriptionFullPriceFromDate": "Visa kaina nuo {date}",
+    "addACard": "Pridėti kortelę",
+    "fullPriceStruck": "Visa kaina {price}",
     "goals": "Tikslai",
     "activityQuestions": "Klausimai",
     "goalXpEach": "+{xp} XP už kiekvieną",

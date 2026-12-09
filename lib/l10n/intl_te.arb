@@ -1306,7 +1306,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-12-09 10:23:46.312371",
+    "@@last_modified": "2026-12-09 14:46:52.079926",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -11014,6 +11014,12 @@
     "proFeatureVoiceCalls": "రియల్‌టైమ్ AI వాయిస్ కాల్స్",
     "proFeatureTranslationGrammar": "ఇంటరాక్టివ్ అనువాదం మరియు వ్యాకరణ సహాయం",
     "leaveThisActivity": "ఈ కార్యాచరణను వదిలివేయాలా?",
+    "subscriptionFreeUntilNoCard": "{date} వరకు ఉచితం. కార్డ్ ఫైల్‌లో లేదు, కాబట్టి మీ ప్లాన్ అప్పుడు ముగుస్తుంది.",
+    "subscriptionNoCardEndsOn": "కార్డ్ ఫైల్‌లో లేదు, కాబట్టి మీ ప్లాన్ {date}న ముగుస్తుంది.",
+    "subscriptionFullPriceFrom": "{date} నుండి పూర్తి ధర ({price})",
+    "subscriptionFullPriceFromDate": "{date} నుండి పూర్తి ధర",
+    "addACard": "కార్డ్‌ని జోడించండి",
+    "fullPriceStruck": "పూర్తి ధర {price}",
     "goals": "లక్ష్యాలు",
     "activityQuestions": "ప్రశ్నలు",
     "goalXpEach": "ఒక్కొక్కదానికి +{xp} XP",

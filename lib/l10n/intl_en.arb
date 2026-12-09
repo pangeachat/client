@@ -6854,5 +6854,50 @@
     "activityCallNoFriends": "No contacts to call yet. Start a conversation with someone first.",
     "@activityCallNoFriends": {
         "description": "Shown in the Call a friend list when the learner has no contacts whose chat both have joined."
+    },
+    "subscriptionFreeUntilNoCard": "Free until {date}. No card on file, so your plan ends then.",
+    "@subscriptionFreeUntilNoCard": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "subscriptionNoCardEndsOn": "No card on file, so your plan ends on {date}.",
+    "@subscriptionNoCardEndsOn": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "subscriptionFullPriceFrom": "Full price ({price}) from {date}",
+    "@subscriptionFullPriceFrom": {
+        "placeholders": {
+            "price": {
+                "type": "String"
+            },
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "subscriptionFullPriceFromDate": "Full price from {date}",
+    "@subscriptionFullPriceFromDate": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "addACard": "Add a card",
+    "@addACard": {},
+    "fullPriceStruck": "Full price {price}",
+    "@fullPriceStruck": {
+        "placeholders": {
+            "price": {
+                "type": "String"
+            }
+        }
     }
 }

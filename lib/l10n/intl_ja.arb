@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-09 10:23:42.747980",
+    "@@last_modified": "2026-12-09 14:46:49.762831",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10833,6 +10833,12 @@
     "proFeatureVoiceCalls": "リアルタイムAI音声通話",
     "proFeatureTranslationGrammar": "インタラクティブな翻訳と文法ヘルプ",
     "leaveThisActivity": "このアクティビティを終了しますか？",
+    "subscriptionFreeUntilNoCard": "{date}まで無料。カード情報がないため、プランはそこで終了します。",
+    "subscriptionNoCardEndsOn": "カード情報がないため、プランは{date}に終了します。",
+    "subscriptionFullPriceFrom": "{date}から通常料金（{price}）",
+    "subscriptionFullPriceFromDate": "{date}から通常料金",
+    "addACard": "カードを追加",
+    "fullPriceStruck": "通常料金 {price}",
     "goals": "目標",
     "activityQuestions": "質問",
     "goalXpEach": "+{xp} XP",

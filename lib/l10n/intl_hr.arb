@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-09 10:23:42.080084",
+    "@@last_modified": "2026-12-09 14:46:44.067344",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10500,6 +10500,12 @@
     "proFeatureVoiceCalls": "Glasovni pozivi s umjetnom inteligencijom u stvarnom vremenu",
     "proFeatureTranslationGrammar": "Interaktivni prijevod i pomoć s gramatikom",
     "leaveThisActivity": "Napustiti ovu aktivnost?",
+    "subscriptionFreeUntilNoCard": "Besplatno do {date}. Nema kartice u evidenciji, tako da vaš plan tada završava.",
+    "subscriptionNoCardEndsOn": "Nema kartice u evidenciji, tako da vaš plan završava {date}.",
+    "subscriptionFullPriceFrom": "Puna cijena ({price}) od {date}",
+    "subscriptionFullPriceFromDate": "Puna cijena od {date}",
+    "addACard": "Dodajte karticu",
+    "fullPriceStruck": "Puna cijena {price}",
     "goals": "Ciljevi",
     "activityQuestions": "Pitanja",
     "goalXpEach": "+{xp} XP svaki",

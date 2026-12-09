@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:23:42.671991",
+    "@@last_modified": "2026-12-09 14:46:44.999342",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10140,6 +10140,12 @@
     "proFeatureVoiceCalls": "Chiamate vocali AI in tempo reale",
     "proFeatureTranslationGrammar": "Traduzione interattiva e aiuto grammaticale",
     "leaveThisActivity": "Vuoi lasciare questa attività?",
+    "subscriptionFreeUntilNoCard": "Gratis fino al {date}. Nessuna carta registrata, quindi il tuo piano terminerà a quella data.",
+    "subscriptionNoCardEndsOn": "Nessuna carta registrata, quindi il tuo piano terminerà il {date}.",
+    "subscriptionFullPriceFrom": "Prezzo intero ({price}) dal {date}",
+    "subscriptionFullPriceFromDate": "Prezzo intero dal {date}",
+    "addACard": "Aggiungi una carta",
+    "fullPriceStruck": "Prezzo intero {price}",
     "goals": "Obiettivi",
     "activityQuestions": "Domande",
     "goalXpEach": "+{xp} XP ciascuno",

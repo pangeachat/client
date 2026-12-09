@@ -1316,7 +1316,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-09 10:23:40.779776",
+    "@@last_modified": "2026-12-09 14:46:42.106513",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10984,6 +10984,12 @@
     "proFeatureVoiceCalls": "AI-stemmeopkald i realtid",
     "proFeatureTranslationGrammar": "Interaktiv oversættelse og grammatikhjælp",
     "leaveThisActivity": "Forlad denne aktivitet?",
+    "subscriptionFreeUntilNoCard": "Gratis indtil {date}. Intet kort registreret, så dit abonnement udløber derefter.",
+    "subscriptionNoCardEndsOn": "Intet kort registreret, så dit abonnement udløber den {date}.",
+    "subscriptionFullPriceFrom": "Fuld pris ({price}) fra {date}",
+    "subscriptionFullPriceFromDate": "Fuld pris fra {date}",
+    "addACard": "Tilføj et kort",
+    "fullPriceStruck": "Fuld pris {price}",
     "goals": "Mål",
     "activityQuestions": "Spørgsmål",
     "goalXpEach": "+{xp} XP hver",

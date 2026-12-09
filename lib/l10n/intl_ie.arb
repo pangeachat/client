@@ -3071,7 +3071,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-09 10:23:42.800238",
+    "@@last_modified": "2026-12-09 14:46:45.338187",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10696,6 +10696,12 @@
     "proFeatureVoiceCalls": "Glaonna gutha AI fíor-ama",
     "proFeatureTranslationGrammar": "Aistriúchán idirghníomhach agus cabhair ghramadaí",
     "leaveThisActivity": "An bhfuil tú ag iarraidh an ghníomhaíocht seo a fhágáil?",
+    "subscriptionFreeUntilNoCard": "Saor in aisce go dtí {date}. Níl cárta ar comhad, mar sin críochnaíonn do phlean ansin.",
+    "subscriptionNoCardEndsOn": "Níl cárta ar comhad, mar sin críochnóidh do phlean ar {date}.",
+    "subscriptionFullPriceFrom": "Lánphraghas ({price}) ó {date}",
+    "subscriptionFullPriceFromDate": "Lánphraghas ó {date}",
+    "addACard": "Cuir cárta leis",
+    "fullPriceStruck": "Lánphraghas {price}",
     "goals": "Spriocanna",
     "activityQuestions": "Ceisteanna",
     "goalXpEach": "+{xp} XP an ceann",

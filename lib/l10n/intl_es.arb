@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-09 10:23:40.922921",
+    "@@last_modified": "2026-12-09 14:46:42.164767",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8308,6 +8308,12 @@
     "proFeatureVoiceCalls": "Llamadas de voz con IA en tiempo real",
     "proFeatureTranslationGrammar": "Traducción interactiva y ayuda gramatical",
     "leaveThisActivity": "¿Salir de esta actividad?",
+    "subscriptionFreeUntilNoCard": "Gratis hasta el {date}. No hay tarjeta registrada, por lo que tu plan termina en esa fecha.",
+    "subscriptionNoCardEndsOn": "No hay tarjeta registrada, por lo que tu plan termina el {date}.",
+    "subscriptionFullPriceFrom": "Precio completo ({price}) desde el {date}",
+    "subscriptionFullPriceFromDate": "Precio completo desde el {date}",
+    "addACard": "Añadir una tarjeta",
+    "fullPriceStruck": "Precio completo {price}",
     "goals": "Objetivos",
     "activityQuestions": "Preguntas",
     "goalXpEach": "+{xp} XP cada uno",

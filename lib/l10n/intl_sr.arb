@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:23:46.110858",
+    "@@last_modified": "2026-12-09 14:46:51.074031",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -11013,6 +11013,12 @@
     "proFeatureVoiceCalls": "AI glasovni pozivi u realnom vremenu",
     "proFeatureTranslationGrammar": "Interaktivni prevod i pomoć pri gramatici",
     "leaveThisActivity": "Napustiti ovu aktivnost?",
+    "subscriptionFreeUntilNoCard": "Besplatno do {date}. Nema kartice u evidenciji, tako da se vaš plan tada završava.",
+    "subscriptionNoCardEndsOn": "Nema kartice u evidenciji, tako da se vaš plan završava {date}.",
+    "subscriptionFullPriceFrom": "Puna cena ({price}) od {date}",
+    "subscriptionFullPriceFromDate": "Puna cena od {date}",
+    "addACard": "Dodajte karticu",
+    "fullPriceStruck": "Puna cena {price}",
     "goals": "Ciljevi",
     "activityQuestions": "Pitanja",
     "goalXpEach": "+{xp} XP svaki",

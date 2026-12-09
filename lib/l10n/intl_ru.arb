@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-09 10:23:45.655178",
+    "@@last_modified": "2026-12-09 14:46:50.312708",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11039,6 +11039,12 @@
     "proFeatureVoiceCalls": "Голосовые вызовы с ИИ в реальном времени",
     "proFeatureTranslationGrammar": "Интерактивный перевод и помощь с грамматикой",
     "leaveThisActivity": "Покинуть это занятие?",
+    "subscriptionFreeUntilNoCard": "Бесплатно до {date}. Карта не привязана, поэтому ваш план закончится тогда.",
+    "subscriptionNoCardEndsOn": "Карта не привязана, поэтому ваш план закончится {date}.",
+    "subscriptionFullPriceFrom": "Полная стоимость ({price}) с {date}",
+    "subscriptionFullPriceFromDate": "Полная стоимость с {date}",
+    "addACard": "Добавить карту",
+    "fullPriceStruck": "Полная стоимость {price}",
     "goals": "Цели",
     "activityQuestions": "Вопросы",
     "goalXpEach": "+{xp} XP за каждое",

@@ -3378,7 +3378,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-09 10:23:40.859991",
+    "@@last_modified": "2026-12-09 14:46:41.947861",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -10939,6 +10939,12 @@
     "proFeatureVoiceCalls": "Φωνητικές κλήσεις AI σε πραγματικό χρόνο",
     "proFeatureTranslationGrammar": "Διαδραστική μετάφραση και βοήθεια γραμματικής",
     "leaveThisActivity": "Να φύγετε από αυτήν τη δραστηριότητα;",
+    "subscriptionFreeUntilNoCard": "Δωρεάν έως {date}. Δεν υπάρχει καταχωρισμένη κάρτα, οπότε το πρόγραμμά σας λήγει τότε.",
+    "subscriptionNoCardEndsOn": "Δεν υπάρχει καταχωρισμένη κάρτα, οπότε το πρόγραμμά σας λήγει στις {date}.",
+    "subscriptionFullPriceFrom": "Πλήρης τιμή ({price}) από {date}",
+    "subscriptionFullPriceFromDate": "Πλήρης τιμή από {date}",
+    "addACard": "Προσθήκη κάρτας",
+    "fullPriceStruck": "Πλήρης τιμή {price}",
     "goals": "Στόχοι",
     "activityQuestions": "Ερωτήσεις",
     "goalXpEach": "+{xp} XP το καθένα",

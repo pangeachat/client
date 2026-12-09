@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-09 10:23:41.419656",
+    "@@last_modified": "2026-12-09 14:46:43.153486",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10067,6 +10067,12 @@
     "proFeatureVoiceCalls": "AI ahots-deiak denbora errealean",
     "proFeatureTranslationGrammar": "Itzulpen interaktiboa eta gramatika-laguntza",
     "leaveThisActivity": "Jarduera hau utzi?",
+    "subscriptionFreeUntilNoCard": "Doan {date} arte. Ez dago txartelik fitxategian, beraz, zure plana orduan amaituko da.",
+    "subscriptionNoCardEndsOn": "Ez dago txartelik fitxategian, beraz, zure plana {date} egunean amaituko da.",
+    "subscriptionFullPriceFrom": "Prezio osoa ({price}) {date}-tik aurrera",
+    "subscriptionFullPriceFromDate": "Prezio osoa {date}-tik aurrera",
+    "addACard": "Gehitu txartel bat",
+    "fullPriceStruck": "Prezio osoa {price}",
     "goals": "Helburuak",
     "activityQuestions": "Galderak",
     "goalXpEach": "+{xp} esperientzia puntu bakoitzeko",

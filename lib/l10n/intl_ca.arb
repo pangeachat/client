@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:23:40.593730",
+    "@@last_modified": "2026-12-09 14:46:41.754980",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10194,6 +10194,12 @@
     "proFeatureVoiceCalls": "Trucades de veu amb IA en temps real",
     "proFeatureTranslationGrammar": "Traducció interactiva i ajuda gramatical",
     "leaveThisActivity": "Vols sortir d'aquesta activitat?",
+    "subscriptionFreeUntilNoCard": "Gratuït fins al {date}. No hi ha cap targeta registrada, així que el teu pla finalitza aleshores.",
+    "subscriptionNoCardEndsOn": "No hi ha cap targeta registrada, així que el teu pla finalitza el {date}.",
+    "subscriptionFullPriceFrom": "Preu complet ({price}) a partir del {date}",
+    "subscriptionFullPriceFromDate": "Preu complet a partir del {date}",
+    "addACard": "Afegeix una targeta",
+    "fullPriceStruck": "Preu complet {price}",
     "goals": "Objectius",
     "activityQuestions": "Preguntes",
     "goalXpEach": "+{xp} XP cadascun",

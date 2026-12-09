@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:23:44.387801",
+    "@@last_modified": "2026-12-09 14:46:48.360516",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10124,6 +10124,12 @@
     "proFeatureVoiceCalls": "AI-taleanrop i sanntid",
     "proFeatureTranslationGrammar": "Interaktiv oversettelse og grammatikkhjelp",
     "leaveThisActivity": "Forlate denne aktiviteten?",
+    "subscriptionFreeUntilNoCard": "Gratis til {date}. Ingen kort registrert, så abonnementet ditt avsluttes da.",
+    "subscriptionNoCardEndsOn": "Ingen kort registrert, så abonnementet ditt avsluttes {date}.",
+    "subscriptionFullPriceFrom": "Full pris ({price}) fra {date}",
+    "subscriptionFullPriceFromDate": "Full pris fra {date}",
+    "addACard": "Legg til et kort",
+    "fullPriceStruck": "Full pris {price}",
     "goals": "Mål",
     "activityQuestions": "Spørsmål",
     "goalXpEach": "+{xp} XP hver",

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:23:46.271559",
+    "@@last_modified": "2026-12-09 14:46:51.952780",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -10159,6 +10159,12 @@
     "proFeatureVoiceCalls": "நிகழ்நேர AI குரல் அழைப்புகள்",
     "proFeatureTranslationGrammar": "ஊடாடும் மொழிபெயர்ப்பு மற்றும் இலக்கண உதவி",
     "leaveThisActivity": "இந்தச் செயல்பாட்டிலிருந்து வெளியேறவா?",
+    "subscriptionFreeUntilNoCard": "{date} வரை இலவசம். கார்டு எதுவும் இல்லாததால், உங்கள் திட்டம் அதனுடன் முடிவடைகிறது.",
+    "subscriptionNoCardEndsOn": "கார்டு எதுவும் இல்லாததால், உங்கள் திட்டம் {date} அன்று முடிவடைகிறது.",
+    "subscriptionFullPriceFrom": "{date} முதல் முழு விலை ({price})",
+    "subscriptionFullPriceFromDate": "{date} முதல் முழு விலை",
+    "addACard": "கார்டைச் சேர்",
+    "fullPriceStruck": "முழு விலை {price}",
     "goals": "இலக்குகள்",
     "activityQuestions": "கேள்விகள்",
     "goalXpEach": "ஒவ்வொன்றிற்கும் +{xp} XP",

@@ -2062,7 +2062,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-09 10:23:41.386925",
+    "@@last_modified": "2026-12-09 14:46:42.917097",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10924,6 +10924,12 @@
     "proFeatureVoiceCalls": "Mga tawag gamit ang AI sa real-time",
     "proFeatureTranslationGrammar": "Interactive na pagsasalin at tulong sa grammar",
     "leaveThisActivity": "Umalis sa aktibidad na ito?",
+    "subscriptionFreeUntilNoCard": "Libre hanggang {date}. Walang card na nakarehistro, kaya magtatapos ang iyong plano sa petsang iyon.",
+    "subscriptionNoCardEndsOn": "Walang card na nakarehistro, kaya magtatapos ang iyong plano sa {date}.",
+    "subscriptionFullPriceFrom": "Buong presyo ({price}) mula {date}",
+    "subscriptionFullPriceFromDate": "Buong presyo mula {date}",
+    "addACard": "Magdagdag ng card",
+    "fullPriceStruck": "Buong presyo {price}",
     "goals": "Mga Layunin",
     "activityQuestions": "Mga Tanong",
     "goalXpEach": "+{xp} XP bawat isa",

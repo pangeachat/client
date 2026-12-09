@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-09 10:23:40.849791",
+    "@@last_modified": "2026-12-09 14:46:41.803716",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10054,6 +10054,12 @@
     "proFeatureVoiceCalls": "KI-Sprachanrufe in Echtzeit",
     "proFeatureTranslationGrammar": "Interaktive Übersetzungs- und Grammatik-Hilfe",
     "leaveThisActivity": "Diese Aktivität verlassen?",
+    "subscriptionFreeUntilNoCard": "Kostenlos bis {date}. Keine Karte hinterlegt, daher endet Ihr Abo dann.",
+    "subscriptionNoCardEndsOn": "Keine Karte hinterlegt, daher endet Ihr Abo am {date}.",
+    "subscriptionFullPriceFrom": "Voller Preis ({price}) ab {date}",
+    "subscriptionFullPriceFromDate": "Voller Preis ab {date}",
+    "addACard": "Karte hinzufügen",
+    "fullPriceStruck": "Voller Preis {price}",
     "goals": "Ziele",
     "activityQuestions": "Fragen",
     "goalXpEach": "+{xp} EP pro",

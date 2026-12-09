@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-09 10:23:40.786431",
+    "@@last_modified": "2026-12-09 14:46:42.004635",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10558,6 +10558,12 @@
     "proFeatureVoiceCalls": "Hlasové hovory s AI v reálném čase",
     "proFeatureTranslationGrammar": "Interaktivní překlady a gramatická pomoc",
     "leaveThisActivity": "Opustit tuto aktivitu?",
+    "subscriptionFreeUntilNoCard": "Zdarma do {date}. Nemáme vaši kartu, takže váš plán tehdy končí.",
+    "subscriptionNoCardEndsOn": "Nemáme vaši kartu, takže váš plán končí {date}.",
+    "subscriptionFullPriceFrom": "Plná cena ({price}) od {date}",
+    "subscriptionFullPriceFromDate": "Plná cena od {date}",
+    "addACard": "Přidat kartu",
+    "fullPriceStruck": "Plná cena {price}",
     "goals": "Cíle",
     "activityQuestions": "Otázky",
     "goalXpEach": "+{xp} XP za každý",

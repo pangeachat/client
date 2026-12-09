@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-09 10:23:46.661728",
+    "@@last_modified": "2026-12-09 14:46:52.024148",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10365,6 +10365,12 @@
     "proFeatureVoiceCalls": "Gerçek zamanlı yapay zeka sesli aramaları",
     "proFeatureTranslationGrammar": "Etkileşimli çeviri ve dil bilgisi yardımı",
     "leaveThisActivity": "Bu aktiviteden ayrılsın mı?",
+    "subscriptionFreeUntilNoCard": "{date} tarihine kadar ücretsiz. Kayıtlı kartınız olmadığı için planınız o tarihte sona erecektir.",
+    "subscriptionNoCardEndsOn": "Kayıtlı kartınız olmadığı için planınız {date} tarihinde sona erecektir.",
+    "subscriptionFullPriceFrom": "{date} tarihinden itibaren tam fiyat ({price})",
+    "subscriptionFullPriceFromDate": "{date} tarihinden itibaren tam fiyat",
+    "addACard": "Kart ekle",
+    "fullPriceStruck": "Tam fiyat {price}",
     "goals": "Hedefler",
     "activityQuestions": "Sorular",
     "goalXpEach": "Her biri +{xp} XP",

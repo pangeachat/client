@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-09 10:23:47.462342",
+    "@@last_modified": "2026-12-09 14:46:53.261109",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10067,6 +10067,12 @@
     "proFeatureVoiceCalls": "实时AI语音通话",
     "proFeatureTranslationGrammar": "互动翻译和语法帮助",
     "leaveThisActivity": "要退出此活动吗？",
+    "subscriptionFreeUntilNoCard": "免费至 {date}。未绑定银行卡，您的套餐将于届时结束。",
+    "subscriptionNoCardEndsOn": "未绑定银行卡，您的套餐将于 {date} 结束。",
+    "subscriptionFullPriceFrom": "从 {date} 起按全价 ({price}) 收费",
+    "subscriptionFullPriceFromDate": "从 {date} 起按全价收费",
+    "addACard": "添加银行卡",
+    "fullPriceStruck": "全价 {price}",
     "goals": "目标",
     "activityQuestions": "问题",
     "goalXpEach": "每个 +{xp} 经验值",

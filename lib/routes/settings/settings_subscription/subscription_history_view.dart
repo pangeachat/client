@@ -108,6 +108,9 @@ class SubscriptionHistoryView extends StatelessWidget {
                                   final trialDescription = activeTrial
                                       ?.paymentPeriodDescription(l10n);
 
+                                  final price = displayEntitlement
+                                      ?.planCardPrice(l10n, subscriptionPlan);
+
                                   return Column(
                                     spacing: 20.0,
                                     children: [
@@ -142,12 +145,23 @@ class SubscriptionHistoryView extends StatelessWidget {
                                                   displayEntitlement
                                                       ?.paymentPeriodDescription(
                                                         l10n,
+                                                        plan: subscriptionPlan,
                                                       ),
-                                              priceDisplay:
-                                                  subscriptionPlan
-                                                      ?.priceDisplay ??
+                                              paymentPeriodIsError:
                                                   displayEntitlement
-                                                      ?.priceDisplay(l10n),
+                                                      ?.isInGracePeriod ??
+                                                  false,
+                                              priceDisplay: price?.price,
+                                              struckPriceDisplay:
+                                                  price?.struckPrice,
+                                              // The same Stripe page adds a
+                                              // card when none is on file.
+                                              manageLabel:
+                                                  displayEntitlement
+                                                          ?.needsCard ==
+                                                      true
+                                                  ? l10n.addACard
+                                                  : null,
                                               showCancel: true,
                                               canCancelNotifier:
                                                   canCancelSubscriptionNotifier,

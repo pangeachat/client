@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:23:41.113611",
+    "@@last_modified": "2026-12-09 14:46:42.153729",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -11009,6 +11009,12 @@
     "proFeatureVoiceCalls": "Realtempaj AI-voĉvokoj",
     "proFeatureTranslationGrammar": "Interaga tradukado kaj gramatika helpo",
     "leaveThisActivity": "Ĉu forlasi ĉi tiun agadon?",
+    "subscriptionFreeUntilNoCard": "Senpaga ĝis {date}. Neniu karto registrita, do via plano finiĝos tiam.",
+    "subscriptionNoCardEndsOn": "Neniu karto registrita, do via plano finiĝos je {date}.",
+    "subscriptionFullPriceFrom": "Plena prezo ({price}) ekde {date}",
+    "subscriptionFullPriceFromDate": "Plena prezo ekde {date}",
+    "addACard": "Aldoni karton",
+    "fullPriceStruck": "Plena prezo {price}",
     "goals": "Celoj",
     "activityQuestions": "Demandoj",
     "goalXpEach": "+{xp} SPer ĉiu",

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 10:23:42.580676",
+    "@@last_modified": "2026-12-09 14:46:45.328229",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10140,6 +10140,12 @@
     "proFeatureVoiceCalls": "Panggilan suara AI waktu nyata",
     "proFeatureTranslationGrammar": "Terjemahan interaktif dan bantuan tata bahasa",
     "leaveThisActivity": "Tinggalkan aktivitas ini?",
+    "subscriptionFreeUntilNoCard": "Gratis hingga {date}. Tidak ada kartu yang terdaftar, jadi paket Anda berakhir saat itu.",
+    "subscriptionNoCardEndsOn": "Tidak ada kartu yang terdaftar, jadi paket Anda berakhir pada {date}.",
+    "subscriptionFullPriceFrom": "Harga penuh ({price}) mulai {date}",
+    "subscriptionFullPriceFromDate": "Harga penuh mulai {date}",
+    "addACard": "Tambahkan kartu",
+    "fullPriceStruck": "Harga penuh {price}",
     "goals": "Tujuan",
     "activityQuestions": "Pertanyaan",
     "goalXpEach": "+{xp} XP setiap",

@@ -3071,7 +3071,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-12-09 10:23:41.979375",
+    "@@last_modified": "2026-12-09 14:46:44.101214",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10696,6 +10696,12 @@
     "proFeatureVoiceCalls": "रीयलटाइम एआई वॉयस कॉल",
     "proFeatureTranslationGrammar": "इंटरैक्टिव अनुवाद और व्याकरण सहायता",
     "leaveThisActivity": "यह गतिविधि छोड़ें?",
+    "subscriptionFreeUntilNoCard": "{date} तक मुफ़्त। कोई कार्ड फ़ाइल में नहीं है, इसलिए आपकी योजना तब समाप्त हो जाएगी।",
+    "subscriptionNoCardEndsOn": "कोई कार्ड फ़ाइल में नहीं है, इसलिए आपकी योजना {date} को समाप्त हो जाएगी।",
+    "subscriptionFullPriceFrom": "{date} से पूरी कीमत ({price})",
+    "subscriptionFullPriceFromDate": "{date} से पूरी कीमत",
+    "addACard": "एक कार्ड जोड़ें",
+    "fullPriceStruck": "पूरी कीमत {price}",
     "goals": "लक्ष्य",
     "activityQuestions": "प्रश्न",
     "goalXpEach": "प्रत्येक के लिए +{xp} XP",

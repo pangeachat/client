@@ -2541,7 +2541,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-09 10:23:45.154439",
+    "@@last_modified": "2026-12-09 14:46:49.926297",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10981,6 +10981,12 @@
     "proFeatureVoiceCalls": "Chamadas de voz com IA em tempo real",
     "proFeatureTranslationGrammar": "Tradução interativa e ajuda gramatical",
     "leaveThisActivity": "Sair desta atividade?",
+    "subscriptionFreeUntilNoCard": "Grátis até {date}. Não tem cartão registado, por isso o seu plano termina nessa data.",
+    "subscriptionNoCardEndsOn": "Não tem cartão registado, por isso o seu plano termina em {date}.",
+    "subscriptionFullPriceFrom": "Preço total ({price}) a partir de {date}",
+    "subscriptionFullPriceFromDate": "Preço total a partir de {date}",
+    "addACard": "Adicionar um cartão",
+    "fullPriceStruck": "Preço total {price}",
     "goals": "Objetivos",
     "activityQuestions": "Perguntas",
     "goalXpEach": "+{xp} XP cada",
