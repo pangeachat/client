@@ -77,9 +77,10 @@ extension ProtectedRoomControls on Room {
   }
 
   /// Whether sending an image, video or sticker here is refused by this
-  /// account's `media` control, so the app does not offer attaching them.
-  /// Never with the bot, support or a managing course's admin in a room of
-  /// two, as the server reads it.
+  /// account's `in_course.media` (the course's own chats, a direct message
+  /// with a classmate) or `outside.media` (anywhere else) control, so the app
+  /// does not offer attaching them. Never with the bot, support or a managing
+  /// course's admin in a room of two, as the server reads it.
   ProtectedRefusal? get mediaRefusal {
     final other = _pairOther;
     // A room of two whose other person the client cannot name may be with
@@ -88,8 +89,10 @@ extension ProtectedRoomControls on Room {
     final control = mediaRefusedByControls(
       _ownStatus,
       other,
+      protectedOwners,
       alwaysReachable: alwaysReachable,
-      isAdmin: (courseId) => other == null ? false : _isAdmin(courseId, other),
+      isMember: (courseId) => _isMember(courseId, other!),
+      isAdmin: (courseId) => _isAdmin(courseId, other!),
     );
     return control == null ? null : ProtectedRefusal(control, controlBy: 'you');
   }

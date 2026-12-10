@@ -101,7 +101,8 @@ void main() {
     bool inCourseCalls = true,
     bool outsideCalls = false,
     bool outsideDms = false,
-    bool? media,
+    bool? outsideMedia,
+    bool? inCourseMedia,
   }) => ProtectedCourseStatusStore.instance.debugSet(
     client.userID!,
     ProtectedCourseStatus.fromJson({
@@ -110,16 +111,17 @@ void main() {
           'room_id': course,
           'admin': false,
           'management': {
-            'media': ?media,
             'in_course': {
               'other_courses': true,
               'dms': true,
               'calls': inCourseCalls,
+              'media': ?inCourseMedia,
             },
             'outside': {
               'other_courses': false,
               'dms': outsideDms,
               'calls': outsideCalls,
+              'media': ?outsideMedia,
             },
           },
         },
@@ -242,11 +244,20 @@ void main() {
     final dm = chat('!dm:fakeServer.notExisting', [teacher], direct: true);
     controls();
     expect(await settled(() => group.mediaRefusal), isNull);
-    controls(media: false);
+    controls(outsideMedia: false);
     final refusal = await settled(() => group.mediaRefusal);
-    expect(refusal?.control, 'media');
+    expect(refusal?.control, 'outside.media');
     expect(refusal?.controlBy, 'you');
     expect(await settled(() => dm.mediaRefusal), isNull);
+    // A classmate whose membership was not loaded: in the course.
+    final mate = chat('!mate:fakeServer.notExisting', [classmate]);
+    expect(await settled(() => mate.mediaRefusal), isNull);
+    controls(outsideMedia: true, inCourseMedia: false);
+    expect(
+      (await settled(() => mate.mediaRefusal))?.control,
+      'in_course.media',
+    );
+    expect(await settled(() => group.mediaRefusal), isNull);
     // A room of two whose other person is not known: not sure, nothing hidden.
     final unknown = Room(
       id: '!unknown:fakeServer.notExisting',
