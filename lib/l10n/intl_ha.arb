@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-10 12:07:01.400567",
+    "@@last_modified": "2026-12-10 11:51:53.983103",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2622,5 +2622,8 @@
     "allGoalsCompletedHintTouch": "An kammala dukkan manufofi. Danna nan idan ka gama hira.",
     "allQuestionsAnsweredHint": "An amsa dukkan tambayoyi. Danna nan idan ka gama hira.",
     "allQuestionsAnsweredHintTouch": "An amsa dukkan tambayoyi. Danna nan idan ka gama hira.",
+    "coursePlanNotChanged": "Ba a canza tsarin darasin ba. Duba haɗinka kuma sake gwadawa.",
+    "courseCanDoListNotSaved": "An ƙirƙiri darasin ku, amma ba a adana jerin {canDo} ɗin sa ba. Duba haɗin ku kuma sake gwadawa.",
+    "coursePlanSavedCanDoListNotSaved": "An adana shirin karatun, amma ba a adana jerin {canDo} ɗinsa ba. Duba haɗin intanet ɗinka kuma sake gwadawa.",
     "protectedRefusedSetBy": "{refusal} An saita ta {teacher}."
 }

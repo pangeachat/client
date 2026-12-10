@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-10 12:07:03.988140",
+    "@@last_modified": "2026-12-10 11:51:57.336289",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2622,5 +2622,8 @@
     "allGoalsCompletedHintTouch": "Бүх зорилго биелсэн. Чатаа дуусгаад энд товшино уу.",
     "allQuestionsAnsweredHint": "Бүх асуултад хариулсан. Чатаа дуусгаад энд дарна уу.",
     "allQuestionsAnsweredHintTouch": "Бүх асуултад хариулсан. Чатаа дуусгаад энд товшино уу.",
+    "coursePlanNotChanged": "Хичээлийн төлөвлөгөө өөрчлөгдөөгүй байна. Холболтоо шалгаад дахин оролдоно уу.",
+    "courseCanDoListNotSaved": "Таны хичээл үүсгэгдсэн боловч түүний {canDo} жагсаалт хадгалагдаагүй байна. Холболтоо шалгаад дахин оролдоно уу.",
+    "coursePlanSavedCanDoListNotSaved": "Сургалтын төлөвлөгөө хадгалагдсан боловч түүний {canDo} жагсаалт хадгалагдаагүй байна. Холболтоо шалгаад дахин оролдоно уу.",
     "protectedRefusedSetBy": "{refusal} {teacher} тохируулсан."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-10 12:07:01.563414",
+    "@@last_modified": "2026-12-10 11:51:54.368637",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2622,5 +2622,8 @@
     "allGoalsCompletedHintTouch": "Tout objektif yo fini. Tape la a lè w fin chat.",
     "allQuestionsAnsweredHint": "Tout kesyon yo reponn. Klike la a lè w fin chat.",
     "allQuestionsAnsweredHintTouch": "Tout kesyon yo reponn. Tape la a lè w fin chat.",
+    "coursePlanNotChanged": "Plan kou a pa te chanje. Tcheke koneksyon ou epi eseye ankò.",
+    "courseCanDoListNotSaved": "Kou ou a te kreye, men lis {canDo} li a pa te sove. Tcheke koneksyon ou epi eseye ankò.",
+    "coursePlanSavedCanDoListNotSaved": "Plan kou a te sove, men lis {canDo} li a pa t sove. Tcheke koneksyon ou epi eseye ankò.",
     "protectedRefusedSetBy": "{refusal} Mete pa {teacher}."
 }

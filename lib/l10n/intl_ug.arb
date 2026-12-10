@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-10 12:07:07.477839",
+    "@@last_modified": "2026-12-10 11:52:00.698351",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2622,5 +2622,8 @@
     "allGoalsCompletedHintTouch": "بارلىق نىشانلار تاماملىنىپ بولدى. پاراڭلىشىپ بولغاندا بۇ يەرنى بېسىڭ.",
     "allQuestionsAnsweredHint": "بارلىق سوئاللارغا جاۋاب بېرىلدى. پاراڭلىشىپ بولغاندا بۇ يەرنى چېكىڭ.",
     "allQuestionsAnsweredHintTouch": "بارلىق سوئاللارغا جاۋاب بېرىلدى. پاراڭلىشىپ بولغاندا بۇ يەرنى بېسىڭ.",
+    "coursePlanNotChanged": "دەرسلىك پىلانى ئۆزگەرتىلمىدى. ئۇلىنىشىڭىزنى تەكشۈرۈپ قايتا سىناڭ.",
+    "courseCanDoListNotSaved": "دەرسلىكىڭىز قۇرۇلدى، ئەمما ئۇنىڭ {canDo} تىزىملىكى ساقلانمىدى. ئۇلىنىشىڭىزنى تەكشۈرۈپ قايتا سىناڭ.",
+    "coursePlanSavedCanDoListNotSaved": "دەرس پىلانى ساقلاندى، ئەمما ئۇنىڭ {canDo} تىزىملىكى ساقلانمىدى. ئۇلىنىشىڭىزنى تەكشۈرۈپ قايتا سىناڭ.",
     "protectedRefusedSetBy": "{refusal} {teacher} تەرىپىدىن تەڭشەلدى."
 }

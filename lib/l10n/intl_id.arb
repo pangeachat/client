@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 12:07:01.842539",
+    "@@last_modified": "2026-12-10 11:51:54.926900",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10154,5 +10154,8 @@
     "allGoalsCompletedHintTouch": "Semua tujuan selesai. Ketuk di sini setelah Anda selesai mengobrol.",
     "allQuestionsAnsweredHint": "Semua pertanyaan terjawab. Klik di sini setelah Anda selesai mengobrol.",
     "allQuestionsAnsweredHintTouch": "Semua pertanyaan terjawab. Ketuk di sini setelah Anda selesai mengobrol.",
+    "coursePlanNotChanged": "Rencana kursus tidak diubah. Periksa koneksi Anda dan coba lagi.",
+    "courseCanDoListNotSaved": "Kursus Anda telah dibuat, tetapi daftar {canDo} tidak disimpan. Periksa koneksi Anda dan coba lagi.",
+    "coursePlanSavedCanDoListNotSaved": "Rencana kursus disimpan, tetapi daftar {canDo} tidak. Periksa koneksi Anda dan coba lagi.",
     "protectedRefusedSetBy": "{refusal} Ditetapkan oleh {teacher}."
 }

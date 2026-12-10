@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-10 12:07:01.266951",
+    "@@last_modified": "2026-12-10 11:51:53.727884",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2622,5 +2622,8 @@
     "allGoalsCompletedHintTouch": "બધા લક્ષ્યો પૂર્ણ થયા. જ્યારે તમારી ચેટિંગ પૂર્ણ થાય ત્યારે અહીં ટેપ કરો.",
     "allQuestionsAnsweredHint": "બધા પ્રશ્નોના જવાબ અપાઈ ગયા. જ્યારે તમારી ચેટિંગ પૂર્ણ થાય ત્યારે અહીં ક્લિક કરો.",
     "allQuestionsAnsweredHintTouch": "બધા પ્રશ્નોના જવાબ અપાઈ ગયા. જ્યારે તમારી ચેટિંગ પૂર્ણ થાય ત્યારે અહીં ટેપ કરો.",
+    "coursePlanNotChanged": "કોર્સ પ્લાન બદલાયો નથી. તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.",
+    "courseCanDoListNotSaved": "તમારો કોર્સ બનાવવામાં આવ્યો હતો, પરંતુ તેની {canDo} સૂચિ સાચવવામાં આવી ન હતી. તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.",
+    "coursePlanSavedCanDoListNotSaved": "કોર્સ પ્લાન સેવ થઈ ગયો છે, પરંતુ તેની {canDo} સૂચિ સેવ થઈ નથી. તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.",
     "protectedRefusedSetBy": "{refusal} {teacher} દ્વારા સેટ કરાયેલ."
 }

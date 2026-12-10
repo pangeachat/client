@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-10 12:07:03.495224",
+    "@@last_modified": "2026-12-10 11:51:57.041051",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2622,5 +2622,8 @@
     "allGoalsCompletedHintTouch": "Tanjona rehetra vita. Tsindrio eto rehefa vita ny resaka.",
     "allQuestionsAnsweredHint": "Fanontaniana rehetra voavaly. Tsindrio eto rehefa vita ny resaka.",
     "allQuestionsAnsweredHintTouch": "Fanontaniana rehetra voavaly. Tsindrio eto rehefa vita ny resaka.",
+    "coursePlanNotChanged": "Tsy niova ny drafitry ny taranja. Hamarino ny fifandraisanao ary andramo indray.",
+    "courseCanDoListNotSaved": "Voaforona ny taranjao, saingy tsy voatahiry ny lisitry ny {canDo} azy. Hamarino ny fifandraisanao ary andramo indray.",
+    "coursePlanSavedCanDoListNotSaved": "Voatahiry ny drafitry ny fianarana, saingy tsy voatahiry ny lisitry ny {canDo}. Hamarino ny fifandraisanao ary andramo indray.",
     "protectedRefusedSetBy": "{refusal} Napetraky ny {teacher}."
 }

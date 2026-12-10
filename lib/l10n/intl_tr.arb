@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-10 12:07:07.505565",
+    "@@last_modified": "2026-12-10 11:52:00.385401",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10379,5 +10379,8 @@
     "allGoalsCompletedHintTouch": "Tüm hedefler tamamlandı. Sohbeti bitirdiğinizde buraya dokunun.",
     "allQuestionsAnsweredHint": "Tüm sorular yanıtlandı. Sohbeti bitirdiğinizde buraya tıklayın.",
     "allQuestionsAnsweredHintTouch": "Tüm sorular yanıtlandı. Sohbeti bitirdiğinizde buraya dokunun.",
+    "coursePlanNotChanged": "Kurs planı değiştirilemedi. Bağlantınızı kontrol edip tekrar deneyin.",
+    "courseCanDoListNotSaved": "Kursunuz oluşturuldu, ancak {canDo} listeniz kaydedilemedi. Bağlantınızı kontrol edin ve tekrar deneyin.",
+    "coursePlanSavedCanDoListNotSaved": "Ders planı kaydedildi ancak {canDo} listesi kaydedilemedi. Bağlantınızı kontrol edip tekrar deneyin.",
     "protectedRefusedSetBy": "{refusal} Ayarlayan: {teacher}."
 }

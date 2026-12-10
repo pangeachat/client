@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 12:07:02.968946",
+    "@@last_modified": "2026-12-10 11:51:55.954876",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10274,5 +10274,8 @@
     "allGoalsCompletedHintTouch": "모든 목표 달성. 채팅이 끝나면 여기를 탭하세요.",
     "allQuestionsAnsweredHint": "모든 질문에 답변했습니다. 채팅이 끝나면 여기를 클릭하세요.",
     "allQuestionsAnsweredHintTouch": "모든 질문에 답변했습니다. 채팅이 끝나면 여기를 탭하세요.",
+    "coursePlanNotChanged": "코스 계획이 변경되지 않았습니다. 연결 상태를 확인하고 다시 시도해 주세요.",
+    "courseCanDoListNotSaved": "코스가 생성되었지만, {canDo} 목록이 저장되지 않았습니다. 연결 상태를 확인하고 다시 시도하세요.",
+    "coursePlanSavedCanDoListNotSaved": "수강 계획은 저장되었지만, {canDo} 목록은 저장되지 않았습니다. 연결 상태를 확인하고 다시 시도해 주세요.",
     "protectedRefusedSetBy": "{refusal} {teacher}님이 설정했습니다."
 }

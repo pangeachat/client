@@ -4,8 +4,9 @@ library;
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:async/async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:matrix/matrix.dart';
+import 'package:matrix/matrix.dart' hide Result;
 
 import 'package:fluffychat/features/activity_sessions/activity_media_enum.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
@@ -30,7 +31,10 @@ import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/quests/can_do_progress.dart';
 import 'package:fluffychat/features/quests/course_progress_event.dart';
 import 'package:fluffychat/features/quests/course_progress_room_extension.dart';
+import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
+import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
+import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/extensions/create_room_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/lemmas/user_lemma_info_extension.dart';
@@ -213,6 +217,31 @@ void main() {
             null,
       );
       final space = client.getRoomById(spaceId)!;
+      // The quest's list is read before anything is written. It comes from
+      // choreo, which this suite does not exercise, so answer it here.
+      QuestRepo.debugDisplayL1 = 'en';
+      QuestRepo.debugBuildOutline = (id, {courseRoomId}) async => Result.value(
+        QuestOutline(
+          quest: const QuestPlan(
+            id: 'p2-attached-course',
+            name: '',
+            description: '',
+            targetLanguage: 'es',
+            sequence: [],
+          ),
+          groups: const [
+            QuestObjectiveGroup(
+              objective: LearningObjective(id: 'p2-lo', objective: ''),
+              activities: [],
+            ),
+          ],
+        ),
+      );
+      addTearDown(() {
+        QuestRepo.debugBuildOutline = null;
+        QuestRepo.debugDisplayL1 = null;
+        QuestRepo.resetOutlineCacheForTest();
+      });
 
       await space.addCourseToSpace('p2-attached-course', targetLanguage: 'es');
 
@@ -222,6 +251,13 @@ void main() {
         'p2-attached-course',
       );
       expect(state[PangeaEventTypes.coursePlan]?['']?['l2'], 'es');
+      expect(state[PangeaEventTypes.courseMissions]?[''], {
+        'version': 1,
+        'revision': 1,
+        'missions': [
+          {'lo_id': 'p2-lo', 'activity_ids': <String>[]},
+        ],
+      }, reason: 'a course admin attaching a quest saves its own Can-Do list');
       final powerLevels = state['m.room.power_levels']?[''];
       expect(
         (powerLevels?['events'] as Map?)?['m.space.child'],

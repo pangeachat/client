@@ -3071,7 +3071,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-10 12:07:01.850779",
+    "@@last_modified": "2026-12-10 11:51:55.133766",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10710,5 +10710,8 @@
     "allGoalsCompletedHintTouch": "Gach sprioc críochnaithe. Beartaigh anseo nuair a bheidh tú críochnaithe ag comhrá.",
     "allQuestionsAnsweredHint": "Gach ceist freagartha. Cliceáil anseo nuair a bheidh tú críochnaithe ag comhrá.",
     "allQuestionsAnsweredHintTouch": "Gach ceist freagartha. Beartaigh anseo nuair a bheidh tú críochnaithe ag comhrá.",
+    "coursePlanNotChanged": "Li plan del curse ne esset changeat. Checa vor conexion e prova denov.",
+    "courseCanDoListNotSaved": "Cruthaíodh do chúrsa, ach níor sábháladh a liosta {canDo}. Seiceáil do nasc agus bain triail eile as.",
+    "coursePlanSavedCanDoListNotSaved": "Sábháladh an plean cúrsa, ach níor sábháladh a liosta {canDo}. Seiceáil do nasc agus bain triail eile as.",
     "protectedRefusedSetBy": "{refusal} Socraithe ag {teacher}."
 }

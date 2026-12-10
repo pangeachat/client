@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-10 12:07:07.933578",
+    "@@last_modified": "2026-12-10 11:52:01.298660",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2622,5 +2622,8 @@
     "allGoalsCompletedHintTouch": "Gbogbo àwọn àfojúsùn ti parí. Fọwọ́ tẹ̀ níbí nígbàtí o bá parí ìjíròrò.",
     "allQuestionsAnsweredHint": "Gbogbo àwọn ìbéèrè ti dáhùn. Tẹ níbí nígbàtí o bá parí ìjíròrò.",
     "allQuestionsAnsweredHintTouch": "Gbogbo àwọn ìbéèrè ti dáhùn. Fọwọ́ tẹ̀ níbí nígbàtí o bá parí ìjíròrò.",
+    "coursePlanNotChanged": "Ìtòlẹ́sẹẹsẹ kọ́ṣẹ́ kò yí padà. Ẹ yẹ àsopọ̀ yín wò, kí ẹ sì tún gbìyànjú.",
+    "courseCanDoListNotSaved": "Ẹ kọ́ṣẹ́ yín, ṣùgbọ́n àtòjọ {canDo} rẹ̀ kò gbà. Ẹ yẹ àsopọ̀ yín wò, kí ẹ sì tún gbìyànjú.",
+    "coursePlanSavedCanDoListNotSaved": "A ti fipamọ ètò ikẹkọọ, ṣugbọn atokọ {canDo} rẹ kò fipamọ. Ṣayẹwo asopọ rẹ ki o tun gbiyanju.",
     "protectedRefusedSetBy": "{refusal} Ti {teacher} ṣeto."
 }

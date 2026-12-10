@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-10 12:06:59.353797",
+    "@@last_modified": "2026-12-10 11:51:51.547520",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2622,5 +2622,8 @@
     "allGoalsCompletedHintTouch": "ሁሉም ግቦች ተጠናቀዋል። ማውራት ሲጨርሱ እዚህ ይንኩ።",
     "allQuestionsAnsweredHint": "ሁሉም ጥያቄዎች ተመልሰዋል። ማውራት ሲጨርሱ እዚህ ጠቅ ያድርጉ።",
     "allQuestionsAnsweredHintTouch": "ሁሉም ጥያቄዎች ተመልሰዋል። ማውራት ሲጨርሱ እዚህ ይንኩ።",
+    "coursePlanNotChanged": "የኮርሱ እቅድ አልተቀየረም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።",
+    "courseCanDoListNotSaved": "ኮርስዎ ተፈጥሯል፣ ነገር ግን የ{canDo} ዝርዝሩ አልተቀመጠም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።",
+    "coursePlanSavedCanDoListNotSaved": "የኮርስ እቅዱ ተቀምጧል፣ ግን የእሱ {canDo} ዝርዝር አልተቀመጠም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።",
     "protectedRefusedSetBy": "{refusal} በ{teacher} ተቀናብሯል።"
 }

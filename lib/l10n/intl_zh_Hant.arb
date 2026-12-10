@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 12:07:08.578523",
+    "@@last_modified": "2026-12-10 11:52:01.080780",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10187,5 +10187,8 @@
     "allGoalsCompletedHintTouch": "所有目標已完成。聊天結束後請點擊這裡。",
     "allQuestionsAnsweredHint": "所有問題已回答。聊天結束後請點擊這裡。",
     "allQuestionsAnsweredHintTouch": "所有問題已回答。聊天結束後請點擊這裡。",
+    "coursePlanNotChanged": "課程計畫未變更。請檢查您的連線並再試一次。",
+    "courseCanDoListNotSaved": "您的課程已建立，但其{canDo}清單未儲存。請檢查您的連線並再試一次。",
+    "coursePlanSavedCanDoListNotSaved": "課程計畫已儲存，但其 {canDo} 清單未儲存。請檢查您的連線並重試。",
     "protectedRefusedSetBy": "{refusal} 由 {teacher} 設定。"
 }

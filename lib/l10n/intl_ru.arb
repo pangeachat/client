@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-10 12:07:05.989009",
+    "@@last_modified": "2026-12-10 11:23:18.951004",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11053,5 +11053,8 @@
     "allGoalsCompletedHintTouch": "Все цели выполнены. Нажмите здесь, когда закончите чат.",
     "allQuestionsAnsweredHint": "На все вопросы даны ответы. Нажмите здесь, когда закончите чат.",
     "allQuestionsAnsweredHintTouch": "На все вопросы даны ответы. Нажмите здесь, когда закончите чат.",
+    "coursePlanNotChanged": "План курса не изменен. Проверьте подключение и повторите попытку.",
+    "coursePlanSavedCanDoListNotSaved": "План курса сохранен, но список {canDo} — нет. Проверьте подключение и повторите попытку.",
+    "courseCanDoListNotSaved": "Ваш курс создан, но список {canDo} не сохранен. Проверьте подключение и повторите попытку.",
     "protectedRefusedSetBy": "{refusal} Установлено {teacher}."
 }

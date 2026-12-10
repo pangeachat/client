@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 12:07:06.875659",
+    "@@last_modified": "2026-12-10 11:51:59.765476",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10596,5 +10596,8 @@
     "allGoalsCompletedHintTouch": "Alla mål slutförda. Tryck här när du är klar med chatten.",
     "allQuestionsAnsweredHint": "Alla frågor besvarade. Klicka här när du är klar med chatten.",
     "allQuestionsAnsweredHintTouch": "Alla frågor besvarade. Tryck här när du är klar med chatten.",
+    "coursePlanNotChanged": "Kursplanen ändrades inte. Kontrollera din anslutning och försök igen.",
+    "courseCanDoListNotSaved": "Din kurs skapades, men dess {canDo}-lista sparades inte. Kontrollera din anslutning och försök igen.",
+    "coursePlanSavedCanDoListNotSaved": "Kursplanen sparades, men dess {canDo}-lista sparades inte. Kontrollera din anslutning och försök igen.",
     "protectedRefusedSetBy": "{refusal} Anges av {teacher}."
 }

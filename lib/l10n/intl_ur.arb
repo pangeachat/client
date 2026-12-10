@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-10 12:07:07.850009",
+    "@@last_modified": "2026-12-10 11:52:00.950096",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2622,5 +2622,8 @@
     "allGoalsCompletedHintTouch": "تمام اہداف مکمل ہو گئے۔ چیٹ مکمل ہونے پر یہاں ٹیپ کریں۔",
     "allQuestionsAnsweredHint": "تمام سوالات کے جواب دے دیے گئے۔ چیٹ مکمل ہونے پر یہاں کلک کریں۔",
     "allQuestionsAnsweredHintTouch": "تمام سوالات کے جواب دے دیے گئے۔ چیٹ مکمل ہونے پر یہاں ٹیپ کریں۔",
+    "coursePlanNotChanged": "کورس کا منصوبہ تبدیل نہیں ہوا۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
+    "courseCanDoListNotSaved": "آپ کا کورس بن گیا ہے، لیکن اس کی {canDo} فہرست محفوظ نہیں ہوئی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
+    "coursePlanSavedCanDoListNotSaved": "کورس پلان محفوظ کر لیا گیا تھا، لیکن اس کی {canDo} فہرست محفوظ نہیں ہوئی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
     "protectedRefusedSetBy": "{refusal} کو {teacher} نے سیٹ کیا ہے۔"
 }

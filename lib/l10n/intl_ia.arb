@@ -1344,7 +1344,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-10 12:07:01.786393",
+    "@@last_modified": "2026-12-10 11:51:54.633554",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11014,5 +11014,8 @@
     "allGoalsCompletedHintTouch": "Tote le objectivos complite. Tappa hic quando tu ha finite de chatear.",
     "allQuestionsAnsweredHint": "Tote le questiones respondite. Clicca hic quando tu ha finite de chatear.",
     "allQuestionsAnsweredHintTouch": "Tote le questiones respondite. Tappa hic quando tu ha finite de chatear.",
+    "coursePlanNotChanged": "Le plano del curso non esseva cambiate. Verifica tu connexion e reprova.",
+    "courseCanDoListNotSaved": "Tu curso esseva create, ma su lista de {canDo} non esseva salvate. Verifica tu connexion e reprova.",
+    "coursePlanSavedCanDoListNotSaved": "Le plano de curso esseva salveguardate, ma su lista de {canDo} non lo esseva. Verifica tu connexion e reprova.",
     "protectedRefusedSetBy": "{refusal} Stablite per {teacher}."
 }
