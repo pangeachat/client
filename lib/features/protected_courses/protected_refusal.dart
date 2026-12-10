@@ -138,11 +138,10 @@ class ProtectedRefusal {
         .map((c) => c.roomId)
         .toList();
     if (deciding.isEmpty) return null;
-    final names = <String>{
-      for (final roomId in deciding)
-        if (store.setterOf(roomId) case final String setter) setter,
-    };
-    return names.isEmpty ? null : names.join(', ');
+    // One teacher is named: when several courses refused, only if they were
+    // all set by the same one, and not at all if any setter is unknown.
+    final setters = {for (final roomId in deciding) store.setterOf(roomId)};
+    return setters.length == 1 ? setters.single : null;
   }
 
   String _what(L10n l10n, {required String? viewer}) {
