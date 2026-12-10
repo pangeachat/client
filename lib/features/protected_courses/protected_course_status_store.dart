@@ -25,10 +25,10 @@ class ProtectedCourseStatusStore extends ChangeNotifier {
   /// as the course's members are. Kept here so the refusal wording can say
   /// "Set by Ms Lee"; a course whose sender is unknown or is the bot has no
   /// entry.
-  final Map<String, String> _setters = {};
+  final Map<String, ({String id, String name})> _setters = {};
 
   /// The teacher who set [roomId]'s controls, null when not known.
-  String? setterOf(String roomId) => _setters[roomId];
+  ({String id, String name})? setterOf(String roomId) => _setters[roomId];
 
   ProtectedCourseStatus? statusOf(String? userId) =>
       userId == null ? null : _byUser[userId];
@@ -89,7 +89,7 @@ class ProtectedCourseStatusStore extends ChangeNotifier {
       final name = room.getState(EventTypes.RoomMember, sender)?.content;
       final displayname = name?['displayname'];
       if (displayname is String && displayname.isNotEmpty) {
-        _setters[course.roomId] = displayname;
+        _setters[course.roomId] = (id: sender, name: displayname);
       } else {
         _setters.remove(course.roomId);
       }
