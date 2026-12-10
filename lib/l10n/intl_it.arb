@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 10:16:04.398107",
+    "@@last_modified": "2026-12-10 11:23:14.644892",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10154,6 +10154,6 @@
     "allGoalsCompletedHintTouch": "Tutti gli obiettivi completati. Tocca qui quando hai finito di chattare.",
     "allQuestionsAnsweredHint": "Tutte le domande hanno avuto risposta. Clicca qui quando hai finito di chattare.",
     "allQuestionsAnsweredHintTouch": "Tutte le domande hanno avuto risposta. Tocca qui quando hai finito di chattare.",
-    "courseCanDoListNotSaved": "Il tuo corso è stato creato, ma la sua lista \"Saper fare\" non è stata salvata. Controlla la tua connessione e riprova.",
-    "coursePlanNotChanged": "Il piano del corso non è stato modificato. Controlla la tua connessione e riprova."
+    "coursePlanNotChanged": "Il piano del corso non è stato modificato. Controlla la tua connessione e riprova.",
+    "courseCanDoListNotSaved": "Il tuo corso è stato creato, ma il suo elenco {canDo} non è stato salvato. Controlla la tua connessione e riprova."
 }

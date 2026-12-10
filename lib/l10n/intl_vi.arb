@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 10:16:10.239391",
+    "@@last_modified": "2026-12-10 11:23:21.451371",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7400,6 +7400,6 @@
     "allGoalsCompletedHintTouch": "Đã hoàn thành tất cả mục tiêu. Nhấn vào đây khi bạn trò chuyện xong.",
     "allQuestionsAnsweredHint": "Đã trả lời tất cả câu hỏi. Nhấp vào đây khi bạn trò chuyện xong.",
     "allQuestionsAnsweredHintTouch": "Đã trả lời tất cả câu hỏi. Nhấn vào đây khi bạn trò chuyện xong.",
-    "courseCanDoListNotSaved": "Khóa học của bạn đã được tạo, nhưng danh sách Can-Do của nó chưa được lưu. Hãy kiểm tra kết nối và thử lại.",
-    "coursePlanNotChanged": "Kế hoạch khóa học chưa được thay đổi. Hãy kiểm tra kết nối và thử lại."
+    "coursePlanNotChanged": "Kế hoạch khóa học chưa được thay đổi. Hãy kiểm tra kết nối và thử lại.",
+    "courseCanDoListNotSaved": "Khóa học của bạn đã được tạo, nhưng danh sách {canDo} của nó chưa được lưu. Vui lòng kiểm tra kết nối và thử lại."
 }

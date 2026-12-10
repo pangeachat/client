@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 10:16:08.248478",
+    "@@last_modified": "2026-12-10 11:23:18.770593",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10810,6 +10810,6 @@
     "allGoalsCompletedHintTouch": "Toate obiectivele au fost îndeplinite. Atinge aici când ai terminat de discutat.",
     "allQuestionsAnsweredHint": "Toate întrebările au primit răspuns. Apasă aici când ai terminat de discutat.",
     "allQuestionsAnsweredHintTouch": "Toate întrebările au primit răspuns. Atinge aici când ai terminat de discutat.",
-    "courseCanDoListNotSaved": "Cursul a fost creat, dar lista sa de „Pot face” nu a fost salvată. Verifică-ți conexiunea și încearcă din nou.",
-    "coursePlanNotChanged": "Planul cursului nu a fost modificat. Verifică-ți conexiunea și încearcă din nou."
+    "coursePlanNotChanged": "Planul cursului nu a fost modificat. Verifică-ți conexiunea și încearcă din nou.",
+    "courseCanDoListNotSaved": "Cursul tău a fost creat, dar lista sa de {canDo} nu a fost salvată. Verifică-ți conexiunea și încearcă din nou."
 }

@@ -534,6 +534,45 @@ void main() {
       expect(copyWrites(), isEmpty);
     });
 
+    test('a plan write that reached the server but failed on the way back '
+        'still owes the copy: the next call saves it', () async {
+      final room = space(ownLevel: 100, planId: 'q0');
+      putOldCopy(room);
+      server.lostAnswerStateWrites.add(PangeaEventTypes.coursePlan);
+      await expectLater(replacePlan(room), throwsA(anything));
+      expect(planWrites(), hasLength(1));
+      expect(copyWrites(), isEmpty);
+
+      // The plan arrives by sync after all.
+      putState(
+        room,
+        PangeaEventTypes.coursePlan,
+        CoursePlanEvent(uuid: 'q1', l2: 'es').toJson(),
+        sender: self,
+      );
+      server.lostAnswerStateWrites.clear();
+      FakeMatrixApi.calledEndpoints.clear();
+      await room.addCourseToSpace('q1', targetLanguage: 'es');
+      expect(planWrites(), isEmpty);
+      final written = jsonDecode(copyWrites().single as String) as Map;
+      expect(written['revision'], 4);
+    });
+
+    test('a plan write that never landed owes nothing to the quest the course '
+        'is still on', () async {
+      final room = space(ownLevel: 100, planId: 'q0');
+      putOldCopy(room);
+      server.refusedStateWrites.add(PangeaEventTypes.coursePlan);
+      await expectLater(replacePlan(room), throwsA(anything));
+      server.refusedStateWrites.clear();
+      FakeMatrixApi.calledEndpoints.clear();
+      outlineReads.clear();
+      await room.addCourseToSpace('q0', targetLanguage: 'es');
+      expect(outlineReads, isEmpty);
+      expect(copyWrites(), isEmpty);
+      expect(room.courseMissions?.revision, 3);
+    });
+
     test('an owed copy is not saved over a newer one, such as a Content '
         'Studio publish since the failed save', () async {
       final room = space(ownLevel: 100, planId: 'q0');
@@ -655,7 +694,7 @@ void main() {
       },
     );
 
-    test('a read with no answer yet is waited on again, never sent twice', () {
+    test('a slow read is waited on, never sent twice', () {
       fakeAsync((async) {
         final pending = Completer<Result<QuestOutline>>();
         QuestRepo.debugBuildOutline = (id, {courseRoomId}) {
@@ -664,8 +703,8 @@ void main() {
         };
         Result<QuestOutline>? result;
         courseScopedOutline('q1', '!c:x').then((r) => result = r);
-        async.elapse(const Duration(seconds: 25));
-        expect(result, isNull, reason: 'past two tries\' waits, still waiting');
+        async.elapse(courseScopedOutlineWait - const Duration(seconds: 1));
+        expect(result, isNull);
         pending.complete(Result.value(outlineFor('q1')));
         async.flushMicrotasks();
         expect(result?.asValue?.value.quest.id, 'q1');
@@ -673,8 +712,9 @@ void main() {
       });
     });
 
-    test('a read that never answers fails after its last try, about 30 '
-        'seconds on', () {
+    test('a read that never answers fails once its time is up, before a wait '
+        'must offer a way to leave', () {
+      expect(courseScopedOutlineWait, lessThan(const Duration(seconds: 10)));
       fakeAsync((async) {
         QuestRepo.debugBuildOutline = (id, {courseRoomId}) {
           reads++;
@@ -682,11 +722,57 @@ void main() {
         };
         Result<QuestOutline>? result;
         courseScopedOutline('q1', '!c:x').then((r) => result = r);
-        async.elapse(const Duration(seconds: 29));
+        async.elapse(courseScopedOutlineWait - const Duration(milliseconds: 1));
         expect(result, isNull);
-        async.elapse(const Duration(seconds: 1));
+        async.elapse(const Duration(milliseconds: 1));
         expect(result?.asError?.error, isA<TimeoutException>());
         expect(reads, 1);
+      });
+    });
+
+    test('a read still running when time is up is picked up by the next call, '
+        'not sent again', () {
+      fakeAsync((async) {
+        final pending = Completer<Result<QuestOutline>>();
+        QuestRepo.debugBuildOutline = (id, {courseRoomId}) {
+          reads++;
+          return pending.future;
+        };
+        Result<QuestOutline>? first;
+        courseScopedOutline('q1', '!c:x').then((r) => first = r);
+        async.elapse(courseScopedOutlineWait);
+        expect(first?.asError?.error, isA<TimeoutException>());
+        Result<QuestOutline>? second;
+        courseScopedOutline('q1', '!c:x').then((r) => second = r);
+        async.elapse(const Duration(seconds: 1));
+        pending.complete(Result.value(outlineFor('q1')));
+        async.flushMicrotasks();
+        expect(second?.asValue?.value.quest.id, 'q1');
+        expect(reads, 1);
+      });
+    });
+
+    test('a failure just before time is up is the answer, and no try starts '
+        'after it', () {
+      fakeAsync((async) {
+        // Each read fails 3 s on. The second fails at 7 s, and time is up
+        // during the 2 s pause after it, before a third would start at 9 s.
+        QuestRepo.debugBuildOutline = (id, {courseRoomId}) async {
+          reads++;
+          await Future<void>.delayed(const Duration(seconds: 3));
+          return Result.error(status(502));
+        };
+        Result<QuestOutline>? result;
+        courseScopedOutline(
+          'q1',
+          '!c:x',
+          wait: const Duration(seconds: 8),
+          retryDelay: const Duration(seconds: 1),
+        ).then((r) => result = r);
+        async.elapse(const Duration(seconds: 8));
+        expect(PangeaHttpException.statusCodeOf(result?.asError?.error), 502);
+        async.elapse(const Duration(seconds: 10));
+        expect(reads, 2);
       });
     });
 
@@ -1206,6 +1292,10 @@ class _CourseServer extends http.BaseClient {
   /// The state event types whose writes are refused.
   final Set<String> refusedStateWrites = {};
 
+  /// The state event types whose writes reach the server but whose answer is
+  /// lost: the client sees a failure.
+  final Set<String> lostAnswerStateWrites = {};
+
   /// `put <type>` for each state write, in the order they were sent. Tests add
   /// their own entries (a read) to place the writes among them.
   final List<String> log = [];
@@ -1229,6 +1319,13 @@ class _CourseServer extends http.BaseClient {
           ),
         );
       }
+    }
+    if (request.method == 'PUT' &&
+        stateType != null &&
+        lostAnswerStateWrites.contains(stateType)) {
+      return _matrix
+          .send(request)
+          .then((_) => throw http.ClientException('lost'));
     }
     return _matrix.send(request);
   }

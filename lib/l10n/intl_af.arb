@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-10 10:16:00.018726",
+    "@@last_modified": "2026-12-10 11:23:11.518942",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2622,6 +2622,6 @@
     "allGoalsCompletedHintTouch": "Alle doelwitte voltooi. Tik hier wanneer jy klaar geklets het.",
     "allQuestionsAnsweredHint": "Alle vrae beantwoord. Klik hier wanneer jy klaar geklets het.",
     "allQuestionsAnsweredHintTouch": "Alle vrae beantwoord. Tik hier wanneer jy klaar geklets het.",
-    "courseCanDoListNotSaved": "Jou kursus is geskep, maar die Kan-Doen-lys is nie gestoor nie. Kontroleer jou verbinding en probeer weer.",
-    "coursePlanNotChanged": "Die kursusplan is nie verander nie. Kontroleer jou verbinding en probeer weer."
+    "coursePlanNotChanged": "Die kursusplan is nie verander nie. Kontroleer jou verbinding en probeer weer.",
+    "courseCanDoListNotSaved": "Jou kursus is geskep, maar die {canDo}-lys is nie gestoor nie. Gaan jou verbinding na en probeer weer."
 }

@@ -641,10 +641,11 @@ class _OutlineRequest {
 /// How many times [courseScopedOutline] tries its read, the first try included.
 const int courseScopedOutlineAttempts = 3;
 
-/// How long one try of [courseScopedOutline] waits for its read. With
-/// [courseScopedOutlineAttempts], the admin hears about a read that never
-/// answers after about 30 seconds (interaction-latency doc).
-const Duration courseScopedOutlineAttemptWait = Duration(seconds: 10);
+/// How long [courseScopedOutline] waits in all, its pauses included. A wait
+/// past 10 seconds must say what is happening and offer a way to leave
+/// (interaction-latency doc), so this one ends before that, leaving time for
+/// the saves that follow the read.
+const Duration courseScopedOutlineWait = Duration(seconds: 8);
 
 /// The pause before [courseScopedOutline] tries again after a failure. Each
 /// later pause is twice as long.
@@ -657,48 +658,55 @@ const Duration courseScopedOutlineRetryDelay = Duration(seconds: 1);
 /// the activities the course page shows.
 ///
 /// A course must not be left without its own list, so a failed read is tried
-/// again, up to [attempts] tries, when another try can succeed
-/// ([_retryCanFix]). A try that gets no answer within [attemptWait] does not
-/// drop its read: the next try waits on the same read, which
-/// [QuestRepo.outline] shares, and a fast failure is tried again after
-/// [retryDelay]. Returns the last failure when no try succeeds.
+/// again after [retryDelay], up to [attempts] tries, when another try can
+/// succeed ([_retryCanFix]). All of it ends within [wait]. A read still running
+/// then is not dropped: [QuestRepo.outline] shares it, so the next call picks
+/// up its answer instead of sending another, and no new try starts. Returns
+/// the last failure, or the timeout when no try has failed yet.
 /// [QuestRepo.outline] reports each failed request; this reports nothing.
 Future<Result<QuestOutline>> courseScopedOutline(
   String questId,
   String courseRoomId, {
   int attempts = courseScopedOutlineAttempts,
-  Duration attemptWait = courseScopedOutlineAttemptWait,
+  Duration wait = courseScopedOutlineWait,
   Duration retryDelay = courseScopedOutlineRetryDelay,
 }) async {
-  var delay = retryDelay;
-  for (var attempt = 1; ; attempt++) {
-    Object error;
-    StackTrace stack;
-    try {
-      final result = await QuestRepo.outline(
-        questId,
-        courseRoomId: courseRoomId,
-      ).timeoutNamed(attemptWait, 'course-scoped outline: course Can-Do list');
-      final failure = result.asError;
-      if (failure == null) return result;
-      error = failure.error;
-      stack = failure.stackTrace;
-    } on TimeoutException catch (e, s) {
-      // No answer yet. The read keeps running, and the next try waits on it
-      // again rather than sending another.
-      if (attempt >= attempts) return Result.error(e, s);
-      continue;
-    } catch (e, s) {
-      // [QuestRepo.outline] returns its failures. One that throws is a failed
-      // read all the same.
-      error = e;
-      stack = s;
+  ErrorResult? lastFailure;
+  var outOfTime = false;
+
+  Future<Result<QuestOutline>> tries() async {
+    var delay = retryDelay;
+    for (var attempt = 1; ; attempt++) {
+      try {
+        final result = await QuestRepo.outline(
+          questId,
+          courseRoomId: courseRoomId,
+        );
+        lastFailure = result.asError;
+        if (lastFailure == null) return result;
+      } catch (e, s) {
+        // [QuestRepo.outline] returns its failures. One that throws is a failed
+        // read all the same.
+        lastFailure = ErrorResult(e, s);
+      }
+      final failure = lastFailure!;
+      if (attempt >= attempts || !_retryCanFix(failure.error)) return failure;
+      await Future.delayed(delay);
+      // The caller already has its answer: start no read it would not wait
+      // for.
+      if (outOfTime) return failure;
+      delay *= 2;
     }
-    if (attempt >= attempts || !_retryCanFix(error)) {
-      return Result.error(error, stack);
-    }
-    await Future.delayed(delay);
-    delay *= 2;
+  }
+
+  try {
+    return await tries().timeoutNamed(
+      wait,
+      'course-scoped outline: course Can-Do list',
+    );
+  } on TimeoutException catch (e, s) {
+    outOfTime = true;
+    return lastFailure ?? Result<QuestOutline>.error(e, s);
   }
 }
 

@@ -14,18 +14,32 @@ import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart'
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/spaces/course_participants.dart';
 import 'package:fluffychat/routes/chat/chat_details/teacher_mode_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
-/// Courses whose plan "Add course plan" changed on this device before their
-/// new Can-Do list was saved, with the revision of the old list each still had
-/// (null: none). While a course still has that list, the next call saves the
+/// A new Can-Do list a course is owed: "Add course plan" set out to move it to
+/// [questId] while it had the list at [oldListRevision] (null: none).
+class _OwedCanDoList {
+  const _OwedCanDoList(this.questId, this.oldListRevision);
+  final String questId;
+  final int? oldListRevision;
+}
+
+/// Courses whose plan "Add course plan" set out to change on this device before
+/// their new Can-Do list was saved. It is marked before the plan is written,
+/// since a write can reach the server and still fail on the way back. While a
+/// course is on that quest and still has its old list, the next call saves the
 /// new one even though the plan already matches. A list saved since, such as
 /// a Content Studio publish or the failed save itself arriving after all, is
-/// newer than the plan change and is kept.
-final Map<String, int?> _canDoListOwedAfterPlanChange = {};
+/// newer than the plan change and is kept. A plan write that never landed
+/// leaves the course on another quest, which owes nothing.
+final Map<String, _OwedCanDoList> _canDoListOwedAfterPlanChange = {};
+
+/// How long "Add course plan" waits for its new plan to come back in sync.
+const Duration _planSyncWait = Duration(seconds: 2);
 
 /// This session's saves of a new course's own Can-Do list, by course. A save
 /// that failed is dropped, so the next call tries again. One that succeeded is
@@ -103,9 +117,11 @@ extension CoursePlanRoomExtension on Room {
     final current = coursePlan;
     final planChanged = current?.uuid != courseId;
     final listRevision = courseMissions?.revision;
+    final owedEntry = _canDoListOwedAfterPlanChange[id];
     final owed =
-        _canDoListOwedAfterPlanChange.containsKey(id) &&
-        _canDoListOwedAfterPlanChange[id] == listRevision;
+        owedEntry != null &&
+        owedEntry.questId == courseId &&
+        owedEntry.oldListRevision == listRevision;
     final savesCanDoList =
         isRoomAdmin && (planChanged || listRevision == null || owed);
     final outline = savesCanDoList
@@ -133,6 +149,12 @@ extension CoursePlanRoomExtension on Room {
     // Rewrite when the language is missing or stale as well as when the quest
     // changes, so a space attached before `l2` was recorded is repaired here.
     if (planChanged || current?.l2 != desired.l2) {
+      if (outline != null && planChanged) {
+        _canDoListOwedAfterPlanChange[id] = _OwedCanDoList(
+          courseId,
+          listRevision,
+        );
+      }
       final future = waitForRoomInSync();
       await client.setRoomStateWithKey(
         id,
@@ -141,12 +163,25 @@ extension CoursePlanRoomExtension on Room {
         desired.toJson(),
       );
       if (coursePlan?.uuid != courseId) {
-        await future;
+        // Bounded: this waits behind the admin's loading dialog, which must
+        // end before a wait would need a way to leave (interaction-latency
+        // doc). The plan is on the server, so the list is saved either way.
+        try {
+          await future.timeoutNamed(
+            _planSyncWait,
+            'waitForRoomInSync: add course plan',
+          );
+        } on TimeoutException catch (e, s) {
+          ErrorHandler.logError(
+            e: e,
+            s: s,
+            data: {'room_id': id, 'quest_id': courseId},
+          );
+        }
       }
     }
 
     if (outline == null) return;
-    if (planChanged) _canDoListOwedAfterPlanChange[id] = listRevision;
     await _writeCanDoList(
       outline,
       questId: courseId,

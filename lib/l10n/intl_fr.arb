@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-10 10:16:02.073846",
+    "@@last_modified": "2026-12-10 11:23:13.095926",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10433,6 +10433,6 @@
     "allGoalsCompletedHintTouch": "Tous les objectifs sont atteints. Appuyez ici lorsque vous avez terminé de discuter.",
     "allQuestionsAnsweredHint": "Toutes les questions ont été répondues. Cliquez ici lorsque vous avez terminé de discuter.",
     "allQuestionsAnsweredHintTouch": "Toutes les questions ont été répondues. Appuyez ici lorsque vous avez terminé de discuter.",
-    "courseCanDoListNotSaved": "Votre cours a été créé, mais sa liste de compétences n'a pas été enregistrée. Vérifiez votre connexion et réessayez.",
-    "coursePlanNotChanged": "Le plan de cours n'a pas été modifié. Vérifiez votre connexion et réessayez."
+    "coursePlanNotChanged": "Le plan de cours n'a pas été modifié. Vérifiez votre connexion et réessayez.",
+    "courseCanDoListNotSaved": "Votre cours a été créé, mais sa liste {canDo} n'a pas été enregistrée. Vérifiez votre connexion et réessayez."
 }

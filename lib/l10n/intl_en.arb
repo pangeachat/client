@@ -6900,8 +6900,15 @@
             }
         }
     },
-    "courseCanDoListNotSaved": "Your course was created, but its Can-Do list wasn't saved. Check your connection and try again.",
-    "@courseCanDoListNotSaved": {},
+    "courseCanDoListNotSaved": "Your course was created, but its {canDo} list wasn't saved. Check your connection and try again.",
+    "@courseCanDoListNotSaved": {
+        "description": "canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
+        "placeholders": {
+            "canDo": {
+                "type": "String"
+            }
+        }
+    },
     "coursePlanNotChanged": "The course plan wasn't changed. Check your connection and try again.",
     "@coursePlanNotChanged": {}
 }

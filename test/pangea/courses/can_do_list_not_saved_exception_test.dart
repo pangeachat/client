@@ -9,6 +9,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:fluffychat/features/course_plans/courses/can_do_list_not_saved_exception.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -84,7 +85,7 @@ void main() {
       ]) {
         expect(
           notSaved(CanDoListSave.newCourse, reason).message(en),
-          en.courseCanDoListNotSaved,
+          en.courseCanDoListNotSaved(CanDoTerm.singular),
           reason: reason.name,
         );
       }
@@ -103,8 +104,19 @@ void main() {
       }
     });
 
-    test('a throttle says to wait, and a quest that is gone says try later, '
-        'whatever the change', () {
+    test('the term Can-Do stays in English in every language', () async {
+      final de = await lookupL10n(const Locale('de'));
+      expect(
+        notSaved(
+          CanDoListSave.newCourse,
+          CanDoListNotSavedReason.readFailed,
+        ).message(de),
+        contains(CanDoTerm.singular),
+      );
+    });
+
+    test('a throttle says to wait, and a quest that is gone says the course is '
+        'no longer available, whatever the change', () {
       for (final save in CanDoListSave.values) {
         expect(
           notSaved(save, CanDoListNotSavedReason.rateLimited).message(en),
@@ -112,7 +124,7 @@ void main() {
         );
         expect(
           notSaved(save, CanDoListNotSavedReason.questGone).message(en),
-          en.errorTryAgainLater,
+          en.missingCourseOutline,
         );
       }
     });
@@ -168,6 +180,32 @@ void main() {
       expect(data['room_id'], '!course:server');
       expect(data['quest_id'], 'quest-1');
       expect(data['cause'], contains('offline'));
+    });
+
+    test('a new plan whose list could not be read changed nothing, so it '
+        'keeps the read failure\'s level; a failed save is an error', () async {
+      final unread = await sentry.capture(
+        () => ErrorHandler.logError(
+          e: notSaved(
+            CanDoListSave.newPlan,
+            CanDoListNotSavedReason.readFailed,
+            cause: TimeoutException('read', const Duration(seconds: 8)),
+          ),
+          data: const {},
+        ),
+      );
+      expect(unread.level, SentryLevel.warning);
+      final unsaved = await sentry.capture(
+        () => ErrorHandler.logError(
+          e: notSaved(
+            CanDoListSave.newPlan,
+            CanDoListNotSavedReason.writeFailed,
+            cause: TimeoutException('write', const Duration(seconds: 8)),
+          ),
+          data: const {},
+        ),
+      );
+      expect(unsaved.level, SentryLevel.error);
     });
 
     test('one failure that reaches two handlers is one event', () async {

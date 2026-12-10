@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-10 10:16:02.857561",
+    "@@last_modified": "2026-12-10 11:23:13.702001",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2622,6 +2622,6 @@
     "allGoalsCompletedHintTouch": "Na h-amasan uile deiseil. Tap an-seo nuair a bhios tu deiseil a’ còmhradh.",
     "allQuestionsAnsweredHint": "Na ceistean uile freagairte. Briog an-seo nuair a bhios tu deiseil a’ còmhradh.",
     "allQuestionsAnsweredHintTouch": "Na ceistean uile freagairte. Tap an-seo nuair a bhios tu deiseil a’ còmhradh.",
-    "courseCanDoListNotSaved": "Chaidh an cùrsa agad a chruthachadh, ach cha deach an liosta Can-Do aige a shàbhaladh. Thoir sùil air a’ cheangal agad agus feuch ris a-rithist.",
-    "coursePlanNotChanged": "Cha deach am plana cùrsa atharrachadh. Thoir sùil air a’ cheangal agad agus feuch ris a-rithist."
+    "coursePlanNotChanged": "Cha deach am plana cùrsa atharrachadh. Thoir sùil air a’ cheangal agad agus feuch ris a-rithist.",
+    "courseCanDoListNotSaved": "Chaidh an cùrsa agad a chruthachadh, ach cha deach an liosta {canDo} a shàbhaladh. Thoir sùil air a’ cheangal agad agus feuch ris a-rithist."
 }

@@ -369,6 +369,7 @@ class ErrorHandler {
       withScope: (scope) {
         scope.level =
             level ??
+            (e is SelfDescribingError ? e.reportLevel : null) ??
             (collapsed != null
                 ? SentryLevel.warning
                 : PangeaHttpException.severityOf(e));

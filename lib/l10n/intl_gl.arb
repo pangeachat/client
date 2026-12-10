@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-10 10:16:02.486709",
+    "@@last_modified": "2026-12-10 11:23:13.667524",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10081,6 +10081,6 @@
     "allGoalsCompletedHintTouch": "Todos os obxectivos completados. Toca aquí cando remates de falar.",
     "allQuestionsAnsweredHint": "Todas as preguntas respondidas. Fai clic aquí cando remates de falar.",
     "allQuestionsAnsweredHintTouch": "Todas as preguntas respondidas. Toca aquí cando remates de falar.",
-    "courseCanDoListNotSaved": "O teu curso foi creado, pero a súa lista de \"Can-Do\" non se gardou. Comproba a túa conexión e téntao de novo.",
-    "coursePlanNotChanged": "O plan do curso non foi modificado. Comproba a túa conexión e téntao de novo."
+    "coursePlanNotChanged": "O plan do curso non foi modificado. Comproba a túa conexión e téntao de novo.",
+    "courseCanDoListNotSaved": "Creouse o teu curso, pero non se gardou a súa lista de {canDo}. Comproba a túa conexión e téntao de novo."
 }

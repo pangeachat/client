@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-10 10:16:11.887244",
+    "@@last_modified": "2026-12-10 11:23:22.875384",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2622,6 +2622,6 @@
     "allGoalsCompletedHintTouch": "Zonke izinhloso seziqedile. Thepha lapha uma usuqedile ukuxoxa.",
     "allQuestionsAnsweredHint": "Yonke imibuzo isiphenduliwe. Chofoza lapha uma usuqedile ukuxoxa.",
     "allQuestionsAnsweredHintTouch": "Yonke imibuzo isiphenduliwe. Thepha lapha uma usuqedile ukuxoxa.",
-    "courseCanDoListNotSaved": "Ikhosi yakho idaliwe, kodwa uhlu lwayo lwe-Can-Do alulondoloziwe. Hlola uxhumano lwakho bese uzama futhi.",
-    "coursePlanNotChanged": "Uhlelo lwekhosi alushintshwanga. Hlola uxhumano lwakho bese uzama futhi."
+    "coursePlanNotChanged": "Uhlelo lwekhosi alushintshwanga. Hlola uxhumano lwakho bese uzama futhi.",
+    "courseCanDoListNotSaved": "Ikhosi yakho idaliwe, kodwa uhlu lwayo lwe-{canDo} alulondoloziwe. Hlola uxhumano lwakho bese uzama futhi."
 }

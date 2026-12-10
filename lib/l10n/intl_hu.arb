@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-10 10:16:03.421398",
+    "@@last_modified": "2026-12-10 11:23:14.548408",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10184,6 +10184,6 @@
     "allGoalsCompletedHintTouch": "Minden cél teljesítve. Koppints ide, ha befejezted a csevegést.",
     "allQuestionsAnsweredHint": "Minden kérdés megválaszolva. Kattints ide, ha befejezted a csevegést.",
     "allQuestionsAnsweredHintTouch": "Minden kérdés megválaszolva. Koppints ide, ha befejezted a csevegést.",
-    "courseCanDoListNotSaved": "A kurzus létrejött, de a „Mit tudok” lista nem lett elmentve. Ellenőrizd a kapcsolatot, és próbáld újra.",
-    "coursePlanNotChanged": "A kurzusterv nem változott. Ellenőrizd a kapcsolatot, és próbáld újra."
+    "coursePlanNotChanged": "A kurzusterv nem változott. Ellenőrizd a kapcsolatot, és próbáld újra.",
+    "courseCanDoListNotSaved": "A kurzus létrejött, de a(z) {canDo} lista nem lett elmentve. Ellenőrizze az internetkapcsolatát, és próbálja újra."
 }

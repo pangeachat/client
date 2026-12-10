@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-10 10:16:00.198848",
+    "@@last_modified": "2026-12-10 11:23:11.652104",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2622,6 +2622,6 @@
     "allGoalsCompletedHintTouch": "Bütün məqsədlər tamamlandı. Sohbeti bitirdikdə buraya toxunun.",
     "allQuestionsAnsweredHint": "Bütün suallar cavablandırıldı. Sohbeti bitirdikdə buraya klikləyin.",
     "allQuestionsAnsweredHintTouch": "Bütün suallar cavablandırıldı. Sohbeti bitirdikdə buraya toxunun.",
-    "courseCanDoListNotSaved": "Kursunuz yaradıldı, lakin onun bacarıqlar siyahısı yadda saxlanılmadı. Bağlantınızı yoxlayın və yenidən cəhd edin.",
-    "coursePlanNotChanged": "Kurs planı dəyişdirilmədi. Bağlantınızı yoxlayın və yenidən cəhd edin."
+    "coursePlanNotChanged": "Kurs planı dəyişdirilmədi. Bağlantınızı yoxlayın və yenidən cəhd edin.",
+    "courseCanDoListNotSaved": "Kursunuz yaradıldı, lakin {canDo} siyahısı yadda saxlanılmadı. Bağlantınızı yoxlayın və yenidən cəhd edin."
 }

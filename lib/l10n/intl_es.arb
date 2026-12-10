@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-10 10:16:01.636350",
+    "@@last_modified": "2026-12-10 11:23:12.940307",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8322,6 +8322,6 @@
     "allGoalsCompletedHintTouch": "Todos los objetivos completados. Toca aquí cuando termines de chatear.",
     "allQuestionsAnsweredHint": "Todas las preguntas respondidas. Haz clic aquí cuando termines de chatear.",
     "allQuestionsAnsweredHintTouch": "Todas las preguntas respondidas. Toca aquí cuando termines de chatear.",
-    "courseCanDoListNotSaved": "Tu curso fue creado, pero su lista de \"Puedo hacer\" no se guardó. Revisa tu conexión e inténtalo de nuevo.",
-    "coursePlanNotChanged": "El plan del curso no fue cambiado. Revisa tu conexión e inténtalo de nuevo."
+    "coursePlanNotChanged": "El plan del curso no fue cambiado. Revisa tu conexión e inténtalo de nuevo.",
+    "courseCanDoListNotSaved": "Tu curso fue creado, pero su lista de {canDo} no se guardó. Revisa tu conexión e inténtalo de nuevo."
 }

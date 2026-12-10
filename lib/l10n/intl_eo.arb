@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 10:16:01.630074",
+    "@@last_modified": "2026-12-10 11:23:12.627199",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -11023,6 +11023,6 @@
     "allGoalsCompletedHintTouch": "Ĉiuj celoj plenumitaj. Frapu ĉi tie kiam vi finos babili.",
     "allQuestionsAnsweredHint": "Ĉiuj demandoj responditaj. Alklaku ĉi tie kiam vi finos babili.",
     "allQuestionsAnsweredHintTouch": "Ĉiuj demandoj responditaj. Frapu ĉi tie kiam vi finos babili.",
-    "courseCanDoListNotSaved": "Via kurso estis kreita, sed ĝia listo de kapabloj ne estis konservita. Kontrolu vian konekton kaj reprovu.",
-    "coursePlanNotChanged": "La kursplano ne estis ŝanĝita. Kontrolu vian konekton kaj reprovu."
+    "coursePlanNotChanged": "La kursplano ne estis ŝanĝita. Kontrolu vian konekton kaj reprovu.",
+    "courseCanDoListNotSaved": "Via kurso estis kreita, sed ĝia {canDo} listo ne estis konservita. Kontrolu vian konekton kaj reprovu."
 }

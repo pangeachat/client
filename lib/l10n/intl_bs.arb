@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-10 10:16:00.296728",
+    "@@last_modified": "2026-12-10 11:23:11.442894",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2622,6 +2622,6 @@
     "allGoalsCompletedHintTouch": "Svi ciljevi ispunjeni. Dodirnite ovdje kada završite s razgovorom.",
     "allQuestionsAnsweredHint": "Sva pitanja odgovorena. Kliknite ovdje kada završite s razgovorom.",
     "allQuestionsAnsweredHintTouch": "Sva pitanja odgovorena. Dodirnite ovdje kada završite s razgovorom.",
-    "courseCanDoListNotSaved": "Vaš kurs je kreiran, ali njegova lista „Mogu da uradim“ nije sačuvana. Provjerite svoju vezu i pokušajte ponovo.",
-    "coursePlanNotChanged": "Plan kursa nije promijenjen. Provjerite svoju vezu i pokušajte ponovo."
+    "coursePlanNotChanged": "Plan kursa nije promijenjen. Provjerite svoju vezu i pokušajte ponovo.",
+    "courseCanDoListNotSaved": "Vaš kurs je kreiran, ali njegova lista {canDo} nije sačuvana. Provjerite vezu i pokušajte ponovo."
 }

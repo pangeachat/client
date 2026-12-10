@@ -3506,7 +3506,7 @@
     "playWithAI": "Tagad spēlējiet ar AI",
     "courseStartDesc": "Pangea bots ir gatavs jebkurā laikā!\n\n...bet mācīties ir labāk ar draugiem!",
     "@@locale": "lv",
-    "@@last_modified": "2026-12-10 10:16:05.739751",
+    "@@last_modified": "2026-12-10 11:23:16.183957",
     "accessRequestedTitle": "Pieprasījums piekļūt analītikai",
     "accessRequestedDesc": "Pieprasītāji admin(i): {admin} \n\nAdmini no „{space}” pieprasa iespēju apskatīt jūsu mācību analītiku.\n\nJa jūs piekrītat, viņi varēs apskatīt jūsu:\n    • kopējais vārdu krājums\n    • kopējie gramatikas jēdzieni\n    • kopējās aktivitātes sesijas\n    • konkrētie gramatikas jēdzieni, kas izmantoti pareizi un nepareizi\n\nViņi nevarēs apskatīt jūsu:\n    • ziņojumi čatos ārpus kursa\n    • vārdu krājuma saraksts",
     "adminRequestedAccess": "Administratori ir pieprasījuši skatīt jūsu analītiku.",
@@ -10081,6 +10081,6 @@
     "allGoalsCompletedHintTouch": "Visi mērķi izpildīti. Pieskarieties šeit, kad esat beidzis tērzēšanu.",
     "allQuestionsAnsweredHint": "Visi jautājumi atbildēti. Noklikšķiniet šeit, kad esat beidzis tērzēšanu.",
     "allQuestionsAnsweredHintTouch": "Visi jautājumi atbildēti. Pieskarieties šeit, kad esat beidzis tērzēšanu.",
-    "courseCanDoListNotSaved": "Jūsu kurss tika izveidots, taču tā prasmju saraksts netika saglabāts. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
-    "coursePlanNotChanged": "Kursa plāns netika mainīts. Pārbaudiet savienojumu un mēģiniet vēlreiz."
+    "coursePlanNotChanged": "Kursa plāns netika mainīts. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
+    "courseCanDoListNotSaved": "Jūsu kurss tika izveidots, taču tā {canDo} saraksts netika saglabāts. Pārbaudiet savienojumu un mēģiniet vēlreiz."
 }

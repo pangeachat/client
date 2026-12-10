@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-10 10:16:09.608187",
+    "@@last_modified": "2026-12-10 11:23:20.261412",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2622,6 +2622,6 @@
     "allGoalsCompletedHintTouch": "Maikemisetso ohle a phethehiloe. Tlanya mona ha o qetile ho qoqa.",
     "allQuestionsAnsweredHint": "Dipotso tsohle di arabilwe. Tobetsa mona ha o qetile ho qoqa.",
     "allQuestionsAnsweredHintTouch": "Dipotso tsohle di arabilwe. Tlanya mona ha o qetile ho qoqa.",
-    "courseCanDoListNotSaved": "Thuto ea hau e entsoe, empa lethathamo la eona la Can-Do ha lea ka la bolokoa. Lekola khokahano ea hau 'me u leke hape.",
-    "coursePlanNotChanged": "Moralo oa thuto ha oa ka oa fetoloa. Lekola khokahano ea hau 'me u leke hape."
+    "coursePlanNotChanged": "Moralo oa thuto ha oa ka oa fetoloa. Lekola khokahano ea hau 'me u leke hape.",
+    "courseCanDoListNotSaved": "Thupelo ea hau e thehiloe, empa lethathamo la eona la {canDo} ha lea ka la bolokoa. Lekola khokahano ea hau 'me u leke hape."
 }

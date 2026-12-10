@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-10 10:16:11.701817",
+    "@@last_modified": "2026-12-10 11:23:21.978057",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2622,6 +2622,6 @@
     "allGoalsCompletedHintTouch": "Gbogbo àwọn àfojúsùn ti parí. Fọwọ́ tẹ̀ níbí nígbàtí o bá parí ìjíròrò.",
     "allQuestionsAnsweredHint": "Gbogbo àwọn ìbéèrè ti dáhùn. Tẹ níbí nígbàtí o bá parí ìjíròrò.",
     "allQuestionsAnsweredHintTouch": "Gbogbo àwọn ìbéèrè ti dáhùn. Fọwọ́ tẹ̀ níbí nígbàtí o bá parí ìjíròrò.",
-    "courseCanDoListNotSaved": "Ẹ kọ́ṣẹ́ yín ti dá, ṣùgbọ́n àtòjọ àwọn ohun tí ẹ lè ṣe kò gbà. Ẹ yẹ àsopọ̀ yín wò, kí ẹ sì tún gbìyànjú.",
-    "coursePlanNotChanged": "Ìtòlẹ́sẹẹsẹ kọ́ṣẹ́ kò yí padà. Ẹ yẹ àsopọ̀ yín wò, kí ẹ sì tún gbìyànjú."
+    "coursePlanNotChanged": "Ìtòlẹ́sẹẹsẹ kọ́ṣẹ́ kò yí padà. Ẹ yẹ àsopọ̀ yín wò, kí ẹ sì tún gbìyànjú.",
+    "courseCanDoListNotSaved": "Ẹ kọ́ṣẹ́ yín, ṣùgbọ́n àtòjọ {canDo} rẹ̀ kò gbà. Ẹ yẹ àsopọ̀ yín wò, kí ẹ sì tún gbìyànjú."
 }

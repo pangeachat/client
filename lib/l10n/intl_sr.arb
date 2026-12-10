@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 10:16:09.410999",
+    "@@last_modified": "2026-12-10 11:23:20.024177",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -11027,6 +11027,6 @@
     "allGoalsCompletedHintTouch": "Svi ciljevi ispunjeni. Dodirnite ovde kada završite sa ćaskanjem.",
     "allQuestionsAnsweredHint": "Sva pitanja odgovorena. Kliknite ovde kada završite sa ćaskanjem.",
     "allQuestionsAnsweredHintTouch": "Sva pitanja odgovorena. Dodirnite ovde kada završite sa ćaskanjem.",
-    "courseCanDoListNotSaved": "Vaš kurs je kreiran, ali lista „Mogu da uradim“ nije sačuvana. Proverite vezu i pokušajte ponovo.",
-    "coursePlanNotChanged": "Plan kursa nije promenjen. Proverite vezu i pokušajte ponovo."
+    "coursePlanNotChanged": "Plan kursa nije promenjen. Proverite vezu i pokušajte ponovo.",
+    "courseCanDoListNotSaved": "Vaš kurs je kreiran, ali njegova {canDo} lista nije sačuvana. Proverite vezu i pokušajte ponovo."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-10 10:16:01.040219",
+    "@@last_modified": "2026-12-10 11:23:12.289571",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10572,6 +10572,6 @@
     "allGoalsCompletedHintTouch": "Všechny cíle splněny. Klepněte sem, až budete s chatováním hotovi.",
     "allQuestionsAnsweredHint": "Všechny otázky zodpovězeny. Klikněte sem, až budete s chatováním hotovi.",
     "allQuestionsAnsweredHintTouch": "Všechny otázky zodpovězeny. Klepněte sem, až budete s chatováním hotovi.",
-    "courseCanDoListNotSaved": "Váš kurz byl vytvořen, ale jeho seznam „umím“ nebyl uložen. Zkontrolujte připojení a zkuste to znovu.",
-    "coursePlanNotChanged": "Plán kurzu nebyl změněn. Zkontrolujte připojení a zkuste to znovu."
+    "coursePlanNotChanged": "Plán kurzu nebyl změněn. Zkontrolujte připojení a zkuste to znovu.",
+    "courseCanDoListNotSaved": "Váš kurz byl vytvořen, ale jeho seznam {canDo} nebyl uložen. Zkontrolujte připojení a zkuste to znovu."
 }

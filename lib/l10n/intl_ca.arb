@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 10:16:00.874561",
+    "@@last_modified": "2026-12-10 11:23:12.265551",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10208,6 +10208,6 @@
     "allGoalsCompletedHintTouch": "Tots els objectius completats. Toca aquí quan hagis acabat de xatejar.",
     "allQuestionsAnsweredHint": "Totes les preguntes contestades. Fes clic aquí quan hagis acabat de xatejar.",
     "allQuestionsAnsweredHintTouch": "Totes les preguntes contestades. Toca aquí quan hagis acabat de xatejar.",
-    "courseCanDoListNotSaved": "S'ha creat el curs, però no s'ha desat la llista de coses que pots fer. Comprova la connexió i torna-ho a provar.",
-    "coursePlanNotChanged": "No s'ha canviat el pla del curs. Comprova la connexió i torna-ho a provar."
+    "coursePlanNotChanged": "No s'ha canviat el pla del curs. Comprova la connexió i torna-ho a provar.",
+    "courseCanDoListNotSaved": "S'ha creat el curs, però no s'ha desat la llista de {canDo}. Comprova la connexió i torna-ho a provar."
 }

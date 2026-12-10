@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 10:16:07.833029",
+    "@@last_modified": "2026-12-10 11:23:18.210314",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -10081,6 +10081,6 @@
     "allGoalsCompletedHintTouch": "Todas as metas concluídas. Toque aqui quando terminar de conversar.",
     "allQuestionsAnsweredHint": "Todas as perguntas respondidas. Clique aqui quando terminar de conversar.",
     "allQuestionsAnsweredHintTouch": "Todas as perguntas respondidas. Toque aqui quando terminar de conversar.",
-    "courseCanDoListNotSaved": "Seu curso foi criado, mas sua lista de habilidades não foi salva. Verifique sua conexão e tente novamente.",
-    "coursePlanNotChanged": "O plano do curso não foi alterado. Verifique sua conexão e tente novamente."
+    "coursePlanNotChanged": "O plano do curso não foi alterado. Verifique sua conexão e tente novamente.",
+    "courseCanDoListNotSaved": "Seu curso foi criado, mas sua lista {canDo} não foi salva. Verifique sua conexão e tente novamente."
 }

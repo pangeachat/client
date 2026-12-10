@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-10 10:16:01.216483",
+    "@@last_modified": "2026-12-10 11:23:12.599857",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2622,6 +2622,6 @@
     "allGoalsCompletedHintTouch": "Nahuman na ang tanang tumong. Pag-tap dinhi kung nahuman na ka og chat.",
     "allQuestionsAnsweredHint": "Natubag na ang tanang pangutana. Pag-klik dinhi kung nahuman na ka og chat.",
     "allQuestionsAnsweredHintTouch": "Natubag na ang tanang pangutana. Pag-tap dinhi kung nahuman na ka og chat.",
-    "courseCanDoListNotSaved": "Nabuhat ang imong kurso, apan ang Can-Do list niini wala naluwas. Susiha ang imong koneksyon ug sulayi pag-usab.",
-    "coursePlanNotChanged": "Ang plano sa kurso wala mausab. Susiha ang imong koneksyon ug sulayi pag-usab."
+    "coursePlanNotChanged": "Ang plano sa kurso wala mausab. Susiha ang imong koneksyon ug sulayi pag-usab.",
+    "courseCanDoListNotSaved": "Nabuhat ang imong kurso, apan ang {canDo} listahan niini wala maluwas. Susiha ang imong koneksyon ug sulayi pag-usab."
 }

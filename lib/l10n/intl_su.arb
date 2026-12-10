@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-10 10:16:09.409598",
+    "@@last_modified": "2026-12-10 11:23:20.372378",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2622,6 +2622,6 @@
     "allGoalsCompletedHintTouch": "Sadaya tujuan parantos réngsé. Ketok di dieu upami anjeun parantos réngsé ngobrol.",
     "allQuestionsAnsweredHint": "Sadaya patarosan parantos dijawab. Pencét di dieu upami anjeun parantos réngsé ngobrol.",
     "allQuestionsAnsweredHintTouch": "Sadaya patarosan parantos dijawab. Ketok di dieu upami anjeun parantos réngsé ngobrol.",
-    "courseCanDoListNotSaved": "Kursus anjeun parantos didamel, tapi daptar 'Bisa-Ngalakukeun' na henteu disimpen. Pariksa sambungan anjeun teras cobian deui.",
-    "coursePlanNotChanged": "Rencana kursus henteu dirobih. Pariksa sambungan anjeun teras cobian deui."
+    "coursePlanNotChanged": "Rencana kursus henteu dirobih. Pariksa sambungan anjeun teras cobian deui.",
+    "courseCanDoListNotSaved": "Kursus anjeun parantos didamel, tapi daptar {canDo} na henteu disimpen. Pariksa sambungan anjeun teras cobian deui."
 }

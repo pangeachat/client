@@ -1,5 +1,9 @@
+import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
+
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
+import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
 import 'package:fluffychat/pangea/common/utils/self_describing_error.dart';
 
@@ -69,12 +73,26 @@ class CanDoListNotSavedException implements SelfDescribingError {
   /// their own remedy; every other failure is one that trying again can fix.
   String message(L10n l10n) => switch (reason) {
     CanDoListNotSavedReason.rateLimited => l10n.errorRateLimited,
-    CanDoListNotSavedReason.questGone => l10n.errorTryAgainLater,
+    CanDoListNotSavedReason.questGone => l10n.missingCourseOutline,
     _ => switch (save) {
-      CanDoListSave.newCourse => l10n.courseCanDoListNotSaved,
+      CanDoListSave.newCourse => l10n.courseCanDoListNotSaved(
+        CanDoTerm.singular,
+      ),
       CanDoListSave.newPlan => l10n.coursePlanNotChanged,
     },
   };
+
+  /// A new course left without its list, and a list that failed to save after
+  /// the plan changed, are errors whatever the cause. A new plan whose list
+  /// could not be read changed nothing: the read was already reported, at its
+  /// own level, so this report keeps that level.
+  @override
+  SentryLevel? get reportLevel =>
+      save == CanDoListSave.newPlan &&
+          reason != CanDoListNotSavedReason.writeFailed &&
+          cause != null
+      ? PangeaHttpException.severityOf(cause)
+      : SentryLevel.error;
 
   @override
   Map<String, dynamic> get reportData => {

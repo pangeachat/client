@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-10 10:16:05.472432",
+    "@@last_modified": "2026-12-10 11:23:15.726369",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2622,6 +2622,6 @@
     "allGoalsCompletedHintTouch": "Omnia proposita perfecta. Hic tange cum fabulari desieris.",
     "allQuestionsAnsweredHint": "Omnes quaestiones responsae. Hic preme cum fabulari desieris.",
     "allQuestionsAnsweredHintTouch": "Omnes quaestiones responsae. Hic tange cum fabulari desieris.",
-    "courseCanDoListNotSaved": "Cursus tuus creatus est, sed index 'Quid facere possum' non servatus est. Coniunctionem tuam inspice et iterum conare.",
-    "coursePlanNotChanged": "Consilium cursus non mutatum est. Coniunctionem tuam inspice et iterum conare."
+    "coursePlanNotChanged": "Consilium cursus non mutatum est. Coniunctionem tuam inspice et iterum conare.",
+    "courseCanDoListNotSaved": "Cursus tuus creatus est, sed index {canDo} eius non servatus est. Coniunctionem tuam inspice et iterum conare."
 }

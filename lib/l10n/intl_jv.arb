@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-10 10:16:04.172224",
+    "@@last_modified": "2026-12-10 11:23:15.039644",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2622,6 +2622,6 @@
     "allGoalsCompletedHintTouch": "Kabeh tujuan wis rampung. Tutul ing kene yen sampeyan wis rampung ngobrol.",
     "allQuestionsAnsweredHint": "Kabeh pitakonan wis dijawab. Klik ing kene yen sampeyan wis rampung ngobrol.",
     "allQuestionsAnsweredHintTouch": "Kabeh pitakonan wis dijawab. Tutul ing kene yen sampeyan wis rampung ngobrol.",
-    "courseCanDoListNotSaved": "Kursusmu wis digawe, nanging dhaptar Can-Do-ne ora kasimpen. Priksa sambunganmu banjur coba maneh.",
-    "coursePlanNotChanged": "Rencana kursus ora diganti. Priksa sambunganmu banjur coba maneh."
+    "coursePlanNotChanged": "Rencana kursus ora diganti. Priksa sambunganmu banjur coba maneh.",
+    "courseCanDoListNotSaved": "Kursusmu wis digawe, nanging dhaptar {canDo} durung disimpen. Priksa sambunganmu banjur coba maneh."
 }
