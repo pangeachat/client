@@ -45,7 +45,7 @@ class ProtectedRefusal {
 
   /// The courses that own the room the action was in, when the client knows
   /// them: an `in_course` control is one course's, so only its owner's
-  /// teachers can be named for it.
+  /// setters can be named for it.
   final Set<String> courseIds;
 
   const ProtectedRefusal(
@@ -76,7 +76,7 @@ class ProtectedRefusal {
   }
 
   /// [courseIds] are the courses owning the room the action was in, when the
-  /// caller has it, so an in-course refusal can name its course's teachers.
+  /// caller has it, so an in-course refusal can name who set its course's controls.
   static ProtectedRefusal? fromError(
     Object? error, {
     Set<String> courseIds = const {},
@@ -109,14 +109,14 @@ class ProtectedRefusal {
   /// the server's text.
   String message(L10n l10n, {required String? viewer}) {
     final what = _what(l10n, viewer: viewer);
-    final teacher = _ownTeachers(viewer);
+    final teacher = _ownSetters(viewer);
     return teacher == null ? what : l10n.protectedRefusedSetBy(what, teacher);
   }
 
-  /// The teachers of the course whose control refused the viewer: only when
+  /// The teacher who set the control that refused the viewer: only when
   /// the viewer's own course decided (not the other person's, whose teacher
   /// the app cannot name), and the control is one a course decides with.
-  String? _ownTeachers(String? viewer) {
+  String? _ownSetters(String? viewer) {
     final parts = control.split('.');
     if (!isDecision || parts.length != 2 || controlBy == 'them') return null;
     final store = ProtectedCourseStatusStore.instance;
@@ -124,7 +124,7 @@ class ProtectedRefusal {
     if (status == null || status.managedBy.isEmpty) return null;
     // An outside control is the strictest of the managing courses', so each
     // course that turned it off is named. An in-course control is the room's
-    // own course's: only that course's teachers, and none when the client
+    // own course's: only that course's setter, and none when the client
     // does not know which course the action was in.
     final inCourse = parts[0] == ProtectedControls.inCourse;
     if (inCourse && courseIds.isEmpty) return null;
@@ -140,7 +140,7 @@ class ProtectedRefusal {
     if (deciding.isEmpty) return null;
     final names = <String>{
       for (final roomId in deciding)
-        if (store.teachersOf(roomId) case final String teachers) teachers,
+        if (store.setterOf(roomId) case final String setter) setter,
     };
     return names.isEmpty ? null : names.join(', ');
   }
