@@ -76,6 +76,27 @@ extension ProtectedRoomControls on Room {
         _withPerson(other, ProtectedControls.calls);
   }
 
+  /// Whether sending an image, video or sticker here is refused by this
+  /// account's `in_course.media` (the course's own chats, a direct message
+  /// with a classmate) or `outside.media` (anywhere else) control, so the app
+  /// does not offer attaching them. Never with the bot, support or a managing
+  /// course's admin in a room of two, as the server reads it.
+  ProtectedRefusal? get mediaRefusal {
+    final other = _pairOther;
+    // A room of two whose other person the client cannot name may be with
+    // the bot, support or an admin: not sure, so no refusal.
+    if (other == null && _isPair) return null;
+    final control = mediaRefusedByControls(
+      _ownStatus,
+      other,
+      protectedOwners,
+      alwaysReachable: alwaysReachable,
+      isMember: (courseId) => _isMember(courseId, other!),
+      isAdmin: (courseId) => _isAdmin(courseId, other!),
+    );
+    return control == null ? null : ProtectedRefusal(control, controlBy: 'you');
+  }
+
   /// Whether joining [childId], a room of this course, is refused by this
   /// account's `other_courses` control. The course is taken as its owner, as
   /// the course lists it; a room a course lists that does not name the
@@ -106,11 +127,20 @@ extension ProtectedRoomControls on Room {
   /// (controls.py `_dm_other`): a two-person group is one too. A room that
   /// has grown or emptied, or whose count is not known, is not one.
   String? get _directOther {
+    final other = _pairOther;
+    return other != null && protectedOwners.isEmpty ? other : null;
+  }
+
+  /// The other person in a room of this account and one other, joined or
+  /// invited, whether or not a course owns it (controls.py `_dm_other`).
+  /// Whether this room's joined and invited members are two people.
+  bool get _isPair {
     final joined = summary.mJoinedMemberCount;
-    if (joined == null || joined + (summary.mInvitedMemberCount ?? 0) != 2) {
-      return null;
-    }
-    if (protectedOwners.isNotEmpty) return null;
+    return joined != null && joined + (summary.mInvitedMemberCount ?? 0) == 2;
+  }
+
+  String? get _pairOther {
+    if (!_isPair) return null;
     final marked = directChatMatrixID;
     if (marked != null) return marked;
     final me = client.userID;

@@ -163,4 +163,90 @@ void main() {
       );
     });
   });
+
+  group('mediaRefusedByControls', () {
+    const bot = '@bot:x';
+    const teacher = '@teacher:x';
+    const classmate = '@classmate:x';
+    const stranger = '@stranger:x';
+    const owned = {mine};
+
+    String? media(
+      List<Map<String, Object?>> courses, {
+      String? other,
+      Set<String> owners = const {},
+      bool? Function(String courseId)? isAdmin,
+    }) => mediaRefusedByControls(
+      status(courses),
+      other,
+      owners,
+      alwaysReachable: const {bot},
+      isMember: (courseId) => other == classmate && courseId == mine,
+      isAdmin: isAdmin ?? (_) => false,
+    );
+
+    final outsideOff = managing(mine, outside: {'media': false});
+    final insideOff = managing(mine, inCourse: {'media': false});
+
+    test('a course Protected before the switches has no keys: allowed', () {
+      for (final owners in [owned, const <String>{}]) {
+        expect(media([managing(mine)], owners: owners), isNull);
+        expect(media([managing(mine)], other: stranger), isNull);
+      }
+    });
+
+    test('in the course\'s chats the in-course switch decides', () {
+      expect(media([insideOff], owners: owned), 'in_course.media');
+      expect(media([outsideOff], owners: owned), isNull);
+      expect(media([insideOff], other: classmate), 'in_course.media');
+      expect(media([outsideOff], other: classmate), isNull);
+    });
+
+    test('everywhere else the outside switch decides', () {
+      expect(media([outsideOff]), 'outside.media');
+      expect(media([outsideOff], owners: {otherCourse}), 'outside.media');
+      expect(media([outsideOff], other: stranger), 'outside.media');
+      expect(media([insideOff], other: stranger), isNull);
+      expect(media([insideOff], owners: {otherCourse}), isNull);
+    });
+
+    test('the strictest managing course wins; one the account admins does not '
+        'count', () {
+      expect(
+        media([managing(otherCourse), outsideOff], owners: {otherCourse}),
+        'outside.media',
+      );
+      expect(
+        media([
+          managing(mine, outside: {'media': false}, admin: true),
+        ]),
+        isNull,
+      );
+      expect(media([]), isNull);
+    });
+
+    test('with the bot, support or a managing course admin: allowed', () {
+      final off = [
+        managing(mine, outside: {'media': false}, inCourse: {'media': false}),
+      ];
+      for (final owners in [owned, const <String>{}]) {
+        expect(media(off, other: bot, owners: owners), isNull);
+        expect(
+          media(
+            off,
+            other: teacher,
+            owners: owners,
+            isAdmin: (id) => id == mine,
+          ),
+          isNull,
+        );
+        // An admin check the client cannot answer hides nothing.
+        expect(
+          media(off, other: teacher, owners: owners, isAdmin: (_) => null),
+          isNull,
+        );
+      }
+      expect(media(off, other: stranger), 'outside.media');
+    });
+  });
 }

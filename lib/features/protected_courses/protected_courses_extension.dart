@@ -114,6 +114,11 @@ abstract final class ProtectedControls {
   static const String dms = 'dms';
   static const String calls = 'calls';
 
+  /// Sending images and videos (stickers too). Unlike the other outside
+  /// controls it is on when a course leaves it out, so read only a `false`
+  /// as off.
+  static const String media = 'media';
+
   /// Each group's boolean controls; anything else is left out, so a reader
   /// that cannot tell keeps what it shows.
   static Map<String, Map<String, bool>> read(Object? management) {

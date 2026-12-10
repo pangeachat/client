@@ -6651,6 +6651,14 @@
     "@protectedRefusedTheirCourses": {
         "description": "Shown to someone who is not a managed student when a managed student's teacher refused joining them to another course. The wording does not name the teacher: say what is turned off, not who turned it off."
     },
+    "protectedRefusedMediaOutside": "Images and videos outside this course are turned off.",
+    "@protectedRefusedMediaOutside": {
+        "description": "Shown to a managed student when their Protected course's teacher has turned off sending images and videos outside the course. The wording does not name the teacher: say what is turned off, not who turned it off."
+    },
+    "protectedRefusedMedia": "Images and videos are turned off.",
+    "@protectedRefusedMedia": {
+        "description": "Shown to a managed student when their Protected course's teacher has turned off sending images and videos in the course. The wording does not name the teacher: say what is turned off, not who turned it off."
+    },
     "protectedUnavailable": "This isn't available right now, try again later.",
     "@protectedUnavailable": {
         "description": "Shown when the server cannot confirm a Protected course allows an action."

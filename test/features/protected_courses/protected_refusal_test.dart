@@ -92,6 +92,20 @@ void main() {
       );
     });
 
+    test('images and videos off says where, as messages do', () {
+      expect(
+        messageFor(refusal('outside.media')),
+        'Images and videos outside this course are turned off.',
+      );
+      expect(
+        messageFor(refusal('in_course.media')),
+        'Images and videos are turned off.',
+      );
+      expect(ProtectedRefusal('outside.media').isDecision, isTrue);
+      expect(ProtectedRefusal('in_course.media').isDecision, isTrue);
+      expect(ProtectedRefusal('media').isDecision, isFalse);
+    });
+
     test('unavailable asks to try again later', () {
       expect(
         messageFor(refusal('unavailable')),

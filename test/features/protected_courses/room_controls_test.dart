@@ -101,6 +101,8 @@ void main() {
     bool inCourseCalls = true,
     bool outsideCalls = false,
     bool outsideDms = false,
+    bool? outsideMedia,
+    bool? inCourseMedia,
   }) => ProtectedCourseStatusStore.instance.debugSet(
     client.userID!,
     ProtectedCourseStatus.fromJson({
@@ -113,11 +115,13 @@ void main() {
               'other_courses': true,
               'dms': true,
               'calls': inCourseCalls,
+              'media': ?inCourseMedia,
             },
             'outside': {
               'other_courses': false,
               'dms': outsideDms,
               'calls': outsideCalls,
+              'media': ?outsideMedia,
             },
           },
         },
@@ -232,5 +236,38 @@ void main() {
     controls(inCourseCalls: false);
     expect(await settled(() => dm.callRefusal), isNull);
     expect(await settled(() => dm.sendRefusal), isNull);
+  });
+
+  test('images and videos off: refused in a group, not with the teacher, '
+      'and allowed in a course Protected before the switch', () async {
+    final group = chat('!three:fakeServer.notExisting', [outsider, classmate]);
+    final dm = chat('!dm:fakeServer.notExisting', [teacher], direct: true);
+    controls();
+    expect(await settled(() => group.mediaRefusal), isNull);
+    controls(outsideMedia: false);
+    final refusal = await settled(() => group.mediaRefusal);
+    expect(refusal?.control, 'outside.media');
+    expect(refusal?.controlBy, 'you');
+    expect(await settled(() => dm.mediaRefusal), isNull);
+    // A classmate whose membership was not loaded: in the course.
+    final mate = chat('!mate:fakeServer.notExisting', [classmate]);
+    expect(await settled(() => mate.mediaRefusal), isNull);
+    controls(outsideMedia: true, inCourseMedia: false);
+    expect(
+      (await settled(() => mate.mediaRefusal))?.control,
+      'in_course.media',
+    );
+    expect(await settled(() => group.mediaRefusal), isNull);
+    // A room of two whose other person is not known: not sure, nothing hidden.
+    final unknown = Room(
+      id: '!unknown:fakeServer.notExisting',
+      client: client,
+      summary: RoomSummary.fromJson({
+        'm.joined_member_count': 2,
+        'm.invited_member_count': 0,
+      }),
+    );
+    client.rooms.add(unknown);
+    expect(await settled(() => unknown.mediaRefusal), isNull);
   });
 }
