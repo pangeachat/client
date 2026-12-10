@@ -4,6 +4,7 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 
 /// The last `course_management/mine` read for each signed-in account, shared
 /// by the prompt, the settings line and the refusal wording, so a change the
@@ -17,6 +18,14 @@ class ProtectedCourseStatusStore extends ChangeNotifier {
   final Map<String, ProtectedCourseStatus> _byUser = {};
   final Map<String, Future<ProtectedCourseStatus>> _inFlight = {};
   final Set<String> _again = {};
+
+  /// Each managing course's teachers (its admins), as "Ms Lee, Mr Ortiz",
+  /// by course room id: the names the managed page lists, kept here so the
+  /// refusal wording can name who set a control.
+  final Map<String, String> _teachers = {};
+
+  /// The teachers of [roomId], null until they are known.
+  String? teachersOf(String roomId) => _teachers[roomId];
 
   ProtectedCourseStatus? statusOf(String? userId) =>
       userId == null ? null : _byUser[userId];
@@ -43,6 +52,7 @@ class ProtectedCourseStatusStore extends ChangeNotifier {
     try {
       final status = await client.protectedCourseStatus();
       _byUser[userId] = status;
+      _nameTeachers(client, status);
       notifyListeners();
       return status;
     } finally {
@@ -59,6 +69,36 @@ class ProtectedCourseStatusStore extends ChangeNotifier {
     }
   }
 
+  /// Names the teachers of every course in [status] from the members the
+  /// client has, then asks for the full list where that gave none, since a
+  /// course's member list is often not loaded. Best effort: a course whose
+  /// teachers cannot be read is simply not named.
+  void _nameTeachers(Client client, ProtectedCourseStatus status) {
+    for (final course in status.courses.where((c) => !c.isAdmin)) {
+      final room = client.getRoomById(course.roomId);
+      if (room == null) continue;
+      final local = _names(room.nonBotRoomAdminsLocal);
+      if (local.isNotEmpty) {
+        _teachers[course.roomId] = local;
+        continue;
+      }
+      room.nonBotRoomAdmins.then<void>(
+        (admins) {
+          final names = _names(admins);
+          if (names.isEmpty || _teachers[course.roomId] == names) return;
+          _teachers[course.roomId] = names;
+          notifyListeners();
+        },
+        onError: (Object e, StackTrace s) {
+          ErrorHandler.logError(e: e, s: s, data: {'room_id': course.roomId});
+        },
+      );
+    }
+  }
+
+  static String _names(List<User> admins) =>
+      admins.map((a) => a.calcDisplayname()).join(', ');
+
   @visibleForTesting
   void debugSet(String userId, ProtectedCourseStatus status) {
     _byUser[userId] = status;
@@ -70,6 +110,7 @@ class ProtectedCourseStatusStore extends ChangeNotifier {
     _byUser.clear();
     _inFlight.clear();
     _again.clear();
+    _teachers.clear();
   }
 }
 

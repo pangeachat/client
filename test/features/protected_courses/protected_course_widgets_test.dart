@@ -47,6 +47,7 @@ import 'package:fluffychat/routes/settings/protected_courses/managed_by_page.dar
 import 'package:fluffychat/routes/settings/protected_courses/managed_by_tiles.dart';
 import 'package:fluffychat/routes/settings/protected_courses/protected_course_prompt.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
+import 'package:fluffychat/routes/settings/settings_security/settings_security.dart';
 import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../../pangea/get_test_client.dart';
@@ -143,6 +144,10 @@ class _Server extends http.BaseClient {
   /// When set, `answer` fails with a server error.
   bool failAnswer = false;
 
+  /// How many `answer` calls time out (as the SDK's http client does after
+  /// 35 s) before one is answered.
+  int timeOutAnswers = 0;
+
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) async {
     const prefix = '/_synapse/client/pangea/v1/course_management/';
@@ -189,6 +194,10 @@ class _Server extends http.BaseClient {
     if (request.method == 'POST') {
       posts.add((route, jsonDecode((request as http.Request).body)));
       if (route == 'answer') body = {'status': 'managed'};
+    }
+    if (route == 'answer' && timeOutAnswers > 0) {
+      timeOutAnswers--;
+      throw TimeoutException('slow decline');
     }
     final failed = route == 'answer' && failAnswer;
     return http.StreamedResponse(
@@ -366,6 +375,44 @@ void main() {
       expect(find.text(asked), findsNothing);
       expect(server.posts.single.$1, 'answer');
       expect(server.posts.single.$2, {'room_id': course, 'accept': true});
+    });
+
+    testWidgets('the ask stays until the student chooses', (tester) async {
+      server.mine = {
+        'asked': [
+          {'room_id': course},
+        ],
+      };
+      await open(tester, const ProtectedCoursePrompt());
+      expect(find.text(asked), findsOneWidget);
+
+      // Tapping outside it, and the system back, leave it open.
+      await tester.tapAt(const Offset(2, 2));
+      await settle(tester);
+      expect(find.text(asked), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await settle(tester);
+      expect(find.text(asked), findsOneWidget);
+      expect(server.posts, isEmpty);
+    });
+
+    testWidgets('a decline that times out is retried until it lands', (
+      tester,
+    ) async {
+      server.mine = {
+        'asked': [
+          {'room_id': course},
+        ],
+      };
+      server.timeOutAnswers = 1;
+      await open(tester, const ProtectedCoursePrompt());
+      await tap(tester, 'Decline');
+      expect(
+        server.posts.where((p) => p.$1 == 'answer').length,
+        2,
+        reason: 'the timed-out decline is sent again, not given up on',
+      );
+      expect(find.byType(AlertDialog), findsNothing);
     });
 
     testWidgets('Decline says it leaves the course and answers accept: false', (
@@ -1517,6 +1564,82 @@ void main() {
     expect(
       _refusal('unavailable').toLocalizedString(context),
       "This isn't available right now, try again later.",
+    );
+  });
+
+  testWidgets('Managed by sits under Settings, Security', (tester) async {
+    server.mine = {
+      'courses': [
+        {'room_id': course, 'admin': false},
+      ],
+    };
+    await openRouted(tester, const SettingsSecurity());
+    expect(find.text('Managed by Spanish 2'), findsOneWidget);
+  });
+
+  testWidgets('Security shows nothing for a student no course manages', (
+    tester,
+  ) async {
+    server.mine = {'courses': []};
+    await openRouted(tester, const SettingsSecurity());
+    expect(find.textContaining('Managed by'), findsNothing);
+  });
+
+  testWidgets('a refusal names the teacher who set the control', (
+    tester,
+  ) async {
+    final room = client.getRoomById(course)!;
+    room.setState(
+      Event(
+        type: EventTypes.RoomMember,
+        content: {'membership': 'join', 'displayname': 'Ms Lee'},
+        stateKey: '@lee:fakeServer.notExisting',
+        senderId: '@lee:fakeServer.notExisting',
+        eventId: '\$lee',
+        originServerTs: DateTime.now(),
+        room: room,
+      ),
+    );
+    room.setState(
+      Event(
+        type: EventTypes.RoomPowerLevels,
+        content: {
+          'users': {'@lee:fakeServer.notExisting': 100},
+        },
+        stateKey: '',
+        senderId: '@lee:fakeServer.notExisting',
+        eventId: '\$pl',
+        originServerTs: DateTime.now(),
+        room: room,
+      ),
+    );
+    server.mine = {
+      'courses': [
+        {
+          'room_id': course,
+          'admin': false,
+          'management': {
+            'outside': {'dms': false},
+          },
+        },
+      ],
+    };
+    late BuildContext context;
+    await open(
+      tester,
+      Builder(
+        builder: (c) {
+          context = c;
+          return const SizedBox();
+        },
+      ),
+    );
+    await tester.runAsync(
+      () => ProtectedCourseStatusStore.instance.refresh(client),
+    );
+    expect(
+      _refusal('outside.dms').toLocalizedString(context),
+      'Messages outside this course are turned off. Set by Ms Lee.',
     );
   });
 }

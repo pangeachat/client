@@ -26,8 +26,8 @@ import 'package:fluffychat/widgets/matrix.dart';
 /// and asks about each Protected course that asked to manage their account
 /// (managed-accounts.instructions.md): when the app opens, and again whenever
 /// a sync may have changed it (a course turned Protected, a graduation, the
-/// student joining or leaving a course). Each one is shown once a session; a
-/// dialog closed without an answer is asked again the next time the app opens.
+/// student joining or leaving a course). Each one is shown once a session; the
+/// ask cannot be dismissed, only answered.
 class ProtectedCoursePrompt extends StatefulWidget {
   const ProtectedCoursePrompt({super.key});
 
@@ -250,6 +250,8 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
       message: l10n.protectedDeclineLeaves(name),
       okLabel: l10n.accept,
       cancelLabel: l10n.decline,
+      // The student chooses: tapping outside or back does not answer for them.
+      barrierDismissible: false,
     );
     if (result == null || !mounted) return;
     final accept = result == OkCancelResult.ok;

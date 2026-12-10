@@ -76,8 +76,9 @@ class ProtectedRefusal {
   }
 
   /// The refusal in the app language, for the account [viewer] that met it.
-  /// The sentence says what is turned off and never who turned it off, so
-  /// it does not blame the teacher. Whoever's course refused, as the server
+  /// The sentence says what is turned off, then which teacher set it when
+  /// the viewer's own course did and the app knows who they are (the managed
+  /// page lists the same names). Whoever's course refused, as the server
   /// says ([controlBy]): `you` reads "Messages ... are turned off." (outside
   /// the course naming where, inside ending at what is off, as the dashboard
   /// names the controls); `them` adds "for this person". A student in
@@ -88,6 +89,34 @@ class ProtectedRefusal {
   /// A control this client does not know reads as unavailable rather than
   /// the server's text.
   String message(L10n l10n, {required String? viewer}) {
+    final what = _what(l10n, viewer: viewer);
+    final teacher = _ownTeachers(viewer);
+    return teacher == null ? what : l10n.protectedRefusedSetBy(what, teacher);
+  }
+
+  /// The teachers of the course whose control refused the viewer: only when
+  /// the viewer's own course decided (not the other person's, whose teacher
+  /// the app cannot name), and the control is one a course decides with.
+  String? _ownTeachers(String? viewer) {
+    final parts = control.split('.');
+    if (!isDecision || parts.length != 2 || controlBy == 'them') return null;
+    final store = ProtectedCourseStatusStore.instance;
+    final status = store.statusOf(viewer);
+    if (status == null || status.managedBy.isEmpty) return null;
+    // The courses that turned this control off; when `/mine` did not say
+    // which, every course managing the account.
+    final deciding = status.courses
+        .where((c) => !c.isAdmin && c.allows(parts[0], parts[1]) == false)
+        .map((c) => c.roomId)
+        .toList();
+    final names = <String>{
+      for (final roomId in deciding.isEmpty ? status.managedBy : deciding)
+        if (store.teachersOf(roomId) case final String teachers) teachers,
+    };
+    return names.isEmpty ? null : names.join(', ');
+  }
+
+  String _what(L10n l10n, {required String? viewer}) {
     if (control == unavailable) return l10n.protectedUnavailable;
     final outsider = switch (controlBy) {
       'them' => true,

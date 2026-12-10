@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' hide Client;
@@ -169,11 +170,30 @@ extension ProtectedCoursesExtension on Client {
 
   /// Accepts or declines a Protected course's ask to manage the account.
   /// Declining takes the student out of the course.
-  Future<void> answerManagement(String roomId, {required bool accept}) =>
-      _courseManagement('POST', 'answer', {
-        'room_id': roomId,
-        'accept': accept,
-      });
+  ///
+  /// A decline removes the student from the course's rooms one after the
+  /// other before the server answers, so on a large course it can outlast the
+  /// SDK's 35 s request timeout. The server records the decline first and
+  /// skips rooms already left, so sending it again finishes the removal; a
+  /// timeout is therefore sent again, up to [declineAttempts] in all, rather
+  /// than left to the student to retry.
+  Future<void> answerManagement(String roomId, {required bool accept}) async {
+    final attempts = accept ? 1 : declineAttempts;
+    for (var attempt = 1; ; attempt++) {
+      try {
+        await _courseManagement('POST', 'answer', {
+          'room_id': roomId,
+          'accept': accept,
+        });
+        return;
+      } on TimeoutException {
+        if (attempt >= attempts) rethrow;
+      }
+    }
+  }
+
+  /// How many times a decline is sent before its timeout is reported.
+  static const int declineAttempts = 3;
 
   Future<void> markGraduationSeen(String roomId) =>
       _courseManagement('POST', 'graduation_seen', {'room_id': roomId});

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/routes/settings/protected_courses/managed_by_tiles.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:fluffychat/widgets/layouts/max_width_body.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -41,6 +42,10 @@ class SettingsSecurityView extends StatelessWidget {
               }
               return Column(
                 children: [
+                  // #Pangea
+                  // Nothing shows for an account no Protected course manages.
+                  const ManagedByTiles(),
+                  // Pangea#
                   ListTile(
                     title: Text(
                       L10n.of(context).privacy,

@@ -6609,27 +6609,27 @@
     },
     "protectedRefusedMessagesOutside": "Messages outside this course are turned off.",
     "@protectedRefusedMessagesOutside": {
-        "description": "Shown when a Protected course's teacher has turned off direct messages with people outside the course. The wording does not name the teacher: say what is turned off, not who turned it off."
+        "description": "Shown when a Protected course's teacher has turned off direct messages with people outside the course. The teacher who set it is named after it when the app knows them."
     },
     "protectedRefusedCallsOutside": "Calls outside this course are turned off.",
     "@protectedRefusedCallsOutside": {
-        "description": "Shown when a Protected course's teacher has turned off calls with people outside the course. The wording does not name the teacher: say what is turned off, not who turned it off."
+        "description": "Shown when a Protected course's teacher has turned off calls with people outside the course. The teacher who set it is named after it when the app knows them."
     },
     "protectedRefusedCoursesOutside": "Joining other courses is turned off.",
     "@protectedRefusedCoursesOutside": {
-        "description": "Shown when a Protected course's teacher has turned off joining other courses. The wording does not name the teacher: say what is turned off, not who turned it off."
+        "description": "Shown when a Protected course's teacher has turned off joining other courses. The teacher who set it is named after it when the app knows them."
     },
     "protectedRefusedMessages": "Messages are turned off.",
     "@protectedRefusedMessages": {
-        "description": "Shown when a Protected course's teacher has turned off direct messages between members of the course. The wording does not name the teacher: say what is turned off, not who turned it off."
+        "description": "Shown when a Protected course's teacher has turned off direct messages between members of the course. The teacher who set it is named after it when the app knows them."
     },
     "protectedRefusedCalls": "Calls are turned off.",
     "@protectedRefusedCalls": {
-        "description": "Shown when a Protected course's teacher has turned off calls between members of the course. The wording does not name the teacher: say what is turned off, not who turned it off."
+        "description": "Shown when a Protected course's teacher has turned off calls between members of the course. The teacher who set it is named after it when the app knows them."
     },
     "protectedRefusedCourseChats": "Course chats and sessions are turned off.",
     "@protectedRefusedCourseChats": {
-        "description": "Shown when a Protected course's teacher has turned off taking part in the course's chats and activity sessions (the dashboard's 'Course chats and sessions' control). The wording does not name the teacher: say what is turned off, not who turned it off."
+        "description": "Shown when a Protected course's teacher has turned off taking part in the course's chats and activity sessions (the dashboard's 'Course chats and sessions' control). The teacher who set it is named after it when the app knows them."
     },
     "courseChatsTurnedOff": "Course chats are turned off. They're locked until they are turned on again or you graduate.",
     "@courseChatsTurnedOff": {
@@ -6637,19 +6637,31 @@
     },
     "protectedRefusedTheirMessages": "Messages are turned off for this person.",
     "@protectedRefusedTheirMessages": {
-        "description": "Shown to someone who is not a managed student when the person they tried to message is a managed student whose teacher turned messages off. The wording does not name the teacher: say what is turned off, not who turned it off."
+        "description": "Shown to someone who is not a managed student when the person they tried to message is a managed student whose teacher turned messages off. It does not name the other person's teacher, whom the app cannot know."
     },
     "protectedRefusedTheirCalls": "Calls are turned off for this person.",
     "@protectedRefusedTheirCalls": {
-        "description": "Shown to someone who is not a managed student when the person they tried to call is a managed student whose teacher turned calls off. The wording does not name the teacher: say what is turned off, not who turned it off."
+        "description": "Shown to someone who is not a managed student when the person they tried to call is a managed student whose teacher turned calls off. It does not name the other person's teacher, whom the app cannot know."
     },
     "protectedRefusedTheirCourseChats": "Course chats and sessions are turned off for this person.",
     "@protectedRefusedTheirCourseChats": {
-        "description": "Shown when the other person is a managed student whose teacher turned off taking part in the course's chats and activity sessions (the dashboard's 'Course chats and sessions' control). The wording does not name the teacher: say what is turned off, not who turned it off."
+        "description": "Shown when the other person is a managed student whose teacher turned off taking part in the course's chats and activity sessions (the dashboard's 'Course chats and sessions' control). It does not name the other person's teacher, whom the app cannot know."
     },
     "protectedRefusedTheirCourses": "Joining other courses is turned off for this person.",
     "@protectedRefusedTheirCourses": {
-        "description": "Shown to someone who is not a managed student when a managed student's teacher refused joining them to another course. The wording does not name the teacher: say what is turned off, not who turned it off."
+        "description": "Shown to someone who is not a managed student when a managed student's teacher refused joining them to another course. It does not name the other person's teacher, whom the app cannot know."
+    },
+    "protectedRefusedSetBy": "{refusal} Set by {teacher}.",
+    "@protectedRefusedSetBy": {
+        "description": "Follows the sentence saying what a Protected course has turned off, naming the teacher (or teachers, comma separated) who set it, e.g. 'Messages are turned off. Set by Ms Lee.'",
+        "placeholders": {
+            "refusal": {
+                "type": "String"
+            },
+            "teacher": {
+                "type": "String"
+            }
+        }
     },
     "protectedUnavailable": "This isn't available right now, try again later.",
     "@protectedUnavailable": {
