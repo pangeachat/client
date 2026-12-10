@@ -82,6 +82,9 @@ extension ProtectedRoomControls on Room {
   /// two, as the server reads it.
   ProtectedRefusal? get mediaRefusal {
     final other = _pairOther;
+    // A room of two whose other person the client cannot name may be with
+    // the bot, support or an admin: not sure, so no refusal.
+    if (other == null && _isPair) return null;
     final control = mediaRefusedByControls(
       _ownStatus,
       other,
@@ -127,11 +130,14 @@ extension ProtectedRoomControls on Room {
 
   /// The other person in a room of this account and one other, joined or
   /// invited, whether or not a course owns it (controls.py `_dm_other`).
-  String? get _pairOther {
+  /// Whether this room's joined and invited members are two people.
+  bool get _isPair {
     final joined = summary.mJoinedMemberCount;
-    if (joined == null || joined + (summary.mInvitedMemberCount ?? 0) != 2) {
-      return null;
-    }
+    return joined != null && joined + (summary.mInvitedMemberCount ?? 0) == 2;
+  }
+
+  String? get _pairOther {
+    if (!_isPair) return null;
     final marked = directChatMatrixID;
     if (marked != null) return marked;
     final me = client.userID;

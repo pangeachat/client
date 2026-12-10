@@ -247,5 +247,16 @@ void main() {
     expect(refusal?.control, 'media');
     expect(refusal?.controlBy, 'you');
     expect(await settled(() => dm.mediaRefusal), isNull);
+    // A room of two whose other person is not known: not sure, nothing hidden.
+    final unknown = Room(
+      id: '!unknown:fakeServer.notExisting',
+      client: client,
+      summary: RoomSummary.fromJson({
+        'm.joined_member_count': 2,
+        'm.invited_member_count': 0,
+      }),
+    );
+    client.rooms.add(unknown);
+    expect(await settled(() => unknown.mediaRefusal), isNull);
   });
 }
