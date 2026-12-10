@@ -57,7 +57,13 @@ extension ProtectedRoomControls on Room {
     final other = _directOther;
     if (other != null) return _withPerson(other, ProtectedControls.dms);
     final control = roomRefusedByControls(_ownStatus, id, protectedOwners);
-    return control == null ? null : ProtectedRefusal(control, controlBy: 'you');
+    return control == null
+        ? null
+        : ProtectedRefusal(
+            control,
+            controlBy: 'you',
+            courseIds: protectedOwners,
+          );
   }
 
   /// Whether a call in this direct message is refused: a call needs both the
@@ -70,7 +76,11 @@ extension ProtectedRoomControls on Room {
       final control = roomRefusedByControls(_ownStatus, id, protectedOwners);
       return control == null
           ? null
-          : ProtectedRefusal(control, controlBy: 'you');
+          : ProtectedRefusal(
+              control,
+              controlBy: 'you',
+              courseIds: protectedOwners,
+            );
     }
     return _withPerson(other, ProtectedControls.dms) ??
         _withPerson(other, ProtectedControls.calls);
@@ -86,7 +96,9 @@ extension ProtectedRoomControls on Room {
         ? {id}
         : const <String>{};
     final control = roomRefusedByControls(_ownStatus, childId, owners);
-    return control == null ? null : ProtectedRefusal(control, controlBy: 'you');
+    return control == null
+        ? null
+        : ProtectedRefusal(control, controlBy: 'you', courseIds: owners);
   }
 
   /// Whether starting or joining a session with other people in this course

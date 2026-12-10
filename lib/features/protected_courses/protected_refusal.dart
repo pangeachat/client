@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
+import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 
 /// An action a Protected course's controls refused: an `M_FORBIDDEN` that
@@ -42,7 +43,16 @@ class ProtectedRefusal {
   /// `them` (the other person). Null when the server did not say.
   final String? controlBy;
 
-  const ProtectedRefusal(this.control, {this.controlBy});
+  /// The courses that own the room the action was in, when the client knows
+  /// them: an `in_course` control is one course's, so only its owner's
+  /// teachers can be named for it.
+  final Set<String> courseIds;
+
+  const ProtectedRefusal(
+    this.control, {
+    this.controlBy,
+    this.courseIds = const {},
+  });
 
   /// A Synapse module route answered outside the SDK: its body as the
   /// [MatrixException] the rest of the app reads refusals from, when it is a
@@ -103,14 +113,24 @@ class ProtectedRefusal {
     final store = ProtectedCourseStatusStore.instance;
     final status = store.statusOf(viewer);
     if (status == null || status.managedBy.isEmpty) return null;
-    // The courses that turned this control off; when `/mine` did not say
-    // which, every course managing the account.
+    // An outside control is the strictest of the managing courses', so each
+    // course that turned it off is named. An in-course control is the room's
+    // own course's: only that course's teachers, and none when the client
+    // does not know which course the action was in.
+    final inCourse = parts[0] == ProtectedControls.inCourse;
+    if (inCourse && courseIds.isEmpty) return null;
     final deciding = status.courses
-        .where((c) => !c.isAdmin && c.allows(parts[0], parts[1]) == false)
+        .where(
+          (c) =>
+              !c.isAdmin &&
+              c.allows(parts[0], parts[1]) == false &&
+              (!inCourse || courseIds.contains(c.roomId)),
+        )
         .map((c) => c.roomId)
         .toList();
+    if (deciding.isEmpty) return null;
     final names = <String>{
-      for (final roomId in deciding.isEmpty ? status.managedBy : deciding)
+      for (final roomId in deciding)
         if (store.teachersOf(roomId) case final String teachers) teachers,
     };
     return names.isEmpty ? null : names.join(', ');
