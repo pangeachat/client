@@ -11,6 +11,9 @@ class SettingsTokenParam extends TokenParam {
   /// it; the managing course's room id rides this token's field (managed-accounts.instructions.md).
   static const String managedPage = 'security/managed';
 
+  /// What the Managed by page was called before it moved under Security.
+  static const String _legacyManagedPage = 'managed';
+
   final String subpage;
   final String? planId;
 
@@ -56,7 +59,12 @@ class SettingsTokenParam extends TokenParam {
     final chunks = TokenFields.split(param);
     for (final page in const [_selectedPage, discountPage, managedPage]) {
       // The page name is the whole first chunk: `managed-foo` is not `managed`.
-      if (chunks.first != page) continue;
+      // The page shipped as `managed` before it moved under Security, so old
+      // links and history entries still open it.
+      if (chunks.first != page &&
+          !(page == managedPage && chunks.first == _legacyManagedPage)) {
+        continue;
+      }
       final field = chunks.length < 2 ? null : TokenFields.decode(chunks[1]);
       return SettingsTokenParam(
         subpage: page,

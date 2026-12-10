@@ -193,6 +193,13 @@ void main() {
       expect((tokens.single.param as SettingsTokenParam).promoCode, 'a.b c');
     });
 
+    test('the legacy managed token opens the Managed by page', () {
+      final param = SettingsTokenParam.parse('managed.x');
+      expect(param.subpage, SettingsTokenParam.managedPage);
+      expect(param.roomId, 'x');
+      expect(param.build(), startsWith('security/managed'));
+    });
+
     test('a page name matches only exactly, not by prefix', () {
       final param = SettingsTokenParam.parse('security/managed-foo.x');
       expect(param.subpage, 'security/managed-foo.x');
