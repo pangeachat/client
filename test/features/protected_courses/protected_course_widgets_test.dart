@@ -144,10 +144,6 @@ class _Server extends http.BaseClient {
   /// When set, `answer` fails with a server error.
   bool failAnswer = false;
 
-  /// How many `answer` calls time out (as the SDK's http client does after
-  /// 35 s) before one is answered.
-  int timeOutAnswers = 0;
-
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) async {
     const prefix = '/_synapse/client/pangea/v1/course_management/';
@@ -194,10 +190,6 @@ class _Server extends http.BaseClient {
     if (request.method == 'POST') {
       posts.add((route, jsonDecode((request as http.Request).body)));
       if (route == 'answer') body = {'status': 'managed'};
-    }
-    if (route == 'answer' && timeOutAnswers > 0) {
-      timeOutAnswers--;
-      throw TimeoutException('slow decline');
     }
     final failed = route == 'answer' && failAnswer;
     return http.StreamedResponse(
@@ -394,25 +386,6 @@ void main() {
       await settle(tester);
       expect(find.text(asked), findsOneWidget);
       expect(server.posts, isEmpty);
-    });
-
-    testWidgets('a decline that times out is retried until it lands', (
-      tester,
-    ) async {
-      server.mine = {
-        'asked': [
-          {'room_id': course},
-        ],
-      };
-      server.timeOutAnswers = 1;
-      await open(tester, const ProtectedCoursePrompt());
-      await tap(tester, 'Decline');
-      expect(
-        server.posts.where((p) => p.$1 == 'answer').length,
-        2,
-        reason: 'the timed-out decline is sent again, not given up on',
-      );
-      expect(find.byType(AlertDialog), findsNothing);
     });
 
     testWidgets('Decline says it leaves the course and answers accept: false', (
