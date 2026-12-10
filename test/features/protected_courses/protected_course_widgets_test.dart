@@ -1620,6 +1620,74 @@ void main() {
     );
   });
 
+  testWidgets(
+    'a server in-course refusal names the teacher of the rooms course',
+    (tester) async {
+      void addTeacher(String roomId, String userId, String name) {
+        final room = client.getRoomById(roomId)!;
+        room.setState(
+          Event(
+            type: EventTypes.RoomMember,
+            content: {'membership': 'join', 'displayname': name},
+            stateKey: userId,
+            senderId: userId,
+            eventId: '\$m$userId',
+            originServerTs: DateTime.now(),
+            room: room,
+          ),
+        );
+        room.setState(
+          Event(
+            type: EventTypes.RoomPowerLevels,
+            content: {
+              'users': {userId: 100},
+            },
+            stateKey: '',
+            senderId: userId,
+            eventId: '\$pl$userId',
+            originServerTs: DateTime.now(),
+            room: room,
+          ),
+        );
+      }
+
+      addTeacher(course, '@lee:fakeServer.notExisting', 'Ms Lee');
+      addTeacher(adminCourse, '@ortiz:fakeServer.notExisting', 'Mr Ortiz');
+      Map<String, Object?> managing(String roomId) => {
+        'room_id': roomId,
+        'admin': false,
+        'management': {
+          'in_course': {'dms': false},
+        },
+      };
+      server.mine = {
+        'courses': [managing(course), managing(adminCourse)],
+      };
+      late BuildContext context;
+      await open(
+        tester,
+        Builder(
+          builder: (c) {
+            context = c;
+            return const SizedBox();
+          },
+        ),
+      );
+      await tester.runAsync(
+        () => ProtectedCourseStatusStore.instance.refresh(client),
+      );
+      // The server's own M_FORBIDDEN, read with the course that owns the room.
+      String say(Set<String> owners) => ProtectedRefusal.fromError(
+        _refusal('in_course.dms'),
+        courseIds: owners,
+      )!.message(L10n.of(context), viewer: client.userID);
+      expect(say({course}), 'Messages are turned off. Set by Ms Lee.');
+      expect(say({adminCourse}), 'Messages are turned off. Set by Mr Ortiz.');
+      // No room context: unnamed rather than the wrong teacher.
+      expect(say({}), 'Messages are turned off.');
+    },
+  );
+
   testWidgets('an in-course refusal names only the teacher of its own course', (
     tester,
   ) async {

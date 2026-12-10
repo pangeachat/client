@@ -53,6 +53,7 @@ import 'package:fluffychat/features/overlay/overlay_display_details.dart';
 import 'package:fluffychat/features/overlay/overlay_position.dart';
 import 'package:fluffychat/features/overlay/transparent_backdrop.dart';
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
+import 'package:fluffychat/features/protected_courses/room_controls.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/subscription/widgets/paywall_card.dart';
 import 'package:fluffychat/features/tutorials/chat_tutorial_trigger.dart';
@@ -1824,7 +1825,10 @@ class ChatController extends State<ChatPageWithRoom>
             }
             return;
           }
-          final protectedRefusal = ProtectedRefusal.fromError(err);
+          final protectedRefusal = ProtectedRefusal.fromError(
+            err,
+            courseIds: room.protectedOwners,
+          );
           if (protectedRefusal != null) {
             ErrorHandler.logError(
               e: err,

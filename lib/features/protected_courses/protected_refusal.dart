@@ -75,14 +75,23 @@ class ProtectedRefusal {
     }
   }
 
-  static ProtectedRefusal? fromError(Object? error) {
+  /// [courseIds] are the courses owning the room the action was in, when the
+  /// caller has it, so an in-course refusal can name its course's teachers.
+  static ProtectedRefusal? fromError(
+    Object? error, {
+    Set<String> courseIds = const {},
+  }) {
     if (error is! MatrixException || error.error != MatrixError.M_FORBIDDEN) {
       return null;
     }
     final control = error.raw[controlField];
     if (control is! String) return null;
     final by = error.raw[controlByField];
-    return ProtectedRefusal(control, controlBy: by is String ? by : null);
+    return ProtectedRefusal(
+      control,
+      controlBy: by is String ? by : null,
+      courseIds: courseIds,
+    );
   }
 
   /// The refusal in the app language, for the account [viewer] that met it.
