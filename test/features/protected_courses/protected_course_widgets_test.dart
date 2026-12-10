@@ -203,11 +203,13 @@ class _Server extends http.BaseClient {
   }
 }
 
-MatrixException _refusal(String control) => MatrixException.fromJson({
-  'errcode': 'M_FORBIDDEN',
-  'error': 'Invites have been disabled on this server',
-  'org.pangea.control': control,
-});
+MatrixException _refusal(String control, {String? by}) =>
+    MatrixException.fromJson({
+      'errcode': 'M_FORBIDDEN',
+      'error': 'Invites have been disabled on this server',
+      'org.pangea.control': control,
+      'org.pangea.control_by': ?by,
+    });
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -1613,7 +1615,7 @@ void main() {
         () => ProtectedCourseStatusStore.instance.refresh(client),
       );
       expect(
-        _refusal('outside.dms').toLocalizedString(context),
+        _refusal('outside.dms', by: 'you').toLocalizedString(context),
         'Messages outside this course are turned off. Set by Ms Lee.',
       );
     },
@@ -1675,13 +1677,22 @@ void main() {
     );
     // The server's own M_FORBIDDEN, read with the course that owns the room.
     String say(Set<String> owners) => ProtectedRefusal.fromError(
-      _refusal('in_course.dms'),
+      _refusal('in_course.dms', by: 'you'),
       courseIds: owners,
     )!.message(L10n.of(context), viewer: client.userID);
     expect(say({course}), 'Messages are turned off. Set by Ms Lee.');
     expect(say({adminCourse}), 'Messages are turned off. Set by Mr Ortiz.');
     // No room context: unnamed rather than the wrong teacher.
     expect(say({}), 'Messages are turned off.');
+    // A refusal that does not say it is the viewer's own course's (control_by
+    // missing, or the other person's) never names the viewer's teacher.
+    for (final by in [null, 'them']) {
+      final other = ProtectedRefusal.fromError(
+        _refusal('in_course.dms', by: by),
+        courseIds: {course},
+      )!.message(L10n.of(context), viewer: client.userID);
+      expect(other, isNot(contains('Set by')));
+    }
   });
 
   testWidgets('an in-course refusal names only the teacher of its own course', (

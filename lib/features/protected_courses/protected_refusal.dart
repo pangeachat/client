@@ -118,7 +118,7 @@ class ProtectedRefusal {
   /// the app cannot name), and the control is one a course decides with.
   String? _ownSetters(String? viewer) {
     final parts = control.split('.');
-    if (!isDecision || parts.length != 2 || controlBy == 'them') return null;
+    if (!isDecision || parts.length != 2 || controlBy != 'you') return null;
     final store = ProtectedCourseStatusStore.instance;
     final status = store.statusOf(viewer);
     if (status == null || status.managedBy.isEmpty) return null;
