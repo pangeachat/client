@@ -12,6 +12,7 @@ import 'package:fluffychat/features/instructions/instructions_inline_tooltip.dar
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/token_params/room_subpage_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -278,12 +279,17 @@ class _CourseCardBody extends StatelessWidget {
       padding: EdgeInsets.only(
         bottom: FluffyThemes.isColumnMode(context) ? 12.0 : 4.0,
       ),
-      child: CourseOverview(
-        controller: controller,
-        room: room,
-        moreButtons: courseSettingsButtons(context, controller, room),
-        onInvite: controller.openInvite,
-        initialSection: controller.widget.activeTab,
+      // Rebuilt when the managed status arrives or changes: Leave depends on
+      // it (Room.offersLeave).
+      child: ListenableBuilder(
+        listenable: ProtectedCourseStatusStore.instance,
+        builder: (context, _) => CourseOverview(
+          controller: controller,
+          room: room,
+          moreButtons: courseSettingsButtons(context, controller, room),
+          onInvite: controller.openInvite,
+          initialSection: controller.widget.activeTab,
+        ),
       ),
     );
   }
@@ -407,8 +413,11 @@ class _CourseSectionSubpage extends StatelessWidget {
           client: room.client,
         ),
         SpaceSettingsTabs.more => SingleChildScrollView(
-          child: CourseSettingsButtonList(
-            buttons: courseSettingsButtons(context, controller, room),
+          child: ListenableBuilder(
+            listenable: ProtectedCourseStatusStore.instance,
+            builder: (context, _) => CourseSettingsButtonList(
+              buttons: courseSettingsButtons(context, controller, room),
+            ),
           ),
         ),
         _ => SingleChildScrollView(
