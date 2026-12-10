@@ -74,8 +74,8 @@ class ProtectedCourseStatusStore extends ChangeNotifier {
   }
 
   /// Names the teachers of every course in [status] from the members the
-  /// client has, then asks for the full list where that gave none, since a
-  /// course's member list is often not loaded. Best effort: a course whose
+  /// client has, then asks for the full list and replaces them with it, since
+  /// a course's member list is often only partly loaded. Best effort: a course whose
   /// teachers cannot be read is simply not named.
   void _nameTeachers(Client client, ProtectedCourseStatus status) {
     for (final course in status.courses.where((c) => !c.isAdmin)) {
@@ -84,10 +84,9 @@ class ProtectedCourseStatusStore extends ChangeNotifier {
       final lookup = _lookups[course.roomId] =
           (_lookups[course.roomId] ?? 0) + 1;
       final local = _names(room.nonBotRoomAdminsLocal);
-      if (local.isNotEmpty) {
-        _teachers[course.roomId] = local;
-        continue;
-      }
+      // What is loaded is used at once, but a lazily loaded member list can
+      // hold only some of the teachers, so the full list always follows.
+      if (local.isNotEmpty) _teachers[course.roomId] = local;
       room.nonBotRoomAdmins.then<void>(
         (admins) {
           // A successful read that finds no teacher drops the old name: a
