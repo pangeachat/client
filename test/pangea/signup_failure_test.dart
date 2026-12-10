@@ -1,11 +1,15 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/home/signup/signup.dart';
 import 'package:fluffychat/routes/home/signup/signup_failure.dart';
+import 'get_test_client.dart';
 
 /// Covers #8370. Email signup sent three ordinary outcomes to Sentry as errors
 /// — a taken username, a homeserver rate limit, and a cancelled UIA request —
@@ -209,4 +213,60 @@ void main() {
       expect(find.byType(AlertDialog), findsNothing);
     });
   });
+
+  // client#10023: the account exists by the time its first name is saved.
+  group('saveSignupDisplayName', () {
+    Future<Client> clientAnswering(
+      int status,
+      Map<String, Object?> body,
+    ) async {
+      final client = await getTestClient(
+        name: 'signup_name_$status',
+        httpClient: _DisplaynameApi(status, body),
+      );
+      addTearDown(client.dispose);
+      return client;
+    }
+
+    test('a refused name does not fail sign-up', () async {
+      final client = await clientAnswering(403, {
+        'errcode': 'M_FORBIDDEN',
+        'error': 'An automatic filter does not allow this name.',
+        'chat.pangea.moderation.rule': 'name_not_allowed',
+        'chat.pangea.moderation.automated': true,
+      });
+      await saveSignupDisplayName(client, 'Refused Name');
+    });
+
+    test('any other failure still fails sign-up', () async {
+      final client = await clientAnswering(500, {
+        'errcode': 'M_UNKNOWN',
+        'error': 'failed',
+      });
+      await expectLater(
+        saveSignupDisplayName(client, 'Some Name'),
+        throwsException,
+      );
+    });
+  });
+}
+
+/// Answers the displayname PUT with [status] and [body]; everything else as
+/// the fake homeserver does.
+class _DisplaynameApi extends FakeMatrixApi {
+  _DisplaynameApi(this.status, this.body);
+
+  final int status;
+  final Map<String, Object?> body;
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    if (request.method == 'PUT' && request.url.path.endsWith('/displayname')) {
+      return http.StreamedResponse(
+        Stream.value(utf8.encode(jsonEncode(body))),
+        status,
+      );
+    }
+    return super.send(request);
+  }
 }

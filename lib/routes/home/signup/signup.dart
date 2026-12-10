@@ -244,14 +244,7 @@ class SignupPageController extends State<SignupPage> {
     GoogleAnalytics.signUp("pangea");
 
     if (displayname != localPart && client.userID != null) {
-      try {
-        await client.setOwnDisplayName(displayname);
-      } catch (e) {
-        if (ModerationRefusal.fromError(e) == null) rethrow;
-        // silent-ok: the account exists and keeps its username as its name;
-        // onboarding's profile page, next, asks for a name and shows why a
-        // refused one is refused.
-      }
+      await saveSignupDisplayName(client, displayname);
     }
   }
 
@@ -307,4 +300,21 @@ class SignupPageController extends State<SignupPage> {
   @override
   Widget build(BuildContext context) =>
       widget.withEmail ? SignupWithEmailView(this) : SignupPageView(this);
+}
+
+/// Saves the name typed at sign-up as the new account's first display name.
+/// The account already exists, so a name the server's name checks refuse must
+/// not fail sign-up: the account keeps its username as its name, and the
+/// onboarding profile page that follows starts from that username, where the
+/// person can choose another (a refused one is explained there). Any other
+/// failure propagates as before.
+@visibleForTesting
+Future<void> saveSignupDisplayName(Client client, String displayName) async {
+  try {
+    await client.setOwnDisplayName(displayName);
+  } catch (e) {
+    if (ModerationRefusal.fromError(e) == null) rethrow;
+    // silent-ok: the server refused the name; the username stays the name,
+    // and the onboarding profile page, next, lets the person choose another.
+  }
 }
