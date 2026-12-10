@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-09 14:46:49.762831",
+    "@@last_modified": "2026-12-10 12:07:02.339889",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10846,5 +10846,6 @@
     "allGoalsCompletedHint": "すべての目標を達成しました。チャットが終了したらここをクリックしてください。",
     "allGoalsCompletedHintTouch": "すべての目標を達成しました。チャットが終了したらここをタップしてください。",
     "allQuestionsAnsweredHint": "すべての質問に回答しました。チャットが終了したらここをクリックしてください。",
-    "allQuestionsAnsweredHintTouch": "すべての質問に回答しました。チャットが終了したらここをタップしてください。"
+    "allQuestionsAnsweredHintTouch": "すべての質問に回答しました。チャットが終了したらここをタップしてください。",
+    "protectedRefusedSetBy": "{refusal} {teacher}によって設定されました。"
 }

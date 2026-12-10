@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-09 14:46:48.722333",
+    "@@last_modified": "2026-12-10 12:07:04.468897",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2621,5 +2621,6 @@
     "allGoalsCompletedHint": "सबै लक्ष्यहरू पूरा भए। च्याट गरिसकेपछि यहाँ क्लिक गर्नुहोस्।",
     "allGoalsCompletedHintTouch": "सबै लक्ष्यहरू पूरा भए। च्याट गरिसकेपछि यहाँ ट्याप गर्नुहोस्।",
     "allQuestionsAnsweredHint": "सबै प्रश्नहरूको जवाफ दिइयो। च्याट गरिसकेपछि यहाँ क्लिक गर्नुहोस्।",
-    "allQuestionsAnsweredHintTouch": "सबै प्रश्नहरूको जवाफ दिइयो। च्याट गरिसकेपछि यहाँ ट्याप गर्नुहोस्।"
+    "allQuestionsAnsweredHintTouch": "सबै प्रश्नहरूको जवाफ दिइयो। च्याट गरिसकेपछि यहाँ ट्याप गर्नुहोस्।",
+    "protectedRefusedSetBy": "{refusal} {teacher} द्वारा सेट गरियो।"
 }

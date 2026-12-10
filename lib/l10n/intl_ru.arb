@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-09 14:46:50.312708",
+    "@@last_modified": "2026-12-10 12:07:05.989009",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11052,5 +11052,6 @@
     "allGoalsCompletedHint": "Все цели выполнены. Нажмите здесь, когда закончите чат.",
     "allGoalsCompletedHintTouch": "Все цели выполнены. Нажмите здесь, когда закончите чат.",
     "allQuestionsAnsweredHint": "На все вопросы даны ответы. Нажмите здесь, когда закончите чат.",
-    "allQuestionsAnsweredHintTouch": "На все вопросы даны ответы. Нажмите здесь, когда закончите чат."
+    "allQuestionsAnsweredHintTouch": "На все вопросы даны ответы. Нажмите здесь, когда закончите чат.",
+    "protectedRefusedSetBy": "{refusal} Установлено {teacher}."
 }

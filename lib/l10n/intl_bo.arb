@@ -2897,7 +2897,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-09 14:46:41.271663",
+    "@@last_modified": "2026-12-10 12:06:59.430864",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9692,5 +9692,6 @@
     "allGoalsCompletedHint": "དམིགས་ཡུལ་ཚང་མ་ལེགས་འགྲུབ་བྱུང་། ཁ་བརྡ་ཚར་དུས་འདིར་མནོན།",
     "allGoalsCompletedHintTouch": "དམིགས་ཡུལ་ཚང་མ་ལེགས་འགྲུབ་བྱུང་། ཁ་བརྡ་ཚར་དུས་འདིར་རེག",
     "allQuestionsAnsweredHint": "དྲི་བ་ཚང་མར་ལན་བཏབ། ཁ་བརྡ་ཚར་དུས་འདིར་མནོན།",
-    "allQuestionsAnsweredHintTouch": "དྲི་བ་ཚང་མར་ལན་བཏབ། ཁ་བརྡ་ཚར་དུས་འདིར་རེག"
+    "allQuestionsAnsweredHintTouch": "དྲི་བ་ཚང་མར་ལན་བཏབ། ཁ་བརྡ་ཚར་དུས་འདིར་རེག",
+    "protectedRefusedSetBy": "{refusal} {teacher} གྱིས་བཀོད་སྒྲིག་བྱས་པ་རེད།"
 }

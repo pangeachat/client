@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-09 14:46:41.803716",
+    "@@last_modified": "2026-12-10 12:06:59.975712",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10067,5 +10067,6 @@
     "allGoalsCompletedHint": "Alle Ziele erreicht. Klicken Sie hier, wenn Sie mit dem Chatten fertig sind.",
     "allGoalsCompletedHintTouch": "Alle Ziele erreicht. Tippen Sie hier, wenn Sie mit dem Chatten fertig sind.",
     "allQuestionsAnsweredHint": "Alle Fragen beantwortet. Klicken Sie hier, wenn Sie mit dem Chatten fertig sind.",
-    "allQuestionsAnsweredHintTouch": "Alle Fragen beantwortet. Tippen Sie hier, wenn Sie mit dem Chatten fertig sind."
+    "allQuestionsAnsweredHintTouch": "Alle Fragen beantwortet. Tippen Sie hier, wenn Sie mit dem Chatten fertig sind.",
+    "protectedRefusedSetBy": "{refusal} Festgelegt von {teacher}."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-09 14:46:49.532971",
+    "@@last_modified": "2026-12-10 12:07:05.178118",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10165,5 +10165,6 @@
     "allGoalsCompletedHint": "Wszystkie cele osiągnięte. Kliknij tutaj, gdy skończysz czatować.",
     "allGoalsCompletedHintTouch": "Wszystkie cele osiągnięte. Dotknij tutaj, gdy skończysz czatować.",
     "allQuestionsAnsweredHint": "Wszystkie pytania odpowiedziane. Kliknij tutaj, gdy skończysz czatować.",
-    "allQuestionsAnsweredHintTouch": "Wszystkie pytania odpowiedziane. Dotknij tutaj, gdy skończysz czatować."
+    "allQuestionsAnsweredHintTouch": "Wszystkie pytania odpowiedziane. Dotknij tutaj, gdy skończysz czatować.",
+    "protectedRefusedSetBy": "{refusal} Ustawione przez {teacher}."
 }

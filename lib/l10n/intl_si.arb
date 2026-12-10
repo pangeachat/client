@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-09 14:46:50.733599",
+    "@@last_modified": "2026-12-10 12:07:05.972530",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2621,5 +2621,6 @@
     "allGoalsCompletedHint": "සියලු ඉලක්ක සම්පූර්ණයි. කතාබස් කිරීම අවසන් වූ විට මෙතන ක්ලික් කරන්න.",
     "allGoalsCompletedHintTouch": "සියලු ඉලක්ක සම්පූර්ණයි. කතාබස් කිරීම අවසන් වූ විට මෙතන තට්ටු කරන්න.",
     "allQuestionsAnsweredHint": "සියලු ප්‍රශ්නවලට පිළිතුරු දී ඇත. කතාබස් කිරීම අවසන් වූ විට මෙතන ක්ලික් කරන්න.",
-    "allQuestionsAnsweredHintTouch": "සියලු ප්‍රශ්නවලට පිළිතුරු දී ඇත. කතාබස් කිරීම අවසන් වූ විට මෙතන තට්ටු කරන්න."
+    "allQuestionsAnsweredHintTouch": "සියලු ප්‍රශ්නවලට පිළිතුරු දී ඇත. කතාබස් කිරීම අවසන් වූ විට මෙතන තට්ටු කරන්න.",
+    "protectedRefusedSetBy": "{teacher} විසින් {refusal} සකසා ඇත."
 }

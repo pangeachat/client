@@ -2857,7 +2857,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-09 14:46:52.720423",
+    "@@last_modified": "2026-12-10 12:07:07.908832",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10084,5 +10084,6 @@
     "allGoalsCompletedHint": "Barcha maqsadlar bajarildi. Suhbatni tugatganingizda shu yerni bosing.",
     "allGoalsCompletedHintTouch": "Barcha maqsadlar bajarildi. Suhbatni tugatganingizda shu yerni bosing.",
     "allQuestionsAnsweredHint": "Barcha savollarga javob berildi. Suhbatni tugatganingizda shu yerni bosing.",
-    "allQuestionsAnsweredHintTouch": "Barcha savollarga javob berildi. Suhbatni tugatganingizda shu yerni bosing."
+    "allQuestionsAnsweredHintTouch": "Barcha savollarga javob berildi. Suhbatni tugatganingizda shu yerni bosing.",
+    "protectedRefusedSetBy": "{refusal} {teacher} tomonidan oʻrnatilgan."
 }

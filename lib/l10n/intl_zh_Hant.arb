@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 14:46:53.119980",
+    "@@last_modified": "2026-12-10 12:07:08.578523",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10186,5 +10186,6 @@
     "allGoalsCompletedHint": "所有目標已完成。聊天結束後請點擊這裡。",
     "allGoalsCompletedHintTouch": "所有目標已完成。聊天結束後請點擊這裡。",
     "allQuestionsAnsweredHint": "所有問題已回答。聊天結束後請點擊這裡。",
-    "allQuestionsAnsweredHintTouch": "所有問題已回答。聊天結束後請點擊這裡。"
+    "allQuestionsAnsweredHintTouch": "所有問題已回答。聊天結束後請點擊這裡。",
+    "protectedRefusedSetBy": "{refusal} 由 {teacher} 設定。"
 }

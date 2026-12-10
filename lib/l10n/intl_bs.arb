@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-09 14:46:41.020941",
+    "@@last_modified": "2026-12-10 12:06:59.347167",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2621,5 +2621,6 @@
     "allGoalsCompletedHint": "Svi ciljevi ispunjeni. Kliknite ovdje kada završite s razgovorom.",
     "allGoalsCompletedHintTouch": "Svi ciljevi ispunjeni. Dodirnite ovdje kada završite s razgovorom.",
     "allQuestionsAnsweredHint": "Sva pitanja odgovorena. Kliknite ovdje kada završite s razgovorom.",
-    "allQuestionsAnsweredHintTouch": "Sva pitanja odgovorena. Dodirnite ovdje kada završite s razgovorom."
+    "allQuestionsAnsweredHintTouch": "Sva pitanja odgovorena. Dodirnite ovdje kada završite s razgovorom.",
+    "protectedRefusedSetBy": "{refusal} Postavio/la {teacher}."
 }

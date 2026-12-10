@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 14:46:45.328229",
+    "@@last_modified": "2026-12-10 12:07:01.842539",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10153,5 +10153,6 @@
     "allGoalsCompletedHint": "Semua tujuan selesai. Klik di sini setelah Anda selesai mengobrol.",
     "allGoalsCompletedHintTouch": "Semua tujuan selesai. Ketuk di sini setelah Anda selesai mengobrol.",
     "allQuestionsAnsweredHint": "Semua pertanyaan terjawab. Klik di sini setelah Anda selesai mengobrol.",
-    "allQuestionsAnsweredHintTouch": "Semua pertanyaan terjawab. Ketuk di sini setelah Anda selesai mengobrol."
+    "allQuestionsAnsweredHintTouch": "Semua pertanyaan terjawab. Ketuk di sini setelah Anda selesai mengobrol.",
+    "protectedRefusedSetBy": "{refusal} Ditetapkan oleh {teacher}."
 }

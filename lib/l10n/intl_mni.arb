@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-09 14:46:48.483428",
+    "@@last_modified": "2026-12-10 12:07:04.161248",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2621,5 +2621,6 @@
     "allGoalsCompletedHint": "ꯂꯛꯁꯛ ꯈꯨꯗꯤꯡꯃꯛ ꯃꯄꯨꯡ ꯐꯥꯔꯦ꯫ ꯅꯈꯣꯌꯅ ꯋꯥꯔꯤ ꯁꯥꯕ ꯂꯣꯏꯔꯕꯗ ꯃꯈꯥꯗ ꯄꯤꯔꯤꯕꯁꯤ ꯀ꯭ꯂꯤꯛ ꯇꯧꯕꯤꯌꯨ",
     "allGoalsCompletedHintTouch": "ꯂꯛꯁꯛ ꯈꯨꯗꯤꯡꯃꯛ ꯃꯄꯨꯡ ꯐꯥꯔꯦ꯫ ꯅꯈꯣꯌꯅ ꯋꯥꯔꯤ ꯁꯥꯕ ꯂꯣꯏꯔꯕꯗ ꯃꯈꯥꯗ ꯄꯤꯔꯤꯕꯁꯤ ꯇꯦꯞ ꯇꯧꯕꯤꯌꯨ",
     "allQuestionsAnsweredHint": "ꯍꯪꯂꯤꯕ ꯋꯥꯍꯪ ꯈꯨꯗꯤꯡꯃꯛꯀꯤ ꯈꯨꯃꯟ ꯄꯤꯔꯦ꯫ ꯅꯈꯣꯌꯅ ꯋꯥꯔꯤ ꯁꯥꯕ ꯂꯣꯏꯔꯕꯗ ꯃꯈꯥꯗ ꯄꯤꯔꯤꯕꯁꯤ ꯀ꯭ꯂꯤꯛ ꯇꯧꯕꯤꯌꯨ",
-    "allQuestionsAnsweredHintTouch": "ꯍꯪꯂꯤꯕ ꯋꯥꯍꯪ ꯈꯨꯗꯤꯡꯃꯛꯀꯤ ꯈꯨꯃꯟ ꯄꯤꯔꯦ꯫ ꯅꯈꯣꯌꯅ ꯋꯥꯔꯤ ꯁꯥꯕ ꯂꯣꯏꯔꯕꯗ ꯃꯈꯥꯗ ꯄꯤꯔꯤꯕꯁꯤ ꯇꯦꯞ ꯇꯧꯕꯤꯌꯨ"
+    "allQuestionsAnsweredHintTouch": "ꯍꯪꯂꯤꯕ ꯋꯥꯍꯪ ꯈꯨꯗꯤꯡꯃꯛꯀꯤ ꯈꯨꯃꯟ ꯄꯤꯔꯦ꯫ ꯅꯈꯣꯌꯅ ꯋꯥꯔꯤ ꯁꯥꯕ ꯂꯣꯏꯔꯕꯗ ꯃꯈꯥꯗ ꯄꯤꯔꯤꯕꯁꯤ ꯇꯦꯞ ꯇꯧꯕꯤꯌꯨ",
+    "protectedRefusedSetBy": "{refusal} {teacher} ना थम्बा।"
 }

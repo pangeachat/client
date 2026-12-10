@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-09 14:46:43.246396",
+    "@@last_modified": "2026-12-10 12:07:01.086336",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2621,5 +2621,6 @@
     "allGoalsCompletedHint": "Na h-amasan uile deiseil. Briog an-seo nuair a bhios tu deiseil a’ còmhradh.",
     "allGoalsCompletedHintTouch": "Na h-amasan uile deiseil. Tap an-seo nuair a bhios tu deiseil a’ còmhradh.",
     "allQuestionsAnsweredHint": "Na ceistean uile freagairte. Briog an-seo nuair a bhios tu deiseil a’ còmhradh.",
-    "allQuestionsAnsweredHintTouch": "Na ceistean uile freagairte. Tap an-seo nuair a bhios tu deiseil a’ còmhradh."
+    "allQuestionsAnsweredHintTouch": "Na ceistean uile freagairte. Tap an-seo nuair a bhios tu deiseil a’ còmhradh.",
+    "protectedRefusedSetBy": "{refusal} Suidhichte le {teacher}."
 }

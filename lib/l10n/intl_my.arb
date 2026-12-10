@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-09 14:46:48.845453",
+    "@@last_modified": "2026-12-10 12:07:04.483775",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -2621,5 +2621,6 @@
     "allGoalsCompletedHint": "ပန်းတိုင်များအားလုံး ပြီးစီးပါပြီ။ စကားပြောပြီးပါက ဤနေရာကို နှိပ်ပါ။",
     "allGoalsCompletedHintTouch": "ပန်းတိုင်များအားလုံး ပြီးစီးပါပြီ။ စကားပြောပြီးပါက ဤနေရာကို နှိပ်ပါ။",
     "allQuestionsAnsweredHint": "မေးခွန်းများအားလုံး ဖြေဆိုပြီးပါပြီ။ စကားပြောပြီးပါက ဤနေရာကို နှိပ်ပါ။",
-    "allQuestionsAnsweredHintTouch": "မေးခွန်းများအားလုံး ဖြေဆိုပြီးပါပြီ။ စကားပြောပြီးပါက ဤနေရာကို နှိပ်ပါ။"
+    "allQuestionsAnsweredHintTouch": "မေးခွန်းများအားလုံး ဖြေဆိုပြီးပါပြီ။ စကားပြောပြီးပါက ဤနေရာကို နှိပ်ပါ။",
+    "protectedRefusedSetBy": "{refusal} ကို {teacher} မှ သတ်မှတ်ထားသည်။"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-09 14:46:54.041470",
+    "@@last_modified": "2026-12-10 12:07:08.378374",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2621,5 +2621,6 @@
     "allGoalsCompletedHint": "Zonke izinhloso seziqedile. Chofoza lapha uma usuqedile ukuxoxa.",
     "allGoalsCompletedHintTouch": "Zonke izinhloso seziqedile. Thepha lapha uma usuqedile ukuxoxa.",
     "allQuestionsAnsweredHint": "Yonke imibuzo isiphenduliwe. Chofoza lapha uma usuqedile ukuxoxa.",
-    "allQuestionsAnsweredHintTouch": "Yonke imibuzo isiphenduliwe. Thepha lapha uma usuqedile ukuxoxa."
+    "allQuestionsAnsweredHintTouch": "Yonke imibuzo isiphenduliwe. Thepha lapha uma usuqedile ukuxoxa.",
+    "protectedRefusedSetBy": "{refusal} Kusethwe ngu {teacher}."
 }

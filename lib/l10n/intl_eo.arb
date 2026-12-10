@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 14:46:42.153729",
+    "@@last_modified": "2026-12-10 12:07:00.106575",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -11022,5 +11022,6 @@
     "allGoalsCompletedHint": "Ĉiuj celoj plenumitaj. Alklaku ĉi tie kiam vi finos babili.",
     "allGoalsCompletedHintTouch": "Ĉiuj celoj plenumitaj. Frapu ĉi tie kiam vi finos babili.",
     "allQuestionsAnsweredHint": "Ĉiuj demandoj responditaj. Alklaku ĉi tie kiam vi finos babili.",
-    "allQuestionsAnsweredHintTouch": "Ĉiuj demandoj responditaj. Frapu ĉi tie kiam vi finos babili."
+    "allQuestionsAnsweredHintTouch": "Ĉiuj demandoj responditaj. Frapu ĉi tie kiam vi finos babili.",
+    "protectedRefusedSetBy": "{refusal} Fiksita de {teacher}."
 }

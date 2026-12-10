@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 14:46:46.274481",
+    "@@last_modified": "2026-12-10 12:07:02.968946",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10273,5 +10273,6 @@
     "allGoalsCompletedHint": "모든 목표 달성. 채팅이 끝나면 여기를 클릭하세요.",
     "allGoalsCompletedHintTouch": "모든 목표 달성. 채팅이 끝나면 여기를 탭하세요.",
     "allQuestionsAnsweredHint": "모든 질문에 답변했습니다. 채팅이 끝나면 여기를 클릭하세요.",
-    "allQuestionsAnsweredHintTouch": "모든 질문에 답변했습니다. 채팅이 끝나면 여기를 탭하세요."
+    "allQuestionsAnsweredHintTouch": "모든 질문에 답변했습니다. 채팅이 끝나면 여기를 탭하세요.",
+    "protectedRefusedSetBy": "{refusal} {teacher}님이 설정했습니다."
 }

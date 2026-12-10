@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-09 14:46:51.516236",
+    "@@last_modified": "2026-12-10 12:07:06.676281",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2621,5 +2621,6 @@
     "allGoalsCompletedHint": "Maikemisetso ohle a phethehiloe. Tobetsa mona ha o qetile ho qoqa.",
     "allGoalsCompletedHintTouch": "Maikemisetso ohle a phethehiloe. Tlanya mona ha o qetile ho qoqa.",
     "allQuestionsAnsweredHint": "Dipotso tsohle di arabilwe. Tobetsa mona ha o qetile ho qoqa.",
-    "allQuestionsAnsweredHintTouch": "Dipotso tsohle di arabilwe. Tlanya mona ha o qetile ho qoqa."
+    "allQuestionsAnsweredHintTouch": "Dipotso tsohle di arabilwe. Tlanya mona ha o qetile ho qoqa.",
+    "protectedRefusedSetBy": "{refusal} E behiloe ke {teacher}."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-09 14:46:40.882078",
+    "@@last_modified": "2026-12-10 12:06:59.353797",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2621,5 +2621,6 @@
     "allGoalsCompletedHint": "ሁሉም ግቦች ተጠናቀዋል። ማውራት ሲጨርሱ እዚህ ጠቅ ያድርጉ።",
     "allGoalsCompletedHintTouch": "ሁሉም ግቦች ተጠናቀዋል። ማውራት ሲጨርሱ እዚህ ይንኩ።",
     "allQuestionsAnsweredHint": "ሁሉም ጥያቄዎች ተመልሰዋል። ማውራት ሲጨርሱ እዚህ ጠቅ ያድርጉ።",
-    "allQuestionsAnsweredHintTouch": "ሁሉም ጥያቄዎች ተመልሰዋል። ማውራት ሲጨርሱ እዚህ ይንኩ።"
+    "allQuestionsAnsweredHintTouch": "ሁሉም ጥያቄዎች ተመልሰዋል። ማውራት ሲጨርሱ እዚህ ይንኩ።",
+    "protectedRefusedSetBy": "{refusal} በ{teacher} ተቀናብሯል።"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-09 14:46:47.662021",
+    "@@last_modified": "2026-12-10 12:07:03.788691",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2621,5 +2621,6 @@
     "allGoalsCompletedHint": "Сите цели се завршени. Кликнете овде кога ќе завршите со разговор.",
     "allGoalsCompletedHintTouch": "Сите цели се завршени. Допрете овде кога ќе завршите со разговор.",
     "allQuestionsAnsweredHint": "Одговорени се сите прашања. Кликнете овде кога ќе завршите со разговор.",
-    "allQuestionsAnsweredHintTouch": "Одговорени се сите прашања. Допрете овде кога ќе завршите со разговор."
+    "allQuestionsAnsweredHintTouch": "Одговорени се сите прашања. Допрете овде кога ќе завршите со разговор.",
+    "protectedRefusedSetBy": "{refusal} Поставено од {teacher}."
 }

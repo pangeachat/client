@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-09 14:46:50.706438",
+    "@@last_modified": "2026-12-10 12:07:06.394817",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -11022,5 +11022,6 @@
     "allGoalsCompletedHint": "Všetky ciele splnené. Kliknite sem, keď skončíte s chatovaním.",
     "allGoalsCompletedHintTouch": "Všetky ciele splnené. Ťuknite sem, keď skončíte s chatovaním.",
     "allQuestionsAnsweredHint": "Všetky otázky zodpovedané. Kliknite sem, keď skončíte s chatovaním.",
-    "allQuestionsAnsweredHintTouch": "Všetky otázky zodpovedané. Ťuknite sem, keď skončíte s chatovaním."
+    "allQuestionsAnsweredHintTouch": "Všetky otázky zodpovedané. Ťuknite sem, keď skončíte s chatovaním.",
+    "protectedRefusedSetBy": "{refusal} Nastavil(a) {teacher}."
 }

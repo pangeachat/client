@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-09 14:46:42.047478",
+    "@@last_modified": "2026-12-10 12:07:00.047156",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2621,5 +2621,6 @@
     "allGoalsCompletedHint": "Tutti i scopi compii. Cliccate quì quandu avete finitu di chjachjarà.",
     "allGoalsCompletedHintTouch": "Tutti i scopi compii. Toccate quì quandu avete finitu di chjachjarà.",
     "allQuestionsAnsweredHint": "Tutte e dumande risposte. Cliccate quì quandu avete finitu di chjachjarà.",
-    "allQuestionsAnsweredHintTouch": "Tutte e dumande risposte. Toccate quì quandu avete finitu di chjachjarà."
+    "allQuestionsAnsweredHintTouch": "Tutte e dumande risposte. Toccate quì quandu avete finitu di chjachjarà.",
+    "protectedRefusedSetBy": "{refusal} Stabilitu da {teacher}."
 }

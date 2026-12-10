@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-09 14:46:50.586898",
+    "@@last_modified": "2026-12-10 12:07:05.805066",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2621,5 +2621,6 @@
     "allGoalsCompletedHint": "سڀئي مقصد پورا ٿي ويا. چيٽنگ ختم ڪرڻ کان پوءِ هتي ڪلڪ ڪريو.",
     "allGoalsCompletedHintTouch": "سڀئي مقصد پورا ٿي ويا. چيٽنگ ختم ڪرڻ کان پوءِ هتي ٽيپ ڪريو.",
     "allQuestionsAnsweredHint": "سڀني سوالن جا جواب ڏنا ويا. چيٽنگ ختم ڪرڻ کان پوءِ هتي ڪلڪ ڪريو.",
-    "allQuestionsAnsweredHintTouch": "سڀني سوالن جا جواب ڏنا ويا. چيٽنگ ختم ڪرڻ کان پوءِ هتي ٽيپ ڪريو."
+    "allQuestionsAnsweredHintTouch": "سڀني سوالن جا جواب ڏنا ويا. چيٽنگ ختم ڪرڻ کان پوءِ هتي ٽيپ ڪريو.",
+    "protectedRefusedSetBy": "{refusal} {teacher} پاران مقرر ڪيو ويو."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-09 14:46:46.974759",
+    "@@last_modified": "2026-12-10 12:07:02.829303",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2621,5 +2621,6 @@
     "allGoalsCompletedHint": "Бардык максаттар аткарылды. Чатты бүтүргөндө бул жерди басыңыз.",
     "allGoalsCompletedHintTouch": "Бардык максаттар аткарылды. Чатты бүтүргөндө бул жерди таптаңыз.",
     "allQuestionsAnsweredHint": "Бардык суроолорго жооп берилди. Чатты бүтүргөндө бул жерди басыңыз.",
-    "allQuestionsAnsweredHintTouch": "Бардык суроолорго жооп берилди. Чатты бүтүргөндө бул жерди таптаңыз."
+    "allQuestionsAnsweredHintTouch": "Бардык суроолорго жооп берилди. Чатты бүтүргөндө бул жерди таптаңыз.",
+    "protectedRefusedSetBy": "{refusal} {teacher} тарабынан коюлган."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-09 14:46:41.062662",
+    "@@last_modified": "2026-12-10 12:06:59.369023",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2621,5 +2621,6 @@
     "allGoalsCompletedHint": "সকলো লক্ষ্য সম্পূৰ্ণ হৈছে। আপোনাৰ কথা পতা শেষ হ'লে ইয়াত ক্লিক কৰক।",
     "allGoalsCompletedHintTouch": "সকলো লক্ষ্য সম্পূৰ্ণ হৈছে। আপোনাৰ কথা পতা শেষ হ'লে ইয়াত টেপ কৰক।",
     "allQuestionsAnsweredHint": "সকলো প্ৰশ্নৰ উত্তৰ দিয়া হৈছে। আপোনাৰ কথা পতা শেষ হ'লে ইয়াত ক্লিক কৰক।",
-    "allQuestionsAnsweredHintTouch": "সকলো প্ৰশ্নৰ উত্তৰ দিয়া হৈছে। আপোনাৰ কথা পতা শেষ হ'লে ইয়াত টেপ কৰক।"
+    "allQuestionsAnsweredHintTouch": "সকলো প্ৰশ্নৰ উত্তৰ দিয়া হৈছে। আপোনাৰ কথা পতা শেষ হ'লে ইয়াত টেপ কৰক।",
+    "protectedRefusedSetBy": "{refusal} {teacher} ৰ দ্বাৰা ছেট কৰা হৈছে।"
 }

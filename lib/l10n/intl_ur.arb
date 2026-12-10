@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-09 14:46:52.676068",
+    "@@last_modified": "2026-12-10 12:07:07.850009",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2621,5 +2621,6 @@
     "allGoalsCompletedHint": "تمام اہداف مکمل ہو گئے۔ چیٹ مکمل ہونے پر یہاں کلک کریں۔",
     "allGoalsCompletedHintTouch": "تمام اہداف مکمل ہو گئے۔ چیٹ مکمل ہونے پر یہاں ٹیپ کریں۔",
     "allQuestionsAnsweredHint": "تمام سوالات کے جواب دے دیے گئے۔ چیٹ مکمل ہونے پر یہاں کلک کریں۔",
-    "allQuestionsAnsweredHintTouch": "تمام سوالات کے جواب دے دیے گئے۔ چیٹ مکمل ہونے پر یہاں ٹیپ کریں۔"
+    "allQuestionsAnsweredHintTouch": "تمام سوالات کے جواب دے دیے گئے۔ چیٹ مکمل ہونے پر یہاں ٹیپ کریں۔",
+    "protectedRefusedSetBy": "{refusal} کو {teacher} نے سیٹ کیا ہے۔"
 }

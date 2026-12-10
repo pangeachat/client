@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 14:46:43.908226",
+    "@@last_modified": "2026-12-10 12:07:01.310111",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10991,5 +10991,6 @@
     "allGoalsCompletedHint": "כל המטרות הושלמו. לחץ כאן כשתסיים לשוחח.",
     "allGoalsCompletedHintTouch": "כל המטרות הושלמו. הקש כאן כשתסיים לשוחח.",
     "allQuestionsAnsweredHint": "כל השאלות נענו. לחץ כאן כשתסיים לשוחח.",
-    "allQuestionsAnsweredHintTouch": "כל השאלות נענו. הקש כאן כשתסיים לשוחח."
+    "allQuestionsAnsweredHintTouch": "כל השאלות נענו. הקש כאן כשתסיים לשוחח.",
+    "protectedRefusedSetBy": "{refusal} נקבע על ידי {teacher}."
 }

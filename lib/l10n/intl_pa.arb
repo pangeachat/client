@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-09 14:46:49.648237",
+    "@@last_modified": "2026-12-10 12:07:05.280910",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2621,5 +2621,6 @@
     "allGoalsCompletedHint": "ਸਾਰੇ ਟੀਚੇ ਪੂਰੇ ਹੋ ਗਏ ਹਨ। ਜਦੋਂ ਤੁਸੀਂ ਗੱਲਬਾਤ ਕਰ ਲਓ ਤਾਂ ਇੱਥੇ ਕਲਿੱਕ ਕਰੋ।",
     "allGoalsCompletedHintTouch": "ਸਾਰੇ ਟੀਚੇ ਪੂਰੇ ਹੋ ਗਏ ਹਨ। ਜਦੋਂ ਤੁਸੀਂ ਗੱਲਬਾਤ ਕਰ ਲਓ ਤਾਂ ਇੱਥੇ ਟੈਪ ਕਰੋ।",
     "allQuestionsAnsweredHint": "ਸਾਰੇ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਦਿੱਤੇ ਗਏ ਹਨ। ਜਦੋਂ ਤੁਸੀਂ ਗੱਲਬਾਤ ਕਰ ਲਓ ਤਾਂ ਇੱਥੇ ਕਲਿੱਕ ਕਰੋ।",
-    "allQuestionsAnsweredHintTouch": "ਸਾਰੇ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਦਿੱਤੇ ਗਏ ਹਨ। ਜਦੋਂ ਤੁਸੀਂ ਗੱਲਬਾਤ ਕਰ ਲਓ ਤਾਂ ਇੱਥੇ ਟੈਪ ਕਰੋ।"
+    "allQuestionsAnsweredHintTouch": "ਸਾਰੇ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਦਿੱਤੇ ਗਏ ਹਨ। ਜਦੋਂ ਤੁਸੀਂ ਗੱਲਬਾਤ ਕਰ ਲਓ ਤਾਂ ਇੱਥੇ ਟੈਪ ਕਰੋ।",
+    "protectedRefusedSetBy": "{refusal} {teacher} ਦੁਆਰਾ ਸੈੱਟ ਕੀਤਾ ਗਿਆ।"
 }

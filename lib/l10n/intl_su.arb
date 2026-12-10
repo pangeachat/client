@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-09 14:46:51.647283",
+    "@@last_modified": "2026-12-10 12:07:06.658792",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2621,5 +2621,6 @@
     "allGoalsCompletedHint": "Sadaya tujuan parantos réngsé. Pencét di dieu upami anjeun parantos réngsé ngobrol.",
     "allGoalsCompletedHintTouch": "Sadaya tujuan parantos réngsé. Ketok di dieu upami anjeun parantos réngsé ngobrol.",
     "allQuestionsAnsweredHint": "Sadaya patarosan parantos dijawab. Pencét di dieu upami anjeun parantos réngsé ngobrol.",
-    "allQuestionsAnsweredHintTouch": "Sadaya patarosan parantos dijawab. Ketok di dieu upami anjeun parantos réngsé ngobrol."
+    "allQuestionsAnsweredHintTouch": "Sadaya patarosan parantos dijawab. Ketok di dieu upami anjeun parantos réngsé ngobrol.",
+    "protectedRefusedSetBy": "{refusal} Disetel ku {teacher}."
 }

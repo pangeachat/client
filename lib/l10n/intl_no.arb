@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-09 14:46:49.156177",
+    "@@last_modified": "2026-12-10 12:07:04.819677",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2621,5 +2621,6 @@
     "allGoalsCompletedHint": "Alle mål fullført. Klikk her når du er ferdig med å chatte.",
     "allGoalsCompletedHintTouch": "Alle mål fullført. Trykk her når du er ferdig med å chatte.",
     "allQuestionsAnsweredHint": "Alle spørsmål besvart. Klikk her når du er ferdig med å chatte.",
-    "allQuestionsAnsweredHintTouch": "Alle spørsmål besvart. Trykk her når du er ferdig med å chatte."
+    "allQuestionsAnsweredHintTouch": "Alle spørsmål besvart. Trykk her når du er ferdig med å chatte.",
+    "protectedRefusedSetBy": "{refusal} Angitt av {teacher}."
 }
