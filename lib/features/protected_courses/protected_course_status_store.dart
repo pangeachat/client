@@ -24,6 +24,10 @@ class ProtectedCourseStatusStore extends ChangeNotifier {
   /// refusal wording can name who set a control.
   final Map<String, String> _teachers = {};
 
+  /// The newest teacher lookup of each course, so an older one that finishes
+  /// late cannot overwrite a newer answer.
+  final Map<String, int> _lookups = {};
+
   /// The teachers of [roomId], null until they are known.
   String? teachersOf(String roomId) => _teachers[roomId];
 
@@ -77,6 +81,8 @@ class ProtectedCourseStatusStore extends ChangeNotifier {
     for (final course in status.courses.where((c) => !c.isAdmin)) {
       final room = client.getRoomById(course.roomId);
       if (room == null) continue;
+      final lookup = _lookups[course.roomId] =
+          (_lookups[course.roomId] ?? 0) + 1;
       final local = _names(room.nonBotRoomAdminsLocal);
       if (local.isNotEmpty) {
         _teachers[course.roomId] = local;
@@ -87,6 +93,7 @@ class ProtectedCourseStatusStore extends ChangeNotifier {
           // A successful read that finds no teacher drops the old name: a
           // teacher who was removed is no longer named. A failed read (below)
           // keeps what is known.
+          if (_lookups[course.roomId] != lookup) return;
           final names = _names(admins);
           if (_teachers[course.roomId] == (names.isEmpty ? null : names)) {
             return;
@@ -120,6 +127,7 @@ class ProtectedCourseStatusStore extends ChangeNotifier {
     _inFlight.clear();
     _again.clear();
     _teachers.clear();
+    _lookups.clear();
   }
 }
 
