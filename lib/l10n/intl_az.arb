@@ -2624,5 +2624,6 @@
     "allQuestionsAnsweredHintTouch": "Bütün suallar cavablandırıldı. Sohbeti bitirdikdə buraya toxunun.",
     "coursePlanNotChanged": "Kurs planı dəyişdirilmədi. Bağlantınızı yoxlayın və yenidən cəhd edin.",
     "courseCanDoListNotSaved": "Kursunuz yaradıldı, lakin {canDo} siyahısı yadda saxlanılmadı. Bağlantınızı yoxlayın və yenidən cəhd edin.",
-    "coursePlanSavedCanDoListNotSaved": "Kurs planı yadda saxlanıldı, lakin onun {canDo} siyahısı yadda saxlanılmadı. Bağlantınızı yoxlayın və yenidən cəhd edin."
+    "coursePlanSavedCanDoListNotSaved": "Kurs planı yadda saxlanıldı, lakin onun {canDo} siyahısı yadda saxlanılmadı. Bağlantınızı yoxlayın və yenidən cəhd edin.",
+    "protectedRefusedSetBy": "{refusal} {teacher} tərəfindən təyin edilib."
 }

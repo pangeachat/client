@@ -2624,5 +2624,6 @@
     "allQuestionsAnsweredHintTouch": "Dipotso tsohle di arabilwe. Tlanya mona ha o qetile ho qoqa.",
     "coursePlanNotChanged": "Moralo oa thuto ha oa ka oa fetoloa. Lekola khokahano ea hau 'me u leke hape.",
     "courseCanDoListNotSaved": "Thupelo ea hau e thehiloe, empa lethathamo la eona la {canDo} ha lea ka la bolokoa. Lekola khokahano ea hau 'me u leke hape.",
-    "coursePlanSavedCanDoListNotSaved": "Moralo oa thupelo o bolokiloe, empa lethathamo la oona la {canDo} ha lea bolokoa. Lekola khokahano ea hau 'me u leke hape."
+    "coursePlanSavedCanDoListNotSaved": "Moralo oa thupelo o bolokiloe, empa lethathamo la oona la {canDo} ha lea bolokoa. Lekola khokahano ea hau 'me u leke hape.",
+    "protectedRefusedSetBy": "{refusal} E behiloe ke {teacher}."
 }

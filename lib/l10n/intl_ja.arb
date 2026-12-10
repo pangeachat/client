@@ -10849,5 +10849,6 @@
     "allQuestionsAnsweredHintTouch": "すべての質問に回答しました。チャットが終了したらここをタップしてください。",
     "coursePlanNotChanged": "コースプランは変更されませんでした。接続を確認して、もう一度お試しください。",
     "courseCanDoListNotSaved": "コースは作成されましたが、{canDo}リストは保存されませんでした。接続を確認して、もう一度お試しください。",
-    "coursePlanSavedCanDoListNotSaved": "コースプランは保存されましたが、{canDo}リストは保存されませんでした。接続を確認して、もう一度お試しください。"
+    "coursePlanSavedCanDoListNotSaved": "コースプランは保存されましたが、{canDo}リストは保存されませんでした。接続を確認して、もう一度お試しください。",
+    "protectedRefusedSetBy": "{refusal} {teacher}によって設定されました。"
 }

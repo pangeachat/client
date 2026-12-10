@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'package:go_router/go_router.dart';
 
+import 'package:fluffychat/features/navigation/token_params/settings_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -83,7 +84,11 @@ class _ManagedByTilesState extends State<ManagedByTiles> {
             leading: const Icon(Icons.shield_outlined),
             title: Text(managedByLabel(L10n.of(context), name)),
             onTap: () => context.go(
-              WorkspaceNav.openSettings(uri, page: 'managed', roomId: roomId),
+              WorkspaceNav.openSettings(
+                uri,
+                page: SettingsTokenParam.managedPage,
+                roomId: roomId,
+              ),
             ),
             tileColor: active == roomId
                 ? Theme.of(context).colorScheme.surfaceContainerHigh

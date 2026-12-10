@@ -2624,5 +2624,6 @@
     "allQuestionsAnsweredHintTouch": "Բոլոր հարցերին պատասխանված է։ Հպեք այստեղ, երբ ավարտեք զրույցը։",
     "coursePlanNotChanged": "Դասընթացի պլանը չի փոփոխվել։ Ստուգեք Ձեր կապը և նորից փորձեք։",
     "courseCanDoListNotSaved": "Ձեր դասընթացը ստեղծվել է, սակայն դրա {canDo} ցուցակը չի պահպանվել։ Ստուգեք Ձեր կապը և նորից փորձեք։",
-    "coursePlanSavedCanDoListNotSaved": "Դասընթացի պլանը պահպանվեց, բայց դրա {canDo} ցուցակը՝ ոչ։ Ստուգեք Ձեր կապը և նորից փորձեք։"
+    "coursePlanSavedCanDoListNotSaved": "Դասընթացի պլանը պահպանվեց, բայց դրա {canDo} ցուցակը՝ ոչ։ Ստուգեք Ձեր կապը և նորից փորձեք։",
+    "protectedRefusedSetBy": "{refusal} Սահմանվել է {teacher}-ի կողմից:"
 }

@@ -2624,5 +2624,6 @@
     "allQuestionsAnsweredHintTouch": "Yonke imibuzo isiphenduliwe. Thepha lapha uma usuqedile ukuxoxa.",
     "coursePlanNotChanged": "Uhlelo lwekhosi alushintshwanga. Hlola uxhumano lwakho bese uzama futhi.",
     "courseCanDoListNotSaved": "Ikhosi yakho idaliwe, kodwa uhlu lwayo lwe-{canDo} alulondoloziwe. Hlola uxhumano lwakho bese uzama futhi.",
-    "coursePlanSavedCanDoListNotSaved": "Uhlelo lwesifundo lugciniwe, kodwa uhlu lwakhe oluthi {canDo} alugcinwanga. Hlola uxhumano lwakho bese uzama futhi."
+    "coursePlanSavedCanDoListNotSaved": "Uhlelo lwesifundo lugciniwe, kodwa uhlu lwakhe oluthi {canDo} alugcinwanga. Hlola uxhumano lwakho bese uzama futhi.",
+    "protectedRefusedSetBy": "{refusal} Kusethwe ngu {teacher}."
 }

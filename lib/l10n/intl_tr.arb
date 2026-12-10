@@ -10381,5 +10381,6 @@
     "allQuestionsAnsweredHintTouch": "Tüm sorular yanıtlandı. Sohbeti bitirdiğinizde buraya dokunun.",
     "coursePlanNotChanged": "Kurs planı değiştirilemedi. Bağlantınızı kontrol edip tekrar deneyin.",
     "courseCanDoListNotSaved": "Kursunuz oluşturuldu, ancak {canDo} listeniz kaydedilemedi. Bağlantınızı kontrol edin ve tekrar deneyin.",
-    "coursePlanSavedCanDoListNotSaved": "Ders planı kaydedildi ancak {canDo} listesi kaydedilemedi. Bağlantınızı kontrol edip tekrar deneyin."
+    "coursePlanSavedCanDoListNotSaved": "Ders planı kaydedildi ancak {canDo} listesi kaydedilemedi. Bağlantınızı kontrol edip tekrar deneyin.",
+    "protectedRefusedSetBy": "{refusal} Ayarlayan: {teacher}."
 }

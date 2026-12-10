@@ -10210,5 +10210,6 @@
     "allQuestionsAnsweredHintTouch": "Totes les preguntes contestades. Toca aquí quan hagis acabat de xatejar.",
     "coursePlanNotChanged": "No s'ha canviat el pla del curs. Comprova la connexió i torna-ho a provar.",
     "courseCanDoListNotSaved": "S'ha creat el curs, però no s'ha desat la llista de {canDo}. Comprova la connexió i torna-ho a provar.",
-    "coursePlanSavedCanDoListNotSaved": "S'ha desat el pla del curs, però la seva llista de {canDo} no. Comprova la teva connexió i torna-ho a provar."
+    "coursePlanSavedCanDoListNotSaved": "S'ha desat el pla del curs, però la seva llista de {canDo} no. Comprova la teva connexió i torna-ho a provar.",
+    "protectedRefusedSetBy": "{refusal} Establert per {teacher}."
 }

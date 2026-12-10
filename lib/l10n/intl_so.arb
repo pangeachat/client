@@ -2624,5 +2624,6 @@
     "allQuestionsAnsweredHintTouch": "Dhammaan su'aalihii waa la jawaabay. Halkan taabo marka aad sheekaysiga dhammayso.",
     "coursePlanNotChanged": "Qorshaha koorsada lama bedelin. Hubi isku xirkaaga oo mar kale isku day.",
     "courseCanDoListNotSaved": "Koorsadaada waa la sameeyay, laakiin liiska {canDo} lama kaydin. Hubi isku xirkaaga oo mar kale isku day.",
-    "coursePlanSavedCanDoListNotSaved": "Qorshaha koorsada waa la keydiyay, laakiin liiska {canDo} ma ahayn. Hubi isku xirkaaga oo isku day mar kale."
+    "coursePlanSavedCanDoListNotSaved": "Qorshaha koorsada waa la keydiyay, laakiin liiska {canDo} ma ahayn. Hubi isku xirkaaga oo isku day mar kale.",
+    "protectedRefusedSetBy": "{refusal} Waxaa dejiyay {teacher}."
 }

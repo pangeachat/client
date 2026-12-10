@@ -10812,5 +10812,6 @@
     "allQuestionsAnsweredHintTouch": "Toate întrebările au primit răspuns. Atinge aici când ai terminat de discutat.",
     "coursePlanNotChanged": "Planul cursului nu a fost modificat. Verifică-ți conexiunea și încearcă din nou.",
     "courseCanDoListNotSaved": "Cursul tău a fost creat, dar lista sa de {canDo} nu a fost salvată. Verifică-ți conexiunea și încearcă din nou.",
-    "coursePlanSavedCanDoListNotSaved": "Planul de curs a fost salvat, dar lista sa de {canDo} nu a fost. Verificați-vă conexiunea și încercați din nou."
+    "coursePlanSavedCanDoListNotSaved": "Planul de curs a fost salvat, dar lista sa de {canDo} nu a fost. Verificați-vă conexiunea și încercați din nou.",
+    "protectedRefusedSetBy": "{refusal} Stabilit de {teacher}."
 }

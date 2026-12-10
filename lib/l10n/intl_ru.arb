@@ -11055,5 +11055,6 @@
     "allQuestionsAnsweredHintTouch": "На все вопросы даны ответы. Нажмите здесь, когда закончите чат.",
     "coursePlanNotChanged": "План курса не изменен. Проверьте подключение и повторите попытку.",
     "coursePlanSavedCanDoListNotSaved": "План курса сохранен, но список {canDo} — нет. Проверьте подключение и повторите попытку.",
-    "courseCanDoListNotSaved": "Ваш курс создан, но список {canDo} не сохранен. Проверьте подключение и повторите попытку."
+    "courseCanDoListNotSaved": "Ваш курс создан, но список {canDo} не сохранен. Проверьте подключение и повторите попытку.",
+    "protectedRefusedSetBy": "{refusal} Установлено {teacher}."
 }

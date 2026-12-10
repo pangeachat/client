@@ -2624,5 +2624,6 @@
     "allQuestionsAnsweredHintTouch": "Sadaya patarosan parantos dijawab. Ketok di dieu upami anjeun parantos réngsé ngobrol.",
     "coursePlanNotChanged": "Rencana kursus henteu dirobih. Pariksa sambungan anjeun teras cobian deui.",
     "courseCanDoListNotSaved": "Kursus anjeun parantos didamel, tapi daptar {canDo} na henteu disimpen. Pariksa sambungan anjeun teras cobian deui.",
-    "coursePlanSavedCanDoListNotSaved": "Rencana kursus disimpen, tapi daptar {canDo} na henteu. Pariksa sambungan anjeun teras cobian deui."
+    "coursePlanSavedCanDoListNotSaved": "Rencana kursus disimpen, tapi daptar {canDo} na henteu. Pariksa sambungan anjeun teras cobian deui.",
+    "protectedRefusedSetBy": "{refusal} Disetel ku {teacher}."
 }

@@ -11025,5 +11025,6 @@
     "allQuestionsAnsweredHintTouch": "Všetky otázky zodpovedané. Ťuknite sem, keď skončíte s chatovaním.",
     "coursePlanNotChanged": "Plán kurzu nebol zmenený. Skontrolujte pripojenie a skúste to znova.",
     "courseCanDoListNotSaved": "Váš kurz bol vytvorený, ale jeho zoznam {canDo} nebol uložený. Skontrolujte pripojenie a skúste to znova.",
-    "coursePlanSavedCanDoListNotSaved": "Učebný plán bol uložený, ale jeho zoznam {canDo} nie. Skontrolujte pripojenie a skúste to znova."
+    "coursePlanSavedCanDoListNotSaved": "Učebný plán bol uložený, ale jeho zoznam {canDo} nie. Skontrolujte pripojenie a skúste to znova.",
+    "protectedRefusedSetBy": "{refusal} Nastavil(a) {teacher}."
 }

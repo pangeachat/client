@@ -10516,5 +10516,6 @@
     "allQuestionsAnsweredHintTouch": "Sva pitanja odgovorena. Dodirnite ovdje kada završite s čavrljanjem.",
     "coursePlanNotChanged": "Plan tečaja nije promijenjen. Provjerite vezu i pokušajte ponovno.",
     "courseCanDoListNotSaved": "Vaš je tečaj izrađen, ali njegov popis {canDo} nije spremljen. Provjerite vezu i pokušajte ponovno.",
-    "coursePlanSavedCanDoListNotSaved": "Plan tečaja je spremljen, ali popis {canDo} nije. Provjerite vezu i pokušajte ponovno."
+    "coursePlanSavedCanDoListNotSaved": "Plan tečaja je spremljen, ali popis {canDo} nije. Provjerite vezu i pokušajte ponovno.",
+    "protectedRefusedSetBy": "{refusal} Postavio/la {teacher}."
 }

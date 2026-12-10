@@ -2624,5 +2624,6 @@
     "allQuestionsAnsweredHintTouch": "Kabeh pitakonan wis dijawab. Tutul ing kene yen sampeyan wis rampung ngobrol.",
     "coursePlanNotChanged": "Rencana kursus ora diganti. Priksa sambunganmu banjur coba maneh.",
     "courseCanDoListNotSaved": "Kursusmu wis digawe, nanging dhaptar {canDo} durung disimpen. Priksa sambunganmu banjur coba maneh.",
-    "coursePlanSavedCanDoListNotSaved": "Rencana kursus wis disimpen, nanging daftar {canDo} durung. Priksa sambunganmu banjur coba maneh."
+    "coursePlanSavedCanDoListNotSaved": "Rencana kursus wis disimpen, nanging daftar {canDo} durung. Priksa sambunganmu banjur coba maneh.",
+    "protectedRefusedSetBy": "{refusal} Disetel dening {teacher}."
 }

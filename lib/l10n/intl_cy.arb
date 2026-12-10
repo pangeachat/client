@@ -2624,5 +2624,6 @@
     "allQuestionsAnsweredHintTouch": "Pob cwestiwn wedi'i ateb. Tapiwch yma pan fyddwch chi wedi gorffen sgwrsio.",
     "coursePlanNotChanged": "Ni newidiwyd cynllun y cwrs. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
     "courseCanDoListNotSaved": "Cafodd eich cwrs ei greu, ond ni chafodd ei restr {canDo} ei chadw. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
-    "coursePlanSavedCanDoListNotSaved": "Cadwyd y cynllun cwrs, ond ni chadwyd ei restr {canDo}. Gwiriwch eich cysylltiad a rhowch gynnig arall arni."
+    "coursePlanSavedCanDoListNotSaved": "Cadwyd y cynllun cwrs, ond ni chadwyd ei restr {canDo}. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
+    "protectedRefusedSetBy": "{refusal} Wedi'i osod gan {teacher}."
 }

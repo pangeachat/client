@@ -10140,5 +10140,6 @@
     "allQuestionsAnsweredHintTouch": "Alle spørsmål besvart. Trykk her når du er ferdig med å chatte.",
     "coursePlanNotChanged": "Kursplanen ble ikke endret. Sjekk tilkoblingen din og prøv igjen.",
     "courseCanDoListNotSaved": "Kurset ditt ble opprettet, men {canDo}-listen ble ikke lagret. Sjekk tilkoblingen din og prøv igjen.",
-    "coursePlanSavedCanDoListNotSaved": "Kursplanen ble lagret, men {canDo}-listen ble det ikke. Sjekk tilkoblingen din og prøv igjen."
+    "coursePlanSavedCanDoListNotSaved": "Kursplanen ble lagret, men {canDo}-listen ble det ikke. Sjekk tilkoblingen din og prøv igjen.",
+    "protectedRefusedSetBy": "{refusal} Angitt av {teacher}."
 }

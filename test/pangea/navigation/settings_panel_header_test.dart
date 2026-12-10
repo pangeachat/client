@@ -56,18 +56,21 @@ void main() {
 
   group('SettingsPageEnum.fromString', () {
     test('managed resolves to managed, not menu', () {
-      expect(SettingsPageEnum.fromString('managed'), SettingsPageEnum.managed);
+      expect(
+        SettingsPageEnum.fromString('security/managed'),
+        SettingsPageEnum.managed,
+      );
     });
 
     test('a managed link without its course shows the menu, with a header', () {
       final page = SettingsPageEnum.fromParam(
-        const SettingsTokenParam(subpage: 'managed'),
+        const SettingsTokenParam(subpage: 'security/managed'),
       );
       expect(page, SettingsPageEnum.menu);
       expect(page.addHeader, isTrue);
       expect(
         SettingsPageEnum.fromParam(
-          const SettingsTokenParam(subpage: 'managed', roomId: '!a:b'),
+          const SettingsTokenParam(subpage: 'security/managed', roomId: '!a:b'),
         ),
         SettingsPageEnum.managed,
       );

@@ -2624,5 +2624,6 @@
     "allQuestionsAnsweredHintTouch": "Ua taliina fesili uma. Paʻi iinei pe a uma lau talanoaga.",
     "coursePlanNotChanged": "E leʻi suia le fuafuaga o le kosi. Siaki lau fesoʻotaʻiga ma toe taumafai.",
     "courseCanDoListNotSaved": "Ua faia lau kosi, ae e leʻi sefeina lona lisi {canDo}. Siaki lau fesoʻotaʻiga ma toe taumafai.",
-    "coursePlanSavedCanDoListNotSaved": "Ua sefe le fuafuaga o le kosi, ae leʻi sefe lona lisi {canDo}. Siaki lau fesoʻotaʻiga ma toe taumafai."
+    "coursePlanSavedCanDoListNotSaved": "Ua sefe le fuafuaga o le kosi, ae leʻi sefe lona lisi {canDo}. Siaki lau fesoʻotaʻiga ma toe taumafai.",
+    "protectedRefusedSetBy": "{refusal} Faʻatulaga e {teacher}."
 }

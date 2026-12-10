@@ -2624,5 +2624,6 @@
     "allQuestionsAnsweredHintTouch": "Azala ajụjụ niile. Metụ ebe a mgbe ịmechara nkata.",
     "coursePlanNotChanged": "Emebeghị atụmatụ ọmụmụ ahụ. Lelee njikọ gị wee nwaa ọzọ.",
     "courseCanDoListNotSaved": "Emebere nkuzi gị, mana echekwaala ndepụta {canDo} ya. Lelee njikọ gị wee nwaa ọzọ.",
-    "coursePlanSavedCanDoListNotSaved": "Echekwara atụmatụ ọmụmụ ihe ahụ, mana echekwaghị ndepụta {canDo} ya. Lelee njikọ gị wee nwaa ọzọ."
+    "coursePlanSavedCanDoListNotSaved": "Echekwara atụmatụ ọmụmụ ihe ahụ, mana echekwaghị ndepụta {canDo} ya. Lelee njikọ gị wee nwaa ọzọ.",
+    "protectedRefusedSetBy": "{refusal} Nke {teacher} setara."
 }

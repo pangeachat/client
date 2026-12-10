@@ -2624,5 +2624,6 @@
     "allQuestionsAnsweredHintTouch": "ሁሉም ጥያቄዎች ተመልሰዋል። ማውራት ሲጨርሱ እዚህ ይንኩ።",
     "coursePlanNotChanged": "የኮርሱ እቅድ አልተቀየረም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።",
     "courseCanDoListNotSaved": "ኮርስዎ ተፈጥሯል፣ ነገር ግን የ{canDo} ዝርዝሩ አልተቀመጠም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።",
-    "coursePlanSavedCanDoListNotSaved": "የኮርስ እቅዱ ተቀምጧል፣ ግን የእሱ {canDo} ዝርዝር አልተቀመጠም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።"
+    "coursePlanSavedCanDoListNotSaved": "የኮርስ እቅዱ ተቀምጧል፣ ግን የእሱ {canDo} ዝርዝር አልተቀመጠም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።",
+    "protectedRefusedSetBy": "{refusal} በ{teacher} ተቀናብሯል።"
 }

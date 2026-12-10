@@ -10120,5 +10120,6 @@
     "allQuestionsAnsweredHintTouch": "Kaikkiin kysymyksiin vastattu. Napauta tästä, kun olet lopettanut keskustelun.",
     "coursePlanNotChanged": "Kurssisuunnitelmaa ei muutettu. Tarkista yhteytesi ja yritä uudelleen.",
     "courseCanDoListNotSaved": "Kurssisi luotiin, mutta sen {canDo}-luetteloa ei tallennettu. Tarkista yhteytesi ja yritä uudelleen.",
-    "coursePlanSavedCanDoListNotSaved": "Kurssisuunnitelma tallennettiin, mutta sen {canDo} -lista ei. Tarkista yhteytesi ja yritä uudelleen."
+    "coursePlanSavedCanDoListNotSaved": "Kurssisuunnitelma tallennettiin, mutta sen {canDo} -lista ei. Tarkista yhteytesi ja yritä uudelleen.",
+    "protectedRefusedSetBy": "{refusal} Asettanut {teacher}."
 }

@@ -2624,5 +2624,6 @@
     "allQuestionsAnsweredHintTouch": "Mafunso onse ayankhidwa. Dinani apa mukamaliza kucheza.",
     "coursePlanNotChanged": "Dongosolo la maphunziro silinasinthidwe. Chongani intaneti yanu ndikuyesanso.",
     "courseCanDoListNotSaved": "Maphunziro anu adapangidwa, koma mndandanda wake wa {canDo} sunasungidwe. Chongani intaneti yanu ndikuyesanso.",
-    "coursePlanSavedCanDoListNotSaved": "Ndondomeko ya maphunziro yasungidwa, koma mndandanda wake wa {canDo} sunasungidwe. Chongani intaneti yanu ndikuyesanso."
+    "coursePlanSavedCanDoListNotSaved": "Ndondomeko ya maphunziro yasungidwa, koma mndandanda wake wa {canDo} sunasungidwe. Chongani intaneti yanu ndikuyesanso.",
+    "protectedRefusedSetBy": "{refusal} Zakhazikitsidwa ndi {teacher}."
 }

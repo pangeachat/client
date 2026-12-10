@@ -10083,5 +10083,6 @@
     "allQuestionsAnsweredHintTouch": "Visi jautājumi atbildēti. Pieskarieties šeit, kad esat beidzis tērzēšanu.",
     "coursePlanNotChanged": "Kursa plāns netika mainīts. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
     "courseCanDoListNotSaved": "Jūsu kurss tika izveidots, taču tā {canDo} saraksts netika saglabāts. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
-    "coursePlanSavedCanDoListNotSaved": "Kursa plāns tika saglabāts, bet tā {canDo} saraksts netika. Pārbaudiet savienojumu un mēģiniet vēlreiz."
+    "coursePlanSavedCanDoListNotSaved": "Kursa plāns tika saglabāts, bet tā {canDo} saraksts netika. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
+    "protectedRefusedSetBy": "{refusal} Iestatījis {teacher}."
 }

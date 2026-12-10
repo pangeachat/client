@@ -2,8 +2,10 @@ import 'package:flutter/foundation.dart';
 
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
 /// The last `course_management/mine` read for each signed-in account, shared
 /// by the prompt, the settings line and the refusal wording, so a change the
@@ -17,6 +19,28 @@ class ProtectedCourseStatusStore extends ChangeNotifier {
   final Map<String, ProtectedCourseStatus> _byUser = {};
   final Map<String, Future<ProtectedCourseStatus>> _inFlight = {};
   final Set<String> _again = {};
+
+  /// The client of each account's last read, so a refusal can read who set a
+  /// course's controls from the course's current state.
+  final Map<String, Client> _clients = {};
+
+  /// Who last set [viewer]'s course [roomId]'s controls: the sender of the
+  /// course's `pangea.course_management` state event, named from the member
+  /// state already loaded (no request). Null when the sender is unknown, is
+  /// the bot, or has no loaded name, so a refusal then names no one.
+  ({String id, String name})? setterOf(String? viewer, String roomId) {
+    final room = _clients[viewer]?.getRoomById(roomId);
+    final sender = room?.getState(PangeaEventTypes.courseManagement)?.senderId;
+    if (room == null || sender == null || sender == BotName.byEnvironment) {
+      return null;
+    }
+    final displayname = room
+        .getState(EventTypes.RoomMember, sender)
+        ?.content['displayname'];
+    return displayname is String && displayname.isNotEmpty
+        ? (id: sender, name: displayname)
+        : null;
+  }
 
   ProtectedCourseStatus? statusOf(String? userId) =>
       userId == null ? null : _byUser[userId];
@@ -43,6 +67,7 @@ class ProtectedCourseStatusStore extends ChangeNotifier {
     try {
       final status = await client.protectedCourseStatus();
       _byUser[userId] = status;
+      _clients[userId] = client;
       notifyListeners();
       return status;
     } finally {
@@ -70,6 +95,7 @@ class ProtectedCourseStatusStore extends ChangeNotifier {
     _byUser.clear();
     _inFlight.clear();
     _again.clear();
+    _clients.clear();
   }
 }
 

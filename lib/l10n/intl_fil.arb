@@ -10940,5 +10940,6 @@
     "allQuestionsAnsweredHintTouch": "Nasagot na ang lahat ng tanong. I-tap dito kapag tapos ka nang makipag-chat.",
     "coursePlanNotChanged": "Hindi nabago ang plano ng kurso. Suriin ang iyong koneksyon at subukang muli.",
     "courseCanDoListNotSaved": "Nagawa ang iyong kurso, ngunit hindi na-save ang listahan ng {canDo} nito. Suriin ang iyong koneksyon at subukang muli.",
-    "coursePlanSavedCanDoListNotSaved": "Na-save ang plano ng kurso, ngunit hindi ang listahan ng {canDo} nito. Suriin ang iyong koneksyon at subukang muli."
+    "coursePlanSavedCanDoListNotSaved": "Na-save ang plano ng kurso, ngunit hindi ang listahan ng {canDo} nito. Suriin ang iyong koneksyon at subukang muli.",
+    "protectedRefusedSetBy": "{refusal} Itinakda ni {teacher}."
 }

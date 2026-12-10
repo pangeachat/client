@@ -11016,5 +11016,6 @@
     "allQuestionsAnsweredHintTouch": "Tote le questiones respondite. Tappa hic quando tu ha finite de chatear.",
     "coursePlanNotChanged": "Le plano del curso non esseva cambiate. Verifica tu connexion e reprova.",
     "courseCanDoListNotSaved": "Tu curso esseva create, ma su lista de {canDo} non esseva salvate. Verifica tu connexion e reprova.",
-    "coursePlanSavedCanDoListNotSaved": "Le plano de curso esseva salveguardate, ma su lista de {canDo} non lo esseva. Verifica tu connexion e reprova."
+    "coursePlanSavedCanDoListNotSaved": "Le plano de curso esseva salveguardate, ma su lista de {canDo} non lo esseva. Verifica tu connexion e reprova.",
+    "protectedRefusedSetBy": "{refusal} Stablite per {teacher}."
 }

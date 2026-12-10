@@ -2624,5 +2624,6 @@
     "allQuestionsAnsweredHintTouch": "ꯍꯪꯂꯤꯕ ꯋꯥꯍꯪ ꯈꯨꯗꯤꯡꯃꯛꯀꯤ ꯈꯨꯃꯟ ꯄꯤꯔꯦ꯫ ꯅꯈꯣꯌꯅ ꯋꯥꯔꯤ ꯁꯥꯕ ꯂꯣꯏꯔꯕꯗ ꯃꯈꯥꯗ ꯄꯤꯔꯤꯕꯁꯤ ꯇꯦꯞ ꯇꯧꯕꯤꯌꯨ",
     "coursePlanNotChanged": "Course plan ꯗꯨ ꯍꯣꯡꯗꯦ. ꯅꯍꯥꯛꯀꯤ connection ꯗꯨ ꯌꯦꯡꯎ ꯑꯃꯁꯨꯡ ꯑꯃꯨꯛ ꯍꯟꯅ ꯊꯤꯡꯖꯤꯟꯕꯤꯌꯨ.",
     "courseCanDoListNotSaved": "ꯑꯩꯈꯣꯏꯅꯥ ꯅꯍꯥꯛꯀꯤ course ꯇꯣ ꯁꯦꯝꯈ꯭ꯔꯦ, ꯑꯗꯨꯕꯨ ꯃꯗꯨꯒꯤ {canDo} list ꯇꯣ save ꯇꯧꯗ꯭ꯔꯦ. ꯅꯍꯥꯛꯀꯤ connection ꯇꯣ check ꯇꯧꯕꯤꯌꯨ ꯑꯃꯁꯨꯡ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯇꯧꯕꯤꯌꯨ.",
-    "coursePlanSavedCanDoListNotSaved": "কোর্স প্লান সেভ তৌখ্রে, অদুবু মহাক্কী {canDo} লিষ্ট সেভ তৌদ্রে। নখোঙগী কানেক্সন চেক তৌদুনা অমুক্কা হন্না ট্রাই তৌবীয়ু।"
+    "coursePlanSavedCanDoListNotSaved": "কোর্স প্লান সেভ তৌখ্রে, অদুবু মহাক্কী {canDo} লিষ্ট সেভ তৌদ্রে। নখোঙগী কানেক্সন চেক তৌদুনা অমুক্কা হন্না ট্রাই তৌবীয়ু।",
+    "protectedRefusedSetBy": "{refusal} {teacher} ना थम्बा।"
 }

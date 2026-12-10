@@ -10083,5 +10083,6 @@
     "allQuestionsAnsweredHintTouch": "Todas as preguntas respondidas. Toca aquí cando remates de falar.",
     "coursePlanNotChanged": "O plan do curso non foi modificado. Comproba a túa conexión e téntao de novo.",
     "courseCanDoListNotSaved": "Creouse o teu curso, pero non se gardou a súa lista de {canDo}. Comproba a túa conexión e téntao de novo.",
-    "coursePlanSavedCanDoListNotSaved": "Gardouse o plan do curso, pero non a súa lista de {canDo}. Comproba a túa conexión e téntao de novo."
+    "coursePlanSavedCanDoListNotSaved": "Gardouse o plan do curso, pero non a súa lista de {canDo}. Comproba a túa conexión e téntao de novo.",
+    "protectedRefusedSetBy": "{refusal} Establecido por {teacher}."
 }

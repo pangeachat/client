@@ -10087,5 +10087,6 @@
     "allQuestionsAnsweredHintTouch": "Barcha savollarga javob berildi. Suhbatni tugatganingizda shu yerni bosing.",
     "coursePlanNotChanged": "Kurs rejasi oʻzgartirilmadi. Internet aloqangizni tekshiring va qayta urinib koʻring.",
     "courseCanDoListNotSaved": "Kursingiz yaratildi, ammo uning {canDo} roʻyxati saqlanmadi. Ulanishingizni tekshiring va qayta urinib koʻring.",
-    "coursePlanSavedCanDoListNotSaved": "Kurs rejasi saqlandi, ammo uning {canDo} roʻyxati saqlanmadi. Ulanishingizni tekshiring va qayta urinib koʻring."
+    "coursePlanSavedCanDoListNotSaved": "Kurs rejasi saqlandi, ammo uning {canDo} roʻyxati saqlanmadi. Ulanishingizni tekshiring va qayta urinib koʻring.",
+    "protectedRefusedSetBy": "{refusal} {teacher} tomonidan oʻrnatilgan."
 }

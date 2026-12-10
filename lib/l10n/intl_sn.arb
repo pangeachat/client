@@ -2624,5 +2624,6 @@
     "allQuestionsAnsweredHintTouch": "Mibvunzo yose yapindurwa. Baya pano kana wapedza kutaura.",
     "coursePlanNotChanged": "Chirongwa chekosi hachina kuchinjwa. Tarisa kubatana kwako woedza zvakare.",
     "courseCanDoListNotSaved": "Kosi yako yakagadzirwa, asi rondedzero yayo ye{canDo} haina kuchengetedzwa. Tarisa kubatana kwako woedza zvakare.",
-    "coursePlanSavedCanDoListNotSaved": "Chirongwa chekosi chachengetwa, asi rondedzero yacho ye{canDo} haina kuchengetwa. Tarisa kubatana kwako woedza zvakare."
+    "coursePlanSavedCanDoListNotSaved": "Chirongwa chekosi chachengetwa, asi rondedzero yacho ye{canDo} haina kuchengetwa. Tarisa kubatana kwako woedza zvakare.",
+    "protectedRefusedSetBy": "{refusal} Yakaiswa na {teacher}."
 }

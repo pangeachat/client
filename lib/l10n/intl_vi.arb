@@ -7402,5 +7402,6 @@
     "allQuestionsAnsweredHintTouch": "Đã trả lời tất cả câu hỏi. Nhấn vào đây khi bạn trò chuyện xong.",
     "coursePlanNotChanged": "Kế hoạch khóa học chưa được thay đổi. Hãy kiểm tra kết nối và thử lại.",
     "courseCanDoListNotSaved": "Khóa học của bạn đã được tạo, nhưng danh sách {canDo} của nó chưa được lưu. Vui lòng kiểm tra kết nối và thử lại.",
-    "coursePlanSavedCanDoListNotSaved": "Kế hoạch khóa học đã được lưu, nhưng danh sách {canDo} của nó thì chưa. Vui lòng kiểm tra kết nối và thử lại."
+    "coursePlanSavedCanDoListNotSaved": "Kế hoạch khóa học đã được lưu, nhưng danh sách {canDo} của nó thì chưa. Vui lòng kiểm tra kết nối và thử lại.",
+    "protectedRefusedSetBy": "{refusal} Đặt bởi {teacher}."
 }

@@ -10980,5 +10980,6 @@
     "allQuestionsAnsweredHintTouch": "ყველა კითხვაზე გაცემულია პასუხი. შეეხეთ აქ, როცა ჩეთს დაასრულებთ.",
     "coursePlanNotChanged": "კურსის გეგმა არ შეცვლილა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.",
     "courseCanDoListNotSaved": "თქვენი კურსი შეიქმნა, მაგრამ მისი {canDo} სია არ შეინახა. შეამოწმეთ თქვენი კავშირი და სცადეთ ხელახლა.",
-    "coursePlanSavedCanDoListNotSaved": "კურსის გეგმა შენახულია, მაგრამ მისი {canDo} სია არა. შეამოწმეთ კავშირი და სცადეთ ხელახლა."
+    "coursePlanSavedCanDoListNotSaved": "კურსის გეგმა შენახულია, მაგრამ მისი {canDo} სია არა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.",
+    "protectedRefusedSetBy": "{refusal} დაყენებულია {teacher}-ის მიერ."
 }

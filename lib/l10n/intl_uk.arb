@@ -10083,5 +10083,6 @@
     "allQuestionsAnsweredHintTouch": "На всі запитання дано відповіді. Торкніться тут, коли закінчите спілкування.",
     "coursePlanNotChanged": "План курсу не змінено. Перевірте з’єднання та спробуйте ще раз.",
     "courseCanDoListNotSaved": "Ваш курс створено, але список {canDo} не збережено. Перевірте з’єднання та спробуйте ще раз.",
-    "coursePlanSavedCanDoListNotSaved": "План курсу збережено, але список {canDo} – ні. Перевірте з’єднання та спробуйте ще раз."
+    "coursePlanSavedCanDoListNotSaved": "План курсу збережено, але список {canDo} – ні. Перевірте з’єднання та спробуйте ще раз.",
+    "protectedRefusedSetBy": "{refusal} Встановлено {teacher}."
 }

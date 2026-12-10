@@ -10861,5 +10861,6 @@
     "allQuestionsAnsweredHintTouch": "Į visus klausimus atsakyta. Bakstelėkite čia, kai baigsite pokalbį.",
     "coursePlanNotChanged": "Kurso planas nebuvo pakeistas. Patikrinkite ryšį ir bandykite dar kartą.",
     "courseCanDoListNotSaved": "Jūsų kursas buvo sukurtas, bet jo {canDo} sąrašas nebuvo išsaugotas. Patikrinkite ryšį ir bandykite dar kartą.",
-    "coursePlanSavedCanDoListNotSaved": "Kurso planas išsaugotas, bet jo {canDo} sąrašas – ne. Patikrinkite ryšį ir bandykite dar kartą."
+    "coursePlanSavedCanDoListNotSaved": "Kurso planas išsaugotas, bet jo {canDo} sąrašas – ne. Patikrinkite ryšį ir bandykite dar kartą.",
+    "protectedRefusedSetBy": "{refusal} Nustatė {teacher}."
 }

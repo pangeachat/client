@@ -10186,5 +10186,6 @@
     "allQuestionsAnsweredHintTouch": "Minden kérdés megválaszolva. Koppints ide, ha befejezted a csevegést.",
     "coursePlanNotChanged": "A kurzusterv nem változott. Ellenőrizd a kapcsolatot, és próbáld újra.",
     "courseCanDoListNotSaved": "A kurzus létrejött, de a(z) {canDo} lista nem lett elmentve. Ellenőrizze az internetkapcsolatát, és próbálja újra.",
-    "coursePlanSavedCanDoListNotSaved": "A kurzusterv mentve lett, de a(z) {canDo} lista nem. Ellenőrizze a kapcsolatot, és próbálja újra."
+    "coursePlanSavedCanDoListNotSaved": "A kurzusterv mentve lett, de a(z) {canDo} lista nem. Ellenőrizze a kapcsolatot, és próbálja újra.",
+    "protectedRefusedSetBy": "{refusal} Beállította: {teacher}."
 }

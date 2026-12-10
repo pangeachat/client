@@ -10386,5 +10386,6 @@
     "allQuestionsAnsweredHintTouch": "تمت الإجابة على جميع الأسئلة. اضغط هنا عند الانتهاء من الدردشة.",
     "coursePlanNotChanged": "لم يتم تغيير خطة الدورة. تحقق من اتصالك وحاول مرة أخرى.",
     "courseCanDoListNotSaved": "تم إنشاء دورتك التدريبية، ولكن لم يتم حفظ قائمة {canDo} الخاصة بها. تحقق من اتصالك وحاول مرة أخرى.",
-    "coursePlanSavedCanDoListNotSaved": "تم حفظ خطة الدورة التدريبية، ولكن لم يتم حفظ قائمة {canDo} الخاصة بها. تحقق من اتصالك وحاول مرة أخرى."
+    "coursePlanSavedCanDoListNotSaved": "تم حفظ خطة الدورة التدريبية، ولكن لم يتم حفظ قائمة {canDo} الخاصة بها. تحقق من اتصالك وحاول مرة أخرى.",
+    "protectedRefusedSetBy": "{refusal} تم التعيين بواسطة {teacher}."
 }

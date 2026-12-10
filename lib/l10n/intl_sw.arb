@@ -2624,5 +2624,6 @@
     "allQuestionsAnsweredHintTouch": "Maswali yote yamejibiwa. Gonga hapa ukimaliza kupiga gumzo.",
     "coursePlanNotChanged": "Mpango wa kozi haukubadilishwa. Angalia muunganisho wako na ujaribu tena.",
     "courseCanDoListNotSaved": "Kozi yako iliundwa, lakini orodha yake ya {canDo} haikuhifadhiwa. Angalia muunganisho wako na ujaribu tena.",
-    "coursePlanSavedCanDoListNotSaved": "Mpango wa kozi umehifadhiwa, lakini orodha yake ya {canDo} haikuhifadhiwa. Angalia muunganisho wako na ujaribu tena."
+    "coursePlanSavedCanDoListNotSaved": "Mpango wa kozi umehifadhiwa, lakini orodha yake ya {canDo} haikuhifadhiwa. Angalia muunganisho wako na ujaribu tena.",
+    "protectedRefusedSetBy": "{refusal} Imewekwa na {teacher}."
 }

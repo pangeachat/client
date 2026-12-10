@@ -11024,5 +11024,6 @@
     "allQuestionsAnsweredHintTouch": "Todas as perguntas respondidas. Toque aqui quando terminar de conversar.",
     "coursePlanNotChanged": "O plano do curso não foi alterado. Verifique sua conexão e tente novamente.",
     "courseCanDoListNotSaved": "Seu curso foi criado, mas sua lista de {canDo} não foi salva. Verifique sua conexão e tente novamente.",
-    "coursePlanSavedCanDoListNotSaved": "O plano do curso foi salvo, mas sua lista {canDo} não. Verifique sua conexão e tente novamente."
+    "coursePlanSavedCanDoListNotSaved": "O plano do curso foi salvo, mas sua lista {canDo} não. Verifique sua conexão e tente novamente.",
+    "protectedRefusedSetBy": "{refusal} Definido por {teacher}."
 }

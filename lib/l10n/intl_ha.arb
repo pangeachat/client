@@ -2624,5 +2624,6 @@
     "allQuestionsAnsweredHintTouch": "An amsa dukkan tambayoyi. Danna nan idan ka gama hira.",
     "coursePlanNotChanged": "Ba a canza tsarin darasin ba. Duba haɗinka kuma sake gwadawa.",
     "courseCanDoListNotSaved": "An ƙirƙiri darasin ku, amma ba a adana jerin {canDo} ɗin sa ba. Duba haɗin ku kuma sake gwadawa.",
-    "coursePlanSavedCanDoListNotSaved": "An adana shirin karatun, amma ba a adana jerin {canDo} ɗinsa ba. Duba haɗin intanet ɗinka kuma sake gwadawa."
+    "coursePlanSavedCanDoListNotSaved": "An adana shirin karatun, amma ba a adana jerin {canDo} ɗinsa ba. Duba haɗin intanet ɗinka kuma sake gwadawa.",
+    "protectedRefusedSetBy": "{refusal} An saita ta {teacher}."
 }

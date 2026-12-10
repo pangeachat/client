@@ -2624,5 +2624,6 @@
     "allQuestionsAnsweredHintTouch": "Öllum spurningum svarað. Bankaðu hér þegar þú ert búinn að spjalla.",
     "coursePlanNotChanged": "Námskeiðsáætluninni var ekki breytt. Athugaðu tenginguna þína og reyndu aftur.",
     "courseCanDoListNotSaved": "Námskeiðið þitt var búið til, en {canDo} listinn var ekki vistaður. Athugaðu tenginguna þína og reyndu aftur.",
-    "coursePlanSavedCanDoListNotSaved": "Námsáætlunin var vistuð, en {canDo} listinn hennar ekki. Athugaðu tenginguna þína og reyndu aftur."
+    "coursePlanSavedCanDoListNotSaved": "Námsáætlunin var vistuð, en {canDo} listinn hennar ekki. Athugaðu tenginguna þína og reyndu aftur.",
+    "protectedRefusedSetBy": "{refusal} Stillt af {teacher}."
 }

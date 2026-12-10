@@ -2624,5 +2624,6 @@
     "allQuestionsAnsweredHintTouch": "Il-mistoqsijiet kollha mwieġba. Taptap hawn meta tispiċċa tiċċettja.",
     "coursePlanNotChanged": "Il-pjan tal-kors ma nbidilx. Iċċekkja l-konnessjoni tiegħek u erġa' pprova.",
     "courseCanDoListNotSaved": "Il-kors tiegħek inħoloq, iżda l-lista {canDo} tiegħu ma ġietx salvata. Iċċekkja l-konnessjoni tiegħek u erġa' pprova.",
-    "coursePlanSavedCanDoListNotSaved": "Il-pjan tal-kors ġie ssejvjat, iżda l-lista {canDo} tiegħu le. Iċċekkja l-konnessjoni tiegħek u erġa' pprova."
+    "coursePlanSavedCanDoListNotSaved": "Il-pjan tal-kors ġie ssejvjat, iżda l-lista {canDo} tiegħu le. Iċċekkja l-konnessjoni tiegħek u erġa' pprova.",
+    "protectedRefusedSetBy": "{refusal} Issettjat minn {teacher}."
 }

@@ -2624,5 +2624,6 @@
     "allQuestionsAnsweredHintTouch": "Na ceistean uile freagairte. Tap an-seo nuair a bhios tu deiseil a’ còmhradh.",
     "coursePlanNotChanged": "Cha deach am plana cùrsa atharrachadh. Thoir sùil air a’ cheangal agad agus feuch ris a-rithist.",
     "courseCanDoListNotSaved": "Chaidh an cùrsa agad a chruthachadh, ach cha deach an liosta {canDo} a shàbhaladh. Thoir sùil air a’ cheangal agad agus feuch ris a-rithist.",
-    "coursePlanSavedCanDoListNotSaved": "Chaidh am plana-cùrsa a shàbhaladh, ach cha deach an liosta {canDo} aige. Thoir sùil air a’ cheangal agad agus feuch ris a-rithist."
+    "coursePlanSavedCanDoListNotSaved": "Chaidh am plana-cùrsa a shàbhaladh, ach cha deach an liosta {canDo} aige. Thoir sùil air a’ cheangal agad agus feuch ris a-rithist.",
+    "protectedRefusedSetBy": "{refusal} Suidhichte le {teacher}."
 }
