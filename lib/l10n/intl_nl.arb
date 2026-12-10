@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 14:46:48.768008",
+    "@@last_modified": "2026-12-10 11:51:58.189203",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10080,5 +10080,8 @@
     "allGoalsCompletedHint": "Alle doelen voltooid. Klik hier als je klaar bent met chatten.",
     "allGoalsCompletedHintTouch": "Alle doelen voltooid. Tik hier als je klaar bent met chatten.",
     "allQuestionsAnsweredHint": "Alle vragen beantwoord. Klik hier als je klaar bent met chatten.",
-    "allQuestionsAnsweredHintTouch": "Alle vragen beantwoord. Tik hier als je klaar bent met chatten."
+    "allQuestionsAnsweredHintTouch": "Alle vragen beantwoord. Tik hier als je klaar bent met chatten.",
+    "coursePlanNotChanged": "Het cursusplan is niet gewijzigd. Controleer je verbinding en probeer het opnieuw.",
+    "courseCanDoListNotSaved": "Je cursus is aangemaakt, maar de {canDo}-lijst is niet opgeslagen. Controleer je verbinding en probeer het opnieuw.",
+    "coursePlanSavedCanDoListNotSaved": "Het cursusplan is opgeslagen, maar de {canDo}-lijst niet. Controleer je verbinding en probeer het opnieuw."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-09 14:46:43.093448",
+    "@@last_modified": "2026-12-10 11:51:53.494543",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2621,5 +2621,8 @@
     "allGoalsCompletedHint": "Alle doelen foltôge. Klik hjir as jo klear binne mei petearjen.",
     "allGoalsCompletedHintTouch": "Alle doelen foltôge. Tik hjir as jo klear binne mei petearjen.",
     "allQuestionsAnsweredHint": "Alle fragen beäntwurde. Klik hjir as jo klear binne mei petearjen.",
-    "allQuestionsAnsweredHintTouch": "Alle fragen beäntwurde. Tik hjir as jo klear binne mei petearjen."
+    "allQuestionsAnsweredHintTouch": "Alle fragen beäntwurde. Tik hjir as jo klear binne mei petearjen.",
+    "coursePlanNotChanged": "It kursusplan is net feroare. Kontrolearje jo ferbining en besykje it opnij.",
+    "courseCanDoListNotSaved": "Jo kursus is oanmakke, mar de {canDo}-list is net opslein. Kontrolearje jo ferbining en besykje it opnij.",
+    "coursePlanSavedCanDoListNotSaved": "It kursusplan is opslein, mar de {canDo}-list net. Kontrolearje dyn ferbining en besykje it opnij."
 }

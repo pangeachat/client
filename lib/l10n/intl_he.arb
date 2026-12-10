@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 14:46:43.908226",
+    "@@last_modified": "2026-12-10 11:51:53.795608",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10991,5 +10991,8 @@
     "allGoalsCompletedHint": "כל המטרות הושלמו. לחץ כאן כשתסיים לשוחח.",
     "allGoalsCompletedHintTouch": "כל המטרות הושלמו. הקש כאן כשתסיים לשוחח.",
     "allQuestionsAnsweredHint": "כל השאלות נענו. לחץ כאן כשתסיים לשוחח.",
-    "allQuestionsAnsweredHintTouch": "כל השאלות נענו. הקש כאן כשתסיים לשוחח."
+    "allQuestionsAnsweredHintTouch": "כל השאלות נענו. הקש כאן כשתסיים לשוחח.",
+    "coursePlanNotChanged": "תוכנית הקורס לא השתנתה. בדוק את החיבור שלך ונסה שוב.",
+    "courseCanDoListNotSaved": "הקורס שלך נוצר, אך רשימת ה-{canDo} שלו לא נשמרה. בדוק את החיבור שלך ונסה שוב.",
+    "coursePlanSavedCanDoListNotSaved": "תוכנית הקורס נשמרה, אך רשימת ה-{canDo} שלה לא. בדוק את החיבור שלך ונסה שוב."
 }

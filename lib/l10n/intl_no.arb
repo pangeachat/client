@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-09 14:46:49.156177",
+    "@@last_modified": "2026-12-10 11:51:57.790034",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2621,5 +2621,8 @@
     "allGoalsCompletedHint": "Alle mål fullført. Klikk her når du er ferdig med å chatte.",
     "allGoalsCompletedHintTouch": "Alle mål fullført. Trykk her når du er ferdig med å chatte.",
     "allQuestionsAnsweredHint": "Alle spørsmål besvart. Klikk her når du er ferdig med å chatte.",
-    "allQuestionsAnsweredHintTouch": "Alle spørsmål besvart. Trykk her når du er ferdig med å chatte."
+    "allQuestionsAnsweredHintTouch": "Alle spørsmål besvart. Trykk her når du er ferdig med å chatte.",
+    "coursePlanNotChanged": "Kursplanen ble ikke endret. Sjekk tilkoblingen din og prøv igjen.",
+    "courseCanDoListNotSaved": "Kurset ditt ble opprettet, men {canDo}-listen ble ikke lagret. Sjekk tilkoblingen din og prøv igjen.",
+    "coursePlanSavedCanDoListNotSaved": "Kursplanen ble lagret, men {canDo}-listen ble ikke. Sjekk tilkoblingen din og prøv igjen."
 }

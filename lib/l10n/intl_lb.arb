@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-09 14:46:47.044509",
+    "@@last_modified": "2026-12-10 11:51:56.410181",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2621,5 +2621,8 @@
     "allGoalsCompletedHint": "All Ziler erreecht. Klickt hei wann Dir fäerdeg sidd mam Chatten.",
     "allGoalsCompletedHintTouch": "All Ziler erreecht. Tippt hei wann Dir fäerdeg sidd mam Chatten.",
     "allQuestionsAnsweredHint": "All Froe beäntwert. Klickt hei wann Dir fäerdeg sidd mam Chatten.",
-    "allQuestionsAnsweredHintTouch": "All Froe beäntwert. Tippt hei wann Dir fäerdeg sidd mam Chatten."
+    "allQuestionsAnsweredHintTouch": "All Froe beäntwert. Tippt hei wann Dir fäerdeg sidd mam Chatten.",
+    "coursePlanNotChanged": "De Coursplang gouf net geännert. Kontrolléiert Är Verbindung a probéiert et nach eng Kéier.",
+    "courseCanDoListNotSaved": "Äre Cours gouf erstallt, awer seng {canDo} Lëscht gouf net gespäichert. Kontrolléiert Är Verbindung a probéiert et nach eng Kéier.",
+    "coursePlanSavedCanDoListNotSaved": "De Coursplang gouf gespäichert, awer seng {canDo} Lëscht net. Kontrolléiert Är Verbindung a probéiert et nach eng Kéier."
 }

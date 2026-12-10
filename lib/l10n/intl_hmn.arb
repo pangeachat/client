@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-09 14:46:44.819699",
+    "@@last_modified": "2026-12-10 11:51:54.537608",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2621,5 +2621,8 @@
     "allGoalsCompletedHint": "Tag nrho cov hom phiaj tiav lawm. Nyem qhov no thaum koj tham tiav.",
     "allGoalsCompletedHintTouch": "Tag nrho cov hom phiaj tiav lawm. Coj qhov no thaum koj tham tiav.",
     "allQuestionsAnsweredHint": "Tag nrho cov lus nug teb tiav lawm. Nyem qhov no thaum koj tham tiav.",
-    "allQuestionsAnsweredHintTouch": "Tag nrho cov lus nug teb tiav lawm. Coj qhov no thaum koj tham tiav."
+    "allQuestionsAnsweredHintTouch": "Tag nrho cov lus nug teb tiav lawm. Coj qhov no thaum koj tham tiav.",
+    "coursePlanNotChanged": "Txoj kev npaj kawm tsis tau hloov. Tshawb xyuas koj qhov kev sib txuas thiab sim dua.",
+    "courseCanDoListNotSaved": "Koj qhov kev kawm tau tsim lawm, tiam sis nws daim ntawv {canDo} tsis tau raug cawm. Saib koj qhov kev sib txuas thiab sim dua.",
+    "coursePlanSavedCanDoListNotSaved": "Txoj kev kawm tau raug cawm, tiam sis nws daim ntawv {canDo} tsis tau. Tshawb xyuas koj qhov kev sib txuas thiab sim dua."
 }

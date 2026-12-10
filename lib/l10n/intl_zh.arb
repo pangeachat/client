@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-09 14:46:53.261109",
+    "@@last_modified": "2026-12-10 11:52:01.187120",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10080,5 +10080,8 @@
     "allGoalsCompletedHint": "所有目标已完成。聊天结束后请点击此处。",
     "allGoalsCompletedHintTouch": "所有目标已完成。聊天结束后请点击此处。",
     "allQuestionsAnsweredHint": "所有问题已回答。聊天结束后请点击此处。",
-    "allQuestionsAnsweredHintTouch": "所有问题已回答。聊天结束后请点击此处。"
+    "allQuestionsAnsweredHintTouch": "所有问题已回答。聊天结束后请点击此处。",
+    "coursePlanNotChanged": "课程计划未更改。请检查您的连接并重试。",
+    "courseCanDoListNotSaved": "您的课程已创建，但其{canDo}列表未保存。请检查您的连接并重试。",
+    "coursePlanSavedCanDoListNotSaved": "课程计划已保存，但其{canDo}列表未保存。请检查您的连接并重试。"
 }

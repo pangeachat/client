@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-09 14:46:45.303712",
+    "@@last_modified": "2026-12-10 11:51:55.018264",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2621,5 +2621,8 @@
     "allGoalsCompletedHint": "Emela ebumnuche niile. Pịa ebe a mgbe ịmechara nkata.",
     "allGoalsCompletedHintTouch": "Emela ebumnuche niile. Metụ ebe a mgbe ịmechara nkata.",
     "allQuestionsAnsweredHint": "Azala ajụjụ niile. Pịa ebe a mgbe ịmechara nkata.",
-    "allQuestionsAnsweredHintTouch": "Azala ajụjụ niile. Metụ ebe a mgbe ịmechara nkata."
+    "allQuestionsAnsweredHintTouch": "Azala ajụjụ niile. Metụ ebe a mgbe ịmechara nkata.",
+    "coursePlanNotChanged": "Emebeghị atụmatụ ọmụmụ ahụ. Lelee njikọ gị wee nwaa ọzọ.",
+    "courseCanDoListNotSaved": "Emebere nkuzi gị, mana echekwaala ndepụta {canDo} ya. Lelee njikọ gị wee nwaa ọzọ.",
+    "coursePlanSavedCanDoListNotSaved": "Echekwara atụmatụ ọmụmụ ihe ahụ, mana echekwaghị ndepụta {canDo} ya. Lelee njikọ gị wee nwaa ọzọ."
 }

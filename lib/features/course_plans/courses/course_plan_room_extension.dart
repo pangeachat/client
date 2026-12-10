@@ -1,20 +1,58 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+
 import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
+import 'package:fluffychat/features/course_plans/courses/can_do_list_not_saved_exception.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/spaces/course_participants.dart';
 import 'package:fluffychat/routes/chat/chat_details/teacher_mode_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+
+/// A new Can-Do list a course is owed: "Add course plan" set out to move it to
+/// [questId] while it had the list at [oldListRevision] (null: none).
+class _OwedCanDoList {
+  const _OwedCanDoList(this.questId, this.oldListRevision);
+  final String questId;
+  final int? oldListRevision;
+}
+
+/// Courses whose plan "Add course plan" set out to change on this device before
+/// their new Can-Do list was saved. It is marked before the plan is written,
+/// since a write can reach the server and still fail on the way back. While a
+/// course is on that quest and still has its old list, the next call saves the
+/// new one even though the plan already matches. A list saved since, such as
+/// a Content Studio publish or the failed save itself arriving after all, is
+/// newer than the plan change and is kept. A plan write that never landed
+/// leaves the course on another quest, which owes nothing.
+final Map<String, _OwedCanDoList> _canDoListOwedAfterPlanChange = {};
+
+/// How long "Add course plan" waits for its new plan to come back in sync.
+const Duration _planSyncWait = Duration(seconds: 2);
+
+/// This session's saves of a new course's own Can-Do list, by course. A save
+/// that failed is dropped, so the next call tries again. One that succeeded is
+/// kept, so a call made before the list is back from sync does not save it
+/// twice.
+final Map<String, Future<void>> _newCourseCanDoListSaves = {};
+
+/// Forgets this session's Can-Do list saves, so each test starts clean.
+@visibleForTesting
+void resetCanDoListSavesForTest() {
+  _canDoListOwedAfterPlanChange.clear();
+  _newCourseCanDoListSaves.clear();
+}
 
 extension CoursePlanRoomExtension on Room {
   CoursePlanEvent? get coursePlan {
@@ -64,13 +102,32 @@ extension CoursePlanRoomExtension on Room {
   /// it: a course space whose plan event carries no `l2` is excluded from every
   /// language-filtered browse, so attaching a quest without it hides the course.
   ///
-  /// When the actor is a course admin, the course's own Can-Do list
-  /// (content-studio) is written from the list this course shows its members
-  /// once the plan is attached — see [_writeCanDoList].
+  /// When the actor is a course admin and the course needs a new Can-Do list
+  /// (the quest changes, or the course has none), the new quest's list is
+  /// read first. A read that fails throws [CanDoListNotSavedException] before
+  /// anything is written, so the course keeps its quest and its list. Then the
+  /// plan is written, then the list, so no reader pairs the new list with the
+  /// old quest. A list that fails to save after the plan changed is owed, and
+  /// the next call saves it unless a newer list arrived meanwhile
+  /// ([_canDoListOwedAfterPlanChange]).
   Future<void> addCourseToSpace(
     String courseId, {
     required String targetLanguage,
   }) async {
+    final current = coursePlan;
+    final planChanged = current?.uuid != courseId;
+    final listRevision = courseMissions?.revision;
+    final owedEntry = _canDoListOwedAfterPlanChange[id];
+    final owed =
+        owedEntry != null &&
+        owedEntry.questId == courseId &&
+        owedEntry.oldListRevision == listRevision;
+    final savesCanDoList =
+        isRoomAdmin && (planChanged || listRevision == null || owed);
+    final outline = savesCanDoList
+        ? await _readCanDoListSource(courseId, CanDoListSave.newPlan)
+        : null;
+
     // Ensure students in course can launch activity rooms
     final powerLevels = Map<String, dynamic>.from(
       getState(EventTypes.RoomPowerLevels)?.content ?? {},
@@ -89,11 +146,15 @@ extension CoursePlanRoomExtension on Room {
     }
 
     final desired = CoursePlanEvent(uuid: courseId, l2: targetLanguage);
-    final current = coursePlan;
-    final planChanged = current?.uuid != courseId;
     // Rewrite when the language is missing or stale as well as when the quest
     // changes, so a space attached before `l2` was recorded is repaired here.
     if (planChanged || current?.l2 != desired.l2) {
+      if (outline != null && planChanged) {
+        _canDoListOwedAfterPlanChange[id] = _OwedCanDoList(
+          courseId,
+          listRevision,
+        );
+      }
       final future = waitForRoomInSync();
       await client.setRoomStateWithKey(
         id,
@@ -102,74 +163,112 @@ extension CoursePlanRoomExtension on Room {
         desired.toJson(),
       );
       if (coursePlan?.uuid != courseId) {
-        await future;
+        // Bounded: this waits behind the admin's loading dialog, and a slow
+        // sync must not keep it open (interaction-latency doc). The plan is on
+        // the server, so the list is saved either way. Reported once a
+        // session: a slow sync on a phone is common, and one event says so.
+        try {
+          await future.timeoutNamed(
+            _planSyncWait,
+            'waitForRoomInSync: add course plan',
+          );
+        } on TimeoutException catch (e, s) {
+          ErrorHandler.logErrorOnce(
+            key: 'add course plan: plan sync wait',
+            e: e,
+            s: s,
+            data: {'room_id': id, 'quest_id': courseId},
+          );
+        }
       }
     }
-    // After the plan, so no reader pairs the new Can-Do list with the old
-    // quest.
+
+    if (outline == null) return;
     await _writeCanDoList(
-      isRoomAdmin ? await courseScopedOutline(courseId, id) : null,
-      planChanged: planChanged,
+      outline,
+      questId: courseId,
+      save: CanDoListSave.newPlan,
     );
+    _canDoListOwedAfterPlanChange.remove(id);
   }
 
-  /// A new course's own Can-Do list for [questId], written by its creator
-  /// right after the space exists: snapshotted from the course-scoped list,
-  /// which only a member of the course can read with the quest owner's
-  /// private activities in it, so it cannot ride in the creation request. A
-  /// failed or slow read leaves the course without a Can-Do list (logged),
-  /// reading the shared quest as before.
+  /// Saves a new course's own Can-Do list for [questId]. Its creator saves it
+  /// right after the space exists, from the course-scoped list. Only a member
+  /// of the course can read that list with the quest owner's private
+  /// activities in it, so it cannot ride in the creation request.
+  ///
+  /// Does nothing when the course already has its list, so each step after
+  /// creation can call it, and a call while a save is running joins that save
+  /// ([_newCourseCanDoListSaves]). Throws [CanDoListNotSavedException] when the
+  /// list could not be saved. The course then has no list until a later call
+  /// saves one.
   ///
   /// [questId] comes from the creation itself: right after the space arrives
   /// in sync its state can hold only `m.room.create`, so the plan event may
   /// not be readable here yet.
-  Future<void> writeNewCanDoList(String questId) async {
-    if (!isRoomAdmin || courseMissions != null) return;
-    final outline = await courseScopedOutline(questId, id);
-    if (outline == null) {
-      ErrorHandler.logError(
-        e: 'Course created without its own Can-Do list: outline not loaded',
-        data: {'room_id': id, 'quest_id': questId},
-        level: SentryLevel.warning,
-      );
-      return;
-    }
-    await _writeCanDoList(outline, planChanged: true);
+  Future<void> writeNewCanDoList(String questId) {
+    if (courseMissions != null) return Future.value();
+    final running = _newCourseCanDoListSaves[id];
+    if (running != null) return running;
+    final save = _saveNewCanDoList(questId);
+    _newCourseCanDoListSaves[id] = save;
+    return save.catchError((Object error, StackTrace stack) {
+      _newCourseCanDoListSaves.remove(id);
+      Error.throwWithStackTrace(error, stack);
+    });
   }
 
-  /// Write the course's own Can-Do list when attaching a plan: admin only
-  /// (readers ignore a Can-Do list whose sender is below power level 100
-  /// anyway). Written when the space has no Can-Do list yet, or when the plan
-  /// changes — an old one would name the previous quest's Can-Dos. The
-  /// snapshot is the list the course shows without a Can-Do list, so this
-  /// space's pins apply, else the plan's selections, with the plan's notes. A
-  /// revision above any existing Can-Do list's lets open surfaces refresh.
-  ///
-  /// A plan change with no snapshot to hand ([outline] null) clears the old
-  /// quest's Can-Do list with an empty record, so readers fall back to the new
-  /// shared quest rather than listing the old quest's Can-Dos.
-  Future<void> _writeCanDoList(
-    QuestOutline? outline, {
-    required bool planChanged,
-  }) async {
-    if (!isRoomAdmin) return;
-    final existing = courseMissions;
-    if (existing != null && !planChanged) return;
-    if (outline == null) {
-      if (existing == null) return;
-      ErrorHandler.logError(
-        e: 'Plan replaced without a Can-Do snapshot; Can-Do list cleared',
-        data: {'room_id': id},
-        level: SentryLevel.warning,
+  Future<void> _saveNewCanDoList(String questId) async {
+    // The SDK counts a room's creator as its admin even before the power
+    // levels arrive in sync, so this holds for every course this account made.
+    if (!isRoomAdmin) {
+      throw CanDoListNotSavedException(
+        save: CanDoListSave.newCourse,
+        reason: CanDoListNotSavedReason.notAdmin,
+        roomId: id,
+        questId: questId,
       );
-      await client.setRoomStateWithKey(
-        id,
-        PangeaEventTypes.courseMissions,
-        '',
-        const <String, dynamic>{},
-      );
-      return;
     }
+    final outline = await _readCanDoListSource(
+      questId,
+      CanDoListSave.newCourse,
+    );
+    await _writeCanDoList(
+      outline,
+      questId: questId,
+      save: CanDoListSave.newCourse,
+    );
+  }
+
+  /// [questId]'s list as this course shows it to its members
+  /// ([courseScopedOutline]), the source of its own Can-Do list. Throws
+  /// [CanDoListNotSavedException] when it cannot be read.
+  Future<QuestOutline> _readCanDoListSource(
+    String questId,
+    CanDoListSave save,
+  ) async {
+    final read = await courseScopedOutline(questId, id);
+    final failure = read.asError;
+    if (failure == null) return read.asValue!.value;
+    throw CanDoListNotSavedException(
+      save: save,
+      reason: CanDoListNotSavedReason.ofReadFailure(failure.error),
+      roomId: id,
+      questId: questId,
+      cause: failure.error,
+    );
+  }
+
+  /// Writes the course's own Can-Do list from [outline]: the list the course
+  /// shows without a list of its own, so this space's pins apply, else the
+  /// plan's selections, with the plan's notes. A revision above the old
+  /// list's lets open surfaces refresh. Readers ignore a list whose sender is
+  /// below power level 100, so callers write it only as an admin.
+  Future<void> _writeCanDoList(
+    QuestOutline outline, {
+    required String questId,
+    required CanDoListSave save,
+  }) async {
     final shown = outline.restrictedTo(teacherMode.pinnedActivitiesByObjective);
     final longNotes = CourseMissionsEvent.longNoteLoIds(shown);
     if (longNotes.isNotEmpty) {
@@ -181,14 +280,24 @@ extension CoursePlanRoomExtension on Room {
     }
     final snapshot = CourseMissionsEvent.snapshotOf(
       shown,
-      revision: (existing?.revision ?? 0) + 1,
+      revision: (courseMissions?.revision ?? 0) + 1,
     );
-    await client.setRoomStateWithKey(
-      id,
-      PangeaEventTypes.courseMissions,
-      '',
-      snapshot.toJson(),
-    );
+    try {
+      await client.setRoomStateWithKey(
+        id,
+        PangeaEventTypes.courseMissions,
+        '',
+        snapshot.toJson(),
+      );
+    } catch (e) {
+      throw CanDoListNotSavedException(
+        save: save,
+        reason: CanDoListNotSavedReason.writeFailed,
+        roomId: id,
+        questId: questId,
+        cause: e,
+      );
+    }
   }
 
   TeacherModeModel get teacherMode {

@@ -2541,7 +2541,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-09 14:46:49.926297",
+    "@@last_modified": "2026-12-10 11:51:58.697472",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10994,5 +10994,8 @@
     "allGoalsCompletedHint": "Todos os objetivos concluídos. Clique aqui quando terminar de conversar.",
     "allGoalsCompletedHintTouch": "Todos os objetivos concluídos. Toque aqui quando terminar de conversar.",
     "allQuestionsAnsweredHint": "Todas as perguntas respondidas. Clique aqui quando terminar de conversar.",
-    "allQuestionsAnsweredHintTouch": "Todas as perguntas respondidas. Toque aqui quando terminar de conversar."
+    "allQuestionsAnsweredHintTouch": "Todas as perguntas respondidas. Toque aqui quando terminar de conversar.",
+    "coursePlanNotChanged": "O plano do curso não foi alterado. Verifique a sua ligação e tente novamente.",
+    "courseCanDoListNotSaved": "O seu curso foi criado, mas a sua lista de {canDo} não foi guardada. Verifique a sua ligação e tente novamente.",
+    "coursePlanSavedCanDoListNotSaved": "O plano do curso foi guardado, mas a sua lista {canDo} não foi. Verifique a sua ligação e tente novamente."
 }
