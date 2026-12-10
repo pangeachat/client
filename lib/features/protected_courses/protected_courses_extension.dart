@@ -4,7 +4,9 @@ import 'package:http/http.dart' hide Client;
 import 'package:matrix/matrix.dart';
 import 'package:matrix/matrix_api_lite/generated/api.dart';
 
+import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
 /// What `course_management/mine` says about the signed-in account
@@ -183,4 +185,16 @@ extension ProtectedCourseRoom on Room {
   /// Whether this course is Protected, from its own state.
   bool get isProtectedCourse =>
       getState(PangeaEventTypes.courseManagement)?.content['protected'] == true;
+
+  /// Whether the app offers Leave on this room. Not on a course that manages
+  /// the signed-in student: they cannot leave it, and the homeserver refuses
+  /// it (managed-accounts.instructions.md). Before `/mine` has been read, a
+  /// Protected course's member who is not its admin is taken to be managed,
+  /// so the option never shows and then fails.
+  bool get offersLeave {
+    if (!isSpace || !isProtectedCourse || isRoomAdmin) return true;
+    final status = ProtectedCourseStatusStore.instance.statusOf(client.userID);
+    if (status == null) return false;
+    return !status.managedBy.contains(id);
+  }
 }

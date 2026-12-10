@@ -345,13 +345,14 @@ List<ButtonDetails> courseSettingsButtons(
       onPressed: () => controller.openCoursePage(RoomSubpageEnum.access),
       enabled: room.isRoomAdmin && room.spaceParents.isEmpty,
     ),
-    ButtonDetails(
-      title: l10n.leave,
-      description: l10n.leaveDesc,
-      icon: const Icon(Icons.logout_outlined, size: 30.0),
-      onPressed: controller.leaveCourse,
-      enabled: room.membership == Membership.join,
-    ),
+    if (room.offersLeave)
+      ButtonDetails(
+        title: l10n.leave,
+        description: l10n.leaveDesc,
+        icon: const Icon(Icons.logout_outlined, size: 30.0),
+        onPressed: controller.leaveCourse,
+        enabled: room.membership == Membership.join,
+      ),
     ButtonDetails(
       title: l10n.delete,
       description: l10n.deleteDesc,

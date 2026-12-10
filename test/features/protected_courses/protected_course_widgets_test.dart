@@ -757,6 +757,12 @@ void main() {
             room: client.getRoomById(adminCourse)!,
           ),
         );
+    // Read as not managed by it, so Leave stays and only the analytics row
+    // differs (a course that manages the student hides Leave too).
+    ProtectedCourseStatusStore.instance.debugSet(
+      client.userID!,
+      const ProtectedCourseStatus(),
+    );
     late List<String> regular, protected;
     await open(
       tester,
