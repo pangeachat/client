@@ -42,10 +42,8 @@ class SettingsSecurityView extends StatelessWidget {
               }
               return Column(
                 children: [
-                  // #Pangea
                   // Nothing shows for an account no Protected course manages.
                   const ManagedByTiles(),
-                  // Pangea#
                   ListTile(
                     title: Text(
                       L10n.of(context).privacy,

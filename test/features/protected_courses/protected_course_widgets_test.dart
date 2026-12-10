@@ -828,7 +828,10 @@ void main() {
     final page = parseOpenPanels(
       uri,
     ).right.whereType<SettingsPagePanelToken>().single;
-    expect(page.param?.subpage, 'managed');
+    expect(page.param?.subpage, 'security/managed');
+    // Back returns to Security, not to the Settings menu.
+    expect(page.param?.isPushed, isTrue);
+    expect(page.param?.poppedParam?.subpage, 'security');
     expect(page.param?.roomId, course);
     expect(WorkspaceNav.openManagedRoomId(uri), course);
   });

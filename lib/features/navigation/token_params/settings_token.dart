@@ -7,9 +7,9 @@ class SettingsTokenParam extends TokenParam {
   static const String discountPage = 'subscription/discount';
   static const String _selectedPage = 'subscription/selected';
 
-  /// The read-only Managed by page; the managing course's room id
-  /// rides this token's field (managed-accounts.instructions.md).
-  static const String managedPage = 'managed';
+  /// The read-only Managed by page, pushed from Security so back returns to
+  /// it; the managing course's room id rides this token's field (managed-accounts.instructions.md).
+  static const String managedPage = 'security/managed';
 
   final String subpage;
   final String? planId;

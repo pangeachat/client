@@ -26,11 +26,9 @@ Future<OkCancelResult?> showOkCancelAlertDialog({
   barrierDismissible: barrierDismissible,
   // Pangea#
   builder: (context) => PopScope(
-    // #Pangea
     // A dialog that cannot be dismissed by tapping outside cannot be
     // dismissed by the system back either: only its buttons answer it.
     canPop: barrierDismissible != false,
-    // Pangea#
     child: AlertDialog.adaptive(
       title: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 256),

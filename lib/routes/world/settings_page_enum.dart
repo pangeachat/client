@@ -37,7 +37,7 @@ enum SettingsPageEnum {
     if (path != null && path.startsWith('subscription')) {
       return SettingsPageEnum.subscription;
     }
-    if (path == 'managed') return SettingsPageEnum.managed;
+    if (path == SettingsTokenParam.managedPage) return SettingsPageEnum.managed;
     switch (path) {
       case 'learning':
         return SettingsPageEnum.learning;

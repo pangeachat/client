@@ -194,10 +194,10 @@ void main() {
     });
 
     test('a page name matches only exactly, not by prefix', () {
-      final param = SettingsTokenParam.parse('managed-foo.x');
-      expect(param.subpage, 'managed-foo.x');
+      final param = SettingsTokenParam.parse('security/managed-foo.x');
+      expect(param.subpage, 'security/managed-foo.x');
       expect(param.roomId, isNull);
-      expect(SettingsTokenParam.parse('managed.x').roomId, 'x');
+      expect(SettingsTokenParam.parse('security/managed.x').roomId, 'x');
     });
 
     test('the selected page still carries its plan id', () {
