@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Napetraky ny {teacher}.",
     "signedInAs": "Tafiditra amin'ny anaran'i {account}",
     "notYou": "Tsy ianao?",
-    "userRole": "Anjara asa"
+    "userRole": "Anjara asa",
+    "moderationRefusedName": "Tsy mahazo an'io anarana io ny sivana mandeha ho azy. Mifidiana anarana hafa azafady. Raha heverinao fa fahadisoana ity dia lazao amin'ny mpampianatra anao.",
+    "moderationRefusedUsername": "Tsy mahazo an'io solonanarana io ny sivana mandeha ho azy. Mifidiana solonanarana hafa azafady. Raha heverinao fa fahadisoana ity dia lazao amin'ny mpampianatra anao."
 }

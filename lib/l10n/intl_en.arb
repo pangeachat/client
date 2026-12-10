@@ -6941,5 +6941,7 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "moderationRefusedName": "An automatic filter does not allow this name. Please choose another name. If you think this is a mistake, tell your teacher.",
+    "moderationRefusedUsername": "An automatic filter does not allow this username. Please choose another username. If you think this is a mistake, tell your teacher."
 }

@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Faʻatulaga e {teacher}.",
     "signedInAs": "Saini mai e pei o {account}",
     "notYou": "E lē o oe lea?",
-    "userRole": "Matafaioi"
+    "userRole": "Matafaioi",
+    "moderationRefusedName": "E lē faʻatagaina e le faamama otometi lenei igoa. Faʻamolemole filifili se isi igoa. Afai e te manatu o se mea sese lenei, taʻu i lau faiaʻoga.",
+    "moderationRefusedUsername": "E lē faʻatagaina e le faamama otometi lenei igoa faʻaigoa. Faʻamolemole filifili se isi igoa faʻaigoa. Afai e te manatu o se mea sese lenei, taʻu i lau faiaʻoga."
 }

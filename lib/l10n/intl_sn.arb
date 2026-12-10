@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Yakaiswa na {teacher}.",
     "signedInAs": "Wapinda se {account}",
     "notYou": "Haasi iwe here?",
-    "userRole": "Basa"
+    "userRole": "Basa",
+    "moderationRefusedName": "Sefa inoshanda yega haibvumidze zita iri. Ndapota sarudza rimwe zita. Kana uchifunga kuti ikukanganisa, udza mudzidzisi wako.",
+    "moderationRefusedUsername": "Sefa inoshanda yega haibvumidze zita rekushandisa iri. Ndapota sarudza rimwe zita rekushandisa. Kana uchifunga kuti ikukanganisa, udza mudzidzisi wako."
 }

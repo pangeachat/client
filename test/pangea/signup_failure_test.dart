@@ -45,6 +45,35 @@ void main() {
       );
     });
 
+    test('a refused username classifies (#10023)', () {
+      // What the sign-up endpoint answers when the name checks refuse the
+      // username (synapse-pangea-chat name-checks.instructions.md).
+      expect(
+        SignupFailure.from(
+          MatrixException.fromJson({
+            'errcode': 'M_FORBIDDEN',
+            'error': 'An automatic filter does not allow this username.',
+            'chat.pangea.moderation.rule': 'name_not_allowed',
+            'chat.pangea.moderation.automated': true,
+          }),
+        ),
+        SignupFailure.usernameRefused,
+      );
+    });
+
+    test('a chat moderation refusal is not a refused username', () {
+      expect(
+        SignupFailure.from(
+          MatrixException.fromJson({
+            'errcode': 'M_FORBIDDEN',
+            'error': 'Your message was not sent.',
+            'chat.pangea.moderation.rule': 'profanity',
+          }),
+        ),
+        isNull,
+      );
+    });
+
     test('an unexpected homeserver error does not classify', () {
       expect(
         SignupFailure.from(homeserverError('M_FORBIDDEN', 'Forbidden')),
@@ -91,6 +120,10 @@ void main() {
       expect(
         SignupFailure.rateLimited.localizedMessage(context),
         l10n.tooManyRequestsWarning,
+      );
+      expect(
+        SignupFailure.usernameRefused.localizedMessage(context),
+        l10n.moderationRefusedUsername,
       );
     });
 

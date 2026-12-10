@@ -11041,5 +11041,7 @@
     "protectedRefusedSetBy": "{refusal} 由 {teacher} 設定。",
     "signedInAs": "以 {account} 身份登入",
     "notYou": "唔係你？",
-    "userRole": "角色"
+    "userRole": "角色",
+    "moderationRefusedName": "自動篩選器不允許使用此名稱。請選擇另一個名稱。如果你認為這是錯誤，請告知你的老師。",
+    "moderationRefusedUsername": "自動篩選器不允許使用此用戶名。請選擇另一個用戶名。如果你認為這是錯誤，請告知你的老師。"
 }

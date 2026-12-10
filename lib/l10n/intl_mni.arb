@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} {teacher} ना थम्बा।",
     "signedInAs": "{account} oina sign in toukhre",
     "notYou": "Nang natte?",
-    "userRole": "ꯔꯣꯜ"
+    "userRole": "ꯔꯣꯜ",
+    "moderationRefusedName": "ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯐꯤꯜꯇꯔ ꯑꯃꯅꯥ ꯃꯤꯡ ꯑꯁꯤ ꯌꯥꯕꯥ ꯄꯤꯗꯦ꯫ ꯈꯨꯟꯅꯥ ꯃꯤꯡ ꯑꯃꯥ ꯈꯟꯕꯤꯌꯨ꯫ ꯅꯍꯥꯛꯅꯥ ꯑꯁꯤ ꯁꯤꯡꯅꯕꯥ ꯑꯃꯥ ꯅꯤ ꯍꯥꯌꯅꯥ ꯈꯟꯔꯕꯗꯤ, ꯅꯍꯥꯛꯀꯤ ꯑꯣꯖꯥꯗꯥ ꯍꯥꯌꯕꯤꯌꯨ꯫",
+    "moderationRefusedUsername": "ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯐꯤꯜꯇꯔ ꯑꯃꯅꯥ ꯌꯨꯖꯔꯅꯦꯝ ꯑꯁꯤ ꯌꯥꯕꯥ ꯄꯤꯗꯦ꯫ ꯈꯨꯟꯅꯥ ꯌꯨꯖꯔꯅꯦꯝ ꯑꯃꯥ ꯈꯟꯕꯤꯌꯨ꯫ ꯅꯍꯥꯛꯅꯥ ꯑꯁꯤ ꯁꯤꯡꯅꯕꯥ ꯑꯃꯥ ꯅꯤ ꯍꯥꯌꯅꯥ ꯈꯟꯔꯕꯗꯤ, ꯅꯍꯥꯛꯀꯤ ꯑꯣꯖꯥꯗꯥ ꯍꯥꯌꯕꯤꯌꯨ꯫"
 }

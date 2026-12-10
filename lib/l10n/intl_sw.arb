@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Imewekwa na {teacher}.",
     "signedInAs": "Umeingia kama {account}",
     "notYou": "Si wewe?",
-    "userRole": "Jukumu"
+    "userRole": "Jukumu",
+    "moderationRefusedName": "Kichujio otomatiki hakiruhusu jina hili. Tafadhali chagua jina lingine. Ikiwa unafikiri hili ni kosa, mwambie mwalimu wako.",
+    "moderationRefusedUsername": "Kichujio otomatiki hakiruhusu jina hili la mtumiaji. Tafadhali chagua jina lingine la mtumiaji. Ikiwa unafikiri hili ni kosa, mwambie mwalimu wako."
 }

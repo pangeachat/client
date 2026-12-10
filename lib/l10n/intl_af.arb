@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Gestel deur {teacher}.",
     "signedInAs": "Aangemeld as {account}",
     "notYou": "Nie jy nie?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "moderationRefusedName": "’n Outomatiese filter laat nie hierdie naam toe nie. Kies asseblief ’n ander naam. As jy dink dit is ’n fout, sê vir jou onderwyser.",
+    "moderationRefusedUsername": "’n Outomatiese filter laat nie hierdie gebruikersnaam toe nie. Kies asseblief ’n ander gebruikersnaam. As jy dink dit is ’n fout, sê vir jou onderwyser."
 }

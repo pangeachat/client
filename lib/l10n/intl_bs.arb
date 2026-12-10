@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Postavio/la {teacher}.",
     "signedInAs": "Prijavljeni ste kao {account}",
     "notYou": "Niste vi?",
-    "userRole": "Uloga"
+    "userRole": "Uloga",
+    "moderationRefusedName": "Automatski filter ne dozvoljava ovo ime. Molimo odaberite drugo ime. Ako mislite da je ovo greška, recite svom nastavniku.",
+    "moderationRefusedUsername": "Automatski filter ne dozvoljava ovo korisničko ime. Molimo odaberite drugo korisničko ime. Ako mislite da je ovo greška, recite svom nastavniku."
 }

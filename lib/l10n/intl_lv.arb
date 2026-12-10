@@ -10087,5 +10087,7 @@
     "protectedRefusedSetBy": "{refusal} Iestatījis {teacher}.",
     "signedInAs": "Pierakstījies kā {account}",
     "notYou": "Vai tas neesi tu?",
-    "userRole": "Loma"
+    "userRole": "Loma",
+    "moderationRefusedName": "Automātiskais filtrs neatļauj šo vārdu. Lūdzu, izvēlieties citu vārdu. Ja uzskatāt, ka tā ir kļūda, pastāstiet savam skolotājam.",
+    "moderationRefusedUsername": "Automātiskais filtrs neatļauj šo lietotājvārdu. Lūdzu, izvēlieties citu lietotājvārdu. Ja uzskatāt, ka tā ir kļūda, pastāstiet savam skolotājam."
 }

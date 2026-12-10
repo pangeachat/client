@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Waxaa dejiyay {teacher}.",
     "signedInAs": "Waxaa lagu soo galay {account}",
     "notYou": "Ma adiga maaha?",
-    "userRole": "Doorka"
+    "userRole": "Doorka",
+    "moderationRefusedName": "Shaandhayn otomaatig ah ayaa diiday magacan. Fadlan dooro magac kale. Haddii aad u malaynayso in tani tahay qalad, u sheeg macallinkaaga.",
+    "moderationRefusedUsername": "Shaandhayn otomaatig ah ayaa diiday magacan isticmaalaha. Fadlan dooro magac isticmaale kale. Haddii aad u malaynayso in tani tahay qalad, u sheeg macallinkaaga."
 }

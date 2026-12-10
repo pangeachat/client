@@ -12,6 +12,7 @@ import 'package:fluffychat/features/authentication/delete_account_exception.dart
 import 'package:fluffychat/features/authentication/email_link_not_clicked.dart';
 import 'package:fluffychat/features/course_plans/courses/can_do_list_not_saved_exception.dart';
 import 'package:fluffychat/features/discussions/discussion_join_exceptions.dart';
+import 'package:fluffychat/features/moderation/moderation_refusal.dart';
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
@@ -54,6 +55,12 @@ extension LocalizedExceptionExtension on Object {
         // reads in the managed student's words.
       }
       return protectedRefusal.message(L10n.of(context), viewer: viewer);
+    }
+    // Moderation refused it (a message, a display name): the refusal's own
+    // sentence in the app language, not the server's English one.
+    final moderationRefusal = ModerationRefusal.fromError(this);
+    if (moderationRefusal != null) {
+      return moderationRefusal.message(L10n.of(context));
     }
     // #Pangea
     if (this is CanDoListNotSavedException) {

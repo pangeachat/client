@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Teem los ntawm {teacher}.",
     "signedInAs": "Sau npe nkag ua {account}",
     "notYou": "Tsis yog koj?",
-    "userRole": "Lub Luag Haujlwm"
+    "userRole": "Lub Luag Haujlwm",
+    "moderationRefusedName": "Ib qho tshuaj ntsuam xyuas tsis pub lub npe no. Thov xaiv lwm lub npe. Yog tias koj xav tias qhov no yog qhov yuam kev, qhia rau koj tus kws qhia ntawv.",
+    "moderationRefusedUsername": "Ib qho tshuaj ntsuam xyuas tsis pub lub npe siv no. Thov xaiv lwm lub npe siv. Yog tias koj xav tias qhov no yog qhov yuam kev, qhia rau koj tus kws qhia ntawv."
 }

@@ -10865,5 +10865,7 @@
     "protectedRefusedSetBy": "{refusal} Nustatė {teacher}.",
     "signedInAs": "Prisijungta kaip {account}",
     "notYou": "Ne jūs?",
-    "userRole": "Vaidmuo"
+    "userRole": "Vaidmuo",
+    "moderationRefusedName": "Automatinis filtras neleidžia šio vardo. Pasirinkite kitą vardą. Jei manote, kad tai klaida, praneškite savo mokytojui.",
+    "moderationRefusedUsername": "Automatinis filtras neleidžia šio vartotojo vardo. Pasirinkite kitą vartotojo vardą. Jei manote, kad tai klaida, praneškite savo mokytojui."
 }

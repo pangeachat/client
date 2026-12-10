@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Ynstelld troch {teacher}.",
     "signedInAs": "Oanmeld as {account}",
     "notYou": "Net jo?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "moderationRefusedName": "In automatysk filter lit dizze namme net ta. Kies asjebleaft in oare namme. As jo tinke dat dit in flater is, fertel it dan jo learaar.",
+    "moderationRefusedUsername": "In automatysk filter lit dizze brûkersnamme net ta. Kies asjebleaft in oare brûkersnamme. As jo tinke dat dit in flater is, fertel it dan jo learaar."
 }

@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Suidhichte le {teacher}.",
     "signedInAs": "Clàraichte a-steach mar {account}",
     "notYou": "Chan e thusa?",
-    "userRole": "Dreuchd"
+    "userRole": "Dreuchd",
+    "moderationRefusedName": "Chan eil sìoltachan fèin-obrachail a' ceadachadh an ainm seo. Tagh ainm eile, mas e do thoil e. Ma tha thu a' smaoineachadh gur e mearachd a tha seo, innis don tidsear agad.",
+    "moderationRefusedUsername": "Chan eil sìoltachan fèin-obrachail a' ceadachadh an ainm-cleachdaiche seo. Tagh ainm-cleachdaiche eile, mas e do thoil e. Ma tha thu a' smaoineachadh gur e mearachd a tha seo, innis don tidsear agad."
 }

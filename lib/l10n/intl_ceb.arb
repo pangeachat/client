@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Gitakda ni {teacher}.",
     "signedInAs": "Naka-sign in isip {account}",
     "notYou": "Dili ikaw?",
-    "userRole": "Papel"
+    "userRole": "Papel",
+    "moderationRefusedName": "Dili gitugot sa automatic filter kining ngalan. Palihug pagpili og laing ngalan. Kung sa imong hunahuna sayop kini, sultihi ang imong magtutudlo.",
+    "moderationRefusedUsername": "Dili gitugot sa automatic filter kining username. Palihug pagpili og laing username. Kung sa imong hunahuna sayop kini, sultihi ang imong magtutudlo."
 }

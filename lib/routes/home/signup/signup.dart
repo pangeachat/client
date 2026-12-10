@@ -5,7 +5,9 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/authentication/email_address_policy.dart';
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
+import 'package:fluffychat/features/moderation/moderation_refusal.dart';
 import 'package:fluffychat/features/student_invitations/student_invitation_api.dart';
+import 'package:fluffychat/features/user/own_profile_client_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
 import 'package:fluffychat/routes/home/signup/request_token_client_extension.dart';
@@ -242,9 +244,14 @@ class SignupPageController extends State<SignupPage> {
     GoogleAnalytics.signUp("pangea");
 
     if (displayname != localPart && client.userID != null) {
-      await client.setProfileField(client.userID!, 'displayname', {
-        'displayname': displayname,
-      });
+      try {
+        await client.setOwnDisplayName(displayname);
+      } catch (e) {
+        if (ModerationRefusal.fromError(e) == null) rethrow;
+        // silent-ok: the account exists and keeps its username as its name;
+        // onboarding's profile page, next, asks for a name and shows why a
+        // refused one is refused.
+      }
     }
   }
 

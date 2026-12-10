@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Festgeluecht vum {teacher}.",
     "signedInAs": "Agemellt als {account}",
     "notYou": "Net Dir?",
-    "userRole": "Roll"
+    "userRole": "Roll",
+    "moderationRefusedName": "En automatesche Filter erlaabt dësen Numm net. Wielt w.e.g. en aneren Numm. Wann Dir mengt, dat wier e Feeler, sot Ärem Enseignant Bescheed.",
+    "moderationRefusedUsername": "En automatesche Filter erlaabt dësen Benotzernumm net. Wielt w.e.g. en aneren Benotzernumm. Wann Dir mengt, dat wier e Feeler, sot Ärem Enseignant Bescheed."
 }

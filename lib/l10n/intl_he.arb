@@ -10998,5 +10998,7 @@
     "protectedRefusedSetBy": "{refusal} נקבע על ידי {teacher}.",
     "signedInAs": "מחובר בתור {account}",
     "notYou": "זה לא אתה?",
-    "userRole": "תפקיד"
+    "userRole": "תפקיד",
+    "moderationRefusedName": "מסנן אוטומטי אינו מאפשר שם זה. אנא בחר שם אחר. אם לדעתך זו טעות, ספר למורה שלך.",
+    "moderationRefusedUsername": "מסנן אוטומטי אינו מאפשר שם משתמש זה. אנא בחר שם משתמש אחר. אם לדעתך זו טעות, ספר למורה שלך."
 }

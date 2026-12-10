@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Ti {teacher} ṣeto.",
     "signedInAs": "Wọlé sílẹ̀ gẹ́gẹ́ bí {account}",
     "notYou": "Kìí ṣe ìwọ?",
-    "userRole": "Ipa"
+    "userRole": "Ipa",
+    "moderationRefusedName": "Àlàyé àṣàyàn kò gbà orúkọ yìí. Jọ̀wọ́, yan orúkọ mìíràn. Tí o bá rò pé àṣìṣe ni, sọ fún olùkọ́ rẹ.",
+    "moderationRefusedUsername": "Àlàyé àṣàyàn kò gbà orúkọ olùmúlò yìí. Jọ̀wọ́, yan orúkọ olùmúlò mìíràn. Tí o bá rò pé àṣìṣe ni, sọ fún olùkọ́ rẹ."
 }

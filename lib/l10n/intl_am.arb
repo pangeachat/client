@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} በ{teacher} ተቀናብሯል።",
     "signedInAs": "በ{account} ገብተዋል",
     "notYou": "እርስዎ አይደሉም?",
-    "userRole": "ሚና"
+    "userRole": "ሚና",
+    "moderationRefusedName": "አውቶማቲክ ማጣሪያ ይህን ስም አይፈቅድም። እባክዎ ሌላ ስም ይምረጡ። ይህ ስህተት ነው ብለው ካሰቡ፣ ለመምህርዎ ይንገሩ።",
+    "moderationRefusedUsername": "አውቶማቲክ ማጣሪያ ይህን የተጠቃሚ ስም አይፈቅድም። እባክዎ ሌላ የተጠቃሚ ስም ይምረጡ። ይህ ስህተት ነው ብለው ካሰቡ፣ ለመምህርዎ ይንገሩ።"
 }

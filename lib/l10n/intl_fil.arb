@@ -10944,5 +10944,7 @@
     "protectedRefusedSetBy": "{refusal} Itinakda ni {teacher}.",
     "signedInAs": "Naka-sign in bilang {account}",
     "notYou": "Hindi ikaw?",
-    "userRole": "Tungkulin"
+    "userRole": "Tungkulin",
+    "moderationRefusedName": "Hindi pinapayagan ng awtomatikong filter ang pangalang ito. Mangyaring pumili ng ibang pangalan. Kung sa tingin mo ay mali ito, sabihin sa iyong guro.",
+    "moderationRefusedUsername": "Hindi pinapayagan ng awtomatikong filter ang username na ito. Mangyaring pumili ng ibang username. Kung sa tingin mo ay mali ito, sabihin sa iyong guro."
 }
