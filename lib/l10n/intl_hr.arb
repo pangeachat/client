@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-09 14:46:44.067344",
+    "@@last_modified": "2026-12-10 10:16:03.115880",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10513,5 +10513,7 @@
     "allGoalsCompletedHint": "Svi ciljevi ispunjeni. Kliknite ovdje kada završite s čavrljanjem.",
     "allGoalsCompletedHintTouch": "Svi ciljevi ispunjeni. Dodirnite ovdje kada završite s čavrljanjem.",
     "allQuestionsAnsweredHint": "Sva pitanja odgovorena. Kliknite ovdje kada završite s čavrljanjem.",
-    "allQuestionsAnsweredHintTouch": "Sva pitanja odgovorena. Dodirnite ovdje kada završite s čavrljanjem."
+    "allQuestionsAnsweredHintTouch": "Sva pitanja odgovorena. Dodirnite ovdje kada završite s čavrljanjem.",
+    "courseCanDoListNotSaved": "Vaš je tečaj izrađen, ali njegov popis „Mogu učiniti” nije spremljen. Provjerite vezu i pokušajte ponovno.",
+    "coursePlanNotChanged": "Plan tečaja nije promijenjen. Provjerite vezu i pokušajte ponovno."
 }

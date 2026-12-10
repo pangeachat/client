@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-09 14:46:43.153486",
+    "@@last_modified": "2026-12-10 10:16:02.086318",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10080,5 +10080,7 @@
     "allGoalsCompletedHint": "Helburu guztiak osatuta. Egin klik hemen txateatzen amaitzen duzunean.",
     "allGoalsCompletedHintTouch": "Helburu guztiak osatuta. Sakatu hemen txateatzen amaitzen duzunean.",
     "allQuestionsAnsweredHint": "Galdera guztiak erantzunda. Egin klik hemen txateatzen amaitzen duzunean.",
-    "allQuestionsAnsweredHintTouch": "Galdera guztiak erantzunda. Sakatu hemen txateatzen amaitzen duzunean."
+    "allQuestionsAnsweredHintTouch": "Galdera guztiak erantzunda. Sakatu hemen txateatzen amaitzen duzunean.",
+    "courseCanDoListNotSaved": "Zure ikastaroa sortu da, baina bere 'Can-Do' zerrenda ez da gorde. Egiaztatu zure konexioa eta saiatu berriro.",
+    "coursePlanNotChanged": "Ikastaroaren plana ez da aldatu. Egiaztatu zure konexioa eta saiatu berriro."
 }

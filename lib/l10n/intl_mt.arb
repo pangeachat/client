@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-09 14:46:48.306764",
+    "@@last_modified": "2026-12-10 10:16:06.606223",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "L-għanijiet kollha tlestew. Ikklikkja hawn meta tispiċċa tiċċettja.",
     "allGoalsCompletedHintTouch": "L-għanijiet kollha tlestew. Taptap hawn meta tispiċċa tiċċettja.",
     "allQuestionsAnsweredHint": "Il-mistoqsijiet kollha mwieġba. Ikklikkja hawn meta tispiċċa tiċċettja.",
-    "allQuestionsAnsweredHintTouch": "Il-mistoqsijiet kollha mwieġba. Taptap hawn meta tispiċċa tiċċettja."
+    "allQuestionsAnsweredHintTouch": "Il-mistoqsijiet kollha mwieġba. Taptap hawn meta tispiċċa tiċċettja.",
+    "courseCanDoListNotSaved": "Il-kors tiegħek inħoloq, iżda l-lista Can-Do tiegħu ma ġietx salvata. Iċċekkja l-konnessjoni tiegħek u erġa' pprova.",
+    "coursePlanNotChanged": "Il-pjan tal-kors ma nbidilx. Iċċekkja l-konnessjoni tiegħek u erġa' pprova."
 }

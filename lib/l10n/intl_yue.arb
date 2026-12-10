@@ -1245,7 +1245,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-09 14:46:53.164616",
+    "@@last_modified": "2026-12-10 10:16:10.983016",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -11034,5 +11034,7 @@
     "allGoalsCompletedHint": "所有目標已完成。傾偈結束後請點擊這裡。",
     "allGoalsCompletedHintTouch": "所有目標已完成。傾偈結束後請點按這裡。",
     "allQuestionsAnsweredHint": "所有問題已回答。傾偈結束後請點擊這裡。",
-    "allQuestionsAnsweredHintTouch": "所有問題已回答。傾偈結束後請點按這裡。"
+    "allQuestionsAnsweredHintTouch": "所有問題已回答。傾偈結束後請點按這裡。",
+    "courseCanDoListNotSaved": "您的課程已建立，但其「能力清單」未儲存。請檢查您的連線並重試。",
+    "coursePlanNotChanged": "課程計劃未更改。請檢查您的連線並重試。"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-09 14:46:41.908489",
+    "@@last_modified": "2026-12-10 10:16:01.238613",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "Pob nod wedi'i gwblhau. Cliciwch yma pan fyddwch chi wedi gorffen sgwrsio.",
     "allGoalsCompletedHintTouch": "Pob nod wedi'i gwblhau. Tapiwch yma pan fyddwch chi wedi gorffen sgwrsio.",
     "allQuestionsAnsweredHint": "Pob cwestiwn wedi'i ateb. Cliciwch yma pan fyddwch chi wedi gorffen sgwrsio.",
-    "allQuestionsAnsweredHintTouch": "Pob cwestiwn wedi'i ateb. Tapiwch yma pan fyddwch chi wedi gorffen sgwrsio."
+    "allQuestionsAnsweredHintTouch": "Pob cwestiwn wedi'i ateb. Tapiwch yma pan fyddwch chi wedi gorffen sgwrsio.",
+    "courseCanDoListNotSaved": "Cafodd eich cwrs ei greu, ond ni chafodd ei restr 'Gallu Gwneud' ei chadw. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
+    "coursePlanNotChanged": "Ni newidiwyd cynllun y cwrs. Gwiriwch eich cysylltiad a rhowch gynnig arall arni."
 }

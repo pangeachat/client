@@ -1784,7 +1784,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-09 14:46:50.829804",
+    "@@last_modified": "2026-12-10 10:16:08.372725",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11022,5 +11022,7 @@
     "allGoalsCompletedHint": "Vsi cilji so doseženi. Kliknite tukaj, ko končate s klepetom.",
     "allGoalsCompletedHintTouch": "Vsi cilji so doseženi. Dotaknite se tukaj, ko končate s klepetom.",
     "allQuestionsAnsweredHint": "Vsa vprašanja so odgovorjena. Kliknite tukaj, ko končate s klepetom.",
-    "allQuestionsAnsweredHintTouch": "Vsa vprašanja so odgovorjena. Dotaknite se tukaj, ko končate s klepetom."
+    "allQuestionsAnsweredHintTouch": "Vsa vprašanja so odgovorjena. Dotaknite se tukaj, ko končate s klepetom.",
+    "courseCanDoListNotSaved": "Vaš tečaj je bil ustvarjen, vendar njegov seznam »Znam« ni bil shranjen. Preverite povezavo in poskusite znova.",
+    "coursePlanNotChanged": "Načrt tečaja ni bil spremenjen. Preverite povezavo in poskusite znova."
 }

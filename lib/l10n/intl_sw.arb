@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-09 14:46:51.739100",
+    "@@last_modified": "2026-12-10 10:16:09.603816",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "Malengo yote yametimizwa. Bofya hapa ukimaliza kupiga gumzo.",
     "allGoalsCompletedHintTouch": "Malengo yote yametimizwa. Gonga hapa ukimaliza kupiga gumzo.",
     "allQuestionsAnsweredHint": "Maswali yote yamejibiwa. Bofya hapa ukimaliza kupiga gumzo.",
-    "allQuestionsAnsweredHintTouch": "Maswali yote yamejibiwa. Gonga hapa ukimaliza kupiga gumzo."
+    "allQuestionsAnsweredHintTouch": "Maswali yote yamejibiwa. Gonga hapa ukimaliza kupiga gumzo.",
+    "courseCanDoListNotSaved": "Kozi yako iliundwa, lakini orodha yake ya Uwezo haikuhifadhiwa. Angalia muunganisho wako na ujaribu tena.",
+    "coursePlanNotChanged": "Mpango wa kozi haukubadilishwa. Angalia muunganisho wako na ujaribu tena."
 }

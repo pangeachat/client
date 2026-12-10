@@ -6899,5 +6899,9 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "courseCanDoListNotSaved": "Your course was created, but its Can-Do list wasn't saved. Check your connection and try again.",
+    "@courseCanDoListNotSaved": {},
+    "coursePlanNotChanged": "The course plan wasn't changed. Check your connection and try again.",
+    "@coursePlanNotChanged": {}
 }

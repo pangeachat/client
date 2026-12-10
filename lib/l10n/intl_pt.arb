@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 14:46:49.705366",
+    "@@last_modified": "2026-12-10 10:16:07.673950",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -11021,5 +11021,7 @@
     "allGoalsCompletedHint": "Todas as metas concluídas. Clique aqui quando terminar de conversar.",
     "allGoalsCompletedHintTouch": "Todas as metas concluídas. Toque aqui quando terminar de conversar.",
     "allQuestionsAnsweredHint": "Todas as perguntas respondidas. Clique aqui quando terminar de conversar.",
-    "allQuestionsAnsweredHintTouch": "Todas as perguntas respondidas. Toque aqui quando terminar de conversar."
+    "allQuestionsAnsweredHintTouch": "Todas as perguntas respondidas. Toque aqui quando terminar de conversar.",
+    "courseCanDoListNotSaved": "Seu curso foi criado, mas sua lista de habilidades não foi salva. Verifique sua conexão e tente novamente.",
+    "coursePlanNotChanged": "O plano do curso não foi alterado. Verifique sua conexão e tente novamente."
 }

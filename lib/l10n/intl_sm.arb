@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-09 14:46:51.108276",
+    "@@last_modified": "2026-12-10 10:16:08.884350",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "Ua maeʻa sini uma. Kiliki iinei pe a uma lau talanoaga.",
     "allGoalsCompletedHintTouch": "Ua maeʻa sini uma. Paʻi iinei pe a uma lau talanoaga.",
     "allQuestionsAnsweredHint": "Ua taliina fesili uma. Kiliki iinei pe a uma lau talanoaga.",
-    "allQuestionsAnsweredHintTouch": "Ua taliina fesili uma. Paʻi iinei pe a uma lau talanoaga."
+    "allQuestionsAnsweredHintTouch": "Ua taliina fesili uma. Paʻi iinei pe a uma lau talanoaga.",
+    "courseCanDoListNotSaved": "Na faia lau kosi, ae e leʻi sefeina lana lisi o mea e mafai ona fai. Siaki lau fesoʻotaʻiga ma toe taumafai.",
+    "coursePlanNotChanged": "E leʻi suia le fuafuaga o le kosi. Siaki lau fesoʻotaʻiga ma toe taumafai."
 }

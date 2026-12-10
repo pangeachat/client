@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-09 14:46:51.173983",
+    "@@last_modified": "2026-12-10 10:16:08.890146",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "Dhammaan hadafyadii waa la dhammaystiray. Halkan guji marka aad sheekaysiga dhammayso.",
     "allGoalsCompletedHintTouch": "Dhammaan hadafyadii waa la dhammaystiray. Halkan taabo marka aad sheekaysiga dhammayso.",
     "allQuestionsAnsweredHint": "Dhammaan su'aalihii waa la jawaabay. Halkan guji marka aad sheekaysiga dhammayso.",
-    "allQuestionsAnsweredHintTouch": "Dhammaan su'aalihii waa la jawaabay. Halkan taabo marka aad sheekaysiga dhammayso."
+    "allQuestionsAnsweredHintTouch": "Dhammaan su'aalihii waa la jawaabay. Halkan taabo marka aad sheekaysiga dhammayso.",
+    "courseCanDoListNotSaved": "Koorsadaada waa la sameeyay, laakiin liiskeeda wax-qabadka lama kaydin. Hubi isku xirkaaga oo mar kale isku day.",
+    "coursePlanNotChanged": "Qorshaha koorsada lama bedelin. Hubi isku xirkaaga oo mar kale isku day."
 }

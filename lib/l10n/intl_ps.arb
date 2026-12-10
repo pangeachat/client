@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-09 14:46:50.140931",
+    "@@last_modified": "2026-12-10 10:16:08.183398",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "ټول هدفونه بشپړ شول. کله چې خبرې مو خلاصې شي، دلته کلیک وکړئ.",
     "allGoalsCompletedHintTouch": "ټول هدفونه بشپړ شول. کله چې خبرې مو خلاصې شي، دلته ټایپ کړئ.",
     "allQuestionsAnsweredHint": "ټولې پوښتنې ځواب شوې. کله چې خبرې مو خلاصې شي، دلته کلیک وکړئ.",
-    "allQuestionsAnsweredHintTouch": "ټولې پوښتنې ځواب شوې. کله چې خبرې مو خلاصې شي، دلته ټایپ کړئ."
+    "allQuestionsAnsweredHintTouch": "ټولې پوښتنې ځواب شوې. کله چې خبرې مو خلاصې شي، دلته ټایپ کړئ.",
+    "courseCanDoListNotSaved": "ستاسو کورس جوړ شو، خو د هغه د کارونو لیست خوندي نه شو. خپله اړیکه وګورئ او بیا هڅه وکړئ.",
+    "coursePlanNotChanged": "د کورس پلان بدل نه شو. خپله اړیکه وګورئ او بیا هڅه وکړئ."
 }

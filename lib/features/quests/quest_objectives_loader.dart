@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import 'package:async/async.dart';
-import 'package:matrix/matrix.dart';
+import 'package:matrix/matrix.dart' hide Result;
 import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
@@ -13,8 +13,10 @@ import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
+import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/world/joined_objective_cache.dart';
 import 'package:fluffychat/utils/stream_extension.dart';
@@ -636,37 +638,74 @@ class _OutlineRequest {
   final int copyRevision;
 }
 
+/// How many times [courseScopedOutline] tries its read, the first try included.
+const int courseScopedOutlineAttempts = 3;
+
+/// How long one try of [courseScopedOutline] waits for its read. With
+/// [courseScopedOutlineAttempts], the admin hears about a read that never
+/// answers after about 30 seconds (interaction-latency doc).
+const Duration courseScopedOutlineAttemptWait = Duration(seconds: 10);
+
+/// The pause before [courseScopedOutline] tries again after a failure. Each
+/// later pause is twice as long.
+const Duration courseScopedOutlineRetryDelay = Duration(seconds: 1);
+
 /// [questId]'s outline as course [courseRoomId] shows it to its members, for
-/// snapshotting the course's own copy, waiting up to [cap]. Read through the
-/// course-scoped listing ([QuestRepo.outline] with [courseRoomId]), which also
-/// returns the quest owner's private activities to a joined member, so the
-/// copy lists exactly the activities the course page shows. Joins a read
-/// already in flight for the same course. Null on a failed read or the cap —
-/// the course then keeps no copy and reads the shared quest, as courses
-/// always did (the Studio's first publish saves one).
-Future<QuestOutline?> courseScopedOutline(
+/// saving the course's own Can-Do list. Read through the course-scoped listing
+/// ([QuestRepo.outline] with [courseRoomId]), which also returns the quest
+/// owner's private activities to a joined member, so the list names exactly
+/// the activities the course page shows.
+///
+/// A course must not be left without its own list, so a failed read is tried
+/// again, up to [attempts] tries, when another try can succeed
+/// ([_retryCanFix]). A try that gets no answer within [attemptWait] does not
+/// drop its read: the next try waits on the same read, which
+/// [QuestRepo.outline] shares, and a fast failure is tried again after
+/// [retryDelay]. Returns the last failure when no try succeeds.
+/// [QuestRepo.outline] reports each failed request; this reports nothing.
+Future<Result<QuestOutline>> courseScopedOutline(
   String questId,
   String courseRoomId, {
-  Duration cap = const Duration(seconds: 5),
+  int attempts = courseScopedOutlineAttempts,
+  Duration attemptWait = courseScopedOutlineAttemptWait,
+  Duration retryDelay = courseScopedOutlineRetryDelay,
 }) async {
-  try {
-    final result = await QuestRepo.outline(
-      questId,
-      courseRoomId: courseRoomId,
-    ).timeout(cap);
-    return result.result;
-  } on TimeoutException {
-    return null;
-  } catch (e, s) {
-    // Any failed read is "no outline": the callers then keep the course
-    // reading the shared quest (and a plan replace still clears the old
-    // quest's copy) rather than stopping half way.
-    ErrorHandler.logError(
-      e: e,
-      s: s,
-      data: {'quest_id': questId, 'course_room_id': courseRoomId},
-      level: SentryLevel.warning,
-    );
-    return null;
+  var delay = retryDelay;
+  for (var attempt = 1; ; attempt++) {
+    Object error;
+    StackTrace stack;
+    try {
+      final result = await QuestRepo.outline(
+        questId,
+        courseRoomId: courseRoomId,
+      ).timeoutNamed(attemptWait, 'course-scoped outline: course Can-Do list');
+      final failure = result.asError;
+      if (failure == null) return result;
+      error = failure.error;
+      stack = failure.stackTrace;
+    } on TimeoutException catch (e, s) {
+      // No answer yet. The read keeps running, and the next try waits on it
+      // again rather than sending another.
+      if (attempt >= attempts) return Result.error(e, s);
+      continue;
+    } catch (e, s) {
+      // [QuestRepo.outline] returns its failures. One that throws is a failed
+      // read all the same.
+      error = e;
+      stack = s;
+    }
+    if (attempt >= attempts || !_retryCanFix(error)) {
+      return Result.error(error, stack);
+    }
+    await Future.delayed(delay);
+    delay *= 2;
   }
 }
+
+/// Whether another try of a failed read can succeed: the read got no answer
+/// (none in time, or no connection) or the server failed. A quest the CMS
+/// says is gone stays gone, a request the server refused is refused again,
+/// and a throttle's pause lasts longer than [courseScopedOutline] waits.
+bool _retryCanFix(Object error) =>
+    PangeaHttpException.gotNoAnswer(error) ||
+    (PangeaHttpException.statusCodeOf(error) ?? 0) >= 500;

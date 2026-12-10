@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-09 14:46:47.462888",
+    "@@last_modified": "2026-12-10 10:16:06.269172",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "Kua oti katoa ngā whāinga. Pāwhiri ki konei ina oti i a koe te kōrero.",
     "allGoalsCompletedHintTouch": "Kua oti katoa ngā whāinga. Paoa ki konei ina oti i a koe te kōrero.",
     "allQuestionsAnsweredHint": "Kua whakautua katoatia ngā pātai. Pāwhiri ki konei ina oti i a koe te kōrero.",
-    "allQuestionsAnsweredHintTouch": "Kua whakautua katoatia ngā pātai. Paoa ki konei ina oti i a koe te kōrero."
+    "allQuestionsAnsweredHintTouch": "Kua whakautua katoatia ngā pātai. Paoa ki konei ina oti i a koe te kōrero.",
+    "courseCanDoListNotSaved": "I hangaia tō akoranga, engari kāore i tiakina tō rārangi Ka Taea. Tirohia tō hononga ka ngana anō.",
+    "coursePlanNotChanged": "Kāore i hurihia te mahere akoranga. Tirohia tō hononga ka ngana anō."
 }

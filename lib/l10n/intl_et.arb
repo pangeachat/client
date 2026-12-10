@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-09 14:46:42.792491",
+    "@@last_modified": "2026-12-10 10:16:01.815081",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10077,5 +10077,7 @@
     "allGoalsCompletedHint": "Kõik eesmärgid täidetud. Klõpsa siia, kui oled vestluse lõpetanud.",
     "allGoalsCompletedHintTouch": "Kõik eesmärgid täidetud. Puuduta siia, kui oled vestluse lõpetanud.",
     "allQuestionsAnsweredHint": "Kõikidele küsimustele on vastatud. Klõpsa siia, kui oled vestluse lõpetanud.",
-    "allQuestionsAnsweredHintTouch": "Kõikidele küsimustele on vastatud. Puuduta siia, kui oled vestluse lõpetanud."
+    "allQuestionsAnsweredHintTouch": "Kõikidele küsimustele on vastatud. Puuduta siia, kui oled vestluse lõpetanud.",
+    "courseCanDoListNotSaved": "Sinu kursus loodi, kuid selle oskuste loendit ei salvestatud. Kontrolli oma ühendust ja proovi uuesti.",
+    "coursePlanNotChanged": "Kursuse plaani ei muudetud. Kontrolli oma ühendust ja proovi uuesti."
 }

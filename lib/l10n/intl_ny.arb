@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-09 14:46:49.528519",
+    "@@last_modified": "2026-12-10 10:16:07.309654",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "Zolinga zonse zakwaniritsidwa. Dinani apa mukamaliza kucheza.",
     "allGoalsCompletedHintTouch": "Zolinga zonse zakwaniritsidwa. Dinani apa mukamaliza kucheza.",
     "allQuestionsAnsweredHint": "Mafunso onse ayankhidwa. Dinani apa mukamaliza kucheza.",
-    "allQuestionsAnsweredHintTouch": "Mafunso onse ayankhidwa. Dinani apa mukamaliza kucheza."
+    "allQuestionsAnsweredHintTouch": "Mafunso onse ayankhidwa. Dinani apa mukamaliza kucheza.",
+    "courseCanDoListNotSaved": "Maphunziro anu adapangidwa, koma mndandanda wake wa Zomwe Mungathe Kuchita sunasungidwe. Chongani intaneti yanu ndikuyesanso.",
+    "coursePlanNotChanged": "Dongosolo la maphunziro silinasinthidwe. Chongani intaneti yanu ndikuyesanso."
 }

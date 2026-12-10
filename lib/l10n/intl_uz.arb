@@ -2857,7 +2857,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-09 14:46:52.720423",
+    "@@last_modified": "2026-12-10 10:16:10.739983",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10084,5 +10084,7 @@
     "allGoalsCompletedHint": "Barcha maqsadlar bajarildi. Suhbatni tugatganingizda shu yerni bosing.",
     "allGoalsCompletedHintTouch": "Barcha maqsadlar bajarildi. Suhbatni tugatganingizda shu yerni bosing.",
     "allQuestionsAnsweredHint": "Barcha savollarga javob berildi. Suhbatni tugatganingizda shu yerni bosing.",
-    "allQuestionsAnsweredHintTouch": "Barcha savollarga javob berildi. Suhbatni tugatganingizda shu yerni bosing."
+    "allQuestionsAnsweredHintTouch": "Barcha savollarga javob berildi. Suhbatni tugatganingizda shu yerni bosing.",
+    "courseCanDoListNotSaved": "Kursingiz yaratildi, ammo uning bajariladigan ishlari roʻyxati saqlanmadi. Internet aloqangizni tekshiring va qayta urinib koʻring.",
+    "coursePlanNotChanged": "Kurs rejasi oʻzgartirilmadi. Internet aloqangizni tekshiring va qayta urinib koʻring."
 }

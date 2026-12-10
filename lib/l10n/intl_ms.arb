@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-09 14:46:47.880233",
+    "@@last_modified": "2026-12-10 10:16:06.783811",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "Semua matlamat selesai. Klik di sini apabila anda selesai berbual.",
     "allGoalsCompletedHintTouch": "Semua matlamat selesai. Ketik di sini apabila anda selesai berbual.",
     "allQuestionsAnsweredHint": "Semua soalan dijawab. Klik di sini apabila anda selesai berbual.",
-    "allQuestionsAnsweredHintTouch": "Semua soalan dijawab. Ketik di sini apabila anda selesai berbual."
+    "allQuestionsAnsweredHintTouch": "Semua soalan dijawab. Ketik di sini apabila anda selesai berbual.",
+    "courseCanDoListNotSaved": "Kurs anda telah dicipta, tetapi senarai 'Boleh Lakukan' tidak disimpan. Semak sambungan anda dan cuba lagi.",
+    "coursePlanNotChanged": "Pelan kursus tidak diubah. Semak sambungan anda dan cuba lagi."
 }
