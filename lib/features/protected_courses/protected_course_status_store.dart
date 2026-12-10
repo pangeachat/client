@@ -84,9 +84,15 @@ class ProtectedCourseStatusStore extends ChangeNotifier {
         _setters.remove(course.roomId);
         continue;
       }
-      _setters[course.roomId] = room
-          .unsafeGetUserFromMemoryOrFallback(sender)
-          .calcDisplayname();
+      // The name the member state already holds: no request, and no name
+      // rather than a guessed one when the sender is not loaded.
+      final name = room.getState(EventTypes.RoomMember, sender)?.content;
+      final displayname = name?['displayname'];
+      if (displayname is String && displayname.isNotEmpty) {
+        _setters[course.roomId] = displayname;
+      } else {
+        _setters.remove(course.roomId);
+      }
     }
   }
 
