@@ -76,6 +76,21 @@ extension ProtectedRoomControls on Room {
         _withPerson(other, ProtectedControls.calls);
   }
 
+  /// Whether sending an image, video or sticker here is refused by this
+  /// account's `media` control, so the app does not offer attaching them.
+  /// Never with the bot, support or a managing course's admin in a room of
+  /// two, as the server reads it.
+  ProtectedRefusal? get mediaRefusal {
+    final other = _pairOther;
+    final control = mediaRefusedByControls(
+      _ownStatus,
+      other,
+      alwaysReachable: alwaysReachable,
+      isAdmin: (courseId) => other == null ? false : _isAdmin(courseId, other),
+    );
+    return control == null ? null : ProtectedRefusal(control, controlBy: 'you');
+  }
+
   /// Whether joining [childId], a room of this course, is refused by this
   /// account's `other_courses` control. The course is taken as its owner, as
   /// the course lists it; a room a course lists that does not name the
@@ -106,11 +121,17 @@ extension ProtectedRoomControls on Room {
   /// (controls.py `_dm_other`): a two-person group is one too. A room that
   /// has grown or emptied, or whose count is not known, is not one.
   String? get _directOther {
+    final other = _pairOther;
+    return other != null && protectedOwners.isEmpty ? other : null;
+  }
+
+  /// The other person in a room of this account and one other, joined or
+  /// invited, whether or not a course owns it (controls.py `_dm_other`).
+  String? get _pairOther {
     final joined = summary.mJoinedMemberCount;
     if (joined == null || joined + (summary.mInvitedMemberCount ?? 0) != 2) {
       return null;
     }
-    if (protectedOwners.isNotEmpty) return null;
     final marked = directChatMatrixID;
     if (marked != null) return marked;
     final me = client.userID;

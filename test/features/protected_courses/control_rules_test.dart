@@ -16,10 +16,12 @@ void main() {
     Map<String, bool> inCourse = const {},
     Map<String, bool> outside = const {},
     bool admin = false,
+    bool? media,
   }) => {
     'room_id': roomId,
     'admin': admin,
     'management': {
+      'media': ?media,
       'in_course': {
         'other_courses': true,
         'dms': true,
@@ -161,6 +163,47 @@ void main() {
         ),
         isNull,
       );
+    });
+  });
+
+  group('mediaRefusedByControls', () {
+    const bot = '@bot:x';
+    const teacher = '@teacher:x';
+    const classmate = '@classmate:x';
+
+    String? media(
+      List<Map<String, Object?>> courses, {
+      String? other,
+      bool? Function(String courseId)? isAdmin,
+    }) => mediaRefusedByControls(
+      status(courses),
+      other,
+      alwaysReachable: const {bot},
+      isAdmin: isAdmin ?? (_) => false,
+    );
+
+    test('a course Protected before the switch has no key: allowed', () {
+      expect(media([managing(mine)]), isNull);
+      expect(media([managing(mine, media: true)]), isNull);
+    });
+
+    test('off in any managing course the account does not admin: refused', () {
+      expect(media([managing(mine, media: false)]), 'media');
+      expect(
+        media([managing(mine), managing(otherCourse, media: false)]),
+        'media',
+      );
+      expect(media([managing(mine, media: false, admin: true)]), isNull);
+      expect(media([]), isNull);
+    });
+
+    test('with the bot, support or a managing course admin: allowed', () {
+      final off = [managing(mine, media: false)];
+      expect(media(off, other: bot), isNull);
+      expect(media(off, other: teacher, isAdmin: (id) => id == mine), isNull);
+      // An admin check the client cannot answer hides nothing.
+      expect(media(off, other: teacher, isAdmin: (_) => null), isNull);
+      expect(media(off, other: classmate), 'media');
     });
   });
 }

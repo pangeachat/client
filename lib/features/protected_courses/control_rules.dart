@@ -52,6 +52,29 @@ String? personRefusedByControls(
   return null;
 }
 
+/// Whether this account's own controls refuse sending an image, video or
+/// sticker (controls.py `_media`): any managing course the account does not
+/// admin with `media` off refuses it, in any room, except one of two with
+/// [other] when [other] is one of [alwaysReachable] or an admin of a
+/// managing course. An admin check the client cannot answer ([isAdmin] null)
+/// is no refusal.
+String? mediaRefusedByControls(
+  ProtectedCourseStatus? status,
+  String? other, {
+  required Set<String> alwaysReachable,
+  required bool? Function(String courseId) isAdmin,
+}) {
+  if (status == null) return null;
+  if (!status.courses.any((c) => !c.isAdmin && !c.media)) return null;
+  if (other != null) {
+    if (alwaysReachable.contains(other)) return null;
+    for (final course in status.courses) {
+      if (isAdmin(course.roomId) != false) return null;
+    }
+  }
+  return ProtectedControls.media;
+}
+
 /// [personRefusedByControls] for a call, as the call button asks it.
 bool callRefusedByControls(
   ProtectedCourseStatus? status,

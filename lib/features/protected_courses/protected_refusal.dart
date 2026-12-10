@@ -30,6 +30,7 @@ class ProtectedRefusal {
     'outside.other_courses',
     'outside.dms',
     'outside.calls',
+    'media',
   };
 
   /// Whether a course's control decided this refusal, as opposed to the
@@ -95,6 +96,8 @@ class ProtectedRefusal {
       _ => ProtectedCourseStatusStore.instance.isManaged(viewer) == false,
     };
     return switch ((control, outsider)) {
+      // Only the sender's own course decides images and videos.
+      ('media', _) => l10n.protectedRefusedMedia,
       ('outside.dms', false) => l10n.protectedRefusedMessagesOutside,
       ('outside.calls', false) => l10n.protectedRefusedCallsOutside,
       ('outside.other_courses', false) => l10n.protectedRefusedCoursesOutside,

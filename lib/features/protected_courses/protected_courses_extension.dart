@@ -85,10 +85,16 @@ class ManagingCourse {
   /// (`other_courses`, `dms`, `calls`), as `/mine` gives them.
   final Map<String, Map<String, bool>> controls;
 
+  /// Whether the course lets its students send images and videos (stickers
+  /// too), anywhere: one switch for the whole course, beside the groups. On
+  /// unless `/mine` says off, as the server reads a course without it.
+  final bool media;
+
   const ManagingCourse(
     this.roomId, {
     this.isAdmin = false,
     this.controls = const {},
+    this.media = true,
   });
 
   /// Whether the course allows [name] in [group]; null when `/mine` did not
@@ -102,6 +108,10 @@ class ManagingCourse {
     roomId,
     isAdmin: json['admin'] == true,
     controls: ProtectedControls.read(json['management']),
+    media: switch (json['management']) {
+      {'media': false} => false,
+      _ => true,
+    },
   );
 }
 
@@ -113,6 +123,9 @@ abstract final class ProtectedControls {
   static const String otherCourses = 'other_courses';
   static const String dms = 'dms';
   static const String calls = 'calls';
+
+  /// The images and videos switch, and the control its refusal names.
+  static const String media = 'media';
 
   /// Each group's boolean controls; anything else is left out, so a reader
   /// that cannot tell keeps what it shows.

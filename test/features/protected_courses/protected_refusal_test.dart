@@ -92,6 +92,14 @@ void main() {
       );
     });
 
+    test('images and videos off says so, whoever is told', () {
+      expect(
+        messageFor(refusal('media')),
+        'Sending images and videos is turned off.',
+      );
+      expect(ProtectedRefusal('media').isDecision, isTrue);
+    });
+
     test('unavailable asks to try again later', () {
       expect(
         messageFor(refusal('unavailable')),

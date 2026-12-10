@@ -101,6 +101,7 @@ void main() {
     bool inCourseCalls = true,
     bool outsideCalls = false,
     bool outsideDms = false,
+    bool? media,
   }) => ProtectedCourseStatusStore.instance.debugSet(
     client.userID!,
     ProtectedCourseStatus.fromJson({
@@ -109,6 +110,7 @@ void main() {
           'room_id': course,
           'admin': false,
           'management': {
+            'media': ?media,
             'in_course': {
               'other_courses': true,
               'dms': true,
@@ -232,5 +234,18 @@ void main() {
     controls(inCourseCalls: false);
     expect(await settled(() => dm.callRefusal), isNull);
     expect(await settled(() => dm.sendRefusal), isNull);
+  });
+
+  test('images and videos off: refused in a group, not with the teacher, '
+      'and allowed in a course Protected before the switch', () async {
+    final group = chat('!three:fakeServer.notExisting', [outsider, classmate]);
+    final dm = chat('!dm:fakeServer.notExisting', [teacher], direct: true);
+    controls();
+    expect(await settled(() => group.mediaRefusal), isNull);
+    controls(media: false);
+    final refusal = await settled(() => group.mediaRefusal);
+    expect(refusal?.control, 'media');
+    expect(refusal?.controlBy, 'you');
+    expect(await settled(() => dm.mediaRefusal), isNull);
   });
 }
