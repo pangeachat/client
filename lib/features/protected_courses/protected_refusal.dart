@@ -140,7 +140,9 @@ class ProtectedRefusal {
     if (deciding.isEmpty) return null;
     // One teacher is named: when several courses refused, only if they were
     // all set by the same one, and not at all if any setter is unknown.
-    final setters = [for (final roomId in deciding) store.setterOf(roomId)];
+    final setters = [
+      for (final roomId in deciding) store.setterOf(viewer, roomId),
+    ];
     final first = setters.first;
     return first != null && setters.every((s) => s?.id == first.id)
         ? first.name

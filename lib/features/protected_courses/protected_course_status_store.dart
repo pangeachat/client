@@ -20,15 +20,27 @@ class ProtectedCourseStatusStore extends ChangeNotifier {
   final Map<String, Future<ProtectedCourseStatus>> _inFlight = {};
   final Set<String> _again = {};
 
-  /// Who last set each managing course's controls, by course room id: the
-  /// sender of the course's `pangea.course_management` state event, named
-  /// as the course's members are. Kept here so the refusal wording can say
-  /// "Set by Ms Lee"; a course whose sender is unknown or is the bot has no
-  /// entry.
-  final Map<String, ({String id, String name})> _setters = {};
+  /// The client of each account's last read, so a refusal can read who set a
+  /// course's controls from the course's current state.
+  final Map<String, Client> _clients = {};
 
-  /// The teacher who set [roomId]'s controls, null when not known.
-  ({String id, String name})? setterOf(String roomId) => _setters[roomId];
+  /// Who last set [viewer]'s course [roomId]'s controls: the sender of the
+  /// course's `pangea.course_management` state event, named from the member
+  /// state already loaded (no request). Null when the sender is unknown, is
+  /// the bot, or has no loaded name, so a refusal then names no one.
+  ({String id, String name})? setterOf(String? viewer, String roomId) {
+    final room = _clients[viewer]?.getRoomById(roomId);
+    final sender = room?.getState(PangeaEventTypes.courseManagement)?.senderId;
+    if (room == null || sender == null || sender == BotName.byEnvironment) {
+      return null;
+    }
+    final displayname = room
+        .getState(EventTypes.RoomMember, sender)
+        ?.content['displayname'];
+    return displayname is String && displayname.isNotEmpty
+        ? (id: sender, name: displayname)
+        : null;
+  }
 
   ProtectedCourseStatus? statusOf(String? userId) =>
       userId == null ? null : _byUser[userId];
@@ -55,7 +67,7 @@ class ProtectedCourseStatusStore extends ChangeNotifier {
     try {
       final status = await client.protectedCourseStatus();
       _byUser[userId] = status;
-      _nameSetters(client, status);
+      _clients[userId] = client;
       notifyListeners();
       return status;
     } finally {
@@ -72,30 +84,6 @@ class ProtectedCourseStatusStore extends ChangeNotifier {
     }
   }
 
-  /// Names who set each managing course's controls, from the course's own
-  /// state: no request, and it follows the state as the sync updates it.
-  void _nameSetters(Client client, ProtectedCourseStatus status) {
-    for (final course in status.courses.where((c) => !c.isAdmin)) {
-      final room = client.getRoomById(course.roomId);
-      final sender = room
-          ?.getState(PangeaEventTypes.courseManagement)
-          ?.senderId;
-      if (room == null || sender == null || sender == BotName.byEnvironment) {
-        _setters.remove(course.roomId);
-        continue;
-      }
-      // The name the member state already holds: no request, and no name
-      // rather than a guessed one when the sender is not loaded.
-      final name = room.getState(EventTypes.RoomMember, sender)?.content;
-      final displayname = name?['displayname'];
-      if (displayname is String && displayname.isNotEmpty) {
-        _setters[course.roomId] = (id: sender, name: displayname);
-      } else {
-        _setters.remove(course.roomId);
-      }
-    }
-  }
-
   @visibleForTesting
   void debugSet(String userId, ProtectedCourseStatus status) {
     _byUser[userId] = status;
@@ -107,7 +95,7 @@ class ProtectedCourseStatusStore extends ChangeNotifier {
     _byUser.clear();
     _inFlight.clear();
     _again.clear();
-    _setters.clear();
+    _clients.clear();
   }
 }
 
