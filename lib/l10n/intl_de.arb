@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-10 11:23:12.251571",
+    "@@last_modified": "2026-12-10 11:51:52.361214",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10069,5 +10069,6 @@
     "allQuestionsAnsweredHint": "Alle Fragen beantwortet. Klicken Sie hier, wenn Sie mit dem Chatten fertig sind.",
     "allQuestionsAnsweredHintTouch": "Alle Fragen beantwortet. Tippen Sie hier, wenn Sie mit dem Chatten fertig sind.",
     "coursePlanNotChanged": "Der Kursplan wurde nicht geändert. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
-    "courseCanDoListNotSaved": "Ihr Kurs wurde erstellt, aber Ihre {canDo}-Liste wurde nicht gespeichert. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+    "courseCanDoListNotSaved": "Ihr Kurs wurde erstellt, aber Ihre {canDo}-Liste wurde nicht gespeichert. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "coursePlanSavedCanDoListNotSaved": "Der Kursplan wurde gespeichert, aber die Liste „{canDo}“ nicht. Überprüfe deine Verbindung und versuche es erneut."
 }

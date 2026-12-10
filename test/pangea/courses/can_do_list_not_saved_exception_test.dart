@@ -91,17 +91,26 @@ void main() {
       }
     });
 
-    test('a new plan: the plan did not change, try again', () {
-      for (final reason in [
-        CanDoListNotSavedReason.readFailed,
-        CanDoListNotSavedReason.writeFailed,
-      ]) {
-        expect(
-          notSaved(CanDoListSave.newPlan, reason).message(en),
-          en.coursePlanNotChanged,
-          reason: reason.name,
-        );
-      }
+    test('a new plan whose list could not be read: the plan did not change, '
+        'try again', () {
+      expect(
+        notSaved(
+          CanDoListSave.newPlan,
+          CanDoListNotSavedReason.readFailed,
+        ).message(en),
+        en.coursePlanNotChanged,
+      );
+    });
+
+    test('a new plan whose list failed to save: the plan changed, its list '
+        'did not, try again', () {
+      expect(
+        notSaved(
+          CanDoListSave.newPlan,
+          CanDoListNotSavedReason.writeFailed,
+        ).message(en),
+        en.coursePlanSavedCanDoListNotSaved(CanDoTerm.singular),
+      );
     });
 
     test('the term Can-Do stays in English in every language', () async {

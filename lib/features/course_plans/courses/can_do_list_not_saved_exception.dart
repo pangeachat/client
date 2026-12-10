@@ -74,6 +74,9 @@ class CanDoListNotSavedException implements SelfDescribingError {
   String message(L10n l10n) => switch (reason) {
     CanDoListNotSavedReason.rateLimited => l10n.errorRateLimited,
     CanDoListNotSavedReason.questGone => l10n.missingCourseOutline,
+    // The new plan's list is saved only after the plan, so the plan changed.
+    CanDoListNotSavedReason.writeFailed when save == CanDoListSave.newPlan =>
+      l10n.coursePlanSavedCanDoListNotSaved(CanDoTerm.singular),
     _ => switch (save) {
       CanDoListSave.newCourse => l10n.courseCanDoListNotSaved(
         CanDoTerm.singular,

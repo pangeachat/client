@@ -3505,7 +3505,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-10 11:23:12.961875",
+    "@@last_modified": "2026-12-10 11:51:53.174633",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10119,5 +10119,6 @@
     "allQuestionsAnsweredHint": "Kaikkiin kysymyksiin vastattu. Napsauta tästä, kun olet lopettanut keskustelun.",
     "allQuestionsAnsweredHintTouch": "Kaikkiin kysymyksiin vastattu. Napauta tästä, kun olet lopettanut keskustelun.",
     "coursePlanNotChanged": "Kurssisuunnitelmaa ei muutettu. Tarkista yhteytesi ja yritä uudelleen.",
-    "courseCanDoListNotSaved": "Kurssisi luotiin, mutta sen {canDo}-luetteloa ei tallennettu. Tarkista yhteytesi ja yritä uudelleen."
+    "courseCanDoListNotSaved": "Kurssisi luotiin, mutta sen {canDo}-luetteloa ei tallennettu. Tarkista yhteytesi ja yritä uudelleen.",
+    "coursePlanSavedCanDoListNotSaved": "Kurssisuunnitelma tallennettiin, mutta sen {canDo} -lista ei. Tarkista yhteytesi ja yritä uudelleen."
 }

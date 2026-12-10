@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:23:18.366934",
+    "@@last_modified": "2026-12-10 11:51:58.371381",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -11023,5 +11023,6 @@
     "allQuestionsAnsweredHint": "Todas as perguntas respondidas. Clique aqui quando terminar de conversar.",
     "allQuestionsAnsweredHintTouch": "Todas as perguntas respondidas. Toque aqui quando terminar de conversar.",
     "coursePlanNotChanged": "O plano do curso não foi alterado. Verifique sua conexão e tente novamente.",
-    "courseCanDoListNotSaved": "Seu curso foi criado, mas sua lista de {canDo} não foi salva. Verifique sua conexão e tente novamente."
+    "courseCanDoListNotSaved": "Seu curso foi criado, mas sua lista de {canDo} não foi salva. Verifique sua conexão e tente novamente.",
+    "coursePlanSavedCanDoListNotSaved": "O plano do curso foi salvo, mas sua lista {canDo} não. Verifique sua conexão e tente novamente."
 }

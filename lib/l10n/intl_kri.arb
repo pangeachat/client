@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-10 11:23:15.556691",
+    "@@last_modified": "2026-12-10 11:51:56.068125",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2623,5 +2623,6 @@
     "allQuestionsAnsweredHint": "Yu dɔn ansa ɔl di kwɛstyɔn dɛn. Klik ya we yu dɔn chat.",
     "allQuestionsAnsweredHintTouch": "Yu dɔn ansa ɔl di kwɛstyɔn dɛn. Tap ya we yu dɔn chat.",
     "coursePlanNotChanged": "Di kɔs plan nɔ chenj. Chɛk yu kɔnɛkshɔn ɛn tray igen.",
-    "courseCanDoListNotSaved": "Yu kɔs dɔn mek, bɔt in {canDo} lis nɔ sef. Chɛk yu kɔnɛkshɔn ɛn tray bak."
+    "courseCanDoListNotSaved": "Yu kɔs dɔn mek, bɔt in {canDo} lis nɔ sef. Chɛk yu kɔnɛkshɔn ɛn tray bak.",
+    "coursePlanSavedCanDoListNotSaved": "Di kɔs plan bin sev, bɔt in {canDo} lis nɔ bin sev. Chɛk yu kɔnɛkshɔn ɛn tray bak."
 }

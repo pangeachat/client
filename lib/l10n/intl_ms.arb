@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-10 11:23:17.004418",
+    "@@last_modified": "2026-12-10 11:51:57.094292",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2623,5 +2623,6 @@
     "allQuestionsAnsweredHint": "Semua soalan dijawab. Klik di sini apabila anda selesai berbual.",
     "allQuestionsAnsweredHintTouch": "Semua soalan dijawab. Ketik di sini apabila anda selesai berbual.",
     "coursePlanNotChanged": "Pelan kursus tidak diubah. Semak sambungan anda dan cuba lagi.",
-    "courseCanDoListNotSaved": "Kursus anda telah dibuat, tetapi senarai {canDo} tidak disimpan. Semak sambungan anda dan cuba lagi."
+    "courseCanDoListNotSaved": "Kursus anda telah dibuat, tetapi senarai {canDo} tidak disimpan. Semak sambungan anda dan cuba lagi.",
+    "coursePlanSavedCanDoListNotSaved": "Pelan kursus telah disimpan, tetapi senarai {canDo} tidak. Semak sambungan anda dan cuba lagi."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-10 11:23:19.635614",
+    "@@last_modified": "2026-12-10 11:51:59.521484",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2623,5 +2623,6 @@
     "allQuestionsAnsweredHint": "Mibvunzo yose yapindurwa. Dzvanya pano kana wapedza kutaura.",
     "allQuestionsAnsweredHintTouch": "Mibvunzo yose yapindurwa. Baya pano kana wapedza kutaura.",
     "coursePlanNotChanged": "Chirongwa chekosi hachina kuchinjwa. Tarisa kubatana kwako woedza zvakare.",
-    "courseCanDoListNotSaved": "Kosi yako yakagadzirwa, asi rondedzero yayo ye{canDo} haina kuchengetedzwa. Tarisa kubatana kwako woedza zvakare."
+    "courseCanDoListNotSaved": "Kosi yako yakagadzirwa, asi rondedzero yayo ye{canDo} haina kuchengetedzwa. Tarisa kubatana kwako woedza zvakare.",
+    "coursePlanSavedCanDoListNotSaved": "Chirongwa chekosi chachengetwa, asi rondedzero yacho ye{canDo} haina kuchengetwa. Tarisa kubatana kwako woedza zvakare."
 }

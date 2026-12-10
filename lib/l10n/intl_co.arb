@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-10 11:23:12.262125",
+    "@@last_modified": "2026-12-10 11:51:52.459326",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2623,5 +2623,6 @@
     "allQuestionsAnsweredHint": "Tutte e dumande risposte. Cliccate quì quandu avete finitu di chjachjarà.",
     "allQuestionsAnsweredHintTouch": "Tutte e dumande risposte. Toccate quì quandu avete finitu di chjachjarà.",
     "coursePlanNotChanged": "U pianu di u corsu ùn hè statu cambiatu. Verificate a vostra cunnessione è riprovate.",
-    "courseCanDoListNotSaved": "U vostru corsu hè statu creatu, ma a so lista {canDo} ùn hè stata salvata. Verificate a vostra cunnessione è riprovate."
+    "courseCanDoListNotSaved": "U vostru corsu hè statu creatu, ma a so lista {canDo} ùn hè stata salvata. Verificate a vostra cunnessione è riprovate.",
+    "coursePlanSavedCanDoListNotSaved": "U pianu di u corsu hè statu salvatu, ma a so lista {canDo} ùn hè micca stata. Verificate a vostra cunnessione è riprovate."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:23:17.352465",
+    "@@last_modified": "2026-12-10 11:51:57.746110",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10139,5 +10139,6 @@
     "allQuestionsAnsweredHint": "Alle spørsmål besvart. Klikk her når du er ferdig med å chatte.",
     "allQuestionsAnsweredHintTouch": "Alle spørsmål besvart. Trykk her når du er ferdig med å chatte.",
     "coursePlanNotChanged": "Kursplanen ble ikke endret. Sjekk tilkoblingen din og prøv igjen.",
-    "courseCanDoListNotSaved": "Kurset ditt ble opprettet, men {canDo}-listen ble ikke lagret. Sjekk tilkoblingen din og prøv igjen."
+    "courseCanDoListNotSaved": "Kurset ditt ble opprettet, men {canDo}-listen ble ikke lagret. Sjekk tilkoblingen din og prøv igjen.",
+    "coursePlanSavedCanDoListNotSaved": "Kursplanen ble lagret, men {canDo}-listen ble det ikke. Sjekk tilkoblingen din og prøv igjen."
 }

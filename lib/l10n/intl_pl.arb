@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-10 11:23:18.023017",
+    "@@last_modified": "2026-12-10 11:51:58.047124",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10167,5 +10167,6 @@
     "allQuestionsAnsweredHint": "Wszystkie pytania odpowiedziane. Kliknij tutaj, gdy skończysz czatować.",
     "allQuestionsAnsweredHintTouch": "Wszystkie pytania odpowiedziane. Dotknij tutaj, gdy skończysz czatować.",
     "coursePlanNotChanged": "Plan kursu nie został zmieniony. Sprawdź połączenie i spróbuj ponownie.",
-    "courseCanDoListNotSaved": "Twój kurs został utworzony, ale lista {canDo} nie została zapisana. Sprawdź połączenie i spróbuj ponownie."
+    "courseCanDoListNotSaved": "Twój kurs został utworzony, ale lista {canDo} nie została zapisana. Sprawdź połączenie i spróbuj ponownie.",
+    "coursePlanSavedCanDoListNotSaved": "Plan kursu został zapisany, ale lista {canDo} nie. Sprawdź połączenie i spróbuj ponownie."
 }

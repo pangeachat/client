@@ -6910,5 +6910,14 @@
         }
     },
     "coursePlanNotChanged": "The course plan wasn't changed. Check your connection and try again.",
-    "@coursePlanNotChanged": {}
+    "@coursePlanNotChanged": {},
+    "coursePlanSavedCanDoListNotSaved": "The course plan was saved, but its {canDo} list wasn't. Check your connection and try again.",
+    "@coursePlanSavedCanDoListNotSaved": {
+        "description": "canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
+        "placeholders": {
+            "canDo": {
+                "type": "String"
+            }
+        }
+    }
 }

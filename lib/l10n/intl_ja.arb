@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-10 11:23:14.914070",
+    "@@last_modified": "2026-12-10 11:51:55.307027",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10848,5 +10848,6 @@
     "allQuestionsAnsweredHint": "すべての質問に回答しました。チャットが終了したらここをクリックしてください。",
     "allQuestionsAnsweredHintTouch": "すべての質問に回答しました。チャットが終了したらここをタップしてください。",
     "coursePlanNotChanged": "コースプランは変更されませんでした。接続を確認して、もう一度お試しください。",
-    "courseCanDoListNotSaved": "コースは作成されましたが、{canDo}リストは保存されませんでした。接続を確認して、もう一度お試しください。"
+    "courseCanDoListNotSaved": "コースは作成されましたが、{canDo}リストは保存されませんでした。接続を確認して、もう一度お試しください。",
+    "coursePlanSavedCanDoListNotSaved": "コースプランは保存されましたが、{canDo}リストは保存されませんでした。接続を確認して、もう一度お試しください。"
 }

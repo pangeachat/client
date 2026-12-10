@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-10 11:23:14.656580",
+    "@@last_modified": "2026-12-10 11:51:55.067135",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2623,5 +2623,6 @@
     "allQuestionsAnsweredHint": "Öllum spurningum svarað. Smelltu hér þegar þú ert búinn að spjalla.",
     "allQuestionsAnsweredHintTouch": "Öllum spurningum svarað. Bankaðu hér þegar þú ert búinn að spjalla.",
     "coursePlanNotChanged": "Námskeiðsáætluninni var ekki breytt. Athugaðu tenginguna þína og reyndu aftur.",
-    "courseCanDoListNotSaved": "Námskeiðið þitt var búið til, en {canDo} listinn var ekki vistaður. Athugaðu tenginguna þína og reyndu aftur."
+    "courseCanDoListNotSaved": "Námskeiðið þitt var búið til, en {canDo} listinn var ekki vistaður. Athugaðu tenginguna þína og reyndu aftur.",
+    "coursePlanSavedCanDoListNotSaved": "Námsáætlunin var vistuð, en {canDo} listinn hennar ekki. Athugaðu tenginguna þína og reyndu aftur."
 }
