@@ -8,6 +8,7 @@ import 'package:mime/mime.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/pangea_colors.dart';
+import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/features/user/own_profile_client_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -374,12 +375,25 @@ class _UserHomePageState extends State<UserHomePage> {
                       maxLength: 100,
                     ),
                   ),
-                  SwitchListTile.adaptive(
-                    value: _viewModel.publicProfile,
-                    onChanged: _viewModel.setPublicProfile,
-                    title: Text(L10n.of(context).publicProfileTitle),
-                    subtitle: Text(L10n.of(context).publicProfileDesc),
-                    activeThumbColor: Theme.of(context).pangea.successFixedDim,
+                  // Not offered to a managed student: the app hides what a
+                  // student may not use (managed-accounts.instructions.md).
+                  ListenableBuilder(
+                    listenable: ProtectedCourseStatusStore.instance,
+                    builder: (context, _) =>
+                        ProtectedCourseStatusStore.instance.isManaged(
+                              Matrix.of(context).client.userID,
+                            ) ==
+                            true
+                        ? const SizedBox.shrink()
+                        : SwitchListTile.adaptive(
+                            value: _viewModel.publicProfile,
+                            onChanged: _viewModel.setPublicProfile,
+                            title: Text(L10n.of(context).publicProfileTitle),
+                            subtitle: Text(L10n.of(context).publicProfileDesc),
+                            activeThumbColor: Theme.of(
+                              context,
+                            ).pangea.successFixedDim,
+                          ),
                   ),
                   SwitchListTile.adaptive(
                     value: _viewModel.showDeveloperOptions,

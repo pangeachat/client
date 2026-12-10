@@ -736,10 +736,6 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
   static const double _coursesSheetRowEstimate = 84.0;
   static const double _coursesSheetAddOptionsAllowance = 236.0;
 
-  /// The empty hub of a managed student who may not add a course: one line
-  /// saying so in place of the buttons block.
-  static const double _coursesSheetAddHiddenAllowance = 72.0;
-
   /// The hub's search bar and role filter pill rows, each with its 8px gap
   /// below, when the hub shows them (#9207).
   static const double _coursesSheetSearchBarEstimate = 64.0;
@@ -960,7 +956,7 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
           _chatsSheetHeaderAllowance +
           (courses.isEmpty
               ? (AddCourseHiddenBuilder.hiddenFor(client.userID)
-                    ? _coursesSheetAddHiddenAllowance
+                    ? 0
                     : _coursesSheetAddOptionsAllowance)
               : courses.length * _coursesSheetRowEstimate +
                     (LeftPanelCoursesListView.showsSearchBar(courses)
@@ -1043,7 +1039,8 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
             activeSpaceId: activeSpaceId,
           );
           // With no course and adding one turned off for a managed student,
-          // the slot does not offer "Add course": it shows a lock and says so.
+          // the slot is not drawn: the app hides what a student may not use
+          // rather than showing it locked (managed-accounts.instructions.md).
           final addHidden = AddCourseHiddenBuilder.hiddenFor(client.userID);
           return MobileNavWidget(
             activeSection: sectionFor(uri),
@@ -1071,12 +1068,11 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
                             );
                     },
                   )
-                : Icon(addHidden ? Icons.lock_outline : Icons.add),
+                : const Icon(Icons.add),
             courseShortcutLabel: shortcutCourse != null
                 ? shortcutCourse.getLocalizedDisplayname(MatrixLocals(l10n))
-                : addHidden
-                ? l10n.protectedRefusedCoursesOutside
                 : l10n.addCourse,
+            showCourseShortcut: shortcutCourse != null || !addHidden,
             // Not while the Courses hub is open: the hub keeps the `?c=` context
             // it was opened over, and the Courses item — not the shortcut — is
             // what should light for it (#8605; mirrors the web rail).

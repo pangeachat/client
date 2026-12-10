@@ -42,6 +42,11 @@ class MobileNavWidget extends StatefulWidget {
   /// or the most-recently-opened course avatar) — resolved by the shell.
   final Widget? courseShortcutIcon;
 
+  /// Whether the 4th rail item is drawn at all. Off for a managed student with
+  /// no course and no way to add one: the app hides what a student may not
+  /// use rather than showing it locked (managed-accounts.instructions.md).
+  final bool showCourseShortcut;
+
   /// Semantic label / tooltip for the course shortcut.
   final String courseShortcutLabel;
 
@@ -199,6 +204,7 @@ class MobileNavWidget extends StatefulWidget {
   const MobileNavWidget({
     required this.activeSection,
     this.courseShortcutIcon,
+    this.showCourseShortcut = true,
     required this.courseShortcutLabel,
     this.courseShortcutSelected = false,
     required this.onCourseShortcutTap,
@@ -924,12 +930,13 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
                                           _onRailItemTap(AppSection.courses),
                                     ),
                                   ),
-                                  _CourseShortcutButton(
-                                    icon: widget.courseShortcutIcon,
-                                    label: widget.courseShortcutLabel,
-                                    selected: widget.courseShortcutSelected,
-                                    onTap: _onCourseShortcutTap,
-                                  ),
+                                  if (widget.showCourseShortcut)
+                                    _CourseShortcutButton(
+                                      icon: widget.courseShortcutIcon,
+                                      label: widget.courseShortcutLabel,
+                                      selected: widget.courseShortcutSelected,
+                                      onTap: _onCourseShortcutTap,
+                                    ),
                                 ],
                               ),
                             ),
