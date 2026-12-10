@@ -147,7 +147,18 @@ extension ProtectedRoomControls on Room {
       isMember: (courseId) => _isMember(courseId, other),
       isAdmin: (courseId) => _isAdmin(courseId, other),
     );
-    if (own != null) return ProtectedRefusal(own, controlBy: 'you');
+    if (own != null) {
+      // An in-course control is the course the other person shares with the
+      // viewer's account, which is the course whose teacher set it.
+      final shared = <String>{
+        for (final course in _ownStatus?.courses ?? const <ManagingCourse>[])
+          if (!course.isAdmin &&
+              course.allows(ProtectedControls.inCourse, name) == false &&
+              _isMember(course.roomId, other) == true)
+            course.roomId,
+      };
+      return ProtectedRefusal(own, controlBy: 'you', courseIds: shared);
+    }
     final theirs = theirControlsRefuse(
       _sharedProtectedCourses(other, name),
       name,
