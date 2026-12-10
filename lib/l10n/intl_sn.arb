@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-10 11:51:59.521484",
+    "@@last_modified": "2026-12-10 15:05:45.700905",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "Chirongwa chekosi hachina kuchinjwa. Tarisa kubatana kwako woedza zvakare.",
     "courseCanDoListNotSaved": "Kosi yako yakagadzirwa, asi rondedzero yayo ye{canDo} haina kuchengetedzwa. Tarisa kubatana kwako woedza zvakare.",
     "coursePlanSavedCanDoListNotSaved": "Chirongwa chekosi chachengetwa, asi rondedzero yacho ye{canDo} haina kuchengetwa. Tarisa kubatana kwako woedza zvakare.",
-    "protectedRefusedSetBy": "{refusal} Yakaiswa na {teacher}."
+    "protectedRefusedSetBy": "{refusal} Yakaiswa na {teacher}.",
+    "signedInAs": "Wapinda se {account}",
+    "notYou": "Haasi iwe here?"
 }

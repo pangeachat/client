@@ -1919,7 +1919,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-10 11:51:55.894201",
+    "@@last_modified": "2026-12-10 15:05:42.884841",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10981,5 +10981,7 @@
     "coursePlanNotChanged": "კურსის გეგმა არ შეცვლილა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.",
     "courseCanDoListNotSaved": "თქვენი კურსი შეიქმნა, მაგრამ მისი {canDo} სია არ შეინახა. შეამოწმეთ თქვენი კავშირი და სცადეთ ხელახლა.",
     "coursePlanSavedCanDoListNotSaved": "კურსის გეგმა შენახულია, მაგრამ მისი {canDo} სია არა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.",
-    "protectedRefusedSetBy": "{refusal} დაყენებულია {teacher}-ის მიერ."
+    "protectedRefusedSetBy": "{refusal} დაყენებულია {teacher}-ის მიერ.",
+    "signedInAs": "შესული ხართ როგორც {account}",
+    "notYou": "თქვენ არ ხართ?"
 }

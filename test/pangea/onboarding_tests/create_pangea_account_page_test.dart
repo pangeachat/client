@@ -91,12 +91,22 @@ void main() {
     await tester.pumpWidget(
       Provider<MatrixState>.value(
         value: _FakeMatrixState(client),
-        child: const MaterialApp(home: CreatePangeaAccountPage()),
+        child: MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: const CreatePangeaAccountPage(),
+        ),
       ),
     );
+    // The localizations load before the page is built.
+    await tester.pump(Duration.zero);
+    await tester.pump(Duration.zero);
+    expect(find.byType(CreatePangeaAccountPage), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
     controller.userController.saved.complete();
-    await tester.pump();
+    // Also lets the account line's email lookup, on the fake server, finish.
+    await tester.pump(const Duration(milliseconds: 10));
     debugPrint = debugPrintBefore;
 
     expect(controller.subscriptionController.loadedFor, [client.userID]);

@@ -1,10 +1,12 @@
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/join_codes/join_rule_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/default_power_level.dart';
 import 'package:fluffychat/pangea/extensions/create_room_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
+import 'package:fluffychat/pangea/spaces/course_role_filter.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
 
 extension SpacesClientExtension on Client {
@@ -70,5 +72,24 @@ extension SpacesClientExtension on Client {
       }
       return titles[a.id]!.compareTo(titles[b.id]!);
     });
+  }
+
+  /// The joined courses this account teaches ([CourseRoleFilter.teaching]),
+  /// latest activity first like [sortedCourses]. Only spaces with a course
+  /// plan, which is where a course records the language it teaches.
+  List<Room> get taughtCourses {
+    final courses = rooms
+        .where(
+          (r) =>
+              r.isSpace &&
+              r.coursePlan != null &&
+              CourseRoleFilter.teaching.includes(r),
+        )
+        .toList();
+    final activityTimes = {
+      for (final course in courses) course.id: course.spaceActivityTime,
+    };
+    return courses
+      ..sort((a, b) => activityTimes[b.id]!.compareTo(activityTimes[a.id]!));
   }
 }

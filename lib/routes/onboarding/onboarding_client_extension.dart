@@ -5,6 +5,8 @@ import 'package:matrix/matrix.dart' hide Profile;
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/user/user_constants.dart';
 import 'package:fluffychat/features/user/user_model.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/spaces/client_spaces_extension.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_settings_model.dart';
 import 'package:fluffychat/routes/onboarding/user_type_enum.dart';
@@ -38,6 +40,10 @@ extension OnboardingClientExtension on Client {
   /// session, whether or not the finished mark has saved yet.
   static final Expando<String> _finishedHere = Expando();
 
+  /// The account that started an onboarding run on this client in this
+  /// session, whether or not the started mark has saved yet.
+  static final Expando<String> _startedHere = Expando();
+
   /// Whether this account started an onboarding run and has not finished it,
   /// so it is sent back to onboarding. An account with neither mark predates
   /// the marks and counts as finished (onboarding.instructions.md § What
@@ -47,12 +53,37 @@ extension OnboardingClientExtension on Client {
       _progress['finished'] != true &&
       _finishedHere[this] != userID;
 
+  /// Whether the set-up page takes this account's answers from the courses it
+  /// already teaches (TaughtCourseAnswers): it teaches one, has saved no L2,
+  /// and has no run started. Set-up marks a run started before it hands over
+  /// to the onboarding pages, so a link that lands back on set-up after that,
+  /// even before the mark is saved, moves on to them instead of keeping a page
+  /// with nothing left to do.
+  bool get setsUpFromTaughtCourses =>
+      _startedHere[this] != userID &&
+      _progress.isEmpty &&
+      savedUserSettings?.targetLanguage == null &&
+      taughtCourses.isNotEmpty;
+
+  /// Saves an onboarding mark without holding the person up: a failed one is
+  /// reported, the start mark's run then finishes with its L2 as runs before
+  /// the marks did, and an unsaved finished mark resumes onboarding on the
+  /// next app open.
+  static Future<void> saveMark(String mark, Future<void> write) async {
+    try {
+      await write;
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: {'mark': mark});
+    }
+  }
+
   /// Marks a run started, for an account with no marks and no L2. An account
   /// that saved its L2 before the marks existed finished onboarding then.
   Future<void> markOnboardingStarted() async {
     if (_progress.isNotEmpty || savedUserSettings?.targetLanguage != null) {
       return;
     }
+    _startedHere[this] = userID;
     await setAccountData(userID!, PangeaEventTypes.onboardingProgress, {
       ..._progress,
       'started': true,

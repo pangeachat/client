@@ -3071,7 +3071,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-12-10 11:51:54.137149",
+    "@@last_modified": "2026-12-10 15:05:41.772382",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10713,5 +10713,7 @@
     "coursePlanNotChanged": "कोर्स प्लान बदला नहीं गया। अपना कनेक्शन जांचें और फिर से कोशिश करें।",
     "courseCanDoListNotSaved": "आपका कोर्स बन गया है, लेकिन उसकी {canDo} सूची सेव नहीं हुई। अपना कनेक्शन जांचें और फिर से कोशिश करें।",
     "coursePlanSavedCanDoListNotSaved": "कोर्स प्लान सेव हो गया था, लेकिन उसकी {canDo} सूची नहीं हुई। अपना कनेक्शन जांचें और फिर से कोशिश करें।",
-    "protectedRefusedSetBy": "{refusal} {teacher} द्वारा सेट किया गया।"
+    "protectedRefusedSetBy": "{refusal} {teacher} द्वारा सेट किया गया।",
+    "signedInAs": "{account} के तौर पर साइन इन किया गया",
+    "notYou": "आप नहीं हैं?"
 }

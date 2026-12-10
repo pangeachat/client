@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-10 11:51:58.421773",
+    "@@last_modified": "2026-12-10 15:05:44.985269",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "د کورس پلان بدل نه شو. خپله اړیکه وګورئ او بیا هڅه وکړئ.",
     "courseCanDoListNotSaved": "ستاسو کورس جوړ شو، مګر د دې {canDo} لیست خوندي نه شو. خپله اړیکه وګورئ او بیا هڅه وکړئ.",
     "coursePlanSavedCanDoListNotSaved": "د کورس پلان خوندي شو، خو د هغې {canDo} لیست خوندي نه شو. خپله اړیکه وګورئ او بیا هڅه وکړئ.",
-    "protectedRefusedSetBy": "{refusal} د {teacher} لخوا ټاکل شوی."
+    "protectedRefusedSetBy": "{refusal} د {teacher} لخوا ټاکل شوی.",
+    "signedInAs": "د {account} په توګه ننوتل",
+    "notYou": "تاسو نه یاست؟"
 }

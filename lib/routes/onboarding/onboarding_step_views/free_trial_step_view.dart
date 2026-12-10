@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/pangea_colors.dart';
@@ -8,13 +9,19 @@ import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/subscription/subscription_constants.dart';
 import 'package:fluffychat/features/subscription/widgets/pro_features_card.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/routes/onboarding/onboarding_account_line.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_page_group.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_step_views/onboarding_forward_button.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_step_views/onboarding_step_body.dart';
 
 class FreeTrialStepView extends StatelessWidget {
+  final Client client;
   final VoidCallback forward;
-  const FreeTrialStepView({super.key, required this.forward});
+  const FreeTrialStepView({
+    super.key,
+    required this.client,
+    required this.forward,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -48,6 +55,10 @@ class FreeTrialStepView extends StatelessWidget {
             ),
           ),
           automaticallyImplyLeading: false,
+          bottom: PreferredSize(
+            preferredSize: const Size.fromHeight(OnboardingAccountLine.height),
+            child: OnboardingAccountLine(client: client),
+          ),
         ),
         body: Stack(
           children: [

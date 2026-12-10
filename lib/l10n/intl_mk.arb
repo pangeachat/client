@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-10 11:51:57.091009",
+    "@@last_modified": "2026-12-10 15:05:43.735723",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "Планот на курсот не е променет. Проверете ја вашата врска и обидете се повторно.",
     "courseCanDoListNotSaved": "Вашиот курс е креиран, но неговата листа со {canDo} не е зачувана. Проверете ја вашата врска и обидете се повторно.",
     "coursePlanSavedCanDoListNotSaved": "Планот за курсот е зачуван, но неговата листа „{canDo}“ не е. Проверете ја врската и обидете се повторно.",
-    "protectedRefusedSetBy": "{refusal} Поставено од {teacher}."
+    "protectedRefusedSetBy": "{refusal} Поставено од {teacher}.",
+    "signedInAs": "Најавен како {account}",
+    "notYou": "Не сте вие?"
 }

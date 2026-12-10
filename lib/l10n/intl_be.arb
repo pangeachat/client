@@ -3517,7 +3517,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-10 11:23:11.640961",
+    "@@last_modified": "2026-12-10 15:05:40.019659",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10098,5 +10098,7 @@
     "coursePlanNotChanged": "План курса не быў зменены. Праверце злучэнне і паспрабуйце яшчэ раз.",
     "coursePlanSavedCanDoListNotSaved": "План курса захаваны, але спіс {canDo} — не. Праверце злучэнне і паспрабуйце яшчэ раз.",
     "courseCanDoListNotSaved": "Ваш курс быў створаны, але яго спіс {canDo} не быў захаваны. Праверце злучэнне і паспрабуйце яшчэ раз.",
-    "protectedRefusedSetBy": "{refusal} Устаноўлена {teacher}."
+    "protectedRefusedSetBy": "{refusal} Устаноўлена {teacher}.",
+    "signedInAs": "Вы ўвайшлі як {account}",
+    "notYou": "Гэта не вы?"
 }

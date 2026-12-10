@@ -5429,6 +5429,15 @@
             "total": {}
         }
     },
+    "signedInAs": "Signed in as {account}",
+    "@signedInAs": {
+        "placeholders": {
+            "account": {
+                "type": "String"
+            }
+        }
+    },
+    "notYou": "Not you?",
     "selectImageFromDevice": "Select image from device",
     "dinoAvatarLabel": "A dinosaur with sunglasses",
     "bearAvatarLabel": "A friendly bear",

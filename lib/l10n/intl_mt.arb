@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-10 11:51:57.471359",
+    "@@last_modified": "2026-12-10 15:05:44.196596",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "Il-pjan tal-kors ma nbidilx. Iċċekkja l-konnessjoni tiegħek u erġa' pprova.",
     "courseCanDoListNotSaved": "Il-kors tiegħek inħoloq, iżda l-lista {canDo} tiegħu ma ġietx salvata. Iċċekkja l-konnessjoni tiegħek u erġa' pprova.",
     "coursePlanSavedCanDoListNotSaved": "Il-pjan tal-kors ġie ssejvjat, iżda l-lista {canDo} tiegħu le. Iċċekkja l-konnessjoni tiegħek u erġa' pprova.",
-    "protectedRefusedSetBy": "{refusal} Issettjat minn {teacher}."
+    "protectedRefusedSetBy": "{refusal} Issettjat minn {teacher}.",
+    "signedInAs": "Illoggjat bħala {account}",
+    "notYou": "Mhux int?"
 }

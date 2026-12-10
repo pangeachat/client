@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:51:59.765476",
+    "@@last_modified": "2026-12-10 15:05:45.953980",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10599,5 +10599,7 @@
     "coursePlanNotChanged": "Kursplanen ändrades inte. Kontrollera din anslutning och försök igen.",
     "courseCanDoListNotSaved": "Din kurs skapades, men dess {canDo}-lista sparades inte. Kontrollera din anslutning och försök igen.",
     "coursePlanSavedCanDoListNotSaved": "Kursplanen sparades, men dess {canDo}-lista sparades inte. Kontrollera din anslutning och försök igen.",
-    "protectedRefusedSetBy": "{refusal} Anges av {teacher}."
+    "protectedRefusedSetBy": "{refusal} Anges av {teacher}.",
+    "signedInAs": "Inloggad som {account}",
+    "notYou": "Inte du?"
 }

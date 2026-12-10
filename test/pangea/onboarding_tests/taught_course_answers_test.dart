@@ -1,0 +1,220 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:matrix/matrix.dart' hide Profile;
+
+import 'package:fluffychat/features/languages/language_service.dart';
+import 'package:fluffychat/features/languages/p_language_store.dart';
+import 'package:fluffychat/features/user/user_constants.dart';
+import 'package:fluffychat/pangea/spaces/client_spaces_extension.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/onboarding/onboarding_client_extension.dart';
+import 'package:fluffychat/routes/onboarding/taught_course_answers.dart';
+import 'package:fluffychat/routes/onboarding/user_type_enum.dart';
+import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
+import '../get_test_client.dart';
+import 'seed_language_store.dart';
+import 'taught_course.dart';
+
+/// An account that already teaches a course, such as one made on the teacher
+/// dashboard, takes its onboarding answers from its courses instead of being
+/// asked them (client#10026). See `onboarding.instructions.md`.
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  late Client client;
+  late final String deviceLanguage;
+
+  /// Two languages the device doesn't speak.
+  late final String taught;
+  late final String otherTaught;
+
+  setUpAll(() async {
+    await seedLanguageStore();
+    deviceLanguage = LanguageService.systemLanguage?.langCodeShort ?? 'en';
+    final others = ['es', 'de', 'fr'].where((c) => c != deviceLanguage);
+    taught = others.first;
+    otherTaught = others.last;
+  });
+
+  setUp(() async {
+    client = await getTestClient();
+    // An account-data write comes back in sync, as it does from the server.
+    FakeMatrixApi.client = client;
+  });
+
+  tearDown(() async {
+    FakeMatrixApi.client = null;
+    await client.dispose();
+  });
+
+  void saveSettings(Map<String, Object?> settings) =>
+      client.accountData[UserConstants.userProfile] = BasicEvent(
+        type: UserConstants.userProfile,
+        content: {UserConstants.userSettings: settings},
+      );
+
+  Map<String, Object?>? progress() =>
+      client.accountData[PangeaEventTypes.onboardingProgress]?.content;
+
+  TaughtCourseAnswers answersFrom(QuestsByRoom quests, SavedProfile saved) =>
+      TaughtCourseAnswers(
+        client: client,
+        courseProvider: quests,
+        accountUpdater: saved,
+      );
+
+  group('the courses an account teaches', () {
+    test('are the joined courses it administers, latest activity first', () {
+      addCourse(client, id: '!old:x', l2: taught, active: DateTime(2026, 1));
+      addCourse(client, id: '!new:x', l2: taught, active: DateTime(2026, 6));
+      addCourse(client, id: '!learns:x', l2: taught, teaches: false);
+      expect(client.taughtCourses.map((course) => course.id), [
+        '!new:x',
+        '!old:x',
+      ]);
+    });
+  });
+
+  group('the set-up page answers from the courses', () {
+    test('for an account that teaches one and has set nothing up', () {
+      addCourse(client, id: '!c:x', l2: taught);
+      expect(client.setsUpFromTaughtCourses, isTrue);
+    });
+
+    test('not for an account that teaches none', () {
+      addCourse(client, id: '!c:x', l2: taught, teaches: false);
+      expect(client.setsUpFromTaughtCourses, isFalse);
+    });
+
+    test('not for an account that has saved an L2', () {
+      addCourse(client, id: '!c:x', l2: taught);
+      saveSettings({'target_language': taught, 'source_language': 'en'});
+      expect(client.setsUpFromTaughtCourses, isFalse);
+    });
+
+    test('not once a run has started, whether or not its mark saved', () async {
+      addCourse(client, id: '!c:x', l2: taught);
+      // Without a client to sync to, the fake server refuses the write.
+      FakeMatrixApi.client = null;
+      await expectLater(client.markOnboardingStarted(), throwsA(anything));
+      expect(progress(), isNull);
+      expect(client.setsUpFromTaughtCourses, isFalse);
+    });
+  });
+
+  group('answering from the courses', () {
+    test('saves the course\'s language and level, the device\'s language and '
+        'the teacher role, and finishes onboarding', () async {
+      addCourse(client, id: '!c:x', l2: taught);
+      final saved = SavedProfile();
+      final quests = QuestsByRoom({
+        '!c:x': quest(teaches: taught, level: LanguageLevelTypeEnum.b2),
+      });
+
+      expect(await answersFrom(quests, saved).saveAll(), isTrue);
+
+      final settings = saved.profile.userSettings;
+      expect(settings.targetLanguage, taught);
+      expect(settings.sourceLanguage?.split('-').first, deviceLanguage);
+      expect(settings.cefrLevel, LanguageLevelTypeEnum.b2);
+      expect(settings.selfIdentifiedRole, UserType.teacher);
+      expect(progress(), {'finished': true});
+    });
+
+    test('keeps the language and role the account saved', () async {
+      addCourse(client, id: '!c:x', l2: taught);
+      saveSettings({
+        'source_language': otherTaught,
+        UserConstants.selfIdentifiedRole: 'student',
+      });
+      final saved = SavedProfile();
+
+      await answersFrom(
+        QuestsByRoom({'!c:x': quest(teaches: taught)}),
+        saved,
+      ).saveAll();
+
+      expect(saved.profile.userSettings.sourceLanguage, otherTaught);
+      expect(saved.profile.userSettings.selfIdentifiedRole, UserType.student);
+    });
+
+    test('takes the course with the latest activity', () async {
+      addCourse(client, id: '!old:x', l2: taught, active: DateTime(2026, 1));
+      addCourse(client, id: '!new:x', l2: taught, active: DateTime(2026, 6));
+      final saved = SavedProfile();
+      final quests = QuestsByRoom({
+        '!old:x': quest(teaches: taught, level: LanguageLevelTypeEnum.a1),
+        '!new:x': quest(teaches: taught, level: LanguageLevelTypeEnum.c1),
+      });
+
+      await answersFrom(quests, saved).saveAll();
+
+      expect(quests.asked, ['!new:x']);
+      expect(saved.profile.userSettings.cefrLevel, LanguageLevelTypeEnum.c1);
+    });
+
+    Future<void> expectAsked(QuestsByRoom quests) async {
+      final saved = SavedProfile();
+      expect(await answersFrom(quests, saved).saveAll(), isFalse);
+      expect(saved.writes, 0);
+      expect(client.onboardingUnfinished, isTrue);
+      expect(client.setsUpFromTaughtCourses, isFalse);
+    }
+
+    test('asks when the courses teach different languages', () async {
+      addCourse(client, id: '!a:x', l2: taught);
+      addCourse(client, id: '!b:x', l2: otherTaught);
+      await expectAsked(
+        QuestsByRoom({
+          '!a:x': quest(teaches: taught),
+          '!b:x': quest(teaches: otherTaught),
+        }),
+      );
+    });
+
+    test('asks when the course teaches the device\'s language', () async {
+      addCourse(client, id: '!c:x', l2: deviceLanguage);
+      await expectAsked(QuestsByRoom({'!c:x': quest(teaches: deviceLanguage)}));
+    });
+
+    test('asks when the course\'s content does not load', () async {
+      addCourse(client, id: '!c:x', l2: taught);
+      await expectAsked(QuestsByRoom({}));
+    });
+  });
+
+  group('the languages page', () {
+    test('starts on the language of the latest course', () {
+      addCourse(client, id: '!old:x', l2: otherTaught, active: DateTime(2026));
+      addCourse(client, id: '!new:x', l2: taught, active: DateTime(2026, 6));
+      final answers = answersFrom(QuestsByRoom({}), SavedProfile());
+      expect(answers.latestLanguage?.langCode, taught);
+    });
+
+    test(
+      'takes the level of the course teaching the language picked',
+      () async {
+        addCourse(client, id: '!a:x', l2: taught);
+        addCourse(client, id: '!b:x', l2: otherTaught);
+        final answers = answersFrom(
+          QuestsByRoom({
+            '!a:x': quest(teaches: taught, level: LanguageLevelTypeEnum.a2),
+            '!b:x': quest(
+              teaches: otherTaught,
+              level: LanguageLevelTypeEnum.c1,
+            ),
+          }),
+          SavedProfile(),
+        );
+
+        expect(
+          await answers.levelFor(PLanguageStore.byLangCode(otherTaught)!),
+          LanguageLevelTypeEnum.c1,
+        );
+        expect(
+          await answers.levelFor(PLanguageStore.byLangCode('en')!),
+          isNull,
+        );
+      },
+    );
+  });
+}

@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-10 11:51:52.916350",
+    "@@last_modified": "2026-12-10 15:05:41.123305",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10081,5 +10081,7 @@
     "coursePlanNotChanged": "Kursuse plaani ei muudetud. Kontrolli oma ühendust ja proovi uuesti.",
     "courseCanDoListNotSaved": "Sinu kursus loodi, kuid selle {canDo} loendit ei salvestatud. Kontrolli oma ühendust ja proovi uuesti.",
     "coursePlanSavedCanDoListNotSaved": "Kursuseplaan salvestati, kuid selle {canDo} loendit mitte. Kontrolli oma ühendust ja proovi uuesti.",
-    "protectedRefusedSetBy": "{refusal} määranud {teacher}."
+    "protectedRefusedSetBy": "{refusal} määranud {teacher}.",
+    "signedInAs": "Sisse logitud kui {account}",
+    "notYou": "Kas see pole sina?"
 }

@@ -14,6 +14,7 @@ import 'package:fluffychat/features/navigation/user_id_url.dart';
 import 'package:fluffychat/features/shared_signin/shared_signin_web.dart';
 import 'package:fluffychat/features/student_invitations/pending_claims.dart';
 import 'package:fluffychat/features/student_invitations/pending_claims_flow.dart';
+import 'package:fluffychat/routes/onboarding/onboarding_client_extension.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../controllers/pangea_controller.dart';
 
@@ -227,9 +228,8 @@ class PAuthGaurd {
   /// nothing. The `/home` screens cannot navigate away from themselves once a
   /// login succeeds — that is the whole reason the listener exists. Onboarding
   /// and registration are here because a completed account reloading on one of
-  /// them was carried to the map before this function existed, and their own
-  /// route guard does not do it: [onboardingRedirect] admits any logged-in
-  /// user, L2 set or not.
+  /// them was carried to the map before this function existed; their own route
+  /// guard ([onboardingRedirect]) now does it too.
   ///
   /// A prefix test on whole segments, so `/homework` is not `/home`.
   static bool isEntryLocation(Uri uri) => _entryRoots.any(
@@ -242,7 +242,11 @@ class PAuthGaurd {
     '/registration',
   ];
 
-  /// Redirect for onboarding routes
+  /// Redirect for the onboarding and set-up pages. A signed-out visitor goes
+  /// to sign in. An account that has finished onboarding goes on to the app,
+  /// through the world root so a kept destination is still honoured: those
+  /// pages would start onboarding over, and on the web Back after the last
+  /// page lands on them (#10026).
   static FutureOr<String?> onboardingRedirect(
     BuildContext context,
     GoRouterState state,
@@ -256,20 +260,26 @@ class PAuthGaurd {
       return '/home';
     }
 
-    return null;
+    final finished = await pController!.userController.finishedOnboarding;
+    return finished ? PRoutes.world : null;
   }
 
   /// Redirect for the account set-up page: an account that already has its
-  /// creation date has nothing to set up, so it goes straight to onboarding.
+  /// creation date has nothing to set up, so it goes straight to onboarding,
+  /// unless set-up can take its answers from the courses it already teaches.
   /// The page used to forward itself from initState, and a class link that
   /// opened the app ran its own `go` in that same frame: the link landed back
-  /// on `/registration`, the router kept the page, and it stayed empty.
+  /// on `/registration`, the router kept the page, and it stayed empty. So
+  /// whatever the page's own work changes is what decides here.
   static FutureOr<String?> registrationRedirect(
     BuildContext context,
     GoRouterState state,
   ) async {
-    final signedOut = await onboardingRedirect(context, state);
-    if (signedOut != null) return signedOut;
-    return pController?.userController.createdAt != null ? '/onboarding' : null;
+    final elsewhere = await onboardingRedirect(context, state);
+    if (elsewhere != null) return elsewhere;
+    if (pController?.userController.createdAt == null) return null;
+    return Matrix.of(context).client.setsUpFromTaughtCourses
+        ? null
+        : '/onboarding';
   }
 }

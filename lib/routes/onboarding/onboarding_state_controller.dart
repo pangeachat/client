@@ -34,6 +34,7 @@ class OnboardingStateController {
   String? _displayName;
 
   UserType? _userType;
+  bool _fromTaughtCourses = false;
 
   LanguageModel? _baseLanguage;
   LanguageModel? _targetLanguage;
@@ -54,6 +55,11 @@ class OnboardingStateController {
   String? get displayName => _displayName;
 
   UserType? get userType => _userType;
+
+  /// Whether this run asks only what the courses the account already teaches
+  /// can't answer: its languages and its level, and nothing after them
+  /// (TaughtCourseAnswers).
+  bool get fromTaughtCourses => _fromTaughtCourses;
 
   LanguageModel? get baseLanguage => _baseLanguage;
   LanguageModel? get targetLanguage => _targetLanguage;
@@ -87,6 +93,7 @@ class OnboardingStateController {
   /// Switching role keeps the level, like every other choice; the level page
   /// shows whatever is in memory selected.
   void setUserType(UserType type) => _userType = type;
+  void setFromTaughtCourses() => _fromTaughtCourses = true;
 
   void setBaseLanguage(LanguageModel? lang) => _baseLanguage = lang;
   void setTargetLanguage(LanguageModel? lang) => _targetLanguage = lang;

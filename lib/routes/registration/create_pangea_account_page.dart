@@ -6,9 +6,15 @@ import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/authentication/p_logout.dart';
+import 'package:fluffychat/features/navigation/route_paths.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/widgets/error_indicator.dart';
+import 'package:fluffychat/routes/onboarding/account_updater.dart';
+import 'package:fluffychat/routes/onboarding/course_provider.dart';
+import 'package:fluffychat/routes/onboarding/onboarding_account_line.dart';
+import 'package:fluffychat/routes/onboarding/onboarding_client_extension.dart';
+import 'package:fluffychat/routes/onboarding/taught_course_answers.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 class CreatePangeaAccountPage extends StatefulWidget {
@@ -22,17 +28,21 @@ class CreatePangeaAccountPageState extends State<CreatePangeaAccountPage> {
   bool _loading = true;
   Object? _profileError;
 
+  static const Duration _saveTimeout = Duration(seconds: 30);
+
   @override
   void initState() {
     super.initState();
-    _createUserInPangea();
+    _setUp();
   }
 
-  Future<void> _createUserInPangea() async {
+  Future<void> _setUp() async {
     // Read now: the page can close before the setup below is done.
     final client = Matrix.of(context).client;
+    final userController = MatrixState.pangeaController.userController;
+    final fromTaughtCourses = client.setsUpFromTaughtCourses;
     try {
-      if (MatrixState.pangeaController.userController.createdAt != null) {
+      if (userController.createdAt != null && !fromTaughtCourses) {
         context.go('/onboarding');
         return;
       }
@@ -42,20 +52,30 @@ class CreatePangeaAccountPageState extends State<CreatePangeaAccountPage> {
         _profileError = null;
       });
 
-      await MatrixState.pangeaController.userController
-          .updateProfile((profile) {
-            return profile.copyWith(
-              userSettings: profile.userSettings.copyWith(
-                createdAt: DateTime.now(),
-              ),
-            );
-          }, waitForDataInSync: true)
-          .timeout(const Duration(seconds: 30));
+      if (userController.createdAt == null) {
+        await userController
+            .updateProfile((profile) {
+              return profile.copyWith(
+                userSettings: profile.userSettings.copyWith(
+                  createdAt: DateTime.now(),
+                ),
+              );
+            }, waitForDataInSync: true)
+            .timeout(_saveTimeout);
 
-      await MatrixState.pangeaController.subscriptionController.reinitialize(
-        client.userID,
-      );
-      if (mounted) context.go('/onboarding');
+        await MatrixState.pangeaController.subscriptionController.reinitialize(
+          client.userID,
+        );
+      }
+
+      final answered =
+          fromTaughtCourses &&
+          await TaughtCourseAnswers(
+            client: client,
+            courseProvider: ClientCourseProvider(client: client),
+            accountUpdater: UserAccountUpdater(),
+          ).saveAll().timeout(_saveTimeout);
+      if (mounted) context.go(answered ? PRoutes.world : '/onboarding');
     } catch (err, s) {
       ErrorHandler.logError(e: err, s: s, data: {});
       if (err is MatrixException) {
@@ -71,44 +91,55 @@ class CreatePangeaAccountPageState extends State<CreatePangeaAccountPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: _loading
-            ? const CircularProgressIndicator.adaptive()
-            : _profileError != null
-            ? Column(
-                spacing: 8.0,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  ErrorIndicator(
-                    message: L10n.of(context).oopsSomethingWentWrong,
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                    child: Text(
-                      L10n.of(context).accountSetupFailedHelp,
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                  Row(
-                    spacing: 8.0,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      TextButton(
-                        onPressed: _createUserInPangea,
-                        child: Text(L10n.of(context).tryAgain),
-                      ),
-                      // Nothing is behind this page, and an account without
-                      // an L2 is routed back here, so logging out is the
-                      // only other way out.
-                      TextButton(
-                        onPressed: () => pLogoutAction(context),
-                        child: Text(L10n.of(context).logout),
-                      ),
-                    ],
-                  ),
-                ],
-              )
-            : null,
+      body: SafeArea(
+        child: Column(
+          children: [
+            OnboardingAccountLine(client: Matrix.of(context).client),
+            Expanded(
+              child: Center(
+                child: _loading
+                    ? const CircularProgressIndicator.adaptive()
+                    : _profileError != null
+                    ? Column(
+                        spacing: 8.0,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          ErrorIndicator(
+                            message: L10n.of(context).oopsSomethingWentWrong,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16.0,
+                            ),
+                            child: Text(
+                              L10n.of(context).accountSetupFailedHelp,
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                          Row(
+                            spacing: 8.0,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              TextButton(
+                                onPressed: _setUp,
+                                child: Text(L10n.of(context).tryAgain),
+                              ),
+                              // Nothing is behind this page, and an account
+                              // without an L2 is routed back here, so logging
+                              // out is the only other way out.
+                              TextButton(
+                                onPressed: () => pLogoutAction(context),
+                                child: Text(L10n.of(context).logout),
+                              ),
+                            ],
+                          ),
+                        ],
+                      )
+                    : null,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

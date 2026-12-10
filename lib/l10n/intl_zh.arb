@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-10 11:52:01.187120",
+    "@@last_modified": "2026-12-10 15:05:46.880618",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10084,5 +10084,7 @@
     "coursePlanNotChanged": "课程计划未更改。请检查您的连接并重试。",
     "courseCanDoListNotSaved": "您的课程已创建，但其{canDo}列表未保存。请检查您的连接并重试。",
     "coursePlanSavedCanDoListNotSaved": "课程计划已保存，但其{canDo}列表未保存。请检查您的连接并重试。",
-    "protectedRefusedSetBy": "{refusal} 由 {teacher} 设置。"
+    "protectedRefusedSetBy": "{refusal} 由 {teacher} 设置。",
+    "signedInAs": "已登录为 {account}",
+    "notYou": "不是你？"
 }

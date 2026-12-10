@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-10 11:51:59.489703",
+    "@@last_modified": "2026-12-10 15:05:45.738779",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "Plani i kursit nuk u ndryshua. Kontrolloni lidhjen tuaj dhe provoni përsëri.",
     "courseCanDoListNotSaved": "Kursi juaj u krijua, por lista e tij {canDo} nuk u ruajt. Kontrolloni lidhjen tuaj dhe provoni përsëri.",
     "coursePlanSavedCanDoListNotSaved": "Plani i kursit u ruajt, por lista e tij {canDo} jo. Kontrolloni lidhjen tuaj dhe provoni përsëri.",
-    "protectedRefusedSetBy": "{refusal} Vendosur nga {teacher}."
+    "protectedRefusedSetBy": "{refusal} Vendosur nga {teacher}.",
+    "signedInAs": "Hyrë si {account}",
+    "notYou": "Nuk jeni ju?"
 }

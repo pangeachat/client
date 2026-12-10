@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-10 11:51:52.814742",
+    "@@last_modified": "2026-12-10 15:05:41.048080",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8325,5 +8325,7 @@
     "coursePlanNotChanged": "El plan del curso no fue cambiado. Revisa tu conexión e inténtalo de nuevo.",
     "courseCanDoListNotSaved": "Tu curso fue creado, pero su lista de {canDo} no se guardó. Revisa tu conexión e inténtalo de nuevo.",
     "coursePlanSavedCanDoListNotSaved": "Se guardó el plan del curso, pero no su lista de {canDo}. Revisa tu conexión y vuelve a intentarlo.",
-    "protectedRefusedSetBy": "{refusal} Establecido por {teacher}."
+    "protectedRefusedSetBy": "{refusal} Establecido por {teacher}.",
+    "signedInAs": "Sesión iniciada como {account}",
+    "notYou": "¿No eres tú?"
 }

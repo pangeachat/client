@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-10 11:51:57.204514",
+    "@@last_modified": "2026-12-10 15:05:43.990007",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "कोर्सची योजना बदलली नाही. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.",
     "courseCanDoListNotSaved": "तुमचा कोर्स तयार झाला, पण त्याची {canDo} सूची सेव्ह झाली नाही. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.",
     "coursePlanSavedCanDoListNotSaved": "अभ्यासक्रम योजना सेव्ह केली आहे, पण तिची {canDo} सूची सेव्ह झाली नाही. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.",
-    "protectedRefusedSetBy": "{refusal} {teacher} द्वारे सेट केले आहे."
+    "protectedRefusedSetBy": "{refusal} {teacher} द्वारे सेट केले आहे.",
+    "signedInAs": "{account} म्हणून साइन इन केले आहे",
+    "notYou": "तुम्ही नाही?"
 }

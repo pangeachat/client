@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-10 11:51:55.683594",
+    "@@last_modified": "2026-12-10 15:05:43.493133",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "Курс жоспары өзгертілмеді. Байланысыңызды тексеріп, қайталап көріңіз.",
     "courseCanDoListNotSaved": "Курсыңыз жасалды, бірақ оның {canDo} тізімі сақталмады. Байланысыңызды тексеріп, қайталап көріңіз.",
     "coursePlanSavedCanDoListNotSaved": "Курс жоспары сақталды, бірақ оның {canDo} тізімі сақталмады. Байланысыңызды тексеріп, қайталап көріңіз.",
-    "protectedRefusedSetBy": "{refusal} {teacher} орнатқан."
+    "protectedRefusedSetBy": "{refusal} {teacher} орнатқан.",
+    "signedInAs": "{account} ретінде кірдіңіз",
+    "notYou": "Сіз емессіз бе?"
 }

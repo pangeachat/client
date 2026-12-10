@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:51:58.371381",
+    "@@last_modified": "2026-12-10 15:05:44.901260",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -11025,5 +11025,7 @@
     "coursePlanNotChanged": "O plano do curso não foi alterado. Verifique sua conexão e tente novamente.",
     "courseCanDoListNotSaved": "Seu curso foi criado, mas sua lista de {canDo} não foi salva. Verifique sua conexão e tente novamente.",
     "coursePlanSavedCanDoListNotSaved": "O plano do curso foi salvo, mas sua lista {canDo} não. Verifique sua conexão e tente novamente.",
-    "protectedRefusedSetBy": "{refusal} Definido por {teacher}."
+    "protectedRefusedSetBy": "{refusal} Definido por {teacher}.",
+    "signedInAs": "Sessão iniciada como {account}",
+    "notYou": "Não é você?"
 }

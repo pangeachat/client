@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-10 11:52:00.463110",
+    "@@last_modified": "2026-12-10 15:05:46.384287",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "Нақшаи курс тағйир дода нашуд. Пайвасти худро тафтиш кунед ва дубора кӯшиш кунед.",
     "courseCanDoListNotSaved": "Курси шумо сохта шуд, аммо рӯйхати {canDo} захира нашуд. Пайвасти худро тафтиш кунед ва дубора кӯшиш кунед.",
     "coursePlanSavedCanDoListNotSaved": "Нақшаи курс захира шуд, аммо рӯйхати {canDo} он захира нашуд. Пайвасти худро тафтиш кунед ва дубора кӯшиш кунед.",
-    "protectedRefusedSetBy": "{refusal} Аз ҷониби {teacher} муқаррар шудааст."
+    "protectedRefusedSetBy": "{refusal} Аз ҷониби {teacher} муқаррар шудааст.",
+    "signedInAs": "Ҳамчун {account} ворид шудед",
+    "notYou": "Шумо нестед?"
 }

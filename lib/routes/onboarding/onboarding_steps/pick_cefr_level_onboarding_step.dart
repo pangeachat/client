@@ -55,6 +55,10 @@ class PickCefrLevelOnboardingStep extends OnboardingStep {
       return JoinedCourseOnboardingStep.next(client: client, state: state);
     }
 
+    // An account that already teaches courses has a course, so it is not
+    // offered one, nor the trial page (TaughtCourseAnswers).
+    if (state.fromTaughtCourses) return null;
+
     return switch (type) {
       UserType.student =>
         state.trialInfoProvider.shouldShowTrialPage

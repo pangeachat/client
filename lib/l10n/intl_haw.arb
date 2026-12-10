@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-10 11:51:53.942352",
+    "@@last_modified": "2026-12-10 15:05:41.970039",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "ʻAʻole i hoʻololi ʻia ka hoʻolālā papa. E nānā i kāu pili a hoʻāʻo hou.",
     "courseCanDoListNotSaved": "Ua hana ʻia kāu papa, akā ʻaʻole i mālama ʻia kāna papa inoa {canDo}. E nānā i kāu pilina a e hoʻāʻo hou.",
     "coursePlanSavedCanDoListNotSaved": "Ua mālama ʻia ka papa hoʻolālā papa, akā ʻaʻole i mālama ʻia kāna papa inoa {canDo}. E nānā i kāu pili a e hoʻāʻo hou.",
-    "protectedRefusedSetBy": "{refusal} Hoʻonohonoho ʻia e {teacher}."
+    "protectedRefusedSetBy": "{refusal} Hoʻonohonoho ʻia e {teacher}.",
+    "signedInAs": "Ua ʻeʻe ʻia ma ke ʻano he {account}",
+    "notYou": "ʻAʻole ʻo ʻoe?"
 }

@@ -1784,7 +1784,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-10 11:51:59.066209",
+    "@@last_modified": "2026-12-10 15:05:45.193685",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11026,5 +11026,7 @@
     "coursePlanNotChanged": "Načrt tečaja ni bil spremenjen. Preverite povezavo in poskusite znova.",
     "courseCanDoListNotSaved": "Vaš tečaj je bil ustvarjen, vendar njegov seznam {canDo} ni bil shranjen. Preverite povezavo in poskusite znova.",
     "coursePlanSavedCanDoListNotSaved": "Načrt tečaja je bil shranjen, vendar seznam »{canDo}« ni bil. Preverite povezavo in poskusite znova.",
-    "protectedRefusedSetBy": "{refusal} Nastavil {teacher}."
+    "protectedRefusedSetBy": "{refusal} Nastavil {teacher}.",
+    "signedInAs": "Prijavljen kot {account}",
+    "notYou": "Niste vi?"
 }
