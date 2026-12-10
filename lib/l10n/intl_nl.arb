@@ -10072,5 +10072,13 @@
     "subscriptionFullPriceFrom": "Volledige prijs ({price}) vanaf {date}",
     "subscriptionFullPriceFromDate": "Volledige prijs vanaf {date}",
     "addACard": "Voeg een kaart toe",
-    "fullPriceStruck": "Volledige prijs {price}"
+    "fullPriceStruck": "Volledige prijs {price}",
+    "goals": "Doelen",
+    "activityQuestions": "Vragen",
+    "goalXpEach": "+{xp} XP per stuk",
+    "jumpToActivityMedia": "Ga naar de foto of video",
+    "allGoalsCompletedHint": "Alle doelen voltooid. Klik hier als je klaar bent met chatten.",
+    "allGoalsCompletedHintTouch": "Alle doelen voltooid. Tik hier als je klaar bent met chatten.",
+    "allQuestionsAnsweredHint": "Alle vragen beantwoord. Klik hier als je klaar bent met chatten.",
+    "allQuestionsAnsweredHintTouch": "Alle vragen beantwoord. Tik hier als je klaar bent met chatten."
 }

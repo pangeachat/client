@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "ລາຄາເຕັມ ({price}) ຕັ້ງແຕ່ວັນທີ {date}",
     "subscriptionFullPriceFromDate": "ລາຄາເຕັມຕັ້ງແຕ່ວັນທີ {date}",
     "addACard": "ເພີ່ມບັດ",
-    "fullPriceStruck": "ລາຄາເຕັມ {price}"
+    "fullPriceStruck": "ລາຄາເຕັມ {price}",
+    "goals": "ເປົ້າໝາຍ",
+    "activityQuestions": "ຄຳຖາມ",
+    "goalXpEach": "+{xp} XP ແຕ່ລະອັນ",
+    "jumpToActivityMedia": "ໄປທີ່ຮູບພາບ ຫຼື ວິດີໂອ",
+    "allGoalsCompletedHint": "ສຳເລັດທຸກເປົ້າໝາຍແລ້ວ. ຄລິກທີ່ນີ້ເມື່ອທ່ານສົນທະນາສຳເລັດ.",
+    "allGoalsCompletedHintTouch": "ສຳເລັດທຸກເປົ້າໝາຍແລ້ວ. ແຕະທີ່ນີ້ເມື່ອທ່ານສົນທະນາສຳເລັດ.",
+    "allQuestionsAnsweredHint": "ຕອບທຸກຄຳຖາມແລ້ວ. ຄລິກທີ່ນີ້ເມື່ອທ່ານສົນທະນາສຳເລັດ.",
+    "allQuestionsAnsweredHintTouch": "ຕອບທຸກຄຳຖາມແລ້ວ. ແຕະທີ່ນີ້ເມື່ອທ່ານສົນທະນາສຳເລັດ."
 }

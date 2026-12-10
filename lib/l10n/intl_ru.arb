@@ -11044,5 +11044,13 @@
     "subscriptionFullPriceFrom": "Полная стоимость ({price}) с {date}",
     "subscriptionFullPriceFromDate": "Полная стоимость с {date}",
     "addACard": "Добавить карту",
-    "fullPriceStruck": "Полная стоимость {price}"
+    "fullPriceStruck": "Полная стоимость {price}",
+    "goals": "Цели",
+    "activityQuestions": "Вопросы",
+    "goalXpEach": "+{xp} XP за каждое",
+    "jumpToActivityMedia": "Перейти к фото или видео",
+    "allGoalsCompletedHint": "Все цели выполнены. Нажмите здесь, когда закончите чат.",
+    "allGoalsCompletedHintTouch": "Все цели выполнены. Нажмите здесь, когда закончите чат.",
+    "allQuestionsAnsweredHint": "На все вопросы даны ответы. Нажмите здесь, когда закончите чат.",
+    "allQuestionsAnsweredHintTouch": "На все вопросы даны ответы. Нажмите здесь, когда закончите чат."
 }

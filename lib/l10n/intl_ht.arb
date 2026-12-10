@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Pri konplè ({price}) apati {date}",
     "subscriptionFullPriceFromDate": "Pri konplè apati {date}",
     "addACard": "Ajoute yon kat",
-    "fullPriceStruck": "Pri konplè {price}"
+    "fullPriceStruck": "Pri konplè {price}",
+    "goals": "Objektif",
+    "activityQuestions": "Kesyon",
+    "goalXpEach": "+{xp} XP chak",
+    "jumpToActivityMedia": "Ale nan foto a oswa videyo a",
+    "allGoalsCompletedHint": "Tout objektif yo fini. Klike la a lè w fin chat.",
+    "allGoalsCompletedHintTouch": "Tout objektif yo fini. Tape la a lè w fin chat.",
+    "allQuestionsAnsweredHint": "Tout kesyon yo reponn. Klike la a lè w fin chat.",
+    "allQuestionsAnsweredHintTouch": "Tout kesyon yo reponn. Tape la a lè w fin chat."
 }

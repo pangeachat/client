@@ -10929,5 +10929,13 @@
     "subscriptionFullPriceFrom": "Buong presyo ({price}) mula {date}",
     "subscriptionFullPriceFromDate": "Buong presyo mula {date}",
     "addACard": "Magdagdag ng card",
-    "fullPriceStruck": "Buong presyo {price}"
+    "fullPriceStruck": "Buong presyo {price}",
+    "goals": "Mga Layunin",
+    "activityQuestions": "Mga Tanong",
+    "goalXpEach": "+{xp} XP bawat isa",
+    "jumpToActivityMedia": "Tumalon sa larawan o video",
+    "allGoalsCompletedHint": "Kumpleto na ang lahat ng layunin. Mag-click dito kapag tapos ka nang makipag-chat.",
+    "allGoalsCompletedHintTouch": "Kumpleto na ang lahat ng layunin. I-tap dito kapag tapos ka nang makipag-chat.",
+    "allQuestionsAnsweredHint": "Nasagot na ang lahat ng tanong. Mag-click dito kapag tapos ka nang makipag-chat.",
+    "allQuestionsAnsweredHintTouch": "Nasagot na ang lahat ng tanong. I-tap dito kapag tapos ka nang makipag-chat."
 }

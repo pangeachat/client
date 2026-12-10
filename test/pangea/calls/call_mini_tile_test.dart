@@ -11,8 +11,6 @@ import 'package:matrix/matrix.dart' as matrix;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/activity_goal_header_card.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/activity_goal_header_overlay.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_constants.dart';
 import 'package:fluffychat/routes/chat/calls/call_capture.dart';
 import 'package:fluffychat/routes/chat/calls/call_media.dart';
@@ -262,12 +260,11 @@ void main() {
     });
 
     // Minimized, the session shows its own screen with the call as one
-    // slim tile directly under the goals header, below the page's top bar,
-    // collapsed or expanded; tapping the tile brings the panel back.
-    testWidgets('minimized, it docks directly under the goals header and '
-        'its tile brings the panel back', (tester) async {
+    // slim tile at the top of the chat, directly under the app bar that
+    // holds the goal header (#9929); tapping the tile brings the panel back.
+    testWidgets('minimized, it docks at the top of the chat under the goal '
+        'header and its tile brings the panel back', (tester) async {
       final calls = ValueNotifier<CallSession?>(activityCall);
-      final showDropdown = ValueNotifier(false);
       await tester.pumpWidget(
         MaterialApp(
           locale: const Locale('en'),
@@ -275,27 +272,19 @@ void main() {
           supportedLocales: L10n.supportedLocales,
           home: Scaffold(
             appBar: AppBar(title: const Text('Session')),
-            body: ValueListenableBuilder(
-              valueListenable: showDropdown,
-              builder: (context, open, _) => Stack(
-                children: [
-                  const Positioned.fill(child: Text('the session')),
-                  ActivityGoalHeaderOverlay(
-                    showDropdown: open,
-                    isComplete: false,
-                    onDismiss: () {},
-                    collapsed: const SizedBox(key: Key('goals'), height: 64),
-                    expanded: const SizedBox(
-                      key: Key('goals-open'),
-                      height: 240,
-                    ),
-                    below: DockedCallTile(
-                      roomId: '!activity:server',
-                      calls: calls,
-                    ),
+            body: Stack(
+              children: [
+                const Positioned.fill(child: Text('the session')),
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  child: DockedCallTile(
+                    roomId: '!activity:server',
+                    calls: calls,
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),
@@ -308,38 +297,22 @@ void main() {
       final tile = find.byType(CallMiniTile);
       expect(tile, findsOneWidget);
       expect(find.text('the session'), findsOneWidget);
-      final margin = GoalHeaderConstants.cardMargin(
+      final margin = GoalHeaderConstants.dockedCallMargin(
         tester.element(find.byType(DockedCallTile)),
       );
-      // The card as drawn, inside its margin.
-      Rect card() => tester.getRect(
-        find
-            .descendant(
-              of: find.byType(ActivityGoalHeaderCard),
-              matching: find.byType(AnimatedContainer),
-            )
-            .first,
-      );
-      expect(tester.getRect(tile).top, closeTo(card().bottom + margin, 0.5));
-      expect(tester.getRect(tile).left, closeTo(card().left, 0.5));
-      expect(tester.getRect(tile).right, closeTo(card().right, 0.5));
+      final appBar = tester.getRect(find.byType(AppBar));
+      expect(tester.getRect(tile).top, closeTo(appBar.bottom + margin, 0.5));
       expect(
-        tester.getRect(tile).top,
-        greaterThanOrEqualTo(tester.getRect(find.byType(AppBar)).bottom),
+        tester.getRect(tile).center.dx,
+        closeTo(appBar.center.dx, 0.5),
+        reason: 'centred in the chat',
       );
       expect(
         DockedCallTile.lastHeight.value,
-        tester.getRect(tile).height + margin,
-        reason: 'the timeline spacer grows by the tile and its margin',
+        tester.getRect(tile).height + 2 * margin,
+        reason: 'the timeline spacer grows by the tile and its margins',
       );
 
-      // The learner opens the goals: the tile moves down with the card.
-      showDropdown.value = true;
-      await tester.pumpAndSettle();
-      expect(tester.getRect(tile).top, closeTo(card().bottom + margin, 0.5));
-
-      showDropdown.value = false;
-      await tester.pumpAndSettle();
       await tester.tap(
         find.text(callStatusLine(L10n.of(tester.element(tile)), activityCall)),
       );
@@ -372,13 +345,11 @@ void main() {
                             calls: calls,
                           ),
                           if (docks)
-                            ActivityGoalHeaderOverlay(
-                              showDropdown: false,
-                              isComplete: false,
-                              onDismiss: () {},
-                              collapsed: const SizedBox(height: 64),
-                              expanded: const SizedBox(height: 240),
-                              below: DockedCallTile(
+                            Positioned(
+                              top: 0,
+                              left: 0,
+                              right: 0,
+                              child: DockedCallTile(
                                 roomId: '!activity:server',
                                 calls: calls,
                               ),

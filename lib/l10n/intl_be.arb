@@ -10086,5 +10086,13 @@
     "subscriptionFullPriceFrom": "Поўны кошт ({price}) з {date}",
     "subscriptionFullPriceFromDate": "Поўны кошт з {date}",
     "addACard": "Дадаць карту",
-    "fullPriceStruck": "Поўны кошт {price}"
+    "fullPriceStruck": "Поўны кошт {price}",
+    "goals": "Мэты",
+    "activityQuestions": "Пытанні",
+    "goalXpEach": "+{xp} XP за кожны",
+    "jumpToActivityMedia": "Перайсці да фота ці відэа",
+    "allGoalsCompletedHint": "Усе мэты выкананы. Націсніце тут, калі скончыце чат.",
+    "allGoalsCompletedHintTouch": "Усе мэты выкананы. Націсніце тут, калі скончыце чат.",
+    "allQuestionsAnsweredHint": "На ўсе пытанні дадзены адказы. Націсніце тут, калі скончыце чат.",
+    "allQuestionsAnsweredHintTouch": "На ўсе пытанні дадзены адказы. Націсніце тут, калі скончыце чат."
 }

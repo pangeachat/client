@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Vidiny feno ({price}) manomboka amin'ny {date}",
     "subscriptionFullPriceFromDate": "Vidiny feno manomboka amin'ny {date}",
     "addACard": "Ampio karatra",
-    "fullPriceStruck": "Vidiny feno {price}"
+    "fullPriceStruck": "Vidiny feno {price}",
+    "goals": "Tanjona",
+    "activityQuestions": "Fanontaniana",
+    "goalXpEach": "+{xp} XP isaky ny",
+    "jumpToActivityMedia": "Mitsambikina mankany amin'ny sary na horonan-tsary",
+    "allGoalsCompletedHint": "Tanjona rehetra vita. Tsindrio eto rehefa vita ny resaka.",
+    "allGoalsCompletedHintTouch": "Tanjona rehetra vita. Tsindrio eto rehefa vita ny resaka.",
+    "allQuestionsAnsweredHint": "Fanontaniana rehetra voavaly. Tsindrio eto rehefa vita ny resaka.",
+    "allQuestionsAnsweredHintTouch": "Fanontaniana rehetra voavaly. Tsindrio eto rehefa vita ny resaka."
 }

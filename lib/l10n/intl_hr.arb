@@ -10505,5 +10505,13 @@
     "subscriptionFullPriceFrom": "Puna cijena ({price}) od {date}",
     "subscriptionFullPriceFromDate": "Puna cijena od {date}",
     "addACard": "Dodajte karticu",
-    "fullPriceStruck": "Puna cijena {price}"
+    "fullPriceStruck": "Puna cijena {price}",
+    "goals": "Ciljevi",
+    "activityQuestions": "Pitanja",
+    "goalXpEach": "+{xp} XP svaki",
+    "jumpToActivityMedia": "Skoči na fotografiju ili videozapis",
+    "allGoalsCompletedHint": "Svi ciljevi ispunjeni. Kliknite ovdje kada završite s čavrljanjem.",
+    "allGoalsCompletedHintTouch": "Svi ciljevi ispunjeni. Dodirnite ovdje kada završite s čavrljanjem.",
+    "allQuestionsAnsweredHint": "Sva pitanja odgovorena. Kliknite ovdje kada završite s čavrljanjem.",
+    "allQuestionsAnsweredHintTouch": "Sva pitanja odgovorena. Dodirnite ovdje kada završite s čavrljanjem."
 }

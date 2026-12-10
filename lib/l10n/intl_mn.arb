@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "{date}-ээс эхлэн бүтэн үнээр ({price})",
     "subscriptionFullPriceFromDate": "{date}-ээс эхлэн бүтэн үнээр",
     "addACard": "Карт нэмэх",
-    "fullPriceStruck": "Бүтэн үнэ {price}"
+    "fullPriceStruck": "Бүтэн үнэ {price}",
+    "goals": "Зорилго",
+    "activityQuestions": "Асуултууд",
+    "goalXpEach": "тус бүр +{xp} XP",
+    "jumpToActivityMedia": "Зураг эсвэл видео руу үсрэх",
+    "allGoalsCompletedHint": "Бүх зорилго биелсэн. Чатаа дуусгаад энд дарна уу.",
+    "allGoalsCompletedHintTouch": "Бүх зорилго биелсэн. Чатаа дуусгаад энд товшино уу.",
+    "allQuestionsAnsweredHint": "Бүх асуултад хариулсан. Чатаа дуусгаад энд дарна уу.",
+    "allQuestionsAnsweredHintTouch": "Бүх асуултад хариулсан. Чатаа дуусгаад энд товшино уу."
 }

@@ -10563,5 +10563,13 @@
     "subscriptionFullPriceFrom": "Plná cena ({price}) od {date}",
     "subscriptionFullPriceFromDate": "Plná cena od {date}",
     "addACard": "Přidat kartu",
-    "fullPriceStruck": "Plná cena {price}"
+    "fullPriceStruck": "Plná cena {price}",
+    "goals": "Cíle",
+    "activityQuestions": "Otázky",
+    "goalXpEach": "+{xp} XP za každý",
+    "jumpToActivityMedia": "Přejít na fotku nebo video",
+    "allGoalsCompletedHint": "Všechny cíle splněny. Klikněte sem, až budete s chatováním hotovi.",
+    "allGoalsCompletedHintTouch": "Všechny cíle splněny. Klepněte sem, až budete s chatováním hotovi.",
+    "allQuestionsAnsweredHint": "Všechny otázky zodpovězeny. Klikněte sem, až budete s chatováním hotovi.",
+    "allQuestionsAnsweredHintTouch": "Všechny otázky zodpovězeny. Klepněte sem, až budete s chatováním hotovi."
 }

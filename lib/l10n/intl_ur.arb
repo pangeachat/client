@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "{date} سے پوری قیمت ({price})",
     "subscriptionFullPriceFromDate": "{date} سے پوری قیمت",
     "addACard": "کارڈ شامل کریں",
-    "fullPriceStruck": "پوری قیمت {price}"
+    "fullPriceStruck": "پوری قیمت {price}",
+    "goals": "اہداف",
+    "activityQuestions": "سوالات",
+    "goalXpEach": "ہر ایک کے +{xp} XP",
+    "jumpToActivityMedia": "تصویر یا ویڈیو پر جائیں",
+    "allGoalsCompletedHint": "تمام اہداف مکمل ہو گئے۔ چیٹ مکمل ہونے پر یہاں کلک کریں۔",
+    "allGoalsCompletedHintTouch": "تمام اہداف مکمل ہو گئے۔ چیٹ مکمل ہونے پر یہاں ٹیپ کریں۔",
+    "allQuestionsAnsweredHint": "تمام سوالات کے جواب دے دیے گئے۔ چیٹ مکمل ہونے پر یہاں کلک کریں۔",
+    "allQuestionsAnsweredHintTouch": "تمام سوالات کے جواب دے دیے گئے۔ چیٹ مکمل ہونے پر یہاں ٹیپ کریں۔"
 }

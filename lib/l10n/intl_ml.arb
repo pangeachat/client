@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "{date} മുതൽ മുഴുവൻ വില ({price})",
     "subscriptionFullPriceFromDate": "{date} മുതൽ മുഴുവൻ വില",
     "addACard": "ഒരു കാർഡ് ചേർക്കുക",
-    "fullPriceStruck": "മുഴുവൻ വില {price}"
+    "fullPriceStruck": "മുഴുവൻ വില {price}",
+    "goals": "ലക്ഷ്യങ്ങൾ",
+    "activityQuestions": "ചോദ്യങ്ങൾ",
+    "goalXpEach": "ഓരോന്നിനും +{xp} XP",
+    "jumpToActivityMedia": "ഫോട്ടോയിലേക്കോ വീഡിയോയിലേക്കോ പോകുക",
+    "allGoalsCompletedHint": "എല്ലാ ലക്ഷ്യങ്ങളും പൂർത്തിയാക്കി. ചാറ്റ് ചെയ്യുന്നത് പൂർത്തിയാകുമ്പോൾ ഇവിടെ ക്ലിക്ക് ചെയ്യുക.",
+    "allGoalsCompletedHintTouch": "എല്ലാ ലക്ഷ്യങ്ങളും പൂർത്തിയാക്കി. ചാറ്റ് ചെയ്യുന്നത് പൂർത്തിയാകുമ്പോൾ ഇവിടെ ടാപ്പ് ചെയ്യുക.",
+    "allQuestionsAnsweredHint": "എല്ലാ ചോദ്യങ്ങൾക്കും ഉത്തരം നൽകി. ചാറ്റ് ചെയ്യുന്നത് പൂർത്തിയാകുമ്പോൾ ഇവിടെ ക്ലിക്ക് ചെയ്യുക.",
+    "allQuestionsAnsweredHintTouch": "എല്ലാ ചോദ്യങ്ങൾക്കും ഉത്തരം നൽകി. ചാറ്റ് ചെയ്യുന്നത് പൂർത്തിയാകുമ്പോൾ ഇവിടെ ടാപ്പ് ചെയ്യുക."
 }

@@ -230,10 +230,9 @@ class _ChatCallHostState extends State<ChatCallHost> {
 }
 
 // #Pangea
-/// A minimized activity call, docked directly under the activity's goals
-/// header: as wide as the header, below it however tall it is (collapsed or
-/// expanded), never over the page's top bar. The header places it, so it
-/// moves with the header and nothing is measured against a fixed height.
+/// A minimized activity call, docked at the top of the chat under the
+/// activity's goal header, which sits in the chat's app bar (#9929): never
+/// over the app bar, and under the goal list when that list is open.
 ///
 /// Built only on a screen that docks ([ChatCallHost.docksUnderGoals]); it
 /// shows the tile exactly while the room's call is minimized, read from the
@@ -285,12 +284,12 @@ class _DockedCallTileState extends State<DockedCallTile> {
       final height = _tile.currentContext?.size?.height;
       if (height != null) DockedCallTile.lastHeight.value = height;
     });
-    final margin = GoalHeaderConstants.cardMargin(context);
+    final margin = GoalHeaderConstants.dockedCallMargin(context);
     return Align(
       alignment: Alignment.topCenter,
       child: Padding(
         key: _tile,
-        padding: EdgeInsets.fromLTRB(margin, 0, margin, margin),
+        padding: EdgeInsets.all(margin),
         child: ConstrainedBox(
           constraints: const BoxConstraints(
             maxWidth: FluffyThemes.columnWidth * 1.5,
@@ -302,8 +301,8 @@ class _DockedCallTileState extends State<DockedCallTile> {
   }
 }
 
-/// The timeline's top spacer under the floating goals header, grown by the
-/// docked tile's height while the room's call is docked there.
+/// The timeline's top spacer, [clearance] plus the docked tile's height
+/// while the room's call is docked at the top of the chat.
 class DockedCallSpacer extends StatelessWidget {
   final String roomId;
   final double clearance;

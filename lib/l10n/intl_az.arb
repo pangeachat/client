@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "{date} tarixindən etibarən tam qiymət ({price})",
     "subscriptionFullPriceFromDate": "{date} tarixindən etibarən tam qiymət",
     "addACard": "Kart əlavə edin",
-    "fullPriceStruck": "Tam qiymət {price}"
+    "fullPriceStruck": "Tam qiymət {price}",
+    "goals": "Məqsədlər",
+    "activityQuestions": "Suallar",
+    "goalXpEach": "Hər biri +{xp} XP",
+    "jumpToActivityMedia": "Şəkilə və ya videoya keçin",
+    "allGoalsCompletedHint": "Bütün məqsədlər tamamlandı. Sohbeti bitirdikdə buraya klikləyin.",
+    "allGoalsCompletedHintTouch": "Bütün məqsədlər tamamlandı. Sohbeti bitirdikdə buraya toxunun.",
+    "allQuestionsAnsweredHint": "Bütün suallar cavablandırıldı. Sohbeti bitirdikdə buraya klikləyin.",
+    "allQuestionsAnsweredHintTouch": "Bütün suallar cavablandırıldı. Sohbeti bitirdikdə buraya toxunun."
 }

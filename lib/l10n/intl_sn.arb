@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Mutengo uzere ({price}) kubva {date}",
     "subscriptionFullPriceFromDate": "Mutengo uzere kubva {date}",
     "addACard": "Wedzera kadhi",
-    "fullPriceStruck": "Mutengo uzere {price}"
+    "fullPriceStruck": "Mutengo uzere {price}",
+    "goals": "Zvinangwa",
+    "activityQuestions": "Mibvunzo",
+    "goalXpEach": "+{xp} XP imwe neimwe",
+    "jumpToActivityMedia": "Svetukira kumufananidzo kana vhidhiyo",
+    "allGoalsCompletedHint": "Zvinangwa zvose zvapera. Dzvanya pano kana wapedza kutaura.",
+    "allGoalsCompletedHintTouch": "Zvinangwa zvose zvapera. Baya pano kana wapedza kutaura.",
+    "allQuestionsAnsweredHint": "Mibvunzo yose yapindurwa. Dzvanya pano kana wapedza kutaura.",
+    "allQuestionsAnsweredHintTouch": "Mibvunzo yose yapindurwa. Baya pano kana wapedza kutaura."
 }

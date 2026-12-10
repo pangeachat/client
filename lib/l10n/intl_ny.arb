@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Mtengo wonse ({price}) kuyambira {date}",
     "subscriptionFullPriceFromDate": "Mtengo wonse kuyambira {date}",
     "addACard": "Onjezani khadi",
-    "fullPriceStruck": "Mtengo wonse {price}"
+    "fullPriceStruck": "Mtengo wonse {price}",
+    "goals": "Zolinga",
+    "activityQuestions": "Mafunso",
+    "goalXpEach": "+{xp} XP iliyonse",
+    "jumpToActivityMedia": "Pitani ku chithunzi kapena vidiyo",
+    "allGoalsCompletedHint": "Zolinga zonse zakwaniritsidwa. Dinani apa mukamaliza kucheza.",
+    "allGoalsCompletedHintTouch": "Zolinga zonse zakwaniritsidwa. Dinani apa mukamaliza kucheza.",
+    "allQuestionsAnsweredHint": "Mafunso onse ayankhidwa. Dinani apa mukamaliza kucheza.",
+    "allQuestionsAnsweredHintTouch": "Mafunso onse ayankhidwa. Dinani apa mukamaliza kucheza."
 }

@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Целосна цена ({price}) од {date}",
     "subscriptionFullPriceFromDate": "Целосна цена од {date}",
     "addACard": "Додај картичка",
-    "fullPriceStruck": "Целосна цена {price}"
+    "fullPriceStruck": "Целосна цена {price}",
+    "goals": "Цели",
+    "activityQuestions": "Прашања",
+    "goalXpEach": "+{xp} XP за секоја",
+    "jumpToActivityMedia": "Скокни до фотографијата или видеото",
+    "allGoalsCompletedHint": "Сите цели се завршени. Кликнете овде кога ќе завршите со разговор.",
+    "allGoalsCompletedHintTouch": "Сите цели се завршени. Допрете овде кога ќе завршите со разговор.",
+    "allQuestionsAnsweredHint": "Одговорени се сите прашања. Кликнете овде кога ќе завршите со разговор.",
+    "allQuestionsAnsweredHintTouch": "Одговорени се сите прашања. Допрете овде кога ќе завршите со разговор."
 }

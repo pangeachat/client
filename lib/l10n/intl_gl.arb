@@ -10072,5 +10072,13 @@
     "subscriptionFullPriceFrom": "Prezo completo ({price}) a partir do {date}",
     "subscriptionFullPriceFromDate": "Prezo completo a partir do {date}",
     "addACard": "Engadir unha tarxeta",
-    "fullPriceStruck": "Prezo completo {price}"
+    "fullPriceStruck": "Prezo completo {price}",
+    "goals": "Obxectivos",
+    "activityQuestions": "Preguntas",
+    "goalXpEach": "+{xp} XP cada un",
+    "jumpToActivityMedia": "Ir á foto ou vídeo",
+    "allGoalsCompletedHint": "Todos os obxectivos completados. Fai clic aquí cando remates de falar.",
+    "allGoalsCompletedHintTouch": "Todos os obxectivos completados. Toca aquí cando remates de falar.",
+    "allQuestionsAnsweredHint": "Todas as preguntas respondidas. Fai clic aquí cando remates de falar.",
+    "allQuestionsAnsweredHintTouch": "Todas as preguntas respondidas. Toca aquí cando remates de falar."
 }

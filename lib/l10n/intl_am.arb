@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "ሙሉ ዋጋ ({price}) ከ {date} ጀምሮ",
     "subscriptionFullPriceFromDate": "ሙሉ ዋጋ ከ {date} ጀምሮ",
     "addACard": "ካርድ ያክሉ",
-    "fullPriceStruck": "ሙሉ ዋጋ {price}"
+    "fullPriceStruck": "ሙሉ ዋጋ {price}",
+    "goals": "ግቦች",
+    "activityQuestions": "ጥያቄዎች",
+    "goalXpEach": "+{xp} XP ለእያንዳንዱ",
+    "jumpToActivityMedia": "ወደ ፎቶው ወይም ቪዲዮው ይዝለሉ",
+    "allGoalsCompletedHint": "ሁሉም ግቦች ተጠናቀዋል። ማውራት ሲጨርሱ እዚህ ጠቅ ያድርጉ።",
+    "allGoalsCompletedHintTouch": "ሁሉም ግቦች ተጠናቀዋል። ማውራት ሲጨርሱ እዚህ ይንኩ።",
+    "allQuestionsAnsweredHint": "ሁሉም ጥያቄዎች ተመልሰዋል። ማውራት ሲጨርሱ እዚህ ጠቅ ያድርጉ።",
+    "allQuestionsAnsweredHintTouch": "ሁሉም ጥያቄዎች ተመልሰዋል። ማውራት ሲጨርሱ እዚህ ይንኩ።"
 }

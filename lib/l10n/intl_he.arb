@@ -10983,5 +10983,13 @@
     "subscriptionFullPriceFrom": "מחיר מלא ({price}) מ-{date}",
     "subscriptionFullPriceFromDate": "מחיר מלא מ-{date}",
     "addACard": "הוסף כרטיס",
-    "fullPriceStruck": "מחיר מלא {price}"
+    "fullPriceStruck": "מחיר מלא {price}",
+    "goals": "מטרות",
+    "activityQuestions": "שאלות",
+    "goalXpEach": "+{xp} נקודות ניסיון כל אחד",
+    "jumpToActivityMedia": "קפוץ לתמונה או לווידאו",
+    "allGoalsCompletedHint": "כל המטרות הושלמו. לחץ כאן כשתסיים לשוחח.",
+    "allGoalsCompletedHintTouch": "כל המטרות הושלמו. הקש כאן כשתסיים לשוחח.",
+    "allQuestionsAnsweredHint": "כל השאלות נענו. לחץ כאן כשתסיים לשוחח.",
+    "allQuestionsAnsweredHintTouch": "כל השאלות נענו. הקש כאן כשתסיים לשוחח."
 }

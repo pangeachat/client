@@ -10701,5 +10701,13 @@
     "subscriptionFullPriceFrom": "ราคาเต็ม ({price}) ตั้งแต่วันที่ {date}",
     "subscriptionFullPriceFromDate": "ราคาเต็มตั้งแต่วันที่ {date}",
     "addACard": "เพิ่มบัตร",
-    "fullPriceStruck": "ราคาเต็ม {price}"
+    "fullPriceStruck": "ราคาเต็ม {price}",
+    "goals": "เป้าหมาย",
+    "activityQuestions": "คำถาม",
+    "goalXpEach": "+{xp} XP ต่อชิ้น",
+    "jumpToActivityMedia": "ข้ามไปยังรูปภาพหรือวิดีโอ",
+    "allGoalsCompletedHint": "ทำเป้าหมายครบแล้ว คลิกที่นี่เมื่อคุณสนทนาเสร็จ",
+    "allGoalsCompletedHintTouch": "ทำเป้าหมายครบแล้ว แตะที่นี่เมื่อคุณสนทนาเสร็จ",
+    "allQuestionsAnsweredHint": "ตอบคำถามครบแล้ว คลิกที่นี่เมื่อคุณสนทนาเสร็จ",
+    "allQuestionsAnsweredHintTouch": "ตอบคำถามครบแล้ว แตะที่นี่เมื่อคุณสนทนาเสร็จ"
 }

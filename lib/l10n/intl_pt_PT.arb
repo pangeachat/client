@@ -10986,5 +10986,13 @@
     "subscriptionFullPriceFrom": "Preço total ({price}) a partir de {date}",
     "subscriptionFullPriceFromDate": "Preço total a partir de {date}",
     "addACard": "Adicionar um cartão",
-    "fullPriceStruck": "Preço total {price}"
+    "fullPriceStruck": "Preço total {price}",
+    "goals": "Objetivos",
+    "activityQuestions": "Perguntas",
+    "goalXpEach": "+{xp} XP cada",
+    "jumpToActivityMedia": "Ir para a foto ou vídeo",
+    "allGoalsCompletedHint": "Todos os objetivos concluídos. Clique aqui quando terminar de conversar.",
+    "allGoalsCompletedHintTouch": "Todos os objetivos concluídos. Toque aqui quando terminar de conversar.",
+    "allQuestionsAnsweredHint": "Todas as perguntas respondidas. Clique aqui quando terminar de conversar.",
+    "allQuestionsAnsweredHintTouch": "Todas as perguntas respondidas. Toque aqui quando terminar de conversar."
 }

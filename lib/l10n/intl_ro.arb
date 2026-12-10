@@ -10801,5 +10801,13 @@
     "subscriptionFullPriceFrom": "Preț întreg ({price}) de la {date}",
     "subscriptionFullPriceFromDate": "Preț întreg de la {date}",
     "addACard": "Adaugă un card",
-    "fullPriceStruck": "Preț întreg {price}"
+    "fullPriceStruck": "Preț întreg {price}",
+    "goals": "Obiective",
+    "activityQuestions": "Întrebări",
+    "goalXpEach": "+{xp} XP fiecare",
+    "jumpToActivityMedia": "Salt la fotografie sau videoclip",
+    "allGoalsCompletedHint": "Toate obiectivele au fost îndeplinite. Apasă aici când ai terminat de discutat.",
+    "allGoalsCompletedHintTouch": "Toate obiectivele au fost îndeplinite. Atinge aici când ai terminat de discutat.",
+    "allQuestionsAnsweredHint": "Toate întrebările au primit răspuns. Apasă aici când ai terminat de discutat.",
+    "allQuestionsAnsweredHintTouch": "Toate întrebările au primit răspuns. Atinge aici când ai terminat de discutat."
 }

@@ -7391,5 +7391,13 @@
     "subscriptionFullPriceFrom": "Giá đầy đủ ({price}) từ {date}",
     "subscriptionFullPriceFromDate": "Giá đầy đủ từ {date}",
     "addACard": "Thêm thẻ",
-    "fullPriceStruck": "Giá đầy đủ {price}"
+    "fullPriceStruck": "Giá đầy đủ {price}",
+    "goals": "Mục tiêu",
+    "activityQuestions": "Câu hỏi",
+    "goalXpEach": "+{xp} XP mỗi mục",
+    "jumpToActivityMedia": "Chuyển đến ảnh hoặc video",
+    "allGoalsCompletedHint": "Đã hoàn thành tất cả mục tiêu. Nhấp vào đây khi bạn trò chuyện xong.",
+    "allGoalsCompletedHintTouch": "Đã hoàn thành tất cả mục tiêu. Nhấn vào đây khi bạn trò chuyện xong.",
+    "allQuestionsAnsweredHint": "Đã trả lời tất cả câu hỏi. Nhấp vào đây khi bạn trò chuyện xong.",
+    "allQuestionsAnsweredHintTouch": "Đã trả lời tất cả câu hỏi. Nhấn vào đây khi bạn trò chuyện xong."
 }

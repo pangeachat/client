@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Folle priis ({price}) fan {date} ôf",
     "subscriptionFullPriceFromDate": "Folle priis fan {date} ôf",
     "addACard": "Kaart tafoegje",
-    "fullPriceStruck": "Folle priis {price}"
+    "fullPriceStruck": "Folle priis {price}",
+    "goals": "Doelen",
+    "activityQuestions": "Fragen",
+    "goalXpEach": "+{xp} XP elk",
+    "jumpToActivityMedia": "Gean nei de foto of fideo",
+    "allGoalsCompletedHint": "Alle doelen foltôge. Klik hjir as jo klear binne mei petearjen.",
+    "allGoalsCompletedHintTouch": "Alle doelen foltôge. Tik hjir as jo klear binne mei petearjen.",
+    "allQuestionsAnsweredHint": "Alle fragen beäntwurde. Klik hjir as jo klear binne mei petearjen.",
+    "allQuestionsAnsweredHintTouch": "Alle fragen beäntwurde. Tik hjir as jo klear binne mei petearjen."
 }

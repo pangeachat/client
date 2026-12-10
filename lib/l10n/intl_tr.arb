@@ -10370,5 +10370,13 @@
     "subscriptionFullPriceFrom": "{date} tarihinden itibaren tam fiyat ({price})",
     "subscriptionFullPriceFromDate": "{date} tarihinden itibaren tam fiyat",
     "addACard": "Kart ekle",
-    "fullPriceStruck": "Tam fiyat {price}"
+    "fullPriceStruck": "Tam fiyat {price}",
+    "goals": "Hedefler",
+    "activityQuestions": "Sorular",
+    "goalXpEach": "Her biri +{xp} XP",
+    "jumpToActivityMedia": "Fotoğrafa veya videoya atla",
+    "allGoalsCompletedHint": "Tüm hedefler tamamlandı. Sohbeti bitirdiğinizde buraya tıklayın.",
+    "allGoalsCompletedHintTouch": "Tüm hedefler tamamlandı. Sohbeti bitirdiğinizde buraya dokunun.",
+    "allQuestionsAnsweredHint": "Tüm sorular yanıtlandı. Sohbeti bitirdiğinizde buraya tıklayın.",
+    "allQuestionsAnsweredHintTouch": "Tüm sorular yanıtlandı. Sohbeti bitirdiğinizde buraya dokunun."
 }

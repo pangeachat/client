@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Bei kamili ({price}) kuanzia {date}",
     "subscriptionFullPriceFromDate": "Bei kamili kuanzia {date}",
     "addACard": "Ongeza kadi",
-    "fullPriceStruck": "Bei kamili {price}"
+    "fullPriceStruck": "Bei kamili {price}",
+    "goals": "Malengo",
+    "activityQuestions": "Maswali",
+    "goalXpEach": "+{xp} XP kila moja",
+    "jumpToActivityMedia": "Ruka kwenye picha au video",
+    "allGoalsCompletedHint": "Malengo yote yametimizwa. Bofya hapa ukimaliza kupiga gumzo.",
+    "allGoalsCompletedHintTouch": "Malengo yote yametimizwa. Gonga hapa ukimaliza kupiga gumzo.",
+    "allQuestionsAnsweredHint": "Maswali yote yamejibiwa. Bofya hapa ukimaliza kupiga gumzo.",
+    "allQuestionsAnsweredHintTouch": "Maswali yote yamejibiwa. Gonga hapa ukimaliza kupiga gumzo."
 }

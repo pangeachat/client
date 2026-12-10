@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "{date} မှစ၍ အပြည့်အဝစျေးနှုန်း ({price})",
     "subscriptionFullPriceFromDate": "{date} မှစ၍ အပြည့်အဝစျေးနှုန်း",
     "addACard": "ကတ်ထည့်ပါ",
-    "fullPriceStruck": "အပြည့်အဝစျေးနှုန်း {price}"
+    "fullPriceStruck": "အပြည့်အဝစျေးနှုန်း {price}",
+    "goals": "ပန်းတိုင်များ",
+    "activityQuestions": "မေးခွန်းများ",
+    "goalXpEach": "+{xp} XP စီ",
+    "jumpToActivityMedia": "ဓာတ်ပုံ သို့မဟုတ် ဗီဒီယိုသို့ သွားရန်",
+    "allGoalsCompletedHint": "ပန်းတိုင်များအားလုံး ပြီးစီးပါပြီ။ စကားပြောပြီးပါက ဤနေရာကို နှိပ်ပါ။",
+    "allGoalsCompletedHintTouch": "ပန်းတိုင်များအားလုံး ပြီးစီးပါပြီ။ စကားပြောပြီးပါက ဤနေရာကို နှိပ်ပါ။",
+    "allQuestionsAnsweredHint": "မေးခွန်းများအားလုံး ဖြေဆိုပြီးပါပြီ။ စကားပြောပြီးပါက ဤနေရာကို နှိပ်ပါ။",
+    "allQuestionsAnsweredHintTouch": "မေးခွန်းများအားလုံး ဖြေဆိုပြီးပါပြီ။ စကားပြောပြီးပါက ဤနေရာကို နှိပ်ပါ။"
 }

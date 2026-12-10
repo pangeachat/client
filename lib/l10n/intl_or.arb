@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "{date} ରୁ ପୂରା ଦାମ୍ ({price})",
     "subscriptionFullPriceFromDate": "{date} ରୁ ପୂରା ଦାମ୍",
     "addACard": "ଏକ କାର୍ଡ ଯୋଡ଼ନ୍ତୁ",
-    "fullPriceStruck": "ପୂରା ଦାମ୍ {price}"
+    "fullPriceStruck": "ପୂରା ଦାମ୍ {price}",
+    "goals": "ଲକ୍ଷ୍ୟଗୁଡ଼ିକ",
+    "activityQuestions": "ପ୍ରଶ୍ନଗୁଡ଼ିକ",
+    "goalXpEach": "ପ୍ରତ୍ୟେକ +{xp} XP",
+    "jumpToActivityMedia": "ଫଟୋ କିମ୍ବା ଭିଡିଓକୁ ଯାଆନ୍ତୁ",
+    "allGoalsCompletedHint": "ସମସ୍ତ ଲକ୍ଷ୍ୟ ସମ୍ପୂର୍ଣ୍ଣ ହୋଇଛି। ଆପଣଙ୍କ ଚାଟିଂ ସରିଗଲେ ଏଠାରେ କ୍ଲିକ୍ କରନ୍ତୁ।",
+    "allGoalsCompletedHintTouch": "ସମସ୍ତ ଲକ୍ଷ୍ୟ ସମ୍ପୂର୍ଣ୍ଣ ହୋଇଛି। ଆପଣଙ୍କ ଚାଟିଂ ସରିଗଲେ ଏଠାରେ ଟ୍ୟାପ୍ କରନ୍ତୁ।",
+    "allQuestionsAnsweredHint": "ସମସ୍ତ ପ୍ରଶ୍ନର ଉତ୍ତର ଦିଆଯାଇଛି। ଆପଣଙ୍କ ଚାଟିଂ ସରିଗଲେ ଏଠାରେ କ୍ଲିକ୍ କରନ୍ତୁ।",
+    "allQuestionsAnsweredHintTouch": "ସମସ୍ତ ପ୍ରଶ୍ନର ଉତ୍ତର ଦିଆଯାଇଛି। ଆପଣଙ୍କ ଚାଟିଂ ସରିଗଲେ ଏଠାରେ ଟ୍ୟାପ୍ କରନ୍ତୁ।"
 }

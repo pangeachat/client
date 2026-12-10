@@ -11014,5 +11014,13 @@
     "subscriptionFullPriceFrom": "Plena prezo ({price}) ekde {date}",
     "subscriptionFullPriceFromDate": "Plena prezo ekde {date}",
     "addACard": "Aldoni karton",
-    "fullPriceStruck": "Plena prezo {price}"
+    "fullPriceStruck": "Plena prezo {price}",
+    "goals": "Celoj",
+    "activityQuestions": "Demandoj",
+    "goalXpEach": "+{xp} SPer ĉiu",
+    "jumpToActivityMedia": "Saltu al la foto aŭ video",
+    "allGoalsCompletedHint": "Ĉiuj celoj plenumitaj. Alklaku ĉi tie kiam vi finos babili.",
+    "allGoalsCompletedHintTouch": "Ĉiuj celoj plenumitaj. Frapu ĉi tie kiam vi finos babili.",
+    "allQuestionsAnsweredHint": "Ĉiuj demandoj responditaj. Alklaku ĉi tie kiam vi finos babili.",
+    "allQuestionsAnsweredHintTouch": "Ĉiuj demandoj responditaj. Frapu ĉi tie kiam vi finos babili."
 }

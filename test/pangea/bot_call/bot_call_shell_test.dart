@@ -22,8 +22,6 @@ import 'package:fluffychat/features/bot_call/live_voice_engine.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_buffer.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/activity_goal_header_card.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/activity_goal_header_overlay.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/bot_call_panel.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_constants.dart';
 import 'package:fluffychat/routes/chat/calls/call_panel.dart';
@@ -293,13 +291,11 @@ void main() {
           body: Stack(
             children: [
               const Positioned.fill(child: Text('the session')),
-              ActivityGoalHeaderOverlay(
-                showDropdown: false,
-                isComplete: false,
-                onDismiss: () {},
-                collapsed: const SizedBox(height: 64),
-                expanded: const SizedBox(height: 240),
-                below: DockedCallTile(
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                child: DockedCallTile(
                   roomId: '!session:x',
                   calls: ValueNotifier<call_ui.CallSession?>(null),
                 ),
@@ -319,23 +315,13 @@ void main() {
     final tile = find.byType(CallMiniTile);
     expect(tile, findsOneWidget);
     expect(find.text('the session'), findsOneWidget);
-    final card = tester.getRect(
-      find
-          .descendant(
-            of: find.byType(ActivityGoalHeaderCard),
-            matching: find.byType(AnimatedContainer),
-          )
-          .first,
-    );
-    final margin = GoalHeaderConstants.cardMargin(
+    final margin = GoalHeaderConstants.dockedCallMargin(
       tester.element(find.byType(DockedCallTile)),
     );
-    expect(tester.getRect(tile).top, closeTo(card.bottom + margin, 0.5));
-    expect(tester.getRect(tile).left, closeTo(card.left, 0.5));
-    expect(tester.getRect(tile).right, closeTo(card.right, 0.5));
+    // At the top of the chat, under the app bar that holds the goal header.
     expect(
       tester.getRect(tile).top,
-      greaterThanOrEqualTo(tester.getRect(find.byType(AppBar)).bottom),
+      closeTo(tester.getRect(find.byType(AppBar)).bottom + margin, 0.5),
     );
 
     await tester.tap(find.text('Pangea Bot'));

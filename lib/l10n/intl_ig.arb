@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Ọnụahịa zuru ezu ({price}) site na {date}",
     "subscriptionFullPriceFromDate": "Ọnụahịa zuru ezu site na {date}",
     "addACard": "Tinye kaadị",
-    "fullPriceStruck": "Ọnụahịa zuru ezu {price}"
+    "fullPriceStruck": "Ọnụahịa zuru ezu {price}",
+    "goals": "Ebumnuche",
+    "activityQuestions": "Ajụjụ",
+    "goalXpEach": "+{xp} XP nke ọ bụla",
+    "jumpToActivityMedia": "Wụga na foto ma ọ bụ vidiyo",
+    "allGoalsCompletedHint": "Emela ebumnuche niile. Pịa ebe a mgbe ịmechara nkata.",
+    "allGoalsCompletedHintTouch": "Emela ebumnuche niile. Metụ ebe a mgbe ịmechara nkata.",
+    "allQuestionsAnsweredHint": "Azala ajụjụ niile. Pịa ebe a mgbe ịmechara nkata.",
+    "allQuestionsAnsweredHintTouch": "Azala ajụjụ niile. Metụ ebe a mgbe ịmechara nkata."
 }

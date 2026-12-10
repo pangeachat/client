@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Ixabiso elipheleleyo ({price}) ukusuka {date}",
     "subscriptionFullPriceFromDate": "Ixabiso elipheleleyo ukusuka {date}",
     "addACard": "Yongeza ikhadi",
-    "fullPriceStruck": "Ixabiso elipheleleyo {price}"
+    "fullPriceStruck": "Ixabiso elipheleleyo {price}",
+    "goals": "Iinjongo",
+    "activityQuestions": "Imibuzo",
+    "goalXpEach": "+{xp} XP nganye",
+    "jumpToActivityMedia": "Yiya kwifoto okanye ividiyo",
+    "allGoalsCompletedHint": "Zonke iinjongo zigqityiwe. Cofa apha xa ugqibile ukuncokola.",
+    "allGoalsCompletedHintTouch": "Zonke iinjongo zigqityiwe. Thepha apha xa ugqibile ukuncokola.",
+    "allQuestionsAnsweredHint": "Yonke imibuzo iphendulwe. Cofa apha xa ugqibile ukuncokola.",
+    "allQuestionsAnsweredHintTouch": "Yonke imibuzo iphendulwe. Thepha apha xa ugqibile ukuncokola."
 }

@@ -11019,5 +11019,13 @@
     "subscriptionFullPriceFrom": "{date} నుండి పూర్తి ధర ({price})",
     "subscriptionFullPriceFromDate": "{date} నుండి పూర్తి ధర",
     "addACard": "కార్డ్‌ని జోడించండి",
-    "fullPriceStruck": "పూర్తి ధర {price}"
+    "fullPriceStruck": "పూర్తి ధర {price}",
+    "goals": "లక్ష్యాలు",
+    "activityQuestions": "ప్రశ్నలు",
+    "goalXpEach": "ఒక్కొక్కదానికి +{xp} XP",
+    "jumpToActivityMedia": "ఫోటో లేదా వీడియోకు వెళ్ళండి",
+    "allGoalsCompletedHint": "అన్ని లక్ష్యాలు పూర్తయ్యాయి. మీరు చాట్ చేయడం పూర్తయినప్పుడు ఇక్కడ క్లిక్ చేయండి.",
+    "allGoalsCompletedHintTouch": "అన్ని లక్ష్యాలు పూర్తయ్యాయి. మీరు చాట్ చేయడం పూర్తయినప్పుడు ఇక్కడ నొక్కండి.",
+    "allQuestionsAnsweredHint": "అన్ని ప్రశ్నలకు సమాధానం ఇవ్వబడింది. మీరు చాట్ చేయడం పూర్తయినప్పుడు ఇక్కడ క్లిక్ చేయండి.",
+    "allQuestionsAnsweredHintTouch": "అన్ని ప్రశ్నలకు సమాధానం ఇవ్వబడింది. మీరు చాట్ చేయడం పూర్తయినప్పుడు ఇక్కడ నొక్కండి."
 }

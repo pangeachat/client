@@ -10076,5 +10076,13 @@
     "subscriptionFullPriceFrom": "{date}dan boshlab toʻliq narx ({price})",
     "subscriptionFullPriceFromDate": "{date}dan boshlab toʻliq narx",
     "addACard": "Karta qoʻshish",
-    "fullPriceStruck": "Toʻliq narx {price}"
+    "fullPriceStruck": "Toʻliq narx {price}",
+    "goals": "Maqsadlar",
+    "activityQuestions": "Savollar",
+    "goalXpEach": "Har biri uchun +{xp} XP",
+    "jumpToActivityMedia": "Rasm yoki videoga oʻtish",
+    "allGoalsCompletedHint": "Barcha maqsadlar bajarildi. Suhbatni tugatganingizda shu yerni bosing.",
+    "allGoalsCompletedHintTouch": "Barcha maqsadlar bajarildi. Suhbatni tugatganingizda shu yerni bosing.",
+    "allQuestionsAnsweredHint": "Barcha savollarga javob berildi. Suhbatni tugatganingizda shu yerni bosing.",
+    "allQuestionsAnsweredHintTouch": "Barcha savollarga javob berildi. Suhbatni tugatganingizda shu yerni bosing."
 }

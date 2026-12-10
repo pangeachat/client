@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Theko e felletseng ({price}) ho tloha ka la {date}",
     "subscriptionFullPriceFromDate": "Theko e felletseng ho tloha ka la {date}",
     "addACard": "Kenya karete",
-    "fullPriceStruck": "Theko e felletseng {price}"
+    "fullPriceStruck": "Theko e felletseng {price}",
+    "goals": "Maikemisetso",
+    "activityQuestions": "Dipotso",
+    "goalXpEach": "+{xp} XP e nngwe le e nngwe",
+    "jumpToActivityMedia": "Tlolela ho senepe kapa video",
+    "allGoalsCompletedHint": "Maikemisetso ohle a phethehiloe. Tobetsa mona ha o qetile ho qoqa.",
+    "allGoalsCompletedHintTouch": "Maikemisetso ohle a phethehiloe. Tlanya mona ha o qetile ho qoqa.",
+    "allQuestionsAnsweredHint": "Dipotso tsohle di arabilwe. Tobetsa mona ha o qetile ho qoqa.",
+    "allQuestionsAnsweredHintTouch": "Dipotso tsohle di arabilwe. Tlanya mona ha o qetile ho qoqa."
 }

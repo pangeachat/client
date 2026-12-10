@@ -10265,5 +10265,13 @@
     "subscriptionFullPriceFrom": "{date}부터 정가({price})",
     "subscriptionFullPriceFromDate": "{date}부터 정가",
     "addACard": "카드 추가",
-    "fullPriceStruck": "정가 {price}"
+    "fullPriceStruck": "정가 {price}",
+    "goals": "목표",
+    "activityQuestions": "질문",
+    "goalXpEach": "각 +{xp} XP",
+    "jumpToActivityMedia": "사진 또는 동영상으로 이동",
+    "allGoalsCompletedHint": "모든 목표 달성. 채팅이 끝나면 여기를 클릭하세요.",
+    "allGoalsCompletedHintTouch": "모든 목표 달성. 채팅이 끝나면 여기를 탭하세요.",
+    "allQuestionsAnsweredHint": "모든 질문에 답변했습니다. 채팅이 끝나면 여기를 클릭하세요.",
+    "allQuestionsAnsweredHintTouch": "모든 질문에 답변했습니다. 채팅이 끝나면 여기를 탭하세요."
 }

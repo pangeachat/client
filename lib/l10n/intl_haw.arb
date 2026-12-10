@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Kūʻai piha ({price}) mai {date}",
     "subscriptionFullPriceFromDate": "Kūʻai piha mai {date}",
     "addACard": "Hoʻohui i kahi kāleka",
-    "fullPriceStruck": "Kūʻai piha {price}"
+    "fullPriceStruck": "Kūʻai piha {price}",
+    "goals": "Nā Pahuhopu",
+    "activityQuestions": "Nā Nīnau",
+    "goalXpEach": "+{xp} XP pakahi",
+    "jumpToActivityMedia": "Lele i ke kiʻi a i ʻole ke wikiō",
+    "allGoalsCompletedHint": "Ua pau nā pahuhopu. Kaomi ma ʻaneʻi ke pau kāu kamaʻilio ʻana.",
+    "allGoalsCompletedHintTouch": "Ua pau nā pahuhopu. Kaomi ma ʻaneʻi ke pau kāu kamaʻilio ʻana.",
+    "allQuestionsAnsweredHint": "Ua pane ʻia nā nīnau a pau. Kaomi ma ʻaneʻi ke pau kāu kamaʻilio ʻana.",
+    "allQuestionsAnsweredHintTouch": "Ua pane ʻia nā nīnau a pau. Kaomi ma ʻaneʻi ke pau kāu kamaʻilio ʻana."
 }

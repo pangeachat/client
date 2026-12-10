@@ -10069,5 +10069,13 @@
     "subscriptionFullPriceFrom": "Täishind ({price}) alates {date}",
     "subscriptionFullPriceFromDate": "Täishind alates {date}",
     "addACard": "Lisa kaart",
-    "fullPriceStruck": "Täishind {price}"
+    "fullPriceStruck": "Täishind {price}",
+    "goals": "Eesmärgid",
+    "activityQuestions": "Küsimused",
+    "goalXpEach": "+{xp} XP iga",
+    "jumpToActivityMedia": "Hüppa foto või video juurde",
+    "allGoalsCompletedHint": "Kõik eesmärgid täidetud. Klõpsa siia, kui oled vestluse lõpetanud.",
+    "allGoalsCompletedHintTouch": "Kõik eesmärgid täidetud. Puuduta siia, kui oled vestluse lõpetanud.",
+    "allQuestionsAnsweredHint": "Kõikidele küsimustele on vastatud. Klõpsa siia, kui oled vestluse lõpetanud.",
+    "allQuestionsAnsweredHintTouch": "Kõikidele küsimustele on vastatud. Puuduta siia, kui oled vestluse lõpetanud."
 }

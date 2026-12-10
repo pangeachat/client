@@ -10164,5 +10164,13 @@
     "subscriptionFullPriceFrom": "{date} முதல் முழு விலை ({price})",
     "subscriptionFullPriceFromDate": "{date} முதல் முழு விலை",
     "addACard": "கார்டைச் சேர்",
-    "fullPriceStruck": "முழு விலை {price}"
+    "fullPriceStruck": "முழு விலை {price}",
+    "goals": "இலக்குகள்",
+    "activityQuestions": "கேள்விகள்",
+    "goalXpEach": "ஒவ்வொன்றிற்கும் +{xp} XP",
+    "jumpToActivityMedia": "புகைப்படம் அல்லது வீடியோவிற்குச் செல்லவும்",
+    "allGoalsCompletedHint": "அனைத்து இலக்குகளும் நிறைவடைந்தன. நீங்கள் உரையாடி முடித்ததும் இங்கே கிளிக் செய்யவும்.",
+    "allGoalsCompletedHintTouch": "அனைத்து இலக்குகளும் நிறைவடைந்தன. நீங்கள் உரையாடி முடித்ததும் இங்கே தட்டவும்.",
+    "allQuestionsAnsweredHint": "அனைத்து கேள்விகளுக்கும் பதிலளிக்கப்பட்டது. நீங்கள் உரையாடி முடித்ததும் இங்கே கிளிக் செய்யவும்.",
+    "allQuestionsAnsweredHintTouch": "அனைத்து கேள்விகளுக்கும் பதிலளிக்கப்பட்டது. நீங்கள் உரையாடி முடித்ததும் இங்கே தட்டவும்."
 }

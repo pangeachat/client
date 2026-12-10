@@ -10072,5 +10072,13 @@
     "subscriptionFullPriceFrom": "从 {date} 起按全价 ({price}) 收费",
     "subscriptionFullPriceFromDate": "从 {date} 起按全价收费",
     "addACard": "添加银行卡",
-    "fullPriceStruck": "全价 {price}"
+    "fullPriceStruck": "全价 {price}",
+    "goals": "目标",
+    "activityQuestions": "问题",
+    "goalXpEach": "每个 +{xp} 经验值",
+    "jumpToActivityMedia": "跳转到照片或视频",
+    "allGoalsCompletedHint": "所有目标已完成。聊天结束后请点击此处。",
+    "allGoalsCompletedHintTouch": "所有目标已完成。聊天结束后请点击此处。",
+    "allQuestionsAnsweredHint": "所有问题已回答。聊天结束后请点击此处。",
+    "allQuestionsAnsweredHintTouch": "所有问题已回答。聊天结束后请点击此处。"
 }

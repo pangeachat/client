@@ -10178,5 +10178,13 @@
     "subscriptionFullPriceFrom": "從 {date} 起恢復原價 ({price})",
     "subscriptionFullPriceFromDate": "從 {date} 起恢復原價",
     "addACard": "新增信用卡",
-    "fullPriceStruck": "原價 {price}"
+    "fullPriceStruck": "原價 {price}",
+    "goals": "目標",
+    "activityQuestions": "問題",
+    "goalXpEach": "各 +{xp} 經驗值",
+    "jumpToActivityMedia": "跳至相片或影片",
+    "allGoalsCompletedHint": "所有目標已完成。聊天結束後請點擊這裡。",
+    "allGoalsCompletedHintTouch": "所有目標已完成。聊天結束後請點擊這裡。",
+    "allQuestionsAnsweredHint": "所有問題已回答。聊天結束後請點擊這裡。",
+    "allQuestionsAnsweredHintTouch": "所有問題已回答。聊天結束後請點擊這裡。"
 }

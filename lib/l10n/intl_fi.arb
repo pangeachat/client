@@ -10109,5 +10109,13 @@
     "subscriptionFullPriceFrom": "Täysi hinta ({price}) alkaen {date}",
     "subscriptionFullPriceFromDate": "Täysi hinta alkaen {date}",
     "addACard": "Lisää kortti",
-    "fullPriceStruck": "Täysi hinta {price}"
+    "fullPriceStruck": "Täysi hinta {price}",
+    "goals": "Tavoitteet",
+    "activityQuestions": "Kysymykset",
+    "goalXpEach": "+{xp} XP kukin",
+    "jumpToActivityMedia": "Siirry kuvaan tai videoon",
+    "allGoalsCompletedHint": "Kaikki tavoitteet suoritettu. Napsauta tästä, kun olet lopettanut keskustelun.",
+    "allGoalsCompletedHintTouch": "Kaikki tavoitteet suoritettu. Napauta tästä, kun olet lopettanut keskustelun.",
+    "allQuestionsAnsweredHint": "Kaikkiin kysymyksiin vastattu. Napsauta tästä, kun olet lopettanut keskustelun.",
+    "allQuestionsAnsweredHintTouch": "Kaikkiin kysymyksiin vastattu. Napauta tästä, kun olet lopettanut keskustelun."
 }

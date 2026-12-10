@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Çmimi i plotë ({price}) nga {date}",
     "subscriptionFullPriceFromDate": "Çmimi i plotë nga {date}",
     "addACard": "Shto një kartë",
-    "fullPriceStruck": "Çmimi i plotë {price}"
+    "fullPriceStruck": "Çmimi i plotë {price}",
+    "goals": "Objektivat",
+    "activityQuestions": "Pyetje",
+    "goalXpEach": "+{xp} XP secila",
+    "jumpToActivityMedia": "Shko te fotoja ose videoja",
+    "allGoalsCompletedHint": "Të gjithë objektivat u plotësuan. Kliko këtu kur të kesh mbaruar së biseduari.",
+    "allGoalsCompletedHintTouch": "Të gjithë objektivat u plotësuan. Trokit këtu kur të kesh mbaruar së biseduari.",
+    "allQuestionsAnsweredHint": "Të gjitha pyetjet u përgjigjën. Kliko këtu kur të kesh mbaruar së biseduari.",
+    "allQuestionsAnsweredHintTouch": "Të gjitha pyetjet u përgjigjën. Trokit këtu kur të kesh mbaruar së biseduari."
 }

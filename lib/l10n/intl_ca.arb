@@ -10199,5 +10199,13 @@
     "subscriptionFullPriceFrom": "Preu complet ({price}) a partir del {date}",
     "subscriptionFullPriceFromDate": "Preu complet a partir del {date}",
     "addACard": "Afegeix una targeta",
-    "fullPriceStruck": "Preu complet {price}"
+    "fullPriceStruck": "Preu complet {price}",
+    "goals": "Objectius",
+    "activityQuestions": "Preguntes",
+    "goalXpEach": "+{xp} XP cadascun",
+    "jumpToActivityMedia": "Ves a la foto o el vídeo",
+    "allGoalsCompletedHint": "Tots els objectius completats. Fes clic aquí quan hagis acabat de xatejar.",
+    "allGoalsCompletedHintTouch": "Tots els objectius completats. Toca aquí quan hagis acabat de xatejar.",
+    "allQuestionsAnsweredHint": "Totes les preguntes contestades. Fes clic aquí quan hagis acabat de xatejar.",
+    "allQuestionsAnsweredHintTouch": "Totes les preguntes contestades. Toca aquí quan hagis acabat de xatejar."
 }

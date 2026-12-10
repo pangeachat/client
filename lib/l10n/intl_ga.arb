@@ -10083,5 +10083,13 @@
     "subscriptionFullPriceFrom": "Lánphraghas ({price}) ó {date}",
     "subscriptionFullPriceFromDate": "Lánphraghas ó {date}",
     "addACard": "Cuir cárta leis",
-    "fullPriceStruck": "Lánphraghas {price}"
+    "fullPriceStruck": "Lánphraghas {price}",
+    "goals": "Spriocanna",
+    "activityQuestions": "Ceisteanna",
+    "goalXpEach": "+{xp} DX an ceann",
+    "jumpToActivityMedia": "Léim chuig an ngrianghraf nó an físeán",
+    "allGoalsCompletedHint": "Tá na spriocanna go léir críochnaithe. Cliceáil anseo nuair atá tú críochnaithe ag comhrá.",
+    "allGoalsCompletedHintTouch": "Tá na spriocanna go léir críochnaithe. Beartaigh anseo nuair atá tú críochnaithe ag comhrá.",
+    "allQuestionsAnsweredHint": "Tá na ceisteanna go léir freagartha. Cliceáil anseo nuair atá tú críochnaithe ag comhrá.",
+    "allQuestionsAnsweredHintTouch": "Tá na ceisteanna go léir freagartha. Beartaigh anseo nuair atá tú críochnaithe ag comhrá."
 }

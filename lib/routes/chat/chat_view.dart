@@ -19,11 +19,12 @@ import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/extensions/unread_rooms_client_extension.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_background.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_finished_status_message.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/activity_goal_band.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_rating_card.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_stats_menu.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/bot_call_panel.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/goal_header_constants.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/goal_header_model.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/hard_session_call_bar.dart';
 import 'package:fluffychat/routes/chat/calls/chat_call_buttons.dart';
 import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
@@ -61,15 +62,17 @@ class ChatView extends StatelessWidget {
     // analytics nav bar is not mounted — the chat's own app bar hosts the
     // analytics avatar instead (routing.instructions.md → Single-column
     // analytics nav bar). Column mode has the top-right cluster; no avatar.
-    final analyticsAvatar = FluffyThemes.isColumnMode(context)
-        ? null
-        : const AnalyticsHeaderAvatar();
-
     // An activity session's header carries the same More menu as any other
     // chat — its own Invite and Download ride in it, but so does everything
     // the chat-list row's long-press menu offers. Calling is a regular-chat
     // affordance only.
     final isSession = controller.room.showActivityChatUI;
+
+    // An activity session leaves the analytics avatar out: its title row
+    // holds the goal diamonds, and the avatar crowded them (#9929).
+    final analyticsAvatar = FluffyThemes.isColumnMode(context) || isSession
+        ? null
+        : const AnalyticsHeaderAvatar();
 
     // Whether calling is offered at all is ChatCallButtons' own decision, not a
     // condition written here: this list cannot be mounted without a live
@@ -115,13 +118,22 @@ class ChatView extends StatelessWidget {
         listenable: Listenable.merge([
           ActivityPlanRepo.instance,
           AppSettings.changes,
+          // The goal band is sized to what it shows, which follows the
+          // current goal and whether its text is expanded. Opening the list
+          // does not change it: the band and the list listen to that
+          // themselves, so the chat does not rebuild.
+          controller.activeGoalNotifier,
+          controller.activityController.goalTextExpanded,
         ]),
-        builder: (context, _) => _buildContent(context),
+        // A Hard session's call being saved changes what the band says, and
+        // so its height: read once here for both.
+        builder: (context, _) =>
+            CallSavingGap(room: controller.room, builder: _buildContent),
       ),
     );
   }
 
-  Widget _buildContent(BuildContext context) {
+  Widget _buildContent(BuildContext context, bool callSaving) {
     final theme = Theme.of(context);
     if (controller.room.membership == Membership.invite) {
       showFutureLoadingDialog(
@@ -169,6 +181,7 @@ class ChatView extends StatelessWidget {
             // Pangea#
             var appbarBottomHeight = 0.0;
             final activeThreadId = controller.activeThreadId;
+            final showGoalBand = GoalHeaderModel(controller.room).visible;
             if (activeThreadId != null) {
               appbarBottomHeight += ChatAppBarListTile.fixedHeight;
             }
@@ -179,379 +192,454 @@ class ChatView extends StatelessWidget {
             if (scrollUpBannerEventId != null && activeThreadId == null) {
               appbarBottomHeight += ChatAppBarListTile.fixedHeight;
             }
-            return Scaffold(
-              appBar: AppBar(
-                automaticallyImplyLeading: false,
-                leading: controller.selectMode
-                    ? IconButton(
-                        icon: const Icon(Icons.close),
-                        onPressed: controller.clearSelectedEvents,
-                        tooltip: L10n.of(context).close,
+            // In a live session these rows sit at the top of the chat body
+            // rather than in the app bar, so the goal list drops over them
+            // and the app bar keeps its height while the list opens (#9929).
+            final barRowsHeight = showGoalBand ? 0.0 : appbarBottomHeight;
+            // The goal band's height follows the pane's width, since its
+            // text wraps to it.
+            return LayoutBuilder(
+              builder: (context, constraints) {
+                final goalBandHeight = showGoalBand
+                    ? ActivityGoalBand.heightFor(
+                        context,
+                        room: controller.room,
+                        activeGoal: controller.activeGoalNotifier.value,
+                        callSaving: callSaving,
+                        width: constraints.maxWidth,
+                        expanded: controller
+                            .activityController
+                            .goalTextExpanded
+                            .value,
+                        maxHeight: constraints.maxHeight * 0.3,
                       )
-                    : activeThreadId != null
-                    ? IconButton(
-                        icon: const Icon(Icons.close),
-                        onPressed: controller.closeThread,
-                        tooltip: L10n.of(context).backToMainChat,
-                      )
-                    // #Pangea
-                    : controller.widget.backButton != null
-                    // Center so the injected close/back control keeps its
-                    // natural square size instead of being stretched to the
-                    // leading slot's tight height (72 in column mode, per
-                    // appBarTheme.toolbarHeight). A stretched M3 IconButton's
-                    // StadiumBorder hover overlay renders as a tall pill rather
-                    // than a circle (#7656). Mirrors the default BackButton
-                    // branch below, which is likewise Center-wrapped.
-                    ? Center(child: controller.widget.backButton!)
-                    // : FluffyThemes.isColumnMode(context)
-                    // ? null
-                    // Pangea#
-                    : StreamBuilder<Object>(
-                        stream: Matrix.of(context).client.onSync.stream.where(
-                          (syncUpdate) => syncUpdate.hasRoomUpdate,
-                        ),
-                        // #Pangea
-                        // builder: (context, _) => UnreadRoomsBadge(
-                        //   filter: (r) => r.id != controller.roomId,
-                        //   badgePosition: BadgePosition.topEnd(end: 8, top: 4),
-                        //   child: const Center(child: BackButton()),
-                        // ),
-                        builder: (context, _) => Center(
-                          child: SizedBox(
-                            height: kToolbarHeight,
-                            child: UnreadRoomsBadge(
-                              rooms: Matrix.of(context).client.unreadRooms
-                                  .where((r) => r.id != controller.roomId)
-                                  .toList(),
-                              badgePosition: BadgePosition.topEnd(
-                                end: 8,
-                                top: 9,
-                              ),
-                              child: const Center(child: BackButton()),
+                    : 0.0;
+                final barRows = <Widget>[
+                  PinnedEvents(controller),
+                  if (activeThreadId != null)
+                    SizedBox(
+                      height: ChatAppBarListTile.fixedHeight,
+                      child: Center(
+                        child: TextButton.icon(
+                          onPressed: () =>
+                              controller.scrollToEventId(activeThreadId),
+                          icon: const Icon(Icons.message),
+                          label: Text(L10n.of(context).replyInThread),
+                          style: TextButton.styleFrom(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(4),
                             ),
                           ),
                         ),
-                        // Pangea#
                       ),
-                titleSpacing: 0,
-                title: ChatAppBarTitle(controller),
-                actions: _appBarActions(context),
-                bottom: PreferredSize(
-                  preferredSize: Size.fromHeight(appbarBottomHeight),
-                  child: Column(
-                    mainAxisSize: .min,
-                    children: [
-                      PinnedEvents(controller),
-                      if (activeThreadId != null)
-                        SizedBox(
-                          height: ChatAppBarListTile.fixedHeight,
-                          child: Center(
-                            child: TextButton.icon(
-                              onPressed: () =>
-                                  controller.scrollToEventId(activeThreadId),
-                              icon: const Icon(Icons.message),
-                              label: Text(L10n.of(context).replyInThread),
-                              style: TextButton.styleFrom(
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(4),
+                    ),
+                  if (scrollUpBannerEventId != null && activeThreadId == null)
+                    ChatAppBarListTile(
+                      leading: IconButton(
+                        color: theme.colorScheme.onSurfaceVariant,
+                        icon: const Icon(Icons.close),
+                        tooltip: L10n.of(context).close,
+                        onPressed: () {
+                          controller.discardScrollUpBannerEventId();
+                          controller.setReadMarker();
+                        },
+                      ),
+                      title: L10n.of(context).jumpToLastReadMessage,
+                      trailing: TextButton(
+                        onPressed: () {
+                          controller.scrollToEventId(scrollUpBannerEventId);
+                          controller.discardScrollUpBannerEventId();
+                        },
+                        child: Text(L10n.of(context).jump),
+                      ),
+                    ),
+                ];
+                return Scaffold(
+                  appBar: AppBar(
+                    automaticallyImplyLeading: false,
+                    // A live session's title row holds only its media chip, so
+                    // it runs slimmer than a chat's (#9929).
+                    toolbarHeight: showGoalBand
+                        ? (FluffyThemes.isColumnMode(context) ? 56.0 : 48.0)
+                        : null,
+                    leading: controller.selectMode
+                        ? IconButton(
+                            icon: const Icon(Icons.close),
+                            onPressed: controller.clearSelectedEvents,
+                            tooltip: L10n.of(context).close,
+                          )
+                        : activeThreadId != null
+                        ? IconButton(
+                            icon: const Icon(Icons.close),
+                            onPressed: controller.closeThread,
+                            tooltip: L10n.of(context).backToMainChat,
+                          )
+                        // #Pangea
+                        : controller.widget.backButton != null
+                        // Center so the injected close/back control keeps its
+                        // natural square size instead of being stretched to the
+                        // leading slot's tight height (72 in column mode, per
+                        // appBarTheme.toolbarHeight). A stretched M3 IconButton's
+                        // StadiumBorder hover overlay renders as a tall pill rather
+                        // than a circle (#7656). Mirrors the default BackButton
+                        // branch below, which is likewise Center-wrapped.
+                        ? Center(child: controller.widget.backButton!)
+                        // : FluffyThemes.isColumnMode(context)
+                        // ? null
+                        // Pangea#
+                        : StreamBuilder<Object>(
+                            stream: Matrix.of(context).client.onSync.stream
+                                .where(
+                                  (syncUpdate) => syncUpdate.hasRoomUpdate,
+                                ),
+                            // #Pangea
+                            // builder: (context, _) => UnreadRoomsBadge(
+                            //   filter: (r) => r.id != controller.roomId,
+                            //   badgePosition: BadgePosition.topEnd(end: 8, top: 4),
+                            //   child: const Center(child: BackButton()),
+                            // ),
+                            builder: (context, _) => Center(
+                              child: SizedBox(
+                                height: kToolbarHeight,
+                                child: UnreadRoomsBadge(
+                                  rooms: Matrix.of(context).client.unreadRooms
+                                      .where((r) => r.id != controller.roomId)
+                                      .toList(),
+                                  badgePosition: BadgePosition.topEnd(
+                                    end: 8,
+                                    top: 9,
+                                  ),
+                                  child: const Center(child: BackButton()),
                                 ),
                               ),
                             ),
+                            // Pangea#
                           ),
-                        ),
-                      if (scrollUpBannerEventId != null &&
-                          activeThreadId == null)
-                        ChatAppBarListTile(
-                          leading: IconButton(
-                            color: theme.colorScheme.onSurfaceVariant,
-                            icon: const Icon(Icons.close),
-                            tooltip: L10n.of(context).close,
-                            onPressed: () {
-                              controller.discardScrollUpBannerEventId();
-                              controller.setReadMarker();
-                            },
-                          ),
-                          title: L10n.of(context).jumpToLastReadMessage,
-                          trailing: TextButton(
-                            onPressed: () {
-                              controller.scrollToEventId(scrollUpBannerEventId);
-                              controller.discardScrollUpBannerEventId();
-                            },
-                            child: Text(L10n.of(context).jump),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-              // #Pangea
-              // floatingActionButton:
-              //     controller.showScrollDownButton &&
-              //         controller.selectedEvents.isEmpty
-              //     ? Padding(
-              //         padding: const EdgeInsets.only(bottom: 56.0),
-              //         child: FloatingActionButton(
-              //           onPressed: controller.scrollDown,
-              //           heroTag: null,
-              //           mini: true,
-              //           backgroundColor: theme.colorScheme.surface,
-              //           foregroundColor: theme.colorScheme.onSurface,
-              //           child: const Icon(Icons.arrow_downward_outlined),
-              //         ),
-              //       )
-              //     : null,
-              // #Pangea - FAB moved into body Stack to sit above bottom bar
-              // Pangea#
-              // body: DropTarget(
-              //   onDragDone: controller.onDragDone,
-              //   onDragEntered: controller.onDragEntered,
-              //   onDragExited: controller.onDragExited,
-              //   child: Stack(
-              body: Stack(
-                // Pangea#
-                children: <Widget>[
-                  if (controller.showWallpaper)
-                    ExcludeSemantics(
-                      // #Pangea: decorative blurred wallpaper, not content. // Pangea#
-                      child: Opacity(
-                        opacity: accountConfig.wallpaperOpacity ?? 0.5,
-                        child: ImageFiltered(
-                          imageFilter: ui.ImageFilter.blur(
-                            sigmaX: accountConfig.wallpaperBlur ?? 0.0,
-                            sigmaY: accountConfig.wallpaperBlur ?? 0.0,
-                          ),
-                          child: MxcImage(
-                            cacheKey: accountConfig.wallpaperUrl.toString(),
-                            uri: accountConfig.wallpaperUrl,
-                            fit: BoxFit.cover,
-                            height: MediaQuery.sizeOf(context).height,
-                            width: MediaQuery.sizeOf(context).width,
-                            isThumbnail: false,
-                            placeholder: (_) => Container(),
-                          ),
-                        ),
+                    titleSpacing: 0,
+                    title: ChatAppBarTitle(controller),
+                    actions: _appBarActions(context),
+                    bottom: PreferredSize(
+                      preferredSize: Size.fromHeight(
+                        barRowsHeight + goalBandHeight,
+                      ),
+                      child: Column(
+                        mainAxisSize: .min,
+                        children: [
+                          if (showGoalBand)
+                            ActivityGoalBand(
+                              room: controller.room,
+                              activeGoalNotifier: controller.activeGoalNotifier,
+                              visibilityNotifier: controller
+                                  .activityController
+                                  .showActivityDropdown,
+                              setShowDropdown:
+                                  controller.activityController.setShowDropdown,
+                              expandedNotifier: controller
+                                  .activityController
+                                  .goalTextExpanded,
+                              callSaving: callSaving,
+                              height: goalBandHeight,
+                            ),
+                          if (!showGoalBand) ...barRows,
+                        ],
                       ),
                     ),
-                  if (activityBackgroundUrl != null)
-                    Positioned.fill(
-                      child: ActivityChatBackground(
-                        imageUrl: activityBackgroundUrl,
-                        blur: accountConfig.wallpaperBlur ?? 0.0,
-                        mediaVisibility:
-                            controller.activityController.mediaVisibility,
-                        scrollController: controller.scrollController,
-                      ),
-                    ),
-                  Column(
-                    children: <Widget>[
-                      // #Pangea
-                      // Expanded(
-                      //   child: GestureDetector(
-                      //     onTap: controller.clearSingleSelectedEvent,
-                      //     child: ChatEventList(controller: controller),
-                      //   ),
-                      // ),
-                      Expanded(
-                        child: Stack(
-                          children: [
-                            GestureDetector(
-                              child: ListenableBuilder(
-                                listenable: controller.timelineUpdateNotifier,
-                                builder: (context, _) {
-                                  return ChatEventList(controller: controller);
-                                },
-                              ),
-                              // Pangea#
-                            ),
-                            Positioned(
-                              right: 8,
-                              bottom: 8,
-                              child: ChatFloatingActionButton(
-                                controller: controller,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      // Pangea#
-                      // #Pangea
-                      // if (controller.showScrollDownButton)
-                      //   Divider(height: 1, color: theme.dividerColor),
-                      ListenableBuilder(
-                        listenable: controller.scrollController,
-                        builder: (context, _) {
-                          if (controller.scrollController.hasClients &&
-                              controller.scrollController.position.pixels > 0) {
-                            return Divider(
-                              height: 1,
-                              color: theme.dividerColor,
-                            );
-                          } else {
-                            return const SizedBox.shrink();
-                          }
-                        },
-                      ),
-                      // Pangea#
-                      if (controller.room.isExtinct)
-                        Container(
-                          margin: EdgeInsets.all(bottomSheetPadding),
-                          width: double.infinity,
-                          child: ElevatedButton.icon(
-                            icon: const Icon(Icons.chevron_right),
-                            label: Text(L10n.of(context).enterNewChat),
-                            onPressed: controller.goToNewRoomAction,
-                          ),
-                        )
-                      // #Pangea
-                      // else if (controller.room.canSendDefaultMessages &&
-                      //     controller.room.membership == Membership.join)
-                      //   Container(
-                      //     margin: EdgeInsets.all(bottomSheetPadding),
-                      //     constraints: const BoxConstraints(
-                      //       maxWidth: FluffyThemes.maxTimelineWidth,
-                      //     ),
-                      //     alignment: Alignment.center,
-                      //     child: Material(
-                      //       clipBehavior: Clip.hardEdge,
-                      //       color: controller.selectedEvents.isNotEmpty
-                      //           ? theme.colorScheme.tertiaryContainer
-                      //           : theme.colorScheme.surfaceContainerHigh,
-                      //       borderRadius: const BorderRadius.all(
-                      //         Radius.circular(24),
-                      //       ),
-                      //       child: controller.room.isAbandonedDMRoom == true
-                      //           ? Row(
-                      //               mainAxisAlignment: .spaceEvenly,
-                      //               children: [
-                      //                 TextButton.icon(
-                      //                   style: TextButton.styleFrom(
-                      //                     padding: const EdgeInsets.all(16),
-                      //                     foregroundColor:
-                      //                         theme.colorScheme.error,
-                      //                   ),
-                      //                   icon: const Icon(
-                      //                     Icons.archive_outlined,
-                      //                   ),
-                      //                   onPressed: controller.leaveChat,
-                      //                   label: Text(L10n.of(context).leave),
-                      //                 ),
-                      //                 TextButton.icon(
-                      //                   style: TextButton.styleFrom(
-                      //                     padding: const EdgeInsets.all(16),
-                      //                   ),
-                      //                   icon: const Icon(
-                      //                     Icons.forum_outlined,
-                      //                   ),
-                      //                   onPressed: controller.recreateChat,
-                      //                   label: Text(
-                      //                     L10n.of(context).reopenChat,
-                      //                   ),
-                      //                 ),
-                      //               ],
-                      //             )
-                      //           : Column(
-                      //               mainAxisSize: .min,
-                      //               children: [
-                      //                 ReplyDisplay(controller),
-                      //                 ChatInputRow(controller),
-                      //                 ChatEmojiPicker(controller),
-                      //               ],
-                      //             ),
-                      //     ),
-                      //   ),
-                      // #Pangea
-                      // A Hard session is played by call with typing off, so
-                      // a seated learner whose seat is not finished gets the
-                      // call bar in place of the composer (text and voice
-                      // messages both off), whatever their send permission.
-                      else if (controller.room.membership == Membership.join &&
-                          controller.room.playLevel == PlayLevel.hard &&
-                          controller.room.isActiveInActivity)
-                        HardSessionCallBar(
-                          key: ValueKey(controller.room.id),
-                          room: controller.room,
-                        )
-                      // Pangea#
-                      else if (controller.room.canSendMessages &&
-                          controller.room.membership == Membership.join &&
-                          (controller.room.activityPlan == null ||
-                              !controller.room.showActivityChatUI ||
-                              controller.room.writesInActivity))
-                        ProtectedSendGate(
-                          room: controller.room,
-                          padding: bottomSheetPadding,
-                          child: ChatInputBar(
-                            controller: controller,
-                            padding: bottomSheetPadding,
-                          ),
-                        )
-                      else if (controller.room.activityPlan != null &&
-                          controller.room.showActivityChatUI &&
-                          !controller.room.writesInActivity) ...[
-                        // Post-play rating prompt (#7194) — pinned above the
-                        // finished-status bar; manages its own visibility
-                        // (finished role, not yet rated, not dismissed).
-                        ActivityRatingCard(room: controller.room),
-                        ActivityFinishedStatusMessage(
-                          activityController: controller.activityController,
-                        ),
-                        // A student in a discussion room without a seat in
-                        // it takes part only through Join.
-                        if (controller.room.seatlessStudentInDiscussion &&
-                            controller.room.activityId != null)
-                          Padding(
-                            padding: const EdgeInsets.all(12.0),
-                            child: DiscussionJoinCta(
-                              course: controller.room.client.getRoomById(
-                                controller.room.discussionCourseId ?? '',
-                              ),
-                              activityId: controller.room.activityId!,
-                              activity: controller.room.activityPlan,
-                            ),
-                          ),
-                      ],
-                      // Pangea#
-                    ],
                   ),
                   // #Pangea
-                  // The active call, rendered inside this chat's pane —
-                  // expanded panel or minimized top tile. Below the goal
-                  // header, so a call played for this activity keeps the
-                  // activity's own goal header over it (it renders nothing
-                  // outside an activity).
-                  ChatCallHost(
-                    roomId: controller.room.id,
-                    topInset: controller.room.showsFloatingGoalHeader
-                        ? GoalHeaderConstants.contentClearance
-                        : 0,
-                    docksUnderGoals: controller.room.docksCallUnderGoals,
-                  ),
-                  // A call with Pangea Bot, in the same place (Phase 3).
-                  BotCallHost(
-                    roomId: controller.room.id,
-                    topInset: controller.room.showsFloatingGoalHeader
-                        ? GoalHeaderConstants.contentClearance
-                        : 0,
-                    docksUnderGoals: controller.room.docksCallUnderGoals,
-                  ),
-                  ActivityStatsMenu(
-                    room: controller.room,
-                    visibilityNotifier:
-                        controller.activityController.showActivityDropdown,
-                    setShowDropdown:
-                        controller.activityController.setShowDropdown,
-                    activeGoalNotifier: controller.activeGoalNotifier,
-                  ),
-                  // if (controller.dragging)
-                  //   Container(
-                  //     color: theme.scaffoldBackgroundColor.withAlpha(230),
-                  //     alignment: Alignment.center,
-                  //     child: const Icon(Icons.upload_outlined, size: 100),
-                  //   ),
+                  // floatingActionButton:
+                  //     controller.showScrollDownButton &&
+                  //         controller.selectedEvents.isEmpty
+                  //     ? Padding(
+                  //         padding: const EdgeInsets.only(bottom: 56.0),
+                  //         child: FloatingActionButton(
+                  //           onPressed: controller.scrollDown,
+                  //           heroTag: null,
+                  //           mini: true,
+                  //           backgroundColor: theme.colorScheme.surface,
+                  //           foregroundColor: theme.colorScheme.onSurface,
+                  //           child: const Icon(Icons.arrow_downward_outlined),
+                  //         ),
+                  //       )
+                  //     : null,
+                  // #Pangea - FAB moved into body Stack to sit above bottom bar
                   // Pangea#
-                ],
-              ),
+                  // body: DropTarget(
+                  //   onDragDone: controller.onDragDone,
+                  //   onDragEntered: controller.onDragEntered,
+                  //   onDragExited: controller.onDragExited,
+                  //   child: Stack(
+                  body: Stack(
+                    // Pangea#
+                    children: <Widget>[
+                      if (controller.showWallpaper)
+                        ExcludeSemantics(
+                          // #Pangea: decorative blurred wallpaper, not content. // Pangea#
+                          child: Opacity(
+                            opacity: accountConfig.wallpaperOpacity ?? 0.5,
+                            child: ImageFiltered(
+                              imageFilter: ui.ImageFilter.blur(
+                                sigmaX: accountConfig.wallpaperBlur ?? 0.0,
+                                sigmaY: accountConfig.wallpaperBlur ?? 0.0,
+                              ),
+                              child: MxcImage(
+                                cacheKey: accountConfig.wallpaperUrl.toString(),
+                                uri: accountConfig.wallpaperUrl,
+                                fit: BoxFit.cover,
+                                height: MediaQuery.sizeOf(context).height,
+                                width: MediaQuery.sizeOf(context).width,
+                                isThumbnail: false,
+                                placeholder: (_) => Container(),
+                              ),
+                            ),
+                          ),
+                        ),
+                      if (activityBackgroundUrl != null)
+                        Positioned.fill(
+                          child: ActivityChatBackground(
+                            imageUrl: activityBackgroundUrl,
+                            blur: accountConfig.wallpaperBlur ?? 0.0,
+                            mediaVisibility:
+                                controller.activityController.mediaVisibility,
+                            scrollController: controller.scrollController,
+                          ),
+                        ),
+                      Column(
+                        children: <Widget>[
+                          if (showGoalBand)
+                            Material(
+                              color:
+                                  theme.appBarTheme.backgroundColor ??
+                                  theme.colorScheme.surface,
+                              child: Column(
+                                mainAxisSize: .min,
+                                children: barRows,
+                              ),
+                            ),
+                          // #Pangea
+                          // Expanded(
+                          //   child: GestureDetector(
+                          //     onTap: controller.clearSingleSelectedEvent,
+                          //     child: ChatEventList(controller: controller),
+                          //   ),
+                          // ),
+                          Expanded(
+                            child: Stack(
+                              children: [
+                                GestureDetector(
+                                  child: ListenableBuilder(
+                                    listenable:
+                                        controller.timelineUpdateNotifier,
+                                    builder: (context, _) {
+                                      return ChatEventList(
+                                        controller: controller,
+                                      );
+                                    },
+                                  ),
+                                  // Pangea#
+                                ),
+                                // #Pangea
+                                // A minimized call of this session docks at
+                                // the top of the chat, under the goal header.
+                                if (controller.room.docksCallUnderGoals)
+                                  Positioned(
+                                    top: 0,
+                                    left: 0,
+                                    right: 0,
+                                    child: DockedCallTile(
+                                      roomId: controller.room.id,
+                                    ),
+                                  ),
+                                // Pangea#
+                                Positioned(
+                                  right: 8,
+                                  bottom: 8,
+                                  child: ChatFloatingActionButton(
+                                    controller: controller,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          // Pangea#
+                          // #Pangea
+                          // if (controller.showScrollDownButton)
+                          //   Divider(height: 1, color: theme.dividerColor),
+                          ListenableBuilder(
+                            listenable: controller.scrollController,
+                            builder: (context, _) {
+                              if (controller.scrollController.hasClients &&
+                                  controller.scrollController.position.pixels >
+                                      0) {
+                                return Divider(
+                                  height: 1,
+                                  color: theme.dividerColor,
+                                );
+                              } else {
+                                return const SizedBox.shrink();
+                              }
+                            },
+                          ),
+                          // Pangea#
+                          if (controller.room.isExtinct)
+                            Container(
+                              margin: EdgeInsets.all(bottomSheetPadding),
+                              width: double.infinity,
+                              child: ElevatedButton.icon(
+                                icon: const Icon(Icons.chevron_right),
+                                label: Text(L10n.of(context).enterNewChat),
+                                onPressed: controller.goToNewRoomAction,
+                              ),
+                            )
+                          // #Pangea
+                          // else if (controller.room.canSendDefaultMessages &&
+                          //     controller.room.membership == Membership.join)
+                          //   Container(
+                          //     margin: EdgeInsets.all(bottomSheetPadding),
+                          //     constraints: const BoxConstraints(
+                          //       maxWidth: FluffyThemes.maxTimelineWidth,
+                          //     ),
+                          //     alignment: Alignment.center,
+                          //     child: Material(
+                          //       clipBehavior: Clip.hardEdge,
+                          //       color: controller.selectedEvents.isNotEmpty
+                          //           ? theme.colorScheme.tertiaryContainer
+                          //           : theme.colorScheme.surfaceContainerHigh,
+                          //       borderRadius: const BorderRadius.all(
+                          //         Radius.circular(24),
+                          //       ),
+                          //       child: controller.room.isAbandonedDMRoom == true
+                          //           ? Row(
+                          //               mainAxisAlignment: .spaceEvenly,
+                          //               children: [
+                          //                 TextButton.icon(
+                          //                   style: TextButton.styleFrom(
+                          //                     padding: const EdgeInsets.all(16),
+                          //                     foregroundColor:
+                          //                         theme.colorScheme.error,
+                          //                   ),
+                          //                   icon: const Icon(
+                          //                     Icons.archive_outlined,
+                          //                   ),
+                          //                   onPressed: controller.leaveChat,
+                          //                   label: Text(L10n.of(context).leave),
+                          //                 ),
+                          //                 TextButton.icon(
+                          //                   style: TextButton.styleFrom(
+                          //                     padding: const EdgeInsets.all(16),
+                          //                   ),
+                          //                   icon: const Icon(
+                          //                     Icons.forum_outlined,
+                          //                   ),
+                          //                   onPressed: controller.recreateChat,
+                          //                   label: Text(
+                          //                     L10n.of(context).reopenChat,
+                          //                   ),
+                          //                 ),
+                          //               ],
+                          //             )
+                          //           : Column(
+                          //               mainAxisSize: .min,
+                          //               children: [
+                          //                 ReplyDisplay(controller),
+                          //                 ChatInputRow(controller),
+                          //                 ChatEmojiPicker(controller),
+                          //               ],
+                          //             ),
+                          //     ),
+                          //   ),
+                          // #Pangea
+                          // A Hard session is played by call with typing
+                          // off, so a seated learner whose seat is not
+                          // finished gets the call bar in place of the
+                          // composer (text and voice messages both off),
+                          // whatever their send permission.
+                          else if (controller.room.membership ==
+                                  Membership.join &&
+                              controller.room.playLevel == PlayLevel.hard &&
+                              controller.room.isActiveInActivity)
+                            HardSessionCallBar(
+                              key: ValueKey(controller.room.id),
+                              room: controller.room,
+                            )
+                          // Pangea#
+                          else if (controller.room.canSendMessages &&
+                              controller.room.membership == Membership.join &&
+                              (controller.room.activityPlan == null ||
+                                  !controller.room.showActivityChatUI ||
+                                  controller.room.writesInActivity))
+                            ProtectedSendGate(
+                              room: controller.room,
+                              padding: bottomSheetPadding,
+                              child: ChatInputBar(
+                                controller: controller,
+                                padding: bottomSheetPadding,
+                              ),
+                            )
+                          else if (controller.room.activityPlan != null &&
+                              controller.room.showActivityChatUI &&
+                              !controller.room.writesInActivity) ...[
+                            // Post-play rating prompt (#7194) — pinned above the
+                            // finished-status bar; manages its own visibility
+                            // (finished role, not yet rated, not dismissed).
+                            ActivityRatingCard(room: controller.room),
+                            ActivityFinishedStatusMessage(
+                              activityController: controller.activityController,
+                            ),
+                            // A student in a discussion room without a seat in
+                            // it takes part only through Join.
+                            if (controller.room.seatlessStudentInDiscussion &&
+                                controller.room.activityId != null)
+                              Padding(
+                                padding: const EdgeInsets.all(12.0),
+                                child: DiscussionJoinCta(
+                                  course: controller.room.client.getRoomById(
+                                    controller.room.discussionCourseId ?? '',
+                                  ),
+                                  activityId: controller.room.activityId!,
+                                  activity: controller.room.activityPlan,
+                                ),
+                              ),
+                          ],
+                          // Pangea#
+                        ],
+                      ),
+                      // #Pangea
+                      // if (controller.dragging)
+                      //   Container(
+                      //     color: theme.scaffoldBackgroundColor.withAlpha(230),
+                      //     alignment: Alignment.center,
+                      //     child: const Icon(Icons.upload_outlined, size: 100),
+                      //   ),
+                      // Pangea#
+                      // #Pangea
+                      // The active call, rendered inside this chat's pane —
+                      // expanded panel or minimized top tile. The goal
+                      // header sits in the app bar above the pane (#9929),
+                      // so the call's content starts at the pane's top.
+                      ChatCallHost(
+                        roomId: controller.room.id,
+                        docksUnderGoals: controller.room.docksCallUnderGoals,
+                      ),
+                      // A call with Pangea Bot, in the same place (Phase 3).
+                      BotCallHost(
+                        roomId: controller.room.id,
+                        docksUnderGoals: controller.room.docksCallUnderGoals,
+                      ),
+                      // The goal list drops over the chat, and over a call
+                      // played for this activity.
+                      ActivityStatsMenu(
+                        room: controller.room,
+                        visibilityNotifier:
+                            controller.activityController.showActivityDropdown,
+                        setShowDropdown:
+                            controller.activityController.setShowDropdown,
+                        activeGoalNotifier: controller.activeGoalNotifier,
+                      ),
+                      // Pangea#
+                    ],
+                  ),
+                );
+              },
             );
           },
         ),

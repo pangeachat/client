@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Cikakken farashi ({price}) daga {date}",
     "subscriptionFullPriceFromDate": "Cikakken farashi daga {date}",
     "addACard": "Ƙara katin biya",
-    "fullPriceStruck": "Cikakken farashi {price}"
+    "fullPriceStruck": "Cikakken farashi {price}",
+    "goals": "Manufofi",
+    "activityQuestions": "Tambayoyi",
+    "goalXpEach": "+{xp} XP kowanne",
+    "jumpToActivityMedia": "Tsallaka zuwa hoton ko bidiyon",
+    "allGoalsCompletedHint": "An kammala dukkan manufofi. Danna nan idan ka gama hira.",
+    "allGoalsCompletedHintTouch": "An kammala dukkan manufofi. Danna nan idan ka gama hira.",
+    "allQuestionsAnsweredHint": "An amsa dukkan tambayoyi. Danna nan idan ka gama hira.",
+    "allQuestionsAnsweredHintTouch": "An amsa dukkan tambayoyi. Danna nan idan ka gama hira."
 }

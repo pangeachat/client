@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Ամբողջական գինը ({price})՝ սկսած {date}-ից",
     "subscriptionFullPriceFromDate": "Ամբողջական գինը՝ սկսած {date}-ից",
     "addACard": "Ավելացնել քարտ",
-    "fullPriceStruck": "Ամբողջական գինը՝ {price}"
+    "fullPriceStruck": "Ամբողջական գինը՝ {price}",
+    "goals": "Նպատակներ",
+    "activityQuestions": "Հարցեր",
+    "goalXpEach": "+{xp} Փորձի միավոր յուրաքանչյուրից",
+    "jumpToActivityMedia": "Անցնել լուսանկարին կամ տեսանյութին",
+    "allGoalsCompletedHint": "Բոլոր նպատակները կատարված են։ Սեղմեք այստեղ, երբ ավարտեք զրույցը։",
+    "allGoalsCompletedHintTouch": "Բոլոր նպատակները կատարված են։ Հպեք այստեղ, երբ ավարտեք զրույցը։",
+    "allQuestionsAnsweredHint": "Բոլոր հարցերին պատասխանված է։ Սեղմեք այստեղ, երբ ավարտեք զրույցը։",
+    "allQuestionsAnsweredHintTouch": "Բոլոր հարցերին պատասխանված է։ Հպեք այստեղ, երբ ավարտեք զրույցը։"
 }

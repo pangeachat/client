@@ -308,6 +308,7 @@ class ActivitySessionStartView extends StatelessWidget {
                               child: Column(
                                 children: [
                                   ActivityStartHero(
+                                    key: controller.heroKey,
                                     controller: controller,
                                     sessionController: sessionController,
                                     activity: activity,

@@ -5209,6 +5209,25 @@
     "endActivityJustEnd": "End anyways",
     "endActivityClaimFailed": "We couldn't send that you finished your goals.",
     "activityActions": "Activity actions",
+    "goals": "Goals",
+    "activityQuestions": "Questions",
+    "@activityQuestions": {
+        "description": "Label of the list of questions in a discussion chat, where a roleplay says Goals."
+    },
+    "goalXpEach": "+{xp} XP each",
+    "@goalXpEach": {
+        "placeholders": {
+            "xp": {
+                "type": "int",
+                "format": "decimalPattern"
+            }
+        }
+    },
+    "jumpToActivityMedia": "Jump to the photo or video",
+    "allGoalsCompletedHint": "All goals completed. Click here when you're done chatting.",
+    "allGoalsCompletedHintTouch": "All goals completed. Tap here when you're done chatting.",
+    "allQuestionsAnsweredHint": "All questions answered. Click here when you're done chatting.",
+    "allQuestionsAnsweredHintTouch": "All questions answered. Tap here when you're done chatting.",
     "shorterName": "Please limit name length to 50 characters or fewer.",
     "enterAName": "Please enter a name.",
     "writingAssistanceNoSub": "Writing assistance",
@@ -6553,10 +6572,6 @@
                 "type": "int"
             }
         }
-    },
-    "discussionStartIt": "Be the first to start this discussion",
-    "@discussionStartIt": {
-        "description": "Above the Join button when the learner will open a new, empty discussion room."
     },
     "discussionRemoved": "You can't join this discussion.",
     "@discussionRemoved": {

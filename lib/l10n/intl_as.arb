@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "{date} তাৰিখৰ পৰা সম্পূৰ্ণ মূল্য ({price})",
     "subscriptionFullPriceFromDate": "{date} তাৰিখৰ পৰা সম্পূৰ্ণ মূল্য",
     "addACard": "এটা কাৰ্ড যোগ কৰক",
-    "fullPriceStruck": "সম্পূৰ্ণ মূল্য {price}"
+    "fullPriceStruck": "সম্পূৰ্ণ মূল্য {price}",
+    "goals": "লক্ষ্যসমূহ",
+    "activityQuestions": "প্ৰশ্নসমূহ",
+    "goalXpEach": "প্ৰতিটোত +{xp} XP",
+    "jumpToActivityMedia": "ফটো বা ভিডিঅ'লৈ যাওক",
+    "allGoalsCompletedHint": "সকলো লক্ষ্য সম্পূৰ্ণ হৈছে। আপোনাৰ কথা পতা শেষ হ'লে ইয়াত ক্লিক কৰক।",
+    "allGoalsCompletedHintTouch": "সকলো লক্ষ্য সম্পূৰ্ণ হৈছে। আপোনাৰ কথা পতা শেষ হ'লে ইয়াত টেপ কৰক।",
+    "allQuestionsAnsweredHint": "সকলো প্ৰশ্নৰ উত্তৰ দিয়া হৈছে। আপোনাৰ কথা পতা শেষ হ'লে ইয়াত ক্লিক কৰক।",
+    "allQuestionsAnsweredHintTouch": "সকলো প্ৰশ্নৰ উত্তৰ দিয়া হৈছে। আপোনাৰ কথা পতা শেষ হ'লে ইয়াত টেপ কৰক।"
 }

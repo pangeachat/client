@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "{date} کان پوري قيمت ({price})",
     "subscriptionFullPriceFromDate": "{date} کان پوري قيمت",
     "addACard": "ڪارڊ شامل ڪريو",
-    "fullPriceStruck": "پوري قيمت {price}"
+    "fullPriceStruck": "پوري قيمت {price}",
+    "goals": "هدف",
+    "activityQuestions": "سوال",
+    "goalXpEach": "+{xp} ايڪس پي هر هڪ",
+    "jumpToActivityMedia": "تصوير يا وڊيو ڏانهن وڃو",
+    "allGoalsCompletedHint": "سڀئي مقصد پورا ٿي ويا. چيٽنگ ختم ڪرڻ کان پوءِ هتي ڪلڪ ڪريو.",
+    "allGoalsCompletedHintTouch": "سڀئي مقصد پورا ٿي ويا. چيٽنگ ختم ڪرڻ کان پوءِ هتي ٽيپ ڪريو.",
+    "allQuestionsAnsweredHint": "سڀني سوالن جا جواب ڏنا ويا. چيٽنگ ختم ڪرڻ کان پوءِ هتي ڪلڪ ڪريو.",
+    "allQuestionsAnsweredHintTouch": "سڀني سوالن جا جواب ڏنا ويا. چيٽنگ ختم ڪرڻ کان پوءِ هتي ٽيپ ڪريو."
 }

@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Пълна цена ({price}) от {date}",
     "subscriptionFullPriceFromDate": "Пълна цена от {date}",
     "addACard": "Добавяне на карта",
-    "fullPriceStruck": "Пълна цена {price}"
+    "fullPriceStruck": "Пълна цена {price}",
+    "goals": "Цели",
+    "activityQuestions": "Въпроси",
+    "goalXpEach": "+{xp} XP за всяка",
+    "jumpToActivityMedia": "Към снимката или видеото",
+    "allGoalsCompletedHint": "Всички цели са изпълнени. Натиснете тук, когато приключите с чата.",
+    "allGoalsCompletedHintTouch": "Всички цели са изпълнени. Докоснете тук, когато приключите с чата.",
+    "allQuestionsAnsweredHint": "Всички въпроси са отговорени. Натиснете тук, когато приключите с чата.",
+    "allQuestionsAnsweredHintTouch": "Всички въпроси са отговорени. Докоснете тук, когато приключите с чата."
 }

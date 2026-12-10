@@ -174,6 +174,22 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
 
   final ScrollController scrollController = ScrollController();
 
+  /// The hero, role cards included, so the page can keep them in view.
+  final GlobalKey heroKey = GlobalKey();
+
+  /// Scrolls the page so the role cards stay in view once the goals appear
+  /// above the buttons and take some of the page's height (#9929).
+  void revealRoleCards() {
+    final hero = heroKey.currentContext;
+    if (hero == null) return;
+    Scrollable.ensureVisible(
+      hero,
+      duration: const Duration(milliseconds: 250),
+      curve: Curves.easeOut,
+      alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+    );
+  }
+
   StreamSubscription? _tutorialRoomStateSubscription;
 
   /// The role currently picked (not yet confirmed) during role selection,

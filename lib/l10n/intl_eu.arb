@@ -10072,5 +10072,13 @@
     "subscriptionFullPriceFrom": "Prezio osoa ({price}) {date}-tik aurrera",
     "subscriptionFullPriceFromDate": "Prezio osoa {date}-tik aurrera",
     "addACard": "Gehitu txartel bat",
-    "fullPriceStruck": "Prezio osoa {price}"
+    "fullPriceStruck": "Prezio osoa {price}",
+    "goals": "Helburuak",
+    "activityQuestions": "Galderak",
+    "goalXpEach": "+{xp} esperientzia puntu bakoitzeko",
+    "jumpToActivityMedia": "Joan argazkira edo bideora",
+    "allGoalsCompletedHint": "Helburu guztiak osatuta. Egin klik hemen txateatzen amaitzen duzunean.",
+    "allGoalsCompletedHintTouch": "Helburu guztiak osatuta. Sakatu hemen txateatzen amaitzen duzunean.",
+    "allQuestionsAnsweredHint": "Galdera guztiak erantzunda. Egin klik hemen txateatzen amaitzen duzunean.",
+    "allQuestionsAnsweredHintTouch": "Galdera guztiak erantzunda. Sakatu hemen txateatzen amaitzen duzunean."
 }

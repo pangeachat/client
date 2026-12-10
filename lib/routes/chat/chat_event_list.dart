@@ -9,7 +9,6 @@ import 'package:fluffychat/features/activity_sessions/activity_summary_room_exte
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_user_summaries_widget.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/goal_header_constants.dart';
 import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
 import 'package:fluffychat/routes/chat/message.dart';
@@ -142,21 +141,16 @@ class ChatEventList extends StatelessWidget {
               // Request history button or progress indicator:
               // #Pangea
               if (i == events.length + 3) {
-                // Extra top spacer on activities so all content can scroll
-                // above the floating activity goals header. The header is gone
-                // once the summary carries the goals, and so is the spacer.
-                // A minimized call docked under the header adds its height.
-                if (!controller.room.showsFloatingGoalHeader) {
-                  return const SizedBox.shrink();
-                }
+                // Once a spacer that let an activity's content scroll clear
+                // of the floating goal header. That header now sits in the
+                // app bar and covers no chat (#9929), so only a minimized
+                // call docked at the top of the chat is cleared.
                 if (!controller.room.docksCallUnderGoals) {
-                  return const SizedBox(
-                    height: GoalHeaderConstants.contentClearance,
-                  );
+                  return const SizedBox.shrink();
                 }
                 return DockedCallSpacer(
                   roomId: controller.room.id,
-                  clearance: GoalHeaderConstants.contentClearance,
+                  clearance: 0,
                 );
               }
 

@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "{date} бастап толық бағасы ({price})",
     "subscriptionFullPriceFromDate": "{date} бастап толық бағасы",
     "addACard": "Карта қосу",
-    "fullPriceStruck": "Толық бағасы {price}"
+    "fullPriceStruck": "Толық бағасы {price}",
+    "goals": "Мақсаттар",
+    "activityQuestions": "Сұрақтар",
+    "goalXpEach": "Әрқайсысы +{xp} XP",
+    "jumpToActivityMedia": "Фото немесе бейнеге өту",
+    "allGoalsCompletedHint": "Барлық мақсаттар орындалды. Сөйлесуді аяқтаған кезде осы жерді басыңыз.",
+    "allGoalsCompletedHintTouch": "Барлық мақсаттар орындалды. Сөйлесуді аяқтаған кезде осы жерді түртіңіз.",
+    "allQuestionsAnsweredHint": "Барлық сұрақтарға жауап берілді. Сөйлесуді аяқтаған кезде осы жерді басыңыз.",
+    "allQuestionsAnsweredHintTouch": "Барлық сұрақтарға жауап берілді. Сөйлесуді аяқтаған кезде осы жерді түртіңіз."
 }

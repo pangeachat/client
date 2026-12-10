@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "{date} देखि पूर्ण मूल्य ({price})",
     "subscriptionFullPriceFromDate": "{date} देखि पूर्ण मूल्य",
     "addACard": "कार्ड थप्नुहोस्",
-    "fullPriceStruck": "पूर्ण मूल्य {price}"
+    "fullPriceStruck": "पूर्ण मूल्य {price}",
+    "goals": "लक्ष्यहरू",
+    "activityQuestions": "प्रश्नहरू",
+    "goalXpEach": "प्रत्येक +{xp} XP",
+    "jumpToActivityMedia": "फोटो वा भिडियोमा जानुहोस्",
+    "allGoalsCompletedHint": "सबै लक्ष्यहरू पूरा भए। च्याट गरिसकेपछि यहाँ क्लिक गर्नुहोस्।",
+    "allGoalsCompletedHintTouch": "सबै लक्ष्यहरू पूरा भए। च्याट गरिसकेपछि यहाँ ट्याप गर्नुहोस्।",
+    "allQuestionsAnsweredHint": "सबै प्रश्नहरूको जवाफ दिइयो। च्याट गरिसकेपछि यहाँ क्लिक गर्नुहोस्।",
+    "allQuestionsAnsweredHintTouch": "सबै प्रश्नहरूको जवाफ दिइयो। च्याट गरिसकेपछि यहाँ ट्याप गर्नुहोस्।"
 }

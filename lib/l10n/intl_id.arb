@@ -10145,5 +10145,13 @@
     "subscriptionFullPriceFrom": "Harga penuh ({price}) mulai {date}",
     "subscriptionFullPriceFromDate": "Harga penuh mulai {date}",
     "addACard": "Tambahkan kartu",
-    "fullPriceStruck": "Harga penuh {price}"
+    "fullPriceStruck": "Harga penuh {price}",
+    "goals": "Tujuan",
+    "activityQuestions": "Pertanyaan",
+    "goalXpEach": "+{xp} XP setiap",
+    "jumpToActivityMedia": "Lompat ke foto atau video",
+    "allGoalsCompletedHint": "Semua tujuan selesai. Klik di sini setelah Anda selesai mengobrol.",
+    "allGoalsCompletedHintTouch": "Semua tujuan selesai. Ketuk di sini setelah Anda selesai mengobrol.",
+    "allQuestionsAnsweredHint": "Semua pertanyaan terjawab. Klik di sini setelah Anda selesai mengobrol.",
+    "allQuestionsAnsweredHintTouch": "Semua pertanyaan terjawab. Ketuk di sini setelah Anda selesai mengobrol."
 }

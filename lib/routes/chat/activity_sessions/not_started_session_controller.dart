@@ -201,9 +201,6 @@ class NotStartedSessionController extends State<NotStartedSession>
   double get roleCardOpacity => 0.7;
 
   @override
-  bool get goalsStartCollapsed => false;
-
-  @override
   Set<String> completedGoalIdsForRole(String id) => _goalsHandler.scan(
     id,
     Matrix.of(context).client,

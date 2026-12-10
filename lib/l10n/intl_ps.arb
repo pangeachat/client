@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "بشپړه بیه ({price}) له {date} څخه",
     "subscriptionFullPriceFromDate": "بشپړه بیه له {date} څخه",
     "addACard": "کارت اضافه کړئ",
-    "fullPriceStruck": "بشپړه بیه {price}"
+    "fullPriceStruck": "بشپړه بیه {price}",
+    "goals": "هدفونه",
+    "activityQuestions": "پوښتنې",
+    "goalXpEach": "هره یوه +{xp} XP",
+    "jumpToActivityMedia": "عکس یا ویډیو ته لاړ شئ",
+    "allGoalsCompletedHint": "ټول هدفونه بشپړ شول. کله چې خبرې مو خلاصې شي، دلته کلیک وکړئ.",
+    "allGoalsCompletedHintTouch": "ټول هدفونه بشپړ شول. کله چې خبرې مو خلاصې شي، دلته ټایپ کړئ.",
+    "allQuestionsAnsweredHint": "ټولې پوښتنې ځواب شوې. کله چې خبرې مو خلاصې شي، دلته کلیک وکړئ.",
+    "allQuestionsAnsweredHintTouch": "ټولې پوښتنې ځواب شوې. کله چې خبرې مو خلاصې شي، دلته ټایپ کړئ."
 }

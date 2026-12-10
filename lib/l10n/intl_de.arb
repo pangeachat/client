@@ -10059,5 +10059,13 @@
     "subscriptionFullPriceFrom": "Voller Preis ({price}) ab {date}",
     "subscriptionFullPriceFromDate": "Voller Preis ab {date}",
     "addACard": "Karte hinzufügen",
-    "fullPriceStruck": "Voller Preis {price}"
+    "fullPriceStruck": "Voller Preis {price}",
+    "goals": "Ziele",
+    "activityQuestions": "Fragen",
+    "goalXpEach": "+{xp} EP pro",
+    "jumpToActivityMedia": "Zum Foto oder Video springen",
+    "allGoalsCompletedHint": "Alle Ziele erreicht. Klicken Sie hier, wenn Sie mit dem Chatten fertig sind.",
+    "allGoalsCompletedHintTouch": "Alle Ziele erreicht. Tippen Sie hier, wenn Sie mit dem Chatten fertig sind.",
+    "allQuestionsAnsweredHint": "Alle Fragen beantwortet. Klicken Sie hier, wenn Sie mit dem Chatten fertig sind.",
+    "allQuestionsAnsweredHintTouch": "Alle Fragen beantwortet. Tippen Sie hier, wenn Sie mit dem Chatten fertig sind."
 }

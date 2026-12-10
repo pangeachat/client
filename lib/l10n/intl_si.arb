@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "{date} සිට සම්පූර්ණ මිල ({price})",
     "subscriptionFullPriceFromDate": "{date} සිට සම්පූර්ණ මිල",
     "addACard": "කාඩ්පතක් එක් කරන්න",
-    "fullPriceStruck": "සම්පූර්ණ මිල {price}"
+    "fullPriceStruck": "සම්පූර්ණ මිල {price}",
+    "goals": "ඉලක්ක",
+    "activityQuestions": "ප්‍රශ්න",
+    "goalXpEach": "එක් එක් සඳහා +{xp} XP",
+    "jumpToActivityMedia": "ඡායාරූපයට හෝ වීඩියෝවට යන්න",
+    "allGoalsCompletedHint": "සියලු ඉලක්ක සම්පූර්ණයි. කතාබස් කිරීම අවසන් වූ විට මෙතන ක්ලික් කරන්න.",
+    "allGoalsCompletedHintTouch": "සියලු ඉලක්ක සම්පූර්ණයි. කතාබස් කිරීම අවසන් වූ විට මෙතන තට්ටු කරන්න.",
+    "allQuestionsAnsweredHint": "සියලු ප්‍රශ්නවලට පිළිතුරු දී ඇත. කතාබස් කිරීම අවසන් වූ විට මෙතන ක්ලික් කරන්න.",
+    "allQuestionsAnsweredHintTouch": "සියලු ප්‍රශ්නවලට පිළිතුරු දී ඇත. කතාබස් කිරීම අවසන් වූ විට මෙතන තට්ටු කරන්න."
 }

@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Нархи пурра ({price}) аз {date}",
     "subscriptionFullPriceFromDate": "Нархи пурра аз {date}",
     "addACard": "Корт илова кунед",
-    "fullPriceStruck": "Нархи пурра {price}"
+    "fullPriceStruck": "Нархи пурра {price}",
+    "goals": "Ҳадафҳо",
+    "activityQuestions": "Саволҳо",
+    "goalXpEach": "+{xp} XP барои ҳар як",
+    "jumpToActivityMedia": "Ба акс ё видео гузаред",
+    "allGoalsCompletedHint": "Ҳамаи ҳадафҳо иҷро шуданд. Вақте ки сӯҳбатро тамом кардед, инҷоро клик кунед.",
+    "allGoalsCompletedHintTouch": "Ҳамаи ҳадафҳо иҷро шуданд. Вақте ки сӯҳбатро тамом кардед, инҷоро ламс кунед.",
+    "allQuestionsAnsweredHint": "Ҳамаи саволҳо ҷавоб дода шуданд. Вақте ки сӯҳбатро тамом кардед, инҷоро клик кунед.",
+    "allQuestionsAnsweredHintTouch": "Ҳамаи саволҳо ҷавоб дода шуданд. Вақте ки сӯҳбатро тамом кардед, инҷоро ламс кунед."
 }

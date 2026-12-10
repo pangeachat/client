@@ -10424,5 +10424,13 @@
     "subscriptionFullPriceFrom": "Plein tarif ({price}) à partir du {date}",
     "subscriptionFullPriceFromDate": "Plein tarif à partir du {date}",
     "addACard": "Ajouter une carte",
-    "fullPriceStruck": "Plein tarif {price}"
+    "fullPriceStruck": "Plein tarif {price}",
+    "goals": "Objectifs",
+    "activityQuestions": "Questions",
+    "goalXpEach": "+{xp} XP chacun",
+    "jumpToActivityMedia": "Aller à la photo ou à la vidéo",
+    "allGoalsCompletedHint": "Tous les objectifs sont atteints. Cliquez ici lorsque vous avez terminé de discuter.",
+    "allGoalsCompletedHintTouch": "Tous les objectifs sont atteints. Appuyez ici lorsque vous avez terminé de discuter.",
+    "allQuestionsAnsweredHint": "Toutes les questions ont été répondues. Cliquez ici lorsque vous avez terminé de discuter.",
+    "allQuestionsAnsweredHintTouch": "Toutes les questions ont été répondues. Appuyez ici lorsque vous avez terminé de discuter."
 }

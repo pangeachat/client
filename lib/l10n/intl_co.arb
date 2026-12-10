@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Prezzu pienu ({price}) da u {date}",
     "subscriptionFullPriceFromDate": "Prezzu pienu da u {date}",
     "addACard": "Aghjunghje una carta",
-    "fullPriceStruck": "Prezzu pienu {price}"
+    "fullPriceStruck": "Prezzu pienu {price}",
+    "goals": "Scopi",
+    "activityQuestions": "Dumande",
+    "goalXpEach": "+{xp} XP ognunu",
+    "jumpToActivityMedia": "Saltà à a foto o à u video",
+    "allGoalsCompletedHint": "Tutti i scopi compii. Cliccate quì quandu avete finitu di chjachjarà.",
+    "allGoalsCompletedHintTouch": "Tutti i scopi compii. Toccate quì quandu avete finitu di chjachjarà.",
+    "allQuestionsAnsweredHint": "Tutte e dumande risposte. Cliccate quì quandu avete finitu di chjachjarà.",
+    "allQuestionsAnsweredHintTouch": "Tutte e dumande risposte. Toccate quì quandu avete finitu di chjachjarà."
 }

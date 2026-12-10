@@ -10160,5 +10160,13 @@
     "subscriptionFullPriceFrom": "قیمت کامل ({price}) از {date}",
     "subscriptionFullPriceFromDate": "قیمت کامل از {date}",
     "addACard": "افزودن کارت",
-    "fullPriceStruck": "قیمت کامل {price}"
+    "fullPriceStruck": "قیمت کامل {price}",
+    "goals": "اهداف",
+    "activityQuestions": "سوالات",
+    "goalXpEach": "+{xp} امتیاز تجربه برای هر کدام",
+    "jumpToActivityMedia": "رفتن به عکس یا ویدیو",
+    "allGoalsCompletedHint": "همه اهداف تکمیل شد. وقتی چتتان تمام شد، اینجا کلیک کنید.",
+    "allGoalsCompletedHintTouch": "همه اهداف تکمیل شد. وقتی چتتان تمام شد، اینجا ضربه بزنید.",
+    "allQuestionsAnsweredHint": "همه سوالات پاسخ داده شد. وقتی چتتان تمام شد، اینجا کلیک کنید.",
+    "allQuestionsAnsweredHintTouch": "همه سوالات پاسخ داده شد. وقتی چتتان تمام شد، اینجا ضربه بزنید."
 }

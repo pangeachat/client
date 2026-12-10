@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Fullt verð ({price}) frá {date}",
     "subscriptionFullPriceFromDate": "Fullt verð frá {date}",
     "addACard": "Bæta við korti",
-    "fullPriceStruck": "Fullt verð {price}"
+    "fullPriceStruck": "Fullt verð {price}",
+    "goals": "Markmið",
+    "activityQuestions": "Spurningar",
+    "goalXpEach": "+{xp} XP hvert",
+    "jumpToActivityMedia": "Fara á myndina eða myndbandið",
+    "allGoalsCompletedHint": "Öllum markmiðum lokið. Smelltu hér þegar þú ert búinn að spjalla.",
+    "allGoalsCompletedHintTouch": "Öllum markmiðum lokið. Bankaðu hér þegar þú ert búinn að spjalla.",
+    "allQuestionsAnsweredHint": "Öllum spurningum svarað. Smelltu hér þegar þú ert búinn að spjalla.",
+    "allQuestionsAnsweredHintTouch": "Öllum spurningum svarað. Bankaðu hér þegar þú ert búinn að spjalla."
 }

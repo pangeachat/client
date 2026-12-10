@@ -10850,5 +10850,13 @@
     "subscriptionFullPriceFrom": "Visa kaina ({price}) nuo {date}",
     "subscriptionFullPriceFromDate": "Visa kaina nuo {date}",
     "addACard": "Pridėti kortelę",
-    "fullPriceStruck": "Visa kaina {price}"
+    "fullPriceStruck": "Visa kaina {price}",
+    "goals": "Tikslai",
+    "activityQuestions": "Klausimai",
+    "goalXpEach": "+{xp} XP už kiekvieną",
+    "jumpToActivityMedia": "Pereiti prie nuotraukos ar vaizdo įrašo",
+    "allGoalsCompletedHint": "Visi tikslai pasiekti. Spustelėkite čia, kai baigsite pokalbį.",
+    "allGoalsCompletedHintTouch": "Visi tikslai pasiekti. Bakstelėkite čia, kai baigsite pokalbį.",
+    "allQuestionsAnsweredHint": "Į visus klausimus atsakyta. Spustelėkite čia, kai baigsite pokalbį.",
+    "allQuestionsAnsweredHintTouch": "Į visus klausimus atsakyta. Bakstelėkite čia, kai baigsite pokalbį."
 }

@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "{date} баштап толук баасы ({price})",
     "subscriptionFullPriceFromDate": "{date} баштап толук баасы",
     "addACard": "Карта кошуу",
-    "fullPriceStruck": "Толук баасы {price}"
+    "fullPriceStruck": "Толук баасы {price}",
+    "goals": "Максаттар",
+    "activityQuestions": "Суроолор",
+    "goalXpEach": "Ар бири +{xp} XP",
+    "jumpToActivityMedia": "Сүрөткө же видеого өтүү",
+    "allGoalsCompletedHint": "Бардык максаттар аткарылды. Чатты бүтүргөндө бул жерди басыңыз.",
+    "allGoalsCompletedHintTouch": "Бардык максаттар аткарылды. Чатты бүтүргөндө бул жерди таптаңыз.",
+    "allQuestionsAnsweredHint": "Бардык суроолорго жооп берилди. Чатты бүтүргөндө бул жерди басыңыз.",
+    "allQuestionsAnsweredHintTouch": "Бардык суроолорго жооп берилди. Чатты бүтүргөндө бул жерди таптаңыз."
 }

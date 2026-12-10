@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "{date} دىن باشلاپ تولۇق باھا ({price})",
     "subscriptionFullPriceFromDate": "{date} دىن باشلاپ تولۇق باھا",
     "addACard": "كارتىنى قوشۇش",
-    "fullPriceStruck": "تولۇق باھا {price}"
+    "fullPriceStruck": "تولۇق باھا {price}",
+    "goals": "نىشانلار",
+    "activityQuestions": "سوئاللار",
+    "goalXpEach": "ھەر بىرىگە +{xp} تەجرىبە",
+    "jumpToActivityMedia": "رەسىم ياكى سىنغا سەكرەش",
+    "allGoalsCompletedHint": "بارلىق نىشانلار تاماملىنىپ بولدى. پاراڭلىشىپ بولغاندا بۇ يەرنى چېكىڭ.",
+    "allGoalsCompletedHintTouch": "بارلىق نىشانلار تاماملىنىپ بولدى. پاراڭلىشىپ بولغاندا بۇ يەرنى بېسىڭ.",
+    "allQuestionsAnsweredHint": "بارلىق سوئاللارغا جاۋاب بېرىلدى. پاراڭلىشىپ بولغاندا بۇ يەرنى چېكىڭ.",
+    "allQuestionsAnsweredHintTouch": "بارلىق سوئاللارغا جاۋاب بېرىلدى. پاراڭلىشىپ بولغاندا بۇ يەرنى بېسىڭ."
 }

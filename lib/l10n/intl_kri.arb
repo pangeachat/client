@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Ful pres ({price}) stat frɔm {date}",
     "subscriptionFullPriceFromDate": "Ful pres frɔm {date}",
     "addACard": "Ad wan kat",
-    "fullPriceStruck": "Ful pres {price}"
+    "fullPriceStruck": "Ful pres {price}",
+    "goals": "Gols",
+    "activityQuestions": "Kwɛstyɔn dɛn",
+    "goalXpEach": "+{xp} XP ɛni wan",
+    "jumpToActivityMedia": "Go na di foto ɔ vidio",
+    "allGoalsCompletedHint": "Yu dɔn du ɔl di gols dɛn. Klik ya we yu dɔn chat.",
+    "allGoalsCompletedHintTouch": "Yu dɔn du ɔl di gols dɛn. Tap ya we yu dɔn chat.",
+    "allQuestionsAnsweredHint": "Yu dɔn ansa ɔl di kwɛstyɔn dɛn. Klik ya we yu dɔn chat.",
+    "allQuestionsAnsweredHintTouch": "Yu dɔn ansa ɔl di kwɛstyɔn dɛn. Tap ya we yu dɔn chat."
 }

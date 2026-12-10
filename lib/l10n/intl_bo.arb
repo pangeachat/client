@@ -9684,5 +9684,13 @@
     "subscriptionFullPriceFrom": "{date}ནས་རིན་གོང་ཆ་ཚང་({price})",
     "subscriptionFullPriceFromDate": "{date}ནས་རིན་གོང་ཆ་ཚང་",
     "addACard": "ཁ་པར་ཨང་གྲངས་འགོད་པ།",
-    "fullPriceStruck": "རིན་གོང་ཆ་ཚང་ {price}"
+    "fullPriceStruck": "རིན་གོང་ཆ་ཚང་ {price}",
+    "goals": "དམིགས་ཡུལ།",
+    "activityQuestions": "དྲི་བ།",
+    "goalXpEach": "+{xp} ཉམས་མྱོང་རེ་རེ།",
+    "jumpToActivityMedia": "པར་རིས་སམ་བརྙན་ཐུང་ལ་མཆོངས་།",
+    "allGoalsCompletedHint": "དམིགས་ཡུལ་ཚང་མ་ལེགས་འགྲུབ་བྱུང་། ཁ་བརྡ་ཚར་དུས་འདིར་མནོན།",
+    "allGoalsCompletedHintTouch": "དམིགས་ཡུལ་ཚང་མ་ལེགས་འགྲུབ་བྱུང་། ཁ་བརྡ་ཚར་དུས་འདིར་རེག",
+    "allQuestionsAnsweredHint": "དྲི་བ་ཚང་མར་ལན་བཏབ། ཁ་བརྡ་ཚར་དུས་འདིར་མནོན།",
+    "allQuestionsAnsweredHintTouch": "དྲི་བ་ཚང་མར་ལན་བཏབ། ཁ་བརྡ་ཚར་དུས་འདིར་རེག"
 }

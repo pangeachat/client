@@ -10072,5 +10072,13 @@
     "subscriptionFullPriceFrom": "Повна ціна ({price}) з {date}",
     "subscriptionFullPriceFromDate": "Повна ціна з {date}",
     "addACard": "Додати картку",
-    "fullPriceStruck": "Повна ціна {price}"
+    "fullPriceStruck": "Повна ціна {price}",
+    "goals": "Цілі",
+    "activityQuestions": "Запитання",
+    "goalXpEach": "+{xp} XP за кожне",
+    "jumpToActivityMedia": "Перейти до фото чи відео",
+    "allGoalsCompletedHint": "Усі цілі досягнуто. Натисніть тут, коли закінчите спілкування.",
+    "allGoalsCompletedHintTouch": "Усі цілі досягнуто. Торкніться тут, коли закінчите спілкування.",
+    "allQuestionsAnsweredHint": "На всі запитання дано відповіді. Натисніть тут, коли закінчите спілкування.",
+    "allQuestionsAnsweredHintTouch": "На всі запитання дано відповіді. Торкніться тут, коли закінчите спілкування."
 }

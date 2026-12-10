@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Rega lengkap ({price}) wiwit {date}",
     "subscriptionFullPriceFromDate": "Rega lengkap wiwit {date}",
     "addACard": "Tambah kertu",
-    "fullPriceStruck": "Rega lengkap {price}"
+    "fullPriceStruck": "Rega lengkap {price}",
+    "goals": "Tujuan",
+    "activityQuestions": "Pitakonan",
+    "goalXpEach": "+{xp} XP saben",
+    "jumpToActivityMedia": "Langsung menyang foto utawa video",
+    "allGoalsCompletedHint": "Kabeh tujuan wis rampung. Klik ing kene yen sampeyan wis rampung ngobrol.",
+    "allGoalsCompletedHintTouch": "Kabeh tujuan wis rampung. Tutul ing kene yen sampeyan wis rampung ngobrol.",
+    "allQuestionsAnsweredHint": "Kabeh pitakonan wis dijawab. Klik ing kene yen sampeyan wis rampung ngobrol.",
+    "allQuestionsAnsweredHintTouch": "Kabeh pitakonan wis dijawab. Tutul ing kene yen sampeyan wis rampung ngobrol."
 }

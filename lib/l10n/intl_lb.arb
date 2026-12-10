@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Volle Präis ({price}) vum {date} un",
     "subscriptionFullPriceFromDate": "Volle Präis vum {date} un",
     "addACard": "Kaart derbäisetzen",
-    "fullPriceStruck": "Volle Präis {price}"
+    "fullPriceStruck": "Volle Präis {price}",
+    "goals": "Ziler",
+    "activityQuestions": "Froen",
+    "goalXpEach": "+{xp} XP all Kéier",
+    "jumpToActivityMedia": "Op d'Foto oder de Video sprangen",
+    "allGoalsCompletedHint": "All Ziler erreecht. Klickt hei wann Dir fäerdeg sidd mam Chatten.",
+    "allGoalsCompletedHintTouch": "All Ziler erreecht. Tippt hei wann Dir fäerdeg sidd mam Chatten.",
+    "allQuestionsAnsweredHint": "All Froe beäntwert. Klickt hei wann Dir fäerdeg sidd mam Chatten.",
+    "allQuestionsAnsweredHintTouch": "All Froe beäntwert. Tippt hei wann Dir fäerdeg sidd mam Chatten."
 }

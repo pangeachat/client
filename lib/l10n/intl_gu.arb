@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "{date} થી સંપૂર્ણ કિંમત ({price})",
     "subscriptionFullPriceFromDate": "{date} થી સંપૂર્ણ કિંમત",
     "addACard": "કાર્ડ ઉમેરો",
-    "fullPriceStruck": "સંપૂર્ણ કિંમત {price}"
+    "fullPriceStruck": "સંપૂર્ણ કિંમત {price}",
+    "goals": "લક્ષ્યો",
+    "activityQuestions": "પ્રશ્નો",
+    "goalXpEach": "દરેક +{xp} XP",
+    "jumpToActivityMedia": "ફોટો અથવા વિડિઓ પર જાઓ",
+    "allGoalsCompletedHint": "બધા લક્ષ્યો પૂર્ણ થયા. જ્યારે તમારી ચેટિંગ પૂર્ણ થાય ત્યારે અહીં ક્લિક કરો.",
+    "allGoalsCompletedHintTouch": "બધા લક્ષ્યો પૂર્ણ થયા. જ્યારે તમારી ચેટિંગ પૂર્ણ થાય ત્યારે અહીં ટેપ કરો.",
+    "allQuestionsAnsweredHint": "બધા પ્રશ્નોના જવાબ અપાઈ ગયા. જ્યારે તમારી ચેટિંગ પૂર્ણ થાય ત્યારે અહીં ક્લિક કરો.",
+    "allQuestionsAnsweredHintTouch": "બધા પ્રશ્નોના જવાબ અપાઈ ગયા. જ્યારે તમારી ચેટિંગ પૂર્ણ થાય ત્યારે અહીં ટેપ કરો."
 }

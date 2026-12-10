@@ -10701,5 +10701,13 @@
     "subscriptionFullPriceFrom": "{date} से पूरी कीमत ({price})",
     "subscriptionFullPriceFromDate": "{date} से पूरी कीमत",
     "addACard": "एक कार्ड जोड़ें",
-    "fullPriceStruck": "पूरी कीमत {price}"
+    "fullPriceStruck": "पूरी कीमत {price}",
+    "goals": "लक्ष्य",
+    "activityQuestions": "प्रश्न",
+    "goalXpEach": "प्रत्येक के लिए +{xp} XP",
+    "jumpToActivityMedia": "फ़ोटो या वीडियो पर जाएँ",
+    "allGoalsCompletedHint": "सभी लक्ष्य पूरे हो गए हैं। चैट समाप्त होने पर यहां क्लिक करें।",
+    "allGoalsCompletedHintTouch": "सभी लक्ष्य पूरे हो गए हैं। चैट समाप्त होने पर यहां टैप करें।",
+    "allQuestionsAnsweredHint": "सभी प्रश्नों के उत्तर दे दिए गए हैं। चैट समाप्त होने पर यहां क्लिक करें।",
+    "allQuestionsAnsweredHintTouch": "सभी प्रश्नों के उत्तर दे दिए गए हैं। चैट समाप्त होने पर यहां टैप करें।"
 }

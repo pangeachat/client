@@ -10989,5 +10989,13 @@
     "subscriptionFullPriceFrom": "Fuld pris ({price}) fra {date}",
     "subscriptionFullPriceFromDate": "Fuld pris fra {date}",
     "addACard": "Tilføj et kort",
-    "fullPriceStruck": "Fuld pris {price}"
+    "fullPriceStruck": "Fuld pris {price}",
+    "goals": "Mål",
+    "activityQuestions": "Spørgsmål",
+    "goalXpEach": "+{xp} XP hver",
+    "jumpToActivityMedia": "Gå til foto eller video",
+    "allGoalsCompletedHint": "Alle mål er nået. Klik her, når du er færdig med at chatte.",
+    "allGoalsCompletedHintTouch": "Alle mål er nået. Tryk her, når du er færdig med at chatte.",
+    "allQuestionsAnsweredHint": "Alle spørgsmål er besvaret. Klik her, når du er færdig med at chatte.",
+    "allQuestionsAnsweredHintTouch": "Alle spørgsmål er besvaret. Tryk her, når du er færdig med at chatte."
 }

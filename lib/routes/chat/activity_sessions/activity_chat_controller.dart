@@ -60,6 +60,9 @@ class ActivityChatController {
   final ValueNotifier<ActivityRoleModel?> highlightedRole = ValueNotifier(null);
   final ValueNotifier<bool> showInstructions = ValueNotifier(false);
   final ValueNotifier<bool> showActivityDropdown = ValueNotifier(false);
+
+  /// Whether the goal band shows a long current goal in full.
+  final ValueNotifier<bool> goalTextExpanded = ValueNotifier(false);
   final ValueNotifier<bool> confettiNotifier = ValueNotifier(false);
   final ActivityMediaVisibility mediaVisibility = ActivityMediaVisibility();
 
@@ -102,6 +105,7 @@ class ActivityChatController {
     highlightedRole.dispose();
     showInstructions.dispose();
     showActivityDropdown.dispose();
+    goalTextExpanded.dispose();
     confettiNotifier.dispose();
     mediaVisibility.dispose();
     _summaryLoadingTimer?.cancel();

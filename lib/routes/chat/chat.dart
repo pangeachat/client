@@ -53,6 +53,7 @@ import 'package:fluffychat/features/overlay/overlay_display_details.dart';
 import 'package:fluffychat/features/overlay/overlay_position.dart';
 import 'package:fluffychat/features/overlay/transparent_backdrop.dart';
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
+import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/subscription/widgets/paywall_card.dart';
 import 'package:fluffychat/features/tutorials/chat_tutorial_trigger.dart';
 import 'package:fluffychat/features/tutorials/tutorial_constants.dart';
@@ -75,9 +76,12 @@ import 'package:fluffychat/pangea/spaces/load_participants_builder.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_background.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_extension.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/goal_earning_message.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/goal_header_session_xp.dart';
 import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 import 'package:fluffychat/routes/chat/chat_view.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_star_animation.dart';
+import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_output.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/suggestion_card.dart';
 import 'package:fluffychat/routes/chat/choreographer/assistance_state_enum.dart';
@@ -112,6 +116,7 @@ import 'package:fluffychat/routes/chat/events/text_to_speech/message_read_aloud_
 import 'package:fluffychat/routes/chat/events/token_info_feedback/show_token_feedback_dialog.dart';
 import 'package:fluffychat/routes/chat/events/token_info_feedback/token_info_feedback_request.dart';
 import 'package:fluffychat/routes/chat/events/tokens/tokens_util.dart';
+import 'package:fluffychat/routes/chat/gain_points_animation.dart';
 import 'package:fluffychat/routes/chat/growth_animation.dart';
 import 'package:fluffychat/routes/chat/message_analytics_feedback.dart';
 import 'package:fluffychat/routes/chat/recording_view_model.dart';
@@ -897,6 +902,53 @@ class ChatController extends State<ChatPageWithRoom>
     activeGoalNotifier.value = room.currentGoal;
   }
 
+  /// What the goals paid bursts on the learner's own message that earned
+  /// them, rather than under the diamond (#9929). With no such message in
+  /// view (a goal awarded at the summary or during a call, or judged on
+  /// someone else's message) there is no burst: the diamond and the session
+  /// XP still show it.
+  void _burstGoalXp(Set<ActivityRoleGoal> goals) {
+    final awardKey = room.ownAwardKey;
+    final events = timeline?.events;
+    if (awardKey == null || events == null) return;
+    if (!GoalHeaderSessionXp.shows(room)) return;
+
+    final latestOutputEvent = events.firstWhereOrNull(
+      (e) => e.type == PangeaEventTypes.orchestratorOutput,
+    );
+    OrchestratorOutput? latestOutput;
+    if (latestOutputEvent != null) {
+      try {
+        latestOutput = OrchestratorOutput.fromJson(latestOutputEvent.content);
+      } catch (e, s) {
+        ErrorHandler.logError(e: e, s: s, data: latestOutputEvent.content);
+      }
+    }
+
+    final eventId = goalEarningEventId(
+      goals: goals,
+      awardKey: awardKey,
+      awarded: room.orchestratorAwardedGoals,
+      latestOutput: latestOutput,
+    );
+    final earningMessage = eventId == null
+        ? null
+        : events.firstWhereOrNull((e) => e.eventId == eventId);
+    if (earningMessage == null ||
+        earningMessage.senderId != room.client.userID ||
+        earningMessage.type != EventTypes.Message) {
+      return;
+    }
+    // Its own overlay, since the message's analytics burst is usually still
+    // up on the same anchor. The burst caps its particles below one goal's
+    // XP, so several goals at once look the same as one.
+    PointsGainedAnimation.show(
+      earningMessage.eventId,
+      kGoalXp,
+      tag: 'goal_points',
+    );
+  }
+
   Future<void> _goalCompletionListener(Set<ActivityRoleGoal> goals) async {
     if (goals.isEmpty) return;
 
@@ -907,6 +959,8 @@ class ChatController extends State<ChatPageWithRoom>
       activeGoalNotifier.value = room.currentGoal;
       return;
     }
+
+    _burstGoalXp(goals);
 
     final completer = Completer();
     GoalStarAnimation.show(
@@ -1073,6 +1127,10 @@ class ChatController extends State<ChatPageWithRoom>
     activityController.confettiNotifier.addListener(_activityConfettiListener);
 
     activeGoalNotifier = ValueNotifier(room.currentGoal);
+    // A new current goal starts cut short again in the goal band.
+    activeGoalNotifier.addListener(
+      () => activityController.goalTextExpanded.value = false,
+    );
 
     // Re-fetch the localized activity plan once on session open. The plan cache
     // keys on the canonical version, which a re-translation does NOT bump, so a
@@ -2529,6 +2587,14 @@ class ChatController extends State<ChatPageWithRoom>
     // });
     // Pangea#
     inputFocus.requestFocus();
+  }
+
+  /// Scrolls up to the activity's photo or video, which sits with the plan
+  /// at the top of the chat (#9929).
+  void jumpToActivityMedia() {
+    activityController.setShowDropdown(false);
+    final plan = room.getState(PangeaEventTypes.activityPlan);
+    if (plan is Event) scrollToEventId(plan.eventId, highlightEvent: false);
   }
 
   // #Pangea

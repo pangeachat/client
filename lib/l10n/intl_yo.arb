@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Iye owo kikun ({price}) lati {date}",
     "subscriptionFullPriceFromDate": "Iye owo kikun lati {date}",
     "addACard": "Fi kaadi kun",
-    "fullPriceStruck": "Iye owo kikun {price}"
+    "fullPriceStruck": "Iye owo kikun {price}",
+    "goals": "Àwọn Àfojúsùn",
+    "activityQuestions": "Àwọn Ìbéèrè",
+    "goalXpEach": "+{xp} XP ọkọ̀ọ̀kan",
+    "jumpToActivityMedia": "Fò lọ sí fọ́tò tàbí fídíò",
+    "allGoalsCompletedHint": "Gbogbo àwọn àfojúsùn ti parí. Tẹ níbí nígbàtí o bá parí ìjíròrò.",
+    "allGoalsCompletedHintTouch": "Gbogbo àwọn àfojúsùn ti parí. Fọwọ́ tẹ̀ níbí nígbàtí o bá parí ìjíròrò.",
+    "allQuestionsAnsweredHint": "Gbogbo àwọn ìbéèrè ti dáhùn. Tẹ níbí nígbàtí o bá parí ìjíròrò.",
+    "allQuestionsAnsweredHintTouch": "Gbogbo àwọn ìbéèrè ti dáhùn. Fọwọ́ tẹ̀ níbí nígbàtí o bá parí ìjíròrò."
 }

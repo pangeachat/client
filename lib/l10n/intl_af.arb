@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Volle prys ({price}) vanaf {date}",
     "subscriptionFullPriceFromDate": "Volle prys vanaf {date}",
     "addACard": "Voeg 'n kaart by",
-    "fullPriceStruck": "Volle prys {price}"
+    "fullPriceStruck": "Volle prys {price}",
+    "goals": "Doelwitte",
+    "activityQuestions": "Vrae",
+    "goalXpEach": "+{xp} XP elk",
+    "jumpToActivityMedia": "Gaan na die foto of video",
+    "allGoalsCompletedHint": "Alle doelwitte voltooi. Klik hier wanneer jy klaar geklets het.",
+    "allGoalsCompletedHintTouch": "Alle doelwitte voltooi. Tik hier wanneer jy klaar geklets het.",
+    "allQuestionsAnsweredHint": "Alle vrae beantwoord. Klik hier wanneer jy klaar geklets het.",
+    "allQuestionsAnsweredHintTouch": "Alle vrae beantwoord. Tik hier wanneer jy klaar geklets het."
 }

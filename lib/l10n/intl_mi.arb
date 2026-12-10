@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Utu katoa ({price}) mai i te {date}",
     "subscriptionFullPriceFromDate": "Utu katoa mai i te {date}",
     "addACard": "Tāpiri kāri",
-    "fullPriceStruck": "Utu katoa {price}"
+    "fullPriceStruck": "Utu katoa {price}",
+    "goals": "Ngā Whāinga",
+    "activityQuestions": "Ngā Pātai",
+    "goalXpEach": "+{xp} XP ia ia",
+    "jumpToActivityMedia": "Peke ki te whakaahua, ataata rānei",
+    "allGoalsCompletedHint": "Kua oti katoa ngā whāinga. Pāwhiri ki konei ina oti i a koe te kōrero.",
+    "allGoalsCompletedHintTouch": "Kua oti katoa ngā whāinga. Paoa ki konei ina oti i a koe te kōrero.",
+    "allQuestionsAnsweredHint": "Kua whakautua katoatia ngā pātai. Pāwhiri ki konei ina oti i a koe te kōrero.",
+    "allQuestionsAnsweredHintTouch": "Kua whakautua katoatia ngā pātai. Paoa ki konei ina oti i a koe te kōrero."
 }

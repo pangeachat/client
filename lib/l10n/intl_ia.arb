@@ -11005,5 +11005,13 @@
     "subscriptionFullPriceFrom": "Precio plen ({price}) desde {date}",
     "subscriptionFullPriceFromDate": "Precio plen desde {date}",
     "addACard": "Adder un carta",
-    "fullPriceStruck": "Precio plen {price}"
+    "fullPriceStruck": "Precio plen {price}",
+    "goals": "Objectivos",
+    "activityQuestions": "Questiones",
+    "goalXpEach": "+{xp} XP cata un",
+    "jumpToActivityMedia": "Saltar al photo o video",
+    "allGoalsCompletedHint": "Tote le objectivos complite. Clicca hic quando tu ha finite de chatear.",
+    "allGoalsCompletedHintTouch": "Tote le objectivos complite. Tappa hic quando tu ha finite de chatear.",
+    "allQuestionsAnsweredHint": "Tote le questiones respondite. Clicca hic quando tu ha finite de chatear.",
+    "allQuestionsAnsweredHintTouch": "Tote le questiones respondite. Tappa hic quando tu ha finite de chatear."
 }

@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "نرخی تەواو ({price}) لە {date}",
     "subscriptionFullPriceFromDate": "نرخی تەواو لە {date}",
     "addACard": "کارتێک زیاد بکە",
-    "fullPriceStruck": "نرخی تەواو {price}"
+    "fullPriceStruck": "نرخی تەواو {price}",
+    "goals": "ئامانجەکان",
+    "activityQuestions": "پرسیارەکان",
+    "goalXpEach": "+{xp} خاڵی ئەزموون بۆ هەر یەکێک",
+    "jumpToActivityMedia": "بازدان بۆ وێنە یان ڤیدیۆ",
+    "allGoalsCompletedHint": "هەموو ئامانجەکان تەواو بوون. لێرە کلیک بکە کاتێک قسەکردنت تەواو بوو.",
+    "allGoalsCompletedHintTouch": "هەموو ئامانجەکان تەواو بوون. لێرە دەست لێبدە کاتێک قسەکردنت تەواو بوو.",
+    "allQuestionsAnsweredHint": "هەموو پرسیارەکان وەڵام درانەوە. لێرە کلیک بکە کاتێک قسەکردنت تەواو بوو.",
+    "allQuestionsAnsweredHintTouch": "هەموو پرسیارەکان وەڵام درانەوە. لێرە دەست لێبدە کاتێک قسەکردنت تەواو بوو."
 }

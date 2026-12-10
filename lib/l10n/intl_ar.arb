@@ -10375,5 +10375,13 @@
     "subscriptionFullPriceFrom": "السعر الكامل ({price}) اعتبارًا من {date}",
     "subscriptionFullPriceFromDate": "السعر الكامل اعتبارًا من {date}",
     "addACard": "إضافة بطاقة",
-    "fullPriceStruck": "السعر الكامل {price}"
+    "fullPriceStruck": "السعر الكامل {price}",
+    "goals": "الأهداف",
+    "activityQuestions": "الأسئلة",
+    "goalXpEach": "+{xp} نقطة خبرة لكل منها",
+    "jumpToActivityMedia": "الانتقال إلى الصورة أو الفيديو",
+    "allGoalsCompletedHint": "تم إكمال جميع الأهداف. انقر هنا عند الانتهاء من الدردشة.",
+    "allGoalsCompletedHintTouch": "تم إكمال جميع الأهداف. اضغط هنا عند الانتهاء من الدردشة.",
+    "allQuestionsAnsweredHint": "تمت الإجابة على جميع الأسئلة. انقر هنا عند الانتهاء من الدردشة.",
+    "allQuestionsAnsweredHintTouch": "تمت الإجابة على جميع الأسئلة. اضغط هنا عند الانتهاء من الدردشة."
 }

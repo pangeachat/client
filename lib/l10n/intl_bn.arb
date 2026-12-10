@@ -10697,5 +10697,13 @@
     "subscriptionFullPriceFrom": "{date} থেকে সম্পূর্ণ মূল্য ({price})",
     "subscriptionFullPriceFromDate": "{date} থেকে সম্পূর্ণ মূল্য",
     "addACard": "একটি কার্ড যোগ করুন",
-    "fullPriceStruck": "সম্পূর্ণ মূল্য {price}"
+    "fullPriceStruck": "সম্পূর্ণ মূল্য {price}",
+    "goals": "লক্ষ্য",
+    "activityQuestions": "প্রশ্নাবলী",
+    "goalXpEach": "প্রতিটিতে +{xp} XP",
+    "jumpToActivityMedia": "ছবি বা ভিডিওতে যান",
+    "allGoalsCompletedHint": "সব লক্ষ্য সম্পন্ন হয়েছে। চ্যাটিং শেষ হলে এখানে ক্লিক করুন।",
+    "allGoalsCompletedHintTouch": "সব লক্ষ্য সম্পন্ন হয়েছে। চ্যাটিং শেষ হলে এখানে ট্যাপ করুন।",
+    "allQuestionsAnsweredHint": "সব প্রশ্নের উত্তর দেওয়া হয়েছে। চ্যাটিং শেষ হলে এখানে ক্লিক করুন।",
+    "allQuestionsAnsweredHintTouch": "সব প্রশ্নের উত্তর দেওয়া হয়েছে। চ্যাটিং শেষ হলে এখানে ট্যাপ করুন।"
 }

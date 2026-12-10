@@ -10838,5 +10838,13 @@
     "subscriptionFullPriceFrom": "{date}から通常料金（{price}）",
     "subscriptionFullPriceFromDate": "{date}から通常料金",
     "addACard": "カードを追加",
-    "fullPriceStruck": "通常料金 {price}"
+    "fullPriceStruck": "通常料金 {price}",
+    "goals": "目標",
+    "activityQuestions": "質問",
+    "goalXpEach": "+{xp} XP",
+    "jumpToActivityMedia": "写真または動画に移動",
+    "allGoalsCompletedHint": "すべての目標を達成しました。チャットが終了したらここをクリックしてください。",
+    "allGoalsCompletedHintTouch": "すべての目標を達成しました。チャットが終了したらここをタップしてください。",
+    "allQuestionsAnsweredHint": "すべての質問に回答しました。チャットが終了したらここをクリックしてください。",
+    "allQuestionsAnsweredHintTouch": "すべての質問に回答しました。チャットが終了したらここをタップしてください。"
 }

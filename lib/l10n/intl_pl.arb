@@ -10157,5 +10157,13 @@
     "subscriptionFullPriceFrom": "Pełna cena ({price}) od {date}",
     "subscriptionFullPriceFromDate": "Pełna cena od {date}",
     "addACard": "Dodaj kartę",
-    "fullPriceStruck": "Pełna cena {price}"
+    "fullPriceStruck": "Pełna cena {price}",
+    "goals": "Cele",
+    "activityQuestions": "Pytania",
+    "goalXpEach": "+{xp} PD za każdy",
+    "jumpToActivityMedia": "Przejdź do zdjęcia lub wideo",
+    "allGoalsCompletedHint": "Wszystkie cele osiągnięte. Kliknij tutaj, gdy skończysz czatować.",
+    "allGoalsCompletedHintTouch": "Wszystkie cele osiągnięte. Dotknij tutaj, gdy skończysz czatować.",
+    "allQuestionsAnsweredHint": "Wszystkie pytania odpowiedziane. Kliknij tutaj, gdy skończysz czatować.",
+    "allQuestionsAnsweredHintTouch": "Wszystkie pytania odpowiedziane. Dotknij tutaj, gdy skończysz czatować."
 }

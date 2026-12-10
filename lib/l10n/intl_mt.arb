@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Prezz sħiħ ({price}) minn {date}",
     "subscriptionFullPriceFromDate": "Prezz sħiħ minn {date}",
     "addACard": "Żid karta",
-    "fullPriceStruck": "Prezz sħiħ {price}"
+    "fullPriceStruck": "Prezz sħiħ {price}",
+    "goals": "Għanijiet",
+    "activityQuestions": "Mistoqsijiet",
+    "goalXpEach": "+{xp} XP kull wieħed",
+    "jumpToActivityMedia": "Aqbeż għar-ritratt jew vidjo",
+    "allGoalsCompletedHint": "L-għanijiet kollha tlestew. Ikklikkja hawn meta tispiċċa tiċċettja.",
+    "allGoalsCompletedHintTouch": "L-għanijiet kollha tlestew. Taptap hawn meta tispiċċa tiċċettja.",
+    "allQuestionsAnsweredHint": "Il-mistoqsijiet kollha mwieġba. Ikklikkja hawn meta tispiċċa tiċċettja.",
+    "allQuestionsAnsweredHintTouch": "Il-mistoqsijiet kollha mwieġba. Taptap hawn meta tispiċċa tiċċettja."
 }

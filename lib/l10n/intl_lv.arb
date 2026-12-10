@@ -10072,5 +10072,13 @@
     "subscriptionFullPriceFrom": "Pilna cena ({price}) no {date}",
     "subscriptionFullPriceFromDate": "Pilna cena no {date}",
     "addACard": "Pievienot karti",
-    "fullPriceStruck": "Pilna cena {price}"
+    "fullPriceStruck": "Pilna cena {price}",
+    "goals": "Mērķi",
+    "activityQuestions": "Jautājumi",
+    "goalXpEach": "+{xp} XP par katru",
+    "jumpToActivityMedia": "Pāriet uz fotoattēlu vai video",
+    "allGoalsCompletedHint": "Visi mērķi izpildīti. Noklikšķiniet šeit, kad esat beidzis tērzēšanu.",
+    "allGoalsCompletedHintTouch": "Visi mērķi izpildīti. Pieskarieties šeit, kad esat beidzis tērzēšanu.",
+    "allQuestionsAnsweredHint": "Visi jautājumi atbildēti. Noklikšķiniet šeit, kad esat beidzis tērzēšanu.",
+    "allQuestionsAnsweredHintTouch": "Visi jautājumi atbildēti. Pieskarieties šeit, kad esat beidzis tērzēšanu."
 }

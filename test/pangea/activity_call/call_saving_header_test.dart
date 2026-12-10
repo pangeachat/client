@@ -138,7 +138,8 @@ void main() {
     );
     await tester.pump();
     expect(find.text(l10n.completeActivityButton), findsNothing);
-    expect(find.text(l10n.activityCallSaving), findsOneWidget);
+    // The goal band, not the list, says the call is being saved (#9929):
+    // activity_goal_band_test.dart.
 
     // The finish lands: the seat is finished.
     room.setState(

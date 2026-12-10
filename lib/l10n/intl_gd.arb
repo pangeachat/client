@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "Làn phrìs ({price}) bho {date}",
     "subscriptionFullPriceFromDate": "Làn phrìs bho {date}",
     "addACard": "Cuir cairt ris",
-    "fullPriceStruck": "Làn phrìs {price}"
+    "fullPriceStruck": "Làn phrìs {price}",
+    "goals": "Amasan",
+    "activityQuestions": "Ceistean",
+    "goalXpEach": "+{xp} XP gach fear",
+    "jumpToActivityMedia": "Leum chun an deilbh no a’ bhidio",
+    "allGoalsCompletedHint": "Na h-amasan uile deiseil. Briog an-seo nuair a bhios tu deiseil a’ còmhradh.",
+    "allGoalsCompletedHintTouch": "Na h-amasan uile deiseil. Tap an-seo nuair a bhios tu deiseil a’ còmhradh.",
+    "allQuestionsAnsweredHint": "Na ceistean uile freagairte. Briog an-seo nuair a bhios tu deiseil a’ còmhradh.",
+    "allQuestionsAnsweredHintTouch": "Na ceistean uile freagairte. Tap an-seo nuair a bhios tu deiseil a’ còmhradh."
 }

@@ -378,11 +378,10 @@ class _DiscussionJoinCtaState extends State<DiscussionJoinCta>
       );
     }
     final students = _preview?.students;
-    final status = students == null
-        ? null
-        : students > 0
+    // An empty room says nothing above the button: the button alone invites.
+    final status = students != null && students > 0
         ? l10n.discussionClassmatesInRoom(students)
-        : l10n.discussionStartIt;
+        : null;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,

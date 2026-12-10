@@ -2613,5 +2613,13 @@
     "subscriptionFullPriceFrom": "פֿולע פּרייז ({price}) פֿון {date}",
     "subscriptionFullPriceFromDate": "פֿולע פּרייז פֿון {date}",
     "addACard": "לייג צו אַ קאַרטל",
-    "fullPriceStruck": "פֿולע פּרייז {price}"
+    "fullPriceStruck": "פֿולע פּרייז {price}",
+    "goals": "צילן",
+    "activityQuestions": "פֿראַגן",
+    "goalXpEach": "+{xp} עקספּ יעדער",
+    "jumpToActivityMedia": "שפּרינג צו די פֿאָטאָ אָדער ווידעאָ",
+    "allGoalsCompletedHint": "אַלע צילן פֿאַרענדיקט. דריקט דאָ ווען איר זענט פֿאַרטיק מיט שמועסן.",
+    "allGoalsCompletedHintTouch": "אַלע צילן פֿאַרענדיקט. קלאַפּט דאָ ווען איר זענט פֿאַרטיק מיט שמועסן.",
+    "allQuestionsAnsweredHint": "אַלע פֿראַגן געענטפֿערט. דריקט דאָ ווען איר זענט פֿאַרטיק מיט שמועסן.",
+    "allQuestionsAnsweredHintTouch": "אַלע פֿראַגן געענטפֿערט. קלאַפּט דאָ ווען איר זענט פֿאַרטיק מיט שמועסן."
 }

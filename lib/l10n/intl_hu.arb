@@ -10175,5 +10175,13 @@
     "subscriptionFullPriceFrom": "Teljes ár ({price}) {date} dátumtól",
     "subscriptionFullPriceFromDate": "Teljes ár {date} dátumtól",
     "addACard": "Kártya hozzáadása",
-    "fullPriceStruck": "Teljes ár {price}"
+    "fullPriceStruck": "Teljes ár {price}",
+    "goals": "Célok",
+    "activityQuestions": "Kérdések",
+    "goalXpEach": "+{xp} XP minden",
+    "jumpToActivityMedia": "Ugrás a fotóra vagy videóra",
+    "allGoalsCompletedHint": "Minden cél teljesítve. Kattints ide, ha befejezted a csevegést.",
+    "allGoalsCompletedHintTouch": "Minden cél teljesítve. Koppints ide, ha befejezted a csevegést.",
+    "allQuestionsAnsweredHint": "Minden kérdés megválaszolva. Kattints ide, ha befejezted a csevegést.",
+    "allQuestionsAnsweredHintTouch": "Minden kérdés megválaszolva. Koppints ide, ha befejezted a csevegést."
 }
