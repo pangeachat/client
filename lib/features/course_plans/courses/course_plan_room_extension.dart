@@ -163,16 +163,18 @@ extension CoursePlanRoomExtension on Room {
         desired.toJson(),
       );
       if (coursePlan?.uuid != courseId) {
-        // Bounded: this waits behind the admin's loading dialog, which must
-        // end before a wait would need a way to leave (interaction-latency
-        // doc). The plan is on the server, so the list is saved either way.
+        // Bounded: this waits behind the admin's loading dialog, and a slow
+        // sync must not keep it open (interaction-latency doc). The plan is on
+        // the server, so the list is saved either way. Reported once a
+        // session: a slow sync on a phone is common, and one event says so.
         try {
           await future.timeoutNamed(
             _planSyncWait,
             'waitForRoomInSync: add course plan',
           );
         } on TimeoutException catch (e, s) {
-          ErrorHandler.logError(
+          ErrorHandler.logErrorOnce(
+            key: 'add course plan: plan sync wait',
             e: e,
             s: s,
             data: {'room_id': id, 'quest_id': courseId},

@@ -643,8 +643,9 @@ const int courseScopedOutlineAttempts = 3;
 
 /// How long [courseScopedOutline] waits in all, its pauses included. A wait
 /// past 10 seconds must say what is happening and offer a way to leave
-/// (interaction-latency doc), so this one ends before that, leaving time for
-/// the saves that follow the read.
+/// (interaction-latency doc), so a read that never answers ends before that.
+/// The saves after a slow read that succeeds can still take the dialog past
+/// 10 seconds; they have no limit of their own.
 const Duration courseScopedOutlineWait = Duration(seconds: 8);
 
 /// The pause before [courseScopedOutline] tries again after a failure. Each
