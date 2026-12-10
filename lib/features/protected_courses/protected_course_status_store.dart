@@ -84,9 +84,18 @@ class ProtectedCourseStatusStore extends ChangeNotifier {
       }
       room.nonBotRoomAdmins.then<void>(
         (admins) {
+          // A successful read that finds no teacher drops the old name: a
+          // teacher who was removed is no longer named. A failed read (below)
+          // keeps what is known.
           final names = _names(admins);
-          if (names.isEmpty || _teachers[course.roomId] == names) return;
-          _teachers[course.roomId] = names;
+          if (_teachers[course.roomId] == (names.isEmpty ? null : names)) {
+            return;
+          }
+          if (names.isEmpty) {
+            _teachers.remove(course.roomId);
+          } else {
+            _teachers[course.roomId] = names;
+          }
           notifyListeners();
         },
         onError: (Object e, StackTrace s) {
