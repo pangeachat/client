@@ -2383,8 +2383,6 @@
     "@sendReadReceipts": {},
     "knockRestricted": "Limitato al bussare",
     "@knockRestricted": {},
-    "restricted": "Limitato",
-    "@restricted": {},
     "searchIn": "Cerca nella chat \"{chat}\"...",
     "@searchIn": {
         "type": "String",
@@ -3321,17 +3319,8 @@
     "introductions": "Presentazioni",
     "announcements": "Annunci",
     "activities": "Attività",
-    "access": "Accesso",
-    "howSpaceCanBeFound": "Come può essere trovato questo corso",
     "private": "Privato",
-    "cannotBeFoundInSearch": "Non può essere trovato nella ricerca",
     "public": "Pubblico",
-    "visibleToCommunity": "Visibile alla più ampia comunità di Pangea Chat tramite \"Trova un corso\"",
-    "howSpaceCanBeJoined": "Come può essere unito questo corso",
-    "canBeFoundVia": "Può essere trovato tramite:",
-    "canBeFoundViaInvitation": "• invito",
-    "canBeFoundViaCodeOrLink": "• codice o link",
-    "canBeFoundViaKnock": "• richiesta di accesso e approvazione dell'amministratore",
     "sendActivities": "Invia attività",
     "directMessage": "Messaggio diretto",
     "newDirectMessage": "Nuovo messaggio diretto",
@@ -3383,7 +3372,6 @@
     "inviteDesc": "Per nome utente, codice o link",
     "editCourseDesc": "Qui puoi modificare il titolo del corso, la descrizione, ecc.",
     "permissionsDesc": "Imposta i permessi come chi può invitare utenti, inviare messaggi, creare chat, ecc.",
-    "accessDesc": "Puoi rendere il tuo corso accessibile a tutti! Oppure, rendilo privato e sicuro.",
     "deleteDesc": "Solo gli amministratori possono eliminare un corso. Questa è un'azione distruttiva che rimuove tutti gli utenti e elimina tutte le chat selezionate all'interno del corso. Procedi con cautela.",
     "whatNow": "E ora?",
     "chooseNextActivity": "Scegli la tua prossima attività!",
@@ -5683,47 +5671,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -5959,10 +5911,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7745,11 +7693,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Per impostazione predefinita, i corsi sono ricercabili pubblicamente e richiedono l'approvazione dell'amministratore per unirsi. Puoi modificare queste impostazioni in qualsiasi momento.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Quale lingua stai imparando?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8594,11 +8537,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Consenti ad altri di cercare il tuo corso",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Non perdere mai una chat!",
     "enableNotificationsDesc": "Consenti le notifiche per Pangea Chat e rimani connesso con i tuoi amici linguistici!",
     "enableNotifications": "Consenti le notifiche",
@@ -8691,7 +8629,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Seleziona le parole per saperne di più",
     "requireAnalyticsAccessTitle": "Richiedere l'accesso all'analisi per partecipare",
-    "requireAnalyticsAccessDesc": "I partecipanti devono concedere l'accesso alle loro analisi di apprendimento per partecipare a questo corso",
     "analyticsAccessNoticeTitle": "Accesso all'analisi richiesto",
     "analyticsAccessNoticeDesc": "Partecipando a questo corso, accetti di concedere agli amministratori l'accesso alle tue analisi di apprendimento.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8699,10 +8636,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10157,5 +10090,10 @@
     "coursePlanNotChanged": "Il piano del corso non è stato modificato. Controlla la tua connessione e riprova.",
     "courseCanDoListNotSaved": "Il tuo corso è stato creato, ma il suo elenco {canDo} non è stato salvato. Controlla la tua connessione e riprova.",
     "coursePlanSavedCanDoListNotSaved": "Il piano del corso è stato salvato, ma il suo elenco {canDo} no. Controlla la tua connessione e riprova.",
-    "protectedRefusedSetBy": "{refusal} Impostato da {teacher}."
+    "protectedRefusedSetBy": "{refusal} Impostato da {teacher}.",
+    "whoCanJoin": "Chi può partecipare?",
+    "approvalRequired": "Approvazione richiesta",
+    "courseAccessCodeNote": "Gli studenti con il tuo codice corso o un invito possono partecipare immediatamente, qualunque sia la tua scelta.",
+    "requireAnalyticsAccessSummary": "Gli studenti condividono i loro progressi di apprendimento con te quando si uniscono.",
+    "courseAccessProtected": "Protetto"
 }

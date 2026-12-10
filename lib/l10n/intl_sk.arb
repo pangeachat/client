@@ -1590,7 +1590,6 @@
     "unreadChatsInApp": "{appname}: {unread} neprečítaných chatov",
     "noDatabaseEncryption": "Šifrovanie databázy nie je na tejto platforme podporované",
     "thereAreCountUsersBlocked": "Práve je zablokovaných {count} používateľov.",
-    "restricted": "Obmedzené",
     "knockRestricted": "Klopnutie obmedzené",
     "goToSpace": "Prejsť do priestoru: {space}",
     "markAsUnread": "Označiť ako neprečítané",
@@ -2249,17 +2248,8 @@
     "introductions": "Úvodné predstavenia",
     "announcements": "Oznámenia",
     "activities": "Aktivity",
-    "access": "Prístup",
-    "howSpaceCanBeFound": "Ako možno tento kurz nájsť",
     "private": "Súkromný",
-    "cannotBeFoundInSearch": "Nemožno nájsť vo vyhľadávaní",
     "public": "Verejný",
-    "visibleToCommunity": "Viditeľný pre širšiu komunitu Pangea Chat prostredníctvom \"Nájsť kurz\"",
-    "howSpaceCanBeJoined": "Ako sa možno pripojiť k tomuto kurzu",
-    "canBeFoundVia": "Môže byť nájdený cez:",
-    "canBeFoundViaInvitation": "• pozvánka",
-    "canBeFoundViaCodeOrLink": "• kód alebo odkaz",
-    "canBeFoundViaKnock": "• žiadosť o pripojenie a schválenie správcu",
     "sendActivities": "Odoslať aktivity",
     "directMessage": "Priama správa",
     "newDirectMessage": "Nová priama správa",
@@ -2311,7 +2301,6 @@
     "inviteDesc": "Podľa používateľského mena, kódu alebo odkazu",
     "editCourseDesc": "Tu môžete upraviť názov kurzu, popis atď.",
     "permissionsDesc": "Nastavte oprávnenia, ako kto môže pozvať používateľov, posielať správy, vytvárať chaty atď.",
-    "accessDesc": "Môžete spraviť svoj kurz otvorený svetu! Alebo, urobiť svoj kurz súkromným a zabezpečeným.",
     "deleteDesc": "Iba správcovia môžu vymazať kurz. Ide o deštruktívnu akciu, ktorá odstráni všetkých používateľov a vymaže všetky vybrané chaty v kurze. Postupujte opatrne.",
     "whatNow": "Čo teraz?",
     "chooseNextActivity": "Vyberte svoju ďalšiu aktivitu!",
@@ -3767,10 +3756,6 @@
     "@thereAreCountUsersBlocked": {
         "type": "String",
         "count": {}
-    },
-    "@restricted": {
-        "type": "String",
-        "placeholders": {}
     },
     "@knockRestricted": {
         "type": "String",
@@ -6522,47 +6507,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6798,10 +6747,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8584,11 +8529,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Predvolene sú kurzy verejne vyhľadateľné a vyžadujú schválenie administrátora na pripojenie. Tieto nastavenia môžete kedykoľvek upraviť.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Aký jazyk sa učíte?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -9463,11 +9403,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Povoliť ostatným vyhľadávať váš kurz",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Nikdy nepremeškajte chat!",
     "enableNotificationsDesc": "Povoľte notifikácie pre Pangea Chat a zostaňte v kontakte so svojimi jazykovými kamarátmi!",
     "enableNotifications": "Povoľte notifikácie",
@@ -9560,7 +9495,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Vyberte slová, aby ste sa o nich dozvedeli viac",
     "requireAnalyticsAccessTitle": "Vyžaduje sa prístup k analytike na pripojenie",
-    "requireAnalyticsAccessDesc": "Účastníci musia poskytnúť prístup k svojim analytickým údajom o učení, aby sa mohli pripojiť k tomuto kurzu",
     "analyticsAccessNoticeTitle": "Vyžaduje sa prístup k analytike",
     "analyticsAccessNoticeDesc": "Pripojením sa k tomuto kurzu súhlasíte s poskytnutím prístupu administrátorom k vašim analytickým údajom o učení.",
     "@readingAssistanceTutorialCollectToken": {
@@ -9568,10 +9502,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -11026,5 +10956,10 @@
     "coursePlanNotChanged": "Plán kurzu nebol zmenený. Skontrolujte pripojenie a skúste to znova.",
     "courseCanDoListNotSaved": "Váš kurz bol vytvorený, ale jeho zoznam {canDo} nebol uložený. Skontrolujte pripojenie a skúste to znova.",
     "coursePlanSavedCanDoListNotSaved": "Učebný plán bol uložený, ale jeho zoznam {canDo} nie. Skontrolujte pripojenie a skúste to znova.",
-    "protectedRefusedSetBy": "{refusal} Nastavil(a) {teacher}."
+    "protectedRefusedSetBy": "{refusal} Nastavil(a) {teacher}.",
+    "whoCanJoin": "Kto sa môže pripojiť?",
+    "approvalRequired": "Vyžaduje sa schválenie",
+    "courseAccessCodeNote": "Študenti s kódom kurzu alebo pozvánkou sa môžu pripojiť okamžite, bez ohľadu na to, čo si vyberiete.",
+    "requireAnalyticsAccessSummary": "Študenti s vami zdieľajú svoj pokrok v učení, keď sa pripoja.",
+    "courseAccessProtected": "Chránené"
 }

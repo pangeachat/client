@@ -999,7 +999,6 @@
     "unreadChatsInApp": "{appname}: {unread} neprebranych pogovorov",
     "noDatabaseEncryption": "Šifriranje baze podatkov ni podprto na tej platformi",
     "thereAreCountUsersBlocked": "Trenutno je blokiranih {count} uporabnikov.",
-    "restricted": "Omejeno",
     "knockRestricted": "Omejeno z zvonjenjem",
     "goToSpace": "Pojdi v prostor: {space}",
     "markAsUnread": "Označi kot neprebrano",
@@ -1660,17 +1659,8 @@
     "introductions": "Uvodne predstavitve",
     "announcements": "Obvestila",
     "activities": "Dejavnosti",
-    "access": "Dostop",
-    "howSpaceCanBeFound": "Kako je mogoče najti ta tečaj",
     "private": "Zasebno",
-    "cannotBeFoundInSearch": "Ne more biti najdeno v iskanju",
     "public": "Javno",
-    "visibleToCommunity": "Vidno širši skupnosti Pangea Chat prek \"Najdi tečaj\"",
-    "howSpaceCanBeJoined": "Kako se lahko pridruži temu tečaju",
-    "canBeFoundVia": "Lahko ga najdete prek:",
-    "canBeFoundViaInvitation": "• povabila",
-    "canBeFoundViaCodeOrLink": "• kode ali povezave",
-    "canBeFoundViaKnock": "• zahteve za pridružitev in odobritev administratorja",
     "sendActivities": "Pošlji dejavnosti",
     "directMessage": "Neposredna sporočila",
     "newDirectMessage": "Novo neposredno sporočilo",
@@ -1722,7 +1712,6 @@
     "inviteDesc": "Po uporabniškem imenu, po kodi ali povezavi",
     "editCourseDesc": "Tukaj lahko uredite naslov tečaja, opis itd.",
     "permissionsDesc": "Nastavite dovoljenja, kot so kdo lahko povabi uporabnike, pošlje sporočila, ustvari klepete itd.",
-    "accessDesc": "Lahko naredite svoj tečaj odprt za svet! Ali pa, naredite svoj tečaj zaseben in varen.",
     "deleteDesc": "Samo skrbniki lahko izbrišejo tečaj. To je uničujoča dejanje, ki odstrani vse uporabnike in izbriše vse izbrane klepete znotraj tečaja. Bodite previdni.",
     "whatNow": "Kaj zdaj?",
     "chooseNextActivity": "Izberi svojo naslednjo dejavnost!",
@@ -3759,10 +3748,6 @@
     "@thereAreCountUsersBlocked": {
         "type": "String",
         "count": {}
-    },
-    "@restricted": {
-        "type": "String",
-        "placeholders": {}
     },
     "@knockRestricted": {
         "type": "String",
@@ -6522,47 +6507,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6798,10 +6747,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8584,11 +8529,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Privzeto so tečaji javno iskalni in zahtevajo odobritev skrbnika za pridružitev. Te nastavitve lahko kadar koli spremenite.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Katero jezika se učiš?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -9463,11 +9403,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Dovoli drugim, da iščejo tvoj tečaj",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Nikoli ne zamudite pogovora!",
     "enableNotificationsDesc": "Dovolite obvestila za Pangea Chat in ostanite povezani s svojimi jezikovnimi prijatelji!",
     "enableNotifications": "Dovolite obvestila",
@@ -9560,7 +9495,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Izberite besede, da se o njih naučite več",
     "requireAnalyticsAccessTitle": "Zahtevajte dostop do analitike za pridružitev",
-    "requireAnalyticsAccessDesc": "Udeleženci morajo odobriti dostop do svojih učnih analitik, da se pridružijo temu tečaju",
     "analyticsAccessNoticeTitle": "Zahtevan dostop do analitike",
     "analyticsAccessNoticeDesc": "Z vstopom v ta tečaj se strinjate, da administratorjem omogočite dostop do vaših učnih analitik.",
     "@readingAssistanceTutorialCollectToken": {
@@ -9568,10 +9502,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -11026,5 +10956,10 @@
     "coursePlanNotChanged": "Načrt tečaja ni bil spremenjen. Preverite povezavo in poskusite znova.",
     "courseCanDoListNotSaved": "Vaš tečaj je bil ustvarjen, vendar njegov seznam {canDo} ni bil shranjen. Preverite povezavo in poskusite znova.",
     "coursePlanSavedCanDoListNotSaved": "Načrt tečaja je bil shranjen, vendar seznam »{canDo}« ni bil. Preverite povezavo in poskusite znova.",
-    "protectedRefusedSetBy": "{refusal} Nastavil {teacher}."
+    "protectedRefusedSetBy": "{refusal} Nastavil {teacher}.",
+    "whoCanJoin": "Kdo se lahko pridruži?",
+    "approvalRequired": "Potrebna odobritev",
+    "courseAccessCodeNote": "Študenti z vašo kodo tečaja ali povabilom se lahko pridružijo takoj, ne glede na vašo izbiro.",
+    "requireAnalyticsAccessSummary": "Učenci delijo svoj napredek pri učenju z vami, ko se pridružijo.",
+    "courseAccessProtected": "Zaščiteno"
 }

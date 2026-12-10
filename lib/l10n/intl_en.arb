@@ -2639,8 +2639,6 @@
         "type": "String",
         "count": {}
     },
-    "restricted": "Restricted",
-    "@restricted": {},
     "knockRestricted": "Knock restricted",
     "@knockRestricted": {},
     "goToSpace": "Go to space: {space}",
@@ -4098,17 +4096,8 @@
             "language": {}
         }
     },
-    "access": "Access",
-    "howSpaceCanBeFound": "How this course can be found",
     "private": "Private",
-    "cannotBeFoundInSearch": "Cannot be found in search",
     "public": "Public",
-    "visibleToCommunity": "Visible to the broader Pangea Chat community via \"Find a course\"",
-    "howSpaceCanBeJoined": "How this course can be joined",
-    "canBeFoundVia": "Can be found via:",
-    "canBeFoundViaInvitation": "• invitation",
-    "canBeFoundViaCodeOrLink": "• code or link",
-    "canBeFoundViaKnock": "• request to join and admin approval",
     "sendActivities": "Send activities",
     "directMessage": "Direct Message",
     "newDirectMessage": "New direct message",
@@ -4258,7 +4247,6 @@
     "inviteDesc": "By username, by code or link",
     "editCourseDesc": "Here you can edit course title, description, etc.",
     "permissionsDesc": "Set permissions such as who can invite users, send messages, create chats, etc.",
-    "accessDesc": "You can make your course open to the world! Or, make your course private and secure.",
     "deleteDesc": "Only admins can delete a course. This is a destructive action which removes all users and deletes all selected chats within the course. Proceed with caution.",
     "whatNow": "What now?",
     "chooseNextActivity": "Choose your next activity!",
@@ -4854,7 +4842,6 @@
     "@supportDisplayName": {
         "description": "Display name shown for the Support account in place of its server-side profile name."
     },
-    "newCourseAccess": "By default, courses are publicly searchable and require admin approval to join. You can edit these settings at any time.",
     "onboardingLanguagesTitle": "What language are you learning?",
     "supportSubtitle": "Questions? We're here to help!",
     "autoIGCToolName": "Autocheck on send",
@@ -5036,7 +5023,6 @@
     "messageLanguage": "Message language",
     "messageLanguageUpdated": "Message language updated!",
     "closeEmojiMenu": "Close emoji menu",
-    "visibilityToggleTitle": "Allow others to search for your course",
     "subscribedToUnlockTools": "Subscribe to unlock interactive translation and grammar checking, audio playback, personalized practice exercises, and learning analytics!",
     "unlockPracticeActivities": "Unlock practice exercises",
     "noAnalyticsActivitiesAvailable": "Wow, you've completed all available activities! Send more messages to unlock more practice exercises.",
@@ -5167,7 +5153,6 @@
         }
     },
     "requireAnalyticsAccessTitle": "Require analytics access to join",
-    "requireAnalyticsAccessDesc": "Participants must grant access to their learning analytics to join this course",
     "moreOptions": "More options",
     "showMoreOptionsHint": "show more options",
     "@showMoreOptionsHint": {
@@ -6931,5 +6916,49 @@
                 "type": "String"
             }
         }
+    },
+    "whoCanJoin": "Who can join?",
+    "@whoCanJoin": {
+        "description": "Title of the sheet where a teacher picks who can find and join their course, and label of the rows that open it on the create-course preview and in the course's settings."
+    },
+    "approvalRequired": "Approval required",
+    "@approvalRequired": {
+        "description": "Name of the course access setting where anyone can find the course and ask to join, and an admin approves each request. Also the tooltip on the lock icon of such courses and the browse filter for them."
+    },
+    "courseAccessCodeNote": "Students with your course code or an invite can join right away, whatever you choose.",
+    "@courseAccessCodeNote": {
+        "description": "Note under the three course access settings: a course code or an invite admits a student without approval under every setting."
+    },
+    "requireAnalyticsAccessSummary": "Students share their learning progress with you when they join.",
+    "@requireAnalyticsAccessSummary": {
+        "description": "Subtitle of the Require analytics access to join switch, on the create-course page and in the course's settings: what students share when the course requires it."
+    },
+    "courseAccessProtected": "Protected",
+    "@courseAccessProtected": {
+        "description": "Name of the course access setting for an educator's own students, whose accounts the course manages. Shown in the Who can join? sheet but not selectable there: it is set from the educator dashboard."
+    },
+    "courseKindPublicDesc": "For global communities of learning.\nListed in course search. Anyone can join.",
+    "@courseKindPublicDesc": {
+        "description": "Who the Public kind of course is best for, then how people find and join it. Shown under its name in the Who can join? sheet."
+    },
+    "courseKindApprovalRequiredDesc": "For online schools with gated enrollment.\nListed in course search. You approve who joins.",
+    "@courseKindApprovalRequiredDesc": {
+        "description": "Who the Approval required kind of course is best for, then how people find and join it. Shown under its name in the Who can join? sheet."
+    },
+    "courseKindPrivateDesc": "For institutions without open enrollment.\nNot listed in course search. You control who joins.",
+    "@courseKindPrivateDesc": {
+        "description": "Who the Private kind of course is best for, then how people find and join it. Shown under its name in the Who can join? sheet."
+    },
+    "courseKindProtectedDesc": "For institutions with minors.\nNot listed in course search. You control who joins. Student accounts are managed by this course.",
+    "@courseKindProtectedDesc": {
+        "description": "Who the Protected kind of course is best for, then how people find and join it and that the course manages its students' accounts. Shown under its name in the Who can join? sheet."
+    },
+    "courseKindProtectedHow": "Only a verified educator can make a course Protected, from the educator dashboard.",
+    "@courseKindProtectedHow": {
+        "description": "Under Protected in the Who can join? sheet, for a course that is not Protected: why it cannot be picked in the app."
+    },
+    "courseKindProtectedLocked": "This course is Protected. Its kind can only be changed from the educator dashboard.",
+    "@courseKindProtectedLocked": {
+        "description": "At the top of the Who can join? sheet for a Protected course: why the other kinds cannot be picked in the app."
     }
 }

@@ -2245,7 +2245,6 @@
     },
     "gallery": "Galerie",
     "files": "Dateien",
-    "restricted": "Beschränkt",
     "knockRestricted": "Anklopfen beschränkt",
     "searchIn": "In Chat \"{chat}\" suchen ...",
     "@searchIn": {
@@ -2732,7 +2731,6 @@
     "@knocking": {},
     "@gallery": {},
     "@files": {},
-    "@restricted": {},
     "@knockRestricted": {},
     "@searchMore": {},
     "@unread": {},
@@ -3424,17 +3422,8 @@
     "introductions": "Vorstellungen",
     "announcements": "Ankündigungen",
     "activities": "Aktivitäten",
-    "access": "Zugang",
-    "howSpaceCanBeFound": "Wie dieser Kurs gefunden werden kann",
     "private": "Privat",
-    "cannotBeFoundInSearch": "In der Suche nicht auffindbar",
     "public": "Öffentlich",
-    "visibleToCommunity": "Sichtbar für die breitere Pangea-Chat-Community über \"Einen Kurs finden\"",
-    "howSpaceCanBeJoined": "Wie dieser Kurs beigetreten werden kann",
-    "canBeFoundVia": "Kann gefunden werden über:",
-    "canBeFoundViaInvitation": "• Einladung",
-    "canBeFoundViaCodeOrLink": "• Code oder Link",
-    "canBeFoundViaKnock": "• Anfrage zum Beitritt und Admin-Genehmigung",
     "sendActivities": "Aktivitäten senden",
     "directMessage": "Direktnachricht",
     "newDirectMessage": "Neue Direktnachricht",
@@ -3486,7 +3475,6 @@
     "inviteDesc": "Per Benutzername, Code oder Link",
     "editCourseDesc": "Hier können Sie den Kurstitel, die Beschreibung usw. bearbeiten.",
     "permissionsDesc": "Berechtigungen festlegen, z. B. wer Einladungen senden, Nachrichten schicken, Chats erstellen kann usw.",
-    "accessDesc": "Sie können Ihren Kurs für die Welt öffnen! Oder machen Sie Ihren Kurs privat und sicher.",
     "deleteDesc": "Nur Administratoren können einen Kurs löschen. Dies ist eine zerstörerische Aktion, die alle Benutzer entfernt und alle ausgewählten Chats im Kurs löscht. Bitte vorsichtig vorgehen.",
     "whatNow": "Was jetzt?",
     "chooseNextActivity": "Wählen Sie Ihre nächste Aktivität!",
@@ -5781,47 +5769,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6057,10 +6009,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7843,11 +7791,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Standardmäßig sind Kurse öffentlich durchsuchbar und erfordern die Genehmigung eines Administrators, um beizutreten. Sie können diese Einstellungen jederzeit bearbeiten.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Welche Sprache lernst du?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8508,11 +8451,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Erlaube anderen, nach deinem Kurs zu suchen",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Verpasse keinen Chat!",
     "enableNotificationsDesc": "Erlaube Benachrichtigungen für Pangea Chat und bleibe mit deinen Sprachfreunden verbunden!",
     "enableNotifications": "Benachrichtigungen erlauben",
@@ -8605,7 +8543,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Wählen Sie Wörter aus, um mehr über sie zu erfahren",
     "requireAnalyticsAccessTitle": "Analytikzugang erforderlich, um beizutreten",
-    "requireAnalyticsAccessDesc": "Teilnehmer müssen den Zugriff auf ihre Lernanalysen gewähren, um an diesem Kurs teilzunehmen",
     "analyticsAccessNoticeTitle": "Analytikzugang erforderlich",
     "analyticsAccessNoticeDesc": "Durch die Teilnahme an diesem Kurs stimmen Sie zu, den Administratoren Zugriff auf Ihre Lernanalysen zu gewähren.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8613,10 +8550,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10071,5 +10004,10 @@
     "coursePlanNotChanged": "Der Kursplan wurde nicht geändert. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "courseCanDoListNotSaved": "Ihr Kurs wurde erstellt, aber Ihre {canDo}-Liste wurde nicht gespeichert. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "coursePlanSavedCanDoListNotSaved": "Der Kursplan wurde gespeichert, aber die Liste „{canDo}“ nicht. Überprüfe deine Verbindung und versuche es erneut.",
-    "protectedRefusedSetBy": "{refusal} Festgelegt von {teacher}."
+    "protectedRefusedSetBy": "{refusal} Festgelegt von {teacher}.",
+    "whoCanJoin": "Wer kann beitreten?",
+    "approvalRequired": "Genehmigung erforderlich",
+    "courseAccessCodeNote": "Schüler mit deinem Kurscode oder einer Einladung können sofort beitreten, egal was du wählst.",
+    "requireAnalyticsAccessSummary": "Schüler teilen ihren Lernfortschritt mit dir, wenn sie beitreten.",
+    "courseAccessProtected": "Geschützt"
 }
