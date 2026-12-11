@@ -7,7 +7,6 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/themes.dart';
-import 'package:fluffychat/features/instructions/instructions_inline_tooltip.dart';
 import 'package:fluffychat/features/overlay/overlay.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
@@ -412,42 +411,10 @@ class MessageSelectionPositionerState extends State<MessageSelectionPositioner>
               ),
               if (readingAssistanceMode ==
                   ReadingAssistanceMode.practiceMode) ...[
-                CenteredMessage(controller: this),
+                Positioned.fill(child: CenteredMessage(controller: this)),
                 PracticeModeTransitionAnimation(
                   targetId: "overlay_center_message_${widget.event.eventId}",
                   controller: this,
-                ),
-                Positioned(
-                  top: FluffyThemes.isColumnMode(context)
-                      ? switch (MediaQuery.heightOf(context)) {
-                          < 700 => 0,
-                          > 900 => 160,
-                          _ => 80,
-                        }
-                      : 0,
-                  left: 0,
-                  right: 0,
-                  child: ListenableBuilder(
-                    listenable: widget.overlayController.practiceController,
-                    builder: (context, _) {
-                      final practice =
-                          widget.overlayController.practiceController;
-
-                      final practiceMode = practice.practiceMode;
-                      final instruction = practiceMode.instruction;
-                      final complete = practice.isCurrentPracticeSessionDone;
-
-                      if (instruction != null && !complete) {
-                        return InstructionsInlineTooltip(
-                          instructionsEnum: practiceMode.instruction!,
-                          padding: const EdgeInsets.all(16.0),
-                          animate: false,
-                        );
-                      }
-
-                      return const SizedBox();
-                    },
-                  ),
                 ),
               ],
             ],

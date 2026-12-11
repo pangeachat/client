@@ -4,8 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/features/instructions/instructions_inline_tooltip.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
@@ -15,8 +18,12 @@ import 'package:fluffychat/routes/chat/events/models/language_detection_model.da
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/events/models/tokens_event_content_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/message_practice_mode_enum.dart';
+import 'package:fluffychat/routes/chat/toolbar/message_practice/practice_bar.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/practice_controller.dart';
+import 'package:fluffychat/routes/chat/toolbar/message_practice/practice_header.dart';
+import 'package:fluffychat/routes/chat/toolbar/message_practice/practice_scroll_area.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/reading_assistance_input_bar.dart';
+import 'package:fluffychat/routes/chat/toolbar/message_practice/toolbar_button.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_selection.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'fake_pangea_controller.dart';
@@ -185,5 +192,192 @@ void main() {
 
     expect(find.text(l10n.allDone), findsOneWidget);
     expect(find.text(l10n.practiceChooseAType), findsNothing);
+  });
+
+  void setWindow(WidgetTester tester, Size window) {
+    tester.view.devicePixelRatio = 1.0;
+    tester.view.physicalSize = window;
+    addTearDown(tester.view.reset);
+  }
+
+  testWidgets('keeps the tray small on a short screen', (tester) async {
+    setWindow(tester, const Size(1280, 500));
+    await pumpTray(tester);
+    final dumbbell = find.byIcon(Symbols.fitness_center);
+    final tray = find
+        .descendant(
+          of: find.byType(ReadingAssistanceInputBar),
+          matching: find.byType(Material),
+        )
+        .first;
+
+    expect(tester.widget<Icon>(dumbbell).size, shortScreenPracticeIconSize);
+    expect(tester.getSize(tray).height, shortScreenMinContentHeight);
+
+    tester.view.physicalSize = const Size(1280, 900);
+    await tester.pumpAndSettle();
+
+    expect(tester.widget<Icon>(dumbbell).size, practiceIconSize);
+    expect(
+      tester.getSize(tray).height,
+      AppConfig.readingAssistanceInputBarHeight,
+    );
+  });
+
+  /// The close used to sit beside the types on the dark backdrop, where an
+  /// instructor could not find it (#10024).
+  group('the bar and the types above the message', () {
+    Future<L10n> pumpChrome(
+      WidgetTester tester, {
+      Size window = const Size(1280, 900),
+      VoidCallback? onClose,
+    }) async {
+      setWindow(tester, window);
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          // The app's bars are taller on a wide screen.
+          theme: ThemeData(appBarTheme: const AppBarTheme(toolbarHeight: 72)),
+          home: Scaffold(
+            body: Column(
+              children: [
+                PracticeBar(practice, onClose: onClose ?? () {}),
+                PracticeHeader(practice),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      return L10n.of(tester.element(find.byType(PracticeBar)));
+    }
+
+    testWidgets('puts the way out at the start of the bar', (tester) async {
+      var closed = 0;
+      final l10n = await pumpChrome(tester, onClose: () => closed++);
+      final close = find.byTooltip(l10n.closePractice);
+
+      expect(
+        find.descendant(of: find.byType(PracticeBar), matching: close),
+        findsOneWidget,
+      );
+      expect(
+        tester.getCenter(close).dx,
+        lessThan(tester.getCenter(find.text(l10n.practice)).dx),
+      );
+
+      await tester.tap(close);
+      expect(closed, 1);
+    });
+
+    testWidgets('shows in the bar how far the chosen type has got', (
+      tester,
+    ) async {
+      final l10n = await pumpChrome(tester);
+      practice.updateToolbarMode(MessagePracticeMode.wordMeaning);
+      addWordData();
+      // Picking the words reads and writes storage, which the test's fake
+      // clock never runs.
+      await tester.runAsync(practice.loadSelection);
+      await tester.pump();
+
+      expect(
+        find.descendant(
+          of: find.byType(PracticeBar),
+          matching: find.text(l10n.practiceStepProgress(0, 2)),
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('keeps the four types together, without the way out', (
+      tester,
+    ) async {
+      final l10n = await pumpChrome(tester);
+      final header = find.byType(PracticeHeader);
+
+      expect(
+        find.descendant(of: header, matching: find.byType(ToolbarButton)),
+        findsNWidgets(4),
+      );
+      expect(
+        find.descendant(
+          of: header,
+          matching: find.byTooltip(l10n.closePractice),
+        ),
+        findsNothing,
+      );
+    });
+
+    testWidgets("puts the chosen type's tip under the types", (tester) async {
+      await pumpChrome(tester);
+      final tip = find.descendant(
+        of: find.byType(PracticeHeader),
+        matching: find.byType(InstructionsInlineTooltip),
+      );
+
+      expect(tip, findsNothing, reason: 'no type is chosen yet');
+
+      practice.updateToolbarMode(MessagePracticeMode.wordMeaning);
+      await tester.pump();
+
+      expect(tip, findsOneWidget);
+      expect(
+        tester.getTopLeft(tip).dy,
+        greaterThanOrEqualTo(
+          tester.getBottomLeft(find.byType(ToolbarButton).first).dy,
+        ),
+      );
+    });
+
+    testWidgets('gives the bar the standard height on a short screen', (
+      tester,
+    ) async {
+      await pumpChrome(tester, window: const Size(1280, 500));
+      expect(tester.getSize(find.byType(AppBar)).height, kToolbarHeight);
+
+      await pumpChrome(tester);
+      expect(tester.getSize(find.byType(AppBar)).height, 72);
+    });
+  });
+
+  group('the space under the practice bar', () {
+    // The bar has to show on the dark backdrop, so it is the light fixed
+    // colour, not the theme's grey.
+    PaintPattern paintsScrollbar(WidgetTester tester) => paints
+      ..rrect(
+        color: Theme.of(
+          tester.element(find.byType(PracticeScrollArea)),
+        ).colorScheme.primaryFixedDim,
+      );
+
+    Future<void> pumpArea(WidgetTester tester, double exerciseHeight) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SizedBox(
+              height: 300,
+              child: PracticeScrollArea(
+                child: SizedBox(width: 200, height: exerciseHeight),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('shows its scrollbar when the exercise does not fit', (
+      tester,
+    ) async {
+      await pumpArea(tester, 600);
+      expect(find.byType(PracticeScrollArea), paintsScrollbar(tester));
+    });
+
+    testWidgets('shows no scrollbar when the exercise fits', (tester) async {
+      await pumpArea(tester, 200);
+      expect(find.byType(PracticeScrollArea), isNot(paints..rrect()));
+    });
   });
 }

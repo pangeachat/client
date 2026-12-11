@@ -20,6 +20,11 @@ import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_targe
 import 'package:fluffychat/widgets/hover_builder.dart';
 
 const double tokenButtonHeight = 40.0;
+
+/// The blanks' height on a short screen. A row of blanks sits above every
+/// line of the message, so at full height they took most of a short laptop
+/// window or phone (#10024).
+const double shortScreenTokenButtonHeight = 30.0;
 const double tokenButtonDefaultFontSize = 10;
 const int maxEmojisPerLemma = 1;
 
@@ -64,6 +69,9 @@ class TokenPracticeButton extends StatelessWidget {
       listenable: controller,
       builder: (context, _) {
         final practiceMode = controller.practiceMode;
+        final buttonHeight = FluffyThemes.isShortScreen(context)
+            ? shortScreenTokenButtonHeight
+            : tokenButtonHeight;
 
         Widget child;
         if (isActivityCompleteOrNullForToken || _activity == null) {
@@ -72,13 +80,13 @@ class TokenPracticeButton extends StatelessWidget {
             token: token,
             target: _activity,
             emojiStyle: _emojiStyle,
-            width: tokenButtonHeight,
+            width: buttonHeight,
           );
         } else if (practiceMode == MessagePracticeMode.wordMorph) {
           child = _MorphMatchButton(
             active: _isSelected,
             textColor: textColor,
-            width: tokenButtonHeight,
+            width: buttonHeight,
             onTap: () => controller.updatePracticeMorph(
               MorphSelection(token, _activity!.morphFeature!),
             ),
@@ -112,7 +120,7 @@ class TokenPracticeButton extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const SizedBox(height: 4.0),
-                    SizedBox(height: tokenButtonHeight, child: child),
+                    SizedBox(height: buttonHeight, child: child),
                   ],
                 ),
         );
