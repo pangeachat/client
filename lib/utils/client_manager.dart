@@ -11,6 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/features/connection_status/filtered_network_observer_client.dart';
+import 'package:fluffychat/features/protected_courses/stored_course_management_extension.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/calls/call_timeline_event.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -64,6 +65,7 @@ abstract class ClientManager {
                 },
               )
               .then((_) => renewExpiredToken(client))
+              .then((_) => client.loadStoredCourseManagement(store))
               .catchError(
                 (e, s) => Logs().e('Unable to initialize client', e, s),
               ),
@@ -168,6 +170,45 @@ abstract class ClientManager {
           vodozemacInit: () => vod.init(wasmPath: './assets/assets/vodozemac/'),
         );
 
+  /// The state types the SDK loads for every room at startup and keeps from
+  /// every sync, whether or not the room has been opened. A new set on each
+  /// read, because the SDK adds its own types to the set it is given.
+  static Set<String> get importantStateEvents => <String>{
+    // To make room emotes work
+    'im.ponies.room_emotes',
+    // #Pangea
+    // The things in this list will be loaded in the first sync, without having
+    // to postLoad to confirm that these state events are completely loaded
+    EventTypes.RoomPowerLevels,
+    EventTypes.RoomJoinRules,
+    PangeaEventTypes.botOptions,
+    PangeaEventTypes.capacity,
+    PangeaEventTypes.userSetLemmaInfo,
+    PangeaEventTypes.activityPlan,
+    PangeaEventTypes.activityRole,
+    PangeaEventTypes.activitySummary,
+    PangeaEventTypes.activityRoomIds,
+    PangeaEventTypes.analyticsStatus,
+    PangeaEventTypes.coursePlan,
+    PangeaEventTypes.teacherMode,
+    PangeaEventTypes.courseMissions,
+    PangeaEventTypes.courseChatList,
+    PangeaEventTypes.analyticsSettings,
+    PangeaEventTypes.courseSettings,
+    PangeaEventTypes.orchestratorAwardedGoals,
+    PangeaEventTypes.botParticipant,
+    // Who is in a call. An incoming call can be for ANY room, so this has
+    // to be known without that room having been opened — a ring is decided
+    // against it, and a room left partial would read as nobody being in
+    // the call at all.
+    EventTypes.GroupCallMember,
+    // Whether a course is Protected, and its controls: read for every course,
+    // opened or not. Copies stored before the type was listed here are loaded
+    // by [StoredCourseManagementExtension].
+    PangeaEventTypes.courseManagement,
+    // Pangea#
+  };
+
   static Future<Client> createClient(
     String clientName,
     SharedPreferences store,
@@ -185,37 +226,7 @@ abstract class ClientManager {
         if (kIsWeb || PlatformInfos.isMobile || PlatformInfos.isLinux)
           KeyVerificationMethod.emoji,
       },
-      importantStateEvents: <String>{
-        // To make room emotes work
-        'im.ponies.room_emotes',
-        // #Pangea
-        // The things in this list will be loaded in the first sync, without having
-        // to postLoad to confirm that these state events are completely loaded
-        EventTypes.RoomPowerLevels,
-        EventTypes.RoomJoinRules,
-        PangeaEventTypes.botOptions,
-        PangeaEventTypes.capacity,
-        PangeaEventTypes.userSetLemmaInfo,
-        PangeaEventTypes.activityPlan,
-        PangeaEventTypes.activityRole,
-        PangeaEventTypes.activitySummary,
-        PangeaEventTypes.activityRoomIds,
-        PangeaEventTypes.analyticsStatus,
-        PangeaEventTypes.coursePlan,
-        PangeaEventTypes.teacherMode,
-        PangeaEventTypes.courseMissions,
-        PangeaEventTypes.courseChatList,
-        PangeaEventTypes.analyticsSettings,
-        PangeaEventTypes.courseSettings,
-        PangeaEventTypes.orchestratorAwardedGoals,
-        PangeaEventTypes.botParticipant,
-        // Who is in a call. An incoming call can be for ANY room, so this has
-        // to be known without that room having been opened — a ring is decided
-        // against it, and a room left partial would read as nobody being in
-        // the call at all.
-        EventTypes.GroupCallMember,
-        // Pangea#
-      },
+      importantStateEvents: importantStateEvents,
       logLevel: kReleaseMode ? Level.warning : Level.verbose,
       database: await flutterMatrixSdkDatabaseBuilder(clientName),
       supportedLoginTypes: {
