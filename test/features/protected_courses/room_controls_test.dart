@@ -302,6 +302,17 @@ void main() {
       expect(public.sendRefusal?.control, ProtectedRefusal.suspended);
     });
 
+    test('pauses a chat where a third person is knocking', () {
+      final knocked = dm('!k:fakeServer.notExisting', teacher);
+      knocked.setState(
+        state(knocked, EventTypes.RoomMember, {
+          'membership': 'knock',
+        }, stateKey: outsider),
+      );
+      suspended();
+      expect(knocked.suspendedMessageAllowed, isFalse);
+    });
+
     test('pauses a chat the admin has left', () {
       final left = dm('!l:fakeServer.notExisting', teacher);
       left.setState(

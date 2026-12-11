@@ -73,7 +73,9 @@ extension ProtectedRoomControls on Room {
   bool get suspendedMessageAllowed {
     if (isSpace || encrypted || joinRules != JoinRules.invite) return false;
     if (summary.mJoinedMemberCount != 2 ||
-        (summary.mInvitedMemberCount ?? 0) != 0) {
+        (summary.mInvitedMemberCount ?? 0) != 0 ||
+        // The server counts knocking members too; the summary does not.
+        getParticipants(const [Membership.knock]).isNotEmpty) {
       return false;
     }
     final other = directChatMatrixID;

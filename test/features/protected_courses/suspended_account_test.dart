@@ -346,4 +346,40 @@ void main() {
     expect(controller.text, 'first\nsecond');
     expect(controller.selection.baseOffset, controller.text.length);
   });
+
+  testWidgets('a send that fails after the box is gone keeps the message as '
+      'a failed one', (tester) async {
+    final room = dm('!t:fakeServer.notExisting', teacher);
+    suspendedBy(course);
+    server
+      ..status = 503
+      ..body = {'errcode': 'ORG.PANGEA.SUSPENDED_MESSAGE_UNAVAILABLE'}
+      ..hold = Completer<void>();
+    await pumpGate(tester, room);
+    await tester.enterText(find.byType(TextField), 'keep me');
+    await tester.pump();
+    await tester.tap(find.byIcon(Icons.send_outlined));
+    for (var i = 0; i < 50 && server.suspendedSends.isEmpty; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+    }
+    // The chat closes while the request is out.
+    await tester.pumpWidget(const SizedBox());
+    server.hold!.complete();
+    for (var i = 0; i < 30; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+    }
+    final echo = await tester.runAsync(
+      () => client.database.getEventById(
+        server.suspendedSends.single['txn_id'] as String,
+        room,
+      ),
+    );
+    expect(echo?.body, 'keep me');
+    expect(echo?.status, EventStatus.error);
+  });
 }

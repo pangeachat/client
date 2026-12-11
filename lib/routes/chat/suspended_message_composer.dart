@@ -127,16 +127,53 @@ class _SuspendedMessageComposerState extends State<SuspendedMessageComposer> {
   }
 
   /// Drops the echo of a message that was not sent and gives its text back.
+  /// With the box gone (the chat closed, or the box swapped out), there is
+  /// nowhere to give it back: the echo stays in the timeline as a failed
+  /// message instead, so its text is not lost.
   Future<void> _giveBack(String message, String txnId) async {
-    // The text first, so a failure below cannot lose it.
-    if (mounted) _restore(message);
+    final Event? echo;
     try {
-      final echo = await _room.client.database.getEventById(txnId, _room);
-      if (echo != null && !echo.status.isSent) await echo.cancelSend();
+      echo = await _room.client.database.getEventById(txnId, _room);
     } catch (e, s) {
-      // The unsent echo stays in the timeline; the text is already back.
+      ErrorHandler.logError(e: e, s: s, data: {'roomId': _room.id});
+      if (mounted) _restore(message);
+      return;
+    }
+    // Decided after the read, with no await between the check and the text
+    // going back.
+    final inBox = mounted;
+    if (inBox) _restore(message);
+    if (echo == null || echo.status.isSent) return;
+    try {
+      await (inBox ? echo.cancelSend() : _markFailed(echo));
+    } catch (e, s) {
+      // The unsent echo stays in the timeline as it was.
       ErrorHandler.logError(e: e, s: s, data: {'roomId': _room.id});
     }
+  }
+
+  Future<void> _markFailed(Event echo) async {
+    final json = echo.toJson()..['status'] = EventStatus.error.intValue;
+    json['unsigned'] = {
+      ...?echo.unsigned,
+      messageSendingStatusKey: EventStatus.error.intValue,
+    };
+    final failed = Event.fromJson(json, _room);
+    final client = _room.client;
+    await client.database.transaction(
+      () => client.handleSync(
+        SyncUpdate(
+          nextBatch: '',
+          rooms: RoomsUpdate(
+            join: {
+              _room.id: JoinedRoomUpdate(
+                timeline: TimelineUpdate(events: [failed]),
+              ),
+            },
+          ),
+        ),
+      ),
+    );
   }
 
   /// Puts an unsent [message] back in the box, in front of anything typed
