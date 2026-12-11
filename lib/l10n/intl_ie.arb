@@ -3071,7 +3071,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-10 15:05:42.521090",
+    "@@last_modified": "2026-12-11 10:56:34.355366",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10715,5 +10715,6 @@
     "coursePlanSavedCanDoListNotSaved": "Sábháladh an plean cúrsa, ach níor sábháladh a liosta {canDo}. Seiceáil do nasc agus bain triail eile as.",
     "protectedRefusedSetBy": "{refusal} Socraithe ag {teacher}.",
     "signedInAs": "Logáilte isteach mar {account}",
-    "notYou": "Ní tú é?"
+    "notYou": "Ní tú é?",
+    "userRole": "Ról"
 }

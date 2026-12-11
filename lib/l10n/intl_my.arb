@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-10 15:05:44.469431",
+    "@@last_modified": "2026-12-11 10:56:35.960782",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "သင်တန်းအစီအစဥ်ကို သိမ်းဆည်းခဲ့ပြီးပါပြီ၊ သို့သော် ၎င်း၏ {canDo} စာရင်းကို သိမ်းဆည်း၍မရပါ။ သင်၏ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်မံကြိုးစားပါ။",
     "protectedRefusedSetBy": "{refusal} ကို {teacher} မှ သတ်မှတ်ထားသည်။",
     "signedInAs": "{account} အဖြစ် လက်မှတ်ထိုးဝင်ထားသည်",
-    "notYou": "သင်မဟုတ်ဘူးလား"
+    "notYou": "သင်မဟုတ်ဘူးလား",
+    "userRole": "အခန်းကဏ္ဍ"
 }

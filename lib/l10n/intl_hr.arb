@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-10 15:05:41.946483",
+    "@@last_modified": "2026-12-11 10:56:34.020642",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10519,5 +10519,6 @@
     "coursePlanSavedCanDoListNotSaved": "Plan tečaja je spremljen, ali popis {canDo} nije. Provjerite vezu i pokušajte ponovno.",
     "protectedRefusedSetBy": "{refusal} Postavio/la {teacher}.",
     "signedInAs": "Prijavljeni ste kao {account}",
-    "notYou": "Niste vi?"
+    "notYou": "Niste vi?",
+    "userRole": "Uloga"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-10 15:05:40.732817",
+    "@@last_modified": "2026-12-11 10:56:32.719683",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "Cadwyd y cynllun cwrs, ond ni chadwyd ei restr {canDo}. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
     "protectedRefusedSetBy": "{refusal} Wedi'i osod gan {teacher}.",
     "signedInAs": "Wedi mewngofnodi fel {account}",
-    "notYou": "Nid chi?"
+    "notYou": "Nid chi?",
+    "userRole": "Rôl"
 }

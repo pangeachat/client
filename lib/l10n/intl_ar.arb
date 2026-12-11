@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-10 15:05:40.174365",
+    "@@last_modified": "2026-12-11 10:56:32.190432",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10389,5 +10389,6 @@
     "coursePlanSavedCanDoListNotSaved": "تم حفظ خطة الدورة التدريبية، ولكن لم يتم حفظ قائمة {canDo} الخاصة بها. تحقق من اتصالك وحاول مرة أخرى.",
     "protectedRefusedSetBy": "{refusal} تم التعيين بواسطة {teacher}.",
     "signedInAs": "تم تسجيل الدخول باسم {account}",
-    "notYou": "لست أنت؟"
+    "notYou": "لست أنت؟",
+    "userRole": "الدور"
 }

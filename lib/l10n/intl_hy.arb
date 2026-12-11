@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-10 15:05:42.220762",
+    "@@last_modified": "2026-12-11 10:56:34.129499",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "Դասընթացի պլանը պահպանվեց, բայց դրա {canDo} ցուցակը՝ ոչ։ Ստուգեք Ձեր կապը և նորից փորձեք։",
     "protectedRefusedSetBy": "{refusal} Սահմանվել է {teacher}-ի կողմից:",
     "signedInAs": "Մուտք եք գործել որպես {account}",
-    "notYou": "Դուք չե՞ք"
+    "notYou": "Դուք չե՞ք",
+    "userRole": "Դեր"
 }

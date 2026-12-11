@@ -7,52 +7,45 @@ description: "What a new user sees and does between signing up and reaching the 
 
 ## Purpose
 
-Onboarding asks a new user what the app needs to know about them: whether they teach or learn, the language they speak, the language they are learning or teaching, and their CEFR level. If they have a class link or code, it also joins them to that course. A teacher with no course can instead request one.
+Onboarding asks a new user whether they teach or learn, the language they speak, the one they learn or teach, and their CEFR level. A class link or code also joins them to that course, and a teacher with no course can request one.
 
 ## The experience
 
 Onboarding is a series of pages:
 
-1. **Profile.** A display name and an avatar. The avatar starts as a random pick from a preset list; they can choose another or upload a picture.
+1. **Profile.** A display name and an avatar, which starts as a random pick from a preset list.
 2. **Role.** Learner or teacher.
-3. **Class code.** Asks the user if they have a code. Yes opens a field; No moves on. If someone opened a class link before signing up, and that join succeeds, they skip this page.
+3. **Class code.** Asks for a class code. Someone whose class link, opened before signing up, has joined them skips this page.
 4. **Languages.** The language they learn or teach, and the one they already speak, which starts on the device's language. The two must differ. Skipped when a joined course supplies them.
 5. **Level.** Their CEFR level, or the level they teach. Skipped when a joined course supplies it.
 6. **Course:**
    - Someone who joined a course sees a welcome page for it.
    - A teacher in no course can request a course built on their textbook, or skip.
-7. **Trial.** For an account inside its [trial window](subscriptions.instructions.md#trial-window) with no seat and no seat invitation waiting, a last page says their free trial is running and needs no credit card. It shows once; its button closes it.
+7. **Trial.** For an account inside its [trial window](subscriptions.instructions.md#trial-window) with no seat and no seat invitation waiting, a last page says their free trial is running and needs no credit card. It shows once.
 
 They land in their course if they joined one; otherwise on the world map, where the first tutorial starts.
+
+Each page, setup and a teacher's language question included, names the signed-in account and offers to log out, since the teacher dashboard can [sign the app in](../../../admin-dash/.github/instructions/login-auth.instructions.md) for them.
 
 ## Behavior
 
 ### What onboarding reads and saves
 
-Choices carry over from page to page, so a later page can use an earlier one.
+The pages start from the account's saved choices, and save the name, avatar, role, languages and level to it as the person moves forward. A class code is kept on this device ([joining-courses](joining-courses.instructions.md#route-2--class-code)), and a course request goes to our servers.
 
-#### What it reads
+When a save fails, the page shows the error and stays until Next works; offline, it asks them to retry once online. The class-code and course request pages can also be skipped. On the profile, role, level and trial pages, a failed save does not stop the person, and the role is saved again with their languages.
 
-Besides the user's input, onboarding reads:
+An unfinished run resumes the next time the app opens, on the first page whose choices are not saved, with the earlier pages behind Back. Choices not saved to the account are lost: a teacher sees the course request again, and someone who joined a course lands on the map. If the finish cannot be saved, the person still goes into the app, and onboarding resumes next time.
 
-- The device's language, which is always the user's initial L1.
-- Their account's saved role, languages, level, name, and avatar, which the pages start from.
-
-#### What it saves
-
-The name, avatar, role, languages and level are saved to the person's account when they move forward. A class code is kept on this device ([joining-courses § Route 2 — Class Code](joining-courses.instructions.md#route-2--class-code)), and a course request goes to our servers to be fulfilled.
-
-When a save fails, the page shows the error and stays until the Next button works; offline, the error says so and asks them to try again once back online. The class-code and course request pages can also be skipped. On the profile, role, level and trial pages, a failed save does not stop the person, and the role is saved again with their languages.
-
-A run that starts and does not finish resumes the next time the app opens, on the first page whose choices are not saved, with the earlier pages behind Back. Choices not saved to the account do not come back: a teacher sees the course request again, and someone who joined a course lands on the map. If the finish cannot be saved, the person still goes into the app, and onboarding resumes next time.
-
-A signed-in account with no L2 is always sent to onboarding. An account that saved its L2 before resuming shipped counts as finished.
+A signed-in account goes to setup until it has an L2 and no unfinished run, or is a teacher past setup; after that, a setup page it reopens, as with Back, sends it into the app.
 
 ### Setup
 
-Before the profile page, a loading page adds a creation date to the account if it has none, and requests the user’s free trial if they are eligible.
+Before the profile page, a loading page adds a creation date to the account if it has none, and requests the user’s free trial if eligible. If the date cannot be saved, it offers to try again or to log out.
 
-If the creation date cannot be saved, the page says setup did not finish: Try again repeats it, and Log out signs the person out so they can come back later.
+A teacher skips onboarding: a course admin, like an account made on the teacher dashboard, or one that chose the teacher role in an earlier run. Setup saves the teacher role if the account has none. If all their courses teach one language other than their L1, which is the device's language unless the account has one, it also saves that L2, the course's level and that L1.
+
+Otherwise the app asks over the map which language they teach, starting on their most recently active course's, and their L1 too if they pick it. The question cannot be closed, and the first tutorial waits for it.
 
 ### Joining a course during onboarding
 

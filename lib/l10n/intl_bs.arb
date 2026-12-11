@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-10 15:05:40.142583",
+    "@@last_modified": "2026-12-11 10:56:32.119682",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "Plan kursa je sačuvan, ali njegova lista {canDo} nije. Provjerite vezu i pokušajte ponovo.",
     "protectedRefusedSetBy": "{refusal} Postavio/la {teacher}.",
     "signedInAs": "Prijavljeni ste kao {account}",
-    "notYou": "Niste vi?"
+    "notYou": "Niste vi?",
+    "userRole": "Uloga"
 }

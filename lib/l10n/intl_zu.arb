@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-10 15:05:47.258466",
+    "@@last_modified": "2026-12-11 10:56:38.143018",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "Uhlelo lwesifundo lugciniwe, kodwa uhlu lwakhe oluthi {canDo} alugcinwanga. Hlola uxhumano lwakho bese uzama futhi.",
     "protectedRefusedSetBy": "{refusal} Kusethwe ngu {teacher}.",
     "signedInAs": "Ungene ngemvume njengo-{account}",
-    "notYou": "Akuyena wena?"
+    "notYou": "Akuyena wena?",
+    "userRole": "Indima"
 }

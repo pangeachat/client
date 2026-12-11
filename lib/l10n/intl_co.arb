@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-10 15:05:40.767682",
+    "@@last_modified": "2026-12-11 10:56:32.638037",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "U pianu di u corsu hè statu salvatu, ma a so lista {canDo} ùn hè micca stata. Verificate a vostra cunnessione è riprovate.",
     "protectedRefusedSetBy": "{refusal} Stabilitu da {teacher}.",
     "signedInAs": "Cunnessu cum'è {account}",
-    "notYou": "Ùn sì micca tù?"
+    "notYou": "Ùn sì micca tù?",
+    "userRole": "Rolu"
 }

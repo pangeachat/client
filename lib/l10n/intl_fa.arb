@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 15:05:41.251548",
+    "@@last_modified": "2026-12-11 10:56:33.250188",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10174,5 +10174,6 @@
     "coursePlanSavedCanDoListNotSaved": "برنامه درسی ذخیره شد، اما لیست {canDo} آن ذخیره نشد. اتصال خود را بررسی کنید و دوباره امتحان کنید.",
     "protectedRefusedSetBy": "{refusal} توسط {teacher} تنظیم شده است.",
     "signedInAs": "با نام کاربری {account} وارد شده‌اید",
-    "notYou": "شما نیستید؟"
+    "notYou": "شما نیستید؟",
+    "userRole": "نقش"
 }

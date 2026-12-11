@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-10 15:05:46.832956",
+    "@@last_modified": "2026-12-11 10:56:38.004118",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "דער קורס פּלאַן איז געראַטעוועט געוואָרן, אָבער זײַן {canDo} רשימה נישט. קאָנטראָליר דײַן פֿאַרבינדונג און פּרוּוו ווידער.",
     "protectedRefusedSetBy": "{refusal} באַשטימט דורך {teacher}.",
     "signedInAs": "איינגעשריבן אלס {account}",
-    "notYou": "נישט איר?"
+    "notYou": "נישט איר?",
+    "userRole": "ראָלע"
 }

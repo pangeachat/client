@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-10 15:05:45.654714",
+    "@@last_modified": "2026-12-11 10:56:36.995704",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "Ua sefe le fuafuaga o le kosi, ae leʻi sefe lona lisi {canDo}. Siaki lau fesoʻotaʻiga ma toe taumafai.",
     "protectedRefusedSetBy": "{refusal} Faʻatulaga e {teacher}.",
     "signedInAs": "Saini mai e pei o {account}",
-    "notYou": "E lē o oe lea?"
+    "notYou": "E lē o oe lea?",
+    "userRole": "Matafaioi"
 }

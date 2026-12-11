@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 15:05:46.995265",
+    "@@last_modified": "2026-12-11 10:56:38.249493",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10192,5 +10192,6 @@
     "coursePlanSavedCanDoListNotSaved": "課程計畫已儲存，但其 {canDo} 清單未儲存。請檢查您的連線並重試。",
     "protectedRefusedSetBy": "{refusal} 由 {teacher} 設定。",
     "signedInAs": "以 {account} 身份登入",
-    "notYou": "不是你嗎？"
+    "notYou": "不是你嗎？",
+    "userRole": "角色"
 }

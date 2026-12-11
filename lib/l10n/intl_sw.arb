@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-10 15:05:45.862213",
+    "@@last_modified": "2026-12-11 10:56:37.642095",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "Mpango wa kozi umehifadhiwa, lakini orodha yake ya {canDo} haikuhifadhiwa. Angalia muunganisho wako na ujaribu tena.",
     "protectedRefusedSetBy": "{refusal} Imewekwa na {teacher}.",
     "signedInAs": "Umeingia kama {account}",
-    "notYou": "Si wewe?"
+    "notYou": "Si wewe?",
+    "userRole": "Jukumu"
 }

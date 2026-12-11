@@ -433,6 +433,29 @@ void main() {
     }
   });
 
+  testWidgets(
+    'a screen reader hears the title as the question\'s name when it opens, '
+    'except on iOS, where VoiceOver starts on the title',
+    (tester) async {
+      saveLanguage(null);
+      await openApp(tester);
+
+      final l10n = L10n.of(tester.element(dialog));
+      final platform = Theme.of(tester.element(dialog)).platform;
+      expect(
+        tester.getSemantics(find.text(l10n.pickLanguageTeacherStepTitle)),
+        isSemantics(
+          label: l10n.pickLanguageTeacherStepTitle,
+          namesRoute: platform == TargetPlatform.android,
+        ),
+      );
+    },
+    variant: const TargetPlatformVariant({
+      TargetPlatform.android,
+      TargetPlatform.iOS,
+    }),
+  );
+
   test('the tutorials wait for the language', () {
     const tutorials = TutorialProgressSource();
     final user =

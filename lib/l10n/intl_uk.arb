@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-10 15:05:46.390835",
+    "@@last_modified": "2026-12-11 10:56:37.810473",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10086,5 +10086,6 @@
     "coursePlanSavedCanDoListNotSaved": "План курсу збережено, але список {canDo} – ні. Перевірте з’єднання та спробуйте ще раз.",
     "protectedRefusedSetBy": "{refusal} Встановлено {teacher}.",
     "signedInAs": "Ви ввійшли як {account}",
-    "notYou": "Не ви?"
+    "notYou": "Не ви?",
+    "userRole": "Роль"
 }

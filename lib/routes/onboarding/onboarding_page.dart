@@ -134,7 +134,7 @@ class OnboardingController extends State<Onboarding> {
     final l10n = L10n.of(context);
     return switch (step) {
       ProfileSetupOnboardingStep() => l10n.editProfile,
-      UserTypeOnboardingStep() => l10n.useType,
+      UserTypeOnboardingStep() => l10n.userRole,
       CourseCodeOnboardingStep() => l10n.joinWithClassCode,
       PickLanguageOnboardingStep() => l10n.languages,
       PickCefrLevelOnboardingStep() => l10n.level,

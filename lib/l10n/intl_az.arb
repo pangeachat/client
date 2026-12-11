@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-10 15:05:40.095190",
+    "@@last_modified": "2026-12-11 10:56:32.175083",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "Kurs planı yadda saxlanıldı, lakin onun {canDo} siyahısı yadda saxlanılmadı. Bağlantınızı yoxlayın və yenidən cəhd edin.",
     "protectedRefusedSetBy": "{refusal} {teacher} tərəfindən təyin edilib.",
     "signedInAs": "{account} olaraq daxil olundu",
-    "notYou": "Siz deyilsiniz?"
+    "notYou": "Siz deyilsiniz?",
+    "userRole": "Rol"
 }

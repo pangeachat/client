@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-10 15:05:44.577130",
+    "@@last_modified": "2026-12-11 10:56:36.233712",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "पाठ्यक्रम योजना सुरक्षित गरियो, तर यसको {canDo} सूची सुरक्षित गरिएन। आफ्नो जडान जाँच गर्नुहोस् र फेरि प्रयास गर्नुहोस्।",
     "protectedRefusedSetBy": "{refusal} {teacher} द्वारा सेट गरियो।",
     "signedInAs": "{account} को रूपमा साइन इन गरियो",
-    "notYou": "तपाईं होइन?"
+    "notYou": "तपाईं होइन?",
+    "userRole": "भूमिका"
 }

@@ -144,11 +144,18 @@ class _TeacherLanguageDialogState extends State<TeacherLanguageDialog> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text(
-                        l10n.pickLanguageTeacherStepTitle,
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
+                      // The question's name for a screen reader, said when it
+                      // opens. Not on iOS, where VoiceOver starts on the title
+                      // and would say it twice; AlertDialog does the same.
+                      Semantics(
+                        namesRoute: theme.platform != TargetPlatform.iOS,
+                        container: true,
+                        child: Text(
+                          l10n.pickLanguageTeacherStepTitle,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                       PLanguageDropdown(

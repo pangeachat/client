@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-10 15:05:40.569331",
+    "@@last_modified": "2026-12-11 10:56:32.642232",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10073,5 +10073,6 @@
     "coursePlanSavedCanDoListNotSaved": "Der Kursplan wurde gespeichert, aber die Liste „{canDo}“ nicht. Überprüfe deine Verbindung und versuche es erneut.",
     "protectedRefusedSetBy": "{refusal} Festgelegt von {teacher}.",
     "signedInAs": "Angemeldet als {account}",
-    "notYou": "Nicht Sie?"
+    "notYou": "Nicht Sie?",
+    "userRole": "Rolle"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-10 15:05:43.511906",
+    "@@last_modified": "2026-12-11 10:56:35.052606",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "De Coursplang gouf gespäichert, awer seng {canDo} Lëscht net. Kontrolléiert Är Verbindung a probéiert et nach eng Kéier.",
     "protectedRefusedSetBy": "{refusal} Festgeluecht vum {teacher}.",
     "signedInAs": "Agemellt als {account}",
-    "notYou": "Net Dir?"
+    "notYou": "Net Dir?",
+    "userRole": "Roll"
 }

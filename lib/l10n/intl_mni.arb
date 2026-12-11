@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-10 15:05:44.080710",
+    "@@last_modified": "2026-12-11 10:56:35.671464",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "কোর্স প্লান সেভ তৌখ্রে, অদুবু মহাক্কী {canDo} লিষ্ট সেভ তৌদ্রে। নখোঙগী কানেক্সন চেক তৌদুনা অমুক্কা হন্না ট্রাই তৌবীয়ু।",
     "protectedRefusedSetBy": "{refusal} {teacher} ना थम्बा।",
     "signedInAs": "{account} oina sign in toukhre",
-    "notYou": "Nang natte?"
+    "notYou": "Nang natte?",
+    "userRole": "ꯔꯣꯜ"
 }

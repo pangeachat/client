@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-10 15:05:43.048564",
+    "@@last_modified": "2026-12-11 10:56:34.963869",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "ಕೋರ್ಸ್ ಯೋಜನೆಯನ್ನು ಉಳಿಸಲಾಗಿದೆ, ಆದರೆ ಅದರ {canDo} ಪಟ್ಟಿಯನ್ನು ಉಳಿಸಲಾಗಿಲ್ಲ. ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "protectedRefusedSetBy": "{refusal} ಅನ್ನು {teacher} ಹೊಂದಿಸಿದ್ದಾರೆ.",
     "signedInAs": "{account} ಆಗಿ ಸೈನ್ ಇನ್ ಮಾಡಲಾಗಿದೆ",
-    "notYou": "ನೀವು ಅಲ್ಲವೇ?"
+    "notYou": "ನೀವು ಅಲ್ಲವೇ?",
+    "userRole": "ಪಾತ್ರ"
 }

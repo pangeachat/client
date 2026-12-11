@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 15:05:43.077682",
+    "@@last_modified": "2026-12-11 10:56:34.866263",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10279,5 +10279,6 @@
     "coursePlanSavedCanDoListNotSaved": "수강 계획은 저장되었지만, {canDo} 목록은 저장되지 않았습니다. 연결 상태를 확인하고 다시 시도해 주세요.",
     "protectedRefusedSetBy": "{refusal} {teacher}님이 설정했습니다.",
     "signedInAs": "{account}으로 로그인됨",
-    "notYou": "본인이 아니신가요?"
+    "notYou": "본인이 아니신가요?",
+    "userRole": "역할"
 }

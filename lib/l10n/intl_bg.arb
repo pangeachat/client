@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-10 15:05:40.111686",
+    "@@last_modified": "2026-12-11 10:56:32.395147",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "Планът на курса беше запазен, но списъкът му с {canDo} не беше. Проверете връзката си и опитайте отново.",
     "protectedRefusedSetBy": "{refusal} Зададено от {teacher}.",
     "signedInAs": "Влязъл като {account}",
-    "notYou": "Не сте вие?"
+    "notYou": "Не сте вие?",
+    "userRole": "Роля"
 }

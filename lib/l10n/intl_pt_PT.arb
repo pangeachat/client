@@ -2541,7 +2541,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-10 15:05:45.035944",
+    "@@last_modified": "2026-12-11 10:56:36.428553",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11000,5 +11000,6 @@
     "coursePlanSavedCanDoListNotSaved": "O plano do curso foi guardado, mas a sua lista {canDo} não foi. Verifique a sua ligação e tente novamente.",
     "protectedRefusedSetBy": "{refusal} Definido por {teacher}.",
     "signedInAs": "Sessão iniciada como {account}",
-    "notYou": "Não é você?"
+    "notYou": "Não é você?",
+    "userRole": "Função"
 }

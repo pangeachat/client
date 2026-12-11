@@ -1,6 +1,6 @@
 {
     "@@locale": "or",
-    "@@last_modified": "2026-12-10 15:05:44.696362",
+    "@@last_modified": "2026-12-11 10:56:36.305070",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ପାସୱାର୍ଡ ପୁନରାବୃତ୍ତି କରନ୍ତୁ",
     "notAnImage": "ଏକ ଛବି ଫାଇଲ୍ ନୁହେଁ।",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "କୋର୍ସ ଯୋଜନା ସେଭ୍ ହୋଇଛି, କିନ୍ତୁ ଏହାର {canDo} ତାଲିକା ସେଭ୍ ହୋଇନାହିଁ। ଆପଣଙ୍କ ସଂଯୋଗ ଯାଞ୍ଚ କରନ୍ତୁ ଏବଂ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
     "protectedRefusedSetBy": "{refusal} {teacher}ଙ୍କ ଦ୍ୱାରା ସେଟ୍ କରାଯାଇଛି।",
     "signedInAs": "{account} ଭାବରେ ସାଇନ୍ ଇନ୍ ହୋଇଛି",
-    "notYou": "ଆପଣ ନୁହଁନ୍ତି କି?"
+    "notYou": "ଆପଣ ନୁହଁନ୍ତି କି?",
+    "userRole": "ଭୂମିକା"
 }

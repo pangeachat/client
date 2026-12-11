@@ -1344,7 +1344,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-10 15:05:42.310798",
+    "@@last_modified": "2026-12-11 10:56:34.110830",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11019,5 +11019,6 @@
     "coursePlanSavedCanDoListNotSaved": "Le plano de curso esseva salveguardate, ma su lista de {canDo} non lo esseva. Verifica tu connexion e reprova.",
     "protectedRefusedSetBy": "{refusal} Stablite per {teacher}.",
     "signedInAs": "Connectite como {account}",
-    "notYou": "Non tu?"
+    "notYou": "Non tu?",
+    "userRole": "Rolo"
 }

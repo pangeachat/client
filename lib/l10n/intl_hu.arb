@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-10 15:05:42.155116",
+    "@@last_modified": "2026-12-11 10:56:34.096691",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10189,5 +10189,6 @@
     "coursePlanSavedCanDoListNotSaved": "A kurzusterv mentve lett, de a(z) {canDo} lista nem. Ellenőrizze a kapcsolatot, és próbálja újra.",
     "protectedRefusedSetBy": "{refusal} Beállította: {teacher}.",
     "signedInAs": "Bejelentkezve mint {account}",
-    "notYou": "Nem te vagy?"
+    "notYou": "Nem te vagy?",
+    "userRole": "Szerepkör"
 }

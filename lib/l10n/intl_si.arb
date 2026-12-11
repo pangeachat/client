@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-10 15:05:45.392929",
+    "@@last_modified": "2026-12-11 10:56:36.958947",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "පාඨමාලා සැලැස්ම සුරැකි නමුත් එහි {canDo} ලැයිස්තුව සුරැකී නැත. ඔබේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
     "protectedRefusedSetBy": "{teacher} විසින් {refusal} සකසා ඇත.",
     "signedInAs": "{account} ලෙස පුරනය වී ඇත",
-    "notYou": "ඔබ නොවේද?"
+    "notYou": "ඔබ නොවේද?",
+    "userRole": "භූමිකාව"
 }

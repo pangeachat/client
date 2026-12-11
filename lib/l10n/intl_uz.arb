@@ -2857,7 +2857,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-10 15:05:46.726126",
+    "@@last_modified": "2026-12-11 10:56:37.929749",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10090,5 +10090,6 @@
     "coursePlanSavedCanDoListNotSaved": "Kurs rejasi saqlandi, ammo uning {canDo} roʻyxati saqlanmadi. Ulanishingizni tekshiring va qayta urinib koʻring.",
     "protectedRefusedSetBy": "{refusal} {teacher} tomonidan oʻrnatilgan.",
     "signedInAs": "{account} sifatida tizimga kirgan",
-    "notYou": "Siz emasmisiz?"
+    "notYou": "Siz emasmisiz?",
+    "userRole": "Rol"
 }

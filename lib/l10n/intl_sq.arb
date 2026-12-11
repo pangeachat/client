@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-10 15:05:45.738779",
+    "@@last_modified": "2026-12-11 10:56:37.149476",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "Plani i kursit u ruajt, por lista e tij {canDo} jo. Kontrolloni lidhjen tuaj dhe provoni përsëri.",
     "protectedRefusedSetBy": "{refusal} Vendosur nga {teacher}.",
     "signedInAs": "Hyrë si {account}",
-    "notYou": "Nuk jeni ju?"
+    "notYou": "Nuk jeni ju?",
+    "userRole": "Roli"
 }

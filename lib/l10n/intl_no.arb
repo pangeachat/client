@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-10 15:05:44.520963",
+    "@@last_modified": "2026-12-11 10:56:35.946231",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "Kursplanen ble lagret, men {canDo}-listen ble ikke. Sjekk tilkoblingen din og prøv igjen.",
     "protectedRefusedSetBy": "{refusal} Angitt av {teacher}.",
     "signedInAs": "Logget inn som {account}",
-    "notYou": "Ikke deg?"
+    "notYou": "Ikke deg?",
+    "userRole": "Rolle"
 }

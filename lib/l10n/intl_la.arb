@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-10 15:05:43.347410",
+    "@@last_modified": "2026-12-11 10:56:35.186343",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "Consilium studiorum servatum est, sed index {canDo} non est. Coniunctionem tuam inspice et iterum conare.",
     "protectedRefusedSetBy": "{refusal} Positum ab {teacher}.",
     "signedInAs": "Inscriptus ut {account}",
-    "notYou": "Nonne tu?"
+    "notYou": "Nonne tu?",
+    "userRole": "Munus"
 }

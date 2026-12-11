@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-10 15:05:43.456261",
+    "@@last_modified": "2026-12-11 10:56:35.211545",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "ແຜນການຮຽນຖືກບັນທຶກແລ້ວ, ແຕ່ລາຍການ {canDo} ຂອງມັນບໍ່ໄດ້ຖືກບັນທຶກ. ກວດສອບການເຊື່ອມຕໍ່ຂອງທ່ານ ແລະລອງໃໝ່ອີກຄັ້ງ.",
     "protectedRefusedSetBy": "{refusal} ຕັ້ງຄ່າໂດຍ {teacher}.",
     "signedInAs": "ເຂົ້າສູ່ລະບົບໃນນາມ {account}",
-    "notYou": "ບໍ່ແມ່ນເຈົ້າບໍ?"
+    "notYou": "ບໍ່ແມ່ນເຈົ້າບໍ?",
+    "userRole": "ບົດບາດ"
 }

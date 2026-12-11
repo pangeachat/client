@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-10 15:05:41.677877",
+    "@@last_modified": "2026-12-11 10:56:33.780250",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "કોર્સ પ્લાન સેવ થઈ ગયો છે, પરંતુ તેની {canDo} સૂચિ સેવ થઈ નથી. તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.",
     "protectedRefusedSetBy": "{refusal} {teacher} દ્વારા સેટ કરાયેલ.",
     "signedInAs": "{account} તરીકે સાઇન ઇન કર્યું છે",
-    "notYou": "તમે નથી?"
+    "notYou": "તમે નથી?",
+    "userRole": "ભૂમિકા"
 }

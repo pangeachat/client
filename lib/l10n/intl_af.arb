@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-10 15:05:40.112883",
+    "@@last_modified": "2026-12-11 10:56:32.406450",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "Die kursusplan is gestoor, maar die {canDo}-lys is nie. Kontroleer jou verbinding en probeer weer.",
     "protectedRefusedSetBy": "{refusal} Gestel deur {teacher}.",
     "signedInAs": "Aangemeld as {account}",
-    "notYou": "Nie jy nie?"
+    "notYou": "Nie jy nie?",
+    "userRole": "Rol"
 }

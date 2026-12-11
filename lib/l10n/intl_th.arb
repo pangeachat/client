@@ -3071,7 +3071,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-10 15:05:46.149258",
+    "@@last_modified": "2026-12-11 10:56:37.504813",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10715,5 +10715,6 @@
     "coursePlanSavedCanDoListNotSaved": "บันทึกแผนการเรียนแล้ว แต่รายการ {canDo} ยังไม่ได้บันทึก โปรดตรวจสอบการเชื่อมต่อและลองอีกครั้ง",
     "protectedRefusedSetBy": "{refusal} กำหนดโดย {teacher}",
     "signedInAs": "ลงชื่อเข้าใช้ในชื่อ {account}",
-    "notYou": "ไม่ใช่คุณใช่ไหม"
+    "notYou": "ไม่ใช่คุณใช่ไหม",
+    "userRole": "บทบาท"
 }

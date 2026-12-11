@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-10 15:05:44.571965",
+    "@@last_modified": "2026-12-11 10:56:36.443161",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10171,5 +10171,6 @@
     "coursePlanSavedCanDoListNotSaved": "Plan kursu został zapisany, ale lista {canDo} nie. Sprawdź połączenie i spróbuj ponownie.",
     "protectedRefusedSetBy": "{refusal} Ustawione przez {teacher}.",
     "signedInAs": "Zalogowano jako {account}",
-    "notYou": "To nie Ty?"
+    "notYou": "To nie Ty?",
+    "userRole": "Rola"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-10 15:05:43.150834",
+    "@@last_modified": "2026-12-11 10:56:34.844481",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "Di kɔs plan bin sev, bɔt in {canDo} lis nɔ bin sev. Chɛk yu kɔnɛkshɔn ɛn tray bak.",
     "protectedRefusedSetBy": "{refusal} Set by {teacher}.",
     "signedInAs": "Yu don log in as {account}",
-    "notYou": "Noh yu?"
+    "notYou": "Noh yu?",
+    "userRole": "Rol"
 }

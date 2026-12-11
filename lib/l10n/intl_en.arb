@@ -5438,6 +5438,7 @@
         }
     },
     "notYou": "Not you?",
+    "userRole": "Role",
     "selectImageFromDevice": "Select image from device",
     "dinoAvatarLabel": "A dinosaur with sunglasses",
     "bearAvatarLabel": "A friendly bear",

@@ -3532,7 +3532,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-10 15:05:41.504902",
+    "@@last_modified": "2026-12-11 10:56:33.488475",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10097,5 +10097,6 @@
     "coursePlanSavedCanDoListNotSaved": "Sábháladh an plean cúrsa, ach níor sábháladh a liosta {canDo}. Seiceáil do nasc agus bain triail eile as.",
     "protectedRefusedSetBy": "{refusal} Socraithe ag {teacher}.",
     "signedInAs": "Sínithe isteach mar {account}",
-    "notYou": "Ní tú é?"
+    "notYou": "Ní tú é?",
+    "userRole": "Ról"
 }

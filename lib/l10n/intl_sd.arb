@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-10 15:05:45.306684",
+    "@@last_modified": "2026-12-11 10:56:36.671808",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "ڪورس پلان محفوظ ڪيو ويو، پر ان جي {canDo} لسٽ نه ڪئي وئي. پنهنجو ڪنيڪشن چيڪ ڪريو ۽ ٻيهر ڪوشش ڪريو.",
     "protectedRefusedSetBy": "{refusal} {teacher} پاران مقرر ڪيو ويو.",
     "signedInAs": "{account} جي طور سائن اِن ٿيل",
-    "notYou": "اوھين نه آھيو ڇا؟"
+    "notYou": "اوھين نه آھيو ڇا؟",
+    "userRole": "ڪردار"
 }

@@ -3505,7 +3505,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-10 15:05:41.246392",
+    "@@last_modified": "2026-12-11 10:56:33.149102",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10123,5 +10123,6 @@
     "coursePlanSavedCanDoListNotSaved": "Kurssisuunnitelma tallennettiin, mutta sen {canDo} -lista ei. Tarkista yhteytesi ja yritä uudelleen.",
     "protectedRefusedSetBy": "{refusal} Asettanut {teacher}.",
     "signedInAs": "Kirjautuneena käyttäjänä {account}",
-    "notYou": "Etkö ole sinä?"
+    "notYou": "Etkö ole sinä?",
+    "userRole": "Rooli"
 }

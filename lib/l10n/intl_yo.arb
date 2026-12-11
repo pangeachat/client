@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-10 15:05:46.907831",
+    "@@last_modified": "2026-12-11 10:56:38.089887",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "A ti fipamọ ètò ikẹkọọ, ṣugbọn atokọ {canDo} rẹ kò fipamọ. Ṣayẹwo asopọ rẹ ki o tun gbiyanju.",
     "protectedRefusedSetBy": "{refusal} Ti {teacher} ṣeto.",
     "signedInAs": "Wọlé sílẹ̀ gẹ́gẹ́ bí {account}",
-    "notYou": "Kìí ṣe ìwọ?"
+    "notYou": "Kìí ṣe ìwọ?",
+    "userRole": "Ipa"
 }

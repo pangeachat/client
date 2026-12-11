@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-10 15:05:41.413156",
+    "@@last_modified": "2026-12-11 10:56:33.371633",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10438,5 +10438,6 @@
     "coursePlanSavedCanDoListNotSaved": "Le plan de cours a été enregistré, mais sa liste {canDo} ne l'a pas été. Vérifiez votre connexion et réessayez.",
     "protectedRefusedSetBy": "{refusal} Défini par {teacher}.",
     "signedInAs": "Connecté en tant que {account}",
-    "notYou": "Ce n'est pas vous ?"
+    "notYou": "Ce n'est pas vous ?",
+    "userRole": "Rôle"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 15:05:46.031772",
+    "@@last_modified": "2026-12-11 10:56:37.442478",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -10178,5 +10178,6 @@
     "coursePlanSavedCanDoListNotSaved": "பாடத்திட்டம் சேமிக்கப்பட்டது, ஆனால் அதன் {canDo} பட்டியல் சேமிக்கப்படவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
     "protectedRefusedSetBy": "{refusal} {teacher} ஆல் அமைக்கப்பட்டது.",
     "signedInAs": "{account} ஆக உள்நுழைந்துள்ளீர்கள்",
-    "notYou": "நீங்கள் இல்லையா?"
+    "notYou": "நீங்கள் இல்லையா?",
+    "userRole": "பங்கு"
 }

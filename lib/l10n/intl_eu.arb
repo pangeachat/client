@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-10 15:05:41.280364",
+    "@@last_modified": "2026-12-11 10:56:33.264132",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10086,5 +10086,6 @@
     "coursePlanSavedCanDoListNotSaved": "Ikastaro-plana gorde da, baina {canDo} zerrenda ez. Egiaztatu konexioa eta saiatu berriro.",
     "protectedRefusedSetBy": "{refusal} {teacher}k ezarria.",
     "signedInAs": "{account} gisa saioa hasita",
-    "notYou": "Ez zara zu?"
+    "notYou": "Ez zara zu?",
+    "userRole": "Rola"
 }

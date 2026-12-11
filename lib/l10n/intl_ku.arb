@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-10 15:05:43.229450",
+    "@@last_modified": "2026-12-11 10:56:34.863641",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "پلانی خولەکە پاشەکەوت کرا، بەڵام لیستی {canDo}ی پاشەکەوت نەکرا. پەیوەندییەکەت بپشکنە و دووبارە هەوڵبدەوە.",
     "protectedRefusedSetBy": "{refusal} دانراوە لەلایەن {teacher}.",
     "signedInAs": "وەک {account} چوویتە ژوورەوە",
-    "notYou": "تۆ نیت؟"
+    "notYou": "تۆ نیت؟",
+    "userRole": "ڕۆڵ"
 }

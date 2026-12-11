@@ -72,9 +72,7 @@ void main() {
 
   tearDownAll(() => client.dispose());
 
-  testWidgets('names the account under the header, above the page', (
-    tester,
-  ) async {
+  Future<void> openOnboarding(WidgetTester tester) async {
     await tester.pumpWidget(
       Provider<MatrixState>.value(
         value: _FakeMatrixState(client),
@@ -92,6 +90,12 @@ void main() {
     // The localizations load before the page is built.
     await tester.pump(Duration.zero);
     await tester.pump(Duration.zero);
+  }
+
+  testWidgets('names the account under the header, above the page', (
+    tester,
+  ) async {
+    await openOnboarding(tester);
 
     final page = find.byType(UserTypeStepView);
     final line = find.byType(OnboardingAccountLine);
@@ -107,6 +111,21 @@ void main() {
     expect(
       tester.getRect(line).bottom,
       lessThanOrEqualTo(tester.getRect(page).top),
+    );
+
+    // Lets the line's email lookup, on the fake server, finish.
+    await tester.pump(const Duration(milliseconds: 600));
+  });
+
+  testWidgets('a screen reader hears the role page named for what it asks', (
+    tester,
+  ) async {
+    await openOnboarding(tester);
+
+    final l10n = L10n.of(tester.element(find.byType(UserTypeStepView)));
+    expect(
+      find.bySemanticsLabel(l10n.pageLabel(l10n.userRole)),
+      findsOneWidget,
     );
 
     // Lets the line's email lookup, on the fake server, finish.

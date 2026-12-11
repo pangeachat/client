@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-10 15:05:40.062417",
+    "@@last_modified": "2026-12-11 10:56:32.075567",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2627,5 +2627,6 @@
     "coursePlanSavedCanDoListNotSaved": "የኮርስ እቅዱ ተቀምጧል፣ ግን የእሱ {canDo} ዝርዝር አልተቀመጠም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።",
     "protectedRefusedSetBy": "{refusal} በ{teacher} ተቀናብሯል።",
     "signedInAs": "በ{account} ገብተዋል",
-    "notYou": "እርስዎ አይደሉም?"
+    "notYou": "እርስዎ አይደሉም?",
+    "userRole": "ሚና"
 }
