@@ -78,14 +78,17 @@ void main() {
   ) async {
     final spans = await _pumpSpans(tester, _info());
 
-    // el, come and pan are tappable; gato stays bold text; the full stop is
-    // no word and stays text.
-    expect(spans.whereType<WidgetSpan>(), hasLength(3));
-    final target = spans.whereType<TextSpan>().firstWhere(
-      (span) => span.text == 'gato',
-    );
+    // el, come and pan are tappable, gato is the highlighted target, and the
+    // full stop is no word and stays text.
+    expect(spans.whereType<WidgetSpan>(), hasLength(4));
+    expect(_plain(spans), '… [word] [word] [word] [word].');
+    expect(find.byType(GestureDetector), findsNWidgets(3));
+    final target = tester.widget<Text>(find.text('gato'));
     expect(target.style?.fontWeight, FontWeight.bold);
-    expect(_plain(spans), '… [word] gato [word] [word].');
+    expect(
+      find.ancestor(of: find.text('gato'), matching: find.byType(DecoratedBox)),
+      findsOneWidget,
+    );
   });
 
   testWidgets('grammar practice keeps the stored text', (tester) async {

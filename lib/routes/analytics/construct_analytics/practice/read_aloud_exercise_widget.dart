@@ -164,7 +164,12 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
           background = pangea.warningContainer;
           color = pangea.onWarningContainer;
         }
-        if (wordIndex == target) weight = FontWeight.bold;
+        if (wordIndex == target) {
+          weight = FontWeight.bold;
+          // The activity target-vocab gold ([exampleTargetSpan]), unless a
+          // take has already marked the word heard or missed.
+          background ??= pangea.goldFixedDim.withAlpha(50);
+        }
         wordIndex++;
       }
       final wordStyle = TextStyle(

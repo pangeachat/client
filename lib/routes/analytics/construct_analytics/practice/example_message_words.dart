@@ -15,7 +15,8 @@ import 'package:fluffychat/widgets/matrix.dart';
 /// The text of a practice example, with every word but the practised one
 /// opening its word card on a tap (Will, 2026-12-11), so a learner can look
 /// up the words around the target without leaving practice. The practised
-/// word stays plain and bold: a card for it would give the answer away.
+/// word has no card, since a card would give the answer away, and is drawn in
+/// the activity target-vocab highlight ([exampleTargetSpan]).
 ///
 /// Built from the example's tokens. An example stored without them, or whose
 /// tokens do not cover its text, shows its stored text with no word cards.
@@ -84,9 +85,9 @@ class ExampleMessageWords extends StatelessWidget {
       final isTarget = token.text.offset == info.targetOffset;
       if (isTarget) {
         spans.add(
-          TextSpan(
-            text: slice,
-            style: const TextStyle(fontWeight: FontWeight.bold),
+          exampleTargetSpan(
+            slice: slice,
+            style: style ?? DefaultTextStyle.of(context).style,
           ),
         );
       } else if (token.lemma.saveVocab) {
@@ -115,6 +116,23 @@ class ExampleMessageWords extends StatelessWidget {
     return spans;
   }
 }
+
+/// The practised word, bold in the gold box an activity's target vocab is
+/// drawn in ([TokenRenderingUtil.vocabHighlight]), so the learner sees the
+/// word the exercise is about the way they see it in an activity.
+InlineSpan exampleTargetSpan({
+  required String slice,
+  required TextStyle style,
+}) => WidgetSpan(
+  alignment: PlaceholderAlignment.middle,
+  // A WidgetSpan child is already scaled by its placeholder (#7719).
+  child: MediaQuery.withNoTextScaling(
+    child: TokenRenderingUtil.vocabHighlight(
+      highlight: true,
+      child: Text(slice, style: style.copyWith(fontWeight: FontWeight.bold)),
+    ),
+  ),
+);
 
 /// One word of a practice example, underlined as the chat underlines a word,
 /// that opens its word card on a tap. The card is the chat's own
