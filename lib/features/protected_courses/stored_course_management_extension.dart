@@ -18,48 +18,68 @@ extension StoredCourseManagementExtension on Client {
   String get _loadedKey => '$_loadedKeyPrefix.$clientName';
 
   /// Gives each joined course its stored copy, once per account, and stores it
-  /// again with the important state so later starts load it.
+  /// again with the important state so later starts load it. A course whose
+  /// copy cannot be read is reported and leaves the account to try again at
+  /// the next start; the other courses still get theirs.
   Future<void> loadStoredCourseManagement(SharedPreferences store) async {
     if (!isLogged() || store.getBool(_loadedKey) == true) return;
+    var complete = true;
     try {
       await roomsLoading;
-      // One transaction, so no sync runs in between: a copy a sync brought is
-      // newer, and a course holding one keeps it.
-      await database.transaction(() async {
-        final courses = rooms
-            .where((room) => room.membership == Membership.join && room.isSpace)
-            .toList();
-        for (final course in courses) {
-          await course._loadStoredCourseManagement();
+      // Read outside the transaction, so a bad row cannot leave the SDK's
+      // write batch open, and the first sync does not wait on the reads. The
+      // stored copy no longer changes: new copies go to the important state.
+      final copies = <Room, Event>{};
+      for (final course in rooms.where(
+        (room) => room.membership == Membership.join && room.isSpace,
+      )) {
+        if (course.getState(PangeaEventTypes.courseManagement) != null) {
+          continue;
         }
-      });
-      await store.setBool(_loadedKey, true);
+        try {
+          final copy = await course._storedCourseManagement();
+          if (copy != null) copies[course] = copy;
+        } catch (e, s) {
+          complete = false;
+          ErrorHandler.logError(e: e, s: s, data: {'room_id': course.id});
+        }
+      }
+      // One transaction, so no sync runs between the check and the write: a
+      // copy a sync brought is newer, and a course holding one keeps it.
+      if (copies.isNotEmpty) {
+        await database.transaction(() async {
+          for (final MapEntry(key: course, value: copy) in copies.entries) {
+            if (course.getState(PangeaEventTypes.courseManagement) != null) {
+              continue;
+            }
+            course.setState(copy);
+            await database.storeEventUpdate(
+              course.id,
+              copy,
+              EventUpdateType.state,
+              this,
+            );
+          }
+        });
+      }
     } catch (e, s) {
-      // Not marked as loaded, so the next start tries again.
+      complete = false;
       ErrorHandler.logError(e: e, s: s, data: {'client_name': clientName});
     }
+    if (complete) await store.setBool(_loadedKey, true);
   }
 }
 
 extension on Room {
-  Future<void> _loadStoredCourseManagement() async {
-    if (getState(PangeaEventTypes.courseManagement) != null) return;
+  Future<Event?> _storedCourseManagement() async {
     final stored = await client.database.getUnimportantRoomEventStatesForRoom(
       const [],
       this,
     );
-    final management = stored.firstWhereOrNull(
+    return stored.firstWhereOrNull(
       (event) =>
           event.type == PangeaEventTypes.courseManagement &&
           event.stateKey == '',
-    );
-    if (management == null) return;
-    setState(management);
-    await client.database.storeEventUpdate(
-      id,
-      management,
-      EventUpdateType.state,
-      client,
     );
   }
 }

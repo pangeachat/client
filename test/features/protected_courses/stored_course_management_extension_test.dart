@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -9,6 +10,83 @@ import 'package:fluffychat/features/protected_courses/protected_courses_extensio
 import 'package:fluffychat/features/protected_courses/stored_course_management_extension.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/utils/client_manager.dart';
+
+const _nonPreloadState = 'box_non_preload_room_states';
+
+/// A database whose reads of the state the SDK does not load at startup can
+/// be held, so a test can land a sync while the one-time load is reading.
+class _HeldReadsDatabase implements Database {
+  _HeldReadsDatabase(this._inner);
+
+  final Database _inner;
+  Completer<void>? hold;
+  final Completer<void> reading = Completer();
+
+  @override
+  Future<List<Map<String, Object?>>> query(
+    String table, {
+    bool? distinct,
+    List<String>? columns,
+    String? where,
+    List<Object?>? whereArgs,
+    String? groupBy,
+    String? having,
+    String? orderBy,
+    int? limit,
+    int? offset,
+  }) async {
+    final hold = this.hold;
+    if (table == _nonPreloadState && hold != null) {
+      if (!reading.isCompleted) reading.complete();
+      await hold.future;
+    }
+    return _inner.query(
+      table,
+      distinct: distinct,
+      columns: columns,
+      where: where,
+      whereArgs: whereArgs,
+      groupBy: groupBy,
+      having: having,
+      orderBy: orderBy,
+      limit: limit,
+      offset: offset,
+    );
+  }
+
+  @override
+  Future<int> insert(
+    String table,
+    Map<String, Object?> values, {
+    String? nullColumnHack,
+    ConflictAlgorithm? conflictAlgorithm,
+  }) => _inner.insert(
+    table,
+    values,
+    nullColumnHack: nullColumnHack,
+    conflictAlgorithm: conflictAlgorithm,
+  );
+
+  @override
+  Future<int> delete(String table, {String? where, List<Object?>? whereArgs}) =>
+      _inner.delete(table, where: where, whereArgs: whereArgs);
+
+  @override
+  Batch batch() => _inner.batch();
+
+  @override
+  Future<void> close() => _inner.close();
+
+  @override
+  String get path => _inner.path;
+
+  @override
+  bool get isOpen => _inner.isOpen;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      throw UnimplementedError(invocation.memberName.toString());
+}
 
 /// A course the student has not opened reads as Protected right after a cold
 /// start: the client is started again on the database a previous run stored,
@@ -30,6 +108,14 @@ void main() {
     store = await SharedPreferences.getInstance();
   });
 
+  bool? loaded() =>
+      store.getBool('pangea.stored_course_management.cold-start-test');
+
+  Future<Database> openDatabase() => databaseFactoryFfi.openDatabase(
+    databasePath,
+    options: OpenDatabaseOptions(singleInstance: false),
+  );
+
   /// The important state events before `pangea.course_management` joined them.
   Set<String> earlierImportantStateEvents() =>
       ClientManager.importantStateEvents
@@ -40,6 +126,7 @@ void main() {
   Future<Client> start(
     Set<String> importantStateEvents, {
     bool firstRun = false,
+    Database? database,
   }) async {
     final client = Client(
       'cold-start-test',
@@ -47,10 +134,7 @@ void main() {
       importantStateEvents: importantStateEvents,
       database: await MatrixSdkDatabase.init(
         'cold-start-test',
-        database: await databaseFactoryFfi.openDatabase(
-          databasePath,
-          options: OpenDatabaseOptions(singleInstance: false),
-        ),
+        database: database ?? await openDatabase(),
         sqfliteFactory: databaseFactoryFfi,
       ),
     );
@@ -73,38 +157,41 @@ void main() {
 
   /// A sync bringing the course with its `pangea.course_management` state,
   /// applied in a transaction as the SDK's sync loop applies one.
-  Future<void> syncCourse(Client client, String managementEventId) =>
-      client.database.transaction(
-        () => client.handleSync(
-          SyncUpdate(
-            nextBatch: managementEventId,
-            rooms: RoomsUpdate(
-              join: {
-                courseId: JoinedRoomUpdate(
-                  state: [
-                    MatrixEvent(
-                      type: EventTypes.RoomCreate,
-                      content: {'type': RoomCreationTypes.mSpace},
-                      stateKey: '',
-                      senderId: teacher,
-                      eventId: '\$create',
-                      originServerTs: DateTime(2026, 12, 1),
-                    ),
-                    MatrixEvent(
-                      type: PangeaEventTypes.courseManagement,
-                      content: {'protected': true},
-                      stateKey: '',
-                      senderId: teacher,
-                      eventId: managementEventId,
-                      originServerTs: DateTime(2026, 12, 2),
-                    ),
-                  ],
+  Future<void> syncCourse(
+    Client client,
+    String managementEventId, {
+    String roomId = courseId,
+  }) => client.database.transaction(
+    () => client.handleSync(
+      SyncUpdate(
+        nextBatch: managementEventId,
+        rooms: RoomsUpdate(
+          join: {
+            roomId: JoinedRoomUpdate(
+              state: [
+                MatrixEvent(
+                  type: EventTypes.RoomCreate,
+                  content: {'type': RoomCreationTypes.mSpace},
+                  stateKey: '',
+                  senderId: teacher,
+                  eventId: '\$create$roomId',
+                  originServerTs: DateTime(2026, 12, 1),
                 ),
-              },
+                MatrixEvent(
+                  type: PangeaEventTypes.courseManagement,
+                  content: {'protected': true},
+                  stateKey: '',
+                  senderId: teacher,
+                  eventId: managementEventId,
+                  originServerTs: DateTime(2026, 12, 2),
+                ),
+              ],
             ),
-          ),
+          },
         ),
-      );
+      ),
+    ),
+  );
 
   String? managementEventId(Client client) =>
       (client.getRoomById(courseId)!.getState(PangeaEventTypes.courseManagement)
@@ -138,6 +225,7 @@ void main() {
     await updated.loadStoredCourseManagement(store);
     expect(course.partial, isTrue);
     expect(course.isProtectedCourse, isTrue);
+    expect(loaded(), isTrue);
     await updated.dispose();
 
     final nextStart = await start(ClientManager.importantStateEvents);
@@ -159,5 +247,52 @@ void main() {
     final nextStart = await start(ClientManager.importantStateEvents);
     expect(managementEventId(nextStart), '\$synced');
     await nextStart.dispose();
+  });
+
+  test('a sync during the load keeps its newer copy', () async {
+    final firstRun = await start(earlierImportantStateEvents(), firstRun: true);
+    await syncCourse(firstRun, '\$stored');
+    await firstRun.dispose();
+
+    final database = _HeldReadsDatabase(await openDatabase());
+    final updated = await start(
+      ClientManager.importantStateEvents,
+      database: database,
+    );
+    database.hold = Completer();
+    final load = updated.loadStoredCourseManagement(store);
+    await database.reading.future;
+    // The load has read nothing yet; the sync lands before it writes.
+    await syncCourse(updated, '\$synced');
+    database.hold!.complete();
+    await load;
+    expect(managementEventId(updated), '\$synced');
+    await updated.dispose();
+
+    final nextStart = await start(ClientManager.importantStateEvents);
+    expect(managementEventId(nextStart), '\$synced');
+    await nextStart.dispose();
+  });
+
+  test('a course whose copy cannot be read does not stop the others, and '
+      'the load runs again at the next start', () async {
+    const otherCourse = '!other:fakeServer.notExisting';
+    final firstRun = await start(earlierImportantStateEvents(), firstRun: true);
+    await syncCourse(firstRun, '\$management');
+    await syncCourse(firstRun, '\$other', roomId: otherCourse);
+    await firstRun.dispose();
+    final raw = await openDatabase();
+    await raw.insert(_nonPreloadState, {
+      'k': '$otherCourse|org.example.unreadable|',
+      'v': 'not json',
+    });
+    await raw.close();
+
+    final updated = await start(ClientManager.importantStateEvents);
+    await updated.loadStoredCourseManagement(store);
+    expect(updated.getRoomById(courseId)!.isProtectedCourse, isTrue);
+    expect(updated.getRoomById(otherCourse)!.isProtectedCourse, isFalse);
+    expect(loaded(), isNot(true));
+    await updated.dispose();
   });
 }

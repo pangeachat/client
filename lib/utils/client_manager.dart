@@ -173,6 +173,11 @@ abstract class ClientManager {
   /// The state types the SDK loads for every room at startup and keeps from
   /// every sync, whether or not the room has been opened. A new set on each
   /// read, because the SDK adds its own types to the set it is given.
+  ///
+  /// Adding a type here hides the copies a device stored before: startup
+  /// reads only copies stored while the type was listed, and `Room.postLoad`
+  /// skips listed types. [StoredCourseManagementExtension] shows how to load
+  /// the earlier copies once.
   static Set<String> get importantStateEvents => <String>{
     // To make room emotes work
     'im.ponies.room_emotes',
