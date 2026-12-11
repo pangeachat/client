@@ -52,4 +52,38 @@ void main() {
     }
     expect(nameTops, hasLength(1));
   });
+
+  // The level tiles take the play buttons' fixed rectangle, so they cannot
+  // grow with the text.
+  testWidgets('a very large system text size does not overflow a level tile', (
+    tester,
+  ) async {
+    // Wide enough that the test font's level names stay on one row at this
+    // size, so what is measured is the name plus its line.
+    tester.view.physicalSize = const Size(700, 140);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(
+            context,
+          ).copyWith(textScaler: const TextScaler.linear(2.2)),
+          child: child!,
+        ),
+        home: Scaffold(
+          body: SizedBox(
+            height: 84,
+            child: PlayLevelChoices(levels: PlayLevel.values, onChosen: (_) {}),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+  });
 }

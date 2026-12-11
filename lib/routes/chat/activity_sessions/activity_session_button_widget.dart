@@ -720,14 +720,19 @@ class _ChoiceTiles extends StatelessWidget {
                         // One line on every screen: a second line would
                         // push this tile's name out of line with the other
                         // tiles', so a translation too long for it is cut.
+                        // Flexible: the level tiles have a fixed height, so
+                        // at a very large system text size the line gives
+                        // way to the name rather than overflowing the tile.
                         if (choice.detail case final detail?)
-                          Text(
-                            detail,
-                            textAlign: TextAlign.center,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: scheme.onPrimary,
+                          Flexible(
+                            child: Text(
+                              detail,
+                              textAlign: TextAlign.center,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: scheme.onPrimary,
+                              ),
                             ),
                           ),
                       ],
