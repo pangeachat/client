@@ -249,30 +249,39 @@ void main() {
     await nextStart.dispose();
   });
 
-  test('a sync during the load keeps its newer copy', () async {
-    final firstRun = await start(earlierImportantStateEvents(), firstRun: true);
-    await syncCourse(firstRun, '\$stored');
-    await firstRun.dispose();
+  test(
+    'a sync during the load keeps its newer copy, and may add rooms',
+    () async {
+      final firstRun = await start(
+        earlierImportantStateEvents(),
+        firstRun: true,
+      );
+      await syncCourse(firstRun, '\$stored');
+      await firstRun.dispose();
 
-    final database = _HeldReadsDatabase(await openDatabase());
-    final updated = await start(
-      ClientManager.importantStateEvents,
-      database: database,
-    );
-    database.hold = Completer();
-    final load = updated.loadStoredCourseManagement(store);
-    await database.reading.future;
-    // The load has read nothing yet; the sync lands before it writes.
-    await syncCourse(updated, '\$synced');
-    database.hold!.complete();
-    await load;
-    expect(managementEventId(updated), '\$synced');
-    await updated.dispose();
+      final database = _HeldReadsDatabase(await openDatabase());
+      final updated = await start(
+        ClientManager.importantStateEvents,
+        database: database,
+      );
+      database.hold = Completer();
+      final load = updated.loadStoredCourseManagement(store);
+      await database.reading.future;
+      // The load has read nothing yet; syncs land before it writes, and one
+      // joins a room the load did not see.
+      await syncCourse(updated, '\$synced');
+      await syncCourse(updated, '\$new', roomId: '!new:fakeServer.notExisting');
+      database.hold!.complete();
+      await load;
+      expect(managementEventId(updated), '\$synced');
+      expect(loaded(), isTrue);
+      await updated.dispose();
 
-    final nextStart = await start(ClientManager.importantStateEvents);
-    expect(managementEventId(nextStart), '\$synced');
-    await nextStart.dispose();
-  });
+      final nextStart = await start(ClientManager.importantStateEvents);
+      expect(managementEventId(nextStart), '\$synced');
+      await nextStart.dispose();
+    },
+  );
 
   test('a course whose copy cannot be read does not stop the others, and '
       'the load runs again at the next start', () async {
@@ -283,15 +292,20 @@ void main() {
     await firstRun.dispose();
     final raw = await openDatabase();
     await raw.insert(_nonPreloadState, {
-      'k': '$otherCourse|org.example.unreadable|',
+      'k': '$courseId|org.example.unreadable|',
       'v': 'not json',
     });
     await raw.close();
 
     final updated = await start(ClientManager.importantStateEvents);
+    // The unreadable course is read first.
+    expect(updated.rooms.where((room) => room.isSpace).map((room) => room.id), [
+      courseId,
+      otherCourse,
+    ]);
     await updated.loadStoredCourseManagement(store);
-    expect(updated.getRoomById(courseId)!.isProtectedCourse, isTrue);
-    expect(updated.getRoomById(otherCourse)!.isProtectedCourse, isFalse);
+    expect(updated.getRoomById(courseId)!.isProtectedCourse, isFalse);
+    expect(updated.getRoomById(otherCourse)!.isProtectedCourse, isTrue);
     expect(loaded(), isNot(true));
     await updated.dispose();
   });

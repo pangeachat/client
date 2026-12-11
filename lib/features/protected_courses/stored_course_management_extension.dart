@@ -30,9 +30,11 @@ extension StoredCourseManagementExtension on Client {
       // write batch open, and the first sync does not wait on the reads. The
       // stored copy no longer changes: new copies go to the important state.
       final copies = <Room, Event>{};
-      for (final course in rooms.where(
-        (room) => room.membership == Membership.join && room.isSpace,
-      )) {
+      // A copy of the list: a sync can add or remove rooms while this reads.
+      final courses = rooms
+          .where((room) => room.membership == Membership.join && room.isSpace)
+          .toList();
+      for (final course in courses) {
         if (course.getState(PangeaEventTypes.courseManagement) != null) {
           continue;
         }
