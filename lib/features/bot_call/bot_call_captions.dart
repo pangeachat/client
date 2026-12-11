@@ -110,6 +110,7 @@ class _CaptionLineState extends State<_CaptionLine> {
         child: SingleChildScrollView(
           controller: _scroll,
           reverse: true,
+          physics: const _HoldPlaceScrolledBack(),
           child: ConstrainedBox(
             constraints: BoxConstraints(
               minHeight: box.maxHeight,
@@ -133,4 +134,37 @@ class _CaptionLineState extends State<_CaptionLine> {
       ),
     ),
   );
+}
+
+/// Holds the words the learner scrolled back to in place while the line still
+/// grows. The view is reversed, so its offset counts from the end: left
+/// alone, each new row of words would push what is being read up and away.
+class _HoldPlaceScrolledBack extends ScrollPhysics {
+  const _HoldPlaceScrolledBack({super.parent});
+
+  @override
+  _HoldPlaceScrolledBack applyTo(ScrollPhysics? ancestor) =>
+      _HoldPlaceScrolledBack(parent: buildParent(ancestor));
+
+  @override
+  double adjustPositionForNewDimensions({
+    required ScrollMetrics oldPosition,
+    required ScrollMetrics newPosition,
+    required bool isScrolling,
+    required double velocity,
+  }) {
+    final grown = newPosition.maxScrollExtent - oldPosition.maxScrollExtent;
+    // At the end, or with nothing new, the line is followed as before. The
+    // new position is where the learner is now: the old one dates from the
+    // last change of size, before any scrolling since.
+    if (newPosition.pixels <= 0 || grown <= 0) {
+      return super.adjustPositionForNewDimensions(
+        oldPosition: oldPosition,
+        newPosition: newPosition,
+        isScrolling: isScrolling,
+        velocity: velocity,
+      );
+    }
+    return newPosition.pixels + grown;
+  }
 }

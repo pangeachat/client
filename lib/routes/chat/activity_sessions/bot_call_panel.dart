@@ -1,6 +1,6 @@
+import 'dart:math' show max;
 import 'dart:ui' as ui show SemanticsHitTestBehavior;
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/features/bot_call/bot_call_avatar.dart';
@@ -202,12 +202,14 @@ class _BotCallPanel extends StatelessWidget {
                             centre.maxHeight,
                             textBlock,
                           );
+                          final captionsHeight =
+                              lines * BotCallCaptions.lineHeightOf(context);
                           // What is left for a hint once the face has given
                           // way: a longer hint scrolls there.
-                          final hintRoom =
-                              centre.maxHeight -
-                              textBlock -
-                              lines * BotCallCaptions.lineHeightOf(context);
+                          final hintRoom = max(
+                            0.0,
+                            centre.maxHeight - textBlock - captionsHeight,
+                          );
                           return Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
@@ -239,8 +241,11 @@ class _BotCallPanel extends StatelessWidget {
                                   },
                                 ),
                               ),
+                              // One line each, as [_textBlock] counts them.
                               Text(
                                 l10n.botDisplayName,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 style: nameStyle?.copyWith(
                                   color: Colors.white,
                                   fontWeight: FontWeight.w600,
@@ -249,20 +254,54 @@ class _BotCallPanel extends StatelessWidget {
                               const SizedBox(height: _nameGap),
                               Text(
                                 session.statusLine(l10n),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 textAlign: TextAlign.center,
                                 style: statusStyle?.copyWith(
                                   color: Colors.white70,
                                 ),
                               ),
                               const SizedBox(height: _statusGap),
-                              BotCallCaptions(
-                                caption: session.controller.caption,
-                                visible: session.captions,
-                                lines: lines,
-                              ),
-                              _BotCallHint(
-                                hint: session.hint,
-                                maxHeight: hintRoom < 0 ? 0 : hintRoom,
+                              ValueListenableBuilder<String?>(
+                                valueListenable: session.hint,
+                                builder: (context, hint, _) {
+                                  // Too short a screen for both: a hint is
+                                  // what the learner asked for, so it takes
+                                  // the captions' place while it shows.
+                                  final swap =
+                                      hint != null &&
+                                      hintRoom <
+                                          BotCallCaptions.minLines *
+                                              BotCallCaptions.lineHeightOf(
+                                                context,
+                                              );
+                                  return Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      if (!swap)
+                                        BotCallCaptions(
+                                          caption: session.controller.caption,
+                                          visible: session.captions,
+                                          lines: lines,
+                                        ),
+                                      if (hint != null)
+                                        _BotCallHint(
+                                          hint: hint,
+                                          // In the captions' place it holds
+                                          // their height, so nothing else
+                                          // moves.
+                                          constraints: swap
+                                              ? BoxConstraints.tightFor(
+                                                  height:
+                                                      captionsHeight + hintRoom,
+                                                )
+                                              : BoxConstraints(
+                                                  maxHeight: hintRoom,
+                                                ),
+                                        ),
+                                    ],
+                                  );
+                                },
                               ),
                             ],
                           );
@@ -389,49 +428,44 @@ class _BotCallHelp extends StatelessWidget {
   }
 }
 
-/// The hint, under the captions, until the learner or the bot next speaks.
-/// One longer than [maxHeight] scrolls.
+/// The hint, until the learner or the bot next speaks: under the captions, or
+/// in their place on a screen too short for both. One longer than its
+/// [constraints] scrolls.
 class _BotCallHint extends StatelessWidget {
-  final ValueListenable<String?> hint;
-  final double maxHeight;
-  const _BotCallHint({required this.hint, required this.maxHeight});
+  final String hint;
+  final BoxConstraints constraints;
+  const _BotCallHint({required this.hint, required this.constraints});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return ValueListenableBuilder<String?>(
-      valueListenable: hint,
-      builder: (context, text, _) {
-        if (text == null) return const SizedBox.shrink();
-        return ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: maxHeight),
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(32, 8, 32, 0),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 480),
-              child: Column(
-                children: [
-                  Text(
-                    L10n.of(context).botCallHintHeading,
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: Colors.white60,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    text,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      color: Colors.white,
-                      fontStyle: FontStyle.italic,
-                    ),
-                  ),
-                ],
+    return ConstrainedBox(
+      constraints: constraints,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(32, 8, 32, 0),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 480),
+          child: Column(
+            children: [
+              Text(
+                L10n.of(context).botCallHintHeading,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: Colors.white60,
+                ),
               ),
-            ),
+              const SizedBox(height: 4),
+              Text(
+                hint,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyLarge?.copyWith(
+                  color: Colors.white,
+                  fontStyle: FontStyle.italic,
+                ),
+              ),
+            ],
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 }

@@ -275,8 +275,10 @@ void main() {
 
   // A short laptop window cut the call's screen off and a long reply lost
   // its first lines (#10024).
-  testWidgets('the call fits a short screen, hint and all, and holds more '
-      'caption lines where there is room', (tester) async {
+  testWidgets('the call fits a short screen, holds more caption lines where '
+      'there is room, and a hint takes their place where both do not fit', (
+    tester,
+  ) async {
     addTearDown(tester.view.reset);
     tester.view.devicePixelRatio = 1;
     final own = ActivityCallFinisher(
@@ -290,9 +292,9 @@ void main() {
       0,
       List.filled(80, 'palabra').join(' '),
     );
-    session.controller.hint.value = List.filled(30, 'pista').join(' ');
+    final captions = find.byType(BotCallCaptions);
 
-    Future<int> captionLinesAt(Size size) async {
+    Future<void> showAt(Size size) async {
       tester.view.physicalSize = size;
       await tester.pumpWidget(
         MaterialApp(
@@ -310,17 +312,30 @@ void main() {
       );
       await _frames(tester);
       expect(tester.takeException(), isNull, reason: 'nothing overflows');
-      final captions = find.byType(BotCallCaptions);
-      // A whole number of lines, as a height: rounded off the division.
-      return (tester.getSize(captions).height /
-              BotCallCaptions.lineHeightOf(tester.element(captions)))
-          .round();
     }
 
+    // A whole number of lines, as a height: rounded off the division.
+    int captionLines() =>
+        (tester.getSize(captions).height /
+                BotCallCaptions.lineHeightOf(tester.element(captions)))
+            .round();
+
     // The pane left under a session's header in a 480px and a 600px window.
-    expect(await captionLinesAt(const Size(900, 380)), 3);
-    expect(await captionLinesAt(const Size(900, 500)), 3);
-    expect(await captionLinesAt(const Size(900, 900)), 6);
+    await showAt(const Size(900, 380));
+    expect(captionLines(), 3);
+    await showAt(const Size(900, 500));
+    expect(captionLines(), 3);
+    await showAt(const Size(900, 900));
+    expect(captionLines(), 6);
+
+    final hint = List.filled(30, 'pista').join(' ');
+    session.controller.hint.value = hint;
+    await showAt(const Size(900, 900));
+    expect(captions, findsOneWidget);
+    expect(find.text(hint), findsOneWidget);
+    await showAt(const Size(900, 380));
+    expect(captions, findsNothing);
+    expect(find.text(hint), findsOneWidget);
 
     unawaited(session.hangUp());
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));

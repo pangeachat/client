@@ -49,6 +49,12 @@ void main() {
     await tester.drag(find.byType(BotCallCaptions), Offset(0, text().height));
     await tester.pumpAndSettle();
     expect(text().top, moreOrLessEquals(box.top));
+
+    // Scrolled back, the words being read hold their place as the bot goes on.
+    final longer = '$line ${List.filled(30, 'más').join(' ')}';
+    caption.value = BotCaption(0, longer);
+    await tester.pumpAndSettle();
+    expect(tester.getRect(find.text(longer)).top, moreOrLessEquals(box.top));
   });
 
   testWidgets('with captions off, no line shows', (tester) async {
