@@ -17,6 +17,8 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:fluffychat/features/activity_sessions/activity_call_finisher.dart';
 import 'package:fluffychat/features/activity_sessions/activity_call_records.dart';
 import 'package:fluffychat/features/bot/widgets/bot_face_svg.dart';
+import 'package:fluffychat/features/bot_call/bot_call_captions.dart';
+import 'package:fluffychat/features/bot_call/bot_call_controller.dart';
 import 'package:fluffychat/features/bot_call/bot_call_session.dart';
 import 'package:fluffychat/features/bot_call/live_voice_engine.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_buffer.dart';
@@ -268,6 +270,61 @@ void main() {
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));
     await tester.pump();
     // Lets the ending's own bounded waits run out.
+    await tester.pump(const Duration(seconds: 10));
+  });
+
+  // A short laptop window cut the call's screen off and a long reply lost
+  // its first lines (#10024).
+  testWidgets('the call fits a short screen, hint and all, and holds more '
+      'caption lines where there is room', (tester) async {
+    addTearDown(tester.view.reset);
+    tester.view.devicePixelRatio = 1;
+    final own = ActivityCallFinisher(
+      client: client,
+      store: InMemoryActivityCallStore(),
+      ready: () async => false,
+    );
+    final session = BotCallSession.forTest('!session:x', own, _Engine());
+    BotCallSession.active.value = session;
+    session.controller.caption.value = BotCaption(
+      0,
+      List.filled(80, 'palabra').join(' '),
+    );
+    session.controller.hint.value = List.filled(30, 'pista').join(' ');
+
+    Future<int> captionLinesAt(Size size) async {
+      tester.view.physicalSize = size;
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: const Scaffold(
+            body: Stack(
+              children: [
+                BotCallHost(roomId: '!session:x', docksUnderGoals: true),
+              ],
+            ),
+          ),
+        ),
+      );
+      await _frames(tester);
+      expect(tester.takeException(), isNull, reason: 'nothing overflows');
+      final captions = find.byType(BotCallCaptions);
+      // A whole number of lines, as a height: rounded off the division.
+      return (tester.getSize(captions).height /
+              BotCallCaptions.lineHeightOf(tester.element(captions)))
+          .round();
+    }
+
+    // The pane left under a session's header in a 480px and a 600px window.
+    expect(await captionLinesAt(const Size(900, 380)), 3);
+    expect(await captionLinesAt(const Size(900, 500)), 3);
+    expect(await captionLinesAt(const Size(900, 900)), 6);
+
+    unawaited(session.hangUp());
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pump();
     await tester.pump(const Duration(seconds: 10));
   });
 

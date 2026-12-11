@@ -31,6 +31,26 @@ void main() {
     );
   });
 
+  // A reply longer than the box used to lose its first lines for good
+  // (#10024): it still follows its latest words, and now scrolls back.
+  testWidgets('a line longer than the box shows its end, and scrolls back to '
+      'its start', (tester) async {
+    final caption = ValueNotifier<BotCaption?>(null);
+    await tester.pumpWidget(host(caption, visible: true));
+    final line = 'Primero. ${List.filled(60, 'palabra').join(' ')} Fin.';
+    caption.value = BotCaption(0, line);
+    await tester.pumpAndSettle();
+    final box = tester.getRect(find.byType(BotCallCaptions));
+    Rect text() => tester.getRect(find.text(line));
+    expect(text().height, greaterThan(box.height));
+    expect(text().bottom, moreOrLessEquals(box.bottom));
+    expect(text().top, lessThan(box.top));
+
+    await tester.drag(find.byType(BotCallCaptions), Offset(0, text().height));
+    await tester.pumpAndSettle();
+    expect(text().top, moreOrLessEquals(box.top));
+  });
+
   testWidgets('with captions off, no line shows', (tester) async {
     final caption = ValueNotifier<BotCaption?>(const BotCaption(0, 'Hola'));
     await tester.pumpWidget(host(caption, visible: false));

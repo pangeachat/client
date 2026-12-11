@@ -40,6 +40,11 @@ class CallPanel extends StatefulWidget {
   /// docks the call under the activity's goals ([ChatCallHost.docksUnderGoals]).
   final bool canMinimize;
 
+  /// The smallest a call's face is drawn, and the gap under it: with less
+  /// room than this the face leaves. Shared with a call with Pangea Bot.
+  static const double minAvatar = 40;
+  static const double avatarGap = 20;
+
   const CallPanel({
     required this.session,
     this.contentTopInset = 0,
@@ -352,8 +357,8 @@ class _CallPanelState extends State<CallPanel> {
   );
 
   static const double _fullAvatar = 108;
-  static const double _minAvatar = 40;
-  static const double _avatarGap = 20;
+  static const double _minAvatar = CallPanel.minAvatar;
+  static const double _avatarGap = CallPanel.avatarGap;
 
   Widget _peerPanel(BuildContext context, L10n l10n, ThemeData theme) {
     final peer = session.peer;

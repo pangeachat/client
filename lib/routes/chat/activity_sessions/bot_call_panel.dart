@@ -126,10 +126,41 @@ class _BotCallPanel extends StatelessWidget {
     return BotCallAvatarPhase.live;
   }
 
+  static const double _fullAvatar = 140;
+  static const double _nameGap = 14;
+  static const double _statusGap = 16;
+
+  /// The height of the name, the status line and the gaps under them.
+  double _textBlock(
+    BuildContext context,
+    TextStyle? nameStyle,
+    TextStyle? statusStyle,
+  ) {
+    final scaler = MediaQuery.textScalerOf(context);
+    // Rounded up, as a laid-out line of text is.
+    double line(TextStyle? style) =>
+        (scaler.scale(style?.fontSize ?? 16) * (style?.height ?? 1.5))
+            .ceilToDouble();
+    return line(nameStyle) + _nameGap + line(statusStyle) + _statusGap;
+  }
+
+  /// How many caption lines [room] holds under the face and [textBlock]:
+  /// three always, and more, up to six, only where the face still fits at
+  /// its full size above them.
+  int _captionLines(BuildContext context, double room, double textBlock) {
+    final spare = room - _fullAvatar - CallPanel.avatarGap - textBlock;
+    return (spare / BotCallCaptions.lineHeightOf(context)).floor().clamp(
+      BotCallCaptions.minLines,
+      BotCallCaptions.maxLines,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
     final theme = Theme.of(context);
+    final nameStyle = theme.textTheme.headlineSmall;
+    final statusStyle = theme.textTheme.titleMedium;
     final media = MediaQuery.of(context);
     // Opaque to the semantics tree, as [CallPanel] is: on web with semantics
     // on, the chat it covers must not stay clickable through it (#8681).
@@ -159,41 +190,83 @@ class _BotCallPanel extends StatelessWidget {
                 builder: (context, _) => Column(
                   children: [
                     Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Flexible(
-                            child: Padding(
-                              padding: const EdgeInsets.only(bottom: 20),
-                              child: BotCallAvatar(
-                                phase: _phase(),
-                                botLevel: session.botLevel,
-                                micLevel: session.micLevel,
+                      child: LayoutBuilder(
+                        builder: (context, centre) {
+                          final textBlock = _textBlock(
+                            context,
+                            nameStyle,
+                            statusStyle,
+                          );
+                          final lines = _captionLines(
+                            context,
+                            centre.maxHeight,
+                            textBlock,
+                          );
+                          // What is left for a hint once the face has given
+                          // way: a longer hint scrolls there.
+                          final hintRoom =
+                              centre.maxHeight -
+                              textBlock -
+                              lines * BotCallCaptions.lineHeightOf(context);
+                          return Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              // As a friend call's face: the one part that
+                              // gives way, shrinking first and leaving
+                              // altogether when too little is left to read as
+                              // a face.
+                              Flexible(
+                                child: LayoutBuilder(
+                                  builder: (context, box) {
+                                    final room =
+                                        box.maxHeight - CallPanel.avatarGap;
+                                    if (room < CallPanel.minAvatar) {
+                                      return const SizedBox.shrink();
+                                    }
+                                    return Padding(
+                                      padding: const EdgeInsets.only(
+                                        bottom: CallPanel.avatarGap,
+                                      ),
+                                      child: BotCallAvatar(
+                                        size: room < _fullAvatar
+                                            ? room
+                                            : _fullAvatar,
+                                        phase: _phase(),
+                                        botLevel: session.botLevel,
+                                        micLevel: session.micLevel,
+                                      ),
+                                    );
+                                  },
+                                ),
                               ),
-                            ),
-                          ),
-                          Text(
-                            l10n.botDisplayName,
-                            style: theme.textTheme.headlineSmall?.copyWith(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          const SizedBox(height: 14),
-                          Text(
-                            session.statusLine(l10n),
-                            textAlign: TextAlign.center,
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              color: Colors.white70,
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                          BotCallCaptions(
-                            caption: session.controller.caption,
-                            visible: session.captions,
-                          ),
-                          _BotCallHint(hint: session.hint),
-                        ],
+                              Text(
+                                l10n.botDisplayName,
+                                style: nameStyle?.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              const SizedBox(height: _nameGap),
+                              Text(
+                                session.statusLine(l10n),
+                                textAlign: TextAlign.center,
+                                style: statusStyle?.copyWith(
+                                  color: Colors.white70,
+                                ),
+                              ),
+                              const SizedBox(height: _statusGap),
+                              BotCallCaptions(
+                                caption: session.controller.caption,
+                                visible: session.captions,
+                                lines: lines,
+                              ),
+                              _BotCallHint(
+                                hint: session.hint,
+                                maxHeight: hintRoom < 0 ? 0 : hintRoom,
+                              ),
+                            ],
+                          );
+                        },
                       ),
                     ),
                     // Help for the learner, apart from the call's own
@@ -317,9 +390,11 @@ class _BotCallHelp extends StatelessWidget {
 }
 
 /// The hint, under the captions, until the learner or the bot next speaks.
+/// One longer than [maxHeight] scrolls.
 class _BotCallHint extends StatelessWidget {
   final ValueListenable<String?> hint;
-  const _BotCallHint({required this.hint});
+  final double maxHeight;
+  const _BotCallHint({required this.hint, required this.maxHeight});
 
   @override
   Widget build(BuildContext context) {
@@ -328,28 +403,31 @@ class _BotCallHint extends StatelessWidget {
       valueListenable: hint,
       builder: (context, text, _) {
         if (text == null) return const SizedBox.shrink();
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(32, 8, 32, 0),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 480),
-            child: Column(
-              children: [
-                Text(
-                  L10n.of(context).botCallHintHeading,
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: Colors.white60,
+        return ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: maxHeight),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(32, 8, 32, 0),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 480),
+              child: Column(
+                children: [
+                  Text(
+                    L10n.of(context).botCallHintHeading,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: Colors.white60,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  text,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodyLarge?.copyWith(
-                    color: Colors.white,
-                    fontStyle: FontStyle.italic,
+                  const SizedBox(height: 4),
+                  Text(
+                    text,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      color: Colors.white,
+                      fontStyle: FontStyle.italic,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         );

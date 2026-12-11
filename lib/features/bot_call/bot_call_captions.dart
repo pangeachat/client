@@ -6,36 +6,50 @@ import 'package:fluffychat/features/bot_call/bot_call_controller.dart';
 
 /// The bot's words under its face: the line being spoken, growing as its
 /// transcript arrives, and the last finished line until the next starts.
-/// The height of three lines is always held, so nothing above or below moves
-/// when text appears, grows or is hidden; a long line shows its latest three.
+/// The height of [lines] lines is always held, so nothing above or below
+/// moves when text appears, grows or is hidden. A line longer than that
+/// follows its latest words, and the learner can scroll back to its start.
 class BotCallCaptions extends StatelessWidget {
   final ValueListenable<BotCaption?> caption;
   final bool visible;
 
+  /// How many lines of text the box holds: [minLines] on a short screen, up
+  /// to [maxLines] where the screen has the room.
+  final int lines;
+
   const BotCallCaptions({
     required this.caption,
     required this.visible,
+    this.lines = minLines,
     super.key,
   });
 
-  static const _lines = 3;
+  static const minLines = 3;
+  static const maxLines = 6;
   static const _lineHeight = 1.35;
+  static const double _gutter = 12;
+
+  static TextStyle _style(BuildContext context) =>
+      (Theme.of(context).textTheme.bodyLarge ?? const TextStyle(fontSize: 16))
+          .copyWith(color: Colors.white, height: _lineHeight);
+
+  /// The height of one caption line at the reader's text size.
+  static double lineHeightOf(BuildContext context) =>
+      MediaQuery.textScalerOf(context).scale(_style(context).fontSize ?? 16) *
+      _lineHeight;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final base = theme.textTheme.bodyLarge ?? const TextStyle(fontSize: 16);
-    final style = base.copyWith(color: Colors.white, height: _lineHeight);
-    final fontSize = MediaQuery.textScalerOf(
-      context,
-    ).scale(style.fontSize ?? 16);
+    final style = _style(context);
     final still = MediaQuery.disableAnimationsOf(context);
+    // The text keeps a 32 margin and a 480 width; [_gutter] of each is
+    // inside the box, clear of the text, for the scroll bar.
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 32),
+      padding: const EdgeInsets.symmetric(horizontal: 32 - _gutter),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 480),
+        constraints: const BoxConstraints(maxWidth: 480 + 2 * _gutter),
         child: SizedBox(
-          height: fontSize * _lineHeight * _lines,
+          height: lineHeightOf(context) * lines,
           width: double.infinity,
           child: !visible
               ? null
@@ -47,30 +61,12 @@ class BotCallCaptions extends StatelessWidget {
                         : FluffyThemes.animationDuration,
                     child: caption == null
                         ? const SizedBox.expand()
-                        : LayoutBuilder(
-                            // A new line fades in; growth inside a line does
-                            // not, it just extends. Reversed so a line longer
-                            // than the box shows its end; a short one still
-                            // sits at the top.
+                        // A new line fades in; growth inside a line does
+                        // not, it just extends.
+                        : _CaptionLine(
                             key: ValueKey(caption.line),
-                            builder: (context, box) => SingleChildScrollView(
-                              reverse: true,
-                              physics: const NeverScrollableScrollPhysics(),
-                              child: ConstrainedBox(
-                                constraints: BoxConstraints(
-                                  minHeight: box.maxHeight,
-                                  minWidth: box.maxWidth,
-                                ),
-                                child: Align(
-                                  alignment: Alignment.topCenter,
-                                  child: Text(
-                                    caption.text,
-                                    textAlign: TextAlign.center,
-                                    style: style,
-                                  ),
-                                ),
-                              ),
-                            ),
+                            text: caption.text,
+                            style: style,
                           ),
                   ),
                 ),
@@ -78,4 +74,63 @@ class BotCallCaptions extends StatelessWidget {
       ),
     );
   }
+}
+
+/// One line of the bot's, in the caption box. Reversed so a line longer than
+/// the box shows its end as it grows; a short one still sits at the top. The
+/// learner scrolls back for the start, and the bar shows there is more.
+class _CaptionLine extends StatefulWidget {
+  final String text;
+  final TextStyle style;
+  const _CaptionLine({required this.text, required this.style, super.key});
+
+  @override
+  State<_CaptionLine> createState() => _CaptionLineState();
+}
+
+class _CaptionLineState extends State<_CaptionLine> {
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) => ScrollbarTheme(
+      // The panel is dark whatever the app's theme is.
+      data: const ScrollbarThemeData(
+        thumbColor: WidgetStatePropertyAll(Colors.white38),
+      ),
+      child: Scrollbar(
+        controller: _scroll,
+        thumbVisibility: true,
+        child: SingleChildScrollView(
+          controller: _scroll,
+          reverse: true,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: box.maxHeight,
+              minWidth: box.maxWidth,
+            ),
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: BotCallCaptions._gutter,
+                ),
+                child: Text(
+                  widget.text,
+                  textAlign: TextAlign.center,
+                  style: widget.style,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 }
