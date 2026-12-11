@@ -286,10 +286,18 @@ class CallSession extends ChangeNotifier {
     @visibleForTesting CallRecord? recordOverride,
   }) {
     final media = mediaOverride ?? CallMedia();
+    // An ordinary call accepts the speaker's L1 back; a call played as an
+    // activity is held to the L2, as a voice message is, because offered the
+    // L1 the provider leaned toward it. One value for every path that
+    // transcribes this call's audio -- the live sink, the recording half and
+    // the whole-call backfill -- so no path writes a second transcript of the
+    // same call in the other language.
+    final allowSpeakerL1 = activityRoomId == null;
     final transcripts = CallTranscriptSink(
       transcribe: transcribe,
       userL1: userL1,
       userL2: userL2,
+      allowSpeakerL1: allowSpeakerL1,
     );
     // WHO IS WRITING THIS HALF, READ ONCE HERE -- shared with the transcript
     // half's own identical latch below, and for the identical reason: the
@@ -349,6 +357,7 @@ class CallSession extends ChangeNotifier {
       transcribe: recordingTranscript ? transcribe : null,
       userL1: recordingTranscript ? userL1 : null,
       userL2: recordingTranscript ? userL2 : null,
+      allowSpeakerL1: allowSpeakerL1,
       // On the recording-based path the finished WAV is kept on disk (in
       // IndexedDB on the web) until its half is sent, so an app kill or a
       // parked upload resumes instead of losing it.
@@ -442,6 +451,7 @@ class CallSession extends ChangeNotifier {
             transcribe: transcribe,
             isSubscribed: isSubscribed,
             peerLanguages: peerLanguages,
+            allowSpeakerL1: allowSpeakerL1,
           )
         : null;
 

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/routes/chat/calls/call_audio_download.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_event.dart';
@@ -1189,6 +1190,65 @@ void main() {
 
       expect(h.posts.map((p) => p.sourceAudioEventId), [r'$peer_second']);
       expect(h.posts.single.deviceId, 'PEER2');
+    });
+  });
+
+  group('callPlayedAsActivity', () {
+    // The ring relates to the caller's membership, which is the call's key.
+    MatrixEvent ring({String? activityRoomId}) => MatrixEvent(
+      type: 'org.matrix.msc4075.rtc.notification',
+      eventId: r'$ring:server',
+      senderId: _peer,
+      originServerTs: DateTime(2026),
+      content: {
+        'm.relates_to': {'rel_type': 'm.reference', 'event_id': _callKey},
+        'activity_room_id': ?activityRoomId,
+      },
+    );
+
+    // [pages] in the order the server hands them out; a page's next batch
+    // is the index of the one after it.
+    Future<bool> playedPaged(List<List<MatrixEvent>> pages) =>
+        callPlayedAsActivity(
+          fetch:
+              ({
+                required String roomId,
+                required String eventId,
+                required String relType,
+                String? from,
+              }) async {
+                expect(eventId, _callKey);
+                expect(relType, 'm.reference');
+                final index = from == null ? 0 : int.parse(from);
+                return (
+                  chunk: pages[index],
+                  nextBatch: index + 1 < pages.length ? '${index + 1}' : null,
+                );
+              },
+          roomId: '!dm:server',
+          callKey: _callKey,
+        );
+
+    Future<bool> played(List<MatrixEvent> related) => playedPaged([related]);
+
+    test('a call whose ring names an activity session is one', () async {
+      expect(await played([ring(activityRoomId: '!session:server')]), isTrue);
+    });
+
+    test('a ring on a later page is found', () async {
+      // The server pages newest first, and the ring is the oldest relation.
+      expect(
+        await playedPaged([
+          [ring()],
+          [ring(activityRoomId: '!session:server')],
+        ]),
+        isTrue,
+      );
+    });
+
+    test('an ordinary call is not', () async {
+      expect(await played([ring()]), isFalse);
+      expect(await played(const []), isFalse);
     });
   });
 }

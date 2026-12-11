@@ -8,6 +8,7 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_download.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_repo.dart';
+import 'package:fluffychat/routes/chat/calls/call_notification.dart';
 import 'package:fluffychat/routes/chat/calls/call_transcript_event.dart';
 import 'package:fluffychat/routes/chat/calls/recording_transcription.dart';
 import 'package:fluffychat/routes/chat/calls/transcript_assembly.dart';
@@ -15,9 +16,49 @@ import 'package:fluffychat/routes/chat/calls/transcript_provenance.dart';
 import 'package:fluffychat/routes/chat/calls/transcript_repo.dart';
 import 'package:fluffychat/routes/chat/calls/transcript_segments.dart';
 import 'package:fluffychat/routes/chat/calls/transcript_writer.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
 import 'package:fluffychat/routes/chat/calls/call_transcript_sink.dart'
     show ChunkTranscriber;
+
+/// Whether the call keyed [callKey] in [roomId] was played as an activity, for
+/// a path that knows only the room and the key (the backfill run when a merged
+/// recording arrives). The key is the caller's membership, and the call's ring
+/// relates to it and names the activity session when there is one.
+///
+/// Pages through the relations, within the readers' own ceilings, because
+/// the server answers newest first and the ring is the oldest. A walk that
+/// hits a ceiling before the relations run out throws rather than answer
+/// "ordinary": guessing that would transcribe an activity call with the L1
+/// allowed, the very transcript this check exists to prevent.
+Future<bool> callPlayedAsActivity({
+  required RelationsFetcher fetch,
+  required String roomId,
+  required String callKey,
+}) async {
+  String? from;
+  var seen = 0;
+  for (var page = 0; page < kMaxRelationPages; page++) {
+    final related = await fetch(
+      roomId: roomId,
+      eventId: callKey,
+      relType: 'm.reference',
+      from: from,
+    );
+    if (related.chunk.any(
+      (event) =>
+          event.type == PangeaEventTypes.callNotification &&
+          CallNotification.activityRoomIdOf(event.content) != null,
+    )) {
+      return true;
+    }
+    from = related.nextBatch;
+    if (from == null) return false;
+    seen += related.chunk.length;
+    if (seen >= kMaxRelationEvents) break;
+  }
+  throw StateError('The call\'s relations ran past the read limit');
+}
 
 /// The set of recordings a call's audio manifest names, and whether a genuine
 /// manifest was found at all.
@@ -314,6 +355,11 @@ class WholeCallTranscriber {
     required ChunkTranscriber transcribe,
     required bool Function() isSubscribed,
     required PeerLanguageResolver peerLanguages,
+
+    /// Whether a peer's recording may be answered in the peer's L1 as well as
+    /// the L2: true for an ordinary call, false for a call played as an
+    /// activity, the same rule the call's own halves follow.
+    bool allowSpeakerL1 = true,
   }) {
     final client = room.client;
     final self = client.userID ?? '';
@@ -374,6 +420,7 @@ class WholeCallTranscriber {
       transcribe: transcribe,
       l1: l1,
       l2: l2,
+      allowSpeakerL1: allowSpeakerL1,
     );
 
     Future<void> postHalf({

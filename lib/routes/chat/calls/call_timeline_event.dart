@@ -5,6 +5,7 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/routes/chat/calls/call_notification.dart';
 import 'package:fluffychat/routes/chat/calls/call_record.dart';
 import 'package:fluffychat/routes/chat/calls/session_call_card.dart';
 import 'package:fluffychat/routes/chat/calls/session_call_view.dart';
@@ -583,7 +584,17 @@ class CallTimelineEvent extends StatelessWidget {
       );
       return;
     }
-    showCallTranscript(context, room: room, callKey: key);
+    showCallTranscript(
+      context,
+      room: room,
+      callKey: key,
+      // A call played as an activity -- its card read in the session, or its
+      // DM card naming the session -- is transcribed held to the L2, as it was
+      // during the call.
+      allowSpeakerL1:
+          !event.room.isActivitySession &&
+          CallNotification.activityRoomIdOf(event.content) == null,
+    );
   }
 
   IconData _icon(bool missed) {
