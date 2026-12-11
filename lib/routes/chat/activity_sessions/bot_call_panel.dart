@@ -13,7 +13,8 @@ import 'package:fluffychat/routes/chat/calls/call_panel.dart';
 /// call shows: the same dark panel under the goal header, the bot's face
 /// where a friend's avatar sits, its name, the timer, the bot's words as
 /// captions (on by default, one tap to hide), mute and hang up. No camera,
-/// no full screen.
+/// no full screen. It fits a short window by the rule at
+/// `FluffyThemes.shortScreenHeight`, measured from the room it is given.
 class BotCallHost extends StatelessWidget {
   final String roomId;
 
