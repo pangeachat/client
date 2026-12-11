@@ -435,7 +435,7 @@ void main() {
 
   testWidgets(
     'a screen reader hears the title as the question\'s name when it opens, '
-    'except on iOS, where VoiceOver starts on the title',
+    'except on iOS, as in AlertDialog',
     (tester) async {
       saveLanguage(null);
       await openApp(tester);

@@ -145,8 +145,11 @@ class _TeacherLanguageDialogState extends State<TeacherLanguageDialog> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       // The question's name for a screen reader, said when it
-                      // opens. Not on iOS, where VoiceOver starts on the title
-                      // and would say it twice; AlertDialog does the same.
+                      // opens. Not on iOS, as in AlertDialog: there iOS says
+                      // the name, then VoiceOver reads the first line, which in
+                      // AlertDialog is the title, so it is heard twice. Here
+                      // the account line comes first, so naming it on iOS too
+                      // should be safe, but no one has tried it on a device.
                       Semantics(
                         namesRoute: theme.platform != TargetPlatform.iOS,
                         container: true,
