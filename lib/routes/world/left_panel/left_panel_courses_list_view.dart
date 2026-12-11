@@ -345,22 +345,7 @@ class _LeftPanelCoursesListViewState extends State<LeftPanelCoursesListView> {
                           )
                           .toList(),
                       onTap: (index) => onTapCourse(context, courses[index]),
-                      extraContent: allCourses.isEmpty && hidden
-                          // No courses and none to add: say why the page is
-                          // empty instead of leaving it blank.
-                          ? [
-                              Padding(
-                                padding: const EdgeInsets.all(16.0),
-                                child: Text(
-                                  l10n.protectedRefusedCoursesOutside,
-                                  textAlign: TextAlign.center,
-                                  style: theme.textTheme.bodyMedium?.copyWith(
-                                    color: theme.colorScheme.onSurfaceVariant,
-                                  ),
-                                ),
-                              ),
-                            ]
-                          : allCourses.isEmpty
+                      extraContent: allCourses.isEmpty && !hidden
                           ? [
                               const SizedBox(height: 4.0),
                               // "Add new course" section divider + the full

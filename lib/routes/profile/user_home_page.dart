@@ -13,6 +13,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
 import 'package:fluffychat/pangea/common/widgets/preset_avatar_picker.dart';
+import 'package:fluffychat/routes/profile/public_profile_switch.dart';
 import 'package:fluffychat/routes/settings/settings.dart';
 import 'package:fluffychat/routes/settings/settings_learning/country_picker_tile.dart';
 import 'package:fluffychat/routes/settings/settings_learning/gender_dropdown.dart';
@@ -374,12 +375,10 @@ class _UserHomePageState extends State<UserHomePage> {
                       maxLength: 100,
                     ),
                   ),
-                  SwitchListTile.adaptive(
+                  PublicProfileSwitch(
+                    userId: Matrix.of(context).client.userID,
                     value: _viewModel.publicProfile,
                     onChanged: _viewModel.setPublicProfile,
-                    title: Text(L10n.of(context).publicProfileTitle),
-                    subtitle: Text(L10n.of(context).publicProfileDesc),
-                    activeThumbColor: Theme.of(context).pangea.successFixedDim,
                   ),
                   SwitchListTile.adaptive(
                     value: _viewModel.showDeveloperOptions,

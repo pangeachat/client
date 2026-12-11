@@ -44,6 +44,7 @@ void main() {
     bool hideRail = false,
     bool rememberHeight = true,
     bool settle = true,
+    bool showCourseShortcut = true,
   }) async {
     tester.view.physicalSize = const Size(400, 800);
     tester.view.devicePixelRatio = 1.0;
@@ -57,6 +58,7 @@ void main() {
             activeSection: activeSection,
             courseShortcutIcon: const Icon(Icons.add),
             courseShortcutLabel: 'Add a course',
+            showCourseShortcut: showCourseShortcut,
             onCourseShortcutTap: onCourseShortcutTap ?? () {},
             onSectionTap: onSectionTap ?? (_) {},
             cavityChild: cavityChild,
@@ -166,6 +168,15 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(tapped, [AppSection.chats, AppSection.courses]);
+    });
+
+    testWidgets('a hidden course shortcut is not drawn at all', (tester) async {
+      // A managed student with no course and adding one turned off: the slot
+      // is hidden, not shown locked (managed-accounts.instructions.md).
+      await pumpNav(tester, showCourseShortcut: false);
+
+      expect(find.byTooltip('Add a course'), findsNothing);
+      expect(find.byTooltip('Courses'), findsOneWidget);
     });
 
     testWidgets('course shortcut tap invokes onCourseShortcutTap', (
