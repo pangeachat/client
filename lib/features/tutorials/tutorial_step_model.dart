@@ -58,6 +58,11 @@ class TutorialStepData {
   /// would follow the learner onto every other screen.
   final bool Function()? surfaceIsVisible;
 
+  /// True when this step has nothing to show this learner, read as the tour
+  /// reaches it: the tour moves straight past it, counted as done. The step
+  /// stays in the list, since each step's copy is tied to its position.
+  final bool Function()? skip;
+
   /// Runtime values this step's copy needs — a greeting in the learner's target
   /// language, a language name, whether anything was found. The copy itself
   /// stays in the step's template; only the values come from here, so there is
@@ -87,6 +92,7 @@ class TutorialStepData {
     this.arming,
     this.tooltipArgs,
     this.surfaceIsVisible,
+    this.skip,
     this.wordBubble,
   });
 
@@ -98,6 +104,7 @@ class TutorialStepData {
     this.arming,
     this.tooltipArgs,
     this.surfaceIsVisible,
+    this.skip,
     this.wordBubble,
   }) : targetKeys = [targetKey],
        spotlightRects = null;

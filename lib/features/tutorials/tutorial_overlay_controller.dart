@@ -434,6 +434,14 @@ class TutorialOverlayController {
       return;
     }
 
+    // A step with nothing to show this learner is passed straight over.
+    final next = _state.model.activeTutorial;
+    if (next != null &&
+        next.dataAt(_state.model.stepIndex).skip?.call() == true) {
+      forwardTutorial();
+      return;
+    }
+
     // "Is anything on screen?", not "did the tutorial change?". Crossing into
     // the next tutorial clears the active tutorial, and so does an armed step
     // whose overlay got out of the learner's way — both need a host to put the

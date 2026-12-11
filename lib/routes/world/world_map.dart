@@ -1660,6 +1660,15 @@ class WorldMapController extends State<WorldMap>
           TutorialStepData.single(
             targetKey: TutorialTargetIds.navCourses,
             onTap: () => _goAndSettle(_tourCoursesStepUri()),
+            // A managed student with the list hidden and no course has
+            // nothing here to point at, and the copy offers what they cannot
+            // do (managed-accounts.instructions.md).
+            skip: () {
+              final client = _client;
+              return client != null &&
+                  AddCourseHiddenBuilder.hidesCoursesListFor(client) &&
+                  client.joinedCourseRooms.isEmpty;
+            },
             canShowNextStep: () => parseOpenPanels(
               _uri,
             ).left.any((token) => token.type.isCourseRelated),

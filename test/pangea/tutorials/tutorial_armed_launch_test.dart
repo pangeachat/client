@@ -235,4 +235,37 @@ void main() {
     expect(overlayOpen(), isTrue);
     expect(find.byType(TutorialOverlayWidget), findsOneWidget);
   });
+
+  // A step marked to skip (the app tour's Courses step, for a managed student
+  // with nothing there to show) is passed over, counted as done.
+  testWidgets('a step marked to skip is passed straight over', (tester) async {
+    await pumpApp(tester);
+    final count = TutorialEnum.appTour.stepCount;
+    controller.registerLauncher(
+      TutorialEnum.appTour,
+      () async => controller.launchTutorial(
+        context: hostContext,
+        tutorial: TutorialModel(
+          tutorialType: TutorialEnum.appTour,
+          stepsData: [
+            for (var i = 0; i < count; i++)
+              TutorialStepData.single(
+                targetKey: targetId,
+                canShowNextStep: () => true,
+                skip: i == 1 ? () => true : null,
+              ),
+          ],
+        ),
+        isFocused: true,
+      ),
+    );
+
+    controller.requestSequence(TutorialSequences.appTourSequence);
+    await frames(tester);
+    controller.forwardTutorial();
+    await frames(tester);
+
+    expect(saved[TutorialEnum.appTour], 2, reason: 'step 1 counted as done');
+    expect(controller.hasActiveSequence, isTrue);
+  });
 }
