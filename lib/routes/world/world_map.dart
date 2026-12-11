@@ -1602,11 +1602,6 @@ class WorldMapController extends State<WorldMap>
     await Future.delayed(TutorialConstants.stepSettleDelay);
   }
 
-  /// Each step opens the panel it is describing exactly as the learner would —
-  /// through the workspace URL, never by reaching into panel state, because the
-  /// URL is the single source of truth for which panels are open
-  /// (routing.instructions.md) — then gates its own advance on that panel
-  /// actually being open.
   /// Where the tour's Courses step goes: the Courses list, or, while it is
   /// hidden for a managed student, the course the step points at (the first
   /// in the list's order, the rail's first course and the bar's shortcut).
@@ -1624,6 +1619,11 @@ class WorldMapController extends State<WorldMap>
     return WorkspaceNav.openAddCourse(_uri);
   }
 
+  /// Each step opens the panel it is describing exactly as the learner would —
+  /// through the workspace URL, never by reaching into panel state, because the
+  /// URL is the single source of truth for which panels are open
+  /// (routing.instructions.md) — then gates its own advance on that panel
+  /// actually being open.
   Future<void> _launchAppTourTutorial() async {
     if (!mounted) return;
     final joinedCourses = _client?.joinedCourseRooms.length ?? 0;
