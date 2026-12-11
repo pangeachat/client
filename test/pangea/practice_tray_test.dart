@@ -23,6 +23,7 @@ import 'package:fluffychat/routes/chat/toolbar/message_practice/practice_control
 import 'package:fluffychat/routes/chat/toolbar/message_practice/practice_header.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/practice_scroll_area.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/reading_assistance_input_bar.dart';
+import 'package:fluffychat/routes/chat/toolbar/message_practice/token_practice_button.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/toolbar_button.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_selection.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -378,6 +379,44 @@ void main() {
     testWidgets('shows no scrollbar when the exercise fits', (tester) async {
       await pumpArea(tester, 200);
       expect(find.byType(PracticeScrollArea), isNot(paints..rrect()));
+    });
+  });
+
+  group('the box above a word', () {
+    // A laptop's 26 px emoji at 130% text is taller than a short screen's
+    // 30 px blank.
+    Future<double> emojiBoxHeight(
+      WidgetTester tester, {
+      required bool growsWithText,
+    }) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MediaQuery(
+            data: const MediaQueryData(textScaler: TextScaler.linear(1.3)),
+            child: Material(
+              child: Center(
+                child: PracticeButtonBox(
+                  height: shortScreenTokenButtonHeight,
+                  growsWithText: growsWithText,
+                  child: const Text('👕', style: TextStyle(fontSize: 26)),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      return tester.getSize(find.byType(PracticeButtonBox)).height;
+    }
+
+    testWidgets('grows to fit a finished word\'s emoji', (tester) async {
+      final height = await emojiBoxHeight(tester, growsWithText: true);
+      expect(height, tester.getSize(find.text('👕')).height);
+      expect(height, greaterThan(shortScreenTokenButtonHeight));
+    });
+
+    testWidgets('keeps a blank at the blanks\' height', (tester) async {
+      final height = await emojiBoxHeight(tester, growsWithText: false);
+      expect(height, shortScreenTokenButtonHeight);
     });
   });
 }

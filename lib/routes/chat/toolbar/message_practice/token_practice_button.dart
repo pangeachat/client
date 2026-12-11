@@ -120,13 +120,47 @@ class TokenPracticeButton extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const SizedBox(height: 4.0),
-                    SizedBox(height: buttonHeight, child: child),
+                    PracticeButtonBox(
+                      height: buttonHeight,
+                      // A finished word's emoji is text, so its box grows
+                      // with the device's text size and the laptop's larger
+                      // message font instead of cutting the emoji off.
+                      growsWithText:
+                          practiceMode == MessagePracticeMode.wordEmoji &&
+                          (isActivityCompleteOrNullForToken ||
+                              _activity == null),
+                      child: child,
+                    ),
                   ],
                 ),
         );
       },
     );
   }
+}
+
+/// The box above one word, at the blanks' height. Text in it, such as a
+/// finished word's emoji, makes it taller rather than being cut off: fixed
+/// boxes around text grow with the text (#10024).
+class PracticeButtonBox extends StatelessWidget {
+  final double height;
+  final bool growsWithText;
+  final Widget child;
+
+  const PracticeButtonBox({
+    required this.height,
+    required this.growsWithText,
+    required this.child,
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) => growsWithText
+      ? ConstrainedBox(
+          constraints: BoxConstraints(minHeight: height),
+          child: child,
+        )
+      : SizedBox(height: height, child: child);
 }
 
 /// A blank under one word. Tapping it makes that word the exercise's target,
