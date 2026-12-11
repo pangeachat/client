@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/widgets/pangea_search_bar.dart';
+import 'package:fluffychat/pangea/common/widgets/dropdown_search_bar.dart';
 
 class CoursePlanFilter<T> extends StatefulWidget {
   final T? value;
@@ -157,9 +157,8 @@ class CoursePlanFilterState<T> extends State<CoursePlanFilter<T>> {
                     horizontal: 14,
                     vertical: 10,
                   ),
-                  child: PangeaSearchBar(
+                  child: DropdownSearchBar(
                     labelText: L10n.of(context).searchLanguagesHint,
-                    autofocus: true,
                     controller: _searchController,
                   ),
                 ),
