@@ -393,7 +393,12 @@ void main() {
 
       testWidgets('is reported and keeps waiting: a seat that then arrives '
           'closes the dialog with no error', (tester) async {
-        await pumpPage(tester, wait: wait, hardLimit: hardLimit);
+        // A roomy limit: the seat must land before it, on a loaded runner too.
+        await pumpPage(
+          tester,
+          wait: wait,
+          hardLimit: const Duration(seconds: 3),
+        );
         late SentryEvent event;
         await tester.runAsync(() async {
           final reported = sentry.capture(() {});

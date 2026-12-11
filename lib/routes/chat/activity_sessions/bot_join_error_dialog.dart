@@ -126,8 +126,17 @@ class PlayWithBotLoadingDialogState extends State<PlayWithBotLoadingDialog> {
 
     // Held while the phone may suspend the app, and asked again if a
     // suspension cut the check off: that failure says nothing about the seat.
-    final (onServer, checkError, checkStack) = await SuspensionGate.instance
-        .run(_askServer, cutOff: (check) => check.$1 == null);
+    // A seat that reaches the app meanwhile closes the dialog at once, not
+    // after a slow check returns.
+    final check = await Future.any<(bool?, Object?, StackTrace?)?>([
+      seated.then((_) => null),
+      SuspensionGate.instance.run<(bool?, Object?, StackTrace?)>(
+        _askServer,
+        cutOff: (check) => check.$1 == null,
+      ),
+    ]);
+    if (check == null) return _close();
+    final (onServer, checkError, checkStack) = check;
     if (checkError != null) {
       // silent-ok: reported here, and the wait goes on to the hard limit.
       ErrorHandler.logError(
