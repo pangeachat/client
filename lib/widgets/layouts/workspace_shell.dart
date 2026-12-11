@@ -1064,35 +1064,16 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
             ];
             // Kept while a course invitation waits: on a phone the Courses
             // list is the only place an invited course shows.
-            final hideList = AddCourseHiddenBuilder.hidesCoursesListFor(client);
+            final hideList = client.hidesCoursesList;
             final twoSlots = hideList && joined.length == 2;
             final shortcutCourse = twoSlots ? joined.first : resolved;
             final second = twoSlots ? joined.last : null;
-            Widget courseIcon(Room course) => KnockingUsersBuilder(
-              room: course,
-              builder: (context, knockingUsers) {
-                final avatar = CourseAvatar(
-                  avatar: course.avatar,
-                  courseId: course.coursePlan?.uuid,
-                  displayname: course.getLocalizedDisplayname(
-                    MatrixLocals(l10n),
-                  ),
-                  size: 32,
-                );
-                return knockingUsers.isEmpty
-                    ? avatar
-                    : KnockingUsersBadge(
-                        position: BadgePosition.topEnd(top: -5, end: -7),
-                        child: avatar,
-                      );
-              },
-            );
             return MobileNavWidget(
               showCoursesItem: !hideList,
               secondCourseSlot: second == null
                   ? null
                   : MobileCourseSlot(
-                      icon: courseIcon(second),
+                      icon: _CourseSlotAvatar(course: second),
                       label: second.getLocalizedDisplayname(MatrixLocals(l10n)),
                       selected:
                           second.id == activeSpaceId && !coursesHubIsOpen(uri),
@@ -1112,11 +1093,7 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
                     ),
               activeSection: sectionFor(uri),
               courseShortcutIcon: shortcutCourse != null
-                  // The same knock badge the web rail's course avatar wears: the
-                  // builder loads the member list (admins only) and rebuilds on
-                  // member changes, so the red "!" appears while users are knocking
-                  // and clears when the admin accepts/denies (#8139).
-                  ? courseIcon(shortcutCourse)
+                  ? _CourseSlotAvatar(course: shortcutCourse)
                   : const Icon(Icons.add),
               courseShortcutLabel: shortcutCourse != null
                   ? shortcutCourse.getLocalizedDisplayname(MatrixLocals(l10n))
@@ -1374,6 +1351,37 @@ Room? resolveCourseShortcut(Client client, {required String? activeSpaceId}) {
 String courseShortcutFingerprint(Room? course) => course == null
     ? ''
     : '${course.id}|${course.avatar}|${course.getLocalizedDisplayname()}';
+
+/// A course's avatar in a phone-bar slot, with the same knock badge the web
+/// rail's course avatar wears: the builder loads the member list (admins only)
+/// and rebuilds on member changes, so the red "!" appears while users are
+/// knocking and clears when the admin accepts/denies (#8139).
+class _CourseSlotAvatar extends StatelessWidget {
+  final Room course;
+
+  const _CourseSlotAvatar({required this.course});
+
+  @override
+  Widget build(BuildContext context) => KnockingUsersBuilder(
+    room: course,
+    builder: (context, knockingUsers) {
+      final avatar = CourseAvatar(
+        avatar: course.avatar,
+        courseId: course.coursePlan?.uuid,
+        displayname: course.getLocalizedDisplayname(
+          MatrixLocals(L10n.of(context)),
+        ),
+        size: 32,
+      );
+      return knockingUsers.isEmpty
+          ? avatar
+          : KnockingUsersBadge(
+              position: BadgePosition.topEnd(top: -5, end: -7),
+              child: avatar,
+            );
+    },
+  );
+}
 
 /// Every layout fact the [WorkspaceShell] derives from the current route +
 /// viewport, resolved once per build into one immutable bundle so `build` reads

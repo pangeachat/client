@@ -72,16 +72,6 @@ class AddCourseHiddenBuilder extends StatefulWidget {
     bool invitePending = false,
   }) => !invitePending && joinedCourses < 3 && hiddenFor(userId);
 
-  /// [hidesCoursesList] for [client]'s own courses and invitations.
-  static bool hidesCoursesListFor(Client client) {
-    final spaces = client.rooms.where((r) => r.isSpace);
-    return hidesCoursesList(
-      client.userID,
-      spaces.where((r) => r.membership == Membership.join).length,
-      invitePending: spaces.any((r) => r.membership == Membership.invite),
-    );
-  }
-
   @override
   State<AddCourseHiddenBuilder> createState() => _AddCourseHiddenBuilderState();
 }
@@ -110,6 +100,19 @@ class _AddCourseHiddenBuilderState extends State<AddCourseHiddenBuilder> {
       AddCourseHiddenBuilder.hiddenFor(widget.userId),
     ),
   );
+}
+
+/// [AddCourseHiddenBuilder.hidesCoursesList] for this client's own courses and
+/// invitations.
+extension CoursesListClientExtension on Client {
+  bool get hidesCoursesList {
+    final spaces = rooms.where((r) => r.isSpace);
+    return AddCourseHiddenBuilder.hidesCoursesList(
+      userID,
+      spaces.where((r) => r.membership == Membership.join).length,
+      invitePending: spaces.any((r) => r.membership == Membership.invite),
+    );
+  }
 }
 
 /// The three add-course options — Start my own / Enter code for a private

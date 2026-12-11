@@ -12,7 +12,6 @@ import 'package:fluffychat/features/navigation/panel_entry_intent.dart';
 import 'package:fluffychat/features/navigation/panel_token.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
-import 'package:fluffychat/features/tutorials/tutorial_target.dart';
 import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/course_avatar.dart';
@@ -198,10 +197,7 @@ class SpacesNavigationRail extends StatelessWidget {
                             // (managed-accounts.instructions.md).
                             AddCourseHiddenBuilder(
                               userId: client.userID,
-                              builder: (context, _) =>
-                                  AddCourseHiddenBuilder.hidesCoursesListFor(
-                                    client,
-                                  )
+                              builder: (context, _) => client.hidesCoursesList
                                   ? const SizedBox.shrink()
                                   : NaviRailItem(
                                       isSelected: isCourseFind,
@@ -251,23 +247,20 @@ class SpacesNavigationRail extends StatelessWidget {
                                     // 4. The course spaces you're in, in the
                                     // Courses hub's order (#9207).
                                     for (final (i, space) in courses.indexed)
-                                      _courseTourTarget(
-                                        first: i == 0,
-                                        client: client,
-                                        child: _SpaceItem(
-                                          space: space,
-                                          unreadRooms: unreadRooms,
-                                          iconWidth: largeIconWidth,
-                                          naviRailWidth: naviRailWidth,
-                                          // Highlight the course avatar only while the course
-                                          // IS the open section — not merely because `?c=`
-                                          // persists under a chat/room or under the Courses
-                                          // hub (routing decision 5, #8605).
-                                          selected:
-                                              section == AppSection.courses &&
-                                              !hubOpen &&
-                                              activeSpaceId == space.id,
-                                        ),
+                                      _SpaceItem(
+                                        space: space,
+                                        unreadRooms: unreadRooms,
+                                        iconWidth: largeIconWidth,
+                                        naviRailWidth: naviRailWidth,
+                                        // Highlight the course avatar only while the course
+                                        // IS the open section — not merely because `?c=`
+                                        // persists under a chat/room or under the Courses
+                                        // hub (routing decision 5, #8605).
+                                        selected:
+                                            section == AppSection.courses &&
+                                            !hubOpen &&
+                                            activeSpaceId == space.id,
+                                        isCoursesTourFallback: i == 0,
                                       ),
                                   ],
                                 ),
@@ -288,25 +281,6 @@ class SpacesNavigationRail extends StatelessWidget {
   }
 }
 
-/// With the Courses item hidden, the app tour's Courses step points at the
-/// first course instead, so the step has something to show.
-Widget _courseTourTarget({
-  required bool first,
-  required Client client,
-  required Widget child,
-}) => !first
-    ? child
-    : AddCourseHiddenBuilder(
-        userId: client.userID,
-        // Only with no invitation waiting, so the first course is a joined one.
-        builder: (context, _) => TutorialTarget(
-          targetId: AddCourseHiddenBuilder.hidesCoursesListFor(client)
-              ? TutorialTargetIds.navCourses
-              : null,
-          child: child,
-        ),
-      );
-
 class _SpaceItem extends StatelessWidget {
   final Room space;
 
@@ -316,12 +290,17 @@ class _SpaceItem extends StatelessWidget {
   final double naviRailWidth;
   final bool selected;
 
+  /// The first course: while the Courses item is hidden, the app tour's
+  /// Courses step points here instead, so the step has something to show.
+  final bool isCoursesTourFallback;
+
   const _SpaceItem({
     required this.space,
     required this.unreadRooms,
     required this.iconWidth,
     required this.naviRailWidth,
     required this.selected,
+    required this.isCoursesTourFallback,
   });
 
   Future<void> _onTapSpace(BuildContext context) async {
@@ -373,34 +352,45 @@ class _SpaceItem extends StatelessWidget {
     final displayname = space.getLocalizedDisplayname(
       MatrixLocals(L10n.of(context)),
     );
-    // The builder loads the member list (admins only) and rebuilds on member
-    // changes, so the knock badge appears when someone knocks and clears the
-    // moment the admin accepts/denies (#8139).
-    return KnockingUsersBuilder(
-      room: space,
-      builder: (context, knockingUsers) => NaviRailItem(
-        toolTip: displayname,
-        rovingId: space.id,
-        isSelected: selected,
-        borderRadius: BorderRadius.circular(0),
-        // The avatar is an opaque banner, so InkWell's behind-the-child focus
-        // highlight is imperceptible on it — wear the explicit gold ring
-        // instead, traced along the avatar's own MapClipper silhouette (a
-        // circle floats over the notched banner and reads as stray arcs)
-        // (#8724). The transparent section glyphs above keep the ink tint.
-        focusRingShape: const MapBorder(),
-        onTap: () => _onTapSpace(context),
-        icon: CourseAvatar(
-          avatar: space.avatar,
-          courseId: space.coursePlan?.uuid,
-          displayname: displayname,
-          size: iconWidth,
-          unreadCoursePingEvent: space.unreadCoursePingEvent,
-          unreadRooms: space.spaceChildrenAmong(unreadRooms),
-          invite: space.membership == .invite,
-          hasKnockingUsers: knockingUsers.isNotEmpty,
+    // Rebuilt when the managed status changes, which decides whether the
+    // Courses item is hidden and so where the tour's Courses step points.
+    return AddCourseHiddenBuilder(
+      userId: space.client.userID,
+      // The builder loads the member list (admins only) and rebuilds on member
+      // changes, so the knock badge appears when someone knocks and clears the
+      // moment the admin accepts/denies (#8139).
+      builder: (context, _) => KnockingUsersBuilder(
+        room: space,
+        builder: (context, knockingUsers) => NaviRailItem(
+          toolTip: displayname,
+          rovingId: space.id,
+          isSelected: selected,
+          borderRadius: BorderRadius.circular(0),
+          // The avatar is an opaque banner, so InkWell's behind-the-child focus
+          // highlight is imperceptible on it — wear the explicit gold ring
+          // instead, traced along the avatar's own MapClipper silhouette (a
+          // circle floats over the notched banner and reads as stray arcs)
+          // (#8724). The transparent section glyphs above keep the ink tint.
+          focusRingShape: const MapBorder(),
+          onTap: () => _onTapSpace(context),
+          icon: CourseAvatar(
+            avatar: space.avatar,
+            courseId: space.coursePlan?.uuid,
+            displayname: displayname,
+            size: iconWidth,
+            unreadCoursePingEvent: space.unreadCoursePingEvent,
+            unreadRooms: space.spaceChildrenAmong(unreadRooms),
+            invite: space.membership == .invite,
+            hasKnockingUsers: knockingUsers.isNotEmpty,
+          ),
+          naviRailWidth: naviRailWidth,
+          // Only with no invitation waiting, so the first course is a joined
+          // one.
+          tutorialTargetId:
+              isCoursesTourFallback && space.client.hidesCoursesList
+              ? TutorialTargetIds.navCourses
+              : null,
         ),
-        naviRailWidth: naviRailWidth,
       ),
     );
   }

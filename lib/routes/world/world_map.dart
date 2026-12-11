@@ -1607,7 +1607,7 @@ class WorldMapController extends State<WorldMap>
   /// in the list's order, the rail's first course and the bar's shortcut).
   String _tourCoursesStepUri() {
     final client = _client;
-    if (client != null && AddCourseHiddenBuilder.hidesCoursesListFor(client)) {
+    if (client != null && client.hidesCoursesList) {
       final course = client
           .sortedCourses(L10n.of(context))
           .where((c) => c.membership == Membership.join)
@@ -1666,7 +1666,7 @@ class WorldMapController extends State<WorldMap>
             skip: () {
               final client = _client;
               return client != null &&
-                  AddCourseHiddenBuilder.hidesCoursesListFor(client) &&
+                  client.hidesCoursesList &&
                   client.joinedCourseRooms.isEmpty;
             },
             canShowNextStep: () => parseOpenPanels(
