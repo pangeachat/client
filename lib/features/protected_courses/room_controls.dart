@@ -51,9 +51,61 @@ extension ProtectedRoomControls on Room {
     return owners;
   }
 
-  /// Whether sending in this room is refused: a direct message by either
-  /// person's `dms` control, a course's room by `other_courses`.
+  bool get _suspended =>
+      ProtectedCourseStatusStore.instance.isSuspended(client.userID);
+
+  static const ProtectedRefusal _paused = ProtectedRefusal(
+    ProtectedRefusal.suspended,
+  );
+
+  /// Whether a suspended account may still write here, through
+  /// `course_management/suspended_message` (synapse-pangea-chat
+  /// student_invitations/suspended_message.py): a two-person, invite-only,
+  /// unencrypted chat that is not a space, which `m.direct` lists under the
+  /// other person, who is Pangea support or an admin of a course managing the
+  /// account. The server also needs that admin joined to the course; an
+  /// admin whose membership the client has not loaded yet (after a restart
+  /// course members load lazily, and are asked for here) counts, so the box
+  /// stays while they load, as the other controls keep what the client
+  /// cannot rule out. If the server then refuses (403), the box gives the
+  /// text back and shows the paused line. An admin known to have left does
+  /// not count, nor does anything else the client cannot read.
+  bool get suspendedMessageAllowed {
+    if (isSpace || encrypted || joinRules != JoinRules.invite) return false;
+    if (summary.mJoinedMemberCount != 2 ||
+        (summary.mInvitedMemberCount ?? 0) != 0) {
+      return false;
+    }
+    final other = directChatMatrixID;
+    if (other == null || other == client.userID) return false;
+    // The two joined members are this account and [other]: a member event
+    // the client has saying otherwise rules the chat out.
+    for (final userId in [client.userID!, other]) {
+      final membership = _membershipIn(this, userId);
+      if (membership != null && membership != Membership.join.name) {
+        return false;
+      }
+    }
+    if (other == Environment.supportUserId) return true;
+    for (final course in _ownStatus?.courses ?? const <ManagingCourse>[]) {
+      if (course.isAdmin) continue;
+      final room = client.getRoomById(course.roomId);
+      if (room == null ||
+          room.getPowerLevelByUserId(other) <
+              SpaceConstants.powerLevelOfAdmin) {
+        continue;
+      }
+      if (_isMember(course.roomId, other) != false) return true;
+    }
+    return false;
+  }
+
+  /// Whether sending in this room is refused: anywhere but
+  /// [suspendedMessageAllowed] while the account is suspended, a direct
+  /// message by either person's `dms` control, a course's room by
+  /// `other_courses`.
   ProtectedRefusal? get sendRefusal {
+    if (_suspended) return suspendedMessageAllowed ? null : _paused;
     final other = _directOther;
     if (other != null) return _withPerson(other, ProtectedControls.dms);
     final control = roomRefusedByControls(_ownStatus, id, protectedOwners);
@@ -66,9 +118,11 @@ extension ProtectedRoomControls on Room {
           );
   }
 
-  /// Whether a call in this direct message is refused: a call needs both the
-  /// `dms` and the `calls` control of each person (controls.py `_send`).
+  /// Whether a call in this direct message is refused: always for a
+  /// suspended account; otherwise a call needs both the `dms` and the
+  /// `calls` control of each person (controls.py `_send`).
   ProtectedRefusal? get callRefusal {
+    if (_suspended) return _paused;
     final other = _directOther;
     if (other == null) {
       // A direct chat a course owns: every event in it, a call too, is
@@ -86,12 +140,14 @@ extension ProtectedRoomControls on Room {
         _withPerson(other, ProtectedControls.calls);
   }
 
-  /// Whether joining [childId], a room of this course, is refused by this
-  /// account's `other_courses` control. The course is taken as its owner, as
+  /// Whether joining [childId], a room of this course, is refused: always for
+  /// a suspended account; otherwise by this account's `other_courses`
+  /// control. The course is taken as its owner, as
   /// the course lists it; a room a course lists that does not name the
   /// course back is not the course's on the server, which is not the shape
   /// the app makes rooms in.
   ProtectedRefusal? joinChildRefusal(String childId) {
+    if (_suspended) return _paused;
     final owners = getState(PangeaEventTypes.coursePlan) != null
         ? {id}
         : const <String>{};

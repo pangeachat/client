@@ -32,11 +32,19 @@ class ProtectedCourseStatus {
   /// effective `outside.other_courses`); null when `/mine` did not say.
   final bool? otherCoursesAllowed;
 
-  /// Whether a managing course has turned off joining other courses, so the
-  /// app does not offer what the server would refuse. False until `/mine`
-  /// says so: an unread control hides nothing.
+  /// Whether the account is suspended and, when a course did it, which
+  /// (`/mine`'s `suspension`); null when `/mine` did not say.
+  final AccountSuspension? suspension;
+
+  /// Whether the account is suspended (managed-accounts.instructions.md,
+  /// "Suspending an account"). False until `/mine` says so.
+  bool get isSuspended => suspension?.suspended == true;
+
+  /// Whether a managing course has turned off joining other courses, or the
+  /// account is suspended, so the app does not offer what the server would
+  /// refuse. False until `/mine` says so: an unread control hides nothing.
   bool get hidesAddCourse =>
-      managedBy.isNotEmpty && otherCoursesAllowed == false;
+      (managedBy.isNotEmpty && otherCoursesAllowed == false) || isSuspended;
 
   const ProtectedCourseStatus({
     this.managedBy = const [],
@@ -45,6 +53,7 @@ class ProtectedCourseStatus {
     this.asked = const [],
     this.courseChatsAllowed,
     this.otherCoursesAllowed,
+    this.suspension,
   });
 
   static List<Map> _entries(Object? list) =>
@@ -73,7 +82,59 @@ class ProtectedCourseStatus {
           {'outside': {'other_courses': final bool allowed}} => allowed,
           _ => null,
         },
+        suspension: AccountSuspension.read(json['suspension']),
       );
+}
+
+/// `/mine`'s `suspension` (synapse-pangea-chat student_invitations
+/// suspension.py `mine`): whether the account is suspended, and the course
+/// that did it, or that Pangea's team did (`room_id: null`).
+class AccountSuspension {
+  final bool suspended;
+
+  /// The course that suspended the account; null when Pangea's team did it
+  /// ([byPangea]) or `/mine` did not say which.
+  final String? roomId;
+
+  /// Whether `/mine` said Pangea's team did it: `room_id` present and null.
+  final bool byPangea;
+
+  const AccountSuspension({
+    required this.suspended,
+    this.roomId,
+    this.byPangea = false,
+  });
+
+  /// Null without a boolean `suspended`.
+  static AccountSuspension? read(Object? json) => switch (json) {
+    {'suspended': final bool suspended} => AccountSuspension(
+      suspended: suspended,
+      roomId: json['room_id'] is String ? json['room_id'] as String : null,
+      byPangea: json.containsKey('room_id') && json['room_id'] == null,
+    ),
+    _ => null,
+  };
+}
+
+/// Why `course_management/suspended_message` did not send.
+enum SuspendedSendFailure {
+  /// The account is not suspended (409): send normally.
+  notSuspended,
+
+  /// Not a chat a suspended account may write in (403).
+  notAllowed,
+
+  /// Throttled (429) or the server could not check or send (503).
+  retry,
+}
+
+class SuspendedSendException implements Exception {
+  final SuspendedSendFailure kind;
+
+  const SuspendedSendException(this.kind);
+
+  @override
+  String toString() => 'SuspendedSendException: ${kind.name}';
 }
 
 /// One course managing the account, as `/mine` lists it.
@@ -145,6 +206,7 @@ extension on Api {
     String method,
     String route, [
     Map<String, Object?>? body,
+    bool rawFailure = false,
   ]) async {
     final requestUri = Uri(
       path: '/_synapse/client/pangea/v1/course_management/$route',
@@ -157,6 +219,7 @@ extension on Api {
     }
     final response = await Response.fromStream(await httpClient.send(request));
     if (response.statusCode != 200) {
+      if (rawFailure) throw _ModuleFailure(response);
       // A Synapse module route outside `Requests`: raise the typed failure
       // (repos-and-error-handling.instructions.md).
       throw PangeaHttpException.fromResponse(response);
@@ -179,6 +242,69 @@ extension ProtectedCoursesExtension on Client {
 
   Future<void> markGraduationSeen(String roomId) =>
       _courseManagement('POST', 'graduation_seen', {'room_id': roomId});
+
+  /// A suspended account's plain text into a chat with a managing course's
+  /// admin or Pangea support (synapse-pangea-chat student_invitations
+  /// suspended_message.py). [txnId] is the local echo's id: the event syncs
+  /// back with it, so the echo is replaced. Returns the event id. Throws
+  /// [SuspendedSendException] for a 409, a not-allowed 403, a 429 or a 503;
+  /// any other refusal with a Matrix body (moderation, a course control) as
+  /// that [MatrixException], so the chat says why as for a normal send; the
+  /// rest as the typed HTTP failure.
+  Future<String> sendSuspendedMessage(
+    String roomId,
+    String body, {
+    required String txnId,
+  }) async {
+    try {
+      final json = await _courseManagement('POST', 'suspended_message', {
+        'room_id': roomId,
+        'body': body,
+        'txn_id': txnId,
+      }, true);
+      final eventId = json['event_id'];
+      if (eventId is! String) {
+        throw const FormatException('suspended_message: no event_id');
+      }
+      return eventId;
+    } on _ModuleFailure catch (failure) {
+      final errcode = failure.json?['errcode'];
+      switch ((failure.response.statusCode, errcode)) {
+        case (409, 'ORG.PANGEA.NOT_SUSPENDED'):
+          throw const SuspendedSendException(SuspendedSendFailure.notSuspended);
+        case (403, 'ORG.PANGEA.SUSPENDED_MESSAGE_NOT_ALLOWED'):
+          throw const SuspendedSendException(SuspendedSendFailure.notAllowed);
+        case (429, _) || (503, _):
+          throw const SuspendedSendException(SuspendedSendFailure.retry);
+        case (403, String _):
+          throw MatrixException.fromJson(failure.json!);
+      }
+      throw PangeaHttpException.fromResponse(failure.response);
+    }
+  }
+}
+
+/// A module route's non-200 answer, for a caller that reads its body
+/// before raising the typed failure.
+class _ModuleFailure implements Exception {
+  final Response response;
+  final Map<String, Object?>? json;
+
+  _ModuleFailure(this.response)
+    : json = switch (_decode(response)) {
+        final Map<String, Object?> map => map,
+        _ => null,
+      };
+
+  static Object? _decode(Response response) {
+    try {
+      return jsonDecode(utf8.decode(response.bodyBytes));
+    } on FormatException {
+      // silent-ok: a body that is not JSON has no errcode; the caller raises
+      // the typed HTTP failure.
+      return null;
+    }
+  }
 }
 
 extension ProtectedCourseRoom on Room {

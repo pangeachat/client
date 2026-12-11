@@ -5,6 +5,7 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 
 /// An action a Protected course's controls refused: an `M_FORBIDDEN` that
 /// names the refusing control, as `<group>.<control>` or `unavailable`
@@ -21,6 +22,19 @@ class ProtectedRefusal {
   /// controls: a failure, not a decision.
   static const String unavailable = 'unavailable';
 
+  /// Not a course control: the account is suspended
+  /// (managed-accounts.instructions.md, "Suspending an account"). Synapse
+  /// refuses a suspended account's action with [userSuspendedErrcode]
+  /// (MSC3823), and the choreographer its AI tools with a 403
+  /// [accountSuspendedDetail]; both read as this refusal, so every place
+  /// that says why a control refused says the one paused line instead of a
+  /// generic error.
+  static const String suspended = 'suspended';
+
+  static const String userSuspendedErrcode = 'M_USER_SUSPENDED';
+
+  static const String accountSuspendedDetail = 'account_suspended';
+
   /// The controls a course decides with (`<group>.<name>`): a refusal naming
   /// one is the product working. Anything else, `unavailable` included, is a
   /// failure.
@@ -31,6 +45,7 @@ class ProtectedRefusal {
     'outside.other_courses',
     'outside.dms',
     'outside.calls',
+    suspended,
   };
 
   /// Whether a course's control decided this refusal, as opposed to the
@@ -81,9 +96,16 @@ class ProtectedRefusal {
     Object? error, {
     Set<String> courseIds = const {},
   }) {
-    if (error is! MatrixException || error.error != MatrixError.M_FORBIDDEN) {
-      return null;
+    if (error is PangeaHttpException) {
+      return error.statusCode == 403 && error.detail == accountSuspendedDetail
+          ? const ProtectedRefusal(suspended)
+          : null;
     }
+    if (error is! MatrixException) return null;
+    if (error.errcode == userSuspendedErrcode) {
+      return const ProtectedRefusal(suspended);
+    }
+    if (error.error != MatrixError.M_FORBIDDEN) return null;
     final control = error.raw[controlField];
     if (control is! String) return null;
     final by = error.raw[controlByField];
@@ -108,6 +130,7 @@ class ProtectedRefusal {
   /// A control this client does not know reads as unavailable rather than
   /// the server's text.
   String message(L10n l10n, {required String? viewer}) {
+    if (control == suspended) return _paused(l10n, viewer);
     final what = _what(l10n, viewer: viewer);
     final teacher = _ownSetters(viewer);
     return teacher == null ? what : l10n.protectedRefusedSetBy(what, teacher);
@@ -147,6 +170,25 @@ class ProtectedRefusal {
     return first != null && setters.every((s) => s?.id == first.id)
         ? first.name
         : null;
+  }
+
+  /// The one paused line: who paused the account (the course, by name when
+  /// the app has it, or Pangea) and who to ask (its admins, or support).
+  /// Before `/mine` says the account is suspended, the course wording is
+  /// used and `/mine` is read again, so the rest of the app follows.
+  String _paused(L10n l10n, String? viewer) {
+    final store = ProtectedCourseStatusStore.instance;
+    final suspension = store.statusOf(viewer)?.suspension;
+    if (suspension?.suspended != true) {
+      store.refreshFor(viewer);
+      return l10n.accountPausedByYourCourse;
+    }
+    if (suspension!.byPangea) return l10n.accountPausedByPangea;
+    final roomId = suspension.roomId;
+    final name = roomId == null ? null : store.roomName(viewer, roomId);
+    return name == null
+        ? l10n.accountPausedByYourCourse
+        : l10n.accountPausedByCourse(name);
   }
 
   String _what(L10n l10n, {required String? viewer}) {

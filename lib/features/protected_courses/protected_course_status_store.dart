@@ -42,6 +42,29 @@ class ProtectedCourseStatusStore extends ChangeNotifier {
         : null;
   }
 
+  /// The name of [viewer]'s room [roomId] as the app shows it; null when the
+  /// room is not loaded or has no name of its own yet.
+  String? roomName(String? viewer, String roomId) {
+    final room = _clients[viewer]?.getRoomById(roomId);
+    final name = room?.getLocalizedDisplayname();
+    return name == null || name.isEmpty || name == roomId ? null : name;
+  }
+
+  /// Whether [userId]'s account is suspended, as last read.
+  bool isSuspended(String? userId) => statusOf(userId)?.isSuspended == true;
+
+  /// Reads `/mine` again for [viewer], when an earlier read gave the client:
+  /// a refusal said something the last read did not. Failures are reported.
+  void refreshFor(String? viewer) {
+    final client = _clients[viewer];
+    if (client == null) return;
+    refresh(client).then<void>(
+      (_) {},
+      onError: (Object e, StackTrace s) =>
+          ErrorHandler.logError(e: e, s: s, data: {}),
+    );
+  }
+
   ProtectedCourseStatus? statusOf(String? userId) =>
       userId == null ? null : _byUser[userId];
 
@@ -85,8 +108,9 @@ class ProtectedCourseStatusStore extends ChangeNotifier {
   }
 
   @visibleForTesting
-  void debugSet(String userId, ProtectedCourseStatus status) {
+  void debugSet(String userId, ProtectedCourseStatus status, {Client? client}) {
     _byUser[userId] = status;
+    if (client != null) _clients[userId] = client;
     notifyListeners();
   }
 
