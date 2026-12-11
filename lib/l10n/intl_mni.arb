@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-11 10:56:35.671464",
+    "@@last_modified": "2026-12-11 16:29:01.026199",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2629,6 +2629,9 @@
     "signedInAs": "{account} oina sign in toukhre",
     "notYou": "Nang natte?",
     "userRole": "ꯔꯣꯜ",
+    "playLevelEasyTileLine": "মপুং ফানা মতেং",
+    "playLevelMediumTileLine": "ৱাহৈ মতেং",
+    "playLevelHardTileLine": "খোনজেল কৌবা",
     "moderationRefusedName": "ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯐꯤꯜꯇꯔ ꯑꯃꯅꯥ ꯃꯤꯡ ꯑꯁꯤ ꯌꯥꯕꯥ ꯄꯤꯗꯦ꯫ ꯈꯨꯟꯅꯥ ꯃꯤꯡ ꯑꯃꯥ ꯈꯟꯕꯤꯌꯨ꯫ ꯅꯍꯥꯛꯅꯥ ꯑꯁꯤ ꯁꯤꯡꯅꯕꯥ ꯑꯃꯥ ꯅꯤ ꯍꯥꯌꯅꯥ ꯈꯟꯔꯕꯗꯤ, ꯅꯍꯥꯛꯀꯤ ꯑꯣꯖꯥꯗꯥ ꯍꯥꯌꯕꯤꯌꯨ꯫",
     "moderationRefusedUsername": "ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯐꯤꯜꯇꯔ ꯑꯃꯅꯥ ꯌꯨꯖꯔꯅꯦꯝ ꯑꯁꯤ ꯌꯥꯕꯥ ꯄꯤꯗꯦ꯫ ꯈꯨꯟꯅꯥ ꯌꯨꯖꯔꯅꯦꯝ ꯑꯃꯥ ꯈꯟꯕꯤꯌꯨ꯫ ꯅꯍꯥꯛꯅꯥ ꯑꯁꯤ ꯁꯤꯡꯅꯕꯥ ꯑꯃꯥ ꯅꯤ ꯍꯥꯌꯅꯥ ꯈꯟꯔꯕꯗꯤ, ꯅꯍꯥꯛꯀꯤ ꯑꯣꯖꯥꯗꯥ ꯍꯥꯌꯕꯤꯌꯨ꯫"
 }

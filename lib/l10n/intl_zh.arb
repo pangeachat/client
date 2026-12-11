@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-11 10:56:38.112839",
+    "@@last_modified": "2026-12-11 16:29:03.660624",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10088,6 +10088,9 @@
     "signedInAs": "已登录为 {account}",
     "notYou": "不是你？",
     "userRole": "角色",
+    "playLevelEasyTileLine": "完整帮助",
+    "playLevelMediumTileLine": "单词帮助",
+    "playLevelHardTileLine": "语音通话",
     "moderationRefusedName": "自动过滤器不允许使用此名称。请选择其他名称。如果您认为这是一个错误，请告知您的老师。",
     "moderationRefusedUsername": "自动过滤器不允许使用此用户名。请选择其他用户名。如果您认为这是一个错误，请告知您的老师。"
 }

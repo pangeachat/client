@@ -2857,7 +2857,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-11 10:56:37.929749",
+    "@@last_modified": "2026-12-11 16:29:03.059785",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10092,6 +10092,9 @@
     "signedInAs": "{account} sifatida tizimga kirgan",
     "notYou": "Siz emasmisiz?",
     "userRole": "Rol",
+    "playLevelEasyTileLine": "Toʻliq yordam",
+    "playLevelMediumTileLine": "Soʻz yordami",
+    "playLevelHardTileLine": "Ovozli qoʻngʻiroq",
     "moderationRefusedName": "Avtomatik filtr bu ismga ruxsat bermaydi. Iltimos, boshqa ism tanlang. Agar bu xato deb o‘ylasangiz, o‘qituvchingizga xabar bering.",
     "moderationRefusedUsername": "Avtomatik filtr bu foydalanuvchi nomiga ruxsat bermaydi. Iltimos, boshqa foydalanuvchi nomi tanlang. Agar bu xato deb o‘ylasangiz, o‘qituvchingizga xabar bering."
 }

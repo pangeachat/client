@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:37.946840",
+    "@@last_modified": "2026-12-11 16:29:03.129072",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7407,6 +7407,9 @@
     "signedInAs": "Đã đăng nhập bằng {account}",
     "notYou": "Không phải bạn?",
     "userRole": "Vai trò",
+    "playLevelEasyTileLine": "Hỗ trợ đầy đủ",
+    "playLevelMediumTileLine": "Hỗ trợ từ",
+    "playLevelHardTileLine": "Cuộc gọi thoại",
     "moderationRefusedName": "Bộ lọc tự động không cho phép tên này. Vui lòng chọn tên khác. Nếu bạn cho rằng đây là lỗi, hãy báo cho giáo viên của bạn.",
     "moderationRefusedUsername": "Bộ lọc tự động không cho phép tên người dùng này. Vui lòng chọn tên người dùng khác. Nếu bạn cho rằng đây là lỗi, hãy báo cho giáo viên của bạn."
 }

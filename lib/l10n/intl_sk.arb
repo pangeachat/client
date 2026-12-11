@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-11 10:56:36.810374",
+    "@@last_modified": "2026-12-11 16:29:01.709820",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -11030,6 +11030,9 @@
     "signedInAs": "Prihlásený ako {account}",
     "notYou": "Nie ste to vy?",
     "userRole": "Rola",
+    "playLevelEasyTileLine": "Úplná pomoc",
+    "playLevelMediumTileLine": "Pomoc so slovami",
+    "playLevelHardTileLine": "Hlasový hovor",
     "moderationRefusedName": "Automatický filter nepovoľuje toto meno. Vyberte si iné meno. Ak si myslíte, že ide o chybu, povedzte to svojmu učiteľovi.",
     "moderationRefusedUsername": "Automatický filter nepovoľuje toto používateľské meno. Vyberte si iné používateľské meno. Ak si myslíte, že ide o chybu, povedzte to svojmu učiteľovi."
 }

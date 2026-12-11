@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-11 10:56:37.149476",
+    "@@last_modified": "2026-12-11 16:29:01.646184",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2629,6 +2629,9 @@
     "signedInAs": "Hyrë si {account}",
     "notYou": "Nuk jeni ju?",
     "userRole": "Roli",
+    "playLevelEasyTileLine": "Ndihmë e plotë",
+    "playLevelMediumTileLine": "Ndihmë me fjalë",
+    "playLevelHardTileLine": "Thirrje zanore",
     "moderationRefusedName": "Një filtër automatik nuk e lejon këtë emër. Ju lutemi zgjidhni një emër tjetër. Nëse mendoni se ky është një gabim, njoftoni mësuesin tuaj.",
     "moderationRefusedUsername": "Një filtër automatik nuk e lejon këtë emër përdoruesi. Ju lutemi zgjidhni një emër përdoruesi tjetër. Nëse mendoni se ky është një gabim, njoftoni mësuesin tuaj."
 }

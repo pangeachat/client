@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-11 10:56:33.894180",
+    "@@last_modified": "2026-12-11 16:28:57.507477",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2629,6 +2629,9 @@
     "signedInAs": "Ou konekte kòm {account}",
     "notYou": "Se pa ou?",
     "userRole": "Wòl",
+    "playLevelEasyTileLine": "Èd konplè",
+    "playLevelMediumTileLine": "Èd pou mo",
+    "playLevelHardTileLine": "Apèl vwa",
     "moderationRefusedName": "Yon filtè otomatik pa pèmèt non sa a. Tanpri chwazi yon lòt non. Si ou panse sa a se yon erè, di pwofesè ou.",
     "moderationRefusedUsername": "Yon filtè otomatik pa pèmèt non itilizatè sa a. Tanpri chwazi yon lòt non itilizatè. Si ou panse sa a se yon erè, di pwofesè ou."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:37.304221",
+    "@@last_modified": "2026-12-11 16:29:02.321712",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10603,6 +10603,9 @@
     "signedInAs": "Inloggad som {account}",
     "notYou": "Inte du?",
     "userRole": "Roll",
+    "playLevelEasyTileLine": "Fullständig hjälp",
+    "playLevelMediumTileLine": "Ord-hjälp",
+    "playLevelHardTileLine": "Röstsamtal",
     "moderationRefusedName": "Ett automatiskt filter tillåter inte detta namn. Välj ett annat namn. Om du tror att detta är ett misstag, berätta det för din lärare.",
     "moderationRefusedUsername": "Ett automatiskt filter tillåter inte detta användarnamn. Välj ett annat användarnamn. Om du tror att detta är ett misstag, berätta det för din lärare."
 }

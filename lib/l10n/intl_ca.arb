@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:32.533615",
+    "@@last_modified": "2026-12-11 16:28:55.926962",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10215,6 +10215,9 @@
     "signedInAs": "Sessió iniciada com a {account}",
     "notYou": "No ets tu?",
     "userRole": "Rol",
+    "playLevelEasyTileLine": "Ajuda completa",
+    "playLevelMediumTileLine": "Ajuda amb paraules",
+    "playLevelHardTileLine": "Trucada de veu",
     "moderationRefusedName": "Un filtre automàtic no permet aquest nom. Si us plau, tria un altre nom. Si creus que és un error, digues-ho al teu professor.",
     "moderationRefusedUsername": "Un filtre automàtic no permet aquest nom d'usuari. Si us plau, tria un altre nom d'usuari. Si creus que és un error, digues-ho al teu professor."
 }

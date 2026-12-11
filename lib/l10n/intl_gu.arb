@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-11 10:56:33.780250",
+    "@@last_modified": "2026-12-11 16:28:57.310131",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2629,6 +2629,9 @@
     "signedInAs": "{account} તરીકે સાઇન ઇન કર્યું છે",
     "notYou": "તમે નથી?",
     "userRole": "ભૂમિકા",
+    "playLevelEasyTileLine": "સંપૂર્ણ મદદ",
+    "playLevelMediumTileLine": "શબ્દ મદદ",
+    "playLevelHardTileLine": "વૉઇસ કૉલ",
     "moderationRefusedName": "એક સ્વચાલિત ફિલ્ટર આ નામને મંજૂરી આપતું નથી. કૃપા કરીને બીજું નામ પસંદ કરો. જો તમને લાગે કે આ ભૂલ છે, તો તમારા શિક્ષકને જણાવો.",
     "moderationRefusedUsername": "એક સ્વચાલિત ફિલ્ટર આ યુઝરનેમને મંજૂરી આપતું નથી. કૃપા કરીને બીજું યુઝરનેમ પસંદ કરો. જો તમને લાગે કે આ ભૂલ છે, તો તમારા શિક્ષકને જણાવો."
 }

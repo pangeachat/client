@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-11 10:56:36.908007",
+    "@@last_modified": "2026-12-11 16:29:01.773242",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2629,6 +2629,9 @@
     "signedInAs": "Wapinda se {account}",
     "notYou": "Haasi iwe here?",
     "userRole": "Basa",
+    "playLevelEasyTileLine": "Rubatsiro rwakakwana",
+    "playLevelMediumTileLine": "Rubatsiro rweizwi",
+    "playLevelHardTileLine": "Kufona kwezwi",
     "moderationRefusedName": "Sefa inoshanda yega haibvumidze zita iri. Ndapota sarudza rimwe zita. Kana uchifunga kuti ikukanganisa, udza mudzidzisi wako.",
     "moderationRefusedUsername": "Sefa inoshanda yega haibvumidze zita rekushandisa iri. Ndapota sarudza rimwe zita rekushandisa. Kana uchifunga kuti ikukanganisa, udza mudzidzisi wako."
 }

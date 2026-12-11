@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-11 10:56:38.004118",
+    "@@last_modified": "2026-12-11 16:29:03.308955",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2629,6 +2629,9 @@
     "signedInAs": "איינגעשריבן אלס {account}",
     "notYou": "נישט איר?",
     "userRole": "ראָלע",
+    "playLevelEasyTileLine": "גאַנצע הילף",
+    "playLevelMediumTileLine": "וואָרט הילף",
+    "playLevelHardTileLine": "קול רוף",
     "moderationRefusedName": "אַן אױטאָמאַטישער פֿילטער לאָזט ניט צו דעם נאָמען. ביטע קלױבט אױס אַן אַנדער נאָמען. אױב איר מײנט אַז דאָס איז אַ טעות, זאָגט אײַער לערער.",
     "moderationRefusedUsername": "אַן אױטאָמאַטישער פֿילטער לאָזט ניט צו דעם באַניצער־נאָמען. ביטע קלױבט אױס אַן אַנדער באַניצער־נאָמען. אױב איר מײנט אַז דאָס איז אַ טעות, זאָגט אײַער לערער."
 }

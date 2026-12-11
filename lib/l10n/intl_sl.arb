@@ -1784,7 +1784,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-11 10:56:36.871222",
+    "@@last_modified": "2026-12-11 16:29:01.687258",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11030,6 +11030,9 @@
     "signedInAs": "Prijavljen kot {account}",
     "notYou": "Niste vi?",
     "userRole": "Vloga",
+    "playLevelEasyTileLine": "Popolna pomoč",
+    "playLevelMediumTileLine": "Pomoč z besedami",
+    "playLevelHardTileLine": "Glasovni klic",
     "moderationRefusedName": "Samodejni filter ne dovoljuje tega imena. Izberite drugo ime. Če menite, da gre za napako, povejte svojemu učitelju.",
     "moderationRefusedUsername": "Samodejni filter ne dovoljuje tega uporabniškega imena. Izberite drugo uporabniško ime. Če menite, da gre za napako, povejte svojemu učitelju."
 }

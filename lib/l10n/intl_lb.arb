@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-11 10:56:35.052606",
+    "@@last_modified": "2026-12-11 16:28:59.167173",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2629,6 +2629,9 @@
     "signedInAs": "Agemellt als {account}",
     "notYou": "Net Dir?",
     "userRole": "Roll",
+    "playLevelEasyTileLine": "Komplett Hëllef",
+    "playLevelMediumTileLine": "Wuert Hëllef",
+    "playLevelHardTileLine": "Voice Call",
     "moderationRefusedName": "En automatesche Filter erlaabt dësen Numm net. Wielt w.e.g. en aneren Numm. Wann Dir mengt, dat wier e Feeler, sot Ärem Enseignant Bescheed.",
     "moderationRefusedUsername": "En automatesche Filter erlaabt dësen Benotzernumm net. Wielt w.e.g. en aneren Benotzernumm. Wann Dir mengt, dat wier e Feeler, sot Ärem Enseignant Bescheed."
 }

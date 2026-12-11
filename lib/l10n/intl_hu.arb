@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-11 10:56:34.096691",
+    "@@last_modified": "2026-12-11 16:28:57.731507",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10191,6 +10191,9 @@
     "signedInAs": "Bejelentkezve mint {account}",
     "notYou": "Nem te vagy?",
     "userRole": "Szerepkör",
+    "playLevelEasyTileLine": "Teljes segítség",
+    "playLevelMediumTileLine": "Szósegítség",
+    "playLevelHardTileLine": "Hanghívás",
     "moderationRefusedName": "Egy automatikus szűrő nem engedélyezi ezt a nevet. Kérjük, válasszon másik nevet. Ha úgy gondolja, hogy ez hiba, jelezze tanárának.",
     "moderationRefusedUsername": "Egy automatikus szűrő nem engedélyezi ezt a felhasználónevet. Kérjük, válasszon másik felhasználónevet. Ha úgy gondolja, hogy ez hiba, jelezze tanárának."
 }

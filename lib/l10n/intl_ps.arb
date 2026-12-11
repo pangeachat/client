@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-11 10:56:36.293139",
+    "@@last_modified": "2026-12-11 16:29:00.993173",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2629,6 +2629,9 @@
     "signedInAs": "د {account} په توګه ننوتل",
     "notYou": "تاسو نه یاست؟",
     "userRole": "رول",
+    "playLevelEasyTileLine": "بشپړه مرسته",
+    "playLevelMediumTileLine": "د کلمې مرسته",
+    "playLevelHardTileLine": "غږیزه اړیکه",
     "moderationRefusedName": "یو اتوماتیک فلټر دا نوم نه مني. مهرباني وکړئ بل نوم وټاکئ. که تاسو فکر کوئ چې دا یوه تېروتنه ده، خپل ښوونکي ته ووایاست.",
     "moderationRefusedUsername": "یو اتوماتیک فلټر دا کارن-نوم نه مني. مهرباني وکړئ بل کارن-نوم وټاکئ. که تاسو فکر کوئ چې دا یوه تېروتنه ده، خپل ښوونکي ته ووایاست."
 }

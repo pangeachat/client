@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:33.871926",
+    "@@last_modified": "2026-12-11 16:28:57.280344",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10999,6 +10999,9 @@
     "signedInAs": "מחובר בתור {account}",
     "notYou": "זה לא אתה?",
     "userRole": "תפקיד",
+    "playLevelEasyTileLine": "עזרה מלאה",
+    "playLevelMediumTileLine": "עזרה במילים",
+    "playLevelHardTileLine": "שיחת קול",
     "moderationRefusedName": "מסנן אוטומטי אינו מאפשר שם זה. אנא בחר שם אחר. אם לדעתך זו טעות, ספר למורה שלך.",
     "moderationRefusedUsername": "מסנן אוטומטי אינו מאפשר שם משתמש זה. אנא בחר שם משתמש אחר. אם לדעתך זו טעות, ספר למורה שלך."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-11 10:56:37.169316",
+    "@@last_modified": "2026-12-11 16:29:02.362721",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2629,6 +2629,9 @@
     "signedInAs": "Asup salaku {account}",
     "notYou": "Sanés anjeun?",
     "userRole": "Kalungguhan",
+    "playLevelEasyTileLine": "Bantuan lengkep",
+    "playLevelMediumTileLine": "Bantuan kecap",
+    "playLevelHardTileLine": "Telepon sora",
     "moderationRefusedName": "Saringan otomatis henteu ngidinan ngaran ieu. Mangga pilih ngaran sanes. Upami anjeun nganggap ieu kalepatan, wartosan guru anjeun.",
     "moderationRefusedUsername": "Saringan otomatis henteu ngidinan ngaran pamaké ieu. Mangga pilih ngaran pamaké sanes. Upami anjeun nganggap ieu kalepatan, wartosan guru anjeun."
 }

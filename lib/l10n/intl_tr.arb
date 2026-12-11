@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-11 10:56:37.568473",
+    "@@last_modified": "2026-12-11 16:29:02.544421",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10386,6 +10386,9 @@
     "signedInAs": "{account} olarak oturum açıldı",
     "notYou": "Siz değil misiniz?",
     "userRole": "Rol",
+    "playLevelEasyTileLine": "Tam yardım",
+    "playLevelMediumTileLine": "Kelime yardımı",
+    "playLevelHardTileLine": "Sesli arama",
     "moderationRefusedName": "Otomatik bir filtre bu isme izin vermiyor. Lütfen başka bir isim seçin. Bunun bir hata olduğunu düşünüyorsanız öğretmeninize bildirin.",
     "moderationRefusedUsername": "Otomatik bir filtre bu kullanıcı adına izin vermiyor. Lütfen başka bir kullanıcı adı seçin. Bunun bir hata olduğunu düşünüyorsanız öğretmeninize bildirin."
 }

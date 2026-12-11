@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-11 10:56:35.351060",
+    "@@last_modified": "2026-12-11 16:28:59.695057",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2629,6 +2629,9 @@
     "signedInAs": "Kua takiuru hei {account}",
     "notYou": "Ehara i a koe?",
     "userRole": "Tūranga",
+    "playLevelEasyTileLine": "Āwhina katoa",
+    "playLevelMediumTileLine": "Āwhina kupu",
+    "playLevelHardTileLine": "Waea reo",
     "moderationRefusedName": "Kāore tēnei ingoa e whakaaetia e te tātari aunoa. Tēnā kōwhiria tētahi atu ingoa. Ki te whakaaro koe he hapa tēnei, kōrero atu ki tō kaiako.",
     "moderationRefusedUsername": "Kāore tēnei ingoa kaiwhakamahi e whakaaetia e te tātari aunoa. Tēnā kōwhiria tētahi atu ingoa kaiwhakamahi. Ki te whakaaro koe he hapa tēnei, kōrero atu ki tō kaiako."
 }

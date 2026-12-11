@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-11 10:56:33.649772",
+    "@@last_modified": "2026-12-11 16:28:57.372276",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2629,6 +2629,9 @@
     "signedInAs": "Ua ʻeʻe ʻia ma ke ʻano he {account}",
     "notYou": "ʻAʻole ʻo ʻoe?",
     "userRole": "Kuleana",
+    "playLevelEasyTileLine": "Kōkua piha",
+    "playLevelMediumTileLine": "Kōkua huaʻōlelo",
+    "playLevelHardTileLine": "Kāhea leo",
     "moderationRefusedName": "ʻAʻole ʻae ʻia kēia inoa e ka kānana ʻakomi. E koho i kekahi inoa ʻē aʻe. Inā manaʻo ʻoe he hewa kēia, e haʻi aku i kou kumu.",
     "moderationRefusedUsername": "ʻAʻole ʻae ʻia kēia inoa mea hoʻohana e ka kānana ʻakomi. E koho i kekahi inoa mea hoʻohana ʻē aʻe. Inā manaʻo ʻoe he hewa kēia, e haʻi aku i kou kumu."
 }

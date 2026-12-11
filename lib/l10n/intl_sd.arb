@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-11 10:56:36.671808",
+    "@@last_modified": "2026-12-11 16:29:01.452800",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2629,6 +2629,9 @@
     "signedInAs": "{account} جي طور سائن اِن ٿيل",
     "notYou": "اوھين نه آھيو ڇا؟",
     "userRole": "ڪردار",
+    "playLevelEasyTileLine": "پوري مدد",
+    "playLevelMediumTileLine": "لفظ جي مدد",
+    "playLevelHardTileLine": "وائس ڪال",
     "moderationRefusedName": "هڪ خودڪار فلٽر هن نالي جي اجازت نٿو ڏئي. مهرباني ڪري ٻيو نالو چونڊيو. جيڪڏهن توهان سمجهو ٿا ته اها غلطي آهي، پنهنجي استاد کي ٻڌايو.",
     "moderationRefusedUsername": "هڪ خودڪار فلٽر هن يوزرنيم جي اجازت نٿو ڏئي. مهرباني ڪري ٻيو يوزرنيم چونڊيو. جيڪڏهن توهان سمجهو ٿا ته اها غلطي آهي، پنهنجي استاد کي ٻڌايو."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-11 10:56:38.089887",
+    "@@last_modified": "2026-12-11 16:29:03.263770",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2629,6 +2629,9 @@
     "signedInAs": "Wọlé sílẹ̀ gẹ́gẹ́ bí {account}",
     "notYou": "Kìí ṣe ìwọ?",
     "userRole": "Ipa",
+    "playLevelEasyTileLine": "Iranlọwọ ni kikun",
+    "playLevelMediumTileLine": "Iranlọwọ ọrọ",
+    "playLevelHardTileLine": "Ipe ohun",
     "moderationRefusedName": "Àlàyé àṣàyàn kò gbà orúkọ yìí. Jọ̀wọ́, yan orúkọ mìíràn. Tí o bá rò pé àṣìṣe ni, sọ fún olùkọ́ rẹ.",
     "moderationRefusedUsername": "Àlàyé àṣàyàn kò gbà orúkọ olùmúlò yìí. Jọ̀wọ́, yan orúkọ olùmúlò mìíràn. Tí o bá rò pé àṣìṣe ni, sọ fún olùkọ́ rẹ."
 }

@@ -1245,7 +1245,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-11 10:56:38.012557",
+    "@@last_modified": "2026-12-11 16:29:03.397359",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -11042,6 +11042,9 @@
     "signedInAs": "以 {account} 身份登入",
     "notYou": "唔係你？",
     "userRole": "角色",
+    "playLevelEasyTileLine": "完整提示",
+    "playLevelMediumTileLine": "詞語提示",
+    "playLevelHardTileLine": "語音通話",
     "moderationRefusedName": "自動篩選器不允許使用此名稱。請選擇另一個名稱。如果你認為這是錯誤，請告知你的老師。",
     "moderationRefusedUsername": "自動篩選器不允許使用此用戶名。請選擇另一個用戶名。如果你認為這是錯誤，請告知你的老師。"
 }

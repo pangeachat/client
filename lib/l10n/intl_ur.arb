@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-11 10:56:37.654604",
+    "@@last_modified": "2026-12-11 16:29:02.918672",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2629,6 +2629,9 @@
     "signedInAs": "{account} کے طور پر سائن ان کیا گیا",
     "notYou": "آپ نہیں ہیں؟",
     "userRole": "کردار",
+    "playLevelEasyTileLine": "مکمل مدد",
+    "playLevelMediumTileLine": "لفظی مدد",
+    "playLevelHardTileLine": "صوتی کال",
     "moderationRefusedName": "ایک خودکار فلٹر اس نام کی اجازت نہیں دیتا۔ براہ کرم کوئی دوسرا نام منتخب کریں۔ اگر آپ کو لگتا ہے کہ یہ غلطی ہے تو اپنے استاد کو بتائیں۔",
     "moderationRefusedUsername": "ایک خودکار فلٹر اس صارف نام کی اجازت نہیں دیتا۔ براہ کرم کوئی دوسرا صارف نام منتخب کریں۔ اگر آپ کو لگتا ہے کہ یہ غلطی ہے تو اپنے استاد کو بتائیں۔"
 }
