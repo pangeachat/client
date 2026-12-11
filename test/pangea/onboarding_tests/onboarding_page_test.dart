@@ -15,11 +15,10 @@ import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart'
 import 'package:fluffychat/routes/onboarding/onboarding_account_line.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_header.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_page.dart';
-import 'package:fluffychat/routes/onboarding/onboarding_step_views/pick_language_step_view.dart';
+import 'package:fluffychat/routes/onboarding/onboarding_step_views/user_type_step_view.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../get_test_client.dart';
 import 'seed_language_store.dart';
-import 'taught_course.dart';
 
 class _FakeMatrixState extends MatrixState {
   _FakeMatrixState(this._client);
@@ -60,13 +59,11 @@ void main() {
     await GetStorage.init('svg_cache');
 
     client = await getTestClient();
-    // A teacher whose earlier run stopped before the languages: onboarding
-    // opens on the languages page, and opening it saves nothing to the
-    // server.
-    addCourse(client, id: '!course:x', l2: 'es');
+    // A learner whose earlier run stopped after the profile: onboarding opens
+    // on the role page, which loads no images from the server.
     client.accountData[PangeaEventTypes.onboardingProgress] = BasicEvent(
       type: PangeaEventTypes.onboardingProgress,
-      content: {'started': true},
+      content: {'started': true, 'profile_saved': true},
     );
     MatrixState.pangeaController = PangeaController(
       matrixState: _FakeMatrixState(client),
@@ -96,7 +93,7 @@ void main() {
     await tester.pump(Duration.zero);
     await tester.pump(Duration.zero);
 
-    final page = find.byType(PickLanguageStepView);
+    final page = find.byType(UserTypeStepView);
     final line = find.byType(OnboardingAccountLine);
     expect(page, findsOneWidget);
     expect(line, findsOneWidget);
@@ -112,8 +109,7 @@ void main() {
       lessThanOrEqualTo(tester.getRect(page).top),
     );
 
-    // Lets the page's switch to the base language, half a second after it
-    // opens, and the line's email lookup, on the fake server, finish.
+    // Lets the line's email lookup, on the fake server, finish.
     await tester.pump(const Duration(milliseconds: 600));
   });
 }

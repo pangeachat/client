@@ -40,8 +40,8 @@ extension OnboardingClientExtension on Client {
   /// session, whether or not the finished mark has saved yet.
   static final Expando<String> _finishedHere = Expando();
 
-  /// The account that started an onboarding run on this client in this
-  /// session, whether or not the started mark has saved yet.
+  /// The account that opened a run of the onboarding pages on this client in
+  /// this session, whether or not the started mark has saved yet.
   static final Expando<String> _startedHere = Expando();
 
   /// Whether this account started an onboarding run and has not finished it,
@@ -53,17 +53,25 @@ extension OnboardingClientExtension on Client {
       _progress['finished'] != true &&
       _finishedHere[this] != userID;
 
-  /// Whether the set-up page takes this account's answers from the courses it
-  /// already teaches (TaughtCourseAnswers): it teaches one, has saved no L2,
-  /// and has no run started. Set-up marks a run started before it hands over
-  /// to the onboarding pages, so a link that lands back on set-up after that,
-  /// even before the mark is saved, moves on to them instead of keeping a page
-  /// with nothing left to do.
-  bool get setsUpFromTaughtCourses =>
+  /// The account whose teacher set-up ran on this client in this session.
+  static final Expando<String> _teacherSetUpHere = Expando();
+
+  /// Whether this account teaches, as an admin of a course or by the role it
+  /// chose, and so never sees the onboarding pages
+  /// (onboarding.instructions.md): the set-up page takes its answers from its
+  /// courses, and the app asks for a language they don't give
+  /// (TeacherLanguagePrompt). A run of the pages opened in this session goes
+  /// on, so a new teacher who picks the role there finishes them.
+  bool get skipsOnboardingAsTeacher =>
       _startedHere[this] != userID &&
-      _progress.isEmpty &&
-      savedUserSettings?.targetLanguage == null &&
-      taughtCourses.isNotEmpty;
+      (selfIdentifiedRole == UserType.teacher || taughtCourses.isNotEmpty);
+
+  /// Whether this account's teacher set-up ran in this session, so it is let
+  /// into the app even with no L2 yet; a new session sets it up again, which
+  /// tries its courses again.
+  bool get teacherSetUpHere => _teacherSetUpHere[this] == userID;
+
+  void markTeacherSetUpHere() => _teacherSetUpHere[this] = userID;
 
   /// Saves an onboarding mark of this account without holding the person up:
   /// a failed one is reported, the start mark's run then finishes with its L2
@@ -80,13 +88,14 @@ extension OnboardingClientExtension on Client {
     }
   }
 
-  /// Marks a run started, for an account with no marks and no L2. An account
-  /// that saved its L2 before the marks existed finished onboarding then.
+  /// Marks a run of the pages opened in this session, and saves the started
+  /// mark for an account with no marks and no L2. An account that saved its
+  /// L2 before the marks existed finished onboarding then.
   Future<void> markOnboardingStarted() async {
+    _startedHere[this] = userID;
     if (_progress.isNotEmpty || savedUserSettings?.targetLanguage != null) {
       return;
     }
-    _startedHere[this] = userID;
     await setAccountData(userID!, PangeaEventTypes.onboardingProgress, {
       ..._progress,
       'started': true,

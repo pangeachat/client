@@ -16,6 +16,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/routes/onboarding/course_provider.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_account_line.dart';
+import 'package:fluffychat/routes/onboarding/onboarding_client_extension.dart';
 import 'package:fluffychat/routes/onboarding/taught_course_answers.dart';
 import 'package:fluffychat/routes/registration/create_pangea_account_page.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -36,8 +37,9 @@ class _FakeMatrixState extends MatrixState {
 }
 
 /// The loading page before onboarding is reached by a redirect, so nothing is
-/// behind it, and an account without an L2 is sent back to it. When account
-/// setup fails, its ways on are Try again and Log out. See
+/// behind it, and an account without an L2 is sent back to it. It sends a
+/// learner on to onboarding and a teacher into the app. When account setup
+/// fails, its ways on are Try again and Log out. See
 /// `onboarding.instructions.md`.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -121,15 +123,19 @@ void main() {
   });
 
   /// An account made elsewhere, such as on the teacher dashboard, that
-  /// administers a course and has set nothing up (client#10026). Its answers
-  /// are tested in taught_course_answers_test.dart; this is what the page does
-  /// with them.
-  group('an account that already teaches a course', () {
+  /// administers a course and has set nothing up (client#10026), and where the
+  /// page sends it. Its answers are tested in taught_course_answers_test.dart;
+  /// this is what the page does with them.
+  group('an account that teaches a course', () {
     late Client teacher;
+    late Client learner;
     late List<String> reports;
 
     setUp(() async {
       teacher = await getTestClient(name: 'teacher');
+      // An account that teaches no course and chose no role. Made here, since
+      // a test's own clock never lets the client's storage open.
+      learner = await getTestClient(name: 'learner');
       addCourse(teacher, id: '!c:x', l2: 'es');
       final controller = _FakePangeaController();
       controller.userController.saved.complete();
@@ -137,14 +143,19 @@ void main() {
       reports = [];
     });
 
-    tearDown(() => teacher.dispose());
+    tearDown(() async {
+      await teacher.dispose();
+      await learner.dispose();
+    });
 
-    /// Opens the set-up page with answers that [saveAll] gives, and returns
-    /// where the page went. What it reports meanwhile goes to [reports].
+    /// Opens the set-up page for [account], the teacher unless given, with
+    /// answers that [saveAll] gives, and returns where the page went. What it
+    /// reports meanwhile goes to [reports].
     Future<String> setUpWith(
       WidgetTester tester,
-      Future<bool> Function() saveAll,
-    ) async {
+      Future<bool> Function() saveAll, {
+      Client? account,
+    }) async {
       final debugPrintBefore = debugPrint;
       debugPrint = (message, {wrapWidth}) {
         if (message?.startsWith('error message:') ?? false) {
@@ -174,7 +185,7 @@ void main() {
       addTearDown(router.dispose);
       await tester.pumpWidget(
         Provider<MatrixState>.value(
-          value: _FakeMatrixState(teacher),
+          value: _FakeMatrixState(account ?? teacher),
           child: MaterialApp.router(
             locale: const Locale('en'),
             localizationsDelegates: L10n.localizationsDelegates,
@@ -193,13 +204,28 @@ void main() {
     testWidgets('goes straight into the app when its courses answer '
         'everything', (tester) async {
       expect(await setUpWith(tester, () async => true), PRoutes.world);
+      expect(teacher.teacherSetUpHere, isTrue);
       expect(reports, isEmpty);
     });
 
-    testWidgets('goes on to the onboarding pages when a page has to ask', (
+    testWidgets('goes into the app when its courses give no language, where '
+        'the app asks for it', (tester) async {
+      expect(await setUpWith(tester, () async => false), PRoutes.world);
+      expect(teacher.teacherSetUpHere, isTrue);
+      expect(reports, isEmpty);
+    });
+
+    testWidgets('unlike a learner, who goes on to the onboarding pages', (
       tester,
     ) async {
-      expect(await setUpWith(tester, () async => false), '/onboarding');
+      var answered = false;
+      final path = await setUpWith(tester, () async {
+        answered = true;
+        return true;
+      }, account: learner);
+      expect(path, '/onboarding');
+      expect(answered, isFalse);
+      expect(learner.teacherSetUpHere, isFalse);
       expect(reports, isEmpty);
     });
 
@@ -217,6 +243,7 @@ void main() {
       expect(find.text(l10n.accountSetupFailedHelp), findsOneWidget);
       expect(find.widgetWithText(TextButton, l10n.tryAgain), findsOneWidget);
       expect(find.widgetWithText(TextButton, l10n.logout), findsOneWidget);
+      expect(teacher.teacherSetUpHere, isFalse);
       expect(reports, hasLength(1));
     });
 

@@ -12,9 +12,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/features/navigation/legacy_redirects.dart';
+import 'package:fluffychat/features/user/user_constants.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/pangea/common/utils/p_vguard.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/onboarding/onboarding_client_extension.dart';
 import 'package:fluffychat/routes/registration/create_pangea_account_page.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'get_test_client.dart';
@@ -270,6 +273,68 @@ void main() {
       await pumpApp(tester, router);
       expect(find.text('Set-up'), findsOneWidget);
       expect(find.text('Onboarding'), findsNothing);
+    });
+
+    /// A teacher, by the role it chose here; one by its courses is above.
+    group('a teacher who skips onboarding', () {
+      late FakeClient account;
+
+      setUp(() {
+        account = FakeClient()
+          ..accountData[UserConstants.userProfile] = BasicEvent(
+            type: UserConstants.userProfile,
+            content: {
+              UserConstants.userSettings: {
+                UserConstants.selfIdentifiedRole: 'teacher',
+              },
+            },
+          );
+        matrix = FakeMatrix(Matrix(clients: [account], store: prefs));
+      });
+
+      testWidgets('opening the onboarding pages is sent to set-up', (
+        tester,
+      ) async {
+        final router = routerFrom(
+          '/onboarding',
+          setUpPage: const Text('Set-up'),
+        );
+        await pumpApp(tester, router);
+        expect(
+          router.routerDelegate.currentConfiguration.uri.path,
+          '/registration',
+        );
+        expect(find.text('Set-up'), findsOneWidget);
+      });
+
+      for (final path in ['/', '/registration', '/onboarding']) {
+        testWidgets('set up in this session, opening $path goes into the app '
+            'with no language', (tester) async {
+          account.markTeacherSetUpHere();
+          final router = routerFrom(path, setUpPage: const Text('Set-up'));
+          await pumpApp(tester, router);
+          expect(router.routerDelegate.currentConfiguration.uri.path, '/');
+          expect(find.text('World'), findsOneWidget);
+        });
+      }
+
+      testWidgets('keeps the onboarding pages it opened in this session, so '
+          'a new teacher who picks the role there finishes them', (
+        tester,
+      ) async {
+        account.accountData[PangeaEventTypes.onboardingProgress] = BasicEvent(
+          type: PangeaEventTypes.onboardingProgress,
+          content: {'started': true},
+        );
+        await account.markOnboardingStarted();
+        final router = routerFrom(
+          '/onboarding',
+          setUpPage: const Text('Set-up'),
+        );
+        await pumpApp(tester, router);
+        expect(find.text('Onboarding'), findsOneWidget);
+        expect(find.text('Set-up'), findsNothing);
+      });
     });
 
     testWidgets('an account without a creation date gets the set-up page', (

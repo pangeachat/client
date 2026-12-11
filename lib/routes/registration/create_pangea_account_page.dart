@@ -17,9 +17,13 @@ import 'package:fluffychat/routes/onboarding/onboarding_client_extension.dart';
 import 'package:fluffychat/routes/onboarding/taught_course_answers.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
+/// Sets up an account before the app: saves its creation date, then sends it
+/// to onboarding, or sets up a teacher, who skips onboarding
+/// (OnboardingClientExtension.skipsOnboardingAsTeacher), and lets it into the
+/// app.
 class CreatePangeaAccountPage extends StatefulWidget {
-  /// Takes an account's answers from the courses it already teaches; the
-  /// app's own [TaughtCourseAnswers] unless a test passes its own.
+  /// Takes a teacher's answers from the courses it teaches; the app's own
+  /// [TaughtCourseAnswers] unless a test passes its own.
   final TaughtCourseAnswers Function(Client client)? taughtCourseAnswers;
 
   const CreatePangeaAccountPage({super.key, this.taughtCourseAnswers});
@@ -44,9 +48,9 @@ class CreatePangeaAccountPageState extends State<CreatePangeaAccountPage> {
     // Read now: the page can close before the setup below is done.
     final client = Matrix.of(context).client;
     final userController = MatrixState.pangeaController.userController;
-    final fromTaughtCourses = client.setsUpFromTaughtCourses;
+    final teacher = client.skipsOnboardingAsTeacher;
     try {
-      if (userController.createdAt != null && !fromTaughtCourses) {
+      if (userController.createdAt != null && !teacher) {
         context.go('/onboarding');
         return;
       }
@@ -72,6 +76,11 @@ class CreatePangeaAccountPageState extends State<CreatePangeaAccountPage> {
         );
       }
 
+      if (!teacher) {
+        if (mounted) context.go('/onboarding');
+        return;
+      }
+
       final answers =
           widget.taughtCourseAnswers?.call(client) ??
           TaughtCourseAnswers(
@@ -79,9 +88,9 @@ class CreatePangeaAccountPageState extends State<CreatePangeaAccountPage> {
             courseProvider: ClientCourseProvider(client: client),
             accountUpdater: UserAccountUpdater(),
           );
-      final answered =
-          fromTaughtCourses && await answers.saveAll().timeout(_saveTimeout);
-      if (mounted) context.go(answered ? PRoutes.world : '/onboarding');
+      await answers.saveAll().timeout(_saveTimeout);
+      client.markTeacherSetUpHere();
+      if (mounted) context.go(PRoutes.world);
     } catch (err, s) {
       // silent-ok: set-up cut off by logging out has no account left to set
       // up, and logging out leaves this page (repos-and-error-handling

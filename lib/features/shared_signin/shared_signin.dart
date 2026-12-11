@@ -5,8 +5,8 @@ import 'package:matrix/matrix.dart';
 
 /// Shared sign-in with the teacher dashboard (admin-dash#235), the pure half;
 /// the dashboard's login-auth.instructions.md § Shared sign-in with the app.
-/// An account it signs in that already teaches a course takes its onboarding
-/// answers from that course (TaughtCourseAnswers).
+/// An account it signs in that teaches a course skips onboarding
+/// (OnboardingClientExtension.skipsOnboardingAsTeacher).
 ///
 /// The side that signs in asks, and uses a single-use Matrix login token only
 /// from an answer to its own request, so a token pushed at it (login CSRF)

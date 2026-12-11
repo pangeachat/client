@@ -2,9 +2,7 @@ import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_steps/onboarding_step.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_steps/pick_cefr_level_onboarding_step.dart';
-import 'package:fluffychat/routes/onboarding/taught_course_answers.dart';
 import 'package:fluffychat/routes/onboarding/user_type_enum.dart';
-import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_mismatch_popup.dart';
 
 class PickLanguageOnboardingStep extends OnboardingStep {
@@ -50,8 +48,6 @@ class PickLanguageOnboardingStep extends OnboardingStep {
       throw IdenticalLanguageException();
     }
 
-    final courseLevel = await _taughtCourseLevel(target);
-
     // The role rides along in case its own save failed: onboarding can't move
     // past this save, so the role is saved before it ends
     // (onboarding.instructions.md § What onboarding reads and saves).
@@ -60,48 +56,26 @@ class PickLanguageOnboardingStep extends OnboardingStep {
         userSettings: profile.userSettings.copyWith(
           targetLanguage: target.langCode,
           sourceLanguage: base.langCode,
-          cefrLevel: courseLevel,
           selfIdentifiedRole: state.userType,
         ),
       );
     });
 
-    if (courseLevel != null) {
-      await markLevelSaved();
-      return null;
-    }
+    // A joined course adds the joined-course page after the level step, for
+    // learners and teachers alike — see onboarding.instructions.md.
+    final maxRemainingSteps = state.joinedRoomId != null
+        ? 1
+        : switch (state.userType) {
+            UserType.student => 0,
+            UserType.teacher => 1,
+            null => 0,
+          };
 
     return PickCefrLevelOnboardingStep(
       client: client,
       state: state,
-      maxRemainingSteps: _pagesAfterLevel,
+      maxRemainingSteps: maxRemainingSteps,
     );
-  }
-
-  /// For an account that already teaches courses, the level of its course in
-  /// [target], which ends onboarding here; null asks for it on the level page.
-  Future<LanguageLevelTypeEnum?> _taughtCourseLevel(
-    LanguageModel target,
-  ) async {
-    if (!state.fromTaughtCourses) return null;
-    return TaughtCourseAnswers(
-      client: client,
-      courseProvider: state.courseProvider,
-      accountUpdater: state.accountUpdater,
-    ).levelFor(target);
-  }
-
-  /// A joined course adds the joined-course page after the level step, for
-  /// learners and teachers alike — see onboarding.instructions.md. An account
-  /// that already teaches courses has nothing after it.
-  int get _pagesAfterLevel {
-    if (state.fromTaughtCourses) return 0;
-    if (state.joinedRoomId != null) return 1;
-    return switch (state.userType) {
-      UserType.student => 0,
-      UserType.teacher => 1,
-      null => 0,
-    };
   }
 
   @override

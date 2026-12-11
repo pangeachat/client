@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:matrix/matrix.dart' hide Profile;
 
-import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/user/user_constants.dart';
 import 'package:fluffychat/features/user/user_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -29,7 +28,6 @@ import 'package:fluffychat/routes/onboarding/user_type_enum.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import '../get_test_client.dart';
 import 'seed_language_store.dart';
-import 'taught_course.dart';
 
 /// An unfinished onboarding resumes from what is saved to the account. See
 /// `onboarding.instructions.md` § What onboarding reads and saves.
@@ -331,78 +329,6 @@ void main() {
       saveThroughLevel('student');
       final path = resumedOnboardingPath(client, newState());
       expect(path.last, isA<PickCefrLevelOnboardingStep>());
-    });
-  });
-
-  group('an account that already teaches a course', () {
-    setUp(() {
-      addCourse(client, id: '!course:x', l2: 'es');
-      saveProgress({'started': true});
-    });
-
-    test('with no languages saved, opens on the languages page alone, '
-        'starting on its course\'s language', () {
-      final state = newState();
-      final path = resumedOnboardingPath(client, state);
-      expect(path.single, isA<PickLanguageOnboardingStep>());
-      // The level page may follow it, and nothing after that.
-      expect(path.single.maxRemainingSteps, 1);
-      expect(state.targetLanguage?.langCode, 'es');
-      expect(state.userType, UserType.teacher);
-    });
-
-    test('with its languages saved, opens on the level page alone', () {
-      saveSettings({'target_language': 'es', 'source_language': 'en'});
-      final state = newState();
-      final path = resumedOnboardingPath(client, state);
-      expect(path.single, isA<PickCefrLevelOnboardingStep>());
-      expect(path.single.maxRemainingSteps, 0);
-      expect(state.baseLanguage?.langCode, 'en');
-      expect(state.targetLanguage?.langCode, 'es');
-    });
-
-    /// The run's languages page, with the device's language and [target]
-    /// picked, saving to [saved].
-    OnboardingNavigationController pickLanguages(
-      String target,
-      SavedProfile saved,
-    ) {
-      final state = newState(updater: saved);
-      final nav = OnboardingNavigationController(
-        initialStep: resumedOnboardingPath(client, state).single,
-      );
-      state
-        ..setBaseLanguage(PLanguageStore.byLangCode('en'))
-        ..setTargetLanguage(PLanguageStore.byLangCode(target));
-      return nav;
-    }
-
-    test('Next on the languages page takes the level of its course in that '
-        'language and ends onboarding', () async {
-      final saved = SavedProfile();
-      final nav = pickLanguages('es', saved);
-      expect(await nav.forward(), isA<ReachedEndNavigationResult>());
-      final settings = saved.profile.userSettings;
-      expect(settings.targetLanguage, 'es');
-      expect(settings.sourceLanguage, 'en');
-      // MockCourseProvider's course teaches A1.
-      expect(settings.cefrLevel, LanguageLevelTypeEnum.a1);
-      expect(settings.selfIdentifiedRole, UserType.teacher);
-      expect(client.onboardingLevelSaved, isTrue);
-    });
-
-    test('a language none of its courses teaches asks for the level, and '
-        'nothing follows it', () async {
-      final saved = SavedProfile();
-      final nav = pickLanguages('de', saved);
-      expect(await nav.forward(), isA<SuccessNavigationResult>());
-      expect(nav.step, isA<PickCefrLevelOnboardingStep>());
-      expect(nav.step.maxRemainingSteps, 0);
-      expect(saved.profile.userSettings.targetLanguage, 'de');
-
-      nav.step.state.setLanguageLevel(LanguageLevelTypeEnum.b2);
-      expect(await nav.forward(), isA<ReachedEndNavigationResult>());
-      expect(saved.profile.userSettings.cefrLevel, LanguageLevelTypeEnum.b2);
     });
   });
 

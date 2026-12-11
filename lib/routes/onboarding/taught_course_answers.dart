@@ -13,19 +13,19 @@ import 'package:fluffychat/routes/onboarding/onboarding_steps/course_join_step.d
 import 'package:fluffychat/routes/onboarding/user_type_enum.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 
-/// Onboarding's answers for an account that already teaches a course, such as
-/// one made on the teacher dashboard, taken from its courses instead of asked
-/// (onboarding.instructions.md): it teaches, it speaks the device's language,
-/// and it teaches its course's language at its course's level. The onboarding
-/// pages ask only what the courses can't answer.
+/// The answers of an account that skips onboarding as a teacher
+/// (OnboardingClientExtension.skipsOnboardingAsTeacher), such as one made on
+/// the teacher dashboard (onboarding.instructions.md): it teaches, it speaks
+/// the device's language, and it teaches its courses' language at their
+/// level. What the courses can't answer, the app asks (TeacherLanguagePrompt).
 class TaughtCourseAnswers {
   final Client client;
   final CourseProvider courseProvider;
   final AccountUpdater accountUpdater;
 
-  /// How long a course's content may take to load before a page asks
+  /// How long a course's content may take to load before the app asks
   /// instead: well inside the set-up page's own limit, so a slow server
-  /// leads to the languages page rather than to set-up failing.
+  /// leads to the app's language question rather than to set-up failing.
   final Duration questReadTimeout;
 
   const TaughtCourseAnswers({
@@ -36,17 +36,22 @@ class TaughtCourseAnswers {
   });
 
   /// The language the account's course with the latest activity records, the
-  /// one the languages page starts on.
+  /// one the language question starts on.
   LanguageModel? get latestLanguage =>
       client.taughtCourses.map(_recordedLanguage).nonNulls.firstOrNull;
 
-  /// Saves every answer from the courses and finishes onboarding. Returns false
-  /// and saves no answer when a page has to ask: the courses may teach
-  /// different languages, the course teaches the device's language or records
-  /// none, or its content didn't load in time. The run is then marked started,
-  /// so the pages resume it
-  /// ([OnboardingClientExtension.setsUpFromTaughtCourses]).
+  /// Saves what the account's courses answer and finishes onboarding, and
+  /// returns whether it has its languages. Its role is teacher unless it chose
+  /// one. An account that saved its languages in an earlier run keeps them.
+  /// Otherwise they are saved only when its courses all teach one language,
+  /// not the one it speaks, and their content loads in time.
   Future<bool> saveAll() async {
+    if (client.savedUserSettings?.targetLanguage != null) {
+      await _saveRole();
+      await _finish();
+      return true;
+    }
+
     final quest = await _soleQuest();
     final base =
         PLanguageStore.byLangCode(
@@ -55,29 +60,52 @@ class TaughtCourseAnswers {
         CourseJoinStep.deviceLanguage;
     final target = PLanguageStore.byLangCode(quest?.targetLanguage ?? '');
     if (quest == null || !CourseJoinStep.canUseCourseLanguage(target, base)) {
-      await client.saveOnboardingMark(
-        'started',
-        client.markOnboardingStarted(),
-      );
+      await _saveRole();
       return false;
     }
 
+    await _saveLanguages(base!, target!, quest.cefrLevel);
+    return true;
+  }
+
+  /// Saves the languages the person picked when the courses couldn't answer,
+  /// at the level of a course that teaches [target], and finishes onboarding.
+  Future<void> saveLanguages({
+    required LanguageModel base,
+    required LanguageModel target,
+  }) async => _saveLanguages(base, target, await levelFor(target));
+
+  Future<void> _saveLanguages(
+    LanguageModel base,
+    LanguageModel target,
+    LanguageLevelTypeEnum? level,
+  ) async {
     await accountUpdater.updateProfile((profile) {
       return profile.copyWith(
         userSettings: profile.userSettings.copyWith(
-          sourceLanguage: base!.langCode,
-          targetLanguage: target!.langCode,
-          cefrLevel: quest.cefrLevel,
+          sourceLanguage: base.langCode,
+          targetLanguage: target.langCode,
+          cefrLevel: level,
           selfIdentifiedRole: client.selfIdentifiedRole ?? UserType.teacher,
         ),
       );
     });
-    await client.saveOnboardingMark(
-      'finished',
-      client.markOnboardingFinished(),
-    );
-    return true;
+    await _finish();
   }
+
+  Future<void> _saveRole() async {
+    if (client.selfIdentifiedRole != null) return;
+    await accountUpdater.updateProfile((profile) {
+      return profile.copyWith(
+        userSettings: profile.userSettings.copyWith(
+          selfIdentifiedRole: UserType.teacher,
+        ),
+      );
+    });
+  }
+
+  Future<void> _finish() =>
+      client.saveOnboardingMark('finished', client.markOnboardingFinished());
 
   /// The level of the account's course with the latest activity that teaches
   /// [language] and whose content loads, or null when none does.
@@ -102,8 +130,8 @@ class TaughtCourseAnswers {
   }
 
   /// The content of the course the answers come from, the one with the latest
-  /// activity. Null when the account teaches more than one course and they
-  /// don't all record the same language, so the person picks one.
+  /// activity. Null when the account teaches no course, or more than one and
+  /// they don't all record the same language, so the person picks one.
   Future<CoursePlanModel?> _soleQuest() async {
     final courses = client.taughtCourses;
     if (courses.isEmpty) return null;
@@ -121,7 +149,7 @@ class TaughtCourseAnswers {
   Future<CoursePlanModel?> _quest(Room course) => courseProvider
       .getCourseByRoomId(course.id)
       // silent-ok: content slower than this counts as content that didn't
-      // load, and a page asks; a load that fails is reported by the course
+      // load, and the app asks; a load that fails is reported by the course
       // provider.
       .timeout(questReadTimeout, onTimeout: () => null);
 
