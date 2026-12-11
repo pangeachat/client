@@ -6,9 +6,9 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
+import 'package:fluffychat/pangea/common/widgets/dropdown_search_bar.dart';
 import 'package:fluffychat/routes/settings/settings_learning/country_display.dart';
 import 'package:fluffychat/widgets/matrix.dart';
-import 'package:fluffychat/widgets/pangea_search_bar.dart';
 
 class CountryPickerDropdown extends StatefulWidget {
   final Country? country;
@@ -72,9 +72,8 @@ class CountryPickerDropdownState extends State<CountryPickerDropdown> {
         searchInnerWidgetHeight: 50,
         searchInnerWidget: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          child: PangeaSearchBar(
+          child: DropdownSearchBar(
             labelText: L10n.of(context).searchCountriesHint,
-            autofocus: true,
             controller: _searchController,
           ),
         ),

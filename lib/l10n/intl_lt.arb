@@ -2945,7 +2945,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-10 11:51:56.331953",
+    "@@last_modified": "2026-12-11 10:56:35.385567",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10862,5 +10862,8 @@
     "coursePlanNotChanged": "Kurso planas nebuvo pakeistas. Patikrinkite ryšį ir bandykite dar kartą.",
     "courseCanDoListNotSaved": "Jūsų kursas buvo sukurtas, bet jo {canDo} sąrašas nebuvo išsaugotas. Patikrinkite ryšį ir bandykite dar kartą.",
     "coursePlanSavedCanDoListNotSaved": "Kurso planas išsaugotas, bet jo {canDo} sąrašas – ne. Patikrinkite ryšį ir bandykite dar kartą.",
-    "protectedRefusedSetBy": "{refusal} Nustatė {teacher}."
+    "protectedRefusedSetBy": "{refusal} Nustatė {teacher}.",
+    "signedInAs": "Prisijungta kaip {account}",
+    "notYou": "Ne jūs?",
+    "userRole": "Vaidmuo"
 }

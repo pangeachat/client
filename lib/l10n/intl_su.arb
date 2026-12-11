@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-10 11:51:59.829855",
+    "@@last_modified": "2026-12-11 10:56:37.169316",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2625,5 +2625,8 @@
     "coursePlanNotChanged": "Rencana kursus henteu dirobih. Pariksa sambungan anjeun teras cobian deui.",
     "courseCanDoListNotSaved": "Kursus anjeun parantos didamel, tapi daptar {canDo} na henteu disimpen. Pariksa sambungan anjeun teras cobian deui.",
     "coursePlanSavedCanDoListNotSaved": "Rencana kursus disimpen, tapi daptar {canDo} na henteu. Pariksa sambungan anjeun teras cobian deui.",
-    "protectedRefusedSetBy": "{refusal} Disetel ku {teacher}."
+    "protectedRefusedSetBy": "{refusal} Disetel ku {teacher}.",
+    "signedInAs": "Asup salaku {account}",
+    "notYou": "Sanés anjeun?",
+    "userRole": "Kalungguhan"
 }

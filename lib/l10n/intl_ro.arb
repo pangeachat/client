@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:51:58.739354",
+    "@@last_modified": "2026-12-11 10:56:36.585469",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10813,5 +10813,8 @@
     "coursePlanNotChanged": "Planul cursului nu a fost modificat. Verifică-ți conexiunea și încearcă din nou.",
     "courseCanDoListNotSaved": "Cursul tău a fost creat, dar lista sa de {canDo} nu a fost salvată. Verifică-ți conexiunea și încearcă din nou.",
     "coursePlanSavedCanDoListNotSaved": "Planul de curs a fost salvat, dar lista sa de {canDo} nu a fost. Verificați-vă conexiunea și încercați din nou.",
-    "protectedRefusedSetBy": "{refusal} Stabilit de {teacher}."
+    "protectedRefusedSetBy": "{refusal} Stabilit de {teacher}.",
+    "signedInAs": "Conectat ca {account}",
+    "notYou": "Nu ești tu?",
+    "userRole": "Rol"
 }

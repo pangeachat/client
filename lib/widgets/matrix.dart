@@ -1437,19 +1437,18 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
           if (identical(backgroundPush?.client, c)) {
             unawaited(backgroundPush?.setupPush());
           }
-          final finished =
-              await pangeaController.userController.finishedOnboarding;
+          final entersApp = await PAuthGaurd.entersApp(client);
           // Not unconditionally the world map. This state also means "the
           // session finished restoring", which on a cold start lands AFTER the
           // app has resolved the URL the user opened — and going to the map
           // then throws that URL away. See [PAuthGaurd.loggedInLanding].
           final current =
               FluffyChatApp.router.routeInformationProvider.value.uri;
-          if (!finished) await PAuthGaurd.preserveDestination(current);
+          if (!entersApp) await PAuthGaurd.preserveDestination(current);
           if (!mounted) return;
           final landing = PAuthGaurd.loggedInLanding(
             current: FluffyChatApp.router.routeInformationProvider.value.uri,
-            finishedOnboarding: finished,
+            entersApp: entersApp,
           );
           if (landing != null) FluffyChatApp.router.go(landing);
         } else {

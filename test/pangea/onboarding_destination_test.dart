@@ -12,17 +12,28 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/features/navigation/legacy_redirects.dart';
+import 'package:fluffychat/features/user/user_constants.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/pangea/common/utils/p_vguard.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/onboarding/onboarding_client_extension.dart';
 import 'package:fluffychat/routes/registration/create_pangea_account_page.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import 'get_test_client.dart';
+import 'onboarding_tests/taught_course.dart';
 
 class FakeClient implements Client {
   @override
   bool isLogged() => true;
   @override
   String get clientName => 'qa';
+  @override
+  String get userID => '@qa:example.org';
+  @override
+  final Map<String, BasicEvent> accountData = {};
+  @override
+  final List<Room> rooms = [];
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
@@ -51,6 +62,8 @@ class FakeMatrix implements MatrixState {
   @override
   Matrix get widget => matrixWidget;
   @override
+  Client get client => matrixWidget.clients.first;
+  @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) =>
       'FakeMatrix';
   @override
@@ -71,7 +84,10 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late SharedPreferences prefs;
   late Directory temp;
+  late Client teacher;
   setUpAll(() async {
+    teacher = await getTestClient();
+    addCourse(teacher, id: '!course:x', l2: 'es');
     temp = await Directory.systemTemp.createTemp('onboarding_destination_test');
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
@@ -82,7 +98,10 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     prefs = await SharedPreferences.getInstance();
   });
-  tearDownAll(() => temp.delete(recursive: true));
+  tearDownAll(() async {
+    await teacher.dispose();
+    await temp.delete(recursive: true);
+  });
   tearDown(() {
     PAuthGaurd.pController = null;
   });
@@ -228,6 +247,94 @@ void main() {
       await pumpApp(tester, router);
       expect(find.text('Onboarding'), findsOneWidget);
       expect(find.text('Set-up'), findsNothing);
+    });
+
+    for (final setUpPath in ['/registration', '/onboarding']) {
+      testWidgets('a finished account opening $setUpPath goes on to the app', (
+        tester,
+      ) async {
+        controller.user.finished = true;
+        final router = routerFrom(setUpPath, setUpPage: const Text('Set-up'));
+        await pumpApp(tester, router);
+        expect(router.routerDelegate.currentConfiguration.uri.path, '/');
+        expect(find.text('World'), findsOneWidget);
+      });
+    }
+
+    // What the set-up page then does for it is in
+    // create_pangea_account_page_test.dart.
+    testWidgets('an account that teaches a course and has set nothing up is '
+        'kept on the set-up page', (tester) async {
+      matrix = FakeMatrix(Matrix(clients: [teacher], store: prefs));
+      final router = routerFrom(
+        '/registration',
+        setUpPage: const Text('Set-up'),
+      );
+      await pumpApp(tester, router);
+      expect(find.text('Set-up'), findsOneWidget);
+      expect(find.text('Onboarding'), findsNothing);
+    });
+
+    /// A teacher, by the role it chose here; one by its courses is above.
+    group('a teacher who skips onboarding', () {
+      late FakeClient account;
+
+      setUp(() {
+        account = FakeClient()
+          ..accountData[UserConstants.userProfile] = BasicEvent(
+            type: UserConstants.userProfile,
+            content: {
+              UserConstants.userSettings: {
+                UserConstants.selfIdentifiedRole: 'teacher',
+              },
+            },
+          );
+        matrix = FakeMatrix(Matrix(clients: [account], store: prefs));
+      });
+
+      testWidgets('opening the onboarding pages is sent to set-up', (
+        tester,
+      ) async {
+        final router = routerFrom(
+          '/onboarding',
+          setUpPage: const Text('Set-up'),
+        );
+        await pumpApp(tester, router);
+        expect(
+          router.routerDelegate.currentConfiguration.uri.path,
+          '/registration',
+        );
+        expect(find.text('Set-up'), findsOneWidget);
+      });
+
+      for (final path in ['/', '/registration', '/onboarding']) {
+        testWidgets('set up in this session, opening $path goes into the app '
+            'with no language', (tester) async {
+          account.markTeacherSetUpHere();
+          final router = routerFrom(path, setUpPage: const Text('Set-up'));
+          await pumpApp(tester, router);
+          expect(router.routerDelegate.currentConfiguration.uri.path, '/');
+          expect(find.text('World'), findsOneWidget);
+        });
+      }
+
+      testWidgets('keeps the onboarding pages it opened in this session, so '
+          'a new teacher who picks the role there finishes them', (
+        tester,
+      ) async {
+        account.accountData[PangeaEventTypes.onboardingProgress] = BasicEvent(
+          type: PangeaEventTypes.onboardingProgress,
+          content: {'started': true},
+        );
+        await account.markOnboardingStarted();
+        final router = routerFrom(
+          '/onboarding',
+          setUpPage: const Text('Set-up'),
+        );
+        await pumpApp(tester, router);
+        expect(find.text('Onboarding'), findsOneWidget);
+        expect(find.text('Set-up'), findsNothing);
+      });
     });
 
     testWidgets('an account without a creation date gets the set-up page', (

@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-10 11:52:00.950096",
+    "@@last_modified": "2026-12-11 10:56:37.654604",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2625,5 +2625,8 @@
     "coursePlanNotChanged": "کورس کا منصوبہ تبدیل نہیں ہوا۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
     "courseCanDoListNotSaved": "آپ کا کورس بن گیا ہے، لیکن اس کی {canDo} فہرست محفوظ نہیں ہوئی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
     "coursePlanSavedCanDoListNotSaved": "کورس پلان محفوظ کر لیا گیا تھا، لیکن اس کی {canDo} فہرست محفوظ نہیں ہوئی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
-    "protectedRefusedSetBy": "{refusal} کو {teacher} نے سیٹ کیا ہے۔"
+    "protectedRefusedSetBy": "{refusal} کو {teacher} نے سیٹ کیا ہے۔",
+    "signedInAs": "{account} کے طور پر سائن ان کیا گیا",
+    "notYou": "آپ نہیں ہیں؟",
+    "userRole": "کردار"
 }
