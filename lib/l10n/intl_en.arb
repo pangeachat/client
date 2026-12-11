@@ -6633,6 +6633,27 @@
     "@protectedRefusedMessages": {
         "description": "Shown when a Protected course's teacher has turned off direct messages between members of the course. The teacher who set it is named after it when the app knows them."
     },
+    "accountPausedByCourse": "{course} has paused your account. To ask about it, message the course's admins.",
+    "@accountPausedByCourse": {
+        "description": "One plain line shown to a student whose account a Protected course's admin suspended, in place of the message box and on any refused action. The course's admins are who to ask.",
+        "placeholders": {
+            "course": {
+                "type": "String"
+            }
+        }
+    },
+    "accountPausedByYourCourse": "Your course has paused your account. To ask about it, message your course's admins.",
+    "@accountPausedByYourCourse": {
+        "description": "The same line as accountPausedByCourse when the app does not know the course's name yet."
+    },
+    "accountPausedByPangea": "Pangea has paused your account. To ask about it, message Pangea support.",
+    "@accountPausedByPangea": {
+        "description": "One plain line shown to a student whose account Pangea's team suspended, in place of the message box and on any refused action."
+    },
+    "accountPausedSendRetry": "Could not send. Try again in a moment.",
+    "@accountPausedSendRetry": {
+        "description": "Shown when a suspended student's message to a course admin or Pangea support could not be sent right now (throttled or the server was busy)."
+    },
     "protectedRefusedCalls": "Calls are turned off.",
     "@protectedRefusedCalls": {
         "description": "Shown when a Protected course's teacher has turned off calls between members of the course. The teacher who set it is named after it when the app knows them."

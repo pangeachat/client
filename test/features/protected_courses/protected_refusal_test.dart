@@ -7,6 +7,7 @@ import 'package:fluffychat/features/protected_courses/protected_course_status_st
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 
 /// The body Synapse sends when a Protected course's control refuses an action
 /// (synapse-pangea-chat student_invitations/controls.py): `M_FORBIDDEN` with
@@ -228,5 +229,79 @@ void main() {
         reason: '$control / $by',
       );
     }
+  });
+
+  group('a suspended account', () {
+    const viewer = '@s:x';
+    tearDown(ProtectedCourseStatusStore.instance.clear);
+
+    test("Synapse's M_USER_SUSPENDED reads as the suspension", () {
+      final error = MatrixException.fromJson({
+        'errcode': 'M_USER_SUSPENDED',
+        'error': 'Your account has been suspended',
+      });
+      final refusal = ProtectedRefusal.fromError(error);
+      expect(refusal?.control, ProtectedRefusal.suspended);
+      expect(refusal?.isDecision, isTrue);
+    });
+
+    test("choreo's 403 account_suspended reads as the suspension", () {
+      final error = PangeaHttpException(
+        statusCode: 403,
+        method: 'POST',
+        path: '/choreo/x',
+        detail: 'account_suspended',
+      );
+      expect(
+        ProtectedRefusal.fromError(error)?.control,
+        ProtectedRefusal.suspended,
+      );
+      final other = PangeaHttpException(
+        statusCode: 503,
+        method: 'POST',
+        path: '/choreo/x',
+        detail: 'suspension_indeterminate',
+      );
+      expect(ProtectedRefusal.fromError(other), isNull);
+    });
+
+    test('names Pangea when its team suspended the account', () {
+      ProtectedCourseStatusStore.instance.debugSet(
+        viewer,
+        ProtectedCourseStatus.fromJson({
+          'suspension': {'suspended': true, 'room_id': null},
+        }),
+      );
+      expect(
+        const ProtectedRefusal(
+          ProtectedRefusal.suspended,
+        ).message(l10n, viewer: viewer),
+        l10n.accountPausedByPangea,
+      );
+    });
+
+    test('a course the app has not loaded reads as "your course"', () {
+      ProtectedCourseStatusStore.instance.debugSet(
+        viewer,
+        ProtectedCourseStatus.fromJson({
+          'suspension': {'suspended': true, 'room_id': '!c:x'},
+        }),
+      );
+      expect(
+        const ProtectedRefusal(
+          ProtectedRefusal.suspended,
+        ).message(l10n, viewer: viewer),
+        l10n.accountPausedByYourCourse,
+      );
+    });
+
+    test('before /mine says, reads as "your course"', () {
+      expect(
+        const ProtectedRefusal(
+          ProtectedRefusal.suspended,
+        ).message(l10n, viewer: viewer),
+        l10n.accountPausedByYourCourse,
+      );
+    });
   });
 }

@@ -102,6 +102,29 @@ void main() {
       );
     });
 
+    testWidgets('an AI tool refusing a suspended account shows the paused '
+        'line', (tester) async {
+      await pump(
+        tester,
+        ErrorIndicator(
+          message: 'surface copy',
+          error: PangeaHttpException(
+            statusCode: 403,
+            method: 'POST',
+            path: '/choreo',
+            detail: 'account_suspended',
+          ),
+        ),
+      );
+      expect(
+        find.textContaining(
+          enL10n.accountPausedByYourCourse,
+          findRichText: true,
+        ),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('no error passed keeps the surface\'s own copy', (
       tester,
     ) async {
