@@ -24,6 +24,7 @@ import 'package:fluffychat/features/navigation/panel_token.dart';
 import 'package:fluffychat/features/navigation/panel_types_enum.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/protected_courses/courses_list_client_extension.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
@@ -1600,6 +1601,15 @@ class WorldMapController extends State<WorldMap>
     await Future.delayed(TutorialConstants.stepSettleDelay);
   }
 
+  /// Where the tour's Courses step goes: the Courses list, or, while it is
+  /// hidden for a managed student, the course the step points at.
+  String _tourCoursesStepUri() {
+    final course = _client?.coursesTourCourse(L10n.of(context));
+    return course == null
+        ? WorkspaceNav.openAddCourse(_uri)
+        : WorkspaceNav.openCourseSection(_uri, course.id, keepRoom: false);
+  }
+
   /// Each step opens the panel it is describing exactly as the learner would —
   /// through the workspace URL, never by reaching into panel state, because the
   /// URL is the single source of truth for which panels are open
@@ -1640,7 +1650,11 @@ class WorldMapController extends State<WorldMap>
           ),
           TutorialStepData.single(
             targetKey: TutorialTargetIds.navCourses,
-            onTap: () => _goAndSettle(WorkspaceNav.openAddCourse(_uri)),
+            onTap: () => _goAndSettle(_tourCoursesStepUri()),
+            // A managed student with the list hidden and no course has
+            // nothing here to point at, and the copy offers what they cannot
+            // do (managed-accounts.instructions.md).
+            skip: () => _client?.skipsCoursesTourStep == true,
             canShowNextStep: () => parseOpenPanels(
               _uri,
             ).left.any((token) => token.type.isCourseRelated),

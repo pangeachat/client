@@ -14,6 +14,7 @@ import 'package:matrix/matrix.dart' hide Profile;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_media_enum.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart';
@@ -32,10 +33,12 @@ import 'package:fluffychat/features/tutorials/tutorial_overlay_controller.dart';
 import 'package:fluffychat/features/tutorials/tutorial_seen_backfill.dart';
 import 'package:fluffychat/features/tutorials/tutorial_sequences.dart';
 import 'package:fluffychat/features/tutorials/tutorial_step_model.dart';
+import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/pangea/common/utils/open_dialogs.dart';
+import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
 import 'package:fluffychat/pangea/spaces/space_gone_gate.dart';
 import 'package:fluffychat/routes/chat/calls/call_panel.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details.dart';
@@ -49,6 +52,8 @@ import 'package:fluffychat/routes/settings/protected_courses/protected_course_pr
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import 'package:fluffychat/widgets/navi_rail_item.dart';
+import 'package:fluffychat/widgets/navigation_rail.dart';
 import '../../pangea/get_test_client.dart';
 
 /// The student side of Protected courses (managed-accounts.instructions.md):
@@ -1518,5 +1523,98 @@ void main() {
       _refusal('unavailable').toLocalizedString(context),
       "This isn't available right now, try again later.",
     );
+  });
+
+  // A managed student who cannot join other courses, with two courses: the
+  // rail shows the courses and no Courses item, and the app tour's Courses
+  // step points at the first (managed-accounts.instructions.md).
+  group('The rail with the Courses list hidden', () {
+    void manage() => ProtectedCourseStatusStore.instance.debugSet(
+      client.userID!,
+      ProtectedCourseStatus.fromJson({
+        'courses': [
+          {'room_id': course, 'admin': false},
+        ],
+        'controls': {
+          'outside': {'other_courses': false},
+        },
+      }),
+    );
+
+    Future<void> openRail(WidgetTester tester) async {
+      // Wide enough for the rail: narrower screens use the phone bar.
+      tester.view.physicalSize = const Size(1200, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await openRouted(
+        tester,
+        Builder(
+          builder: (context) => SpacesNavigationRail(
+            state: GoRouterState.of(context),
+            activeSpaceId: null,
+            naviRailWidth: FluffyThemes.navRailWidth,
+            showNavRail: true,
+          ),
+        ),
+      );
+    }
+
+    Finder railItem(String toolTip) => find.byWidgetPredicate(
+      (w) => w is NaviRailItem && w.toolTip == toolTip,
+    );
+
+    bool tourPointsAt(WidgetTester tester, String toolTip) =>
+        tester.widget<NaviRailItem>(railItem(toolTip)).tutorialTargetId ==
+        TutorialTargetIds.navCourses;
+
+    testWidgets('shows the courses and no Courses item', (tester) async {
+      manage();
+      await openRail(tester);
+
+      expect(railItem('Courses'), findsNothing);
+      // No activity in either course: the list orders them by title.
+      expect(tourPointsAt(tester, 'French 1'), isTrue);
+      expect(tourPointsAt(tester, 'Spanish 2'), isFalse);
+    });
+
+    testWidgets('keeps the Courses item while an invitation waits', (
+      tester,
+    ) async {
+      manage();
+      final invited = Room(
+        id: '!german:fakeServer.notExisting',
+        client: client,
+        membership: Membership.invite,
+      );
+      invited.setState(
+        Event(
+          type: EventTypes.RoomCreate,
+          content: {'type': 'm.space'},
+          stateKey: '',
+          senderId: '@teacher:fakeServer.notExisting',
+          eventId: '\$createGerman',
+          originServerTs: DateTime.now(),
+          room: invited,
+        ),
+      );
+      client.rooms.add(invited);
+      await openRail(tester);
+
+      expect(tourPointsAt(tester, 'Courses'), isTrue);
+      expect(tourPointsAt(tester, 'French 1'), isFalse);
+    });
+
+    testWidgets('follows the status as it arrives', (tester) async {
+      await openRail(tester);
+      expect(tourPointsAt(tester, 'Courses'), isTrue);
+      final courseList = tester.state(find.byType(RovingFocusGroup));
+
+      manage();
+      await settle(tester);
+      expect(railItem('Courses'), findsNothing);
+      expect(tourPointsAt(tester, 'French 1'), isTrue);
+      // The courses keep their places, so focus on one is not lost.
+      expect(tester.state(find.byType(RovingFocusGroup)), same(courseList));
+    });
   });
 }

@@ -55,8 +55,7 @@ class AddCourseHiddenBuilder extends StatefulWidget {
 
   /// Whether the add-course actions are hidden for [userId] as last read.
   static bool hiddenFor(String? userId) =>
-      ProtectedCourseStatusStore.instance.statusOf(userId)?.hidesAddCourse ??
-      false;
+      ProtectedCourseStatusStore.instance.hidesAddCourse(userId);
 
   @override
   State<AddCourseHiddenBuilder> createState() => _AddCourseHiddenBuilderState();

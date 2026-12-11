@@ -21,6 +21,7 @@ import 'package:fluffychat/features/navigation/token_params/activity_token.dart'
 import 'package:fluffychat/features/navigation/token_params/add_course_token.dart';
 import 'package:fluffychat/features/navigation/token_params/room_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/protected_courses/courses_list_client_extension.dart';
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/features/student_invitations/pending_claims_consumer.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -54,6 +55,7 @@ import 'package:fluffychat/routes/world/world_user_cluster.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
 import 'package:fluffychat/utils/stream_extension.dart';
 import 'package:fluffychat/widgets/layouts/left_panel_layer.dart';
+import 'package:fluffychat/widgets/layouts/mobile_course_slot.dart';
 import 'package:fluffychat/widgets/layouts/mobile_nav_widget.dart';
 import 'package:fluffychat/widgets/layouts/navigation_extras_extension.dart';
 import 'package:fluffychat/widgets/layouts/panel_allocator.dart';
@@ -741,9 +743,10 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
   static const double _coursesSheetSearchBarEstimate = 64.0;
   static const double _coursesSheetFilterPillsEstimate = 56.0;
 
-  /// The shortcut slot and the empty hub's height both depend on whether
-  /// adding a course is hidden for a managed student, which a `/mine` read
-  /// can change without any room update.
+  /// The bar's course slots, its Courses item and the empty hub's height all
+  /// depend on whether adding a course is hidden for a managed student, which
+  /// a `/mine` read can change without any room update. This rebuild is what
+  /// redraws them.
   void _onProtectedStatus() {
     if (mounted) setState(() {});
   }
@@ -1023,8 +1026,10 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
             .where((s) => s.hasRoomUpdate)
             .rateLimit(const Duration(seconds: 1))
             .map(
-              (_) => courseShortcutFingerprint(
-                resolveCourseShortcut(client, activeSpaceId: activeSpaceId),
+              (_) => courseBarFingerprint(
+                client,
+                l10n,
+                activeSpaceId: activeSpaceId,
               ),
             )
             .distinct(),
@@ -1034,40 +1039,47 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
           // shortcut-derived inputs (icon, label, selected, tap target,
           // hostsCavity) come from this one resolution, which is what makes
           // MobileNavWidget the smallest unit the stream can consistently wrap.
-          final shortcutCourse = resolveCourseShortcut(
-            client,
-            activeSpaceId: activeSpaceId,
-          );
           // With no course and adding one turned off for a managed student,
           // the slot is not drawn: the app hides what a student may not use
           // rather than showing it locked (managed-accounts.instructions.md).
           final addHidden = AddCourseHiddenBuilder.hiddenFor(client.userID);
+          // That student with fewer than 3 courses has no Courses item: with
+          // two, each course takes a slot, in the Courses list's order. The
+          // shortcut is resolved here, once, per the comment above.
+          final shortcutCourse = courseBarShortcutCourse(
+            client,
+            l10n,
+            activeSpaceId: activeSpaceId,
+          );
+          final second = courseBarSecondCourse(client, l10n);
           return MobileNavWidget(
+            // Kept while a course invitation waits: on a phone the Courses
+            // list is the only place an invited course shows.
+            showCoursesItem: !client.hidesCoursesList,
+            secondCourseSlot: second == null
+                ? null
+                : MobileCourseSlot(
+                    icon: _CourseSlotAvatar(course: second),
+                    label: second.getLocalizedDisplayname(MatrixLocals(l10n)),
+                    selected:
+                        second.id == activeSpaceId && !coursesHubIsOpen(uri),
+                    hostsCavity: courseShortcutHostsCavity(
+                      cavityToken: cavityToken,
+                      shortcutCourseId: second.id,
+                      activeSpaceId: activeSpaceId,
+                    ),
+                    onTap: () => context.go(
+                      WorkspaceNav.openCourseSection(
+                        uri,
+                        second.id,
+                        keepRoom: false,
+                        clearRight: true,
+                      ),
+                    ),
+                  ),
             activeSection: sectionFor(uri),
             courseShortcutIcon: shortcutCourse != null
-                // The same knock badge the web rail's course avatar wears: the
-                // builder loads the member list (admins only) and rebuilds on
-                // member changes, so the red "!" appears while users are knocking
-                // and clears when the admin accepts/denies (#8139).
-                ? KnockingUsersBuilder(
-                    room: shortcutCourse,
-                    builder: (context, knockingUsers) {
-                      final avatar = CourseAvatar(
-                        avatar: shortcutCourse.avatar,
-                        courseId: shortcutCourse.coursePlan?.uuid,
-                        displayname: shortcutCourse.getLocalizedDisplayname(
-                          MatrixLocals(l10n),
-                        ),
-                        size: 32,
-                      );
-                      return knockingUsers.isEmpty
-                          ? avatar
-                          : KnockingUsersBadge(
-                              position: BadgePosition.topEnd(top: -5, end: -7),
-                              child: avatar,
-                            );
-                    },
-                  )
+                ? _CourseSlotAvatar(course: shortcutCourse)
                 : const Icon(Icons.add),
             courseShortcutLabel: shortcutCourse != null
                 ? shortcutCourse.getLocalizedDisplayname(MatrixLocals(l10n))
@@ -1323,6 +1335,80 @@ Room? resolveCourseShortcut(Client client, {required String? activeSpaceId}) {
 String courseShortcutFingerprint(Room? course) => course == null
     ? ''
     : '${course.id}|${course.avatar}|${course.getLocalizedDisplayname()}';
+
+/// The courses drawn in their own phone-bar slots: a managed student with the
+/// Courses list hidden and two courses gets both, in the list's order. Empty
+/// otherwise. Checks the managed status first, so other users never sort
+/// their courses here.
+List<Room> _coursesInOwnBarSlots(Client client, L10n l10n) {
+  if (!client.hidesCoursesList) return const [];
+  final joined = client.joinedCoursesInListOrder(l10n);
+  return joined.length > 1 ? joined : const [];
+}
+
+/// The course in the phone bar's shortcut slot: the first of a managed
+/// student's two courses, so the bar keeps the Courses list's order and the
+/// tour's Courses step opens the course it points at; otherwise
+/// [resolveCourseShortcut].
+Room? courseBarShortcutCourse(
+  Client client,
+  L10n l10n, {
+  required String? activeSpaceId,
+}) =>
+    _coursesInOwnBarSlots(client, l10n).firstOrNull ??
+    resolveCourseShortcut(client, activeSpaceId: activeSpaceId);
+
+/// The course in the phone bar's second slot, after the shortcut, or null
+/// when there is none.
+Room? courseBarSecondCourse(Client client, L10n l10n) =>
+    _coursesInOwnBarSlots(client, l10n).elementAtOrNull(1);
+
+/// What the bar's course slots render, as one comparable string: the shortcut,
+/// the second course, and whether an invitation waits, which keeps the
+/// Courses item. The sync-driven rebuild in [_MobileNavLayerState] fires when
+/// this changes; a change of managed status rebuilds through its own listener.
+String courseBarFingerprint(
+  Client client,
+  L10n l10n, {
+  required String? activeSpaceId,
+}) => [
+  courseShortcutFingerprint(
+    courseBarShortcutCourse(client, l10n, activeSpaceId: activeSpaceId),
+  ),
+  courseShortcutFingerprint(courseBarSecondCourse(client, l10n)),
+  if (client.hasCourseInvite) 'invited',
+].join('#');
+
+/// A course's avatar in a phone-bar slot, with the same knock badge the web
+/// rail's course avatar wears: the builder loads the member list (admins only)
+/// and rebuilds on member changes, so the red "!" appears while users are
+/// knocking and clears when the admin accepts/denies (#8139).
+class _CourseSlotAvatar extends StatelessWidget {
+  final Room course;
+
+  const _CourseSlotAvatar({required this.course});
+
+  @override
+  Widget build(BuildContext context) => KnockingUsersBuilder(
+    room: course,
+    builder: (context, knockingUsers) {
+      final avatar = CourseAvatar(
+        avatar: course.avatar,
+        courseId: course.coursePlan?.uuid,
+        displayname: course.getLocalizedDisplayname(
+          MatrixLocals(L10n.of(context)),
+        ),
+        size: 32,
+      );
+      return knockingUsers.isEmpty
+          ? avatar
+          : KnockingUsersBadge(
+              position: BadgePosition.topEnd(top: -5, end: -7),
+              child: avatar,
+            );
+    },
+  );
+}
 
 /// Every layout fact the [WorkspaceShell] derives from the current route +
 /// viewport, resolved once per build into one immutable bundle so `build` reads
