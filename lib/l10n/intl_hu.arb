@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-10 11:51:54.712038",
+    "@@last_modified": "2026-12-11 10:56:34.096691",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10188,6 +10188,9 @@
     "courseCanDoListNotSaved": "A kurzus létrejött, de a(z) {canDo} lista nem lett elmentve. Ellenőrizze az internetkapcsolatát, és próbálja újra.",
     "coursePlanSavedCanDoListNotSaved": "A kurzusterv mentve lett, de a(z) {canDo} lista nem. Ellenőrizze a kapcsolatot, és próbálja újra.",
     "protectedRefusedSetBy": "{refusal} Beállította: {teacher}.",
+    "signedInAs": "Bejelentkezve mint {account}",
+    "notYou": "Nem te vagy?",
+    "userRole": "Szerepkör",
     "translationOffInMedium": "A fordítás ki van kapcsolva a(z) {level} szinten.",
     "writingHelpOffInMedium": "Az írássegéd ki van kapcsolva a(z) {level} szinten."
 }

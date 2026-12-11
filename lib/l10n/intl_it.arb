@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:51:55.264618",
+    "@@last_modified": "2026-12-11 10:56:34.394039",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10158,6 +10158,9 @@
     "courseCanDoListNotSaved": "Il tuo corso è stato creato, ma il suo elenco {canDo} non è stato salvato. Controlla la tua connessione e riprova.",
     "coursePlanSavedCanDoListNotSaved": "Il piano del corso è stato salvato, ma il suo elenco {canDo} no. Controlla la tua connessione e riprova.",
     "protectedRefusedSetBy": "{refusal} Impostato da {teacher}.",
+    "signedInAs": "Accesso come {account}",
+    "notYou": "Non sei tu?",
+    "userRole": "Ruolo",
     "translationOffInMedium": "La traduzione è disattivata in {level}.",
     "writingHelpOffInMedium": "L'aiuto alla scrittura è disattivato in {level}."
 }

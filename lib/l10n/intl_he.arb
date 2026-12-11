@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:51:53.795608",
+    "@@last_modified": "2026-12-11 10:56:33.871926",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10996,6 +10996,9 @@
     "courseCanDoListNotSaved": "הקורס שלך נוצר, אך רשימת ה-{canDo} שלו לא נשמרה. בדוק את החיבור שלך ונסה שוב.",
     "coursePlanSavedCanDoListNotSaved": "תוכנית הקורס נשמרה, אך רשימת ה-{canDo} שלה לא. בדוק את החיבור שלך ונסה שוב.",
     "protectedRefusedSetBy": "{refusal} נקבע על ידי {teacher}.",
+    "signedInAs": "מחובר בתור {account}",
+    "notYou": "זה לא אתה?",
+    "userRole": "תפקיד",
     "translationOffInMedium": "התרגום כבוי ב{level}.",
     "writingHelpOffInMedium": "עזרה בכתיבה כבויה ב{level}."
 }

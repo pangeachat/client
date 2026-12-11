@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-10 11:51:55.307027",
+    "@@last_modified": "2026-12-11 10:56:34.369067",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10851,6 +10851,9 @@
     "courseCanDoListNotSaved": "コースは作成されましたが、{canDo}リストは保存されませんでした。接続を確認して、もう一度お試しください。",
     "coursePlanSavedCanDoListNotSaved": "コースプランは保存されましたが、{canDo}リストは保存されませんでした。接続を確認して、もう一度お試しください。",
     "protectedRefusedSetBy": "{refusal} {teacher}によって設定されました。",
+    "signedInAs": "{account}としてサインイン",
+    "notYou": "あなたではありませんか？",
+    "userRole": "役割",
     "translationOffInMedium": "{level}では翻訳機能はオフです。",
     "writingHelpOffInMedium": "{level}では作文ヘルプはオフです。"
 }

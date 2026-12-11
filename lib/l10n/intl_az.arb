@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-10 11:51:51.536950",
+    "@@last_modified": "2026-12-11 10:56:32.175083",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2626,6 +2626,9 @@
     "courseCanDoListNotSaved": "Kursunuz yaradıldı, lakin {canDo} siyahısı yadda saxlanılmadı. Bağlantınızı yoxlayın və yenidən cəhd edin.",
     "coursePlanSavedCanDoListNotSaved": "Kurs planı yadda saxlanıldı, lakin onun {canDo} siyahısı yadda saxlanılmadı. Bağlantınızı yoxlayın və yenidən cəhd edin.",
     "protectedRefusedSetBy": "{refusal} {teacher} tərəfindən təyin edilib.",
+    "signedInAs": "{account} olaraq daxil olundu",
+    "notYou": "Siz deyilsiniz?",
+    "userRole": "Rol",
     "translationOffInMedium": "Tərcümə {level} səviyyəsində deaktivdir.",
     "writingHelpOffInMedium": "Yazı yardımı {level} səviyyəsində deaktivdir."
 }

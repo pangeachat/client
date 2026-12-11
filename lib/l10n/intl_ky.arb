@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-10 11:51:56.405680",
+    "@@last_modified": "2026-12-11 10:56:34.944445",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2626,6 +2626,9 @@
     "courseCanDoListNotSaved": "Курсуңуз түзүлдү, бирок анын {canDo} тизмеси сакталган жок. Байланышыңызды текшерип, кайра аракет кылыңыз.",
     "coursePlanSavedCanDoListNotSaved": "Курстун планы сакталды, бирок анын {canDo} тизмеси сакталган жок. Байланышыңызды текшерип, кайра аракет кылыңыз.",
     "protectedRefusedSetBy": "{refusal} {teacher} тарабынан коюлган.",
+    "signedInAs": "{account} катары кирдиңиз",
+    "notYou": "Сиз эмеспи?",
+    "userRole": "Роль",
     "translationOffInMedium": "{level} котормо өчүрүлгөн.",
     "writingHelpOffInMedium": "{level} жазуу жардамы өчүрүлгөн."
 }

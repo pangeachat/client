@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-10 11:23:18.951004",
+    "@@last_modified": "2026-12-10 15:05:45.070274",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11057,6 +11057,8 @@
     "coursePlanSavedCanDoListNotSaved": "План курса сохранен, но список {canDo} — нет. Проверьте подключение и повторите попытку.",
     "courseCanDoListNotSaved": "Ваш курс создан, но список {canDo} не сохранен. Проверьте подключение и повторите попытку.",
     "protectedRefusedSetBy": "{refusal} Установлено {teacher}.",
+    "signedInAs": "Вы вошли как {account}",
+    "notYou": "Это не вы?",
     "translationOffInMedium": "Перевод отключен в {level}.",
     "writingHelpOffInMedium": "Помощь в написании отключена в {level}."
 }

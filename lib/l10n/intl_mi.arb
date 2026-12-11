@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-10 11:51:59.702127",
+    "@@last_modified": "2026-12-11 10:56:35.351060",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2626,6 +2626,9 @@
     "courseCanDoListNotSaved": "I hangaia tō akoranga, engari kāore i tiakina tō rārangi {canDo}. Tirohia tō hononga ka ngana anō.",
     "coursePlanSavedCanDoListNotSaved": "I tiakina te mahere akoranga, engari kāore i tiakina tō rārangi {canDo}. Tirohia tō hononga ka ngana anō.",
     "protectedRefusedSetBy": "{refusal} Kua tautuhia e {teacher}.",
+    "signedInAs": "Kua takiuru hei {account}",
+    "notYou": "Ehara i a koe?",
+    "userRole": "Tūranga",
     "translationOffInMedium": "Kua weto te whakamaoritanga i te taumata {level}.",
     "writingHelpOffInMedium": "Kua weto te āwhina tuhi i te taumata {level}."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:51:58.455843",
+    "@@last_modified": "2026-12-11 10:56:36.543154",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -10085,6 +10085,9 @@
     "courseCanDoListNotSaved": "Seu curso foi criado, mas sua lista {canDo} não foi salva. Verifique sua conexão e tente novamente.",
     "coursePlanSavedCanDoListNotSaved": "O plano de curso foi salvo, mas sua lista {canDo} não. Verifique sua conexão e tente novamente.",
     "protectedRefusedSetBy": "{refusal} Definido por {teacher}.",
+    "signedInAs": "Conectado(a) como {account}",
+    "notYou": "Não é você?",
+    "userRole": "Função",
     "translationOffInMedium": "A tradução está desativada em {level}.",
     "writingHelpOffInMedium": "A ajuda de escrita está desativada em {level}."
 }

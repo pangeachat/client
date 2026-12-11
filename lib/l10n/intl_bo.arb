@@ -2897,7 +2897,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-10 11:51:52.190333",
+    "@@last_modified": "2026-12-11 10:56:32.329918",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9697,6 +9697,9 @@
     "courseCanDoListNotSaved": "ཁྱེད་ཀྱི་སློབ་ཚན་བཟོས་ཚར་འདུག འོན་ཀྱང་དེའི་{canDo}ཐོ་གཞུང་ཉར་ཚགས་བྱས་མི་འདུག དྲ་རྒྱའི་འབྲེལ་མཐུད་ལ་ཞིབ་བཤེར་བྱས་ནས་བསྐྱར་དུ་ཚོད་ལྟ་བྱེད་རོགས།",
     "coursePlanSavedCanDoListNotSaved": "སློབ་ཚན་འཆར་གཞི་ཉར་ཚགས་བྱས་ཟིན་ཀྱང་། དེའི་{canDo}ཐོ་གཞུང་ཉར་ཚགས་བྱས་མེད། ཁྱེད་ཀྱི་འབྲེལ་མཐུད་ཞིབ་བཤེར་བྱས་ནས་བསྐྱར་དུ་ཚོད་ལྟ་བྱེད་རོགས།",
     "protectedRefusedSetBy": "{refusal} {teacher} གྱིས་བཀོད་སྒྲིག་བྱས་པ་རེད།",
+    "signedInAs": "{account}་ཡིས་ནང་བསྐྱོད་བྱས་ཡོད།",
+    "notYou": "ཁྱེད་རང་མིན་ནམ།",
+    "userRole": "བེད་སྤྱོད་པའི་ནུས་པ།",
     "translationOffInMedium": "སྐད་སྒྱུར་ {level} ནང་དུ་བཀག་ཡོད།",
     "writingHelpOffInMedium": "འབྲི་རོགས་ {level} ནང་དུ་བཀག་ཡོད།"
 }

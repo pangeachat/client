@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:51:57.746110",
+    "@@last_modified": "2026-12-11 10:56:35.973310",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10142,6 +10142,9 @@
     "courseCanDoListNotSaved": "Kurset ditt ble opprettet, men {canDo}-listen ble ikke lagret. Sjekk tilkoblingen din og prøv igjen.",
     "coursePlanSavedCanDoListNotSaved": "Kursplanen ble lagret, men {canDo}-listen ble det ikke. Sjekk tilkoblingen din og prøv igjen.",
     "protectedRefusedSetBy": "{refusal} Angitt av {teacher}.",
+    "signedInAs": "Logget inn som {account}",
+    "notYou": "Ikke deg?",
+    "userRole": "Rolle",
     "translationOffInMedium": "Oversettelse er av i {level}.",
     "writingHelpOffInMedium": "Skrivehjelp er av i {level}."
 }

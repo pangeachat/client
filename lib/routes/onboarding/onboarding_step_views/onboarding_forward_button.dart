@@ -28,6 +28,8 @@ class OnboardingForwardButton extends StatelessWidget {
     this.error,
   });
 
+  static const Duration _fade = Duration(milliseconds: 200);
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -55,11 +57,20 @@ class OnboardingForwardButton extends StatelessWidget {
             foregroundColor: theme.colorScheme.onPrimary,
             minimumSize: const Size.fromHeight(48),
           ),
-          child: SizedBox(
-            height: 24,
-            child: Center(
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 200),
+          // Sized by its label, so it grows with large text and holds a label
+          // that wraps; the label keeps its place, faded out, while the
+          // progress bar shows, so the button keeps its height
+          // (accessibility.instructions.md § Text scaling).
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              AnimatedOpacity(
+                opacity: loading ? 0.0 : 1.0,
+                duration: _fade,
+                child: Text(label, textAlign: TextAlign.center),
+              ),
+              AnimatedSwitcher(
+                duration: _fade,
                 child: loading
                     ? SizedBox(
                         key: const ValueKey('loading'),
@@ -70,13 +81,9 @@ class OnboardingForwardButton extends StatelessWidget {
                               .withValues(alpha: 0.24),
                         ),
                       )
-                    : Text(
-                        label,
-                        key: const ValueKey('text'),
-                        textAlign: TextAlign.center,
-                      ),
+                    : const SizedBox.shrink(),
               ),
-            ),
+            ],
           ),
         ),
       ],

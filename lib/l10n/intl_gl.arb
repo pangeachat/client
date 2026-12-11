@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-10 11:51:53.614203",
+    "@@last_modified": "2026-12-11 10:56:33.430927",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10085,6 +10085,9 @@
     "courseCanDoListNotSaved": "Creouse o teu curso, pero non se gardou a súa lista de {canDo}. Comproba a túa conexión e téntao de novo.",
     "coursePlanSavedCanDoListNotSaved": "Gardouse o plan do curso, pero non a súa lista de {canDo}. Comproba a túa conexión e téntao de novo.",
     "protectedRefusedSetBy": "{refusal} Establecido por {teacher}.",
+    "signedInAs": "Iniciaches sesión como {account}",
+    "notYou": "Non es ti?",
+    "userRole": "Rol",
     "translationOffInMedium": "A tradución está desactivada en {level}.",
     "writingHelpOffInMedium": "A axuda de escritura está desactivada en {level}."
 }

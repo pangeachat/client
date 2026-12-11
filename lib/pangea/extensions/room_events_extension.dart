@@ -1,14 +1,31 @@
 part of "pangea_room_extension.dart";
 
 extension EventsRoomExtension on Room {
+  /// Leaves the course, then stops sharing analytics with its teachers and
+  /// leaves its chats. The homeserver refuses a managed student's leave
+  /// (managed-accounts.instructions.md): that throws, having changed nothing.
   Future<void> leaveSpace() async {
     if (!isSpace) {
       debugPrint("room is not a space!");
       return;
     }
 
+    try {
+      await leaveIgnoringUnknownRoom();
+    } catch (e) {
+      // With no answer from the homeserver, the leave may still have gone
+      // through; then the sharing must still stop.
+      if (e is MatrixException || !await _leftOnServer()) {
+        // The caller reports the failure; this names the course in it.
+        Sentry.addBreadcrumb(
+          Breadcrumb(message: 'course leave failed', data: {'roomID': id}),
+        );
+        rethrow;
+      }
+    }
+
     // Leaving stops the sharing (course-analytics-access.instructions.md);
-    // a failure is reported and the leave still goes ahead.
+    // a failure is reported, and the student has left either way.
     try {
       await client.removeCourseTeachersFromAnalytics(this);
     } catch (e, s) {
@@ -30,11 +47,22 @@ extension EventsRoomExtension on Room {
         ErrorHandler.logError(e: e, s: s, data: {'roomID': room.id});
       }
     }
+  }
 
+  /// Whether the homeserver has the student as left, read after a leave whose
+  /// answer never arrived. False when it cannot be read either.
+  Future<bool> _leftOnServer() async {
     try {
-      await leave();
-    } catch (e, s) {
-      ErrorHandler.logError(e: e, s: s, data: {'roomID': id});
+      final member = await client.getRoomStateWithKey(
+        id,
+        EventTypes.RoomMember,
+        client.userID!,
+      );
+      return member['membership'] == Membership.leave.name;
+    }
+    // silent-ok: the leave's own failure is rethrown and reported instead.
+    catch (_) {
+      return false;
     }
   }
 

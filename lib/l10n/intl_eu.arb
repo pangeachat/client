@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-10 11:51:52.944071",
+    "@@last_modified": "2026-12-11 10:56:33.264132",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10085,6 +10085,9 @@
     "courseCanDoListNotSaved": "Zure ikastaroa sortu da, baina {canDo} zerrenda ez da gorde. Egiaztatu konexioa eta saiatu berriro.",
     "coursePlanSavedCanDoListNotSaved": "Ikastaro-plana gorde da, baina {canDo} zerrenda ez. Egiaztatu konexioa eta saiatu berriro.",
     "protectedRefusedSetBy": "{refusal} {teacher}k ezarria.",
+    "signedInAs": "{account} gisa saioa hasita",
+    "notYou": "Ez zara zu?",
+    "userRole": "Rola",
     "translationOffInMedium": "Itzulpena desaktibatuta dago {level} mailan.",
     "writingHelpOffInMedium": "Idazketa-laguntza desaktibatuta dago {level} mailan."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-10 11:51:54.537608",
+    "@@last_modified": "2026-12-11 10:56:33.931797",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2626,6 +2626,9 @@
     "courseCanDoListNotSaved": "Koj qhov kev kawm tau tsim lawm, tiam sis nws daim ntawv {canDo} tsis tau raug cawm. Saib koj qhov kev sib txuas thiab sim dua.",
     "coursePlanSavedCanDoListNotSaved": "Txoj kev kawm tau raug cawm, tiam sis nws daim ntawv {canDo} tsis tau. Tshawb xyuas koj qhov kev sib txuas thiab sim dua.",
     "protectedRefusedSetBy": "{refusal} Teem los ntawm {teacher}.",
+    "signedInAs": "Sau npe nkag ua {account}",
+    "notYou": "Tsis yog koj?",
+    "userRole": "Lub Luag Haujlwm",
     "translationOffInMedium": "Kev txhais lus raug kaw hauv {level}.",
     "writingHelpOffInMedium": "Kev pab sau ntawv raug kaw hauv {level}."
 }

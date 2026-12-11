@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-10 11:51:57.401249",
+    "@@last_modified": "2026-12-11 10:56:35.671464",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2626,6 +2626,9 @@
     "courseCanDoListNotSaved": "ꯑꯩꯈꯣꯏꯅꯥ ꯅꯍꯥꯛꯀꯤ course ꯇꯣ ꯁꯦꯝꯈ꯭ꯔꯦ, ꯑꯗꯨꯕꯨ ꯃꯗꯨꯒꯤ {canDo} list ꯇꯣ save ꯇꯧꯗ꯭ꯔꯦ. ꯅꯍꯥꯛꯀꯤ connection ꯇꯣ check ꯇꯧꯕꯤꯌꯨ ꯑꯃꯁꯨꯡ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯇꯧꯕꯤꯌꯨ.",
     "coursePlanSavedCanDoListNotSaved": "কোর্স প্লান সেভ তৌখ্রে, অদুবু মহাক্কী {canDo} লিষ্ট সেভ তৌদ্রে। নখোঙগী কানেক্সন চেক তৌদুনা অমুক্কা হন্না ট্রাই তৌবীয়ু।",
     "protectedRefusedSetBy": "{refusal} {teacher} ना थम्बा।",
+    "signedInAs": "{account} oina sign in toukhre",
+    "notYou": "Nang natte?",
+    "userRole": "ꯔꯣꯜ",
     "translationOffInMedium": "{level} da translation off touni.",
     "writingHelpOffInMedium": "{level} da writing help off touni."
 }

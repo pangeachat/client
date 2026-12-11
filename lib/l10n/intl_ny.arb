@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-10 11:51:58.044967",
+    "@@last_modified": "2026-12-11 10:56:36.167755",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2626,6 +2626,9 @@
     "courseCanDoListNotSaved": "Maphunziro anu adapangidwa, koma mndandanda wake wa {canDo} sunasungidwe. Chongani intaneti yanu ndikuyesanso.",
     "coursePlanSavedCanDoListNotSaved": "Ndondomeko ya maphunziro yasungidwa, koma mndandanda wake wa {canDo} sunasungidwe. Chongani intaneti yanu ndikuyesanso.",
     "protectedRefusedSetBy": "{refusal} Zakhazikitsidwa ndi {teacher}.",
+    "signedInAs": "Mwalowa ngati {account}",
+    "notYou": "Si inuyo?",
+    "userRole": "Udindo",
     "translationOffInMedium": "Kumasulira kwazimitsidwa mu {level}.",
     "writingHelpOffInMedium": "Thandizo lolemba lazimitsidwa mu {level}."
 }

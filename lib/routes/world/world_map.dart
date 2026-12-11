@@ -337,6 +337,9 @@ class WorldMapController extends State<WorldMap>
         _beginL1Warmup();
       }
       _refetchOnDisplayLanguageChange();
+      // A teacher's first language ends the language question over the app,
+      // which the tutorials wait for (TutorialProgressSource.isEnabled).
+      _scheduleOrientationCheck();
     });
 
     // The "app in target language" toggle arrives as a settings update (the

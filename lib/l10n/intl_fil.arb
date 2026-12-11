@@ -2062,7 +2062,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-10 11:51:53.179887",
+    "@@last_modified": "2026-12-11 10:56:33.165999",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10942,6 +10942,9 @@
     "courseCanDoListNotSaved": "Nagawa ang iyong kurso, ngunit hindi na-save ang listahan ng {canDo} nito. Suriin ang iyong koneksyon at subukang muli.",
     "coursePlanSavedCanDoListNotSaved": "Na-save ang plano ng kurso, ngunit hindi ang listahan ng {canDo} nito. Suriin ang iyong koneksyon at subukang muli.",
     "protectedRefusedSetBy": "{refusal} Itinakda ni {teacher}.",
+    "signedInAs": "Naka-sign in bilang {account}",
+    "notYou": "Hindi ikaw?",
+    "userRole": "Tungkulin",
     "translationOffInMedium": "Naka-off ang pagsasalin sa {level}.",
     "writingHelpOffInMedium": "Naka-off ang tulong sa pagsusulat sa {level}."
 }

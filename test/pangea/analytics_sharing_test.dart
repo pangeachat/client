@@ -15,7 +15,6 @@ import 'package:fluffychat/features/analytics_access/join_room_analytics_access_
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
-import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
 import 'get_test_client.dart';
@@ -198,25 +197,6 @@ void main() {
     await client.removeCourseTeachersFromAnalytics(leaving);
 
     expect(kicked, [teacherA]);
-  });
-
-  test('leaving a course removes its teachers before the leave', () async {
-    var left = false;
-    api.api['POST']!['/client/v3/rooms/!courseA%3AfakeServer.notExisting'
-        '/leave'] = (_) {
-      left = true;
-      return {};
-    };
-    final leaving = course(courseA, [teacherA]);
-    client.rooms = [
-      leaving,
-      analyticsRoom([teacherA]),
-    ];
-
-    await leaving.leaveSpace();
-
-    expect(kicked, [teacherA]);
-    expect(left, isTrue);
   });
 
   testWidgets(

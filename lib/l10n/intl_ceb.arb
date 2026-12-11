@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-10 11:51:52.381039",
+    "@@last_modified": "2026-12-11 10:56:32.730246",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2626,6 +2626,9 @@
     "courseCanDoListNotSaved": "Nabuhat ang imong kurso, apan ang {canDo} listahan niini wala maluwas. Susiha ang imong koneksyon ug sulayi pag-usab.",
     "coursePlanSavedCanDoListNotSaved": "Ang plano sa kurso naluwas, apan ang lista sa {canDo} wala. Susiha ang imong koneksyon ug sulayi pag-usab.",
     "protectedRefusedSetBy": "{refusal} Gitakda ni {teacher}.",
+    "signedInAs": "Naka-sign in isip {account}",
+    "notYou": "Dili ikaw?",
+    "userRole": "Papel",
     "translationOffInMedium": "Ang paghubad gipalong sa {level}.",
     "writingHelpOffInMedium": "Ang tabang sa pagsulat gipalong sa {level}."
 }

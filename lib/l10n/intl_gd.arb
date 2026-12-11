@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-10 11:51:53.884432",
+    "@@last_modified": "2026-12-11 10:56:33.456632",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2626,6 +2626,9 @@
     "courseCanDoListNotSaved": "Chaidh an cùrsa agad a chruthachadh, ach cha deach an liosta {canDo} a shàbhaladh. Thoir sùil air a’ cheangal agad agus feuch ris a-rithist.",
     "coursePlanSavedCanDoListNotSaved": "Chaidh am plana-cùrsa a shàbhaladh, ach cha deach an liosta {canDo} aige. Thoir sùil air a’ cheangal agad agus feuch ris a-rithist.",
     "protectedRefusedSetBy": "{refusal} Suidhichte le {teacher}.",
+    "signedInAs": "Clàraichte a-steach mar {account}",
+    "notYou": "Chan e thusa?",
+    "userRole": "Dreuchd",
     "translationOffInMedium": "Tha eadar-theangachadh dheth ann an {level}.",
     "writingHelpOffInMedium": "Tha cuideachadh sgrìobhaidh dheth ann an {level}."
 }

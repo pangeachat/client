@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-10 11:52:00.385401",
+    "@@last_modified": "2026-12-11 10:56:37.568473",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10383,6 +10383,9 @@
     "courseCanDoListNotSaved": "Kursunuz oluşturuldu, ancak {canDo} listeniz kaydedilemedi. Bağlantınızı kontrol edin ve tekrar deneyin.",
     "coursePlanSavedCanDoListNotSaved": "Ders planı kaydedildi ancak {canDo} listesi kaydedilemedi. Bağlantınızı kontrol edip tekrar deneyin.",
     "protectedRefusedSetBy": "{refusal} Ayarlayan: {teacher}.",
+    "signedInAs": "{account} olarak oturum açıldı",
+    "notYou": "Siz değil misiniz?",
+    "userRole": "Rol",
     "translationOffInMedium": "Çeviri {level} seviyesinde kapalı.",
     "writingHelpOffInMedium": "Yazma yardımı {level} seviyesinde kapalı."
 }

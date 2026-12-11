@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:52:00.779760",
+    "@@last_modified": "2026-12-11 10:56:37.946840",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7404,6 +7404,9 @@
     "courseCanDoListNotSaved": "Khóa học của bạn đã được tạo, nhưng danh sách {canDo} của nó chưa được lưu. Vui lòng kiểm tra kết nối và thử lại.",
     "coursePlanSavedCanDoListNotSaved": "Kế hoạch khóa học đã được lưu, nhưng danh sách {canDo} của nó thì chưa. Vui lòng kiểm tra kết nối và thử lại.",
     "protectedRefusedSetBy": "{refusal} Đặt bởi {teacher}.",
+    "signedInAs": "Đã đăng nhập bằng {account}",
+    "notYou": "Không phải bạn?",
+    "userRole": "Vai trò",
     "translationOffInMedium": "Bản dịch đã tắt trong {level}.",
     "writingHelpOffInMedium": "Hỗ trợ viết đã tắt trong {level}."
 }

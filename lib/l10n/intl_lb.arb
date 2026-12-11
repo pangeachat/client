@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-10 11:51:56.410181",
+    "@@last_modified": "2026-12-11 10:56:35.052606",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2626,6 +2626,9 @@
     "courseCanDoListNotSaved": "Äre Cours gouf erstallt, awer seng {canDo} Lëscht gouf net gespäichert. Kontrolléiert Är Verbindung a probéiert et nach eng Kéier.",
     "coursePlanSavedCanDoListNotSaved": "De Coursplang gouf gespäichert, awer seng {canDo} Lëscht net. Kontrolléiert Är Verbindung a probéiert et nach eng Kéier.",
     "protectedRefusedSetBy": "{refusal} Festgeluecht vum {teacher}.",
+    "signedInAs": "Agemellt als {account}",
+    "notYou": "Net Dir?",
+    "userRole": "Roll",
     "translationOffInMedium": "Iwwersetzung ass ausgeschalt an {level}.",
     "writingHelpOffInMedium": "Schreifhëllef ass ausgeschalt an {level}."
 }

@@ -1316,7 +1316,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-10 11:51:52.184942",
+    "@@last_modified": "2026-12-11 10:56:32.845561",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -11002,6 +11002,9 @@
     "courseCanDoListNotSaved": "Dit kursus blev oprettet, men dets {canDo}-liste blev ikke gemt. Tjek din forbindelse, og prøv igen.",
     "coursePlanSavedCanDoListNotSaved": "Kursusplanen blev gemt, men dens {canDo}-liste blev ikke. Tjek din forbindelse og prøv igen.",
     "protectedRefusedSetBy": "{refusal} Indstillet af {teacher}.",
+    "signedInAs": "Logget ind som {account}",
+    "notYou": "Ikke dig?",
+    "userRole": "Rolle",
     "translationOffInMedium": "Oversættelse er slået fra i {level}.",
     "writingHelpOffInMedium": "Skrivehjælp er slået fra i {level}."
 }

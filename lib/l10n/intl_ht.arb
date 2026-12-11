@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-10 11:51:54.368637",
+    "@@last_modified": "2026-12-11 10:56:33.894180",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2626,6 +2626,9 @@
     "courseCanDoListNotSaved": "Kou ou a te kreye, men lis {canDo} li a pa te sove. Tcheke koneksyon ou epi eseye ankò.",
     "coursePlanSavedCanDoListNotSaved": "Plan kou a te sove, men lis {canDo} li a pa t sove. Tcheke koneksyon ou epi eseye ankò.",
     "protectedRefusedSetBy": "{refusal} Mete pa {teacher}.",
+    "signedInAs": "Ou konekte kòm {account}",
+    "notYou": "Se pa ou?",
+    "userRole": "Wòl",
     "translationOffInMedium": "Tradiksyon an koupe nan {level}.",
     "writingHelpOffInMedium": "Èd pou ekri koupe nan {level}."
 }

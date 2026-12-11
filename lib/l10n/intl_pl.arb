@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-10 11:51:58.047124",
+    "@@last_modified": "2026-12-11 10:56:36.443161",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10170,6 +10170,9 @@
     "courseCanDoListNotSaved": "Twój kurs został utworzony, ale lista {canDo} nie została zapisana. Sprawdź połączenie i spróbuj ponownie.",
     "coursePlanSavedCanDoListNotSaved": "Plan kursu został zapisany, ale lista {canDo} nie. Sprawdź połączenie i spróbuj ponownie.",
     "protectedRefusedSetBy": "{refusal} Ustawione przez {teacher}.",
+    "signedInAs": "Zalogowano jako {account}",
+    "notYou": "To nie Ty?",
+    "userRole": "Rola",
     "translationOffInMedium": "Tłumaczenie jest wyłączone w {level}.",
     "writingHelpOffInMedium": "Pomoc w pisaniu jest wyłączona w {level}."
 }

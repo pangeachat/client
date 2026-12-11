@@ -1245,7 +1245,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-10 11:52:01.123841",
+    "@@last_modified": "2026-12-11 10:56:38.012557",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -11039,6 +11039,9 @@
     "courseCanDoListNotSaved": "你的課程已建立，但其{canDo}清單未儲存。請檢查你的連線並重試。",
     "coursePlanSavedCanDoListNotSaved": "課程計劃已儲存，但其{canDo}列表未儲存。請檢查您的連線並重試。",
     "protectedRefusedSetBy": "{refusal} 由 {teacher} 設定。",
+    "signedInAs": "以 {account} 身份登入",
+    "notYou": "唔係你？",
+    "userRole": "角色",
     "translationOffInMedium": "喺{level}入面，翻譯功能已關閉。",
     "writingHelpOffInMedium": "喺{level}入面，寫作助手功能已關閉。"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-10 11:51:55.067135",
+    "@@last_modified": "2026-12-11 10:56:34.464749",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2626,6 +2626,9 @@
     "courseCanDoListNotSaved": "Námskeiðið þitt var búið til, en {canDo} listinn var ekki vistaður. Athugaðu tenginguna þína og reyndu aftur.",
     "coursePlanSavedCanDoListNotSaved": "Námsáætlunin var vistuð, en {canDo} listinn hennar ekki. Athugaðu tenginguna þína og reyndu aftur.",
     "protectedRefusedSetBy": "{refusal} Stillt af {teacher}.",
+    "signedInAs": "Skráð(ur) inn sem {account}",
+    "notYou": "Ekki þú?",
+    "userRole": "Hlutverk",
     "translationOffInMedium": "Þýðing er óvirk í {level}.",
     "writingHelpOffInMedium": "Ritunaraðstoð er óvirk í {level}."
 }

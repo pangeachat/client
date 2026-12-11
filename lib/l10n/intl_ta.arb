@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:51:59.884404",
+    "@@last_modified": "2026-12-11 10:56:37.442478",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -10177,6 +10177,9 @@
     "courseCanDoListNotSaved": "உங்கள் பாடநெறி உருவாக்கப்பட்டது, ஆனால் அதன் {canDo} பட்டியல் சேமிக்கப்படவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
     "coursePlanSavedCanDoListNotSaved": "பாடத்திட்டம் சேமிக்கப்பட்டது, ஆனால் அதன் {canDo} பட்டியல் சேமிக்கப்படவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
     "protectedRefusedSetBy": "{refusal} {teacher} ஆல் அமைக்கப்பட்டது.",
+    "signedInAs": "{account} ஆக உள்நுழைந்துள்ளீர்கள்",
+    "notYou": "நீங்கள் இல்லையா?",
+    "userRole": "பங்கு",
     "translationOffInMedium": "{level} நிலையில் மொழிபெயர்ப்பு முடக்கப்பட்டுள்ளது.",
     "writingHelpOffInMedium": "{level} நிலையில் எழுத்து உதவி முடக்கப்பட்டுள்ளது."
 }

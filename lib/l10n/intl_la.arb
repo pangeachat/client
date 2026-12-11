@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-10 11:51:56.311819",
+    "@@last_modified": "2026-12-11 10:56:35.186343",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2626,6 +2626,9 @@
     "courseCanDoListNotSaved": "Cursus tuus creatus est, sed index {canDo} eius non servatus est. Coniunctionem tuam inspice et iterum conare.",
     "coursePlanSavedCanDoListNotSaved": "Consilium studiorum servatum est, sed index {canDo} non est. Coniunctionem tuam inspice et iterum conare.",
     "protectedRefusedSetBy": "{refusal} Positum ab {teacher}.",
+    "signedInAs": "Inscriptus ut {account}",
+    "notYou": "Nonne tu?",
+    "userRole": "Munus",
     "translationOffInMedium": "Interpretatio in {level} abest.",
     "writingHelpOffInMedium": "Auxilium scribendi in {level} abest."
 }

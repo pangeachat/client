@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:51:55.954876",
+    "@@last_modified": "2026-12-11 10:56:34.866263",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10278,6 +10278,9 @@
     "courseCanDoListNotSaved": "코스가 생성되었지만, {canDo} 목록이 저장되지 않았습니다. 연결 상태를 확인하고 다시 시도하세요.",
     "coursePlanSavedCanDoListNotSaved": "수강 계획은 저장되었지만, {canDo} 목록은 저장되지 않았습니다. 연결 상태를 확인하고 다시 시도해 주세요.",
     "protectedRefusedSetBy": "{refusal} {teacher}님이 설정했습니다.",
+    "signedInAs": "{account}으로 로그인됨",
+    "notYou": "본인이 아니신가요?",
+    "userRole": "역할",
     "translationOffInMedium": "{level}에서 번역이 꺼져 있습니다.",
     "writingHelpOffInMedium": "{level}에서 작문 도우미가 꺼져 있습니다."
 }
