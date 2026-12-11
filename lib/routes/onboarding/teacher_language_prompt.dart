@@ -10,10 +10,10 @@ import 'package:fluffychat/routes/onboarding/taught_course_answers.dart';
 import 'package:fluffychat/routes/onboarding/teacher_language_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
-/// Headless shell resident that asks an account in the app with no L2 for
-/// one, over the app ([TeacherLanguageDialog]). Only a teacher whose courses
-/// don't give one is let in without it (PAuthGaurd.entersApp). The workspace
-/// shell mounts it, so it never runs during onboarding.
+/// Headless shell resident that asks a teacher let into the app with no L2
+/// for one, over the app ([TeacherLanguageDialog]): set-up lets a teacher in
+/// without one when its courses don't give it (PAuthGaurd.entersApp). The
+/// workspace shell mounts it, so it never runs during onboarding.
 class TeacherLanguagePrompt extends StatefulWidget {
   /// Takes the teacher's answers; the app's own [TaughtCourseAnswers] unless
   /// a test passes its own.
@@ -39,6 +39,12 @@ class _TeacherLanguagePromptState extends State<TeacherLanguagePrompt> {
     if (!mounted) return;
 
     final client = Matrix.of(context).client;
+    // Asks only an account that set-up let in as a teacher, the one way into
+    // the app with no L2. Any other account here has an L2 in the profile the
+    // route guards read, though its saved settings may not show it yet: an
+    // account in the old profile format is moved to the new one without
+    // waiting, and this would ask a returning learner what they teach.
+    if (!client.teacherSetUpHere) return;
     if (client.savedUserSettings?.targetLanguage != null) return;
 
     final answers =

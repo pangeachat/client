@@ -24,6 +24,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/routes/onboarding/course_provider.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_account_line.dart';
+import 'package:fluffychat/routes/onboarding/onboarding_client_extension.dart';
 import 'package:fluffychat/routes/onboarding/taught_course_answers.dart';
 import 'package:fluffychat/routes/onboarding/teacher_language_dialog.dart';
 import 'package:fluffychat/routes/onboarding/teacher_language_prompt.dart';
@@ -203,7 +204,9 @@ void main() {
         },
       );
 
-  Future<void> openApp(WidgetTester tester) async {
+  /// Opens the app as set-up leaves it, by default for a teacher it let in.
+  Future<void> openApp(WidgetTester tester, {bool teacherSetUp = true}) async {
+    if (teacherSetUp) client.markTeacherSetUpHere();
     await tester.pumpWidget(
       _TestMatrix(
         clients: [client],
@@ -283,6 +286,16 @@ void main() {
     saveLanguage(taught);
     addCourse(client, id: '!c:x', l2: taught);
     await openApp(tester);
+    expect(find.byType(TeacherLanguagePrompt), findsOneWidget);
+    expect(dialog, findsNothing);
+  });
+
+  testWidgets('an account that set-up did not let in as a teacher is never '
+      'asked, though its saved settings show no language yet', (tester) async {
+    // Such as a learner back after a long time: the route guards let it in
+    // with the L2 of its old-format profile, which reaches its saved settings
+    // only once the move to the new format syncs.
+    await openApp(tester, teacherSetUp: false);
     expect(find.byType(TeacherLanguagePrompt), findsOneWidget);
     expect(dialog, findsNothing);
   });
@@ -402,6 +415,11 @@ void main() {
 
       final l10n = L10n.of(tester.element(dialog));
       expect(find.text(l10n.oopsSomethingWentWrong), findsOneWidget);
+      // A screen reader says it when it appears.
+      expect(
+        tester.getSemantics(find.text(l10n.oopsSomethingWentWrong)),
+        isSemantics(isLiveRegion: true),
+      );
       expect(reports, hasLength(1));
       expect(buttonOn(tester), isTrue);
 

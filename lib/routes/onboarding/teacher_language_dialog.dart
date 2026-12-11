@@ -174,11 +174,16 @@ class _TeacherLanguageDialogState extends State<TeacherLanguageDialog> {
                           enabled: !_saving,
                         ),
                       if (_failed)
-                        Text(
-                          l10n.oopsSomethingWentWrong,
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: theme.colorScheme.error,
+                        // A live region, so a screen reader says it when it
+                        // appears.
+                        Semantics(
+                          liveRegion: true,
+                          child: Text(
+                            l10n.oopsSomethingWentWrong,
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: theme.colorScheme.error,
+                            ),
                           ),
                         ),
                       ElevatedButton(

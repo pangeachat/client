@@ -128,8 +128,8 @@ class OnboardingController extends State<Onboarding> {
 
   void _back() => _dispatchNavigationResult(_navigation.back());
 
-  /// Named by what the page is, not where it sits: a page opens part-way, and
-  /// an account that already teaches a course starts on the languages page.
+  /// The page's name for a screen reader, from what the page is rather than
+  /// where it sits in the run.
   String _stepLabel(OnboardingStep step) {
     final l10n = L10n.of(context);
     return switch (step) {

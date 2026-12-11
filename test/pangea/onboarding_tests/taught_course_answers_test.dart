@@ -465,7 +465,7 @@ void main() {
       );
     });
 
-    test('asks for the level when the content is too slow to load', () async {
+    test('gives no level when the content is too slow to load', () async {
       addCourse(client, id: '!c:x', l2: taught);
       final answers = answersFrom(
         _NeverLoads(),
