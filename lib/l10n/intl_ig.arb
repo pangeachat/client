@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "Emebeghị atụmatụ ọmụmụ ahụ. Lelee njikọ gị wee nwaa ọzọ.",
     "courseCanDoListNotSaved": "Emebere nkuzi gị, mana echekwaala ndepụta {canDo} ya. Lelee njikọ gị wee nwaa ọzọ.",
     "coursePlanSavedCanDoListNotSaved": "Echekwara atụmatụ ọmụmụ ihe ahụ, mana echekwaghị ndepụta {canDo} ya. Lelee njikọ gị wee nwaa ọzọ.",
-    "protectedRefusedSetBy": "{refusal} Nke {teacher} setara."
+    "protectedRefusedSetBy": "{refusal} Nke {teacher} setara.",
+    "translationOffInMedium": "Ntụgharị asụsụ anaghị arụ ọrụ na {level}.",
+    "writingHelpOffInMedium": "Enyemaka ide ihe anaghị arụ ọrụ na {level}."
 }

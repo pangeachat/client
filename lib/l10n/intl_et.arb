@@ -10081,5 +10081,7 @@
     "coursePlanNotChanged": "Kursuse plaani ei muudetud. Kontrolli oma ühendust ja proovi uuesti.",
     "courseCanDoListNotSaved": "Sinu kursus loodi, kuid selle {canDo} loendit ei salvestatud. Kontrolli oma ühendust ja proovi uuesti.",
     "coursePlanSavedCanDoListNotSaved": "Kursuseplaan salvestati, kuid selle {canDo} loendit mitte. Kontrolli oma ühendust ja proovi uuesti.",
-    "protectedRefusedSetBy": "{refusal} määranud {teacher}."
+    "protectedRefusedSetBy": "{refusal} määranud {teacher}.",
+    "translationOffInMedium": "Tõlge on {level} välja lülitatud.",
+    "writingHelpOffInMedium": "Kirjutamisabi on {level} välja lülitatud."
 }

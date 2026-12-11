@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "Kāore i hurihia te mahere akoranga. Tirohia tō hononga ka ngana anō.",
     "courseCanDoListNotSaved": "I hangaia tō akoranga, engari kāore i tiakina tō rārangi {canDo}. Tirohia tō hononga ka ngana anō.",
     "coursePlanSavedCanDoListNotSaved": "I tiakina te mahere akoranga, engari kāore i tiakina tō rārangi {canDo}. Tirohia tō hononga ka ngana anō.",
-    "protectedRefusedSetBy": "{refusal} Kua tautuhia e {teacher}."
+    "protectedRefusedSetBy": "{refusal} Kua tautuhia e {teacher}.",
+    "translationOffInMedium": "Kua weto te whakamaoritanga i te taumata {level}.",
+    "writingHelpOffInMedium": "Kua weto te āwhina tuhi i te taumata {level}."
 }

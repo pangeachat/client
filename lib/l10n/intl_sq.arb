@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "Plani i kursit nuk u ndryshua. Kontrolloni lidhjen tuaj dhe provoni përsëri.",
     "courseCanDoListNotSaved": "Kursi juaj u krijua, por lista e tij {canDo} nuk u ruajt. Kontrolloni lidhjen tuaj dhe provoni përsëri.",
     "coursePlanSavedCanDoListNotSaved": "Plani i kursit u ruajt, por lista e tij {canDo} jo. Kontrolloni lidhjen tuaj dhe provoni përsëri.",
-    "protectedRefusedSetBy": "{refusal} Vendosur nga {teacher}."
+    "protectedRefusedSetBy": "{refusal} Vendosur nga {teacher}.",
+    "translationOffInMedium": "Përkthimi është i çaktivizuar në {level}.",
+    "writingHelpOffInMedium": "Ndihma për shkrim është e çaktivizuar në {level}."
 }

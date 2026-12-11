@@ -10862,5 +10862,7 @@
     "coursePlanNotChanged": "Kurso planas nebuvo pakeistas. Patikrinkite ryšį ir bandykite dar kartą.",
     "courseCanDoListNotSaved": "Jūsų kursas buvo sukurtas, bet jo {canDo} sąrašas nebuvo išsaugotas. Patikrinkite ryšį ir bandykite dar kartą.",
     "coursePlanSavedCanDoListNotSaved": "Kurso planas išsaugotas, bet jo {canDo} sąrašas – ne. Patikrinkite ryšį ir bandykite dar kartą.",
-    "protectedRefusedSetBy": "{refusal} Nustatė {teacher}."
+    "protectedRefusedSetBy": "{refusal} Nustatė {teacher}.",
+    "translationOffInMedium": "Vertimas išjungtas {level} lygyje.",
+    "writingHelpOffInMedium": "Rašymo pagalba išjungta {level} lygyje."
 }

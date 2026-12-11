@@ -10098,5 +10098,7 @@
     "coursePlanNotChanged": "План курса не быў зменены. Праверце злучэнне і паспрабуйце яшчэ раз.",
     "coursePlanSavedCanDoListNotSaved": "План курса захаваны, але спіс {canDo} — не. Праверце злучэнне і паспрабуйце яшчэ раз.",
     "courseCanDoListNotSaved": "Ваш курс быў створаны, але яго спіс {canDo} не быў захаваны. Праверце злучэнне і паспрабуйце яшчэ раз.",
-    "protectedRefusedSetBy": "{refusal} Устаноўлена {teacher}."
+    "protectedRefusedSetBy": "{refusal} Устаноўлена {teacher}.",
+    "translationOffInMedium": "Пераклад адключаны ў {level}.",
+    "writingHelpOffInMedium": "Дапамога ў напісанні адключана ў {level}."
 }

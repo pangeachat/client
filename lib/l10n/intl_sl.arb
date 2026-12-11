@@ -11026,5 +11026,7 @@
     "coursePlanNotChanged": "Načrt tečaja ni bil spremenjen. Preverite povezavo in poskusite znova.",
     "courseCanDoListNotSaved": "Vaš tečaj je bil ustvarjen, vendar njegov seznam {canDo} ni bil shranjen. Preverite povezavo in poskusite znova.",
     "coursePlanSavedCanDoListNotSaved": "Načrt tečaja je bil shranjen, vendar seznam »{canDo}« ni bil. Preverite povezavo in poskusite znova.",
-    "protectedRefusedSetBy": "{refusal} Nastavil {teacher}."
+    "protectedRefusedSetBy": "{refusal} Nastavil {teacher}.",
+    "translationOffInMedium": "Prevod je izklopljen v {level}.",
+    "writingHelpOffInMedium": "Pomoč pri pisanju je izklopljena v {level}."
 }

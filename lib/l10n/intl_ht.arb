@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "Plan kou a pa te chanje. Tcheke koneksyon ou epi eseye ankò.",
     "courseCanDoListNotSaved": "Kou ou a te kreye, men lis {canDo} li a pa te sove. Tcheke koneksyon ou epi eseye ankò.",
     "coursePlanSavedCanDoListNotSaved": "Plan kou a te sove, men lis {canDo} li a pa t sove. Tcheke koneksyon ou epi eseye ankò.",
-    "protectedRefusedSetBy": "{refusal} Mete pa {teacher}."
+    "protectedRefusedSetBy": "{refusal} Mete pa {teacher}.",
+    "translationOffInMedium": "Tradiksyon an koupe nan {level}.",
+    "writingHelpOffInMedium": "Èd pou ekri koupe nan {level}."
 }

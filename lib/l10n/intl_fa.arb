@@ -10172,5 +10172,7 @@
     "coursePlanNotChanged": "برنامه دوره تغییر نکرد. اتصال خود را بررسی کرده و دوباره تلاش کنید.",
     "courseCanDoListNotSaved": "دوره شما ایجاد شد، اما لیست {canDo} آن ذخیره نشد. اتصال خود را بررسی کرده و دوباره امتحان کنید.",
     "coursePlanSavedCanDoListNotSaved": "برنامه درسی ذخیره شد، اما لیست {canDo} آن ذخیره نشد. اتصال خود را بررسی کنید و دوباره امتحان کنید.",
-    "protectedRefusedSetBy": "{refusal} توسط {teacher} تنظیم شده است."
+    "protectedRefusedSetBy": "{refusal} توسط {teacher} تنظیم شده است.",
+    "translationOffInMedium": "ترجمه در {level} خاموش است.",
+    "writingHelpOffInMedium": "کمک نوشتاری در {level} خاموش است."
 }

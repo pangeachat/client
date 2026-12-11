@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "Нақшаи курс тағйир дода нашуд. Пайвасти худро тафтиш кунед ва дубора кӯшиш кунед.",
     "courseCanDoListNotSaved": "Курси шумо сохта шуд, аммо рӯйхати {canDo} захира нашуд. Пайвасти худро тафтиш кунед ва дубора кӯшиш кунед.",
     "coursePlanSavedCanDoListNotSaved": "Нақшаи курс захира шуд, аммо рӯйхати {canDo} он захира нашуд. Пайвасти худро тафтиш кунед ва дубора кӯшиш кунед.",
-    "protectedRefusedSetBy": "{refusal} Аз ҷониби {teacher} муқаррар шудааст."
+    "protectedRefusedSetBy": "{refusal} Аз ҷониби {teacher} муқаррар шудааст.",
+    "translationOffInMedium": "Тарҷума дар {level} хомӯш аст.",
+    "writingHelpOffInMedium": "Кӯмаки хаттӣ дар {level} хомӯш аст."
 }

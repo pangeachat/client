@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "U pianu di u corsu ùn hè statu cambiatu. Verificate a vostra cunnessione è riprovate.",
     "courseCanDoListNotSaved": "U vostru corsu hè statu creatu, ma a so lista {canDo} ùn hè stata salvata. Verificate a vostra cunnessione è riprovate.",
     "coursePlanSavedCanDoListNotSaved": "U pianu di u corsu hè statu salvatu, ma a so lista {canDo} ùn hè micca stata. Verificate a vostra cunnessione è riprovate.",
-    "protectedRefusedSetBy": "{refusal} Stabilitu da {teacher}."
+    "protectedRefusedSetBy": "{refusal} Stabilitu da {teacher}.",
+    "translationOffInMedium": "A traduzzione hè spenta in {level}.",
+    "writingHelpOffInMedium": "L'aiutu à a scrittura hè spentu in {level}."
 }

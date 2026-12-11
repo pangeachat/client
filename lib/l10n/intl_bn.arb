@@ -10709,5 +10709,7 @@
     "coursePlanNotChanged": "কোর্স পরিকল্পনা পরিবর্তন করা হয়নি। আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।",
     "courseCanDoListNotSaved": "আপনার কোর্স তৈরি করা হয়েছে, কিন্তু এর {canDo} তালিকা সংরক্ষণ করা হয়নি। আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।",
     "coursePlanSavedCanDoListNotSaved": "কোর্স প্ল্যান সেভ করা হয়েছে, কিন্তু এর {canDo} তালিকা সেভ করা হয়নি। আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।",
-    "protectedRefusedSetBy": "{refusal} সেট করেছেন {teacher}।"
+    "protectedRefusedSetBy": "{refusal} সেট করেছেন {teacher}।",
+    "translationOffInMedium": "{level}-এ অনুবাদ বন্ধ আছে।",
+    "writingHelpOffInMedium": "{level}-এ লেখার সহায়তা বন্ধ আছে।"
 }

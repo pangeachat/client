@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "Планът на курса не е променен. Проверете връзката си и опитайте отново.",
     "courseCanDoListNotSaved": "Курсът ви беше създаден, но списъкът му с {canDo} не беше запазен. Проверете връзката си и опитайте отново.",
     "coursePlanSavedCanDoListNotSaved": "Планът на курса беше запазен, но списъкът му с {canDo} не беше. Проверете връзката си и опитайте отново.",
-    "protectedRefusedSetBy": "{refusal} Зададено от {teacher}."
+    "protectedRefusedSetBy": "{refusal} Зададено от {teacher}.",
+    "translationOffInMedium": "Преводът е изключен в {level}.",
+    "writingHelpOffInMedium": "Помощта за писане е изключена в {level}."
 }

@@ -11001,5 +11001,7 @@
     "coursePlanNotChanged": "Kursusplanen blev ikke ændret. Tjek din forbindelse, og prøv igen.",
     "courseCanDoListNotSaved": "Dit kursus blev oprettet, men dets {canDo}-liste blev ikke gemt. Tjek din forbindelse, og prøv igen.",
     "coursePlanSavedCanDoListNotSaved": "Kursusplanen blev gemt, men dens {canDo}-liste blev ikke. Tjek din forbindelse og prøv igen.",
-    "protectedRefusedSetBy": "{refusal} Indstillet af {teacher}."
+    "protectedRefusedSetBy": "{refusal} Indstillet af {teacher}.",
+    "translationOffInMedium": "Oversættelse er slået fra i {level}.",
+    "writingHelpOffInMedium": "Skrivehjælp er slået fra i {level}."
 }

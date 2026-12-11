@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "පාඨමාලා සැලැස්ම වෙනස් කර නැත. ඔබගේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
     "courseCanDoListNotSaved": "ඔබගේ පාඨමාලාව සාදන ලදී, නමුත් එහි {canDo} ලැයිස්තුව සුරැකී නැත. ඔබගේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
     "coursePlanSavedCanDoListNotSaved": "පාඨමාලා සැලැස්ම සුරැකි නමුත් එහි {canDo} ලැයිස්තුව සුරැකී නැත. ඔබේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
-    "protectedRefusedSetBy": "{teacher} විසින් {refusal} සකසා ඇත."
+    "protectedRefusedSetBy": "{teacher} විසින් {refusal} සකසා ඇත.",
+    "translationOffInMedium": "{level} හි පරිවර්තනය අක්‍රියයි.",
+    "writingHelpOffInMedium": "{level} හි ලිවීමේ සහාය අක්‍රියයි."
 }

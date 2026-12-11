@@ -11026,5 +11026,7 @@
     "coursePlanNotChanged": "La kursplano ne estis ŝanĝita. Kontrolu vian konekton kaj reprovu.",
     "courseCanDoListNotSaved": "Via kurso estis kreita, sed ĝia {canDo} listo ne estis konservita. Kontrolu vian konekton kaj reprovu.",
     "coursePlanSavedCanDoListNotSaved": "La kursplano estis konservita, sed ĝia {canDo} listo ne. Kontrolu vian konekton kaj reprovu.",
-    "protectedRefusedSetBy": "{refusal} Fiksita de {teacher}."
+    "protectedRefusedSetBy": "{refusal} Fiksita de {teacher}.",
+    "translationOffInMedium": "Tradukado estas malŝaltita en {level}.",
+    "writingHelpOffInMedium": "Skribhelpo estas malŝaltita en {level}."
 }

@@ -10941,5 +10941,7 @@
     "coursePlanNotChanged": "Hindi nabago ang plano ng kurso. Suriin ang iyong koneksyon at subukang muli.",
     "courseCanDoListNotSaved": "Nagawa ang iyong kurso, ngunit hindi na-save ang listahan ng {canDo} nito. Suriin ang iyong koneksyon at subukang muli.",
     "coursePlanSavedCanDoListNotSaved": "Na-save ang plano ng kurso, ngunit hindi ang listahan ng {canDo} nito. Suriin ang iyong koneksyon at subukang muli.",
-    "protectedRefusedSetBy": "{refusal} Itinakda ni {teacher}."
+    "protectedRefusedSetBy": "{refusal} Itinakda ni {teacher}.",
+    "translationOffInMedium": "Naka-off ang pagsasalin sa {level}.",
+    "writingHelpOffInMedium": "Naka-off ang tulong sa pagsusulat sa {level}."
 }

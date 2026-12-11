@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "د کورس پلان بدل نه شو. خپله اړیکه وګورئ او بیا هڅه وکړئ.",
     "courseCanDoListNotSaved": "ستاسو کورس جوړ شو، مګر د دې {canDo} لیست خوندي نه شو. خپله اړیکه وګورئ او بیا هڅه وکړئ.",
     "coursePlanSavedCanDoListNotSaved": "د کورس پلان خوندي شو، خو د هغې {canDo} لیست خوندي نه شو. خپله اړیکه وګورئ او بیا هڅه وکړئ.",
-    "protectedRefusedSetBy": "{refusal} د {teacher} لخوا ټاکل شوی."
+    "protectedRefusedSetBy": "{refusal} د {teacher} لخوا ټاکل شوی.",
+    "translationOffInMedium": "په {level} کې ژباړه بنده ده.",
+    "writingHelpOffInMedium": "په {level} کې د لیکلو مرسته بنده ده."
 }

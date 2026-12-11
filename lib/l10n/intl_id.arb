@@ -10157,5 +10157,7 @@
     "coursePlanNotChanged": "Rencana kursus tidak diubah. Periksa koneksi Anda dan coba lagi.",
     "courseCanDoListNotSaved": "Kursus Anda telah dibuat, tetapi daftar {canDo} tidak disimpan. Periksa koneksi Anda dan coba lagi.",
     "coursePlanSavedCanDoListNotSaved": "Rencana kursus disimpan, tetapi daftar {canDo} tidak. Periksa koneksi Anda dan coba lagi.",
-    "protectedRefusedSetBy": "{refusal} Ditetapkan oleh {teacher}."
+    "protectedRefusedSetBy": "{refusal} Ditetapkan oleh {teacher}.",
+    "translationOffInMedium": "Terjemahan dimatikan di {level}.",
+    "writingHelpOffInMedium": "Bantuan menulis dimatikan di {level}."
 }

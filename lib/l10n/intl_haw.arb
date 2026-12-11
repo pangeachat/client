@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "ʻAʻole i hoʻololi ʻia ka hoʻolālā papa. E nānā i kāu pili a hoʻāʻo hou.",
     "courseCanDoListNotSaved": "Ua hana ʻia kāu papa, akā ʻaʻole i mālama ʻia kāna papa inoa {canDo}. E nānā i kāu pilina a e hoʻāʻo hou.",
     "coursePlanSavedCanDoListNotSaved": "Ua mālama ʻia ka papa hoʻolālā papa, akā ʻaʻole i mālama ʻia kāna papa inoa {canDo}. E nānā i kāu pili a e hoʻāʻo hou.",
-    "protectedRefusedSetBy": "{refusal} Hoʻonohonoho ʻia e {teacher}."
+    "protectedRefusedSetBy": "{refusal} Hoʻonohonoho ʻia e {teacher}.",
+    "translationOffInMedium": "Ua pio ka unuhi ʻōlelo ma {level}.",
+    "writingHelpOffInMedium": "Ua pio ke kōkua kākau ma {level}."
 }

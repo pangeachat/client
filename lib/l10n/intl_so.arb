@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "Qorshaha koorsada lama bedelin. Hubi isku xirkaaga oo mar kale isku day.",
     "courseCanDoListNotSaved": "Koorsadaada waa la sameeyay, laakiin liiska {canDo} lama kaydin. Hubi isku xirkaaga oo mar kale isku day.",
     "coursePlanSavedCanDoListNotSaved": "Qorshaha koorsada waa la keydiyay, laakiin liiska {canDo} ma ahayn. Hubi isku xirkaaga oo isku day mar kale.",
-    "protectedRefusedSetBy": "{refusal} Waxaa dejiyay {teacher}."
+    "protectedRefusedSetBy": "{refusal} Waxaa dejiyay {teacher}.",
+    "translationOffInMedium": "Tarjumiddu waa dansan tahay {level}.",
+    "writingHelpOffInMedium": "Caawinta qoraalka waa dansan tahay {level}."
 }

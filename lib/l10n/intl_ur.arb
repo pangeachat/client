@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "کورس کا منصوبہ تبدیل نہیں ہوا۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
     "courseCanDoListNotSaved": "آپ کا کورس بن گیا ہے، لیکن اس کی {canDo} فہرست محفوظ نہیں ہوئی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
     "coursePlanSavedCanDoListNotSaved": "کورس پلان محفوظ کر لیا گیا تھا، لیکن اس کی {canDo} فہرست محفوظ نہیں ہوئی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
-    "protectedRefusedSetBy": "{refusal} کو {teacher} نے سیٹ کیا ہے۔"
+    "protectedRefusedSetBy": "{refusal} کو {teacher} نے سیٹ کیا ہے۔",
+    "translationOffInMedium": "{level} میں ترجمہ بند ہے۔",
+    "writingHelpOffInMedium": "{level} میں تحریری مدد بند ہے۔"
 }

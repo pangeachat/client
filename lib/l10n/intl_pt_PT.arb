@@ -10998,5 +10998,7 @@
     "coursePlanNotChanged": "O plano do curso não foi alterado. Verifique a sua ligação e tente novamente.",
     "courseCanDoListNotSaved": "O seu curso foi criado, mas a sua lista de {canDo} não foi guardada. Verifique a sua ligação e tente novamente.",
     "coursePlanSavedCanDoListNotSaved": "O plano do curso foi guardado, mas a sua lista {canDo} não foi. Verifique a sua ligação e tente novamente.",
-    "protectedRefusedSetBy": "{refusal} Definido por {teacher}."
+    "protectedRefusedSetBy": "{refusal} Definido por {teacher}.",
+    "translationOffInMedium": "A tradução está desativada em {level}.",
+    "writingHelpOffInMedium": "A ajuda de escrita está desativada em {level}."
 }

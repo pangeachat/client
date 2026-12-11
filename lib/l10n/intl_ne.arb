@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "पाठ्यक्रम योजना परिवर्तन भएन। आफ्नो जडान जाँच गर्नुहोस् र फेरि प्रयास गर्नुहोस्।",
     "courseCanDoListNotSaved": "तपाईंको पाठ्यक्रम सिर्जना गरियो, तर यसको {canDo} सूची बचत भएन। आफ्नो जडान जाँच गर्नुहोस् र फेरि प्रयास गर्नुहोस्।",
     "coursePlanSavedCanDoListNotSaved": "पाठ्यक्रम योजना सुरक्षित गरियो, तर यसको {canDo} सूची सुरक्षित गरिएन। आफ्नो जडान जाँच गर्नुहोस् र फेरि प्रयास गर्नुहोस्।",
-    "protectedRefusedSetBy": "{refusal} {teacher} द्वारा सेट गरियो।"
+    "protectedRefusedSetBy": "{refusal} {teacher} द्वारा सेट गरियो।",
+    "translationOffInMedium": "{level} मा अनुवाद बन्द छ।",
+    "writingHelpOffInMedium": "{level} मा लेखन सहायता बन्द छ।"
 }

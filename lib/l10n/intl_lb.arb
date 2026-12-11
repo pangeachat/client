@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "De Coursplang gouf net geännert. Kontrolléiert Är Verbindung a probéiert et nach eng Kéier.",
     "courseCanDoListNotSaved": "Äre Cours gouf erstallt, awer seng {canDo} Lëscht gouf net gespäichert. Kontrolléiert Är Verbindung a probéiert et nach eng Kéier.",
     "coursePlanSavedCanDoListNotSaved": "De Coursplang gouf gespäichert, awer seng {canDo} Lëscht net. Kontrolléiert Är Verbindung a probéiert et nach eng Kéier.",
-    "protectedRefusedSetBy": "{refusal} Festgeluecht vum {teacher}."
+    "protectedRefusedSetBy": "{refusal} Festgeluecht vum {teacher}.",
+    "translationOffInMedium": "Iwwersetzung ass ausgeschalt an {level}.",
+    "writingHelpOffInMedium": "Schreifhëllef ass ausgeschalt an {level}."
 }

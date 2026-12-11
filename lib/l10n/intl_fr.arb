@@ -10436,5 +10436,7 @@
     "coursePlanNotChanged": "Le plan de cours n'a pas été modifié. Vérifiez votre connexion et réessayez.",
     "courseCanDoListNotSaved": "Votre cours a été créé, mais sa liste {canDo} n'a pas été enregistrée. Vérifiez votre connexion et réessayez.",
     "coursePlanSavedCanDoListNotSaved": "Le plan de cours a été enregistré, mais sa liste {canDo} ne l'a pas été. Vérifiez votre connexion et réessayez.",
-    "protectedRefusedSetBy": "{refusal} Défini par {teacher}."
+    "protectedRefusedSetBy": "{refusal} Défini par {teacher}.",
+    "translationOffInMedium": "La traduction est désactivée en {level}.",
+    "writingHelpOffInMedium": "L'aide à la rédaction est désactivée en {level}."
 }

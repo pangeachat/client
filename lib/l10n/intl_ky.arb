@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "Курстун планы өзгөртүлгөн жок. Байланышыңызды текшерип, кайра аракет кылыңыз.",
     "courseCanDoListNotSaved": "Курсуңуз түзүлдү, бирок анын {canDo} тизмеси сакталган жок. Байланышыңызды текшерип, кайра аракет кылыңыз.",
     "coursePlanSavedCanDoListNotSaved": "Курстун планы сакталды, бирок анын {canDo} тизмеси сакталган жок. Байланышыңызды текшерип, кайра аракет кылыңыз.",
-    "protectedRefusedSetBy": "{refusal} {teacher} тарабынан коюлган."
+    "protectedRefusedSetBy": "{refusal} {teacher} тарабынан коюлган.",
+    "translationOffInMedium": "{level} котормо өчүрүлгөн.",
+    "writingHelpOffInMedium": "{level} жазуу жардамы өчүрүлгөн."
 }

@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "သင်တန်းအစီအစဉ်ကို မပြောင်းလဲပါ။ သင်၏ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။",
     "courseCanDoListNotSaved": "သင်၏သင်တန်းကို ဖန်တီးပြီးပါပြီ၊ သို့သော် ၎င်း၏ {canDo} စာရင်းကို သိမ်းဆည်းမထားပါ။ သင်၏ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။",
     "coursePlanSavedCanDoListNotSaved": "သင်တန်းအစီအစဥ်ကို သိမ်းဆည်းခဲ့ပြီးပါပြီ၊ သို့သော် ၎င်း၏ {canDo} စာရင်းကို သိမ်းဆည်း၍မရပါ။ သင်၏ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်မံကြိုးစားပါ။",
-    "protectedRefusedSetBy": "{refusal} ကို {teacher} မှ သတ်မှတ်ထားသည်။"
+    "protectedRefusedSetBy": "{refusal} ကို {teacher} မှ သတ်မှတ်ထားသည်။",
+    "translationOffInMedium": "{level} တွင် ဘာသာပြန်ခြင်းကို ပိတ်ထားသည်။",
+    "writingHelpOffInMedium": "{level} တွင် စာရေးအကူအညီကို ပိတ်ထားသည်။"
 }

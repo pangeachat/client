@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "ಕೋರ್ಸ್ ಯೋಜನೆಯನ್ನು ಬದಲಾಯಿಸಲಾಗಿಲ್ಲ. ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "courseCanDoListNotSaved": "ನಿಮ್ಮ ಕೋರ್ಸ್ ಅನ್ನು ರಚಿಸಲಾಗಿದೆ, ಆದರೆ ಅದರ {canDo} ಪಟ್ಟಿಯನ್ನು ಉಳಿಸಲಾಗಿಲ್ಲ. ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "coursePlanSavedCanDoListNotSaved": "ಕೋರ್ಸ್ ಯೋಜನೆಯನ್ನು ಉಳಿಸಲಾಗಿದೆ, ಆದರೆ ಅದರ {canDo} ಪಟ್ಟಿಯನ್ನು ಉಳಿಸಲಾಗಿಲ್ಲ. ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-    "protectedRefusedSetBy": "{refusal} ಅನ್ನು {teacher} ಹೊಂದಿಸಿದ್ದಾರೆ."
+    "protectedRefusedSetBy": "{refusal} ಅನ್ನು {teacher} ಹೊಂದಿಸಿದ್ದಾರೆ.",
+    "translationOffInMedium": "{level} ನಲ್ಲಿ ಅನುವಾದ ಆಫ್ ಆಗಿದೆ.",
+    "writingHelpOffInMedium": "{level} ನಲ್ಲಿ ಬರವಣಿಗೆ ಸಹಾಯ ಆಫ್ ಆಗಿದೆ."
 }

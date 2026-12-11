@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "Tsy niova ny drafitry ny taranja. Hamarino ny fifandraisanao ary andramo indray.",
     "courseCanDoListNotSaved": "Voaforona ny taranjao, saingy tsy voatahiry ny lisitry ny {canDo} azy. Hamarino ny fifandraisanao ary andramo indray.",
     "coursePlanSavedCanDoListNotSaved": "Voatahiry ny drafitry ny fianarana, saingy tsy voatahiry ny lisitry ny {canDo}. Hamarino ny fifandraisanao ary andramo indray.",
-    "protectedRefusedSetBy": "{refusal} Napetraky ny {teacher}."
+    "protectedRefusedSetBy": "{refusal} Napetraky ny {teacher}.",
+    "translationOffInMedium": "Tsy mandeha ny fandikana amin'ny {level}.",
+    "writingHelpOffInMedium": "Tsy mandeha ny fanampiana amin'ny fanoratana amin'ny {level}."
 }

@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "পাঠ্যক্ৰমৰ পৰিকল্পনা সলনি কৰা হোৱা নাছিল। আপোনাৰ সংযোগ পৰীক্ষা কৰক আৰু পুনৰ চেষ্টা কৰক।",
     "courseCanDoListNotSaved": "আপোনাৰ পাঠ্যক্ৰম সৃষ্টি কৰা হৈছিল, কিন্তু ইয়াৰ {canDo} তালিকা সংৰক্ষণ কৰা হোৱা নাছিল। আপোনাৰ সংযোগ পৰীক্ষা কৰক আৰু পুনৰ চেষ্টা কৰক।",
     "coursePlanSavedCanDoListNotSaved": "পাঠ্যক্ৰমৰ পৰিকল্পনা সংৰক্ষণ কৰা হৈছিল, কিন্তু ইয়াৰ {canDo} তালিকা সংৰক্ষণ কৰা হোৱা নাছিল। আপোনাৰ সংযোগ পৰীক্ষা কৰক আৰু পুনৰ চেষ্টা কৰক।",
-    "protectedRefusedSetBy": "{refusal} {teacher} ৰ দ্বাৰা ছেট কৰা হৈছে।"
+    "protectedRefusedSetBy": "{refusal} {teacher} ৰ দ্বাৰা ছেট কৰা হৈছে।",
+    "translationOffInMedium": "{level}ত অনুবাদ বন্ধ আছে।",
+    "writingHelpOffInMedium": "{level}ত লিখাৰ সহায় বন্ধ আছে।"
 }

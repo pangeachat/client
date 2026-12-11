@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "E leʻi suia le fuafuaga o le kosi. Siaki lau fesoʻotaʻiga ma toe taumafai.",
     "courseCanDoListNotSaved": "Ua faia lau kosi, ae e leʻi sefeina lona lisi {canDo}. Siaki lau fesoʻotaʻiga ma toe taumafai.",
     "coursePlanSavedCanDoListNotSaved": "Ua sefe le fuafuaga o le kosi, ae leʻi sefe lona lisi {canDo}. Siaki lau fesoʻotaʻiga ma toe taumafai.",
-    "protectedRefusedSetBy": "{refusal} Faʻatulaga e {teacher}."
+    "protectedRefusedSetBy": "{refusal} Faʻatulaga e {teacher}.",
+    "translationOffInMedium": "Ua tape le fa'aliliuga i le {level}.",
+    "writingHelpOffInMedium": "Ua tape le fesoasoani tusitusi i le {level}."
 }

@@ -11031,5 +11031,7 @@
     "coursePlanNotChanged": "కోర్సు ప్లాన్ మార్చబడలేదు. మీ కనెక్షన్‌ని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.",
     "courseCanDoListNotSaved": "మీ కోర్సు సృష్టించబడింది, కానీ దాని {canDo} జాబితా సేవ్ చేయబడలేదు. మీ కనెక్షన్‌ని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.",
     "coursePlanSavedCanDoListNotSaved": "కోర్సు ప్లాన్ సేవ్ చేయబడింది, కానీ దాని {canDo} జాబితా సేవ్ చేయబడలేదు. మీ కనెక్షన్‌ని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.",
-    "protectedRefusedSetBy": "{refusal} {teacher} ద్వారా సెట్ చేయబడింది."
+    "protectedRefusedSetBy": "{refusal} {teacher} ద్వారా సెట్ చేయబడింది.",
+    "translationOffInMedium": "{level}లో అనువాదం నిలిపివేయబడింది.",
+    "writingHelpOffInMedium": "{level}లో వ్రాత సహాయం నిలిపివేయబడింది."
 }

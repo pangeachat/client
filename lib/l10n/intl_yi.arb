@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "דער קורס פּלאַן איז נישט געביטן געוואָרן. קאָנטראָליר דיין פֿאַרבינדונג און פּרוּוו ווידער.",
     "courseCanDoListNotSaved": "דיין קורס איז געוואָרן באשאפן, אָבער זײַן {canDo} רשימה איז נישט געראַטעוועט געוואָרן. קאָנטראָליר דיין פֿאַרבינדונג און פּרוּוו ווידער.",
     "coursePlanSavedCanDoListNotSaved": "דער קורס פּלאַן איז געראַטעוועט געוואָרן, אָבער זײַן {canDo} רשימה נישט. קאָנטראָליר דײַן פֿאַרבינדונג און פּרוּוו ווידער.",
-    "protectedRefusedSetBy": "{refusal} באַשטימט דורך {teacher}."
+    "protectedRefusedSetBy": "{refusal} באַשטימט דורך {teacher}.",
+    "translationOffInMedium": "איבערזעצונג איז אויסגעלאָשן אין {level}.",
+    "writingHelpOffInMedium": "שרייבן הילף איז אויסגעלאָשן אין {level}."
 }

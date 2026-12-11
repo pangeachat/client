@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "Ni newidiwyd cynllun y cwrs. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
     "courseCanDoListNotSaved": "Cafodd eich cwrs ei greu, ond ni chafodd ei restr {canDo} ei chadw. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
     "coursePlanSavedCanDoListNotSaved": "Cadwyd y cynllun cwrs, ond ni chadwyd ei restr {canDo}. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
-    "protectedRefusedSetBy": "{refusal} Wedi'i osod gan {teacher}."
+    "protectedRefusedSetBy": "{refusal} Wedi'i osod gan {teacher}.",
+    "translationOffInMedium": "Mae cyfieithu i ffwrdd yn {level}.",
+    "writingHelpOffInMedium": "Mae cymorth ysgrifennu i ffwrdd yn {level}."
 }

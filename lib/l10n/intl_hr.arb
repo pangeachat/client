@@ -10517,5 +10517,7 @@
     "coursePlanNotChanged": "Plan tečaja nije promijenjen. Provjerite vezu i pokušajte ponovno.",
     "courseCanDoListNotSaved": "Vaš je tečaj izrađen, ali njegov popis {canDo} nije spremljen. Provjerite vezu i pokušajte ponovno.",
     "coursePlanSavedCanDoListNotSaved": "Plan tečaja je spremljen, ali popis {canDo} nije. Provjerite vezu i pokušajte ponovno.",
-    "protectedRefusedSetBy": "{refusal} Postavio/la {teacher}."
+    "protectedRefusedSetBy": "{refusal} Postavio/la {teacher}.",
+    "translationOffInMedium": "Prijevod je isključen u {level}.",
+    "writingHelpOffInMedium": "Pomoć pri pisanju isključena je u {level}."
 }

@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "കോഴ്‌സ് പ്ലാൻ മാറ്റിയിട്ടില്ല. നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
     "courseCanDoListNotSaved": "നിങ്ങളുടെ കോഴ്‌സ് ഉണ്ടാക്കി, പക്ഷേ അതിന്റെ {canDo} ലിസ്റ്റ് സേവ് ആയില്ല. നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
     "coursePlanSavedCanDoListNotSaved": "കോഴ്‌സ് പ്ലാൻ സേവ് ചെയ്‌തു, പക്ഷേ അതിന്റെ {canDo} ലിസ്റ്റ് സേവ് ആയില്ല. നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
-    "protectedRefusedSetBy": "{refusal} {teacher} സജ്ജീകരിച്ചിരിക്കുന്നു."
+    "protectedRefusedSetBy": "{refusal} {teacher} സജ്ജീകരിച്ചിരിക്കുന്നു.",
+    "translationOffInMedium": "{level} എന്നതിൽ വിവർത്തനം ഓഫാണ്.",
+    "writingHelpOffInMedium": "{level} എന്നതിൽ എഴുത്ത് സഹായം ഓഫാണ്."
 }

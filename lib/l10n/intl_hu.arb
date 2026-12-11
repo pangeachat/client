@@ -10187,5 +10187,7 @@
     "coursePlanNotChanged": "A kurzusterv nem változott. Ellenőrizd a kapcsolatot, és próbáld újra.",
     "courseCanDoListNotSaved": "A kurzus létrejött, de a(z) {canDo} lista nem lett elmentve. Ellenőrizze az internetkapcsolatát, és próbálja újra.",
     "coursePlanSavedCanDoListNotSaved": "A kurzusterv mentve lett, de a(z) {canDo} lista nem. Ellenőrizze a kapcsolatot, és próbálja újra.",
-    "protectedRefusedSetBy": "{refusal} Beállította: {teacher}."
+    "protectedRefusedSetBy": "{refusal} Beállította: {teacher}.",
+    "translationOffInMedium": "A fordítás ki van kapcsolva a(z) {level} szinten.",
+    "writingHelpOffInMedium": "Az írássegéd ki van kapcsolva a(z) {level} szinten."
 }

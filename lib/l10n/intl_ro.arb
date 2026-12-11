@@ -10813,5 +10813,7 @@
     "coursePlanNotChanged": "Planul cursului nu a fost modificat. Verifică-ți conexiunea și încearcă din nou.",
     "courseCanDoListNotSaved": "Cursul tău a fost creat, dar lista sa de {canDo} nu a fost salvată. Verifică-ți conexiunea și încearcă din nou.",
     "coursePlanSavedCanDoListNotSaved": "Planul de curs a fost salvat, dar lista sa de {canDo} nu a fost. Verificați-vă conexiunea și încercați din nou.",
-    "protectedRefusedSetBy": "{refusal} Stabilit de {teacher}."
+    "protectedRefusedSetBy": "{refusal} Stabilit de {teacher}.",
+    "translationOffInMedium": "Traducerea este dezactivată în {level}.",
+    "writingHelpOffInMedium": "Asistența la scriere este dezactivată în {level}."
 }

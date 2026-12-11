@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "Txoj kev npaj kawm tsis tau hloov. Tshawb xyuas koj qhov kev sib txuas thiab sim dua.",
     "courseCanDoListNotSaved": "Koj qhov kev kawm tau tsim lawm, tiam sis nws daim ntawv {canDo} tsis tau raug cawm. Saib koj qhov kev sib txuas thiab sim dua.",
     "coursePlanSavedCanDoListNotSaved": "Txoj kev kawm tau raug cawm, tiam sis nws daim ntawv {canDo} tsis tau. Tshawb xyuas koj qhov kev sib txuas thiab sim dua.",
-    "protectedRefusedSetBy": "{refusal} Teem los ntawm {teacher}."
+    "protectedRefusedSetBy": "{refusal} Teem los ntawm {teacher}.",
+    "translationOffInMedium": "Kev txhais lus raug kaw hauv {level}.",
+    "writingHelpOffInMedium": "Kev pab sau ntawv raug kaw hauv {level}."
 }

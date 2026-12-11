@@ -10599,5 +10599,7 @@
     "coursePlanNotChanged": "Kursplanen ändrades inte. Kontrollera din anslutning och försök igen.",
     "courseCanDoListNotSaved": "Din kurs skapades, men dess {canDo}-lista sparades inte. Kontrollera din anslutning och försök igen.",
     "coursePlanSavedCanDoListNotSaved": "Kursplanen sparades, men dess {canDo}-lista sparades inte. Kontrollera din anslutning och försök igen.",
-    "protectedRefusedSetBy": "{refusal} Anges av {teacher}."
+    "protectedRefusedSetBy": "{refusal} Anges av {teacher}.",
+    "translationOffInMedium": "Översättning är avstängd i {level}.",
+    "writingHelpOffInMedium": "Skrivhjälp är avstängd i {level}."
 }

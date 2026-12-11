@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "پلانی خولی ڕاهێنانەکە نەگۆڕدرا. پشکنینی پەیوەندییەکەت بکە و دووبارە هەوڵبدەوە.",
     "courseCanDoListNotSaved": "خولی فێربوونەکەت دروستکرا، بەڵام لیستی {canDo}ـەکەی پاشەکەوت نەکرا. پەیوەندییەکەت بپشکنە و دووبارە هەوڵبدەوە.",
     "coursePlanSavedCanDoListNotSaved": "پلانی خولەکە پاشەکەوت کرا، بەڵام لیستی {canDo}ی پاشەکەوت نەکرا. پەیوەندییەکەت بپشکنە و دووبارە هەوڵبدەوە.",
-    "protectedRefusedSetBy": "{refusal} دانراوە لەلایەن {teacher}."
+    "protectedRefusedSetBy": "{refusal} دانراوە لەلایەن {teacher}.",
+    "translationOffInMedium": "وەرگێڕان لە {level} ناچالاکە.",
+    "writingHelpOffInMedium": "یارمەتیی نووسین لە {level} ناچالاکە."
 }

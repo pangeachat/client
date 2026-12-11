@@ -10121,5 +10121,7 @@
     "coursePlanNotChanged": "Kurssisuunnitelmaa ei muutettu. Tarkista yhteytesi ja yritä uudelleen.",
     "courseCanDoListNotSaved": "Kurssisi luotiin, mutta sen {canDo}-luetteloa ei tallennettu. Tarkista yhteytesi ja yritä uudelleen.",
     "coursePlanSavedCanDoListNotSaved": "Kurssisuunnitelma tallennettiin, mutta sen {canDo} -lista ei. Tarkista yhteytesi ja yritä uudelleen.",
-    "protectedRefusedSetBy": "{refusal} Asettanut {teacher}."
+    "protectedRefusedSetBy": "{refusal} Asettanut {teacher}.",
+    "translationOffInMedium": "Käännös on pois päältä tasolla {level}.",
+    "writingHelpOffInMedium": "Kirjoitusapu on pois päältä tasolla {level}."
 }

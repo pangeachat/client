@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "Rencana kursus henteu dirobih. Pariksa sambungan anjeun teras cobian deui.",
     "courseCanDoListNotSaved": "Kursus anjeun parantos didamel, tapi daptar {canDo} na henteu disimpen. Pariksa sambungan anjeun teras cobian deui.",
     "coursePlanSavedCanDoListNotSaved": "Rencana kursus disimpen, tapi daptar {canDo} na henteu. Pariksa sambungan anjeun teras cobian deui.",
-    "protectedRefusedSetBy": "{refusal} Disetel ku {teacher}."
+    "protectedRefusedSetBy": "{refusal} Disetel ku {teacher}.",
+    "translationOffInMedium": "Tarjamahan dipareuman dina {level}.",
+    "writingHelpOffInMedium": "Bantuan nulis dipareuman dina {level}."
 }

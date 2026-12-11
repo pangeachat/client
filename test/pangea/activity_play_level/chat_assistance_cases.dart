@@ -108,23 +108,38 @@ void defineChatAssistanceTests({
       setUp(() => igcRequests = []);
 
       if (ring) {
-        testWidgets('the composer ${assisted ? 'has' : 'has no'} ring', (
-          tester,
-        ) async {
-          await withNetwork(() async {
-            await h.mountSession(tester, level);
+        testWidgets(
+          'the composer ${assisted
+              ? 'has'
+              : playedByCall
+              ? 'has no'
+              : 'has a disabled'} ring',
+          (tester) async {
+            await withNetwork(() async {
+              await h.mountSession(tester, level);
 
-            expect(
-              find.byType(PangeaChatInputRow),
-              playedByCall ? findsNothing : findsOneWidget,
-            );
-            expect(
-              find.byType(StartIGCButton),
-              assisted ? findsOneWidget : findsNothing,
-            );
-            await leave(tester);
-          });
-        });
+              expect(
+                find.byType(PangeaChatInputRow),
+                playedByCall ? findsNothing : findsOneWidget,
+              );
+              // Medium shows the ring disabled; Hard has no composer.
+              expect(
+                find.byType(StartIGCButton),
+                playedByCall ? findsNothing : findsOneWidget,
+              );
+              if (!assisted && !playedByCall) {
+                expect(
+                  find.ancestor(
+                    of: find.byType(StartIGCButton),
+                    matching: find.byType(AbsorbPointer),
+                  ),
+                  findsWidgets,
+                );
+              }
+              await leave(tester);
+            });
+          },
+        );
       }
 
       if (!send) {

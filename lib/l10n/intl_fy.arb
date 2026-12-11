@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "It kursusplan is net feroare. Kontrolearje jo ferbining en besykje it opnij.",
     "courseCanDoListNotSaved": "Jo kursus is oanmakke, mar de {canDo}-list is net opslein. Kontrolearje jo ferbining en besykje it opnij.",
     "coursePlanSavedCanDoListNotSaved": "It kursusplan is opslein, mar de {canDo}-list net. Kontrolearje dyn ferbining en besykje it opnij.",
-    "protectedRefusedSetBy": "{refusal} Ynstelld troch {teacher}."
+    "protectedRefusedSetBy": "{refusal} Ynstelld troch {teacher}.",
+    "translationOffInMedium": "Oersetting is út yn {level}.",
+    "writingHelpOffInMedium": "Skriuwhelp is út yn {level}."
 }

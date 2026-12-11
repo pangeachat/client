@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "Курс жоспары өзгертілмеді. Байланысыңызды тексеріп, қайталап көріңіз.",
     "courseCanDoListNotSaved": "Курсыңыз жасалды, бірақ оның {canDo} тізімі сақталмады. Байланысыңызды тексеріп, қайталап көріңіз.",
     "coursePlanSavedCanDoListNotSaved": "Курс жоспары сақталды, бірақ оның {canDo} тізімі сақталмады. Байланысыңызды тексеріп, қайталап көріңіз.",
-    "protectedRefusedSetBy": "{refusal} {teacher} орнатқан."
+    "protectedRefusedSetBy": "{refusal} {teacher} орнатқан.",
+    "translationOffInMedium": "{level} деңгейінде аударма өшірулі.",
+    "writingHelpOffInMedium": "{level} деңгейінде жазуға көмек өшірулі."
 }

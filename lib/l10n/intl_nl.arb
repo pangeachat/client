@@ -10084,5 +10084,7 @@
     "coursePlanNotChanged": "Het cursusplan is niet gewijzigd. Controleer je verbinding en probeer het opnieuw.",
     "courseCanDoListNotSaved": "Je cursus is aangemaakt, maar de {canDo}-lijst is niet opgeslagen. Controleer je verbinding en probeer het opnieuw.",
     "coursePlanSavedCanDoListNotSaved": "Het cursusplan is opgeslagen, maar de {canDo}-lijst niet. Controleer je verbinding en probeer het opnieuw.",
-    "protectedRefusedSetBy": "{refusal} Ingesteld door {teacher}."
+    "protectedRefusedSetBy": "{refusal} Ingesteld door {teacher}.",
+    "translationOffInMedium": "Vertaling is uitgeschakeld in {level}.",
+    "writingHelpOffInMedium": "Schrijfhulp is uitgeschakeld in {level}."
 }

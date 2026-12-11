@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "Consilium cursus non mutatum est. Coniunctionem tuam inspice et iterum conare.",
     "courseCanDoListNotSaved": "Cursus tuus creatus est, sed index {canDo} eius non servatus est. Coniunctionem tuam inspice et iterum conare.",
     "coursePlanSavedCanDoListNotSaved": "Consilium studiorum servatum est, sed index {canDo} non est. Coniunctionem tuam inspice et iterum conare.",
-    "protectedRefusedSetBy": "{refusal} Positum ab {teacher}."
+    "protectedRefusedSetBy": "{refusal} Positum ab {teacher}.",
+    "translationOffInMedium": "Interpretatio in {level} abest.",
+    "writingHelpOffInMedium": "Auxilium scribendi in {level} abest."
 }

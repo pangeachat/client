@@ -10084,5 +10084,7 @@
     "coursePlanNotChanged": "План курсу не змінено. Перевірте з’єднання та спробуйте ще раз.",
     "courseCanDoListNotSaved": "Ваш курс створено, але список {canDo} не збережено. Перевірте з’єднання та спробуйте ще раз.",
     "coursePlanSavedCanDoListNotSaved": "План курсу збережено, але список {canDo} – ні. Перевірте з’єднання та спробуйте ще раз.",
-    "protectedRefusedSetBy": "{refusal} Встановлено {teacher}."
+    "protectedRefusedSetBy": "{refusal} Встановлено {teacher}.",
+    "translationOffInMedium": "Переклад вимкнено на рівні {level}.",
+    "writingHelpOffInMedium": "Допомогу з письмом вимкнено на рівні {level}."
 }

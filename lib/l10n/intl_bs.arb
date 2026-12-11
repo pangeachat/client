@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "Plan kursa nije promijenjen. Provjerite svoju vezu i pokušajte ponovo.",
     "courseCanDoListNotSaved": "Vaš kurs je kreiran, ali njegova lista {canDo} nije sačuvana. Provjerite vezu i pokušajte ponovo.",
     "coursePlanSavedCanDoListNotSaved": "Plan kursa je sačuvan, ali njegova lista {canDo} nije. Provjerite vezu i pokušajte ponovo.",
-    "protectedRefusedSetBy": "{refusal} Postavio/la {teacher}."
+    "protectedRefusedSetBy": "{refusal} Postavio/la {teacher}.",
+    "translationOffInMedium": "Prevođenje je isključeno u {level}.",
+    "writingHelpOffInMedium": "Pomoć pri pisanju je isključena u {level}."
 }

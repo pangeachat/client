@@ -10575,5 +10575,7 @@
     "coursePlanNotChanged": "Plán kurzu nebyl změněn. Zkontrolujte připojení a zkuste to znovu.",
     "courseCanDoListNotSaved": "Váš kurz byl vytvořen, ale jeho seznam {canDo} nebyl uložen. Zkontrolujte připojení a zkuste to znovu.",
     "coursePlanSavedCanDoListNotSaved": "Plán kurzu byl uložen, ale jeho seznam {canDo} nebyl. Zkontrolujte připojení a zkuste to znovu.",
-    "protectedRefusedSetBy": "{refusal} Nastavil {teacher}."
+    "protectedRefusedSetBy": "{refusal} Nastavil {teacher}.",
+    "translationOffInMedium": "Překlad je v {level} vypnutý.",
+    "writingHelpOffInMedium": "Nápověda k psaní je v {level} vypnutá."
 }

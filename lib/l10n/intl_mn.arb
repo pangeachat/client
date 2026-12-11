@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "Хичээлийн төлөвлөгөө өөрчлөгдөөгүй байна. Холболтоо шалгаад дахин оролдоно уу.",
     "courseCanDoListNotSaved": "Таны хичээл үүсгэгдсэн боловч түүний {canDo} жагсаалт хадгалагдаагүй байна. Холболтоо шалгаад дахин оролдоно уу.",
     "coursePlanSavedCanDoListNotSaved": "Сургалтын төлөвлөгөө хадгалагдсан боловч түүний {canDo} жагсаалт хадгалагдаагүй байна. Холболтоо шалгаад дахин оролдоно уу.",
-    "protectedRefusedSetBy": "{refusal} {teacher} тохируулсан."
+    "protectedRefusedSetBy": "{refusal} {teacher} тохируулсан.",
+    "translationOffInMedium": "{level} түвшинд орчуулга идэвхгүй байна.",
+    "writingHelpOffInMedium": "{level} түвшинд бичихэд туслах идэвхгүй байна."
 }

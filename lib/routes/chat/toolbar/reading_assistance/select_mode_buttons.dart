@@ -11,6 +11,7 @@ import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/features/dosage/dosage_shared_player_tracker.dart';
 import 'package:fluffychat/features/instructions/instructions_enum.dart';
@@ -434,6 +435,23 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
     }
   }
 
+  /// A translate button disabled by the session's level (Medium) says only
+  /// that: the language fixes [modeDisabled] offers would not turn it on.
+  void _translationOffByLevel() {
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBarAnnounced(
+      SnackBar(
+        content: Text(
+          L10n.of(
+            context,
+          ).translationOffInMedium(PlayLevel.medium.title(L10n.of(context))),
+        ),
+        showCloseIcon: true,
+      ),
+    );
+  }
+
   /// Dismisses the mode-disabled snackbar. With accessible navigation on, a
   /// close removes the snackbar SYNCHRONOUSLY, so closing from [dispose] lands
   /// mid-unmount — the messenger's rebuild throws there and the snackbar is
@@ -750,6 +768,10 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
                               color: theme.toolbarButtonFill,
                               onPressed: enabled
                                   ? () => updateMode(mode)
+                                  : controller.translationOffByLevel &&
+                                        SelectModeController.translationModes
+                                            .contains(mode)
+                                  ? _translationOffByLevel
                                   : modeDisabled,
                               playSound: enabled && mode != SelectMode.audio,
                               // The lip is the fill darkened; a third keeps it

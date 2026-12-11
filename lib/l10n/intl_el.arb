@@ -10956,5 +10956,7 @@
     "coursePlanNotChanged": "Το σχέδιο μαθήματος δεν άλλαξε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
     "courseCanDoListNotSaved": "Το μάθημά σας δημιουργήθηκε, αλλά η λίστα {canDo} δεν αποθηκεύτηκε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
     "coursePlanSavedCanDoListNotSaved": "Το πρόγραμμα μαθημάτων αποθηκεύτηκε, αλλά η λίστα {canDo} όχι. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
-    "protectedRefusedSetBy": "{refusal} Ορίστηκε από {teacher}."
+    "protectedRefusedSetBy": "{refusal} Ορίστηκε από {teacher}.",
+    "translationOffInMedium": "Η μετάφραση είναι απενεργοποιημένη στο {level}.",
+    "writingHelpOffInMedium": "Η βοήθεια γραφής είναι απενεργοποιημένη στο {level}."
 }

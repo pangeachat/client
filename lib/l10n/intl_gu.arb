@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "કોર્સ પ્લાન બદલાયો નથી. તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.",
     "courseCanDoListNotSaved": "તમારો કોર્સ બનાવવામાં આવ્યો હતો, પરંતુ તેની {canDo} સૂચિ સાચવવામાં આવી ન હતી. તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.",
     "coursePlanSavedCanDoListNotSaved": "કોર્સ પ્લાન સેવ થઈ ગયો છે, પરંતુ તેની {canDo} સૂચિ સેવ થઈ નથી. તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.",
-    "protectedRefusedSetBy": "{refusal} {teacher} દ્વારા સેટ કરાયેલ."
+    "protectedRefusedSetBy": "{refusal} {teacher} દ્વારા સેટ કરાયેલ.",
+    "translationOffInMedium": "{level} માં અનુવાદ બંધ છે.",
+    "writingHelpOffInMedium": "{level} માં લેખન સહાય બંધ છે."
 }

@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "Die kursusplan is nie verander nie. Kontroleer jou verbinding en probeer weer.",
     "courseCanDoListNotSaved": "Jou kursus is geskep, maar die {canDo}-lys is nie gestoor nie. Gaan jou verbinding na en probeer weer.",
     "coursePlanSavedCanDoListNotSaved": "Die kursusplan is gestoor, maar die {canDo}-lys is nie. Kontroleer jou verbinding en probeer weer.",
-    "protectedRefusedSetBy": "{refusal} Gestel deur {teacher}."
+    "protectedRefusedSetBy": "{refusal} Gestel deur {teacher}.",
+    "translationOffInMedium": "Vertaling is afgeskakel in {level}.",
+    "writingHelpOffInMedium": "Skryfhulp is afgeskakel in {level}."
 }

@@ -10995,5 +10995,7 @@
     "coursePlanNotChanged": "תוכנית הקורס לא השתנתה. בדוק את החיבור שלך ונסה שוב.",
     "courseCanDoListNotSaved": "הקורס שלך נוצר, אך רשימת ה-{canDo} שלו לא נשמרה. בדוק את החיבור שלך ונסה שוב.",
     "coursePlanSavedCanDoListNotSaved": "תוכנית הקורס נשמרה, אך רשימת ה-{canDo} שלה לא. בדוק את החיבור שלך ונסה שוב.",
-    "protectedRefusedSetBy": "{refusal} נקבע על ידי {teacher}."
+    "protectedRefusedSetBy": "{refusal} נקבע על ידי {teacher}.",
+    "translationOffInMedium": "התרגום כבוי ב{level}.",
+    "writingHelpOffInMedium": "עזרה בכתיבה כבויה ב{level}."
 }

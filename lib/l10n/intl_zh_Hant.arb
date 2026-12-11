@@ -10190,5 +10190,7 @@
     "coursePlanNotChanged": "課程計畫未變更。請檢查您的連線並再試一次。",
     "courseCanDoListNotSaved": "您的課程已建立，但其{canDo}清單未儲存。請檢查您的連線並再試一次。",
     "coursePlanSavedCanDoListNotSaved": "課程計畫已儲存，但其 {canDo} 清單未儲存。請檢查您的連線並重試。",
-    "protectedRefusedSetBy": "{refusal} 由 {teacher} 設定。"
+    "protectedRefusedSetBy": "{refusal} 由 {teacher} 設定。",
+    "translationOffInMedium": "在 {level} 中關閉翻譯。",
+    "writingHelpOffInMedium": "在 {level} 中關閉寫作輔助。"
 }

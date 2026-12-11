@@ -2625,5 +2625,7 @@
     "coursePlanNotChanged": "دەرسلىك پىلانى ئۆزگەرتىلمىدى. ئۇلىنىشىڭىزنى تەكشۈرۈپ قايتا سىناڭ.",
     "courseCanDoListNotSaved": "دەرسلىكىڭىز قۇرۇلدى، ئەمما ئۇنىڭ {canDo} تىزىملىكى ساقلانمىدى. ئۇلىنىشىڭىزنى تەكشۈرۈپ قايتا سىناڭ.",
     "coursePlanSavedCanDoListNotSaved": "دەرس پىلانى ساقلاندى، ئەمما ئۇنىڭ {canDo} تىزىملىكى ساقلانمىدى. ئۇلىنىشىڭىزنى تەكشۈرۈپ قايتا سىناڭ.",
-    "protectedRefusedSetBy": "{refusal} {teacher} تەرىپىدىن تەڭشەلدى."
+    "protectedRefusedSetBy": "{refusal} {teacher} تەرىپىدىن تەڭشەلدى.",
+    "translationOffInMedium": "{level} دەرىجىدە تەرجىمە قىلىش ئېتىپ قويۇلدى.",
+    "writingHelpOffInMedium": "{level} دەرىجىدە يېزىش ياردىمى ئېتىپ قويۇلدى."
 }
