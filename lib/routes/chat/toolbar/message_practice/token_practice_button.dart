@@ -122,9 +122,9 @@ class TokenPracticeButton extends StatelessWidget {
                     const SizedBox(height: 4.0),
                     PracticeButtonBox(
                       height: buttonHeight,
-                      // A finished word's emoji is text, so its box grows
-                      // with the device's text size and the laptop's larger
-                      // message font instead of cutting the emoji off.
+                      // A finished word's emoji is text. On a laptop it is
+                      // taller than a short screen's blank, so its box grows
+                      // instead of cutting the emoji off.
                       growsWithText:
                           practiceMode == MessagePracticeMode.wordEmoji &&
                           (isActivityCompleteOrNullForToken ||

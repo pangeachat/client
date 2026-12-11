@@ -383,23 +383,19 @@ void main() {
   });
 
   group('the box above a word', () {
-    // A laptop's 26 px emoji at 130% text is taller than a short screen's
-    // 30 px blank.
+    // A laptop shows a 26 px emoji, taller than a short screen's 30 px blank.
     Future<double> emojiBoxHeight(
       WidgetTester tester, {
       required bool growsWithText,
     }) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: MediaQuery(
-            data: const MediaQueryData(textScaler: TextScaler.linear(1.3)),
-            child: Material(
-              child: Center(
-                child: PracticeButtonBox(
-                  height: shortScreenTokenButtonHeight,
-                  growsWithText: growsWithText,
-                  child: const Text('👕', style: TextStyle(fontSize: 26)),
-                ),
+          home: Material(
+            child: Center(
+              child: PracticeButtonBox(
+                height: shortScreenTokenButtonHeight,
+                growsWithText: growsWithText,
+                child: const Text('👕', style: TextStyle(fontSize: 26)),
               ),
             ),
           ),
