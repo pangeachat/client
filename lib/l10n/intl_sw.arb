@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-10 11:51:59.840593",
+    "@@last_modified": "2026-12-11 10:56:37.642095",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2625,5 +2625,8 @@
     "coursePlanNotChanged": "Mpango wa kozi haukubadilishwa. Angalia muunganisho wako na ujaribu tena.",
     "courseCanDoListNotSaved": "Kozi yako iliundwa, lakini orodha yake ya {canDo} haikuhifadhiwa. Angalia muunganisho wako na ujaribu tena.",
     "coursePlanSavedCanDoListNotSaved": "Mpango wa kozi umehifadhiwa, lakini orodha yake ya {canDo} haikuhifadhiwa. Angalia muunganisho wako na ujaribu tena.",
-    "protectedRefusedSetBy": "{refusal} Imewekwa na {teacher}."
+    "protectedRefusedSetBy": "{refusal} Imewekwa na {teacher}.",
+    "signedInAs": "Umeingia kama {account}",
+    "notYou": "Si wewe?",
+    "userRole": "Jukumu"
 }

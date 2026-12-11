@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-10 11:51:58.325894",
+    "@@last_modified": "2026-12-11 10:56:36.560358",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2625,5 +2625,8 @@
     "coursePlanNotChanged": "ਕੋਰਸ ਯੋਜਨਾ ਨਹੀਂ ਬਦਲੀ ਗਈ ਸੀ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
     "courseCanDoListNotSaved": "ਤੁਹਾਡਾ ਕੋਰਸ ਬਣਾਇਆ ਗਿਆ ਸੀ, ਪਰ ਇਸਦੀ {canDo} ਸੂਚੀ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤੀ ਗਈ ਸੀ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
     "coursePlanSavedCanDoListNotSaved": "ਕੋਰਸ ਪਲਾਨ ਸੇਵ ਹੋ ਗਿਆ ਸੀ, ਪਰ ਇਸਦੀ {canDo} ਸੂਚੀ ਨਹੀਂ ਹੋਈ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-    "protectedRefusedSetBy": "{refusal} {teacher} ਦੁਆਰਾ ਸੈੱਟ ਕੀਤਾ ਗਿਆ।"
+    "protectedRefusedSetBy": "{refusal} {teacher} ਦੁਆਰਾ ਸੈੱਟ ਕੀਤਾ ਗਿਆ।",
+    "signedInAs": "{account} ਵਜੋਂ ਸਾਈਨ ਇਨ ਕੀਤਾ ਗਿਆ",
+    "notYou": "ਤੁਸੀਂ ਨਹੀਂ?",
+    "userRole": "ਭੂਮਿਕਾ"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-10 11:51:57.094292",
+    "@@last_modified": "2026-12-11 10:56:35.758310",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2625,5 +2625,8 @@
     "coursePlanNotChanged": "Pelan kursus tidak diubah. Semak sambungan anda dan cuba lagi.",
     "courseCanDoListNotSaved": "Kursus anda telah dibuat, tetapi senarai {canDo} tidak disimpan. Semak sambungan anda dan cuba lagi.",
     "coursePlanSavedCanDoListNotSaved": "Pelan kursus telah disimpan, tetapi senarai {canDo} tidak. Semak sambungan anda dan cuba lagi.",
-    "protectedRefusedSetBy": "{refusal} Ditetapkan oleh {teacher}."
+    "protectedRefusedSetBy": "{refusal} Ditetapkan oleh {teacher}.",
+    "signedInAs": "Log masuk sebagai {account}",
+    "notYou": "Bukan anda?",
+    "userRole": "Peranan"
 }
