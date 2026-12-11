@@ -86,16 +86,6 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
                                               controller.session.hintsUsed,
                                         ),
                                   ),
-                                //per-exercise instructions, add switch statement once there are more types
-                                if (exercise
-                                    is VocabMeaningPracticeExerciseModel)
-                                  const InstructionsInlineTooltip(
-                                    instructionsEnum:
-                                        InstructionsEnum.selectMeaning,
-                                    padding: EdgeInsets.symmetric(
-                                      vertical: 8.0,
-                                    ),
-                                  ),
                                 SizedBox(
                                   height: 75.0,
                                   child: Builder(
@@ -303,6 +293,20 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
                                   AnalyticsPracticeExerciseFeedback(
                                     analyticsPracticeExercise: exercise,
                                     selectedChoice: selectedMorphChoice,
+                                  ),
+                                // Per-exercise instructions sit under the
+                                // choices, so the prompt, the example and the
+                                // choices keep their places whether or not a
+                                // tip shows (Will, 2026-12-11). Add a switch
+                                // once there are more types.
+                                if (exercise
+                                    is VocabMeaningPracticeExerciseModel)
+                                  const InstructionsInlineTooltip(
+                                    instructionsEnum:
+                                        InstructionsEnum.selectMeaning,
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 8.0,
+                                    ),
                                   ),
                               ],
                             ),
