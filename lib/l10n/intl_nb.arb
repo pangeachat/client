@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:51:57.746110",
+    "@@last_modified": "2026-12-11 13:05:10.468580",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -1709,8 +1709,6 @@
             }
         }
     },
-    "restricted": "Begrenset",
-    "@restricted": {},
     "updateInstalled": "🎉 Oppdatering {version} installert!",
     "@updateInstalled": {
         "type": "String",
@@ -3303,17 +3301,8 @@
     "introductions": "Introduksjoner",
     "announcements": "Kunngjøringer",
     "activities": "Aktiviteter",
-    "access": "Tilgang",
-    "howSpaceCanBeFound": "Hvordan dette kurset kan finnes",
     "private": "Privat",
-    "cannotBeFoundInSearch": "Kan ikke finnes i søk",
     "public": "Offentlig",
-    "visibleToCommunity": "Synlig for det bredere Pangea Chat-samfunnet via \"Finn et kurs\"",
-    "howSpaceCanBeJoined": "Hvordan dette kurset kan bli med i",
-    "canBeFoundVia": "Kan finnes via:",
-    "canBeFoundViaInvitation": "• invitasjon",
-    "canBeFoundViaCodeOrLink": "• kode eller lenke",
-    "canBeFoundViaKnock": "• forespørsel om å bli med og administratorgodkjenning",
     "sendActivities": "Send aktiviteter",
     "directMessage": "Direktemelding",
     "newDirectMessage": "Ny direktemelding",
@@ -3365,7 +3354,6 @@
     "inviteDesc": "Med brukernavn, kode eller lenke",
     "editCourseDesc": "Her kan du redigere kursnavn, beskrivelse, osv.",
     "permissionsDesc": "Sett tillatelser som hvem som kan invitere brukere, sende meldinger, opprette chatter, osv.",
-    "accessDesc": "Du kan gjøre kurset ditt åpent for alle! Eller, gjør kurset ditt privat og sikkert.",
     "deleteDesc": "Bare administratorer kan slette et kurs. Dette er en ødeleggende handling som fjerner alle brukere og sletter alle valgte chatter innen kurset. Vær forsiktig.",
     "whatNow": "Hva nå?",
     "chooseNextActivity": "Velg din neste aktivitet!",
@@ -5816,47 +5804,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6092,10 +6044,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7878,11 +7826,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Som standard er kurs offentlig søkbare og krever administratortillatelse for å bli med. Du kan redigere disse innstillingene når som helst.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Hvilket språk lærer du?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8578,11 +8521,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Tillat andre å søke etter kurset ditt",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Ikke gå glipp av en chat!",
     "enableNotificationsDesc": "Tillat varsler for Pangea Chat og hold kontakten med språkvennene dine!",
     "enableNotifications": "Tillat varsler",
@@ -8675,7 +8613,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Velg ord for å lære mer om dem",
     "requireAnalyticsAccessTitle": "Krever tilgang til analyser for å bli med",
-    "requireAnalyticsAccessDesc": "Deltakere må gi tilgang til sine læringsanalyser for å bli med i dette kurset",
     "analyticsAccessNoticeTitle": "Tilgang til analyser kreves",
     "analyticsAccessNoticeDesc": "Ved å bli med i dette kurset, godtar du å gi administratorer tilgang til dine læringsanalyser.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8683,10 +8620,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10141,5 +10074,16 @@
     "coursePlanNotChanged": "Kursplanen ble ikke endret. Sjekk tilkoblingen din og prøv igjen.",
     "courseCanDoListNotSaved": "Kurset ditt ble opprettet, men {canDo}-listen ble ikke lagret. Sjekk tilkoblingen din og prøv igjen.",
     "coursePlanSavedCanDoListNotSaved": "Kursplanen ble lagret, men {canDo}-listen ble det ikke. Sjekk tilkoblingen din og prøv igjen.",
-    "protectedRefusedSetBy": "{refusal} Angitt av {teacher}."
+    "protectedRefusedSetBy": "{refusal} Angitt av {teacher}.",
+    "whoCanJoin": "Hvem kan bli med?",
+    "approvalRequired": "Godkjenning kreves",
+    "courseAccessCodeNote": "Studenter med din kurskode eller en invitasjon kan bli med med en gang, uansett hva du velger.",
+    "requireAnalyticsAccessSummary": "Elevene deler læringsfremgangen sin med deg når de blir med.",
+    "courseAccessProtected": "Beskyttet",
+    "courseKindPublicDesc": "For globale læringsfellesskap.\nOppført i kurssøk. Alle kan bli med.",
+    "courseKindApprovalRequiredDesc": "For nettskoler med begrenset påmelding.\nOppført i kurssøk. Du godkjenner hvem som blir med.",
+    "courseKindPrivateDesc": "For institusjoner uten åpen påmelding.\nIkke oppført i kurssøk. Du kontrollerer hvem som blir med.",
+    "courseKindProtectedDesc": "For institusjoner med mindreårige.\nIkke oppført i kurssøk. Du kontrollerer hvem som blir med. Studentkontoer administreres av dette kurset.",
+    "courseKindProtectedHow": "Kun en verifisert pedagog kan opprette et beskyttet kurs, fra pedagogens dashbord.",
+    "courseKindProtectedLocked": "Dette kurset er beskyttet. Kurstypen kan kun endres fra pedagogens dashbord."
 }

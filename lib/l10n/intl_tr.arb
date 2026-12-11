@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-10 11:52:00.385401",
+    "@@last_modified": "2026-12-11 13:05:17.434851",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -2413,8 +2413,6 @@
     "@files": {},
     "knockRestricted": "Tıklatma kısıtlı",
     "@knockRestricted": {},
-    "restricted": "Kısıtlı",
-    "@restricted": {},
     "swipeRightToLeftToReply": "Yanıtlamak için sağdan sola kaydır",
     "@swipeRightToLeftToReply": {},
     "alwaysUse24HourFormat": "false",
@@ -3222,17 +3220,8 @@
     "introductions": "Tanıtımlar",
     "announcements": "Duyurular",
     "activities": "Aktiviteler",
-    "access": "Erişim",
-    "howSpaceCanBeFound": "Bu kurs nasıl bulunabilir",
     "private": "Özel",
-    "cannotBeFoundInSearch": "Aramada bulunamaz",
     "public": "Genel",
-    "visibleToCommunity": "\"Bir kurs bul\" aracılığıyla Pangea Chat topluluğuna görünür",
-    "howSpaceCanBeJoined": "Bu kurs nasıl katılabilir",
-    "canBeFoundVia": "Şu yollarla bulunabilir:",
-    "canBeFoundViaInvitation": "• davet",
-    "canBeFoundViaCodeOrLink": "• kod veya bağlantı",
-    "canBeFoundViaKnock": "• katılma isteği ve yönetici onayı",
     "sendActivities": "Aktiviteleri gönder",
     "directMessage": "Özel Mesaj",
     "newDirectMessage": "Yeni özel mesaj",
@@ -3284,7 +3273,6 @@
     "inviteDesc": "Kullanıcı adı, kod veya bağlantı ile",
     "editCourseDesc": "Burada kurs başlığını, açıklamasını vb. düzenleyebilirsiniz.",
     "permissionsDesc": "Kimin kullanıcı davet edebileceği, mesaj gönderebileceği, sohbet oluşturabileceği gibi izinleri ayarlayın.",
-    "accessDesc": "Kursunuzu dünyaya açık hale getirebilirsiniz! Ya da, kursunuzu özel ve güvenli yapabilirsiniz.",
     "deleteDesc": "Sadece yöneticiler kursu silebilir. Bu, tüm kullanıcıları kaldıran ve kurs içindeki tüm seçili sohbetleri silen yıkıcı bir işlemdir. Dikkatli ilerleyin.",
     "whatNow": "Şimdi ne olacak?",
     "chooseNextActivity": "Bir sonraki etkinliğinizi seçin!",
@@ -5878,47 +5866,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6154,10 +6106,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7940,11 +7888,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Varsayılan olarak, kurslar herkese açık olarak aranabilir ve katılmak için yönetici onayı gerektirir. Bu ayarları istediğiniz zaman düzenleyebilirsiniz.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Hangi dili öğreniyorsunuz?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8819,11 +8762,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Diğerlerinin kursunuzu aramasına izin ver",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Sohbeti asla kaçırmayın!",
     "enableNotificationsDesc": "Pangea Sohbeti için bildirimlere izin verin ve dil arkadaşlarınızla bağlantıda kalın!",
     "enableNotifications": "Bildirimlere izin ver",
@@ -8916,7 +8854,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Daha fazla bilgi edinmek için kelimeleri seçin",
     "requireAnalyticsAccessTitle": "Katılmak için analiz erişimi gereklidir",
-    "requireAnalyticsAccessDesc": "Katılımcıların bu kursa katılmak için öğrenme analizlerine erişim izni vermesi gerekmektedir",
     "analyticsAccessNoticeTitle": "Analiz Erişimi Gereklidir",
     "analyticsAccessNoticeDesc": "Bu kursa katılarak, yöneticilere öğrenme analizlerinize erişim izni vermeyi kabul edersiniz.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8924,10 +8861,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10382,5 +10315,16 @@
     "coursePlanNotChanged": "Kurs planı değiştirilemedi. Bağlantınızı kontrol edip tekrar deneyin.",
     "courseCanDoListNotSaved": "Kursunuz oluşturuldu, ancak {canDo} listeniz kaydedilemedi. Bağlantınızı kontrol edin ve tekrar deneyin.",
     "coursePlanSavedCanDoListNotSaved": "Ders planı kaydedildi ancak {canDo} listesi kaydedilemedi. Bağlantınızı kontrol edip tekrar deneyin.",
-    "protectedRefusedSetBy": "{refusal} Ayarlayan: {teacher}."
+    "protectedRefusedSetBy": "{refusal} Ayarlayan: {teacher}.",
+    "whoCanJoin": "Kimler katılabilir?",
+    "approvalRequired": "Onay gerekli",
+    "courseAccessCodeNote": "Kurs kodunuz veya davetiyeniz olan öğrenciler, ne seçerseniz seçin, hemen katılabilirler.",
+    "requireAnalyticsAccessSummary": "Öğrenciler katıldıklarında öğrenme ilerlemelerini sizinle paylaşır.",
+    "courseAccessProtected": "Korumalı",
+    "courseKindPublicDesc": "Genel öğrenme toplulukları için.\nDers aramasında listelenir. Herkes katılabilir.",
+    "courseKindApprovalRequiredDesc": "Kayıtları kontrollü çevrimiçi okullar için.\nDers aramasında listelenir. Kimin katılacağını siz onaylarsınız.",
+    "courseKindPrivateDesc": "Açık kaydı olmayan kurumlar için.\nDers aramasında listelenmez. Kimin katılacağını siz kontrol edersiniz.",
+    "courseKindProtectedDesc": "Küçük yaşta öğrencileri olan kurumlar için.\nDers aramasında listelenmez. Kimin katılacağını siz kontrol edersiniz. Öğrenci hesapları bu kurs tarafından yönetilir.",
+    "courseKindProtectedHow": "Sadece doğrulanmış bir eğitimci, eğitimci panosundan Korumalı bir kurs oluşturabilir.",
+    "courseKindProtectedLocked": "Bu kurs Korumalıdır. Türü sadece eğitimci panosundan değiştirilebilir."
 }

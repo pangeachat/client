@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-10 11:51:53.614203",
+    "@@last_modified": "2026-12-11 13:05:01.161260",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -2413,8 +2413,6 @@
     "@files": {},
     "knockRestricted": "Peta á porta",
     "@knockRestricted": {},
-    "restricted": "Non accesible",
-    "@restricted": {},
     "swipeRightToLeftToReply": "Despraza hacia a esquerda para responder",
     "@swipeRightToLeftToReply": {},
     "alwaysUse24HourFormat": "falso",
@@ -3403,17 +3401,8 @@
     "introductions": "Presentacións",
     "announcements": "Anuncios",
     "activities": "Actividades",
-    "access": "Acceso",
-    "howSpaceCanBeFound": "Como se pode atopar este curso",
     "private": "Privado",
-    "cannotBeFoundInSearch": "Non se pode atopar na busca",
     "public": "Público",
-    "visibleToCommunity": "Visible para a comunidade máis ampla de Pangea Chat a través de \"Atopar un curso\"",
-    "howSpaceCanBeJoined": "Como se pode unirse a este curso",
-    "canBeFoundVia": "Pódese atopar a través de:",
-    "canBeFoundViaInvitation": "• invitación",
-    "canBeFoundViaCodeOrLink": "• código ou enlace",
-    "canBeFoundViaKnock": "• solicitude para unirse e aprobación do administrador",
     "sendActivities": "Enviar actividades",
     "directMessage": "Mensaxe directa",
     "newDirectMessage": "Nova mensaxe directa",
@@ -3465,7 +3454,6 @@
     "inviteDesc": "Por nome de usuario, por código ou ligazón",
     "editCourseDesc": "Aquí podes editar o título do curso, a descrición, etc.",
     "permissionsDesc": "Establece permisos como quen pode invitar usuarios, enviar mensaxes, crear chats, etc.",
-    "accessDesc": "Podes facer que o teu curso sexa aberto ao mundo! Ou, facer que o teu curso sexa privado e seguro.",
     "deleteDesc": "Só os administradores poden eliminar un curso. Esta é unha acción destructiva que elimina a todos os usuarios e elimina todos os chats seleccionados dentro do curso. Procede con precaución.",
     "whatNow": "E agora?",
     "chooseNextActivity": "Elixe a túa próxima actividade!",
@@ -5760,47 +5748,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6036,10 +5988,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7822,11 +7770,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Por defecto, os cursos son buscables públicamente e requiren aprobación do administrador para unirse. Podes editar estas configuracións en calquera momento.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Que idioma estás aprendendo?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8521,11 +8464,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Permitir que outros busquen o teu curso",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "¡Nunca perdas unha charla!",
     "enableNotificationsDesc": "Permite notificacións para Pangea Chat e mantente conectado cos teus compañeiros de idioma!",
     "enableNotifications": "Permitir notificacións",
@@ -8618,7 +8556,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Selecciona palabras para aprender máis sobre elas",
     "requireAnalyticsAccessTitle": "Require acceso á analítica para unirse",
-    "requireAnalyticsAccessDesc": "Os participantes deben conceder acceso á súa analítica de aprendizaxe para unirse a este curso",
     "analyticsAccessNoticeTitle": "Acceso á analítica requirido",
     "analyticsAccessNoticeDesc": "Ao unirte a este curso, aceptas conceder acceso aos administradores á túa analítica de aprendizaxe.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8626,10 +8563,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10084,5 +10017,16 @@
     "coursePlanNotChanged": "O plan do curso non foi modificado. Comproba a túa conexión e téntao de novo.",
     "courseCanDoListNotSaved": "Creouse o teu curso, pero non se gardou a súa lista de {canDo}. Comproba a túa conexión e téntao de novo.",
     "coursePlanSavedCanDoListNotSaved": "Gardouse o plan do curso, pero non a súa lista de {canDo}. Comproba a túa conexión e téntao de novo.",
-    "protectedRefusedSetBy": "{refusal} Establecido por {teacher}."
+    "protectedRefusedSetBy": "{refusal} Establecido por {teacher}.",
+    "whoCanJoin": "Quen pode unirse?",
+    "approvalRequired": "Aprobación requirida",
+    "courseAccessCodeNote": "Os estudantes co teu código de curso ou unha invitación poden unirse de inmediato, elixas o que elixas.",
+    "requireAnalyticsAccessSummary": "Os estudantes comparten o seu progreso de aprendizaxe contigo cando se unen.",
+    "courseAccessProtected": "Protexido",
+    "courseKindPublicDesc": "Para comunidades globais de aprendizaxe.\nListado na busca de cursos. Calquera pode unirse.",
+    "courseKindApprovalRequiredDesc": "Para escolas en liña con inscrición restrinxida.\nListado na busca de cursos. Vostede aproba quen se une.",
+    "courseKindPrivateDesc": "Para institucións sen inscrición aberta.\nNon listado na busca de cursos. Vostede controla quen se une.",
+    "courseKindProtectedDesc": "Para institucións con menores.\nNon listado na busca de cursos. Vostede controla quen se une. As contas dos estudantes son xestionadas por este curso.",
+    "courseKindProtectedHow": "Só un educador verificado pode crear un curso protexido, desde o panel do educador.",
+    "courseKindProtectedLocked": "Este curso está protexido. O seu tipo só se pode cambiar desde o panel do educador."
 }

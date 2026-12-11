@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:51:58.455843",
+    "@@last_modified": "2026-12-11 13:05:12.994780",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -2404,8 +2404,6 @@
             }
         }
     },
-    "restricted": "Restrito",
-    "@restricted": {},
     "knockRestricted": "Bater na porta restrito",
     "@knockRestricted": {},
     "searchMore": "Pesquisar mais...",
@@ -3402,17 +3400,8 @@
     "introductions": "Apresentações",
     "announcements": "Anúncios",
     "activities": "Atividades",
-    "access": "Acesso",
-    "howSpaceCanBeFound": "Como este curso pode ser encontrado",
     "private": "Privado",
-    "cannotBeFoundInSearch": "Não pode ser encontrado na pesquisa",
     "public": "Público",
-    "visibleToCommunity": "Visível para a comunidade mais ampla do Pangea Chat via \"Encontrar um curso\"",
-    "howSpaceCanBeJoined": "Como este curso pode ser ingressado",
-    "canBeFoundVia": "Pode ser encontrado via:",
-    "canBeFoundViaInvitation": "• convite",
-    "canBeFoundViaCodeOrLink": "• código ou link",
-    "canBeFoundViaKnock": "• solicitação para entrar e aprovação do administrador",
     "sendActivities": "Enviar atividades",
     "directMessage": "Mensagem direta",
     "newDirectMessage": "Nova mensagem direta",
@@ -3464,7 +3453,6 @@
     "inviteDesc": "Por nome de usuário, por código ou link",
     "editCourseDesc": "Aqui você pode editar o título do curso, descrição, etc.",
     "permissionsDesc": "Defina permissões como quem pode convidar usuários, enviar mensagens, criar chats, etc.",
-    "accessDesc": "Você pode tornar seu curso aberto ao mundo! Ou, tornar seu curso privado e seguro.",
     "deleteDesc": "Somente administradores podem excluir um curso. Esta é uma ação destrutiva que remove todos os usuários e exclui todos os chats selecionados dentro do curso. Proceda com cautela.",
     "whatNow": "E agora?",
     "chooseNextActivity": "Escolha sua próxima atividade!",
@@ -5771,47 +5759,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6047,10 +5999,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7817,11 +7765,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Por padrão, os cursos são pesquisáveis publicamente e requerem aprovação do administrador para ingressar. Você pode editar essas configurações a qualquer momento.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Qual idioma você está aprendendo?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8521,11 +8464,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Permitir que outros pesquisem seu curso",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Nunca perca um bate-papo!",
     "enableNotificationsDesc": "Permita notificações para o Pangea Chat e mantenha-se conectado com seus amigos de idioma!",
     "enableNotifications": "Permitir notificações",
@@ -8618,7 +8556,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Selecione palavras para aprender mais sobre elas",
     "requireAnalyticsAccessTitle": "Requer acesso à análise para participar",
-    "requireAnalyticsAccessDesc": "Os participantes devem conceder acesso às suas análises de aprendizado para participar deste curso",
     "analyticsAccessNoticeTitle": "Acesso à Análise Necessário",
     "analyticsAccessNoticeDesc": "Ao participar deste curso, você concorda em conceder acesso aos administradores às suas análises de aprendizado.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8626,10 +8563,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10084,5 +10017,16 @@
     "coursePlanNotChanged": "O plano do curso não foi alterado. Verifique sua conexão e tente novamente.",
     "courseCanDoListNotSaved": "Seu curso foi criado, mas sua lista {canDo} não foi salva. Verifique sua conexão e tente novamente.",
     "coursePlanSavedCanDoListNotSaved": "O plano de curso foi salvo, mas sua lista {canDo} não. Verifique sua conexão e tente novamente.",
-    "protectedRefusedSetBy": "{refusal} Definido por {teacher}."
+    "protectedRefusedSetBy": "{refusal} Definido por {teacher}.",
+    "whoCanJoin": "Quem pode entrar?",
+    "approvalRequired": "Aprovação necessária",
+    "courseAccessCodeNote": "Alunos com o código do seu curso ou um convite podem entrar imediatamente, independentemente da sua escolha.",
+    "requireAnalyticsAccessSummary": "Os alunos compartilham o progresso de aprendizado com você quando eles entram.",
+    "courseAccessProtected": "Protegido",
+    "courseKindPublicDesc": "Para comunidades globais de aprendizagem.\nListado na busca por cursos. Qualquer um pode entrar.",
+    "courseKindApprovalRequiredDesc": "Para escolas online com matrícula restrita.\nListado na busca por cursos. Você aprova quem entra.",
+    "courseKindPrivateDesc": "Para instituições sem matrícula aberta.\nNão listado na busca por cursos. Você controla quem entra.",
+    "courseKindProtectedDesc": "Para instituições com menores de idade.\nNão listado na busca por cursos. Você controla quem entra. As contas dos alunos são gerenciadas por este curso.",
+    "courseKindProtectedHow": "Apenas um educador verificado pode criar um curso Protegido, a partir do painel do educador.",
+    "courseKindProtectedLocked": "Este curso é Protegido. Seu tipo só pode ser alterado a partir do painel do educador."
 }

@@ -2401,8 +2401,6 @@
     "@gallery": {},
     "files": "Datnes",
     "@files": {},
-    "restricted": "Ierobežots",
-    "@restricted": {},
     "knockRestricted": "Pieklauvēt ierobežotajiem",
     "@knockRestricted": {},
     "sendCanceled": "Sūtīšana atcelta",
@@ -3393,17 +3391,8 @@
     "introductions": "Ievads",
     "announcements": "Paziņojumi",
     "activities": "Aktivitātes",
-    "access": "Piekļuve",
-    "howSpaceCanBeFound": "Kā šī kursa var atrast",
     "private": "Privāts",
-    "cannotBeFoundInSearch": "Nevar atrast meklēšanā",
     "public": "Publisks",
-    "visibleToCommunity": "Redzams plašākajai Pangea Chat kopienai caur \"Atrodi kursu\"",
-    "howSpaceCanBeJoined": "Kā šis kurss var tikt pievienots",
-    "canBeFoundVia": "Var atrast caur:",
-    "canBeFoundViaInvitation": "• ielūgums",
-    "canBeFoundViaCodeOrLink": "• kods vai saite",
-    "canBeFoundViaKnock": "• pieprasījums pievienoties un administratora apstiprinājums",
     "sendActivities": "Sūtīt aktivitātes",
     "directMessage": "Tiešā ziņa",
     "newDirectMessage": "Jauna tiešā ziņa",
@@ -3444,7 +3433,6 @@
     "inviteDesc": "Ar lietotājvārdu, ar kodu vai saiti",
     "editCourseDesc": "Šeit jūs varat rediģēt kursa nosaukumu, aprakstu utt.",
     "permissionsDesc": "Iestatiet atļaujas, piemēram, kas var uzaicināt lietotājus, sūtīt ziņojumus, veidot čatus utt.",
-    "accessDesc": "Jūs varat padarīt savu kursu atvērtu pasaulei! Vai arī padarīt kursu privātu un drošu.",
     "deleteDesc": "Tikai administratori var dzēst kursu. Šī ir postoša darbība, kas izdzēš visus lietotājus un dzēš visus atlasītos čatus kursā. Esiet uzmanīgs.",
     "whatNow": "Kas tagad?",
     "chooseNextActivity": "Izvēlies nākamo aktivitāti!",
@@ -3506,7 +3494,7 @@
     "playWithAI": "Tagad spēlējiet ar AI",
     "courseStartDesc": "Pangea bots ir gatavs jebkurā laikā!\n\n...bet mācīties ir labāk ar draugiem!",
     "@@locale": "lv",
-    "@@last_modified": "2026-12-10 11:51:56.663063",
+    "@@last_modified": "2026-12-11 13:05:07.954560",
     "accessRequestedTitle": "Pieprasījums piekļūt analītikai",
     "accessRequestedDesc": "Pieprasītāji admin(i): {admin} \n\nAdmini no „{space}” pieprasa iespēju apskatīt jūsu mācību analītiku.\n\nJa jūs piekrītat, viņi varēs apskatīt jūsu:\n    • kopējais vārdu krājums\n    • kopējie gramatikas jēdzieni\n    • kopējās aktivitātes sesijas\n    • konkrētie gramatikas jēdzieni, kas izmantoti pareizi un nepareizi\n\nViņi nevarēs apskatīt jūsu:\n    • ziņojumi čatos ārpus kursa\n    • vārdu krājuma saraksts",
     "adminRequestedAccess": "Administratori ir pieprasījuši skatīt jūsu analītiku.",
@@ -5760,47 +5748,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6036,10 +5988,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7822,11 +7770,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Pēc noklusējuma kursi ir publiski meklējami un prasa administratora apstiprinājumu pievienošanai. Jūs varat rediģēt šos iestatījumus jebkurā laikā.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Kuru valodu tu mācies?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8521,11 +8464,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Atļaut citiem meklēt jūsu kursu",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Nekad nepalaid garām sarunu!",
     "enableNotificationsDesc": "Atļaut paziņojumus par Pangea Chat un palikt saistītam ar saviem valodas draugiem!",
     "enableNotifications": "Atļaut paziņojumus",
@@ -8618,7 +8556,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Izvēlieties vārdus, lai uzzinātu vairāk par tiem",
     "requireAnalyticsAccessTitle": "Nepieciešama analītikas piekļuve, lai pievienotos",
-    "requireAnalyticsAccessDesc": "Dalībniekiem jāpiešķir piekļuve viņu mācību analītikai, lai pievienotos šim kursam",
     "analyticsAccessNoticeTitle": "Nepieciešama analītikas piekļuve",
     "analyticsAccessNoticeDesc": "Pievienojoties šim kursam, jūs piekrītat piešķirt administratoriem piekļuvi jūsu mācību analītikai.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8626,10 +8563,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10084,5 +10017,16 @@
     "coursePlanNotChanged": "Kursa plāns netika mainīts. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
     "courseCanDoListNotSaved": "Jūsu kurss tika izveidots, taču tā {canDo} saraksts netika saglabāts. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
     "coursePlanSavedCanDoListNotSaved": "Kursa plāns tika saglabāts, bet tā {canDo} saraksts netika. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
-    "protectedRefusedSetBy": "{refusal} Iestatījis {teacher}."
+    "protectedRefusedSetBy": "{refusal} Iestatījis {teacher}.",
+    "whoCanJoin": "Kas var pievienoties?",
+    "approvalRequired": "Nepieciešams apstiprinājums",
+    "courseAccessCodeNote": "Studenti ar jūsu kursa kodu vai ielūgumu var pievienoties nekavējoties, neatkarīgi no jūsu izvēles.",
+    "requireAnalyticsAccessSummary": "Studenti kopīgo ar jums savu mācību progresu, kad viņi pievienojas.",
+    "courseAccessProtected": "Aizsargāts",
+    "courseKindPublicDesc": "Globālām mācību kopienām.\nUzskaitīts kursu meklēšanā. Ikviens var pievienoties.",
+    "courseKindApprovalRequiredDesc": "Tiešsaistes skolām ar ierobežotu uzņemšanu.\nUzskaitīts kursu meklēšanā. Jūs apstiprināt, kurš pievienojas.",
+    "courseKindPrivateDesc": "Iestādēm bez atklātas uzņemšanas.\nNav uzskaitīts kursu meklēšanā. Jūs kontrolējat, kurš pievienojas.",
+    "courseKindProtectedDesc": "Iestādēm ar nepilngadīgajiem.\nNav uzskaitīts kursu meklēšanā. Jūs kontrolējat, kurš pievienojas. Studentu kontus pārvalda šis kurss.",
+    "courseKindProtectedHow": "Tikai verificēts pedagogs var izveidot aizsargātu kursu no pedagoga informācijas paneļa.",
+    "courseKindProtectedLocked": "Šis kurss ir aizsargāts. Tā veidu var mainīt tikai no pedagoga informācijas paneļa."
 }

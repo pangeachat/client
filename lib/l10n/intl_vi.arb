@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:52:00.779760",
+    "@@last_modified": "2026-12-11 13:05:18.671045",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -453,8 +453,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "restricted": "Bị hạn chế",
-    "@restricted": {},
     "newSpace": "Không gian mới",
     "@newSpace": {},
     "all": "Tất cả",
@@ -2632,14 +2630,8 @@
     "constructUseCollected": "Được thu thập trong trò chuyện",
     "deleteChatDesc": "Bạn có chắc chắn muốn xóa trò chuyện này không? Nó sẽ bị xóa cho tất cả người tham gia và tất cả tin nhắn trong trò chuyện sẽ không còn khả dụng cho việc thực hành hoặc phân tích học tập.",
     "activities": "Hoạt động",
-    "access": "Truy cập",
     "private": "Riêng tư",
-    "cannotBeFoundInSearch": "Không thể tìm thấy trong tìm kiếm",
     "public": "Công khai",
-    "canBeFoundVia": "Có thể tìm thấy qua:",
-    "canBeFoundViaInvitation": "• lời mời",
-    "canBeFoundViaCodeOrLink": "• mã hoặc liên kết",
-    "canBeFoundViaKnock": "• yêu cầu tham gia và sự chấp thuận của quản trị viên",
     "sendActivities": "Gửi hoạt động",
     "directMessage": "Tin nhắn trực tiếp",
     "newDirectMessage": "Tin nhắn trực tiếp mới",
@@ -2693,35 +2685,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -2846,9 +2814,6 @@
     "deleteSpaceDesc": "Khóa học và bất kỳ cuộc trò chuyện nào đã chọn sẽ bị xóa cho tất cả các thành viên và tất cả các tin nhắn trong cuộc trò chuyện sẽ không còn khả dụng để thực hành hoặc phân tích học tập. Hành động này không thể hoàn tác.",
     "configureSpace": "Cấu hình khóa học",
     "changeTheNameOfTheSpace": "Thay đổi tên của khóa học",
-    "howSpaceCanBeFound": "Khóa học này có thể được tìm thấy như thế nào",
-    "visibleToCommunity": "Hiển thị cho cộng đồng Chat Pangea rộng hơn qua \"Tìm khóa học\"",
-    "howSpaceCanBeJoined": "Khóa học này có thể được tham gia như thế nào",
     "aUserIsKnocking": "Có 1 người dùng đang yêu cầu tham gia khóa học của bạn",
     "usersAreKnocking": "{users} người dùng đang yêu cầu tham gia khóa học của bạn",
     "deleteEmptySpaceDesc": "Khóa học sẽ bị xóa cho tất cả các thành viên. Hành động này không thể hoàn tác.",
@@ -2879,7 +2844,6 @@
     "inviteDesc": "Bằng tên người dùng, mã hoặc liên kết",
     "editCourseDesc": "Tại đây bạn có thể chỉnh sửa tiêu đề, mô tả của khóa học, v.v.",
     "permissionsDesc": "Thiết lập quyền như ai có thể mời người dùng, gửi tin nhắn, tạo cuộc trò chuyện, v.v.",
-    "accessDesc": "Bạn có thể làm cho khóa học của mình mở cho thế giới! Hoặc, làm cho khóa học của bạn riêng tư và an toàn.",
     "deleteDesc": "Chỉ quản trị viên mới có thể xóa khóa học. Đây là hành động phá hủy, sẽ xóa tất cả người dùng và tất cả các cuộc trò chuyện đã chọn trong khóa học. Hãy cẩn thận khi thực hiện.",
     "whatNow": "Bây giờ làm gì?",
     "chooseNextActivity": "Chọn hoạt động tiếp theo của bạn!",
@@ -2996,18 +2960,6 @@
         "placeholders": {}
     },
     "@changeTheNameOfTheSpace": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
         "type": "String",
         "placeholders": {}
     },
@@ -3151,10 +3103,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -4965,11 +4913,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Theo mặc định, các khóa học có thể tìm kiếm công khai và yêu cầu sự chấp thuận của quản trị viên để tham gia. Bạn có thể chỉnh sửa các cài đặt này bất kỳ lúc nào.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Bạn đang học ngôn ngữ nào?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -5844,11 +5787,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Cho phép người khác tìm kiếm khóa học của bạn",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Không bao giờ bỏ lỡ một cuộc trò chuyện!",
     "enableNotificationsDesc": "Cho phép thông báo cho Pangea Chat và giữ kết nối với những người bạn ngôn ngữ của bạn!",
     "enableNotifications": "Cho phép thông báo",
@@ -5941,7 +5879,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Chọn từ để tìm hiểu thêm về chúng",
     "requireAnalyticsAccessTitle": "Cần quyền truy cập phân tích để tham gia",
-    "requireAnalyticsAccessDesc": "Người tham gia phải cấp quyền truy cập vào phân tích học tập của họ để tham gia khóa học này",
     "analyticsAccessNoticeTitle": "Cần quyền truy cập phân tích",
     "analyticsAccessNoticeDesc": "Bằng cách tham gia khóa học này, bạn đồng ý cấp quyền truy cập cho quản trị viên vào phân tích học tập của bạn.",
     "@readingAssistanceTutorialCollectToken": {
@@ -5949,10 +5886,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7403,5 +7336,16 @@
     "coursePlanNotChanged": "Kế hoạch khóa học chưa được thay đổi. Hãy kiểm tra kết nối và thử lại.",
     "courseCanDoListNotSaved": "Khóa học của bạn đã được tạo, nhưng danh sách {canDo} của nó chưa được lưu. Vui lòng kiểm tra kết nối và thử lại.",
     "coursePlanSavedCanDoListNotSaved": "Kế hoạch khóa học đã được lưu, nhưng danh sách {canDo} của nó thì chưa. Vui lòng kiểm tra kết nối và thử lại.",
-    "protectedRefusedSetBy": "{refusal} Đặt bởi {teacher}."
+    "protectedRefusedSetBy": "{refusal} Đặt bởi {teacher}.",
+    "whoCanJoin": "Ai có thể tham gia?",
+    "approvalRequired": "Cần phê duyệt",
+    "courseAccessCodeNote": "Học viên có mã khóa học hoặc lời mời của bạn có thể tham gia ngay lập tức, bất kể bạn chọn cài đặt nào.",
+    "requireAnalyticsAccessSummary": "Học viên chia sẻ tiến độ học tập với bạn khi họ tham gia.",
+    "courseAccessProtected": "Được bảo vệ",
+    "courseKindPublicDesc": "Dành cho các cộng đồng học tập toàn cầu.\nĐược liệt kê trong tìm kiếm khóa học. Bất kỳ ai cũng có thể tham gia.",
+    "courseKindApprovalRequiredDesc": "Dành cho các trường học trực tuyến có tuyển sinh giới hạn.\nĐược liệt kê trong tìm kiếm khóa học. Bạn phê duyệt người tham gia.",
+    "courseKindPrivateDesc": "Dành cho các tổ chức không có tuyển sinh mở.\nKhông được liệt kê trong tìm kiếm khóa học. Bạn kiểm soát người tham gia.",
+    "courseKindProtectedDesc": "Dành cho các tổ chức có trẻ vị thành niên.\nKhông được liệt kê trong tìm kiếm khóa học. Bạn kiểm soát người tham gia. Tài khoản học viên được quản lý bởi khóa học này.",
+    "courseKindProtectedHow": "Chỉ một nhà giáo dục đã được xác minh mới có thể tạo khóa học Được bảo vệ, từ bảng điều khiển của nhà giáo dục.",
+    "courseKindProtectedLocked": "Khóa học này được Bảo vệ. Loại khóa học chỉ có thể được thay đổi từ bảng điều khiển của nhà giáo dục."
 }

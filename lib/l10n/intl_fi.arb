@@ -2491,8 +2491,6 @@
         "type": "String",
         "count": {}
     },
-    "restricted": "Rajoitettu",
-    "@restricted": {},
     "knockRestricted": "Koputus rajoitettu",
     "@knockRestricted": {},
     "goToSpace": "Siirry tilaan: {space}",
@@ -3381,17 +3379,8 @@
     "introductions": "Esittelyt",
     "announcements": "Ilmoitukset",
     "activities": "Toiminnot",
-    "access": "Pääsy",
-    "howSpaceCanBeFound": "Kuinka tämä kurssi löytyy",
     "private": "Yksityinen",
-    "cannotBeFoundInSearch": "Ei löydy haussa",
     "public": "Julkinen",
-    "visibleToCommunity": "Näkyvissä laajemman Pangea Chat -yhteisön kautta \"Löydä kurssi\"",
-    "howSpaceCanBeJoined": "Kuinka tähän kurssiin voi liittyä",
-    "canBeFoundVia": "Löydettävissä kautta:",
-    "canBeFoundViaInvitation": "• kutsu",
-    "canBeFoundViaCodeOrLink": "• koodi tai linkki",
-    "canBeFoundViaKnock": "• pyytää liittymistä ja ylläpidon hyväksyntä",
     "sendActivities": "Lähetä aktiviteetteja",
     "directMessage": "Yksityisviesti",
     "newDirectMessage": "Uusi yksityisviesti",
@@ -3443,7 +3432,6 @@
     "inviteDesc": "Kutsulla käyttäjänimellä, koodilla tai linkillä",
     "editCourseDesc": "Täällä voit muokata kurssin otsikkoa, kuvausta jne.",
     "permissionsDesc": "Aseta oikeudet, kuten kuka voi kutsua käyttäjiä, lähettää viestejä, luoda keskusteluja jne.",
-    "accessDesc": "Voit tehdä kurssistasi avoimen maailmalle! Tai tehdä siitä yksityisen ja turvallisen.",
     "deleteDesc": "Vain ylläpitäjät voivat poistaa kurssin. Tämä on tuhoava toimenpide, joka poistaa kaikki käyttäjät ja poistaa kaikki valitut keskustelut kurssin sisällä. Toimi varoen.",
     "whatNow": "Mitä nyt?",
     "chooseNextActivity": "Valitse seuraava toimintosi!",
@@ -3505,7 +3493,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-10 11:51:53.174633",
+    "@@last_modified": "2026-12-11 13:05:00.631606",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -5748,47 +5736,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6024,10 +5976,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7810,11 +7758,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Oletusarvoisesti kurssit ovat julkisesti haettavissa ja vaativat ylläpitäjän hyväksynnän liittymiseen. Voit muokata näitä asetuksia milloin tahansa.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Mitä kieltä opit?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8558,11 +8501,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Salli muiden etsiä kurssiasi",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Älä koskaan jää ilman keskustelua!",
     "enableNotificationsDesc": "Salli ilmoitukset Pangea Chatista ja pysy yhteydessä kielikavereihisi!",
     "enableNotifications": "Salli ilmoitukset",
@@ -8655,7 +8593,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Valitse sanoja oppiaksesi niistä lisää",
     "requireAnalyticsAccessTitle": "Vaadi analytiikkapääsy liittymiseen",
-    "requireAnalyticsAccessDesc": "Osallistujien on myönnettävä pääsy oppimisanalyyseihinsa liittyäkseen tähän kurssiin",
     "analyticsAccessNoticeTitle": "Analytiikkapääsy vaaditaan",
     "analyticsAccessNoticeDesc": "Liittymällä tähän kurssiin hyväksyt, että ylläpitäjät saavat pääsyn oppimisanalyyseihisi.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8663,10 +8600,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10121,5 +10054,16 @@
     "coursePlanNotChanged": "Kurssisuunnitelmaa ei muutettu. Tarkista yhteytesi ja yritä uudelleen.",
     "courseCanDoListNotSaved": "Kurssisi luotiin, mutta sen {canDo}-luetteloa ei tallennettu. Tarkista yhteytesi ja yritä uudelleen.",
     "coursePlanSavedCanDoListNotSaved": "Kurssisuunnitelma tallennettiin, mutta sen {canDo} -lista ei. Tarkista yhteytesi ja yritä uudelleen.",
-    "protectedRefusedSetBy": "{refusal} Asettanut {teacher}."
+    "protectedRefusedSetBy": "{refusal} Asettanut {teacher}.",
+    "whoCanJoin": "Kuka voi liittyä?",
+    "approvalRequired": "Hyväksyntä vaaditaan",
+    "courseAccessCodeNote": "Opiskelijat, joilla on kurssikoodisi tai kutsu, voivat liittyä heti, riippumatta valinnastasi.",
+    "requireAnalyticsAccessSummary": "Oppilaat jakavat oppimisen edistymisensä kanssasi liittyessään.",
+    "courseAccessProtected": "Suojattu",
+    "courseKindPublicDesc": "Globaaleille oppimisyhteisöille.\nNäkyy kurssihaussa. Kuka tahansa voi liittyä.",
+    "courseKindApprovalRequiredDesc": "Verkkokouluille, joissa on valvottu ilmoittautuminen.\nNäkyy kurssihaussa. Sinä hyväksyt liittyjät.",
+    "courseKindPrivateDesc": "Oppilaitoksille, joissa ei ole avointa ilmoittautumista.\nEi näy kurssihaussa. Sinä hallitset liittyjiä.",
+    "courseKindProtectedDesc": "Oppilaitoksille, joissa on alaikäisiä.\nEi näy kurssihaussa. Sinä hallitset liittyjiä. Tämän kurssin opiskelijatilit ovat kurssin hallinnassa.",
+    "courseKindProtectedHow": "Vain vahvistettu opettaja voi luoda suojatun kurssin opettajan hallintapaneelista.",
+    "courseKindProtectedLocked": "Tämä kurssi on suojattu. Sen tyyppiä voi muuttaa vain opettajan hallintapaneelista."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-10 11:51:52.916350",
+    "@@last_modified": "2026-12-11 13:05:00.297685",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -2409,8 +2409,6 @@
     "@searchMore": {},
     "knockRestricted": "Koputa piiratud ligipääsuga jututoa uksele",
     "@knockRestricted": {},
-    "restricted": "Piiratud",
-    "@restricted": {},
     "gallery": "Galerii",
     "@gallery": {},
     "files": "Failid",
@@ -3413,17 +3411,8 @@
     "introductions": "Tutvustused",
     "announcements": "Teated",
     "activities": "Tegevused",
-    "access": "Juhtimine",
-    "howSpaceCanBeFound": "Kuidas seda ruumi leida",
     "private": "Privaatne",
-    "cannotBeFoundInSearch": "Ei leia otsingus",
     "public": "Avalik",
-    "visibleToCommunity": "Nähtav laiemale Pangea Chat kogukonnale \"Leia oma inimesed\" kaudu",
-    "howSpaceCanBeJoined": "Kuidas seda ruumi saab liituda",
-    "canBeFoundVia": "Leida saab läbi:",
-    "canBeFoundViaInvitation": "• kutse",
-    "canBeFoundViaCodeOrLink": "• kood või link",
-    "canBeFoundViaKnock": "• taotlus liitumiseks ja administraatori nõusolek",
     "sendActivities": "Saada tegevusi",
     "directMessage": "Otse sõnum",
     "newDirectMessage": "Uus otse sõnum",
@@ -5681,47 +5670,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -5870,7 +5823,6 @@
     "inviteDesc": "Kasutajanime, koodi või lingi kaudu",
     "editCourseDesc": "Siin saate redigeerida kursuse pealkirja, kirjelduid jne.",
     "permissionsDesc": "Seadke õigused, näiteks kes saab kutsuda kasutajaid, saata sõnumeid, luua vestlusi jne.",
-    "accessDesc": "Saate teha oma kursuse avatud maailmale! Või muuda oma kursus privaatseks ja turvaliseks.",
     "deleteDesc": "Ainult administraatorid saavad kursust kustutada. See on hävitav tegevus, mis eemaldab kõik kasutajad ja kustutab kõik valitud vestlused kursuse sees. Olge ettevaatlik.",
     "whatNow": "Mis nüüd?",
     "chooseNextActivity": "Valige oma järgmine tegevus!",
@@ -6047,10 +5999,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7833,11 +7781,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Vaikimisi on kursused avalikult otsitavad ja liitumiseks on vajalik administraatori heakskiit. Sa saad neid seadeid igal ajal muuta.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Millist keelt sa õpid?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8518,11 +8461,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Luba teistel otsida sinu kursust",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Ära jäta vestlust vahele!",
     "enableNotificationsDesc": "Luba teavitused Pangea Chati jaoks ja püsige ühenduses oma keelekaaslastega!",
     "enableNotifications": "Luba teavitused",
@@ -8615,7 +8553,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Vali sõnad, et neist rohkem teada saada",
     "requireAnalyticsAccessTitle": "Nõua analüütika juurdepääsu liitumiseks",
-    "requireAnalyticsAccessDesc": "Osalejad peavad andma juurdepääsu oma õpikogemuse analüütikale, et liituda selle kursusega",
     "analyticsAccessNoticeTitle": "Nõutav analüütika juurdepääs",
     "analyticsAccessNoticeDesc": "Liitudes selle kursusega, nõustute andma administraatoritele juurdepääsu oma õpikogemuse analüütikale.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8623,10 +8560,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10081,5 +10014,16 @@
     "coursePlanNotChanged": "Kursuse plaani ei muudetud. Kontrolli oma ühendust ja proovi uuesti.",
     "courseCanDoListNotSaved": "Sinu kursus loodi, kuid selle {canDo} loendit ei salvestatud. Kontrolli oma ühendust ja proovi uuesti.",
     "coursePlanSavedCanDoListNotSaved": "Kursuseplaan salvestati, kuid selle {canDo} loendit mitte. Kontrolli oma ühendust ja proovi uuesti.",
-    "protectedRefusedSetBy": "{refusal} määranud {teacher}."
+    "protectedRefusedSetBy": "{refusal} määranud {teacher}.",
+    "whoCanJoin": "Kes saab liituda?",
+    "approvalRequired": "Vajalik on heakskiit",
+    "courseAccessCodeNote": "Õpilased, kellel on teie kursuse kood või kutse, saavad kohe liituda, olenemata teie valikust.",
+    "requireAnalyticsAccessSummary": "Õpilased jagavad sinuga oma õppimise edenemist, kui nad liituvad.",
+    "courseAccessProtected": "Kaitstud",
+    "courseKindPublicDesc": "Ülemaailmsetele õppekogukondadele.\nKuvatakse kursuste otsingus. Igaüks saab liituda.",
+    "courseKindApprovalRequiredDesc": "Interneti-koolidele, kus on piiratud registreerimine.\nKuvatakse kursuste otsingus. Teie kinnitate, kes liitub.",
+    "courseKindPrivateDesc": "Asutustele, kus puudub avatud registreerimine.\nEi kuvata kursuste otsingus. Teie kontrollite, kes liitub.",
+    "courseKindProtectedDesc": "Alaealistega asutustele.\nEi kuvata kursuste otsingus. Teie kontrollite, kes liitub. Õpilaskontosid haldab see kursus.",
+    "courseKindProtectedHow": "Ainult kinnitatud õpetaja saab õpetaja armatuurlaualt luua kaitstud kursuse.",
+    "courseKindProtectedLocked": "See kursus on kaitstud. Selle tüüpi saab muuta ainult õpetaja armatuurlaualt."
 }

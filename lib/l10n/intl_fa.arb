@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:51:52.986257",
+    "@@last_modified": "2026-12-11 13:05:00.017837",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -2464,8 +2464,6 @@
         "type": "String",
         "count": {}
     },
-    "restricted": "محدودشده",
-    "@restricted": {},
     "knockRestricted": "در زدن محدود",
     "@knockRestricted": {},
     "goToSpace": "رفتن به فضا: {space}",
@@ -3311,17 +3309,8 @@
     "introductions": "معرفی‌ها",
     "announcements": "اعلامیه‌ها",
     "activities": "فعالیت‌ها",
-    "access": "دسترسی",
-    "howSpaceCanBeFound": "چگونه این دوره قابل پیدا کردن است",
     "private": "خصوصی",
-    "cannotBeFoundInSearch": "در جستجو قابل پیدا کردن نیست",
     "public": "عمومی",
-    "visibleToCommunity": "قابل مشاهده برای جامعه گسترده‌تر چت پنگئا از طریق \"پیدا کردن دوره\"",
-    "howSpaceCanBeJoined": "چگونه می‌توان به این دوره پیوست",
-    "canBeFoundVia": "می‌تواند از طریق:",
-    "canBeFoundViaInvitation": "• دعوت‌نامه",
-    "canBeFoundViaCodeOrLink": "• کد یا لینک",
-    "canBeFoundViaKnock": "• درخواست پیوستن و تایید مدیر",
     "sendActivities": "ارسال فعالیت‌ها",
     "directMessage": "پیام مستقیم",
     "newDirectMessage": "پیام مستقیم جدید",
@@ -3373,7 +3362,6 @@
     "inviteDesc": "با نام کاربری، با کد یا لینک",
     "editCourseDesc": "در اینجا می‌توانید عنوان، توضیحات و موارد دیگر دوره را ویرایش کنید.",
     "permissionsDesc": "مجوزها را تنظیم کنید، مانند اینکه چه کسی می‌تواند کاربران را دعوت کند، پیام ارسال کند، چت ایجاد کند و غیره.",
-    "accessDesc": "می‌توانید دوره خود را برای جهان باز کنید! یا، دوره خود را خصوصی و امن کنید.",
     "deleteDesc": "فقط مدیران می‌توانند دوره را حذف کنند. این یک اقدام مخرب است که تمام کاربران را حذف می‌کند و تمام چت‌های انتخاب شده درون دوره را حذف می‌کند. با احتیاط اقدام کنید.",
     "whatNow": "حالا چه؟",
     "chooseNextActivity": "انتخاب فعالیت بعدی شما!",
@@ -5673,47 +5661,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -5949,10 +5901,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7735,11 +7683,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "به طور پیش‌فرض، دوره‌ها به صورت عمومی قابل جستجو هستند و برای پیوستن به آن‌ها نیاز به تأیید مدیر دارند. شما می‌توانید این تنظیمات را در هر زمان ویرایش کنید.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "شما در حال یادگیری چه زبانی هستید؟",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8609,11 +8552,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "اجازه دهید دیگران دوره شما را جستجو کنند",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "هرگز یک چت را از دست ندهید!",
     "enableNotificationsDesc": "اجازه دهید اعلان‌ها برای چت Pangea فعال شوند و با دوستان زبان خود در ارتباط باشید!",
     "enableNotifications": "اجازه دهید اعلان‌ها فعال شوند",
@@ -8706,7 +8644,6 @@
     },
     "readingAssistanceTutorialCollectToken": "کلمات را برای یادگیری بیشتر انتخاب کنید",
     "requireAnalyticsAccessTitle": "برای پیوستن به دسترسی به تجزیه و تحلیل نیاز است",
-    "requireAnalyticsAccessDesc": "شرکت‌کنندگان باید دسترسی به تجزیه و تحلیل یادگیری خود را برای پیوستن به این دوره اعطا کنند",
     "analyticsAccessNoticeTitle": "دسترسی به تجزیه و تحلیل مورد نیاز است",
     "analyticsAccessNoticeDesc": "با پیوستن به این دوره، شما موافقت می‌کنید که به مدیران دسترسی به تجزیه و تحلیل یادگیری خود را اعطا کنید.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8714,10 +8651,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10172,5 +10105,16 @@
     "coursePlanNotChanged": "برنامه دوره تغییر نکرد. اتصال خود را بررسی کرده و دوباره تلاش کنید.",
     "courseCanDoListNotSaved": "دوره شما ایجاد شد، اما لیست {canDo} آن ذخیره نشد. اتصال خود را بررسی کرده و دوباره امتحان کنید.",
     "coursePlanSavedCanDoListNotSaved": "برنامه درسی ذخیره شد، اما لیست {canDo} آن ذخیره نشد. اتصال خود را بررسی کنید و دوباره امتحان کنید.",
-    "protectedRefusedSetBy": "{refusal} توسط {teacher} تنظیم شده است."
+    "protectedRefusedSetBy": "{refusal} توسط {teacher} تنظیم شده است.",
+    "whoCanJoin": "چه کسی می‌تواند بپیوندد؟",
+    "approvalRequired": "نیاز به تأیید",
+    "courseAccessCodeNote": "دانش‌آموزانی که کد دوره یا دعوت‌نامه شما را دارند، هر انتخابی که داشته باشید، می‌توانند بلافاصله بپیوندند.",
+    "requireAnalyticsAccessSummary": "دانش‌آموزان هنگام پیوستن، پیشرفت یادگیری خود را با شما به اشتراک می‌گذارند.",
+    "courseAccessProtected": "محافظت‌شده",
+    "courseKindPublicDesc": "برای جوامع جهانی یادگیری.\nدر جستجوی دوره‌ها فهرست می‌شود. هر کسی می‌تواند بپیوندد.",
+    "courseKindApprovalRequiredDesc": "برای مدارس آنلاین با ثبت‌نام محدود.\nدر جستجوی دوره‌ها فهرست می‌شود. شما تأیید می‌کنید چه کسی بپیوندد.",
+    "courseKindPrivateDesc": "برای مؤسسات بدون ثبت‌نام آزاد.\nدر جستجوی دوره‌ها فهرست نمی‌شود. شما کنترل می‌کنید چه کسی بپیوندد.",
+    "courseKindProtectedDesc": "برای مؤسسات دارای افراد زیر سن قانونی.\nدر جستجوی دوره‌ها فهرست نمی‌شود. شما کنترل می‌کنید چه کسی بپیوندد. حساب‌های دانش‌آموزان توسط این دوره مدیریت می‌شوند.",
+    "courseKindProtectedHow": "فقط یک مربی تأیید شده می‌تواند از طریق داشبورد مربی، یک دوره محافظت‌شده ایجاد کند.",
+    "courseKindProtectedLocked": "این دوره محافظت‌شده است. نوع آن فقط از طریق داشبورد مربی قابل تغییر است."
 }

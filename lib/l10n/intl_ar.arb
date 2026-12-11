@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-10 11:51:51.410643",
+    "@@last_modified": "2026-12-11 13:04:56.772254",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -2407,8 +2407,6 @@
     },
     "files": "الملفات",
     "@files": {},
-    "restricted": "مقيد",
-    "@restricted": {},
     "knockRestricted": "قيود النقر",
     "@knockRestricted": {},
     "searchMore": "ابحث أكثر...",
@@ -3219,17 +3217,8 @@
     "introductions": "المقدمات",
     "announcements": "الإعلانات",
     "activities": "الأنشطة",
-    "access": "الوصول",
-    "howSpaceCanBeFound": "كيفية العثور على هذه الدورة",
     "private": "خاص",
-    "cannotBeFoundInSearch": "لا يمكن العثور عليها في البحث",
     "public": "عام",
-    "visibleToCommunity": "مرئية لمجتمع دردشة بانجيا الأوسع عبر \"ابحث عن دورة\"",
-    "howSpaceCanBeJoined": "كيفية الانضمام إلى هذه الدورة",
-    "canBeFoundVia": "يمكن العثور عليها عبر:",
-    "canBeFoundViaInvitation": "• دعوة",
-    "canBeFoundViaCodeOrLink": "• رمز أو رابط",
-    "canBeFoundViaKnock": "• طلب الانضمام وموافقة المسؤول",
     "sendActivities": "إرسال الأنشطة",
     "directMessage": "رسالة مباشرة",
     "newDirectMessage": "رسالة مباشرة جديدة",
@@ -3281,7 +3270,6 @@
     "inviteDesc": "عن طريق اسم المستخدم، أو الرمز، أو الرابط",
     "editCourseDesc": "هنا يمكنك تحرير عنوان الدورة، الوصف، إلخ.",
     "permissionsDesc": "حدد الأذونات مثل من يمكنه دعوة المستخدمين، إرسال الرسائل، إنشاء الدردشات، إلخ.",
-    "accessDesc": "يمكنك جعل دورتك مفتوحة للعالم! أو، جعل دورتك خاصة وآمنة.",
     "deleteDesc": "يمكن للمسؤولين فقط حذف الدورة. هذا إجراء تدميري يزيل جميع المستخدمين ويحذف جميع الدردشات المختارة داخل الدورة. تابع بحذر.",
     "whatNow": "ماذا الآن؟",
     "chooseNextActivity": "اختر نشاطك التالي!",
@@ -5887,47 +5875,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6163,10 +6115,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7949,11 +7897,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "بشكل افتراضي، الدورات قابلة للبحث علنًا وتتطلب موافقة المسؤول للانضمام. يمكنك تعديل هذه الإعدادات في أي وقت.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "ما اللغة التي تتعلمها؟",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8828,11 +8771,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "السماح للآخرين بالبحث عن دورتك",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "لا تفوت أي محادثة!",
     "enableNotificationsDesc": "اسمح بالإشعارات لتطبيق Pangea Chat وابقَ على اتصال مع أصدقائك في اللغة!",
     "enableNotifications": "اسمح بالإشعارات",
@@ -8925,7 +8863,6 @@
     },
     "readingAssistanceTutorialCollectToken": "اختر الكلمات لتتعلم المزيد عنها",
     "requireAnalyticsAccessTitle": "يتطلب الوصول إلى التحليلات للانضمام",
-    "requireAnalyticsAccessDesc": "يجب على المشاركين منح الوصول إلى تحليلات التعلم الخاصة بهم للانضمام إلى هذه الدورة",
     "analyticsAccessNoticeTitle": "يتطلب الوصول إلى التحليلات",
     "analyticsAccessNoticeDesc": "من خلال الانضمام إلى هذه الدورة، فإنك توافق على منح المسؤولين الوصول إلى تحليلات التعلم الخاصة بك.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8933,10 +8870,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10387,5 +10320,16 @@
     "coursePlanNotChanged": "لم يتم تغيير خطة الدورة. تحقق من اتصالك وحاول مرة أخرى.",
     "courseCanDoListNotSaved": "تم إنشاء دورتك التدريبية، ولكن لم يتم حفظ قائمة {canDo} الخاصة بها. تحقق من اتصالك وحاول مرة أخرى.",
     "coursePlanSavedCanDoListNotSaved": "تم حفظ خطة الدورة التدريبية، ولكن لم يتم حفظ قائمة {canDo} الخاصة بها. تحقق من اتصالك وحاول مرة أخرى.",
-    "protectedRefusedSetBy": "{refusal} تم التعيين بواسطة {teacher}."
+    "protectedRefusedSetBy": "{refusal} تم التعيين بواسطة {teacher}.",
+    "whoCanJoin": "من يمكنه الانضمام؟",
+    "approvalRequired": "الموافقة مطلوبة",
+    "courseAccessCodeNote": "يمكن للطلاب الذين لديهم رمز الدورة أو دعوة الانضمام على الفور، بغض النظر عن اختيارك.",
+    "requireAnalyticsAccessSummary": "يشارك الطلاب تقدمهم التعليمي معك عند انضمامهم.",
+    "courseAccessProtected": "محمي",
+    "courseKindPublicDesc": "لمجتمعات التعلم العالمية.\nمدرج في بحث الدورات. يمكن لأي شخص الانضمام.",
+    "courseKindApprovalRequiredDesc": "للمدارس عبر الإنترنت ذات التسجيل المقيد.\nمدرج في بحث الدورات. أنت توافق على من ينضم.",
+    "courseKindPrivateDesc": "للمؤسسات التي ليس لديها تسجيل مفتوح.\nغير مدرج في بحث الدورات. أنت تتحكم في من ينضم.",
+    "courseKindProtectedDesc": "للمؤسسات التي تضم قاصرين.\nغير مدرج في بحث الدورات. أنت تتحكم في من ينضم. تتم إدارة حسابات الطلاب بواسطة هذه الدورة.",
+    "courseKindProtectedHow": "يمكن لمعلم معتمد فقط إنشاء دورة محمية، من لوحة تحكم المعلم.",
+    "courseKindProtectedLocked": "هذه الدورة محمية. لا يمكن تغيير نوعها إلا من لوحة تحكم المعلم."
 }

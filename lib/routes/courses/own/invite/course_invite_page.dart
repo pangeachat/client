@@ -7,7 +7,6 @@ import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/pangea_colors.dart';
-import 'package:fluffychat/features/analytics_access/course_settings_extension.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/course_plans/courses/can_do_list_not_saved_exception.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_builder.dart';
@@ -15,9 +14,7 @@ import 'package:fluffychat/features/course_plans/courses/course_plan_client_exte
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/navigation/token_params/room_subpage_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
-import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
@@ -134,97 +131,6 @@ class CourseInvitePageController extends State<CourseInvitePage>
       await course.writeNewCanDoList(widget.courseId);
     }
     return spaceId;
-  }
-
-  Future<bool> get _isPublic async {
-    final client = Matrix.of(context).client;
-    String spaceId;
-    try {
-      spaceId = await getSpaceId();
-    } catch (e, s) {
-      ErrorHandler.logError(
-        e: e,
-        s: s,
-        data: {"created_course_id": widget.courseId},
-      );
-      return true;
-    }
-    // The page can be gone by the time the creation resolves; its switch will
-    // never render, so don't spend a directory read on it.
-    if (!mounted) return true;
-
-    try {
-      final visibility = await client.getRoomVisibilityOnDirectory(spaceId);
-      return visibility == Visibility.public;
-    } catch (e, s) {
-      ErrorHandler.logError(e: e, s: s, data: {"space_id": spaceId});
-      return true;
-    }
-  }
-
-  /// The course's require-analytics setting, or null for a Protected course,
-  /// which always shares analytics with its admins (the server forces it on
-  /// and refuses turning it off), so the page offers no switch.
-  Future<bool?> get _requireAnalyticsAccess async {
-    final client = Matrix.of(context).client;
-    String spaceId;
-    try {
-      spaceId = await getSpaceId();
-    } catch (e, s) {
-      ErrorHandler.logError(
-        e: e,
-        s: s,
-        data: {"created_course_id": widget.courseId},
-      );
-      return true;
-    }
-
-    final room = client.getRoomById(spaceId);
-    if (room == null) return true;
-    if (room.isProtectedCourse) return null;
-    return room.requireAnalyticsAccess;
-  }
-
-  Future<void> _setVisibility(bool value) async {
-    final client = Matrix.of(context).client;
-    try {
-      final spaceId = await getSpaceId();
-      await client.setRoomVisibilityOnDirectory(
-        spaceId,
-        visibility: value ? Visibility.public : Visibility.private,
-      );
-    } catch (e, s) {
-      ErrorHandler.logError(
-        e: e,
-        s: s,
-        data: {"created_course_id": widget.courseId, "visibility": value},
-      );
-      rethrow;
-    } finally {
-      if (mounted) setState(() {});
-    }
-  }
-
-  Future<void> _setRequireAnalyticsAccess(bool value) async {
-    final client = Matrix.of(context).client;
-    try {
-      final spaceId = await getSpaceId();
-      final room = client.getRoomById(spaceId);
-      if (room == null) {
-        throw Exception('Room not found');
-      }
-
-      await room.setRequireAnalyticsAccess(value);
-    } catch (e, s) {
-      ErrorHandler.logError(
-        e: e,
-        s: s,
-        data: {"created_course_id": widget.courseId, "visibility": value},
-      );
-      rethrow;
-    } finally {
-      if (mounted) setState(() {});
-    }
   }
 
   @override
@@ -393,82 +299,6 @@ class CourseInvitePageController extends State<CourseInvitePage>
                           style: theme.textTheme.titleMedium,
                         ),
                       ],
-                    ),
-                    Container(
-                      padding: EdgeInsets.symmetric(horizontal: 16.0),
-                      constraints: BoxConstraints(maxWidth: 400.0),
-                      child: Column(
-                        spacing: 8.0,
-                        children: [
-                          Row(
-                            spacing: 8.0,
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Flexible(
-                                child: Text(
-                                  L10n.of(context).visibilityToggleTitle,
-                                  style: theme.textTheme.bodyMedium,
-                                  textAlign: TextAlign.center,
-                                ),
-                              ),
-                              FutureBuilder(
-                                future: _isPublic,
-                                builder: (context, snapshot) {
-                                  final value = snapshot.data ?? true;
-                                  return Switch(
-                                    value: value,
-                                    onChanged: (v) => showFutureLoadingDialog(
-                                      context: context,
-                                      future: () => _setVisibility(v),
-                                    ),
-                                    activeThumbColor: Theme.of(
-                                      context,
-                                    ).pangea.successFixedDim,
-                                  );
-                                },
-                              ),
-                            ],
-                          ),
-                          FutureBuilder(
-                            future: _requireAnalyticsAccess,
-                            builder: (context, snapshot) {
-                              // Shown only once the setting is known: a
-                              // Protected course (null) never flashes it.
-                              final value = snapshot.data;
-                              if (value == null) {
-                                return const SizedBox.shrink();
-                              }
-                              return Row(
-                                spacing: 8.0,
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Flexible(
-                                    child: Text(
-                                      L10n.of(
-                                        context,
-                                      ).requireAnalyticsAccessTitle,
-                                      style: theme.textTheme.bodyMedium,
-                                      textAlign: TextAlign.center,
-                                    ),
-                                  ),
-                                  Switch(
-                                    value: value,
-                                    onChanged: (v) => showFutureLoadingDialog(
-                                      context: context,
-                                      future: () =>
-                                          _setRequireAnalyticsAccess(v),
-                                    ),
-                                    activeThumbColor: Theme.of(
-                                      context,
-                                    ).pangea.successFixedDim,
-                                  ),
-                                ],
-                              );
-                            },
-                          ),
-                        ],
-                      ),
                     ),
                   ],
                 ),
