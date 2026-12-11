@@ -7409,5 +7409,7 @@
     "userRole": "Vai trò",
     "playLevelEasyTileLine": "Hỗ trợ đầy đủ",
     "playLevelMediumTileLine": "Hỗ trợ từ",
-    "playLevelHardTileLine": "Cuộc gọi thoại"
+    "playLevelHardTileLine": "Cuộc gọi thoại",
+    "moderationRefusedName": "Bộ lọc tự động không cho phép tên này. Vui lòng chọn tên khác. Nếu bạn cho rằng đây là lỗi, hãy báo cho giáo viên của bạn.",
+    "moderationRefusedUsername": "Bộ lọc tự động không cho phép tên người dùng này. Vui lòng chọn tên người dùng khác. Nếu bạn cho rằng đây là lỗi, hãy báo cho giáo viên của bạn."
 }

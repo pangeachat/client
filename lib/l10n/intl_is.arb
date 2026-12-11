@@ -2631,5 +2631,7 @@
     "userRole": "Hlutverk",
     "playLevelEasyTileLine": "Full hjálp",
     "playLevelMediumTileLine": "Orðahjálp",
-    "playLevelHardTileLine": "Raddhringing"
+    "playLevelHardTileLine": "Raddhringing",
+    "moderationRefusedName": "Sjálfvirk sía leyfir ekki þetta nafn. Vinsamlegast veldu annað nafn. Ef þú telur þetta vera mistök, segðu kennaranum þínum frá því.",
+    "moderationRefusedUsername": "Sjálfvirk sía leyfir ekki þetta notandanafn. Vinsamlegast veldu annað notandanafn. Ef þú telur þetta vera mistök, segðu kennaranum þínum frá því."
 }

@@ -2631,5 +2631,7 @@
     "userRole": "Ipa",
     "playLevelEasyTileLine": "Iranlọwọ ni kikun",
     "playLevelMediumTileLine": "Iranlọwọ ọrọ",
-    "playLevelHardTileLine": "Ipe ohun"
+    "playLevelHardTileLine": "Ipe ohun",
+    "moderationRefusedName": "Àlàyé àṣàyàn kò gbà orúkọ yìí. Jọ̀wọ́, yan orúkọ mìíràn. Tí o bá rò pé àṣìṣe ni, sọ fún olùkọ́ rẹ.",
+    "moderationRefusedUsername": "Àlàyé àṣàyàn kò gbà orúkọ olùmúlò yìí. Jọ̀wọ́, yan orúkọ olùmúlò mìíràn. Tí o bá rò pé àṣìṣe ni, sọ fún olùkọ́ rẹ."
 }

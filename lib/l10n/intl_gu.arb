@@ -2631,5 +2631,7 @@
     "userRole": "ભૂમિકા",
     "playLevelEasyTileLine": "સંપૂર્ણ મદદ",
     "playLevelMediumTileLine": "શબ્દ મદદ",
-    "playLevelHardTileLine": "વૉઇસ કૉલ"
+    "playLevelHardTileLine": "વૉઇસ કૉલ",
+    "moderationRefusedName": "એક સ્વચાલિત ફિલ્ટર આ નામને મંજૂરી આપતું નથી. કૃપા કરીને બીજું નામ પસંદ કરો. જો તમને લાગે કે આ ભૂલ છે, તો તમારા શિક્ષકને જણાવો.",
+    "moderationRefusedUsername": "એક સ્વચાલિત ફિલ્ટર આ યુઝરનેમને મંજૂરી આપતું નથી. કૃપા કરીને બીજું યુઝરનેમ પસંદ કરો. જો તમને લાગે કે આ ભૂલ છે, તો તમારા શિક્ષકને જણાવો."
 }

@@ -10523,5 +10523,7 @@
     "userRole": "Uloga",
     "playLevelEasyTileLine": "Puna pomoć",
     "playLevelMediumTileLine": "Pomoć za riječi",
-    "playLevelHardTileLine": "Glasovni poziv"
+    "playLevelHardTileLine": "Glasovni poziv",
+    "moderationRefusedName": "Automatski filtar ne dopušta ovo ime. Odaberite drugo ime. Ako mislite da je ovo pogreška, recite svom učitelju.",
+    "moderationRefusedUsername": "Automatski filtar ne dopušta ovo korisničko ime. Odaberite drugo korisničko ime. Ako mislite da je ovo pogreška, recite svom učitelju."
 }

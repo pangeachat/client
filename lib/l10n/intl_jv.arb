@@ -2631,5 +2631,7 @@
     "userRole": "Peran",
     "playLevelEasyTileLine": "Bantuan lengkap",
     "playLevelMediumTileLine": "Bantuan tembung",
-    "playLevelHardTileLine": "Telpon swara"
+    "playLevelHardTileLine": "Telpon swara",
+    "moderationRefusedName": "Filter otomatis ora ngidini jeneng iki. Mangga pilih jeneng liyane. Yen sampeyan ngira iki salah, kandhani guru sampeyan.",
+    "moderationRefusedUsername": "Filter otomatis ora ngidini jeneng panganggo iki. Mangga pilih jeneng panganggo liyane. Yen sampeyan ngira iki salah, kandhani guru sampeyan."
 }

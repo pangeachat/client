@@ -10090,5 +10090,7 @@
     "userRole": "Loma",
     "playLevelEasyTileLine": "Pilna palīdzība",
     "playLevelMediumTileLine": "Vārdu palīdzība",
-    "playLevelHardTileLine": "Balss zvans"
+    "playLevelHardTileLine": "Balss zvans",
+    "moderationRefusedName": "Automātiskais filtrs neatļauj šo vārdu. Lūdzu, izvēlieties citu vārdu. Ja uzskatāt, ka tā ir kļūda, pastāstiet savam skolotājam.",
+    "moderationRefusedUsername": "Automātiskais filtrs neatļauj šo lietotājvārdu. Lūdzu, izvēlieties citu lietotājvārdu. Ja uzskatāt, ka tā ir kļūda, pastāstiet savam skolotājam."
 }

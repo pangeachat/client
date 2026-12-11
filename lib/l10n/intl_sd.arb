@@ -2631,5 +2631,7 @@
     "userRole": "ڪردار",
     "playLevelEasyTileLine": "پوري مدد",
     "playLevelMediumTileLine": "لفظ جي مدد",
-    "playLevelHardTileLine": "وائس ڪال"
+    "playLevelHardTileLine": "وائس ڪال",
+    "moderationRefusedName": "هڪ خودڪار فلٽر هن نالي جي اجازت نٿو ڏئي. مهرباني ڪري ٻيو نالو چونڊيو. جيڪڏهن توهان سمجهو ٿا ته اها غلطي آهي، پنهنجي استاد کي ٻڌايو.",
+    "moderationRefusedUsername": "هڪ خودڪار فلٽر هن يوزرنيم جي اجازت نٿو ڏئي. مهرباني ڪري ٻيو يوزرنيم چونڊيو. جيڪڏهن توهان سمجهو ٿا ته اها غلطي آهي، پنهنجي استاد کي ٻڌايو."
 }

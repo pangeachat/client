@@ -2631,5 +2631,7 @@
     "userRole": "Ọrụ",
     "playLevelEasyTileLine": "Enyemaka zuru ezu",
     "playLevelMediumTileLine": "Enyemaka okwu",
-    "playLevelHardTileLine": "Oku olu"
+    "playLevelHardTileLine": "Oku olu",
+    "moderationRefusedName": "Ihe nzacha akpaaka anaghị ekwe aha a. Biko họrọ aha ọzọ. Ọ bụrụ na i chere na nke a bụ mmejọ, gwa onye nkuzi gị.",
+    "moderationRefusedUsername": "Ihe nzacha akpaaka anaghị ekwe aha njirimara a. Biko họrọ aha njirimara ọzọ. Ọ bụrụ na i chere na nke a bụ mmejọ, gwa onye nkuzi gị."
 }

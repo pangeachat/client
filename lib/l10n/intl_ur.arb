@@ -2631,5 +2631,7 @@
     "userRole": "کردار",
     "playLevelEasyTileLine": "مکمل مدد",
     "playLevelMediumTileLine": "لفظی مدد",
-    "playLevelHardTileLine": "صوتی کال"
+    "playLevelHardTileLine": "صوتی کال",
+    "moderationRefusedName": "ایک خودکار فلٹر اس نام کی اجازت نہیں دیتا۔ براہ کرم کوئی دوسرا نام منتخب کریں۔ اگر آپ کو لگتا ہے کہ یہ غلطی ہے تو اپنے استاد کو بتائیں۔",
+    "moderationRefusedUsername": "ایک خودکار فلٹر اس صارف نام کی اجازت نہیں دیتا۔ براہ کرم کوئی دوسرا صارف نام منتخب کریں۔ اگر آپ کو لگتا ہے کہ یہ غلطی ہے تو اپنے استاد کو بتائیں۔"
 }

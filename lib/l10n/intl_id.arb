@@ -10163,5 +10163,7 @@
     "userRole": "Peran",
     "playLevelEasyTileLine": "Bantuan penuh",
     "playLevelMediumTileLine": "Bantuan kata",
-    "playLevelHardTileLine": "Panggilan suara"
+    "playLevelHardTileLine": "Panggilan suara",
+    "moderationRefusedName": "Filter otomatis tidak mengizinkan nama ini. Harap pilih nama lain. Jika Anda merasa ini adalah kesalahan, beritahu guru Anda.",
+    "moderationRefusedUsername": "Filter otomatis tidak mengizinkan nama pengguna ini. Harap pilih nama pengguna lain. Jika Anda merasa ini adalah kesalahan, beritahu guru Anda."
 }

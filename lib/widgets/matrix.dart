@@ -58,6 +58,7 @@ import 'package:fluffychat/routes/chat/calls/call_service.dart';
 import 'package:fluffychat/routes/chat/calls/call_session.dart' as call_ui;
 import 'package:fluffychat/routes/chat/calls/ios_call_screen.dart';
 import 'package:fluffychat/routes/chat/calls/recording_transcription.dart';
+import 'package:fluffychat/routes/chat/calls/transcript_repo.dart';
 import 'package:fluffychat/routes/chat/calls/whole_call_transcriber.dart';
 import 'package:fluffychat/routes/chat/events/utils/pending_reports.dart';
 import 'package:fluffychat/utils/client_manager.dart';
@@ -291,13 +292,29 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
 
   void _fillPeerHalves(Room room, String callKey) {
     if (!Environment.callRecordingTranscript) return;
-    unawaited(
-      WholeCallTranscriber.forCall(
+    Future<void> fill() async {
+      // The transcriber gates on this too; checked first here so a learner it
+      // would not run for costs no lookup.
+      if (!_isSubscribed()) return;
+      // Only the room and the key are known here, so whether the call was
+      // played as an activity is read off its ring: such a call is held to
+      // the L2, as its own halves were.
+      final activity = await callPlayedAsActivity(
+        fetch: relationsFetcherFor(room.client),
+        roomId: room.id,
+        callKey: callKey,
+      );
+      await WholeCallTranscriber.forCall(
         room: room,
         transcribe: callAudioTranscriberFor(room.client),
         isSubscribed: _isSubscribed,
         peerLanguages: _peerCallLanguages,
-      ).transcribeAtCallEnd(callKey).catchError((Object e, StackTrace s) {
+        allowSpeakerL1: !activity,
+      ).transcribeAtCallEnd(callKey);
+    }
+
+    unawaited(
+      fill().catchError((Object e, StackTrace s) {
         Logs().w('Could not fill in a call transcript', e, s);
       }),
     );

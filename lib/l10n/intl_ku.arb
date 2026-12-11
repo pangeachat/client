@@ -2631,5 +2631,7 @@
     "userRole": "ڕۆڵ",
     "playLevelEasyTileLine": "یارمەتی تەواو",
     "playLevelMediumTileLine": "یارمەتی وشە",
-    "playLevelHardTileLine": "پەیوەندی دەنگی"
+    "playLevelHardTileLine": "پەیوەندی دەنگی",
+    "moderationRefusedName": "فلتەرێکی خۆکار ڕێگە بەم ناوە نادات. تکایە ناوێکی تر هەڵبژێرە. ئەگەر پێتوایە ئەمە هەڵەیە، بە مامۆستاکەت بڵێ.",
+    "moderationRefusedUsername": "فلتەرێکی خۆکار ڕێگە بەم ناوی بەکارهێنەرە نادات. تکایە ناوی بەکارهێنەرێکی تر هەڵبژێرە. ئەگەر پێتوایە ئەمە هەڵەیە، بە مامۆستاکەت بڵێ."
 }

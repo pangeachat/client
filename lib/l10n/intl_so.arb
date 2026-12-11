@@ -2631,5 +2631,7 @@
     "userRole": "Doorka",
     "playLevelEasyTileLine": "Caawinaad buuxda",
     "playLevelMediumTileLine": "Caawinaad eray",
-    "playLevelHardTileLine": "Wicitaan cod ah"
+    "playLevelHardTileLine": "Wicitaan cod ah",
+    "moderationRefusedName": "Shaandhayn otomaatig ah ayaa diiday magacan. Fadlan dooro magac kale. Haddii aad u malaynayso in tani tahay qalad, u sheeg macallinkaaga.",
+    "moderationRefusedUsername": "Shaandhayn otomaatig ah ayaa diiday magacan isticmaalaha. Fadlan dooro magac isticmaale kale. Haddii aad u malaynayso in tani tahay qalad, u sheeg macallinkaaga."
 }

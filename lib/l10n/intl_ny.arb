@@ -2631,5 +2631,7 @@
     "userRole": "Udindo",
     "playLevelEasyTileLine": "Thandizo lonse",
     "playLevelMediumTileLine": "Thandizo la mawu",
-    "playLevelHardTileLine": "Kuyimba mawu"
+    "playLevelHardTileLine": "Kuyimba mawu",
+    "moderationRefusedName": "Chosefa yodziwikiratu siyilola dzina ili. Chonde sankhani dzina lina. Ngati mukuganiza kuti ichi ndi cholakwika, uzani mphunzitsi wanu.",
+    "moderationRefusedUsername": "Chosefa yodziwikiratu siyilola dzina la wogwiritsa ntchito ili. Chonde sankhani dzina lina la wogwiritsa ntchito. Ngati mukuganiza kuti ichi ndi cholakwika, uzani mphunzitsi wanu."
 }

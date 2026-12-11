@@ -2631,5 +2631,7 @@
     "userRole": "Karolo",
     "playLevelEasyTileLine": "Thuso e felletseng",
     "playLevelMediumTileLine": "Thuso ea mantsoe",
-    "playLevelHardTileLine": "Mohala oa lentsoe"
+    "playLevelHardTileLine": "Mohala oa lentsoe",
+    "moderationRefusedName": "Sefe e iketsang ha e lumelle lebitso lena. Ka kopo, khetha lebitso le leng. Haeba u nahana hore sena ke phoso, bolella tichere ea hau.",
+    "moderationRefusedUsername": "Sefe e iketsang ha e lumelle lebitso la mosebelisi lena. Ka kopo, khetha lebitso le leng la mosebelisi. Haeba u nahana hore sena ke phoso, bolella tichere ea hau."
 }

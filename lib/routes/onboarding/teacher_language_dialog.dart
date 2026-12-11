@@ -130,7 +130,9 @@ class _TeacherLanguageDialogState extends State<TeacherLanguageDialog> {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 400.0),
           child: SingleChildScrollView(
-            padding: const EdgeInsets.only(bottom: 24.0),
+            // The account line is made for the top of a page, with nothing
+            // above it; in a dialog it needs room from the edge.
+            padding: const EdgeInsets.only(top: 16.0, bottom: 24.0),
             child: Column(
               spacing: 16.0,
               mainAxisSize: MainAxisSize.min,

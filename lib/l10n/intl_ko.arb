@@ -10283,5 +10283,7 @@
     "userRole": "역할",
     "playLevelEasyTileLine": "전체 도움말",
     "playLevelMediumTileLine": "단어 도움말",
-    "playLevelHardTileLine": "음성 통화"
+    "playLevelHardTileLine": "음성 통화",
+    "moderationRefusedName": "자동 필터에서 이 이름을 허용하지 않습니다. 다른 이름을 선택해 주세요. 오류라고 생각하시면 선생님께 말씀해 주세요.",
+    "moderationRefusedUsername": "자동 필터에서 이 사용자 이름을 허용하지 않습니다. 다른 사용자 이름을 선택해 주세요. 오류라고 생각하시면 선생님께 말씀해 주세요."
 }

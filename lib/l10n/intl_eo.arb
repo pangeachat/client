@@ -11032,5 +11032,7 @@
     "userRole": "Rolo",
     "playLevelEasyTileLine": "Plena helpo",
     "playLevelMediumTileLine": "Vorta helpo",
-    "playLevelHardTileLine": "Voĉvoko"
+    "playLevelHardTileLine": "Voĉvoko",
+    "moderationRefusedName": "Aŭtomata filtrilo ne permesas ĉi tiun nomon. Bonvolu elekti alian nomon. Se vi pensas, ke tio estas eraro, diru al via instruisto.",
+    "moderationRefusedUsername": "Aŭtomata filtrilo ne permesas ĉi tiun uzantnomon. Bonvolu elekti alian uzantnomon. Se vi pensas, ke tio estas eraro, diru al via instruisto."
 }

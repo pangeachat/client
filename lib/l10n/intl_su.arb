@@ -2631,5 +2631,7 @@
     "userRole": "Kalungguhan",
     "playLevelEasyTileLine": "Bantuan lengkep",
     "playLevelMediumTileLine": "Bantuan kecap",
-    "playLevelHardTileLine": "Telepon sora"
+    "playLevelHardTileLine": "Telepon sora",
+    "moderationRefusedName": "Saringan otomatis henteu ngidinan ngaran ieu. Mangga pilih ngaran sanes. Upami anjeun nganggap ieu kalepatan, wartosan guru anjeun.",
+    "moderationRefusedUsername": "Saringan otomatis henteu ngidinan ngaran pamaké ieu. Mangga pilih ngaran pamaké sanes. Upami anjeun nganggap ieu kalepatan, wartosan guru anjeun."
 }

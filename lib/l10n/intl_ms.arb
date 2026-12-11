@@ -2631,5 +2631,7 @@
     "userRole": "Peranan",
     "playLevelEasyTileLine": "Bantuan penuh",
     "playLevelMediumTileLine": "Bantuan perkataan",
-    "playLevelHardTileLine": "Panggilan suara"
+    "playLevelHardTileLine": "Panggilan suara",
+    "moderationRefusedName": "Penapis automatik tidak membenarkan nama ini. Sila pilih nama lain. Jika anda rasa ini adalah kesilapan, beritahu guru anda.",
+    "moderationRefusedUsername": "Penapis automatik tidak membenarkan nama pengguna ini. Sila pilih nama pengguna lain. Jika anda rasa ini adalah kesilapan, beritahu guru anda."
 }

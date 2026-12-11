@@ -10819,5 +10819,7 @@
     "userRole": "Rol",
     "playLevelEasyTileLine": "Ajutor complet",
     "playLevelMediumTileLine": "Ajutor pentru cuvinte",
-    "playLevelHardTileLine": "Apel vocal"
+    "playLevelHardTileLine": "Apel vocal",
+    "moderationRefusedName": "Un filtru automat nu permite acest nume. Te rugăm să alegi un alt nume. Dacă crezi că este o greșeală, anunță-ți profesorul.",
+    "moderationRefusedUsername": "Un filtru automat nu permite acest nume de utilizator. Te rugăm să alegi un alt nume de utilizator. Dacă crezi că este o greșeală, anunță-ți profesorul."
 }

@@ -2631,5 +2631,7 @@
     "userRole": "Munus",
     "playLevelEasyTileLine": "Auxilium plenum",
     "playLevelMediumTileLine": "Auxilium verbi",
-    "playLevelHardTileLine": "Vocis appellatio"
+    "playLevelHardTileLine": "Vocis appellatio",
+    "moderationRefusedName": "Nomen hoc sponte reiectum est. Elige aliud nomen. Si hoc errorem esse putas, dic magistro tuo.",
+    "moderationRefusedUsername": "Nomen usoris hoc sponte reiectum est. Elige aliud nomen usoris. Si hoc errorem esse putas, dic magistro tuo."
 }

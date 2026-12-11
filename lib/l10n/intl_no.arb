@@ -2631,5 +2631,7 @@
     "userRole": "Rolle",
     "playLevelEasyTileLine": "Full hjelp",
     "playLevelMediumTileLine": "Ord-hjelp",
-    "playLevelHardTileLine": "Taleanrop"
+    "playLevelHardTileLine": "Taleanrop",
+    "moderationRefusedName": "Et automatisk filter tillater ikke dette navnet. Velg et annet navn. Hvis du tror dette er en feil, si ifra til læreren din.",
+    "moderationRefusedUsername": "Et automatisk filter tillater ikke dette brukernavnet. Velg et annet brukernavn. Hvis du tror dette er en feil, si ifra til læreren din."
 }

@@ -10127,5 +10127,7 @@
     "userRole": "Rooli",
     "playLevelEasyTileLine": "Täysi apu",
     "playLevelMediumTileLine": "Sana-apu",
-    "playLevelHardTileLine": "Äänipuhelu"
+    "playLevelHardTileLine": "Äänipuhelu",
+    "moderationRefusedName": "Automaattinen suodatin ei salli tätä nimeä. Valitse toinen nimi. Jos uskot tämän olevan virhe, kerro siitä opettajallesi.",
+    "moderationRefusedUsername": "Automaattinen suodatin ei salli tätä käyttäjänimeä. Valitse toinen käyttäjänimi. Jos uskot tämän olevan virhe, kerro siitä opettajallesi."
 }

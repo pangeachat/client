@@ -2631,5 +2631,7 @@
     "userRole": "Rol",
     "playLevelEasyTileLine": "Ful ɛlp",
     "playLevelMediumTileLine": "Wod ɛlp",
-    "playLevelHardTileLine": "Voys kɔl"
+    "playLevelHardTileLine": "Voys kɔl",
+    "moderationRefusedName": "Wan automatic filter nɔ alaw dis nem. Duya pik ɔda nem. If yu tink dis na mistek, tɛl yu ticha.",
+    "moderationRefusedUsername": "Wan automatic filter nɔ alaw dis yuzanem. Duya pik ɔda yuzanem. If yu tink dis na mistek, tɛl yu ticha."
 }

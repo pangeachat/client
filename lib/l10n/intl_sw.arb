@@ -2631,5 +2631,7 @@
     "userRole": "Jukumu",
     "playLevelEasyTileLine": "Usaidizi kamili",
     "playLevelMediumTileLine": "Usaidizi wa maneno",
-    "playLevelHardTileLine": "Simu ya sauti"
+    "playLevelHardTileLine": "Simu ya sauti",
+    "moderationRefusedName": "Kichujio otomatiki hakiruhusu jina hili. Tafadhali chagua jina lingine. Ikiwa unafikiri hili ni kosa, mwambie mwalimu wako.",
+    "moderationRefusedUsername": "Kichujio otomatiki hakiruhusu jina hili la mtumiaji. Tafadhali chagua jina lingine la mtumiaji. Ikiwa unafikiri hili ni kosa, mwambie mwalimu wako."
 }

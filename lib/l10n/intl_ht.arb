@@ -2631,5 +2631,7 @@
     "userRole": "Wòl",
     "playLevelEasyTileLine": "Èd konplè",
     "playLevelMediumTileLine": "Èd pou mo",
-    "playLevelHardTileLine": "Apèl vwa"
+    "playLevelHardTileLine": "Apèl vwa",
+    "moderationRefusedName": "Yon filtè otomatik pa pèmèt non sa a. Tanpri chwazi yon lòt non. Si ou panse sa a se yon erè, di pwofesè ou.",
+    "moderationRefusedUsername": "Yon filtè otomatik pa pèmèt non itilizatè sa a. Tanpri chwazi yon lòt non itilizatè. Si ou panse sa a se yon erè, di pwofesè ou."
 }

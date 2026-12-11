@@ -8331,5 +8331,7 @@
     "userRole": "Rol",
     "playLevelEasyTileLine": "Ayuda completa",
     "playLevelMediumTileLine": "Ayuda de palabras",
-    "playLevelHardTileLine": "Llamada de voz"
+    "playLevelHardTileLine": "Llamada de voz",
+    "moderationRefusedName": "Un filtro automático no permite este nombre. Por favor, elige otro nombre. Si crees que es un error, díselo a tu profesor.",
+    "moderationRefusedUsername": "Un filtro automático no permite este nombre de usuario. Por favor, elige otro nombre de usuario. Si crees que es un error, díselo a tu profesor."
 }

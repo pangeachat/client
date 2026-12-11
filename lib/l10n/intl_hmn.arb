@@ -2631,5 +2631,7 @@
     "userRole": "Lub Luag Haujlwm",
     "playLevelEasyTileLine": "Pab tag nrho",
     "playLevelMediumTileLine": "Pab lus",
-    "playLevelHardTileLine": "Hu suab"
+    "playLevelHardTileLine": "Hu suab",
+    "moderationRefusedName": "Ib qho tshuaj ntsuam xyuas tsis pub lub npe no. Thov xaiv lwm lub npe. Yog tias koj xav tias qhov no yog qhov yuam kev, qhia rau koj tus kws qhia ntawv.",
+    "moderationRefusedUsername": "Ib qho tshuaj ntsuam xyuas tsis pub lub npe siv no. Thov xaiv lwm lub npe siv. Yog tias koj xav tias qhov no yog qhov yuam kev, qhia rau koj tus kws qhia ntawv."
 }

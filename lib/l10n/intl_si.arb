@@ -2631,5 +2631,7 @@
     "userRole": "භූමිකාව",
     "playLevelEasyTileLine": "සම්පූර්ණ උදවු",
     "playLevelMediumTileLine": "වචන උදවු",
-    "playLevelHardTileLine": "හඬ ඇමතුම"
+    "playLevelHardTileLine": "හඬ ඇමතුම",
+    "moderationRefusedName": "ස්වයංක්‍රීය පෙරහනක් මෙම නමට ඉඩ නොදේ. කරුණාකර වෙනත් නමක් තෝරන්න. මෙය වැරදීමක් යැයි ඔබ සිතන්නේ නම්, ඔබේ ගුරුවරයාට කියන්න.",
+    "moderationRefusedUsername": "ස්වයංක්‍රීය පෙරහනක් මෙම පරිශීලක නාමයට ඉඩ නොදේ. කරුණාකර වෙනත් පරිශීලක නාමයක් තෝරන්න. මෙය වැරදීමක් යැයි ඔබ සිතන්නේ නම්, ඔබේ ගුරුවරයාට කියන්න."
 }

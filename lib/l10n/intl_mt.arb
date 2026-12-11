@@ -2631,5 +2631,7 @@
     "userRole": "Rwol",
     "playLevelEasyTileLine": "Għajnuna sħiħa",
     "playLevelMediumTileLine": "Għajnuna bil-kliem",
-    "playLevelHardTileLine": "Sejħa bil-vuċi"
+    "playLevelHardTileLine": "Sejħa bil-vuċi",
+    "moderationRefusedName": "Filtru awtomatiku ma jippermettix dan l-isem. Jekk jogħġbok agħżel isem ieħor. Jekk taħseb li dan huwa żball, għid lill-għalliem tiegħek.",
+    "moderationRefusedUsername": "Filtru awtomatiku ma jippermettix dan l-isem tal-utent. Jekk jogħġbok agħżel isem tal-utent ieħor. Jekk taħseb li dan huwa żball, għid lill-għalliem tiegħek."
 }

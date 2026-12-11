@@ -10094,5 +10094,7 @@
     "userRole": "Rol",
     "playLevelEasyTileLine": "Toʻliq yordam",
     "playLevelMediumTileLine": "Soʻz yordami",
-    "playLevelHardTileLine": "Ovozli qoʻngʻiroq"
+    "playLevelHardTileLine": "Ovozli qoʻngʻiroq",
+    "moderationRefusedName": "Avtomatik filtr bu ismga ruxsat bermaydi. Iltimos, boshqa ism tanlang. Agar bu xato deb o‘ylasangiz, o‘qituvchingizga xabar bering.",
+    "moderationRefusedUsername": "Avtomatik filtr bu foydalanuvchi nomiga ruxsat bermaydi. Iltimos, boshqa foydalanuvchi nomi tanlang. Agar bu xato deb o‘ylasangiz, o‘qituvchingizga xabar bering."
 }

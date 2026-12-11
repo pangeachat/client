@@ -11032,5 +11032,7 @@
     "userRole": "Vloga",
     "playLevelEasyTileLine": "Popolna pomoč",
     "playLevelMediumTileLine": "Pomoč z besedami",
-    "playLevelHardTileLine": "Glasovni klic"
+    "playLevelHardTileLine": "Glasovni klic",
+    "moderationRefusedName": "Samodejni filter ne dovoljuje tega imena. Izberite drugo ime. Če menite, da gre za napako, povejte svojemu učitelju.",
+    "moderationRefusedUsername": "Samodejni filter ne dovoljuje tega uporabniškega imena. Izberite drugo uporabniško ime. Če menite, da gre za napako, povejte svojemu učitelju."
 }

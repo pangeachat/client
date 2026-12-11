@@ -64,7 +64,7 @@ The toolbar offers several assistance modes. Which ones appear depends on the me
 
 When the user taps the practice button:
 
-1. The overlay message **animates to the center** of the screen and enlarges
+1. The overlay message **moves up below a practice bar** and enlarges
 2. Practice buttons appear on each eligible word
 3. The user cycles through four practice types (listening, meaning, emoji, grammar)
 4. Completed modes turn gold; when all four are gold for all words, the message is "fully practiced"

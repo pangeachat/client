@@ -15,10 +15,24 @@ import 'package:fluffychat/features/bot/widgets/bot_face_svg.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
+import 'package:fluffychat/pangea/common/utils/suspension_gate.dart';
 
 class PlayWithBotLoadingDialog extends StatefulWidget {
   final Room room;
-  const PlayWithBotLoadingDialog({super.key, required this.room});
+
+  /// How long the dialog waits for the seat before asking the server.
+  final Duration wait;
+
+  /// How much longer it waits when the server holds the seat or could not be
+  /// asked, before it shows the error anyway.
+  final Duration hardLimit;
+
+  const PlayWithBotLoadingDialog({
+    super.key,
+    required this.room,
+    @visibleForTesting this.wait = const Duration(seconds: 5),
+    @visibleForTesting this.hardLimit = const Duration(seconds: 25),
+  });
 
   @override
   PlayWithBotLoadingDialogState createState() =>
@@ -26,8 +40,15 @@ class PlayWithBotLoadingDialog extends StatefulWidget {
 }
 
 class PlayWithBotLoadingDialogState extends State<PlayWithBotLoadingDialog> {
+  static const _timeoutName = 'bot join: activity session';
+
   bool timeout = false;
   Object? error;
+
+  /// The bot was not in the room and this dialog's invite failed. A seat the
+  /// server's roles still list is then one the bot left behind (#8099), not
+  /// one it holds, so the server check cannot vouch for it.
+  bool _botInviteFailed = false;
 
   @override
   void initState() {
@@ -71,6 +92,7 @@ class PlayWithBotLoadingDialogState extends State<PlayWithBotLoadingDialog> {
           // silent-ok: a refusal because the bot already joined (the
           // launcher's invite landed first) means the invite's work is done.
           if (!isBotAlreadyJoinedRefusal(e, BotName.byEnvironment)) {
+            _botInviteFailed = true;
             ErrorHandler.logError(
               e: e,
               s: s,
@@ -80,34 +102,112 @@ class PlayWithBotLoadingDialogState extends State<PlayWithBotLoadingDialog> {
           }
         }
       }
-      await future.timeoutNamed(
-        const Duration(seconds: 5),
-        'bot join: activity session',
-      );
-      // Announce before the mounted check: the bot joined either way, and
-      // coursemates' course pages need the tick whether or not this dialog is
-      // still up.
-      _announceIfFilled();
-      // The learner may have dismissed the dialog while waiting (CLIENT-EJY);
-      // the bot still joins and the start page moves on without this pop.
-      if (!mounted) return;
-      Navigator.of(context).pop();
+      await _waitForSeat(future);
     } catch (e, s) {
-      if (e is TimeoutException) {
-        ErrorHandler.logError(e: e, s: s, data: {}, level: SentryLevel.warning);
-        if (mounted) setState(() => timeout = true);
-      } else {
-        ErrorHandler.logError(e: e, s: s, data: {});
-        if (mounted) setState(() => error = e);
-      }
+      ErrorHandler.logError(e: e, s: s, data: {});
+      if (mounted) setState(() => error = e);
+    }
+  }
+
+  /// Closes the dialog once the app's own copy of the room shows the bot's
+  /// seat ([seated] completes), and shows the error only when the seat is
+  /// really missing.
+  ///
+  /// The app's copy can lag the server: on a busy main thread (slow desktop
+  /// Safari, where the server held the seat 1–2 s into the wait) or right
+  /// after a phone app returns from the background (#9885). So when
+  /// [PlayWithBotLoadingDialog.wait] runs out, the server is asked once. A
+  /// seat there means the bot joined: keep the spinner until the app's copy
+  /// catches up, so the session page never shows the seat empty. A failed
+  /// check keeps waiting too. Only the server's "no", or
+  /// [PlayWithBotLoadingDialog.hardLimit] passing with no seat in the app,
+  /// shows the error and reports it (CLIENT-ENE).
+  Future<void> _waitForSeat(Future<void> seated) async {
+    try {
+      await seated.timeoutNamed(widget.wait, _timeoutName);
+      return _close();
+    } on TimeoutException {
+      // silent-ok: the server check below decides whether this is a failure.
     }
 
-    if (timeout) {
-      await future;
-      _announceIfFilled();
-      if (!mounted) return;
-      Navigator.of(context).pop();
+    // Held while the phone may suspend the app, and asked again if a
+    // suspension cut the check off: that failure says nothing about the seat.
+    // A seat that reaches the app meanwhile closes the dialog at once, not
+    // after a slow check returns.
+    final check = await Future.any<(bool?, Object?, StackTrace?)?>([
+      seated.then((_) => null),
+      SuspensionGate.instance.run<(bool?, Object?, StackTrace?)>(
+        _askServer,
+        cutOff: (check) => check.$1 == null,
+      ),
+    ]);
+    if (check == null) return _close();
+    final (onServer, checkError, checkStack) = check;
+    if (checkError != null) {
+      // silent-ok: reported here, and the wait goes on to the hard limit.
+      ErrorHandler.logError(
+        e: checkError,
+        s: checkStack,
+        data: {'roomId': widget.room.id},
+        level: SentryLevel.warning,
+      );
     }
+
+    final vouched = onServer == true && !_botInviteFailed;
+    if (vouched || onServer == null) {
+      try {
+        await seated.timeoutNamed(
+          widget.hardLimit,
+          // A seat the server holds that the app never takes in is a
+          // different failure from a bot that never sat down.
+          vouched ? 'bot join: local copy of seat' : _timeoutName,
+        );
+        return _close();
+      } on TimeoutException catch (e, s) {
+        _showTimeout(e, s);
+      }
+    } else {
+      _showTimeout(
+        TimeoutException(_timeoutName, widget.wait),
+        StackTrace.current,
+      );
+    }
+
+    // The bot may still join late; the dialog closes when it does.
+    await seated;
+    _close();
+  }
+
+  /// [BotActivtyRoleRoomExtension.botSeatedOnServer], with a failed check as
+  /// a null answer and its error.
+  Future<(bool?, Object?, StackTrace?)> _askServer() async {
+    try {
+      return (await widget.room.botSeatedOnServer(), null, null);
+    } catch (e, s) {
+      // silent-ok: returned to [_waitForSeat], which reports it.
+      return (null, e, s);
+    }
+  }
+
+  void _showTimeout(TimeoutException e, StackTrace s) {
+    ErrorHandler.logError(
+      e: e,
+      s: s,
+      data: {'roomId': widget.room.id},
+      level: SentryLevel.warning,
+    );
+    if (mounted) setState(() => timeout = true);
+  }
+
+  void _close() {
+    // Announce before the mounted check: the bot joined either way, and
+    // coursemates' course pages need the tick whether or not this dialog is
+    // still up.
+    _announceIfFilled();
+    // The learner may have dismissed the dialog while waiting (CLIENT-EJY);
+    // the bot still joins and the start page moves on without this pop.
+    if (!mounted) return;
+    Navigator.of(context).pop();
   }
 
   /// The bot claims its seats server-side, so the client that asked it to play

@@ -33,9 +33,9 @@ Each page, setup and a teacher's language question included, names the signed-in
 
 The pages start from the account's saved choices, and save the name, avatar, role, languages and level to it as the person moves forward. A class code is kept on this device ([joining-courses](joining-courses.instructions.md#route-2--class-code)), and a course request goes to our servers.
 
-When a save fails, the page shows the error and stays until Next works; offline, it asks them to retry once online. The class-code and course request pages can also be skipped. On the profile, role, level and trial pages, a failed save does not stop the person, and the role is saved again with their languages.
+When a save fails, the page shows the error and stays until Next works; offline, it asks them to retry online. The class-code and course request pages can be skipped. On the profile, role, level and trial pages, a failed save does not stop the person (a [refused name](../../../synapse-pangea-chat/.github/instructions/name-checks.instructions.md) does), and the role is saved again with their languages.
 
-An unfinished run resumes the next time the app opens, on the first page whose choices are not saved, with the earlier pages behind Back. Choices not saved to the account are lost: a teacher sees the course request again, and someone who joined a course lands on the map. If the finish cannot be saved, the person still goes into the app, and onboarding resumes next time.
+An unfinished run resumes the next time the app opens, on the first page whose choices are not saved, with the earlier pages behind Back. Choices not saved to the account are lost: a teacher sees the course request again, and someone who joined a course lands on the map. If the finish cannot be saved, the person still enters the app, and onboarding resumes next time.
 
 A signed-in account goes to setup until it has an L2 and no unfinished run, or is a teacher past setup; after that, a setup page it reopens, as with Back, sends it into the app.
 
@@ -61,5 +61,5 @@ A teacher gives their name, institution, and textbook or curriculum. Submitting 
 
 ## Future work
 
-- Keep choices on the device when a save fails offline, and save them to the account once back online.
+- Keep choices on the device when a save fails offline, and save them once back online.
 - Offer a learner with no class code or link their L2's central course, or a course of their own if they decline, so every learner lands in a course. Teachers aren't offered one.

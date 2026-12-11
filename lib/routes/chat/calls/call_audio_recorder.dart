@@ -522,6 +522,11 @@ class CallAudioRecorder implements CallAudioRecordingSink {
   final String? userL1;
   final String? userL2;
 
+  /// Whether [transcribe] may answer in the speaker's L1 as well as the L2:
+  /// true for an ordinary call, false for a call played as an activity, the
+  /// same rule the live sink follows.
+  final bool allowSpeakerL1;
+
   /// The whole-recording transcript segments, built at [finish] from the
   /// device's OWN uploaded recording when [transcribe] is wired -- the source
   /// the transcript half prefers over the live-chunk segments. Empty when the
@@ -598,6 +603,7 @@ class CallAudioRecorder implements CallAudioRecordingSink {
     this.transcribe,
     this.userL1,
     this.userL2,
+    this.allowSpeakerL1 = true,
     this.maxSttPieceBytes = kMaxSttPieceBytes,
     this.maxBytes = _defaultMaxBytes,
     this.maxDuration = _defaultMaxDuration,
@@ -2019,6 +2025,7 @@ class CallAudioRecorder implements CallAudioRecordingSink {
       transcribe: transcribe,
       l1: l1,
       l2: l2,
+      allowSpeakerL1: allowSpeakerL1,
       maxSttPieceBytes: maxSttPieceBytes,
       overBudget: overBudget,
       onSpokenMs: onSpokenMs,

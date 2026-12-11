@@ -2631,5 +2631,7 @@
     "userRole": "Roll",
     "playLevelEasyTileLine": "Komplett Hëllef",
     "playLevelMediumTileLine": "Wuert Hëllef",
-    "playLevelHardTileLine": "Voice Call"
+    "playLevelHardTileLine": "Voice Call",
+    "moderationRefusedName": "En automatesche Filter erlaabt dësen Numm net. Wielt w.e.g. en aneren Numm. Wann Dir mengt, dat wier e Feeler, sot Ärem Enseignant Bescheed.",
+    "moderationRefusedUsername": "En automatesche Filter erlaabt dësen Benotzernumm net. Wielt w.e.g. en aneren Benotzernumm. Wann Dir mengt, dat wier e Feeler, sot Ärem Enseignant Bescheed."
 }

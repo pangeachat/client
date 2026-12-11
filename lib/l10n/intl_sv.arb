@@ -10605,5 +10605,7 @@
     "userRole": "Roll",
     "playLevelEasyTileLine": "Fullständig hjälp",
     "playLevelMediumTileLine": "Ord-hjälp",
-    "playLevelHardTileLine": "Röstsamtal"
+    "playLevelHardTileLine": "Röstsamtal",
+    "moderationRefusedName": "Ett automatiskt filter tillåter inte detta namn. Välj ett annat namn. Om du tror att detta är ett misstag, berätta det för din lärare.",
+    "moderationRefusedUsername": "Ett automatiskt filter tillåter inte detta användarnamn. Välj ett annat användarnamn. Om du tror att detta är ett misstag, berätta det för din lärare."
 }

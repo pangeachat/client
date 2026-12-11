@@ -10856,5 +10856,7 @@
     "userRole": "役割",
     "playLevelEasyTileLine": "完全なヘルプ",
     "playLevelMediumTileLine": "単語のヘルプ",
-    "playLevelHardTileLine": "音声通話"
+    "playLevelHardTileLine": "音声通話",
+    "moderationRefusedName": "自動フィルターでこの名前は許可されません。別の名前を選択してください。これが間違いだと思われる場合は、先生に伝えてください。",
+    "moderationRefusedUsername": "自動フィルターでこのユーザー名は許可されません。別のユーザー名を選択してください。これが間違いだと思われる場合は、先生に伝えてください。"
 }

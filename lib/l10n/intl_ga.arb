@@ -10101,5 +10101,7 @@
     "userRole": "Ról",
     "playLevelEasyTileLine": "Cabhrú iomlán",
     "playLevelMediumTileLine": "Cabhrú le focail",
-    "playLevelHardTileLine": "Glao gutha"
+    "playLevelHardTileLine": "Glao gutha",
+    "moderationRefusedName": "Ní cheadaíonn scagaire uathoibríoch an t-ainm seo. Roghnaigh ainm eile le do thoil. Má cheapann tú gur botún é seo, inis do do mhúinteoir.",
+    "moderationRefusedUsername": "Ní cheadaíonn scagaire uathoibríoch an t-ainm úsáideora seo. Roghnaigh ainm úsáideora eile le do thoil. Má cheapann tú gur botún é seo, inis do do mhúinteoir."
 }

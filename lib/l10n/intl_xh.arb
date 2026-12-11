@@ -2631,5 +2631,7 @@
     "userRole": "Indima",
     "playLevelEasyTileLine": "Uncedo olupheleleyo",
     "playLevelMediumTileLine": "Uncedo lwamagama",
-    "playLevelHardTileLine": "Ifowuni yelizwi"
+    "playLevelHardTileLine": "Ifowuni yelizwi",
+    "moderationRefusedName": "Isihluzi esizisebenzelayo asiluvumeli olu hlobo lwegama. Nceda ukhethe elinye igama. Ukuba ucinga ukuba oku kukuphazamiseka, xelela utitshala wakho.",
+    "moderationRefusedUsername": "Isihluzi esizisebenzelayo asiluvumeli olu hlobo lwegama lomsebenzisi. Nceda ukhethe elinye igama lomsebenzisi. Ukuba ucinga ukuba oku kukuphazamiseka, xelela utitshala wakho."
 }

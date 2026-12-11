@@ -10217,5 +10217,7 @@
     "userRole": "Rol",
     "playLevelEasyTileLine": "Ajuda completa",
     "playLevelMediumTileLine": "Ajuda amb paraules",
-    "playLevelHardTileLine": "Trucada de veu"
+    "playLevelHardTileLine": "Trucada de veu",
+    "moderationRefusedName": "Un filtre automàtic no permet aquest nom. Si us plau, tria un altre nom. Si creus que és un error, digues-ho al teu professor.",
+    "moderationRefusedUsername": "Un filtre automàtic no permet aquest nom d'usuari. Si us plau, tria un altre nom d'usuari. Si creus que és un error, digues-ho al teu professor."
 }

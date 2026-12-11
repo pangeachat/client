@@ -10087,5 +10087,7 @@
     "userRole": "Roll",
     "playLevelEasyTileLine": "Täielik abi",
     "playLevelMediumTileLine": "Sõnaabi",
-    "playLevelHardTileLine": "Kõne"
+    "playLevelHardTileLine": "Kõne",
+    "moderationRefusedName": "Automaatne filter ei luba seda nime. Palun vali teine nimi. Kui arvad, et tegemist on veaga, teata sellest oma õpetajale.",
+    "moderationRefusedUsername": "Automaatne filter ei luba seda kasutajanime. Palun vali teine kasutajanimi. Kui arvad, et tegemist on veaga, teata sellest oma õpetajale."
 }

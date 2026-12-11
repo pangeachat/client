@@ -10090,5 +10090,7 @@
     "userRole": "Rola",
     "playLevelEasyTileLine": "Laguntza osoa",
     "playLevelMediumTileLine": "Hitz-laguntza",
-    "playLevelHardTileLine": "Ahots-deia"
+    "playLevelHardTileLine": "Ahots-deia",
+    "moderationRefusedName": "Izen hau ez du iragazki automatiko batek onartzen. Mesedez, aukeratu beste izen bat. Akats bat dela uste baduzu, esan irakasleari.",
+    "moderationRefusedUsername": "Erabiltzaile-izen hau ez du iragazki automatiko batek onartzen. Mesedez, aukeratu beste erabiltzaile-izen bat. Akats bat dela uste baduzu, esan irakasleari."
 }

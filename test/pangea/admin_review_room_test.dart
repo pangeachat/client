@@ -117,6 +117,11 @@ void main() {
         );
       }
 
+      // The course's own leave goes first, and its chats are left only once
+      // it has gone through.
+      final courseLeave =
+          '/client/v3/rooms/${Uri.encodeComponent(spaceId)}/leave';
+      FakeMatrixApi.currentApi!.api['POST']![courseLeave] = (_) => {};
       FakeMatrixApi.calledEndpoints.clear();
       await space.leaveSpace();
 

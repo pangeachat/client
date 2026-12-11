@@ -11001,5 +11001,7 @@
     "userRole": "תפקיד",
     "playLevelEasyTileLine": "עזרה מלאה",
     "playLevelMediumTileLine": "עזרה במילים",
-    "playLevelHardTileLine": "שיחת קול"
+    "playLevelHardTileLine": "שיחת קול",
+    "moderationRefusedName": "מסנן אוטומטי אינו מאפשר שם זה. אנא בחר שם אחר. אם לדעתך זו טעות, ספר למורה שלך.",
+    "moderationRefusedUsername": "מסנן אוטומטי אינו מאפשר שם משתמש זה. אנא בחר שם משתמש אחר. אם לדעתך זו טעות, ספר למורה שלך."
 }

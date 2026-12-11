@@ -10868,5 +10868,7 @@
     "userRole": "Vaidmuo",
     "playLevelEasyTileLine": "Visapusiška pagalba",
     "playLevelMediumTileLine": "Žodžių pagalba",
-    "playLevelHardTileLine": "Balso skambutis"
+    "playLevelHardTileLine": "Balso skambutis",
+    "moderationRefusedName": "Automatinis filtras neleidžia šio vardo. Pasirinkite kitą vardą. Jei manote, kad tai klaida, praneškite savo mokytojui.",
+    "moderationRefusedUsername": "Automatinis filtras neleidžia šio vartotojo vardo. Pasirinkite kitą vartotojo vardą. Jei manote, kad tai klaida, praneškite savo mokytojui."
 }

@@ -2631,5 +2631,7 @@
     "userRole": "رول",
     "playLevelEasyTileLine": "بشپړه مرسته",
     "playLevelMediumTileLine": "د کلمې مرسته",
-    "playLevelHardTileLine": "غږیزه اړیکه"
+    "playLevelHardTileLine": "غږیزه اړیکه",
+    "moderationRefusedName": "یو اتوماتیک فلټر دا نوم نه مني. مهرباني وکړئ بل نوم وټاکئ. که تاسو فکر کوئ چې دا یوه تېروتنه ده، خپل ښوونکي ته ووایاست.",
+    "moderationRefusedUsername": "یو اتوماتیک فلټر دا کارن-نوم نه مني. مهرباني وکړئ بل کارن-نوم وټاکئ. که تاسو فکر کوئ چې دا یوه تېروتنه ده، خپل ښوونکي ته ووایاست."
 }

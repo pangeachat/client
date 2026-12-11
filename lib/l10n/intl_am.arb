@@ -2631,5 +2631,7 @@
     "userRole": "ሚና",
     "playLevelEasyTileLine": "ሙሉ እገዛ",
     "playLevelMediumTileLine": "የቃል እገዛ",
-    "playLevelHardTileLine": "የድምጽ ጥሪ"
+    "playLevelHardTileLine": "የድምጽ ጥሪ",
+    "moderationRefusedName": "አውቶማቲክ ማጣሪያ ይህን ስም አይፈቅድም። እባክዎ ሌላ ስም ይምረጡ። ይህ ስህተት ነው ብለው ካሰቡ፣ ለመምህርዎ ይንገሩ።",
+    "moderationRefusedUsername": "አውቶማቲክ ማጣሪያ ይህን የተጠቃሚ ስም አይፈቅድም። እባክዎ ሌላ የተጠቃሚ ስም ይምረጡ። ይህ ስህተት ነው ብለው ካሰቡ፣ ለመምህርዎ ይንገሩ።"
 }

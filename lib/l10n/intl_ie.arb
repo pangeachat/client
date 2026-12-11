@@ -10719,5 +10719,7 @@
     "userRole": "Ról",
     "playLevelEasyTileLine": "Cabhair iomlán",
     "playLevelMediumTileLine": "Cabhair focal",
-    "playLevelHardTileLine": "Glao gutháin"
+    "playLevelHardTileLine": "Glao gutháin",
+    "moderationRefusedName": "Un automatic filtre ne permisse ti nómine. Ples selecter un altri nómine. Si vu crede que it es un erra, di a vor instructor.",
+    "moderationRefusedUsername": "Un automatic filtre ne permisse ti usatornómine. Ples selecter un altri usatornómine. Si vu crede que it es un erra, di a vor instructor."
 }

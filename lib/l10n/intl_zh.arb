@@ -10090,5 +10090,7 @@
     "userRole": "角色",
     "playLevelEasyTileLine": "完整帮助",
     "playLevelMediumTileLine": "单词帮助",
-    "playLevelHardTileLine": "语音通话"
+    "playLevelHardTileLine": "语音通话",
+    "moderationRefusedName": "自动过滤器不允许使用此名称。请选择其他名称。如果您认为这是一个错误，请告知您的老师。",
+    "moderationRefusedUsername": "自动过滤器不允许使用此用户名。请选择其他用户名。如果您认为这是一个错误，请告知您的老师。"
 }

@@ -75,9 +75,9 @@ extension AnalyticsSharingClientExtension on Client {
   /// When the learner leaves [course], its teachers stop seeing their
   /// analytics: each is removed from the learner's analytics rooms, unless
   /// they also teach another course the learner is in
-  /// ("Leaving stops the sharing"). Runs before the leave, while the course's
-  /// teachers can still be read; a teacher who cannot be removed is reported
-  /// and the rest still are.
+  /// ("Leaving stops the sharing"). Runs once the leave has gone through: the
+  /// left course keeps its state, so its teachers can still be read. A
+  /// teacher who cannot be removed is reported and the rest still are.
   Future<void> removeCourseTeachersFromAnalytics(Room course) async {
     final stillTeaching = {
       for (final other in _joinedCourses())
