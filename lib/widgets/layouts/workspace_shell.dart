@@ -1064,14 +1064,7 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
             ];
             // Kept while a course invitation waits: on a phone the Courses
             // list is the only place an invited course shows.
-            final hideList =
-                AddCourseHiddenBuilder.hidesCoursesList(
-                  client.userID,
-                  joined.length,
-                ) &&
-                !client.rooms.any(
-                  (r) => r.isSpace && r.membership == Membership.invite,
-                );
+            final hideList = AddCourseHiddenBuilder.hidesCoursesListFor(client);
             final twoSlots = hideList && joined.length == 2;
             final shortcutCourse = twoSlots ? joined.first : resolved;
             final second = twoSlots ? joined.last : null;

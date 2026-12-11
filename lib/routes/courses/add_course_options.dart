@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:go_router/go_router.dart';
+import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/navigation/token_params/add_course_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
@@ -63,8 +64,23 @@ class AddCourseHiddenBuilder extends StatefulWidget {
   /// student has fewer than 3, the list would only repeat their courses, so
   /// the rail and the bar show each course directly instead
   /// (managed-accounts.instructions.md).
-  static bool hidesCoursesList(String? userId, int joinedCourses) =>
-      joinedCourses < 3 && hiddenFor(userId);
+  /// Kept while a course invitation waits ([invitePending]): the Courses list
+  /// is where an invited course is opened.
+  static bool hidesCoursesList(
+    String? userId,
+    int joinedCourses, {
+    bool invitePending = false,
+  }) => !invitePending && joinedCourses < 3 && hiddenFor(userId);
+
+  /// [hidesCoursesList] for [client]'s own courses and invitations.
+  static bool hidesCoursesListFor(Client client) {
+    final spaces = client.rooms.where((r) => r.isSpace);
+    return hidesCoursesList(
+      client.userID,
+      spaces.where((r) => r.membership == Membership.join).length,
+      invitePending: spaces.any((r) => r.membership == Membership.invite),
+    );
+  }
 
   @override
   State<AddCourseHiddenBuilder> createState() => _AddCourseHiddenBuilderState();

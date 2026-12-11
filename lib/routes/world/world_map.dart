@@ -37,7 +37,9 @@ import 'package:fluffychat/features/tutorials/tutorial_sequences.dart';
 import 'package:fluffychat/features/tutorials/tutorial_step_model.dart';
 import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/spaces/client_spaces_extension.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/courses/add_course_options.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
 import 'package:fluffychat/routes/world/world_map_client_extension.dart';
@@ -1605,6 +1607,23 @@ class WorldMapController extends State<WorldMap>
   /// URL is the single source of truth for which panels are open
   /// (routing.instructions.md) — then gates its own advance on that panel
   /// actually being open.
+  /// Where the tour's Courses step goes: the Courses list, or, while it is
+  /// hidden for a managed student, the course the step points at (the first
+  /// in the list's order, the rail's first course and the bar's shortcut).
+  String _tourCoursesStepUri() {
+    final client = _client;
+    if (client != null && AddCourseHiddenBuilder.hidesCoursesListFor(client)) {
+      final course = client
+          .sortedCourses(L10n.of(context))
+          .where((c) => c.membership == Membership.join)
+          .firstOrNull;
+      if (course != null) {
+        return WorkspaceNav.openCourseSection(_uri, course.id, keepRoom: false);
+      }
+    }
+    return WorkspaceNav.openAddCourse(_uri);
+  }
+
   Future<void> _launchAppTourTutorial() async {
     if (!mounted) return;
     final joinedCourses = _client?.joinedCourseRooms.length ?? 0;
@@ -1640,7 +1659,7 @@ class WorldMapController extends State<WorldMap>
           ),
           TutorialStepData.single(
             targetKey: TutorialTargetIds.navCourses,
-            onTap: () => _goAndSettle(WorkspaceNav.openAddCourse(_uri)),
+            onTap: () => _goAndSettle(_tourCoursesStepUri()),
             canShowNextStep: () => parseOpenPanels(
               _uri,
             ).left.any((token) => token.type.isCourseRelated),

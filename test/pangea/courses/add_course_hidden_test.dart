@@ -63,6 +63,14 @@ void main() {
       expect(AddCourseHiddenBuilder.hidesCoursesList(userId, 3), false);
     });
 
+    test('shown while a course invitation waits', () {
+      store.debugSet(userId, _status(managed: true, otherCourses: false));
+      expect(
+        AddCourseHiddenBuilder.hidesCoursesList(userId, 1, invitePending: true),
+        false,
+      );
+    });
+
     test('shown while joining is on, or before the status is read', () {
       expect(AddCourseHiddenBuilder.hidesCoursesList(userId, 1), false);
       store.debugSet(userId, _status(managed: true, otherCourses: true));

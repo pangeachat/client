@@ -97,9 +97,6 @@ class SpacesNavigationRail extends StatelessWidget {
                 // hub's filter pills and search narrow only the hub; the rail
                 // always shows every course.
                 final courses = client.sortedCourses(L10n.of(context));
-                final joinedCount = courses
-                    .where((c) => c.membership == Membership.join)
-                    .length;
                 final unreadRooms = client.unreadRooms;
                 return AnimatedContainer(
                   width: naviRailWidth,
@@ -202,9 +199,8 @@ class SpacesNavigationRail extends StatelessWidget {
                             AddCourseHiddenBuilder(
                               userId: client.userID,
                               builder: (context, _) =>
-                                  AddCourseHiddenBuilder.hidesCoursesList(
-                                    client.userID,
-                                    joinedCount,
+                                  AddCourseHiddenBuilder.hidesCoursesListFor(
+                                    client,
                                   )
                                   ? const SizedBox.shrink()
                                   : NaviRailItem(
@@ -257,8 +253,7 @@ class SpacesNavigationRail extends StatelessWidget {
                                     for (final (i, space) in courses.indexed)
                                       _courseTourTarget(
                                         first: i == 0,
-                                        userId: client.userID,
-                                        joinedCount: joinedCount,
+                                        client: client,
                                         child: _SpaceItem(
                                           space: space,
                                           unreadRooms: unreadRooms,
@@ -297,15 +292,15 @@ class SpacesNavigationRail extends StatelessWidget {
 /// first course instead, so the step has something to show.
 Widget _courseTourTarget({
   required bool first,
-  required String? userId,
-  required int joinedCount,
+  required Client client,
   required Widget child,
 }) => !first
     ? child
     : AddCourseHiddenBuilder(
-        userId: userId,
+        userId: client.userID,
+        // Only with no invitation waiting, so the first course is a joined one.
         builder: (context, _) => TutorialTarget(
-          targetId: AddCourseHiddenBuilder.hidesCoursesList(userId, joinedCount)
+          targetId: AddCourseHiddenBuilder.hidesCoursesListFor(client)
               ? TutorialTargetIds.navCourses
               : null,
           child: child,
