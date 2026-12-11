@@ -55,12 +55,17 @@ class GrammarErrorRequestInfo {
   /// storage that predate this field; the generator falls back in that case.
   final String? sentText;
 
+  /// The message's chat, sender and time, shown above the example. Null on
+  /// sessions restored from storage that predate this field.
+  final ExampleMessageSource? source;
+
   const GrammarErrorRequestInfo({
     required this.choreo,
     required this.stepIndex,
     required this.eventID,
     this.translation,
     this.sentText,
+    this.source,
   });
 
   Map<String, dynamic> toJson() {
@@ -70,6 +75,7 @@ class GrammarErrorRequestInfo {
       'event_id': eventID,
       'translation': translation,
       'sent_text': sentText,
+      'source': source?.toJson(),
     };
   }
 
@@ -80,6 +86,7 @@ class GrammarErrorRequestInfo {
       eventID: json['event_id'] as String,
       translation: json['translation'] as String?,
       sentText: json['sent_text'] as String?,
+      source: ExampleMessageSource.fromJson(json['source']),
     );
   }
 }

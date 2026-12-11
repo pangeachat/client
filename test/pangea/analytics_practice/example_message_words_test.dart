@@ -1,0 +1,135 @@
+import 'package:flutter/material.dart';
+
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:fluffychat/pangea/lemmas/lemma.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_util.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_words.dart';
+import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
+import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dart';
+
+PangeaToken _token(String text, int offset, {bool saveVocab = true}) =>
+    PangeaToken(
+      text: PangeaTokenText(content: text, offset: offset, length: text.length),
+      lemma: Lemma(text: text.toLowerCase(), saveVocab: saveVocab, form: text),
+      pos: 'NOUN',
+      morph: const {},
+    );
+
+/// "… el gato come pan." cut from a longer message at offset 10, with "gato"
+/// as the practised word.
+ExampleMessageInfo _info({List<PangeaToken>? tokens}) => ExampleMessageInfo(
+  exampleMessage: const [
+    TextSpan(text: ExampleMessageUtil.ellipsisBefore),
+    TextSpan(text: 'el '),
+    TextSpan(
+      text: 'gato',
+      style: TextStyle(fontWeight: FontWeight.bold),
+    ),
+    TextSpan(text: ' come pan.'),
+  ],
+  textOffset: 10,
+  tokens:
+      tokens ??
+      [
+        _token('el', 10),
+        _token('gato', 13),
+        _token('come', 18),
+        _token('pan', 23),
+        _token('.', 26, saveVocab: false),
+      ],
+  targetOffset: 13,
+);
+
+Future<List<InlineSpan>> _pumpSpans(
+  WidgetTester tester,
+  ExampleMessageInfo info, {
+  bool wordHelp = true,
+}) async {
+  await tester.pumpWidget(
+    MaterialApp(
+      home: Scaffold(
+        body: ExampleMessageWords(
+          info: info,
+          langCode: 'es',
+          wordHelp: wordHelp,
+        ),
+      ),
+    ),
+  );
+  final richText = tester.widget<RichText>(
+    find
+        .descendant(
+          of: find.byType(ExampleMessageWords),
+          matching: find.byType(RichText),
+        )
+        .first,
+  );
+  return (richText.text as TextSpan).children!;
+}
+
+String _plain(List<InlineSpan> spans) =>
+    spans.map((span) => span is TextSpan ? span.text ?? '' : '[word]').join();
+
+void main() {
+  testWidgets('every word but the practised one opens a word card', (
+    tester,
+  ) async {
+    final spans = await _pumpSpans(tester, _info());
+
+    // el, come and pan are tappable, gato is the highlighted target, and the
+    // full stop is no word and stays text.
+    expect(spans.whereType<WidgetSpan>(), hasLength(4));
+    expect(_plain(spans), '… [word] [word] [word] [word].');
+    expect(find.byType(GestureDetector), findsNWidgets(3));
+    final target = tester.widget<Text>(find.text('gato'));
+    expect(target.style?.fontWeight, FontWeight.bold);
+    expect(
+      find.ancestor(of: find.text('gato'), matching: find.byType(DecoratedBox)),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('grammar practice keeps the stored text', (tester) async {
+    final spans = await _pumpSpans(tester, _info(), wordHelp: false);
+
+    expect(spans.whereType<WidgetSpan>(), isEmpty);
+    expect(_plain(spans), '… el gato come pan.');
+  });
+
+  testWidgets('an example stored without tokens shows plain text', (
+    tester,
+  ) async {
+    final spans = await _pumpSpans(tester, _info(tokens: const []));
+
+    expect(spans.whereType<WidgetSpan>(), isEmpty);
+    expect(_plain(spans), '… el gato come pan.');
+  });
+
+  testWidgets('tokens that do not fit the text fall back to plain text', (
+    tester,
+  ) async {
+    final spans = await _pumpSpans(
+      tester,
+      _info(tokens: [_token('perro', 13)]),
+    );
+
+    expect(spans.whereType<WidgetSpan>(), isEmpty);
+    expect(_plain(spans), '… el gato come pan.');
+  });
+
+  test('the example keeps its tokens and target through a stored session', () {
+    final restored = ExampleMessageInfo.fromJson(_info().toJson());
+
+    expect(restored.tokens.map((t) => t.text.content), [
+      'el',
+      'gato',
+      'come',
+      'pan',
+      '.',
+    ]);
+    expect(restored.tokens[2].text.offset, 18);
+    expect(restored.targetOffset, 13);
+  });
+}

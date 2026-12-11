@@ -219,6 +219,12 @@ class GrammarErrorTargetGenerator {
             // The example is shown off the sent message, which is gated to L2
             // above, so it reads as L2 with every correction applied (#8044).
             sentText: originalSent?.text ?? event.body,
+            source: ExampleMessageSource(
+              roomId: event.room.id,
+              eventId: event.eventId,
+              senderId: event.event.senderId,
+              timestamp: event.event.originServerTs,
+            ),
           ),
         ),
       );
