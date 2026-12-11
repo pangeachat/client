@@ -10124,5 +10124,7 @@
     "protectedRefusedSetBy": "{refusal} Asettanut {teacher}.",
     "signedInAs": "Kirjautuneena käyttäjänä {account}",
     "notYou": "Etkö ole sinä?",
-    "userRole": "Rooli"
+    "userRole": "Rooli",
+    "moderationRefusedName": "Automaattinen suodatin ei salli tätä nimeä. Valitse toinen nimi. Jos uskot tämän olevan virhe, kerro siitä opettajallesi.",
+    "moderationRefusedUsername": "Automaattinen suodatin ei salli tätä käyttäjänimeä. Valitse toinen käyttäjänimi. Jos uskot tämän olevan virhe, kerro siitä opettajallesi."
 }

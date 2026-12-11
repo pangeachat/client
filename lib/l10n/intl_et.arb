@@ -10084,5 +10084,7 @@
     "protectedRefusedSetBy": "{refusal} määranud {teacher}.",
     "signedInAs": "Sisse logitud kui {account}",
     "notYou": "Kas see pole sina?",
-    "userRole": "Roll"
+    "userRole": "Roll",
+    "moderationRefusedName": "Automaatne filter ei luba seda nime. Palun vali teine nimi. Kui arvad, et tegemist on veaga, teata sellest oma õpetajale.",
+    "moderationRefusedUsername": "Automaatne filter ei luba seda kasutajanime. Palun vali teine kasutajanimi. Kui arvad, et tegemist on veaga, teata sellest oma õpetajale."
 }

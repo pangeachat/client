@@ -10385,5 +10385,7 @@
     "protectedRefusedSetBy": "{refusal} Ayarlayan: {teacher}.",
     "signedInAs": "{account} olarak oturum açıldı",
     "notYou": "Siz değil misiniz?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "moderationRefusedName": "Otomatik bir filtre bu isme izin vermiyor. Lütfen başka bir isim seçin. Bunun bir hata olduğunu düşünüyorsanız öğretmeninize bildirin.",
+    "moderationRefusedUsername": "Otomatik bir filtre bu kullanıcı adına izin vermiyor. Lütfen başka bir kullanıcı adı seçin. Bunun bir hata olduğunu düşünüyorsanız öğretmeninize bildirin."
 }

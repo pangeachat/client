@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Kusethwe ngu {teacher}.",
     "signedInAs": "Ungene ngemvume njengo-{account}",
     "notYou": "Akuyena wena?",
-    "userRole": "Indima"
+    "userRole": "Indima",
+    "moderationRefusedName": "Isihlungi esizenzakalelayo asilivumi leli gama. Sicela ukhethe elinye igama. Uma ucabanga ukuthi leli yiphutha, tshela uthisha wakho.",
+    "moderationRefusedUsername": "Isihlungi esizenzakalelayo asilivumi leli gama lomsebenzisi. Sicela ukhethe elinye igama lomsebenzisi. Uma ucabanga ukuthi leli yiphutha, tshela uthisha wakho."
 }

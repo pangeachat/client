@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Positum ab {teacher}.",
     "signedInAs": "Inscriptus ut {account}",
     "notYou": "Nonne tu?",
-    "userRole": "Munus"
+    "userRole": "Munus",
+    "moderationRefusedName": "Nomen hoc sponte reiectum est. Elige aliud nomen. Si hoc errorem esse putas, dic magistro tuo.",
+    "moderationRefusedUsername": "Nomen usoris hoc sponte reiectum est. Elige aliud nomen usoris. Si hoc errorem esse putas, dic magistro tuo."
 }

@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} {teacher} tərəfindən təyin edilib.",
     "signedInAs": "{account} olaraq daxil olundu",
     "notYou": "Siz deyilsiniz?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "moderationRefusedName": "Avtomatik filtr bu ada icazə vermir. Zəhmət olmasa başqa ad seçin. Bunun səhv olduğunu düşünürsünüzsə, müəlliminizə bildirin.",
+    "moderationRefusedUsername": "Avtomatik filtr bu istifadəçi adına icazə vermir. Zəhmət olmasa başqa istifadəçi adı seçin. Bunun səhv olduğunu düşünürsünüzsə, müəlliminizə bildirin."
 }

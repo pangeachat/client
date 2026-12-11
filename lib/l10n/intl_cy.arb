@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Wedi'i osod gan {teacher}.",
     "signedInAs": "Wedi mewngofnodi fel {account}",
     "notYou": "Nid chi?",
-    "userRole": "Rôl"
+    "userRole": "Rôl",
+    "moderationRefusedName": "Nid yw hidlydd awtomatig yn caniatáu'r enw hwn. Dewiswch enw arall. Os credwch fod hwn yn gamgymeriad, dywedwch wrth eich athro.",
+    "moderationRefusedUsername": "Nid yw hidlydd awtomatig yn caniatáu'r enw defnyddiwr hwn. Dewiswch enw defnyddiwr arall. Os credwch fod hwn yn gamgymeriad, dywedwch wrth eich athro."
 }

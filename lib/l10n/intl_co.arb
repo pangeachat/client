@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Stabilitu da {teacher}.",
     "signedInAs": "Cunnessu cum'è {account}",
     "notYou": "Ùn sì micca tù?",
-    "userRole": "Rolu"
+    "userRole": "Rolu",
+    "moderationRefusedName": "Un filtru automaticu ùn permette micca stu nome. Per piacè, sceglite un altru nome. S'è vo pensate ch'ellu hè un sbagliu, dite à u vostru maestru.",
+    "moderationRefusedUsername": "Un filtru automaticu ùn permette micca stu nome d'utilizatore. Per piacè, sceglite un altru nome d'utilizatore. S'è vo pensate ch'ellu hè un sbagliu, dite à u vostru maestru."
 }

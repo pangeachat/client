@@ -10602,5 +10602,7 @@
     "protectedRefusedSetBy": "{refusal} Anges av {teacher}.",
     "signedInAs": "Inloggad som {account}",
     "notYou": "Inte du?",
-    "userRole": "Roll"
+    "userRole": "Roll",
+    "moderationRefusedName": "Ett automatiskt filter tillåter inte detta namn. Välj ett annat namn. Om du tror att detta är ett misstag, berätta det för din lärare.",
+    "moderationRefusedUsername": "Ett automatiskt filter tillåter inte detta användarnamn. Välj ett annat användarnamn. Om du tror att detta är ett misstag, berätta det för din lärare."
 }

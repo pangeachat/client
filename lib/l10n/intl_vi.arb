@@ -7406,5 +7406,7 @@
     "protectedRefusedSetBy": "{refusal} Đặt bởi {teacher}.",
     "signedInAs": "Đã đăng nhập bằng {account}",
     "notYou": "Không phải bạn?",
-    "userRole": "Vai trò"
+    "userRole": "Vai trò",
+    "moderationRefusedName": "Bộ lọc tự động không cho phép tên này. Vui lòng chọn tên khác. Nếu bạn cho rằng đây là lỗi, hãy báo cho giáo viên của bạn.",
+    "moderationRefusedUsername": "Bộ lọc tự động không cho phép tên người dùng này. Vui lòng chọn tên người dùng khác. Nếu bạn cho rằng đây là lỗi, hãy báo cho giáo viên của bạn."
 }

@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} E behiloe ke {teacher}.",
     "signedInAs": "U kene ka lebitso la {account}",
     "notYou": "Hase uena?",
-    "userRole": "Karolo"
+    "userRole": "Karolo",
+    "moderationRefusedName": "Sefe e iketsang ha e lumelle lebitso lena. Ka kopo, khetha lebitso le leng. Haeba u nahana hore sena ke phoso, bolella tichere ea hau.",
+    "moderationRefusedUsername": "Sefe e iketsang ha e lumelle lebitso la mosebelisi lena. Ka kopo, khetha lebitso le leng la mosebelisi. Haeba u nahana hore sena ke phoso, bolella tichere ea hau."
 }

@@ -10098,5 +10098,7 @@
     "protectedRefusedSetBy": "{refusal} Socraithe ag {teacher}.",
     "signedInAs": "Sínithe isteach mar {account}",
     "notYou": "Ní tú é?",
-    "userRole": "Ról"
+    "userRole": "Ról",
+    "moderationRefusedName": "Ní cheadaíonn scagaire uathoibríoch an t-ainm seo. Roghnaigh ainm eile le do thoil. Má cheapann tú gur botún é seo, inis do do mhúinteoir.",
+    "moderationRefusedUsername": "Ní cheadaíonn scagaire uathoibríoch an t-ainm úsáideora seo. Roghnaigh ainm úsáideora eile le do thoil. Má cheapann tú gur botún é seo, inis do do mhúinteoir."
 }

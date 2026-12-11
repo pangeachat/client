@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Set by {teacher}.",
     "signedInAs": "Yu don log in as {account}",
     "notYou": "Noh yu?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "moderationRefusedName": "Wan automatic filter nɔ alaw dis nem. Duya pik ɔda nem. If yu tink dis na mistek, tɛl yu ticha.",
+    "moderationRefusedUsername": "Wan automatic filter nɔ alaw dis yuzanem. Duya pik ɔda yuzanem. If yu tink dis na mistek, tɛl yu ticha."
 }

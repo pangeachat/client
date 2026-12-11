@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Vendosur nga {teacher}.",
     "signedInAs": "Hyrë si {account}",
     "notYou": "Nuk jeni ju?",
-    "userRole": "Roli"
+    "userRole": "Roli",
+    "moderationRefusedName": "Një filtër automatik nuk e lejon këtë emër. Ju lutemi zgjidhni një emër tjetër. Nëse mendoni se ky është një gabim, njoftoni mësuesin tuaj.",
+    "moderationRefusedUsername": "Një filtër automatik nuk e lejon këtë emër përdoruesi. Ju lutemi zgjidhni një emër përdoruesi tjetër. Nëse mendoni se ky është një gabim, njoftoni mësuesin tuaj."
 }

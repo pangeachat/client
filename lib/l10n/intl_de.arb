@@ -10074,5 +10074,7 @@
     "protectedRefusedSetBy": "{refusal} Festgelegt von {teacher}.",
     "signedInAs": "Angemeldet als {account}",
     "notYou": "Nicht Sie?",
-    "userRole": "Rolle"
+    "userRole": "Rolle",
+    "moderationRefusedName": "Ein automatischer Filter erlaubt diesen Namen nicht. Bitte wähle einen anderen Namen. Wenn du denkst, dass dies ein Fehler ist, informiere deinen Lehrer.",
+    "moderationRefusedUsername": "Ein automatischer Filter erlaubt diesen Benutzernamen nicht. Bitte wähle einen anderen Benutzernamen. Wenn du denkst, dass dies ein Fehler ist, informiere deinen Lehrer."
 }

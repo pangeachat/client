@@ -11029,5 +11029,7 @@
     "protectedRefusedSetBy": "{refusal} Nastavil(a) {teacher}.",
     "signedInAs": "Prihlásený ako {account}",
     "notYou": "Nie ste to vy?",
-    "userRole": "Rola"
+    "userRole": "Rola",
+    "moderationRefusedName": "Automatický filter nepovoľuje toto meno. Vyberte si iné meno. Ak si myslíte, že ide o chybu, povedzte to svojmu učiteľovi.",
+    "moderationRefusedUsername": "Automatický filter nepovoľuje toto používateľské meno. Vyberte si iné používateľské meno. Ak si myslíte, že ide o chybu, povedzte to svojmu učiteľovi."
 }

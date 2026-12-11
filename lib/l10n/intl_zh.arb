@@ -10087,5 +10087,7 @@
     "protectedRefusedSetBy": "{refusal} 由 {teacher} 设置。",
     "signedInAs": "已登录为 {account}",
     "notYou": "不是你？",
-    "userRole": "角色"
+    "userRole": "角色",
+    "moderationRefusedName": "自动过滤器不允许使用此名称。请选择其他名称。如果您认为这是一个错误，请告知您的老师。",
+    "moderationRefusedUsername": "自动过滤器不允许使用此用户名。请选择其他用户名。如果您认为这是一个错误，请告知您的老师。"
 }

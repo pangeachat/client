@@ -10091,5 +10091,7 @@
     "protectedRefusedSetBy": "{refusal} {teacher} tomonidan oʻrnatilgan.",
     "signedInAs": "{account} sifatida tizimga kirgan",
     "notYou": "Siz emasmisiz?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "moderationRefusedName": "Avtomatik filtr bu ismga ruxsat bermaydi. Iltimos, boshqa ism tanlang. Agar bu xato deb o‘ylasangiz, o‘qituvchingizga xabar bering.",
+    "moderationRefusedUsername": "Avtomatik filtr bu foydalanuvchi nomiga ruxsat bermaydi. Iltimos, boshqa foydalanuvchi nomi tanlang. Agar bu xato deb o‘ylasangiz, o‘qituvchingizga xabar bering."
 }

@@ -10087,5 +10087,7 @@
     "protectedRefusedSetBy": "{refusal} Ingesteld door {teacher}.",
     "signedInAs": "Aangemeld als {account}",
     "notYou": "Niet jij?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "moderationRefusedName": "Een automatisch filter staat deze naam niet toe. Kies een andere naam. Als je denkt dat dit een fout is, vertel het dan aan je docent.",
+    "moderationRefusedUsername": "Een automatisch filter staat deze gebruikersnaam niet toe. Kies een andere gebruikersnaam. Als je denkt dat dit een fout is, vertel het dan aan je docent."
 }

@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Zakhazikitsidwa ndi {teacher}.",
     "signedInAs": "Mwalowa ngati {account}",
     "notYou": "Si inuyo?",
-    "userRole": "Udindo"
+    "userRole": "Udindo",
+    "moderationRefusedName": "Chosefa yodziwikiratu siyilola dzina ili. Chonde sankhani dzina lina. Ngati mukuganiza kuti ichi ndi cholakwika, uzani mphunzitsi wanu.",
+    "moderationRefusedUsername": "Chosefa yodziwikiratu siyilola dzina la wogwiritsa ntchito ili. Chonde sankhani dzina lina la wogwiritsa ntchito. Ngati mukuganiza kuti ichi ndi cholakwika, uzani mphunzitsi wanu."
 }

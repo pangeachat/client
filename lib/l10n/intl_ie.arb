@@ -10716,5 +10716,7 @@
     "protectedRefusedSetBy": "{refusal} Socraithe ag {teacher}.",
     "signedInAs": "Logáilte isteach mar {account}",
     "notYou": "Ní tú é?",
-    "userRole": "Ról"
+    "userRole": "Ról",
+    "moderationRefusedName": "Un automatic filtre ne permisse ti nómine. Ples selecter un altri nómine. Si vu crede que it es un erra, di a vor instructor.",
+    "moderationRefusedUsername": "Un automatic filtre ne permisse ti usatornómine. Ples selecter un altri usatornómine. Si vu crede que it es un erra, di a vor instructor."
 }

@@ -10190,5 +10190,7 @@
     "protectedRefusedSetBy": "{refusal} Beállította: {teacher}.",
     "signedInAs": "Bejelentkezve mint {account}",
     "notYou": "Nem te vagy?",
-    "userRole": "Szerepkör"
+    "userRole": "Szerepkör",
+    "moderationRefusedName": "Egy automatikus szűrő nem engedélyezi ezt a nevet. Kérjük, válasszon másik nevet. Ha úgy gondolja, hogy ez hiba, jelezze tanárának.",
+    "moderationRefusedUsername": "Egy automatikus szűrő nem engedélyezi ezt a felhasználónevet. Kérjük, válasszon másik felhasználónevet. Ha úgy gondolja, hogy ez hiba, jelezze tanárának."
 }

@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Disetel dening {teacher}.",
     "signedInAs": "Mlebu minangka {account}",
     "notYou": "Dudu kowe?",
-    "userRole": "Peran"
+    "userRole": "Peran",
+    "moderationRefusedName": "Filter otomatis ora ngidini jeneng iki. Mangga pilih jeneng liyane. Yen sampeyan ngira iki salah, kandhani guru sampeyan.",
+    "moderationRefusedUsername": "Filter otomatis ora ngidini jeneng panganggo iki. Mangga pilih jeneng panganggo liyane. Yen sampeyan ngira iki salah, kandhani guru sampeyan."
 }

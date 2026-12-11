@@ -11020,5 +11020,7 @@
     "protectedRefusedSetBy": "{refusal} Stablite per {teacher}.",
     "signedInAs": "Connectite como {account}",
     "notYou": "Non tu?",
-    "userRole": "Rolo"
+    "userRole": "Rolo",
+    "moderationRefusedName": "Un filtro automatic non permitte iste nomine. Per favor, selige un altere nomine. Si tu pensa que isto es un error, informa tu inseniator.",
+    "moderationRefusedUsername": "Un filtro automatic non permitte iste nomine de usator. Per favor, selige un altere nomine de usator. Si tu pensa que isto es un error, informa tu inseniator."
 }

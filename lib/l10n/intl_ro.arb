@@ -10816,5 +10816,7 @@
     "protectedRefusedSetBy": "{refusal} Stabilit de {teacher}.",
     "signedInAs": "Conectat ca {account}",
     "notYou": "Nu ești tu?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "moderationRefusedName": "Un filtru automat nu permite acest nume. Te rugăm să alegi un alt nume. Dacă crezi că este o greșeală, anunță-ți profesorul.",
+    "moderationRefusedUsername": "Un filtru automat nu permite acest nume de utilizator. Te rugăm să alegi un alt nume de utilizator. Dacă crezi că este o greșeală, anunță-ți profesorul."
 }

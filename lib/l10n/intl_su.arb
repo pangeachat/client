@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Disetel ku {teacher}.",
     "signedInAs": "Asup salaku {account}",
     "notYou": "Sanés anjeun?",
-    "userRole": "Kalungguhan"
+    "userRole": "Kalungguhan",
+    "moderationRefusedName": "Saringan otomatis henteu ngidinan ngaran ieu. Mangga pilih ngaran sanes. Upami anjeun nganggap ieu kalepatan, wartosan guru anjeun.",
+    "moderationRefusedUsername": "Saringan otomatis henteu ngidinan ngaran pamaké ieu. Mangga pilih ngaran pamaké sanes. Upami anjeun nganggap ieu kalepatan, wartosan guru anjeun."
 }

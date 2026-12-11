@@ -11029,5 +11029,7 @@
     "protectedRefusedSetBy": "{refusal} Fiksita de {teacher}.",
     "signedInAs": "Ensalutinta kiel {account}",
     "notYou": "Ĉu ne vi?",
-    "userRole": "Rolo"
+    "userRole": "Rolo",
+    "moderationRefusedName": "Aŭtomata filtrilo ne permesas ĉi tiun nomon. Bonvolu elekti alian nomon. Se vi pensas, ke tio estas eraro, diru al via instruisto.",
+    "moderationRefusedUsername": "Aŭtomata filtrilo ne permesas ĉi tiun uzantnomon. Bonvolu elekti alian uzantnomon. Se vi pensas, ke tio estas eraro, diru al via instruisto."
 }

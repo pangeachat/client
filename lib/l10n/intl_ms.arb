@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Ditetapkan oleh {teacher}.",
     "signedInAs": "Log masuk sebagai {account}",
     "notYou": "Bukan anda?",
-    "userRole": "Peranan"
+    "userRole": "Peranan",
+    "moderationRefusedName": "Penapis automatik tidak membenarkan nama ini. Sila pilih nama lain. Jika anda rasa ini adalah kesilapan, beritahu guru anda.",
+    "moderationRefusedUsername": "Penapis automatik tidak membenarkan nama pengguna ini. Sila pilih nama pengguna lain. Jika anda rasa ini adalah kesilapan, beritahu guru anda."
 }

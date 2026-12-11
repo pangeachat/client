@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} An saita ta {teacher}.",
     "signedInAs": "An shiga a matsayin {account}",
     "notYou": "Ba kai bane?",
-    "userRole": "Matsayi"
+    "userRole": "Matsayi",
+    "moderationRefusedName": "Wani tace-tace ta atomatik bai yarda da wannan sunan ba. Don Allah a zaɓi wani suna. Idan kuna ganin kuskure ne, ku gaya wa malamin ku.",
+    "moderationRefusedUsername": "Wani tace-tace ta atomatik bai yarda da wannan sunan mai amfani ba. Don Allah a zaɓi wani sunan mai amfani. Idan kuna ganin kuskure ne, ku gaya wa malamin ku."
 }

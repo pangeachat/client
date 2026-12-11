@@ -5,7 +5,9 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/authentication/email_address_policy.dart';
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
+import 'package:fluffychat/features/moderation/moderation_refusal.dart';
 import 'package:fluffychat/features/student_invitations/student_invitation_api.dart';
+import 'package:fluffychat/features/user/own_profile_client_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
 import 'package:fluffychat/routes/home/signup/request_token_client_extension.dart';
@@ -242,9 +244,7 @@ class SignupPageController extends State<SignupPage> {
     GoogleAnalytics.signUp("pangea");
 
     if (displayname != localPart && client.userID != null) {
-      await client.setProfileField(client.userID!, 'displayname', {
-        'displayname': displayname,
-      });
+      await saveSignupDisplayName(client, displayname);
     }
   }
 
@@ -300,4 +300,21 @@ class SignupPageController extends State<SignupPage> {
   @override
   Widget build(BuildContext context) =>
       widget.withEmail ? SignupWithEmailView(this) : SignupPageView(this);
+}
+
+/// Saves the name typed at sign-up as the new account's first display name.
+/// The account already exists, so a name the server's name checks refuse must
+/// not fail sign-up: the account keeps its username as its name, and the
+/// onboarding profile page that follows starts from that username, where the
+/// person can choose another (a refused one is explained there). Any other
+/// failure propagates as before.
+@visibleForTesting
+Future<void> saveSignupDisplayName(Client client, String displayName) async {
+  try {
+    await client.setOwnDisplayName(displayName);
+  } catch (e) {
+    if (ModerationRefusal.fromError(e) == null) rethrow;
+    // silent-ok: the server refused the name; the username stays the name,
+    // and the onboarding profile page, next, lets the person choose another.
+  }
 }
