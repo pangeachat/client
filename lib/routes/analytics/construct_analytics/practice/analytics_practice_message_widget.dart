@@ -3,14 +3,20 @@ import 'package:flutter/material.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_bubble.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_words.dart';
 
 class AnalyticsPracticeExerciseExampleMessage extends StatelessWidget {
   final Future<ExampleMessageInfo?> future;
   final String langCode;
 
+  /// Whether the example's words open their word cards (vocab practice).
+  final bool wordHelp;
+
   const AnalyticsPracticeExerciseExampleMessage(
     this.future, {
     required this.langCode,
+    required this.wordHelp,
     super.key,
   });
 
@@ -28,22 +34,15 @@ class AnalyticsPracticeExerciseExampleMessage extends StatelessWidget {
           return const SizedBox();
         }
 
-        return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.primary,
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: LanguageSemantics(
+        return ExampleMessageBubble(
+          source: info.source,
+          builder: (context, textColor) => LanguageSemantics(
             langCode: langCode,
-            child: RichText(
-              textScaler: MediaQuery.textScalerOf(context),
-              text: TextSpan(
-                style: textStyle?.copyWith(
-                  color: Theme.of(context).colorScheme.onPrimary,
-                ),
-                children: info.exampleMessage,
-              ),
+            child: ExampleMessageWords(
+              info: info,
+              langCode: langCode,
+              wordHelp: wordHelp,
+              style: textStyle?.copyWith(color: textColor),
             ),
           ),
         );

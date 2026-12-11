@@ -4,6 +4,9 @@ import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_choice_card_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_data_service.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_bubble.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_words.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_ui_controller.dart';
 import 'package:fluffychat/routes/chat/events/phonetic_transcription/phonetic_transcription_widget.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
@@ -23,7 +26,7 @@ class AnalyticsPracticeExerciseChoices extends StatelessWidget {
   /// the cards, so reopening the panel mid-exercise restores them (#8309).
   final Set<String> selectedChoices;
 
-  final List<InlineSpan>? audioExampleMessage;
+  final ExampleMessageInfo? audioExample;
   final String? audioTranslation;
 
   const AnalyticsPracticeExerciseChoices({
@@ -35,7 +38,7 @@ class AnalyticsPracticeExerciseChoices extends StatelessWidget {
     required this.showHint,
     required this.onSelectChoice,
     required this.selectedChoices,
-    this.audioExampleMessage,
+    this.audioExample,
     this.audioTranslation,
   });
 
@@ -50,7 +53,10 @@ class AnalyticsPracticeExerciseChoices extends StatelessWidget {
             ? _AudioCompletionWidget(
                 key: const ValueKey('completion'),
                 showHint: showHint,
-                exampleMessage: audioExampleMessage ?? [],
+                example:
+                    audioExample ??
+                    const ExampleMessageInfo(exampleMessage: []),
+                langCode: analyticsPracticeExercise.langCode,
                 translation: audioTranslation ?? "",
               )
             : Padding(
@@ -113,13 +119,15 @@ class AnalyticsPracticeExerciseChoices extends StatelessWidget {
 }
 
 class _AudioCompletionWidget extends StatelessWidget {
-  final List<InlineSpan> exampleMessage;
+  final ExampleMessageInfo example;
+  final String langCode;
   final String translation;
   final bool showHint;
 
   const _AudioCompletionWidget({
     super.key,
-    required this.exampleMessage,
+    required this.example,
+    required this.langCode,
     required this.translation,
     required this.showHint,
   });
@@ -131,6 +139,7 @@ class _AudioCompletionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final exampleMessage = example.exampleMessage;
     if (exampleMessage.isEmpty) {
       return const SizedBox(height: 100.0);
     }
@@ -142,13 +151,9 @@ class _AudioCompletionWidget extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.all(16.0),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.primary,
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Column(
+      child: ExampleMessageBubble(
+        source: example.source,
+        builder: (context, textColor) => Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             AnimatedSize(
@@ -167,7 +172,7 @@ class _AudioCompletionWidget extends StatelessWidget {
                         roomId: null,
                         textOnly: true,
                         style: textStyle?.copyWith(
-                          color: Theme.of(context).colorScheme.onPrimary,
+                          color: textColor,
                           fontStyle: FontStyle.italic,
                         ),
                         maxLines: 2,
@@ -176,21 +181,18 @@ class _AudioCompletionWidget extends StatelessWidget {
                   : const SizedBox.shrink(),
             ),
             // Main example message
-            RichText(
-              textScaler: MediaQuery.textScalerOf(context),
-              text: TextSpan(
-                style: textStyle?.copyWith(
-                  color: Theme.of(context).colorScheme.onPrimary,
-                ),
-                children: exampleMessage,
-              ),
+            ExampleMessageWords(
+              info: example,
+              langCode: langCode,
+              wordHelp: true,
+              style: textStyle?.copyWith(color: textColor),
             ),
             Padding(
               padding: const EdgeInsets.only(top: 8.0),
               child: Text(
                 translation,
                 style: textStyle?.copyWith(
-                  color: Theme.of(context).colorScheme.onPrimary,
+                  color: textColor,
                   fontStyle: FontStyle.italic,
                 ),
               ),

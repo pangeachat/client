@@ -177,7 +177,7 @@ void main() {
       );
       await tester.pump();
 
-      return tester.getSize(find.byType(SizedBox).first).height;
+      return tester.getSize(find.byKey(exampleMessageSlotKey)).height;
     }
 
     testWidgets('grows with the device text scaler', (tester) async {

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
-import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_source_header.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_bubble.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
 
 class GrammarErrorExampleWidget extends StatelessWidget {
@@ -90,76 +90,61 @@ class GrammarErrorExampleWidget extends StatelessWidget {
         ? Theme.of(context).textTheme.titleMedium
         : Theme.of(context).textTheme.titleSmall;
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (analyticsPracticeExercise.source case final source?)
-          ExampleMessageSourceHeader(source),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.primary,
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              LanguageSemantics(
-                langCode: analyticsPracticeExercise.langCode,
-                child: RichText(
-                  textScaler: MediaQuery.textScalerOf(context),
-                  text: TextSpan(
-                    style: textStyle?.copyWith(
-                      color: Theme.of(context).colorScheme.onPrimary,
-                    ),
-                    children: [
-                      if (trimmedBefore) const TextSpan(text: '…'),
-                      if (before.isNotEmpty) TextSpan(text: before),
-                      WidgetSpan(
-                        child: Container(
-                          height: 4.0,
-                          width: (errorLength * 8).toDouble(),
-                          padding: const EdgeInsets.only(bottom: 2.0),
-                          decoration: BoxDecoration(
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.onPrimary.withAlpha(200),
-                          ),
-                        ),
+    return ExampleMessageBubble(
+      source: analyticsPracticeExercise.source,
+      builder: (context, textColor) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          LanguageSemantics(
+            langCode: analyticsPracticeExercise.langCode,
+            child: RichText(
+              textScaler: MediaQuery.textScalerOf(context),
+              text: TextSpan(
+                style: textStyle?.copyWith(color: textColor),
+                children: [
+                  if (trimmedBefore) const TextSpan(text: '…'),
+                  if (before.isNotEmpty) TextSpan(text: before),
+                  WidgetSpan(
+                    child: Container(
+                      height: 4.0,
+                      width: (errorLength * 8).toDouble(),
+                      padding: const EdgeInsets.only(bottom: 2.0),
+                      decoration: BoxDecoration(
+                        color: textColor.withAlpha(200),
                       ),
-                      if (after.isNotEmpty) TextSpan(text: after),
-                      if (trimmedAfter) const TextSpan(text: '…'),
-                    ],
+                    ),
                   ),
-                ),
+                  if (after.isNotEmpty) TextSpan(text: after),
+                  if (trimmedAfter) const TextSpan(text: '…'),
+                ],
               ),
-              AnimatedSize(
-                duration: const Duration(milliseconds: 200),
-                curve: Curves.easeInOut,
-                alignment: Alignment.topCenter,
-                child: showTranslation && translation != null
-                    ? Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const SizedBox(height: 8),
-                          Text(
-                            translation,
-                            style: textStyle?.copyWith(
-                              color: Theme.of(context).colorScheme.onPrimary,
-                              fontStyle: FontStyle.italic,
-                            ),
-                            textAlign: TextAlign.center,
-                            maxLines: 3,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ],
-                      )
-                    : const SizedBox.shrink(),
-              ),
-            ],
+            ),
           ),
-        ),
-      ],
+          AnimatedSize(
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeInOut,
+            alignment: Alignment.topCenter,
+            child: showTranslation && translation != null
+                ? Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const SizedBox(height: 8),
+                      Text(
+                        translation,
+                        style: textStyle?.copyWith(
+                          color: textColor,
+                          fontStyle: FontStyle.italic,
+                        ),
+                        textAlign: TextAlign.center,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  )
+                : const SizedBox.shrink(),
+          ),
+        ],
+      ),
     );
   }
 }

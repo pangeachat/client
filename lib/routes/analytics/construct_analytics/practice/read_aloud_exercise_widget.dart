@@ -6,7 +6,8 @@ import 'package:fluffychat/features/analytics/listening_exposure_declaration.dar
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
-import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_source_header.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_bubble.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_words.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_match.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_recorder.dart';
 import 'package:fluffychat/routes/chat/audio_player.dart';
@@ -113,7 +114,11 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
   /// The sentence, every word styled by whether it has been heard. Gaps
   /// between tokens come from the displayed text, so punctuation and spacing
   /// read exactly as the learner met them.
-  List<InlineSpan> _sentenceSpans(BuildContext context) {
+  ///
+  /// Every word but the target opens its word card on a tap, as in every
+  /// vocab example ([ExampleMessageWords]), except while the mic is open,
+  /// where a card would cover the sentence being read.
+  List<InlineSpan> _sentenceSpans(BuildContext context, TextStyle? baseStyle) {
     final exercise = widget.exercise;
     final theme = Theme.of(context);
     final pangea = theme.pangea;
@@ -162,16 +167,32 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
         if (wordIndex == target) weight = FontWeight.bold;
         wordIndex++;
       }
-      spans.add(
-        TextSpan(
-          text: token.text.content,
-          style: TextStyle(
-            color: color,
-            backgroundColor: background,
-            fontWeight: weight,
-          ),
-        ),
+      final wordStyle = TextStyle(
+        color: color,
+        backgroundColor: background,
+        fontWeight: weight,
       );
+      final micOpen =
+          _recorder.phase == ReadAloudPhase.starting ||
+          _recorder.phase == ReadAloudPhase.recording;
+      if (isWord &&
+          wordIndex - 1 != target &&
+          token.lemma.saveVocab &&
+          !micOpen) {
+        spans.add(
+          exampleWordSpan(
+            context: context,
+            token: token,
+            slice: token.text.content,
+            style: (baseStyle ?? const TextStyle()).merge(wordStyle),
+            langCode: exercise.langCode,
+            overlayId:
+                'read-aloud-word-${identityHashCode(exercise)}-${token.text.offset}',
+          ),
+        );
+      } else {
+        spans.add(TextSpan(text: token.text.content, style: wordStyle));
+      }
       previousEnd = end > previousEnd ? end : previousEnd;
     }
     if (previousEnd < chars.length) {
@@ -214,26 +235,23 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
             textAlign: TextAlign.center,
             style: theme.textTheme.bodyMedium,
           ),
-        if (exercise.exampleMessage.source case final source?)
-          ExampleMessageSourceHeader(source),
-        // The bubble the listening exercise's answer sits in, so the item
-        // reads as one of the practice family.
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(
-            color: theme.colorScheme.primary,
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: LanguageSemantics(
-            langCode: exercise.langCode,
-            child: Text.rich(
-              TextSpan(children: _sentenceSpans(context)),
-              textAlign: TextAlign.center,
-              style: theme.textTheme.titleMedium?.copyWith(
-                color: theme.colorScheme.onPrimary,
+        // The sentence drawn as the chat drew its message, as every practice
+        // example is.
+        ExampleMessageBubble(
+          source: exercise.exampleMessage.source,
+          builder: (context, textColor) {
+            final style = theme.textTheme.titleMedium?.copyWith(
+              color: textColor,
+            );
+            return LanguageSemantics(
+              langCode: exercise.langCode,
+              child: Text.rich(
+                TextSpan(children: _sentenceSpans(context, style)),
+                textAlign: TextAlign.center,
+                style: style,
               ),
-            ),
-          ),
+            );
+          },
         ),
         // What the mic is doing: getting ready (nothing is recorded yet, so
         // a learner who starts on the tap is told to wait, not cut off), then

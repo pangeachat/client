@@ -14,6 +14,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/analyti
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_hint_section_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_hints_progress_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_page.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_repo.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/audio_analytics_practice_continue_button_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/insufficient_data_indicator.dart';
@@ -213,13 +214,12 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
                                         controller.onMicUnavailable(exercise),
                                   );
                                 }
-                                List<InlineSpan>? audioExampleMessage;
+                                ExampleMessageInfo? audioExample;
                                 String? audioTranslation;
 
                                 if (exercise
                                     is VocabAudioPracticeExerciseModel) {
-                                  audioExampleMessage =
-                                      exercise.exampleMessage.exampleMessage;
+                                  audioExample = exercise.exampleMessage;
                                   audioTranslation = controller.data
                                       .getAudioTranslation(exercise);
                                 }
@@ -237,7 +237,7 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
                                   onSelectChoice: controller.onSelectChoice,
                                   selectedChoices:
                                       controller.notifier.selectedChoices,
-                                  audioExampleMessage: audioExampleMessage,
+                                  audioExample: audioExample,
                                   audioTranslation: audioTranslation,
                                 );
                               },

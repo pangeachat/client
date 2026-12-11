@@ -43,6 +43,8 @@ class _ExampleMessageResult {
     exampleMessage: displaySpans,
     textOffset: textOffset,
     source: source,
+    tokens: includedTokens,
+    targetOffset: includedTokens[adjustedTargetIndex].text.offset,
   );
   AudioExampleMessage toAudioExampleMessage() => AudioExampleMessage(
     tokens: includedTokens,

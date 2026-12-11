@@ -72,10 +72,22 @@ class ExampleMessageInfo {
   /// offset is: a message may open with characters no token covers.
   final int textOffset;
 
+  /// The message's tokens that fall inside the example, with their message
+  /// offsets, so each word can open its word card. Empty for an example
+  /// stored before they were recorded, which then shows as plain text.
+  final List<PangeaToken> tokens;
+
+  /// The message offset of the practised word, which is left without a word
+  /// card so the example does not give the answer away. Null when the
+  /// example has no single target.
+  final int? targetOffset;
+
   const ExampleMessageInfo({
     required this.exampleMessage,
     this.textOffset = 0,
     this.source,
+    this.tokens = const [],
+    this.targetOffset,
   });
 
   Map<String, dynamic> toJson() {
@@ -94,6 +106,8 @@ class ExampleMessageInfo {
       'segments': segments,
       'text_offset': textOffset,
       'source': source?.toJson(),
+      'tokens': tokens.map((t) => t.toJson()).toList(),
+      'target_offset': targetOffset,
     };
   }
 
@@ -117,6 +131,11 @@ class ExampleMessageInfo {
       exampleMessage: spans,
       textOffset: json['text_offset'] as int? ?? 0,
       source: ExampleMessageSource.fromJson(json['source']),
+      tokens: [
+        for (final token in json['tokens'] as List? ?? const [])
+          if (token is Map<String, dynamic>) PangeaToken.fromJson(token),
+      ],
+      targetOffset: json['target_offset'] as int?,
     );
   }
 }
