@@ -1039,25 +1039,23 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
           // shortcut-derived inputs (icon, label, selected, tap target,
           // hostsCavity) come from this one resolution, which is what makes
           // MobileNavWidget the smallest unit the stream can consistently wrap.
-          final resolved = resolveCourseShortcut(
-            client,
-            activeSpaceId: activeSpaceId,
-          );
           // With no course and adding one turned off for a managed student,
           // the slot is not drawn: the app hides what a student may not use
           // rather than showing it locked (managed-accounts.instructions.md).
           final addHidden = AddCourseHiddenBuilder.hiddenFor(client.userID);
           // That student with fewer than 3 courses has no Courses item: with
-          // two, each course takes a slot, in the Courses hub's order.
-          final joined = client.joinedCoursesInListOrder(l10n);
-          // Kept while a course invitation waits: on a phone the Courses
-          // list is the only place an invited course shows.
-          final hideList = client.hidesCoursesList;
-          final twoSlots = hideList && joined.length > 1;
-          final shortcutCourse = twoSlots ? joined.first : resolved;
-          final second = twoSlots ? joined.last : null;
+          // two, each course takes a slot, in the Courses list's order. The
+          // shortcut is resolved here, once, per the comment above.
+          final shortcutCourse = courseBarShortcutCourse(
+            client,
+            l10n,
+            activeSpaceId: activeSpaceId,
+          );
+          final second = courseBarSecondCourse(client, l10n);
           return MobileNavWidget(
-            showCoursesItem: !hideList,
+            // Kept while a course invitation waits: on a phone the Courses
+            // list is the only place an invited course shows.
+            showCoursesItem: !client.hidesCoursesList,
             secondCourseSlot: second == null
                 ? null
                 : MobileCourseSlot(
@@ -1338,21 +1336,46 @@ String courseShortcutFingerprint(Room? course) => course == null
     ? ''
     : '${course.id}|${course.avatar}|${course.getLocalizedDisplayname()}';
 
+/// The courses drawn in their own phone-bar slots: a managed student with the
+/// Courses list hidden and two courses gets both, in the list's order. Empty
+/// otherwise. Checks the managed status first, so other users never sort
+/// their courses here.
+List<Room> _coursesInOwnBarSlots(Client client, L10n l10n) {
+  if (!client.hidesCoursesList) return const [];
+  final joined = client.joinedCoursesInListOrder(l10n);
+  return joined.length > 1 ? joined : const [];
+}
+
+/// The course in the phone bar's shortcut slot: the first of a managed
+/// student's two courses, so the bar keeps the Courses list's order and the
+/// tour's Courses step opens the course it points at; otherwise
+/// [resolveCourseShortcut].
+Room? courseBarShortcutCourse(
+  Client client,
+  L10n l10n, {
+  required String? activeSpaceId,
+}) =>
+    _coursesInOwnBarSlots(client, l10n).firstOrNull ??
+    resolveCourseShortcut(client, activeSpaceId: activeSpaceId);
+
+/// The course in the phone bar's second slot, after the shortcut, or null
+/// when there is none.
+Room? courseBarSecondCourse(Client client, L10n l10n) =>
+    _coursesInOwnBarSlots(client, l10n).elementAtOrNull(1);
+
 /// What the bar's course slots render, as one comparable string: the shortcut,
-/// every joined course in the Courses list's order (a managed student with two
-/// courses sees both, in that order) and whether an invitation waits, which
-/// keeps the Courses item. The sync-driven rebuild in [_MobileNavLayerState]
-/// fires when this changes.
+/// the second course, and whether an invitation waits, which keeps the
+/// Courses item. The sync-driven rebuild in [_MobileNavLayerState] fires when
+/// this changes; a change of managed status rebuilds through its own listener.
 String courseBarFingerprint(
   Client client,
   L10n l10n, {
   required String? activeSpaceId,
 }) => [
   courseShortcutFingerprint(
-    resolveCourseShortcut(client, activeSpaceId: activeSpaceId),
+    courseBarShortcutCourse(client, l10n, activeSpaceId: activeSpaceId),
   ),
-  for (final course in client.joinedCoursesInListOrder(l10n))
-    courseShortcutFingerprint(course),
+  courseShortcutFingerprint(courseBarSecondCourse(client, l10n)),
   if (client.hasCourseInvite) 'invited',
 ].join('#');
 

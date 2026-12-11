@@ -3,6 +3,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/protected_courses/courses_list_client_extension.dart';
+import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
+import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/widgets/layouts/workspace_shell.dart';
 import '../get_test_client.dart';
@@ -151,11 +154,77 @@ void main() {
 
   // The bar also draws every joined course for a managed student whose
   // Courses list is hidden, and the Courses item while an invitation waits.
+  group('the phone bar\'s course slots', () {
+    late L10n l10n;
+    const courseCId = '!course-c:fakeServer.notExisting';
+    final store = ProtectedCourseStatusStore.instance;
+
+    setUpAll(() async => l10n = await lookupL10n(const Locale('en')));
+    setUp(store.clear);
+    tearDown(store.clear);
+
+    // A managed student whose teacher has turned off joining other courses.
+    void manage() => store.debugSet(
+      client.userID!,
+      ProtectedCourseStatus.fromJson({
+        'courses': [
+          {'room_id': courseAId, 'admin': false},
+        ],
+        'controls': {
+          'outside': {'other_courses': false},
+        },
+      }),
+    );
+
+    Room? shortcut() =>
+        courseBarShortcutCourse(client, l10n, activeSpaceId: courseBId);
+    Room? second() => courseBarSecondCourse(client, l10n);
+
+    test('two courses take both slots in the Courses list\'s order', () {
+      manage();
+      joinedSpace(courseBId, name: 'Course B');
+      joinedSpace(courseAId, name: 'Course A');
+      final order = client.joinedCoursesInListOrder(l10n);
+      expect(order, hasLength(2));
+      expect(shortcut()?.id, order.first.id);
+      expect(second()?.id, order.last.id);
+      expect(client.hidesCoursesList, isTrue, reason: 'no Courses item');
+      // The tour's Courses step opens the course it points at.
+      expect(client.coursesTourCourse(l10n)?.id, shortcut()?.id);
+    });
+
+    test('a waiting invitation keeps the Courses item and one slot', () {
+      manage();
+      joinedSpace(courseAId, name: 'Course A');
+      joinedSpace(courseBId, name: 'Course B');
+      joinedSpace(courseCId, name: 'Course C', membership: Membership.invite);
+      expect(client.hidesCoursesList, isFalse);
+      expect(second(), isNull);
+      expect(
+        shortcut()?.id,
+        resolveCourseShortcut(client, activeSpaceId: courseBId)?.id,
+      );
+    });
+
+    test('other students keep the usual shortcut and no second slot', () {
+      joinedSpace(courseAId, name: 'Course A');
+      joinedSpace(courseBId, name: 'Course B');
+      expect(second(), isNull);
+      expect(
+        shortcut()?.id,
+        resolveCourseShortcut(client, activeSpaceId: courseBId)?.id,
+      );
+    });
+  });
+
   group('courseBarFingerprint — the bar\'s rebuild gate', () {
     late L10n l10n;
     const courseCId = '!course-c:fakeServer.notExisting';
+    final store = ProtectedCourseStatusStore.instance;
 
     setUpAll(() async => l10n = await lookupL10n(const Locale('en')));
+    setUp(store.clear);
+    tearDown(store.clear);
 
     String fingerprint() =>
         courseBarFingerprint(client, l10n, activeSpaceId: courseAId);
@@ -166,7 +235,18 @@ void main() {
       expect(fingerprint(), fingerprint());
     });
 
-    test('changes when a second course is joined', () {
+    test('changes when a managed student joins a second course', () {
+      store.debugSet(
+        client.userID!,
+        ProtectedCourseStatus.fromJson({
+          'courses': [
+            {'room_id': courseAId, 'admin': false},
+          ],
+          'controls': {
+            'outside': {'other_courses': false},
+          },
+        }),
+      );
       joinedSpace(courseAId, name: 'Course A');
       final before = fingerprint();
       joinedSpace(courseBId, name: 'Course B');
