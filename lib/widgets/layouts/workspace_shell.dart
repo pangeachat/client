@@ -1032,6 +1032,10 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
                 for (final r in client.rooms)
                   if (r.isSpace && r.membership == Membership.join)
                     courseShortcutFingerprint(r),
+                if (client.rooms.any(
+                  (r) => r.isSpace && r.membership == Membership.invite,
+                ))
+                  'invited',
               ].join('#'),
             )
             .distinct(),
@@ -1058,10 +1062,16 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
               for (final c in client.sortedCourses(l10n))
                 if (c.membership == Membership.join) c,
             ];
-            final hideList = AddCourseHiddenBuilder.hidesCoursesList(
-              client.userID,
-              joined.length,
-            );
+            // Kept while a course invitation waits: on a phone the Courses
+            // list is the only place an invited course shows.
+            final hideList =
+                AddCourseHiddenBuilder.hidesCoursesList(
+                  client.userID,
+                  joined.length,
+                ) &&
+                !client.rooms.any(
+                  (r) => r.isSpace && r.membership == Membership.invite,
+                );
             final twoSlots = hideList && joined.length == 2;
             final shortcutCourse = twoSlots ? joined.first : resolved;
             final second = twoSlots ? joined.last : null;

@@ -6,6 +6,8 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/features/navigation/app_section.dart';
+import 'package:fluffychat/features/tutorials/tutorial_target.dart';
+import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/world/left_panel/floor_chevron.dart';
 import 'package:fluffychat/widgets/layouts/mobile_nav_widget.dart';
@@ -190,6 +192,28 @@ void main() {
 
       expect(find.byTooltip('Courses'), findsNothing);
       expect(find.byTooltip('Add a course'), findsOneWidget);
+    });
+
+    testWidgets('the tour\'s Courses step points at the shortcut instead', (
+      tester,
+    ) async {
+      bool tourTargetAbove(String tooltip) => find
+          .ancestor(
+            of: find.byTooltip(tooltip),
+            matching: find.byWidgetPredicate(
+              (w) =>
+                  w is TutorialTarget &&
+                  w.targetId == TutorialTargetIds.navCourses,
+            ),
+          )
+          .evaluate()
+          .isNotEmpty;
+
+      await pumpNav(tester);
+      expect(tourTargetAbove('Add a course'), isFalse);
+
+      await pumpNav(tester, showCoursesItem: false);
+      expect(tourTargetAbove('Add a course'), isTrue);
     });
 
     testWidgets('a second course takes the Courses slot and opens on tap', (

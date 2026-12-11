@@ -957,11 +957,18 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
                                       ),
                                     ),
                                   if (widget.showCourseShortcut)
-                                    _CourseShortcutButton(
-                                      icon: widget.courseShortcutIcon,
-                                      label: widget.courseShortcutLabel,
-                                      selected: widget.courseShortcutSelected,
-                                      onTap: _onCourseShortcutTap,
+                                    // With the Courses item hidden, the app
+                                    // tour's Courses step points here.
+                                    TutorialTarget(
+                                      targetId: widget.showCoursesItem
+                                          ? null
+                                          : TutorialTargetIds.navCourses,
+                                      child: _CourseShortcutButton(
+                                        icon: widget.courseShortcutIcon,
+                                        label: widget.courseShortcutLabel,
+                                        selected: widget.courseShortcutSelected,
+                                        onTap: _onCourseShortcutTap,
+                                      ),
                                     ),
                                 ],
                               ),
@@ -1022,8 +1029,6 @@ class _RailButton extends StatelessWidget {
   }
 }
 
-/// The 4th rail slot: the shell-resolved course shortcut visual (an add icon,
-/// a single course avatar, or the most-recently-opened course).
 /// A course drawn in its own slot of the phone bar, beside the shortcut.
 class MobileCourseSlot {
   final Widget icon;
@@ -1045,6 +1050,8 @@ class MobileCourseSlot {
   });
 }
 
+/// The 4th rail slot: the shell-resolved course shortcut visual (an add icon,
+/// a single course avatar, or the most-recently-opened course).
 class _CourseShortcutButton extends StatelessWidget {
   final Widget? icon;
   final String label;

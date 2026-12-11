@@ -12,6 +12,7 @@ import 'package:fluffychat/features/navigation/panel_entry_intent.dart';
 import 'package:fluffychat/features/navigation/panel_token.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/tutorials/tutorial_target.dart';
 import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/course_avatar.dart';
@@ -96,6 +97,9 @@ class SpacesNavigationRail extends StatelessWidget {
                 // hub's filter pills and search narrow only the hub; the rail
                 // always shows every course.
                 final courses = client.sortedCourses(L10n.of(context));
+                final joinedCount = courses
+                    .where((c) => c.membership == Membership.join)
+                    .length;
                 final unreadRooms = client.unreadRooms;
                 return AnimatedContainer(
                   width: naviRailWidth,
@@ -200,12 +204,7 @@ class SpacesNavigationRail extends StatelessWidget {
                               builder: (context, _) =>
                                   AddCourseHiddenBuilder.hidesCoursesList(
                                     client.userID,
-                                    courses
-                                        .where(
-                                          (c) =>
-                                              c.membership == Membership.join,
-                                        )
-                                        .length,
+                                    joinedCount,
                                   )
                                   ? const SizedBox.shrink()
                                   : NaviRailItem(
@@ -255,20 +254,25 @@ class SpacesNavigationRail extends StatelessWidget {
                                   children: [
                                     // 4. The course spaces you're in, in the
                                     // Courses hub's order (#9207).
-                                    for (final space in courses)
-                                      _SpaceItem(
-                                        space: space,
-                                        unreadRooms: unreadRooms,
-                                        iconWidth: largeIconWidth,
-                                        naviRailWidth: naviRailWidth,
-                                        // Highlight the course avatar only while the course
-                                        // IS the open section — not merely because `?c=`
-                                        // persists under a chat/room or under the Courses
-                                        // hub (routing decision 5, #8605).
-                                        selected:
-                                            section == AppSection.courses &&
-                                            !hubOpen &&
-                                            activeSpaceId == space.id,
+                                    for (final (i, space) in courses.indexed)
+                                      _courseTourTarget(
+                                        first: i == 0,
+                                        userId: client.userID,
+                                        joinedCount: joinedCount,
+                                        child: _SpaceItem(
+                                          space: space,
+                                          unreadRooms: unreadRooms,
+                                          iconWidth: largeIconWidth,
+                                          naviRailWidth: naviRailWidth,
+                                          // Highlight the course avatar only while the course
+                                          // IS the open section — not merely because `?c=`
+                                          // persists under a chat/room or under the Courses
+                                          // hub (routing decision 5, #8605).
+                                          selected:
+                                              section == AppSection.courses &&
+                                              !hubOpen &&
+                                              activeSpaceId == space.id,
+                                        ),
                                       ),
                                   ],
                                 ),
@@ -288,6 +292,25 @@ class SpacesNavigationRail extends StatelessWidget {
     );
   }
 }
+
+/// With the Courses item hidden, the app tour's Courses step points at the
+/// first course instead, so the step has something to show.
+Widget _courseTourTarget({
+  required bool first,
+  required String? userId,
+  required int joinedCount,
+  required Widget child,
+}) => !first
+    ? child
+    : AddCourseHiddenBuilder(
+        userId: userId,
+        builder: (context, _) => TutorialTarget(
+          targetId: AddCourseHiddenBuilder.hidesCoursesList(userId, joinedCount)
+              ? TutorialTargetIds.navCourses
+              : null,
+          child: child,
+        ),
+      );
 
 class _SpaceItem extends StatelessWidget {
   final Room space;
