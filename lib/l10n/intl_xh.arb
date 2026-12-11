@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-10 11:52:00.997276",
+    "@@last_modified": "2026-12-11 10:56:37.978540",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2625,5 +2625,8 @@
     "coursePlanNotChanged": "Isicwangciso sekhosi asitshintshanga. Jonga uqhagamshelo lwakho uze uzame kwakhona.",
     "courseCanDoListNotSaved": "Ikhosi yakho yenziwe, kodwa uluhlu lwayo lwe-{canDo} alugcinwanga. Jonga uqhagamshelwano lwakho uze uzame kwakhona.",
     "coursePlanSavedCanDoListNotSaved": "Isicwangciso sekhosi sigciniwe, kodwa uluhlu lwaso lwe-{canDo} alugcinwanga. Jonga uqhagamshelwano lwakho uze uzame kwakhona.",
-    "protectedRefusedSetBy": "{refusal} Isetwe ngu {teacher}."
+    "protectedRefusedSetBy": "{refusal} Isetwe ngu {teacher}.",
+    "signedInAs": "Ungene njengo {account}",
+    "notYou": "Asinguwe?",
+    "userRole": "Indima"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-10 11:51:59.090640",
+    "@@last_modified": "2026-12-11 10:56:36.810374",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -11026,5 +11026,8 @@
     "coursePlanNotChanged": "Plán kurzu nebol zmenený. Skontrolujte pripojenie a skúste to znova.",
     "courseCanDoListNotSaved": "Váš kurz bol vytvorený, ale jeho zoznam {canDo} nebol uložený. Skontrolujte pripojenie a skúste to znova.",
     "coursePlanSavedCanDoListNotSaved": "Učebný plán bol uložený, ale jeho zoznam {canDo} nie. Skontrolujte pripojenie a skúste to znova.",
-    "protectedRefusedSetBy": "{refusal} Nastavil(a) {teacher}."
+    "protectedRefusedSetBy": "{refusal} Nastavil(a) {teacher}.",
+    "signedInAs": "Prihlásený ako {account}",
+    "notYou": "Nie ste to vy?",
+    "userRole": "Rola"
 }

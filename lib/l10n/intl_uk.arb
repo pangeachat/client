@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-10 11:52:00.513580",
+    "@@last_modified": "2026-12-11 10:56:37.810473",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10084,5 +10084,8 @@
     "coursePlanNotChanged": "План курсу не змінено. Перевірте з’єднання та спробуйте ще раз.",
     "courseCanDoListNotSaved": "Ваш курс створено, але список {canDo} не збережено. Перевірте з’єднання та спробуйте ще раз.",
     "coursePlanSavedCanDoListNotSaved": "План курсу збережено, але список {canDo} – ні. Перевірте з’єднання та спробуйте ще раз.",
-    "protectedRefusedSetBy": "{refusal} Встановлено {teacher}."
+    "protectedRefusedSetBy": "{refusal} Встановлено {teacher}.",
+    "signedInAs": "Ви ввійшли як {account}",
+    "notYou": "Не ви?",
+    "userRole": "Роль"
 }

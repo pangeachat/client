@@ -24,7 +24,7 @@ void main() {
         expect(
           PAuthGaurd.loggedInLanding(
             current: Uri.parse(deepLink),
-            finishedOnboarding: true,
+            entersApp: true,
           ),
           isNull,
         );
@@ -35,7 +35,7 @@ void main() {
       expect(
         PAuthGaurd.loggedInLanding(
           current: Uri.parse(PRoutes.world),
-          finishedOnboarding: true,
+          entersApp: true,
         ),
         isNull,
       );
@@ -51,7 +51,7 @@ void main() {
         expect(
           PAuthGaurd.loggedInLanding(
             current: Uri.parse(location),
-            finishedOnboarding: true,
+            entersApp: true,
           ),
           isNull,
           reason: location,
@@ -75,7 +75,7 @@ void main() {
         expect(
           PAuthGaurd.loggedInLanding(
             current: Uri.parse(location),
-            finishedOnboarding: true,
+            entersApp: true,
           ),
           PRoutes.world,
           reason: location,
@@ -88,7 +88,7 @@ void main() {
         expect(
           PAuthGaurd.loggedInLanding(
             current: Uri.parse(location),
-            finishedOnboarding: false,
+            entersApp: false,
           ),
           '/registration',
           reason: location,
@@ -105,7 +105,7 @@ void main() {
           expect(
             PAuthGaurd.loggedInLanding(
               current: Uri.parse(location),
-              finishedOnboarding: true,
+              entersApp: true,
             ),
             isNull,
             reason: location,
