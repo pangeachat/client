@@ -219,6 +219,11 @@ class TutorialOverlayController {
   /// reaches first. Without it, the second host to register and then leave would
   /// take the first host's registration with it, and nothing could launch the
   /// greeting again.
+  /// Whether any surface can put [tutorial] on screen right now.
+  @visibleForTesting
+  bool hasLauncher(TutorialEnum tutorial) =>
+      _launchers[tutorial]?.isNotEmpty ?? false;
+
   void unregisterLauncher(
     TutorialEnum tutorial,
     TutorialLauncher launcher, {

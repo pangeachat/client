@@ -241,11 +241,15 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
     // This widget owns the select-mode targets and only exists while the
     // toolbar is open, so it registers as their owner; registering while the
     // tutorial is already waiting is itself the launch trigger.
+    // A Medium session hosts none of the chat tutorials (see the chat's
+    // `_hostsChatTutorials`): its translate button is off.
     final tutorials = MatrixState.tutorialOverlayController;
-    tutorials.registerLauncher(
-      TutorialEnum.selectModeButtons,
-      _startSelectModeTutorial,
-    );
+    if (!controller.translationOffByLevel) {
+      tutorials.registerLauncher(
+        TutorialEnum.selectModeButtons,
+        _startSelectModeTutorial,
+      );
+    }
     // The shimmer nudges toward the translate button; the tutorial does that
     // job itself while it runs, and turns the shimmer back on when it moves on.
     _shimmerTranslateButton.value = !tutorials.isCurrentTutorial(
@@ -330,20 +334,18 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
             canShowNextStep: () =>
                 mounted && controller.selectedMode.value == null,
           ),
-          // Medium turns translation off, so its step is skipped there.
-          if (!controller.translationOffByLevel)
-            TutorialStepData.single(
-              targetKey: translateTarget,
-              onTap: () async {
-                // The translation fetch already serializes ahead of this pause,
-                // so the learner's wait is network + demo.
-                await updateMode(SelectMode.translate);
-                await Future.delayed(TutorialConstants.stepDemoDelay);
-              },
-              canShowNextStep: () =>
-                  mounted &&
-                  controller.selectedMode.value == SelectMode.translate,
-            ),
+          TutorialStepData.single(
+            targetKey: translateTarget,
+            onTap: () async {
+              // The translation fetch already serializes ahead of this pause,
+              // so the learner's wait is network + demo.
+              await updateMode(SelectMode.translate);
+              await Future.delayed(TutorialConstants.stepDemoDelay);
+            },
+            canShowNextStep: () =>
+                mounted &&
+                controller.selectedMode.value == SelectMode.translate,
+          ),
           TutorialStepData.single(
             targetKey: audioTarget,
             onTap: () async {
