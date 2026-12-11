@@ -45,6 +45,8 @@ void main() {
     bool rememberHeight = true,
     bool settle = true,
     bool showCourseShortcut = true,
+    bool showCoursesItem = true,
+    MobileCourseSlot? secondCourseSlot,
   }) async {
     tester.view.physicalSize = const Size(400, 800);
     tester.view.devicePixelRatio = 1.0;
@@ -59,6 +61,8 @@ void main() {
             courseShortcutIcon: const Icon(Icons.add),
             courseShortcutLabel: 'Add a course',
             showCourseShortcut: showCourseShortcut,
+            showCoursesItem: showCoursesItem,
+            secondCourseSlot: secondCourseSlot,
             onCourseShortcutTap: onCourseShortcutTap ?? () {},
             onSectionTap: onSectionTap ?? (_) {},
             cavityChild: cavityChild,
@@ -177,6 +181,37 @@ void main() {
 
       expect(find.byTooltip('Add a course'), findsNothing);
       expect(find.byTooltip('Courses'), findsOneWidget);
+    });
+
+    testWidgets('a hidden Courses item is not drawn', (tester) async {
+      // A managed student with fewer than 3 courses and joining off: the
+      // list would only repeat their courses (managed-accounts.instructions.md).
+      await pumpNav(tester, showCoursesItem: false);
+
+      expect(find.byTooltip('Courses'), findsNothing);
+      expect(find.byTooltip('Add a course'), findsOneWidget);
+    });
+
+    testWidgets('a second course takes the Courses slot and opens on tap', (
+      tester,
+    ) async {
+      var tapped = false;
+      await pumpNav(
+        tester,
+        showCoursesItem: false,
+        secondCourseSlot: MobileCourseSlot(
+          icon: const Icon(Icons.school),
+          label: 'Second course',
+          selected: false,
+          hostsCavity: false,
+          onTap: () => tapped = true,
+        ),
+      );
+
+      expect(find.byTooltip('Courses'), findsNothing);
+      await tester.tap(find.byTooltip('Second course'));
+      await tester.pumpAndSettle();
+      expect(tapped, isTrue);
     });
 
     testWidgets('course shortcut tap invokes onCourseShortcutTap', (

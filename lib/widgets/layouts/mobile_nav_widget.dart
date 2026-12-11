@@ -50,6 +50,15 @@ class MobileNavWidget extends StatefulWidget {
   /// Semantic label / tooltip for the course shortcut.
   final String courseShortcutLabel;
 
+  /// Whether the Courses item is drawn. Off for a managed student who cannot
+  /// join other courses and has fewer than 3: the list would only repeat their
+  /// courses (managed-accounts.instructions.md).
+  final bool showCoursesItem;
+
+  /// A second course drawn where the Courses item was, for that student with
+  /// two courses, so each course has its own slot.
+  final MobileCourseSlot? secondCourseSlot;
+
   /// The shortcut's course is the active workspace context: the shortcut gets
   /// the highlight and the Courses item stays unlit (mirrors the web rail
   /// highlighting the specific course avatar over the section icon).
@@ -205,6 +214,8 @@ class MobileNavWidget extends StatefulWidget {
     required this.activeSection,
     this.courseShortcutIcon,
     this.showCourseShortcut = true,
+    this.showCoursesItem = true,
+    this.secondCourseSlot,
     required this.courseShortcutLabel,
     this.courseShortcutSelected = false,
     required this.onCourseShortcutTap,
@@ -913,23 +924,38 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
                                       ),
                                     ),
                                   ),
-                                  _withCoursesBadge(
-                                    _RailButton(
-                                      icon: Icons.map_outlined,
-                                      selectedIcon: Icons.map,
-                                      // The specific course's highlight (the
-                                      // shortcut) outranks the section icon.
-                                      selected:
-                                          widget.activeSection ==
-                                              AppSection.courses &&
-                                          !widget.courseShortcutSelected,
-                                      tooltip: l10n.courses,
-                                      tutorialTargetId:
-                                          TutorialTargetIds.navCourses,
-                                      onTap: () =>
-                                          _onRailItemTap(AppSection.courses),
+                                  if (widget.secondCourseSlot case final slot?)
+                                    _CourseShortcutButton(
+                                      icon: slot.icon,
+                                      label: slot.label,
+                                      selected: slot.selected,
+                                      onTap: () {
+                                        if (widget.cavityChild != null &&
+                                            slot.hostsCavity) {
+                                          _toggleCavity();
+                                          return;
+                                        }
+                                        slot.onTap();
+                                      },
+                                    )
+                                  else if (widget.showCoursesItem)
+                                    _withCoursesBadge(
+                                      _RailButton(
+                                        icon: Icons.map_outlined,
+                                        selectedIcon: Icons.map,
+                                        // The specific course's highlight (the
+                                        // shortcut) outranks the section icon.
+                                        selected:
+                                            widget.activeSection ==
+                                                AppSection.courses &&
+                                            !widget.courseShortcutSelected,
+                                        tooltip: l10n.courses,
+                                        tutorialTargetId:
+                                            TutorialTargetIds.navCourses,
+                                        onTap: () =>
+                                            _onRailItemTap(AppSection.courses),
+                                      ),
                                     ),
-                                  ),
                                   if (widget.showCourseShortcut)
                                     _CourseShortcutButton(
                                       icon: widget.courseShortcutIcon,
@@ -998,6 +1024,27 @@ class _RailButton extends StatelessWidget {
 
 /// The 4th rail slot: the shell-resolved course shortcut visual (an add icon,
 /// a single course avatar, or the most-recently-opened course).
+/// A course drawn in its own slot of the phone bar, beside the shortcut.
+class MobileCourseSlot {
+  final Widget icon;
+  final String label;
+
+  /// The course is the active workspace context.
+  final bool selected;
+
+  /// The cavity is showing this course's card, so a tap toggles it.
+  final bool hostsCavity;
+  final VoidCallback onTap;
+
+  const MobileCourseSlot({
+    required this.icon,
+    required this.label,
+    required this.selected,
+    required this.hostsCavity,
+    required this.onTap,
+  });
+}
+
 class _CourseShortcutButton extends StatelessWidget {
   final Widget? icon;
   final String label;

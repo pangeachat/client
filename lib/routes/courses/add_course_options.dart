@@ -58,6 +58,14 @@ class AddCourseHiddenBuilder extends StatefulWidget {
       ProtectedCourseStatusStore.instance.statusOf(userId)?.hidesAddCourse ??
       false;
 
+  /// Whether the Courses list itself is hidden for [userId] with
+  /// [joinedCourses] courses: while joining other courses is off and the
+  /// student has fewer than 3, the list would only repeat their courses, so
+  /// the rail and the bar show each course directly instead
+  /// (managed-accounts.instructions.md).
+  static bool hidesCoursesList(String? userId, int joinedCourses) =>
+      joinedCourses < 3 && hiddenFor(userId);
+
   @override
   State<AddCourseHiddenBuilder> createState() => _AddCourseHiddenBuilderState();
 }

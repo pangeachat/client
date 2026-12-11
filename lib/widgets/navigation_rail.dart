@@ -21,6 +21,7 @@ import 'package:fluffychat/pangea/extensions/unread_rooms_client_extension.dart'
 import 'package:fluffychat/pangea/spaces/client_spaces_extension.dart';
 import 'package:fluffychat/pangea/spaces/knocking_users_builder.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/course_ping_extension.dart';
+import 'package:fluffychat/routes/courses/add_course_options.dart';
 import 'package:fluffychat/routes/home/pangea_logo_svg.dart';
 import 'package:fluffychat/routes/world/workspace_dock.dart';
 import 'package:fluffychat/utils/chat_list_handle_space_tap.dart';
@@ -190,25 +191,46 @@ class SpacesNavigationRail extends StatelessWidget {
                             // keeps it a focused flow with no chat floating over
                             // it. (Analytics is not a rail section — it opens from
                             // the top-right cluster.)
-                            NaviRailItem(
-                              isSelected: isCourseFind,
-                              icon: Icon(
-                                Icons.map_outlined,
-                                size: smallIconWidth,
-                              ),
-                              selectedIcon: Icon(
-                                Icons.map,
-                                size: smallIconWidth,
-                                color: Theme.of(context).colorScheme.primary,
-                              ),
-                              onTap: () {
-                                context.go(
-                                  WorkspaceNav.openAddCourse(state.uri),
-                                );
-                              },
-                              toolTip: L10n.of(context).courses,
-                              tutorialTargetId: TutorialTargetIds.navCourses,
-                              naviRailWidth: naviRailWidth,
+                            // Not drawn for a managed student who cannot join
+                            // other courses and has fewer than 3: the courses
+                            // below are the whole list
+                            // (managed-accounts.instructions.md).
+                            AddCourseHiddenBuilder(
+                              userId: client.userID,
+                              builder: (context, _) =>
+                                  AddCourseHiddenBuilder.hidesCoursesList(
+                                    client.userID,
+                                    courses
+                                        .where(
+                                          (c) =>
+                                              c.membership == Membership.join,
+                                        )
+                                        .length,
+                                  )
+                                  ? const SizedBox.shrink()
+                                  : NaviRailItem(
+                                      isSelected: isCourseFind,
+                                      icon: Icon(
+                                        Icons.map_outlined,
+                                        size: smallIconWidth,
+                                      ),
+                                      selectedIcon: Icon(
+                                        Icons.map,
+                                        size: smallIconWidth,
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.primary,
+                                      ),
+                                      onTap: () {
+                                        context.go(
+                                          WorkspaceNav.openAddCourse(state.uri),
+                                        );
+                                      },
+                                      toolTip: L10n.of(context).courses,
+                                      tutorialTargetId:
+                                          TutorialTargetIds.navCourses,
+                                      naviRailWidth: naviRailWidth,
+                                    ),
                             ),
                             // A plain Column, NOT a nested ListView: a
                             // shrink-wrapped inner list is always fully laid

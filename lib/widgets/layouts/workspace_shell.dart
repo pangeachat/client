@@ -1022,219 +1022,267 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
         stream: client.onSync.stream
             .where((s) => s.hasRoomUpdate)
             .rateLimit(const Duration(seconds: 1))
+            // Every joined course, too: a managed student with two courses
+            // sees both in the bar.
             .map(
-              (_) => courseShortcutFingerprint(
-                resolveCourseShortcut(client, activeSpaceId: activeSpaceId),
-              ),
+              (_) => [
+                courseShortcutFingerprint(
+                  resolveCourseShortcut(client, activeSpaceId: activeSpaceId),
+                ),
+                for (final r in client.rooms)
+                  if (r.isSpace && r.membership == Membership.join)
+                    courseShortcutFingerprint(r),
+              ].join('#'),
             )
             .distinct(),
-        builder: (context, _) {
-          // Resolved inside the builder so every emission — and every layer
-          // rebuild — reads the current joined-course set. All five
-          // shortcut-derived inputs (icon, label, selected, tap target,
-          // hostsCavity) come from this one resolution, which is what makes
-          // MobileNavWidget the smallest unit the stream can consistently wrap.
-          final shortcutCourse = resolveCourseShortcut(
-            client,
-            activeSpaceId: activeSpaceId,
-          );
-          // With no course and adding one turned off for a managed student,
-          // the slot is not drawn: the app hides what a student may not use
-          // rather than showing it locked (managed-accounts.instructions.md).
-          final addHidden = AddCourseHiddenBuilder.hiddenFor(client.userID);
-          return MobileNavWidget(
-            activeSection: sectionFor(uri),
-            courseShortcutIcon: shortcutCourse != null
-                // The same knock badge the web rail's course avatar wears: the
-                // builder loads the member list (admins only) and rebuilds on
-                // member changes, so the red "!" appears while users are knocking
-                // and clears when the admin accepts/denies (#8139).
-                ? KnockingUsersBuilder(
-                    room: shortcutCourse,
-                    builder: (context, knockingUsers) {
-                      final avatar = CourseAvatar(
-                        avatar: shortcutCourse.avatar,
-                        courseId: shortcutCourse.coursePlan?.uuid,
-                        displayname: shortcutCourse.getLocalizedDisplayname(
-                          MatrixLocals(l10n),
-                        ),
-                        size: 32,
-                      );
-                      return knockingUsers.isEmpty
-                          ? avatar
-                          : KnockingUsersBadge(
-                              position: BadgePosition.topEnd(top: -5, end: -7),
-                              child: avatar,
-                            );
-                    },
-                  )
-                : const Icon(Icons.add),
-            courseShortcutLabel: shortcutCourse != null
-                ? shortcutCourse.getLocalizedDisplayname(MatrixLocals(l10n))
-                : l10n.addCourse,
-            showCourseShortcut: shortcutCourse != null || !addHidden,
-            // Not while the Courses hub is open: the hub keeps the `?c=` context
-            // it was opened over, and the Courses item — not the shortcut — is
-            // what should light for it (#8605; mirrors the web rail).
-            courseShortcutSelected:
-                shortcutCourse != null &&
-                shortcutCourse.id == activeSpaceId &&
-                !coursesHubIsOpen(uri),
-            // Rail navigations clear the right list: on one column a section and
-            // a right panel are peers in the same slot, so opening a section must
-            // close an open analytics/settings panel instead of leaving it stale
-            // behind the sheet (routing.instructions.md → Single-column bottom
-            // nav; the mirror of the analytics bar's closeSections).
-            onCourseShortcutTap: () => context.go(
-              shortcutCourse != null
-                  // No section param even for a knock-badged course: knocks
-                  // surface in the Catch up card at the top of the page (#8357),
-                  // which a scroll-to-Chats would skip right past.
-                  ? WorkspaceNav.openCourseSection(
-                      uri,
-                      shortcutCourse.id,
-                      keepRoom: false,
-                      clearRight: true,
-                    )
-                  : WorkspaceNav.setSection(
-                      uri,
-                      const AddCoursePanelToken(),
-                      keepRoom: false,
-                      clearRight: true,
-                    ),
-            ),
-            // The same all-chats unread badge the web rail's Chats item wears
-            // (navigation_rail.dart): identical top-level-chats filter, identical
-            // sync-driven rebuild — so the two tabs can't disagree (#8129).
-            chatsBadgeBuilder: (child) => StreamBuilder(
-              stream: client.onSync.stream
-                  .where((s) => s.hasRoomUpdate)
-                  .rateLimit(const Duration(seconds: 1)),
-              builder: (context, _) => UnreadRoomsBadge(
-                rooms: client.unreadRooms
-                    .where((room) => room.firstSpaceParent == null)
-                    .toList(),
-                // Sits at the icon's corner with the web rail's proportions: the
-                // rail badge covers ~30% of its 41px icon, so over this 24px icon
-                // the badge must ride further up-and-out — at (4,4) it covered
-                // half the glyph and read as touching it. The badge Stack is
-                // Clip.none and the rail row leaves 8px above the 48px button, so
-                // the small negative overhang stays fully visible.
-                badgePosition: BadgePosition.topEnd(top: -1, end: -1),
-                child: child,
-              ),
-            ),
-            // The same gold envelope the invited course's own avatar wears in the
-            // hub list, on the tab that opens it: a pending invitation is
-            // otherwise invisible until the learner opens the Courses hub (#8190).
-            // Same invited-space predicate as `sortedCourses`, so the badge shows
-            // exactly when the hub has an invited course to show.
-            coursesBadgeBuilder: (child) => StreamBuilder(
-              stream: client.onSync.stream
-                  .where((s) => s.hasRoomUpdate)
-                  .rateLimit(const Duration(seconds: 1)),
-              builder: (context, _) =>
-                  client.rooms.any(
-                    (r) => r.isSpace && r.membership == Membership.invite,
-                  )
-                  ? InvitedCourseBadge(
-                      // The unread badge's position on the sibling Chats tab —
-                      // both ride the corner of a 24px rail icon.
-                      position: BadgePosition.topEnd(top: -1, end: -1),
-                      child: child,
-                    )
-                  : child,
-            ),
-            onSectionTap: (section) => context.go(switch (section) {
-              // World is home: clear every panel and reveal the full map.
-              AppSection.world => WorkspaceNav.clearAll(),
-              AppSection.chats => WorkspaceNav.setSection(
-                uri,
-                const ChatsPanelToken(),
-                keepRoom: false,
-                clearRight: true,
-              ),
-              AppSection.courses => WorkspaceNav.setSection(
-                uri,
-                const AddCoursePanelToken(),
-                keepRoom: false,
-                clearRight: true,
-              ),
-            }),
-            cavitySection: cavitySection,
-            // The shortcut hosts the cavity when it is showing that surface: the
-            // shortcut's own course sheet, or — with no courses joined, where the
-            // slot is the `+` button — the add-course hub (#8098).
-            courseShortcutHostsCavity: courseShortcutHostsCavity(
-              cavityToken: cavityToken,
-              shortcutCourseId: shortcutCourse?.id,
+        builder: (context, _) => ListenableBuilder(
+          // The managed status decides whether Courses is drawn.
+          listenable: ProtectedCourseStatusStore.instance,
+          builder: (context, _) {
+            // Resolved inside the builder so every emission — and every layer
+            // rebuild — reads the current joined-course set. All five
+            // shortcut-derived inputs (icon, label, selected, tap target,
+            // hostsCavity) come from this one resolution, which is what makes
+            // MobileNavWidget the smallest unit the stream can consistently wrap.
+            final resolved = resolveCourseShortcut(
+              client,
               activeSpaceId: activeSpaceId,
-            ),
-            cavityChild: cavityChild,
-            cavityKey: cavityKey,
-            // The course scope (`?c=`): a course's height is remembered while this
-            // holds its id and forgotten when it leaves (World / a different
-            // course). Opening a chat or activity from the course keeps it, so the
-            // course reopens where it was left (#7332).
-            cavityContextId: activeSpaceId,
-            // A course card opens at peek (the map leads); the add-course
-            // subpages open at full (their content is unrelated to the map,
-            // #8659) — except the single-course preview they push, which
-            // rests low (#7826); other sections and the activity plan open at
-            // the half stop (for the plan that stop is its minimized rest, so
-            // its pin stays visible above — the Google Maps UX).
-            cavityDefaultsToPeek: cavityToken?.type.defaultCavityToPeek == true,
-            cavityDefaultsToFull:
-                cavityToken?.type.defaultCavityToFull == true &&
-                !isCoursePreviewCavity,
-            // Dismissing the activity plan sheet (drag down, or its own back/X)
-            // CLOSES the plan — dropping its token clears the map's activity
-            // focus (#7614; world-map.instructions.md). Map taps do NOT dismiss:
-            // the map stays live around the sheet (mapStaysLive below), so a tap
-            // on another pin moves the selection directly. Sections and the
-            // course card keep collapse-not-close. Dragging a course PREVIEW
-            // down pops back to its list (#7826).
-            onDismissed: cavityToken != null && isActivityCavity
-                ? () => context.go(WorkspaceNav.closeLeft(uri, cavityToken))
-                : isCoursePreviewCavity
-                ? () => context.go(
-                    WorkspaceNav.openAddCoursePage(uri, cavityParam.subpage),
-                  )
-                : null,
-            // The map stays interactive around the activity plan, course card,
-            // and course-preview sheets: taps/pans in the exposed map pass
-            // through — tap another pin to select it directly; panning never
-            // dismisses. Dismissal is the drag-down handle or the sheet's own
-            // close control (#7742).
-            mapStaysLive:
-                isActivityCavity || isCourseCavity || isCoursePreviewCavity,
-            // Tapping the plan's (or the course preview's) minimized rest
-            // expands it to full, alongside dragging up.
-            tapBodyExpands: isActivityCavity || isCoursePreviewCavity,
-            // The activity plan covers the nav rail and owns the container; its
-            // app-bar X/back is the way out (which restores the rail). The
-            // course preview does the same (#7826).
-            hideRail: isActivityCavity || isCoursePreviewCavity,
-            // Publish whether the activity plan is at full — the shell hides the
-            // analytics bar under it. Any other cavity reports false, so
-            // switching away resets it.
-            onCavityFullChanged: (full) =>
-                ActivitySheetFull.set(value: isActivityCavity && full),
-            maxHeightFraction: maxHeightFraction,
-            preferredCavityHeightPx: preferredCavityHeight,
-            // The activity plan's open stop is deterministic: it never remembers a
-            // manual resize, so a maximized activity reopens minimized rather than
-            // carrying its height over (activity-start-page.instructions.md). The
-            // course preview and the post-create invite step follow the same
-            // rule (#7826). Other cavities keep their remembered height.
-            rememberHeight:
-                !isActivityCavity &&
-                !isCoursePreviewCavity &&
-                !isCourseInviteCavity,
-            topAttachment: topAttachment,
-            keyboardInset: widget.keyboardInset,
-          );
-        },
+            );
+            // With no course and adding one turned off for a managed student,
+            // the slot is not drawn: the app hides what a student may not use
+            // rather than showing it locked (managed-accounts.instructions.md).
+            final addHidden = AddCourseHiddenBuilder.hiddenFor(client.userID);
+            // That student with fewer than 3 courses has no Courses item: with
+            // two, each course takes a slot, in the Courses hub's order.
+            final joined = [
+              for (final c in client.sortedCourses(l10n))
+                if (c.membership == Membership.join) c,
+            ];
+            final hideList = AddCourseHiddenBuilder.hidesCoursesList(
+              client.userID,
+              joined.length,
+            );
+            final twoSlots = hideList && joined.length == 2;
+            final shortcutCourse = twoSlots ? joined.first : resolved;
+            final second = twoSlots ? joined.last : null;
+            Widget courseIcon(Room course) => KnockingUsersBuilder(
+              room: course,
+              builder: (context, knockingUsers) {
+                final avatar = CourseAvatar(
+                  avatar: course.avatar,
+                  courseId: course.coursePlan?.uuid,
+                  displayname: course.getLocalizedDisplayname(
+                    MatrixLocals(l10n),
+                  ),
+                  size: 32,
+                );
+                return knockingUsers.isEmpty
+                    ? avatar
+                    : KnockingUsersBadge(
+                        position: BadgePosition.topEnd(top: -5, end: -7),
+                        child: avatar,
+                      );
+              },
+            );
+            return MobileNavWidget(
+              showCoursesItem: !hideList,
+              secondCourseSlot: second == null
+                  ? null
+                  : MobileCourseSlot(
+                      icon: courseIcon(second),
+                      label: second.getLocalizedDisplayname(MatrixLocals(l10n)),
+                      selected:
+                          second.id == activeSpaceId && !coursesHubIsOpen(uri),
+                      hostsCavity: courseShortcutHostsCavity(
+                        cavityToken: cavityToken,
+                        shortcutCourseId: second.id,
+                        activeSpaceId: activeSpaceId,
+                      ),
+                      onTap: () => context.go(
+                        WorkspaceNav.openCourseSection(
+                          uri,
+                          second.id,
+                          keepRoom: false,
+                          clearRight: true,
+                        ),
+                      ),
+                    ),
+              activeSection: sectionFor(uri),
+              courseShortcutIcon: shortcutCourse != null
+                  // The same knock badge the web rail's course avatar wears: the
+                  // builder loads the member list (admins only) and rebuilds on
+                  // member changes, so the red "!" appears while users are knocking
+                  // and clears when the admin accepts/denies (#8139).
+                  ? courseIcon(shortcutCourse)
+                  : const Icon(Icons.add),
+              courseShortcutLabel: shortcutCourse != null
+                  ? shortcutCourse.getLocalizedDisplayname(MatrixLocals(l10n))
+                  : l10n.addCourse,
+              showCourseShortcut: shortcutCourse != null || !addHidden,
+              // Not while the Courses hub is open: the hub keeps the `?c=` context
+              // it was opened over, and the Courses item — not the shortcut — is
+              // what should light for it (#8605; mirrors the web rail).
+              courseShortcutSelected:
+                  shortcutCourse != null &&
+                  shortcutCourse.id == activeSpaceId &&
+                  !coursesHubIsOpen(uri),
+              // Rail navigations clear the right list: on one column a section and
+              // a right panel are peers in the same slot, so opening a section must
+              // close an open analytics/settings panel instead of leaving it stale
+              // behind the sheet (routing.instructions.md → Single-column bottom
+              // nav; the mirror of the analytics bar's closeSections).
+              onCourseShortcutTap: () => context.go(
+                shortcutCourse != null
+                    // No section param even for a knock-badged course: knocks
+                    // surface in the Catch up card at the top of the page (#8357),
+                    // which a scroll-to-Chats would skip right past.
+                    ? WorkspaceNav.openCourseSection(
+                        uri,
+                        shortcutCourse.id,
+                        keepRoom: false,
+                        clearRight: true,
+                      )
+                    : WorkspaceNav.setSection(
+                        uri,
+                        const AddCoursePanelToken(),
+                        keepRoom: false,
+                        clearRight: true,
+                      ),
+              ),
+              // The same all-chats unread badge the web rail's Chats item wears
+              // (navigation_rail.dart): identical top-level-chats filter, identical
+              // sync-driven rebuild — so the two tabs can't disagree (#8129).
+              chatsBadgeBuilder: (child) => StreamBuilder(
+                stream: client.onSync.stream
+                    .where((s) => s.hasRoomUpdate)
+                    .rateLimit(const Duration(seconds: 1)),
+                builder: (context, _) => UnreadRoomsBadge(
+                  rooms: client.unreadRooms
+                      .where((room) => room.firstSpaceParent == null)
+                      .toList(),
+                  // Sits at the icon's corner with the web rail's proportions: the
+                  // rail badge covers ~30% of its 41px icon, so over this 24px icon
+                  // the badge must ride further up-and-out — at (4,4) it covered
+                  // half the glyph and read as touching it. The badge Stack is
+                  // Clip.none and the rail row leaves 8px above the 48px button, so
+                  // the small negative overhang stays fully visible.
+                  badgePosition: BadgePosition.topEnd(top: -1, end: -1),
+                  child: child,
+                ),
+              ),
+              // The same gold envelope the invited course's own avatar wears in the
+              // hub list, on the tab that opens it: a pending invitation is
+              // otherwise invisible until the learner opens the Courses hub (#8190).
+              // Same invited-space predicate as `sortedCourses`, so the badge shows
+              // exactly when the hub has an invited course to show.
+              coursesBadgeBuilder: (child) => StreamBuilder(
+                stream: client.onSync.stream
+                    .where((s) => s.hasRoomUpdate)
+                    .rateLimit(const Duration(seconds: 1)),
+                builder: (context, _) =>
+                    client.rooms.any(
+                      (r) => r.isSpace && r.membership == Membership.invite,
+                    )
+                    ? InvitedCourseBadge(
+                        // The unread badge's position on the sibling Chats tab —
+                        // both ride the corner of a 24px rail icon.
+                        position: BadgePosition.topEnd(top: -1, end: -1),
+                        child: child,
+                      )
+                    : child,
+              ),
+              onSectionTap: (section) => context.go(switch (section) {
+                // World is home: clear every panel and reveal the full map.
+                AppSection.world => WorkspaceNav.clearAll(),
+                AppSection.chats => WorkspaceNav.setSection(
+                  uri,
+                  const ChatsPanelToken(),
+                  keepRoom: false,
+                  clearRight: true,
+                ),
+                AppSection.courses => WorkspaceNav.setSection(
+                  uri,
+                  const AddCoursePanelToken(),
+                  keepRoom: false,
+                  clearRight: true,
+                ),
+              }),
+              cavitySection: cavitySection,
+              // The shortcut hosts the cavity when it is showing that surface: the
+              // shortcut's own course sheet, or — with no courses joined, where the
+              // slot is the `+` button — the add-course hub (#8098).
+              courseShortcutHostsCavity: courseShortcutHostsCavity(
+                cavityToken: cavityToken,
+                shortcutCourseId: shortcutCourse?.id,
+                activeSpaceId: activeSpaceId,
+              ),
+              cavityChild: cavityChild,
+              cavityKey: cavityKey,
+              // The course scope (`?c=`): a course's height is remembered while this
+              // holds its id and forgotten when it leaves (World / a different
+              // course). Opening a chat or activity from the course keeps it, so the
+              // course reopens where it was left (#7332).
+              cavityContextId: activeSpaceId,
+              // A course card opens at peek (the map leads); the add-course
+              // subpages open at full (their content is unrelated to the map,
+              // #8659) — except the single-course preview they push, which
+              // rests low (#7826); other sections and the activity plan open at
+              // the half stop (for the plan that stop is its minimized rest, so
+              // its pin stays visible above — the Google Maps UX).
+              cavityDefaultsToPeek:
+                  cavityToken?.type.defaultCavityToPeek == true,
+              cavityDefaultsToFull:
+                  cavityToken?.type.defaultCavityToFull == true &&
+                  !isCoursePreviewCavity,
+              // Dismissing the activity plan sheet (drag down, or its own back/X)
+              // CLOSES the plan — dropping its token clears the map's activity
+              // focus (#7614; world-map.instructions.md). Map taps do NOT dismiss:
+              // the map stays live around the sheet (mapStaysLive below), so a tap
+              // on another pin moves the selection directly. Sections and the
+              // course card keep collapse-not-close. Dragging a course PREVIEW
+              // down pops back to its list (#7826).
+              onDismissed: cavityToken != null && isActivityCavity
+                  ? () => context.go(WorkspaceNav.closeLeft(uri, cavityToken))
+                  : isCoursePreviewCavity
+                  ? () => context.go(
+                      WorkspaceNav.openAddCoursePage(uri, cavityParam.subpage),
+                    )
+                  : null,
+              // The map stays interactive around the activity plan, course card,
+              // and course-preview sheets: taps/pans in the exposed map pass
+              // through — tap another pin to select it directly; panning never
+              // dismisses. Dismissal is the drag-down handle or the sheet's own
+              // close control (#7742).
+              mapStaysLive:
+                  isActivityCavity || isCourseCavity || isCoursePreviewCavity,
+              // Tapping the plan's (or the course preview's) minimized rest
+              // expands it to full, alongside dragging up.
+              tapBodyExpands: isActivityCavity || isCoursePreviewCavity,
+              // The activity plan covers the nav rail and owns the container; its
+              // app-bar X/back is the way out (which restores the rail). The
+              // course preview does the same (#7826).
+              hideRail: isActivityCavity || isCoursePreviewCavity,
+              // Publish whether the activity plan is at full — the shell hides the
+              // analytics bar under it. Any other cavity reports false, so
+              // switching away resets it.
+              onCavityFullChanged: (full) =>
+                  ActivitySheetFull.set(value: isActivityCavity && full),
+              maxHeightFraction: maxHeightFraction,
+              preferredCavityHeightPx: preferredCavityHeight,
+              // The activity plan's open stop is deterministic: it never remembers a
+              // manual resize, so a maximized activity reopens minimized rather than
+              // carrying its height over (activity-start-page.instructions.md). The
+              // course preview and the post-create invite step follow the same
+              // rule (#7826). Other cavities keep their remembered height.
+              rememberHeight:
+                  !isActivityCavity &&
+                  !isCoursePreviewCavity &&
+                  !isCourseInviteCavity,
+              topAttachment: topAttachment,
+              keyboardInset: widget.keyboardInset,
+            );
+          },
+        ),
       ),
     );
   }
