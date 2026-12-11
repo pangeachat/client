@@ -330,18 +330,20 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
             canShowNextStep: () =>
                 mounted && controller.selectedMode.value == null,
           ),
-          TutorialStepData.single(
-            targetKey: translateTarget,
-            onTap: () async {
-              // The translation fetch already serializes ahead of this pause,
-              // so the learner's wait is network + demo.
-              await updateMode(SelectMode.translate);
-              await Future.delayed(TutorialConstants.stepDemoDelay);
-            },
-            canShowNextStep: () =>
-                mounted &&
-                controller.selectedMode.value == SelectMode.translate,
-          ),
+          // Medium turns translation off, so its step is skipped there.
+          if (!controller.translationOffByLevel)
+            TutorialStepData.single(
+              targetKey: translateTarget,
+              onTap: () async {
+                // The translation fetch already serializes ahead of this pause,
+                // so the learner's wait is network + demo.
+                await updateMode(SelectMode.translate);
+                await Future.delayed(TutorialConstants.stepDemoDelay);
+              },
+              canShowNextStep: () =>
+                  mounted &&
+                  controller.selectedMode.value == SelectMode.translate,
+            ),
           TutorialStepData.single(
             targetKey: audioTarget,
             onTap: () async {
@@ -363,6 +365,14 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
   }
 
   Future<void> updateMode(SelectMode? mode) async {
+    // The one way a mode is chosen (button or tutorial), so a translation the
+    // session's level turns off is never fetched or shown.
+    if (mode != null &&
+        controller.translationOffByLevel &&
+        SelectModeController.translationModes.contains(mode)) {
+      _translationOffByLevel();
+      return;
+    }
     widget.overlayController.updateSelectedSpan(null);
     if (mode == null) {
       matrix?.audioPlayer?.stop();

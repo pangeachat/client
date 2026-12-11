@@ -213,6 +213,19 @@ void main() {
 
       expect(pressed, isFalse);
       expect(find.text('Writing help is off in Medium.'), findsOneWidget);
+
+      // The keyboard reaches the same notice and never the ring itself.
+      ScaffoldMessenger.of(
+        tester.element(find.byType(WritingAssistanceRingGate)),
+      ).removeCurrentSnackBar();
+      await tester.pumpAndSettle();
+      expect(find.text('Writing help is off in Medium.'), findsNothing);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      expect(pressed, isFalse);
+      expect(find.text('Writing help is off in Medium.'), findsWidgets);
     });
   });
 }

@@ -28,29 +28,47 @@ class WritingAssistanceRingGate extends StatelessWidget {
     final level = room.playLevel;
     if (level.writingAssistanceOn) return builder(context);
     if (level != PlayLevel.medium) return const SizedBox.shrink();
-    return Semantics(
-      enabled: false,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () {
-          final messenger = ScaffoldMessenger.of(context);
-          messenger.hideCurrentSnackBar();
-          messenger.showSnackBarAnnounced(
-            SnackBar(
-              content: Text(
-                L10n.of(context).writingHelpOffInMedium(
-                  PlayLevel.medium.title(L10n.of(context)),
+    final l10n = L10n.of(context);
+    final notice = l10n.writingHelpOffInMedium(PlayLevel.medium.title(l10n));
+    void explain() {
+      final messenger = ScaffoldMessenger.of(context);
+      messenger.hideCurrentSnackBar();
+      messenger.showSnackBarAnnounced(
+        SnackBar(content: Text(notice), showCloseIcon: true),
+      );
+    }
+
+    // Pointer, keyboard and screen reader all reach [explain] and nothing
+    // else: the ring inside takes no taps, no focus and no semantics actions,
+    // so it can never run a check or open the paywall from here.
+    return FocusableActionDetector(
+      mouseCursor: SystemMouseCursors.click,
+      actions: {
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            explain();
+            return null;
+          },
+        ),
+      },
+      child: Semantics(
+        button: true,
+        enabled: false,
+        label: notice,
+        onTap: explain,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: explain,
+          child: ExcludeSemantics(
+            child: ExcludeFocus(
+              child: AbsorbPointer(
+                // Disabled, so it stays still: no pulse or spin.
+                child: TickerMode(
+                  enabled: false,
+                  child: Opacity(opacity: 0.5, child: builder(context)),
                 ),
               ),
-              showCloseIcon: true,
             ),
-          );
-        },
-        child: AbsorbPointer(
-          // Disabled, so it stays still: no pulse or spin.
-          child: TickerMode(
-            enabled: false,
-            child: Opacity(opacity: 0.5, child: builder(context)),
           ),
         ),
       ),
