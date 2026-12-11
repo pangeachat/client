@@ -62,7 +62,7 @@ class _SuspendedMessageComposerState extends State<SuspendedMessageComposer> {
       // Nothing was sent: the text goes back in the box.
       ErrorHandler.logError(e: e, s: s, data: {'roomId': _room.id});
       if (!mounted) return;
-      if (_text.text.isEmpty) _text.text = message;
+      _restore(message);
       _snack(L10n.of(context).accountPausedSendRetry);
       return;
     }
@@ -126,12 +126,28 @@ class _SuspendedMessageComposerState extends State<SuspendedMessageComposer> {
     }
   }
 
-  /// Drops the echo of a message that was not sent and gives its text back,
-  /// unless another one has been started.
+  /// Drops the echo of a message that was not sent and gives its text back.
   Future<void> _giveBack(String message, String txnId) async {
-    final echo = await _room.client.database.getEventById(txnId, _room);
-    if (echo != null && !echo.status.isSent) await echo.cancelSend();
-    if (mounted && _text.text.isEmpty) _text.text = message;
+    // The text first, so a failure below cannot lose it.
+    if (mounted) _restore(message);
+    try {
+      final echo = await _room.client.database.getEventById(txnId, _room);
+      if (echo != null && !echo.status.isSent) await echo.cancelSend();
+    } catch (e, s) {
+      // The unsent echo stays in the timeline; the text is already back.
+      ErrorHandler.logError(e: e, s: s, data: {'roomId': _room.id});
+    }
+  }
+
+  /// Puts an unsent [message] back in the box, in front of anything typed
+  /// since, so no text is lost; the cursor goes to the end.
+  void _restore(String message) {
+    final current = _text.text;
+    final text = current.isEmpty ? message : '$message\n$current';
+    _text.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
   }
 
   void _refused(String message) {

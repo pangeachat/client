@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -30,6 +31,9 @@ class _Server extends http.BaseClient {
   final http.Client _matrix = FakeMatrixApi();
   final List<Map<String, Object?>> suspendedSends = [];
   int status = 200;
+
+  /// When set, `suspended_message` answers only once it completes.
+  Completer<void>? hold;
   Map<String, Object?> body = {'event_id': r'$sent'};
   Map<String, Object?> mine = {};
   final List<String> normalSends = [];
@@ -45,6 +49,7 @@ class _Server extends http.BaseClient {
     if (request.url.path.endsWith('/course_management/suspended_message')) {
       final sent = await request.finalize().bytesToString();
       suspendedSends.add(jsonDecode(sent) as Map<String, Object?>);
+      await hold?.future;
       return _json(status, body);
     }
     if (request.url.path.contains('/send/m.room.message/')) {
@@ -303,5 +308,42 @@ void main() {
     final txnId = server.suspendedSends.single['txn_id'] as String;
     expect(server.normalSends.single, endsWith('/send/m.room.message/$txnId'));
     expect(find.text('full box'), findsOneWidget);
+  });
+
+  testWidgets('a refused send while a new message is typed keeps both texts', (
+    tester,
+  ) async {
+    final room = dm('!t:fakeServer.notExisting', teacher);
+    suspendedBy(course);
+    server
+      ..status = 403
+      ..body = {'errcode': 'ORG.PANGEA.SUSPENDED_MESSAGE_NOT_ALLOWED'}
+      ..hold = Completer<void>();
+    await pumpGate(tester, room);
+    await tester.enterText(find.byType(TextField), 'first');
+    await tester.pump();
+    await tester.tap(find.byIcon(Icons.send_outlined));
+    // Wait until the request is out, then start another message.
+    for (var i = 0; i < 50 && server.suspendedSends.isEmpty; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+    }
+    expect(server.suspendedSends, hasLength(1));
+    await tester.enterText(find.byType(TextField), 'second');
+    server.hold!.complete();
+    for (var i = 0; i < 50; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+    }
+    await tester.pumpAndSettle();
+    final controller = tester
+        .widget<TextField>(find.byType(TextField))
+        .controller!;
+    expect(controller.text, 'first\nsecond');
+    expect(controller.selection.baseOffset, controller.text.length);
   });
 }
