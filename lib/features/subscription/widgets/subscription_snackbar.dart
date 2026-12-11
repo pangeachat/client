@@ -14,16 +14,12 @@ void showSubscribedSnackbar(BuildContext context) {
       children: [
         TextSpan(
           text: L10n.of(context).successfullySubscribed,
-          style: TextStyle(
-            color: Theme.of(context).brightness == Brightness.light
-                ? Colors.white
-                : Colors.black,
-          ),
+          style: Theme.of(context).snackBarTheme.contentTextStyle,
         ),
         const TextSpan(text: " "),
         TextSpan(
           text: L10n.of(context).clickToManageSubscription,
-          style: TextStyle(color: Theme.of(context).colorScheme.inversePrimary),
+          style: TextStyle(color: Theme.of(context).colorScheme.primary),
           recognizer: TapGestureRecognizer()
             ..onTap = () => context.go(
               WorkspaceNav.openSettings(

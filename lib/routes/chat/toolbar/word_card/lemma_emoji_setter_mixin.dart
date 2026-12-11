@@ -110,7 +110,7 @@ mixin LemmaEmojiSetter {
             VocabAnalyticsListTile(
               constructId: constructId,
               langCode: langCode,
-              textColor: theme.colorScheme.surface,
+              textColor: theme.colorScheme.onSurface,
               listen: false,
               // A tile that isn't listening doesn't read the analytics room.
               emoji: emoji,
@@ -123,15 +123,13 @@ mixin LemmaEmojiSetter {
               child: Text(
                 l10n.emojiSelectedSnackbar(constructId.lemma),
                 textAlign: TextAlign.center,
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  color: theme.colorScheme.surface,
-                ),
+                style: theme.textTheme.bodyLarge,
               ),
             ),
             IconButton(
               tooltip: L10n.of(context).close,
               icon: const Icon(Icons.close),
-              color: theme.colorScheme.surface,
+              color: theme.snackBarTheme.closeIconColor,
               onPressed: () => messenger.hideCurrentSnackBar(),
             ),
           ],

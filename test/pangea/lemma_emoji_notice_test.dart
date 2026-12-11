@@ -13,6 +13,7 @@ import 'package:http/testing.dart';
 import 'package:matrix/matrix.dart' show Client;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
@@ -31,8 +32,10 @@ import 'package:fluffychat/routes/chat/events/phonetic_transcription/pt_v2_repo.
 import 'package:fluffychat/routes/chat/toolbar/word_card/word_zoom_widget.dart';
 import 'package:fluffychat/routes/settings/settings_learning/tool_settings_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import 'contrast_ratio.dart';
 import 'fake_pangea_controller.dart';
 import 'get_test_client.dart';
+import 'snackbar_finders.dart';
 import 'word_card_test_matrix.dart';
 
 /// #9873 — the first emoji a learner chooses for a word brings up a one-time
@@ -131,7 +134,8 @@ void main() {
 
   /// English throughout — one locale per isolate, or a second set of
   /// delegates loads asynchronously and leaves the subtree empty.
-  Widget app(Widget home) => WordCardTestMatrix(
+  /// [brightness] puts the tree under the app's own theme for it.
+  Widget app(Widget home, {Brightness? brightness}) => WordCardTestMatrix(
     clients: [client],
     store: store,
     accessToken: 'syt_test_token',
@@ -141,12 +145,24 @@ void main() {
       locale: const Locale('en'),
       localizationsDelegates: L10n.localizationsDelegates,
       supportedLocales: L10n.supportedLocales,
+      builder: brightness == null
+          ? null
+          : (context, child) => Theme(
+              data: FluffyThemes.buildTheme(
+                context,
+                brightness,
+                const Color(0xFF8560E0),
+              ),
+              child: child!,
+            ),
       home: home,
     ),
   );
 
-  Widget workspace(Widget page) =>
-      app(ScaffoldMessenger(child: Scaffold(body: page)));
+  Widget workspace(Widget page, {Brightness? brightness}) => app(
+    ScaffoldMessenger(child: Scaffold(body: page)),
+    brightness: brightness,
+  );
 
   WordZoomWidget card(String word, {ScaffoldMessengerState? messenger}) =>
       WordZoomWidget(
@@ -237,10 +253,7 @@ void main() {
           reason: 'the notice shows in the page the chips sit in',
         );
         expect(
-          find.descendant(
-            of: find.byType(SnackBar),
-            matching: find.text(emoji),
-          ),
+          inSnackBar(find.text(emoji)),
           findsOneWidget,
           reason: 'with the emoji it is about',
         );
@@ -376,8 +389,6 @@ void main() {
     await runWithClient(() async {
       await tester.pumpWidget(workspace(card('pluma')));
       await waitForEmojiChoices(tester);
-      Finder inNotice(Finder finder) =>
-          find.descendant(of: find.byType(SnackBar), matching: finder);
 
       await tester.tap(find.text(emoji));
       await tester.tap(find.text(otherEmoji));
@@ -385,10 +396,10 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
 
-      expect(inNotice(find.text(otherEmoji)), findsOneWidget);
+      expect(inSnackBar(find.text(otherEmoji)), findsOneWidget);
 
       // Closing it brings up no other one.
-      await tester.tap(inNotice(find.byIcon(Icons.close)));
+      await tester.tap(inSnackBar(find.byIcon(Icons.close)));
       for (var i = 0; i < 4; i++) {
         await tester.pump(const Duration(seconds: 1));
       }
@@ -431,6 +442,52 @@ void main() {
       expect(noticeSpent(), isTrue);
     }, backend);
   });
+
+  // #10017: the notice used to colour its text with the surface colour, which
+  // read only on Material's inverse fill. Under the app's snackbar theme it
+  // must take colours that read on the fill the theme gives it.
+  for (final brightness in Brightness.values) {
+    testWidgets('the notice reads on its snackbar ($brightness)', (
+      tester,
+    ) async {
+      await runWithClient(() async {
+        await tester.pumpWidget(
+          workspace(card('vela'), brightness: brightness),
+        );
+        await waitForEmojiChoices(tester);
+
+        await chooseEmoji(tester);
+
+        final fill = snackBarSurface(tester).color!;
+        final body = inSnackBar(
+          find.text(
+            'This emoji will now represent "vela" in practice exercises',
+          ),
+        );
+        expect(
+          contrastRatio(drawnColor(tester, body), fill),
+          greaterThanOrEqualTo(4.5),
+          reason: 'the message',
+        );
+        expect(
+          contrastRatio(
+            drawnColor(tester, inSnackBar(find.text('vela'))),
+            fill,
+          ),
+          greaterThanOrEqualTo(4.5),
+          reason: 'the word under its emoji',
+        );
+        expect(
+          contrastRatio(
+            drawnColor(tester, inSnackBar(find.byIcon(Icons.close))),
+            fill,
+          ),
+          greaterThanOrEqualTo(minGraphicRatio),
+          reason: 'the close button',
+        );
+      }, backend);
+    });
+  }
 }
 
 /// A Spanish learner whose profile has loaded, holding it in memory so a case

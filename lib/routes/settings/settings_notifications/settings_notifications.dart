@@ -258,7 +258,7 @@ class SettingsNotificationsController extends State<SettingsNotifications> {
         content: RichText(
           textScaler: MediaQuery.textScalerOf(context),
           text: TextSpan(
-            style: TextStyle(color: Theme.of(context).colorScheme.surface),
+            style: Theme.of(context).snackBarTheme.contentTextStyle,
             children: [
               TextSpan(text: L10n.of(context).noAddressDescription),
               const TextSpan(text: ' '),
@@ -282,11 +282,9 @@ class SettingsNotificationsController extends State<SettingsNotifications> {
                     child: Text(
                       L10n.of(context).clickToAddEmail,
                       style: TextStyle(
-                        color: Theme.of(context).colorScheme.inversePrimary,
+                        color: Theme.of(context).colorScheme.primary,
                         decoration: TextDecoration.underline,
-                        decorationColor: Theme.of(
-                          context,
-                        ).colorScheme.inversePrimary,
+                        decorationColor: Theme.of(context).colorScheme.primary,
                       ),
                     ),
                   ),
