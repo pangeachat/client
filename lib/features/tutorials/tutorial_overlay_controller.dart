@@ -349,6 +349,20 @@ class TutorialOverlayController {
       return;
     }
 
+    // A resumed or newly started tutorial whose step has nothing to show this
+    // learner starts past it. Done here, before the overlay, rather than by
+    // forwarding: a forward from inside a launch cannot relaunch. Within this
+    // tutorial only; a skipped last step is left to show.
+    while (_state.model.stepIndex < tutorial.tutorialType.stepCount - 1 &&
+        tutorial.dataAt(_state.model.stepIndex).skip?.call() == true) {
+      _progress.saveProgress(tutorial.tutorialType, _state.model.stepIndex + 1);
+      GoogleAnalytics.completeTutorialStep(
+        tutorial.tutorialType.name,
+        _state.model.stepIndex,
+      );
+      _state.dispatch(ForwardTutorialEvent());
+    }
+
     // Already done before it could show: end the sequence before an overlay
     // exists, whose first build would find nothing to show (CLIENT-EN9,
     // #9760). Last step only: a later one needs a relaunch, and this runs
