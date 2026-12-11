@@ -96,7 +96,7 @@ A card's X demotes it to a lighter pin and never removes it. For ten minutes the
 
 ## Priority matrix
 
-One score ranks every activity. Score never hides or locks anything; it decides who gets the cards and mid pins, and which pins draw when more are loaded than the screen holds.
+One score ranks every activity the map loads. An activity a person gave a low score is [hidden](../../../.github/.github/instructions/content-lifecycle.instructions.md#activities) and does not load. Among the rest, score hides and locks nothing; it decides who gets the cards and mid pins, and which pins draw when more are loaded than the screen holds.
 
 | Term | Weight | When |
 | --- | --- | --- |
@@ -174,7 +174,7 @@ Pins are drawn on a canvas, so their keyboard and screen-reader access is author
 
 ## Scale boundary
 
-- The map loads through one server read, which ranks the learner's target language by quality score and fills its cap of 200 from the camera outward: the activities in view, then a margin around it, then the best of the rest of the language. Nothing is hidden by score, so a low-scored activity still loads when the learner moves to it or when few better ones are near (Will, 2026-11-19). The answer travels compressed so the map stays fast.
+- The map loads through one server read, which ranks the learner's target language by quality score and fills its cap of 200 from the camera outward: the activities in view, then a margin around it, then the best of the rest of the language. Among activities that are not hidden, a low score keeps nothing off the map, so a low-scored activity still loads when the learner moves to it or when few better ones are near (Will, 2026-11-19). The answer travels compressed so the map stays fast.
 - Filling the cap with the best of the rest is what keeps off-view search and the zoom-out remedy working. An off-view activity outside the loaded set reads as no match until the camera nears it; a text search on the server would close that gap.
 - The Level filter is applied in the app after the cap, so in a large language at a wide zoom an activity at the chosen level can sit past it. The app sending the chosen level as a ranking preference is the next step ([scaling-watchlist](../../../.github/.github/instructions/scaling-watchlist.instructions.md)).
 - When more activities match than the cap returns, the map says that more exist.
