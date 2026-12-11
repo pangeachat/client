@@ -10,6 +10,7 @@ import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/pangea_icon_button.dart';
 import 'package:fluffychat/widgets/layouts/cavity_controls.dart';
+import 'package:fluffychat/widgets/layouts/mobile_course_slot.dart';
 
 /// The cavity's resting heights, as a fraction of [MobileNavWidget.maxHeightFraction]:
 /// rail-only, roughly half the growth bound, or the full bound.
@@ -55,8 +56,8 @@ class MobileNavWidget extends StatefulWidget {
   /// courses (managed-accounts.instructions.md).
   final bool showCoursesItem;
 
-  /// A second course drawn where the Courses item was, for that student with
-  /// two courses, so each course has its own slot.
+  /// A second course drawn after the shortcut, for that student with two
+  /// courses, so each course has its own slot in the Courses list's order.
   final MobileCourseSlot? secondCourseSlot;
 
   /// The shortcut's course is the active workspace context: the shortcut gets
@@ -924,21 +925,7 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
                                       ),
                                     ),
                                   ),
-                                  if (widget.secondCourseSlot case final slot?)
-                                    _CourseShortcutButton(
-                                      icon: slot.icon,
-                                      label: slot.label,
-                                      selected: slot.selected,
-                                      onTap: () {
-                                        if (widget.cavityChild != null &&
-                                            slot.hostsCavity) {
-                                          _toggleCavity();
-                                          return;
-                                        }
-                                        slot.onTap();
-                                      },
-                                    )
-                                  else if (widget.showCoursesItem)
+                                  if (widget.showCoursesItem)
                                     _withCoursesBadge(
                                       _RailButton(
                                         icon: Icons.map_outlined,
@@ -969,6 +956,22 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
                                         selected: widget.courseShortcutSelected,
                                         onTap: _onCourseShortcutTap,
                                       ),
+                                    ),
+                                  // After the shortcut, so the two courses
+                                  // keep the Courses list's order.
+                                  if (widget.secondCourseSlot case final slot?)
+                                    _CourseShortcutButton(
+                                      icon: slot.icon,
+                                      label: slot.label,
+                                      selected: slot.selected,
+                                      onTap: () {
+                                        if (widget.cavityChild != null &&
+                                            slot.hostsCavity) {
+                                          _toggleCavity();
+                                          return;
+                                        }
+                                        slot.onTap();
+                                      },
                                     ),
                                 ],
                               ),
@@ -1027,27 +1030,6 @@ class _RailButton extends StatelessWidget {
       ),
     );
   }
-}
-
-/// A course drawn in its own slot of the phone bar, beside the shortcut.
-class MobileCourseSlot {
-  final Widget icon;
-  final String label;
-
-  /// The course is the active workspace context.
-  final bool selected;
-
-  /// The cavity is showing this course's card, so a tap toggles it.
-  final bool hostsCavity;
-  final VoidCallback onTap;
-
-  const MobileCourseSlot({
-    required this.icon,
-    required this.label,
-    required this.selected,
-    required this.hostsCavity,
-    required this.onTap,
-  });
 }
 
 /// The 4th rail slot: the shell-resolved course shortcut visual (an add icon,

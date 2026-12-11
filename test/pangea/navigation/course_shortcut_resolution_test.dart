@@ -1,6 +1,9 @@
+import 'package:flutter/widgets.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/widgets/layouts/workspace_shell.dart';
 import '../get_test_client.dart';
 
@@ -31,8 +34,12 @@ void main() {
     await client.dispose();
   });
 
-  Room joinedSpace(String id, {required String name}) {
-    final space = Room(id: id, client: client, membership: Membership.join);
+  Room joinedSpace(
+    String id, {
+    required String name,
+    Membership membership = Membership.join,
+  }) {
+    final space = Room(id: id, client: client, membership: membership);
     space.setState(
       Event(
         type: EventTypes.RoomCreate,
@@ -139,6 +146,38 @@ void main() {
         resolveCourseShortcut(client, activeSpaceId: courseAId),
       );
       expect(after, isNot(before));
+    });
+  });
+
+  // The bar also draws every joined course for a managed student whose
+  // Courses list is hidden, and the Courses item while an invitation waits.
+  group('courseBarFingerprint — the bar\'s rebuild gate', () {
+    late L10n l10n;
+    const courseCId = '!course-c:fakeServer.notExisting';
+
+    setUpAll(() async => l10n = await lookupL10n(const Locale('en')));
+
+    String fingerprint() =>
+        courseBarFingerprint(client, l10n, activeSpaceId: courseAId);
+
+    test('is stable while nothing the bar draws changes', () {
+      joinedSpace(courseAId, name: 'Course A');
+      joinedSpace(courseBId, name: 'Course B');
+      expect(fingerprint(), fingerprint());
+    });
+
+    test('changes when a second course is joined', () {
+      joinedSpace(courseAId, name: 'Course A');
+      final before = fingerprint();
+      joinedSpace(courseBId, name: 'Course B');
+      expect(fingerprint(), isNot(before));
+    });
+
+    test('changes when a course invitation arrives', () {
+      joinedSpace(courseAId, name: 'Course A');
+      final before = fingerprint();
+      joinedSpace(courseCId, name: 'Course C', membership: Membership.invite);
+      expect(fingerprint(), isNot(before));
     });
   });
 }

@@ -54,30 +54,6 @@ void main() {
     });
   });
 
-  group('AddCourseHiddenBuilder.hidesCoursesList', () {
-    test('hidden for a managed student with joining off and fewer than 3', () {
-      store.debugSet(userId, _status(managed: true, otherCourses: false));
-      for (final n in [0, 1, 2]) {
-        expect(AddCourseHiddenBuilder.hidesCoursesList(userId, n), true);
-      }
-      expect(AddCourseHiddenBuilder.hidesCoursesList(userId, 3), false);
-    });
-
-    test('shown while a course invitation waits', () {
-      store.debugSet(userId, _status(managed: true, otherCourses: false));
-      expect(
-        AddCourseHiddenBuilder.hidesCoursesList(userId, 1, invitePending: true),
-        false,
-      );
-    });
-
-    test('shown while joining is on, or before the status is read', () {
-      expect(AddCourseHiddenBuilder.hidesCoursesList(userId, 1), false);
-      store.debugSet(userId, _status(managed: true, otherCourses: true));
-      expect(AddCourseHiddenBuilder.hidesCoursesList(userId, 1), false);
-    });
-  });
-
   // Managed-accounts: while joining other courses is off, Start my own, Enter
   // code and Browse public courses are not shown; they return when `/mine`
   // says the control is on.

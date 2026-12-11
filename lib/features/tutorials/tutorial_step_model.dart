@@ -59,8 +59,9 @@ class TutorialStepData {
   final bool Function()? surfaceIsVisible;
 
   /// True when this step has nothing to show this learner, read as the tour
-  /// reaches it: the tour moves straight past it, counted as done. The step
-  /// stays in the list, since each step's copy is tied to its position.
+  /// reaches it: the tour moves straight past it, saved as seen but not
+  /// reported to analytics as a completed step. The step stays in the list,
+  /// since each step's copy is tied to its position.
   final bool Function()? skip;
 
   /// Runtime values this step's copy needs — a greeting in the learner's target

@@ -352,14 +352,11 @@ class TutorialOverlayController {
     // A resumed or newly started tutorial whose step has nothing to show this
     // learner starts past it. Done here, before the overlay, rather than by
     // forwarding: a forward from inside a launch cannot relaunch. Within this
-    // tutorial only; a skipped last step is left to show.
+    // tutorial only; a skipped last step is left to show. Saved as seen, but
+    // not reported as a completed step: the learner never saw it.
     while (_state.model.stepIndex < tutorial.tutorialType.stepCount - 1 &&
         tutorial.dataAt(_state.model.stepIndex).skip?.call() == true) {
       _progress.saveProgress(tutorial.tutorialType, _state.model.stepIndex + 1);
-      GoogleAnalytics.completeTutorialStep(
-        tutorial.tutorialType.name,
-        _state.model.stepIndex,
-      );
       _state.dispatch(ForwardTutorialEvent());
     }
 
@@ -429,7 +426,12 @@ class TutorialOverlayController {
   void setTutorialTransitioning(bool isTransitioning) =>
       _state.dispatch(TutorialTransitionEvent(isTransitioning));
 
-  void forwardTutorial() {
+  void forwardTutorial() => _forward(leavingShownStep: true);
+
+  /// [leavingShownStep] is false when the step being left was passed over
+  /// with nothing to show: it is saved as seen, but not reported as a
+  /// completed step, since the learner never saw it.
+  void _forward({required bool leavingShownStep}) {
     final couldGoForward = _state.canGoForward;
 
     final previousType = _state.tutorialType;
@@ -437,7 +439,12 @@ class TutorialOverlayController {
     if (previousType == null) return;
 
     _progress.saveProgress(previousType, previousStepIndex + 1);
-    GoogleAnalytics.completeTutorialStep(previousType.name, previousStepIndex);
+    if (leavingShownStep) {
+      GoogleAnalytics.completeTutorialStep(
+        previousType.name,
+        previousStepIndex,
+      );
+    }
 
     _state.dispatch(ForwardTutorialEvent());
     // Whatever the previous step was waiting for, it is done waiting.
@@ -452,7 +459,7 @@ class TutorialOverlayController {
     final next = _state.model.activeTutorial;
     if (next != null &&
         next.dataAt(_state.model.stepIndex).skip?.call() == true) {
-      forwardTutorial();
+      _forward(leavingShownStep: false);
       return;
     }
 

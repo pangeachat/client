@@ -10,6 +10,7 @@ import 'package:fluffychat/features/tutorials/tutorial_target.dart';
 import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/world/left_panel/floor_chevron.dart';
+import 'package:fluffychat/widgets/layouts/mobile_course_slot.dart';
 import 'package:fluffychat/widgets/layouts/mobile_nav_widget.dart';
 
 /// Coverage for the world_v2 single-column bottom chrome: one floating
@@ -216,7 +217,7 @@ void main() {
       expect(tourTargetAbove('Add a course'), isTrue);
     });
 
-    testWidgets('a second course takes the Courses slot and opens on tap', (
+    testWidgets('a second course follows the shortcut and opens on tap', (
       tester,
     ) async {
       var tapped = false;
@@ -233,6 +234,12 @@ void main() {
       );
 
       expect(find.byTooltip('Courses'), findsNothing);
+      // The shortcut holds the first course in the Courses list's order, so
+      // the second comes after it.
+      expect(
+        tester.getCenter(find.byTooltip('Second course')).dx,
+        greaterThan(tester.getCenter(find.byTooltip('Add a course')).dx),
+      );
       await tester.tap(find.byTooltip('Second course'));
       await tester.pumpAndSettle();
       expect(tapped, isTrue);

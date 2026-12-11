@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'package:go_router/go_router.dart';
-import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/navigation/token_params/add_course_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
@@ -56,21 +55,7 @@ class AddCourseHiddenBuilder extends StatefulWidget {
 
   /// Whether the add-course actions are hidden for [userId] as last read.
   static bool hiddenFor(String? userId) =>
-      ProtectedCourseStatusStore.instance.statusOf(userId)?.hidesAddCourse ??
-      false;
-
-  /// Whether the Courses list itself is hidden for [userId] with
-  /// [joinedCourses] courses: while joining other courses is off and the
-  /// student has fewer than 3, the list would only repeat their courses, so
-  /// the rail and the bar show each course directly instead
-  /// (managed-accounts.instructions.md).
-  /// Kept while a course invitation waits ([invitePending]): the Courses list
-  /// is where an invited course is opened.
-  static bool hidesCoursesList(
-    String? userId,
-    int joinedCourses, {
-    bool invitePending = false,
-  }) => !invitePending && joinedCourses < 3 && hiddenFor(userId);
+      ProtectedCourseStatusStore.instance.hidesAddCourse(userId);
 
   @override
   State<AddCourseHiddenBuilder> createState() => _AddCourseHiddenBuilderState();
@@ -100,19 +85,6 @@ class _AddCourseHiddenBuilderState extends State<AddCourseHiddenBuilder> {
       AddCourseHiddenBuilder.hiddenFor(widget.userId),
     ),
   );
-}
-
-/// [AddCourseHiddenBuilder.hidesCoursesList] for this client's own courses and
-/// invitations.
-extension CoursesListClientExtension on Client {
-  bool get hidesCoursesList {
-    final spaces = rooms.where((r) => r.isSpace);
-    return AddCourseHiddenBuilder.hidesCoursesList(
-      userID,
-      spaces.where((r) => r.membership == Membership.join).length,
-      invitePending: spaces.any((r) => r.membership == Membership.invite),
-    );
-  }
 }
 
 /// The three add-course options — Start my own / Enter code for a private
