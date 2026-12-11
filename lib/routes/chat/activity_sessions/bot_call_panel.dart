@@ -431,39 +431,63 @@ class _BotCallHelp extends StatelessWidget {
 
 /// The hint, until the learner or the bot next speaks: under the captions, or
 /// in their place on a screen too short for both. One longer than its
-/// [constraints] scrolls.
-class _BotCallHint extends StatelessWidget {
+/// [constraints] scrolls, with its scroll bar showing as the captions' does.
+class _BotCallHint extends StatefulWidget {
   final String hint;
   final BoxConstraints constraints;
   const _BotCallHint({required this.hint, required this.constraints});
 
   @override
+  State<_BotCallHint> createState() => _BotCallHintState();
+}
+
+class _BotCallHintState extends State<_BotCallHint> {
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return ConstrainedBox(
-      constraints: constraints,
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(32, 8, 32, 0),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 480),
-          child: Column(
-            children: [
-              Text(
-                L10n.of(context).botCallHintHeading,
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: Colors.white60,
-                ),
+      constraints: widget.constraints,
+      child: ScrollbarTheme(
+        // The panel is dark whatever the app's theme is.
+        data: const ScrollbarThemeData(
+          thumbColor: WidgetStatePropertyAll(Colors.white38),
+        ),
+        child: Scrollbar(
+          controller: _scroll,
+          thumbVisibility: true,
+          child: SingleChildScrollView(
+            controller: _scroll,
+            padding: const EdgeInsets.fromLTRB(32, 8, 32, 0),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 480),
+              child: Column(
+                children: [
+                  Text(
+                    L10n.of(context).botCallHintHeading,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: Colors.white60,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    widget.hint,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      color: Colors.white,
+                      fontStyle: FontStyle.italic,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 4),
-              Text(
-                hint,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  color: Colors.white,
-                  fontStyle: FontStyle.italic,
-                ),
-              ),
-            ],
+            ),
           ),
         ),
       ),

@@ -336,6 +336,13 @@ void main() {
     await showAt(const Size(900, 380));
     expect(captions, findsNothing);
     expect(find.text(hint), findsOneWidget);
+    // A hint longer than its room scrolls, with its bar showing.
+    final hintBar = find.ancestor(
+      of: find.text(hint),
+      matching: find.byType(Scrollbar),
+    );
+    expect(hintBar, findsOneWidget);
+    expect(tester.widget<Scrollbar>(hintBar).thumbVisibility, isTrue);
 
     unawaited(session.hangUp());
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));
