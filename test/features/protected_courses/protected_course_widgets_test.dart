@@ -38,10 +38,12 @@ import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/pangea/common/utils/open_dialogs.dart';
 import 'package:fluffychat/pangea/spaces/space_gone_gate.dart';
 import 'package:fluffychat/routes/chat/calls/call_panel.dart';
+import 'package:fluffychat/routes/chat/chat_details/chat_context_menu_action.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat_list/activity_template_chat_list_item.dart';
+import 'package:fluffychat/routes/chat_list/chat_list.dart';
 import 'package:fluffychat/routes/chat_list/extended_space_rooms_chunk.dart';
 import 'package:fluffychat/routes/settings/protected_courses/managed_by_page.dart';
 import 'package:fluffychat/routes/settings/protected_courses/managed_by_tiles.dart';
@@ -783,6 +785,89 @@ void main() {
     expect(regular, contains(row));
     expect(protected, isNot(contains(row)));
     expect(protected.length, regular.length - 1);
+  });
+
+  // A managed student cannot leave the course that manages them, so neither
+  // place that offers Leave on a course shows it there
+  // (managed-accounts.instructions.md). The student is a member of [course],
+  // not its admin.
+  group('Leave on a course that manages the student', () {
+    setUp(() {
+      final room = client.getRoomById(course)!;
+      room.setState(
+        Event(
+          type: PangeaEventTypes.courseManagement,
+          content: {'protected': true},
+          stateKey: '',
+          senderId: '@teacher:fakeServer.notExisting',
+          eventId: '\$management',
+          originServerTs: DateTime.now(),
+          room: room,
+        ),
+      );
+    });
+
+    void managedBy(List<String> courses) => ProtectedCourseStatusStore.instance
+        .debugSet(client.userID!, ProtectedCourseStatus(managedBy: courses));
+
+    testWidgets('is not in the settings rows', (tester) async {
+      await open(tester, const SizedBox.shrink());
+      final context = tester.element(find.byType(Scaffold));
+      List<String> titles() => courseSettingsButtons(
+        context,
+        SpaceDetailsController(),
+        client.getRoomById(course)!,
+      ).map((b) => b.title).toList();
+
+      managedBy([course]);
+      expect(titles(), isNot(contains('Leave')));
+      managedBy([]);
+      expect(titles(), contains('Leave'));
+    });
+
+    testWidgets('is not in the menu', (tester) async {
+      await open(tester, const SizedBox.shrink());
+      final context = tester.element(find.byType(Scaffold));
+      Set<ChatContextAction> actions() =>
+          chatContextMenuItems(
+                context,
+                room: client.getRoomById(course)!,
+                source: ChatMenuSource.chatList,
+              )
+              .whereType<PopupMenuItem<ChatContextAction>>()
+              .map((item) => item.value!)
+              .toSet();
+
+      managedBy([course]);
+      expect(actions(), isNot(contains(ChatContextAction.leave)));
+      managedBy([]);
+      expect(actions(), contains(ChatContextAction.leave));
+    });
+
+    testWidgets('the settings rows follow the status as it arrives', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        CourseSettingsButtonsBuilder(
+          controller: SpaceDetailsController(),
+          room: client.getRoomById(course)!,
+          builder: (context, buttons) => Column(
+            children: [for (final button in buttons) Text(button.title)],
+          ),
+        ),
+      );
+      // Not read yet: a Protected course's member is taken to be managed.
+      expect(find.text('Leave'), findsNothing);
+
+      managedBy([]);
+      await tester.pump();
+      expect(find.text('Leave'), findsOneWidget);
+
+      managedBy([course]);
+      await tester.pump();
+      expect(find.text('Leave'), findsNothing);
+    });
   });
 
   testWidgets('Managed by names each managing course, not one it admins', (

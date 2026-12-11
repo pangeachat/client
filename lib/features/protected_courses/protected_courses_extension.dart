@@ -189,8 +189,9 @@ extension ProtectedCourseRoom on Room {
   /// Whether the app offers Leave on this room. Not on a course that manages
   /// the signed-in student: they cannot leave it, and the homeserver refuses
   /// it (managed-accounts.instructions.md). Before `/mine` has been read, a
-  /// Protected course's member who is not its admin is taken to be managed,
-  /// so the option never shows and then fails.
+  /// Protected course's member who is not its admin is taken to be managed.
+  /// A course whose Protected setting the app has not loaded yet reads as not
+  /// Protected, so Leave can still show on it until the setting loads.
   bool get offersLeave {
     if (!isSpace || !isProtectedCourse || isRoomAdmin) return true;
     final status = ProtectedCourseStatusStore.instance.statusOf(client.userID);

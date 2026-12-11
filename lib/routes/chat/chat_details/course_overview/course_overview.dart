@@ -37,8 +37,9 @@ class CourseOverview extends StatefulWidget {
   final SpaceDetailsController controller;
   final Room room;
 
-  /// The full settings list for the More section. The section shows only the
-  /// enabled rows inline; the All settings subpage shows them all (#8578).
+  /// The More section's settings rows, as `courseSettingsButtons` lists them.
+  /// The section shows only the enabled rows inline; the All settings subpage
+  /// shows every row in the list (#8578).
   final List<ButtonDetails> moreButtons;
 
   /// Opens the invite flow — the Participants section header's action.

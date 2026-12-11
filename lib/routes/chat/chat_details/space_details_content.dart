@@ -279,14 +279,13 @@ class _CourseCardBody extends StatelessWidget {
       padding: EdgeInsets.only(
         bottom: FluffyThemes.isColumnMode(context) ? 12.0 : 4.0,
       ),
-      // Rebuilt when the managed status arrives or changes: Leave depends on
-      // it (Room.offersLeave).
-      child: ListenableBuilder(
-        listenable: ProtectedCourseStatusStore.instance,
-        builder: (context, _) => CourseOverview(
+      child: CourseSettingsButtonsBuilder(
+        controller: controller,
+        room: room,
+        builder: (context, buttons) => CourseOverview(
           controller: controller,
           room: room,
-          moreButtons: courseSettingsButtons(context, controller, room),
+          moreButtons: buttons,
           onInvite: controller.openInvite,
           initialSection: controller.widget.activeTab,
         ),
@@ -295,9 +294,35 @@ class _CourseCardBody extends StatelessWidget {
   }
 }
 
+/// Builds [courseSettingsButtons] for [room], and again whenever the managed
+/// status arrives or changes: whether Leave is offered depends on it
+/// ([ProtectedCourseRoom.offersLeave]).
+class CourseSettingsButtonsBuilder extends StatelessWidget {
+  final SpaceDetailsController controller;
+  final Room room;
+  final Widget Function(BuildContext context, List<ButtonDetails> buttons)
+  builder;
+
+  const CourseSettingsButtonsBuilder({
+    required this.controller,
+    required this.room,
+    required this.builder,
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: ProtectedCourseStatusStore.instance,
+    builder: (context, _) =>
+        builder(context, courseSettingsButtons(context, controller, room)),
+  );
+}
+
 /// The More section's settings rows. The course page shows only the rows
-/// enabled for this user; the All settings subpage shows every row, with
-/// admin-only ones disabled (not hidden) for non-admins (#8578).
+/// enabled for this user; the All settings subpage shows every row listed
+/// here, with admin-only ones disabled (not hidden) for non-admins (#8578).
+/// Rows that do not apply are left out of both, such as Leave where the app
+/// does not offer it ([ProtectedCourseRoom.offersLeave]).
 @visibleForTesting
 List<ButtonDetails> courseSettingsButtons(
   BuildContext context,
@@ -413,11 +438,11 @@ class _CourseSectionSubpage extends StatelessWidget {
           client: room.client,
         ),
         SpaceSettingsTabs.more => SingleChildScrollView(
-          child: ListenableBuilder(
-            listenable: ProtectedCourseStatusStore.instance,
-            builder: (context, _) => CourseSettingsButtonList(
-              buttons: courseSettingsButtons(context, controller, room),
-            ),
+          child: CourseSettingsButtonsBuilder(
+            controller: controller,
+            room: room,
+            builder: (context, buttons) =>
+                CourseSettingsButtonList(buttons: buttons),
           ),
         ),
         _ => SingleChildScrollView(
