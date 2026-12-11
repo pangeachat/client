@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:51:59.765476",
+    "@@last_modified": "2026-12-11 13:05:15.778735",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10534,5 +10534,11 @@
     "approvalRequired": "Godkännande krävs",
     "courseAccessCodeNote": "Elever med din kurskod eller en inbjudan kan gå med direkt, oavsett vad du väljer.",
     "requireAnalyticsAccessSummary": "Elever delar sina framsteg med dig när de går med.",
-    "courseAccessProtected": "Skyddad"
+    "courseAccessProtected": "Skyddad",
+    "courseKindPublicDesc": "För globala lärandegemenskaper.\nListas i kurssökning. Vem som helst kan gå med.",
+    "courseKindApprovalRequiredDesc": "För online-skolor med kontrollerad inskrivning.\nListas i kurssökning. Du godkänner vem som går med.",
+    "courseKindPrivateDesc": "För institutioner utan öppen inskrivning.\nListas inte i kurssökning. Du kontrollerar vem som går med.",
+    "courseKindProtectedDesc": "För institutioner med minderåriga.\nListas inte i kurssökning. Du kontrollerar vem som går med. Studentkonton hanteras av denna kurs.",
+    "courseKindProtectedHow": "Endast en verifierad pedagog kan skapa en skyddad kurs, från pedagogens instrumentpanel.",
+    "courseKindProtectedLocked": "Denna kurs är skyddad. Dess typ kan endast ändras från pedagogens instrumentpanel."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-10 11:52:01.398949",
+    "@@last_modified": "2026-12-11 13:05:21.216030",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Kudingeka imvume",
     "courseAccessCodeNote": "Abafundi abanekhodi yekhosi yakho noma isimemo bangajoyina ngokushesha, noma ngabe ukhetha ini.",
     "requireAnalyticsAccessSummary": "Abafundi babelana ngenqubekelaphambili yabo yokufunda nawe uma bejoyina.",
-    "courseAccessProtected": "Ivikeliwe"
+    "courseAccessProtected": "Ivikeliwe",
+    "courseKindPublicDesc": "Okwemiphakathi yomhlaba wonke yokufunda.\nKubalwe ekusesheni kwezifundo. Noma ubani angajoyina.",
+    "courseKindApprovalRequiredDesc": "Okwesikole esiku-inthanethi esinokubhaliswa okulinganiselwe.\nKubalwe ekusesheni kwezifundo. Uvumela ukuthi ubani ojoyinayo.",
+    "courseKindPrivateDesc": "Okwesikhungo esingenakubhaliswa okuvulekile.\nAkubalwe ekusesheni kwezifundo. Ulawula ukuthi ubani ojoyinayo.",
+    "courseKindProtectedDesc": "Okwesikhungo esinabancane.\nAkubalwe ekusesheni kwezifundo. Ulawula ukuthi ubani ojoyinayo. Ama-akhawunti abafundi aphethwe yilesi sifundo.",
+    "courseKindProtectedHow": "Umfundisi oqinisekisiwe kuphela ongenza isifundo Sivikelekile, kusuka kudeshibhodi yomfundisi.",
+    "courseKindProtectedLocked": "Lesi sifundo Sivikelekile. Uhlobo lwaso lungashintshwa kuphela kusuka kudeshibhodi yomfundisi."
 }

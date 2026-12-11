@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:51:52.645682",
+    "@@last_modified": "2026-12-11 13:04:59.815489",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10961,5 +10961,11 @@
     "approvalRequired": "Aprobo necesa",
     "courseAccessCodeNote": "Studentoj kun via kurskodo aŭ invito povas aliĝi tuj, kion ajn vi elektas.",
     "requireAnalyticsAccessSummary": "Studentoj kunhavigas sian lernan progreson kun vi kiam ili aliĝas.",
-    "courseAccessProtected": "Protektita"
+    "courseAccessProtected": "Protektita",
+    "courseKindPublicDesc": "Por tutmondaj lernokomunumoj.\nListigita en kursoserĉo. Ĉiu povas aliĝi.",
+    "courseKindApprovalRequiredDesc": "Por retaj lernejoj kun kontrolita aliĝo.\nListigita en kursoserĉo. Vi aprobas kiu aliĝas.",
+    "courseKindPrivateDesc": "Por institucioj sen malferma aliĝo.\nNe listigita en kursoserĉo. Vi regas kiu aliĝas.",
+    "courseKindProtectedDesc": "Por institucioj kun neplenaĝuloj.\nNe listigita en kursoserĉo. Vi regas kiu aliĝas. Studentaj kontoj estas administrataj de ĉi tiu kurso.",
+    "courseKindProtectedHow": "Nur kontrolita edukisto povas krei Protektitan kurson, el la edukista panelo.",
+    "courseKindProtectedLocked": "Ĉi tiu kurso estas Protektita. Ĝia tipo povas esti ŝanĝita nur el la edukista panelo."
 }

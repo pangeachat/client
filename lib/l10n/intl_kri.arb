@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-10 11:51:56.068125",
+    "@@last_modified": "2026-12-11 13:05:07.173594",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Fɔs dɛn fɔ agri",
     "courseAccessCodeNote": "Student dɛn we gɛt yu kos kod ɔ invayt kin jɔyn wantɛm, ilɛk wetin yu pik.",
     "requireAnalyticsAccessSummary": "Di studɛnt dɛn kin shɛb dɛn lanin prɔgrɛs wit yu we dɛn jɔyn.",
-    "courseAccessProtected": "Protektɛd"
+    "courseAccessProtected": "Protektɛd",
+    "courseKindPublicDesc": "Fɔ ɔlman fɔ lan togɛda.\nDe insay di kɔs dɛn we pɔsin kin luk fɔ. Ɛnibɔdi kin jɔyn.",
+    "courseKindApprovalRequiredDesc": "Fɔ skul dɛn we de ɔnlayn we dɛn kin pik pɔsin fɔ jɔyn.\nDe insay di kɔs dɛn we pɔsin kin luk fɔ. Yu kin apruv udat kin jɔyn.",
+    "courseKindPrivateDesc": "Fɔ instityushɔn dɛn we nɔ de ɔpen fɔ ɔlman fɔ jɔyn.\nNɔ de insay di kɔs dɛn we pɔsin kin luk fɔ. Yu kin kɔntrol udat kin jɔyn.",
+    "courseKindProtectedDesc": "Fɔ instityushɔn dɛn we gɛt smɔl pikin dɛn.\nNɔ de insay di kɔs dɛn we pɔsin kin luk fɔ. Yu kin kɔntrol udat kin jɔyn. Di kɔs de manej di studɛnt akawnt dɛn.",
+    "courseKindProtectedHow": "Na ɔnli wan edyuketa we dɛn dɔn vɛrifay kin mek wan kɔs Prɔtɛktɛd, frɔm di edyuketa dashbɔd.",
+    "courseKindProtectedLocked": "Dis kɔs na Prɔtɛktɛd. Dɛn kin ɔnli chenj in kayn frɔm di edyuketa dashbɔd."
 }

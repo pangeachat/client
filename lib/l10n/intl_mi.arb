@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-10 11:51:59.702127",
+    "@@last_modified": "2026-12-11 13:05:09.348978",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Me whakaae",
     "courseAccessCodeNote": "Ka taea e ngā ākonga kei a rātou tō waehere akoranga, tō pōwhiri rānei te uru mai tonu, ahakoa te mea ka kōwhiria e koe.",
     "requireAnalyticsAccessSummary": "Ka tohatoha ngā ākonga i ō rātou tūnga ako ki a koe ina uru mai rātou.",
-    "courseAccessProtected": "Tiakina"
+    "courseAccessProtected": "Tiakina",
+    "courseKindPublicDesc": "Mō ngā hapori ako o te ao.\nKua rārangihia ki te rapu akoranga. Ka taea e te tangata te uru mai.",
+    "courseKindApprovalRequiredDesc": "Mō ngā kura ipurangi me te whakauru āraia.\nKua rārangihia ki te rapu akoranga. Māu e whakaae ko wai ka uru mai.",
+    "courseKindPrivateDesc": "Mō ngā whare wānanga kāore he whakauru tuwhera.\nKāore i te rārangihia ki te rapu akoranga. Māu e whakahaere ko wai ka uru mai.",
+    "courseKindProtectedDesc": "Mō ngā whare wānanga me ngā tamariki nohinohi.\nKāore i te rārangihia ki te rapu akoranga. Māu e whakahaere ko wai ka uru mai. Ko ngā pūkete ākonga e whakahaeretia ana e tēnei akoranga.",
+    "courseKindProtectedHow": "Mā te kaiwhakaako kua whakamanahia anake e taea te hanga i tētahi akoranga Tiaki, mai i te papatohu kaiwhakaako.",
+    "courseKindProtectedLocked": "Kua Tiakina tēnei akoranga. Ka taea anake te huri i tōna momo mai i te papatohu kaiwhakaako."
 }

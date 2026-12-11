@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-10 11:51:54.712038",
+    "@@last_modified": "2026-12-11 13:05:03.600764",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10125,5 +10125,11 @@
     "approvalRequired": "Jóváhagyás szükséges",
     "courseAccessCodeNote": "A kurzuskóddal vagy meghívóval rendelkező diákok azonnal csatlakozhatnak, bármit is választ.",
     "requireAnalyticsAccessSummary": "A diákok megosztják veled a tanulási folyamatukat, amikor csatlakoznak.",
-    "courseAccessProtected": "Védett"
+    "courseAccessProtected": "Védett",
+    "courseKindPublicDesc": "Globális tanulóközösségek számára.\nMegjelenik a kurzuskeresőben. Bárki csatlakozhat.",
+    "courseKindApprovalRequiredDesc": "Online iskolák számára, korlátozott beiratkozással.\nMegjelenik a kurzuskeresőben. Ön hagyja jóvá a csatlakozókat.",
+    "courseKindPrivateDesc": "Nyílt beiratkozás nélküli intézmények számára.\nNem jelenik meg a kurzuskeresőben. Ön szabályozza, ki csatlakozhat.",
+    "courseKindProtectedDesc": "Kiskorúakkal foglalkozó intézmények számára.\nNem jelenik meg a kurzuskeresőben. Ön szabályozza, ki csatlakozhat. A diákfiókokat ez a kurzus kezeli.",
+    "courseKindProtectedHow": "Csak ellenőrzött oktató hozhat létre Védett kurzust, az oktatói irányítópultról.",
+    "courseKindProtectedLocked": "Ez a kurzus Védett. Típusa csak az oktatói irányítópultról módosítható."
 }

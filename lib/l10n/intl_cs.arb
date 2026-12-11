@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-10 11:51:52.344671",
+    "@@last_modified": "2026-12-11 13:04:58.386964",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10510,5 +10510,11 @@
     "approvalRequired": "Vyžadováno schválení",
     "courseAccessCodeNote": "Studenti s kódem kurzu nebo pozvánkou se mohou připojit okamžitě, bez ohledu na to, co si vyberete.",
     "requireAnalyticsAccessSummary": "Studenti s vámi sdílí svůj pokrok v učení, když se připojí.",
-    "courseAccessProtected": "Chráněno"
+    "courseAccessProtected": "Chráněno",
+    "courseKindPublicDesc": "Pro globální komunity učení.\nUvedeno ve vyhledávání kurzů. Kdokoli se může připojit.",
+    "courseKindApprovalRequiredDesc": "Pro online školy s řízeným zápisem.\nUvedeno ve vyhledávání kurzů. Schvalujete, kdo se připojí.",
+    "courseKindPrivateDesc": "Pro instituce bez otevřeného zápisu.\nNení uvedeno ve vyhledávání kurzů. Vy řídíte, kdo se připojí.",
+    "courseKindProtectedDesc": "Pro instituce s nezletilými.\nNení uvedeno ve vyhledávání kurzů. Vy řídíte, kdo se připojí. Studentské účty jsou spravovány tímto kurzem.",
+    "courseKindProtectedHow": "Pouze ověřený pedagog může vytvořit chráněný kurz z panelu pedagoga.",
+    "courseKindProtectedLocked": "Tento kurz je chráněný. Jeho typ lze změnit pouze z panelu pedagoga."
 }

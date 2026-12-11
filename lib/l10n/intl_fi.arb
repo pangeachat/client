@@ -3493,7 +3493,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-10 11:51:53.174633",
+    "@@last_modified": "2026-12-11 13:05:00.631606",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10059,5 +10059,11 @@
     "approvalRequired": "Hyväksyntä vaaditaan",
     "courseAccessCodeNote": "Opiskelijat, joilla on kurssikoodisi tai kutsu, voivat liittyä heti, riippumatta valinnastasi.",
     "requireAnalyticsAccessSummary": "Oppilaat jakavat oppimisen edistymisensä kanssasi liittyessään.",
-    "courseAccessProtected": "Suojattu"
+    "courseAccessProtected": "Suojattu",
+    "courseKindPublicDesc": "Globaaleille oppimisyhteisöille.\nNäkyy kurssihaussa. Kuka tahansa voi liittyä.",
+    "courseKindApprovalRequiredDesc": "Verkkokouluille, joissa on valvottu ilmoittautuminen.\nNäkyy kurssihaussa. Sinä hyväksyt liittyjät.",
+    "courseKindPrivateDesc": "Oppilaitoksille, joissa ei ole avointa ilmoittautumista.\nEi näy kurssihaussa. Sinä hallitset liittyjiä.",
+    "courseKindProtectedDesc": "Oppilaitoksille, joissa on alaikäisiä.\nEi näy kurssihaussa. Sinä hallitset liittyjiä. Tämän kurssin opiskelijatilit ovat kurssin hallinnassa.",
+    "courseKindProtectedHow": "Vain vahvistettu opettaja voi luoda suojatun kurssin opettajan hallintapaneelista.",
+    "courseKindProtectedLocked": "Tämä kurssi on suojattu. Sen tyyppiä voi muuttaa vain opettajan hallintapaneelista."
 }

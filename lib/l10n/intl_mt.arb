@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-10 11:51:57.471359",
+    "@@last_modified": "2026-12-11 13:05:23.965582",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Approvazzjoni meħtieġa",
     "courseAccessCodeNote": "Studenti bil-kodiċi tal-kors tiegħek jew stedina jistgħu jingħaqdu minnufih, tkun xi tkun tagħżel.",
     "requireAnalyticsAccessSummary": "L-istudenti jaqsmu l-progress tagħhom fit-tagħlim miegħek meta jingħaqdu.",
-    "courseAccessProtected": "Protett"
+    "courseAccessProtected": "Protett",
+    "courseKindPublicDesc": "Għal komunitajiet globali ta' tagħlim.\nElencat fit-tfittxija tal-korsijiet. Kulħadd jista' jingħaqad.",
+    "courseKindApprovalRequiredDesc": "Għal skejjel online b'reġistrazzjoni ristretta.\nElencat fit-tfittxija tal-korsijiet. Inti tapprova min jingħaqad.",
+    "courseKindPrivateDesc": "Għal istituzzjonijiet mingħajr reġistrazzjoni miftuħa.\nMhux elenkat fit-tfittxija tal-korsijiet. Inti tikkontrolla min jingħaqad.",
+    "courseKindProtectedDesc": "Għal istituzzjonijiet bi tfal minuri.\nMhux elenkat fit-tfittxija tal-korsijiet. Inti tikkontrolla min jingħaqad. Il-kontijiet tal-istudenti huma ġestiti minn dan il-kors.",
+    "courseKindProtectedHow": "Edukatur verifikat biss jista' joħloq kors Protett, mid-dashboard tal-edukatur.",
+    "courseKindProtectedLocked": "Dan il-kors huwa Protett. It-tip tiegħu jista' jinbidel biss mid-dashboard tal-edukatur."
 }

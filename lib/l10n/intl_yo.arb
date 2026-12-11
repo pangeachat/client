@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-10 11:52:01.298660",
+    "@@last_modified": "2026-12-11 13:05:21.277546",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Ìfọwọ́sí nílò",
     "courseAccessCodeNote": "Àwọn akẹ́kọ̀ọ́ tí ó ní koodu ìkẹ́kọ̀ọ́ rẹ tàbí ìwé ìkésíni lè darapọ̀ lẹ́sẹ̀kẹsẹ̀, ohunkóhun tí o bá yàn.",
     "requireAnalyticsAccessSummary": "Àwọn akẹ́kọ̀ọ́ máa ń pín ìtẹ̀síwájú ẹ̀kọ́ wọn pẹ̀lú rẹ nígbà tí wọ́n bá darapọ̀.",
-    "courseAccessProtected": "Dabobo"
+    "courseAccessProtected": "Dabobo",
+    "courseKindPublicDesc": "Fún àwọn àgbègbè àgbáyé ti ẹ̀kọ́.\nGbígbé kalẹ̀ nínú àwárí ìkẹ́kọ̀ọ́. Ẹnikẹ́ni lè darapọ̀.",
+    "courseKindApprovalRequiredDesc": "Fún àwọn ilé-ìwé orí Íńtánẹ́ẹ̀tì pẹ̀lú ìforúkọsílẹ̀ tí a ti ṣètò.\nGbígbé kalẹ̀ nínú àwárí ìkẹ́kọ̀ọ́. Ìwọ ni yóò fọwọ́sí ẹni tí yóò darapọ̀.",
+    "courseKindPrivateDesc": "Fún àwọn ilé-iṣẹ́ tí kò ní ìforúkọsílẹ̀ síta.\nKò sí nínú àwárí ìkẹ́kọ̀ọ́. Ìwọ ni yóò ṣàkóso ẹni tí yóò darapọ̀.",
+    "courseKindProtectedDesc": "Fún àwọn ilé-iṣẹ́ pẹ̀lú àwọn ọmọdé.\nKò sí nínú àwárí ìkẹ́kọ̀ọ́. Ìwọ ni yóò ṣàkóso ẹni tí yóò darapọ̀. Àwọn àkọọ́lẹ̀ akẹ́kọ̀ọ́ ni ìkẹ́kọ̀ọ́ yìí yóò ṣàkóso.",
+    "courseKindProtectedHow": "Olùkọ́ni tí a ti fìdí rẹ̀ múlẹ̀ nìkan ló lè dá ìkẹ́kọ̀ọ́ tí a dáàbò bò sílẹ̀, láti ojú-ìwé olùkọ́ni.",
+    "courseKindProtectedLocked": "Ìkẹ́kọ̀ọ́ yìí ti dáàbò bò. Oríṣi rẹ̀ nìkan ló lè yí padà láti ojú-ìwé olùkọ́ni."
 }

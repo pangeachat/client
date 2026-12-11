@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-10 11:51:51.614951",
+    "@@last_modified": "2026-12-11 13:04:56.922027",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Potrebno odobrenje",
     "courseAccessCodeNote": "Studenti s vašim kodom kursa ili pozivnicom mogu se odmah pridružiti, bez obzira na vaš izbor.",
     "requireAnalyticsAccessSummary": "Učenici dijele svoj napredak u učenju s vama kada se pridruže.",
-    "courseAccessProtected": "Zaštićeno"
+    "courseAccessProtected": "Zaštićeno",
+    "courseKindPublicDesc": "Za globalne zajednice učenja.\nNavedeno u pretrazi kurseva. Svako se može pridružiti.",
+    "courseKindApprovalRequiredDesc": "Za online škole sa ograničenim upisom.\nNavedeno u pretrazi kurseva. Vi odobravate ko se pridružuje.",
+    "courseKindPrivateDesc": "Za institucije bez otvorenog upisa.\nNije navedeno u pretrazi kurseva. Vi kontrolišete ko se pridružuje.",
+    "courseKindProtectedDesc": "Za institucije sa maloljetnicima.\nNije navedeno u pretrazi kurseva. Vi kontrolišete ko se pridružuje. Studentskim računima upravlja ovaj kurs.",
+    "courseKindProtectedHow": "Samo provjereni edukator može kreirati Zaštićeni kurs, sa edukatorske kontrolne table.",
+    "courseKindProtectedLocked": "Ovaj kurs je Zaštićen. Njegova vrsta se može promijeniti samo sa edukatorske kontrolne table."
 }

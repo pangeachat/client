@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:51:53.795608",
+    "@@last_modified": "2026-12-11 13:05:02.541895",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10930,5 +10930,11 @@
     "approvalRequired": "נדרש אישור",
     "courseAccessCodeNote": "תלמידים עם קוד הקורס שלך או הזמנה יכולים להצטרף מיד, לא משנה מה תבחר.",
     "requireAnalyticsAccessSummary": "סטודנטים משתפים איתך את התקדמות הלמידה שלהם כשהם מצטרפים.",
-    "courseAccessProtected": "מוגן"
+    "courseAccessProtected": "מוגן",
+    "courseKindPublicDesc": "לקהילות למידה גלובליות.\nמופיע בחיפוש קורסים. כל אחד יכול להצטרף.",
+    "courseKindApprovalRequiredDesc": "לבתי ספר מקוונים עם הרשמה מוגבלת.\nמופיע בחיפוש קורסים. אתה מאשר מי מצטרף.",
+    "courseKindPrivateDesc": "למוסדות ללא הרשמה פתוחה.\nלא מופיע בחיפוש קורסים. אתה שולט במי מצטרף.",
+    "courseKindProtectedDesc": "למוסדות עם קטינים.\nלא מופיע בחיפוש קורסים. אתה שולט במי מצטרף. חשבונות סטודנטים מנוהלים על ידי קורס זה.",
+    "courseKindProtectedHow": "רק מחנך מאומת יכול ליצור קורס מוגן, מלוח המחוונים של המחנך.",
+    "courseKindProtectedLocked": "קורס זה מוגן. סוגו יכול להשתנות רק מלוח המחוונים של המחנך."
 }

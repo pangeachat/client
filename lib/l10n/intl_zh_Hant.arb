@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:52:01.080780",
+    "@@last_modified": "2026-12-11 13:05:20.181623",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10128,5 +10128,11 @@
     "approvalRequired": "需要核准",
     "courseAccessCodeNote": "無論您選擇哪種方式，擁有您的課程代碼或邀請的學生都可以立即加入。",
     "requireAnalyticsAccessSummary": "學生加入時會與您分享他們的學習進度。",
-    "courseAccessProtected": "受保護"
+    "courseAccessProtected": "受保護",
+    "courseKindPublicDesc": "適用於全球學習社群。\n列於課程搜尋中。任何人皆可加入。",
+    "courseKindApprovalRequiredDesc": "適用於有門檻入學的線上學校。\n列於課程搜尋中。您可核准加入者。",
+    "courseKindPrivateDesc": "適用於不開放招生的機構。\n未列於課程搜尋中。您可控制加入者。",
+    "courseKindProtectedDesc": "適用於有未成年人的機構。\n未列於課程搜尋中。您可控制加入者。學生帳戶由本課程管理。",
+    "courseKindProtectedHow": "只有經過驗證的教育工作者才能從教育工作者儀表板建立受保護的課程。",
+    "courseKindProtectedLocked": "本課程受保護。其類型只能從教育工作者儀表板變更。"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-10 11:51:59.688063",
+    "@@last_modified": "2026-12-11 13:05:15.835380",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Oggolaansho ayaa loo baahan yahay",
     "courseAccessCodeNote": "Ardayda leh koodhka koorsadaada ama martiqaadku waxay isla markiiba ku soo biiri karaan, wax kasta oo aad doorato.",
     "requireAnalyticsAccessSummary": "Ardaydu waxay kula wadaagaan horumarkooda waxbarasho marka ay ku soo biiraan.",
-    "courseAccessProtected": "La ilaaliyay"
+    "courseAccessProtected": "La ilaaliyay",
+    "courseKindPublicDesc": "Waxa loogu talagalay bulshooyinka caalamiga ah ee waxbarashada.\nWaxa lagu qoray raadinta koorsada. Qof kastaa wuu ku biiri karaa.",
+    "courseKindApprovalRequiredDesc": "Waxa loogu talagalay dugsiyada online-ka ah ee leh diiwaangelin xaddidan.\nWaxa lagu qoray raadinta koorsada. Adiga ayaa ansixinaya cidda ku biiraysa.",
+    "courseKindPrivateDesc": "Waxa loogu talagalay machadyada aan lahayn diiwaangelin furan.\nKuma qorna raadinta koorsada. Adiga ayaa xakameynaya cidda ku biiraysa.",
+    "courseKindProtectedDesc": "Waxa loogu talagalay machadyada leh carruurta yaryar.\nKuma qorna raadinta koorsada. Adiga ayaa xakameynaya cidda ku biiraysa. Xisaabaadka ardayda waxa maamula koorsadan.",
+    "courseKindProtectedHow": "Kaliya macalin la xaqiijiyay ayaa samayn kara koorso la ilaaliyo, laga bilaabo dashboard-ka macalinka.",
+    "courseKindProtectedLocked": "Koorsadan waa la ilaaliyay. Nooceeda waxa kaliya laga beddeli karaa dashboard-ka macalinka."
 }

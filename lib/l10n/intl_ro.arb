@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:51:58.739354",
+    "@@last_modified": "2026-12-11 13:05:13.105760",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10748,5 +10748,11 @@
     "approvalRequired": "Este necesară aprobarea",
     "courseAccessCodeNote": "Studenții cu codul cursului tău sau o invitație se pot alătura imediat, indiferent ce alegi.",
     "requireAnalyticsAccessSummary": "Elevii îți partajează progresul lor de învățare atunci când se alătură.",
-    "courseAccessProtected": "Protejat"
+    "courseAccessProtected": "Protejat",
+    "courseKindPublicDesc": "Pentru comunități globale de învățare.\nListat în căutarea cursurilor. Oricine se poate alătura.",
+    "courseKindApprovalRequiredDesc": "Pentru școli online cu înscriere restricționată.\nListat în căutarea cursurilor. Tu aprobi cine se alătură.",
+    "courseKindPrivateDesc": "Pentru instituții fără înscriere deschisă.\nNu este listat în căutarea cursurilor. Tu controlezi cine se alătură.",
+    "courseKindProtectedDesc": "Pentru instituții cu minori.\nNu este listat în căutarea cursurilor. Tu controlezi cine se alătură. Conturile studenților sunt gestionate de acest curs.",
+    "courseKindProtectedHow": "Doar un educator verificat poate crea un curs Protejat, din tabloul de bord al educatorului.",
+    "courseKindProtectedLocked": "Acest curs este Protejat. Tipul său poate fi modificat doar din tabloul de bord al educatorului."
 }

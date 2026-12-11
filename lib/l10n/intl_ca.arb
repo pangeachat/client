@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:51:52.201939",
+    "@@last_modified": "2026-12-11 13:04:58.276599",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10149,5 +10149,11 @@
     "approvalRequired": "Aprovació necessària",
     "courseAccessCodeNote": "Els estudiants amb el teu codi de curs o una invitació es poden unir de seguida, sigui quina sigui la teva elecció.",
     "requireAnalyticsAccessSummary": "Els estudiants comparteixen el seu progrés d'aprenentatge amb tu quan s'uneixen.",
-    "courseAccessProtected": "Protegit"
+    "courseAccessProtected": "Protegit",
+    "courseKindPublicDesc": "Per a comunitats d'aprenentatge globals.\nEs mostra a la cerca de cursos. Qualsevol s'hi pot unir.",
+    "courseKindApprovalRequiredDesc": "Per a escoles en línia amb inscripció restringida.\nEs mostra a la cerca de cursos. Tu aproves qui s'hi uneix.",
+    "courseKindPrivateDesc": "Per a institucions sense inscripció oberta.\nNo es mostra a la cerca de cursos. Tu controles qui s'hi uneix.",
+    "courseKindProtectedDesc": "Per a institucions amb menors.\nNo es mostra a la cerca de cursos. Tu controles qui s'hi uneix. Els comptes dels estudiants són gestionats per aquest curs.",
+    "courseKindProtectedHow": "Només un educador verificat pot crear un curs protegit, des del panell de control de l'educador.",
+    "courseKindProtectedLocked": "Aquest curs està protegit. El seu tipus només es pot canviar des del panell de control de l'educador."
 }

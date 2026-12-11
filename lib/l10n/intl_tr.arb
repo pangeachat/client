@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-10 11:52:00.385401",
+    "@@last_modified": "2026-12-11 13:05:17.434851",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10320,5 +10320,11 @@
     "approvalRequired": "Onay gerekli",
     "courseAccessCodeNote": "Kurs kodunuz veya davetiyeniz olan öğrenciler, ne seçerseniz seçin, hemen katılabilirler.",
     "requireAnalyticsAccessSummary": "Öğrenciler katıldıklarında öğrenme ilerlemelerini sizinle paylaşır.",
-    "courseAccessProtected": "Korumalı"
+    "courseAccessProtected": "Korumalı",
+    "courseKindPublicDesc": "Genel öğrenme toplulukları için.\nDers aramasında listelenir. Herkes katılabilir.",
+    "courseKindApprovalRequiredDesc": "Kayıtları kontrollü çevrimiçi okullar için.\nDers aramasında listelenir. Kimin katılacağını siz onaylarsınız.",
+    "courseKindPrivateDesc": "Açık kaydı olmayan kurumlar için.\nDers aramasında listelenmez. Kimin katılacağını siz kontrol edersiniz.",
+    "courseKindProtectedDesc": "Küçük yaşta öğrencileri olan kurumlar için.\nDers aramasında listelenmez. Kimin katılacağını siz kontrol edersiniz. Öğrenci hesapları bu kurs tarafından yönetilir.",
+    "courseKindProtectedHow": "Sadece doğrulanmış bir eğitimci, eğitimci panosundan Korumalı bir kurs oluşturabilir.",
+    "courseKindProtectedLocked": "Bu kurs Korumalıdır. Türü sadece eğitimci panosundan değiştirilebilir."
 }

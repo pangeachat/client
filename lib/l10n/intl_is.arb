@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-10 11:51:55.067135",
+    "@@last_modified": "2026-12-11 13:05:05.410744",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Samþykki nauðsynlegt",
     "courseAccessCodeNote": "Nemendur með námskeiðskóðann þinn eða boð geta tekið þátt strax, sama hvað þú velur.",
     "requireAnalyticsAccessSummary": "Nemendur deila námsframvindu sinni með þér þegar þeir ganga til liðs.",
-    "courseAccessProtected": "Verndað"
+    "courseAccessProtected": "Verndað",
+    "courseKindPublicDesc": "Fyrir almenn námskeiðssamfélög.\nSýnilegt í námskeiðsleitinni. Allir geta tekið þátt.",
+    "courseKindApprovalRequiredDesc": "Fyrir netnámsskóla með takmarkaða skráningu.\nSýnilegt í námskeiðsleitinni. Þú samþykkir hverjir taka þátt.",
+    "courseKindPrivateDesc": "Fyrir stofnanir án opinnar skráningar.\nEkki sýnilegt í námskeiðsleitinni. Þú stjórnar hverjir taka þátt.",
+    "courseKindProtectedDesc": "Fyrir stofnanir með ólögráða nemendur.\nEkki sýnilegt í námskeiðsleitinni. Þú stjórnar hverjir taka þátt. Nemendareikningar eru stýrðir af þessu námskeiði.",
+    "courseKindProtectedHow": "Aðeins staðfestur kennari getur búið til verndað námskeið, frá kennarastjórnborðinu.",
+    "courseKindProtectedLocked": "Þetta námskeið er verndað. Tegund þess er aðeins hægt að breyta frá kennarastjórnborðinu."
 }

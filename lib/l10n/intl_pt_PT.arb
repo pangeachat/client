@@ -2530,7 +2530,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-10 11:51:58.697472",
+    "@@last_modified": "2026-12-11 13:05:12.963386",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10933,5 +10933,11 @@
     "approvalRequired": "Aprovação necessária",
     "courseAccessCodeNote": "Os alunos com o seu código de curso ou um convite podem aderir de imediato, independentemente da sua escolha.",
     "requireAnalyticsAccessSummary": "Os alunos partilham o seu progresso de aprendizagem consigo quando aderem.",
-    "courseAccessProtected": "Protegido"
+    "courseAccessProtected": "Protegido",
+    "courseKindPublicDesc": "Para comunidades de aprendizagem globais.\nListado na pesquisa de cursos. Qualquer pessoa pode aderir.",
+    "courseKindApprovalRequiredDesc": "Para escolas online com inscrição controlada.\nListado na pesquisa de cursos. Você aprova quem adere.",
+    "courseKindPrivateDesc": "Para instituições sem inscrição aberta.\nNão listado na pesquisa de cursos. Você controla quem adere.",
+    "courseKindProtectedDesc": "Para instituições com menores.\nNão listado na pesquisa de cursos. Você controla quem adere. As contas dos alunos são geridas por este curso.",
+    "courseKindProtectedHow": "Apenas um educador verificado pode criar um curso Protegido, a partir do painel do educador.",
+    "courseKindProtectedLocked": "Este curso está Protegido. O seu tipo só pode ser alterado a partir do painel do educador."
 }

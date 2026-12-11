@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-10 11:51:56.410181",
+    "@@last_modified": "2026-12-11 13:05:07.357658",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Zoustëmmung néideg",
     "courseAccessCodeNote": "Studente mat Ärem Cours-Code oder enger Invitatioun kënne direkt matmaachen, egal wat Dir wielt.",
     "requireAnalyticsAccessSummary": "D'Studente deelen hire Léierfortschrëtt mat Iech, wann se bäitrieden.",
-    "courseAccessProtected": "Geschützt"
+    "courseAccessProtected": "Geschützt",
+    "courseKindPublicDesc": "Fir global Léiergemeinschaften.\nAn der Cours-Sich opgelëscht. Jidderee kann derbäi kommen.",
+    "courseKindApprovalRequiredDesc": "Fir Online-Schoulen mat limitéierter Aschreiwung.\nAn der Cours-Sich opgelëscht. Dir stëmmt zou, wien derbäi kënnt.",
+    "courseKindPrivateDesc": "Fir Institutiounen ouni oppen Aschreiwung.\nNet an der Cours-Sich opgelëscht. Dir kontrolléiert, wien derbäi kënnt.",
+    "courseKindProtectedDesc": "Fir Institutiounen mat Mannerjäreger.\nNet an der Cours-Sich opgelëscht. Dir kontrolléiert, wien derbäi kënnt. Studente-Konten gi vun dësem Cours geréiert.",
+    "courseKindProtectedHow": "Nëmmen e verifizéierten Educateur kann e Cours als 'Protected' astellen, vum Educateur-Dashboard aus.",
+    "courseKindProtectedLocked": "Dëse Cours ass 'Protected'. Seng Aart kann nëmme vum Educateur-Dashboard aus geännert ginn."
 }

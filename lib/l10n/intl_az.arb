@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-10 11:51:51.536950",
+    "@@last_modified": "2026-12-11 13:04:57.062735",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Təsdiq tələb olunur",
     "courseAccessCodeNote": "Kurs kodunuz və ya dəvətiniz olan tələbələr, nə seçməyinizdən asılı olmayaraq, dərhal qoşula bilərlər.",
     "requireAnalyticsAccessSummary": "Tələbələr qoşulduqda öyrənmə tərəqqilərini sizinlə bölüşürlər.",
-    "courseAccessProtected": "Qorunur"
+    "courseAccessProtected": "Qorunur",
+    "courseKindPublicDesc": "Öyrənməyin qlobal icmaları üçün.\nKurs axtarışında siyahıya alınır. Hər kəs qoşula bilər.",
+    "courseKindApprovalRequiredDesc": "Qeydiyyatı məhdudlaşdırılmış onlayn məktəblər üçün.\nKurs axtarışında siyahıya alınır. Kimin qoşulacağını siz təsdiqləyirsiniz.",
+    "courseKindPrivateDesc": "Açıq qeydiyyatı olmayan müəssisələr üçün.\nKurs axtarışında siyahıya alınmır. Kimin qoşulacağını siz idarə edirsiniz.",
+    "courseKindProtectedDesc": "Yetkinlik yaşına çatmayanların olduğu müəssisələr üçün.\nKurs axtarışında siyahıya alınmır. Kimin qoşulacağını siz idarə edirsiniz. Tələbə hesabları bu kurs tərəfindən idarə olunur.",
+    "courseKindProtectedHow": "Yalnız təsdiqlənmiş pedaqoq təhsilçi panelindən Qorunan kurs yarada bilər.",
+    "courseKindProtectedLocked": "Bu kurs Qorunan kursdur. Onun növü yalnız təhsilçi panelindən dəyişdirilə bilər."
 }

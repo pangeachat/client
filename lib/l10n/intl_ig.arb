@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-10 11:51:55.018264",
+    "@@last_modified": "2026-12-11 13:05:05.389449",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Achọrọ nkwado",
     "courseAccessCodeNote": "Ụmụ akwụkwọ nwere koodu nkuzi gị ma ọ bụ òkù nwere ike isonye ozugbo, n'agbanyeghị ihe ị họọrọ.",
     "requireAnalyticsAccessSummary": "Ụmụ akwụkwọ na-ekerịta ọganihu mmụta ha na gị mgbe ha sonyeere.",
-    "courseAccessProtected": "Echekwara"
+    "courseAccessProtected": "Echekwara",
+    "courseKindPublicDesc": "Maka obodo mmụta zuru ụwa ọnụ.\nEdepụtara na nchọta ọmụmụ. Onye ọ bụla nwere ike isonye.",
+    "courseKindApprovalRequiredDesc": "Maka ụlọ akwụkwọ dị n'ịntanetị nwere ndebanye aha nwere ọnụ ụzọ.\nEdepụtara na nchọta ọmụmụ. Ị kwadoro onye sonyere.",
+    "courseKindPrivateDesc": "Maka ụlọ ọrụ na-enweghị ndebanye aha mepere emepe.\nEdepụtaghị na nchọta ọmụmụ. Ị na-achịkwa onye sonyere.",
+    "courseKindProtectedDesc": "Maka ụlọ ọrụ nwere ụmụaka na-erubeghị afọ.\nEdepụtaghị na nchọta ọmụmụ. Ị na-achịkwa onye sonyere. Ngalaba ụmụ akwụkwọ na-achịkwa ọmụmụ a.",
+    "courseKindProtectedHow": "Naanị onye nkuzi akwadoro nwere ike ịmepụta ọmụmụ echedoro, site na dashboard onye nkuzi.",
+    "courseKindProtectedLocked": "Ọmụmụ a echedoro. Enwere ike ịgbanwe ụdị ya naanị site na dashboard onye nkuzi."
 }

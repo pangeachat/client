@@ -2051,7 +2051,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-10 11:51:53.179887",
+    "@@last_modified": "2026-12-11 13:05:01.604637",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10876,5 +10876,11 @@
     "approvalRequired": "Kailangan ng pag-apruba",
     "courseAccessCodeNote": "Ang mga estudyanteng may course code mo o imbitasyon ay puwedeng sumali kaagad, anuman ang piliin mo.",
     "requireAnalyticsAccessSummary": "Ibinabahagi sa iyo ng mga mag-aaral ang kanilang pag-unlad sa pag-aaral kapag sumali sila.",
-    "courseAccessProtected": "Protektado"
+    "courseAccessProtected": "Protektado",
+    "courseKindPublicDesc": "Para sa mga pandaigdigang komunidad ng pag-aaral.\nNakalista sa paghahanap ng kurso. Kahit sino ay pwedeng sumali.",
+    "courseKindApprovalRequiredDesc": "Para sa mga online na paaralan na may pinaghihigpitang pagpapatala.\nNakalista sa paghahanap ng kurso. Ikaw ang mag-aapruba kung sino ang sasali.",
+    "courseKindPrivateDesc": "Para sa mga institusyon na walang bukas na pagpapatala.\nHindi nakalista sa paghahanap ng kurso. Ikaw ang kumokontrol kung sino ang sasali.",
+    "courseKindProtectedDesc": "Para sa mga institusyon na may mga menor de edad.\nHindi nakalista sa paghahanap ng kurso. Ikaw ang kumokontrol kung sino ang sasali. Ang mga student account ay pinamamahalaan ng kursong ito.",
+    "courseKindProtectedHow": "Tanging isang beripikadong tagapagturo ang makakagawa ng kursong Protected, mula sa educator dashboard.",
+    "courseKindProtectedLocked": "Ang kursong ito ay Protected. Ang uri nito ay maaari lamang baguhin mula sa educator dashboard."
 }

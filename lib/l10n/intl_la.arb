@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-10 11:51:56.311819",
+    "@@last_modified": "2026-12-11 13:05:06.806857",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Approbatione opus est",
     "courseAccessCodeNote": "Discipuli cum codice cursus tui vel invitatione statim iungere possunt, quidquid elegeris.",
     "requireAnalyticsAccessSummary": "Discipuli suum profectum discendi tecum communicant cum iungunt.",
-    "courseAccessProtected": "Munitus"
+    "courseAccessProtected": "Munitus",
+    "courseKindPublicDesc": "Ad communitates orbis terrarum discendi.\nInquisitione cursus enumeratur. Quilibet iungere potest.",
+    "courseKindApprovalRequiredDesc": "Ad scholas interretiales cum adnotatione saepta.\nInquisitione cursus enumeratur. Tu probas qui iungat.",
+    "courseKindPrivateDesc": "Ad instituta sine adnotatione aperta.\nNon enumeratur in inquisitione cursus. Tu regis qui iungat.",
+    "courseKindProtectedDesc": "Ad instituta cum minoribus.\nNon enumeratur in inquisitione cursus. Tu regis qui iungat. Rationes discipulorum ab hoc cursu administrantur.",
+    "courseKindProtectedHow": "Solus educator verificatus cursum Protectum facere potest, ex tabula educatoris.",
+    "courseKindProtectedLocked": "Hic cursus Protectus est. Eius genus solum ex tabula educatoris mutari potest."
 }

@@ -2934,7 +2934,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-10 11:51:56.331953",
+    "@@last_modified": "2026-12-11 13:05:08.224901",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10797,5 +10797,11 @@
     "approvalRequired": "Reikalingas patvirtinimas",
     "courseAccessCodeNote": "Studentai, turintys jūsų kurso kodą arba kvietimą, gali prisijungti iš karto, kad ir ką pasirinktumėte.",
     "requireAnalyticsAccessSummary": "Mokiniai prisijungę dalijasi su jumis savo mokymosi pažanga.",
-    "courseAccessProtected": "Apsaugotas"
+    "courseAccessProtected": "Apsaugotas",
+    "courseKindPublicDesc": "Skirta pasaulinėms mokymosi bendruomenėms.\nĮtraukta į kursų paiešką. Gali prisijungti bet kas.",
+    "courseKindApprovalRequiredDesc": "Skirta internetinėms mokykloms su ribota registracija.\nĮtraukta į kursų paiešką. Jūs patvirtinate, kas prisijungia.",
+    "courseKindPrivateDesc": "Skirta institucijoms be atviros registracijos.\nNeįtraukta į kursų paiešką. Jūs kontroliuojate, kas prisijungia.",
+    "courseKindProtectedDesc": "Skirta institucijoms su nepilnamečiais.\nNeįtraukta į kursų paiešką. Jūs kontroliuojate, kas prisijungia. Studentų paskyras tvarko šis kursas.",
+    "courseKindProtectedHow": "Tik patvirtintas pedagogas gali sukurti apsaugotą kursą iš pedagogo prietaisų skydelio.",
+    "courseKindProtectedLocked": "Šis kursas yra apsaugotas. Jo tipą galima pakeisti tik iš pedagogo prietaisų skydelio."
 }

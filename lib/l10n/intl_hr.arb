@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-10 11:51:55.332183",
+    "@@last_modified": "2026-12-11 13:05:03.099221",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10455,5 +10455,11 @@
     "approvalRequired": "Potrebno odobrenje",
     "courseAccessCodeNote": "Studenti s vašim kodom tečaja ili pozivnicom mogu se odmah pridružiti, bez obzira na vaš odabir.",
     "requireAnalyticsAccessSummary": "Učenici dijele svoj napredak u učenju s vama kada se pridruže.",
-    "courseAccessProtected": "Zaštićeno"
+    "courseAccessProtected": "Zaštićeno",
+    "courseKindPublicDesc": "Za globalne zajednice učenja.\nNavedeno u pretrazi tečajeva. Svatko se može pridružiti.",
+    "courseKindApprovalRequiredDesc": "Za online škole s ograničenim upisom.\nNavedeno u pretrazi tečajeva. Vi odobravate tko se pridružuje.",
+    "courseKindPrivateDesc": "Za institucije bez otvorenog upisa.\nNije navedeno u pretrazi tečajeva. Vi kontrolirate tko se pridružuje.",
+    "courseKindProtectedDesc": "Za institucije s maloljetnicima.\nNije navedeno u pretrazi tečajeva. Vi kontrolirate tko se pridružuje. Studentskim računima upravlja ovaj tečaj.",
+    "courseKindProtectedHow": "Samo provjereni edukator može napraviti zaštićeni tečaj, s nadzorne ploče edukatora.",
+    "courseKindProtectedLocked": "Ovaj je tečaj zaštićen. Njegova se vrsta može promijeniti samo s nadzorne ploče edukatora."
 }

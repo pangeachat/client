@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-10 11:51:54.537608",
+    "@@last_modified": "2026-12-11 13:05:03.662002",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Yuav tsum tau kev tso cai",
     "courseAccessCodeNote": "Cov tub ntxhais kawm uas muaj koj tus lej kawm lossis daim ntawv caw tuaj yeem koom tau tam sim ntawd, txawm koj xaiv dab tsi los xij.",
     "requireAnalyticsAccessSummary": "Cov tub kawm ntawv qhia lawv txoj kev kawm rau koj thaum lawv koom nrog.",
-    "courseAccessProtected": "Tiv Thaiv"
+    "courseAccessProtected": "Tiv Thaiv",
+    "courseKindPublicDesc": "Rau cov zej zog thoob ntiaj teb uas xav kawm.\nMuaj nyob rau hauv kev tshawb nrhiav kawm. Leej twg los koom tau.",
+    "courseKindApprovalRequiredDesc": "Rau cov tsev kawm ntawv online uas muaj kev tswj hwm kev sau npe.\nMuaj nyob rau hauv kev tshawb nrhiav kawm. Koj txiav txim siab leej twg koom tau.",
+    "courseKindPrivateDesc": "Rau cov tsev kawm ntawv uas tsis qhib rau pej xeem sau npe.\nTsis muaj nyob rau hauv kev tshawb nrhiav kawm. Koj tswj hwm leej twg koom tau.",
+    "courseKindProtectedDesc": "Rau cov tsev kawm ntawv uas muaj menyuam yaus.\nTsis muaj nyob rau hauv kev tshawb nrhiav kawm. Koj tswj hwm leej twg koom tau. Cov menyuam kawm ntawv cov nyiaj yog tswj hwm los ntawm chav kawm no.",
+    "courseKindProtectedHow": "Tsuas yog tus kws qhia ntawv uas tau lees paub thiaj tuaj yeem tsim ib chav kawm Protected, los ntawm tus kws qhia ntawv lub dashboard.",
+    "courseKindProtectedLocked": "Chav kawm no yog Protected. Nws hom tsuas tuaj yeem hloov tau los ntawm tus kws qhia ntawv lub dashboard."
 }

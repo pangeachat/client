@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-10 11:51:52.916350",
+    "@@last_modified": "2026-12-11 13:05:00.297685",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10019,5 +10019,11 @@
     "approvalRequired": "Vajalik on heakskiit",
     "courseAccessCodeNote": "Õpilased, kellel on teie kursuse kood või kutse, saavad kohe liituda, olenemata teie valikust.",
     "requireAnalyticsAccessSummary": "Õpilased jagavad sinuga oma õppimise edenemist, kui nad liituvad.",
-    "courseAccessProtected": "Kaitstud"
+    "courseAccessProtected": "Kaitstud",
+    "courseKindPublicDesc": "Ülemaailmsetele õppekogukondadele.\nKuvatakse kursuste otsingus. Igaüks saab liituda.",
+    "courseKindApprovalRequiredDesc": "Interneti-koolidele, kus on piiratud registreerimine.\nKuvatakse kursuste otsingus. Teie kinnitate, kes liitub.",
+    "courseKindPrivateDesc": "Asutustele, kus puudub avatud registreerimine.\nEi kuvata kursuste otsingus. Teie kontrollite, kes liitub.",
+    "courseKindProtectedDesc": "Alaealistega asutustele.\nEi kuvata kursuste otsingus. Teie kontrollite, kes liitub. Õpilaskontosid haldab see kursus.",
+    "courseKindProtectedHow": "Ainult kinnitatud õpetaja saab õpetaja armatuurlaualt luua kaitstud kursuse.",
+    "courseKindProtectedLocked": "See kursus on kaitstud. Selle tüüpi saab muuta ainult õpetaja armatuurlaualt."
 }

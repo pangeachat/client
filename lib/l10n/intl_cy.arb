@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-10 11:51:55.430905",
+    "@@last_modified": "2026-12-11 13:04:59.605519",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Cymeradwyaeth yn ofynnol",
     "courseAccessCodeNote": "Gall myfyrwyr sydd â'ch cod cwrs neu wahoddiad ymuno ar unwaith, beth bynnag a ddewiswch.",
     "requireAnalyticsAccessSummary": "Mae myfyrwyr yn rhannu eu cynnydd dysgu gyda chi pan fyddant yn ymuno.",
-    "courseAccessProtected": "Wedi'i Ddiogelu"
+    "courseAccessProtected": "Wedi'i Ddiogelu",
+    "courseKindPublicDesc": "Ar gyfer cymunedau dysgu byd-eang.\nWedi'i restru mewn chwiliad cwrs. Gall unrhyw un ymuno.",
+    "courseKindApprovalRequiredDesc": "Ar gyfer ysgolion ar-lein sydd â chofrestriad dan reolaeth.\nWedi'i restru mewn chwiliad cwrs. Rydych chi'n cymeradwyo pwy sy'n ymuno.",
+    "courseKindPrivateDesc": "Ar gyfer sefydliadau heb gofrestriad agored.\nHeb ei restru mewn chwiliad cwrs. Rydych chi'n rheoli pwy sy'n ymuno.",
+    "courseKindProtectedDesc": "Ar gyfer sefydliadau sydd â phlant dan oed.\nHeb ei restru mewn chwiliad cwrs. Rydych chi'n rheoli pwy sy'n ymuno. Mae cyfrifon myfyrwyr yn cael eu rheoli gan y cwrs hwn.",
+    "courseKindProtectedHow": "Dim ond addysgwr wedi'i ddilysu all greu cwrs Gwarchodedig, o'r dangosfwrdd addysgwyr.",
+    "courseKindProtectedLocked": "Mae'r cwrs hwn wedi'i Warchod. Dim ond o'r dangosfwrdd addysgwyr y gellir newid ei fath."
 }

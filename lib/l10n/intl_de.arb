@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-10 11:51:52.361214",
+    "@@last_modified": "2026-12-11 13:04:58.991696",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10009,5 +10009,11 @@
     "approvalRequired": "Genehmigung erforderlich",
     "courseAccessCodeNote": "Schüler mit deinem Kurscode oder einer Einladung können sofort beitreten, egal was du wählst.",
     "requireAnalyticsAccessSummary": "Schüler teilen ihren Lernfortschritt mit dir, wenn sie beitreten.",
-    "courseAccessProtected": "Geschützt"
+    "courseAccessProtected": "Geschützt",
+    "courseKindPublicDesc": "Für globale Lerngemeinschaften.\nIn der Kurssuche aufgeführt. Jeder kann beitreten.",
+    "courseKindApprovalRequiredDesc": "Für Online-Schulen mit eingeschränkter Anmeldung.\nIn der Kurssuche aufgeführt. Sie genehmigen, wer beitritt.",
+    "courseKindPrivateDesc": "Für Institutionen ohne offene Anmeldung.\nNicht in der Kurssuche aufgeführt. Sie kontrollieren, wer beitritt.",
+    "courseKindProtectedDesc": "Für Institutionen mit Minderjährigen.\nNicht in der Kurssuche aufgeführt. Sie kontrollieren, wer beitritt. Studentenkonten werden von diesem Kurs verwaltet.",
+    "courseKindProtectedHow": "Nur ein verifizierter Pädagoge kann einen Kurs als „Geschützt“ kennzeichnen, über das Pädagogen-Dashboard.",
+    "courseKindProtectedLocked": "Dieser Kurs ist „Geschützt“. Seine Art kann nur über das Pädagogen-Dashboard geändert werden."
 }

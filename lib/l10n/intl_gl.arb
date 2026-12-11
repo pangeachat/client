@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-10 11:51:53.614203",
+    "@@last_modified": "2026-12-11 13:05:01.161260",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10022,5 +10022,11 @@
     "approvalRequired": "Aprobación requirida",
     "courseAccessCodeNote": "Os estudantes co teu código de curso ou unha invitación poden unirse de inmediato, elixas o que elixas.",
     "requireAnalyticsAccessSummary": "Os estudantes comparten o seu progreso de aprendizaxe contigo cando se unen.",
-    "courseAccessProtected": "Protexido"
+    "courseAccessProtected": "Protexido",
+    "courseKindPublicDesc": "Para comunidades globais de aprendizaxe.\nListado na busca de cursos. Calquera pode unirse.",
+    "courseKindApprovalRequiredDesc": "Para escolas en liña con inscrición restrinxida.\nListado na busca de cursos. Vostede aproba quen se une.",
+    "courseKindPrivateDesc": "Para institucións sen inscrición aberta.\nNon listado na busca de cursos. Vostede controla quen se une.",
+    "courseKindProtectedDesc": "Para institucións con menores.\nNon listado na busca de cursos. Vostede controla quen se une. As contas dos estudantes son xestionadas por este curso.",
+    "courseKindProtectedHow": "Só un educador verificado pode crear un curso protexido, desde o panel do educador.",
+    "courseKindProtectedLocked": "Este curso está protexido. O seu tipo só se pode cambiar desde o panel do educador."
 }

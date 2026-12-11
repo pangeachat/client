@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:51:58.189203",
+    "@@last_modified": "2026-12-11 13:05:10.800439",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10022,5 +10022,11 @@
     "approvalRequired": "Goedkeuring vereist",
     "courseAccessCodeNote": "Studenten met jouw cursuscode of een uitnodiging kunnen direct deelnemen, wat je ook kiest.",
     "requireAnalyticsAccessSummary": "Studenten delen hun leerproces met je wanneer ze meedoen.",
-    "courseAccessProtected": "Beschermd"
+    "courseAccessProtected": "Beschermd",
+    "courseKindPublicDesc": "Voor wereldwijde leergemeenschappen.\nVindbaar via cursus zoeken. Iedereen kan deelnemen.",
+    "courseKindApprovalRequiredDesc": "Voor online scholen met gecontroleerde inschrijving.\nVindbaar via cursus zoeken. Jij keurt deelnemers goed.",
+    "courseKindPrivateDesc": "Voor instellingen zonder open inschrijving.\nNiet vindbaar via cursus zoeken. Jij beheert wie deelneemt.",
+    "courseKindProtectedDesc": "Voor instellingen met minderjarigen.\nNiet vindbaar via cursus zoeken. Jij beheert wie deelneemt. Studentenaccounts worden beheerd door deze cursus.",
+    "courseKindProtectedHow": "Alleen een geverifieerde docent kan een cursus 'Beschermd' maken, vanuit het docentendashboard.",
+    "courseKindProtectedLocked": "Deze cursus is beschermd. Het type kan alleen worden gewijzigd vanuit het docentendashboard."
 }

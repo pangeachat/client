@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-10 11:51:52.381039",
+    "@@last_modified": "2026-12-11 13:04:59.439458",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Kinahanglan ang pag-uyon",
     "courseAccessCodeNote": "Ang mga estudyante nga adunay imong course code o imbitasyon makaapil dayon, bisan unsa pa ang imong pilion.",
     "requireAnalyticsAccessSummary": "Ang mga estudyante mopaambit sa ilang pag-uswag sa pagkat-on kanimo kon sila moapil.",
-    "courseAccessProtected": "Giprotektahan"
+    "courseAccessProtected": "Giprotektahan",
+    "courseKindPublicDesc": "Para sa mga komunidad sa pagkat-on sa tibuok kalibutan.\nNalista sa pagpangita sa kurso. Bisan kinsa mahimong moapil.",
+    "courseKindApprovalRequiredDesc": "Para sa mga online nga eskwelahan nga adunay giprotektahan nga pagpalista.\nNalista sa pagpangita sa kurso. Ikaw ang mo-aprubar kung kinsa ang moapil.",
+    "courseKindPrivateDesc": "Para sa mga institusyon nga walay bukas nga pagpalista.\nWala nalista sa pagpangita sa kurso. Ikaw ang mokontrol kung kinsa ang moapil.",
+    "courseKindProtectedDesc": "Para sa mga institusyon nga adunay mga menor de edad.\nWala nalista sa pagpangita sa kurso. Ikaw ang mokontrol kung kinsa ang moapil. Ang mga account sa estudyante gidumala niini nga kurso.",
+    "courseKindProtectedHow": "Usa lamang ka napamatud-an nga magtutudlo ang makahimo og Protected nga kurso, gikan sa educator dashboard.",
+    "courseKindProtectedLocked": "Kini nga kurso kay Protected. Ang klase niini mahimo lamang usbon gikan sa educator dashboard."
 }

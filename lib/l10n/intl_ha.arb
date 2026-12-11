@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-10 11:51:53.983103",
+    "@@last_modified": "2026-12-11 13:05:02.577129",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Ana buƙatar amincewa",
     "courseAccessCodeNote": "Ɗalibai masu lambar kwas ɗinka ko gayyata za su iya shiga nan da nan, duk abin da ka zaɓa.",
     "requireAnalyticsAccessSummary": "Ɗalibai suna raba ci gaban karatunsu da kai idan suka shiga.",
-    "courseAccessProtected": "Kare"
+    "courseAccessProtected": "Kare",
+    "courseKindPublicDesc": "Don al'ummomin koyo na duniya.\nAn jera shi a binciken kwas. Kowa zai iya shiga.",
+    "courseKindApprovalRequiredDesc": "Don makarantun kan layi masu rajista mai iyaka.\nAn jera shi a binciken kwas. Kai ne ke amincewa da wanda zai shiga.",
+    "courseKindPrivateDesc": "Don cibiyoyi marasa rajista a buɗe.\nBa a jera shi a binciken kwas ba. Kai ne ke sarrafa wanda zai shiga.",
+    "courseKindProtectedDesc": "Don cibiyoyi masu yara ƙanana.\nBa a jera shi a binciken kwas ba. Kai ne ke sarrafa wanda zai shiga. Wannan kwas ne ke sarrafa asusun ɗalibai.",
+    "courseKindProtectedHow": "Malamin da aka tabbatar ne kawai zai iya ƙirƙirar kwas mai Karewa, daga dashboard na malami.",
+    "courseKindProtectedLocked": "Wannan kwas yana da Karewa. Ana iya canza nau'insa ne kawai daga dashboard na malami."
 }

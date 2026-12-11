@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-10 11:51:55.432393",
+    "@@last_modified": "2026-12-11 13:05:05.394750",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Butuh persetujuan",
     "courseAccessCodeNote": "Siswa sing duwe kode kursus utawa undhangan sampeyan bisa langsung gabung, apa wae sing sampeyan pilih.",
     "requireAnalyticsAccessSummary": "Siswa nuduhake kemajuan sinau karo sampeyan nalika gabung.",
-    "courseAccessProtected": "Dilindungi"
+    "courseAccessProtected": "Dilindungi",
+    "courseKindPublicDesc": "Kanggo komunitas sinau global.\nKadhaptar ing panelusuran kursus. Sapa waé bisa gabung.",
+    "courseKindApprovalRequiredDesc": "Kanggo sekolah online kanthi pendaptaran sing diwatesi.\nKadhaptar ing panelusuran kursus. Sampeyan nyetujoni sapa sing gabung.",
+    "courseKindPrivateDesc": "Kanggo institusi tanpa pendaptaran terbuka.\nOra kadhaptar ing panelusuran kursus. Sampeyan ngontrol sapa sing gabung.",
+    "courseKindProtectedDesc": "Kanggo institusi kanthi bocah cilik.\nOra kadhaptar ing panelusuran kursus. Sampeyan ngontrol sapa sing gabung. Akun siswa dikelola dening kursus iki.",
+    "courseKindProtectedHow": "Mung pendidik sing wis diverifikasi sing bisa nggawe kursus sing Dilindungi, saka dashboard pendidik.",
+    "courseKindProtectedLocked": "Kursus iki Dilindungi. Jinisé mung bisa diganti saka dashboard pendidik."
 }

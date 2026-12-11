@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-10 11:52:00.059505",
+    "@@last_modified": "2026-12-11 13:05:16.626367",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Ho hlokahala tumello",
     "courseAccessCodeNote": "Baithuti ba nang le khoutu ea thupelo ea hau kapa memo ba ka kenela hang-hang, ho sa tsotellehe hore na u khetha eng.",
     "requireAnalyticsAccessSummary": "Baithuti ba arolelana tsoelo-pele ea bona ea ho ithuta le uena ha ba kena.",
-    "courseAccessProtected": "E Sirelelitsoe"
+    "courseAccessProtected": "E Sirelelitsoe",
+    "courseKindPublicDesc": "Bakeng sa sechaba sa lefatshe lohle sa ho ithuta.\nE thathamisitsoe ho patlo ya dithuto. Mang kapa mang a ka ikopanya.",
+    "courseKindApprovalRequiredDesc": "Bakeng sa dikolo tsa inthanete tse nang le ngodiso e laolwang.\nE thathamisitsoe ho patlo ya dithuto. O amohela ba ikopanyang.",
+    "courseKindPrivateDesc": "Bakeng sa ditheo tse se nang ngodiso e bulehileng.\nHa e thathamisitsoe ho patlo ya dithuto. O laola ba ikopanyang.",
+    "courseKindProtectedDesc": "Bakeng sa ditheo tse nang le bana ba banyenyane.\nHa e thathamisitsoe ho patlo ya dithuto. O laola ba ikopanyang. Diakhaonto tsa baithuti di laolwa ke thuto ena.",
+    "courseKindProtectedHow": "Ke mosuwe ya netefaditsweng feela ya ka etsang thuto e Sireleditsweng, ho tswa ho dashboard ya mosuwe.",
+    "courseKindProtectedLocked": "Thuto ena e Sireleditswe. Mofuta wa yona o ka fetolwa feela ho tswa ho dashboard ya mosuwe."
 }

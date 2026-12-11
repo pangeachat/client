@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-10 11:51:59.521484",
+    "@@last_modified": "2026-12-11 13:05:15.827776",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Kubvumidzwa kunodiwa",
     "courseAccessCodeNote": "Vadzidzi vane kodhi yako yekosi kana kokero vanogona kujoina ipapo ipapo, chero chaunosarudza.",
     "requireAnalyticsAccessSummary": "Vadzidzi vanogovana newe kufambira mberi kwavo pakudzidza pavanopinda.",
-    "courseAccessProtected": "Yakachengetedzwa"
+    "courseAccessProtected": "Yakachengetedzwa",
+    "courseKindPublicDesc": "Yemagariro evanhu epasi rose ekudzidza.\nInowanikwa mukutsvaga kwekosi. Chero ani zvake anogona kujoina.",
+    "courseKindApprovalRequiredDesc": "Yezvikoro zvepamhepo zvine kunyoresa kwakavharwa.\nInowanikwa mukutsvaga kwekosi. Iwe unobvumidza anojoina.",
+    "courseKindPrivateDesc": "Yemasangano asina kunyoresa pachena.\nHaionekwe mukutsvaga kwekosi. Iwe unodzora anojoina.",
+    "courseKindProtectedDesc": "Yemasangano ane vana vadiki.\nHaionekwe mukutsvaga kwekosi. Iwe unodzora anojoina. Maakaundi evadzidzi anobatwa nekosi iyi.",
+    "courseKindProtectedHow": "Mudzidzisi akasimbiswa chete ndiye anogona kugadzira kosi Yakadzivirirwa, kubva padhibhodhi remudzidzisi.",
+    "courseKindProtectedLocked": "Kosi iyi Yakadzivirirwa. Rudzi rwayo runogona kungochinjwa kubva padhibhodhi remudzidzisi."
 }

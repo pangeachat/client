@@ -1305,7 +1305,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-10 11:51:52.184942",
+    "@@last_modified": "2026-12-11 13:04:58.378360",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10936,5 +10936,11 @@
     "approvalRequired": "Godkendelse påkrævet",
     "courseAccessCodeNote": "Studerende med din kursuskode eller en invitation kan deltage med det samme, uanset hvad du vælger.",
     "requireAnalyticsAccessSummary": "Elever deler deres læringsfremskridt med dig, når de tilmelder sig.",
-    "courseAccessProtected": "Beskyttet"
+    "courseAccessProtected": "Beskyttet",
+    "courseKindPublicDesc": "For globale læringsfællesskaber.\nListet i kurssøgning. Alle kan deltage.",
+    "courseKindApprovalRequiredDesc": "For online skoler med begrænset tilmelding.\nListet i kurssøgning. Du godkender, hvem der deltager.",
+    "courseKindPrivateDesc": "For institutioner uden åben tilmelding.\nIkke listet i kurssøgning. Du styrer, hvem der deltager.",
+    "courseKindProtectedDesc": "For institutioner med mindreårige.\nIkke listet i kurssøgning. Du styrer, hvem der deltager. Elevkonti administreres af dette kursus.",
+    "courseKindProtectedHow": "Kun en verificeret underviser kan oprette et beskyttet kursus fra underviserens dashboard.",
+    "courseKindProtectedLocked": "Dette kursus er beskyttet. Dets type kan kun ændres fra underviserens dashboard."
 }

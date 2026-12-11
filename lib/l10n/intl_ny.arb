@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-10 11:51:58.044967",
+    "@@last_modified": "2026-12-11 13:05:12.001996",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Kuvomerezedwa kofunikira",
     "courseAccessCodeNote": "Ophunzira omwe ali ndi nambala yanu ya maphunziro kapena kuitana angalowe nthawi yomweyo, ziribe kanthu zomwe mwasankha.",
     "requireAnalyticsAccessSummary": "Ophunzira amagawana nanu momwe akupitira patsogolo pakuphunzira akalowa nawo.",
-    "courseAccessProtected": "Otetezedwa"
+    "courseAccessProtected": "Otetezedwa",
+    "courseKindPublicDesc": "Kwa magulu ophunzirira padziko lonse.\nIkupezeka pakusaka maphunziro. Aliyense akhoza kulowa.",
+    "courseKindApprovalRequiredDesc": "Kwa masukulu a pa intaneti okhala ndi kulembetsa kochepa.\nIkupezeka pakusaka maphunziro. Inu mumavomereza amene alowa.",
+    "courseKindPrivateDesc": "Kwa mabungwe opanda kulembetsa kotseguka.\nSikupezeka pakusaka maphunziro. Inu mumayang'anira amene alowa.",
+    "courseKindProtectedDesc": "Kwa mabungwe okhala ndi ana aang'ono.\nSikupezeka pakusaka maphunziro. Inu mumayang'anira amene alowa. Maakaunti a ophunzira amayendetsedwa ndi maphunzirowa.",
+    "courseKindProtectedHow": "Mphunzitsi wotsimikiziridwa yekha ndi amene angapange maphunziro Otetezedwa, kuchokera pa dashboard ya mphunzitsi.",
+    "courseKindProtectedLocked": "Maphunzirowa ndi Otetezedwa. Mtundu wake ukhoza kusinthidwa kokha kuchokera pa dashboard ya mphunzitsi."
 }

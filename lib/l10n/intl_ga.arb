@@ -3520,7 +3520,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-10 11:51:53.577639",
+    "@@last_modified": "2026-12-11 13:05:01.858571",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10033,5 +10033,11 @@
     "approvalRequired": "Ceadaítear iarratais",
     "courseAccessCodeNote": "Is féidir le mic léinn a bhfuil do chód cúrsa nó cuireadh acu páirt a ghlacadh láithreach, is cuma cad a roghnaíonn tú.",
     "requireAnalyticsAccessSummary": "Roinneann mic léinn a ndul chun cinn foghlama leat nuair a thagann siad isteach.",
-    "courseAccessProtected": "Cosanta"
+    "courseAccessProtected": "Cosanta",
+    "courseKindPublicDesc": "Do phobail dhomhanda foghlama.\nLiostaithe i gcuardach cúrsaí. Is féidir le duine ar bith páirt a ghlacadh.",
+    "courseKindApprovalRequiredDesc": "Do scoileanna ar líne le rollú srianta.\nLiostaithe i gcuardach cúrsaí. Ceadaíonn tú cé a ghlacann páirt.",
+    "courseKindPrivateDesc": "Do institiúidí gan rollú oscailte.\nGan liostú i gcuardach cúrsaí. Rialaíonn tú cé a ghlacann páirt.",
+    "courseKindProtectedDesc": "Do institiúidí le mionaoisigh.\nGan liostú i gcuardach cúrsaí. Rialaíonn tú cé a ghlacann páirt. Is é an cúrsa seo a bhainistíonn cuntais mac léinn.",
+    "courseKindProtectedHow": "Ní féidir ach le hoideachasóir fíoraithe cúrsa Cosanta a dhéanamh, ó phainéal an oideachasóra.",
+    "courseKindProtectedLocked": "Tá an cúrsa seo Cosanta. Ní féidir a chineál a athrú ach ó phainéal an oideachasóra."
 }

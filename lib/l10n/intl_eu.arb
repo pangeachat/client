@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-10 11:51:52.944071",
+    "@@last_modified": "2026-12-11 13:05:00.962078",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10022,5 +10022,11 @@
     "approvalRequired": "Onarpena behar da",
     "courseAccessCodeNote": "Zure ikastaro-kodea edo gonbidapena duten ikasleek berehala har dezakete parte, zuk aukeratzen duzuna edozein dela ere.",
     "requireAnalyticsAccessSummary": "Ikasleek haien ikaskuntza-aurrerapena zurekin partekatzen dute bat egiten dutenean.",
-    "courseAccessProtected": "Babestua"
+    "courseAccessProtected": "Babestua",
+    "courseKindPublicDesc": "Ikaskuntza-komunitate globalentzat.\nIkastaroen bilaketan agertzen da. Edonork bat egin dezake.",
+    "courseKindApprovalRequiredDesc": "Matrikula mugatua duten lineako eskoletarako.\nIkastaroen bilaketan agertzen da. Zuk onartzen duzu nork bat egiten duen.",
+    "courseKindPrivateDesc": "Matrikula irekirik ez duten erakundeentzat.\nEz da agertzen ikastaroen bilaketan. Zuk kontrolatzen duzu nork bat egiten duen.",
+    "courseKindProtectedDesc": "Adin txikikoak dituzten erakundeentzat.\nEz da agertzen ikastaroen bilaketan. Zuk kontrolatzen duzu nork bat egiten duen. Ikasleen kontuak ikastaro honek kudeatzen ditu.",
+    "courseKindProtectedHow": "Egiaztatutako hezitzaile batek bakarrik egin dezake ikastaro bat Babestua, hezitzailearen paneletik.",
+    "courseKindProtectedLocked": "Ikastaro hau Babestua da. Bere mota hezitzailearen paneletik bakarrik alda daiteke."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-10 11:51:53.884432",
+    "@@last_modified": "2026-12-11 13:05:02.647135",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Feumar cead",
     "courseAccessCodeNote": "Faodaidh oileanaich aig a bheil an còd-cùrsa no cuireadh agad tighinn a-steach sa bhad, ge b' e dè a thaghas tu.",
     "requireAnalyticsAccessSummary": "Bidh oileanaich a’ roinn an adhartais ionnsachaidh leat nuair a thèid iad a-steach.",
-    "courseAccessProtected": "Dìonta"
+    "courseAccessProtected": "Dìonta",
+    "courseKindPublicDesc": "Do choimhearsnachdan ionnsachaidh air feadh an t-saoghail.\nAir a liostadh ann an rannsachadh chùrsaichean. Faodaidh duine sam bith tighinn a-steach.",
+    "courseKindApprovalRequiredDesc": "Do sgoiltean air-loidhne le clàradh cuibhrichte.\nAir a liostadh ann an rannsachadh chùrsaichean. Tha thu a' ceadachadh cò thig a-steach.",
+    "courseKindPrivateDesc": "Do dh'institiudan gun chlàradh fosgailte.\nGun a bhith air a liostadh ann an rannsachadh chùrsaichean. Tha smachd agad air cò thig a-steach.",
+    "courseKindProtectedDesc": "Do dh'institiudan le clann bheag.\nGun a bhith air a liostadh ann an rannsachadh chùrsaichean. Tha smachd agad air cò thig a-steach. Tha cunntasan oileanach air an riaghladh leis a' chùrsa seo.",
+    "courseKindProtectedHow": "Chan urrainn ach neach-foghlaim dearbhte cùrsa Dìonta a chruthachadh, bhon deas-bhòrd foghlaim.",
+    "courseKindProtectedLocked": "Tha an cùrsa seo Dìonta. Chan urrainnear an seòrsa aige atharrachadh ach bhon deas-bhòrd foghlaim."
 }

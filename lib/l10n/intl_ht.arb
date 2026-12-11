@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-10 11:51:54.368637",
+    "@@last_modified": "2026-12-11 13:05:03.714617",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Apwobasyon obligatwa",
     "courseAccessCodeNote": "Elèv ki gen kòd kou w la oswa yon envitasyon ka antre touswit, kèlkeswa sa w chwazi.",
     "requireAnalyticsAccessSummary": "Elèv yo pataje pwogrè aprantisaj yo avèk ou lè yo rantre.",
-    "courseAccessProtected": "Pwoteje"
+    "courseAccessProtected": "Pwoteje",
+    "courseKindPublicDesc": "Pou kominote aprantisaj mondyal.\nParèt nan rechèch kou. Nenpòt moun ka antre.",
+    "courseKindApprovalRequiredDesc": "Pou lekòl sou entènèt ki gen enskripsyon kontwole.\nParèt nan rechèch kou. Ou apwouve moun ki antre.",
+    "courseKindPrivateDesc": "Pou enstitisyon ki pa gen enskripsyon ouvè.\nPa parèt nan rechèch kou. Ou kontwole moun ki antre.",
+    "courseKindProtectedDesc": "Pou enstitisyon ki gen minè.\nPa parèt nan rechèch kou. Ou kontwole moun ki antre. Kont elèv yo jere pa kou sa a.",
+    "courseKindProtectedHow": "Se sèlman yon edikatè verifye ki ka kreye yon kou Pwoteje, apati tablodbò edikatè a.",
+    "courseKindProtectedLocked": "Kou sa a Pwoteje. Kalite li ka chanje sèlman apati tablodbò edikatè a."
 }

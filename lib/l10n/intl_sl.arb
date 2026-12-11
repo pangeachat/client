@@ -1773,7 +1773,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-10 11:51:59.066209",
+    "@@last_modified": "2026-12-11 13:05:14.380880",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10961,5 +10961,11 @@
     "approvalRequired": "Potrebna odobritev",
     "courseAccessCodeNote": "Študenti z vašo kodo tečaja ali povabilom se lahko pridružijo takoj, ne glede na vašo izbiro.",
     "requireAnalyticsAccessSummary": "Učenci delijo svoj napredek pri učenju z vami, ko se pridružijo.",
-    "courseAccessProtected": "Zaščiteno"
+    "courseAccessProtected": "Zaščiteno",
+    "courseKindPublicDesc": "Za globalne učne skupnosti.\nNavedeno v iskanju tečajev. Pridruži se lahko vsakdo.",
+    "courseKindApprovalRequiredDesc": "Za spletne šole z omejenim vpisom.\nNavedeno v iskanju tečajev. Vi odobrite, kdo se pridruži.",
+    "courseKindPrivateDesc": "Za ustanove brez odprtega vpisa.\nNi navedeno v iskanju tečajev. Vi nadzirate, kdo se pridruži.",
+    "courseKindProtectedDesc": "Za ustanove z mladoletnimi osebami.\nNi navedeno v iskanju tečajev. Vi nadzirate, kdo se pridruži. Študentske račune upravlja ta tečaj.",
+    "courseKindProtectedHow": "Samo preverjen izobraževalec lahko ustvari zaščiten tečaj, in sicer iz nadzorne plošče izobraževalca.",
+    "courseKindProtectedLocked": "Ta tečaj je zaščiten. Njegovo vrsto je mogoče spremeniti samo iz nadzorne plošče izobraževalca."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-10 11:51:59.300147",
+    "@@last_modified": "2026-12-11 13:05:15.423069",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "E mana'omia le fa'atagaga",
     "courseAccessCodeNote": "E mafai e tamaiti a'oga e iai lau code o le kosi po'o se vala'aulia ona auai loa, po'o le a lava lau filifiliga.",
     "requireAnalyticsAccessSummary": "E faʻasoa e tamaiti aʻoga a latou alualu i luma aʻoaʻoga ia te oe pe a latou auai.",
-    "courseAccessProtected": "Puipuia"
+    "courseAccessProtected": "Puipuia",
+    "courseKindPublicDesc": "Mo nuʻu aʻoaʻoga i le lalolagi atoa.\nLisiina i le suʻesuʻega o aʻoaʻoga. E mafai e soʻo se tasi ona auai.",
+    "courseKindApprovalRequiredDesc": "Mo aʻoga i luga o le initaneti ma le lesitala faʻatapulaʻaina.\nLisiina i le suʻesuʻega o aʻoaʻoga. E te faʻamaonia poʻo ai e auai.",
+    "courseKindPrivateDesc": "Mo faʻalapotopotoga e le o tatalaina le lesitala.\nE le o lisiina i le suʻesuʻega o aʻoaʻoga. E te pulea poʻo ai e auai.",
+    "courseKindProtectedDesc": "Mo faʻalapotopotoga e iai tamaiti laiti.\nE le o lisiina i le suʻesuʻega o aʻoaʻoga. E te pulea poʻo ai e auai. O tala a tamaiti aʻoga e pulea e lenei aʻoaʻoga.",
+    "courseKindProtectedHow": "E naʻo se faiaʻoga faʻamaonia e mafai ona faia se aʻoaʻoga Puipuia, mai le laupapa faiaʻoga.",
+    "courseKindProtectedLocked": "O lenei aʻoaʻoga ua Puipuia. E naʻo le laupapa faiaʻoga e mafai ona suia lona ituaiga."
 }

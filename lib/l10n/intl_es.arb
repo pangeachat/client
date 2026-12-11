@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-10 11:51:52.814742",
+    "@@last_modified": "2026-12-11 13:04:59.657228",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8263,5 +8263,11 @@
     "approvalRequired": "Se requiere aprobación",
     "courseAccessCodeNote": "Los estudiantes con tu código de curso o una invitación pueden unirse de inmediato, elijas lo que elijas.",
     "requireAnalyticsAccessSummary": "Los estudiantes comparten su progreso de aprendizaje contigo cuando se unen.",
-    "courseAccessProtected": "Protegido"
+    "courseAccessProtected": "Protegido",
+    "courseKindPublicDesc": "Para comunidades de aprendizaje globales.\nAparece en la búsqueda de cursos. Cualquiera puede unirse.",
+    "courseKindApprovalRequiredDesc": "Para escuelas en línea con inscripción restringida.\nAparece en la búsqueda de cursos. Tú apruebas quién se une.",
+    "courseKindPrivateDesc": "Para instituciones sin inscripción abierta.\nNo aparece en la búsqueda de cursos. Tú controlas quién se une.",
+    "courseKindProtectedDesc": "Para instituciones con menores.\nNo aparece en la búsqueda de cursos. Tú controlas quién se une. Las cuentas de los estudiantes son gestionadas por este curso.",
+    "courseKindProtectedHow": "Solo un educador verificado puede crear un curso Protegido, desde el panel de control del educador.",
+    "courseKindProtectedLocked": "Este curso está Protegido. Su tipo solo se puede cambiar desde el panel de control del educador."
 }

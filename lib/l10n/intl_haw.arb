@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-10 11:51:53.942352",
+    "@@last_modified": "2026-12-11 13:05:03.094179",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Pono ka ʻae ʻana",
     "courseAccessCodeNote": "Hiki i nā haumāna me kāu code papa a i ʻole he kono ke komo koke, ʻoiai ke koho āu.",
     "requireAnalyticsAccessSummary": "Kaʻana like nā haumāna i ko lākou holomua aʻo me ʻoe ke komo lākou.",
-    "courseAccessProtected": "Mālama ʻia"
+    "courseAccessProtected": "Mālama ʻia",
+    "courseKindPublicDesc": "No nā kaiāulu aʻo o ka honua.\nHoʻopaʻa inoa ʻia ma ka huli papa. Hiki i kekahi ke komo.",
+    "courseKindApprovalRequiredDesc": "No nā kula pūnaewele me ke kākau inoa paʻa.\nHoʻopaʻa inoa ʻia ma ka huli papa. Nāu e ʻae i ka mea e komo.",
+    "courseKindPrivateDesc": "No nā ʻoihana me ke kākau inoa hāmama ʻole.\nʻAʻole i hoʻopaʻa inoa ʻia ma ka huli papa. Nāu e hoʻomalu i ka mea e komo.",
+    "courseKindProtectedDesc": "No nā ʻoihana me nā keiki liʻiliʻi.\nʻAʻole i hoʻopaʻa inoa ʻia ma ka huli papa. Nāu e hoʻomalu i ka mea e komo. Hoʻokele ʻia nā moʻokāki haumāna e kēia papa.",
+    "courseKindProtectedHow": "Hiki i ke kumu aʻo i hōʻoia ʻia ke hana i papa i pale ʻia, mai ka papa kuhikuhi kumu aʻo.",
+    "courseKindProtectedLocked": "Ua pale ʻia kēia papa. Hiki ke hoʻololi ʻia kona ʻano mai ka papa kuhikuhi kumu aʻo wale nō."
 }

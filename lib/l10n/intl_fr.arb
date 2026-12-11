@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-10 11:51:52.998371",
+    "@@last_modified": "2026-12-11 13:05:00.874852",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10374,5 +10374,11 @@
     "approvalRequired": "Approbation requise",
     "courseAccessCodeNote": "Les étudiants disposant de votre code de cours ou d'une invitation peuvent s'inscrire immédiatement, quel que soit votre choix.",
     "requireAnalyticsAccessSummary": "Les élèves partagent leurs progrès d'apprentissage avec vous lorsqu'ils rejoignent.",
-    "courseAccessProtected": "Protégé"
+    "courseAccessProtected": "Protégé",
+    "courseKindPublicDesc": "Pour les communautés d'apprentissage mondiales.\nRépertorié dans la recherche de cours. Tout le monde peut s'inscrire.",
+    "courseKindApprovalRequiredDesc": "Pour les écoles en ligne avec inscription contrôlée.\nRépertorié dans la recherche de cours. Vous approuvez les inscriptions.",
+    "courseKindPrivateDesc": "Pour les institutions sans inscription ouverte.\nNon répertorié dans la recherche de cours. Vous contrôlez les inscriptions.",
+    "courseKindProtectedDesc": "Pour les institutions avec des mineurs.\nNon répertorié dans la recherche de cours. Vous contrôlez les inscriptions. Les comptes étudiants sont gérés par ce cours.",
+    "courseKindProtectedHow": "Seul un éducateur vérifié peut créer un cours Protégé, depuis le tableau de bord de l'éducateur.",
+    "courseKindProtectedLocked": "Ce cours est Protégé. Son type ne peut être modifié que depuis le tableau de bord de l'éducateur."
 }

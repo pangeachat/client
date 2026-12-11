@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-10 11:51:52.459326",
+    "@@last_modified": "2026-12-11 13:04:58.372132",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Appruvazione necessaria",
     "courseAccessCodeNote": "I studienti cù u vostru codice di corsu o un invitu ponu unisce subitu, qualunque sia a vostra scelta.",
     "requireAnalyticsAccessSummary": "I studienti sparteranu i so prugressi d'apprendimentu cun voi quandu si uniscenu.",
-    "courseAccessProtected": "Prutettu"
+    "courseAccessProtected": "Prutettu",
+    "courseKindPublicDesc": "Per e cumunità mundiale d'apprendimentu.\nListatu in a ricerca di corsi. Qualsiasi pò unisce.",
+    "courseKindApprovalRequiredDesc": "Per e scole in linea cù iscrizzione cuntrullata.\nListatu in a ricerca di corsi. Voi appruvate quale si unisce.",
+    "courseKindPrivateDesc": "Per l'istituzioni senza iscrizzione aperta.\nÙn hè micca listatu in a ricerca di corsi. Voi cuntrullate quale si unisce.",
+    "courseKindProtectedDesc": "Per l'istituzioni cù minori.\nÙn hè micca listatu in a ricerca di corsi. Voi cuntrullate quale si unisce. I cunti di i studienti sò gestiti da stu corsu.",
+    "courseKindProtectedHow": "Solu un educatore verificatu pò creà un corsu Prutettu, da u dashboard di l'educatore.",
+    "courseKindProtectedLocked": "Stu corsu hè Prutettu. U so tipu pò esse cambiatu solu da u dashboard di l'educatore."
 }

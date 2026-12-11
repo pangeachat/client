@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:51:55.954876",
+    "@@last_modified": "2026-12-11 13:05:06.092660",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10215,5 +10215,11 @@
     "approvalRequired": "승인 필요",
     "courseAccessCodeNote": "코스 코드 또는 초대가 있는 학생은 무엇을 선택하든 즉시 참여할 수 있습니다.",
     "requireAnalyticsAccessSummary": "학생들이 참여하면 학습 진행 상황을 공유합니다.",
-    "courseAccessProtected": "보호됨"
+    "courseAccessProtected": "보호됨",
+    "courseKindPublicDesc": "학습을 위한 글로벌 커뮤니티입니다.\n코스 검색에 표시됩니다. 누구나 참여할 수 있습니다.",
+    "courseKindApprovalRequiredDesc": "등록이 제한된 온라인 학교용입니다.\n코스 검색에 표시됩니다. 참여자를 승인합니다.",
+    "courseKindPrivateDesc": "공개 등록이 없는 기관용입니다.\n코스 검색에 표시되지 않습니다. 참여자를 관리합니다.",
+    "courseKindProtectedDesc": "미성년자가 있는 기관용입니다.\n코스 검색에 표시되지 않습니다. 참여자를 관리합니다. 학생 계정은 이 코스에서 관리됩니다.",
+    "courseKindProtectedHow": "인증된 교육자만 교육자 대시보드에서 보호된 코스를 만들 수 있습니다.",
+    "courseKindProtectedLocked": "이 코스는 보호됩니다. 코스 종류는 교육자 대시보드에서만 변경할 수 있습니다."
 }

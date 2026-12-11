@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:52:00.779760",
+    "@@last_modified": "2026-12-11 13:05:18.671045",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7341,5 +7341,11 @@
     "approvalRequired": "Cần phê duyệt",
     "courseAccessCodeNote": "Học viên có mã khóa học hoặc lời mời của bạn có thể tham gia ngay lập tức, bất kể bạn chọn cài đặt nào.",
     "requireAnalyticsAccessSummary": "Học viên chia sẻ tiến độ học tập với bạn khi họ tham gia.",
-    "courseAccessProtected": "Được bảo vệ"
+    "courseAccessProtected": "Được bảo vệ",
+    "courseKindPublicDesc": "Dành cho các cộng đồng học tập toàn cầu.\nĐược liệt kê trong tìm kiếm khóa học. Bất kỳ ai cũng có thể tham gia.",
+    "courseKindApprovalRequiredDesc": "Dành cho các trường học trực tuyến có tuyển sinh giới hạn.\nĐược liệt kê trong tìm kiếm khóa học. Bạn phê duyệt người tham gia.",
+    "courseKindPrivateDesc": "Dành cho các tổ chức không có tuyển sinh mở.\nKhông được liệt kê trong tìm kiếm khóa học. Bạn kiểm soát người tham gia.",
+    "courseKindProtectedDesc": "Dành cho các tổ chức có trẻ vị thành niên.\nKhông được liệt kê trong tìm kiếm khóa học. Bạn kiểm soát người tham gia. Tài khoản học viên được quản lý bởi khóa học này.",
+    "courseKindProtectedHow": "Chỉ một nhà giáo dục đã được xác minh mới có thể tạo khóa học Được bảo vệ, từ bảng điều khiển của nhà giáo dục.",
+    "courseKindProtectedLocked": "Khóa học này được Bảo vệ. Loại khóa học chỉ có thể được thay đổi từ bảng điều khiển của nhà giáo dục."
 }

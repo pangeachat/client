@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-10 11:51:57.041051",
+    "@@last_modified": "2026-12-11 13:05:08.752969",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Ilaina ny fankatoavana",
     "courseAccessCodeNote": "Afaka miditra avy hatrany ny mpianatra manana ny kaody taranjao na fanasana, na inona na inona safidinao.",
     "requireAnalyticsAccessSummary": "Mizara ny fivoaran'ny fianarany aminao ny mpianatra rehefa miditra.",
-    "courseAccessProtected": "Voaaro"
+    "courseAccessProtected": "Voaaro",
+    "courseKindPublicDesc": "Ho an'ny vondrom-piarahamonina fianarana maneran-tany.\nVoatanisa amin'ny fikarohana taranja. Afaka miditra ny rehetra.",
+    "courseKindApprovalRequiredDesc": "Ho an'ny sekoly an-tserasera misy fisoratana anarana voafetra.\nVoatanisa amin'ny fikarohana taranja. Ianao no manaiky izay hiditra.",
+    "courseKindPrivateDesc": "Ho an'ny andrim-panjakana tsy misy fisoratana anarana misokatra.\nTsy voatanisa amin'ny fikarohana taranja. Ianao no mifehy izay hiditra.",
+    "courseKindProtectedDesc": "Ho an'ny andrim-panjakana misy zaza tsy ampy taona.\nTsy voatanisa amin'ny fikarohana taranja. Ianao no mifehy izay hiditra. Ny kaontin'ny mpianatra dia tantanan'ity taranja ity.",
+    "courseKindProtectedHow": "Mpanabe voamarina ihany no afaka mamorona taranja Voaaro, avy amin'ny dashboard an'ny mpanabe.",
+    "courseKindProtectedLocked": "Voaaro ity taranja ity. Ny karazany dia tsy azo ovaina afa-tsy avy amin'ny dashboard an'ny mpanabe."
 }

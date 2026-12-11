@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:51:54.926900",
+    "@@last_modified": "2026-12-11 13:05:03.946088",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10095,5 +10095,11 @@
     "approvalRequired": "Persetujuan diperlukan",
     "courseAccessCodeNote": "Siswa dengan kode kursus atau undangan Anda dapat langsung bergabung, apa pun pilihan Anda.",
     "requireAnalyticsAccessSummary": "Siswa membagikan progres belajar mereka kepada Anda saat mereka bergabung.",
-    "courseAccessProtected": "Terlindungi"
+    "courseAccessProtected": "Terlindungi",
+    "courseKindPublicDesc": "Untuk komunitas belajar global.\nTerdaftar dalam pencarian kursus. Siapa pun bisa bergabung.",
+    "courseKindApprovalRequiredDesc": "Untuk sekolah online dengan pendaftaran terbatas.\nTerdaftar dalam pencarian kursus. Anda menyetujui siapa yang bergabung.",
+    "courseKindPrivateDesc": "Untuk institusi tanpa pendaftaran terbuka.\nTidak terdaftar dalam pencarian kursus. Anda mengontrol siapa yang bergabung.",
+    "courseKindProtectedDesc": "Untuk institusi dengan anak di bawah umur.\nTidak terdaftar dalam pencarian kursus. Anda mengontrol siapa yang bergabung. Akun siswa dikelola oleh kursus ini.",
+    "courseKindProtectedHow": "Hanya pendidik terverifikasi yang dapat membuat kursus Terlindungi, dari dasbor pendidik.",
+    "courseKindProtectedLocked": "Kursus ini Terlindungi. Jenisnya hanya dapat diubah dari dasbor pendidik."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:51:57.746110",
+    "@@last_modified": "2026-12-11 13:05:10.468580",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10079,5 +10079,11 @@
     "approvalRequired": "Godkjenning kreves",
     "courseAccessCodeNote": "Studenter med din kurskode eller en invitasjon kan bli med med en gang, uansett hva du velger.",
     "requireAnalyticsAccessSummary": "Elevene deler læringsfremgangen sin med deg når de blir med.",
-    "courseAccessProtected": "Beskyttet"
+    "courseAccessProtected": "Beskyttet",
+    "courseKindPublicDesc": "For globale læringsfellesskap.\nOppført i kurssøk. Alle kan bli med.",
+    "courseKindApprovalRequiredDesc": "For nettskoler med begrenset påmelding.\nOppført i kurssøk. Du godkjenner hvem som blir med.",
+    "courseKindPrivateDesc": "For institusjoner uten åpen påmelding.\nIkke oppført i kurssøk. Du kontrollerer hvem som blir med.",
+    "courseKindProtectedDesc": "For institusjoner med mindreårige.\nIkke oppført i kurssøk. Du kontrollerer hvem som blir med. Studentkontoer administreres av dette kurset.",
+    "courseKindProtectedHow": "Kun en verifisert pedagog kan opprette et beskyttet kurs, fra pedagogens dashbord.",
+    "courseKindProtectedLocked": "Dette kurset er beskyttet. Kurstypen kan kun endres fra pedagogens dashbord."
 }

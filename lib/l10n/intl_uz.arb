@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-10 11:52:00.528736",
+    "@@last_modified": "2026-12-11 13:05:18.808032",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10026,5 +10026,11 @@
     "approvalRequired": "Tasdiqlash talab qilinadi",
     "courseAccessCodeNote": "Kurs kodingiz yoki taklifnomangizga ega boʻlgan talabalar, nima tanlashingizdan qatʼi nazar, darhol qoʻshila oladilar.",
     "requireAnalyticsAccessSummary": "O‘quvchilar qo‘shilganlarida o‘rganish jarayonlarini siz bilan bo‘lishadilar.",
-    "courseAccessProtected": "Himoyalangan"
+    "courseAccessProtected": "Himoyalangan",
+    "courseKindPublicDesc": "Ta'lim oluvchilarning global hamjamiyatlari uchun.\nKurs qidiruvida ro'yxatga olingan. Har kim qo'shilishi mumkin.",
+    "courseKindApprovalRequiredDesc": "Cheklangan ro'yxatga olishga ega onlayn maktablar uchun.\nKurs qidiruvida ro'yxatga olingan. Kim qo'shilishini siz tasdiqlaysiz.",
+    "courseKindPrivateDesc": "Ochiq ro'yxatga olishsiz muassasalar uchun.\nKurs qidiruvida ro'yxatga olinmagan. Kim qo'shilishini siz nazorat qilasiz.",
+    "courseKindProtectedDesc": "Voyaga yetmaganlar bilan muassasalar uchun.\nKurs qidiruvida ro'yxatga olinmagan. Kim qo'shilishini siz nazorat qilasiz. Talaba hisoblari ushbu kurs tomonidan boshqariladi.",
+    "courseKindProtectedHow": "Faqat tasdiqlangan o'qituvchi o'qituvchi boshqaruv panelidan himoyalangan kurs yaratishi mumkin.",
+    "courseKindProtectedLocked": "Ushbu kurs himoyalangan. Uning turi faqat o'qituvchi boshqaruv panelidan o'zgartirilishi mumkin."
 }

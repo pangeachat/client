@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-10 11:51:51.559238",
+    "@@last_modified": "2026-12-11 13:04:56.899150",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Goedkeuring benodig",
     "courseAccessCodeNote": "Studente met jou kursuskode of 'n uitnodiging kan dadelik aansluit, wat jy ook al kies.",
     "requireAnalyticsAccessSummary": "Studente deel hul leervordering met jou wanneer hulle aansluit.",
-    "courseAccessProtected": "Beskermd"
+    "courseAccessProtected": "Beskermd",
+    "courseKindPublicDesc": "Vir globale leergemeenskappe.\nGelys in kursussoektog. Enigiemand kan aansluit.",
+    "courseKindApprovalRequiredDesc": "Vir aanlynskole met beheerde inskrywing.\nGelys in kursussoektog. Jy keur goed wie aansluit.",
+    "courseKindPrivateDesc": "Vir instellings sonder oop inskrywing.\nNie gelys in kursussoektog nie. Jy beheer wie aansluit.",
+    "courseKindProtectedDesc": "Vir instellings met minderjariges.\nNie gelys in kursussoektog nie. Jy beheer wie aansluit. Studente-rekeninge word deur hierdie kursus bestuur.",
+    "courseKindProtectedHow": "Slegs 'n geverifieerde opvoeder kan 'n kursus Beskermd maak, vanaf die opvoeder-kontroleskerm.",
+    "courseKindProtectedLocked": "Hierdie kursus is Beskermd. Die soort daarvan kan slegs vanaf die opvoeder-kontroleskerm verander word."
 }

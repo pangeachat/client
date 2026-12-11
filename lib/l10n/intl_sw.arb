@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-10 11:51:59.840593",
+    "@@last_modified": "2026-12-11 13:05:24.546246",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Idhini inahitajika",
     "courseAccessCodeNote": "Wanafunzi walio na msimbo wako wa kozi au mwaliko wanaweza kujiunga mara moja, bila kujali unachochagua.",
     "requireAnalyticsAccessSummary": "Wanafunzi hushiriki maendeleo yao ya kujifunza nawe wanapojiunga.",
-    "courseAccessProtected": "Imelindwa"
+    "courseAccessProtected": "Imelindwa",
+    "courseKindPublicDesc": "Kwa jumuiya za kimataifa za kujifunza.\nImeorodheshwa katika utafutaji wa kozi. Mtu yeyote anaweza kujiunga.",
+    "courseKindApprovalRequiredDesc": "Kwa shule za mtandaoni zenye uandikishaji unaodhibitiwa.\nImeorodheshwa katika utafutaji wa kozi. Unaidhinisha nani ajiunge.",
+    "courseKindPrivateDesc": "Kwa taasisi zisizo na uandikishaji wazi.\nHaijaorodheshwa katika utafutaji wa kozi. Unadhibiti nani ajiunge.",
+    "courseKindProtectedDesc": "Kwa taasisi zenye watoto wadogo.\nHaijaorodheshwa katika utafutaji wa kozi. Unadhibiti nani ajiunge. Akaunti za wanafunzi zinasimamiwa na kozi hii.",
+    "courseKindProtectedHow": "Mwalimu aliyethibitishwa pekee ndiye anayeweza kuunda kozi Iliyolindwa, kutoka kwenye dashibodi ya mwalimu.",
+    "courseKindProtectedLocked": "Kozi hii Imelindwa. Aina yake inaweza kubadilishwa tu kutoka kwenye dashibodi ya mwalimu."
 }

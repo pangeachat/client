@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-10 11:51:58.047124",
+    "@@last_modified": "2026-12-11 13:05:14.013553",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10107,5 +10107,11 @@
     "approvalRequired": "Wymagana zgoda",
     "courseAccessCodeNote": "Uczniowie z Twoim kodem kursu lub zaproszeniem mogą dołączyć od razu, niezależnie od Twojego wyboru.",
     "requireAnalyticsAccessSummary": "Uczniowie udostępniają Ci swoje postępy w nauce, gdy dołączają.",
-    "courseAccessProtected": "Chroniony"
+    "courseAccessProtected": "Chroniony",
+    "courseKindPublicDesc": "Dla globalnych społeczności uczących się.\nWidoczny w wyszukiwarce kursów. Każdy może dołączyć.",
+    "courseKindApprovalRequiredDesc": "Dla szkół online z ograniczonym zapisem.\nWidoczny w wyszukiwarce kursów. Ty zatwierdzasz, kto dołącza.",
+    "courseKindPrivateDesc": "Dla instytucji bez otwartego zapisu.\nNiewidoczny w wyszukiwarce kursów. Ty kontrolujesz, kto dołącza.",
+    "courseKindProtectedDesc": "Dla instytucji z nieletnimi.\nNiewidoczny w wyszukiwarce kursów. Ty kontrolujesz, kto dołącza. Konta studentów są zarządzane przez ten kurs.",
+    "courseKindProtectedHow": "Tylko zweryfikowany edukator może utworzyć kurs chroniony, z panelu edukatora.",
+    "courseKindProtectedLocked": "Ten kurs jest chroniony. Jego rodzaj można zmienić tylko z panelu edukatora."
 }

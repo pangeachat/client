@@ -3494,7 +3494,7 @@
     "playWithAI": "Tagad spēlējiet ar AI",
     "courseStartDesc": "Pangea bots ir gatavs jebkurā laikā!\n\n...bet mācīties ir labāk ar draugiem!",
     "@@locale": "lv",
-    "@@last_modified": "2026-12-10 11:51:56.663063",
+    "@@last_modified": "2026-12-11 13:05:07.954560",
     "accessRequestedTitle": "Pieprasījums piekļūt analītikai",
     "accessRequestedDesc": "Pieprasītāji admin(i): {admin} \n\nAdmini no „{space}” pieprasa iespēju apskatīt jūsu mācību analītiku.\n\nJa jūs piekrītat, viņi varēs apskatīt jūsu:\n    • kopējais vārdu krājums\n    • kopējie gramatikas jēdzieni\n    • kopējās aktivitātes sesijas\n    • konkrētie gramatikas jēdzieni, kas izmantoti pareizi un nepareizi\n\nViņi nevarēs apskatīt jūsu:\n    • ziņojumi čatos ārpus kursa\n    • vārdu krājuma saraksts",
     "adminRequestedAccess": "Administratori ir pieprasījuši skatīt jūsu analītiku.",
@@ -10022,5 +10022,11 @@
     "approvalRequired": "Nepieciešams apstiprinājums",
     "courseAccessCodeNote": "Studenti ar jūsu kursa kodu vai ielūgumu var pievienoties nekavējoties, neatkarīgi no jūsu izvēles.",
     "requireAnalyticsAccessSummary": "Studenti kopīgo ar jums savu mācību progresu, kad viņi pievienojas.",
-    "courseAccessProtected": "Aizsargāts"
+    "courseAccessProtected": "Aizsargāts",
+    "courseKindPublicDesc": "Globālām mācību kopienām.\nUzskaitīts kursu meklēšanā. Ikviens var pievienoties.",
+    "courseKindApprovalRequiredDesc": "Tiešsaistes skolām ar ierobežotu uzņemšanu.\nUzskaitīts kursu meklēšanā. Jūs apstiprināt, kurš pievienojas.",
+    "courseKindPrivateDesc": "Iestādēm bez atklātas uzņemšanas.\nNav uzskaitīts kursu meklēšanā. Jūs kontrolējat, kurš pievienojas.",
+    "courseKindProtectedDesc": "Iestādēm ar nepilngadīgajiem.\nNav uzskaitīts kursu meklēšanā. Jūs kontrolējat, kurš pievienojas. Studentu kontus pārvalda šis kurss.",
+    "courseKindProtectedHow": "Tikai verificēts pedagogs var izveidot aizsargātu kursu no pedagoga informācijas paneļa.",
+    "courseKindProtectedLocked": "Šis kurss ir aizsargāts. Tā veidu var mainīt tikai no pedagoga informācijas paneļa."
 }

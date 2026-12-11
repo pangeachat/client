@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-10 11:52:00.997276",
+    "@@last_modified": "2026-12-11 13:05:19.780697",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Imvume iyafuneka",
     "courseAccessCodeNote": "Abafundi abanekhowudi yekhosi yakho okanye isimemo banokujoyina kwangoko, nokuba ukhetha ntoni na.",
     "requireAnalyticsAccessSummary": "Abafundi babelana ngenkqubela phambili yabo yokufunda nawe xa bejoyina.",
-    "courseAccessProtected": "Ikhuselwe"
+    "courseAccessProtected": "Ikhuselwe",
+    "courseKindPublicDesc": "Kwiindawo zokufunda zehlabathi.\nIfumaneka kukhangelo lwekhosi. Nabani na angajoyina.",
+    "courseKindApprovalRequiredDesc": "Kwizikolo ze-intanethi ezinobhaliso olulawulwayo.\nIfumaneka kukhangelo lwekhosi. Uyamvuma lowo ujoyinayo.",
+    "courseKindPrivateDesc": "Kumaziko angenalo ubhaliso oluvulekileyo.\nAyifumaneki kukhangelo lwekhosi. Uyalawula lowo ujoyinayo.",
+    "courseKindProtectedDesc": "Kumaziko anabantwana abancinci.\nAyifumaneki kukhangelo lwekhosi. Uyalawula lowo ujoyinayo. Ii-akhawunti zabafundi zilawulwa yile khosi.",
+    "courseKindProtectedHow": "Nguqeqesho oluqinisekisiweyo kuphela onokwenza ikhosi ekhuselweyo, kwideshibhodi yomfundisi.",
+    "courseKindProtectedLocked": "Le khosi ikhuselwe. Uhlobo lwayo lungatshintshwa kuphela kwideshibhodi yomfundisi."
 }

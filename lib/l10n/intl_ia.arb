@@ -1333,7 +1333,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-10 11:51:54.633554",
+    "@@last_modified": "2026-12-11 13:05:04.318040",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10952,5 +10952,11 @@
     "approvalRequired": "Approbation requirite",
     "courseAccessCodeNote": "Studentes con tu codice de curso o un invitation pote adherer immediatemente, non importa lo que tu selige.",
     "requireAnalyticsAccessSummary": "Le studentes condivide lor progresso de apprender con vos quando illos se junge.",
-    "courseAccessProtected": "Protegite"
+    "courseAccessProtected": "Protegite",
+    "courseKindPublicDesc": "Pro communitates global de apprender.\nListate in le cerca de cursos. Alicuno pote adherer.",
+    "courseKindApprovalRequiredDesc": "Pro scholas in linea con registration controlate.\nListate in le cerca de cursos. Tu approba qui adhere.",
+    "courseKindPrivateDesc": "Pro institutiones sin registration aperte.\nNon listate in le cerca de cursos. Tu controla qui adhere.",
+    "courseKindProtectedDesc": "Pro institutiones con minores.\nNon listate in le cerca de cursos. Tu controla qui adhere. Le contos de studentes es gerite per iste curso.",
+    "courseKindProtectedHow": "Solmente un educator verificate pote crear un curso Protegite, del panel de controlo del educator.",
+    "courseKindProtectedLocked": "Iste curso es Protegite. Su typo pote esser cambiate solmente del panel de controlo del educator."
 }

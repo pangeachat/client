@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-10 11:51:59.489703",
+    "@@last_modified": "2026-12-11 13:05:15.207742",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Kërkohet miratim",
     "courseAccessCodeNote": "Studentët me kodin e kursit ose një ftesë mund të bashkohen menjëherë, pavarësisht se çfarë zgjidhni.",
     "requireAnalyticsAccessSummary": "Studentët ndajnë progresin e tyre të të nxënit me ju kur bashkohen.",
-    "courseAccessProtected": "Mbrojtur"
+    "courseAccessProtected": "Mbrojtur",
+    "courseKindPublicDesc": "Për komunitetet globale të të nxënit.\nListuar në kërkimin e kurseve. Kushdo mund të bashkohet.",
+    "courseKindApprovalRequiredDesc": "Për shkollat online me regjistrim të kufizuar.\nListuar në kërkimin e kurseve. Ju miratoni se kush bashkohet.",
+    "courseKindPrivateDesc": "Për institucionet pa regjistrim të hapur.\nNuk listohet në kërkimin e kurseve. Ju kontrolloni se kush bashkohet.",
+    "courseKindProtectedDesc": "Për institucionet me të mitur.\nNuk listohet në kërkimin e kurseve. Ju kontrolloni se kush bashkohet. Llogaritë e studentëve menaxhohen nga ky kurs.",
+    "courseKindProtectedHow": "Vetëm një edukator i verifikuar mund të krijojë një kurs të Mbrojtur, nga paneli i edukatorit.",
+    "courseKindProtectedLocked": "Ky kurs është i Mbrojtur. Lloji i tij mund të ndryshohet vetëm nga paneli i edukatorit."
 }

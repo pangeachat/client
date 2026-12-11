@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:51:58.455843",
+    "@@last_modified": "2026-12-11 13:05:12.994780",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -10022,5 +10022,11 @@
     "approvalRequired": "Aprovação necessária",
     "courseAccessCodeNote": "Alunos com o código do seu curso ou um convite podem entrar imediatamente, independentemente da sua escolha.",
     "requireAnalyticsAccessSummary": "Os alunos compartilham o progresso de aprendizado com você quando eles entram.",
-    "courseAccessProtected": "Protegido"
+    "courseAccessProtected": "Protegido",
+    "courseKindPublicDesc": "Para comunidades globais de aprendizagem.\nListado na busca por cursos. Qualquer um pode entrar.",
+    "courseKindApprovalRequiredDesc": "Para escolas online com matrícula restrita.\nListado na busca por cursos. Você aprova quem entra.",
+    "courseKindPrivateDesc": "Para instituições sem matrícula aberta.\nNão listado na busca por cursos. Você controla quem entra.",
+    "courseKindProtectedDesc": "Para instituições com menores de idade.\nNão listado na busca por cursos. Você controla quem entra. As contas dos alunos são gerenciadas por este curso.",
+    "courseKindProtectedHow": "Apenas um educador verificado pode criar um curso Protegido, a partir do painel do educador.",
+    "courseKindProtectedLocked": "Este curso é Protegido. Seu tipo só pode ser alterado a partir do painel do educador."
 }

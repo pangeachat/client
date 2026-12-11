@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-10 11:51:57.094292",
+    "@@last_modified": "2026-12-11 13:05:09.713130",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2616,5 +2616,11 @@
     "approvalRequired": "Kelulusan diperlukan",
     "courseAccessCodeNote": "Pelajar dengan kod kursus anda atau jemputan boleh menyertai serta-merta, walau apa pun yang anda pilih.",
     "requireAnalyticsAccessSummary": "Pelajar berkongsi kemajuan pembelajaran mereka dengan anda apabila mereka menyertai.",
-    "courseAccessProtected": "Dilindungi"
+    "courseAccessProtected": "Dilindungi",
+    "courseKindPublicDesc": "Untuk komuniti pembelajaran global.\nTersedia dalam carian kursus. Sesiapa sahaja boleh menyertai.",
+    "courseKindApprovalRequiredDesc": "Untuk sekolah dalam talian dengan pendaftaran berpagar.\nTersedia dalam carian kursus. Anda meluluskan siapa yang menyertai.",
+    "courseKindPrivateDesc": "Untuk institusi tanpa pendaftaran terbuka.\nTidak tersedia dalam carian kursus. Anda mengawal siapa yang menyertai.",
+    "courseKindProtectedDesc": "Untuk institusi dengan kanak-kanak bawah umur.\nTidak tersedia dalam carian kursus. Anda mengawal siapa yang menyertai. Akaun pelajar diuruskan oleh kursus ini.",
+    "courseKindProtectedHow": "Hanya pendidik yang disahkan boleh membuat kursus Dilindungi, dari papan pemuka pendidik.",
+    "courseKindProtectedLocked": "Kursus ini Dilindungi. Jenisnya hanya boleh diubah dari papan pemuka pendidik."
 }
