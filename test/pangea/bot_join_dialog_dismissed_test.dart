@@ -363,12 +363,13 @@ void main() {
       await pumpPage(tester, wait: wait, hardLimit: hardLimit);
       await tester.runAsync(() async {
         await sentry.expectNoReport(() async {
-          await openDialog(tester);
+          // Gone before the wait can run out, however slow this runner is.
           SuspensionGate.instance.opensIn = (state) =>
               state == AppLifecycleState.resumed;
           SuspensionGate.instance.didChangeAppLifecycleState(
             AppLifecycleState.paused,
           );
+          await openDialog(tester);
           await elapse(tester, wait + hardLimit);
           expect(FakeMatrixApi.calledEndpoints[rolesPath], isNull);
           expect(errorMessage(), findsNothing);
