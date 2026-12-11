@@ -212,6 +212,7 @@ sealed class PracticeExerciseModel {
           errorLength: json['error_length'] as int,
           eventID: json['event_id'] as String,
           translation: json['translation'] as String?,
+          source: ExampleMessageSource.fromJson(json['source']),
         );
       case PracticeExerciseTypeEnum.readAloud:
         return ReadAloudPracticeExerciseModel(
@@ -589,6 +590,9 @@ class GrammarErrorPracticeExerciseModel
   /// session, because the translation needs the network.
   final String? translation;
 
+  /// The message's chat, sender and time, shown above the example.
+  final ExampleMessageSource? source;
+
   GrammarErrorPracticeExerciseModel({
     required super.tokens,
     required super.langCode,
@@ -598,6 +602,7 @@ class GrammarErrorPracticeExerciseModel
     required this.errorLength,
     required this.eventID,
     this.translation,
+    this.source,
   });
 
   /// Stamp the source message's [eventID] onto each recorded practice use so
@@ -620,6 +625,7 @@ class GrammarErrorPracticeExerciseModel
     json['error_length'] = errorLength;
     json['event_id'] = eventID;
     json['translation'] = translation;
+    json['source'] = source?.toJson();
     return json;
   }
 }

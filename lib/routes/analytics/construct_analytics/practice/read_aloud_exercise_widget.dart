@@ -6,6 +6,7 @@ import 'package:fluffychat/features/analytics/listening_exposure_declaration.dar
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_source_header.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_match.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_recorder.dart';
 import 'package:fluffychat/routes/chat/audio_player.dart';
@@ -213,6 +214,8 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
             textAlign: TextAlign.center,
             style: theme.textTheme.bodyMedium,
           ),
+        if (exercise.exampleMessage.source case final source?)
+          ExampleMessageSourceHeader(source),
         // The bubble the listening exercise's answer sits in, so the item
         // reads as one of the practice family.
         Container(

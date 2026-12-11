@@ -14,8 +14,56 @@ import 'package:fluffychat/routes/chat/toolbar/practice_exercises/message_practi
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_target.dart';
 
+/// Where an example message came from: the chat, who sent it and when,
+/// shown above the example so the learner can place the sentence.
+class ExampleMessageSource {
+  final String roomId;
+  final String eventId;
+  final String senderId;
+  final DateTime timestamp;
+
+  const ExampleMessageSource({
+    required this.roomId,
+    required this.eventId,
+    required this.senderId,
+    required this.timestamp,
+  });
+
+  Map<String, dynamic> toJson() => {
+    'room_id': roomId,
+    'event_id': eventId,
+    'sender_id': senderId,
+    'timestamp': timestamp.millisecondsSinceEpoch,
+  };
+
+  /// Null for a session stored before the source was recorded.
+  static ExampleMessageSource? fromJson(Object? json) {
+    if (json is! Map<String, dynamic>) return null;
+    final roomId = json['room_id'];
+    final eventId = json['event_id'];
+    final senderId = json['sender_id'];
+    final timestamp = json['timestamp'];
+    if (roomId is! String ||
+        eventId is! String ||
+        senderId is! String ||
+        timestamp is! int) {
+      return null;
+    }
+    return ExampleMessageSource(
+      roomId: roomId,
+      eventId: eventId,
+      senderId: senderId,
+      timestamp: DateTime.fromMillisecondsSinceEpoch(timestamp),
+    );
+  }
+}
+
 class ExampleMessageInfo {
   final List<InlineSpan> exampleMessage;
+
+  /// The message the example was cut from. Null for an example restored from
+  /// a session stored before it was recorded.
+  final ExampleMessageSource? source;
 
   /// The message offset of the first character of the spans' text (the
   /// ellipsis markers aside), so a token's offset maps to an index into that
@@ -24,7 +72,11 @@ class ExampleMessageInfo {
   /// offset is: a message may open with characters no token covers.
   final int textOffset;
 
-  const ExampleMessageInfo({required this.exampleMessage, this.textOffset = 0});
+  const ExampleMessageInfo({
+    required this.exampleMessage,
+    this.textOffset = 0,
+    this.source,
+  });
 
   Map<String, dynamic> toJson() {
     final segments = <Map<String, dynamic>>[];
@@ -38,7 +90,11 @@ class ExampleMessageInfo {
       }
     }
 
-    return {'segments': segments, 'text_offset': textOffset};
+    return {
+      'segments': segments,
+      'text_offset': textOffset,
+      'source': source?.toJson(),
+    };
   }
 
   factory ExampleMessageInfo.fromJson(Map<String, dynamic> json) {
@@ -60,6 +116,7 @@ class ExampleMessageInfo {
     return ExampleMessageInfo(
       exampleMessage: spans,
       textOffset: json['text_offset'] as int? ?? 0,
+      source: ExampleMessageSource.fromJson(json['source']),
     );
   }
 }

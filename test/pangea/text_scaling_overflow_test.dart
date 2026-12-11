@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/pangea/morphs/morph_features_enum.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_content_widget.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/chat/events/audio_playback_speed_controller.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/multiple_choice_practice_exercise_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
@@ -164,9 +165,13 @@ void main() {
         AnalyticsPracticeExerciseContent(
           analyticsPracticeExercise: exercise(),
           showHint: false,
-          exampleMessage: Future.value(const <InlineSpan>[
-            TextSpan(text: 'El perro bebe agua en el parque'),
-          ]),
+          exampleMessage: Future.value(
+            const ExampleMessageInfo(
+              exampleMessage: [
+                TextSpan(text: 'El perro bebe agua en el parque'),
+              ],
+            ),
+          ),
           playbackSpeedController: controller,
         ),
       );

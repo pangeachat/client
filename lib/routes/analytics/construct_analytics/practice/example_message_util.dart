@@ -25,8 +25,10 @@ class _ExampleMessageResult {
   final int textOffset;
   final String? eventId;
   final String? roomId;
+  final ExampleMessageSource source;
 
   _ExampleMessageResult({
+    required this.source,
     required this.displaySpans,
     required this.includedTokens,
     required this.text,
@@ -37,14 +39,16 @@ class _ExampleMessageResult {
   });
 
   List<InlineSpan> toSpans() => displaySpans;
+  ExampleMessageInfo toInfo() => ExampleMessageInfo(
+    exampleMessage: displaySpans,
+    textOffset: textOffset,
+    source: source,
+  );
   AudioExampleMessage toAudioExampleMessage() => AudioExampleMessage(
     tokens: includedTokens,
     eventId: eventId,
     roomId: roomId,
-    exampleMessage: ExampleMessageInfo(
-      exampleMessage: displaySpans,
-      textOffset: textOffset,
-    ),
+    exampleMessage: toInfo(),
   );
 }
 
@@ -62,7 +66,7 @@ class ExampleMessageUtil {
 
   /// [savedOnly] picks among the messages saved on this device without asking
   /// the server, for an offline practice session.
-  static Future<List<InlineSpan>?> getExampleMessage(
+  static Future<ExampleMessageInfo?> getExampleMessage(
     ConstructUses construct, {
     String? form,
     bool noBold = false,
@@ -74,7 +78,7 @@ class ExampleMessageUtil {
       noBold: noBold,
       savedOnly: savedOnly,
     );
-    return result?.toSpans();
+    return result?.toInfo();
   }
 
   /// [maxContextChars] is how much of the message around the target to keep;
@@ -289,6 +293,12 @@ class ExampleMessageUtil {
       textOffset: beforeStartOffset,
       eventId: messageEvent.eventId,
       roomId: messageEvent.room.id,
+      source: ExampleMessageSource(
+        roomId: messageEvent.room.id,
+        eventId: messageEvent.eventId,
+        senderId: messageEvent.event.senderId,
+        timestamp: messageEvent.event.originServerTs,
+      ),
     );
   }
 

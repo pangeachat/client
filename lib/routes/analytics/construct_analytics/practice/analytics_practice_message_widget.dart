@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 
 class AnalyticsPracticeExerciseExampleMessage extends StatelessWidget {
-  final Future<List<InlineSpan>?> future;
+  final Future<ExampleMessageInfo?> future;
   final String langCode;
 
   const AnalyticsPracticeExerciseExampleMessage(
@@ -19,10 +20,11 @@ class AnalyticsPracticeExerciseExampleMessage extends StatelessWidget {
         ? Theme.of(context).textTheme.titleMedium
         : Theme.of(context).textTheme.titleSmall;
 
-    return FutureBuilder<List<InlineSpan>?>(
+    return FutureBuilder<ExampleMessageInfo?>(
       future: future,
       builder: (context, snapshot) {
-        if (!snapshot.hasData || snapshot.data == null) {
+        final info = snapshot.data;
+        if (info == null || info.exampleMessage.isEmpty) {
           return const SizedBox();
         }
 
@@ -40,7 +42,7 @@ class AnalyticsPracticeExerciseExampleMessage extends StatelessWidget {
                 style: textStyle?.copyWith(
                   color: Theme.of(context).colorScheme.onPrimary,
                 ),
-                children: snapshot.data!,
+                children: info.exampleMessage,
               ),
             ),
           ),

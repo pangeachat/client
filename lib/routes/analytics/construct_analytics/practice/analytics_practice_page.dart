@@ -23,6 +23,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/analyti
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_data_service.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_notifier.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_controller.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_ui_controller.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_view.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/end_practice_session_dialog.dart';
@@ -84,7 +85,7 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
   StreamSubscription<void>? _languageStreamSubscription;
 
   PracticeTarget? _cachedTarget;
-  List<InlineSpan>? _cachedExampleMessage;
+  ExampleMessageInfo? _cachedExampleMessage;
 
   final AudioPlaybackSpeedController audioPlaybackSpeedController =
       AudioPlaybackSpeedController();
@@ -150,7 +151,7 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
   Future<double> get levelProgress =>
       _analyticsController.levelProgress(_l2!.langCodeShort);
 
-  Future<List<InlineSpan>?> get exampleMessage async {
+  Future<ExampleMessageInfo?> get exampleMessage async {
     final exercise = practiceExercise;
     if (exercise == null) return null;
 
@@ -159,13 +160,10 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
       return _cachedExampleMessage;
     }
 
-    final List<InlineSpan>? message = switch (exercise) {
-      VocabAudioPracticeExerciseModel() =>
-        exercise.exampleMessage.exampleMessage,
-      MorphCategoryPracticeExerciseModel() =>
-        exercise.exampleMessageInfo.exampleMessage,
-      ReadAloudPracticeExerciseModel() =>
-        exercise.exampleMessage.exampleMessage,
+    final ExampleMessageInfo? message = switch (exercise) {
+      VocabAudioPracticeExerciseModel() => exercise.exampleMessage,
+      MorphCategoryPracticeExerciseModel() => exercise.exampleMessageInfo,
+      ReadAloudPracticeExerciseModel() => exercise.exampleMessage,
       _ => await ExampleMessageUtil.getExampleMessage(
         await _analyticsController.getTargetTokenConstruct(
           exercise.practiceTarget,
