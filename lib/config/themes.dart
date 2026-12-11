@@ -22,6 +22,20 @@ abstract class FluffyThemes {
   static bool isThreeColumnMode(BuildContext context) =>
       MediaQuery.sizeOf(context).width > FluffyThemes.columnWidth * 3.5;
 
+  /// A window shorter than this is short (#10024). Every screen that checks it
+  /// fits a short window by one rule, so practice and calls match:
+  /// - Nothing is cut off.
+  /// - Decoration shrinks first, then spacing.
+  /// - A laptop uses the text sizes a phone uses. The device's text size
+  ///   setting still applies.
+  /// - Whatever still does not fit scrolls, with its scrollbar showing.
+  /// - When two things cannot both fit, the one the learner asked for takes
+  ///   the other's place.
+  static const double shortScreenHeight = 640.0;
+
+  static bool isShortScreen(BuildContext context) =>
+      MediaQuery.sizeOf(context).height < shortScreenHeight;
+
   static const Duration animationDuration = Duration(milliseconds: 250);
   static const Curve animationCurve = Curves.easeInOut;
 
