@@ -18,7 +18,11 @@ import 'package:fluffychat/routes/onboarding/taught_course_answers.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 class CreatePangeaAccountPage extends StatefulWidget {
-  const CreatePangeaAccountPage({super.key});
+  /// Takes an account's answers from the courses it already teaches; the
+  /// app's own [TaughtCourseAnswers] unless a test passes its own.
+  final TaughtCourseAnswers Function(Client client)? taughtCourseAnswers;
+
+  const CreatePangeaAccountPage({super.key, this.taughtCourseAnswers});
 
   @override
   CreatePangeaAccountPageState createState() => CreatePangeaAccountPageState();
@@ -68,15 +72,21 @@ class CreatePangeaAccountPageState extends State<CreatePangeaAccountPage> {
         );
       }
 
-      final answered =
-          fromTaughtCourses &&
-          await TaughtCourseAnswers(
+      final answers =
+          widget.taughtCourseAnswers?.call(client) ??
+          TaughtCourseAnswers(
             client: client,
             courseProvider: ClientCourseProvider(client: client),
             accountUpdater: UserAccountUpdater(),
-          ).saveAll().timeout(_saveTimeout);
+          );
+      final answered =
+          fromTaughtCourses && await answers.saveAll().timeout(_saveTimeout);
       if (mounted) context.go(answered ? PRoutes.world : '/onboarding');
     } catch (err, s) {
+      // silent-ok: set-up cut off by logging out has no account left to set
+      // up, and logging out leaves this page (repos-and-error-handling
+      // .instructions.md).
+      if (!client.isLogged()) return;
       ErrorHandler.logError(e: err, s: s, data: {});
       if (err is MatrixException) {
         _profileError = err.errorMessage;

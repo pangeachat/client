@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -111,6 +112,60 @@ void main() {
     expect(find.text(l10n.areYouSureYouWantToLogout), findsOneWidget);
     await tester.tap(find.text(l10n.cancel));
     await tester.pumpAndSettle();
+  });
+
+  testWidgets('closing the question without an answer keeps the account', (
+    tester,
+  ) async {
+    final l10n = await pumpLine(tester, withEmail);
+    await letEmailLoad(tester);
+    // The page's own route; each dialog over it adds one more.
+    expect(find.byType(ModalBarrier), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(TextButton, l10n.notYou));
+    await tester.pumpAndSettle();
+    expect(find.text(l10n.areYouSureYouWantToLogout), findsOneWidget);
+
+    // A tap outside the question closes it with no answer.
+    await tester.tapAt(const Offset(4, 4));
+    await tester.pumpAndSettle();
+
+    expect(find.text(l10n.areYouSureYouWantToLogout), findsNothing);
+    // No logging-out dialog followed.
+    expect(find.byType(ModalBarrier), findsOneWidget);
+    expect(withEmail.isLogged(), isTrue);
+  });
+
+  testWidgets('at the largest text on a phone, names the account in full and '
+      'keeps Not you? whole', (tester) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1.0;
+    tester.platformDispatcher.textScaleFactorTestValue = 3.0;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+    final l10n = await pumpLine(tester, withEmail);
+    await letEmailLoad(tester);
+
+    final line = tester.getRect(find.byType(OnboardingAccountLine));
+    final button = tester.getRect(find.widgetWithText(TextButton, l10n.notYou));
+    expect(line.height, greaterThan(48.0));
+    for (final text in [
+      find.text(l10n.signedInAs('monkey@banana.island')),
+      find.text(l10n.notYou),
+    ]) {
+      final paragraph = tester.renderObject<RenderParagraph>(text);
+      // Laid out as tall as its words need, so none is cut off.
+      expect(
+        paragraph.size.height,
+        greaterThanOrEqualTo(
+          paragraph.getMaxIntrinsicHeight(paragraph.size.width) - 0.5,
+        ),
+      );
+      expect(line.contains(tester.getRect(text).center), isTrue);
+    }
+    expect(button.top, greaterThanOrEqualTo(line.top));
+    expect(button.bottom, lessThanOrEqualTo(line.bottom));
   });
 }
 

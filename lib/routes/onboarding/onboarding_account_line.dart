@@ -17,9 +17,6 @@ class OnboardingAccountLine extends StatefulWidget {
 
   const OnboardingAccountLine({super.key, required this.client});
 
-  /// Room for the button's tap target, so a bar can reserve the line's height.
-  static const double height = 48.0;
-
   @override
   State<OnboardingAccountLine> createState() => _OnboardingAccountLineState();
 }
@@ -65,36 +62,42 @@ class _OnboardingAccountLineState extends State<OnboardingAccountLine> {
     final l10n = L10n.of(context);
     final username = widget.client.userID?.localpart ?? '';
 
-    return SizedBox(
-      height: OnboardingAccountLine.height,
+    // At least the button's tap target tall, and taller when large text needs
+    // more: the account is named in full, and the button moves under it when
+    // both don't fit on one line (accessibility.instructions.md § Text
+    // scaling).
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 48.0),
       child: Center(
+        heightFactor: 1.0,
         child: ConstrainedBox(
           constraints: const BoxConstraints(
             maxWidth: OnboardingHeader.maxWidth,
           ),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Flexible(
-                  child: ValueListenableBuilder(
+            child: SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                alignment: WrapAlignment.end,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  ValueListenableBuilder(
                     valueListenable: _email,
                     builder: (context, email, _) => Text(
                       l10n.signedInAs(email ?? username),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.end,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ),
-                ),
-                TextButton(
-                  onPressed: () => pLogoutAction(context),
-                  child: Text(l10n.notYou),
-                ),
-              ],
+                  TextButton(
+                    onPressed: () => pLogoutAction(context),
+                    child: Text(l10n.notYou),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

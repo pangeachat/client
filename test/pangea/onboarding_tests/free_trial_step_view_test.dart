@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/features/subscription/widgets/pro_features_card.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/routes/onboarding/onboarding_account_line.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_step_views/free_trial_step_view.dart';
 import '../get_test_client.dart';
 
@@ -55,6 +56,12 @@ void main() {
     expect(
       tester.getTopLeft(noCard).dy,
       lessThan(tester.getTopLeft(find.byType(ProFeaturesCard)).dy),
+    );
+    // The signed-in account shows under the bar, as on every set-up page.
+    expect(find.byType(OnboardingAccountLine), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.byType(OnboardingAccountLine)).dy,
+      greaterThanOrEqualTo(tester.getBottomLeft(find.byType(AppBar)).dy),
     );
     // The account line's email lookup, on the fake server, finishes.
     await tester.pump(const Duration(milliseconds: 10));

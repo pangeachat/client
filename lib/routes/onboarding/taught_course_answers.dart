@@ -23,10 +23,16 @@ class TaughtCourseAnswers {
   final CourseProvider courseProvider;
   final AccountUpdater accountUpdater;
 
+  /// How long a course's content may take to load before a page asks
+  /// instead: well inside the set-up page's own limit, so a slow server
+  /// leads to the languages page rather than to set-up failing.
+  final Duration questReadTimeout;
+
   const TaughtCourseAnswers({
     required this.client,
     required this.courseProvider,
     required this.accountUpdater,
+    this.questReadTimeout = const Duration(seconds: 10),
   });
 
   /// The language the account's course with the latest activity records, the
@@ -35,10 +41,11 @@ class TaughtCourseAnswers {
       client.taughtCourses.map(_recordedLanguage).nonNulls.firstOrNull;
 
   /// Saves every answer from the courses and finishes onboarding. Returns false
-  /// and saves no answer when a page has to ask: the courses teach different
-  /// languages, the course teaches the device's language or records none, or
-  /// its content didn't load. The run is then marked started, so the pages
-  /// resume it ([OnboardingClientExtension.setsUpFromTaughtCourses]).
+  /// and saves no answer when a page has to ask: the courses may teach
+  /// different languages, the course teaches the device's language or records
+  /// none, or its content didn't load in time. The run is then marked started,
+  /// so the pages resume it
+  /// ([OnboardingClientExtension.setsUpFromTaughtCourses]).
   Future<bool> saveAll() async {
     final quest = await _soleQuest();
     final base =
@@ -48,7 +55,7 @@ class TaughtCourseAnswers {
         CourseJoinStep.deviceLanguage;
     final target = PLanguageStore.byLangCode(quest?.targetLanguage ?? '');
     if (quest == null || !CourseJoinStep.canUseCourseLanguage(target, base)) {
-      await OnboardingClientExtension.saveMark(
+      await client.saveOnboardingMark(
         'started',
         client.markOnboardingStarted(),
       );
@@ -65,48 +72,58 @@ class TaughtCourseAnswers {
         ),
       );
     });
-    await OnboardingClientExtension.saveMark(
+    await client.saveOnboardingMark(
       'finished',
       client.markOnboardingFinished(),
     );
     return true;
   }
 
-  /// The level of the account's course that teaches [language], the one with
-  /// the latest activity, or null when none does or its content didn't load.
+  /// The level of the account's course with the latest activity that teaches
+  /// [language] and whose content loads, or null when none does.
   Future<LanguageLevelTypeEnum?> levelFor(LanguageModel language) async {
-    final course = client.taughtCourses.firstWhereOrNull(
-      (course) =>
-          _recordedLanguage(course)?.langCodeShort == language.langCodeShort,
-    );
-    if (course == null) return null;
-
-    final quest = await courseProvider.getCourseByRoomId(course.id);
-    if (quest == null) return null;
-    final questLanguage = PLanguageStore.byLangCode(quest.targetLanguage);
-    return questLanguage?.langCodeShort == language.langCodeShort
-        ? quest.cefrLevel
-        : null;
+    // A course that records no language may teach this one too.
+    final candidates = client.taughtCourses.where((course) {
+      final recorded = _recordedLanguage(course);
+      return recorded == null ||
+          recorded.langCodeShort == language.langCodeShort;
+    });
+    // Read together, so the person waits for one read at most.
+    final quests = await Future.wait(candidates.map(_quest));
+    return quests
+        .firstWhereOrNull(
+          (quest) =>
+              PLanguageStore.byLangCode(
+                quest?.targetLanguage ?? '',
+              )?.langCodeShort ==
+              language.langCodeShort,
+        )
+        ?.cefrLevel;
   }
 
-  /// The content of the course the answers come from: the one with the latest
-  /// activity, preferring one that records its language. Null when the
-  /// account's courses record different languages, so the person picks one.
+  /// The content of the course the answers come from, the one with the latest
+  /// activity. Null when the account teaches more than one course and they
+  /// don't all record the same language, so the person picks one.
   Future<CoursePlanModel?> _soleQuest() async {
     final courses = client.taughtCourses;
+    if (courses.isEmpty) return null;
     final languages = courses
-        .map(_recordedLanguage)
-        .nonNulls
-        .map((language) => language.langCodeShort)
+        .map((course) => _recordedLanguage(course)?.langCodeShort)
         .toSet();
-    if (languages.length > 1) return null;
-
-    final course =
-        courses.firstWhereOrNull((c) => _recordedLanguage(c) != null) ??
-        courses.firstOrNull;
-    if (course == null) return null;
-    return courseProvider.getCourseByRoomId(course.id);
+    if (courses.length > 1 &&
+        (languages.length > 1 || languages.contains(null))) {
+      return null;
+    }
+    return _quest(courses.first);
   }
+
+  /// [course]'s content, or null when it didn't load in time.
+  Future<CoursePlanModel?> _quest(Room course) => courseProvider
+      .getCourseByRoomId(course.id)
+      // silent-ok: content slower than this counts as content that didn't
+      // load, and a page asks; a load that fails is reported by the course
+      // provider.
+      .timeout(questReadTimeout, onTimeout: () => null);
 
   static LanguageModel? _recordedLanguage(Room course) =>
       PLanguageStore.byLangCode(course.coursePlan?.l2 ?? '');

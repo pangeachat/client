@@ -77,10 +77,7 @@ class OnboardingController extends State<Onboarding> {
 
     final path = resumedOnboardingPath(client, _state);
     unawaited(
-      OnboardingClientExtension.saveMark(
-        'started',
-        client.markOnboardingStarted(),
-      ),
+      client.saveOnboardingMark('started', client.markOnboardingStarted()),
     );
 
     _step = ValueNotifier(path.last);
@@ -94,7 +91,7 @@ class OnboardingController extends State<Onboarding> {
   NavigationResult _finishAtEnd(NavigationResult result) {
     if (result is ReachedEndNavigationResult) {
       unawaited(
-        OnboardingClientExtension.saveMark(
+        _navigation.step.client.saveOnboardingMark(
           'finished',
           _navigation.step.client.markOnboardingFinished(),
         ),

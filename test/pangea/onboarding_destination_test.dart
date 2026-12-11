@@ -258,8 +258,10 @@ void main() {
       });
     }
 
-    testWidgets('an account that teaches a course stays on the set-up page, '
-        'which takes its answers from the course', (tester) async {
+    // What the set-up page then does for it is in
+    // create_pangea_account_page_test.dart.
+    testWidgets('an account that teaches a course and has set nothing up is '
+        'kept on the set-up page', (tester) async {
       matrix = FakeMatrix(Matrix(clients: [teacher], store: prefs));
       final router = routerFrom(
         '/registration',

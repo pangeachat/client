@@ -1,11 +1,17 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart' hide Profile;
 
+import 'package:fluffychat/features/course_plans/courses/course_plan_model.dart';
 import 'package:fluffychat/features/languages/language_service.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/user/user_constants.dart';
 import 'package:fluffychat/pangea/spaces/client_spaces_extension.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/onboarding/course_provider.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_client_extension.dart';
 import 'package:fluffychat/routes/onboarding/taught_course_answers.dart';
 import 'package:fluffychat/routes/onboarding/user_type_enum.dart';
@@ -55,12 +61,33 @@ void main() {
   Map<String, Object?>? progress() =>
       client.accountData[PangeaEventTypes.onboardingProgress]?.content;
 
-  TaughtCourseAnswers answersFrom(QuestsByRoom quests, SavedProfile saved) =>
-      TaughtCourseAnswers(
-        client: client,
-        courseProvider: quests,
-        accountUpdater: saved,
-      );
+  TaughtCourseAnswers answersFrom(
+    CourseProvider quests,
+    SavedProfile saved, {
+    Duration questReadTimeout = const Duration(seconds: 10),
+  }) => TaughtCourseAnswers(
+    client: client,
+    courseProvider: quests,
+    accountUpdater: saved,
+    questReadTimeout: questReadTimeout,
+  );
+
+  /// What reaches the error reporter while [body] runs.
+  Future<List<String>> reportsDuring(Future<void> Function() body) async {
+    final reports = <String>[];
+    final debugPrintBefore = debugPrint;
+    debugPrint = (message, {wrapWidth}) {
+      if (message?.startsWith('error message:') ?? false) {
+        reports.add(message!);
+      }
+    };
+    try {
+      await body();
+    } finally {
+      debugPrint = debugPrintBefore;
+    }
+    return reports;
+  }
 
   group('the courses an account teaches', () {
     test('are the joined courses it administers, latest activity first', () {
@@ -152,9 +179,19 @@ void main() {
       expect(saved.profile.userSettings.cefrLevel, LanguageLevelTypeEnum.c1);
     });
 
-    Future<void> expectAsked(QuestsByRoom quests) async {
+    Future<void> expectAsked(
+      CourseProvider quests, {
+      Duration questReadTimeout = const Duration(seconds: 10),
+    }) async {
       final saved = SavedProfile();
-      expect(await answersFrom(quests, saved).saveAll(), isFalse);
+      expect(
+        await answersFrom(
+          quests,
+          saved,
+          questReadTimeout: questReadTimeout,
+        ).saveAll(),
+        isFalse,
+      );
       expect(saved.writes, 0);
       expect(client.onboardingUnfinished, isTrue);
       expect(client.setsUpFromTaughtCourses, isFalse);
@@ -179,6 +216,62 @@ void main() {
     test('asks when the course\'s content does not load', () async {
       addCourse(client, id: '!c:x', l2: taught);
       await expectAsked(QuestsByRoom({}));
+    });
+
+    test('asks when another course records no language, since it may teach '
+        'another one', () async {
+      addCourse(client, id: '!a:x', l2: taught, active: DateTime(2026, 6));
+      addCourse(client, id: '!b:x', active: DateTime(2026, 1));
+      await expectAsked(
+        QuestsByRoom({
+          '!a:x': quest(teaches: taught),
+          '!b:x': quest(teaches: otherTaught),
+        }),
+      );
+    });
+
+    test('takes the one course even when it records no language', () async {
+      addCourse(client, id: '!c:x');
+      final saved = SavedProfile();
+      expect(
+        await answersFrom(
+          QuestsByRoom({'!c:x': quest(teaches: taught)}),
+          saved,
+        ).saveAll(),
+        isTrue,
+      );
+      expect(saved.profile.userSettings.targetLanguage, taught);
+    });
+
+    test('asks when the course\'s content is too slow to load', () async {
+      addCourse(client, id: '!c:x', l2: taught);
+      await expectAsked(
+        _NeverLoads(),
+        questReadTimeout: const Duration(milliseconds: 20),
+      );
+    });
+  });
+
+  group('saving an onboarding mark', () {
+    test('reports a failure', () async {
+      final reports = await reportsDuring(
+        () => client.saveOnboardingMark(
+          'started',
+          Future.error(Exception('server unreachable')),
+        ),
+      );
+      expect(reports, hasLength(1));
+    });
+
+    test('stops without a report once the account has logged out', () async {
+      client.accessToken = null;
+      final reports = await reportsDuring(
+        () => client.saveOnboardingMark(
+          'started',
+          Future.error(Exception('M_UNKNOWN_TOKEN')),
+        ),
+      );
+      expect(reports, isEmpty);
     });
   });
 
@@ -216,5 +309,59 @@ void main() {
         );
       },
     );
+
+    test('takes the level from an older course in the language when the '
+        'latest one\'s content does not load', () async {
+      addCourse(client, id: '!new:x', l2: taught, active: DateTime(2026, 6));
+      addCourse(client, id: '!old:x', l2: taught, active: DateTime(2026, 1));
+      final answers = answersFrom(
+        QuestsByRoom({
+          '!old:x': quest(teaches: taught, level: LanguageLevelTypeEnum.a2),
+        }),
+        SavedProfile(),
+      );
+      expect(
+        await answers.levelFor(PLanguageStore.byLangCode(taught)!),
+        LanguageLevelTypeEnum.a2,
+      );
+    });
+
+    test('takes the level of a course that records no language', () async {
+      addCourse(client, id: '!c:x');
+      final answers = answersFrom(
+        QuestsByRoom({
+          '!c:x': quest(teaches: taught, level: LanguageLevelTypeEnum.b1),
+        }),
+        SavedProfile(),
+      );
+      expect(
+        await answers.levelFor(PLanguageStore.byLangCode(taught)!),
+        LanguageLevelTypeEnum.b1,
+      );
+      expect(
+        await answers.levelFor(PLanguageStore.byLangCode(otherTaught)!),
+        isNull,
+      );
+    });
+
+    test('asks for the level when the content is too slow to load', () async {
+      addCourse(client, id: '!c:x', l2: taught);
+      final answers = answersFrom(
+        _NeverLoads(),
+        SavedProfile(),
+        questReadTimeout: const Duration(milliseconds: 20),
+      );
+      expect(
+        await answers.levelFor(PLanguageStore.byLangCode(taught)!),
+        isNull,
+      );
+    });
   });
+}
+
+/// Course content that never arrives, as from a server that doesn't answer.
+class _NeverLoads extends MockCourseProvider {
+  @override
+  Future<CoursePlanModel?> getCourseByRoomId(String roomId) =>
+      Completer<CoursePlanModel?>().future;
 }

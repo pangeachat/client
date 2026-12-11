@@ -65,14 +65,17 @@ extension OnboardingClientExtension on Client {
       savedUserSettings?.targetLanguage == null &&
       taughtCourses.isNotEmpty;
 
-  /// Saves an onboarding mark without holding the person up: a failed one is
-  /// reported, the start mark's run then finishes with its L2 as runs before
-  /// the marks did, and an unsaved finished mark resumes onboarding on the
-  /// next app open.
-  static Future<void> saveMark(String mark, Future<void> write) async {
+  /// Saves an onboarding mark of this account without holding the person up:
+  /// a failed one is reported, the start mark's run then finishes with its L2
+  /// as runs before the marks did, and an unsaved finished mark resumes
+  /// onboarding on the next app open.
+  Future<void> saveOnboardingMark(String mark, Future<void> write) async {
     try {
       await write;
     } catch (e, s) {
+      // silent-ok: a save cut off by logging out of this account has nothing
+      // left to save to (repos-and-error-handling.instructions.md).
+      if (!isLogged()) return;
       ErrorHandler.logError(e: e, s: s, data: {'mark': mark});
     }
   }
