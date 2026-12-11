@@ -1,14 +1,19 @@
 part of "pangea_room_extension.dart";
 
 extension EventsRoomExtension on Room {
+  /// Leaves the course, then stops sharing analytics with its teachers and
+  /// leaves its chats. The homeserver refuses a managed student's leave
+  /// (managed-accounts.instructions.md): that throws, having changed nothing.
   Future<void> leaveSpace() async {
     if (!isSpace) {
       debugPrint("room is not a space!");
       return;
     }
 
+    await leaveIgnoringUnknownRoom();
+
     // Leaving stops the sharing (course-analytics-access.instructions.md);
-    // a failure is reported and the leave still goes ahead.
+    // a failure is reported, and the student has left either way.
     try {
       await client.removeCourseTeachersFromAnalytics(this);
     } catch (e, s) {
@@ -29,12 +34,6 @@ extension EventsRoomExtension on Room {
       } catch (e, s) {
         ErrorHandler.logError(e: e, s: s, data: {'roomID': room.id});
       }
-    }
-
-    try {
-      await leave();
-    } catch (e, s) {
-      ErrorHandler.logError(e: e, s: s, data: {'roomID': id});
     }
   }
 
