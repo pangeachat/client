@@ -717,18 +717,17 @@ class _ChoiceTiles extends StatelessWidget {
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        // Flexible: in a rectangle of fixed height a long
-                        // translation shortens rather than overflows the tile.
+                        // One line on every screen: a second line would
+                        // push this tile's name out of line with the other
+                        // tiles', so a translation too long for it is cut.
                         if (choice.detail case final detail?)
-                          Flexible(
-                            child: Text(
-                              detail,
-                              textAlign: TextAlign.center,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: scheme.onPrimary,
-                              ),
+                          Text(
+                            detail,
+                            textAlign: TextAlign.center,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: scheme.onPrimary,
                             ),
                           ),
                       ],

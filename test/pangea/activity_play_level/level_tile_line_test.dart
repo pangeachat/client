@@ -12,7 +12,9 @@ void main() {
   testWidgets('each level tile says what the level is, and fits a phone', (
     tester,
   ) async {
-    tester.view.physicalSize = const Size(320, 140);
+    // The test font is about twice as wide as the app's, so this width
+    // stands for a narrow phone.
+    tester.view.physicalSize = const Size(480, 140);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
@@ -33,14 +35,21 @@ void main() {
     // A tile too small for its text would report an overflow here.
     expect(tester.takeException(), isNull);
     final l10n = L10n.of(tester.element(find.byType(PlayLevelChoices)));
+    final nameTops = <double>{};
     for (final level in PlayLevel.values) {
-      expect(
-        find.descendant(
-          of: find.widgetWithText(ElevatedButton, level.title(l10n)),
-          matching: find.text(level.tileLine(l10n)),
-        ),
-        findsOneWidget,
+      final tile = find.widgetWithText(ElevatedButton, level.title(l10n));
+      final line = find.descendant(
+        of: tile,
+        matching: find.text(level.tileLine(l10n)),
       );
+      expect(line, findsOneWidget);
+      // On one line, so the three names stay level with each other.
+      expect(
+        tester.getSize(line).height,
+        lessThan(2 * tester.widget<Text>(line).style!.fontSize!),
+      );
+      nameTops.add(tester.getTopLeft(find.text(level.title(l10n))).dy);
     }
+    expect(nameTops, hasLength(1));
   });
 }
