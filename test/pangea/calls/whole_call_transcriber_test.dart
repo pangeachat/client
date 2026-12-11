@@ -1206,24 +1206,44 @@ void main() {
       },
     );
 
-    Future<bool> played(List<MatrixEvent> related) => callPlayedAsActivity(
-      fetch:
-          ({
-            required String roomId,
-            required String eventId,
-            required String relType,
-            String? from,
-          }) async {
-            expect(eventId, _callKey);
-            expect(relType, 'm.reference');
-            return (chunk: related, nextBatch: null);
-          },
-      roomId: '!dm:server',
-      callKey: _callKey,
-    );
+    // [pages] in the order the server hands them out; a page's next batch
+    // is the index of the one after it.
+    Future<bool> playedPaged(List<List<MatrixEvent>> pages) =>
+        callPlayedAsActivity(
+          fetch:
+              ({
+                required String roomId,
+                required String eventId,
+                required String relType,
+                String? from,
+              }) async {
+                expect(eventId, _callKey);
+                expect(relType, 'm.reference');
+                final index = from == null ? 0 : int.parse(from);
+                return (
+                  chunk: pages[index],
+                  nextBatch: index + 1 < pages.length ? '${index + 1}' : null,
+                );
+              },
+          roomId: '!dm:server',
+          callKey: _callKey,
+        );
+
+    Future<bool> played(List<MatrixEvent> related) => playedPaged([related]);
 
     test('a call whose ring names an activity session is one', () async {
       expect(await played([ring(activityRoomId: '!session:server')]), isTrue);
+    });
+
+    test('a ring on a later page is found', () async {
+      // The server pages newest first, and the ring is the oldest relation.
+      expect(
+        await playedPaged([
+          [ring()],
+          [ring(activityRoomId: '!session:server')],
+        ]),
+        isTrue,
+      );
     });
 
     test('an ordinary call is not', () async {

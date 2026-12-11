@@ -25,21 +25,39 @@ import 'package:fluffychat/routes/chat/calls/call_transcript_sink.dart'
 /// a path that knows only the room and the key (the backfill run when a merged
 /// recording arrives). The key is the caller's membership, and the call's ring
 /// relates to it and names the activity session when there is one.
+///
+/// Pages through the relations, within the readers' own ceilings, because
+/// the server answers newest first and the ring is the oldest. A walk that
+/// hits a ceiling before the relations run out throws rather than answer
+/// "ordinary": guessing that would transcribe an activity call with the L1
+/// allowed, the very transcript this check exists to prevent.
 Future<bool> callPlayedAsActivity({
   required RelationsFetcher fetch,
   required String roomId,
   required String callKey,
 }) async {
-  final related = await fetch(
-    roomId: roomId,
-    eventId: callKey,
-    relType: 'm.reference',
-  );
-  return related.chunk.any(
-    (event) =>
-        event.type == PangeaEventTypes.callNotification &&
-        CallNotification.activityRoomIdOf(event.content) != null,
-  );
+  String? from;
+  var seen = 0;
+  for (var page = 0; page < kMaxRelationPages; page++) {
+    final related = await fetch(
+      roomId: roomId,
+      eventId: callKey,
+      relType: 'm.reference',
+      from: from,
+    );
+    if (related.chunk.any(
+      (event) =>
+          event.type == PangeaEventTypes.callNotification &&
+          CallNotification.activityRoomIdOf(event.content) != null,
+    )) {
+      return true;
+    }
+    from = related.nextBatch;
+    if (from == null) return false;
+    seen += related.chunk.length;
+    if (seen >= kMaxRelationEvents) break;
+  }
+  throw StateError('The call\'s relations ran past the read limit');
 }
 
 /// The set of recordings a call's audio manifest names, and whether a genuine
