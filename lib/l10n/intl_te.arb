@@ -1306,7 +1306,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-12-11 10:56:37.420512",
+    "@@last_modified": "2026-12-11 16:29:02.446711",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -11034,5 +11034,8 @@
     "protectedRefusedSetBy": "{refusal} {teacher} ద్వారా సెట్ చేయబడింది.",
     "signedInAs": "{account}గా సైన్ ఇన్ చేసారు",
     "notYou": "మీరు కాదా?",
-    "userRole": "పాత్ర"
+    "userRole": "పాత్ర",
+    "playLevelEasyTileLine": "పూర్తి సహాయం",
+    "playLevelMediumTileLine": "పద సహాయం",
+    "playLevelHardTileLine": "వాయిస్ కాల్"
 }

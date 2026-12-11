@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:32.870897",
+    "@@last_modified": "2026-12-11 16:28:55.947778",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -11029,5 +11029,8 @@
     "protectedRefusedSetBy": "{refusal} Fiksita de {teacher}.",
     "signedInAs": "Ensalutinta kiel {account}",
     "notYou": "Ĉu ne vi?",
-    "userRole": "Rolo"
+    "userRole": "Rolo",
+    "playLevelEasyTileLine": "Plena helpo",
+    "playLevelMediumTileLine": "Vorta helpo",
+    "playLevelHardTileLine": "Voĉvoko"
 }

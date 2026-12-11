@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-11 10:56:34.944445",
+    "@@last_modified": "2026-12-11 16:28:58.838265",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} {teacher} тарабынан коюлган.",
     "signedInAs": "{account} катары кирдиңиз",
     "notYou": "Сиз эмеспи?",
-    "userRole": "Роль"
+    "userRole": "Роль",
+    "playLevelEasyTileLine": "Толук жардам",
+    "playLevelMediumTileLine": "Сөз жардамы",
+    "playLevelHardTileLine": "Үн чалуу"
 }

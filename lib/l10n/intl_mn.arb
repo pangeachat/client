@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-11 10:56:35.669735",
+    "@@last_modified": "2026-12-11 16:28:59.490029",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} {teacher} тохируулсан.",
     "signedInAs": "{account} нэрээр нэвтэрсэн",
     "notYou": "Та биш үү?",
-    "userRole": "Үүрэг"
+    "userRole": "Үүрэг",
+    "playLevelEasyTileLine": "Бүрэн тусламж",
+    "playLevelMediumTileLine": "Үгийн тусламж",
+    "playLevelHardTileLine": "Дуут дуудлага"
 }

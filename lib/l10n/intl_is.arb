@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-11 10:56:34.464749",
+    "@@last_modified": "2026-12-11 16:28:58.019601",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Stillt af {teacher}.",
     "signedInAs": "Skráð(ur) inn sem {account}",
     "notYou": "Ekki þú?",
-    "userRole": "Hlutverk"
+    "userRole": "Hlutverk",
+    "playLevelEasyTileLine": "Full hjálp",
+    "playLevelMediumTileLine": "Orðahjálp",
+    "playLevelHardTileLine": "Raddhringing"
 }

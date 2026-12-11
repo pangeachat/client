@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-11 10:56:35.946231",
+    "@@last_modified": "2026-12-11 16:29:00.375652",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Angitt av {teacher}.",
     "signedInAs": "Logget inn som {account}",
     "notYou": "Ikke deg?",
-    "userRole": "Rolle"
+    "userRole": "Rolle",
+    "playLevelEasyTileLine": "Full hjelp",
+    "playLevelMediumTileLine": "Ord-hjelp",
+    "playLevelHardTileLine": "Taleanrop"
 }

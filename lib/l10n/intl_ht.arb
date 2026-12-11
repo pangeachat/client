@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-11 10:56:33.894180",
+    "@@last_modified": "2026-12-11 16:28:57.507477",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Mete pa {teacher}.",
     "signedInAs": "Ou konekte kòm {account}",
     "notYou": "Se pa ou?",
-    "userRole": "Wòl"
+    "userRole": "Wòl",
+    "playLevelEasyTileLine": "Èd konplè",
+    "playLevelMediumTileLine": "Èd pou mo",
+    "playLevelHardTileLine": "Apèl vwa"
 }

@@ -2897,7 +2897,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-11 10:56:32.329918",
+    "@@last_modified": "2026-12-11 16:28:55.304843",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9699,5 +9699,8 @@
     "protectedRefusedSetBy": "{refusal} {teacher} གྱིས་བཀོད་སྒྲིག་བྱས་པ་རེད།",
     "signedInAs": "{account}་ཡིས་ནང་བསྐྱོད་བྱས་ཡོད།",
     "notYou": "ཁྱེད་རང་མིན་ནམ།",
-    "userRole": "བེད་སྤྱོད་པའི་ནུས་པ།"
+    "userRole": "བེད་སྤྱོད་པའི་ནུས་པ།",
+    "playLevelEasyTileLine": "རོགས་པ་ཆ་ཚང་།",
+    "playLevelMediumTileLine": "ཚིག་རོགས།",
+    "playLevelHardTileLine": "སྐད་བརྡ་ཁ་པར།"
 }

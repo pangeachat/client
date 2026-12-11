@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-11 10:56:32.638037",
+    "@@last_modified": "2026-12-11 16:28:56.086449",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Stabilitu da {teacher}.",
     "signedInAs": "Cunnessu cum'è {account}",
     "notYou": "Ùn sì micca tù?",
-    "userRole": "Rolu"
+    "userRole": "Rolu",
+    "playLevelEasyTileLine": "Aiutu cumpletu",
+    "playLevelMediumTileLine": "Aiutu di parolle",
+    "playLevelHardTileLine": "Chjama vucale"
 }

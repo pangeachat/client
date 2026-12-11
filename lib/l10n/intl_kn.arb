@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-11 10:56:34.963869",
+    "@@last_modified": "2026-12-11 16:28:58.497999",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} ಅನ್ನು {teacher} ಹೊಂದಿಸಿದ್ದಾರೆ.",
     "signedInAs": "{account} ಆಗಿ ಸೈನ್ ಇನ್ ಮಾಡಲಾಗಿದೆ",
     "notYou": "ನೀವು ಅಲ್ಲವೇ?",
-    "userRole": "ಪಾತ್ರ"
+    "userRole": "ಪಾತ್ರ",
+    "playLevelEasyTileLine": "ಪೂರ್ಣ ಸಹಾಯ",
+    "playLevelMediumTileLine": "ಪದ ಸಹಾಯ",
+    "playLevelHardTileLine": "ಧ್ವನಿ ಕರೆ"
 }

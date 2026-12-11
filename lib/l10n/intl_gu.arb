@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-11 10:56:33.780250",
+    "@@last_modified": "2026-12-11 16:28:57.310131",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} {teacher} દ્વારા સેટ કરાયેલ.",
     "signedInAs": "{account} તરીકે સાઇન ઇન કર્યું છે",
     "notYou": "તમે નથી?",
-    "userRole": "ભૂમિકા"
+    "userRole": "ભૂમિકા",
+    "playLevelEasyTileLine": "સંપૂર્ણ મદદ",
+    "playLevelMediumTileLine": "શબ્દ મદદ",
+    "playLevelHardTileLine": "વૉઇસ કૉલ"
 }

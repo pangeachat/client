@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:33.871926",
+    "@@last_modified": "2026-12-11 16:28:57.280344",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10998,5 +10998,8 @@
     "protectedRefusedSetBy": "{refusal} נקבע על ידי {teacher}.",
     "signedInAs": "מחובר בתור {account}",
     "notYou": "זה לא אתה?",
-    "userRole": "תפקיד"
+    "userRole": "תפקיד",
+    "playLevelEasyTileLine": "עזרה מלאה",
+    "playLevelMediumTileLine": "עזרה במילים",
+    "playLevelHardTileLine": "שיחת קול"
 }

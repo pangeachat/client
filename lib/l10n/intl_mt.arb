@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-11 10:56:35.781572",
+    "@@last_modified": "2026-12-11 16:29:00.115911",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Issettjat minn {teacher}.",
     "signedInAs": "Illoggjat bħala {account}",
     "notYou": "Mhux int?",
-    "userRole": "Rwol"
+    "userRole": "Rwol",
+    "playLevelEasyTileLine": "Għajnuna sħiħa",
+    "playLevelMediumTileLine": "Għajnuna bil-kliem",
+    "playLevelHardTileLine": "Sejħa bil-vuċi"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:36.616119",
+    "@@last_modified": "2026-12-11 16:29:00.815863",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10087,5 +10087,8 @@
     "protectedRefusedSetBy": "{refusal} Ingesteld door {teacher}.",
     "signedInAs": "Aangemeld als {account}",
     "notYou": "Niet jij?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "playLevelEasyTileLine": "Volledige hulp",
+    "playLevelMediumTileLine": "Woordhulp",
+    "playLevelHardTileLine": "Spraakoproep"
 }

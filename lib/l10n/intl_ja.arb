@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-11 10:56:34.369067",
+    "@@last_modified": "2026-12-11 16:28:58.161040",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10853,5 +10853,8 @@
     "protectedRefusedSetBy": "{refusal} {teacher}によって設定されました。",
     "signedInAs": "{account}としてサインイン",
     "notYou": "あなたではありませんか？",
-    "userRole": "役割"
+    "userRole": "役割",
+    "playLevelEasyTileLine": "完全なヘルプ",
+    "playLevelMediumTileLine": "単語のヘルプ",
+    "playLevelHardTileLine": "音声通話"
 }

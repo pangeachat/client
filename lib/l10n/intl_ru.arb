@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-10 15:05:45.070274",
+    "@@last_modified": "2026-12-11 16:29:01.503171",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11058,5 +11058,8 @@
     "courseCanDoListNotSaved": "Ваш курс создан, но список {canDo} не сохранен. Проверьте подключение и повторите попытку.",
     "protectedRefusedSetBy": "{refusal} Установлено {teacher}.",
     "signedInAs": "Вы вошли как {account}",
-    "notYou": "Это не вы?"
+    "notYou": "Это не вы?",
+    "playLevelEasyTileLine": "Полная помощь",
+    "playLevelMediumTileLine": "Помощь со словами",
+    "playLevelHardTileLine": "Голосовой вызов"
 }

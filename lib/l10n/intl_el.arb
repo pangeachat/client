@@ -3378,7 +3378,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-11 10:56:32.951521",
+    "@@last_modified": "2026-12-11 16:28:55.901306",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -10959,5 +10959,8 @@
     "protectedRefusedSetBy": "{refusal} Ορίστηκε από {teacher}.",
     "signedInAs": "Συνδεδεμένος ως {account}",
     "notYou": "Δεν είστε εσείς;",
-    "userRole": "Ρόλος"
+    "userRole": "Ρόλος",
+    "playLevelEasyTileLine": "Πλήρης βοήθεια",
+    "playLevelMediumTileLine": "Βοήθεια λέξεων",
+    "playLevelHardTileLine": "Φωνητική κλήση"
 }

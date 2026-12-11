@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-11 10:56:32.719683",
+    "@@last_modified": "2026-12-11 16:28:56.139363",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Wedi'i osod gan {teacher}.",
     "signedInAs": "Wedi mewngofnodi fel {account}",
     "notYou": "Nid chi?",
-    "userRole": "Rôl"
+    "userRole": "Rôl",
+    "playLevelEasyTileLine": "Cymorth llawn",
+    "playLevelMediumTileLine": "Cymorth geiriau",
+    "playLevelHardTileLine": "Galwad llais"
 }

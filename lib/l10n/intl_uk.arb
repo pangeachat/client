@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-11 10:56:37.810473",
+    "@@last_modified": "2026-12-11 16:29:02.791471",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10087,5 +10087,8 @@
     "protectedRefusedSetBy": "{refusal} Встановлено {teacher}.",
     "signedInAs": "Ви ввійшли як {account}",
     "notYou": "Не ви?",
-    "userRole": "Роль"
+    "userRole": "Роль",
+    "playLevelEasyTileLine": "Повна допомога",
+    "playLevelMediumTileLine": "Допомога зі словами",
+    "playLevelHardTileLine": "Голосовий дзвінок"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-11 10:56:37.642095",
+    "@@last_modified": "2026-12-11 16:29:02.655609",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Imewekwa na {teacher}.",
     "signedInAs": "Umeingia kama {account}",
     "notYou": "Si wewe?",
-    "userRole": "Jukumu"
+    "userRole": "Jukumu",
+    "playLevelEasyTileLine": "Usaidizi kamili",
+    "playLevelMediumTileLine": "Usaidizi wa maneno",
+    "playLevelHardTileLine": "Simu ya sauti"
 }

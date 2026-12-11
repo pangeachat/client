@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-11 10:56:33.181217",
+    "@@last_modified": "2026-12-11 16:28:56.674185",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10084,5 +10084,8 @@
     "protectedRefusedSetBy": "{refusal} määranud {teacher}.",
     "signedInAs": "Sisse logitud kui {account}",
     "notYou": "Kas see pole sina?",
-    "userRole": "Roll"
+    "userRole": "Roll",
+    "playLevelEasyTileLine": "Täielik abi",
+    "playLevelMediumTileLine": "Sõnaabi",
+    "playLevelHardTileLine": "Kõne"
 }

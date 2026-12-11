@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-11 10:56:35.758310",
+    "@@last_modified": "2026-12-11 16:28:59.763026",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Ditetapkan oleh {teacher}.",
     "signedInAs": "Log masuk sebagai {account}",
     "notYou": "Bukan anda?",
-    "userRole": "Peranan"
+    "userRole": "Peranan",
+    "playLevelEasyTileLine": "Bantuan penuh",
+    "playLevelMediumTileLine": "Bantuan perkataan",
+    "playLevelHardTileLine": "Panggilan suara"
 }

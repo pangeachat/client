@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-11 10:56:37.669805",
+    "@@last_modified": "2026-12-11 16:29:02.549012",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Аз ҷониби {teacher} муқаррар шудааст.",
     "signedInAs": "Ҳамчун {account} ворид шудед",
     "notYou": "Шумо нестед?",
-    "userRole": "Нақш"
+    "userRole": "Нақш",
+    "playLevelEasyTileLine": "Кӯмаки пурра",
+    "playLevelMediumTileLine": "Кӯмаки калима",
+    "playLevelHardTileLine": "Занги овозӣ"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-11 10:56:38.112839",
+    "@@last_modified": "2026-12-11 16:29:03.660624",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10087,5 +10087,8 @@
     "protectedRefusedSetBy": "{refusal} 由 {teacher} 设置。",
     "signedInAs": "已登录为 {account}",
     "notYou": "不是你？",
-    "userRole": "角色"
+    "userRole": "角色",
+    "playLevelEasyTileLine": "完整帮助",
+    "playLevelMediumTileLine": "单词帮助",
+    "playLevelHardTileLine": "语音通话"
 }

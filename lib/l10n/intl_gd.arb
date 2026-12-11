@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-11 10:56:33.456632",
+    "@@last_modified": "2026-12-11 16:28:57.055340",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Suidhichte le {teacher}.",
     "signedInAs": "Clàraichte a-steach mar {account}",
     "notYou": "Chan e thusa?",
-    "userRole": "Dreuchd"
+    "userRole": "Dreuchd",
+    "playLevelEasyTileLine": "Làn-chuideachadh",
+    "playLevelMediumTileLine": "Cuideachadh le faclan",
+    "playLevelHardTileLine": "Gairm-ghuth"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:34.382756",
+    "@@last_modified": "2026-12-11 16:28:57.812714",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10160,5 +10160,8 @@
     "protectedRefusedSetBy": "{refusal} Ditetapkan oleh {teacher}.",
     "signedInAs": "Masuk sebagai {account}",
     "notYou": "Bukan Anda?",
-    "userRole": "Peran"
+    "userRole": "Peran",
+    "playLevelEasyTileLine": "Bantuan penuh",
+    "playLevelMediumTileLine": "Bantuan kata",
+    "playLevelHardTileLine": "Panggilan suara"
 }

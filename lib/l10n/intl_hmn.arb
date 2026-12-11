@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-11 10:56:33.931797",
+    "@@last_modified": "2026-12-11 16:28:57.440344",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Teem los ntawm {teacher}.",
     "signedInAs": "Sau npe nkag ua {account}",
     "notYou": "Tsis yog koj?",
-    "userRole": "Lub Luag Haujlwm"
+    "userRole": "Lub Luag Haujlwm",
+    "playLevelEasyTileLine": "Pab tag nrho",
+    "playLevelMediumTileLine": "Pab lus",
+    "playLevelHardTileLine": "Hu suab"
 }

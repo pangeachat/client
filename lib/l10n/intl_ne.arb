@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-11 10:56:36.233712",
+    "@@last_modified": "2026-12-11 16:29:00.289391",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} {teacher} द्वारा सेट गरियो।",
     "signedInAs": "{account} को रूपमा साइन इन गरियो",
     "notYou": "तपाईं होइन?",
-    "userRole": "भूमिका"
+    "userRole": "भूमिका",
+    "playLevelEasyTileLine": "पूर्ण मद्दत",
+    "playLevelMediumTileLine": "शब्द मद्दत",
+    "playLevelHardTileLine": "भ्वाइस कल"
 }

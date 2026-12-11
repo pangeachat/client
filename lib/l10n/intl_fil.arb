@@ -2062,7 +2062,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-11 10:56:33.165999",
+    "@@last_modified": "2026-12-11 16:28:56.711295",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10944,5 +10944,8 @@
     "protectedRefusedSetBy": "{refusal} Itinakda ni {teacher}.",
     "signedInAs": "Naka-sign in bilang {account}",
     "notYou": "Hindi ikaw?",
-    "userRole": "Tungkulin"
+    "userRole": "Tungkulin",
+    "playLevelEasyTileLine": "Buong tulong",
+    "playLevelMediumTileLine": "Tulong sa salita",
+    "playLevelHardTileLine": "Tawag sa boses"
 }

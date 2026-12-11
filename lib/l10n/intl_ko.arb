@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:34.866263",
+    "@@last_modified": "2026-12-11 16:28:58.814722",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10280,5 +10280,8 @@
     "protectedRefusedSetBy": "{refusal} {teacher}님이 설정했습니다.",
     "signedInAs": "{account}으로 로그인됨",
     "notYou": "본인이 아니신가요?",
-    "userRole": "역할"
+    "userRole": "역할",
+    "playLevelEasyTileLine": "전체 도움말",
+    "playLevelMediumTileLine": "단어 도움말",
+    "playLevelHardTileLine": "음성 통화"
 }

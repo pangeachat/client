@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-11 10:56:35.408005",
+    "@@last_modified": "2026-12-11 16:28:59.696611",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Поставено од {teacher}.",
     "signedInAs": "Најавен како {account}",
     "notYou": "Не сте вие?",
-    "userRole": "Улога"
+    "userRole": "Улога",
+    "playLevelEasyTileLine": "Целосна помош",
+    "playLevelMediumTileLine": "Помош за зборови",
+    "playLevelHardTileLine": "Гласовен повик"
 }

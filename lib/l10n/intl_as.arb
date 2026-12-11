@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-11 10:56:32.085170",
+    "@@last_modified": "2026-12-11 16:28:55.239052",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} {teacher} ৰ দ্বাৰা ছেট কৰা হৈছে।",
     "signedInAs": "{account} হিচাপে ছাইন ইন কৰা হৈছে",
     "notYou": "আপুনি নহয় নেকি?",
-    "userRole": "ভূমিকা"
+    "userRole": "ভূমিকা",
+    "playLevelEasyTileLine": "সম্পূৰ্ণ সহায়",
+    "playLevelMediumTileLine": "শব্দ সহায়",
+    "playLevelHardTileLine": "ভইচ কল"
 }

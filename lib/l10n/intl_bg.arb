@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-11 10:56:32.395147",
+    "@@last_modified": "2026-12-11 16:28:55.277233",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Зададено от {teacher}.",
     "signedInAs": "Влязъл като {account}",
     "notYou": "Не сте вие?",
-    "userRole": "Роля"
+    "userRole": "Роля",
+    "playLevelEasyTileLine": "Пълна помощ",
+    "playLevelMediumTileLine": "Помощ с думи",
+    "playLevelHardTileLine": "Гласово повикване"
 }

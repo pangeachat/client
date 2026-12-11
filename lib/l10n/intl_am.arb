@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-11 10:56:32.075567",
+    "@@last_modified": "2026-12-11 16:28:55.291418",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} በ{teacher} ተቀናብሯል።",
     "signedInAs": "በ{account} ገብተዋል",
     "notYou": "እርስዎ አይደሉም?",
-    "userRole": "ሚና"
+    "userRole": "ሚና",
+    "playLevelEasyTileLine": "ሙሉ እገዛ",
+    "playLevelMediumTileLine": "የቃል እገዛ",
+    "playLevelHardTileLine": "የድምጽ ጥሪ"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-11 10:56:35.211545",
+    "@@last_modified": "2026-12-11 16:28:59.030570",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} ຕັ້ງຄ່າໂດຍ {teacher}.",
     "signedInAs": "ເຂົ້າສູ່ລະບົບໃນນາມ {account}",
     "notYou": "ບໍ່ແມ່ນເຈົ້າບໍ?",
-    "userRole": "ບົດບາດ"
+    "userRole": "ບົດບາດ",
+    "playLevelEasyTileLine": "ຊ່ວຍເຫຼືອເຕັມທີ່",
+    "playLevelMediumTileLine": "ຊ່ວຍເຫຼືອຄຳສັບ",
+    "playLevelHardTileLine": "ໂທດ້ວຍສຽງ"
 }

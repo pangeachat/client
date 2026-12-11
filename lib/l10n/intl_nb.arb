@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:35.973310",
+    "@@last_modified": "2026-12-11 16:29:00.225993",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10144,5 +10144,8 @@
     "protectedRefusedSetBy": "{refusal} Angitt av {teacher}.",
     "signedInAs": "Logget inn som {account}",
     "notYou": "Ikke deg?",
-    "userRole": "Rolle"
+    "userRole": "Rolle",
+    "playLevelEasyTileLine": "Full hjelp",
+    "playLevelMediumTileLine": "Ord-hjelp",
+    "playLevelHardTileLine": "Taleanrop"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-11 10:56:35.186343",
+    "@@last_modified": "2026-12-11 16:28:58.808146",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Positum ab {teacher}.",
     "signedInAs": "Inscriptus ut {account}",
     "notYou": "Nonne tu?",
-    "userRole": "Munus"
+    "userRole": "Munus",
+    "playLevelEasyTileLine": "Auxilium plenum",
+    "playLevelMediumTileLine": "Auxilium verbi",
+    "playLevelHardTileLine": "Vocis appellatio"
 }

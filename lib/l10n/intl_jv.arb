@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-11 10:56:34.771328",
+    "@@last_modified": "2026-12-11 16:28:58.270829",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Disetel dening {teacher}.",
     "signedInAs": "Mlebu minangka {account}",
     "notYou": "Dudu kowe?",
-    "userRole": "Peran"
+    "userRole": "Peran",
+    "playLevelEasyTileLine": "Bantuan lengkap",
+    "playLevelMediumTileLine": "Bantuan tembung",
+    "playLevelHardTileLine": "Telpon swara"
 }

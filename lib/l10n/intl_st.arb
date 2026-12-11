@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-11 10:56:37.099314",
+    "@@last_modified": "2026-12-11 16:29:02.201859",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} E behiloe ke {teacher}.",
     "signedInAs": "U kene ka lebitso la {account}",
     "notYou": "Hase uena?",
-    "userRole": "Karolo"
+    "userRole": "Karolo",
+    "playLevelEasyTileLine": "Thuso e felletseng",
+    "playLevelMediumTileLine": "Thuso ea mantsoe",
+    "playLevelHardTileLine": "Mohala oa lentsoe"
 }

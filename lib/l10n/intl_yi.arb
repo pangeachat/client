@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-11 10:56:38.004118",
+    "@@last_modified": "2026-12-11 16:29:03.308955",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} באַשטימט דורך {teacher}.",
     "signedInAs": "איינגעשריבן אלס {account}",
     "notYou": "נישט איר?",
-    "userRole": "ראָלע"
+    "userRole": "ראָלע",
+    "playLevelEasyTileLine": "גאַנצע הילף",
+    "playLevelMediumTileLine": "וואָרט הילף",
+    "playLevelHardTileLine": "קול רוף"
 }

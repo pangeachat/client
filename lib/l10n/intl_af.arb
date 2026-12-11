@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-11 10:56:32.406450",
+    "@@last_modified": "2026-12-11 16:28:55.189186",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Gestel deur {teacher}.",
     "signedInAs": "Aangemeld as {account}",
     "notYou": "Nie jy nie?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "playLevelEasyTileLine": "Volledige hulp",
+    "playLevelMediumTileLine": "Woordhulp",
+    "playLevelHardTileLine": "Stemoproep"
 }

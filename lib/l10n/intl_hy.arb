@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-11 10:56:34.129499",
+    "@@last_modified": "2026-12-11 16:28:57.891191",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Սահմանվել է {teacher}-ի կողմից:",
     "signedInAs": "Մուտք եք գործել որպես {account}",
     "notYou": "Դուք չե՞ք",
-    "userRole": "Դեր"
+    "userRole": "Դեր",
+    "playLevelEasyTileLine": "Լիարժեք օգնություն",
+    "playLevelMediumTileLine": "Բառի օգնություն",
+    "playLevelHardTileLine": "Ձայնային զանգ"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:36.585469",
+    "@@last_modified": "2026-12-11 16:29:01.113798",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10816,5 +10816,8 @@
     "protectedRefusedSetBy": "{refusal} Stabilit de {teacher}.",
     "signedInAs": "Conectat ca {account}",
     "notYou": "Nu ești tu?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "playLevelEasyTileLine": "Ajutor complet",
+    "playLevelMediumTileLine": "Ajutor pentru cuvinte",
+    "playLevelHardTileLine": "Apel vocal"
 }

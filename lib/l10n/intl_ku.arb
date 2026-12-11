@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-11 10:56:34.863641",
+    "@@last_modified": "2026-12-11 16:28:58.844311",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} دانراوە لەلایەن {teacher}.",
     "signedInAs": "وەک {account} چوویتە ژوورەوە",
     "notYou": "تۆ نیت؟",
-    "userRole": "ڕۆڵ"
+    "userRole": "ڕۆڵ",
+    "playLevelEasyTileLine": "یارمەتی تەواو",
+    "playLevelMediumTileLine": "یارمەتی وشە",
+    "playLevelHardTileLine": "پەیوەندی دەنگی"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-11 10:56:33.371633",
+    "@@last_modified": "2026-12-11 16:28:56.899219",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10439,5 +10439,8 @@
     "protectedRefusedSetBy": "{refusal} Défini par {teacher}.",
     "signedInAs": "Connecté en tant que {account}",
     "notYou": "Ce n'est pas vous ?",
-    "userRole": "Rôle"
+    "userRole": "Rôle",
+    "playLevelEasyTileLine": "Aide complète",
+    "playLevelMediumTileLine": "Aide par mot",
+    "playLevelHardTileLine": "Appel vocal"
 }

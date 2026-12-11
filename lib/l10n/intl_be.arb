@@ -3517,7 +3517,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-11 10:56:32.107130",
+    "@@last_modified": "2026-12-11 16:28:55.108031",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10101,5 +10101,8 @@
     "protectedRefusedSetBy": "{refusal} Устаноўлена {teacher}.",
     "signedInAs": "Вы ўвайшлі як {account}",
     "notYou": "Гэта не вы?",
-    "userRole": "Роля"
+    "userRole": "Роля",
+    "playLevelEasyTileLine": "Поўная дапамога",
+    "playLevelMediumTileLine": "Дапамога словам",
+    "playLevelHardTileLine": "Галасавы выклік"
 }

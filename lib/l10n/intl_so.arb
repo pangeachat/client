@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-11 10:56:37.146574",
+    "@@last_modified": "2026-12-11 16:29:01.782948",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Waxaa dejiyay {teacher}.",
     "signedInAs": "Waxaa lagu soo galay {account}",
     "notYou": "Ma adiga maaha?",
-    "userRole": "Doorka"
+    "userRole": "Doorka",
+    "playLevelEasyTileLine": "Caawinaad buuxda",
+    "playLevelMediumTileLine": "Caawinaad eray",
+    "playLevelHardTileLine": "Wicitaan cod ah"
 }

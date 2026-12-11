@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:36.543154",
+    "@@last_modified": "2026-12-11 16:29:00.847708",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -10087,5 +10087,8 @@
     "protectedRefusedSetBy": "{refusal} Definido por {teacher}.",
     "signedInAs": "Conectado(a) como {account}",
     "notYou": "Não é você?",
-    "userRole": "Função"
+    "userRole": "Função",
+    "playLevelEasyTileLine": "Ajuda completa",
+    "playLevelMediumTileLine": "Ajuda de palavras",
+    "playLevelHardTileLine": "Chamada de voz"
 }

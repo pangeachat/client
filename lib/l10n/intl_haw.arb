@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-11 10:56:33.649772",
+    "@@last_modified": "2026-12-11 16:28:57.372276",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Hoʻonohonoho ʻia e {teacher}.",
     "signedInAs": "Ua ʻeʻe ʻia ma ke ʻano he {account}",
     "notYou": "ʻAʻole ʻo ʻoe?",
-    "userRole": "Kuleana"
+    "userRole": "Kuleana",
+    "playLevelEasyTileLine": "Kōkua piha",
+    "playLevelMediumTileLine": "Kōkua huaʻōlelo",
+    "playLevelHardTileLine": "Kāhea leo"
 }

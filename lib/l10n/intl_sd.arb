@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-11 10:56:36.671808",
+    "@@last_modified": "2026-12-11 16:29:01.452800",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} {teacher} پاران مقرر ڪيو ويو.",
     "signedInAs": "{account} جي طور سائن اِن ٿيل",
     "notYou": "اوھين نه آھيو ڇا؟",
-    "userRole": "ڪردار"
+    "userRole": "ڪردار",
+    "playLevelEasyTileLine": "پوري مدد",
+    "playLevelMediumTileLine": "لفظ جي مدد",
+    "playLevelHardTileLine": "وائس ڪال"
 }

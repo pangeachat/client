@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:32.533615",
+    "@@last_modified": "2026-12-11 16:28:55.926962",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10214,5 +10214,8 @@
     "protectedRefusedSetBy": "{refusal} Establert per {teacher}.",
     "signedInAs": "Sessió iniciada com a {account}",
     "notYou": "No ets tu?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "playLevelEasyTileLine": "Ajuda completa",
+    "playLevelMediumTileLine": "Ajuda amb paraules",
+    "playLevelHardTileLine": "Trucada de veu"
 }

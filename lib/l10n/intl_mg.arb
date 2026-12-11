@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-11 10:56:35.452990",
+    "@@last_modified": "2026-12-11 16:28:59.447902",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Napetraky ny {teacher}.",
     "signedInAs": "Tafiditra amin'ny anaran'i {account}",
     "notYou": "Tsy ianao?",
-    "userRole": "Anjara asa"
+    "userRole": "Anjara asa",
+    "playLevelEasyTileLine": "Fanampiana feno",
+    "playLevelMediumTileLine": "Fanampiana teny",
+    "playLevelHardTileLine": "Antso an-peo"
 }

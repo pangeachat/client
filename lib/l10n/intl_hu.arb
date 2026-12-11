@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-11 10:56:34.096691",
+    "@@last_modified": "2026-12-11 16:28:57.731507",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10190,5 +10190,8 @@
     "protectedRefusedSetBy": "{refusal} Beállította: {teacher}.",
     "signedInAs": "Bejelentkezve mint {account}",
     "notYou": "Nem te vagy?",
-    "userRole": "Szerepkör"
+    "userRole": "Szerepkör",
+    "playLevelEasyTileLine": "Teljes segítség",
+    "playLevelMediumTileLine": "Szósegítség",
+    "playLevelHardTileLine": "Hanghívás"
 }

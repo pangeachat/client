@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-11 10:56:36.443161",
+    "@@last_modified": "2026-12-11 16:29:00.787638",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10172,5 +10172,8 @@
     "protectedRefusedSetBy": "{refusal} Ustawione przez {teacher}.",
     "signedInAs": "Zalogowano jako {account}",
     "notYou": "To nie Ty?",
-    "userRole": "Rola"
+    "userRole": "Rola",
+    "playLevelEasyTileLine": "Pełna pomoc",
+    "playLevelMediumTileLine": "Pomoc słowna",
+    "playLevelHardTileLine": "Rozmowa głosowa"
 }

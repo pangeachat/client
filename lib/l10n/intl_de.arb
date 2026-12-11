@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-11 10:56:32.642232",
+    "@@last_modified": "2026-12-11 16:28:55.952655",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10074,5 +10074,8 @@
     "protectedRefusedSetBy": "{refusal} Festgelegt von {teacher}.",
     "signedInAs": "Angemeldet als {account}",
     "notYou": "Nicht Sie?",
-    "userRole": "Rolle"
+    "userRole": "Rolle",
+    "playLevelEasyTileLine": "Volle Hilfe",
+    "playLevelMediumTileLine": "Worthilfe",
+    "playLevelHardTileLine": "Sprachanruf"
 }

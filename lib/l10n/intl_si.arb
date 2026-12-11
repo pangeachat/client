@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-11 10:56:36.958947",
+    "@@last_modified": "2026-12-11 16:29:01.668620",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{teacher} විසින් {refusal} සකසා ඇත.",
     "signedInAs": "{account} ලෙස පුරනය වී ඇත",
     "notYou": "ඔබ නොවේද?",
-    "userRole": "භූමිකාව"
+    "userRole": "භූමිකාව",
+    "playLevelEasyTileLine": "සම්පූර්ණ උදවු",
+    "playLevelMediumTileLine": "වචන උදවු",
+    "playLevelHardTileLine": "හඬ ඇමතුම"
 }

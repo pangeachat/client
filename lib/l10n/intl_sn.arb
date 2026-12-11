@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-11 10:56:36.908007",
+    "@@last_modified": "2026-12-11 16:29:01.773242",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Yakaiswa na {teacher}.",
     "signedInAs": "Wapinda se {account}",
     "notYou": "Haasi iwe here?",
-    "userRole": "Basa"
+    "userRole": "Basa",
+    "playLevelEasyTileLine": "Rubatsiro rwakakwana",
+    "playLevelMediumTileLine": "Rubatsiro rweizwi",
+    "playLevelHardTileLine": "Kufona kwezwi"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-11 10:56:33.311314",
+    "@@last_modified": "2026-12-11 16:28:56.678446",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Ynstelld troch {teacher}.",
     "signedInAs": "Oanmeld as {account}",
     "notYou": "Net jo?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "playLevelEasyTileLine": "Folle help",
+    "playLevelMediumTileLine": "Wurdhelp",
+    "playLevelHardTileLine": "Stimoprop"
 }

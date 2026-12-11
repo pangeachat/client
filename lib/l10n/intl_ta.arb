@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:37.442478",
+    "@@last_modified": "2026-12-11 16:29:02.527298",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -10179,5 +10179,8 @@
     "protectedRefusedSetBy": "{refusal} {teacher} ஆல் அமைக்கப்பட்டது.",
     "signedInAs": "{account} ஆக உள்நுழைந்துள்ளீர்கள்",
     "notYou": "நீங்கள் இல்லையா?",
-    "userRole": "பங்கு"
+    "userRole": "பங்கு",
+    "playLevelEasyTileLine": "முழு உதவி",
+    "playLevelMediumTileLine": "வார்த்தை உதவி",
+    "playLevelHardTileLine": "குரல் அழைப்பு"
 }

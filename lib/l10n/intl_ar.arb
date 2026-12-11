@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-11 10:56:32.190432",
+    "@@last_modified": "2026-12-11 16:28:55.155952",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10390,5 +10390,8 @@
     "protectedRefusedSetBy": "{refusal} تم التعيين بواسطة {teacher}.",
     "signedInAs": "تم تسجيل الدخول باسم {account}",
     "notYou": "لست أنت؟",
-    "userRole": "الدور"
+    "userRole": "الدور",
+    "playLevelEasyTileLine": "مساعدة كاملة",
+    "playLevelMediumTileLine": "مساعدة بالكلمات",
+    "playLevelHardTileLine": "مكالمة صوتية"
 }

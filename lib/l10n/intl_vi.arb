@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:37.946840",
+    "@@last_modified": "2026-12-11 16:29:03.129072",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7406,5 +7406,8 @@
     "protectedRefusedSetBy": "{refusal} Đặt bởi {teacher}.",
     "signedInAs": "Đã đăng nhập bằng {account}",
     "notYou": "Không phải bạn?",
-    "userRole": "Vai trò"
+    "userRole": "Vai trò",
+    "playLevelEasyTileLine": "Hỗ trợ đầy đủ",
+    "playLevelMediumTileLine": "Hỗ trợ từ",
+    "playLevelHardTileLine": "Cuộc gọi thoại"
 }

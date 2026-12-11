@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-11 10:56:37.654604",
+    "@@last_modified": "2026-12-11 16:29:02.918672",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} کو {teacher} نے سیٹ کیا ہے۔",
     "signedInAs": "{account} کے طور پر سائن ان کیا گیا",
     "notYou": "آپ نہیں ہیں؟",
-    "userRole": "کردار"
+    "userRole": "کردار",
+    "playLevelEasyTileLine": "مکمل مدد",
+    "playLevelMediumTileLine": "لفظی مدد",
+    "playLevelHardTileLine": "صوتی کال"
 }

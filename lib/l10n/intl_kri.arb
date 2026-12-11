@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-11 10:56:34.844481",
+    "@@last_modified": "2026-12-11 16:28:58.809449",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Set by {teacher}.",
     "signedInAs": "Yu don log in as {account}",
     "notYou": "Noh yu?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "playLevelEasyTileLine": "Ful ɛlp",
+    "playLevelMediumTileLine": "Wod ɛlp",
+    "playLevelHardTileLine": "Voys kɔl"
 }

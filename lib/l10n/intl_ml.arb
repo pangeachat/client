@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-11 10:56:35.493445",
+    "@@last_modified": "2026-12-11 16:28:59.358779",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} {teacher} സജ്ജീകരിച്ചിരിക്കുന്നു.",
     "signedInAs": "{account} എന്ന നിലയിൽ സൈൻ ഇൻ ചെയ്‌തു",
     "notYou": "നിങ്ങളല്ലേ?",
-    "userRole": "പങ്ക്"
+    "userRole": "പങ്ക്",
+    "playLevelEasyTileLine": "പൂർണ്ണ സഹായം",
+    "playLevelMediumTileLine": "വാക്ക് സഹായം",
+    "playLevelHardTileLine": "വോയിസ് കോൾ"
 }

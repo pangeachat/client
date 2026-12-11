@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-11 10:56:37.978540",
+    "@@last_modified": "2026-12-11 16:29:03.292297",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Isetwe ngu {teacher}.",
     "signedInAs": "Ungene njengo {account}",
     "notYou": "Asinguwe?",
-    "userRole": "Indima"
+    "userRole": "Indima",
+    "playLevelEasyTileLine": "Uncedo olupheleleyo",
+    "playLevelMediumTileLine": "Uncedo lwamagama",
+    "playLevelHardTileLine": "Ifowuni yelizwi"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-11 10:56:34.588611",
+    "@@last_modified": "2026-12-11 16:28:58.518943",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} {teacher} орнатқан.",
     "signedInAs": "{account} ретінде кірдіңіз",
     "notYou": "Сіз емессіз бе?",
-    "userRole": "Рөл"
+    "userRole": "Рөл",
+    "playLevelEasyTileLine": "Толық көмек",
+    "playLevelMediumTileLine": "Сөздік көмек",
+    "playLevelHardTileLine": "Дауыстық қоңырау"
 }

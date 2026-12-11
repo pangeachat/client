@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-11 10:56:36.995704",
+    "@@last_modified": "2026-12-11 16:29:01.781232",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Faʻatulaga e {teacher}.",
     "signedInAs": "Saini mai e pei o {account}",
     "notYou": "E lē o oe lea?",
-    "userRole": "Matafaioi"
+    "userRole": "Matafaioi",
+    "playLevelEasyTileLine": "Fesoasoani atoa",
+    "playLevelMediumTileLine": "Fesoasoani upu",
+    "playLevelHardTileLine": "Valaʻau leo"
 }

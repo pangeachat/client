@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-11 10:56:36.167755",
+    "@@last_modified": "2026-12-11 16:29:00.483771",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} Zakhazikitsidwa ndi {teacher}.",
     "signedInAs": "Mwalowa ngati {account}",
     "notYou": "Si inuyo?",
-    "userRole": "Udindo"
+    "userRole": "Udindo",
+    "playLevelEasyTileLine": "Thandizo lonse",
+    "playLevelMediumTileLine": "Thandizo la mawu",
+    "playLevelHardTileLine": "Kuyimba mawu"
 }

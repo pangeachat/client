@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-11 10:56:33.430927",
+    "@@last_modified": "2026-12-11 16:28:56.859908",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10087,5 +10087,8 @@
     "protectedRefusedSetBy": "{refusal} Establecido por {teacher}.",
     "signedInAs": "Iniciaches sesión como {account}",
     "notYou": "Non es ti?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "playLevelEasyTileLine": "Axuda completa",
+    "playLevelMediumTileLine": "Axuda con palabras",
+    "playLevelHardTileLine": "Chamada de voz"
 }

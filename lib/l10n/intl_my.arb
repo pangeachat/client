@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-11 10:56:35.960782",
+    "@@last_modified": "2026-12-11 16:29:00.274888",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -2628,5 +2628,8 @@
     "protectedRefusedSetBy": "{refusal} ကို {teacher} မှ သတ်မှတ်ထားသည်။",
     "signedInAs": "{account} အဖြစ် လက်မှတ်ထိုးဝင်ထားသည်",
     "notYou": "သင်မဟုတ်ဘူးလား",
-    "userRole": "အခန်းကဏ္ဍ"
+    "userRole": "အခန်းကဏ္ဍ",
+    "playLevelEasyTileLine": "အကူအညီအပြည့်အစုံ",
+    "playLevelMediumTileLine": "စကားလုံးအကူအညီ",
+    "playLevelHardTileLine": "အသံခေါ်ဆိုမှု"
 }
