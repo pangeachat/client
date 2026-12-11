@@ -5,6 +5,7 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
 
 /// Mounts the writing-assistance ring in the composer. Where writing
@@ -40,35 +41,18 @@ class WritingAssistanceRingGate extends StatelessWidget {
 
     // Pointer, keyboard and screen reader all reach [explain] and nothing
     // else: the ring inside takes no taps, no focus and no semantics actions,
-    // so it can never run a check or open the paywall from here.
-    return FocusableActionDetector(
-      mouseCursor: SystemMouseCursors.click,
-      actions: {
-        ActivateIntent: CallbackAction<ActivateIntent>(
-          onInvoke: (_) {
-            explain();
-            return null;
-          },
-        ),
-      },
-      child: Semantics(
-        button: true,
-        enabled: false,
-        label: notice,
-        onTap: explain,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: explain,
-          child: ExcludeSemantics(
-            child: ExcludeFocus(
-              child: AbsorbPointer(
-                // Disabled, so it stays still: no pulse or spin.
-                child: TickerMode(
-                  enabled: false,
-                  child: Opacity(opacity: 0.5, child: builder(context)),
-                ),
-              ),
-            ),
+    // so it can never run a check or open the paywall from here. The shared
+    // target paints the keyboard-only focus ring, outside the faded ring.
+    return FocusRingTapTarget(
+      onTap: explain,
+      shape: const CircleBorder(),
+      label: notice,
+      child: ExcludeFocus(
+        child: AbsorbPointer(
+          // Disabled, so it stays still: no pulse or spin.
+          child: TickerMode(
+            enabled: false,
+            child: Opacity(opacity: 0.5, child: builder(context)),
           ),
         ),
       ),

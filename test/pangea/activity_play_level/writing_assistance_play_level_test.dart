@@ -6,6 +6,7 @@ import 'package:matrix/matrix.dart' hide Profile;
 
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreographer.dart';
 import 'package:fluffychat/routes/chat/choreographer/writing_assistance_ring_gate.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -208,6 +209,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('ring'), findsOneWidget);
+      // The shared target paints the keyboard-only focus ring.
+      expect(find.byType(FocusRingTapTarget), findsOneWidget);
       await tester.tap(find.text('ring'));
       await tester.pumpAndSettle();
 
