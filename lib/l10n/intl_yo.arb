@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-09 14:46:53.286047",
+    "@@last_modified": "2026-12-11 11:33:13.136584",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "Gbogbo àwọn àfojúsùn ti parí. Tẹ níbí nígbàtí o bá parí ìjíròrò.",
     "allGoalsCompletedHintTouch": "Gbogbo àwọn àfojúsùn ti parí. Fọwọ́ tẹ̀ níbí nígbàtí o bá parí ìjíròrò.",
     "allQuestionsAnsweredHint": "Gbogbo àwọn ìbéèrè ti dáhùn. Tẹ níbí nígbàtí o bá parí ìjíròrò.",
-    "allQuestionsAnsweredHintTouch": "Gbogbo àwọn ìbéèrè ti dáhùn. Fọwọ́ tẹ̀ níbí nígbàtí o bá parí ìjíròrò."
+    "allQuestionsAnsweredHintTouch": "Gbogbo àwọn ìbéèrè ti dáhùn. Fọwọ́ tẹ̀ níbí nígbàtí o bá parí ìjíròrò.",
+    "protectedRefusedMediaOutside": "Awọn aworan ati awọn fidio ni ita ikẹkọ yii ti wa ni pipa.",
+    "protectedRefusedMedia": "Awọn aworan ati awọn fidio ti wa ni pipa."
 }

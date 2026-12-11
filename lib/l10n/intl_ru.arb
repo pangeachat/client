@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-09 14:46:50.312708",
+    "@@last_modified": "2026-12-11 11:33:09.280947",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11052,5 +11052,7 @@
     "allGoalsCompletedHint": "Все цели выполнены. Нажмите здесь, когда закончите чат.",
     "allGoalsCompletedHintTouch": "Все цели выполнены. Нажмите здесь, когда закончите чат.",
     "allQuestionsAnsweredHint": "На все вопросы даны ответы. Нажмите здесь, когда закончите чат.",
-    "allQuestionsAnsweredHintTouch": "На все вопросы даны ответы. Нажмите здесь, когда закончите чат."
+    "allQuestionsAnsweredHintTouch": "На все вопросы даны ответы. Нажмите здесь, когда закончите чат.",
+    "protectedRefusedMediaOutside": "Изображения и видео вне этого курса отключены.",
+    "protectedRefusedMedia": "Изображения и видео отключены."
 }

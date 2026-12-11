@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-09 14:46:43.923584",
+    "@@last_modified": "2026-12-11 11:33:04.755968",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "An kammala dukkan manufofi. Danna nan idan ka gama hira.",
     "allGoalsCompletedHintTouch": "An kammala dukkan manufofi. Danna nan idan ka gama hira.",
     "allQuestionsAnsweredHint": "An amsa dukkan tambayoyi. Danna nan idan ka gama hira.",
-    "allQuestionsAnsweredHintTouch": "An amsa dukkan tambayoyi. Danna nan idan ka gama hira."
+    "allQuestionsAnsweredHintTouch": "An amsa dukkan tambayoyi. Danna nan idan ka gama hira.",
+    "protectedRefusedMediaOutside": "An kashe hotuna da bidiyo a wajen wannan kwas.",
+    "protectedRefusedMedia": "An kashe hotuna da bidiyo."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-09 14:46:48.179619",
+    "@@last_modified": "2026-12-11 11:33:07.875919",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "सर्व ध्येये पूर्ण झाली. चॅट करणे झाल्यावर येथे क्लिक करा.",
     "allGoalsCompletedHintTouch": "सर्व ध्येये पूर्ण झाली. चॅट करणे झाल्यावर येथे टॅप करा.",
     "allQuestionsAnsweredHint": "सर्व प्रश्नांची उत्तरे दिली. चॅट करणे झाल्यावर येथे क्लिक करा.",
-    "allQuestionsAnsweredHintTouch": "सर्व प्रश्नांची उत्तरे दिली. चॅट करणे झाल्यावर येथे टॅप करा."
+    "allQuestionsAnsweredHintTouch": "सर्व प्रश्नांची उत्तरे दिली. चॅट करणे झाल्यावर येथे टॅप करा.",
+    "protectedRefusedMediaOutside": "या कोर्सबाहेरील प्रतिमा आणि व्हिडिओ बंद केले आहेत.",
+    "protectedRefusedMedia": "प्रतिमा आणि व्हिडिओ बंद केले आहेत."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-09 14:46:47.462888",
+    "@@last_modified": "2026-12-11 11:33:07.501621",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "Kua oti katoa ngā whāinga. Pāwhiri ki konei ina oti i a koe te kōrero.",
     "allGoalsCompletedHintTouch": "Kua oti katoa ngā whāinga. Paoa ki konei ina oti i a koe te kōrero.",
     "allQuestionsAnsweredHint": "Kua whakautua katoatia ngā pātai. Pāwhiri ki konei ina oti i a koe te kōrero.",
-    "allQuestionsAnsweredHintTouch": "Kua whakautua katoatia ngā pātai. Paoa ki konei ina oti i a koe te kōrero."
+    "allQuestionsAnsweredHintTouch": "Kua whakautua katoatia ngā pātai. Paoa ki konei ina oti i a koe te kōrero.",
+    "protectedRefusedMediaOutside": "Kua whakawetohia ngā whakaahua me ngā ataata i waho o tēnei akoranga.",
+    "protectedRefusedMedia": "Kua whakawetohia ngā whakaahua me ngā ataata."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 14:46:41.754980",
+    "@@last_modified": "2026-12-11 11:33:03.142180",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10207,5 +10207,7 @@
     "allGoalsCompletedHint": "Tots els objectius completats. Fes clic aquí quan hagis acabat de xatejar.",
     "allGoalsCompletedHintTouch": "Tots els objectius completats. Toca aquí quan hagis acabat de xatejar.",
     "allQuestionsAnsweredHint": "Totes les preguntes contestades. Fes clic aquí quan hagis acabat de xatejar.",
-    "allQuestionsAnsweredHintTouch": "Totes les preguntes contestades. Toca aquí quan hagis acabat de xatejar."
+    "allQuestionsAnsweredHintTouch": "Totes les preguntes contestades. Toca aquí quan hagis acabat de xatejar.",
+    "protectedRefusedMediaOutside": "Les imatges i els vídeos de fora d'aquest curs estan desactivats.",
+    "protectedRefusedMedia": "Les imatges i els vídeos estan desactivats."
 }

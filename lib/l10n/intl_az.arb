@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-09 14:46:41.065757",
+    "@@last_modified": "2026-12-11 11:33:02.528353",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "Bütün məqsədlər tamamlandı. Sohbeti bitirdikdə buraya klikləyin.",
     "allGoalsCompletedHintTouch": "Bütün məqsədlər tamamlandı. Sohbeti bitirdikdə buraya toxunun.",
     "allQuestionsAnsweredHint": "Bütün suallar cavablandırıldı. Sohbeti bitirdikdə buraya klikləyin.",
-    "allQuestionsAnsweredHintTouch": "Bütün suallar cavablandırıldı. Sohbeti bitirdikdə buraya toxunun."
+    "allQuestionsAnsweredHintTouch": "Bütün suallar cavablandırıldı. Sohbeti bitirdikdə buraya toxunun.",
+    "protectedRefusedMediaOutside": "Bu kursdan kənar şəkillər və videolar söndürülüb.",
+    "protectedRefusedMedia": "Şəkillər və videolar söndürülüb."
 }

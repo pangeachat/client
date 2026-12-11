@@ -3071,7 +3071,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-09 14:46:45.338187",
+    "@@last_modified": "2026-12-11 11:33:05.721153",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10709,5 +10709,7 @@
     "allGoalsCompletedHint": "Gach sprioc críochnaithe. Cliceáil anseo nuair a bheidh tú críochnaithe ag comhrá.",
     "allGoalsCompletedHintTouch": "Gach sprioc críochnaithe. Beartaigh anseo nuair a bheidh tú críochnaithe ag comhrá.",
     "allQuestionsAnsweredHint": "Gach ceist freagartha. Cliceáil anseo nuair a bheidh tú críochnaithe ag comhrá.",
-    "allQuestionsAnsweredHintTouch": "Gach ceist freagartha. Beartaigh anseo nuair a bheidh tú críochnaithe ag comhrá."
+    "allQuestionsAnsweredHintTouch": "Gach ceist freagartha. Beartaigh anseo nuair a bheidh tú críochnaithe ag comhrá.",
+    "protectedRefusedMediaOutside": "Tá íomhánna agus físeáin lasmuigh den chúrsa seo múchta.",
+    "protectedRefusedMedia": "Tá íomhánna agus físeáin múchta."
 }

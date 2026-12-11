@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-09 14:46:46.317054",
+    "@@last_modified": "2026-12-11 11:33:06.689703",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "Yu dɔn du ɔl di gols dɛn. Klik ya we yu dɔn chat.",
     "allGoalsCompletedHintTouch": "Yu dɔn du ɔl di gols dɛn. Tap ya we yu dɔn chat.",
     "allQuestionsAnsweredHint": "Yu dɔn ansa ɔl di kwɛstyɔn dɛn. Klik ya we yu dɔn chat.",
-    "allQuestionsAnsweredHintTouch": "Yu dɔn ansa ɔl di kwɛstyɔn dɛn. Tap ya we yu dɔn chat."
+    "allQuestionsAnsweredHintTouch": "Yu dɔn ansa ɔl di kwɛstyɔn dɛn. Tap ya we yu dɔn chat.",
+    "protectedRefusedMediaOutside": "Imej ɛn vidio dɛn we de na dis kos nɔ de wok.",
+    "protectedRefusedMedia": "Imej ɛn vidio dɛn nɔ de wok."
 }

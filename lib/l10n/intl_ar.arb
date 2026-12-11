@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-09 14:46:40.912159",
+    "@@last_modified": "2026-12-11 11:33:02.667461",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10383,5 +10383,7 @@
     "allGoalsCompletedHint": "تم إكمال جميع الأهداف. انقر هنا عند الانتهاء من الدردشة.",
     "allGoalsCompletedHintTouch": "تم إكمال جميع الأهداف. اضغط هنا عند الانتهاء من الدردشة.",
     "allQuestionsAnsweredHint": "تمت الإجابة على جميع الأسئلة. انقر هنا عند الانتهاء من الدردشة.",
-    "allQuestionsAnsweredHintTouch": "تمت الإجابة على جميع الأسئلة. اضغط هنا عند الانتهاء من الدردشة."
+    "allQuestionsAnsweredHintTouch": "تمت الإجابة على جميع الأسئلة. اضغط هنا عند الانتهاء من الدردشة.",
+    "protectedRefusedMediaOutside": "تم إيقاف الصور ومقاطع الفيديو خارج هذه الدورة.",
+    "protectedRefusedMedia": "تم إيقاف الصور ومقاطع الفيديو."
 }

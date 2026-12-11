@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-09 14:46:44.073545",
+    "@@last_modified": "2026-12-11 11:33:04.830625",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "Ua pau nā pahuhopu. Kaomi ma ʻaneʻi ke pau kāu kamaʻilio ʻana.",
     "allGoalsCompletedHintTouch": "Ua pau nā pahuhopu. Kaomi ma ʻaneʻi ke pau kāu kamaʻilio ʻana.",
     "allQuestionsAnsweredHint": "Ua pane ʻia nā nīnau a pau. Kaomi ma ʻaneʻi ke pau kāu kamaʻilio ʻana.",
-    "allQuestionsAnsweredHintTouch": "Ua pane ʻia nā nīnau a pau. Kaomi ma ʻaneʻi ke pau kāu kamaʻilio ʻana."
+    "allQuestionsAnsweredHintTouch": "Ua pane ʻia nā nīnau a pau. Kaomi ma ʻaneʻi ke pau kāu kamaʻilio ʻana.",
+    "protectedRefusedMediaOutside": "Ua pio nā kiʻi a me nā wikiō ma waho o kēia papa.",
+    "protectedRefusedMedia": "Ua pio nā kiʻi a me nā wikiō."
 }

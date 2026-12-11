@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 14:46:50.125373",
+    "@@last_modified": "2026-12-11 11:33:09.624717",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10809,5 +10809,7 @@
     "allGoalsCompletedHint": "Toate obiectivele au fost îndeplinite. Apasă aici când ai terminat de discutat.",
     "allGoalsCompletedHintTouch": "Toate obiectivele au fost îndeplinite. Atinge aici când ai terminat de discutat.",
     "allQuestionsAnsweredHint": "Toate întrebările au primit răspuns. Apasă aici când ai terminat de discutat.",
-    "allQuestionsAnsweredHintTouch": "Toate întrebările au primit răspuns. Atinge aici când ai terminat de discutat."
+    "allQuestionsAnsweredHintTouch": "Toate întrebările au primit răspuns. Atinge aici când ai terminat de discutat.",
+    "protectedRefusedMediaOutside": "Imaginile și videoclipurile din afara acestui curs sunt dezactivate.",
+    "protectedRefusedMedia": "Imaginile și videoclipurile sunt dezactivate."
 }

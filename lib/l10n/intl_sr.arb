@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 14:46:51.074031",
+    "@@last_modified": "2026-12-11 11:33:10.638797",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -11026,5 +11026,7 @@
     "allGoalsCompletedHint": "Svi ciljevi ispunjeni. Kliknite ovde kada završite sa ćaskanjem.",
     "allGoalsCompletedHintTouch": "Svi ciljevi ispunjeni. Dodirnite ovde kada završite sa ćaskanjem.",
     "allQuestionsAnsweredHint": "Sva pitanja odgovorena. Kliknite ovde kada završite sa ćaskanjem.",
-    "allQuestionsAnsweredHintTouch": "Sva pitanja odgovorena. Dodirnite ovde kada završite sa ćaskanjem."
+    "allQuestionsAnsweredHintTouch": "Sva pitanja odgovorena. Dodirnite ovde kada završite sa ćaskanjem.",
+    "protectedRefusedMediaOutside": "Slike i video snimci van ovog kursa su isključeni.",
+    "protectedRefusedMedia": "Slike i video snimci su isključeni."
 }

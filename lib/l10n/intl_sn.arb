@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-09 14:46:51.192456",
+    "@@last_modified": "2026-12-11 11:33:10.241567",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "Zvinangwa zvose zvapera. Dzvanya pano kana wapedza kutaura.",
     "allGoalsCompletedHintTouch": "Zvinangwa zvose zvapera. Baya pano kana wapedza kutaura.",
     "allQuestionsAnsweredHint": "Mibvunzo yose yapindurwa. Dzvanya pano kana wapedza kutaura.",
-    "allQuestionsAnsweredHintTouch": "Mibvunzo yose yapindurwa. Baya pano kana wapedza kutaura."
+    "allQuestionsAnsweredHintTouch": "Mibvunzo yose yapindurwa. Baya pano kana wapedza kutaura.",
+    "protectedRefusedMediaOutside": "Mifananidzo nemavhidhiyo kunze kweiyi kosi zvakadzimwa.",
+    "protectedRefusedMedia": "Mifananidzo nemavhidhiyo zvakadzimwa."
 }

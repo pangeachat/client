@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-09 14:46:53.261109",
+    "@@last_modified": "2026-12-11 11:33:12.209243",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10080,5 +10080,7 @@
     "allGoalsCompletedHint": "所有目标已完成。聊天结束后请点击此处。",
     "allGoalsCompletedHintTouch": "所有目标已完成。聊天结束后请点击此处。",
     "allQuestionsAnsweredHint": "所有问题已回答。聊天结束后请点击此处。",
-    "allQuestionsAnsweredHintTouch": "所有问题已回答。聊天结束后请点击此处。"
+    "allQuestionsAnsweredHintTouch": "所有问题已回答。聊天结束后请点击此处。",
+    "protectedRefusedMediaOutside": "此课程以外的图片和视频已关闭。",
+    "protectedRefusedMedia": "图片和视频已关闭。"
 }

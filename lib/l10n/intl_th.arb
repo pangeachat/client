@@ -3071,7 +3071,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-09 14:46:52.247526",
+    "@@last_modified": "2026-12-11 11:33:23.281876",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10709,5 +10709,7 @@
     "allGoalsCompletedHint": "ทำเป้าหมายครบแล้ว คลิกที่นี่เมื่อคุณสนทนาเสร็จ",
     "allGoalsCompletedHintTouch": "ทำเป้าหมายครบแล้ว แตะที่นี่เมื่อคุณสนทนาเสร็จ",
     "allQuestionsAnsweredHint": "ตอบคำถามครบแล้ว คลิกที่นี่เมื่อคุณสนทนาเสร็จ",
-    "allQuestionsAnsweredHintTouch": "ตอบคำถามครบแล้ว แตะที่นี่เมื่อคุณสนทนาเสร็จ"
+    "allQuestionsAnsweredHintTouch": "ตอบคำถามครบแล้ว แตะที่นี่เมื่อคุณสนทนาเสร็จ",
+    "protectedRefusedMediaOutside": "ปิดรูปภาพและวิดีโอจากภายนอกคอร์สนี้แล้ว",
+    "protectedRefusedMedia": "ปิดรูปภาพและวิดีโอแล้ว"
 }

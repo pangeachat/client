@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 14:46:42.153729",
+    "@@last_modified": "2026-12-11 11:33:03.421268",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -11022,5 +11022,7 @@
     "allGoalsCompletedHint": "Ĉiuj celoj plenumitaj. Alklaku ĉi tie kiam vi finos babili.",
     "allGoalsCompletedHintTouch": "Ĉiuj celoj plenumitaj. Frapu ĉi tie kiam vi finos babili.",
     "allQuestionsAnsweredHint": "Ĉiuj demandoj responditaj. Alklaku ĉi tie kiam vi finos babili.",
-    "allQuestionsAnsweredHintTouch": "Ĉiuj demandoj responditaj. Frapu ĉi tie kiam vi finos babili."
+    "allQuestionsAnsweredHintTouch": "Ĉiuj demandoj responditaj. Frapu ĉi tie kiam vi finos babili.",
+    "protectedRefusedMediaOutside": "Bildoj kaj filmetoj ekster ĉi tiu kurso estas malŝaltitaj.",
+    "protectedRefusedMedia": "Bildoj kaj filmetoj estas malŝaltitaj."
 }

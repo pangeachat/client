@@ -3517,7 +3517,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-09 14:46:40.743287",
+    "@@last_modified": "2026-12-11 11:33:02.979311",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10094,5 +10094,7 @@
     "allGoalsCompletedHint": "Усе мэты выкананы. Націсніце тут, калі скончыце чат.",
     "allGoalsCompletedHintTouch": "Усе мэты выкананы. Націсніце тут, калі скончыце чат.",
     "allQuestionsAnsweredHint": "На ўсе пытанні дадзены адказы. Націсніце тут, калі скончыце чат.",
-    "allQuestionsAnsweredHintTouch": "На ўсе пытанні дадзены адказы. Націсніце тут, калі скончыце чат."
+    "allQuestionsAnsweredHintTouch": "На ўсе пытанні дадзены адказы. Націсніце тут, калі скончыце чат.",
+    "protectedRefusedMediaOutside": "Выявы і відэа па-за межамі гэтага курса адключаны.",
+    "protectedRefusedMedia": "Выявы і відэа адключаны."
 }

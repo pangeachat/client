@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-09 14:46:52.024148",
+    "@@last_modified": "2026-12-11 11:33:11.240859",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10378,5 +10378,7 @@
     "allGoalsCompletedHint": "Tüm hedefler tamamlandı. Sohbeti bitirdiğinizde buraya tıklayın.",
     "allGoalsCompletedHintTouch": "Tüm hedefler tamamlandı. Sohbeti bitirdiğinizde buraya dokunun.",
     "allQuestionsAnsweredHint": "Tüm sorular yanıtlandı. Sohbeti bitirdiğinizde buraya tıklayın.",
-    "allQuestionsAnsweredHintTouch": "Tüm sorular yanıtlandı. Sohbeti bitirdiğinizde buraya dokunun."
+    "allQuestionsAnsweredHintTouch": "Tüm sorular yanıtlandı. Sohbeti bitirdiğinizde buraya dokunun.",
+    "protectedRefusedMediaOutside": "Bu kurs dışındaki resimler ve videolar kapatıldı.",
+    "protectedRefusedMedia": "Resimler ve videolar kapatıldı."
 }

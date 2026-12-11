@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-09 14:46:51.231640",
+    "@@last_modified": "2026-12-11 11:33:10.542109",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "Të gjithë objektivat u plotësuan. Kliko këtu kur të kesh mbaruar së biseduari.",
     "allGoalsCompletedHintTouch": "Të gjithë objektivat u plotësuan. Trokit këtu kur të kesh mbaruar së biseduari.",
     "allQuestionsAnsweredHint": "Të gjitha pyetjet u përgjigjën. Kliko këtu kur të kesh mbaruar së biseduari.",
-    "allQuestionsAnsweredHintTouch": "Të gjitha pyetjet u përgjigjën. Trokit këtu kur të kesh mbaruar së biseduari."
+    "allQuestionsAnsweredHintTouch": "Të gjitha pyetjet u përgjigjën. Trokit këtu kur të kesh mbaruar së biseduari.",
+    "protectedRefusedMediaOutside": "Imazhet dhe videot jashtë këtij kursi janë çaktivizuar.",
+    "protectedRefusedMedia": "Imazhet dhe videot janë çaktivizuar."
 }

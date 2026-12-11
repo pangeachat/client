@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-09 14:46:44.288134",
+    "@@last_modified": "2026-12-11 11:33:05.057751",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "Tout objektif yo fini. Klike la a lè w fin chat.",
     "allGoalsCompletedHintTouch": "Tout objektif yo fini. Tape la a lè w fin chat.",
     "allQuestionsAnsweredHint": "Tout kesyon yo reponn. Klike la a lè w fin chat.",
-    "allQuestionsAnsweredHintTouch": "Tout kesyon yo reponn. Tape la a lè w fin chat."
+    "allQuestionsAnsweredHintTouch": "Tout kesyon yo reponn. Tape la a lè w fin chat.",
+    "protectedRefusedMediaOutside": "Imaj ak videyo andeyò kou sa a enfim.",
+    "protectedRefusedMedia": "Imaj ak videyo enfim."
 }

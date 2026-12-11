@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-09 14:46:49.528519",
+    "@@last_modified": "2026-12-11 11:33:08.803672",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "Zolinga zonse zakwaniritsidwa. Dinani apa mukamaliza kucheza.",
     "allGoalsCompletedHintTouch": "Zolinga zonse zakwaniritsidwa. Dinani apa mukamaliza kucheza.",
     "allQuestionsAnsweredHint": "Mafunso onse ayankhidwa. Dinani apa mukamaliza kucheza.",
-    "allQuestionsAnsweredHintTouch": "Mafunso onse ayankhidwa. Dinani apa mukamaliza kucheza."
+    "allQuestionsAnsweredHintTouch": "Mafunso onse ayankhidwa. Dinani apa mukamaliza kucheza.",
+    "protectedRefusedMediaOutside": "Zithunzi ndi mavidiyo akunja kwa maphunzirowa azimitsidwa.",
+    "protectedRefusedMedia": "Zithunzi ndi mavidiyo azimitsidwa."
 }

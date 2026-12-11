@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-09 14:46:51.173983",
+    "@@last_modified": "2026-12-11 11:33:10.424780",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "Dhammaan hadafyadii waa la dhammaystiray. Halkan guji marka aad sheekaysiga dhammayso.",
     "allGoalsCompletedHintTouch": "Dhammaan hadafyadii waa la dhammaystiray. Halkan taabo marka aad sheekaysiga dhammayso.",
     "allQuestionsAnsweredHint": "Dhammaan su'aalihii waa la jawaabay. Halkan guji marka aad sheekaysiga dhammayso.",
-    "allQuestionsAnsweredHintTouch": "Dhammaan su'aalihii waa la jawaabay. Halkan taabo marka aad sheekaysiga dhammayso."
+    "allQuestionsAnsweredHintTouch": "Dhammaan su'aalihii waa la jawaabay. Halkan taabo marka aad sheekaysiga dhammayso.",
+    "protectedRefusedMediaOutside": "Sawirada iyo fiidyowyada ka baxsan koorsadan waa dansan yihiin.",
+    "protectedRefusedMedia": "Sawirada iyo fiidyowyada waa dansan yihiin."
 }

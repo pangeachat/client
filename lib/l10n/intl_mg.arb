@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-09 14:46:47.421783",
+    "@@last_modified": "2026-12-11 11:33:07.427027",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "Tanjona rehetra vita. Tsindrio eto rehefa vita ny resaka.",
     "allGoalsCompletedHintTouch": "Tanjona rehetra vita. Tsindrio eto rehefa vita ny resaka.",
     "allQuestionsAnsweredHint": "Fanontaniana rehetra voavaly. Tsindrio eto rehefa vita ny resaka.",
-    "allQuestionsAnsweredHintTouch": "Fanontaniana rehetra voavaly. Tsindrio eto rehefa vita ny resaka."
+    "allQuestionsAnsweredHintTouch": "Fanontaniana rehetra voavaly. Tsindrio eto rehefa vita ny resaka.",
+    "protectedRefusedMediaOutside": "Tsy azo ampiasaina ny sary sy horonan-tsary ivelan'ity fianarana ity.",
+    "protectedRefusedMedia": "Tsy azo ampiasaina ny sary sy horonan-tsary."
 }

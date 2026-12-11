@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 14:46:51.437987",
+    "@@last_modified": "2026-12-11 11:33:10.672446",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10595,5 +10595,7 @@
     "allGoalsCompletedHint": "Alla mål slutförda. Klicka här när du är klar med chatten.",
     "allGoalsCompletedHintTouch": "Alla mål slutförda. Tryck här när du är klar med chatten.",
     "allQuestionsAnsweredHint": "Alla frågor besvarade. Klicka här när du är klar med chatten.",
-    "allQuestionsAnsweredHintTouch": "Alla frågor besvarade. Tryck här när du är klar med chatten."
+    "allQuestionsAnsweredHintTouch": "Alla frågor besvarade. Tryck här när du är klar med chatten.",
+    "protectedRefusedMediaOutside": "Bilder och videor utanför den här kursen är avstängda.",
+    "protectedRefusedMedia": "Bilder och videor är avstängda."
 }

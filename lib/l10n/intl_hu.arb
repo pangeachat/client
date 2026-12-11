@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-09 14:46:44.682057",
+    "@@last_modified": "2026-12-11 11:33:05.260632",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10183,5 +10183,7 @@
     "allGoalsCompletedHint": "Minden cél teljesítve. Kattints ide, ha befejezted a csevegést.",
     "allGoalsCompletedHintTouch": "Minden cél teljesítve. Koppints ide, ha befejezted a csevegést.",
     "allQuestionsAnsweredHint": "Minden kérdés megválaszolva. Kattints ide, ha befejezted a csevegést.",
-    "allQuestionsAnsweredHintTouch": "Minden kérdés megválaszolva. Koppints ide, ha befejezted a csevegést."
+    "allQuestionsAnsweredHintTouch": "Minden kérdés megválaszolva. Koppints ide, ha befejezted a csevegést.",
+    "protectedRefusedMediaOutside": "A kurzuson kívüli képek és videók ki vannak kapcsolva.",
+    "protectedRefusedMedia": "A képek és videók ki vannak kapcsolva."
 }

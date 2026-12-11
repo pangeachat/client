@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-09 14:46:42.961549",
+    "@@last_modified": "2026-12-11 11:33:04.219235",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10432,5 +10432,7 @@
     "allGoalsCompletedHint": "Tous les objectifs sont atteints. Cliquez ici lorsque vous avez terminé de discuter.",
     "allGoalsCompletedHintTouch": "Tous les objectifs sont atteints. Appuyez ici lorsque vous avez terminé de discuter.",
     "allQuestionsAnsweredHint": "Toutes les questions ont été répondues. Cliquez ici lorsque vous avez terminé de discuter.",
-    "allQuestionsAnsweredHintTouch": "Toutes les questions ont été répondues. Appuyez ici lorsque vous avez terminé de discuter."
+    "allQuestionsAnsweredHintTouch": "Toutes les questions ont été répondues. Appuyez ici lorsque vous avez terminé de discuter.",
+    "protectedRefusedMediaOutside": "Les images et les vidéos en dehors de ce cours sont désactivées.",
+    "protectedRefusedMedia": "Les images et les vidéos sont désactivées."
 }

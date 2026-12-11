@@ -1245,7 +1245,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-09 14:46:53.164616",
+    "@@last_modified": "2026-12-11 11:33:12.329714",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -11034,5 +11034,7 @@
     "allGoalsCompletedHint": "所有目標已完成。傾偈結束後請點擊這裡。",
     "allGoalsCompletedHintTouch": "所有目標已完成。傾偈結束後請點按這裡。",
     "allQuestionsAnsweredHint": "所有問題已回答。傾偈結束後請點擊這裡。",
-    "allQuestionsAnsweredHintTouch": "所有問題已回答。傾偈結束後請點按這裡。"
+    "allQuestionsAnsweredHintTouch": "所有問題已回答。傾偈結束後請點按這裡。",
+    "protectedRefusedMediaOutside": "此課程以外嘅圖片同影片已關閉。",
+    "protectedRefusedMedia": "圖片同影片已關閉。"
 }

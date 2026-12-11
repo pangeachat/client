@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-09 14:46:53.140542",
+    "@@last_modified": "2026-12-11 11:33:11.964265",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "Zonke iinjongo zigqityiwe. Cofa apha xa ugqibile ukuncokola.",
     "allGoalsCompletedHintTouch": "Zonke iinjongo zigqityiwe. Thepha apha xa ugqibile ukuncokola.",
     "allQuestionsAnsweredHint": "Yonke imibuzo iphendulwe. Cofa apha xa ugqibile ukuncokola.",
-    "allQuestionsAnsweredHintTouch": "Yonke imibuzo iphendulwe. Thepha apha xa ugqibile ukuncokola."
+    "allQuestionsAnsweredHintTouch": "Yonke imibuzo iphendulwe. Thepha apha xa ugqibile ukuncokola.",
+    "protectedRefusedMediaOutside": "Imifanekiso neevidiyo ezingaphandle kwesi sifundo zivaliwe.",
+    "protectedRefusedMedia": "Imifanekiso neevidiyo zivaliwe."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-09 14:46:44.626098",
+    "@@last_modified": "2026-12-11 11:33:05.762515",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "Բոլոր նպատակները կատարված են։ Սեղմեք այստեղ, երբ ավարտեք զրույցը։",
     "allGoalsCompletedHintTouch": "Բոլոր նպատակները կատարված են։ Հպեք այստեղ, երբ ավարտեք զրույցը։",
     "allQuestionsAnsweredHint": "Բոլոր հարցերին պատասխանված է։ Սեղմեք այստեղ, երբ ավարտեք զրույցը։",
-    "allQuestionsAnsweredHintTouch": "Բոլոր հարցերին պատասխանված է։ Հպեք այստեղ, երբ ավարտեք զրույցը։"
+    "allQuestionsAnsweredHintTouch": "Բոլոր հարցերին պատասխանված է։ Հպեք այստեղ, երբ ավարտեք զրույցը։",
+    "protectedRefusedMediaOutside": "Այս դասընթացից դուրս պատկերներն ու տեսանյութերն անջատված են։",
+    "protectedRefusedMedia": "Պատկերներն ու տեսանյութերն անջատված են։"
 }

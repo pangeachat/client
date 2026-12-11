@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-09 14:46:42.004635",
+    "@@last_modified": "2026-12-11 11:33:03.224837",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10571,5 +10571,7 @@
     "allGoalsCompletedHint": "Všechny cíle splněny. Klikněte sem, až budete s chatováním hotovi.",
     "allGoalsCompletedHintTouch": "Všechny cíle splněny. Klepněte sem, až budete s chatováním hotovi.",
     "allQuestionsAnsweredHint": "Všechny otázky zodpovězeny. Klikněte sem, až budete s chatováním hotovi.",
-    "allQuestionsAnsweredHintTouch": "Všechny otázky zodpovězeny. Klepněte sem, až budete s chatováním hotovi."
+    "allQuestionsAnsweredHintTouch": "Všechny otázky zodpovězeny. Klepněte sem, až budete s chatováním hotovi.",
+    "protectedRefusedMediaOutside": "Obrázky a videa mimo tento kurz jsou vypnuté.",
+    "protectedRefusedMedia": "Obrázky a videa jsou vypnuté."
 }

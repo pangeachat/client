@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 14:46:40.782922",
+    "@@last_modified": "2026-12-11 11:33:02.522973",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10705,5 +10705,7 @@
     "allGoalsCompletedHint": "সব লক্ষ্য সম্পন্ন হয়েছে। চ্যাটিং শেষ হলে এখানে ক্লিক করুন।",
     "allGoalsCompletedHintTouch": "সব লক্ষ্য সম্পন্ন হয়েছে। চ্যাটিং শেষ হলে এখানে ট্যাপ করুন।",
     "allQuestionsAnsweredHint": "সব প্রশ্নের উত্তর দেওয়া হয়েছে। চ্যাটিং শেষ হলে এখানে ক্লিক করুন।",
-    "allQuestionsAnsweredHintTouch": "সব প্রশ্নের উত্তর দেওয়া হয়েছে। চ্যাটিং শেষ হলে এখানে ট্যাপ করুন।"
+    "allQuestionsAnsweredHintTouch": "সব প্রশ্নের উত্তর দেওয়া হয়েছে। চ্যাটিং শেষ হলে এখানে ট্যাপ করুন।",
+    "protectedRefusedMediaOutside": "এই কোর্সের বাইরের ছবি এবং ভিডিও বন্ধ করা আছে।",
+    "protectedRefusedMedia": "ছবি এবং ভিডিও বন্ধ করা আছে।"
 }

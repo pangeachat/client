@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-12-09 14:46:46.012402",
+    "@@last_modified": "2026-12-11 11:33:12.194508",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "គោលដៅទាំងអស់បានបញ្ចប់។ ចុចទីនេះនៅពេលអ្នកជជែកចប់។",
     "allGoalsCompletedHintTouch": "គោលដៅទាំងអស់បានបញ្ចប់។ ប៉ះទីនេះនៅពេលអ្នកជជែកចប់។",
     "allQuestionsAnsweredHint": "សំណួរទាំងអស់បានឆ្លើយ។ ចុចទីនេះនៅពេលអ្នកជជែកចប់។",
-    "allQuestionsAnsweredHintTouch": "សំណួរទាំងអស់បានឆ្លើយ។ ប៉ះទីនេះនៅពេលអ្នកជជែកចប់។"
+    "allQuestionsAnsweredHintTouch": "សំណួរទាំងអស់បានឆ្លើយ។ ប៉ះទីនេះនៅពេលអ្នកជជែកចប់។",
+    "protectedRefusedMediaOutside": "រូបភាព និងវីដេអូក្រៅវគ្គសិក្សានេះត្រូវបានបិទ។",
+    "protectedRefusedMedia": "រូបភាព និងវីដេអូត្រូវបានបិទ។"
 }

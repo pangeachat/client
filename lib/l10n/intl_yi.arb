@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-09 14:46:53.335336",
+    "@@last_modified": "2026-12-11 11:33:11.933679",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "אַלע צילן פֿאַרענדיקט. דריקט דאָ ווען איר זענט פֿאַרטיק מיט שמועסן.",
     "allGoalsCompletedHintTouch": "אַלע צילן פֿאַרענדיקט. קלאַפּט דאָ ווען איר זענט פֿאַרטיק מיט שמועסן.",
     "allQuestionsAnsweredHint": "אַלע פֿראַגן געענטפֿערט. דריקט דאָ ווען איר זענט פֿאַרטיק מיט שמועסן.",
-    "allQuestionsAnsweredHintTouch": "אַלע פֿראַגן געענטפֿערט. קלאַפּט דאָ ווען איר זענט פֿאַרטיק מיט שמועסן."
+    "allQuestionsAnsweredHintTouch": "אַלע פֿראַגן געענטפֿערט. קלאַפּט דאָ ווען איר זענט פֿאַרטיק מיט שמועסן.",
+    "protectedRefusedMediaOutside": "בילדער און ווידעאָס אַרויס דעם קורס זענען אויסגעדרייט אַוועק.",
+    "protectedRefusedMedia": "בילדער און ווידעאָס זענען אויסגעדרייט אַוועק."
 }

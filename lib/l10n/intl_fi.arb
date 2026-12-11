@@ -3505,7 +3505,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-09 14:46:42.922860",
+    "@@last_modified": "2026-12-11 11:33:04.093773",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10117,5 +10117,7 @@
     "allGoalsCompletedHint": "Kaikki tavoitteet suoritettu. Napsauta tästä, kun olet lopettanut keskustelun.",
     "allGoalsCompletedHintTouch": "Kaikki tavoitteet suoritettu. Napauta tästä, kun olet lopettanut keskustelun.",
     "allQuestionsAnsweredHint": "Kaikkiin kysymyksiin vastattu. Napsauta tästä, kun olet lopettanut keskustelun.",
-    "allQuestionsAnsweredHintTouch": "Kaikkiin kysymyksiin vastattu. Napauta tästä, kun olet lopettanut keskustelun."
+    "allQuestionsAnsweredHintTouch": "Kaikkiin kysymyksiin vastattu. Napauta tästä, kun olet lopettanut keskustelun.",
+    "protectedRefusedMediaOutside": "Tämän kurssin ulkopuoliset kuvat ja videot on poistettu käytöstä.",
+    "protectedRefusedMedia": "Kuvat ja videot on poistettu käytöstä."
 }

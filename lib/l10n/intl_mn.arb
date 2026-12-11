@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-09 14:46:48.424524",
+    "@@last_modified": "2026-12-11 11:33:07.463220",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "Бүх зорилго биелсэн. Чатаа дуусгаад энд дарна уу.",
     "allGoalsCompletedHintTouch": "Бүх зорилго биелсэн. Чатаа дуусгаад энд товшино уу.",
     "allQuestionsAnsweredHint": "Бүх асуултад хариулсан. Чатаа дуусгаад энд дарна уу.",
-    "allQuestionsAnsweredHintTouch": "Бүх асуултад хариулсан. Чатаа дуусгаад энд товшино уу."
+    "allQuestionsAnsweredHintTouch": "Бүх асуултад хариулсан. Чатаа дуусгаад энд товшино уу.",
+    "protectedRefusedMediaOutside": "Энэ хичээлээс гадуурх зураг, видеог идэвхгүй болгосон байна.",
+    "protectedRefusedMedia": "Зураг, видеог идэвхгүй болгосон байна."
 }

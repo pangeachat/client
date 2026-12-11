@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 14:46:42.779171",
+    "@@last_modified": "2026-12-11 11:33:04.354390",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10168,5 +10168,7 @@
     "allGoalsCompletedHint": "همه اهداف تکمیل شد. وقتی چتتان تمام شد، اینجا کلیک کنید.",
     "allGoalsCompletedHintTouch": "همه اهداف تکمیل شد. وقتی چتتان تمام شد، اینجا ضربه بزنید.",
     "allQuestionsAnsweredHint": "همه سوالات پاسخ داده شد. وقتی چتتان تمام شد، اینجا کلیک کنید.",
-    "allQuestionsAnsweredHintTouch": "همه سوالات پاسخ داده شد. وقتی چتتان تمام شد، اینجا ضربه بزنید."
+    "allQuestionsAnsweredHintTouch": "همه سوالات پاسخ داده شد. وقتی چتتان تمام شد، اینجا ضربه بزنید.",
+    "protectedRefusedMediaOutside": "تصاویر و ویدیوهای خارج از این دوره غیرفعال هستند.",
+    "protectedRefusedMedia": "تصاویر و ویدیوها غیرفعال هستند."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-09 14:46:47.880233",
+    "@@last_modified": "2026-12-11 11:33:07.912564",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "Semua matlamat selesai. Klik di sini apabila anda selesai berbual.",
     "allGoalsCompletedHintTouch": "Semua matlamat selesai. Ketik di sini apabila anda selesai berbual.",
     "allQuestionsAnsweredHint": "Semua soalan dijawab. Klik di sini apabila anda selesai berbual.",
-    "allQuestionsAnsweredHintTouch": "Semua soalan dijawab. Ketik di sini apabila anda selesai berbual."
+    "allQuestionsAnsweredHintTouch": "Semua soalan dijawab. Ketik di sini apabila anda selesai berbual.",
+    "protectedRefusedMediaOutside": "Imej dan video di luar kursus ini dimatikan.",
+    "protectedRefusedMedia": "Imej dan video dimatikan."
 }

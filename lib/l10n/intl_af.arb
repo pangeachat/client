@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-09 14:46:40.776671",
+    "@@last_modified": "2026-12-11 11:33:02.513724",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "Alle doelwitte voltooi. Klik hier wanneer jy klaar geklets het.",
     "allGoalsCompletedHintTouch": "Alle doelwitte voltooi. Tik hier wanneer jy klaar geklets het.",
     "allQuestionsAnsweredHint": "Alle vrae beantwoord. Klik hier wanneer jy klaar geklets het.",
-    "allQuestionsAnsweredHintTouch": "Alle vrae beantwoord. Tik hier wanneer jy klaar geklets het."
+    "allQuestionsAnsweredHintTouch": "Alle vrae beantwoord. Tik hier wanneer jy klaar geklets het.",
+    "protectedRefusedMediaOutside": "Prente en video's buite hierdie kursus is afgeskakel.",
+    "protectedRefusedMedia": "Prente en video's is afgeskakel."
 }

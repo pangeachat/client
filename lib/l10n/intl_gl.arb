@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-09 14:46:43.471180",
+    "@@last_modified": "2026-12-11 11:33:04.572735",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10080,5 +10080,7 @@
     "allGoalsCompletedHint": "Todos os obxectivos completados. Fai clic aquí cando remates de falar.",
     "allGoalsCompletedHintTouch": "Todos os obxectivos completados. Toca aquí cando remates de falar.",
     "allQuestionsAnsweredHint": "Todas as preguntas respondidas. Fai clic aquí cando remates de falar.",
-    "allQuestionsAnsweredHintTouch": "Todas as preguntas respondidas. Toca aquí cando remates de falar."
+    "allQuestionsAnsweredHintTouch": "Todas as preguntas respondidas. Toca aquí cando remates de falar.",
+    "protectedRefusedMediaOutside": "As imaxes e os vídeos fóra deste curso están desactivados.",
+    "protectedRefusedMedia": "As imaxes e os vídeos están desactivados."
 }

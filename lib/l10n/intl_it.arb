@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 14:46:44.999342",
+    "@@last_modified": "2026-12-11 11:33:05.832726",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10153,5 +10153,7 @@
     "allGoalsCompletedHint": "Tutti gli obiettivi completati. Clicca qui quando hai finito di chattare.",
     "allGoalsCompletedHintTouch": "Tutti gli obiettivi completati. Tocca qui quando hai finito di chattare.",
     "allQuestionsAnsweredHint": "Tutte le domande hanno avuto risposta. Clicca qui quando hai finito di chattare.",
-    "allQuestionsAnsweredHintTouch": "Tutte le domande hanno avuto risposta. Tocca qui quando hai finito di chattare."
+    "allQuestionsAnsweredHintTouch": "Tutte le domande hanno avuto risposta. Tocca qui quando hai finito di chattare.",
+    "protectedRefusedMediaOutside": "Immagini e video esterni a questo corso sono disattivati.",
+    "protectedRefusedMedia": "Immagini e video sono disattivati."
 }

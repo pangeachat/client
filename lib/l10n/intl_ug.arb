@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-09 14:46:52.911730",
+    "@@last_modified": "2026-12-11 11:33:11.547240",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "بارلىق نىشانلار تاماملىنىپ بولدى. پاراڭلىشىپ بولغاندا بۇ يەرنى چېكىڭ.",
     "allGoalsCompletedHintTouch": "بارلىق نىشانلار تاماملىنىپ بولدى. پاراڭلىشىپ بولغاندا بۇ يەرنى بېسىڭ.",
     "allQuestionsAnsweredHint": "بارلىق سوئاللارغا جاۋاب بېرىلدى. پاراڭلىشىپ بولغاندا بۇ يەرنى چېكىڭ.",
-    "allQuestionsAnsweredHintTouch": "بارلىق سوئاللارغا جاۋاب بېرىلدى. پاراڭلىشىپ بولغاندا بۇ يەرنى بېسىڭ."
+    "allQuestionsAnsweredHintTouch": "بارلىق سوئاللارغا جاۋاب بېرىلدى. پاراڭلىشىپ بولغاندا بۇ يەرنى بېسىڭ.",
+    "protectedRefusedMediaOutside": "بۇ دەرسلىكتىن سىرتتىكى رەسىم ۋە سىنلار تاقالغان.",
+    "protectedRefusedMedia": "رەسىم ۋە سىنلار تاقالغان."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-09 14:46:43.153486",
+    "@@last_modified": "2026-12-11 11:33:03.968177",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10080,5 +10080,7 @@
     "allGoalsCompletedHint": "Helburu guztiak osatuta. Egin klik hemen txateatzen amaitzen duzunean.",
     "allGoalsCompletedHintTouch": "Helburu guztiak osatuta. Sakatu hemen txateatzen amaitzen duzunean.",
     "allQuestionsAnsweredHint": "Galdera guztiak erantzunda. Egin klik hemen txateatzen amaitzen duzunean.",
-    "allQuestionsAnsweredHintTouch": "Galdera guztiak erantzunda. Sakatu hemen txateatzen amaitzen duzunean."
+    "allQuestionsAnsweredHintTouch": "Galdera guztiak erantzunda. Sakatu hemen txateatzen amaitzen duzunean.",
+    "protectedRefusedMediaOutside": "Ikastaro honetatik kanpoko irudiak eta bideoak desaktibatuta daude.",
+    "protectedRefusedMedia": "Irudiak eta bideoak desaktibatuta daude."
 }

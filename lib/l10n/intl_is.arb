@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-09 14:46:45.859465",
+    "@@last_modified": "2026-12-11 11:33:05.677402",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2621,5 +2621,7 @@
     "allGoalsCompletedHint": "Öllum markmiðum lokið. Smelltu hér þegar þú ert búinn að spjalla.",
     "allGoalsCompletedHintTouch": "Öllum markmiðum lokið. Bankaðu hér þegar þú ert búinn að spjalla.",
     "allQuestionsAnsweredHint": "Öllum spurningum svarað. Smelltu hér þegar þú ert búinn að spjalla.",
-    "allQuestionsAnsweredHintTouch": "Öllum spurningum svarað. Bankaðu hér þegar þú ert búinn að spjalla."
+    "allQuestionsAnsweredHintTouch": "Öllum spurningum svarað. Bankaðu hér þegar þú ert búinn að spjalla.",
+    "protectedRefusedMediaOutside": "Myndir og myndbönd utan þessa námskeiðs eru óvirk.",
+    "protectedRefusedMedia": "Myndir og myndbönd eru óvirk."
 }

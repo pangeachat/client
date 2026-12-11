@@ -3532,7 +3532,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-09 14:46:43.169467",
+    "@@last_modified": "2026-12-11 11:33:04.321341",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10091,5 +10091,7 @@
     "allGoalsCompletedHint": "Tá na spriocanna go léir críochnaithe. Cliceáil anseo nuair atá tú críochnaithe ag comhrá.",
     "allGoalsCompletedHintTouch": "Tá na spriocanna go léir críochnaithe. Beartaigh anseo nuair atá tú críochnaithe ag comhrá.",
     "allQuestionsAnsweredHint": "Tá na ceisteanna go léir freagartha. Cliceáil anseo nuair atá tú críochnaithe ag comhrá.",
-    "allQuestionsAnsweredHintTouch": "Tá na ceisteanna go léir freagartha. Beartaigh anseo nuair atá tú críochnaithe ag comhrá."
+    "allQuestionsAnsweredHintTouch": "Tá na ceisteanna go léir freagartha. Beartaigh anseo nuair atá tú críochnaithe ag comhrá.",
+    "protectedRefusedMediaOutside": "Tá íomhánna agus físeáin lasmuigh den chúrsa seo múchta.",
+    "protectedRefusedMedia": "Tá íomhánna agus físeáin múchta."
 }
