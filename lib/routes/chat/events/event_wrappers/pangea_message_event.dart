@@ -39,7 +39,6 @@ import 'package:fluffychat/routes/chat/events/translation/full_text_translation_
 import 'package:fluffychat/routes/chat/events/translation/full_text_translation_request_model.dart';
 import 'package:fluffychat/routes/chat/events/translation/full_text_translation_response_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/message_audio_card.dart';
-import 'package:fluffychat/routes/settings/settings_learning/tool_settings_enum.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import '../../../../features/languages/language_constants.dart';
 import '../../../../pangea/common/utils/error_handler.dart';
@@ -373,13 +372,7 @@ class PangeaMessageEvent {
       return stt.langCode;
     }
 
-    final bool immersionMode = MatrixState.pangeaController.userController
-        .isToolEnabled(ToolSetting.immersionMode);
-
-    final String? sentLangCode = correctedSent?.langCode;
-
-    final String? langCode = immersionMode ? _l2Code : sentLangCode;
-    return langCode ?? LanguageKeys.unknownLanguage;
+    return correctedSent?.langCode ?? LanguageKeys.unknownLanguage;
   }
 
   RepresentationEvent? get messageDisplayRepresentation =>
@@ -522,7 +515,7 @@ class PangeaMessageEvent {
         a.langCode.split('-').first == b.langCode.split('-').first;
   }
 
-  Event? _getTextToSpeechLocal(String langCode, String text, String? voice) {
+  Event? _getTextToSpeechLocal(String langCode, String text) {
     for (final audio in ttsEvents) {
       final dataMap = audio.content.tryGetMap(MessageConstants.transcription);
       if (dataMap == null || !dataMap.containsKey(ModelKey.tokens)) continue;
@@ -532,9 +525,7 @@ class PangeaMessageEvent {
           dataMap as dynamic,
         );
 
-        if (audioData.langCode == langCode &&
-            audioData.text == text &&
-            audioData.voice == voice) {
+        if (audioData.langCode == langCode && audioData.text == text) {
           return audio;
         }
       } catch (e, s) {
@@ -683,11 +674,8 @@ class PangeaMessageEvent {
     );
   }
 
-  Future<PangeaAudioFile> requestTextToSpeech(
-    String langCode,
-    String? voice,
-  ) async {
-    final local = _getTextToSpeechLocal(langCode, messageDisplayText, voice);
+  Future<PangeaAudioFile> requestTextToSpeech(String langCode) async {
+    final local = _getTextToSpeechLocal(langCode, messageDisplayText);
     if (local != null) {
       final file = await local.getPangeaAudioFile();
       if (file != null) return file;
@@ -701,7 +689,6 @@ class PangeaMessageEvent {
       langCode: langCode,
       userL1: _l1Code ?? LanguageKeys.unknownLanguage,
       userL2: _l2Code ?? LanguageKeys.unknownLanguage,
-      voice: voice,
     );
 
     final result = await TextToSpeechRepo.instance.get(request);
@@ -745,7 +732,7 @@ class PangeaMessageEvent {
           'waveform': response.waveform,
         },
         MessageConstants.transcription: response
-            .toPangeaAudioEventData(rep?.text ?? body, langCode, voice)
+            .toPangeaAudioEventData(rep?.text ?? body, langCode)
             .toJson(),
         "m.relates_to": {
           "rel_type": PangeaEventTypes.textToSpeech,

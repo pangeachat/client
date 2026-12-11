@@ -270,7 +270,7 @@ void main() {
       ),
     );
 
-    final audio = await message.requestTextToSpeech('es', null);
+    final audio = await message.requestTextToSpeech('es');
 
     expect(audio.bytes, [1, 2, 3]);
     // A file send registers its placeholder before its first await.
