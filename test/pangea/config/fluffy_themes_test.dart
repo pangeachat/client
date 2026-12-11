@@ -87,6 +87,17 @@ void main() {
         greaterThanOrEqualTo(4.5),
         reason: '$brightness: an action reads on the fill',
       );
+      // A tapped action disables itself while the bar closes. Disabled text
+      // is exempt from the contrast minimums, but Material's default
+      // (inversePrimary) all but vanishes on this fill.
+      expect(
+        contrastRatio(
+          Color.alphaBlend(snackBar.disabledActionTextColor!, fill),
+          fill,
+        ),
+        greaterThan(contrastRatio(colors.inversePrimary, fill) + 0.5),
+        reason: '$brightness: a disabled action stays visible',
+      );
       expect(
         contrastRatio(shape.side.color, colors.surface),
         greaterThanOrEqualTo(minGraphicRatio),

@@ -150,6 +150,9 @@ abstract class FluffyThemes {
         contentTextStyle: snackBarTextStyle,
         closeIconColor: colorScheme.onSurfaceVariant,
         actionTextColor: colorScheme.primary,
+        // Material's default is inversePrimary, which fades into this fill
+        // when a tapped action disables itself as the snackbar closes.
+        disabledActionTextColor: colorScheme.onSurface.withValues(alpha: 0.38),
         elevation: 3,
         shape: snackBarShape(colorScheme.primary),
       ),

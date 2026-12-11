@@ -11,11 +11,9 @@ void showSubscribedSnackbar(BuildContext context) {
   final Widget text = RichText(
     textScaler: MediaQuery.textScalerOf(context),
     text: TextSpan(
+      style: Theme.of(context).snackBarTheme.contentTextStyle,
       children: [
-        TextSpan(
-          text: L10n.of(context).successfullySubscribed,
-          style: Theme.of(context).snackBarTheme.contentTextStyle,
-        ),
+        TextSpan(text: L10n.of(context).successfullySubscribed),
         const TextSpan(text: " "),
         TextSpan(
           text: L10n.of(context).clickToManageSubscription,
