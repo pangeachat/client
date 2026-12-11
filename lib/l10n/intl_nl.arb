@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:51:58.189203",
+    "@@last_modified": "2026-12-11 10:56:36.616119",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10084,5 +10084,8 @@
     "coursePlanNotChanged": "Het cursusplan is niet gewijzigd. Controleer je verbinding en probeer het opnieuw.",
     "courseCanDoListNotSaved": "Je cursus is aangemaakt, maar de {canDo}-lijst is niet opgeslagen. Controleer je verbinding en probeer het opnieuw.",
     "coursePlanSavedCanDoListNotSaved": "Het cursusplan is opgeslagen, maar de {canDo}-lijst niet. Controleer je verbinding en probeer het opnieuw.",
-    "protectedRefusedSetBy": "{refusal} Ingesteld door {teacher}."
+    "protectedRefusedSetBy": "{refusal} Ingesteld door {teacher}.",
+    "signedInAs": "Aangemeld als {account}",
+    "notYou": "Niet jij?",
+    "userRole": "Rol"
 }

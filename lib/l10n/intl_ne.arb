@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-10 11:51:57.985360",
+    "@@last_modified": "2026-12-11 10:56:36.233712",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2625,5 +2625,8 @@
     "coursePlanNotChanged": "पाठ्यक्रम योजना परिवर्तन भएन। आफ्नो जडान जाँच गर्नुहोस् र फेरि प्रयास गर्नुहोस्।",
     "courseCanDoListNotSaved": "तपाईंको पाठ्यक्रम सिर्जना गरियो, तर यसको {canDo} सूची बचत भएन। आफ्नो जडान जाँच गर्नुहोस् र फेरि प्रयास गर्नुहोस्।",
     "coursePlanSavedCanDoListNotSaved": "पाठ्यक्रम योजना सुरक्षित गरियो, तर यसको {canDo} सूची सुरक्षित गरिएन। आफ्नो जडान जाँच गर्नुहोस् र फेरि प्रयास गर्नुहोस्।",
-    "protectedRefusedSetBy": "{refusal} {teacher} द्वारा सेट गरियो।"
+    "protectedRefusedSetBy": "{refusal} {teacher} द्वारा सेट गरियो।",
+    "signedInAs": "{account} को रूपमा साइन इन गरियो",
+    "notYou": "तपाईं होइन?",
+    "userRole": "भूमिका"
 }

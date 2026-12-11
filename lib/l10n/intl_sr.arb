@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-10 11:51:59.484557",
+    "@@last_modified": "2026-12-11 10:56:37.067825",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -11030,5 +11030,8 @@
     "coursePlanNotChanged": "Plan kursa nije promenjen. Proverite vezu i pokušajte ponovo.",
     "courseCanDoListNotSaved": "Vaš kurs je kreiran, ali njegova {canDo} lista nije sačuvana. Proverite vezu i pokušajte ponovo.",
     "coursePlanSavedCanDoListNotSaved": "Plan kursa je sačuvan, ali njegova {canDo} lista nije. Proverite vezu i pokušajte ponovo.",
-    "protectedRefusedSetBy": "{refusal} Postavio/la {teacher}."
+    "protectedRefusedSetBy": "{refusal} Postavio/la {teacher}.",
+    "signedInAs": "Prijavljeni ste kao {account}",
+    "notYou": "Niste vi?",
+    "userRole": "Uloga"
 }

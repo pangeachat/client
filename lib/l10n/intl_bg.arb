@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-10 11:51:51.582890",
+    "@@last_modified": "2026-12-11 10:56:32.395147",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2625,5 +2625,8 @@
     "coursePlanNotChanged": "Планът на курса не е променен. Проверете връзката си и опитайте отново.",
     "courseCanDoListNotSaved": "Курсът ви беше създаден, но списъкът му с {canDo} не беше запазен. Проверете връзката си и опитайте отново.",
     "coursePlanSavedCanDoListNotSaved": "Планът на курса беше запазен, но списъкът му с {canDo} не беше. Проверете връзката си и опитайте отново.",
-    "protectedRefusedSetBy": "{refusal} Зададено от {teacher}."
+    "protectedRefusedSetBy": "{refusal} Зададено от {teacher}.",
+    "signedInAs": "Влязъл като {account}",
+    "notYou": "Не сте вие?",
+    "userRole": "Роля"
 }

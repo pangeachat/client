@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-10 11:51:51.614951",
+    "@@last_modified": "2026-12-11 10:56:32.119682",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2625,5 +2625,8 @@
     "coursePlanNotChanged": "Plan kursa nije promijenjen. Provjerite svoju vezu i pokušajte ponovo.",
     "courseCanDoListNotSaved": "Vaš kurs je kreiran, ali njegova lista {canDo} nije sačuvana. Provjerite vezu i pokušajte ponovo.",
     "coursePlanSavedCanDoListNotSaved": "Plan kursa je sačuvan, ali njegova lista {canDo} nije. Provjerite vezu i pokušajte ponovo.",
-    "protectedRefusedSetBy": "{refusal} Postavio/la {teacher}."
+    "protectedRefusedSetBy": "{refusal} Postavio/la {teacher}.",
+    "signedInAs": "Prijavljeni ste kao {account}",
+    "notYou": "Niste vi?",
+    "userRole": "Uloga"
 }

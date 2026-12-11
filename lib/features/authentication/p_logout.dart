@@ -22,6 +22,9 @@ void pLogoutAction(BuildContext context, {bool? isDestructiveAction}) async {
   final client = matrix.client;
   final analytics = matrix.analyticsServiceFor(client.clientName);
 
+  // Only the Log out button goes on. The dialog also closes with no answer, on
+  // a tap outside it, Escape, Back, or a page change beneath it, such as
+  // account setup finishing while it is open; none of those is a yes.
   if (await showOkCancelAlertDialog(
         useRootNavigator: false,
         context: context,
@@ -29,8 +32,8 @@ void pLogoutAction(BuildContext context, {bool? isDestructiveAction}) async {
         message: L10n.of(context).dontForgetPassword,
         okLabel: L10n.of(context).logout,
         cancelLabel: L10n.of(context).cancel,
-      ) ==
-      OkCancelResult.cancel) {
+      ) !=
+      OkCancelResult.ok) {
     return;
   }
 

@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:collection/collection.dart';
 import 'package:matrix/matrix.dart' as matrix;
 import 'package:sentry_flutter/sentry_flutter.dart';
 
@@ -12,6 +11,7 @@ import 'package:fluffychat/features/languages/language_constants.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/languages/language_service.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
+import 'package:fluffychat/features/user/account_email_extension.dart';
 import 'package:fluffychat/features/user/analytics_profile_model.dart';
 import 'package:fluffychat/features/user/public_profile_model.dart';
 import 'package:fluffychat/features/user/user_constants.dart';
@@ -460,27 +460,9 @@ class UserController {
     );
   }
 
-  /// Retrieves the user's email address.
-  ///
-  /// This method fetches the user's email address by making a request to the
-  /// Matrix server. It uses the `_pangeaController` instance to access the
-  /// Matrix client and retrieve the account's third-party identifiers. It then
-  /// filters the identifiers to find the first one with the medium set to
-  /// `ThirdPartyIdentifierMedium.email`. Finally, it returns the email address
-  /// associated with the identifier, or `null` if no email address is found.
-  ///
-  /// Returns:
-  ///   - The user's email address as a [String], or `null` if no email address
-  ///     is found.
-  Future<String?> get userEmail async {
-    final List<matrix.ThirdPartyIdentifier>? identifiers = await client
-        .getAccount3PIDs();
-    final matrix.ThirdPartyIdentifier? email = identifiers?.firstWhereOrNull(
-      (identifier) =>
-          identifier.medium == matrix.ThirdPartyIdentifierMedium.email,
-    );
-    return email?.address;
-  }
+  /// The signed-in account's email address, read from the homeserver, or
+  /// null when it has none.
+  Future<String?> get userEmail => client.accountEmail;
 
   /// Serializes the profile publishes, which all write the one field with
   /// whatever the profile holds at that moment.
