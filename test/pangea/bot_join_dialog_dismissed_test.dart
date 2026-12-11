@@ -387,6 +387,50 @@ void main() {
       expect(find.byType(PlayWithBotLoadingDialog), findsNothing);
     });
 
+    // The bot left mid-session (#8099), its role entry is still there, and
+    // the dialog could not invite it back. The room is built in setUp, off
+    // the test's fake clock, so its completer fires under runAsync.
+    group('when the dialog cannot invite the bot back', () {
+      setUp(() {
+        room = _SeatedBotRoom(
+          id: roomId,
+          client: client,
+          botId: botId,
+          botListed: false,
+        );
+        FakeMatrixApi
+                .currentApi!
+                .api['POST']!['/client/v3/rooms/!1234%3AfakeServer.notExisting/invite'] =
+            (_) => {
+              'errcode': 'M_FORBIDDEN',
+              'error': "You don't have permission to invite users",
+            };
+      });
+
+      testWidgets('a seat the server lists for it is not taken as the '
+          'bot\'s, and reports CLIENT-ENE', (tester) async {
+        serverRoles(() => rolesHeldBy(botId));
+        await pumpPage(
+          tester,
+          wait: wait,
+          hardLimit: const Duration(seconds: 3),
+        );
+        await tester.runAsync(() async {
+          await openDialog(tester);
+          await elapse(tester, wait + const Duration(milliseconds: 300));
+          expect(errorMessage(), findsOneWidget);
+          await seatBot(tester);
+        });
+        final timeouts = sentry.events
+            .map((e) => e.throwable)
+            .whereType<TimeoutException>()
+            .map((e) => e.message);
+        expect(timeouts, ['bot join: activity session']);
+        expect(tester.takeException(), isNull);
+        expect(find.byType(PlayWithBotLoadingDialog), findsNothing);
+      });
+    });
+
     group('a check that fails', () {
       setUp(() {
         serverRoles(() => throw const SocketException('Bad file descriptor'));

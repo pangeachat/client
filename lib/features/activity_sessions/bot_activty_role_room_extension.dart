@@ -146,7 +146,9 @@ extension BotActivtyRoleRoomExtension on Room {
   /// No roles event yet (404) is a real "no". Any other failure throws, for
   /// the caller to report. Membership is not checked: this is one read, and
   /// the app's own seat check ([botHasActivityRole]) still decides when the
-  /// dialog closes.
+  /// dialog closes. A caller that knows the bot is out of the room (its
+  /// invite failed) must not take a "yes" here as the bot's seat: the roles
+  /// keep the entry of a bot that left (#8099).
   Future<bool> botSeatedOnServer() async {
     final Map<String, Object?> content;
     try {

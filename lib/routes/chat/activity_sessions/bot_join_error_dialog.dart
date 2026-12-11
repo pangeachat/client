@@ -45,6 +45,11 @@ class PlayWithBotLoadingDialogState extends State<PlayWithBotLoadingDialog> {
   bool timeout = false;
   Object? error;
 
+  /// The bot was not in the room and this dialog's invite failed. A seat the
+  /// server's roles still list is then one the bot left behind (#8099), not
+  /// one it holds, so the server check cannot vouch for it.
+  bool _botInviteFailed = false;
+
   @override
   void initState() {
     super.initState();
@@ -87,6 +92,7 @@ class PlayWithBotLoadingDialogState extends State<PlayWithBotLoadingDialog> {
           // silent-ok: a refusal because the bot already joined (the
           // launcher's invite landed first) means the invite's work is done.
           if (!isBotAlreadyJoinedRefusal(e, BotName.byEnvironment)) {
+            _botInviteFailed = true;
             ErrorHandler.logError(
               e: e,
               s: s,
@@ -147,13 +153,14 @@ class PlayWithBotLoadingDialogState extends State<PlayWithBotLoadingDialog> {
       );
     }
 
-    if (onServer != false) {
+    final vouched = onServer == true && !_botInviteFailed;
+    if (vouched || onServer == null) {
       try {
         await seated.timeoutNamed(
           widget.hardLimit,
           // A seat the server holds that the app never takes in is a
           // different failure from a bot that never sat down.
-          onServer == true ? 'bot join: local copy of seat' : _timeoutName,
+          vouched ? 'bot join: local copy of seat' : _timeoutName,
         );
         return _close();
       } on TimeoutException catch (e, s) {
