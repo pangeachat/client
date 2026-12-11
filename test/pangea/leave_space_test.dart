@@ -29,6 +29,10 @@ class _Homeserver extends http.BaseClient {
   int courseLeaveStatus = 200;
   String courseLeaveErrcode = '';
 
+  /// The student's membership of the course as the homeserver has it, read
+  /// when a leave gets no answer.
+  String courseMembership = 'join';
+
   /// Runs before a course leave that goes through is answered, as the
   /// leave's sync can land before its response.
   Future<void> Function()? beforeCourseLeft;
@@ -37,6 +41,11 @@ class _Homeserver extends http.BaseClient {
   Future<http.StreamedResponse> send(http.BaseRequest request) async {
     final segments = request.url.pathSegments;
     final action = segments.last;
+    if (request.method == 'GET' &&
+        segments.contains(_courseId) &&
+        segments.contains(EventTypes.RoomMember)) {
+      return _answer(200, {'membership': courseMembership});
+    }
     if (request.method != 'POST' || (action != 'leave' && action != 'kick')) {
       return _matrix.send(request);
     }
@@ -213,6 +222,22 @@ void main() {
 
     expect(client.rooms, isNot(contains(course)));
     expect(course.membership, Membership.leave);
+    expect(server.calls, [
+      'leave $_courseId',
+      'kick $_teacher from $_analyticsRoomId',
+      'leave $_chatId',
+    ]);
+  });
+
+  test('a leave whose answer was lost still stops the sharing once the '
+      'homeserver has the student as left', () async {
+    server
+      ..courseLeaveStatus = 502
+      ..courseMembership = 'leave';
+    final course = joinCourse();
+
+    await course.leaveSpace();
+
     expect(server.calls, [
       'leave $_courseId',
       'kick $_teacher from $_analyticsRoomId',

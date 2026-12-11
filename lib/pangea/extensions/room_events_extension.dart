@@ -10,7 +10,19 @@ extension EventsRoomExtension on Room {
       return;
     }
 
-    await leaveIgnoringUnknownRoom();
+    try {
+      await leaveIgnoringUnknownRoom();
+    } catch (e) {
+      // With no answer from the homeserver, the leave may still have gone
+      // through; then the sharing must still stop.
+      if (e is MatrixException || !await _leftOnServer()) {
+        // The caller reports the failure; this names the course in it.
+        Sentry.addBreadcrumb(
+          Breadcrumb(message: 'course leave failed', data: {'roomID': id}),
+        );
+        rethrow;
+      }
+    }
 
     // Leaving stops the sharing (course-analytics-access.instructions.md);
     // a failure is reported, and the student has left either way.
@@ -34,6 +46,23 @@ extension EventsRoomExtension on Room {
       } catch (e, s) {
         ErrorHandler.logError(e: e, s: s, data: {'roomID': room.id});
       }
+    }
+  }
+
+  /// Whether the homeserver has the student as left, read after a leave whose
+  /// answer never arrived. False when it cannot be read either.
+  Future<bool> _leftOnServer() async {
+    try {
+      final member = await client.getRoomStateWithKey(
+        id,
+        EventTypes.RoomMember,
+        client.userID!,
+      );
+      return member['membership'] == Membership.leave.name;
+    }
+    // silent-ok: the leave's own failure is rethrown and reported instead.
+    catch (_) {
+      return false;
     }
   }
 
