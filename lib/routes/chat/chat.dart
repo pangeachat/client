@@ -523,20 +523,10 @@ class ChatController extends State<ChatPageWithRoom>
     final shareItems = widget.shareItems;
     if (shareItems == null || shareItems.isEmpty) return;
     if (!room.otherPartyCanReceiveMessages) {
-      final theme = Theme.of(context);
       // #Pangea
-      ScaffoldMessenger.of(context).showSnackBarAnnounced(
-        SnackBar(
-          backgroundColor: theme.colorScheme.errorContainer,
-          closeIconColor: theme.colorScheme.onErrorContainer,
-          content: Text(
-            L10n.of(context).otherPartyNotLoggedIn,
-            style: TextStyle(color: theme.colorScheme.onErrorContainer),
-          ),
-          showCloseIcon: true,
-        ),
-        assertive: true,
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showErrorSnackBar(L10n.of(context).otherPartyNotLoggedIn);
       // Pangea#
       return;
     }

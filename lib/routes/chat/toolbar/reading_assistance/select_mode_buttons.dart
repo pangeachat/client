@@ -451,7 +451,6 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
   /// in [dispose]) — the user needs it under the language picker it opens.
   Future<void> modeDisabled() async {
     final l10n = L10n.of(context);
-    final theme = Theme.of(context);
     final chat = widget.controller.chatController;
 
     final assignedLanguage = MessageLanguageCorrection.assignedLanguage(
@@ -484,11 +483,7 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
           mainAxisSize: MainAxisSize.min,
           spacing: 4.0,
           children: [
-            Text(
-              explanation,
-              textAlign: TextAlign.center,
-              style: TextStyle(color: theme.colorScheme.surface),
-            ),
+            Text(explanation, textAlign: TextAlign.center),
             if (canSetMessageLanguage)
               _SnackBarLink(
                 label: l10n.updateMessageLanguage,
@@ -840,7 +835,7 @@ class _SnackBarLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = Theme.of(context).colorScheme.inversePrimary;
+    final color = Theme.of(context).colorScheme.primary;
     return InkWell(
       onTap: onTap,
       child: Text(

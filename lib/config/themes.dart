@@ -19,6 +19,13 @@ abstract class FluffyThemes {
   static bool isColumnMode(BuildContext context) =>
       isColumnModeByWidth(MediaQuery.sizeOf(context).width);
 
+  /// A snackbar's outline: rounded like the app's cards, with a 2px border in
+  /// [borderColor]. The theme uses primary; an error snackbar passes error.
+  static ShapeBorder snackBarShape(Color borderColor) => RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(AppConfig.borderRadius),
+    side: BorderSide(color: borderColor, width: 2),
+  );
+
   static bool isThreeColumnMode(BuildContext context) =>
       MediaQuery.sizeOf(context).width > FluffyThemes.columnWidth * 3.5;
 
@@ -38,6 +45,18 @@ abstract class FluffyThemes {
       dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
     );
     final isColumnMode = FluffyThemes.isColumnMode(context);
+    // The theme's bodyMedium, rebuilt because a component theme is not
+    // localized the way ThemeData.textTheme is: a colour alone would drop the
+    // default snackbar text's font, size and spacing. Geometry goes first, as
+    // in ThemeData.localize; it is not inheritable, so merged second it would
+    // replace the font rather than add to it.
+    final typography = Typography.material2021(colorScheme: colorScheme);
+    final snackBarTextStyle = typography.englishLike.bodyMedium!
+        .merge(
+          (brightness == Brightness.dark ? typography.white : typography.black)
+              .bodyMedium,
+        )
+        .copyWith(color: colorScheme.onSurface);
     return ThemeData(
       visualDensity: VisualDensity.standard,
       useMaterial3: true,
@@ -120,13 +139,23 @@ abstract class FluffyThemes {
         strokeCap: StrokeCap.round,
         color: colorScheme.primary,
       ),
-      snackBarTheme: isColumnMode
-          ? const SnackBarThemeData(
-              showCloseIcon: true,
-              behavior: SnackBarBehavior.floating,
-              width: FluffyThemes.columnWidth * 1.5,
-            )
-          : const SnackBarThemeData(behavior: SnackBarBehavior.floating),
+      // A raised card with the primary border the word card uses, so a
+      // snackbar reads as part of the app in both modes. Material's default is
+      // the inverse surface, which is light in dark mode (#10017).
+      snackBarTheme: SnackBarThemeData(
+        showCloseIcon: isColumnMode ? true : null,
+        behavior: SnackBarBehavior.floating,
+        width: isColumnMode ? FluffyThemes.columnWidth * 1.5 : null,
+        backgroundColor: colorScheme.surfaceContainerHigh,
+        contentTextStyle: snackBarTextStyle,
+        closeIconColor: colorScheme.onSurfaceVariant,
+        actionTextColor: colorScheme.primary,
+        // Material's default is inversePrimary, which fades into this fill
+        // when a tapped action disables itself as the snackbar closes.
+        disabledActionTextColor: colorScheme.onSurface.withValues(alpha: 0.38),
+        elevation: 3,
+        shape: snackBarShape(colorScheme.primary),
+      ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: colorScheme.secondaryContainer,

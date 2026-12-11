@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
+import 'package:fluffychat/config/themes.dart';
+
 /// WCAG 4.1.3 (Status Messages): a SnackBar is shown visually but is silent to
 /// screen readers, so status, success, and error toasts are never heard. This
 /// wraps [ScaffoldMessengerState.showSnackBar] to also announce the message as a
@@ -30,6 +32,30 @@ extension AnnouncingScaffoldMessenger on ScaffoldMessengerState {
       );
     }
     return controller;
+  }
+
+  /// Shows [message] as an error: the app's snackbar shape in the error
+  /// colours, with a close button, announced assertively. Errors keep their own
+  /// colours under the app-wide snackbar theme (#10017).
+  ScaffoldFeatureController<SnackBar, SnackBarClosedReason> showErrorSnackBar(
+    String message, {
+    Duration duration = const Duration(milliseconds: 4000),
+  }) {
+    final colors = Theme.of(context).colorScheme;
+    return showSnackBarAnnounced(
+      SnackBar(
+        backgroundColor: colors.errorContainer,
+        closeIconColor: colors.onErrorContainer,
+        shape: FluffyThemes.snackBarShape(colors.error),
+        content: Text(
+          message,
+          style: TextStyle(color: colors.onErrorContainer),
+        ),
+        duration: duration,
+        showCloseIcon: true,
+      ),
+      assertive: true,
+    );
   }
 }
 
