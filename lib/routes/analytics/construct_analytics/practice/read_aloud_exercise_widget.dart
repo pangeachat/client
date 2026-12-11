@@ -12,6 +12,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_al
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_recorder.dart';
 import 'package:fluffychat/routes/chat/audio_player.dart';
 import 'package:fluffychat/routes/chat/events/audio_playback_speed_controller.dart';
+import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/message_audio_card.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -127,10 +128,33 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
     final lastHeard = _recorder.lastTake?.heard;
     final target = exercise.targetIndex;
 
+    final micOpen =
+        _recorder.phase == ReadAloudPhase.starting ||
+        _recorder.phase == ReadAloudPhase.recording;
+    String overlayId(PangeaToken token) =>
+        'read-aloud-word-${identityHashCode(exercise)}-${token.text.offset}';
+    bool tappable(PangeaToken token, int index) =>
+        !micOpen &&
+        isSpokenWord(token.text.content) &&
+        index != target &&
+        token.lemma.saveVocab;
+    // The words that open a card, so a tap on one while another's card is
+    // open switches cards in one tap ([exampleWordSpan]).
+    final run = <ExampleWord>[];
+    var spoken = 0;
+    for (final token in exercise.exampleTokens) {
+      if (tappable(token, spoken)) {
+        run.add((token: token, overlayId: overlayId(token)));
+      }
+      if (isSpokenWord(token.text.content)) spoken++;
+    }
+    var runIndex = 0;
+
     final spans = <InlineSpan>[];
     var previousEnd = 0;
     var wordIndex = 0;
     for (final token in exercise.exampleTokens) {
+      final isTappable = tappable(token, wordIndex);
       final start = (token.text.offset - base).clamp(0, chars.length);
       final end = (start + token.text.content.characters.length).clamp(
         0,
@@ -177,22 +201,15 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
         backgroundColor: background,
         fontWeight: weight,
       );
-      final micOpen =
-          _recorder.phase == ReadAloudPhase.starting ||
-          _recorder.phase == ReadAloudPhase.recording;
-      if (isWord &&
-          wordIndex - 1 != target &&
-          token.lemma.saveVocab &&
-          !micOpen) {
+      if (isTappable) {
         spans.add(
           exampleWordSpan(
             context: context,
-            token: token,
+            word: run[runIndex++],
+            run: run,
             slice: token.text.content,
             style: (baseStyle ?? const TextStyle()).merge(wordStyle),
             langCode: exercise.langCode,
-            overlayId:
-                'read-aloud-word-${identityHashCode(exercise)}-${token.text.offset}',
           ),
         );
       } else {

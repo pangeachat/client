@@ -8,6 +8,8 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/example
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/events/tokens/token_rendering_util.dart';
 import 'package:fluffychat/routes/chat/events/tokens/underline_text_widget.dart';
+import 'package:fluffychat/routes/chat/toolbar/word_card/speak_tapped_word.dart';
+import 'package:fluffychat/routes/chat/toolbar/word_card/word_tap_targets.dart';
 import 'package:fluffychat/routes/chat/toolbar/word_card/word_zoom_widget.dart';
 import 'package:fluffychat/widgets/hover_builder.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -69,6 +71,17 @@ class ExampleMessageWords extends StatelessWidget {
         .characters
         .toList();
 
+    final run = [
+      for (final token in info.tokens)
+        if (token.text.offset != info.targetOffset && token.lemma.saveVocab)
+          (
+            token: token,
+            overlayId:
+                'practice-example-word-${identityHashCode(info)}-${token.text.offset}',
+          ),
+    ];
+    var runIndex = 0;
+
     final spans = <InlineSpan>[
       if (cutBefore) const TextSpan(text: ExampleMessageUtil.ellipsisBefore),
     ];
@@ -94,12 +107,11 @@ class ExampleMessageWords extends StatelessWidget {
         spans.add(
           exampleWordSpan(
             context: context,
-            token: token,
+            word: run[runIndex++],
+            run: run,
             slice: slice,
             style: style ?? DefaultTextStyle.of(context).style,
             langCode: langCode,
-            overlayId:
-                'practice-example-word-${identityHashCode(info)}-${token.text.offset}',
           ),
         );
       } else {
@@ -140,17 +152,19 @@ InlineSpan exampleTargetSpan({
 /// open it: with no backing message event, so the report flag and emoji
 /// reactions stay off and the rest of the card is as in chat.
 ///
-/// [overlayId] must be unique among the words on screen: it keys the card's
-/// anchor.
+/// [run] is every tappable word of the same text, [word] among them; while
+/// one card is open, a tap on another word of the run opens its card in one
+/// tap ([WordTapTargets]). Each [ExampleWord.overlayId] must be unique among
+/// the words on screen: it keys the card's anchor.
 InlineSpan exampleWordSpan({
   required BuildContext context,
-  required PangeaToken token,
+  required ExampleWord word,
+  required List<ExampleWord> run,
   required String slice,
   required TextStyle style,
   required String langCode,
-  required String overlayId,
 }) {
-  final linkAndKey = MatrixState.pAnyState.layerLinkAndKey(overlayId);
+  final linkAndKey = MatrixState.pAnyState.layerLinkAndKey(word.overlayId);
   return WidgetSpan(
     // A WidgetSpan child is already scaled by its placeholder; scaling its
     // text again squares the device text size (#7719).
@@ -158,12 +172,12 @@ InlineSpan exampleWordSpan({
       child: CompositedTransformTarget(
         link: linkAndKey.link,
         child: HoverBuilder(
-          builder: (context, hovered) => MouseRegion(
+          builder: (_, hovered) => MouseRegion(
             cursor: SystemMouseCursors.click,
             child: GestureDetector(
               key: linkAndKey.key,
               behavior: HitTestBehavior.translucent,
-              onTap: () => _openWordCard(context, token, langCode, overlayId),
+              onTap: () => _openWordCard(context, word, run, langCode),
               child: UnderlineText(
                 text: slice,
                 style: style,
@@ -184,12 +198,19 @@ InlineSpan exampleWordSpan({
   );
 }
 
+/// A tappable word of an example and the id its card is anchored at.
+typedef ExampleWord = ({PangeaToken token, String overlayId});
+
 void _openWordCard(
   BuildContext context,
-  PangeaToken token,
+  ExampleWord word,
+  List<ExampleWord> run,
   String langCode,
-  String overlayId,
 ) {
+  if (!context.mounted) return;
+  final token = word.token;
+  final overlayId = word.overlayId;
+  speakTappedWord(token, langCode);
   OverlayUtil.showPositionedCard(
     context: context,
     cardToShow: WordZoomWidget(
@@ -211,6 +232,18 @@ void _openWordCard(
       addBorder: false,
       maxWidth: AppConfig.toolbarMinWidth,
       maxHeight: AppConfig.scaledToolbarMaxHeight(context),
+      // Taps on the card's own body never fall through to a word under it.
+      blockPointerThrough: true,
+      aboveBackdrop: WordTapTargets(
+        targets: [
+          for (final other in run)
+            if (other.overlayId != overlayId)
+              (
+                targetId: other.overlayId,
+                onTap: () => _openWordCard(context, other, run, langCode),
+              ),
+        ],
+      ),
     ),
   );
 }
