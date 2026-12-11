@@ -10084,5 +10084,7 @@
     "protectedRefusedSetBy": "{refusal} määranud {teacher}.",
     "signedInAs": "Sisse logitud kui {account}",
     "notYou": "Kas see pole sina?",
-    "userRole": "Roll"
+    "userRole": "Roll",
+    "translationOffInMedium": "Tõlge on {level} välja lülitatud.",
+    "writingHelpOffInMedium": "Kirjutamisabi on {level} välja lülitatud."
 }

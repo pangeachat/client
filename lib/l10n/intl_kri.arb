@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Set by {teacher}.",
     "signedInAs": "Yu don log in as {account}",
     "notYou": "Noh yu?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "translationOffInMedium": "Transleshon nɔ de fɔ {level}.",
+    "writingHelpOffInMedium": "Raytin ɛlp nɔ de fɔ {level}."
 }

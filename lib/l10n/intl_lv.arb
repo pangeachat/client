@@ -10087,5 +10087,7 @@
     "protectedRefusedSetBy": "{refusal} Iestatījis {teacher}.",
     "signedInAs": "Pierakstījies kā {account}",
     "notYou": "Vai tas neesi tu?",
-    "userRole": "Loma"
+    "userRole": "Loma",
+    "translationOffInMedium": "Tulkošana ir izslēgta līmenī {level}.",
+    "writingHelpOffInMedium": "Rakstīšanas palīdzība ir izslēgta līmenī {level}."
 }

@@ -11034,5 +11034,7 @@
     "protectedRefusedSetBy": "{refusal} {teacher} ద్వారా సెట్ చేయబడింది.",
     "signedInAs": "{account}గా సైన్ ఇన్ చేసారు",
     "notYou": "మీరు కాదా?",
-    "userRole": "పాత్ర"
+    "userRole": "పాత్ర",
+    "translationOffInMedium": "{level}లో అనువాదం నిలిపివేయబడింది.",
+    "writingHelpOffInMedium": "{level}లో వ్రాత సహాయం నిలిపివేయబడింది."
 }

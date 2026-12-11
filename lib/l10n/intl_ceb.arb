@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Gitakda ni {teacher}.",
     "signedInAs": "Naka-sign in isip {account}",
     "notYou": "Dili ikaw?",
-    "userRole": "Papel"
+    "userRole": "Papel",
+    "translationOffInMedium": "Ang paghubad gipalong sa {level}.",
+    "writingHelpOffInMedium": "Ang tabang sa pagsulat gipalong sa {level}."
 }

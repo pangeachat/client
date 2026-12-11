@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Зададено от {teacher}.",
     "signedInAs": "Влязъл като {account}",
     "notYou": "Не сте вие?",
-    "userRole": "Роля"
+    "userRole": "Роля",
+    "translationOffInMedium": "Преводът е изключен в {level}.",
+    "writingHelpOffInMedium": "Помощта за писане е изключена в {level}."
 }

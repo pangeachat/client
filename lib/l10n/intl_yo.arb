@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Ti {teacher} ṣeto.",
     "signedInAs": "Wọlé sílẹ̀ gẹ́gẹ́ bí {account}",
     "notYou": "Kìí ṣe ìwọ?",
-    "userRole": "Ipa"
+    "userRole": "Ipa",
+    "translationOffInMedium": "Itumọ ti wa ni pipa ni {level}.",
+    "writingHelpOffInMedium": "Iranlọwọ kikọ ti wa ni pipa ni {level}."
 }

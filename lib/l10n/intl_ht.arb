@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Mete pa {teacher}.",
     "signedInAs": "Ou konekte kòm {account}",
     "notYou": "Se pa ou?",
-    "userRole": "Wòl"
+    "userRole": "Wòl",
+    "translationOffInMedium": "Tradiksyon an koupe nan {level}.",
+    "writingHelpOffInMedium": "Èd pou ekri koupe nan {level}."
 }

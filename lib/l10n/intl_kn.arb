@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} ಅನ್ನು {teacher} ಹೊಂದಿಸಿದ್ದಾರೆ.",
     "signedInAs": "{account} ಆಗಿ ಸೈನ್ ಇನ್ ಮಾಡಲಾಗಿದೆ",
     "notYou": "ನೀವು ಅಲ್ಲವೇ?",
-    "userRole": "ಪಾತ್ರ"
+    "userRole": "ಪಾತ್ರ",
+    "translationOffInMedium": "{level} ನಲ್ಲಿ ಅನುವಾದ ಆಫ್ ಆಗಿದೆ.",
+    "writingHelpOffInMedium": "{level} ನಲ್ಲಿ ಬರವಣಿಗೆ ಸಹಾಯ ಆಫ್ ಆಗಿದೆ."
 }

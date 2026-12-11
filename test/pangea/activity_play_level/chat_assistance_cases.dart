@@ -7,10 +7,12 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
+import 'package:fluffychat/features/tutorials/tutorial_enum.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/start_igc_button.dart';
 import 'package:fluffychat/routes/chat/pangea_chat_input_row.dart';
+import 'package:fluffychat/widgets/matrix.dart';
 import 'start_page_harness.dart';
 
 /// The name a level goes by in test names; null is a session with no
@@ -108,23 +110,46 @@ void defineChatAssistanceTests({
       setUp(() => igcRequests = []);
 
       if (ring) {
-        testWidgets('the composer ${assisted ? 'has' : 'has no'} ring', (
-          tester,
-        ) async {
-          await withNetwork(() async {
-            await h.mountSession(tester, level);
+        testWidgets(
+          'the composer ${assisted
+              ? 'has'
+              : playedByCall
+              ? 'has no'
+              : 'has a disabled'} ring',
+          (tester) async {
+            await withNetwork(() async {
+              await h.mountSession(tester, level);
 
-            expect(
-              find.byType(PangeaChatInputRow),
-              playedByCall ? findsNothing : findsOneWidget,
-            );
-            expect(
-              find.byType(StartIGCButton),
-              assisted ? findsOneWidget : findsNothing,
-            );
-            await leave(tester);
-          });
-        });
+              expect(
+                find.byType(PangeaChatInputRow),
+                playedByCall ? findsNothing : findsOneWidget,
+              );
+              // Medium turns off what the chat tutorials teach, so its chat
+              // hosts none of them.
+              expect(
+                MatrixState.tutorialOverlayController.hasLauncher(
+                  TutorialEnum.writingAssistance,
+                ),
+                level != PlayLevel.medium,
+              );
+              // Medium shows the ring disabled; Hard has no composer.
+              expect(
+                find.byType(StartIGCButton),
+                playedByCall ? findsNothing : findsOneWidget,
+              );
+              if (!assisted && !playedByCall) {
+                expect(
+                  find.ancestor(
+                    of: find.byType(StartIGCButton),
+                    matching: find.byType(AbsorbPointer),
+                  ),
+                  findsWidgets,
+                );
+              }
+              await leave(tester);
+            });
+          },
+        );
       }
 
       if (!send) {

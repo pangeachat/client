@@ -10385,5 +10385,7 @@
     "protectedRefusedSetBy": "{refusal} Ayarlayan: {teacher}.",
     "signedInAs": "{account} olarak oturum açıldı",
     "notYou": "Siz değil misiniz?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "translationOffInMedium": "Çeviri {level} seviyesinde kapalı.",
+    "writingHelpOffInMedium": "Yazma yardımı {level} seviyesinde kapalı."
 }

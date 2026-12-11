@@ -10439,5 +10439,7 @@
     "protectedRefusedSetBy": "{refusal} Défini par {teacher}.",
     "signedInAs": "Connecté en tant que {account}",
     "notYou": "Ce n'est pas vous ?",
-    "userRole": "Rôle"
+    "userRole": "Rôle",
+    "translationOffInMedium": "La traduction est désactivée en {level}.",
+    "writingHelpOffInMedium": "L'aide à la rédaction est désactivée en {level}."
 }

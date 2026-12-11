@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Angitt av {teacher}.",
     "signedInAs": "Logget inn som {account}",
     "notYou": "Ikke deg?",
-    "userRole": "Rolle"
+    "userRole": "Rolle",
+    "translationOffInMedium": "Oversettelse er av i {level}.",
+    "writingHelpOffInMedium": "Skrivehjelp er av i {level}."
 }

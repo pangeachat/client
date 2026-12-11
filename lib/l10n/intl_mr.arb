@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} {teacher} द्वारे सेट केले आहे.",
     "signedInAs": "{account} म्हणून साइन इन केले आहे",
     "notYou": "तुम्ही नाही?",
-    "userRole": "भूमिका"
+    "userRole": "भूमिका",
+    "translationOffInMedium": "{level} मध्ये भाषांतर बंद आहे.",
+    "writingHelpOffInMedium": "{level} मध्ये लेखन मदत बंद आहे."
 }

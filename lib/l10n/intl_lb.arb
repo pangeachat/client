@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Festgeluecht vum {teacher}.",
     "signedInAs": "Agemellt als {account}",
     "notYou": "Net Dir?",
-    "userRole": "Roll"
+    "userRole": "Roll",
+    "translationOffInMedium": "Iwwersetzung ass ausgeschalt an {level}.",
+    "writingHelpOffInMedium": "Schreifhëllef ass ausgeschalt an {level}."
 }

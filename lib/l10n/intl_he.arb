@@ -10998,5 +10998,7 @@
     "protectedRefusedSetBy": "{refusal} נקבע על ידי {teacher}.",
     "signedInAs": "מחובר בתור {account}",
     "notYou": "זה לא אתה?",
-    "userRole": "תפקיד"
+    "userRole": "תפקיד",
+    "translationOffInMedium": "התרגום כבוי ב{level}.",
+    "writingHelpOffInMedium": "עזרה בכתיבה כבויה ב{level}."
 }

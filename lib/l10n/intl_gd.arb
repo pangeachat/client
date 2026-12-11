@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Suidhichte le {teacher}.",
     "signedInAs": "Clàraichte a-steach mar {account}",
     "notYou": "Chan e thusa?",
-    "userRole": "Dreuchd"
+    "userRole": "Dreuchd",
+    "translationOffInMedium": "Tha eadar-theangachadh dheth ann an {level}.",
+    "writingHelpOffInMedium": "Tha cuideachadh sgrìobhaidh dheth ann an {level}."
 }

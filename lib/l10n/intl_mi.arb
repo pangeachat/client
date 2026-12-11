@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Kua tautuhia e {teacher}.",
     "signedInAs": "Kua takiuru hei {account}",
     "notYou": "Ehara i a koe?",
-    "userRole": "Tūranga"
+    "userRole": "Tūranga",
+    "translationOffInMedium": "Kua weto te whakamaoritanga i te taumata {level}.",
+    "writingHelpOffInMedium": "Kua weto te āwhina tuhi i te taumata {level}."
 }

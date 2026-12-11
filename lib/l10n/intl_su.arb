@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Disetel ku {teacher}.",
     "signedInAs": "Asup salaku {account}",
     "notYou": "Sanés anjeun?",
-    "userRole": "Kalungguhan"
+    "userRole": "Kalungguhan",
+    "translationOffInMedium": "Tarjamahan dipareuman dina {level}.",
+    "writingHelpOffInMedium": "Bantuan nulis dipareuman dina {level}."
 }

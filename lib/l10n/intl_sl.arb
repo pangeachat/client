@@ -11029,5 +11029,7 @@
     "protectedRefusedSetBy": "{refusal} Nastavil {teacher}.",
     "signedInAs": "Prijavljen kot {account}",
     "notYou": "Niste vi?",
-    "userRole": "Vloga"
+    "userRole": "Vloga",
+    "translationOffInMedium": "Prevod je izklopljen v {level}.",
+    "writingHelpOffInMedium": "Pomoč pri pisanju je izklopljena v {level}."
 }

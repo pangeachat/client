@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Imewekwa na {teacher}.",
     "signedInAs": "Umeingia kama {account}",
     "notYou": "Si wewe?",
-    "userRole": "Jukumu"
+    "userRole": "Jukumu",
+    "translationOffInMedium": "Tafsiri imezimwa katika {level}.",
+    "writingHelpOffInMedium": "Usaidizi wa kuandika umezimwa katika {level}."
 }

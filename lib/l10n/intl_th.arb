@@ -10716,5 +10716,7 @@
     "protectedRefusedSetBy": "{refusal} กำหนดโดย {teacher}",
     "signedInAs": "ลงชื่อเข้าใช้ในชื่อ {account}",
     "notYou": "ไม่ใช่คุณใช่ไหม",
-    "userRole": "บทบาท"
+    "userRole": "บทบาท",
+    "translationOffInMedium": "ปิดการแปลภาษาใน {level}",
+    "writingHelpOffInMedium": "ปิดความช่วยเหลือในการเขียนใน {level}"
 }

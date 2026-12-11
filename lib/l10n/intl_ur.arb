@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} کو {teacher} نے سیٹ کیا ہے۔",
     "signedInAs": "{account} کے طور پر سائن ان کیا گیا",
     "notYou": "آپ نہیں ہیں؟",
-    "userRole": "کردار"
+    "userRole": "کردار",
+    "translationOffInMedium": "{level} میں ترجمہ بند ہے۔",
+    "writingHelpOffInMedium": "{level} میں تحریری مدد بند ہے۔"
 }

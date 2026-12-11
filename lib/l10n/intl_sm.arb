@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Faʻatulaga e {teacher}.",
     "signedInAs": "Saini mai e pei o {account}",
     "notYou": "E lē o oe lea?",
-    "userRole": "Matafaioi"
+    "userRole": "Matafaioi",
+    "translationOffInMedium": "Ua tape le fa'aliliuga i le {level}.",
+    "writingHelpOffInMedium": "Ua tape le fesoasoani tusitusi i le {level}."
 }

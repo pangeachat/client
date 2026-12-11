@@ -11041,5 +11041,7 @@
     "protectedRefusedSetBy": "{refusal} 由 {teacher} 設定。",
     "signedInAs": "以 {account} 身份登入",
     "notYou": "唔係你？",
-    "userRole": "角色"
+    "userRole": "角色",
+    "translationOffInMedium": "喺{level}入面，翻譯功能已關閉。",
+    "writingHelpOffInMedium": "喺{level}入面，寫作助手功能已關閉。"
 }

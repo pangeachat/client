@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Waxaa dejiyay {teacher}.",
     "signedInAs": "Waxaa lagu soo galay {account}",
     "notYou": "Ma adiga maaha?",
-    "userRole": "Doorka"
+    "userRole": "Doorka",
+    "translationOffInMedium": "Tarjumiddu waa dansan tahay {level}.",
+    "writingHelpOffInMedium": "Caawinta qoraalka waa dansan tahay {level}."
 }

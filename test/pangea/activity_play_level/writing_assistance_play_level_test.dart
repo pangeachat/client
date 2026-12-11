@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart' hide Profile;
 
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
+import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreographer.dart';
 import 'package:fluffychat/routes/chat/choreographer/writing_assistance_ring_gate.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -175,13 +177,58 @@ void main() {
       expect(find.text('ring'), findsOneWidget);
     });
 
-    for (final level in [PlayLevel.medium, PlayLevel.hard]) {
-      testWidgets('does not build the ring in a ${level.name} session', (
+    testWidgets('does not build the ring in a hard session', (tester) async {
+      await pump(
         tester,
-      ) async {
-        await pump(tester, await tester.runAsync(() => room(level)) as Room);
-        expect(find.text('ring'), findsNothing);
-      });
-    }
+        await tester.runAsync(() => room(PlayLevel.hard)) as Room,
+      );
+      expect(find.text('ring'), findsNothing);
+    });
+
+    testWidgets('a medium session shows the ring disabled and says why', (
+      tester,
+    ) async {
+      var pressed = false;
+      final medium =
+          await tester.runAsync(() => room(PlayLevel.medium)) as Room;
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: Scaffold(
+            body: WritingAssistanceRingGate(
+              room: medium,
+              builder: (_) => TextButton(
+                onPressed: () => pressed = true,
+                child: const Text('ring'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('ring'), findsOneWidget);
+      // The shared target paints the keyboard-only focus ring.
+      expect(find.byType(FocusRingTapTarget), findsOneWidget);
+      await tester.tap(find.text('ring'));
+      await tester.pumpAndSettle();
+
+      expect(pressed, isFalse);
+      expect(find.text('Writing help is off in Medium.'), findsOneWidget);
+
+      // The keyboard reaches the same notice and never the ring itself.
+      ScaffoldMessenger.of(
+        tester.element(find.byType(WritingAssistanceRingGate)),
+      ).removeCurrentSnackBar();
+      await tester.pumpAndSettle();
+      expect(find.text('Writing help is off in Medium.'), findsNothing);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      expect(pressed, isFalse);
+      expect(find.text('Writing help is off in Medium.'), findsWidgets);
+    });
   });
 }

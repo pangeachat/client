@@ -5851,6 +5851,24 @@
         "type": "String",
         "placeholders": {}
     },
+    "translationOffInMedium": "Translation is off in {level}.",
+    "@translationOffInMedium": {
+        "type": "String",
+        "placeholders": {
+            "level": {
+                "type": "String"
+            }
+        }
+    },
+    "writingHelpOffInMedium": "Writing help is off in {level}.",
+    "@writingHelpOffInMedium": {
+        "type": "String",
+        "placeholders": {
+            "level": {
+                "type": "String"
+            }
+        }
+    },
     "tutorialPlayLevels": "Earn more XP at higher levels of difficulty.",
     "tutorialOpenSessions": "These are activities other people are playing. Join one to chat, but be aware they might not respond right away.",
     "tutorialActivityRoles": "These are the roles you can play in this activity. Pick the one that interests you!",

@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} {teacher}ଙ୍କ ଦ୍ୱାରା ସେଟ୍ କରାଯାଇଛି।",
     "signedInAs": "{account} ଭାବରେ ସାଇନ୍ ଇନ୍ ହୋଇଛି",
     "notYou": "ଆପଣ ନୁହଁନ୍ତି କି?",
-    "userRole": "ଭୂମିକା"
+    "userRole": "ଭୂମିକା",
+    "translationOffInMedium": "{level}ରେ ଅନୁବାଦ ବନ୍ଦ ଅଛି।",
+    "writingHelpOffInMedium": "{level}ରେ ଲେଖିବା ସହାୟତା ବନ୍ଦ ଅଛି।"
 }

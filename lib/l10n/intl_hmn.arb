@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Teem los ntawm {teacher}.",
     "signedInAs": "Sau npe nkag ua {account}",
     "notYou": "Tsis yog koj?",
-    "userRole": "Lub Luag Haujlwm"
+    "userRole": "Lub Luag Haujlwm",
+    "translationOffInMedium": "Kev txhais lus raug kaw hauv {level}.",
+    "writingHelpOffInMedium": "Kev pab sau ntawv raug kaw hauv {level}."
 }

@@ -10865,5 +10865,7 @@
     "protectedRefusedSetBy": "{refusal} Nustatė {teacher}.",
     "signedInAs": "Prisijungta kaip {account}",
     "notYou": "Ne jūs?",
-    "userRole": "Vaidmuo"
+    "userRole": "Vaidmuo",
+    "translationOffInMedium": "Vertimas išjungtas {level} lygyje.",
+    "writingHelpOffInMedium": "Rašymo pagalba išjungta {level} lygyje."
 }

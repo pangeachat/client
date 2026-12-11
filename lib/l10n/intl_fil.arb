@@ -10944,5 +10944,7 @@
     "protectedRefusedSetBy": "{refusal} Itinakda ni {teacher}.",
     "signedInAs": "Naka-sign in bilang {account}",
     "notYou": "Hindi ikaw?",
-    "userRole": "Tungkulin"
+    "userRole": "Tungkulin",
+    "translationOffInMedium": "Naka-off ang pagsasalin sa {level}.",
+    "writingHelpOffInMedium": "Naka-off ang tulong sa pagsusulat sa {level}."
 }

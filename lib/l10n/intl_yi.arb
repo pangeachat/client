@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} באַשטימט דורך {teacher}.",
     "signedInAs": "איינגעשריבן אלס {account}",
     "notYou": "נישט איר?",
-    "userRole": "ראָלע"
+    "userRole": "ראָלע",
+    "translationOffInMedium": "איבערזעצונג איז אויסגעלאָשן אין {level}.",
+    "writingHelpOffInMedium": "שרייבן הילף איז אויסגעלאָשן אין {level}."
 }

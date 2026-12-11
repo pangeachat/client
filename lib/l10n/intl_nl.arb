@@ -10087,5 +10087,7 @@
     "protectedRefusedSetBy": "{refusal} Ingesteld door {teacher}.",
     "signedInAs": "Aangemeld als {account}",
     "notYou": "Niet jij?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "translationOffInMedium": "Vertaling is uitgeschakeld in {level}.",
+    "writingHelpOffInMedium": "Schrijfhulp is uitgeschakeld in {level}."
 }

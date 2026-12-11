@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} {teacher} тарабынан коюлган.",
     "signedInAs": "{account} катары кирдиңиз",
     "notYou": "Сиз эмеспи?",
-    "userRole": "Роль"
+    "userRole": "Роль",
+    "translationOffInMedium": "{level} котормо өчүрүлгөн.",
+    "writingHelpOffInMedium": "{level} жазуу жардамы өчүрүлгөн."
 }

@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} {teacher} орнатқан.",
     "signedInAs": "{account} ретінде кірдіңіз",
     "notYou": "Сіз емессіз бе?",
-    "userRole": "Рөл"
+    "userRole": "Рөл",
+    "translationOffInMedium": "{level} деңгейінде аударма өшірулі.",
+    "writingHelpOffInMedium": "{level} деңгейінде жазуға көмек өшірулі."
 }

@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} កំណត់ដោយ {teacher}។",
     "signedInAs": "បានចូលជា {account}",
     "notYou": "មិនមែនអ្នកទេ?",
-    "userRole": "តួនាទី"
+    "userRole": "តួនាទី",
+    "translationOffInMedium": "ការបកប្រែត្រូវបានបិទនៅក្នុង {level}។",
+    "writingHelpOffInMedium": "ជំនួយការសរសេរត្រូវបានបិទនៅក្នុង {level}។"
 }

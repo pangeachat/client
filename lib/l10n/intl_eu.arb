@@ -10087,5 +10087,7 @@
     "protectedRefusedSetBy": "{refusal} {teacher}k ezarria.",
     "signedInAs": "{account} gisa saioa hasita",
     "notYou": "Ez zara zu?",
-    "userRole": "Rola"
+    "userRole": "Rola",
+    "translationOffInMedium": "Itzulpena desaktibatuta dago {level} mailan.",
+    "writingHelpOffInMedium": "Idazketa-laguntza desaktibatuta dago {level} mailan."
 }

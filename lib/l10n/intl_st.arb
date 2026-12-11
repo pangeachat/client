@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} E behiloe ke {teacher}.",
     "signedInAs": "U kene ka lebitso la {account}",
     "notYou": "Hase uena?",
-    "userRole": "Karolo"
+    "userRole": "Karolo",
+    "translationOffInMedium": "Phetolelo e tingoe ho {level}.",
+    "writingHelpOffInMedium": "Thuso ea ho ngola e tingoe ho {level}."
 }

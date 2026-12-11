@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} {teacher} സജ്ജീകരിച്ചിരിക്കുന്നു.",
     "signedInAs": "{account} എന്ന നിലയിൽ സൈൻ ഇൻ ചെയ്‌തു",
     "notYou": "നിങ്ങളല്ലേ?",
-    "userRole": "പങ്ക്"
+    "userRole": "പങ്ക്",
+    "translationOffInMedium": "{level} എന്നതിൽ വിവർത്തനം ഓഫാണ്.",
+    "writingHelpOffInMedium": "{level} എന്നതിൽ എഴുത്ത് സഹായം ഓഫാണ്."
 }

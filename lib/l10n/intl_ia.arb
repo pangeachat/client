@@ -11020,5 +11020,7 @@
     "protectedRefusedSetBy": "{refusal} Stablite per {teacher}.",
     "signedInAs": "Connectite como {account}",
     "notYou": "Non tu?",
-    "userRole": "Rolo"
+    "userRole": "Rolo",
+    "translationOffInMedium": "Traduction es disactivate in {level}.",
+    "writingHelpOffInMedium": "Adjuta de scriptura es disactivate in {level}."
 }

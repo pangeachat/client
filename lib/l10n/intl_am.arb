@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} በ{teacher} ተቀናብሯል።",
     "signedInAs": "በ{account} ገብተዋል",
     "notYou": "እርስዎ አይደሉም?",
-    "userRole": "ሚና"
+    "userRole": "ሚና",
+    "translationOffInMedium": "ትርጉም በ{level} ጠፍቷል።",
+    "writingHelpOffInMedium": "የጽሑፍ እገዛ በ{level} ጠፍቷል።"
 }

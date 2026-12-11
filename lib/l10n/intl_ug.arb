@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} {teacher} تەرىپىدىن تەڭشەلدى.",
     "signedInAs": "{account} تەرىپىدىن كىرگەن",
     "notYou": "سىز ئەمەسمۇ؟",
-    "userRole": "رول"
+    "userRole": "رول",
+    "translationOffInMedium": "{level} دەرىجىدە تەرجىمە قىلىش ئېتىپ قويۇلدى.",
+    "writingHelpOffInMedium": "{level} دەرىجىدە يېزىش ياردىمى ئېتىپ قويۇلدى."
 }

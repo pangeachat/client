@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} {teacher} ना थम्बा।",
     "signedInAs": "{account} oina sign in toukhre",
     "notYou": "Nang natte?",
-    "userRole": "ꯔꯣꯜ"
+    "userRole": "ꯔꯣꯜ",
+    "translationOffInMedium": "{level} da translation off touni.",
+    "writingHelpOffInMedium": "{level} da writing help off touni."
 }

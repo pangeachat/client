@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Ynstelld troch {teacher}.",
     "signedInAs": "Oanmeld as {account}",
     "notYou": "Net jo?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "translationOffInMedium": "Oersetting is út yn {level}.",
+    "writingHelpOffInMedium": "Skriuwhelp is út yn {level}."
 }

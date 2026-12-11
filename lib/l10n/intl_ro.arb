@@ -10816,5 +10816,7 @@
     "protectedRefusedSetBy": "{refusal} Stabilit de {teacher}.",
     "signedInAs": "Conectat ca {account}",
     "notYou": "Nu ești tu?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "translationOffInMedium": "Traducerea este dezactivată în {level}.",
+    "writingHelpOffInMedium": "Asistența la scriere este dezactivată în {level}."
 }

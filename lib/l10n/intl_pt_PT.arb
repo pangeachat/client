@@ -11001,5 +11001,7 @@
     "protectedRefusedSetBy": "{refusal} Definido por {teacher}.",
     "signedInAs": "Sessão iniciada como {account}",
     "notYou": "Não é você?",
-    "userRole": "Função"
+    "userRole": "Função",
+    "translationOffInMedium": "A tradução está desativada em {level}.",
+    "writingHelpOffInMedium": "A ajuda de escrita está desativada em {level}."
 }

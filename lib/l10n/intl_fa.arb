@@ -10175,5 +10175,7 @@
     "protectedRefusedSetBy": "{refusal} توسط {teacher} تنظیم شده است.",
     "signedInAs": "با نام کاربری {account} وارد شده‌اید",
     "notYou": "شما نیستید؟",
-    "userRole": "نقش"
+    "userRole": "نقش",
+    "translationOffInMedium": "ترجمه در {level} خاموش است.",
+    "writingHelpOffInMedium": "کمک نوشتاری در {level} خاموش است."
 }

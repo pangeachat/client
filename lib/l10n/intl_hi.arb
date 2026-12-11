@@ -10716,5 +10716,7 @@
     "protectedRefusedSetBy": "{refusal} {teacher} द्वारा सेट किया गया।",
     "signedInAs": "{account} के तौर पर साइन इन किया गया",
     "notYou": "आप नहीं हैं?",
-    "userRole": "भूमिका"
+    "userRole": "भूमिका",
+    "translationOffInMedium": "{level} में अनुवाद बंद है।",
+    "writingHelpOffInMedium": "{level} में लेखन सहायता बंद है।"
 }

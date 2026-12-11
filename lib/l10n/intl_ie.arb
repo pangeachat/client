@@ -10716,5 +10716,7 @@
     "protectedRefusedSetBy": "{refusal} Socraithe ag {teacher}.",
     "signedInAs": "Logáilte isteach mar {account}",
     "notYou": "Ní tú é?",
-    "userRole": "Ról"
+    "userRole": "Ról",
+    "translationOffInMedium": "Tá an t-aistriúchán múchta i {level}.",
+    "writingHelpOffInMedium": "Tá an cúnamh scríbhneoireachta múchta i {level}."
 }

@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Սահմանվել է {teacher}-ի կողմից:",
     "signedInAs": "Մուտք եք գործել որպես {account}",
     "notYou": "Դուք չե՞ք",
-    "userRole": "Դեր"
+    "userRole": "Դեր",
+    "translationOffInMedium": "Թարգմանությունն անջատված է {level} մակարդակում։",
+    "writingHelpOffInMedium": "Գրելու օգնությունն անջատված է {level} մակարդակում։"
 }

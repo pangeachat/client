@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Napetraky ny {teacher}.",
     "signedInAs": "Tafiditra amin'ny anaran'i {account}",
     "notYou": "Tsy ianao?",
-    "userRole": "Anjara asa"
+    "userRole": "Anjara asa",
+    "translationOffInMedium": "Tsy mandeha ny fandikana amin'ny {level}.",
+    "writingHelpOffInMedium": "Tsy mandeha ny fanampiana amin'ny fanoratana amin'ny {level}."
 }

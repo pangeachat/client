@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Kusethwe ngu {teacher}.",
     "signedInAs": "Ungene ngemvume njengo-{account}",
     "notYou": "Akuyena wena?",
-    "userRole": "Indima"
+    "userRole": "Indima",
+    "translationOffInMedium": "Ukuhumusha kuvaliwe ku-{level}.",
+    "writingHelpOffInMedium": "Usizo lokubhala luvaliwe ku-{level}."
 }

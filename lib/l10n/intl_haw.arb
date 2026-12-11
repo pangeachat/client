@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Hoʻonohonoho ʻia e {teacher}.",
     "signedInAs": "Ua ʻeʻe ʻia ma ke ʻano he {account}",
     "notYou": "ʻAʻole ʻo ʻoe?",
-    "userRole": "Kuleana"
+    "userRole": "Kuleana",
+    "translationOffInMedium": "Ua pio ka unuhi ʻōlelo ma {level}.",
+    "writingHelpOffInMedium": "Ua pio ke kōkua kākau ma {level}."
 }

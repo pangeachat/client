@@ -10124,5 +10124,7 @@
     "protectedRefusedSetBy": "{refusal} Asettanut {teacher}.",
     "signedInAs": "Kirjautuneena käyttäjänä {account}",
     "notYou": "Etkö ole sinä?",
-    "userRole": "Rooli"
+    "userRole": "Rooli",
+    "translationOffInMedium": "Käännös on pois päältä tasolla {level}.",
+    "writingHelpOffInMedium": "Kirjoitusapu on pois päältä tasolla {level}."
 }

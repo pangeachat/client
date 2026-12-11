@@ -10280,5 +10280,7 @@
     "protectedRefusedSetBy": "{refusal} {teacher}님이 설정했습니다.",
     "signedInAs": "{account}으로 로그인됨",
     "notYou": "본인이 아니신가요?",
-    "userRole": "역할"
+    "userRole": "역할",
+    "translationOffInMedium": "{level}에서 번역이 꺼져 있습니다.",
+    "writingHelpOffInMedium": "{level}에서 작문 도우미가 꺼져 있습니다."
 }

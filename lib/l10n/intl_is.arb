@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Stillt af {teacher}.",
     "signedInAs": "Skráð(ur) inn sem {account}",
     "notYou": "Ekki þú?",
-    "userRole": "Hlutverk"
+    "userRole": "Hlutverk",
+    "translationOffInMedium": "Þýðing er óvirk í {level}.",
+    "writingHelpOffInMedium": "Ritunaraðstoð er óvirk í {level}."
 }

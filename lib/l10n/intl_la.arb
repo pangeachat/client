@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Positum ab {teacher}.",
     "signedInAs": "Inscriptus ut {account}",
     "notYou": "Nonne tu?",
-    "userRole": "Munus"
+    "userRole": "Munus",
+    "translationOffInMedium": "Interpretatio in {level} abest.",
+    "writingHelpOffInMedium": "Auxilium scribendi in {level} abest."
 }

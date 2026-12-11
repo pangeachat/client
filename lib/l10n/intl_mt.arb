@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Issettjat minn {teacher}.",
     "signedInAs": "Illoggjat bħala {account}",
     "notYou": "Mhux int?",
-    "userRole": "Rwol"
+    "userRole": "Rwol",
+    "translationOffInMedium": "It-traduzzjoni hija mitfija f'{level}'.",
+    "writingHelpOffInMedium": "L-għajnuna fil-kitba hija mitfija f'{level}'."
 }

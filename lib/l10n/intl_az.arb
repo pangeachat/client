@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} {teacher} tərəfindən təyin edilib.",
     "signedInAs": "{account} olaraq daxil olundu",
     "notYou": "Siz deyilsiniz?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "translationOffInMedium": "Tərcümə {level} səviyyəsində deaktivdir.",
+    "writingHelpOffInMedium": "Yazı yardımı {level} səviyyəsində deaktivdir."
 }

@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} ကို {teacher} မှ သတ်မှတ်ထားသည်။",
     "signedInAs": "{account} အဖြစ် လက်မှတ်ထိုးဝင်ထားသည်",
     "notYou": "သင်မဟုတ်ဘူးလား",
-    "userRole": "အခန်းကဏ္ဍ"
+    "userRole": "အခန်းကဏ္ဍ",
+    "translationOffInMedium": "{level} တွင် ဘာသာပြန်ခြင်းကို ပိတ်ထားသည်။",
+    "writingHelpOffInMedium": "{level} တွင် စာရေးအကူအညီကို ပိတ်ထားသည်။"
 }

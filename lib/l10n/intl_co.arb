@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Stabilitu da {teacher}.",
     "signedInAs": "Cunnessu cum'è {account}",
     "notYou": "Ùn sì micca tù?",
-    "userRole": "Rolu"
+    "userRole": "Rolu",
+    "translationOffInMedium": "A traduzzione hè spenta in {level}.",
+    "writingHelpOffInMedium": "L'aiutu à a scrittura hè spentu in {level}."
 }

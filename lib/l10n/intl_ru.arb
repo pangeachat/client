@@ -11058,5 +11058,7 @@
     "courseCanDoListNotSaved": "Ваш курс создан, но список {canDo} не сохранен. Проверьте подключение и повторите попытку.",
     "protectedRefusedSetBy": "{refusal} Установлено {teacher}.",
     "signedInAs": "Вы вошли как {account}",
-    "notYou": "Это не вы?"
+    "notYou": "Это не вы?",
+    "translationOffInMedium": "Перевод отключен в {level}.",
+    "writingHelpOffInMedium": "Помощь в написании отключена в {level}."
 }

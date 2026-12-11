@@ -9699,5 +9699,7 @@
     "protectedRefusedSetBy": "{refusal} {teacher} གྱིས་བཀོད་སྒྲིག་བྱས་པ་རེད།",
     "signedInAs": "{account}་ཡིས་ནང་བསྐྱོད་བྱས་ཡོད།",
     "notYou": "ཁྱེད་རང་མིན་ནམ།",
-    "userRole": "བེད་སྤྱོད་པའི་ནུས་པ།"
+    "userRole": "བེད་སྤྱོད་པའི་ནུས་པ།",
+    "translationOffInMedium": "སྐད་སྒྱུར་ {level} ནང་དུ་བཀག་ཡོད།",
+    "writingHelpOffInMedium": "འབྲི་རོགས་ {level} ནང་དུ་བཀག་ཡོད།"
 }

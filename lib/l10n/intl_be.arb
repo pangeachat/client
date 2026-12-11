@@ -10101,5 +10101,7 @@
     "protectedRefusedSetBy": "{refusal} Устаноўлена {teacher}.",
     "signedInAs": "Вы ўвайшлі як {account}",
     "notYou": "Гэта не вы?",
-    "userRole": "Роля"
+    "userRole": "Роля",
+    "translationOffInMedium": "Пераклад адключаны ў {level}.",
+    "writingHelpOffInMedium": "Дапамога ў напісанні адключана ў {level}."
 }

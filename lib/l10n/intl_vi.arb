@@ -7406,5 +7406,7 @@
     "protectedRefusedSetBy": "{refusal} Đặt bởi {teacher}.",
     "signedInAs": "Đã đăng nhập bằng {account}",
     "notYou": "Không phải bạn?",
-    "userRole": "Vai trò"
+    "userRole": "Vai trò",
+    "translationOffInMedium": "Bản dịch đã tắt trong {level}.",
+    "writingHelpOffInMedium": "Hỗ trợ viết đã tắt trong {level}."
 }

@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} دانراوە لەلایەن {teacher}.",
     "signedInAs": "وەک {account} چوویتە ژوورەوە",
     "notYou": "تۆ نیت؟",
-    "userRole": "ڕۆڵ"
+    "userRole": "ڕۆڵ",
+    "translationOffInMedium": "وەرگێڕان لە {level} ناچالاکە.",
+    "writingHelpOffInMedium": "یارمەتیی نووسین لە {level} ناچالاکە."
 }

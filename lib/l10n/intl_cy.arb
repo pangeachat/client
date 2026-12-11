@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Wedi'i osod gan {teacher}.",
     "signedInAs": "Wedi mewngofnodi fel {account}",
     "notYou": "Nid chi?",
-    "userRole": "Rôl"
+    "userRole": "Rôl",
+    "translationOffInMedium": "Mae cyfieithu i ffwrdd yn {level}.",
+    "writingHelpOffInMedium": "Mae cymorth ysgrifennu i ffwrdd yn {level}."
 }

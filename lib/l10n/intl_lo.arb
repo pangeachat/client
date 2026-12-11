@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} ຕັ້ງຄ່າໂດຍ {teacher}.",
     "signedInAs": "ເຂົ້າສູ່ລະບົບໃນນາມ {account}",
     "notYou": "ບໍ່ແມ່ນເຈົ້າບໍ?",
-    "userRole": "ບົດບາດ"
+    "userRole": "ບົດບາດ",
+    "translationOffInMedium": "ການແປພາສາຖືກປິດໄວ້ໃນ {level}.",
+    "writingHelpOffInMedium": "ການຊ່ວຍຂຽນຖືກປິດໄວ້ໃນ {level}."
 }

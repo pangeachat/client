@@ -10959,5 +10959,7 @@
     "protectedRefusedSetBy": "{refusal} Ορίστηκε από {teacher}.",
     "signedInAs": "Συνδεδεμένος ως {account}",
     "notYou": "Δεν είστε εσείς;",
-    "userRole": "Ρόλος"
+    "userRole": "Ρόλος",
+    "translationOffInMedium": "Η μετάφραση είναι απενεργοποιημένη στο {level}.",
+    "writingHelpOffInMedium": "Η βοήθεια γραφής είναι απενεργοποιημένη στο {level}."
 }

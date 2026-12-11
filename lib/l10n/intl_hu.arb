@@ -10190,5 +10190,7 @@
     "protectedRefusedSetBy": "{refusal} Beállította: {teacher}.",
     "signedInAs": "Bejelentkezve mint {account}",
     "notYou": "Nem te vagy?",
-    "userRole": "Szerepkör"
+    "userRole": "Szerepkör",
+    "translationOffInMedium": "A fordítás ki van kapcsolva a(z) {level} szinten.",
+    "writingHelpOffInMedium": "Az írássegéd ki van kapcsolva a(z) {level} szinten."
 }

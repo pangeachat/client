@@ -10160,5 +10160,7 @@
     "protectedRefusedSetBy": "{refusal} Ditetapkan oleh {teacher}.",
     "signedInAs": "Masuk sebagai {account}",
     "notYou": "Bukan Anda?",
-    "userRole": "Peran"
+    "userRole": "Peran",
+    "translationOffInMedium": "Terjemahan dimatikan di {level}.",
+    "writingHelpOffInMedium": "Bantuan menulis dimatikan di {level}."
 }

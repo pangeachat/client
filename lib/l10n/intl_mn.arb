@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} {teacher} тохируулсан.",
     "signedInAs": "{account} нэрээр нэвтэрсэн",
     "notYou": "Та биш үү?",
-    "userRole": "Үүрэг"
+    "userRole": "Үүрэг",
+    "translationOffInMedium": "{level} түвшинд орчуулга идэвхгүй байна.",
+    "writingHelpOffInMedium": "{level} түвшинд бичихэд туслах идэвхгүй байна."
 }

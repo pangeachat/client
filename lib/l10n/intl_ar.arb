@@ -10390,5 +10390,7 @@
     "protectedRefusedSetBy": "{refusal} تم التعيين بواسطة {teacher}.",
     "signedInAs": "تم تسجيل الدخول باسم {account}",
     "notYou": "لست أنت؟",
-    "userRole": "الدور"
+    "userRole": "الدور",
+    "translationOffInMedium": "الترجمة متوقفة في {level}.",
+    "writingHelpOffInMedium": "مساعدة الكتابة متوقفة في {level}."
 }

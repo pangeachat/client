@@ -11029,5 +11029,7 @@
     "protectedRefusedSetBy": "{refusal} Nastavil(a) {teacher}.",
     "signedInAs": "Prihlásený ako {account}",
     "notYou": "Nie ste to vy?",
-    "userRole": "Rola"
+    "userRole": "Rola",
+    "translationOffInMedium": "Preklad je vypnutý v {level}.",
+    "writingHelpOffInMedium": "Pomoc pri písaní je vypnutá v {level}."
 }

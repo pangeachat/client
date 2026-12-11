@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Zakhazikitsidwa ndi {teacher}.",
     "signedInAs": "Mwalowa ngati {account}",
     "notYou": "Si inuyo?",
-    "userRole": "Udindo"
+    "userRole": "Udindo",
+    "translationOffInMedium": "Kumasulira kwazimitsidwa mu {level}.",
+    "writingHelpOffInMedium": "Thandizo lolemba lazimitsidwa mu {level}."
 }

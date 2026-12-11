@@ -10984,5 +10984,7 @@
     "protectedRefusedSetBy": "{refusal} დაყენებულია {teacher}-ის მიერ.",
     "signedInAs": "შესული ხართ როგორც {account}",
     "notYou": "თქვენ არ ხართ?",
-    "userRole": "როლი"
+    "userRole": "როლი",
+    "translationOffInMedium": "თარგმანი გამორთულია {level}-ში.",
+    "writingHelpOffInMedium": "წერის დახმარება გამორთულია {level}-ში."
 }

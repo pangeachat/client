@@ -11029,5 +11029,7 @@
     "protectedRefusedSetBy": "{refusal} Fiksita de {teacher}.",
     "signedInAs": "Ensalutinta kiel {account}",
     "notYou": "Ĉu ne vi?",
-    "userRole": "Rolo"
+    "userRole": "Rolo",
+    "translationOffInMedium": "Tradukado estas malŝaltita en {level}.",
+    "writingHelpOffInMedium": "Skribhelpo estas malŝaltita en {level}."
 }

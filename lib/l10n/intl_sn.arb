@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Yakaiswa na {teacher}.",
     "signedInAs": "Wapinda se {account}",
     "notYou": "Haasi iwe here?",
-    "userRole": "Basa"
+    "userRole": "Basa",
+    "translationOffInMedium": "Kushandura kwadzimwa mu {level}.",
+    "writingHelpOffInMedium": "Rubatsiro rwekunyora rwakadzimwa mu {level}."
 }

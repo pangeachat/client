@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} {teacher} پاران مقرر ڪيو ويو.",
     "signedInAs": "{account} جي طور سائن اِن ٿيل",
     "notYou": "اوھين نه آھيو ڇا؟",
-    "userRole": "ڪردار"
+    "userRole": "ڪردار",
+    "translationOffInMedium": "{level} ۾ ترجمو بند آهي.",
+    "writingHelpOffInMedium": "{level} ۾ لکڻ جي مدد بند آهي."
 }

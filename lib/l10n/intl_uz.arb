@@ -10091,5 +10091,7 @@
     "protectedRefusedSetBy": "{refusal} {teacher} tomonidan oʻrnatilgan.",
     "signedInAs": "{account} sifatida tizimga kirgan",
     "notYou": "Siz emasmisiz?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "translationOffInMedium": "{level}da tarjima oʻchirilgan.",
+    "writingHelpOffInMedium": "{level}da yozish yordami oʻchirilgan."
 }

@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Vendosur nga {teacher}.",
     "signedInAs": "Hyrë si {account}",
     "notYou": "Nuk jeni ju?",
-    "userRole": "Roli"
+    "userRole": "Roli",
+    "translationOffInMedium": "Përkthimi është i çaktivizuar në {level}.",
+    "writingHelpOffInMedium": "Ndihma për shkrim është e çaktivizuar në {level}."
 }

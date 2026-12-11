@@ -10214,5 +10214,7 @@
     "protectedRefusedSetBy": "{refusal} Establert per {teacher}.",
     "signedInAs": "Sessió iniciada com a {account}",
     "notYou": "No ets tu?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "translationOffInMedium": "La traducció està desactivada a {level}.",
+    "writingHelpOffInMedium": "L'ajuda per escriure està desactivada a {level}."
 }

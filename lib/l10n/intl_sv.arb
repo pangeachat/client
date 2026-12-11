@@ -10602,5 +10602,7 @@
     "protectedRefusedSetBy": "{refusal} Anges av {teacher}.",
     "signedInAs": "Inloggad som {account}",
     "notYou": "Inte du?",
-    "userRole": "Roll"
+    "userRole": "Roll",
+    "translationOffInMedium": "Översättning är avstängd i {level}.",
+    "writingHelpOffInMedium": "Skrivhjälp är avstängd i {level}."
 }

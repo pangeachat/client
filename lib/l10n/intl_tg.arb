@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Аз ҷониби {teacher} муқаррар шудааст.",
     "signedInAs": "Ҳамчун {account} ворид шудед",
     "notYou": "Шумо нестед?",
-    "userRole": "Нақш"
+    "userRole": "Нақш",
+    "translationOffInMedium": "Тарҷума дар {level} хомӯш аст.",
+    "writingHelpOffInMedium": "Кӯмаки хаттӣ дар {level} хомӯш аст."
 }

@@ -10853,5 +10853,7 @@
     "protectedRefusedSetBy": "{refusal} {teacher}によって設定されました。",
     "signedInAs": "{account}としてサインイン",
     "notYou": "あなたではありませんか？",
-    "userRole": "役割"
+    "userRole": "役割",
+    "translationOffInMedium": "{level}では翻訳機能はオフです。",
+    "writingHelpOffInMedium": "{level}では作文ヘルプはオフです。"
 }

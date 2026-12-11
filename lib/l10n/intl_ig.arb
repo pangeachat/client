@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} Nke {teacher} setara.",
     "signedInAs": "Ị banyere dị ka {account}",
     "notYou": "Ọ bụghị gị?",
-    "userRole": "Ọrụ"
+    "userRole": "Ọrụ",
+    "translationOffInMedium": "Ntụgharị asụsụ anaghị arụ ọrụ na {level}.",
+    "writingHelpOffInMedium": "Enyemaka ide ihe anaghị arụ ọrụ na {level}."
 }

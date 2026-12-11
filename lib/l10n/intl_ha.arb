@@ -2628,5 +2628,7 @@
     "protectedRefusedSetBy": "{refusal} An saita ta {teacher}.",
     "signedInAs": "An shiga a matsayin {account}",
     "notYou": "Ba kai bane?",
-    "userRole": "Matsayi"
+    "userRole": "Matsayi",
+    "translationOffInMedium": "An kashe fassarar a {level}.",
+    "writingHelpOffInMedium": "An kashe taimakon rubutu a {level}."
 }
