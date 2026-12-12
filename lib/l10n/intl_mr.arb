@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-12 13:53:57.882921",
+    "@@last_modified": "2026-12-12 14:54:12.327316",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 प्रयत्न बाकी} other{{count} प्रयत्न बाकी}}",
     "readAloudHeardTranscript": "ऐकले: {transcript}",
     "readAloudTranscribeFailed": "तुमचे रेकॉर्डिंग ट्रान्सक्राइब करता आले नाही. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.",
-    "readAloudMicUnavailable": "मायक्रोफोन उपलब्ध नाही, त्यामुळे हा शब्द अर्थाचा व्यायाम आहे.",
     "readAloudExample": "उदाहरण",
     "readAloudStartOver": "पुन्हा सुरू करा",
     "readAloudStarting": "मायक्रोफोन तयार करत आहे…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "{account} म्हणून साइन इन केले आहे",
     "notYou": "तुम्ही नाही?",
     "userRole": "भूमिका",
-    "showEmojis": "इमोजी दाखवा"
+    "showEmojis": "इमोजी दाखवा",
+    "showTranscriptions": "लिप्यंतरणे दाखवा",
+    "readAloudMicUnavailableTitle": "मायक्रोफोन उपलब्ध नाही",
+    "readAloudMicUnavailableBody": "बोलण्याचा सराव करण्यासाठी मायक्रोफोन आवश्यक आहे. या सत्राच्या उर्वरित भागासाठी, तुम्ही मोठ्याने वाचणार असलेले शब्द त्याऐवजी अर्थाचे व्यायाम बनतील."
 }

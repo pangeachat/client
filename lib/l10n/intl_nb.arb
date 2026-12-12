@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 13:53:58.222136",
+    "@@last_modified": "2026-12-12 14:54:12.723000",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -9967,7 +9967,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 forsøk igjen} other{{count} forsøk igjen}}",
     "readAloudHeardTranscript": "Hørt: {transcript}",
     "readAloudTranscribeFailed": "Kunne ikke transkribere opptaket ditt. Sjekk tilkoblingen din og prøv igjen.",
-    "readAloudMicUnavailable": "Ingen mikrofon er tilgjengelig, så dette ordet er i stedet en betydningsøvelse.",
     "readAloudExample": "Eksempel",
     "readAloudStartOver": "Start på nytt",
     "readAloudStarting": "Klargjør mikrofonen …",
@@ -10145,5 +10144,8 @@
     "signedInAs": "Logget inn som {account}",
     "notYou": "Ikke deg?",
     "userRole": "Rolle",
-    "showEmojis": "Vis emojier"
+    "showEmojis": "Vis emojier",
+    "showTranscriptions": "Vis transkripsjoner",
+    "readAloudMicUnavailableTitle": "Ingen mikrofon tilgjengelig",
+    "readAloudMicUnavailableBody": "Taleøvelser krever en mikrofon. For resten av denne økten vil ord du skulle lese høyt, bli omgjort til betydningsøvelser i stedet."
 }

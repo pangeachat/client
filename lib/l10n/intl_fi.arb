@@ -3505,7 +3505,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-12 13:53:55.371529",
+    "@@last_modified": "2026-12-12 14:54:07.470749",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -9947,7 +9947,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 yritys jäljellä} other{{count} yritystä jäljellä}}",
     "readAloudHeardTranscript": "Kuultu: {transcript}",
     "readAloudTranscribeFailed": "Nauhoitustasi ei voitu litteroida. Tarkista yhteytesi ja yritä uudelleen.",
-    "readAloudMicUnavailable": "Mikrofonia ei ole saatavilla, joten tämä sana on sen sijaan merkitysharjoitus.",
     "readAloudExample": "Esimerkki",
     "readAloudStartOver": "Aloita alusta",
     "readAloudStarting": "Valmistellaan mikrofonia…",
@@ -10125,5 +10124,8 @@
     "signedInAs": "Kirjautuneena käyttäjänä {account}",
     "notYou": "Etkö ole sinä?",
     "userRole": "Rooli",
-    "showEmojis": "Näytä emojit"
+    "showEmojis": "Näytä emojit",
+    "showTranscriptions": "Näytä litteroinnit",
+    "readAloudMicUnavailableTitle": "Mikrofonia ei saatavilla",
+    "readAloudMicUnavailableBody": "Puheharjoitukset vaativat mikrofonin. Tämän istunnon loppuun asti ääneen luettavat sanat muuttuvat merkitysharjoituksiksi."
 }

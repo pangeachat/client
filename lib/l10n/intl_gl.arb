@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-12 13:53:55.607118",
+    "@@last_modified": "2026-12-12 14:54:08.085669",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -9910,7 +9910,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 intento restante} other{{count} intentos restantes}}",
     "readAloudHeardTranscript": "Escoitado: {transcript}",
     "readAloudTranscribeFailed": "Non se puido transcribir a túa gravación. Comproba a túa conexión e téntao de novo.",
-    "readAloudMicUnavailable": "Non hai micrófono dispoñible, polo que esta palabra é un exercicio de significado.",
     "readAloudExample": "Exemplo",
     "readAloudStartOver": "Comezar de novo",
     "readAloudStarting": "Preparando o micrófono…",
@@ -10088,5 +10087,8 @@
     "signedInAs": "Iniciaches sesión como {account}",
     "notYou": "Non es ti?",
     "userRole": "Rol",
-    "showEmojis": "Mostrar emojis"
+    "showEmojis": "Mostrar emojis",
+    "showTranscriptions": "Mostrar transcricións",
+    "readAloudMicUnavailableTitle": "Micrófono non dispoñible",
+    "readAloudMicUnavailableBody": "A práctica oral require un micrófono. Durante o resto desta sesión, as palabras que lerías en voz alta converteranse en exercicios de significado."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-12 13:53:57.237580",
+    "@@last_modified": "2026-12-12 14:54:10.980412",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 аракет калды} other{{count} аракет калды}}",
     "readAloudHeardTranscript": "Угулду: {transcript}",
     "readAloudTranscribeFailed": "Жазууңузду транскрипциялоо мүмкүн болгон жок. Байланышыңызды текшерип, кайра аракет кылыңыз.",
-    "readAloudMicUnavailable": "Микрофон жеткиликтүү эмес, ошондуктан бул сөз анын ордуна маани көнүгүүсү болот.",
     "readAloudExample": "Мисал",
     "readAloudStartOver": "Башынан баштоо",
     "readAloudStarting": "Микрофон даярдалууда…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "{account} катары кирдиңиз",
     "notYou": "Сиз эмеспи?",
     "userRole": "Роль",
-    "showEmojis": "Эмодзилерди көрсөтүү"
+    "showEmojis": "Эмодзилерди көрсөтүү",
+    "showTranscriptions": "Транскрипцияларды көрсөтүү",
+    "readAloudMicUnavailableTitle": "Микрофон жок",
+    "readAloudMicUnavailableBody": "Сүйлөө практикасы үчүн микрофон керек. Бул сессиянын калган бөлүгүндө үн чыгарып окуй турган сөздөр маани көнүгүүлөрүнө айланат."
 }

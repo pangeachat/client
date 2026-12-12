@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-12 13:53:54.739011",
+    "@@last_modified": "2026-12-12 14:54:06.525062",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -9897,7 +9897,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 Versuch übrig} other{{count} Versuche übrig}}",
     "readAloudHeardTranscript": "Gehört: {transcript}",
     "readAloudTranscribeFailed": "Deine Aufnahme konnte nicht transkribiert werden. Überprüfe deine Verbindung und versuche es erneut.",
-    "readAloudMicUnavailable": "Es ist kein Mikrofon verfügbar, daher ist dieses Wort stattdessen eine Bedeutungsübung.",
     "readAloudExample": "Beispiel",
     "readAloudStartOver": "Von vorne beginnen",
     "readAloudStarting": "Mikrofon wird vorbereitet…",
@@ -10075,5 +10074,8 @@
     "signedInAs": "Angemeldet als {account}",
     "notYou": "Nicht Sie?",
     "userRole": "Rolle",
-    "showEmojis": "Emojis anzeigen"
+    "showEmojis": "Emojis anzeigen",
+    "showTranscriptions": "Transkriptionen anzeigen",
+    "readAloudMicUnavailableTitle": "Kein Mikrofon verfügbar",
+    "readAloudMicUnavailableBody": "Sprechübungen erfordern ein Mikrofon. Für den Rest dieser Sitzung werden Wörter, die du vorlesen würdest, stattdessen zu Bedeutungsübungen."
 }

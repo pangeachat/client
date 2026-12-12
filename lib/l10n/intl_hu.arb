@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-12 13:53:56.058585",
+    "@@last_modified": "2026-12-12 14:54:08.845513",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10013,7 +10013,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 próbálkozás maradt} other{{count} próbálkozás maradt}}",
     "readAloudHeardTranscript": "Hallható: {transcript}",
     "readAloudTranscribeFailed": "Nem sikerült átírni a felvételt. Ellenőrizd a kapcsolatot, és próbáld újra.",
-    "readAloudMicUnavailable": "Nincs mikrofon, ezért ez a szó helyett egy jelentésgyakorlat.",
     "readAloudExample": "Példa",
     "readAloudStartOver": "Elölről",
     "readAloudStarting": "Készül a mikrofon…",
@@ -10191,5 +10190,8 @@
     "signedInAs": "Bejelentkezve mint {account}",
     "notYou": "Nem te vagy?",
     "userRole": "Szerepkör",
-    "showEmojis": "Hangulatjelek megjelenítése"
+    "showEmojis": "Hangulatjelek megjelenítése",
+    "showTranscriptions": "Átiratok megjelenítése",
+    "readAloudMicUnavailableTitle": "Nincs mikrofon",
+    "readAloudMicUnavailableBody": "A beszédgyakorláshoz mikrofonra van szükség. A munkamenet hátralévő részében a felolvasandó szavak helyett jelentésgyakorlatok lesznek."
 }

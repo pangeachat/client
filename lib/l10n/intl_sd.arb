@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-12 13:53:59.038800",
+    "@@last_modified": "2026-12-12 14:54:14.617079",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 ڪوشش باقي} other{{count} ڪوششون باقي}}",
     "readAloudHeardTranscript": "ٻڌو ويو: {transcript}",
     "readAloudTranscribeFailed": "توهان جي رڪارڊنگ کي ٽرانسڪرائب نه ٿي سگهيو. پنهنجو ڪنيڪشن چيڪ ڪريو ۽ ٻيهر ڪوشش ڪريو.",
-    "readAloudMicUnavailable": "ڪو به مائڪروفون موجود ناهي، تنهنڪري هي لفظ معنيٰ جي مشق آهي.",
     "readAloudExample": "مثال",
     "readAloudStartOver": "ٻيهر شروع ڪريو",
     "readAloudStarting": "مائڪروفون تيار ڪيو پيو وڃي…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "{account} جي طور سائن اِن ٿيل",
     "notYou": "اوھين نه آھيو ڇا؟",
     "userRole": "ڪردار",
-    "showEmojis": "ايموجيز ڏيکاريو"
+    "showEmojis": "ايموجيز ڏيکاريو",
+    "showTranscriptions": "ٽرانسڪرپشن ڏيکاريو",
+    "readAloudMicUnavailableTitle": "مائڪروفون موجود ناهي",
+    "readAloudMicUnavailableBody": "ڳالهائڻ جي مشق لاءِ مائڪروفون جي ضرورت آهي. هن سيشن جي باقي حصي لاءِ، جيڪي لفظ توهان بلند آواز سان پڙهندا، اهي ان جي بدران معنيٰ جي مشق بڻجي ويندا."
 }

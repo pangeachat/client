@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-12 13:53:56.285091",
+    "@@last_modified": "2026-12-12 14:54:08.659497",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{Tshuav 1 zaug} other{Tshuav {count} zaug}}",
     "readAloudHeardTranscript": "Hnov: {transcript}",
     "readAloudTranscribeFailed": "Tsis tuaj yeem sau koj cov lus kaw. Kuaj xyuas koj qhov kev sib txuas thiab sim dua.",
-    "readAloudMicUnavailable": "Tsis muaj microphone, yog li lo lus no yog kev tawm dag zog txhais lus es tsis yog.",
     "readAloudExample": "Piv txwv",
     "readAloudStartOver": "Pib dua",
     "readAloudStarting": "Npaj lub microphone…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "Sau npe nkag ua {account}",
     "notYou": "Tsis yog koj?",
     "userRole": "Lub Luag Haujlwm",
-    "showEmojis": "Qhia cov emojis"
+    "showEmojis": "Qhia cov emojis",
+    "showTranscriptions": "Qhia cov ntawv sau",
+    "readAloudMicUnavailableTitle": "Tsis muaj microphone",
+    "readAloudMicUnavailableBody": "Kev xyaum hais lus yuav tsum muaj microphone. Rau lub sijhawm no, cov lus koj yuav tsum hais yuav hloov mus ua kev xyaum nkag siab."
 }

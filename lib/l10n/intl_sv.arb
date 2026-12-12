@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 13:53:59.531438",
+    "@@last_modified": "2026-12-12 14:54:15.641637",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10425,7 +10425,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 försök kvar} other{{count} försök kvar}}",
     "readAloudHeardTranscript": "Hördes: {transcript}",
     "readAloudTranscribeFailed": "Kunde inte transkribera din inspelning. Kontrollera din anslutning och försök igen.",
-    "readAloudMicUnavailable": "Ingen mikrofon är tillgänglig, så det här ordet är istället en betydelseövning.",
     "readAloudExample": "Exempel",
     "readAloudStartOver": "Börja om",
     "readAloudStarting": "Förbereder mikrofonen…",
@@ -10603,5 +10602,8 @@
     "signedInAs": "Inloggad som {account}",
     "notYou": "Inte du?",
     "userRole": "Roll",
-    "showEmojis": "Visa emojier"
+    "showEmojis": "Visa emojier",
+    "showTranscriptions": "Visa transkriptioner",
+    "readAloudMicUnavailableTitle": "Ingen mikrofon tillgänglig",
+    "readAloudMicUnavailableBody": "Talövningar kräver en mikrofon. Under resten av denna session kommer ord du skulle läsa högt istället att bli betydelseövningar."
 }

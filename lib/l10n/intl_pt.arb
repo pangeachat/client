@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 13:53:58.841186",
+    "@@last_modified": "2026-12-12 14:54:14.025391",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -10851,7 +10851,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 tentativa restante} other{{count} tentativas restantes}}",
     "readAloudHeardTranscript": "Ouvido: {transcript}",
     "readAloudTranscribeFailed": "Não foi possível transcrever sua gravação. Verifique sua conexão e tente novamente.",
-    "readAloudMicUnavailable": "Nenhum microfone está disponível, então esta palavra é um exercício de significado.",
     "readAloudExample": "Exemplo",
     "readAloudStartOver": "Recomeçar",
     "readAloudStarting": "Preparando o microfone…",
@@ -11029,5 +11028,8 @@
     "signedInAs": "Sessão iniciada como {account}",
     "notYou": "Não é você?",
     "userRole": "Função",
-    "showEmojis": "Mostrar emojis"
+    "showEmojis": "Mostrar emojis",
+    "showTranscriptions": "Mostrar transcrições",
+    "readAloudMicUnavailableTitle": "Nenhum microfone disponível",
+    "readAloudMicUnavailableBody": "A prática de fala requer um microfone. Pelo resto desta sessão, as palavras que você leria em voz alta se tornarão exercícios de significado."
 }

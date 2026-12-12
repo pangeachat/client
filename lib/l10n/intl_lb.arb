@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-12 13:53:57.452248",
+    "@@last_modified": "2026-12-12 14:54:11.534700",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 Versuch iwwreg} other{{count} Versich iwwreg}}",
     "readAloudHeardTranscript": "Héieren: {transcript}",
     "readAloudTranscribeFailed": "Konnt deng Opnam net transkribéieren. Kontrolléier deng Verbindung a probéier et nach eng Kéier.",
-    "readAloudMicUnavailable": "Kee Mikro ass disponibel, dofir ass dëst Wuert amplaz eng Bedeitungsübung.",
     "readAloudExample": "Beispill",
     "readAloudStartOver": "Nei ufänken",
     "readAloudStarting": "Mikro gëtt prett gemaach…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "Agemellt als {account}",
     "notYou": "Net Dir?",
     "userRole": "Roll",
-    "showEmojis": "Emojis weisen"
+    "showEmojis": "Emojis weisen",
+    "showTranscriptions": "Transkriptiounen uweisen",
+    "readAloudMicUnavailableTitle": "Kee Mikro verfügbar",
+    "readAloudMicUnavailableBody": "Fir d'Schwätzübunge brauch Dir e Mikro. Fir de Rescht vun dëser Sessioun ginn d'Wierder, déi Dir haart virgelies hätt, elo Bedeitungsübungen."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-12 13:53:58.293023",
+    "@@last_modified": "2026-12-12 14:54:12.958344",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 forsøk igjen} other{{count} forsøk igjen}}",
     "readAloudHeardTranscript": "Hørt: {transcript}",
     "readAloudTranscribeFailed": "Kunne ikke transkribere opptaket ditt. Sjekk tilkoblingen din og prøv igjen.",
-    "readAloudMicUnavailable": "Ingen mikrofon er tilgjengelig, så dette ordet er i stedet en betydningsøvelse.",
     "readAloudExample": "Eksempel",
     "readAloudStartOver": "Start på nytt",
     "readAloudStarting": "Gjør mikrofonen klar …",
@@ -2629,5 +2628,8 @@
     "signedInAs": "Logget inn som {account}",
     "notYou": "Ikke deg?",
     "userRole": "Rolle",
-    "showEmojis": "Vis emojier"
+    "showEmojis": "Vis emojier",
+    "showTranscriptions": "Vis transkripsjoner",
+    "readAloudMicUnavailableTitle": "Ingen mikrofon tilgjengelig",
+    "readAloudMicUnavailableBody": "Taletrening krever en mikrofon. For resten av denne økten vil ord du skulle lese høyt, bli omgjort til betydningsøvelser i stedet."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-12 13:53:58.583436",
+    "@@last_modified": "2026-12-12 14:54:13.077369",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{ကြိုးစားခွင့် ၁ ကြိမ် ကျန်ပါသေးသည်} other{ကြိုးစားခွင့် {count} ကြိမ် ကျန်ပါသေးသည်}}",
     "readAloudHeardTranscript": "ကြားရသည်- {transcript}",
     "readAloudTranscribeFailed": "သင်၏ မှတ်တမ်းတင်ထားသည်ကို စာသားအဖြစ် ပြောင်းလဲ၍ မရပါ။ သင်၏ ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်မံကြိုးစားပါ။",
-    "readAloudMicUnavailable": "မိုက်ခရိုဖုန်း မရနိုင်ပါ၊ ထို့ကြောင့် ဤစကားလုံးသည် အဓိပ္ပာယ်လေ့ကျင့်ခန်း ဖြစ်ပါသည်။",
     "readAloudExample": "ဥပမာ",
     "readAloudStartOver": "ပြန်စပါ",
     "readAloudStarting": "မိုက်ခရိုဖုန်း ပြင်ဆင်နေသည်…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "{account} အဖြစ် လက်မှတ်ထိုးဝင်ထားသည်",
     "notYou": "သင်မဟုတ်ဘူးလား",
     "userRole": "အခန်းကဏ္ဍ",
-    "showEmojis": "အီမိုဂျီများ ပြသမည်"
+    "showEmojis": "အီမိုဂျီများ ပြသမည်",
+    "showTranscriptions": "စာသားမှတ်တမ်းများကို ပြသမည်",
+    "readAloudMicUnavailableTitle": "မိုက်ခရိုဖုန်း မရရှိနိုင်ပါ",
+    "readAloudMicUnavailableBody": "စကားပြောလေ့ကျင့်ခန်းအတွက် မိုက်ခရိုဖုန်း လိုအပ်ပါသည်။ ဤအကြိမ်အတွက် သင်အသံထွက်ဖတ်ရမည့် စကားလုံးများသည် အဓိပ္ပာယ်လေ့ကျင့်ခန်းများအဖြစ် ပြောင်းလဲသွားပါမည်။"
 }

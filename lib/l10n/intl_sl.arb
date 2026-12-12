@@ -1784,7 +1784,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-12 13:53:59.311731",
+    "@@last_modified": "2026-12-12 14:54:14.597072",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10852,7 +10852,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 poskus ostal} other{{count} poskusov ostalo}}",
     "readAloudHeardTranscript": "Slišano: {transcript}",
     "readAloudTranscribeFailed": "Vašega posnetka ni bilo mogoče prepisati. Preverite povezavo in poskusite znova.",
-    "readAloudMicUnavailable": "Mikrofon ni na voljo, zato je ta beseda namesto tega vaja pomena.",
     "readAloudExample": "Primer",
     "readAloudStartOver": "Začni znova",
     "readAloudStarting": "Pripravljam mikrofon…",
@@ -11030,5 +11029,8 @@
     "signedInAs": "Prijavljen kot {account}",
     "notYou": "Niste vi?",
     "userRole": "Vloga",
-    "showEmojis": "Prikaži emodžije"
+    "showEmojis": "Prikaži emodžije",
+    "showTranscriptions": "Prikaži prepise",
+    "readAloudMicUnavailableTitle": "Mikrofon ni na voljo",
+    "readAloudMicUnavailableBody": "Za govorne vaje potrebujete mikrofon. Do konca te seje bodo besede, ki bi jih prebrali na glas, namesto tega postale vaje za pomen."
 }

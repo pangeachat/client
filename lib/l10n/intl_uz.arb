@@ -2857,7 +2857,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-12 13:54:00.110556",
+    "@@last_modified": "2026-12-12 14:54:16.667086",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -9914,7 +9914,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 ta urinish qoldi} other{{count} ta urinish qoldi}}",
     "readAloudHeardTranscript": "Eshitildi: {transcript}",
     "readAloudTranscribeFailed": "Yozuvni transkripsiya qilib boʻlmadi. Ulanishingizni tekshiring va qayta urinib koʻring.",
-    "readAloudMicUnavailable": "Mikrofon mavjud emas, shuning uchun bu soʻz maʼno mashqi sifatida beriladi.",
     "readAloudExample": "Misol",
     "readAloudStartOver": "Qaytadan boshlash",
     "readAloudStarting": "Mikrofon tayyorlanmoqda…",
@@ -10092,5 +10091,8 @@
     "signedInAs": "{account} sifatida tizimga kirgan",
     "notYou": "Siz emasmisiz?",
     "userRole": "Rol",
-    "showEmojis": "Emojilarni koʻrsatish"
+    "showEmojis": "Emojilarni koʻrsatish",
+    "showTranscriptions": "Transkripsiyalarni koʻrsatish",
+    "readAloudMicUnavailableTitle": "Mikrofon mavjud emas",
+    "readAloudMicUnavailableBody": "Nutq amaliyoti uchun mikrofon kerak. Ushbu mashg'ulotning qolgan qismida siz baland ovozda o'qiydigan so'zlar buning o'rniga ma'no mashqlariga aylanadi."
 }

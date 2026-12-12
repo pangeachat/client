@@ -2897,7 +2897,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-12 13:53:54.150373",
+    "@@last_modified": "2026-12-12 14:54:05.345817",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9522,7 +9522,6 @@
     "readAloudTriesLeft": "{count, plural, =1{ཐེངས་གཅིག་ལྷག་འདུག} other{ཐེངས་ {count} ལྷག་འདུག}}",
     "readAloudHeardTranscript": "གོ་བ་ནི། {transcript}",
     "readAloudTranscribeFailed": "ཁྱེད་ཀྱི་སྒྲ་ཕབ་དེ་ཡིག་ཐོག་ཏུ་ཕབ་མ་ཐུབ། དྲ་རྒྱའི་འབྲེལ་མཐུད་ལ་བསྐྱར་དུ་ལྟ་ཞིབ་བྱས་ནས་བསྐྱར་དུ་ཚོད་ལྟ་བྱོས།",
-    "readAloudMicUnavailable": "མིང་སྒྲ་ཕབ་འཕྲུལ་ཆས་མེད་པས། ཚིག་འདི་དོན་དག་གི་སྦྱོང་བརྡར་ཞིག་ཏུ་བརྩི་རྒྱུ་ཡིན།",
     "readAloudExample": "དཔེ་མཚོན།",
     "readAloudStartOver": "སླར་ཡང་འགོ་འཛུགས་",
     "readAloudStarting": "ไมโครโฟนགྲ་སྒྲིག་བྱེད་བཞིན་པ་…",
@@ -9700,5 +9699,8 @@
     "signedInAs": "{account}་ཡིས་ནང་བསྐྱོད་བྱས་ཡོད།",
     "notYou": "ཁྱེད་རང་མིན་ནམ།",
     "userRole": "བེད་སྤྱོད་པའི་ནུས་པ།",
-    "showEmojis": "རིས་མཚོན་སྟོན་"
+    "showEmojis": "རིས་མཚོན་སྟོན་",
+    "showTranscriptions": "ཡིག་བཤུས་སྟོན་",
+    "readAloudMicUnavailableTitle": "ไมโครโฟนไม่พร้อมใช้งาน",
+    "readAloudMicUnavailableBody": "การฝึกพูดต้องใช้ไมโครโฟน สำหรับเซสชันที่เหลือนี้ คำที่คุณจะอ่านออกเสียงจะกลายเป็นการฝึกความหมายแทน"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-12 13:53:57.858514",
+    "@@last_modified": "2026-12-12 14:54:12.209099",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 ngana e toe ana} other{{count} ngana e toe ana}}",
     "readAloudHeardTranscript": "Kua rangona: {transcript}",
     "readAloudTranscribeFailed": "Kāore i taea te tuhi i tō hopunga. Tirohia tō hononga ka ngana anō.",
-    "readAloudMicUnavailable": "Kāore he hopuoro e wātea ana, nō reira he mahi tikanga tēnei kupu.",
     "readAloudExample": "Tauira",
     "readAloudStartOver": "Tīmata anō",
     "readAloudStarting": "E whakareri ana i te hopuoro…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "Kua takiuru hei {account}",
     "notYou": "Ehara i a koe?",
     "userRole": "Tūranga",
-    "showEmojis": "Whakaatu emoji"
+    "showEmojis": "Whakaatu emoji",
+    "showTranscriptions": "Whakaatu tuhinga",
+    "readAloudMicUnavailableTitle": "Kāore he hopuoro e wātea ana",
+    "readAloudMicUnavailableBody": "Me whai hopuoro te whakaharatau kōrero. Mō te toenga o tēnei wāhanga, ka huri ngā kupu ka pānuitia e koe ki te waha, hei mahi whakamārama i te tikanga."
 }

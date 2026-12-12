@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-12 13:54:00.733396",
+    "@@last_modified": "2026-12-12 14:54:18.052316",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{Igbiyanju 1 ku} other{{count} awọn igbiyanju ku}}",
     "readAloudHeardTranscript": "Ti gbọ: {transcript}",
     "readAloudTranscribeFailed": "Ko le ṣe atunkọ gbigbasilẹ rẹ. Ṣayẹwo asopọ rẹ ki o tun gbiyanju.",
-    "readAloudMicUnavailable": "Ko si gbohungbohun ti o wa, nitorinaa ọrọ yii jẹ adaṣe itumọ dipo.",
     "readAloudExample": "Apẹẹrẹ",
     "readAloudStartOver": "Bẹ̀rẹ̀ lẹ́ẹ̀kan sí",
     "readAloudStarting": "Maa n murasilẹ gbohungbohun…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "Wọlé sílẹ̀ gẹ́gẹ́ bí {account}",
     "notYou": "Kìí ṣe ìwọ?",
     "userRole": "Ipa",
-    "showEmojis": "Fi àwọn ẹ̀mọ́jì hàn"
+    "showEmojis": "Fi àwọn ẹ̀mọ́jì hàn",
+    "showTranscriptions": "Fi àwọn àkọsílẹ̀ hàn",
+    "readAloudMicUnavailableTitle": "Kò sí gbohungbohun tó wà",
+    "readAloudMicUnavailableBody": "Ìṣe sísọ̀rọ̀ nílò gbohungbohun. Fún ìyókù àkókò yìí, àwọn ọ̀rọ̀ tí ìwọ yóò kà jáde yóò di àwọn ìdánilẹ́kọ̀ọ́ ìtumọ̀ dípò."
 }

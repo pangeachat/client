@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-12 13:53:59.059879",
+    "@@last_modified": "2026-12-12 14:54:14.343757",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -10882,7 +10882,6 @@
     "readAloudTriesLeft": "{count, plural, =1{Осталась 1 попытка} other{Осталось {count} попыток}}",
     "readAloudHeardTranscript": "Услышано: {transcript}",
     "readAloudTranscribeFailed": "Не удалось расшифровать вашу запись. Проверьте подключение и попробуйте снова.",
-    "readAloudMicUnavailable": "Микрофон недоступен, поэтому это слово будет упражнением на значение.",
     "readAloudExample": "Пример",
     "readAloudStartOver": "Начать сначала",
     "readAloudStarting": "Подготовка микрофона…",
@@ -11059,5 +11058,8 @@
     "protectedRefusedSetBy": "{refusal} Установлено {teacher}.",
     "signedInAs": "Вы вошли как {account}",
     "notYou": "Это не вы?",
-    "showEmojis": "Показать эмодзи"
+    "showEmojis": "Показать эмодзи",
+    "showTranscriptions": "Показывать транскрипции",
+    "readAloudMicUnavailableTitle": "Микрофон недоступен",
+    "readAloudMicUnavailableBody": "Для разговорной практики нужен микрофон. До конца этой сессии упражнения на чтение вслух будут заменены на упражнения на понимание."
 }

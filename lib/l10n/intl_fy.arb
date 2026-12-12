@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-12 13:53:55.396050",
+    "@@last_modified": "2026-12-12 14:54:08.015803",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 poging oer} other{{count} pogingen oer}}",
     "readAloudHeardTranscript": "Heard: {transcript}",
     "readAloudTranscribeFailed": "Koe jo opname net transkribearje. Kontrolearje jo ferbining en besykje it opnij.",
-    "readAloudMicUnavailable": "Gjin mikrofoan beskikber, dus dit wurd is ynstee in betsjuttingsopdracht.",
     "readAloudExample": "Foarbyld",
     "readAloudStartOver": "Op 'e nij begjinne",
     "readAloudStarting": "Mikrofoan wurdt reemakke…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "Oanmeld as {account}",
     "notYou": "Net jo?",
     "userRole": "Rol",
-    "showEmojis": "Lit emoji's sjen"
+    "showEmojis": "Lit emoji's sjen",
+    "showTranscriptions": "Transkripsjes sjen litte",
+    "readAloudMicUnavailableTitle": "Gjin mikrofoan beskikber",
+    "readAloudMicUnavailableBody": "Sprek-oefeningen hawwe in mikrofoan nedich. Foar de rest fan dizze sesje wurde wurden dy't jo lûdop lêze soene, ynstee betsjuttings-oefeningen."
 }

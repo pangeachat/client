@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-12 13:53:55.188414",
+    "@@last_modified": "2026-12-12 14:54:07.660780",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10262,7 +10262,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 essai restant} other{{count} essais restants}}",
     "readAloudHeardTranscript": "Entendu : {transcript}",
     "readAloudTranscribeFailed": "Impossible de transcrire votre enregistrement. Vérifiez votre connexion et réessayez.",
-    "readAloudMicUnavailable": "Aucun microphone n'est disponible, cet exercice est donc un exercice de sens à la place.",
     "readAloudExample": "Exemple",
     "readAloudStartOver": "Recommencer",
     "readAloudStarting": "Préparation du microphone…",
@@ -10440,5 +10439,8 @@
     "signedInAs": "Connecté en tant que {account}",
     "notYou": "Ce n'est pas vous ?",
     "userRole": "Rôle",
-    "showEmojis": "Afficher les émojis"
+    "showEmojis": "Afficher les émojis",
+    "showTranscriptions": "Afficher les transcriptions",
+    "readAloudMicUnavailableTitle": "Aucun microphone disponible",
+    "readAloudMicUnavailableBody": "La pratique orale nécessite un microphone. Pour le reste de cette session, les mots que vous devriez lire à voix haute deviendront des exercices de signification à la place."
 }

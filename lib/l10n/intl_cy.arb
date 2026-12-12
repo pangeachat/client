@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-12 13:53:54.886766",
+    "@@last_modified": "2026-12-12 14:54:07.682716",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2449,7 +2449,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 cynnig ar ôl} other{{count} cynnig ar ôl}}",
     "readAloudHeardTranscript": "Clywyd: {transcript}",
     "readAloudTranscribeFailed": "Doedd dim modd trawsgrifio'ch recordiad. Gwiriwch eich cysylltiad a cheisiwch eto.",
-    "readAloudMicUnavailable": "Nid oes meicroffon ar gael, felly mae'r gair hwn yn ymarfer ystyr yn lle hynny.",
     "readAloudExample": "Enghraifft",
     "readAloudRecord": "Recordio",
     "readAloudMicLabel": "{count, plural, =1{Recordio, 1 gair heb ei glywed eto} other{Recordio, {count} gair heb ei glywed eto}}",
@@ -2629,5 +2628,8 @@
     "signedInAs": "Wedi mewngofnodi fel {account}",
     "notYou": "Nid chi?",
     "userRole": "Rôl",
-    "showEmojis": "Dangos emojis"
+    "showEmojis": "Dangos emojis",
+    "showTranscriptions": "Dangos trawsgrifiadau",
+    "readAloudMicUnavailableTitle": "Dim meicroffon ar gael",
+    "readAloudMicUnavailableBody": "Mae angen meicroffon ar ymarfer siarad. Am weddill y sesiwn hon, bydd geiriau y byddech chi'n eu darllen yn uchel yn dod yn ymarferion ystyr yn lle hynny."
 }

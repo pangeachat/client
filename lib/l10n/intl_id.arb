@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 13:53:56.512712",
+    "@@last_modified": "2026-12-12 14:54:09.381111",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -9983,7 +9983,6 @@
     "readAloudTriesLeft": "{count, plural, =1{Sisa 1 kali coba} other{Sisa {count} kali coba}}",
     "readAloudHeardTranscript": "Terdengar: {transcript}",
     "readAloudTranscribeFailed": "Tidak dapat menyalin rekaman Anda. Periksa koneksi Anda dan coba lagi.",
-    "readAloudMicUnavailable": "Tidak ada mikrofon yang tersedia, jadi kata ini menjadi latihan makna.",
     "readAloudExample": "Contoh",
     "readAloudStartOver": "Mulai lagi",
     "readAloudStarting": "Menyiapkan mikrofon…",
@@ -10161,5 +10160,8 @@
     "signedInAs": "Masuk sebagai {account}",
     "notYou": "Bukan Anda?",
     "userRole": "Peran",
-    "showEmojis": "Tampilkan emoji"
+    "showEmojis": "Tampilkan emoji",
+    "showTranscriptions": "Tampilkan transkripsi",
+    "readAloudMicUnavailableTitle": "Mikrofon tidak tersedia",
+    "readAloudMicUnavailableBody": "Latihan berbicara memerlukan mikrofon. Untuk sisa sesi ini, kata-kata yang seharusnya Anda baca dengan lantang akan menjadi latihan makna."
 }

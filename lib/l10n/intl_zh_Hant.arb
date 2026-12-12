@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 13:54:00.680127",
+    "@@last_modified": "2026-12-12 14:54:17.555294",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10016,7 +10016,6 @@
     "readAloudTriesLeft": "{count, plural, =1{剩下1次機會} other{剩下{count}次機會}}",
     "readAloudHeardTranscript": "聽到：{transcript}",
     "readAloudTranscribeFailed": "無法轉錄您的錄音。請檢查您的連線並再試一次。",
-    "readAloudMicUnavailable": "沒有可用的麥克風，因此此單字將改為意義練習。",
     "readAloudExample": "範例",
     "readAloudStartOver": "重新開始",
     "readAloudStarting": "準備麥克風…",
@@ -10194,5 +10193,8 @@
     "signedInAs": "以 {account} 身份登入",
     "notYou": "不是你嗎？",
     "userRole": "角色",
-    "showEmojis": "顯示表情符號"
+    "showEmojis": "顯示表情符號",
+    "showTranscriptions": "顯示轉錄",
+    "readAloudMicUnavailableTitle": "沒有可用的麥克風",
+    "readAloudMicUnavailableBody": "口說練習需要麥克風。在本課程的剩餘時間裡，您需要朗讀的單字將改為意義練習。"
 }

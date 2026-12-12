@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 13:53:58.403178",
+    "@@last_modified": "2026-12-12 14:54:12.992901",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -9910,7 +9910,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 poging over} other{{count} pogingen over}}",
     "readAloudHeardTranscript": "Gehoord: {transcript}",
     "readAloudTranscribeFailed": "Kon je opname niet transcriberen. Controleer je verbinding en probeer het opnieuw.",
-    "readAloudMicUnavailable": "Er is geen microfoon beschikbaar, dus dit woord is in plaats daarvan een betekenisoefening.",
     "readAloudExample": "Voorbeeld",
     "readAloudStartOver": "Opnieuw beginnen",
     "readAloudStarting": "Microfoon wordt klaargemaakt…",
@@ -10088,5 +10087,8 @@
     "signedInAs": "Aangemeld als {account}",
     "notYou": "Niet jij?",
     "userRole": "Rol",
-    "showEmojis": "Emoji's tonen"
+    "showEmojis": "Emoji's tonen",
+    "showTranscriptions": "Toon transcripties",
+    "readAloudMicUnavailableTitle": "Geen microfoon beschikbaar",
+    "readAloudMicUnavailableBody": "Spreekoefeningen vereisen een microfoon. Voor de rest van deze sessie worden woorden die je hardop zou lezen in plaats daarvan betekenisoefeningen."
 }

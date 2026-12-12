@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-12 13:53:54.128768",
+    "@@last_modified": "2026-12-12 14:54:05.596892",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 cəhd qalıb} other{{count} cəhd qalıb}}",
     "readAloudHeardTranscript": "Eşidildi: {transcript}",
     "readAloudTranscribeFailed": "Qeydiniz transkripsiya edilə bilmədi. Bağlantınızı yoxlayın və yenidən cəhd edin.",
-    "readAloudMicUnavailable": "Mikrofon mövcud deyil, buna görə bu söz əvəzinə məna məşqi olacaq.",
     "readAloudExample": "Nümunə",
     "readAloudStartOver": "Yenidən başla",
     "readAloudStarting": "Mikrofon hazırlanır…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "{account} olaraq daxil olundu",
     "notYou": "Siz deyilsiniz?",
     "userRole": "Rol",
-    "showEmojis": "Emojiləri göstər"
+    "showEmojis": "Emojiləri göstər",
+    "showTranscriptions": "Transkripsiyaları göstər",
+    "readAloudMicUnavailableTitle": "Mikrofon mövcud deyil",
+    "readAloudMicUnavailableBody": "Danışıq təcrübəsi üçün mikrofon lazımdır. Bu sessiyanın qalan hissəsində, ucadan oxuyacağınız sözlər əvəzinə məna tapşırıqları olacaq."
 }

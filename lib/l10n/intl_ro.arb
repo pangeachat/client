@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 13:53:58.847436",
+    "@@last_modified": "2026-12-12 14:54:14.053276",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10639,7 +10639,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 încercare rămasă} other{{count} încercări rămase}}",
     "readAloudHeardTranscript": "Auzit: {transcript}",
     "readAloudTranscribeFailed": "Nu s-a putut transcrie înregistrarea. Verifică-ți conexiunea și încearcă din nou.",
-    "readAloudMicUnavailable": "Niciun microfon nu este disponibil, așa că acest cuvânt este un exercițiu de înțeles în schimb.",
     "readAloudExample": "Exemplu",
     "readAloudStartOver": "Ia-o de la capăt",
     "readAloudStarting": "Se pregătește microfonul…",
@@ -10817,5 +10816,8 @@
     "signedInAs": "Conectat ca {account}",
     "notYou": "Nu ești tu?",
     "userRole": "Rol",
-    "showEmojis": "Afișează emoji-uri"
+    "showEmojis": "Afișează emoji-uri",
+    "showTranscriptions": "Afișează transcrierile",
+    "readAloudMicUnavailableTitle": "Microfon indisponibil",
+    "readAloudMicUnavailableBody": "Exercițiile de vorbire necesită un microfon. Pentru restul acestei sesiuni, cuvintele pe care le-ați citi cu voce tare vor deveni exerciții de înțelegere."
 }

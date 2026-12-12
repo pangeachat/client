@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-12 13:53:54.596778",
+    "@@last_modified": "2026-12-12 14:54:06.368798",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 ka pagsulay nahabilin} other{{count} ka pagsulay nahabilin}}",
     "readAloudHeardTranscript": "Nadungog: {transcript}",
     "readAloudTranscribeFailed": "Dili ma-transcribe ang imong recording. Susiha ang imong koneksyon ug sulayi pag-usab.",
-    "readAloudMicUnavailable": "Walay mikropono nga magamit, busa kini nga pulong usa ka ehersisyo sa kahulogan hinuon.",
     "readAloudExample": "Pananglitan",
     "readAloudStartOver": "Sugdi pag-usab",
     "readAloudStarting": "Giandam ang mikropono…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "Naka-sign in isip {account}",
     "notYou": "Dili ikaw?",
     "userRole": "Papel",
-    "showEmojis": "Ipakita ang mga emoji"
+    "showEmojis": "Ipakita ang mga emoji",
+    "showTranscriptions": "Ipakita ang mga transkripsyon",
+    "readAloudMicUnavailableTitle": "Walay mikropono nga magamit",
+    "readAloudMicUnavailableBody": "Ang pagpraktis sa pagsulti nagkinahanglan og mikropono. Alang sa nahibilin niining sesyon, ang mga pulong nga imong basahon og kusog mahimong mga ehersisyo sa kahulogan."
 }

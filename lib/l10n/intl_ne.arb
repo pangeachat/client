@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-12 13:53:58.330413",
+    "@@last_modified": "2026-12-12 14:54:13.048943",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{१ प्रयास बाँकी} other{{count} प्रयासहरू बाँकी}}",
     "readAloudHeardTranscript": "सुनियो: {transcript}",
     "readAloudTranscribeFailed": "तपाईंको रेकर्डिङ ट्रान्सक्राइब गर्न सकिएन। आफ्नो जडान जाँच गर्नुहोस् र फेरि प्रयास गर्नुहोस्।",
-    "readAloudMicUnavailable": "कुनै माइक्रोफोन उपलब्ध छैन, त्यसैले यो शब्द अर्थ अभ्यासको रूपमा छ।",
     "readAloudExample": "उदाहरण",
     "readAloudStartOver": "फेरि सुरु गर्नुहोस्",
     "readAloudStarting": "माइक्रोफोन तयार गर्दै...",
@@ -2629,5 +2628,8 @@
     "signedInAs": "{account} को रूपमा साइन इन गरियो",
     "notYou": "तपाईं होइन?",
     "userRole": "भूमिका",
-    "showEmojis": "इमोजी देखाउनुहोस्"
+    "showEmojis": "इमोजी देखाउनुहोस्",
+    "showTranscriptions": "ट्रान्सक्रिप्सन देखाउनुहोस्",
+    "readAloudMicUnavailableTitle": "माइक्रोफोन उपलब्ध छैन",
+    "readAloudMicUnavailableBody": "बोल्ने अभ्यासका लागि माइक्रोफोन चाहिन्छ। यस सत्रको बाँकी अवधिका लागि, तपाईंले ठूलो स्वरमा पढ्ने शब्दहरू अर्थ अभ्यासमा परिणत हुनेछन्।"
 }

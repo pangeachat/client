@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-12 13:53:58.845777",
+    "@@last_modified": "2026-12-12 14:54:14.998037",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{۱ هڅه پاتې ده} other{{count} هڅې پاتې دي}}",
     "readAloudHeardTranscript": "اوریدل شوې: {transcript}",
     "readAloudTranscribeFailed": "ستاسو ثبتول ونه شول. خپله اړیکه وګورئ او بیا هڅه وکړئ.",
-    "readAloudMicUnavailable": "هیڅ مایکروفون شتون نلري، نو دا کلمه د معنی تمرین دی.",
     "readAloudExample": "مثال",
     "readAloudStartOver": "بیا پیل کړئ",
     "readAloudStarting": "مایکروفون چمتو کیږي…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "د {account} په توګه ننوتل",
     "notYou": "تاسو نه یاست؟",
     "userRole": "رول",
-    "showEmojis": "ایموجي وښایاست"
+    "showEmojis": "ایموجي وښایاست",
+    "showTranscriptions": "ژباړې وښایاست",
+    "readAloudMicUnavailableTitle": "مایکروفون نشته",
+    "readAloudMicUnavailableBody": "د خبرو کولو تمرین لپاره مایکروفون ته اړتیا ده. د دې ناستې پاتې برخې لپاره، هغه کلمې چې تاسو به یې په لوړ غږ ولولئ د معنی تمرینونو ته به بدلې شي."
 }

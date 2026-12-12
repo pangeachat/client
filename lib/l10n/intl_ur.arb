@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-12 13:54:00.320218",
+    "@@last_modified": "2026-12-12 14:54:16.809327",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 کوشش باقی} other{{count} کوششیں باقی}}",
     "readAloudHeardTranscript": "سنا گیا: {transcript}",
     "readAloudTranscribeFailed": "آپ کی ریکارڈنگ کو ٹرانسکرائب نہیں کر سکے۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
-    "readAloudMicUnavailable": "کوئی مائیکروفون دستیاب نہیں ہے، لہذا یہ لفظ معنی کی مشق ہے۔",
     "readAloudExample": "مثال",
     "readAloudStartOver": "دوبارہ شروع کریں",
     "readAloudStarting": "مائیکروفون تیار ہو رہا ہے…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "{account} کے طور پر سائن ان کیا گیا",
     "notYou": "آپ نہیں ہیں؟",
     "userRole": "کردار",
-    "showEmojis": "ایموجیز دکھائیں"
+    "showEmojis": "ایموجیز دکھائیں",
+    "showTranscriptions": "ٹرانسکرپشنز دکھائیں",
+    "readAloudMicUnavailableTitle": "مائیکروفون دستیاب نہیں",
+    "readAloudMicUnavailableBody": "بولنے کی مشق کے لیے مائیکروفون کی ضرورت ہوتی ہے۔ اس سیشن کے بقیہ حصے کے لیے، جو الفاظ آپ بلند آواز میں پڑھتے، وہ اس کے بجائے معنی کی مشقیں بن جائیں گے۔"
 }

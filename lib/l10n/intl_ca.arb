@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 13:53:54.728323",
+    "@@last_modified": "2026-12-12 14:54:06.288130",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10037,7 +10037,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 intent restant} other{{count} intents restants}}",
     "readAloudHeardTranscript": "Escoltat: {transcript}",
     "readAloudTranscribeFailed": "No s'ha pogut transcriure la teva gravació. Comprova la teva connexió i torna-ho a provar.",
-    "readAloudMicUnavailable": "No hi ha cap micròfon disponible, així que aquesta paraula és un exercici de significat en el seu lloc.",
     "readAloudExample": "Exemple",
     "readAloudStartOver": "Tornar a començar",
     "readAloudStarting": "Preparant el micròfon…",
@@ -10215,5 +10214,8 @@
     "signedInAs": "Sessió iniciada com a {account}",
     "notYou": "No ets tu?",
     "userRole": "Rol",
-    "showEmojis": "Mostra emojis"
+    "showEmojis": "Mostra emojis",
+    "showTranscriptions": "Mostra les transcripcions",
+    "readAloudMicUnavailableTitle": "Micròfon no disponible",
+    "readAloudMicUnavailableBody": "La pràctica oral requereix un micròfon. Durant la resta d'aquesta sessió, les paraules que hauries de llegir en veu alta es convertiran en exercicis de significat."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-12 13:53:56.434613",
+    "@@last_modified": "2026-12-12 14:54:09.051593",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 esè rete} other{{count} esè rete}}",
     "readAloudHeardTranscript": "Tande: {transcript}",
     "readAloudTranscribeFailed": "Nou pa t ka transkri anrejistreman ou. Tcheke koneksyon ou epi eseye ankò.",
-    "readAloudMicUnavailable": "Pa gen mikwofòn ki disponib, kidonk mo sa a se yon egzèsis siyifikasyon pito.",
     "readAloudExample": "Egzanp",
     "readAloudStartOver": "Rekòmanse",
     "readAloudStarting": "Ap prepare mikwofòn nan…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "Ou konekte kòm {account}",
     "notYou": "Se pa ou?",
     "userRole": "Wòl",
-    "showEmojis": "Montre emoji yo"
+    "showEmojis": "Montre emoji yo",
+    "showTranscriptions": "Montre transkripsyon yo",
+    "readAloudMicUnavailableTitle": "Pa gen mikwofòn ki disponib",
+    "readAloudMicUnavailableBody": "Pratik pale mande yon mikwofòn. Pou rès sesyon sa a, mo ou ta li awotvwa yo ap vin egzèsis siyifikasyon pito."
 }

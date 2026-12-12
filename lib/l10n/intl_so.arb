@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-12 13:53:59.405316",
+    "@@last_modified": "2026-12-12 14:54:15.120557",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 isku day ayaa hadhay} other{{count} isku day ayaa hadhay}}",
     "readAloudHeardTranscript": "La maqlay: {transcript}",
     "readAloudTranscribeFailed": "Lama qori karin duubistaada. Hubi isku xirkaaga oo mar kale isku day.",
-    "readAloudMicUnavailable": "Ma jiro makarafoon diyaar ah, sidaa darteed eraygan wuxuu noqonayaa jimicsi macne ah.",
     "readAloudExample": "Tusaale",
     "readAloudStartOver": "Dib u bilaw",
     "readAloudStarting": "Makarafoonka oo la diyaarinayo…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "Waxaa lagu soo galay {account}",
     "notYou": "Ma adiga maaha?",
     "userRole": "Doorka",
-    "showEmojis": "Tus emoji-yada"
+    "showEmojis": "Tus emoji-yada",
+    "showTranscriptions": "Muuji qoraallada",
+    "readAloudMicUnavailableTitle": "Makarafoon ma jiro",
+    "readAloudMicUnavailableBody": "Ku celcelinta hadalka waxay u baahan tahay makarafoon. Inta ka hadhay kalfadhigan, ereyada aad akhrin lahayd waxay noqonayaan layliyo macne ah."
 }

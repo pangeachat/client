@@ -2945,7 +2945,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-12 13:53:58.054058",
+    "@@last_modified": "2026-12-12 14:54:11.576683",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10688,7 +10688,6 @@
     "readAloudTriesLeft": "{count, plural, =1{Liko 1 bandymas} other{Liko {count} bandymai}}",
     "readAloudHeardTranscript": "Išgirsta: {transcript}",
     "readAloudTranscribeFailed": "Nepavyko transkribuoti jūsų įrašo. Patikrinkite ryšį ir bandykite dar kartą.",
-    "readAloudMicUnavailable": "Nėra mikrofono, todėl šis žodis yra reikšmės pratimas.",
     "readAloudExample": "Pavyzdys",
     "readAloudStartOver": "Pradėti iš naujo",
     "readAloudStarting": "Ruošiamas mikrofonas…",
@@ -10866,5 +10865,8 @@
     "signedInAs": "Prisijungta kaip {account}",
     "notYou": "Ne jūs?",
     "userRole": "Vaidmuo",
-    "showEmojis": "Rodyti jaustukus"
+    "showEmojis": "Rodyti jaustukus",
+    "showTranscriptions": "Rodyti transkripcijas",
+    "readAloudMicUnavailableTitle": "Mikrofonas nepasiekiamas",
+    "readAloudMicUnavailableBody": "Kalbos praktikai reikalingas mikrofonas. Likusią šio seanso dalį žodžiai, kuriuos skaitytumėte garsiai, taps prasmės pratimais."
 }

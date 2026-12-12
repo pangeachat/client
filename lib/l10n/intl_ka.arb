@@ -1919,7 +1919,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-12 13:53:56.944867",
+    "@@last_modified": "2026-12-12 14:54:10.235331",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10807,7 +10807,6 @@
     "readAloudTriesLeft": "{count, plural, =1{დარჩა 1 მცდელობა} other{დარჩა {count} მცდელობა}}",
     "readAloudHeardTranscript": "მოსმენილია: {transcript}",
     "readAloudTranscribeFailed": "თქვენი ჩანაწერის ტრანსკრიბირება ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.",
-    "readAloudMicUnavailable": "მიკროფონი მიუწვდომელია, ამიტომ ეს სიტყვა მნიშვნელობის სავარჯიშოა.",
     "readAloudExample": "მაგალითი",
     "readAloudStartOver": "თავიდან დაწყება",
     "readAloudStarting": "მიკროფონის მომზადება…",
@@ -10985,5 +10984,8 @@
     "signedInAs": "შესული ხართ როგორც {account}",
     "notYou": "თქვენ არ ხართ?",
     "userRole": "როლი",
-    "showEmojis": "ემოჯის ჩვენება"
+    "showEmojis": "ემოჯის ჩვენება",
+    "showTranscriptions": "ტრანსკრიფციების ჩვენება",
+    "readAloudMicUnavailableTitle": "მიკროფონი მიუწვდომელია",
+    "readAloudMicUnavailableBody": "სალაპარაკო პრაქტიკისთვის საჭიროა მიკროფონი. ამ სესიის დარჩენილი ნაწილისთვის, სიტყვები, რომლებსაც ხმამაღლა წაიკითხავდით, მნიშვნელობის სავარჯიშოებად იქცევა."
 }

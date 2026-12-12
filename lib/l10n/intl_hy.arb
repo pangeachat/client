@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-12 13:53:56.308333",
+    "@@last_modified": "2026-12-12 14:54:09.559130",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{Մնացել է 1 փորձ} other{Մնացել է {count} փորձ}}",
     "readAloudHeardTranscript": "Լսված է՝ {transcript}",
     "readAloudTranscribeFailed": "Հնարավոր չեղավ արտագրել ձեր ձայնագրությունը։ Ստուգեք ձեր կապը և նորից փորձեք։",
-    "readAloudMicUnavailable": "Խոսափող հասանելի չէ, ուստի այս բառը իմաստային վարժություն է։",
     "readAloudExample": "Օրինակ",
     "readAloudStartOver": "Սկսել նորից",
     "readAloudStarting": "Միկրոֆոնը պատրաստվում է…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "Մուտք եք գործել որպես {account}",
     "notYou": "Դուք չե՞ք",
     "userRole": "Դեր",
-    "showEmojis": "Ցուցադրել էմոջիները"
+    "showEmojis": "Ցուցադրել էմոջիները",
+    "showTranscriptions": "Ցուցադրել տառադարձությունները",
+    "readAloudMicUnavailableTitle": "Խոսափողը հասանելի չէ",
+    "readAloudMicUnavailableBody": "Խոսելու պրակտիկայի համար անհրաժեշտ է խոսափող։ Այս նիստի մնացած մասի համար բառերը, որոնք պետք է բարձրաձայն կարդայիք, փոխարենը կդառնան իմաստային վարժություններ։"
 }

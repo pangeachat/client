@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-12 13:53:57.852638",
+    "@@last_modified": "2026-12-12 14:54:12.128011",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 ശ്രമം ബാക്കി} other{{count} ശ്രമങ്ങൾ ബാക്കി}}",
     "readAloudHeardTranscript": "കേട്ടത്: {transcript}",
     "readAloudTranscribeFailed": "നിങ്ങളുടെ റെക്കോർഡിംഗ് ട്രാൻസ്ക്രൈബ് ചെയ്യാൻ കഴിഞ്ഞില്ല. നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
-    "readAloudMicUnavailable": "മൈക്രോഫോൺ ലഭ്യമല്ലാത്തതിനാൽ, ഈ വാക്ക് ഒരു അർത്ഥ വ്യായാമമാണ്.",
     "readAloudExample": "ഉദാഹരണം",
     "readAloudStartOver": "ആദ്യം മുതൽ തുടങ്ങുക",
     "readAloudStarting": "മൈക്രോഫോൺ തയ്യാറാക്കുന്നു…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "{account} എന്ന നിലയിൽ സൈൻ ഇൻ ചെയ്‌തു",
     "notYou": "നിങ്ങളല്ലേ?",
     "userRole": "പങ്ക്",
-    "showEmojis": "ഇമോജികൾ കാണിക്കുക"
+    "showEmojis": "ഇമോജികൾ കാണിക്കുക",
+    "showTranscriptions": "ട്രാൻസ്ക്രിപ്ഷനുകൾ കാണിക്കുക",
+    "readAloudMicUnavailableTitle": "മൈക്രോഫോൺ ലഭ്യമല്ല",
+    "readAloudMicUnavailableBody": "സംസാരിച്ചുള്ള പരിശീലനത്തിന് മൈക്രോഫോൺ ആവശ്യമാണ്. ഈ സെഷന്റെ ബാക്കി ഭാഗങ്ങളിൽ, നിങ്ങൾ ഉറക്കെ വായിക്കേണ്ട വാക്കുകൾക്ക് പകരം അർത്ഥം മനസ്സിലാക്കാനുള്ള വ്യായാമങ്ങൾ ലഭിക്കും."
 }

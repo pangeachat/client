@@ -2251,6 +2251,10 @@
     "confirmEventUnpin": "Are you sure to permanently unpin the event?",
     "@confirmEventUnpin": {},
     "emojis": "Emojis",
+    "showTranscriptions": "Show transcriptions",
+    "@showTranscriptions": {
+        "description": "Button under a listening practice item's word choices that shows how each choice is pronounced"
+    },
     "showEmojis": "Show emojis",
     "@showEmojis": {
         "description": "Accessible name of the eye button that reveals a word card's blurred emojis while the word is being practised"
@@ -6393,9 +6397,13 @@
     "@readAloudTranscribeFailed": {
         "description": "Shown when a read-aloud recording could not be transcribed by any route."
     },
-    "readAloudMicUnavailable": "No microphone is available, so this word is a meaning exercise instead.",
-    "@readAloudMicUnavailable": {
-        "description": "Shown when microphone permission is refused or no microphone exists and a read-aloud exercise is swapped for a meaning exercise."
+    "readAloudMicUnavailableTitle": "No microphone available",
+    "@readAloudMicUnavailableTitle": {
+        "description": "Title of the dialog shown when microphone permission is refused or no microphone exists during practice."
+    },
+    "readAloudMicUnavailableBody": "Speaking practice needs a microphone. For the rest of this session, words you would read aloud become meaning exercises instead.",
+    "@readAloudMicUnavailableBody": {
+        "description": "Body of the dialog shown when no microphone is available during practice: read-aloud items are swapped for meaning exercises for the rest of the session."
     },
     "readAloudExample": "Example",
     "@readAloudExample": {

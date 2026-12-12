@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-12 13:54:00.061839",
+    "@@last_modified": "2026-12-12 14:54:16.613105",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -9910,7 +9910,6 @@
     "readAloudTriesLeft": "{count, plural, =1{Залишилася 1 спроба} other{Залишилося {count} спроб}}",
     "readAloudHeardTranscript": "Почуто: {transcript}",
     "readAloudTranscribeFailed": "Не вдалося розшифрувати ваш запис. Перевірте з’єднання та спробуйте ще раз.",
-    "readAloudMicUnavailable": "Мікрофон недоступний, тому це слово є вправою на значення.",
     "readAloudExample": "Приклад",
     "readAloudStartOver": "Почати спочатку",
     "readAloudStarting": "Готуємо мікрофон…",
@@ -10088,5 +10087,8 @@
     "signedInAs": "Ви ввійшли як {account}",
     "notYou": "Не ви?",
     "userRole": "Роль",
-    "showEmojis": "Показати емодзі"
+    "showEmojis": "Показати емодзі",
+    "showTranscriptions": "Показати транскрипції",
+    "readAloudMicUnavailableTitle": "Мікрофон недоступний",
+    "readAloudMicUnavailableBody": "Для розмовної практики потрібен мікрофон. До кінця цієї сесії вправи на читання вголос заміняться вправами на значення."
 }

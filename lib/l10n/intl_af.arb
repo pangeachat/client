@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-12 13:53:54.087726",
+    "@@last_modified": "2026-12-12 14:54:05.498849",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 poging oor} other{{count} pogings oor}}",
     "readAloudHeardTranscript": "Gehoor: {transcript}",
     "readAloudTranscribeFailed": "Kon nie jou opname transkribeer nie. Kontroleer jou verbinding en probeer weer.",
-    "readAloudMicUnavailable": "Geen mikrofoon is beskikbaar nie, so hierdie woord is eerder 'n betekenis-oefening.",
     "readAloudExample": "Voorbeeld",
     "readAloudStartOver": "Begin oor",
     "readAloudStarting": "Maak mikrofoon gereed …",
@@ -2629,5 +2628,8 @@
     "signedInAs": "Aangemeld as {account}",
     "notYou": "Nie jy nie?",
     "userRole": "Rol",
-    "showEmojis": "Wys emoji's"
+    "showEmojis": "Wys emoji's",
+    "showTranscriptions": "Wys transkripsies",
+    "readAloudMicUnavailableTitle": "Geen mikrofoon beskikbaar nie",
+    "readAloudMicUnavailableBody": "Spraakoefening benodig 'n mikrofoon. Vir die res van hierdie sessie sal woorde wat jy hardop sou lees, eerder betekenisoefeninge word."
 }

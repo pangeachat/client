@@ -1245,7 +1245,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-12 13:54:00.339633",
+    "@@last_modified": "2026-12-12 14:54:17.134824",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -10864,7 +10864,6 @@
     "readAloudTriesLeft": "{count, plural, =1{剩餘1次機會} other{剩餘{count}次機會}}",
     "readAloudHeardTranscript": "聽到：{transcript}",
     "readAloudTranscribeFailed": "無法轉錄您的錄音。請檢查您的連線並重試。",
-    "readAloudMicUnavailable": "沒有可用的咪高峰，因此此字將改為意思練習。",
     "readAloudExample": "範例",
     "readAloudStartOver": "重新開始",
     "readAloudStarting": "準備咪高峰中…",
@@ -11042,5 +11041,8 @@
     "signedInAs": "以 {account} 身份登入",
     "notYou": "唔係你？",
     "userRole": "角色",
-    "showEmojis": "顯示表情符號"
+    "showEmojis": "顯示表情符號",
+    "showTranscriptions": "顯示轉錄",
+    "readAloudMicUnavailableTitle": "無咪高峰",
+    "readAloudMicUnavailableBody": "口語練習需要咪高峰。喺今次練習嘅剩餘時間，所有口語練習會變成意思練習。"
 }

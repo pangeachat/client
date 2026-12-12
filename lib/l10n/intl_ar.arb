@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-12 13:53:54.135648",
+    "@@last_modified": "2026-12-12 14:54:05.502689",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10213,7 +10213,6 @@
     "readAloudTriesLeft": "{count, plural, =1{محاولة واحدة متبقية} other{{count} محاولات متبقية}}",
     "readAloudHeardTranscript": "سُمِع: {transcript}",
     "readAloudTranscribeFailed": "تعذر نسخ تسجيلك. تحقق من اتصالك وحاول مرة أخرى.",
-    "readAloudMicUnavailable": "لا يتوفر ميكروفون، لذا فإن هذه الكلمة هي تمرين معنى بدلاً من ذلك.",
     "readAloudExample": "مثال",
     "readAloudStartOver": "البدء من جديد",
     "readAloudStarting": "جارٍ تجهيز الميكروفون…",
@@ -10391,5 +10390,8 @@
     "signedInAs": "تم تسجيل الدخول باسم {account}",
     "notYou": "لست أنت؟",
     "userRole": "الدور",
-    "showEmojis": "إظهار الرموز التعبيرية"
+    "showEmojis": "إظهار الرموز التعبيرية",
+    "showTranscriptions": "إظهار النصوص",
+    "readAloudMicUnavailableTitle": "لا يتوفر ميكروفون",
+    "readAloudMicUnavailableBody": "تتطلب ممارسة التحدث ميكروفونًا. لبقية هذه الجلسة، ستتحول الكلمات التي كنت ستقرأها بصوت عالٍ إلى تمارين معاني بدلاً من ذلك."
 }

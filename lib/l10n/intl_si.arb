@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-12 13:53:59.215827",
+    "@@last_modified": "2026-12-12 14:54:14.715721",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 උත්සාහයක් ඉතිරිව ඇත} other{{count} උත්සාහයන් ඉතිරිව ඇත}}",
     "readAloudHeardTranscript": "ඇසුණි: {transcript}",
     "readAloudTranscribeFailed": "ඔබගේ පටිගත කිරීම පිටපත් කිරීමට නොහැකි විය. ඔබගේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
-    "readAloudMicUnavailable": "මයික්‍රෆෝනයක් නොමැති නිසා, මෙම වචනය වෙනුවට අර්ථය පිළිබඳ අභ්‍යාසයකි.",
     "readAloudExample": "උදාහරණය",
     "readAloudStartOver": "නැවත අරඹන්න",
     "readAloudStarting": "මයික්‍රෆෝනය සූදානම් කරමින්…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "{account} ලෙස පුරනය වී ඇත",
     "notYou": "ඔබ නොවේද?",
     "userRole": "භූමිකාව",
-    "showEmojis": "ඉමෝජි පෙන්වන්න"
+    "showEmojis": "ඉමෝජි පෙන්වන්න",
+    "showTranscriptions": "පිටපත් පෙන්වන්න",
+    "readAloudMicUnavailableTitle": "මයික්‍රෆෝනයක් නොමැත",
+    "readAloudMicUnavailableBody": "කථා කිරීමේ පුහුණුවට මයික්‍රෆෝනයක් අවශ්‍ය වේ. මෙම සැසියේ ඉතිරි කාලය සඳහා, ඔබ හඬ නඟා කියවන වචන වෙනුවට අර්ථය පිළිබඳ අභ්‍යාස බවට පත්වේ."
 }

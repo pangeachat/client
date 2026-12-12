@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-12 13:53:58.033268",
+    "@@last_modified": "2026-12-12 14:54:12.159216",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 percubaan tinggal} other{{count} percubaan tinggal}}",
     "readAloudHeardTranscript": "Didengar: {transcript}",
     "readAloudTranscribeFailed": "Tidak dapat menyalin rakaman anda. Semak sambungan anda dan cuba lagi.",
-    "readAloudMicUnavailable": "Tiada mikrofon tersedia, jadi perkataan ini adalah latihan makna.",
     "readAloudExample": "Contoh",
     "readAloudStartOver": "Mula semula",
     "readAloudStarting": "Menyediakan mikrofon…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "Log masuk sebagai {account}",
     "notYou": "Bukan anda?",
     "userRole": "Peranan",
-    "showEmojis": "Tunjukkan emoji"
+    "showEmojis": "Tunjukkan emoji",
+    "showTranscriptions": "Tunjukkan transkripsi",
+    "readAloudMicUnavailableTitle": "Tiada mikrofon tersedia",
+    "readAloudMicUnavailableBody": "Latihan pertuturan memerlukan mikrofon. Untuk sesi ini, perkataan yang anda akan baca dengan kuat akan menjadi latihan makna."
 }

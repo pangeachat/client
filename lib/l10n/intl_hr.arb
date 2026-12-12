@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-12 13:53:55.987954",
+    "@@last_modified": "2026-12-12 14:54:08.515744",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10343,7 +10343,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 pokušaj preostao} other{{count} pokušaja preostalo}}",
     "readAloudHeardTranscript": "Čuto: {transcript}",
     "readAloudTranscribeFailed": "Nije moguće transkribirati tvoju snimku. Provjeri vezu i pokušaj ponovno.",
-    "readAloudMicUnavailable": "Mikrofon nije dostupan, pa je ova riječ umjesto toga vježba značenja.",
     "readAloudExample": "Primjer",
     "readAloudStartOver": "Počni ispočetka",
     "readAloudStarting": "Pripremam mikrofon…",
@@ -10521,5 +10520,8 @@
     "signedInAs": "Prijavljeni ste kao {account}",
     "notYou": "Niste vi?",
     "userRole": "Uloga",
-    "showEmojis": "Prikaži emotikone"
+    "showEmojis": "Prikaži emotikone",
+    "showTranscriptions": "Prikaži transkripcije",
+    "readAloudMicUnavailableTitle": "Nema dostupnog mikrofona",
+    "readAloudMicUnavailableBody": "Za vježbanje govora potreban je mikrofon. Do kraja ove sesije, riječi koje biste čitali naglas postat će vježbe značenja."
 }

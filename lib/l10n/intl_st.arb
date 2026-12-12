@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-12 13:53:59.632001",
+    "@@last_modified": "2026-12-12 14:54:16.122410",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{Tebelelo e le 'ngoe e setseng} other{Litebelelo tse {count} li setseng}}",
     "readAloudHeardTranscript": "Ho utluoe: {transcript}",
     "readAloudTranscribeFailed": "Ha ke khone ho ngola rekoto ea hau. Lekola khokahano ea hau 'me u leke hape.",
-    "readAloudMicUnavailable": "Ha ho maekrofounu e fumanehang, kahoo lentsoe lena ke boikoetliso ba moelelo ho e-na le hoo.",
     "readAloudExample": "Mohlala",
     "readAloudStartOver": "Qala hape",
     "readAloudStarting": "Ho lokisoa maekrofounu…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "U kene ka lebitso la {account}",
     "notYou": "Hase uena?",
     "userRole": "Karolo",
-    "showEmojis": "Bontsha li-emoji"
+    "showEmojis": "Bontsha li-emoji",
+    "showTranscriptions": "Bontsha lingoliloeng",
+    "readAloudMicUnavailableTitle": "Ha ho maekrofounu o fumanehang",
+    "readAloudMicUnavailableBody": "Boikoetliso ba ho bua bo hloka maekrofounu. Bakeng sa nako e setseng ea thuto ena, mantsoe ao u neng u tla a bala ka lentsoe le phahameng a tla fetoha boikoetliso ba moelelo."
 }

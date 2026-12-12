@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-12 13:53:57.776720",
+    "@@last_modified": "2026-12-12 14:54:11.990232",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 обид преостанува} other{{count} обиди преостануваат}}",
     "readAloudHeardTranscript": "Слушнато: {transcript}",
     "readAloudTranscribeFailed": "Не можевме да го транскрибираме вашето снимање. Проверете ја врската и обидете се повторно.",
-    "readAloudMicUnavailable": "Нема достапен микрофон, па овој збор е вежба за значење наместо тоа.",
     "readAloudExample": "Пример",
     "readAloudStartOver": "Почни одново",
     "readAloudStarting": "Се подготвува микрофонот…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "Најавен како {account}",
     "notYou": "Не сте вие?",
     "userRole": "Улога",
-    "showEmojis": "Прикажи емоџи"
+    "showEmojis": "Прикажи емоџи",
+    "showTranscriptions": "Прикажи транскрипции",
+    "readAloudMicUnavailableTitle": "Нема достапен микрофон",
+    "readAloudMicUnavailableBody": "За вежбање говор е потребен микрофон. До крајот на оваа сесија, зборовите што би ги читале на глас ќе станат вежби за значење."
 }

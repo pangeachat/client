@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 13:53:55.304370",
+    "@@last_modified": "2026-12-12 14:54:07.379418",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -9998,7 +9998,6 @@
     "readAloudTriesLeft": "{count, plural, =1{۱ تلاش باقی مانده} other{{count} تلاش باقی مانده}}",
     "readAloudHeardTranscript": "شنیده شد: {transcript}",
     "readAloudTranscribeFailed": "ضبط شما قابل رونویسی نبود. اتصال خود را بررسی کنید و دوباره امتحان کنید.",
-    "readAloudMicUnavailable": "میکروفونی در دسترس نیست، بنابراین این کلمه به جای آن یک تمرین معنایی است.",
     "readAloudExample": "مثال",
     "readAloudStartOver": "شروع مجدد",
     "readAloudStarting": "آماده‌سازی میکروفون…",
@@ -10176,5 +10175,8 @@
     "signedInAs": "با نام کاربری {account} وارد شده‌اید",
     "notYou": "شما نیستید؟",
     "userRole": "نقش",
-    "showEmojis": "نمایش اموجی‌ها"
+    "showEmojis": "نمایش اموجی‌ها",
+    "showTranscriptions": "نمایش رونوشت‌ها",
+    "readAloudMicUnavailableTitle": "میکروفون در دسترس نیست",
+    "readAloudMicUnavailableBody": "تمرین گفتاری به میکروفون نیاز دارد. برای بقیه این جلسه، کلماتی که باید با صدای بلند بخوانید، به جای آن به تمرینات معنایی تبدیل می‌شوند."
 }

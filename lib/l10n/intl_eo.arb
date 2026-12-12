@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 13:53:54.969929",
+    "@@last_modified": "2026-12-12 14:54:06.663508",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10852,7 +10852,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 provo restas} other{{count} provoj restas}}",
     "readAloudHeardTranscript": "Aŭdita: {transcript}",
     "readAloudTranscribeFailed": "Ne eblis transskribi vian registradon. Kontrolu vian konekton kaj reprovu.",
-    "readAloudMicUnavailable": "Neniu mikrofono disponeblas, do ĉi tiu vorto estas signifo-ekzerco anstataŭe.",
     "readAloudExample": "Ekzemplo",
     "readAloudStartOver": "Rekomenci",
     "readAloudStarting": "Pretigas la mikrofonon…",
@@ -11030,5 +11029,8 @@
     "signedInAs": "Ensalutinta kiel {account}",
     "notYou": "Ĉu ne vi?",
     "userRole": "Rolo",
-    "showEmojis": "Montri emotikonojn"
+    "showEmojis": "Montri emotikonojn",
+    "showTranscriptions": "Montri transskribaĵojn",
+    "readAloudMicUnavailableTitle": "Mankas mikrofono",
+    "readAloudMicUnavailableBody": "Parolpraktiko bezonas mikrofonon. Por la resto de ĉi tiu sesio, vortoj, kiujn vi laŭtlegus, fariĝos signifekzercoj anstataŭe."
 }

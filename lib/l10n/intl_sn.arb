@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-12 13:53:59.437248",
+    "@@last_modified": "2026-12-12 14:54:15.878905",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{Kuedza kumwe kwasara} other{Kuedza {count} kwasara}}",
     "readAloudHeardTranscript": "Zvanzwikwa: {transcript}",
     "readAloudTranscribeFailed": "Hatigoni kunyora zvawataura. Tarisa internet yako woedza zvakare.",
-    "readAloudMicUnavailable": "Hapana maiki aripo, saka izwi iri riri kudzidzira zvarinoreva.",
     "readAloudExample": "Muenzaniso",
     "readAloudStartOver": "Tanga patsva",
     "readAloudStarting": "Kugadzirira maikorofoni…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "Wapinda se {account}",
     "notYou": "Haasi iwe here?",
     "userRole": "Basa",
-    "showEmojis": "Ratidza maemojis"
+    "showEmojis": "Ratidza maemojis",
+    "showTranscriptions": "Ratidza zvinyorwa",
+    "readAloudMicUnavailableTitle": "Hapana maikorofoni iripo",
+    "readAloudMicUnavailableBody": "Kudzidzira kutaura kunoda maikorofoni. Kune chikamu chinosara chechiitiko chino, mazwi aunofanira kuverenga zvinonzwika achava maekisesaizi ekunzwisisa."
 }

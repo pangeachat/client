@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-12 13:53:58.429519",
+    "@@last_modified": "2026-12-12 14:54:13.428863",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{Kuyesa kumodzi kwatsala} other{Kuyesa {count} kwatsala}}",
     "readAloudHeardTranscript": "Kumveka: {transcript}",
     "readAloudTranscribeFailed": "Sitheka kulemba zomwe mwajambula. Chongani intaneti yanu ndikuyesanso.",
-    "readAloudMicUnavailable": "Palibe maiki opezeka, choncho mawu awa ndi masewera a tanthauzo m'malo mwake.",
     "readAloudExample": "Chitsanzo",
     "readAloudStartOver": "Yambaninso",
     "readAloudStarting": "Tikukonza maikolofoni…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "Mwalowa ngati {account}",
     "notYou": "Si inuyo?",
     "userRole": "Udindo",
-    "showEmojis": "Onetsani ma emoji"
+    "showEmojis": "Onetsani ma emoji",
+    "showTranscriptions": "Onetsani zolembedwa",
+    "readAloudMicUnavailableTitle": "Palibe maikorofoni",
+    "readAloudMicUnavailableBody": "Kuyeseza kulankhula kumafuna maikorofoni. Kwa gawo lotsala la phunziroli, mawu omwe mungawerenge mokweza adzakhala masewera olimbitsa thupi."
 }

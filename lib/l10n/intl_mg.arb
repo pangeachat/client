@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-12 13:53:57.644554",
+    "@@last_modified": "2026-12-12 14:54:11.753470",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 andrana sisa} other{{count} andrana sisa}}",
     "readAloudHeardTranscript": "Re: {transcript}",
     "readAloudTranscribeFailed": "Tsy afaka nandika ny fandraisanao. Hamarino ny fifandraisanao ary andramo indray.",
-    "readAloudMicUnavailable": "Tsy misy mikrô azo ampiasaina, ka fanazaran-tena momba ny dikany ity teny ity.",
     "readAloudExample": "Ohatra",
     "readAloudStartOver": "Atomboka indray",
     "readAloudStarting": "Manomana ny mikrô...",
@@ -2629,5 +2628,8 @@
     "signedInAs": "Tafiditra amin'ny anaran'i {account}",
     "notYou": "Tsy ianao?",
     "userRole": "Anjara asa",
-    "showEmojis": "Asehoy ny emoji"
+    "showEmojis": "Asehoy ny emoji",
+    "showTranscriptions": "Asehoy ny fandikana",
+    "readAloudMicUnavailableTitle": "Tsy misy mikrô",
+    "readAloudMicUnavailableBody": "Mila mikrô ny fampiharana fitenenana. Ho an'ity fizarana ity, ny teny tokony hovakianao mafy dia ho lasa fanazaran-tena amin'ny dikany."
 }

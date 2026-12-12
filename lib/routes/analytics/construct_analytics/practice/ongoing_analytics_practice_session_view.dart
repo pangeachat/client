@@ -85,11 +85,13 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
                                               controller.session.hintsUsed,
                                         ),
                                   ),
-                                // The listening exercise has no heading: the
-                                // word is what the learner listens for, and its
-                                // instruction is a tip under the choices.
+                                // Listening and speaking have no heading: in
+                                // listening the word is what the learner
+                                // listens for, and speaking practises the whole
+                                // sentence (Will, 2026-12-12).
                                 if (exercise
-                                    is! VocabAudioPracticeExerciseModel)
+                                        is! VocabAudioPracticeExerciseModel &&
+                                    exercise is! ReadAloudPracticeExerciseModel)
                                   SizedBox(
                                     height: 75.0,
                                     child: Builder(
@@ -211,8 +213,10 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 // Directly above the choices it acts on
-                                // (Will, 2026-12-12).
-                                if (exercise != null)
+                                // (Will, 2026-12-12); listening's sits below.
+                                if (exercise != null &&
+                                    exercise
+                                        is! VocabAudioPracticeExerciseModel)
                                   AnalyticsPracticeExerciseHintSection(
                                     analyticsPracticeExercise: exercise,
                                     onPressed: controller.onHintPressed,
@@ -312,6 +316,17 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
                                   AnalyticsPracticeExerciseFeedback(
                                     analyticsPracticeExercise: exercise,
                                     selectedChoice: selectedMorphChoice,
+                                  ),
+                                if (exercise is VocabAudioPracticeExerciseModel)
+                                  AnalyticsPracticeExerciseHintSection(
+                                    analyticsPracticeExercise: exercise,
+                                    onPressed: controller.onHintPressed,
+                                    hintPressed: controller.notifier.showHint,
+                                    enabled: controller.notifier
+                                        .enableHintPress(
+                                          exercise,
+                                          controller.session.hintsUsed,
+                                        ),
                                   ),
                                 // Per-exercise instructions sit under the
                                 // choices, so the prompt, the example and the

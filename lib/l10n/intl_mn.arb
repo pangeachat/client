@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-12 13:53:57.743145",
+    "@@last_modified": "2026-12-12 14:54:12.276140",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 оролдлого үлдлээ} other{{count} оролдлого үлдлээ}}",
     "readAloudHeardTranscript": "Сонсогдсон: {transcript}",
     "readAloudTranscribeFailed": "Таны бичлэгийг хувиргаж чадсангүй. Холболтоо шалгаад дахин оролдоно уу.",
-    "readAloudMicUnavailable": "Микрофон байхгүй тул энэ үгний оронд утгын дасгал хийнэ.",
     "readAloudExample": "Жишээ",
     "readAloudStartOver": "Дахин эхлэх",
     "readAloudStarting": "Микрофоныг бэлдэж байна…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "{account} нэрээр нэвтэрсэн",
     "notYou": "Та биш үү?",
     "userRole": "Үүрэг",
-    "showEmojis": "Эможи харуулах"
+    "showEmojis": "Эможи харуулах",
+    "showTranscriptions": "Хөрвүүлгийг харуулах",
+    "readAloudMicUnavailableTitle": "Микрофон байхгүй байна",
+    "readAloudMicUnavailableBody": "Ярианы дасгал хийхэд микрофон хэрэгтэй. Энэ удаагийн хичээлийн туршид таны чангаар унших үгс утгын дасгал болж хувирна."
 }

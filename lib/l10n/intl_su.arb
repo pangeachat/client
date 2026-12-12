@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-12 13:53:59.512060",
+    "@@last_modified": "2026-12-12 14:54:15.554764",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 kali deui} other{{count} kali deui}}",
     "readAloudHeardTranscript": "Kadéngé: {transcript}",
     "readAloudTranscribeFailed": "Teu tiasa nranskripsi rékaman anjeun. Pariksa sambungan anjeun sareng cobian deui.",
-    "readAloudMicUnavailable": "Teu aya mikropon nu sayogi, janten kecap ieu mangrupikeun latihan harti.",
     "readAloudExample": "Conto",
     "readAloudStartOver": "Mimitian deui",
     "readAloudStarting": "Nyiapkeun mikropon…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "Asup salaku {account}",
     "notYou": "Sanés anjeun?",
     "userRole": "Kalungguhan",
-    "showEmojis": "Témbongkeun emoji"
+    "showEmojis": "Témbongkeun emoji",
+    "showTranscriptions": "Témbongkeun transkripsi",
+    "readAloudMicUnavailableTitle": "Mikropon teu sayogi",
+    "readAloudMicUnavailableBody": "Latihan nyarita peryogi mikropon. Pikeun sésa sési ieu, kecap-kecap anu anjeun bakal dibaca kalawan tarik janten latihan harti."
 }

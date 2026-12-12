@@ -3517,7 +3517,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-12 13:53:54.089440",
+    "@@last_modified": "2026-12-12 14:54:05.603439",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -9924,7 +9924,6 @@
     "readAloudTriesLeft": "{count, plural, =1{Засталася 1 спроба} other{Засталося {count} спроб}}",
     "readAloudHeardTranscript": "Пачута: {transcript}",
     "readAloudTranscribeFailed": "Не атрымалася расшыфраваць ваш запіс. Праверце злучэнне і паспрабуйце яшчэ раз.",
-    "readAloudMicUnavailable": "Мікрафон недаступны, таму гэтае слова з'яўляецца практыкаваннем на значэнне.",
     "readAloudExample": "Прыклад",
     "readAloudStartOver": "Пачаць спачатку",
     "readAloudStarting": "Падрыхтоўка мікрафона…",
@@ -10102,5 +10101,8 @@
     "signedInAs": "Вы ўвайшлі як {account}",
     "notYou": "Гэта не вы?",
     "userRole": "Роля",
-    "showEmojis": "Паказаць эмодзі"
+    "showEmojis": "Паказаць эмодзі",
+    "showTranscriptions": "Паказаць транскрыпцыі",
+    "readAloudMicUnavailableTitle": "Мікрафон недаступны",
+    "readAloudMicUnavailableBody": "Для практыкі маўлення патрэбен мікрафон. Да канца гэтай сесіі словы, якія вы павінны былі прачытаць услых, стануць практыкаваннямі на значэнне."
 }

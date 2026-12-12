@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 13:53:59.790278",
+    "@@last_modified": "2026-12-12 14:54:15.982651",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -10002,7 +10002,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 முயற்சி மீதமுள்ளது} other{{count} முயற்சிகள் மீதமுள்ளன}}",
     "readAloudHeardTranscript": "கேட்கப்பட்டது: {transcript}",
     "readAloudTranscribeFailed": "உங்கள் பதிவை மாற்ற முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
-    "readAloudMicUnavailable": "மைக்ரோஃபோன் எதுவும் கிடைக்கவில்லை, எனவே இந்த வார்த்தை அதற்குப் பதிலாக ஒரு அர்த்தப் பயிற்சியாகும்.",
     "readAloudExample": "உதாரணம்",
     "readAloudStartOver": "மீண்டும் தொடங்கு",
     "readAloudStarting": "மைக்ரோஃபோனைத் தயார் செய்கிறது…",
@@ -10180,5 +10179,8 @@
     "signedInAs": "{account} ஆக உள்நுழைந்துள்ளீர்கள்",
     "notYou": "நீங்கள் இல்லையா?",
     "userRole": "பங்கு",
-    "showEmojis": "எமோஜிகளைக் காட்டு"
+    "showEmojis": "எமோஜிகளைக் காட்டு",
+    "showTranscriptions": "படியெடுத்தல்களைக் காட்டு",
+    "readAloudMicUnavailableTitle": "மைக்ரோஃபோன் இல்லை",
+    "readAloudMicUnavailableBody": "பேசிப் பயிற்சி செய்ய மைக்ரோஃபோன் தேவை. இந்த அமர்வின் மீதமுள்ள பகுதிக்கு, நீங்கள் சத்தமாகப் படிக்க வேண்டிய வார்த்தைகள் அதற்குப் பதிலாக அர்த்தப் பயிற்சிகளாக மாறும்."
 }

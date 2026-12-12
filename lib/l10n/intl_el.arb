@@ -3378,7 +3378,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-12 13:53:54.913615",
+    "@@last_modified": "2026-12-12 14:54:06.598643",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -10782,7 +10782,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 προσπάθεια απέμεινε} other{{count} προσπάθειες απέμειναν}}",
     "readAloudHeardTranscript": "Ακούστηκε: {transcript}",
     "readAloudTranscribeFailed": "Αδυναμία μεταγραφής της ηχογράφησής σας. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
-    "readAloudMicUnavailable": "Δεν υπάρχει διαθέσιμο μικρόφωνο, οπότε αυτή η λέξη είναι μια άσκηση σημασίας.",
     "readAloudExample": "Παράδειγμα",
     "readAloudStartOver": "Ξανά από την αρχή",
     "readAloudStarting": "Ετοιμάζω το μικρόφωνο…",
@@ -10960,5 +10959,8 @@
     "signedInAs": "Συνδεδεμένος ως {account}",
     "notYou": "Δεν είστε εσείς;",
     "userRole": "Ρόλος",
-    "showEmojis": "Εμφάνιση emoji"
+    "showEmojis": "Εμφάνιση emoji",
+    "showTranscriptions": "Εμφάνιση μεταγραφών",
+    "readAloudMicUnavailableTitle": "Δεν υπάρχει διαθέσιμο μικρόφωνο",
+    "readAloudMicUnavailableBody": "Η εξάσκηση ομιλίας απαιτεί μικρόφωνο. Για το υπόλοιπο αυτής της συνεδρίας, οι λέξεις που θα διαβάζατε δυνατά γίνονται ασκήσεις σημασίας."
 }

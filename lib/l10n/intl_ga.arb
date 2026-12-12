@@ -3532,7 +3532,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-12 13:53:55.457297",
+    "@@last_modified": "2026-12-12 14:54:07.732482",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -9921,7 +9921,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 iarracht fágtha} other{{count} iarracht fágtha}}",
     "readAloudHeardTranscript": "Cloiste: {transcript}",
     "readAloudTranscribeFailed": "Níorbh fhéidir do thaifeadadh a thras-scríobh. Seiceáil do nasc agus bain triail eile as.",
-    "readAloudMicUnavailable": "Níl micreafón ar fáil, mar sin is cleachtadh brí é an focal seo ina ionad.",
     "readAloudExample": "Sampla",
     "readAloudStartOver": "Tosaigh arís",
     "readAloudStarting": "Ag ullmhú an mhicreafóin…",
@@ -10099,5 +10098,8 @@
     "signedInAs": "Sínithe isteach mar {account}",
     "notYou": "Ní tú é?",
     "userRole": "Ról",
-    "showEmojis": "Taispeáin smaointe"
+    "showEmojis": "Taispeáin smaointe",
+    "showTranscriptions": "Taispeáin tras-scríbhinní",
+    "readAloudMicUnavailableTitle": "Níl micreafón ar fáil",
+    "readAloudMicUnavailableBody": "Teastaíonn micreafón le haghaidh cleachtadh cainte. Don chuid eile den seisiún seo, déanfar cleachtaí brí de na focail a léifeá os ard."
 }

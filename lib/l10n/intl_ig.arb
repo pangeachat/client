@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-12 13:53:56.780093",
+    "@@last_modified": "2026-12-12 14:54:10.480685",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{Otu nnwale fọdụrụ} other{{count} nnwale fọdụrụ}}",
     "readAloudHeardTranscript": "Anụla: {transcript}",
     "readAloudTranscribeFailed": "Enweghị ike idekọ ihe ị dekọrọ. Lelee njikọ gị wee nwaa ọzọ.",
-    "readAloudMicUnavailable": "Enweghị igwe okwu dị, yabụ okwu a bụ mmega ahụ pụtara ihe kama.",
     "readAloudExample": "Ihe atụ",
     "readAloudStartOver": "Bido ọzọ",
     "readAloudStarting": "Na-edozi igwe okwu…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "Ị banyere dị ka {account}",
     "notYou": "Ọ bụghị gị?",
     "userRole": "Ọrụ",
-    "showEmojis": "Gosi emojis"
+    "showEmojis": "Gosi emojis",
+    "showTranscriptions": "Gosi ihe edere",
+    "readAloudMicUnavailableTitle": "Enweghị igwe okwu dị",
+    "readAloudMicUnavailableBody": "Omume ikwu okwu chọrọ igwe okwu. Maka oge fọdụrụnụ nke nnọkọ a, okwu ị ga-agụ n'olu dara ụda ga-abụ mmega ahụ pụtara ihe kama."
 }

@@ -126,15 +126,14 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
     final chars = exercise.referenceText.characters.toList();
     final base = exercise.exampleMessage.textOffset;
     final lastHeard = _recorder.lastTake?.heard;
-    final target = exercise.targetIndex;
 
     final micOpen =
         _recorder.phase == ReadAloudPhase.starting ||
         _recorder.phase == ReadAloudPhase.recording;
     String overlayId(PangeaToken token) =>
         'read-aloud-word-${identityHashCode(exercise)}-${token.text.offset}';
-    // The target too: this item shows its meaning anyway, so its card hides
-    // nothing, and its gold comes from the sentence's own highlight.
+    // The word the item was built for is not singled out: the learner
+    // practises the whole sentence (Will, 2026-12-12).
     bool tappable(PangeaToken token) =>
         !micOpen && isSpokenWord(token.text.content) && token.lemma.saveVocab;
     // The words that open a card, so a tap on one while another's card is
@@ -190,12 +189,6 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
         } else if (missedBefore) {
           background = pangea.warningContainer;
           color = pangea.onWarningContainer;
-        }
-        if (wordIndex == target) {
-          weight = FontWeight.bold;
-          // The activity target-vocab gold ([exampleTargetSpan]), unless a
-          // take has already marked the word heard or missed.
-          background ??= pangea.goldFixedDim.withAlpha(50);
         }
         wordIndex++;
       }

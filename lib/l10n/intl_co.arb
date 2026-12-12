@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-12 13:53:54.774972",
+    "@@last_modified": "2026-12-12 14:54:06.629709",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 tentativu restante} other{{count} tentativi restanti}}",
     "readAloudHeardTranscript": "Intesu: {transcript}",
     "readAloudTranscribeFailed": "Ùn hè micca pussibule di trascrive u vostru arregistramentu. Verificate a vostra cunnessione è riprovate.",
-    "readAloudMicUnavailable": "Nisun microfonu hè dispunibule, cusì sta parolla hè un eserciziu di significatu invece.",
     "readAloudExample": "Esempiu",
     "readAloudStartOver": "Ricummincià",
     "readAloudStarting": "Preparazione di u microfonu…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "Cunnessu cum'è {account}",
     "notYou": "Ùn sì micca tù?",
     "userRole": "Rolu",
-    "showEmojis": "Mustrà l'emojis"
+    "showEmojis": "Mustrà l'emojis",
+    "showTranscriptions": "Mostra e trascrizzioni",
+    "readAloudMicUnavailableTitle": "Nisun microfonu dispunibule",
+    "readAloudMicUnavailableBody": "A pratica di parlà richiede un microfonu. Per u restu di sta sessione, e parolle chì leghjeresti à voce alta diventeranu esercizii di significatu invece."
 }

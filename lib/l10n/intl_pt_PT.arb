@@ -2541,7 +2541,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-12 13:53:58.922928",
+    "@@last_modified": "2026-12-12 14:54:14.005253",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10824,7 +10824,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 tentativa restante} other{{count} tentativas restantes}}",
     "readAloudHeardTranscript": "Ouvido: {transcript}",
     "readAloudTranscribeFailed": "Não foi possível transcrever a sua gravação. Verifique a sua ligação e tente novamente.",
-    "readAloudMicUnavailable": "Não há microfone disponível, por isso esta palavra é um exercício de significado.",
     "readAloudExample": "Exemplo",
     "readAloudStartOver": "Começar de novo",
     "readAloudStarting": "A preparar o microfone…",
@@ -11002,5 +11001,8 @@
     "signedInAs": "Sessão iniciada como {account}",
     "notYou": "Não é você?",
     "userRole": "Função",
-    "showEmojis": "Mostrar emojis"
+    "showEmojis": "Mostrar emojis",
+    "showTranscriptions": "Mostrar transcrições",
+    "readAloudMicUnavailableTitle": "Microfone indisponível",
+    "readAloudMicUnavailableBody": "A prática de fala requer um microfone. Durante o resto desta sessão, as palavras que leria em voz alta tornar-se-ão exercícios de significado."
 }

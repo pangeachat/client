@@ -1,6 +1,6 @@
 {
     "@@locale": "or",
-    "@@last_modified": "2026-12-12 13:53:58.564133",
+    "@@last_modified": "2026-12-12 14:54:13.738969",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ପାସୱାର୍ଡ ପୁନରାବୃତ୍ତି କରନ୍ତୁ",
     "notAnImage": "ଏକ ଛବି ଫାଇଲ୍ ନୁହେଁ।",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 ଥର ବାକି ଅଛି} other{{count} ଥର ବାକି ଅଛି}}",
     "readAloudHeardTranscript": "ଶୁଣାଗଲା: {transcript}",
     "readAloudTranscribeFailed": "ଆପଣଙ୍କ ରେକର୍ଡିଂକୁ ଟ୍ରାନ୍ସକ୍ରାଇବ୍ କରିହେଲା ନାହିଁ। ଆପଣଙ୍କ କନେକ୍ସନ୍ ଯାଞ୍ଚ କରନ୍ତୁ ଓ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
-    "readAloudMicUnavailable": "କୌଣସି ମାଇକ୍ରୋଫୋନ୍ ଉପଲବ୍ଧ ନାହିଁ, ତେଣୁ ଏହି ଶବ୍ଦଟି ଏକ ଅର୍ଥ ବ୍ୟାୟାମ ଅଟେ।",
     "readAloudExample": "ଉଦାହରଣ",
     "readAloudStartOver": "ପୁନରାବୃତ୍ତି କରନ୍ତୁ",
     "readAloudStarting": "ମାଇକ୍ରୋଫୋନ୍ ପ୍ରସ୍ତୁତ ହେଉଛି…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "{account} ଭାବରେ ସାଇନ୍ ଇନ୍ ହୋଇଛି",
     "notYou": "ଆପଣ ନୁହଁନ୍ତି କି?",
     "userRole": "ଭୂମିକା",
-    "showEmojis": "ଇମୋଜି ଦେଖାନ୍ତୁ"
+    "showEmojis": "ଇମୋଜି ଦେଖାନ୍ତୁ",
+    "showTranscriptions": "ଟ୍ରାନ୍ସକ୍ରିପସନ୍ ଦେଖାନ୍ତୁ",
+    "readAloudMicUnavailableTitle": "କୌଣସି ମାଇକ୍ରୋଫୋନ୍ ଉପଲବ୍ଧ ନାହିଁ",
+    "readAloudMicUnavailableBody": "କହିବା ଅଭ୍ୟାସ ପାଇଁ ଏକ ମାଇକ୍ରୋଫୋନ୍ ଆବଶ୍ୟକ। ଏହି ଅଧିବେଶନର ବାକି ଅଂଶ ପାଇଁ, ଆପଣ ଯେଉଁ ଶବ୍ଦଗୁଡ଼ିକୁ ପାଟିରେ ପଢ଼ିବେ, ତାହା ପରିବର୍ତ୍ତେ ଅର୍ଥ ବ୍ୟାୟାମରେ ପରିଣତ ହେବ।"
 }

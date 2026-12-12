@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-12 13:53:59.436004",
+    "@@last_modified": "2026-12-12 14:54:15.098877",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 tentativë e mbetur} other{{count} tentativa të mbetura}}",
     "readAloudHeardTranscript": "Dëgjuar: {transcript}",
     "readAloudTranscribeFailed": "Nuk mundëm të transkriptonim regjistrimin tuaj. Kontrolloni lidhjen tuaj dhe provoni përsëri.",
-    "readAloudMicUnavailable": "Nuk ka mikrofon të disponueshëm, kështu që kjo fjalë është një ushtrim kuptimi në vend të kësaj.",
     "readAloudExample": "Shembull",
     "readAloudStartOver": "Fillo nga e para",
     "readAloudStarting": "Po përgatis mikrofonin…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "Hyrë si {account}",
     "notYou": "Nuk jeni ju?",
     "userRole": "Roli",
-    "showEmojis": "Shfaq emoji"
+    "showEmojis": "Shfaq emoji",
+    "showTranscriptions": "Shfaq transkriptimet",
+    "readAloudMicUnavailableTitle": "Nuk ka mikrofon të disponueshëm",
+    "readAloudMicUnavailableBody": "Praktika e të folurit kërkon një mikrofon. Për pjesën e mbetur të kësaj seance, fjalët që do të lexonit me zë të lartë do të bëhen ushtrime kuptimi."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-12 13:54:00.698739",
+    "@@last_modified": "2026-12-12 14:54:17.727894",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{Kusele umzamo o-1} other{Kusele imizamo engu-{count}}}",
     "readAloudHeardTranscript": "Kuzwakale: {transcript}",
     "readAloudTranscribeFailed": "Ayikwazanga ukubhala phansi okurekhodiwe. Hlola uxhumano lwakho bese uzama futhi.",
-    "readAloudMicUnavailable": "Ayikho imakrofoni etholakalayo, ngakho leli gama liwumsebenzi wencazelo esikhundleni salokho.",
     "readAloudExample": "Isibonelo",
     "readAloudStartOver": "Qala kabusha",
     "readAloudStarting": "Ilungiselela imakrofoni…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "Ungene ngemvume njengo-{account}",
     "notYou": "Akuyena wena?",
     "userRole": "Indima",
-    "showEmojis": "Bonisa ama-emoji"
+    "showEmojis": "Bonisa ama-emoji",
+    "showTranscriptions": "Bonisa okulotshiwe",
+    "readAloudMicUnavailableTitle": "Ayikho imakrofoni etholakalayo",
+    "readAloudMicUnavailableBody": "Ukuzijwayeza ukukhuluma kudinga imakrofoni. Kuyo yonke le seshini, amagama obungawafunda ngokuzwakalayo azoba izivivinyo zencazelo esikhundleni salokho."
 }

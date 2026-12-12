@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-12 13:53:57.364552",
+    "@@last_modified": "2026-12-12 14:54:11.265430",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 conatus superest} other{{count} conatus supersunt}}",
     "readAloudHeardTranscript": "Auditum: {transcript}",
     "readAloudTranscribeFailed": "Non potuit memoratio tua transcribi. Conexum tuum inspice et iterum conare.",
-    "readAloudMicUnavailable": "Nullum microphonum praesto est, ergo hoc verbum est exercitatio significationis proinde.",
     "readAloudExample": "Exemplum",
     "readAloudStartOver": "Iterum incipe",
     "readAloudStarting": "Microphonem paro…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "Inscriptus ut {account}",
     "notYou": "Nonne tu?",
     "userRole": "Munus",
-    "showEmojis": "Monstra emoticona"
+    "showEmojis": "Monstra emoticona",
+    "showTranscriptions": "Monstra transcriptiones",
+    "readAloudMicUnavailableTitle": "Microphonium non praesto",
+    "readAloudMicUnavailableBody": "Exercitatio loquendi microphonio indiget. In reliquo huius sessionis, verba quae clare legere velles, in exercitia significationis convertentur."
 }

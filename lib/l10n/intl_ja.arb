@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-12 13:53:56.746319",
+    "@@last_modified": "2026-12-12 14:54:09.621784",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10676,7 +10676,6 @@
     "readAloudTriesLeft": "{count, plural, =1{残り1回} other{残り{count}回}}",
     "readAloudHeardTranscript": "聞き取り済み: {transcript}",
     "readAloudTranscribeFailed": "録音を書き起こせませんでした。接続を確認してもう一度お試しください。",
-    "readAloudMicUnavailable": "マイクが利用できないため、この単語は意味の練習に変わります。",
     "readAloudExample": "例",
     "readAloudStartOver": "やり直す",
     "readAloudStarting": "マイクを準備中…",
@@ -10854,5 +10853,8 @@
     "signedInAs": "{account}としてサインイン",
     "notYou": "あなたではありませんか？",
     "userRole": "役割",
-    "showEmojis": "絵文字を表示"
+    "showEmojis": "絵文字を表示",
+    "showTranscriptions": "文字起こしを表示",
+    "readAloudMicUnavailableTitle": "マイクが利用できません",
+    "readAloudMicUnavailableBody": "スピーキング練習にはマイクが必要です。今回のセッションでは、音読する単語が意味の練習に置き換わります。"
 }

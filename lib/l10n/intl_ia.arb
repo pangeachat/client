@@ -1344,7 +1344,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-12 13:53:56.573530",
+    "@@last_modified": "2026-12-12 14:54:09.720673",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10843,7 +10843,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 tentativa remanente} other{{count} tentativas remanente}}",
     "readAloudHeardTranscript": "Audite: {transcript}",
     "readAloudTranscribeFailed": "Non poteva transcribir tu registration. Verifica tu connexion e reprova.",
-    "readAloudMicUnavailable": "Nulle microphono es disponibile, ergo iste parola es un exercitio de significato in su loco.",
     "readAloudExample": "Exemplo",
     "readAloudStartOver": "Recomenciar",
     "readAloudStarting": "Preparante le microphono…",
@@ -11021,5 +11020,8 @@
     "signedInAs": "Connectite como {account}",
     "notYou": "Non tu?",
     "userRole": "Rolo",
-    "showEmojis": "Monstrar emojis"
+    "showEmojis": "Monstrar emojis",
+    "showTranscriptions": "Monstrar transcriptiones",
+    "readAloudMicUnavailableTitle": "Nulle microphono disponibile",
+    "readAloudMicUnavailableBody": "Le practica de parlar require un microphono. Pro le resto de iste session, le parolas que tu legeria a alte voce devenira exercitios de signification in vice."
 }

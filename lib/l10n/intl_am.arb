@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-12 13:53:54.169133",
+    "@@last_modified": "2026-12-12 14:54:05.587122",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 ሙከራ ቀርቷል} other{{count} ሙከራዎች ቀርተዋል}}",
     "readAloudHeardTranscript": "የተሰማው: {transcript}",
     "readAloudTranscribeFailed": "ቅጂዎን መገልበጥ አልተቻለም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።",
-    "readAloudMicUnavailable": "ምንም ማይክሮፎን የለም፣ ስለዚህ ይህ ቃል የትርጉም ልምምድ ነው።",
     "readAloudExample": "ምሳሌ",
     "readAloudStartOver": "እንደገና ጀምር",
     "readAloudStarting": "ማይክሮፎኑን በማዘጋጀት ላይ…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "በ{account} ገብተዋል",
     "notYou": "እርስዎ አይደሉም?",
     "userRole": "ሚና",
-    "showEmojis": "ኢሞጂዎችን አሳይ"
+    "showEmojis": "ኢሞጂዎችን አሳይ",
+    "showTranscriptions": "ጽሑፎችን አሳይ",
+    "readAloudMicUnavailableTitle": "ማይክሮፎን የለም",
+    "readAloudMicUnavailableBody": "የንግግር ልምምድ ማይክሮፎን ያስፈልገዋል። ለዚህ ክፍለ ጊዜ፣ ጮክ ብለው የሚያነቧቸው ቃላት በምትኩ የትርጉም ልምምዶች ይሆናሉ።"
 }

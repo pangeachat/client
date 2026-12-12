@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-12 13:53:58.655716",
+    "@@last_modified": "2026-12-12 14:54:13.668054",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 ਕੋਸ਼ਿਸ਼ ਬਾਕੀ} other{{count} ਕੋਸ਼ਿਸ਼ਾਂ ਬਾਕੀ}}",
     "readAloudHeardTranscript": "ਸੁਣਿਆ: {transcript}",
     "readAloudTranscribeFailed": "ਤੁਹਾਡੀ ਰਿਕਾਰਡਿੰਗ ਨੂੰ ਟ੍ਰਾਂਸਕ੍ਰਾਈਬ ਨਹੀਂ ਕਰ ਸਕਿਆ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-    "readAloudMicUnavailable": "ਕੋਈ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਉਪਲਬਧ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਇਹ ਸ਼ਬਦ ਇਸਦੀ ਬਜਾਏ ਇੱਕ ਅਰਥ ਅਭਿਆਸ ਹੈ।",
     "readAloudExample": "ਉਦਾਹਰਨ",
     "readAloudStartOver": "ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ",
     "readAloudStarting": "ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਤਿਆਰ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "{account} ਵਜੋਂ ਸਾਈਨ ਇਨ ਕੀਤਾ ਗਿਆ",
     "notYou": "ਤੁਸੀਂ ਨਹੀਂ?",
     "userRole": "ਭੂਮਿਕਾ",
-    "showEmojis": "ਇਮੋਜੀ ਦਿਖਾਓ"
+    "showEmojis": "ਇਮੋਜੀ ਦਿਖਾਓ",
+    "showTranscriptions": "ਲਿਖਤਾਂ ਦਿਖਾਓ",
+    "readAloudMicUnavailableTitle": "ਕੋਈ ਮਾਈਕ੍ਰੋਫੋਨ ਉਪਲਬਧ ਨਹੀਂ",
+    "readAloudMicUnavailableBody": "ਬੋਲਣ ਦੇ ਅਭਿਆਸ ਲਈ ਇੱਕ ਮਾਈਕ੍ਰੋਫੋਨ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ। ਇਸ ਸੈਸ਼ਨ ਦੇ ਬਾਕੀ ਹਿੱਸੇ ਲਈ, ਜਿਹੜੇ ਸ਼ਬਦ ਤੁਸੀਂ ਉੱਚੀ ਆਵਾਜ਼ ਵਿੱਚ ਪੜ੍ਹੋਗੇ, ਉਹਨਾਂ ਦੀ ਬਜਾਏ ਅਰਥਾਂ ਦੇ ਅਭਿਆਸ ਹੋਣਗੇ।"
 }

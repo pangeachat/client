@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-12 13:53:55.170258",
+    "@@last_modified": "2026-12-12 14:54:07.162291",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -9907,7 +9907,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 katse jäänud} other{{count} katset jäänud}}",
     "readAloudHeardTranscript": "Kuuldud: {transcript}",
     "readAloudTranscribeFailed": "Salvestust ei õnnestunud transkribeerida. Kontrolli ühendust ja proovi uuesti.",
-    "readAloudMicUnavailable": "Mikrofon pole saadaval, seega on see sõna hoopis tähendusharjutus.",
     "readAloudExample": "Näide",
     "readAloudStartOver": "Alusta uuesti",
     "readAloudStarting": "Mikrofoni ettevalmistamine…",
@@ -10085,5 +10084,8 @@
     "signedInAs": "Sisse logitud kui {account}",
     "notYou": "Kas see pole sina?",
     "userRole": "Roll",
-    "showEmojis": "Näita emotikone"
+    "showEmojis": "Näita emotikone",
+    "showTranscriptions": "Näita transkriptsioone",
+    "readAloudMicUnavailableTitle": "Mikrofon puudub",
+    "readAloudMicUnavailableBody": "Kõneharjutused vajavad mikrofoni. Selle seansi ülejäänud osas muutuvad valjusti lugemiseks mõeldud sõnad tähendusharjutusteks."
 }

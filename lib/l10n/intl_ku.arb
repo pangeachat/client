@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-12 13:53:57.291819",
+    "@@last_modified": "2026-12-12 14:54:11.177247",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2451,7 +2451,6 @@
     "readAloudTriesLeft": "{count, plural, =1{1 هەوڵ ماوە} other{{count} هەوڵ ماون}}",
     "readAloudHeardTranscript": "بیسترا: {transcript}",
     "readAloudTranscribeFailed": "نەتوانرا تۆمارەکەت بنووسرێتەوە. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدەوە.",
-    "readAloudMicUnavailable": "هیچ مایکرۆفۆنێک بەردەست نییە، بۆیە ئەم وشەیە لەبری ئەوە ڕاهێنانی مانایە.",
     "readAloudExample": "نموونە",
     "readAloudStartOver": "دەستپێکردنەوە",
     "readAloudStarting": "مایکرۆفۆن ئامادە دەکرێت…",
@@ -2629,5 +2628,8 @@
     "signedInAs": "وەک {account} چوویتە ژوورەوە",
     "notYou": "تۆ نیت؟",
     "userRole": "ڕۆڵ",
-    "showEmojis": "پیشاندانی ئیمۆجییەکان"
+    "showEmojis": "پیشاندانی ئیمۆجییەکان",
+    "showTranscriptions": "پیشاندانی نووسینەکان",
+    "readAloudMicUnavailableTitle": "مایکرۆفۆن بەردەست نییە",
+    "readAloudMicUnavailableBody": "پراکتیکی قسەکردن پێویستی بە مایکرۆفۆنە. بۆ ماوەی ئەم دانیشتنە، ئەو وشانەی کە دەیانخوێنیتەوە بە دەنگی بەرز دەبنە ڕاهێنانی مانایی لەبری ئەوە."
 }
