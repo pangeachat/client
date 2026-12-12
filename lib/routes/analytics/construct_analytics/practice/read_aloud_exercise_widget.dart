@@ -247,13 +247,14 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
         ? l10n.readAloudRecord
         : l10n.readAloudMicLabel(_recorder.unheardCount);
 
-    // Top to bottom in the order they are used: the message, the take, then
-    // the mic with the tip, and the spare room below them all. Equal thirds,
-    // or the mic pinned to the foot, left an empty band in the middle before
-    // the first take (Will, 2026-12-12). Message and take each scroll if they
-    // outgrow their share.
+    // One group, centred down the panel, in the order it is used: the
+    // message, the take, then the mic with the tip. Equal thirds or the mic
+    // pinned to the foot left an empty band in the middle, and the group
+    // pinned to the top looked cramped (Will, 2026-12-12). Message and take
+    // each scroll if they outgrow their share.
     return Column(
       children: [
+        const Spacer(),
         Flexible(
           child: Align(
             alignment: Alignment.topCenter,
@@ -400,7 +401,7 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.only(top: 16.0),
+          padding: const EdgeInsets.only(top: 32.0),
           child: Center(
             child: SingleChildScrollView(
               child: Column(
