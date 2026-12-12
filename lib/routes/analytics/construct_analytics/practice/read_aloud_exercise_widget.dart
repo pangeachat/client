@@ -247,14 +247,17 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
         ? l10n.readAloudRecord
         : l10n.readAloudMicLabel(_recorder.unheardCount);
 
-    // Three equal parts, each centred in its own: the message, the takes
-    // (scrolling when they outgrow theirs), and the mic with the tip, the way
-    // the other practice items spread their parts evenly down the panel
-    // (Will, 2026-12-12).
+    // Top to bottom in the order they are used: the message, the take, then
+    // the mic with the tip, and the spare room below them all. Equal thirds,
+    // or the mic pinned to the foot, left an empty band in the middle before
+    // the first take (Will, 2026-12-12). Message and take each scroll if they
+    // outgrow their share.
     return Column(
       children: [
-        Expanded(
-          child: Center(
+        Flexible(
+          child: Align(
+            alignment: Alignment.topCenter,
+            heightFactor: 1.0,
             child: SingleChildScrollView(
               // The sentence drawn as the chat drew its message, as every
               // practice example is.
@@ -303,9 +306,12 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
             ),
           ),
         ),
-        Expanded(
-          child: Center(
+        Flexible(
+          child: Align(
+            alignment: Alignment.topCenter,
+            heightFactor: 1.0,
             child: SingleChildScrollView(
+              padding: const EdgeInsets.only(top: 16.0),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 spacing: 12.0,
@@ -332,17 +338,18 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
                         ),
                       ),
                     ),
-                  // The takes, the newest last so a retry sits under the take before
-                  // it to compare. Plain players, not messages: a take is a
-                  // recording on this page, never sent (Will, 2026-12-12).
-                  for (var i = 0; i < _recorder.takes.length; i++)
-                    if (_recorder.takes[i].wav != null)
+                  // Only the latest take: the comparison that helps is with the
+                  // reference audio, not with earlier tries, and the filled
+                  // sentence already shows what changed. A plain player, not a
+                  // message: a take is a recording on this page, never sent
+                  // (Will, 2026-12-12). Keyed by its number so a retry gets a
+                  // fresh player.
+                  for (final i in [_recorder.takes.length - 1])
+                    if (i >= 0 && _recorder.takes[i].wav != null)
                       Column(
                         key: ValueKey('read_aloud_take_$i'),
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          // Room between takes, unlabelled.
-                          if (i > 0) const SizedBox(height: 16.0),
                           _ReadAloudPlayer(
                             file: PangeaAudioFile(
                               bytes: _recorder.takes[i].wav!,
@@ -392,7 +399,8 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
             ),
           ),
         ),
-        Expanded(
+        Padding(
+          padding: const EdgeInsets.only(top: 16.0),
           child: Center(
             child: SingleChildScrollView(
               child: Column(
@@ -440,6 +448,7 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
             ),
           ),
         ),
+        const Spacer(),
       ],
     );
   }
