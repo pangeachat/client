@@ -243,8 +243,9 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
         ? l10n.readAloudRecord
         : l10n.readAloudMicLabel(_recorder.unheardCount);
 
+    // The message at the top, the mic at the foot, and the takes in the room
+    // between, scrolling when they outgrow it (Will, 2026-12-12).
     return Column(
-      mainAxisSize: MainAxisSize.min,
       spacing: 12.0,
       children: [
         // The sentence drawn as the chat drew its message, as every practice
@@ -287,75 +288,95 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
             );
           },
         ),
-        // What the mic is doing: getting ready (nothing is recorded yet, so
-        // a learner who starts on the tap is told to wait, not cut off), then
-        // listening, then the live transcript, replace-in-place as it
-        // settles, as the voice-message recorder shows it while the mic is hot.
-        if (starting || recording || phase == ReadAloudPhase.finalizing)
-          Container(
-            constraints: const BoxConstraints(minHeight: 24.0),
-            padding: const EdgeInsets.symmetric(horizontal: 12.0),
-            child: Text(
-              starting
-                  ? l10n.readAloudStarting
-                  : recording && _recorder.liveTranscript.isEmpty
-                  ? l10n.readAloudListening
-                  : _recorder.liveTranscript,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
+        Expanded(
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 12.0,
+              children: [
+                // What the mic is doing: getting ready (nothing is recorded yet, so
+                // a learner who starts on the tap is told to wait, not cut off), then
+                // listening, then the live transcript, replace-in-place as it
+                // settles, as the voice-message recorder shows it while the mic is hot.
+                if (starting || recording || phase == ReadAloudPhase.finalizing)
+                  Container(
+                    constraints: const BoxConstraints(minHeight: 24.0),
+                    padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                    child: Text(
+                      starting
+                          ? l10n.readAloudStarting
+                          : recording && _recorder.liveTranscript.isEmpty
+                          ? l10n.readAloudListening
+                          : _recorder.liveTranscript,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                // The takes, the newest last so a retry sits under the take before
+                // it to compare. Plain players with their name, not messages: a take
+                // is a recording on this page, never sent (Will, 2026-12-12).
+                for (var i = 0; i < _recorder.takes.length; i++)
+                  if (_recorder.takes[i].wav != null)
+                    Column(
+                      key: ValueKey('read_aloud_take_$i'),
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          l10n.readAloudTake(i + 1),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                        _ReadAloudPlayer(
+                          file: PangeaAudioFile(
+                            bytes: _recorder.takes[i].wav!,
+                            name: 'read_aloud_take_$i.wav',
+                            mimeType: 'audio/wav',
+                            duration:
+                                _recorder.takes[i].duration.inMilliseconds,
+                            waveform: _recorder.takes[i].waveform,
+                            tokens: null,
+                          ),
+                          color: theme.colorScheme.onSurface,
+                          eventId: '${exercise.eventId}_read_aloud_take_$i',
+                          roomId: exercise.roomId ?? '',
+                          autoplay: false,
+                          playbackSpeedController:
+                              widget.playbackSpeedController,
+                          // The learner's own voice is not exposure to the words, and
+                          // no listening category: hearing a take back is not
+                          // listening, like replaying one's own voice message.
+                          exposure: const ListeningExposureDeclaration.exempt(
+                            'the learner hearing their own read-aloud recording',
+                          ),
+                          heardTranscript: _recorder.takes[i].transcript,
+                        ),
+                      ],
+                    ),
+                if (phase == ReadAloudPhase.done && take != null)
+                  Text(
+                    _recorder.allHeard
+                        ? l10n.readAloudHeardAll
+                        : [
+                            l10n.readAloudNotHeard(_recorder.unheardCount),
+                            if (!_targetHeard && _recorder.triesLeft > 0)
+                              l10n.readAloudTriesLeft(_recorder.triesLeft),
+                          ].join(' · '),
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                if (phase == ReadAloudPhase.failed)
+                  Text(
+                    l10n.readAloudTranscribeFailed,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium,
+                  ),
+              ],
             ),
           ),
-        // Each take is the learner's own message, the newest last, as their
-        // replies would be in the chat, so a retry sits under the take
-        // before it to compare.
-        for (var i = 0; i < _recorder.takes.length; i++)
-          if (_recorder.takes[i].wav != null)
-            LearnerMessageBubble(
-              key: ValueKey('read_aloud_take_$i'),
-              caption: l10n.readAloudTake(i + 1),
-              builder: (context, textColor) => _ReadAloudPlayer(
-                file: PangeaAudioFile(
-                  bytes: _recorder.takes[i].wav!,
-                  name: 'read_aloud_take_$i.wav',
-                  mimeType: 'audio/wav',
-                  duration: _recorder.takes[i].duration.inMilliseconds,
-                  waveform: _recorder.takes[i].waveform,
-                  tokens: null,
-                ),
-                color: textColor,
-                eventId: '${exercise.eventId}_read_aloud_take_$i',
-                roomId: exercise.roomId ?? '',
-                autoplay: false,
-                playbackSpeedController: widget.playbackSpeedController,
-                // The learner's own voice is not exposure to the words, and
-                // no listening category: hearing a take back is not
-                // listening, like replaying one's own voice message.
-                exposure: const ListeningExposureDeclaration.exempt(
-                  'the learner hearing their own read-aloud recording',
-                ),
-                heardTranscript: _recorder.takes[i].transcript,
-              ),
-            ),
-        if (phase == ReadAloudPhase.done && take != null)
-          Text(
-            _recorder.allHeard
-                ? l10n.readAloudHeardAll
-                : [
-                    l10n.readAloudNotHeard(_recorder.unheardCount),
-                    if (!_targetHeard && _recorder.triesLeft > 0)
-                      l10n.readAloudTriesLeft(_recorder.triesLeft),
-                  ].join(' · '),
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium,
-          ),
-        if (phase == ReadAloudPhase.failed)
-          Text(
-            l10n.readAloudTranscribeFailed,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium,
-          ),
+        ),
         SizedBox(
           width: 72.0,
           height: 72.0,

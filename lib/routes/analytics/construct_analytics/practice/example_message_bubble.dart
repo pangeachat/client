@@ -61,44 +61,6 @@ Color practiceBubbleLinkColor(BuildContext context, Color textColor) {
       : theme.colorScheme.onSurface;
 }
 
-/// Something the learner made in practice, such as a read-aloud take, drawn
-/// as their own message: the primary bubble on the right, with [caption]
-/// under it where a sent message shows its time.
-class LearnerMessageBubble extends StatelessWidget {
-  final String caption;
-  final Widget Function(BuildContext context, Color textColor) builder;
-
-  const LearnerMessageBubble({
-    required this.caption,
-    required this.builder,
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Align(
-      alignment: Alignment.centerRight,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          _bubble(context, true, builder),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 2.0),
-            child: Text(
-              caption,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 /// A practice example drawn as the chat draws the message it came from, so
 /// the learner recognises the sentence as one from their own conversations
 /// (Will, 2026-12-11).
