@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-11 10:56:33.371633",
+    "@@last_modified": "2026-12-12 14:25:32.251170",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10439,5 +10439,9 @@
     "protectedRefusedSetBy": "{refusal} Défini par {teacher}.",
     "signedInAs": "Connecté en tant que {account}",
     "notYou": "Ce n'est pas vous ?",
-    "userRole": "Rôle"
+    "userRole": "Rôle",
+    "accountPausedByCourse": "{course} a mis votre compte en pause. Pour en savoir plus, contactez les administrateurs du cours.",
+    "accountPausedByYourCourse": "Votre cours a mis votre compte en pause. Pour en savoir plus, contactez les administrateurs de votre cours.",
+    "accountPausedByPangea": "Pangea a mis votre compte en pause. Pour en savoir plus, contactez l'assistance Pangea.",
+    "accountPausedSendRetry": "Échec de l'envoi. Veuillez réessayer dans un instant."
 }

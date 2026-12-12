@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-11 10:56:38.004118",
+    "@@last_modified": "2026-12-12 14:25:42.728109",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} באַשטימט דורך {teacher}.",
     "signedInAs": "איינגעשריבן אלס {account}",
     "notYou": "נישט איר?",
-    "userRole": "ראָלע"
+    "userRole": "ראָלע",
+    "accountPausedByCourse": "{course} האט אפגעשטעלט אייער אקאונט. צו פרעגן וועגן דעם, שיקט א מעסעדזש צו די אדמיניסטראטארן פונעם קורס.",
+    "accountPausedByYourCourse": "אייער קורס האט אפגעשטעלט אייער אקאונט. צו פרעגן וועגן דעם, שיקט א מעסעדזש צו די אדמיניסטראטארן פון אייער קורס.",
+    "accountPausedByPangea": "פאנגעא האט אפגעשטעלט אייער אקאונט. צו פרעגן וועגן דעם, שיקט א מעסעדזש צו פאנגעא שטיצע.",
+    "accountPausedSendRetry": "נישט געקענט שיקן. פרובירט נאכאמאל אין א מאמענט."
 }

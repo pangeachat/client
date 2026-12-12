@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-11 10:56:36.958947",
+    "@@last_modified": "2026-12-12 14:25:39.918887",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{teacher} විසින් {refusal} සකසා ඇත.",
     "signedInAs": "{account} ලෙස පුරනය වී ඇත",
     "notYou": "ඔබ නොවේද?",
-    "userRole": "භූමිකාව"
+    "userRole": "භූමිකාව",
+    "accountPausedByCourse": "{course} ඔබගේ ගිණුම විරාම කර ඇත. ඒ පිළිබඳව විමසීමට, පාඨමාලාවේ පරිපාලකයින්ට පණිවිඩයක් යවන්න.",
+    "accountPausedByYourCourse": "ඔබගේ පාඨමාලාව ඔබගේ ගිණුම විරාම කර ඇත. ඒ පිළිබඳව විමසීමට, ඔබගේ පාඨමාලාවේ පරිපාලකයින්ට පණිවිඩයක් යවන්න.",
+    "accountPausedByPangea": "Pangea ඔබගේ ගිණුම විරාම කර ඇත. ඒ පිළිබඳව විමසීමට, Pangea සහාය අමතන්න.",
+    "accountPausedSendRetry": "යැවීමට නොහැකි විය. මොහොතකින් නැවත උත්සාහ කරන්න."
 }

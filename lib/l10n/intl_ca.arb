@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:32.533615",
+    "@@last_modified": "2026-12-12 14:25:29.915085",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10214,5 +10214,9 @@
     "protectedRefusedSetBy": "{refusal} Establert per {teacher}.",
     "signedInAs": "Sessió iniciada com a {account}",
     "notYou": "No ets tu?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "accountPausedByCourse": "{course} ha posat en pausa el teu compte. Per preguntar-ne, envia un missatge als administradors del curs.",
+    "accountPausedByYourCourse": "El teu curs ha posat en pausa el teu compte. Per preguntar-ne, envia un missatge als administradors del teu curs.",
+    "accountPausedByPangea": "Pangea ha posat en pausa el teu compte. Per preguntar-ne, envia un missatge al suport de Pangea.",
+    "accountPausedSendRetry": "No s'ha pogut enviar. Torna-ho a provar d'aquí un moment."
 }

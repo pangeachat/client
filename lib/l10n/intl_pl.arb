@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-11 10:56:36.443161",
+    "@@last_modified": "2026-12-12 14:25:38.734905",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10172,5 +10172,9 @@
     "protectedRefusedSetBy": "{refusal} Ustawione przez {teacher}.",
     "signedInAs": "Zalogowano jako {account}",
     "notYou": "To nie Ty?",
-    "userRole": "Rola"
+    "userRole": "Rola",
+    "accountPausedByCourse": "Kurs {course} wstrzymał Twoje konto. Aby zapytać o powód, skontaktuj się z administratorami kursu.",
+    "accountPausedByYourCourse": "Twój kurs wstrzymał Twoje konto. Aby zapytać o powód, skontaktuj się z administratorami kursu.",
+    "accountPausedByPangea": "Pangea wstrzymała Twoje konto. Aby zapytać o powód, skontaktuj się z pomocą techniczną Pangea.",
+    "accountPausedSendRetry": "Nie udało się wysłać. Spróbuj ponownie za chwilę."
 }

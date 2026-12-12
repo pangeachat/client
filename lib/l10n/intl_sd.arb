@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-11 10:56:36.671808",
+    "@@last_modified": "2026-12-12 14:25:40.077654",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} {teacher} پاران مقرر ڪيو ويو.",
     "signedInAs": "{account} جي طور سائن اِن ٿيل",
     "notYou": "اوھين نه آھيو ڇا؟",
-    "userRole": "ڪردار"
+    "userRole": "ڪردار",
+    "accountPausedByCourse": "{course} توهان جو اڪائونٽ روڪي ڇڏيو آهي. ان بابت پڇڻ لاءِ، ڪورس جي منتظمين کي پيغام موڪليو.",
+    "accountPausedByYourCourse": "توهان جي ڪورس توهان جو اڪائونٽ روڪي ڇڏيو آهي. ان بابت پڇڻ لاءِ، پنهنجي ڪورس جي منتظمين کي پيغام موڪليو.",
+    "accountPausedByPangea": "Pangea توهان جو اڪائونٽ روڪي ڇڏيو آهي. ان بابت پڇڻ لاءِ، Pangea سپورٽ کي پيغام موڪليو.",
+    "accountPausedSendRetry": "موڪلي نه سگهيو. ٿوري دير ۾ ٻيهر ڪوشش ڪريو."
 }

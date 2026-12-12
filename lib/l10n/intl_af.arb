@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-11 10:56:32.406450",
+    "@@last_modified": "2026-12-12 14:25:29.123032",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} Gestel deur {teacher}.",
     "signedInAs": "Aangemeld as {account}",
     "notYou": "Nie jy nie?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "accountPausedByCourse": "{course} het jou rekening onderbreek. Om daaroor te vra, stuur 'n boodskap aan die kursus se administrateurs.",
+    "accountPausedByYourCourse": "Jou kursus het jou rekening onderbreek. Om daaroor te vra, stuur 'n boodskap aan jou kursus se administrateurs.",
+    "accountPausedByPangea": "Pangea het jou rekening onderbreek. Om daaroor te vra, stuur 'n boodskap aan Pangea-ondersteuning.",
+    "accountPausedSendRetry": "Kon nie stuur nie. Probeer oor 'n oomblik weer."
 }

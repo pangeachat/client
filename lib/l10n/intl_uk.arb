@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-11 10:56:37.810473",
+    "@@last_modified": "2026-12-12 14:25:41.587613",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10087,5 +10087,9 @@
     "protectedRefusedSetBy": "{refusal} Встановлено {teacher}.",
     "signedInAs": "Ви ввійшли як {account}",
     "notYou": "Не ви?",
-    "userRole": "Роль"
+    "userRole": "Роль",
+    "accountPausedByCourse": "{course} призупинив ваш обліковий запис. Щоб дізнатися більше, напишіть адміністраторам курсу.",
+    "accountPausedByYourCourse": "Ваш курс призупинив ваш обліковий запис. Щоб дізнатися більше, напишіть адміністраторам курсу.",
+    "accountPausedByPangea": "Pangea призупинила ваш обліковий запис. Щоб дізнатися більше, напишіть у службу підтримки Pangea.",
+    "accountPausedSendRetry": "Не вдалося надіслати. Спробуйте ще раз за мить."
 }

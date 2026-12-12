@@ -3071,7 +3071,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-12-11 10:56:33.763710",
+    "@@last_modified": "2026-12-12 14:25:33.430733",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10716,5 +10716,9 @@
     "protectedRefusedSetBy": "{refusal} {teacher} द्वारा सेट किया गया।",
     "signedInAs": "{account} के तौर पर साइन इन किया गया",
     "notYou": "आप नहीं हैं?",
-    "userRole": "भूमिका"
+    "userRole": "भूमिका",
+    "accountPausedByCourse": "{course} ने आपका खाता रोक दिया है। इसके बारे में पूछने के लिए, कोर्स के एडमिन को मैसेज करें।",
+    "accountPausedByYourCourse": "आपके कोर्स ने आपका खाता रोक दिया है। इसके बारे में पूछने के लिए, अपने कोर्स के एडमिन को मैसेज करें।",
+    "accountPausedByPangea": "पेंजिया ने आपका खाता रोक दिया है। इसके बारे में पूछने के लिए, पेंजिया सपोर्ट को मैसेज करें।",
+    "accountPausedSendRetry": "भेजा नहीं जा सका। कृपया कुछ देर में फिर से कोशिश करें।"
 }

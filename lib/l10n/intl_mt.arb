@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-11 10:56:35.781572",
+    "@@last_modified": "2026-12-12 14:25:37.656329",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} Issettjat minn {teacher}.",
     "signedInAs": "Illoggjat bħala {account}",
     "notYou": "Mhux int?",
-    "userRole": "Rwol"
+    "userRole": "Rwol",
+    "accountPausedByCourse": "{course} waqqaf il-kont tiegħek. Biex tistaqsi dwar dan, ibgħat messaġġ lill-amministraturi tal-kors.",
+    "accountPausedByYourCourse": "Il-kors tiegħek waqqaf il-kont tiegħek. Biex tistaqsi dwar dan, ibgħat messaġġ lill-amministraturi tal-kors tiegħek.",
+    "accountPausedByPangea": "Pangea waqqfet il-kont tiegħek. Biex tistaqsi dwar dan, ibgħat messaġġ lill-appoġġ ta' Pangea.",
+    "accountPausedSendRetry": "Ma setax jintbagħat. Erġa' pprova ftit wara."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-11 10:56:36.810374",
+    "@@last_modified": "2026-12-12 14:25:39.665156",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -11029,5 +11029,9 @@
     "protectedRefusedSetBy": "{refusal} Nastavil(a) {teacher}.",
     "signedInAs": "Prihlásený ako {account}",
     "notYou": "Nie ste to vy?",
-    "userRole": "Rola"
+    "userRole": "Rola",
+    "accountPausedByCourse": "Kurz {course} pozastavil váš účet. Ak sa chcete opýtať, napíšte správu správcom kurzu.",
+    "accountPausedByYourCourse": "Váš kurz pozastavil váš účet. Ak sa chcete opýtať, napíšte správu správcom kurzu.",
+    "accountPausedByPangea": "Pangea pozastavila váš účet. Ak sa chcete opýtať, napíšte správu podpore Pangea.",
+    "accountPausedSendRetry": "Nepodarilo sa odoslať. Skúste to znova o chvíľu."
 }

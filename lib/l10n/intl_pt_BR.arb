@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:36.543154",
+    "@@last_modified": "2026-12-12 14:25:38.611313",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -10087,5 +10087,9 @@
     "protectedRefusedSetBy": "{refusal} Definido por {teacher}.",
     "signedInAs": "Conectado(a) como {account}",
     "notYou": "Não é você?",
-    "userRole": "Função"
+    "userRole": "Função",
+    "accountPausedByCourse": "{course} pausou sua conta. Para perguntar sobre isso, envie uma mensagem aos administradores do curso.",
+    "accountPausedByYourCourse": "Seu curso pausou sua conta. Para perguntar sobre isso, envie uma mensagem aos administradores do seu curso.",
+    "accountPausedByPangea": "Pangea pausou sua conta. Para perguntar sobre isso, envie uma mensagem ao suporte da Pangea.",
+    "accountPausedSendRetry": "Não foi possível enviar. Tente novamente em um momento."
 }

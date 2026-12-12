@@ -2062,7 +2062,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-11 10:56:33.165999",
+    "@@last_modified": "2026-12-12 14:25:32.236854",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10944,5 +10944,9 @@
     "protectedRefusedSetBy": "{refusal} Itinakda ni {teacher}.",
     "signedInAs": "Naka-sign in bilang {account}",
     "notYou": "Hindi ikaw?",
-    "userRole": "Tungkulin"
+    "userRole": "Tungkulin",
+    "accountPausedByCourse": "Sinuspinde ng {course} ang iyong account. Para magtanong tungkol dito, magpadala ng mensahe sa mga admin ng kurso.",
+    "accountPausedByYourCourse": "Sinuspinde ng iyong kurso ang iyong account. Para magtanong tungkol dito, magpadala ng mensahe sa mga admin ng iyong kurso.",
+    "accountPausedByPangea": "Sinuspinde ng Pangea ang iyong account. Para magtanong tungkol dito, magpadala ng mensahe sa suporta ng Pangea.",
+    "accountPausedSendRetry": "Hindi maipadala. Subukang muli maya-maya."
 }

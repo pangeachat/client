@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-11 10:56:32.190432",
+    "@@last_modified": "2026-12-12 14:25:29.105517",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10390,5 +10390,9 @@
     "protectedRefusedSetBy": "{refusal} تم التعيين بواسطة {teacher}.",
     "signedInAs": "تم تسجيل الدخول باسم {account}",
     "notYou": "لست أنت؟",
-    "userRole": "الدور"
+    "userRole": "الدور",
+    "accountPausedByCourse": "لقد أوقف {course} حسابك مؤقتًا. للاستفسار عن ذلك، راسل مسؤولي الدورة التدريبية.",
+    "accountPausedByYourCourse": "لقد أوقفت دورتك التدريبية حسابك مؤقتًا. للاستفسار عن ذلك، راسل مسؤولي دورتك التدريبية.",
+    "accountPausedByPangea": "لقد أوقفت Pangea حسابك مؤقتًا. للاستفسار عن ذلك، راسل دعم Pangea.",
+    "accountPausedSendRetry": "تعذر الإرسال. حاول مرة أخرى بعد قليل."
 }

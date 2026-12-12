@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:36.585469",
+    "@@last_modified": "2026-12-12 14:25:39.116029",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10816,5 +10816,9 @@
     "protectedRefusedSetBy": "{refusal} Stabilit de {teacher}.",
     "signedInAs": "Conectat ca {account}",
     "notYou": "Nu ești tu?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "accountPausedByCourse": "{course} ți-a pus contul pe pauză. Pentru a întreba despre asta, trimite un mesaj administratorilor cursului.",
+    "accountPausedByYourCourse": "Cursul tău ți-a pus contul pe pauză. Pentru a întreba despre asta, trimite un mesaj administratorilor cursului tău.",
+    "accountPausedByPangea": "Pangea ți-a pus contul pe pauză. Pentru a întreba despre asta, trimite un mesaj asistenței Pangea.",
+    "accountPausedSendRetry": "Nu s-a putut trimite. Încearcă din nou mai târziu."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-11 10:56:33.430927",
+    "@@last_modified": "2026-12-12 14:25:32.203396",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10087,5 +10087,9 @@
     "protectedRefusedSetBy": "{refusal} Establecido por {teacher}.",
     "signedInAs": "Iniciaches sesión como {account}",
     "notYou": "Non es ti?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "accountPausedByCourse": "{course} pausou a túa conta. Para preguntar sobre isto, envía unha mensaxe aos administradores do curso.",
+    "accountPausedByYourCourse": "O teu curso pausou a túa conta. Para preguntar sobre isto, envía unha mensaxe aos administradores do teu curso.",
+    "accountPausedByPangea": "Pangea pausou a túa conta. Para preguntar sobre isto, envía unha mensaxe ao soporte de Pangea.",
+    "accountPausedSendRetry": "Non se puido enviar. Téntao de novo en un momento."
 }

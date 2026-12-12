@@ -3505,7 +3505,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-11 10:56:33.149102",
+    "@@last_modified": "2026-12-12 14:25:32.387617",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10124,5 +10124,9 @@
     "protectedRefusedSetBy": "{refusal} Asettanut {teacher}.",
     "signedInAs": "Kirjautuneena käyttäjänä {account}",
     "notYou": "Etkö ole sinä?",
-    "userRole": "Rooli"
+    "userRole": "Rooli",
+    "accountPausedByCourse": "{course} on keskeyttänyt tilisi. Kysy asiasta lähettämällä viesti kurssin ylläpitäjille.",
+    "accountPausedByYourCourse": "Kurssisi on keskeyttänyt tilisi. Kysy asiasta lähettämällä viesti kurssisi ylläpitäjille.",
+    "accountPausedByPangea": "Pangea on keskeyttänyt tilisi. Kysy asiasta lähettämällä viesti Pangean tukeen.",
+    "accountPausedSendRetry": "Lähetys epäonnistui. Yritä uudelleen hetken kuluttua."
 }

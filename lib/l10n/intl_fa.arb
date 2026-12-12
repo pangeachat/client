@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:33.250188",
+    "@@last_modified": "2026-12-12 14:25:32.206690",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10175,5 +10175,9 @@
     "protectedRefusedSetBy": "{refusal} توسط {teacher} تنظیم شده است.",
     "signedInAs": "با نام کاربری {account} وارد شده‌اید",
     "notYou": "شما نیستید؟",
-    "userRole": "نقش"
+    "userRole": "نقش",
+    "accountPausedByCourse": "{course} حساب شما را متوقف کرده است. برای پرسیدن در مورد آن، به مدیران دوره پیام دهید.",
+    "accountPausedByYourCourse": "دوره شما حساب شما را متوقف کرده است. برای پرسیدن در مورد آن، به مدیران دوره خود پیام دهید.",
+    "accountPausedByPangea": "Pangea حساب شما را متوقف کرده است. برای پرسیدن در مورد آن، به پشتیبانی Pangea پیام دهید.",
+    "accountPausedSendRetry": "ارسال نشد. لحظاتی دیگر دوباره امتحان کنید."
 }

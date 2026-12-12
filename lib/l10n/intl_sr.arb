@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:37.067825",
+    "@@last_modified": "2026-12-12 14:25:40.817853",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -11033,5 +11033,9 @@
     "protectedRefusedSetBy": "{refusal} Postavio/la {teacher}.",
     "signedInAs": "Prijavljeni ste kao {account}",
     "notYou": "Niste vi?",
-    "userRole": "Uloga"
+    "userRole": "Uloga",
+    "accountPausedByCourse": "{course} je pauzirao vaš nalog. Da biste se raspitali o tome, pošaljite poruku administratorima kursa.",
+    "accountPausedByYourCourse": "Vaš kurs je pauzirao vaš nalog. Da biste se raspitali o tome, pošaljite poruku administratorima kursa.",
+    "accountPausedByPangea": "Pangea je pauzirala vaš nalog. Da biste se raspitali o tome, pošaljite poruku Pangea podršci.",
+    "accountPausedSendRetry": "Slanje neuspešno. Pokušajte ponovo za trenutak."
 }

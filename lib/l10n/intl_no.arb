@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-11 10:56:35.946231",
+    "@@last_modified": "2026-12-12 14:25:38.276962",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} Angitt av {teacher}.",
     "signedInAs": "Logget inn som {account}",
     "notYou": "Ikke deg?",
-    "userRole": "Rolle"
+    "userRole": "Rolle",
+    "accountPausedByCourse": "{course} har satt kontoen din på pause. For å spørre om dette, send melding til kursets administratorer.",
+    "accountPausedByYourCourse": "Kurset ditt har satt kontoen din på pause. For å spørre om dette, send melding til kursets administratorer.",
+    "accountPausedByPangea": "Pangea har satt kontoen din på pause. For å spørre om dette, send melding til Pangea-kundestøtte.",
+    "accountPausedSendRetry": "Kunne ikke sende. Prøv igjen om et øyeblikk."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-11 10:56:34.369067",
+    "@@last_modified": "2026-12-12 14:25:34.328439",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10853,5 +10853,9 @@
     "protectedRefusedSetBy": "{refusal} {teacher}によって設定されました。",
     "signedInAs": "{account}としてサインイン",
     "notYou": "あなたではありませんか？",
-    "userRole": "役割"
+    "userRole": "役割",
+    "accountPausedByCourse": "{course}によりアカウントが一時停止されました。詳細については、コースの管理者にメッセージを送信してください。",
+    "accountPausedByYourCourse": "コースによりアカウントが一時停止されました。詳細については、コースの管理者にメッセージを送信してください。",
+    "accountPausedByPangea": "Pangeaによりアカウントが一時停止されました。詳細については、Pangeaサポートにメッセージを送信してください。",
+    "accountPausedSendRetry": "送信できませんでした。しばらくしてからもう一度お試しください。"
 }

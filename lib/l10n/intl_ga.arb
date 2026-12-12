@@ -3532,7 +3532,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-11 10:56:33.488475",
+    "@@last_modified": "2026-12-12 14:25:32.638775",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10098,5 +10098,9 @@
     "protectedRefusedSetBy": "{refusal} Socraithe ag {teacher}.",
     "signedInAs": "Sínithe isteach mar {account}",
     "notYou": "Ní tú é?",
-    "userRole": "Ról"
+    "userRole": "Ról",
+    "accountPausedByCourse": "Tá do chuntas curtha ar sos ag {course}. Chun fiosrú faoi, seol teachtaireacht chuig riarthóirí an chúrsa.",
+    "accountPausedByYourCourse": "Tá do chuntas curtha ar sos ag do chúrsa. Chun fiosrú faoi, seol teachtaireacht chuig riarthóirí do chúrsa.",
+    "accountPausedByPangea": "Tá do chuntas curtha ar sos ag Pangea. Chun fiosrú faoi, seol teachtaireacht chuig tacaíocht Pangea.",
+    "accountPausedSendRetry": "Níorbh fhéidir a sheoladh. Bain triail eile as i gceann tamaill."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-12-11 10:56:35.177392",
+    "@@last_modified": "2026-12-12 14:25:35.349763",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} កំណត់ដោយ {teacher}។",
     "signedInAs": "បានចូលជា {account}",
     "notYou": "មិនមែនអ្នកទេ?",
-    "userRole": "តួនាទី"
+    "userRole": "តួនាទី",
+    "accountPausedByCourse": "{course} បានផ្អាកគណនីរបស់អ្នក។ ដើម្បីសាកសួរអំពីវា សូមផ្ញើសារទៅកាន់អ្នកគ្រប់គ្រងវគ្គសិក្សា។",
+    "accountPausedByYourCourse": "វគ្គសិក្សារបស់អ្នកបានផ្អាកគណនីរបស់អ្នក។ ដើម្បីសាកសួរអំពីវា សូមផ្ញើសារទៅកាន់អ្នកគ្រប់គ្រងវគ្គសិក្សារបស់អ្នក។",
+    "accountPausedByPangea": "Pangea បានផ្អាកគណនីរបស់អ្នក។ ដើម្បីសាកសួរអំពីវា សូមផ្ញើសារទៅកាន់ផ្នែកជំនួយ Pangea។",
+    "accountPausedSendRetry": "មិនអាចផ្ញើបានទេ។ សូមព្យាយាមម្ដងទៀតនៅពេលក្រោយ។"
 }

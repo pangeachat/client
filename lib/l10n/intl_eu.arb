@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-11 10:56:33.264132",
+    "@@last_modified": "2026-12-12 14:25:32.547180",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10087,5 +10087,9 @@
     "protectedRefusedSetBy": "{refusal} {teacher}k ezarria.",
     "signedInAs": "{account} gisa saioa hasita",
     "notYou": "Ez zara zu?",
-    "userRole": "Rola"
+    "userRole": "Rola",
+    "accountPausedByCourse": "{course} ikastaroak zure kontua pausatu du. Horri buruz galdetzeko, bidali mezu bat ikastaroaren administratzaileei.",
+    "accountPausedByYourCourse": "Zure ikastaroak zure kontua pausatu du. Horri buruz galdetzeko, bidali mezu bat zure ikastaroaren administratzaileei.",
+    "accountPausedByPangea": "Pangeak zure kontua pausatu du. Horri buruz galdetzeko, bidali mezu bat Pangea-ko laguntza-taldeari.",
+    "accountPausedSendRetry": "Ezin izan da bidali. Saiatu berriro pixka batean."
 }

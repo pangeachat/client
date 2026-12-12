@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-11 10:56:37.149476",
+    "@@last_modified": "2026-12-12 14:25:40.061785",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} Vendosur nga {teacher}.",
     "signedInAs": "Hyrë si {account}",
     "notYou": "Nuk jeni ju?",
-    "userRole": "Roli"
+    "userRole": "Roli",
+    "accountPausedByCourse": "{course} ka pezulluar llogarinë tuaj. Për të pyetur rreth saj, kontaktoni administratorët e kursit.",
+    "accountPausedByYourCourse": "Kursi juaj ka pezulluar llogarinë tuaj. Për të pyetur rreth saj, kontaktoni administratorët e kursit tuaj.",
+    "accountPausedByPangea": "Pangea ka pezulluar llogarinë tuaj. Për të pyetur rreth saj, kontaktoni mbështetjen e Pangea.",
+    "accountPausedSendRetry": "Nuk mund të dërgohej. Provoni përsëri pas pak."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-11 10:56:35.351060",
+    "@@last_modified": "2026-12-12 14:25:37.125817",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} Kua tautuhia e {teacher}.",
     "signedInAs": "Kua takiuru hei {account}",
     "notYou": "Ehara i a koe?",
-    "userRole": "Tūranga"
+    "userRole": "Tūranga",
+    "accountPausedByCourse": "Kua whakatārewatia tō pūkete e {course}. Ki te pātai mō tēnei, tukuna he karere ki ngā kaiwhakahaere o te akoranga.",
+    "accountPausedByYourCourse": "Kua whakatārewatia tō pūkete e tō akoranga. Ki te pātai mō tēnei, tukuna he karere ki ngā kaiwhakahaere o tō akoranga.",
+    "accountPausedByPangea": "Kua whakatārewatia tō pūkete e Pangea. Ki te pātai mō tēnei, tukuna he karere ki te tautoko a Pangea.",
+    "accountPausedSendRetry": "Kāore i taea te tuku. Ngana anō ā tōna wā."
 }

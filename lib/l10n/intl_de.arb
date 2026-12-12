@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-11 10:56:32.642232",
+    "@@last_modified": "2026-12-12 14:25:30.054270",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10074,5 +10074,9 @@
     "protectedRefusedSetBy": "{refusal} Festgelegt von {teacher}.",
     "signedInAs": "Angemeldet als {account}",
     "notYou": "Nicht Sie?",
-    "userRole": "Rolle"
+    "userRole": "Rolle",
+    "accountPausedByCourse": "{course} hat dein Konto pausiert. Um danach zu fragen, schreibe den Administratoren des Kurses eine Nachricht.",
+    "accountPausedByYourCourse": "Dein Kurs hat dein Konto pausiert. Um danach zu fragen, schreibe den Administratoren deines Kurses eine Nachricht.",
+    "accountPausedByPangea": "Pangea hat dein Konto pausiert. Um danach zu fragen, schreibe dem Pangea-Support eine Nachricht.",
+    "accountPausedSendRetry": "Senden fehlgeschlagen. Versuche es in einem Moment erneut."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-11 10:56:32.075567",
+    "@@last_modified": "2026-12-12 14:25:29.361957",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} በ{teacher} ተቀናብሯል።",
     "signedInAs": "በ{account} ገብተዋል",
     "notYou": "እርስዎ አይደሉም?",
-    "userRole": "ሚና"
+    "userRole": "ሚና",
+    "accountPausedByCourse": "{course} መለያዎን አቁሟል። ስለዚህ ጉዳይ ለመጠየቅ፣ የኮርሱን አስተዳዳሪዎች ያነጋግሩ።",
+    "accountPausedByYourCourse": "ኮርስዎ መለያዎን አቁሟል። ስለዚህ ጉዳይ ለመጠየቅ፣ የኮርስዎን አስተዳዳሪዎች ያነጋግሩ።",
+    "accountPausedByPangea": "Pangea መለያዎን አቁሟል። ስለዚህ ጉዳይ ለመጠየቅ፣ የPangea ድጋፍ ሰጪዎችን ያነጋግሩ።",
+    "accountPausedSendRetry": "መላክ አልተቻለም። ከጥቂት ጊዜ በኋላ እንደገና ይሞክሩ።"
 }

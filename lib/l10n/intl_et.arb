@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-11 10:56:33.181217",
+    "@@last_modified": "2026-12-12 14:25:30.787590",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10084,5 +10084,9 @@
     "protectedRefusedSetBy": "{refusal} määranud {teacher}.",
     "signedInAs": "Sisse logitud kui {account}",
     "notYou": "Kas see pole sina?",
-    "userRole": "Roll"
+    "userRole": "Roll",
+    "accountPausedByCourse": "{course} on teie konto peatanud. Selle kohta küsimiseks saatke sõnum kursuse administraatoritele.",
+    "accountPausedByYourCourse": "Teie kursus on teie konto peatanud. Selle kohta küsimiseks saatke sõnum oma kursuse administraatoritele.",
+    "accountPausedByPangea": "Pangea on teie konto peatanud. Selle kohta küsimiseks saatke sõnum Pangea toele.",
+    "accountPausedSendRetry": "Ei saanud saata. Proovige mõne aja pärast uuesti."
 }

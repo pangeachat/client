@@ -3517,7 +3517,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-11 10:56:32.107130",
+    "@@last_modified": "2026-12-12 14:25:29.023728",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10101,5 +10101,9 @@
     "protectedRefusedSetBy": "{refusal} Устаноўлена {teacher}.",
     "signedInAs": "Вы ўвайшлі як {account}",
     "notYou": "Гэта не вы?",
-    "userRole": "Роля"
+    "userRole": "Роля",
+    "accountPausedByCourse": "{course} прыпыніў ваш уліковы запіс. Каб даведацца пра гэта, напішыце адміністратарам курса.",
+    "accountPausedByYourCourse": "Ваш курс прыпыніў ваш уліковы запіс. Каб даведацца пра гэта, напішыце адміністратарам вашага курса.",
+    "accountPausedByPangea": "Pangea прыпыніла ваш уліковы запіс. Каб даведацца пра гэта, напішыце ў службу падтрымкі Pangea.",
+    "accountPausedSendRetry": "Не атрымалася адправіць. Паспрабуйце яшчэ раз праз некалькі хвілін."
 }

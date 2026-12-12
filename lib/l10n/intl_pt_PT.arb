@@ -2541,7 +2541,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-11 10:56:36.428553",
+    "@@last_modified": "2026-12-12 14:25:38.855118",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11001,5 +11001,9 @@
     "protectedRefusedSetBy": "{refusal} Definido por {teacher}.",
     "signedInAs": "Sessão iniciada como {account}",
     "notYou": "Não é você?",
-    "userRole": "Função"
+    "userRole": "Função",
+    "accountPausedByCourse": "A sua conta foi suspensa por {course}. Para mais informações, contacte os administradores do curso.",
+    "accountPausedByYourCourse": "A sua conta foi suspensa pelo seu curso. Para mais informações, contacte os administradores do seu curso.",
+    "accountPausedByPangea": "A sua conta foi suspensa pela Pangea. Para mais informações, contacte o suporte da Pangea.",
+    "accountPausedSendRetry": "Não foi possível enviar. Tente novamente dentro de momentos."
 }

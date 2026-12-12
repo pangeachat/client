@@ -3071,7 +3071,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-11 10:56:34.355366",
+    "@@last_modified": "2026-12-12 14:25:34.864388",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10716,5 +10716,9 @@
     "protectedRefusedSetBy": "{refusal} Socraithe ag {teacher}.",
     "signedInAs": "Logáilte isteach mar {account}",
     "notYou": "Ní tú é?",
-    "userRole": "Ról"
+    "userRole": "Ról",
+    "accountPausedByCourse": "Tá do chuntas curtha ar sos ag {course}. Chun fiosrú a dhéanamh faoi, seol teachtaireacht chuig riarthóirí an chúrsa.",
+    "accountPausedByYourCourse": "Tá do chuntas curtha ar sos ag do chúrsa. Chun fiosrú a dhéanamh faoi, seol teachtaireacht chuig riarthóirí do chúrsa.",
+    "accountPausedByPangea": "Tá do chuntas curtha ar sos ag Pangea. Chun fiosrú a dhéanamh faoi, seol teachtaireacht chuig tacaíocht Pangea.",
+    "accountPausedSendRetry": "Níorbh fhéidir a sheoladh. Bain triail eile as i gceann tamaill."
 }

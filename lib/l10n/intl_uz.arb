@@ -2857,7 +2857,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-11 10:56:37.929749",
+    "@@last_modified": "2026-12-12 14:25:42.016981",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10091,5 +10091,9 @@
     "protectedRefusedSetBy": "{refusal} {teacher} tomonidan oʻrnatilgan.",
     "signedInAs": "{account} sifatida tizimga kirgan",
     "notYou": "Siz emasmisiz?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "accountPausedByCourse": "{course} sizning hisobingizni to'xtatdi. Bu haqda so'rash uchun kurs ma'murlariga xabar yuboring.",
+    "accountPausedByYourCourse": "Kurs hisobingizni to'xtatdi. Bu haqda so'rash uchun kurs ma'murlariga xabar yuboring.",
+    "accountPausedByPangea": "Pangea hisobingizni to'xtatdi. Bu haqda so'rash uchun Pangea qo'llab-quvvatlash xizmatiga xabar yuboring.",
+    "accountPausedSendRetry": "Yuborib bo'lmadi. Bir ozdan keyin qayta urinib ko'ring."
 }

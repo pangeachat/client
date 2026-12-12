@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-11 10:56:37.568473",
+    "@@last_modified": "2026-12-12 14:25:41.220868",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10385,5 +10385,9 @@
     "protectedRefusedSetBy": "{refusal} Ayarlayan: {teacher}.",
     "signedInAs": "{account} olarak oturum açıldı",
     "notYou": "Siz değil misiniz?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "accountPausedByCourse": "{course}, hesabınızı duraklattı. Bu konuda bilgi almak için kurs yöneticilerine mesaj gönderin.",
+    "accountPausedByYourCourse": "Kursunuz hesabınızı duraklattı. Bu konuda bilgi almak için kursunuzun yöneticilerine mesaj gönderin.",
+    "accountPausedByPangea": "Pangea hesabınızı duraklattı. Bu konuda bilgi almak için Pangea desteğine mesaj gönderin.",
+    "accountPausedSendRetry": "Gönderilemedi. Lütfen birazdan tekrar deneyin."
 }

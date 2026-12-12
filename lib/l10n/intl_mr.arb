@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-11 10:56:35.591208",
+    "@@last_modified": "2026-12-12 14:25:37.287797",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} {teacher} द्वारे सेट केले आहे.",
     "signedInAs": "{account} म्हणून साइन इन केले आहे",
     "notYou": "तुम्ही नाही?",
-    "userRole": "भूमिका"
+    "userRole": "भूमिका",
+    "accountPausedByCourse": "{course} ने तुमचे खाते थांबवले आहे. त्याबद्दल विचारण्यासाठी, कोर्सच्या ॲडमिन्सना मेसेज करा.",
+    "accountPausedByYourCourse": "तुमच्या कोर्सने तुमचे खाते थांबवले आहे. त्याबद्दल विचारण्यासाठी, तुमच्या कोर्सच्या ॲडमिन्सना मेसेज करा.",
+    "accountPausedByPangea": "पँजियाने तुमचे खाते थांबवले आहे. त्याबद्दल विचारण्यासाठी, पँजिया सपोर्टला मेसेज करा.",
+    "accountPausedSendRetry": "पाठवता आले नाही. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा."
 }

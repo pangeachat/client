@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:32.870897",
+    "@@last_modified": "2026-12-12 14:25:30.382116",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -11029,5 +11029,9 @@
     "protectedRefusedSetBy": "{refusal} Fiksita de {teacher}.",
     "signedInAs": "Ensalutinta kiel {account}",
     "notYou": "Ĉu ne vi?",
-    "userRole": "Rolo"
+    "userRole": "Rolo",
+    "accountPausedByCourse": "{course} paŭzigis vian konton. Por demandi pri tio, mesaĝu al la administrantoj de la kurso.",
+    "accountPausedByYourCourse": "Via kurso paŭzigis vian konton. Por demandi pri tio, mesaĝu al la administrantoj de via kurso.",
+    "accountPausedByPangea": "Pangea paŭzigis vian konton. Por demandi pri tio, mesaĝu al la subteno de Pangea.",
+    "accountPausedSendRetry": "Ne eblis sendi. Provu denove post momento."
 }

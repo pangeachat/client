@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-11 10:56:35.452990",
+    "@@last_modified": "2026-12-12 14:25:36.767100",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} Napetraky ny {teacher}.",
     "signedInAs": "Tafiditra amin'ny anaran'i {account}",
     "notYou": "Tsy ianao?",
-    "userRole": "Anjara asa"
+    "userRole": "Anjara asa",
+    "accountPausedByCourse": "Nampiato ny kaontinao i {course}. Raha hanontany momba izany, dia mandefasa hafatra any amin'ireo mpitantana ny taranja.",
+    "accountPausedByYourCourse": "Nampiato ny kaontinao ny taranjao. Raha hanontany momba izany, dia mandefasa hafatra any amin'ireo mpitantana ny taranjao.",
+    "accountPausedByPangea": "Nampiato ny kaontinao i Pangea. Raha hanontany momba izany, dia mandefasa hafatra any amin'ny fanohanan'i Pangea.",
+    "accountPausedSendRetry": "Tsy afaka nandefa. Andramo indray afaka fotoana fohy."
 }

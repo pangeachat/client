@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-11 10:56:35.408005",
+    "@@last_modified": "2026-12-12 14:25:37.040835",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} Поставено од {teacher}.",
     "signedInAs": "Најавен како {account}",
     "notYou": "Не сте вие?",
-    "userRole": "Улога"
+    "userRole": "Улога",
+    "accountPausedByCourse": "{course} ја паузираше вашата сметка. За да прашате за тоа, испратете порака до администраторите на курсот.",
+    "accountPausedByYourCourse": "Вашиот курс ја паузираше вашата сметка. За да прашате за тоа, испратете порака до администраторите на вашиот курс.",
+    "accountPausedByPangea": "Pangea ја паузираше вашата сметка. За да прашате за тоа, испратете порака до поддршката на Pangea.",
+    "accountPausedSendRetry": "Не можеше да се испрати. Обидете се повторно за момент."
 }

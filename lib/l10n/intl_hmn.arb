@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-11 10:56:33.931797",
+    "@@last_modified": "2026-12-12 14:25:33.598454",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} Teem los ntawm {teacher}.",
     "signedInAs": "Sau npe nkag ua {account}",
     "notYou": "Tsis yog koj?",
-    "userRole": "Lub Luag Haujlwm"
+    "userRole": "Lub Luag Haujlwm",
+    "accountPausedByCourse": "{course} tau ncua koj tus account. Yog xav nug txog qhov no, xa lus rau tus thawj tswj hwm ntawm chav kawm.",
+    "accountPausedByYourCourse": "Koj chav kawm tau ncua koj tus account. Yog xav nug txog qhov no, xa lus rau tus thawj tswj hwm ntawm koj chav kawm.",
+    "accountPausedByPangea": "Pangea tau ncua koj tus account. Yog xav nug txog qhov no, xa lus rau Pangea pab txhawb nqa.",
+    "accountPausedSendRetry": "Xa tsis tau. Sim dua tom qab."
 }

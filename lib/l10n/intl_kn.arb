@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-11 10:56:34.963869",
+    "@@last_modified": "2026-12-12 14:25:35.270351",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} ಅನ್ನು {teacher} ಹೊಂದಿಸಿದ್ದಾರೆ.",
     "signedInAs": "{account} ಆಗಿ ಸೈನ್ ಇನ್ ಮಾಡಲಾಗಿದೆ",
     "notYou": "ನೀವು ಅಲ್ಲವೇ?",
-    "userRole": "ಪಾತ್ರ"
+    "userRole": "ಪಾತ್ರ",
+    "accountPausedByCourse": "{course} ನಿಮ್ಮ ಖಾತೆಯನ್ನು ವಿರಾಮಗೊಳಿಸಿದೆ. ಇದರ ಬಗ್ಗೆ ಕೇಳಲು, ಕೋರ್ಸ್‌ನ ನಿರ್ವಾಹಕರಿಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿ.",
+    "accountPausedByYourCourse": "ನಿಮ್ಮ ಕೋರ್ಸ್ ನಿಮ್ಮ ಖಾತೆಯನ್ನು ವಿರಾಮಗೊಳಿಸಿದೆ. ಇದರ ಬಗ್ಗೆ ಕೇಳಲು, ನಿಮ್ಮ ಕೋರ್ಸ್‌ನ ನಿರ್ವಾಹಕರಿಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿ.",
+    "accountPausedByPangea": "Pangea ನಿಮ್ಮ ಖಾತೆಯನ್ನು ವಿರಾಮಗೊಳಿಸಿದೆ. ಇದರ ಬಗ್ಗೆ ಕೇಳಲು, Pangea ಬೆಂಬಲಕ್ಕೆ ಸಂದೇಶ ಕಳುಹಿಸಿ.",
+    "accountPausedSendRetry": "ಕಳುಹಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 }

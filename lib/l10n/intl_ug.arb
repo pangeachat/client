@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-11 10:56:37.566810",
+    "@@last_modified": "2026-12-12 14:25:42.153278",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} {teacher} تەرىپىدىن تەڭشەلدى.",
     "signedInAs": "{account} تەرىپىدىن كىرگەن",
     "notYou": "سىز ئەمەسمۇ؟",
-    "userRole": "رول"
+    "userRole": "رول",
+    "accountPausedByCourse": "{course} سىزنىڭ ھېساباتىڭىزنى توختاتتى. بۇ ھەقتە سۈرۈشتۈرۈش ئۈچۈن، دەرسنىڭ باشقۇرغۇچىلىرىغا ئۇچۇر يوللاڭ.",
+    "accountPausedByYourCourse": "دەرسىڭىز سىزنىڭ ھېساباتىڭىزنى توختاتتى. بۇ ھەقتە سۈرۈشتۈرۈش ئۈچۈن، دەرسىڭىزنىڭ باشقۇرغۇچىلىرىغا ئۇچۇر يوللاڭ.",
+    "accountPausedByPangea": "Pangea سىزنىڭ ھېساباتىڭىزنى توختاتتى. بۇ ھەقتە سۈرۈشتۈرۈش ئۈچۈن، Pangea ياردەم مەركىزىگە ئۇچۇر يوللاڭ.",
+    "accountPausedSendRetry": "يوللىغىلى بولمىدى. ئازراق تۇرۇپ قايتا سىناڭ."
 }

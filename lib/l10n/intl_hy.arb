@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-11 10:56:34.129499",
+    "@@last_modified": "2026-12-12 14:25:34.640958",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} Սահմանվել է {teacher}-ի կողմից:",
     "signedInAs": "Մուտք եք գործել որպես {account}",
     "notYou": "Դուք չե՞ք",
-    "userRole": "Դեր"
+    "userRole": "Դեր",
+    "accountPausedByCourse": "{course}-ը դադարեցրել է Ձեր հաշիվը։ Հարցերի դեպքում գրեք դասընթացի ադմինիստրատորներին։",
+    "accountPausedByYourCourse": "Ձեր դասընթացը դադարեցրել է Ձեր հաշիվը։ Հարցերի դեպքում գրեք Ձեր դասընթացի ադմինիստրատորներին։",
+    "accountPausedByPangea": "Pangea-ն դադարեցրել է Ձեր հաշիվը։ Հարցերի դեպքում գրեք Pangea-ի աջակցման թիմին։",
+    "accountPausedSendRetry": "Չհաջողվեց ուղարկել։ Խնդրում ենք մի փոքր ուշ նորից փորձել։"
 }

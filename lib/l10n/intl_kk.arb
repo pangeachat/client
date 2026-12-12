@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-11 10:56:34.588611",
+    "@@last_modified": "2026-12-12 14:25:35.441910",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} {teacher} орнатқан.",
     "signedInAs": "{account} ретінде кірдіңіз",
     "notYou": "Сіз емессіз бе?",
-    "userRole": "Рөл"
+    "userRole": "Рөл",
+    "accountPausedByCourse": "{course} сіздің аккаунтыңызды уақытша тоқтатты. Бұл туралы сұрау үшін курстың әкімшілеріне хабарласыңыз.",
+    "accountPausedByYourCourse": "Курсыңыз сіздің аккаунтыңызды уақытша тоқтатты. Бұл туралы сұрау үшін курсыңыздың әкімшілеріне хабарласыңыз.",
+    "accountPausedByPangea": "Pangea сіздің аккаунтыңызды уақытша тоқтатты. Бұл туралы сұрау үшін Pangea қолдау қызметіне хабарласыңыз.",
+    "accountPausedSendRetry": "Жіберілмеді. Бір сәттен кейін қайталап көріңіз."
 }

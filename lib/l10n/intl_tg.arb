@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-11 10:56:37.669805",
+    "@@last_modified": "2026-12-12 14:25:41.576606",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} Аз ҷониби {teacher} муқаррар шудааст.",
     "signedInAs": "Ҳамчун {account} ворид шудед",
     "notYou": "Шумо нестед?",
-    "userRole": "Нақш"
+    "userRole": "Нақш",
+    "accountPausedByCourse": "{course} ҳисоби шуморо муваққатан боздошт. Барои пурсидан, ба администраторони курс паём фиристед.",
+    "accountPausedByYourCourse": "Курси шумо ҳисоби шуморо муваққатан боздошт. Барои пурсидан, ба администраторони курси худ паём фиристед.",
+    "accountPausedByPangea": "Pangea ҳисоби шуморо муваққатан боздошт. Барои пурсидан, ба дастгирии Pangea паём фиристед.",
+    "accountPausedSendRetry": "Ирсол нашуд. Лутфан, каме пас дубора кӯшиш кунед."
 }

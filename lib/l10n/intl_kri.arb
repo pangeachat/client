@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-11 10:56:34.844481",
+    "@@last_modified": "2026-12-12 14:25:35.617994",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} Set by {teacher}.",
     "signedInAs": "Yu don log in as {account}",
     "notYou": "Noh yu?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "accountPausedByCourse": "{course} dɔn stɔp yu akawnt. If yu want fɔ ask bɔt dat, sɛn mɛsej to di kɔs in admin dɛn.",
+    "accountPausedByYourCourse": "Yu kɔs dɔn stɔp yu akawnt. If yu want fɔ ask bɔt dat, sɛn mɛsej to yu kɔs in admin dɛn.",
+    "accountPausedByPangea": "Pangea dɔn stɔp yu akawnt. If yu want fɔ ask bɔt dat, sɛn mɛsej to Pangea sɔpɔt.",
+    "accountPausedSendRetry": "I nɔ bin ebul fɔ sɛn. Tray bak smɔl tɛm."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-11 10:56:37.978540",
+    "@@last_modified": "2026-12-12 14:25:42.064712",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} Isetwe ngu {teacher}.",
     "signedInAs": "Ungene njengo {account}",
     "notYou": "Asinguwe?",
-    "userRole": "Indima"
+    "userRole": "Indima",
+    "accountPausedByCourse": "{course} imise iakhawunti yakho. Ukubuza ngayo, thumela umyalezo kubalawuli bekhosi.",
+    "accountPausedByYourCourse": "Ikhosi yakho imise iakhawunti yakho. Ukubuza ngayo, thumela umyalezo kubalawuli bekhosi yakho.",
+    "accountPausedByPangea": "IPangea imise iakhawunti yakho. Ukubuza ngayo, thumela umyalezo kwinkxaso yePangea.",
+    "accountPausedSendRetry": "Ayikwazanga ukuthumela. Zama kwakhona emva kwexeshana."
 }

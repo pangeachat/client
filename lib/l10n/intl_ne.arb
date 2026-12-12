@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-11 10:56:36.233712",
+    "@@last_modified": "2026-12-12 14:25:37.920945",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} {teacher} द्वारा सेट गरियो।",
     "signedInAs": "{account} को रूपमा साइन इन गरियो",
     "notYou": "तपाईं होइन?",
-    "userRole": "भूमिका"
+    "userRole": "भूमिका",
+    "accountPausedByCourse": "{course} ले तपाईंको खाता रोकेको छ। यस बारे सोध्न, पाठ्यक्रमका प्रशासकहरूलाई सन्देश पठाउनुहोस्।",
+    "accountPausedByYourCourse": "तपाईंको पाठ्यक्रमले तपाईंको खाता रोकेको छ। यस बारे सोध्न, तपाईंको पाठ्यक्रमका प्रशासकहरूलाई सन्देश पठाउनुहोस्।",
+    "accountPausedByPangea": "Pangea ले तपाईंको खाता रोकेको छ। यस बारे सोध्न, Pangea समर्थनलाई सन्देश पठाउनुहोस्।",
+    "accountPausedSendRetry": "पठाउन सकिएन। एकछिन पछि फेरि प्रयास गर्नुहोस्।"
 }

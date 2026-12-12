@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-11 10:56:35.211545",
+    "@@last_modified": "2026-12-12 14:25:36.748186",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} ຕັ້ງຄ່າໂດຍ {teacher}.",
     "signedInAs": "ເຂົ້າສູ່ລະບົບໃນນາມ {account}",
     "notYou": "ບໍ່ແມ່ນເຈົ້າບໍ?",
-    "userRole": "ບົດບາດ"
+    "userRole": "ບົດບາດ",
+    "accountPausedByCourse": "{course} ໄດ້ຢຸດບັນຊີຂອງທ່ານຊົ່ວຄາວ. ຫາກຕ້ອງການສອບຖາມ, ກະລຸນາສົ່ງຂໍ້ຄວາມຫາຜູ້ເບິ່ງແຍງຫຼັກສູດ.",
+    "accountPausedByYourCourse": "ຫຼັກສູດຂອງທ່ານໄດ້ຢຸດບັນຊີຂອງທ່ານຊົ່ວຄາວ. ຫາກຕ້ອງການສອບຖາມ, ກະລຸນາສົ່ງຂໍ້ຄວາມຫາຜູ້ເບິ່ງແຍງຫຼັກສູດຂອງທ່ານ.",
+    "accountPausedByPangea": "Pangea ໄດ້ຢຸດບັນຊີຂອງທ່ານຊົ່ວຄາວ. ຫາກຕ້ອງການສອບຖາມ, ກະລຸນາສົ່ງຂໍ້ຄວາມຫາຝ່າຍຊ່ວຍເຫຼືອຂອງ Pangea.",
+    "accountPausedSendRetry": "ບໍ່ສາມາດສົ່ງໄດ້. ກະລຸນາລອງໃໝ່ອີກຄັ້ງໃນພາຍຫຼັງ."
 }

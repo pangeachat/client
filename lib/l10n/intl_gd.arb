@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-11 10:56:33.456632",
+    "@@last_modified": "2026-12-12 14:25:32.508690",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} Suidhichte le {teacher}.",
     "signedInAs": "Clàraichte a-steach mar {account}",
     "notYou": "Chan e thusa?",
-    "userRole": "Dreuchd"
+    "userRole": "Dreuchd",
+    "accountPausedByCourse": "Tha {course} air do chunntas a stad. Gus faighneachd mu dheidhinn, cuir teachdaireachd gu rianadairean a' chùrsa.",
+    "accountPausedByYourCourse": "Tha do chùrsa air do chunntas a stad. Gus faighneachd mu dheidhinn, cuir teachdaireachd gu rianadairean a' chùrsa agad.",
+    "accountPausedByPangea": "Tha Pangea air do chunntas a stad. Gus faighneachd mu dheidhinn, cuir teachdaireachd gu taic Pangea.",
+    "accountPausedSendRetry": "Cha b' urrainn a chur. Feuch a-rithist ann an tiota."
 }

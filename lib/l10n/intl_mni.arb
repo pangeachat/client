@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-11 10:56:35.671464",
+    "@@last_modified": "2026-12-12 14:25:37.693907",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} {teacher} ना थम्बा।",
     "signedInAs": "{account} oina sign in toukhre",
     "notYou": "Nang natte?",
-    "userRole": "ꯔꯣꯜ"
+    "userRole": "ꯔꯣꯜ",
+    "accountPausedByCourse": "{course}na nanggi account pause toukhre. Adugi maramda hangba pamba yadi, course adugi admin-singda message thabiyu.",
+    "accountPausedByYourCourse": "Nanggi course-na nanggi account pause toukhre. Adugi maramda hangba pamba yadi, nanggi course adugi admin-singda message thabiyu.",
+    "accountPausedByPangea": "Pangea-na nanggi account pause toukhre. Adugi maramda hangba pamba yadi, Pangea support-ta message thabiyu.",
+    "accountPausedSendRetry": "Thaba ngamkhide. Khitang leiraga amuk hanna hotnabiyu."
 }

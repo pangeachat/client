@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-11 10:56:37.169316",
+    "@@last_modified": "2026-12-12 14:25:40.738743",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} Disetel ku {teacher}.",
     "signedInAs": "Asup salaku {account}",
     "notYou": "Sanés anjeun?",
-    "userRole": "Kalungguhan"
+    "userRole": "Kalungguhan",
+    "accountPausedByCourse": "{course} parantos ngareureuhkeun akun anjeun. Pikeun naroskeun perkawis éta, kirimkeun pesen ka admin kursus.",
+    "accountPausedByYourCourse": "Kursus anjeun parantos ngareureuhkeun akun anjeun. Pikeun naroskeun perkawis éta, kirimkeun pesen ka admin kursus anjeun.",
+    "accountPausedByPangea": "Pangea parantos ngareureuhkeun akun anjeun. Pikeun naroskeun perkawis éta, kirimkeun pesen ka dukungan Pangea.",
+    "accountPausedSendRetry": "Teu tiasa ngirim. Cobi deui sakedap."
 }

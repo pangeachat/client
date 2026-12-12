@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-11 10:56:36.293139",
+    "@@last_modified": "2026-12-12 14:25:38.809429",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} د {teacher} لخوا ټاکل شوی.",
     "signedInAs": "د {account} په توګه ننوتل",
     "notYou": "تاسو نه یاست؟",
-    "userRole": "رول"
+    "userRole": "رول",
+    "accountPausedByCourse": "{course} ستاسو حساب ودرولی دی. د دې په اړه پوښتنې لپاره، د کورس مدیرانو ته پیغام واستوئ.",
+    "accountPausedByYourCourse": "ستاسو کورس ستاسو حساب ودرولی دی. د دې په اړه پوښتنې لپاره، د خپل کورس مدیرانو ته پیغام واستوئ.",
+    "accountPausedByPangea": "Pangea ستاسو حساب ودرولی دی. د دې په اړه پوښتنې لپاره، د Pangea ملاتړ ته پیغام واستوئ.",
+    "accountPausedSendRetry": "استول ونه شول. لږ وروسته بیا هڅه وکړئ."
 }

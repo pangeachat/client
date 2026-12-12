@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:33.871926",
+    "@@last_modified": "2026-12-12 14:25:33.563667",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10998,5 +10998,9 @@
     "protectedRefusedSetBy": "{refusal} נקבע על ידי {teacher}.",
     "signedInAs": "מחובר בתור {account}",
     "notYou": "זה לא אתה?",
-    "userRole": "תפקיד"
+    "userRole": "תפקיד",
+    "accountPausedByCourse": "{course} השהה את חשבונך. כדי לברר פרטים, שלח הודעה למנהלי הקורס.",
+    "accountPausedByYourCourse": "הקורס שלך השהה את חשבונך. כדי לברר פרטים, שלח הודעה למנהלי הקורס שלך.",
+    "accountPausedByPangea": "Pangea השהתה את חשבונך. כדי לברר פרטים, שלח הודעה לתמיכה של Pangea.",
+    "accountPausedSendRetry": "השליחה נכשלה. נסה שוב בעוד רגע."
 }

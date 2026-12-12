@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-11 10:56:36.995704",
+    "@@last_modified": "2026-12-12 14:25:40.135581",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} Faʻatulaga e {teacher}.",
     "signedInAs": "Saini mai e pei o {account}",
     "notYou": "E lē o oe lea?",
-    "userRole": "Matafaioi"
+    "userRole": "Matafaioi",
+    "accountPausedByCourse": "Ua taofia e le {course} lau teugatupe. Ina ia fesili i ai, feʻau i pule o le kosi.",
+    "accountPausedByYourCourse": "Ua taofia e lau kosi lau teugatupe. Ina ia fesili i ai, feʻau i pule o lau kosi.",
+    "accountPausedByPangea": "Ua taofia e Pangea lau teugatupe. Ina ia fesili i ai, feʻau i le lagolago a Pangea.",
+    "accountPausedSendRetry": "E leʻi mafai ona lafo. Toe taumafai i se taimi lata mai."
 }

@@ -1919,7 +1919,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-11 10:56:34.553194",
+    "@@last_modified": "2026-12-12 14:25:35.163414",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10984,5 +10984,9 @@
     "protectedRefusedSetBy": "{refusal} დაყენებულია {teacher}-ის მიერ.",
     "signedInAs": "შესული ხართ როგორც {account}",
     "notYou": "თქვენ არ ხართ?",
-    "userRole": "როლი"
+    "userRole": "როლი",
+    "accountPausedByCourse": "{course}-მა თქვენი ანგარიში დააპაუზა. ამის შესახებ კითხვისთვის, მიწერეთ კურსის ადმინისტრატორებს.",
+    "accountPausedByYourCourse": "თქვენმა კურსმა თქვენი ანგარიში დააპაუზა. ამის შესახებ კითხვისთვის, მიწერეთ თქვენი კურსის ადმინისტრატორებს.",
+    "accountPausedByPangea": "Pangea-მ თქვენი ანგარიში დააპაუზა. ამის შესახებ კითხვისთვის, მიწერეთ Pangea-ს მხარდაჭერას.",
+    "accountPausedSendRetry": "გაგზავნა ვერ მოხერხდა. სცადეთ ხელახლა ცოტა ხანში."
 }

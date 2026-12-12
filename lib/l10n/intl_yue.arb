@@ -1245,7 +1245,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-11 10:56:38.012557",
+    "@@last_modified": "2026-12-12 14:25:42.478361",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -11041,5 +11041,9 @@
     "protectedRefusedSetBy": "{refusal} 由 {teacher} 設定。",
     "signedInAs": "以 {account} 身份登入",
     "notYou": "唔係你？",
-    "userRole": "角色"
+    "userRole": "角色",
+    "accountPausedByCourse": "{course} 已暫停您的帳戶。如要查詢，請聯絡該課程的管理員。",
+    "accountPausedByYourCourse": "您的課程已暫停您的帳戶。如要查詢，請聯絡您課程的管理員。",
+    "accountPausedByPangea": "Pangea 已暫停您的帳戶。如要查詢，請聯絡 Pangea 支援。",
+    "accountPausedSendRetry": "無法傳送。請稍後再試。"
 }

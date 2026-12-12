@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-11 10:56:32.175083",
+    "@@last_modified": "2026-12-12 14:25:28.920562",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} {teacher} tərəfindən təyin edilib.",
     "signedInAs": "{account} olaraq daxil olundu",
     "notYou": "Siz deyilsiniz?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "accountPausedByCourse": "{course} hesabınızı dayandırıb. Bununla bağlı soruşmaq üçün kursun adminlərinə mesaj göndərin.",
+    "accountPausedByYourCourse": "Kursunuz hesabınızı dayandırıb. Bununla bağlı soruşmaq üçün kursunuzun adminlərinə mesaj göndərin.",
+    "accountPausedByPangea": "Pangea hesabınızı dayandırıb. Bununla bağlı soruşmaq üçün Pangea dəstək xidmətinə mesaj göndərin.",
+    "accountPausedSendRetry": "Göndərilmədi. Bir azdan yenidən cəhd edin."
 }

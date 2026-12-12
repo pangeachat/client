@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-11 10:56:34.096691",
+    "@@last_modified": "2026-12-12 14:25:33.561714",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10190,5 +10190,9 @@
     "protectedRefusedSetBy": "{refusal} Beállította: {teacher}.",
     "signedInAs": "Bejelentkezve mint {account}",
     "notYou": "Nem te vagy?",
-    "userRole": "Szerepkör"
+    "userRole": "Szerepkör",
+    "accountPausedByCourse": "{course} szünetelteti a fiókodat. Ha kérdésed van, írj üzenetet a kurzus adminisztrátorainak.",
+    "accountPausedByYourCourse": "A kurzusod szünetelteti a fiókodat. Ha kérdésed van, írj üzenetet a kurzus adminisztrátorainak.",
+    "accountPausedByPangea": "A Pangea szünetelteti a fiókodat. Ha kérdésed van, írj üzenetet a Pangea ügyfélszolgálatának.",
+    "accountPausedSendRetry": "Nem sikerült elküldeni. Próbáld újra később."
 }

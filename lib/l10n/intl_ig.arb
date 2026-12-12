@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-11 10:56:34.348686",
+    "@@last_modified": "2026-12-12 14:25:34.954911",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} Nke {teacher} setara.",
     "signedInAs": "Ị banyere dị ka {account}",
     "notYou": "Ọ bụghị gị?",
-    "userRole": "Ọrụ"
+    "userRole": "Ọrụ",
+    "accountPausedByCourse": "{course} akwụsịla akaụntụ gị. Iji jụọ maka ya, ziga ndị nchịkwa ọmụmụ ihe ozi.",
+    "accountPausedByYourCourse": "Ọmụmụ ihe gị akwụsịla akaụntụ gị. Iji jụọ maka ya, ziga ndị nchịkwa ọmụmụ ihe gị ozi.",
+    "accountPausedByPangea": "Pangea akwụsịla akaụntụ gị. Iji jụọ maka ya, ziga nkwado Pangea ozi.",
+    "accountPausedSendRetry": "Enweghị ike izipu. Gbalịa ọzọ n'oge na-adịghị anya."
 }

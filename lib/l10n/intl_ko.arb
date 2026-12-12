@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:34.866263",
+    "@@last_modified": "2026-12-12 14:25:36.084825",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10280,5 +10280,9 @@
     "protectedRefusedSetBy": "{refusal} {teacher}님이 설정했습니다.",
     "signedInAs": "{account}으로 로그인됨",
     "notYou": "본인이 아니신가요?",
-    "userRole": "역할"
+    "userRole": "역할",
+    "accountPausedByCourse": "{course}에서 회원님의 계정을 일시 중지했습니다. 문의하려면 과정 관리자에게 메시지를 보내세요.",
+    "accountPausedByYourCourse": "회원님의 과정에서 계정을 일시 중지했습니다. 문의하려면 과정 관리자에게 메시지를 보내세요.",
+    "accountPausedByPangea": "Pangea에서 회원님의 계정을 일시 중지했습니다. 문의하려면 Pangea 지원팀에 메시지를 보내세요.",
+    "accountPausedSendRetry": "보낼 수 없습니다. 잠시 후 다시 시도하세요."
 }

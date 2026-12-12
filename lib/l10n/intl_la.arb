@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-11 10:56:35.186343",
+    "@@last_modified": "2026-12-12 14:25:36.214481",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} Positum ab {teacher}.",
     "signedInAs": "Inscriptus ut {account}",
     "notYou": "Nonne tu?",
-    "userRole": "Munus"
+    "userRole": "Munus",
+    "accountPausedByCourse": "{course} rationem tuam intermisit. Ut de hoc quaeras, nuntium administratoribus cursus mitte.",
+    "accountPausedByYourCourse": "Cursus tuus rationem tuam intermisit. Ut de hoc quaeras, nuntium administratoribus cursus tui mitte.",
+    "accountPausedByPangea": "Pangea rationem tuam intermisit. Ut de hoc quaeras, nuntium auxilio Pangeae mitte.",
+    "accountPausedSendRetry": "Mittere non potuit. Iterum tenta brevi."
 }

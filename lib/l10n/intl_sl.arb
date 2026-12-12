@@ -1784,7 +1784,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-11 10:56:36.871222",
+    "@@last_modified": "2026-12-12 14:25:39.740828",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11029,5 +11029,9 @@
     "protectedRefusedSetBy": "{refusal} Nastavil {teacher}.",
     "signedInAs": "Prijavljen kot {account}",
     "notYou": "Niste vi?",
-    "userRole": "Vloga"
+    "userRole": "Vloga",
+    "accountPausedByCourse": "{course} je začasno ustavil vaš račun. Za vprašanja se obrnite na skrbnike tečaja.",
+    "accountPausedByYourCourse": "Vaš tečaj je začasno ustavil vaš račun. Za vprašanja se obrnite na skrbnike tečaja.",
+    "accountPausedByPangea": "Pangea je začasno ustavila vaš račun. Za vprašanja se obrnite na podporo Pangea.",
+    "accountPausedSendRetry": "Ni bilo mogoče poslati. Poskusite znova čez trenutek."
 }

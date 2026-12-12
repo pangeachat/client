@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-11 10:56:36.908007",
+    "@@last_modified": "2026-12-12 14:25:40.211413",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} Yakaiswa na {teacher}.",
     "signedInAs": "Wapinda se {account}",
     "notYou": "Haasi iwe here?",
-    "userRole": "Basa"
+    "userRole": "Basa",
+    "accountPausedByCourse": "{course} yakamisa account yako. Kuti ubvunze nezvazvo, tumira meseji kune vatariri vekosi.",
+    "accountPausedByYourCourse": "Kosi yako yakamisa account yako. Kuti ubvunze nezvazvo, tumira meseji kune vatariri vekosi yako.",
+    "accountPausedByPangea": "Pangea yakamisa account yako. Kuti ubvunze nezvazvo, tumira meseji kune rutsigiro rwePangea.",
+    "accountPausedSendRetry": "Haikwanise kutumira. Edza zvakare mushure mechinguva."
 }

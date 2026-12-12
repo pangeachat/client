@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-11 10:56:32.638037",
+    "@@last_modified": "2026-12-12 14:25:30.134522",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2628,5 +2628,9 @@
     "protectedRefusedSetBy": "{refusal} Stabilitu da {teacher}.",
     "signedInAs": "Cunnessu cum'è {account}",
     "notYou": "Ùn sì micca tù?",
-    "userRole": "Rolu"
+    "userRole": "Rolu",
+    "accountPausedByCourse": "{course} hà messu in pausa u vostru contu. Per dumandà, mandate un messagiu à l'amministratori di u corsu.",
+    "accountPausedByYourCourse": "U vostru corsu hà messu in pausa u vostru contu. Per dumandà, mandate un messagiu à l'amministratori di u vostru corsu.",
+    "accountPausedByPangea": "Pangea hà messu in pausa u vostru contu. Per dumandà, mandate un messagiu à u supportu di Pangea.",
+    "accountPausedSendRetry": "Ùn si pò micca mandà. Pruvate di novu in un mumentu."
 }
