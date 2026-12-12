@@ -333,20 +333,16 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
                       ),
                     ),
                   // The takes, the newest last so a retry sits under the take before
-                  // it to compare. Plain players with their name, not messages: a take
-                  // is a recording on this page, never sent (Will, 2026-12-12).
+                  // it to compare. Plain players, not messages: a take is a
+                  // recording on this page, never sent (Will, 2026-12-12).
                   for (var i = 0; i < _recorder.takes.length; i++)
                     if (_recorder.takes[i].wav != null)
                       Column(
                         key: ValueKey('read_aloud_take_$i'),
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text(
-                            l10n.readAloudTake(i + 1),
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant,
-                            ),
-                          ),
+                          // Room between takes, unlabelled.
+                          if (i > 0) const SizedBox(height: 16.0),
                           _ReadAloudPlayer(
                             file: PangeaAudioFile(
                               bytes: _recorder.takes[i].wav!,
@@ -483,6 +479,13 @@ class _ReadAloudPlayer extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // What was heard sits over the player, as a voice message's words
+        // sit over its audio in the example message (Will, 2026-12-12).
+        if (transcript.isNotEmpty)
+          Text(
+            transcript,
+            style: theme.textTheme.titleMedium?.copyWith(color: color),
+          ),
         SizedBox(
           height: 60.0,
           child: AudioPlayerWidget(
@@ -500,14 +503,6 @@ class _ReadAloudPlayer extends StatelessWidget {
             exposure: exposure,
           ),
         ),
-        if (transcript.isNotEmpty)
-          Text(
-            L10n.of(context).readAloudHeardTranscript(transcript),
-            style: theme.textTheme.bodySmall?.copyWith(
-              fontStyle: FontStyle.italic,
-              color: color,
-            ),
-          ),
       ],
     );
   }
