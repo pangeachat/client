@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-11 10:56:32.190432",
+    "@@last_modified": "2026-12-11 16:28:55.155952",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10391,6 +10391,9 @@
     "signedInAs": "تم تسجيل الدخول باسم {account}",
     "notYou": "لست أنت؟",
     "userRole": "الدور",
+    "playLevelEasyTileLine": "مساعدة كاملة",
+    "playLevelMediumTileLine": "مساعدة بالكلمات",
+    "playLevelHardTileLine": "مكالمة صوتية",
     "moderationRefusedName": "لا يسمح الفلتر التلقائي بهذا الاسم. الرجاء اختيار اسم آخر. إذا كنت تعتقد أن هذا خطأ، فأخبر معلمك.",
     "moderationRefusedUsername": "لا يسمح الفلتر التلقائي باسم المستخدم هذا. الرجاء اختيار اسم مستخدم آخر. إذا كنت تعتقد أن هذا خطأ، فأخبر معلمك."
 }

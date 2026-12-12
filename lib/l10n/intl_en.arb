@@ -5106,6 +5106,9 @@
     "playLevelMediumDescription": "Text and voice messages with just word help.",
     "playLevelHard": "Hard",
     "playLevelHardDescription": "Realtime voice calls.",
+    "playLevelEasyTileLine": "Full help",
+    "playLevelMediumTileLine": "Word help",
+    "playLevelHardTileLine": "Voice call",
     "openRole": "Open: {role}",
     "@openRole": {
         "placeholders": {

@@ -3532,7 +3532,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-11 10:56:33.488475",
+    "@@last_modified": "2026-12-11 16:28:56.870101",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10099,6 +10099,9 @@
     "signedInAs": "Sínithe isteach mar {account}",
     "notYou": "Ní tú é?",
     "userRole": "Ról",
+    "playLevelEasyTileLine": "Cabhrú iomlán",
+    "playLevelMediumTileLine": "Cabhrú le focail",
+    "playLevelHardTileLine": "Glao gutha",
     "moderationRefusedName": "Ní cheadaíonn scagaire uathoibríoch an t-ainm seo. Roghnaigh ainm eile le do thoil. Má cheapann tú gur botún é seo, inis do do mhúinteoir.",
     "moderationRefusedUsername": "Ní cheadaíonn scagaire uathoibríoch an t-ainm úsáideora seo. Roghnaigh ainm úsáideora eile le do thoil. Má cheapann tú gur botún é seo, inis do do mhúinteoir."
 }

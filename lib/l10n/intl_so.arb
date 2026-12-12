@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-11 10:56:37.146574",
+    "@@last_modified": "2026-12-11 16:29:01.782948",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2629,6 +2629,9 @@
     "signedInAs": "Waxaa lagu soo galay {account}",
     "notYou": "Ma adiga maaha?",
     "userRole": "Doorka",
+    "playLevelEasyTileLine": "Caawinaad buuxda",
+    "playLevelMediumTileLine": "Caawinaad eray",
+    "playLevelHardTileLine": "Wicitaan cod ah",
     "moderationRefusedName": "Shaandhayn otomaatig ah ayaa diiday magacan. Fadlan dooro magac kale. Haddii aad u malaynayso in tani tahay qalad, u sheeg macallinkaaga.",
     "moderationRefusedUsername": "Shaandhayn otomaatig ah ayaa diiday magacan isticmaalaha. Fadlan dooro magac isticmaale kale. Haddii aad u malaynayso in tani tahay qalad, u sheeg macallinkaaga."
 }

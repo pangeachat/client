@@ -3505,7 +3505,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-11 10:56:33.149102",
+    "@@last_modified": "2026-12-11 16:28:57.242345",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10125,6 +10125,9 @@
     "signedInAs": "Kirjautuneena käyttäjänä {account}",
     "notYou": "Etkö ole sinä?",
     "userRole": "Rooli",
+    "playLevelEasyTileLine": "Täysi apu",
+    "playLevelMediumTileLine": "Sana-apu",
+    "playLevelHardTileLine": "Äänipuhelu",
     "moderationRefusedName": "Automaattinen suodatin ei salli tätä nimeä. Valitse toinen nimi. Jos uskot tämän olevan virhe, kerro siitä opettajallesi.",
     "moderationRefusedUsername": "Automaattinen suodatin ei salli tätä käyttäjänimeä. Valitse toinen käyttäjänimi. Jos uskot tämän olevan virhe, kerro siitä opettajallesi."
 }

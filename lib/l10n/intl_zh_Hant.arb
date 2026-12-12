@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:38.249493",
+    "@@last_modified": "2026-12-11 16:29:03.566705",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10194,6 +10194,9 @@
     "signedInAs": "以 {account} 身份登入",
     "notYou": "不是你嗎？",
     "userRole": "角色",
+    "playLevelEasyTileLine": "完整協助",
+    "playLevelMediumTileLine": "單字協助",
+    "playLevelHardTileLine": "語音通話",
     "moderationRefusedName": "自動篩選器不允許使用此名稱。請選擇其他名稱。如果您認為這是錯誤，請告知您的老師。",
     "moderationRefusedUsername": "自動篩選器不允許使用此使用者名稱。請選擇其他使用者名稱。如果您認為這是錯誤，請告知您的老師。"
 }

@@ -2541,7 +2541,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-11 10:56:36.428553",
+    "@@last_modified": "2026-12-11 16:29:00.953732",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11002,6 +11002,9 @@
     "signedInAs": "Sessão iniciada como {account}",
     "notYou": "Não é você?",
     "userRole": "Função",
+    "playLevelEasyTileLine": "Ajuda completa",
+    "playLevelMediumTileLine": "Ajuda de palavras",
+    "playLevelHardTileLine": "Chamada de voz",
     "moderationRefusedName": "Um filtro automático não permite este nome. Por favor, escolha outro nome. Se acha que isto é um erro, diga ao seu professor.",
     "moderationRefusedUsername": "Um filtro automático não permite este nome de utilizador. Por favor, escolha outro nome de utilizador. Se acha que isto é um erro, diga ao seu professor."
 }

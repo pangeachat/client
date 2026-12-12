@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-11 10:56:32.642232",
+    "@@last_modified": "2026-12-11 16:28:55.952655",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10075,6 +10075,9 @@
     "signedInAs": "Angemeldet als {account}",
     "notYou": "Nicht Sie?",
     "userRole": "Rolle",
+    "playLevelEasyTileLine": "Volle Hilfe",
+    "playLevelMediumTileLine": "Worthilfe",
+    "playLevelHardTileLine": "Sprachanruf",
     "moderationRefusedName": "Ein automatischer Filter erlaubt diesen Namen nicht. Bitte wähle einen anderen Namen. Wenn du denkst, dass dies ein Fehler ist, informiere deinen Lehrer.",
     "moderationRefusedUsername": "Ein automatischer Filter erlaubt diesen Benutzernamen nicht. Bitte wähle einen anderen Benutzernamen. Wenn du denkst, dass dies ein Fehler ist, informiere deinen Lehrer."
 }

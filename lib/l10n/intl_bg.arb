@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-11 10:56:32.395147",
+    "@@last_modified": "2026-12-11 16:28:55.277233",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2629,6 +2629,9 @@
     "signedInAs": "Влязъл като {account}",
     "notYou": "Не сте вие?",
     "userRole": "Роля",
+    "playLevelEasyTileLine": "Пълна помощ",
+    "playLevelMediumTileLine": "Помощ с думи",
+    "playLevelHardTileLine": "Гласово повикване",
     "moderationRefusedName": "Автоматичен филтър не позволява това име. Моля, изберете друго име. Ако смятате, че това е грешка, кажете на учителя си.",
     "moderationRefusedUsername": "Автоматичен филтър не позволява това потребителско име. Моля, изберете друго потребителско име. Ако смятате, че това е грешка, кажете на учителя си."
 }

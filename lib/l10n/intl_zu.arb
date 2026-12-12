@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-11 10:56:38.143018",
+    "@@last_modified": "2026-12-11 16:29:03.433757",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2629,6 +2629,9 @@
     "signedInAs": "Ungene ngemvume njengo-{account}",
     "notYou": "Akuyena wena?",
     "userRole": "Indima",
+    "playLevelEasyTileLine": "Usizo olugcwele",
+    "playLevelMediumTileLine": "Usizo lwamagama",
+    "playLevelHardTileLine": "Ucingo lwezwi",
     "moderationRefusedName": "Isihlungi esizenzakalelayo asilivumi leli gama. Sicela ukhethe elinye igama. Uma ucabanga ukuthi leli yiphutha, tshela uthisha wakho.",
     "moderationRefusedUsername": "Isihlungi esizenzakalelayo asilivumi leli gama lomsebenzisi. Sicela ukhethe elinye igama lomsebenzisi. Uma ucabanga ukuthi leli yiphutha, tshela uthisha wakho."
 }

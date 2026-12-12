@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-11 10:56:33.371633",
+    "@@last_modified": "2026-12-11 16:28:56.899219",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10440,6 +10440,9 @@
     "signedInAs": "Connecté en tant que {account}",
     "notYou": "Ce n'est pas vous ?",
     "userRole": "Rôle",
+    "playLevelEasyTileLine": "Aide complète",
+    "playLevelMediumTileLine": "Aide par mot",
+    "playLevelHardTileLine": "Appel vocal",
     "moderationRefusedName": "Un filtre automatique n'autorise pas ce nom. Veuillez choisir un autre nom. Si vous pensez qu'il s'agit d'une erreur, veuillez en informer votre professeur.",
     "moderationRefusedUsername": "Un filtre automatique n'autorise pas ce nom d'utilisateur. Veuillez choisir un autre nom d'utilisateur. Si vous pensez qu'il s'agit d'une erreur, veuillez en informer votre professeur."
 }

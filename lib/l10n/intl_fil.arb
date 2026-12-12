@@ -2062,7 +2062,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-11 10:56:33.165999",
+    "@@last_modified": "2026-12-11 16:28:56.711295",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10945,6 +10945,9 @@
     "signedInAs": "Naka-sign in bilang {account}",
     "notYou": "Hindi ikaw?",
     "userRole": "Tungkulin",
+    "playLevelEasyTileLine": "Buong tulong",
+    "playLevelMediumTileLine": "Tulong sa salita",
+    "playLevelHardTileLine": "Tawag sa boses",
     "moderationRefusedName": "Hindi pinapayagan ng awtomatikong filter ang pangalang ito. Mangyaring pumili ng ibang pangalan. Kung sa tingin mo ay mali ito, sabihin sa iyong guro.",
     "moderationRefusedUsername": "Hindi pinapayagan ng awtomatikong filter ang username na ito. Mangyaring pumili ng ibang username. Kung sa tingin mo ay mali ito, sabihin sa iyong guro."
 }

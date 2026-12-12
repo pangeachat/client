@@ -97,6 +97,14 @@ enum PlayLevel {
     medium => l10n.playLevelMediumDescription,
     hard => l10n.playLevelHardDescription,
   };
+
+  /// The few words under the level's name on its tile, there every time the
+  /// choice is shown: the walkthrough that reads out [description] shows once.
+  String tileLine(L10n l10n) => switch (this) {
+    easy => l10n.playLevelEasyTileLine,
+    medium => l10n.playLevelMediumTileLine,
+    hard => l10n.playLevelHardTileLine,
+  };
 }
 
 /// Remembers the level the learner picked on the play screen, across the hop

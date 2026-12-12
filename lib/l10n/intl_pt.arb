@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:36.392935",
+    "@@last_modified": "2026-12-11 16:29:00.907842",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -11029,6 +11029,9 @@
     "signedInAs": "Sessão iniciada como {account}",
     "notYou": "Não é você?",
     "userRole": "Função",
+    "playLevelEasyTileLine": "Ajuda completa",
+    "playLevelMediumTileLine": "Ajuda de palavras",
+    "playLevelHardTileLine": "Chamada de voz",
     "moderationRefusedName": "Um filtro automático não permite este nome. Por favor, escolha outro nome. Se você acha que isso é um erro, diga ao seu professor.",
     "moderationRefusedUsername": "Um filtro automático não permite este nome de usuário. Por favor, escolha outro nome de usuário. Se você acha que isso é um erro, diga ao seu professor."
 }

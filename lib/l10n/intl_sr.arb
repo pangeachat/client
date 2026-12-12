@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:37.067825",
+    "@@last_modified": "2026-12-11 16:29:01.784369",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -11034,6 +11034,9 @@
     "signedInAs": "Prijavljeni ste kao {account}",
     "notYou": "Niste vi?",
     "userRole": "Uloga",
+    "playLevelEasyTileLine": "Puna pomoć",
+    "playLevelMediumTileLine": "Pomoć za reči",
+    "playLevelHardTileLine": "Glasovni poziv",
     "moderationRefusedName": "Automatski filter ne dozvoljava ovo ime. Molimo izaberite drugo ime. Ako mislite da je ovo greška, recite svom nastavniku.",
     "moderationRefusedUsername": "Automatski filter ne dozvoljava ovo korisničko ime. Molimo izaberite drugo korisničko ime. Ako mislite da je ovo greška, recite svom nastavniku."
 }

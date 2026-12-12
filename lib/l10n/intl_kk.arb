@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-11 10:56:34.588611",
+    "@@last_modified": "2026-12-11 16:28:58.518943",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2629,6 +2629,9 @@
     "signedInAs": "{account} ретінде кірдіңіз",
     "notYou": "Сіз емессіз бе?",
     "userRole": "Рөл",
+    "playLevelEasyTileLine": "Толық көмек",
+    "playLevelMediumTileLine": "Сөздік көмек",
+    "playLevelHardTileLine": "Дауыстық қоңырау",
     "moderationRefusedName": "Автоматты сүзгі бұл атауға рұқсат бермейді. Басқа атауды таңдаңыз. Егер қате деп ойласаңыз, мұғаліміңізге хабарлаңыз.",
     "moderationRefusedUsername": "Автоматты сүзгі бұл пайдаланушы атына рұқсат бермейді. Басқа пайдаланушы атын таңдаңыз. Егер қате деп ойласаңыз, мұғаліміңізге хабарлаңыз."
 }

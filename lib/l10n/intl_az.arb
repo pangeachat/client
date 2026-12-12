@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-11 10:56:32.175083",
+    "@@last_modified": "2026-12-11 16:28:55.237790",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2629,6 +2629,9 @@
     "signedInAs": "{account} olaraq daxil olundu",
     "notYou": "Siz deyilsiniz?",
     "userRole": "Rol",
+    "playLevelEasyTileLine": "Tam yardım",
+    "playLevelMediumTileLine": "Söz yardımı",
+    "playLevelHardTileLine": "Səsli zəng",
     "moderationRefusedName": "Avtomatik filtr bu ada icazə vermir. Zəhmət olmasa başqa ad seçin. Bunun səhv olduğunu düşünürsünüzsə, müəlliminizə bildirin.",
     "moderationRefusedUsername": "Avtomatik filtr bu istifadəçi adına icazə vermir. Zəhmət olmasa başqa istifadəçi adı seçin. Bunun səhv olduğunu düşünürsünüzsə, müəlliminizə bildirin."
 }
