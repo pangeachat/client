@@ -192,6 +192,8 @@ class _TappableTokens extends StatelessWidget {
         addBorder: false,
         maxWidth: AppConfig.toolbarMinWidth,
         maxHeight: AppConfig.scaledToolbarMaxHeight(context),
+        // Above or below the whole message, never over it, as in chat.
+        keepMessageClear: true,
         // Taps on the card's own body never fall through to a word under it.
         blockPointerThrough: true,
         aboveBackdrop: WordTapTargets(
