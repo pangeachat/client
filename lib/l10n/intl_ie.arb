@@ -3071,7 +3071,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-11 10:56:34.355366",
+    "@@last_modified": "2026-12-12 13:53:56.578286",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10716,5 +10716,6 @@
     "protectedRefusedSetBy": "{refusal} Socraithe ag {teacher}.",
     "signedInAs": "Logáilte isteach mar {account}",
     "notYou": "Ní tú é?",
-    "userRole": "Ról"
+    "userRole": "Ról",
+    "showEmojis": "Taispeáin straoiseoga"
 }

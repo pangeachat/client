@@ -2251,6 +2251,10 @@
     "confirmEventUnpin": "Are you sure to permanently unpin the event?",
     "@confirmEventUnpin": {},
     "emojis": "Emojis",
+    "showEmojis": "Show emojis",
+    "@showEmojis": {
+        "description": "Accessible name of the eye button that reveals a word card's blurred emojis while the word is being practised"
+    },
     "@emojis": {},
     "placeCall": "Place call",
     "@placeCall": {},

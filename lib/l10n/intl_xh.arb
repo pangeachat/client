@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-11 10:56:37.978540",
+    "@@last_modified": "2026-12-12 13:54:00.267318",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2628,5 +2628,6 @@
     "protectedRefusedSetBy": "{refusal} Isetwe ngu {teacher}.",
     "signedInAs": "Ungene njengo {account}",
     "notYou": "Asinguwe?",
-    "userRole": "Indima"
+    "userRole": "Indima",
+    "showEmojis": "Bonisa ii-emoji"
 }

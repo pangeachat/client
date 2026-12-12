@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-11 10:56:37.146574",
+    "@@last_modified": "2026-12-12 13:53:59.405316",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2628,5 +2628,6 @@
     "protectedRefusedSetBy": "{refusal} Waxaa dejiyay {teacher}.",
     "signedInAs": "Waxaa lagu soo galay {account}",
     "notYou": "Ma adiga maaha?",
-    "userRole": "Doorka"
+    "userRole": "Doorka",
+    "showEmojis": "Tus emoji-yada"
 }

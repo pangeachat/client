@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-11 10:56:37.568473",
+    "@@last_modified": "2026-12-12 13:53:59.901426",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10385,5 +10385,6 @@
     "protectedRefusedSetBy": "{refusal} Ayarlayan: {teacher}.",
     "signedInAs": "{account} olarak oturum açıldı",
     "notYou": "Siz değil misiniz?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "showEmojis": "Emojileri göster"
 }

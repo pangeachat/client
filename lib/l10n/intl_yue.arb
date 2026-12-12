@@ -1245,7 +1245,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-11 10:56:38.012557",
+    "@@last_modified": "2026-12-12 13:54:00.339633",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -11041,5 +11041,6 @@
     "protectedRefusedSetBy": "{refusal} 由 {teacher} 設定。",
     "signedInAs": "以 {account} 身份登入",
     "notYou": "唔係你？",
-    "userRole": "角色"
+    "userRole": "角色",
+    "showEmojis": "顯示表情符號"
 }

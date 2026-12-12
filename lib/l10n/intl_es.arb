@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-11 10:56:32.863510",
+    "@@last_modified": "2026-12-12 13:53:54.677654",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8328,5 +8328,6 @@
     "protectedRefusedSetBy": "{refusal} Establecido por {teacher}.",
     "signedInAs": "Sesión iniciada como {account}",
     "notYou": "¿No eres tú?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "showEmojis": "Mostrar emojis"
 }

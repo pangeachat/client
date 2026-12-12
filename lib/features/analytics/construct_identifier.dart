@@ -250,6 +250,17 @@ class ConstructIdentifier {
     ].map(LemmaInfoRepo.instance.getCached).nonNulls;
   }
 
+  /// Whether this word's card can open with no network: the dictionary entry
+  /// the word card reads is saved on this device.
+  bool get wordCardSaved {
+    final l2Code = MatrixState.pangeaController.userController.userL2Code;
+    if (l2Code == null) return false;
+    return LemmaInfoRepo.instance.getCached(
+          wordCardLemmaInfoRequest(l2Code, const {}),
+        ) !=
+        null;
+  }
+
   String? get userSetEmoji => _userLemmaInfo.emojis?.firstOrNull;
 
   UserSetLemmaInfo get _userLemmaInfo =>

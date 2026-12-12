@@ -6,16 +6,22 @@ import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/common/widgets/error_indicator.dart';
 import 'package:fluffychat/pangea/lemmas/lemma_meaning_builder.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_provider.dart';
+import 'package:fluffychat/routes/chat/toolbar/word_card/concealed_answer.dart';
 import 'package:fluffychat/widgets/text_loading_shimmer.dart';
 
 class LemmaMeaningDisplay extends StatelessWidget {
   final ConstructIdentifier constructId;
   final LemmaMeaningBuilderState controller;
 
+  /// Blurs the meaning alone ([ConcealedAnswer]), leaving the lemma and its
+  /// part of speech readable, while the meaning answers an open practice item.
+  final bool concealMeaning;
+
   const LemmaMeaningDisplay({
     super.key,
     required this.constructId,
     required this.controller,
+    this.concealMeaning = false,
   });
 
   @override
@@ -47,7 +53,19 @@ class LemmaMeaningDisplay extends StatelessWidget {
               const WidgetSpan(child: SizedBox(width: 8.0)),
               const TextSpan(text: ":"),
               const WidgetSpan(child: SizedBox(width: 8.0)),
-              TextSpan(text: lemmaInfo.meaning),
+              if (concealMeaning)
+                WidgetSpan(
+                  alignment: PlaceholderAlignment.middle,
+                  child: ConcealedAnswer(
+                    child: Text(
+                      lemmaInfo.meaning,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                )
+              else
+                TextSpan(text: lemmaInfo.meaning),
             ],
           ),
         );

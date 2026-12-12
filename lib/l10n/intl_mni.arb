@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-11 10:56:35.671464",
+    "@@last_modified": "2026-12-12 13:53:57.986609",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2628,5 +2628,6 @@
     "protectedRefusedSetBy": "{refusal} {teacher} ना थम्बा।",
     "signedInAs": "{account} oina sign in toukhre",
     "notYou": "Nang natte?",
-    "userRole": "ꯔꯣꯜ"
+    "userRole": "ꯔꯣꯜ",
+    "showEmojis": "ইমোজিশিং উৎ"
 }

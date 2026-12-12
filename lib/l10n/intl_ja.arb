@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-11 10:56:34.369067",
+    "@@last_modified": "2026-12-12 13:53:56.746319",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10853,5 +10853,6 @@
     "protectedRefusedSetBy": "{refusal} {teacher}によって設定されました。",
     "signedInAs": "{account}としてサインイン",
     "notYou": "あなたではありませんか？",
-    "userRole": "役割"
+    "userRole": "役割",
+    "showEmojis": "絵文字を表示"
 }

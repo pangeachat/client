@@ -25,6 +25,7 @@ import 'package:fluffychat/routes/chat/events/phonetic_transcription/phonetic_tr
 import 'package:fluffychat/routes/chat/events/phonetic_transcription/pt_v2_models.dart';
 import 'package:fluffychat/routes/chat/events/tokens/tokens_util.dart';
 import 'package:fluffychat/routes/chat/toolbar/reading_assistance/new_word_overlay.dart';
+import 'package:fluffychat/routes/chat/toolbar/word_card/concealed_answer.dart';
 import 'package:fluffychat/routes/chat/toolbar/word_card/lemma_meaning_display.dart';
 import 'package:fluffychat/routes/chat/toolbar/word_card/lemma_reaction_picker.dart';
 import 'package:fluffychat/routes/chat/toolbar/word_card/message_unsubscribed_card.dart';
@@ -63,6 +64,13 @@ class WordZoomWidget extends StatelessWidget {
   /// See [LemmaReactionPicker.messenger].
   final ScaffoldMessengerState? messenger;
 
+  /// Hides what would answer a practice item about this word: the meaning
+  /// itself is blurred, its lemma and part of speech left readable, and the
+  /// emojis are blurred behind a reveal button
+  /// ([ConcealedAnswer]), and the card does not open the word's analytics,
+  /// which show its meaning.
+  final bool concealAnswer;
+
   const WordZoomWidget({
     super.key,
     required this.token,
@@ -80,7 +88,13 @@ class WordZoomWidget extends StatelessWidget {
     this.reloadNotifier,
     this.maxWidth,
     this.messenger,
+    this.concealAnswer = false,
   });
+
+  Widget _concealed(BuildContext context, {required Widget child}) =>
+      concealAnswer
+      ? ConcealedAnswer(revealLabel: L10n.of(context).showEmojis, child: child)
+      : child;
 
   void _showNewWordOverlay(BuildContext context) {
     if (TokensUtil.instance.isRecentlyCollected(token)) {
@@ -140,7 +154,8 @@ class WordZoomWidget extends StatelessWidget {
                       event: event,
                       onClose: onClose,
                       onFlagTokenInfo: onFlagTokenInfo,
-                      enableAnalyticsNavigation: enableAnalyticsNavigation,
+                      enableAnalyticsNavigation:
+                          enableAnalyticsNavigation && !concealAnswer,
                       enableRestore: enableRestore,
                       lemma: lemma,
                       transcription: transcription,
@@ -193,19 +208,23 @@ class WordZoomWidget extends StatelessWidget {
                               style: const TextStyle(fontSize: 14.0),
                               maxLines: 2,
                             ),
-                            LemmaReactionPicker(
-                              controller: lemma,
-                              constructId: construct,
-                              langCode: langCode,
-                              event: event,
-                              enableSelection: enableEmojiSelection,
-                              enableReactions: enableEmojiReactions,
-                              form: token.content,
-                              messenger: messenger,
+                            _concealed(
+                              context,
+                              child: LemmaReactionPicker(
+                                controller: lemma,
+                                constructId: construct,
+                                langCode: langCode,
+                                event: event,
+                                enableSelection: enableEmojiSelection,
+                                enableReactions: enableEmojiReactions,
+                                form: token.content,
+                                messenger: messenger,
+                              ),
                             ),
                             LemmaMeaningDisplay(
                               controller: lemma,
                               constructId: construct,
+                              concealMeaning: concealAnswer,
                             ),
                           ],
                         ),

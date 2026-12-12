@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-11 10:56:34.844481",
+    "@@last_modified": "2026-12-12 13:53:57.239008",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2628,5 +2628,6 @@
     "protectedRefusedSetBy": "{refusal} Set by {teacher}.",
     "signedInAs": "Yu don log in as {account}",
     "notYou": "Noh yu?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "showEmojis": "Sho emojis dɛn"
 }

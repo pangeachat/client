@@ -13,10 +13,18 @@ class AnalyticsPracticeExerciseExampleMessage extends StatelessWidget {
   /// Whether the example's words open their word cards (vocab practice).
   final bool wordHelp;
 
+  /// Whether the session is offline ([ExampleMessageWords.offline]).
+  final bool offline;
+
+  /// See [ExampleMessageWords.concealTarget].
+  final bool concealTarget;
+
   const AnalyticsPracticeExerciseExampleMessage(
     this.future, {
     required this.langCode,
     required this.wordHelp,
+    this.offline = false,
+    this.concealTarget = false,
     super.key,
   });
 
@@ -42,6 +50,8 @@ class AnalyticsPracticeExerciseExampleMessage extends StatelessWidget {
               info: info,
               langCode: langCode,
               wordHelp: wordHelp,
+              offline: offline,
+              concealTarget: concealTarget,
               style: textStyle?.copyWith(color: textColor),
             ),
           ),

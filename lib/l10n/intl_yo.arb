@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-11 10:56:38.089887",
+    "@@last_modified": "2026-12-12 13:54:00.733396",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2628,5 +2628,6 @@
     "protectedRefusedSetBy": "{refusal} Ti {teacher} ṣeto.",
     "signedInAs": "Wọlé sílẹ̀ gẹ́gẹ́ bí {account}",
     "notYou": "Kìí ṣe ìwọ?",
-    "userRole": "Ipa"
+    "userRole": "Ipa",
+    "showEmojis": "Fi àwọn ẹ̀mọ́jì hàn"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-11 10:56:33.264132",
+    "@@last_modified": "2026-12-12 13:53:55.522037",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10087,5 +10087,6 @@
     "protectedRefusedSetBy": "{refusal} {teacher}k ezarria.",
     "signedInAs": "{account} gisa saioa hasita",
     "notYou": "Ez zara zu?",
-    "userRole": "Rola"
+    "userRole": "Rola",
+    "showEmojis": "Erakutsi emojiak"
 }

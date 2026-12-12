@@ -14,11 +14,12 @@ import 'package:fluffychat/routes/chat/toolbar/word_card/word_zoom_widget.dart';
 import 'package:fluffychat/widgets/hover_builder.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
-/// The text of a practice example, with every word but the practised one
-/// opening its word card on a tap (Will, 2026-12-11), so a learner can look
-/// up the words around the target without leaving practice. The practised
-/// word has no card, since a card would give the answer away, and is drawn in
-/// the activity target-vocab highlight ([exampleTargetSpan]).
+/// The text of a practice example, with every word opening its word card on
+/// a tap (Will, 2026-12-11), so a learner can look up the words around the
+/// target without leaving practice. The practised word is drawn in the
+/// activity target-vocab highlight ([exampleTargetSpan]), and while its item
+/// is open its card hides the meaning and emojis that would answer it
+/// ([concealTarget], Will, 2026-12-12).
 ///
 /// Built from the example's tokens. An example stored without them, or whose
 /// tokens do not cover its text, shows its stored text with no word cards.
@@ -30,10 +31,21 @@ class ExampleMessageWords extends StatelessWidget {
   /// Off for grammar practice, where word cards were not asked for.
   final bool wordHelp;
 
+  /// An offline session opens only the cards whose word is saved on the
+  /// device ([ConstructIdentifier.wordCardSaved]); the other words stay plain
+  /// rather than open a card that cannot load.
+  final bool offline;
+
+  /// Whether the practised word's card hides its meaning and emojis
+  /// ([WordZoomWidget.concealAnswer]): true while the item it answers is open.
+  final bool concealTarget;
+
   const ExampleMessageWords({
     required this.info,
     required this.langCode,
     required this.wordHelp,
+    this.offline = false,
+    this.concealTarget = false,
     this.style,
     super.key,
   });
@@ -71,13 +83,16 @@ class ExampleMessageWords extends StatelessWidget {
         .characters
         .toList();
 
-    final run = [
+    final run = <ExampleWord>[
       for (final token in info.tokens)
-        if (token.text.offset != info.targetOffset && token.lemma.saveVocab)
+        if (token.lemma.saveVocab &&
+            (!offline || token.vocabConstructID.wordCardSaved))
           (
             token: token,
             overlayId:
                 'practice-example-word-${identityHashCode(info)}-${token.text.offset}',
+            isTarget: token.text.offset == info.targetOffset,
+            conceal: concealTarget && token.text.offset == info.targetOffset,
           ),
     ];
     var runIndex = 0;
@@ -95,15 +110,7 @@ class ExampleMessageWords extends StatelessWidget {
       if (start > previousEnd) {
         spans.add(TextSpan(text: chars.sublist(previousEnd, start).join()));
       }
-      final isTarget = token.text.offset == info.targetOffset;
-      if (isTarget) {
-        spans.add(
-          exampleTargetSpan(
-            slice: slice,
-            style: style ?? DefaultTextStyle.of(context).style,
-          ),
-        );
-      } else if (token.lemma.saveVocab) {
+      if (runIndex < run.length && identical(run[runIndex].token, token)) {
         spans.add(
           exampleWordSpan(
             context: context,
@@ -112,6 +119,14 @@ class ExampleMessageWords extends StatelessWidget {
             slice: slice,
             style: style ?? DefaultTextStyle.of(context).style,
             langCode: langCode,
+          ),
+        );
+      } else if (token.text.offset == info.targetOffset) {
+        // A target offline with no saved card is still highlighted.
+        spans.add(
+          exampleTargetSpan(
+            slice: slice,
+            style: style ?? DefaultTextStyle.of(context).style,
           ),
         );
       } else {
@@ -166,6 +181,10 @@ InlineSpan exampleWordSpan({
 }) {
   final linkAndKey = MatrixState.pAnyState.layerLinkAndKey(word.overlayId);
   return WidgetSpan(
+    // The target's highlight box sits on the line as [exampleTargetSpan]'s.
+    alignment: word.isTarget
+        ? PlaceholderAlignment.middle
+        : PlaceholderAlignment.bottom,
     // A WidgetSpan child is already scaled by its placeholder; scaling its
     // text again squares the device text size (#7719).
     child: MediaQuery.withNoTextScaling(
@@ -178,18 +197,26 @@ InlineSpan exampleWordSpan({
               key: linkAndKey.key,
               behavior: HitTestBehavior.translucent,
               onTap: () => _openWordCard(context, word, run, langCode),
-              child: UnderlineText(
-                text: slice,
-                style: style,
-                underlineColor: TokenRenderingUtil.underlineColor(
-                  context,
-                  (style.color ?? Theme.of(context).colorScheme.primary)
-                      .withAlpha(200),
-                  selected: false,
-                  hovered: hovered,
-                  isNew: false,
-                ),
-              ),
+              child: word.isTarget
+                  ? TokenRenderingUtil.vocabHighlight(
+                      highlight: true,
+                      child: Text(
+                        slice,
+                        style: style.copyWith(fontWeight: FontWeight.bold),
+                      ),
+                    )
+                  : UnderlineText(
+                      text: slice,
+                      style: style,
+                      underlineColor: TokenRenderingUtil.underlineColor(
+                        context,
+                        (style.color ?? Theme.of(context).colorScheme.primary)
+                            .withAlpha(200),
+                        selected: false,
+                        hovered: hovered,
+                        isNew: false,
+                      ),
+                    ),
             ),
           ),
         ),
@@ -199,7 +226,12 @@ InlineSpan exampleWordSpan({
 }
 
 /// A tappable word of an example and the id its card is anchored at.
-typedef ExampleWord = ({PangeaToken token, String overlayId});
+typedef ExampleWord = ({
+  PangeaToken token,
+  String overlayId,
+  bool isTarget,
+  bool conceal,
+});
 
 void _openWordCard(
   BuildContext context,
@@ -223,6 +255,7 @@ void _openWordCard(
       enableEmojiSelection: true,
       enableEmojiReactions: false,
       enableAnalyticsNavigation: true,
+      concealAnswer: word.conceal,
       onClose: () => MatrixState.pAnyState.closeOverlay(overlayId),
     ),
     displayDetails: PositionedOverlayDisplayDetails(

@@ -3517,7 +3517,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-11 10:56:32.107130",
+    "@@last_modified": "2026-12-12 13:53:54.089440",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10101,5 +10101,6 @@
     "protectedRefusedSetBy": "{refusal} Устаноўлена {teacher}.",
     "signedInAs": "Вы ўвайшлі як {account}",
     "notYou": "Гэта не вы?",
-    "userRole": "Роля"
+    "userRole": "Роля",
+    "showEmojis": "Паказаць эмодзі"
 }

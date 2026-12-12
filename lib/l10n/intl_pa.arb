@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-11 10:56:36.560358",
+    "@@last_modified": "2026-12-12 13:53:58.655716",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2628,5 +2628,6 @@
     "protectedRefusedSetBy": "{refusal} {teacher} ਦੁਆਰਾ ਸੈੱਟ ਕੀਤਾ ਗਿਆ।",
     "signedInAs": "{account} ਵਜੋਂ ਸਾਈਨ ਇਨ ਕੀਤਾ ਗਿਆ",
     "notYou": "ਤੁਸੀਂ ਨਹੀਂ?",
-    "userRole": "ਭੂਮਿਕਾ"
+    "userRole": "ਭੂਮਿਕਾ",
+    "showEmojis": "ਇਮੋਜੀ ਦਿਖਾਓ"
 }

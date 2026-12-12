@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-11 10:56:36.908007",
+    "@@last_modified": "2026-12-12 13:53:59.437248",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2628,5 +2628,6 @@
     "protectedRefusedSetBy": "{refusal} Yakaiswa na {teacher}.",
     "signedInAs": "Wapinda se {account}",
     "notYou": "Haasi iwe here?",
-    "userRole": "Basa"
+    "userRole": "Basa",
+    "showEmojis": "Ratidza maemojis"
 }

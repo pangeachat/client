@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-11 10:56:36.167755",
+    "@@last_modified": "2026-12-12 13:53:58.429519",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2628,5 +2628,6 @@
     "protectedRefusedSetBy": "{refusal} Zakhazikitsidwa ndi {teacher}.",
     "signedInAs": "Mwalowa ngati {account}",
     "notYou": "Si inuyo?",
-    "userRole": "Udindo"
+    "userRole": "Udindo",
+    "showEmojis": "Onetsani ma emoji"
 }

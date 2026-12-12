@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-11 10:56:35.186343",
+    "@@last_modified": "2026-12-12 13:53:57.364552",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2628,5 +2628,6 @@
     "protectedRefusedSetBy": "{refusal} Positum ab {teacher}.",
     "signedInAs": "Inscriptus ut {account}",
     "notYou": "Nonne tu?",
-    "userRole": "Munus"
+    "userRole": "Munus",
+    "showEmojis": "Monstra emoticona"
 }

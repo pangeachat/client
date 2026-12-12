@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-11 10:56:34.096691",
+    "@@last_modified": "2026-12-12 13:53:56.058585",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10190,5 +10190,6 @@
     "protectedRefusedSetBy": "{refusal} Beállította: {teacher}.",
     "signedInAs": "Bejelentkezve mint {account}",
     "notYou": "Nem te vagy?",
-    "userRole": "Szerepkör"
+    "userRole": "Szerepkör",
+    "showEmojis": "Hangulatjelek megjelenítése"
 }

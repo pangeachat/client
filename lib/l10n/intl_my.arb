@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-11 10:56:35.960782",
+    "@@last_modified": "2026-12-12 13:53:58.583436",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -2628,5 +2628,6 @@
     "protectedRefusedSetBy": "{refusal} ကို {teacher} မှ သတ်မှတ်ထားသည်။",
     "signedInAs": "{account} အဖြစ် လက်မှတ်ထိုးဝင်ထားသည်",
     "notYou": "သင်မဟုတ်ဘူးလား",
-    "userRole": "အခန်းကဏ္ဍ"
+    "userRole": "အခန်းကဏ္ဍ",
+    "showEmojis": "အီမိုဂျီများ ပြသမည်"
 }

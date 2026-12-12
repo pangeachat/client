@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-11 10:56:32.406450",
+    "@@last_modified": "2026-12-12 13:53:54.087726",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2628,5 +2628,6 @@
     "protectedRefusedSetBy": "{refusal} Gestel deur {teacher}.",
     "signedInAs": "Aangemeld as {account}",
     "notYou": "Nie jy nie?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "showEmojis": "Wys emoji's"
 }

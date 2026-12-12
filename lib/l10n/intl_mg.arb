@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-11 10:56:35.452990",
+    "@@last_modified": "2026-12-12 13:53:57.644554",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2628,5 +2628,6 @@
     "protectedRefusedSetBy": "{refusal} Napetraky ny {teacher}.",
     "signedInAs": "Tafiditra amin'ny anaran'i {account}",
     "notYou": "Tsy ianao?",
-    "userRole": "Anjara asa"
+    "userRole": "Anjara asa",
+    "showEmojis": "Asehoy ny emoji"
 }

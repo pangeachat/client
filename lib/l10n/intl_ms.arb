@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-11 10:56:35.758310",
+    "@@last_modified": "2026-12-12 13:53:58.033268",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2628,5 +2628,6 @@
     "protectedRefusedSetBy": "{refusal} Ditetapkan oleh {teacher}.",
     "signedInAs": "Log masuk sebagai {account}",
     "notYou": "Bukan anda?",
-    "userRole": "Peranan"
+    "userRole": "Peranan",
+    "showEmojis": "Tunjukkan emoji"
 }

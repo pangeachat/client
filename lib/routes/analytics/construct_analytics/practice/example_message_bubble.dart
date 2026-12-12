@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:intl/intl.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/app_config.dart';
@@ -11,6 +12,92 @@ import 'package:fluffychat/utils/navigation_util.dart';
 import 'package:fluffychat/utils/string_color.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+
+/// When the example's message was sent: the time today, the weekday and time
+/// within the last week, and before that the date in numbers, in the
+/// reader's order with a two-digit year, such as 12/3/26 (Will, 2026-12-12).
+String _sentAt(BuildContext context, DateTime sent) {
+  final age = DateTime.now().difference(sent);
+  if (age < const Duration(days: 7)) return sent.localizedTime(context);
+  final locale = Localizations.localeOf(context).languageCode;
+  final pattern = (DateFormat.yMd(locale).pattern ?? 'M/d/y').replaceAll(
+    RegExp('y+'),
+    'yy',
+  );
+  return DateFormat(pattern, locale).format(sent);
+}
+
+/// The bubble itself, in the chat's colours for the learner's own message or
+/// someone else's (message.dart).
+Widget _bubble(
+  BuildContext context,
+  bool ownMessage,
+  Widget Function(BuildContext context, Color textColor) builder,
+) {
+  final theme = Theme.of(context);
+  return Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+    decoration: BoxDecoration(
+      color: ownMessage
+          ? theme.colorScheme.primary
+          : theme.colorScheme.surfaceContainerHigh,
+      borderRadius: BorderRadius.circular(AppConfig.borderRadius),
+    ),
+    child: builder(
+      context,
+      ownMessage ? theme.colorScheme.onPrimary : theme.colorScheme.onSurface,
+    ),
+  );
+}
+
+/// The colour the chat gives a player's controls and links inside a bubble
+/// whose text is [textColor] (message.dart): the text colour on the learner's
+/// own primary bubble, otherwise the primary colour in light mode.
+Color practiceBubbleLinkColor(BuildContext context, Color textColor) {
+  final theme = Theme.of(context);
+  if (textColor == theme.colorScheme.onPrimary) return textColor;
+  return theme.brightness == Brightness.light
+      ? theme.colorScheme.primary
+      : theme.colorScheme.onSurface;
+}
+
+/// Something the learner made in practice, such as a read-aloud take, drawn
+/// as their own message: the primary bubble on the right, with [caption]
+/// under it where a sent message shows its time.
+class LearnerMessageBubble extends StatelessWidget {
+  final String caption;
+  final Widget Function(BuildContext context, Color textColor) builder;
+
+  const LearnerMessageBubble({
+    required this.caption,
+    required this.builder,
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Align(
+      alignment: Alignment.centerRight,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          _bubble(context, true, builder),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 2.0),
+            child: Text(
+              caption,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
 /// A practice example drawn as the chat draws the message it came from, so
 /// the learner recognises the sentence as one from their own conversations
@@ -49,19 +136,7 @@ class ExampleMessageBubble extends StatelessWidget {
     final client = source == null ? null : Matrix.of(context).client;
     final ownMessage = source == null || source.senderId == client?.userID;
 
-    final bubble = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: ownMessage
-            ? theme.colorScheme.primary
-            : theme.colorScheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(AppConfig.borderRadius),
-      ),
-      child: builder(
-        context,
-        ownMessage ? theme.colorScheme.onPrimary : theme.colorScheme.onSurface,
-      ),
-    );
+    final bubble = _bubble(context, ownMessage, builder);
     if (source == null || client == null) return bubble;
 
     final room = client.getRoomById(source.roomId);
@@ -73,7 +148,7 @@ class ExampleMessageBubble extends StatelessWidget {
     final roomName = room?.getLocalizedDisplayname(
       MatrixLocals(L10n.of(context)),
     );
-    final time = source.timestamp.localizedTime(context);
+    final time = _sentAt(context, source.timestamp);
     final caption = roomName == null || roomName == senderName
         ? time
         : '$roomName · $time';

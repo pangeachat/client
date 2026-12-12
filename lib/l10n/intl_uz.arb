@@ -2857,7 +2857,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-11 10:56:37.929749",
+    "@@last_modified": "2026-12-12 13:54:00.110556",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10091,5 +10091,6 @@
     "protectedRefusedSetBy": "{refusal} {teacher} tomonidan oʻrnatilgan.",
     "signedInAs": "{account} sifatida tizimga kirgan",
     "notYou": "Siz emasmisiz?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "showEmojis": "Emojilarni koʻrsatish"
 }

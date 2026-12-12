@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:37.442478",
+    "@@last_modified": "2026-12-12 13:53:59.790278",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -10179,5 +10179,6 @@
     "protectedRefusedSetBy": "{refusal} {teacher} ஆல் அமைக்கப்பட்டது.",
     "signedInAs": "{account} ஆக உள்நுழைந்துள்ளீர்கள்",
     "notYou": "நீங்கள் இல்லையா?",
-    "userRole": "பங்கு"
+    "userRole": "பங்கு",
+    "showEmojis": "எமோஜிகளைக் காட்டு"
 }

@@ -144,9 +144,10 @@ class InlineTooltipState extends State<InlineTooltip>
           DecoratedBox(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(AppConfig.borderRadius),
+              // The paler fixed gold: the bright fill read as low contrast
+              // under its dark ink (Will, 2026-12-12).
               color:
-                  widget.backgroundColor ??
-                  Theme.of(context).pangea.goldFixedDim,
+                  widget.backgroundColor ?? Theme.of(context).pangea.goldFixed,
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),

@@ -104,10 +104,9 @@ void main() {
 
     // The words to read are the sentence without its punctuation.
     expect(referenceGiven, ['El', 'gato', 'come']);
-    expect(
-      find.text('Tap the mic and read the sentence aloud'),
-      findsOneWidget,
-    );
+    // The instruction is a tip the session page shows under the mic, not
+    // part of the item.
+    expect(find.text('Tap the mic and read the sentence aloud'), findsNothing);
     expect(find.byIcon(Icons.mic), findsOneWidget);
     expect(find.byTooltip('Record'), findsOneWidget);
 

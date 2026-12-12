@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-11 10:56:33.371633",
+    "@@last_modified": "2026-12-12 13:53:55.188414",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10439,5 +10439,6 @@
     "protectedRefusedSetBy": "{refusal} Défini par {teacher}.",
     "signedInAs": "Connecté en tant que {account}",
     "notYou": "Ce n'est pas vous ?",
-    "userRole": "Rôle"
+    "userRole": "Rôle",
+    "showEmojis": "Afficher les émojis"
 }

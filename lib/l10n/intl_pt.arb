@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:36.392935",
+    "@@last_modified": "2026-12-12 13:53:58.841186",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -11028,5 +11028,6 @@
     "protectedRefusedSetBy": "{refusal} Definido por {teacher}.",
     "signedInAs": "Sessão iniciada como {account}",
     "notYou": "Não é você?",
-    "userRole": "Função"
+    "userRole": "Função",
+    "showEmojis": "Mostrar emojis"
 }

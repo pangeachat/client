@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-11 10:56:35.351060",
+    "@@last_modified": "2026-12-12 13:53:57.858514",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2628,5 +2628,6 @@
     "protectedRefusedSetBy": "{refusal} Kua tautuhia e {teacher}.",
     "signedInAs": "Kua takiuru hei {account}",
     "notYou": "Ehara i a koe?",
-    "userRole": "Tūranga"
+    "userRole": "Tūranga",
+    "showEmojis": "Whakaatu emoji"
 }

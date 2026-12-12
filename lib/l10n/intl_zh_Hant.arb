@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:38.249493",
+    "@@last_modified": "2026-12-12 13:54:00.680127",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10193,5 +10193,6 @@
     "protectedRefusedSetBy": "{refusal} 由 {teacher} 設定。",
     "signedInAs": "以 {account} 身份登入",
     "notYou": "不是你嗎？",
-    "userRole": "角色"
+    "userRole": "角色",
+    "showEmojis": "顯示表情符號"
 }

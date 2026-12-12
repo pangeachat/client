@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-11 10:56:34.129499",
+    "@@last_modified": "2026-12-12 13:53:56.308333",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2628,5 +2628,6 @@
     "protectedRefusedSetBy": "{refusal} Սահմանվել է {teacher}-ի կողմից:",
     "signedInAs": "Մուտք եք գործել որպես {account}",
     "notYou": "Դուք չե՞ք",
-    "userRole": "Դեր"
+    "userRole": "Դեր",
+    "showEmojis": "Ցուցադրել էմոջիները"
 }

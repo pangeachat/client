@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:36.585469",
+    "@@last_modified": "2026-12-12 13:53:58.847436",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10816,5 +10816,6 @@
     "protectedRefusedSetBy": "{refusal} Stabilit de {teacher}.",
     "signedInAs": "Conectat ca {account}",
     "notYou": "Nu ești tu?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "showEmojis": "Afișează emoji-uri"
 }

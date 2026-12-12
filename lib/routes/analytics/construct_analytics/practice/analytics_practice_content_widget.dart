@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_message_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_bubble.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/grammar_error_example_widget.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/listening_transcript.dart';
 import 'package:fluffychat/routes/chat/audio_player.dart';
 import 'package:fluffychat/routes/chat/events/audio_playback_speed_controller.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/message_audio_card.dart';
@@ -24,13 +27,27 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
   final PangeaAudioFile? audioFile;
   final AudioPlaybackSpeedController playbackSpeedController;
 
+  /// Whether the item is answered: a listening item then shows its message's
+  /// words under the player.
+  final bool isComplete;
+
+  /// A listening item's translation of its message, shown once answered.
+  final String? audioTranslation;
+
+  /// Whether the session is offline: its examples open only the word cards
+  /// saved on the device.
+  final bool offline;
+
   const AnalyticsPracticeExerciseContent({
     super.key,
     required this.analyticsPracticeExercise,
     required this.showHint,
     required this.exampleMessage,
     required this.playbackSpeedController,
+    required this.isComplete,
     this.audioFile,
+    this.audioTranslation,
+    this.offline = false,
   });
 
   @override
@@ -57,19 +74,22 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
           wordHelp: false,
         ),
       ),
-      // The message, with who sent it, shows once the item is answered
-      // (AnalyticsPracticeExerciseChoices), so the player stands alone.
-      VocabAudioPracticeExerciseModel() => Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SizedBox(
-            height: 60.0,
-            child: Center(
+      // The message drawn as the chat draws a voice message: who sent it,
+      // and the player in the bubble. Its words, which would give the answer
+      // away, join the bubble under the player once the item is answered.
+      VocabAudioPracticeExerciseModel() => ExampleMessageBubble(
+        source: exercise.exampleMessage.source,
+        builder: (context, textColor) => Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              height: 60.0,
               child: AudioPlayerWidget(
                 null,
                 key: ValueKey('audio_${exercise.eventId}'),
-                color: Theme.of(context).colorScheme.primary,
-                linkColor: Theme.of(context).colorScheme.secondary,
+                color: textColor,
+                linkColor: practiceBubbleLinkColor(context, textColor),
                 fontSize: AppConfig.messageFontSize,
                 eventId: '${exercise.eventId}_practice',
                 roomId: exercise.roomId!,
@@ -80,8 +100,21 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
                 playbackSpeedController: playbackSpeedController,
               ),
             ),
-          ),
-        ],
+            AnimatedSize(
+              duration: FluffyThemes.animationDuration,
+              alignment: Alignment.topCenter,
+              child: isComplete
+                  ? ListeningTranscript(
+                      example: exercise.exampleMessage,
+                      langCode: exercise.langCode,
+                      translation: audioTranslation ?? '',
+                      showHint: showHint,
+                      textColor: textColor,
+                    )
+                  : const SizedBox(width: 0),
+            ),
+          ],
+        ),
       ),
       // The example message scales with the device text size, so the slot it
       // sits in has to grow with it — a fixed 100 clips the bubble outright at
@@ -103,6 +136,8 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
             exampleMessage,
             langCode: exercise.langCode,
             wordHelp: true,
+            offline: offline,
+            concealTarget: !isComplete,
           ),
         ),
       ),

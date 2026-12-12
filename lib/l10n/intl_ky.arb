@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-11 10:56:34.944445",
+    "@@last_modified": "2026-12-12 13:53:57.237580",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2628,5 +2628,6 @@
     "protectedRefusedSetBy": "{refusal} {teacher} тарабынан коюлган.",
     "signedInAs": "{account} катары кирдиңиз",
     "notYou": "Сиз эмеспи?",
-    "userRole": "Роль"
+    "userRole": "Роль",
+    "showEmojis": "Эмодзилерди көрсөтүү"
 }

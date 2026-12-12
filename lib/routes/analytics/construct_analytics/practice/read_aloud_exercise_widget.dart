@@ -116,9 +116,9 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
   /// between tokens come from the displayed text, so punctuation and spacing
   /// read exactly as the learner met them.
   ///
-  /// Every word but the target opens its word card on a tap, as in every
-  /// vocab example ([ExampleMessageWords]), except while the mic is open,
-  /// where a card would cover the sentence being read.
+  /// Every word opens its word card on a tap, as in every vocab example
+  /// ([ExampleMessageWords]), except while the mic is open, where a card
+  /// would cover the sentence being read.
   List<InlineSpan> _sentenceSpans(BuildContext context, TextStyle? baseStyle) {
     final exercise = widget.exercise;
     final theme = Theme.of(context);
@@ -133,20 +133,22 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
         _recorder.phase == ReadAloudPhase.recording;
     String overlayId(PangeaToken token) =>
         'read-aloud-word-${identityHashCode(exercise)}-${token.text.offset}';
-    bool tappable(PangeaToken token, int index) =>
-        !micOpen &&
-        isSpokenWord(token.text.content) &&
-        index != target &&
-        token.lemma.saveVocab;
+    // The target too: this item shows its meaning anyway, so its card hides
+    // nothing, and its gold comes from the sentence's own highlight.
+    bool tappable(PangeaToken token) =>
+        !micOpen && isSpokenWord(token.text.content) && token.lemma.saveVocab;
     // The words that open a card, so a tap on one while another's card is
     // open switches cards in one tap ([exampleWordSpan]).
     final run = <ExampleWord>[];
-    var spoken = 0;
     for (final token in exercise.exampleTokens) {
-      if (tappable(token, spoken)) {
-        run.add((token: token, overlayId: overlayId(token)));
+      if (tappable(token)) {
+        run.add((
+          token: token,
+          overlayId: overlayId(token),
+          isTarget: false,
+          conceal: false,
+        ));
       }
-      if (isSpokenWord(token.text.content)) spoken++;
     }
     var runIndex = 0;
 
@@ -154,7 +156,7 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
     var previousEnd = 0;
     var wordIndex = 0;
     for (final token in exercise.exampleTokens) {
-      final isTappable = tappable(token, wordIndex);
+      final isTappable = tappable(token);
       final start = (token.text.offset - base).clamp(0, chars.length);
       final end = (start + token.text.content.characters.length).clamp(
         0,
@@ -251,12 +253,6 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
       mainAxisSize: MainAxisSize.min,
       spacing: 12.0,
       children: [
-        if (take == null && phase == ReadAloudPhase.idle)
-          Text(
-            l10n.readAloudInstruction,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium,
-          ),
         // The sentence drawn as the chat drew its message, as every practice
         // example is.
         ExampleMessageBubble(
@@ -265,13 +261,35 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
             final style = theme.textTheme.titleMedium?.copyWith(
               color: textColor,
             );
-            return LanguageSemantics(
-              langCode: exercise.langCode,
-              child: Text.rich(
-                TextSpan(children: _sentenceSpans(context, style)),
-                textAlign: TextAlign.center,
-                style: style,
-              ),
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                LanguageSemantics(
+                  langCode: exercise.langCode,
+                  child: Text.rich(
+                    TextSpan(children: _sentenceSpans(context, style)),
+                    style: style,
+                  ),
+                ),
+                // The example's voice sits in its message, as a voice
+                // message's player does.
+                if (reference != null)
+                  _ReadAloudPlayer(
+                    key: ValueKey('read_aloud_reference_$_referencePlayer'),
+                    file: reference,
+                    color: textColor,
+                    eventId: '${exercise.eventId}_read_aloud_reference',
+                    roomId: exercise.roomId ?? '',
+                    autoplay: _autoplayReference,
+                    playbackSpeedController: widget.playbackSpeedController,
+                    listeningCategory: DosageListeningCategory.practiceAudio,
+                    exposure: ListeningExposureDeclaration.ofTokens(
+                      exercise.exampleTokens,
+                      langCode: exercise.langCode,
+                    ),
+                  ),
+              ],
             );
           },
         ),
@@ -295,55 +313,37 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
               ),
             ),
           ),
-        // Stacked, the reference over every take so far, each with the volume
-        // bars every recording in the app shows, so the shapes compare as
-        // well as the sounds and a retry can be set against the take before.
-        Column(
-          mainAxisSize: MainAxisSize.min,
-          spacing: 8.0,
-          children: [
-            if (reference != null)
-              _ReadAloudPlayer(
-                key: ValueKey('read_aloud_reference_$_referencePlayer'),
-                label: l10n.readAloudExample,
-                file: reference,
-                eventId: '${exercise.eventId}_read_aloud_reference',
+        // Each take is the learner's own message, the newest last, as their
+        // replies would be in the chat, so a retry sits under the take
+        // before it to compare.
+        for (var i = 0; i < _recorder.takes.length; i++)
+          if (_recorder.takes[i].wav != null)
+            LearnerMessageBubble(
+              key: ValueKey('read_aloud_take_$i'),
+              caption: l10n.readAloudTake(i + 1),
+              builder: (context, textColor) => _ReadAloudPlayer(
+                file: PangeaAudioFile(
+                  bytes: _recorder.takes[i].wav!,
+                  name: 'read_aloud_take_$i.wav',
+                  mimeType: 'audio/wav',
+                  duration: _recorder.takes[i].duration.inMilliseconds,
+                  waveform: _recorder.takes[i].waveform,
+                  tokens: null,
+                ),
+                color: textColor,
+                eventId: '${exercise.eventId}_read_aloud_take_$i',
                 roomId: exercise.roomId ?? '',
-                autoplay: _autoplayReference,
+                autoplay: false,
                 playbackSpeedController: widget.playbackSpeedController,
-                listeningCategory: DosageListeningCategory.practiceAudio,
-                exposure: ListeningExposureDeclaration.ofTokens(
-                  exercise.exampleTokens,
-                  langCode: exercise.langCode,
+                // The learner's own voice is not exposure to the words, and
+                // no listening category: hearing a take back is not
+                // listening, like replaying one's own voice message.
+                exposure: const ListeningExposureDeclaration.exempt(
+                  'the learner hearing their own read-aloud recording',
                 ),
+                heardTranscript: _recorder.takes[i].transcript,
               ),
-            for (var i = 0; i < _recorder.takes.length; i++)
-              if (_recorder.takes[i].wav != null)
-                _ReadAloudPlayer(
-                  key: ValueKey('read_aloud_take_$i'),
-                  label: l10n.readAloudTake(i + 1),
-                  file: PangeaAudioFile(
-                    bytes: _recorder.takes[i].wav!,
-                    name: 'read_aloud_take_$i.wav',
-                    mimeType: 'audio/wav',
-                    duration: _recorder.takes[i].duration.inMilliseconds,
-                    waveform: _recorder.takes[i].waveform,
-                    tokens: null,
-                  ),
-                  eventId: '${exercise.eventId}_read_aloud_take_$i',
-                  roomId: exercise.roomId ?? '',
-                  autoplay: false,
-                  playbackSpeedController: widget.playbackSpeedController,
-                  // The learner's own voice is not exposure to the words, and
-                  // no listening category: hearing a take back is not listening,
-                  // like replaying one's own voice message.
-                  exposure: const ListeningExposureDeclaration.exempt(
-                    'the learner hearing their own read-aloud recording',
-                  ),
-                  heardTranscript: _recorder.takes[i].transcript,
-                ),
-          ],
-        ),
+            ),
         if (phase == ReadAloudPhase.done && take != null)
           Text(
             _recorder.allHeard
@@ -402,12 +402,11 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
   }
 }
 
-/// One player on a read-aloud item, labelled, the column's full width like
-/// the listening exercise's player, with the transcript heard from a take
-/// under it.
+/// One player on a read-aloud item, drawn inside a message bubble in that
+/// bubble's text colour, with the transcript heard from a take under it.
 class _ReadAloudPlayer extends StatelessWidget {
-  final String label;
   final PangeaAudioFile file;
+  final Color color;
   final String eventId;
   final String roomId;
   final bool autoplay;
@@ -418,8 +417,8 @@ class _ReadAloudPlayer extends StatelessWidget {
 
   const _ReadAloudPlayer({
     super.key,
-    required this.label,
     required this.file,
+    required this.color,
     required this.eventId,
     required this.roomId,
     required this.autoplay,
@@ -437,13 +436,12 @@ class _ReadAloudPlayer extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: theme.textTheme.labelMedium),
         SizedBox(
           height: 60.0,
           child: AudioPlayerWidget(
             null,
-            color: theme.colorScheme.primary,
-            linkColor: theme.colorScheme.secondary,
+            color: color,
+            linkColor: practiceBubbleLinkColor(context, color),
             fontSize: AppConfig.messageFontSize,
             eventId: eventId,
             roomId: roomId,
@@ -456,14 +454,11 @@ class _ReadAloudPlayer extends StatelessWidget {
           ),
         ),
         if (transcript.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12.0),
-            child: Text(
-              L10n.of(context).readAloudHeardTranscript(transcript),
-              style: theme.textTheme.bodySmall?.copyWith(
-                fontStyle: FontStyle.italic,
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
+          Text(
+            L10n.of(context).readAloudHeardTranscript(transcript),
+            style: theme.textTheme.bodySmall?.copyWith(
+              fontStyle: FontStyle.italic,
+              color: color,
             ),
           ),
       ],

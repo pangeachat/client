@@ -165,6 +165,7 @@ void main() {
         AnalyticsPracticeExerciseContent(
           analyticsPracticeExercise: exercise(),
           showHint: false,
+          isComplete: false,
           exampleMessage: Future.value(
             const ExampleMessageInfo(
               exampleMessage: [

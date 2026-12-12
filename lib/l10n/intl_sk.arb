@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-11 10:56:36.810374",
+    "@@last_modified": "2026-12-12 13:53:59.048357",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -11029,5 +11029,6 @@
     "protectedRefusedSetBy": "{refusal} Nastavil(a) {teacher}.",
     "signedInAs": "Prihlásený ako {account}",
     "notYou": "Nie ste to vy?",
-    "userRole": "Rola"
+    "userRole": "Rola",
+    "showEmojis": "Zobraziť emoji"
 }

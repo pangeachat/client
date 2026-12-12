@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-11 10:56:33.931797",
+    "@@last_modified": "2026-12-12 13:53:56.285091",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2628,5 +2628,6 @@
     "protectedRefusedSetBy": "{refusal} Teem los ntawm {teacher}.",
     "signedInAs": "Sau npe nkag ua {account}",
     "notYou": "Tsis yog koj?",
-    "userRole": "Lub Luag Haujlwm"
+    "userRole": "Lub Luag Haujlwm",
+    "showEmojis": "Qhia cov emojis"
 }

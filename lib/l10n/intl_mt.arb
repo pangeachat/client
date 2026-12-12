@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-11 10:56:35.781572",
+    "@@last_modified": "2026-12-12 13:53:58.151870",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2628,5 +2628,6 @@
     "protectedRefusedSetBy": "{refusal} Issettjat minn {teacher}.",
     "signedInAs": "Illoggjat bħala {account}",
     "notYou": "Mhux int?",
-    "userRole": "Rwol"
+    "userRole": "Rwol",
+    "showEmojis": "Uri l-emojis"
 }

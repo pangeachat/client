@@ -73,16 +73,16 @@ String _plain(List<InlineSpan> spans) =>
     spans.map((span) => span is TextSpan ? span.text ?? '' : '[word]').join();
 
 void main() {
-  testWidgets('every word but the practised one opens a word card', (
+  testWidgets('every word, the practised one too, opens a word card', (
     tester,
   ) async {
     final spans = await _pumpSpans(tester, _info());
 
-    // el, come and pan are tappable, gato is the highlighted target, and the
-    // full stop is no word and stays text.
+    // el, gato, come and pan are tappable, gato in the target highlight, and
+    // the full stop is no word and stays text.
     expect(spans.whereType<WidgetSpan>(), hasLength(4));
     expect(_plain(spans), '… [word] [word] [word] [word].');
-    expect(find.byType(GestureDetector), findsNWidgets(3));
+    expect(find.byType(GestureDetector), findsNWidgets(4));
     final target = tester.widget<Text>(find.text('gato'));
     expect(target.style?.fontWeight, FontWeight.bold);
     expect(

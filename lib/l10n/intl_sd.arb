@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-11 10:56:36.671808",
+    "@@last_modified": "2026-12-12 13:53:59.038800",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2628,5 +2628,6 @@
     "protectedRefusedSetBy": "{refusal} {teacher} پاران مقرر ڪيو ويو.",
     "signedInAs": "{account} جي طور سائن اِن ٿيل",
     "notYou": "اوھين نه آھيو ڇا؟",
-    "userRole": "ڪردار"
+    "userRole": "ڪردار",
+    "showEmojis": "ايموجيز ڏيکاريو"
 }

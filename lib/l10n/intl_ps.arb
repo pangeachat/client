@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-11 10:56:36.293139",
+    "@@last_modified": "2026-12-12 13:53:58.845777",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2628,5 +2628,6 @@
     "protectedRefusedSetBy": "{refusal} د {teacher} لخوا ټاکل شوی.",
     "signedInAs": "د {account} په توګه ننوتل",
     "notYou": "تاسو نه یاست؟",
-    "userRole": "رول"
+    "userRole": "رول",
+    "showEmojis": "ایموجي وښایاست"
 }

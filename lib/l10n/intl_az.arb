@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-11 10:56:32.175083",
+    "@@last_modified": "2026-12-12 13:53:54.128768",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2628,5 +2628,6 @@
     "protectedRefusedSetBy": "{refusal} {teacher} tərəfindən təyin edilib.",
     "signedInAs": "{account} olaraq daxil olundu",
     "notYou": "Siz deyilsiniz?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "showEmojis": "Emojiləri göstər"
 }

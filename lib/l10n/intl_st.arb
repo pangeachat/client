@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-11 10:56:37.099314",
+    "@@last_modified": "2026-12-12 13:53:59.632001",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2628,5 +2628,6 @@
     "protectedRefusedSetBy": "{refusal} E behiloe ke {teacher}.",
     "signedInAs": "U kene ka lebitso la {account}",
     "notYou": "Hase uena?",
-    "userRole": "Karolo"
+    "userRole": "Karolo",
+    "showEmojis": "Bontsha li-emoji"
 }
