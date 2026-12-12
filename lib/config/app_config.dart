@@ -78,6 +78,10 @@ abstract class AppConfig {
   static const double toolbarMinWidth = 350.0;
   static const double toolbarMinHeight = 150.0;
   static const double toolbarMenuHeight = 50.0;
+
+  /// The space between a word card and the message it was opened from, in
+  /// the chat toolbar and wherever else a word card opens (WordCardPlacement).
+  static const double wordCardGap = 4.0;
   static const double readingAssistanceInputBarHeight = 175.0;
   static String errorSubscriptionId = "pangea_subscription_error";
 

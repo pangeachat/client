@@ -292,7 +292,7 @@ class MessageSelectionPositionerState extends State<MessageSelectionPositioner>
     return (widget.overlayController.selectedToken != null
             ? AppConfig.scaledToolbarMaxHeight(context)
             : 40.0) +
-        4.0;
+        AppConfig.wordCardGap;
   }
 
   double get _fullContentHeight {

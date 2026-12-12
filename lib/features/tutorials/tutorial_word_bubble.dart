@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/overlay/overlay.dart';
 import 'package:fluffychat/features/overlay/overlay_display_details.dart';
+import 'package:fluffychat/features/overlay/word_card_placement.dart';
 import 'package:fluffychat/features/tutorials/tutorial_copy.dart';
 import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
@@ -131,8 +132,8 @@ class _TutorialWordBubbleState extends State<TutorialWordBubble>
     _computeIsNew();
   }
 
-  /// Opens above the word where there is room, and flips below where there is
-  /// not — [OverlayUtil.showPositionedCard] decides. Post-frame so the bubble it
+  /// Opens above the bubble where there is room, and below where there is
+  /// not, clear of it ([WordCardPlacement]). Post-frame so the bubble it
   /// anchors to has been laid out.
   void _showWordCard(PangeaTokenText token, String pos, String langCode) {
     if (_cardOpen) return;
@@ -159,6 +160,8 @@ class _TutorialWordBubbleState extends State<TutorialWordBubble>
           addBorder: false,
           maxWidth: AppConfig.toolbarMinWidth,
           maxHeight: AppConfig.scaledToolbarMaxHeight(context),
+          // Above or below the bubble with the chat's gap, never over it.
+          keepMessageClear: true,
           // The tutorial scrim is a BLOCKING overlay, which the registry
           // otherwise refuses to open anything over — the same escape the chat
           // uses to open its toolbar mid-tutorial. Root overlay so the card

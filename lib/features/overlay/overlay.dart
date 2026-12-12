@@ -1,16 +1,19 @@
 import 'dart:developer';
+import 'dart:math';
 import 'dart:ui' as ui show SemanticsHitTestBehavior;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/features/overlay/centered_overlay_widget.dart';
+import 'package:fluffychat/features/overlay/message_card_clearance.dart';
 import 'package:fluffychat/features/overlay/overlay_container.dart';
 import 'package:fluffychat/features/overlay/overlay_display_details.dart';
 import 'package:fluffychat/features/overlay/overlay_keyboard_modal.dart';
 import 'package:fluffychat/features/overlay/overlay_position.dart';
 import 'package:fluffychat/features/overlay/top_overlay_widget.dart';
 import 'package:fluffychat/features/overlay/transparent_backdrop.dart';
+import 'package:fluffychat/features/overlay/word_card_placement.dart';
 import '../../pangea/common/utils/error_handler.dart';
 import '../../widgets/matrix.dart';
 
@@ -108,7 +111,15 @@ class OverlayUtil {
                           .link,
                       showWhenUnlinked: false,
                       offset: offset ?? Offset.zero,
-                      child: positionedChild,
+                      // Inside the follower, outside the pointer and keyboard
+                      // wrappers, so what takes taps is the card as drawn.
+                      child: displayDetails.targetScale == 1.0
+                          ? positionedChild
+                          : Transform.scale(
+                              scale: 1 / displayDetails.targetScale,
+                              alignment: followerAnchor,
+                              child: positionedChild,
+                            ),
                     ),
                   CenteredOverlayDisplayDetails() => CenteredOverlayWidget(
                     child: positionedChild,
@@ -158,6 +169,16 @@ class OverlayUtil {
       if (parentRenderBox == null || targetRenderBox == null) {
         debugPrint("Cannot get renderbox for parent overlay or target");
         return false;
+      }
+
+      if (displayDetails.keepMessageClear && overlayPosition == null) {
+        return _showClearOfMessage(
+          context: context,
+          cardToShow: cardToShow,
+          displayDetails: displayDetails,
+          target: targetRenderBox,
+          parent: parentRenderBox,
+        );
       }
 
       const horizontalPadding = 10.0;
@@ -220,6 +241,110 @@ class OverlayUtil {
       ErrorHandler.logError(e: err, s: stack, data: {});
       return false;
     }
+  }
+
+  /// A word card opened clear of the message its word is in
+  /// ([PositionedOverlayDisplayDetails.keepMessageClear], [WordCardPlacement]).
+  ///
+  /// The card follows its word through a [CompositedTransformFollower], which
+  /// draws it in the word's own coordinates. A word set in a text span is
+  /// drawn scaled by the device text size (the paragraph scales its
+  /// [WidgetSpan] children), so the follower would draw the card scaled a
+  /// second time, on top of the height the card already grows by. The card is
+  /// scaled back by that factor ([TransformOverlayDisplayDetails.targetScale]),
+  /// and every offset is given in the word's units, so the card is drawn at
+  /// its own size where the placement puts it.
+  static bool _showClearOfMessage({
+    required BuildContext context,
+    required Widget cardToShow,
+    required PositionedOverlayDisplayDetails displayDetails,
+    required RenderBox target,
+    required RenderBox parent,
+  }) {
+    const horizontalPadding = 10.0;
+    final toParent = target.getTransformTo(parent);
+    final wordScale = toParent.getMaxScaleOnAxis();
+    Rect rectOf(RenderBox box) => MatrixUtils.transformRect(
+      box.getTransformTo(parent),
+      Offset.zero & box.size,
+    );
+
+    final word = rectOf(target);
+    final message = rectOf(
+      MessageCardClearance.clearanceBox(
+        targetContext: MatrixState.pAnyState
+            .layerLinkAndKey(displayDetails.transformTargetId)
+            .key
+            .currentContext,
+        target: target,
+      ),
+    );
+    final viewport = _cardViewport(context, parent.size);
+    // A card taller than the whole screen (large device text on a short
+    // landscape phone) is held to the screen's height and scrolls.
+    final tooTall = displayDetails.maxHeight > viewport.height;
+    final cardHeight = tooTall ? viewport.height : displayDetails.maxHeight;
+    final placement = WordCardPlacement.resolve(
+      word: word,
+      message: message,
+      viewport: viewport,
+      cardHeight: cardHeight,
+    );
+
+    // No wider than the screen leaves room for, centred on the word, and
+    // moved in from an edge it would cross.
+    final cardWidth = min(
+      displayDetails.maxWidth,
+      parent.size.width - 2 * horizontalPadding,
+    );
+    final left = (word.center.dx - cardWidth / 2).clamp(
+      horizontalPadding,
+      parent.size.width - horizontalPadding - cardWidth,
+    );
+    final dx = left + cardWidth / 2 - word.center.dx;
+
+    final Widget content = displayDetails.addBorder
+        ? Material(
+            borderOnForeground: false,
+            color: Colors.transparent,
+            clipBehavior: Clip.antiAlias,
+            child: OverlayContainer(
+              cardToShow: cardToShow,
+              maxHeight: displayDetails.maxHeight,
+              maxWidth: cardWidth,
+              isScrollable: displayDetails.isScrollable,
+            ),
+          )
+        : cardToShow;
+    final Widget card = ConstrainedBox(
+      constraints: BoxConstraints(maxWidth: cardWidth, maxHeight: cardHeight),
+      child: tooTall ? SingleChildScrollView(child: content) : content,
+    );
+
+    return showOverlay(
+      context: context,
+      child: card,
+      displayDetails: displayDetails.copyWith(
+        offset: Offset(dx, placement.dy) / wordScale,
+        targetAnchor: placement.targetAnchor,
+        followerAnchor: placement.followerAnchor,
+        targetScale: wordScale,
+      ),
+    );
+  }
+
+  /// The part of an overlay of [size] a word card may be drawn in: all of it
+  /// but the system's safe-area padding and the on-screen keyboard, the room
+  /// the chat toolbar's card has.
+  static Rect _cardViewport(BuildContext context, Size size) {
+    final padding = MediaQuery.paddingOf(context);
+    final keyboard = MediaQuery.viewInsetsOf(context).bottom;
+    return Rect.fromLTRB(
+      0,
+      padding.top,
+      size.width,
+      size.height - max(padding.bottom, keyboard),
+    );
   }
 
   static RenderBox? overlayRenderBox(BuildContext context) {
