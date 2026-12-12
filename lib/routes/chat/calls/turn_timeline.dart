@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/features/overlay/message_card_clearance.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/calls/transcript_tokens.dart';
 import 'package:fluffychat/widgets/avatar.dart';
@@ -1023,71 +1024,75 @@ class _Turn extends StatelessWidget {
       bottomRight: roundedCorner,
     );
 
-    final bubble = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: bubbleColor,
-        borderRadius: radius,
-        // A single accent-coloured side (the rest default to `BorderSide.
-        // none`) combined with a `borderRadius` hits `BoxBorder`'s "visible
-        // colours are uniform" fast path rather than the assertion that
-        // guards a genuinely multi-coloured border ("A borderRadius can only
-        // be given for borders with uniform colours") -- verified against
-        // the framework source, since the two look identical until painted.
-        // `BorderDirectional`, not `Border`, so the accent lands on the
-        // reader's leading edge under RTL too.
-        border: isActive
-            ? BorderDirectional(
-                start: BorderSide(color: scheme.primary, width: 3),
-              )
-            : null,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (showHeader) ...[
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.baseline,
-              textBaseline: TextBaseline.alphabetic,
-              children: [
-                // The peer is named; you are not. A chat does not label your
-                // own messages with your name and neither does this, but the
-                // TIME is on every opening turn either way -- it is the one
-                // thing a transcript is for.
-                if (!turn.isMe) ...[
-                  Text(
-                    label,
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: textColor,
+    // A word card opened from the transcript keeps clear of the whole bubble,
+    // speaker line and stamp included, not only the text the word is in.
+    final bubble = MessageCardClearance(
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: bubbleColor,
+          borderRadius: radius,
+          // A single accent-coloured side (the rest default to `BorderSide.
+          // none`) combined with a `borderRadius` hits `BoxBorder`'s "visible
+          // colours are uniform" fast path rather than the assertion that
+          // guards a genuinely multi-coloured border ("A borderRadius can only
+          // be given for borders with uniform colours") -- verified against
+          // the framework source, since the two look identical until painted.
+          // `BorderDirectional`, not `Border`, so the accent lands on the
+          // reader's leading edge under RTL too.
+          border: isActive
+              ? BorderDirectional(
+                  start: BorderSide(color: scheme.primary, width: 3),
+                )
+              : null,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (showHeader) ...[
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  // The peer is named; you are not. A chat does not label your
+                  // own messages with your name and neither does this, but the
+                  // TIME is on every opening turn either way -- it is the one
+                  // thing a transcript is for.
+                  if (!turn.isMe) ...[
+                    Text(
+                      label,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: textColor,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
+                    const SizedBox(width: 8),
+                  ],
+                  // Nothing at all for a turn whose device never said how exact
+                  // its times are, and "by 0:45" when only its chunk bounds it.
+                  // The bubble and the side still say whose words these are, so
+                  // a turn without a stamp still reads as theirs; only the claim
+                  // we cannot support is left off.
+                  if (_stampFor(turn) case final stamp?)
+                    _buildStamp(
+                      stamp,
+                      theme.textTheme.bodySmall?.copyWith(
+                        color: textColor.withAlpha(178),
+                      ),
+                    ),
                 ],
-                // Nothing at all for a turn whose device never said how exact
-                // its times are, and "by 0:45" when only its chunk bounds it.
-                // The bubble and the side still say whose words these are, so
-                // a turn without a stamp still reads as theirs; only the claim
-                // we cannot support is left off.
-                if (_stampFor(turn) case final stamp?)
-                  _buildStamp(
-                    stamp,
-                    theme.textTheme.bodySmall?.copyWith(
-                      color: textColor.withAlpha(178),
-                    ),
-                  ),
-              ],
+              ),
+              const SizedBox(height: 4),
+            ],
+            TranscriptTokens(
+              text: turn.text,
+              langCode: turn.langCode,
+              style: theme.textTheme.bodyMedium?.copyWith(color: textColor),
             ),
-            const SizedBox(height: 4),
           ],
-          TranscriptTokens(
-            text: turn.text,
-            langCode: turn.langCode,
-            style: theme.textTheme.bodyMedium?.copyWith(color: textColor),
-          ),
-        ],
+        ),
       ),
     );
 
