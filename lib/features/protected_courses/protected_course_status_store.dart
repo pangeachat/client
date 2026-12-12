@@ -25,6 +25,11 @@ class ProtectedCourseStatusStore extends ChangeNotifier {
   /// back for them.
   bool? isManaged(String? userId) => statusOf(userId)?.managedBy.isNotEmpty;
 
+  /// Whether the add-course actions are hidden for [userId], as last read:
+  /// they show until a read has come back for them.
+  bool hidesAddCourse(String? userId) =>
+      statusOf(userId)?.hidesAddCourse ?? false;
+
   /// Reads `/mine` for [client]'s account. A refresh asked for while one is
   /// out runs once more after it, so the last read reflects the last change.
   Future<ProtectedCourseStatus> refresh(Client client) {
