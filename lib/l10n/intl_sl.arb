@@ -1784,7 +1784,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-09 14:46:50.829804",
+    "@@last_modified": "2026-12-11 10:56:36.871222",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11014,5 +11014,22 @@
     "subscriptionFullPriceFrom": "Polna cena ({price}) od {date}",
     "subscriptionFullPriceFromDate": "Polna cena od {date}",
     "addACard": "Dodaj kartico",
-    "fullPriceStruck": "Polna cena {price}"
+    "fullPriceStruck": "Polna cena {price}",
+    "goals": "Cilji",
+    "activityQuestions": "Vprašanja",
+    "goalXpEach": "+{xp} XP vsak",
+    "jumpToActivityMedia": "Skoči na fotografijo ali video",
+    "allGoalsCompletedHint": "Vsi cilji so doseženi. Kliknite tukaj, ko končate s klepetom.",
+    "allGoalsCompletedHintTouch": "Vsi cilji so doseženi. Dotaknite se tukaj, ko končate s klepetom.",
+    "allQuestionsAnsweredHint": "Vsa vprašanja so odgovorjena. Kliknite tukaj, ko končate s klepetom.",
+    "allQuestionsAnsweredHintTouch": "Vsa vprašanja so odgovorjena. Dotaknite se tukaj, ko končate s klepetom.",
+    "coursePlanNotChanged": "Načrt tečaja ni bil spremenjen. Preverite povezavo in poskusite znova.",
+    "courseCanDoListNotSaved": "Vaš tečaj je bil ustvarjen, vendar njegov seznam {canDo} ni bil shranjen. Preverite povezavo in poskusite znova.",
+    "coursePlanSavedCanDoListNotSaved": "Načrt tečaja je bil shranjen, vendar seznam »{canDo}« ni bil. Preverite povezavo in poskusite znova.",
+    "protectedRefusedSetBy": "{refusal} Nastavil {teacher}.",
+    "signedInAs": "Prijavljen kot {account}",
+    "notYou": "Niste vi?",
+    "userRole": "Vloga",
+    "moderationRefusedName": "Samodejni filter ne dovoljuje tega imena. Izberite drugo ime. Če menite, da gre za napako, povejte svojemu učitelju.",
+    "moderationRefusedUsername": "Samodejni filter ne dovoljuje tega uporabniškega imena. Izberite drugo uporabniško ime. Če menite, da gre za napako, povejte svojemu učitelju."
 }

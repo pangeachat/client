@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-09 14:46:46.127084",
+    "@@last_modified": "2026-12-11 10:56:34.588611",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2613,5 +2613,22 @@
     "subscriptionFullPriceFrom": "{date} бастап толық бағасы ({price})",
     "subscriptionFullPriceFromDate": "{date} бастап толық бағасы",
     "addACard": "Карта қосу",
-    "fullPriceStruck": "Толық бағасы {price}"
+    "fullPriceStruck": "Толық бағасы {price}",
+    "goals": "Мақсаттар",
+    "activityQuestions": "Сұрақтар",
+    "goalXpEach": "Әрқайсысы +{xp} XP",
+    "jumpToActivityMedia": "Фото немесе бейнеге өту",
+    "allGoalsCompletedHint": "Барлық мақсаттар орындалды. Сөйлесуді аяқтаған кезде осы жерді басыңыз.",
+    "allGoalsCompletedHintTouch": "Барлық мақсаттар орындалды. Сөйлесуді аяқтаған кезде осы жерді түртіңіз.",
+    "allQuestionsAnsweredHint": "Барлық сұрақтарға жауап берілді. Сөйлесуді аяқтаған кезде осы жерді басыңыз.",
+    "allQuestionsAnsweredHintTouch": "Барлық сұрақтарға жауап берілді. Сөйлесуді аяқтаған кезде осы жерді түртіңіз.",
+    "coursePlanNotChanged": "Курс жоспары өзгертілмеді. Байланысыңызды тексеріп, қайталап көріңіз.",
+    "courseCanDoListNotSaved": "Курсыңыз жасалды, бірақ оның {canDo} тізімі сақталмады. Байланысыңызды тексеріп, қайталап көріңіз.",
+    "coursePlanSavedCanDoListNotSaved": "Курс жоспары сақталды, бірақ оның {canDo} тізімі сақталмады. Байланысыңызды тексеріп, қайталап көріңіз.",
+    "protectedRefusedSetBy": "{refusal} {teacher} орнатқан.",
+    "signedInAs": "{account} ретінде кірдіңіз",
+    "notYou": "Сіз емессіз бе?",
+    "userRole": "Рөл",
+    "moderationRefusedName": "Автоматты сүзгі бұл атауға рұқсат бермейді. Басқа атауды таңдаңыз. Егер қате деп ойласаңыз, мұғаліміңізге хабарлаңыз.",
+    "moderationRefusedUsername": "Автоматты сүзгі бұл пайдаланушы атына рұқсат бермейді. Басқа пайдаланушы атын таңдаңыз. Егер қате деп ойласаңыз, мұғаліміңізге хабарлаңыз."
 }

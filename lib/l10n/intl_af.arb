@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-09 14:46:40.776671",
+    "@@last_modified": "2026-12-11 10:56:32.406450",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2613,5 +2613,22 @@
     "subscriptionFullPriceFrom": "Volle prys ({price}) vanaf {date}",
     "subscriptionFullPriceFromDate": "Volle prys vanaf {date}",
     "addACard": "Voeg 'n kaart by",
-    "fullPriceStruck": "Volle prys {price}"
+    "fullPriceStruck": "Volle prys {price}",
+    "goals": "Doelwitte",
+    "activityQuestions": "Vrae",
+    "goalXpEach": "+{xp} XP elk",
+    "jumpToActivityMedia": "Gaan na die foto of video",
+    "allGoalsCompletedHint": "Alle doelwitte voltooi. Klik hier wanneer jy klaar geklets het.",
+    "allGoalsCompletedHintTouch": "Alle doelwitte voltooi. Tik hier wanneer jy klaar geklets het.",
+    "allQuestionsAnsweredHint": "Alle vrae beantwoord. Klik hier wanneer jy klaar geklets het.",
+    "allQuestionsAnsweredHintTouch": "Alle vrae beantwoord. Tik hier wanneer jy klaar geklets het.",
+    "coursePlanNotChanged": "Die kursusplan is nie verander nie. Kontroleer jou verbinding en probeer weer.",
+    "courseCanDoListNotSaved": "Jou kursus is geskep, maar die {canDo}-lys is nie gestoor nie. Gaan jou verbinding na en probeer weer.",
+    "coursePlanSavedCanDoListNotSaved": "Die kursusplan is gestoor, maar die {canDo}-lys is nie. Kontroleer jou verbinding en probeer weer.",
+    "protectedRefusedSetBy": "{refusal} Gestel deur {teacher}.",
+    "signedInAs": "Aangemeld as {account}",
+    "notYou": "Nie jy nie?",
+    "userRole": "Rol",
+    "moderationRefusedName": "’n Outomatiese filter laat nie hierdie naam toe nie. Kies asseblief ’n ander naam. As jy dink dit is ’n fout, sê vir jou onderwyser.",
+    "moderationRefusedUsername": "’n Outomatiese filter laat nie hierdie gebruikersnaam toe nie. Kies asseblief ’n ander gebruikersnaam. As jy dink dit is ’n fout, sê vir jou onderwyser."
 }

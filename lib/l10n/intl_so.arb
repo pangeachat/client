@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-09 14:46:51.173983",
+    "@@last_modified": "2026-12-11 10:56:37.146574",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2613,5 +2613,22 @@
     "subscriptionFullPriceFrom": "Qiimo buuxa ({price}) laga bilaabo {date}",
     "subscriptionFullPriceFromDate": "Qiimo buuxa laga bilaabo {date}",
     "addACard": "Ku dar kaar",
-    "fullPriceStruck": "Qiimo buuxa {price}"
+    "fullPriceStruck": "Qiimo buuxa {price}",
+    "goals": "Hadafyo",
+    "activityQuestions": "Su'aalo",
+    "goalXpEach": "+{xp} XP midkiiba",
+    "jumpToActivityMedia": "U bood sawirka ama fiidyowga",
+    "allGoalsCompletedHint": "Dhammaan hadafyadii waa la dhammaystiray. Halkan guji marka aad sheekaysiga dhammayso.",
+    "allGoalsCompletedHintTouch": "Dhammaan hadafyadii waa la dhammaystiray. Halkan taabo marka aad sheekaysiga dhammayso.",
+    "allQuestionsAnsweredHint": "Dhammaan su'aalihii waa la jawaabay. Halkan guji marka aad sheekaysiga dhammayso.",
+    "allQuestionsAnsweredHintTouch": "Dhammaan su'aalihii waa la jawaabay. Halkan taabo marka aad sheekaysiga dhammayso.",
+    "coursePlanNotChanged": "Qorshaha koorsada lama bedelin. Hubi isku xirkaaga oo mar kale isku day.",
+    "courseCanDoListNotSaved": "Koorsadaada waa la sameeyay, laakiin liiska {canDo} lama kaydin. Hubi isku xirkaaga oo mar kale isku day.",
+    "coursePlanSavedCanDoListNotSaved": "Qorshaha koorsada waa la keydiyay, laakiin liiska {canDo} ma ahayn. Hubi isku xirkaaga oo isku day mar kale.",
+    "protectedRefusedSetBy": "{refusal} Waxaa dejiyay {teacher}.",
+    "signedInAs": "Waxaa lagu soo galay {account}",
+    "notYou": "Ma adiga maaha?",
+    "userRole": "Doorka",
+    "moderationRefusedName": "Shaandhayn otomaatig ah ayaa diiday magacan. Fadlan dooro magac kale. Haddii aad u malaynayso in tani tahay qalad, u sheeg macallinkaaga.",
+    "moderationRefusedUsername": "Shaandhayn otomaatig ah ayaa diiday magacan isticmaalaha. Fadlan dooro magac isticmaale kale. Haddii aad u malaynayso in tani tahay qalad, u sheeg macallinkaaga."
 }

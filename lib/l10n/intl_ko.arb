@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 14:46:46.274481",
+    "@@last_modified": "2026-12-11 10:56:34.866263",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10265,5 +10265,22 @@
     "subscriptionFullPriceFrom": "{date}부터 정가({price})",
     "subscriptionFullPriceFromDate": "{date}부터 정가",
     "addACard": "카드 추가",
-    "fullPriceStruck": "정가 {price}"
+    "fullPriceStruck": "정가 {price}",
+    "goals": "목표",
+    "activityQuestions": "질문",
+    "goalXpEach": "각 +{xp} XP",
+    "jumpToActivityMedia": "사진 또는 동영상으로 이동",
+    "allGoalsCompletedHint": "모든 목표 달성. 채팅이 끝나면 여기를 클릭하세요.",
+    "allGoalsCompletedHintTouch": "모든 목표 달성. 채팅이 끝나면 여기를 탭하세요.",
+    "allQuestionsAnsweredHint": "모든 질문에 답변했습니다. 채팅이 끝나면 여기를 클릭하세요.",
+    "allQuestionsAnsweredHintTouch": "모든 질문에 답변했습니다. 채팅이 끝나면 여기를 탭하세요.",
+    "coursePlanNotChanged": "코스 계획이 변경되지 않았습니다. 연결 상태를 확인하고 다시 시도해 주세요.",
+    "courseCanDoListNotSaved": "코스가 생성되었지만, {canDo} 목록이 저장되지 않았습니다. 연결 상태를 확인하고 다시 시도하세요.",
+    "coursePlanSavedCanDoListNotSaved": "수강 계획은 저장되었지만, {canDo} 목록은 저장되지 않았습니다. 연결 상태를 확인하고 다시 시도해 주세요.",
+    "protectedRefusedSetBy": "{refusal} {teacher}님이 설정했습니다.",
+    "signedInAs": "{account}으로 로그인됨",
+    "notYou": "본인이 아니신가요?",
+    "userRole": "역할",
+    "moderationRefusedName": "자동 필터에서 이 이름을 허용하지 않습니다. 다른 이름을 선택해 주세요. 오류라고 생각하시면 선생님께 말씀해 주세요.",
+    "moderationRefusedUsername": "자동 필터에서 이 사용자 이름을 허용하지 않습니다. 다른 사용자 이름을 선택해 주세요. 오류라고 생각하시면 선생님께 말씀해 주세요."
 }

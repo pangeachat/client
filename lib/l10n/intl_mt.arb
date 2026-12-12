@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-09 14:46:48.306764",
+    "@@last_modified": "2026-12-11 10:56:35.781572",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2613,5 +2613,22 @@
     "subscriptionFullPriceFrom": "Prezz sħiħ ({price}) minn {date}",
     "subscriptionFullPriceFromDate": "Prezz sħiħ minn {date}",
     "addACard": "Żid karta",
-    "fullPriceStruck": "Prezz sħiħ {price}"
+    "fullPriceStruck": "Prezz sħiħ {price}",
+    "goals": "Għanijiet",
+    "activityQuestions": "Mistoqsijiet",
+    "goalXpEach": "+{xp} XP kull wieħed",
+    "jumpToActivityMedia": "Aqbeż għar-ritratt jew vidjo",
+    "allGoalsCompletedHint": "L-għanijiet kollha tlestew. Ikklikkja hawn meta tispiċċa tiċċettja.",
+    "allGoalsCompletedHintTouch": "L-għanijiet kollha tlestew. Taptap hawn meta tispiċċa tiċċettja.",
+    "allQuestionsAnsweredHint": "Il-mistoqsijiet kollha mwieġba. Ikklikkja hawn meta tispiċċa tiċċettja.",
+    "allQuestionsAnsweredHintTouch": "Il-mistoqsijiet kollha mwieġba. Taptap hawn meta tispiċċa tiċċettja.",
+    "coursePlanNotChanged": "Il-pjan tal-kors ma nbidilx. Iċċekkja l-konnessjoni tiegħek u erġa' pprova.",
+    "courseCanDoListNotSaved": "Il-kors tiegħek inħoloq, iżda l-lista {canDo} tiegħu ma ġietx salvata. Iċċekkja l-konnessjoni tiegħek u erġa' pprova.",
+    "coursePlanSavedCanDoListNotSaved": "Il-pjan tal-kors ġie ssejvjat, iżda l-lista {canDo} tiegħu le. Iċċekkja l-konnessjoni tiegħek u erġa' pprova.",
+    "protectedRefusedSetBy": "{refusal} Issettjat minn {teacher}.",
+    "signedInAs": "Illoggjat bħala {account}",
+    "notYou": "Mhux int?",
+    "userRole": "Rwol",
+    "moderationRefusedName": "Filtru awtomatiku ma jippermettix dan l-isem. Jekk jogħġbok agħżel isem ieħor. Jekk taħseb li dan huwa żball, għid lill-għalliem tiegħek.",
+    "moderationRefusedUsername": "Filtru awtomatiku ma jippermettix dan l-isem tal-utent. Jekk jogħġbok agħżel isem tal-utent ieħor. Jekk taħseb li dan huwa żball, għid lill-għalliem tiegħek."
 }

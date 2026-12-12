@@ -336,20 +336,17 @@ extension ActivitySummaryRoomExtension on Room {
   /// True once the whole activity has finished and a card is in the room.
   /// The cards carry the learners' goals from then on, so the goal header
   /// steps aside (#8289). Until then the header stays, with its end-for-all.
-  /// Whether the activity's goal header floats over the top of this chat: the
+  /// Whether the activity's goal header shows in this chat's app bar: the
   /// learner has goals and the summary has not taken the header's place.
-  /// Content under it starts below it (`GoalHeaderConstants.contentClearance`).
-  bool get showsFloatingGoalHeader =>
+  bool get showsGoalHeader =>
       ownRole?.allGoals.isNotEmpty == true && !hasGeneratedActivitySummary;
 
-  /// Whether this session's screen docks a minimized call under its goals
-  /// header: a session played by call whose header (ActivityStatsMenu, with
-  /// its slot for the call) is on screen. The one decision both the call
-  /// hosts and the header read, so they never disagree.
+  /// Whether this session's screen docks a minimized call under its goal
+  /// header: a session played by call whose header is on screen. The one
+  /// decision both the call hosts and the docked tile read, so they never
+  /// disagree.
   bool get docksCallUnderGoals =>
-      showsFloatingGoalHeader &&
-      showActivityChatUI &&
-      playLevel == PlayLevel.hard;
+      showsGoalHeader && showActivityChatUI && playLevel == PlayLevel.hard;
 
   bool get hasGeneratedActivitySummary {
     if (!isActivityFinished) return false;

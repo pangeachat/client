@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-09 14:46:48.483428",
+    "@@last_modified": "2026-12-11 10:56:35.671464",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2613,5 +2613,22 @@
     "subscriptionFullPriceFrom": "{date} tagi pumba dam ( {price} )",
     "subscriptionFullPriceFromDate": "{date} tagi pumba dam",
     "addACard": "Card amata hapu",
-    "fullPriceStruck": "Pumba dam {price}"
+    "fullPriceStruck": "Pumba dam {price}",
+    "goals": "ꯂꯛꯁꯛꯁꯤꯡ",
+    "activityQuestions": "ꯀꯔꯤ ꯀꯔꯤ ꯍꯥꯡꯒꯗꯒꯦ",
+    "goalXpEach": "+{xp} XP ꯑꯃꯃꯗ",
+    "jumpToActivityMedia": "ꯐꯣꯇꯣ ꯅꯠꯠꯔꯒꯥ ꯕꯤꯗꯤꯑꯣꯗ ꯆꯠꯇꯨꯅ ꯌꯦꯡꯎ",
+    "allGoalsCompletedHint": "ꯂꯛꯁꯛ ꯈꯨꯗꯤꯡꯃꯛ ꯃꯄꯨꯡ ꯐꯥꯔꯦ꯫ ꯅꯈꯣꯌꯅ ꯋꯥꯔꯤ ꯁꯥꯕ ꯂꯣꯏꯔꯕꯗ ꯃꯈꯥꯗ ꯄꯤꯔꯤꯕꯁꯤ ꯀ꯭ꯂꯤꯛ ꯇꯧꯕꯤꯌꯨ",
+    "allGoalsCompletedHintTouch": "ꯂꯛꯁꯛ ꯈꯨꯗꯤꯡꯃꯛ ꯃꯄꯨꯡ ꯐꯥꯔꯦ꯫ ꯅꯈꯣꯌꯅ ꯋꯥꯔꯤ ꯁꯥꯕ ꯂꯣꯏꯔꯕꯗ ꯃꯈꯥꯗ ꯄꯤꯔꯤꯕꯁꯤ ꯇꯦꯞ ꯇꯧꯕꯤꯌꯨ",
+    "allQuestionsAnsweredHint": "ꯍꯪꯂꯤꯕ ꯋꯥꯍꯪ ꯈꯨꯗꯤꯡꯃꯛꯀꯤ ꯈꯨꯃꯟ ꯄꯤꯔꯦ꯫ ꯅꯈꯣꯌꯅ ꯋꯥꯔꯤ ꯁꯥꯕ ꯂꯣꯏꯔꯕꯗ ꯃꯈꯥꯗ ꯄꯤꯔꯤꯕꯁꯤ ꯀ꯭ꯂꯤꯛ ꯇꯧꯕꯤꯌꯨ",
+    "allQuestionsAnsweredHintTouch": "ꯍꯪꯂꯤꯕ ꯋꯥꯍꯪ ꯈꯨꯗꯤꯡꯃꯛꯀꯤ ꯈꯨꯃꯟ ꯄꯤꯔꯦ꯫ ꯅꯈꯣꯌꯅ ꯋꯥꯔꯤ ꯁꯥꯕ ꯂꯣꯏꯔꯕꯗ ꯃꯈꯥꯗ ꯄꯤꯔꯤꯕꯁꯤ ꯇꯦꯞ ꯇꯧꯕꯤꯌꯨ",
+    "coursePlanNotChanged": "Course plan ꯗꯨ ꯍꯣꯡꯗꯦ. ꯅꯍꯥꯛꯀꯤ connection ꯗꯨ ꯌꯦꯡꯎ ꯑꯃꯁꯨꯡ ꯑꯃꯨꯛ ꯍꯟꯅ ꯊꯤꯡꯖꯤꯟꯕꯤꯌꯨ.",
+    "courseCanDoListNotSaved": "ꯑꯩꯈꯣꯏꯅꯥ ꯅꯍꯥꯛꯀꯤ course ꯇꯣ ꯁꯦꯝꯈ꯭ꯔꯦ, ꯑꯗꯨꯕꯨ ꯃꯗꯨꯒꯤ {canDo} list ꯇꯣ save ꯇꯧꯗ꯭ꯔꯦ. ꯅꯍꯥꯛꯀꯤ connection ꯇꯣ check ꯇꯧꯕꯤꯌꯨ ꯑꯃꯁꯨꯡ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯇꯧꯕꯤꯌꯨ.",
+    "coursePlanSavedCanDoListNotSaved": "কোর্স প্লান সেভ তৌখ্রে, অদুবু মহাক্কী {canDo} লিষ্ট সেভ তৌদ্রে। নখোঙগী কানেক্সন চেক তৌদুনা অমুক্কা হন্না ট্রাই তৌবীয়ু।",
+    "protectedRefusedSetBy": "{refusal} {teacher} ना थम्बा।",
+    "signedInAs": "{account} oina sign in toukhre",
+    "notYou": "Nang natte?",
+    "userRole": "ꯔꯣꯜ",
+    "moderationRefusedName": "ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯐꯤꯜꯇꯔ ꯑꯃꯅꯥ ꯃꯤꯡ ꯑꯁꯤ ꯌꯥꯕꯥ ꯄꯤꯗꯦ꯫ ꯈꯨꯟꯅꯥ ꯃꯤꯡ ꯑꯃꯥ ꯈꯟꯕꯤꯌꯨ꯫ ꯅꯍꯥꯛꯅꯥ ꯑꯁꯤ ꯁꯤꯡꯅꯕꯥ ꯑꯃꯥ ꯅꯤ ꯍꯥꯌꯅꯥ ꯈꯟꯔꯕꯗꯤ, ꯅꯍꯥꯛꯀꯤ ꯑꯣꯖꯥꯗꯥ ꯍꯥꯌꯕꯤꯌꯨ꯫",
+    "moderationRefusedUsername": "ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯐꯤꯜꯇꯔ ꯑꯃꯅꯥ ꯌꯨꯖꯔꯅꯦꯝ ꯑꯁꯤ ꯌꯥꯕꯥ ꯄꯤꯗꯦ꯫ ꯈꯨꯟꯅꯥ ꯌꯨꯖꯔꯅꯦꯝ ꯑꯃꯥ ꯈꯟꯕꯤꯌꯨ꯫ ꯅꯍꯥꯛꯅꯥ ꯑꯁꯤ ꯁꯤꯡꯅꯕꯥ ꯑꯃꯥ ꯅꯤ ꯍꯥꯌꯅꯥ ꯈꯟꯔꯕꯗꯤ, ꯅꯍꯥꯛꯀꯤ ꯑꯣꯖꯥꯗꯥ ꯍꯥꯌꯕꯤꯌꯨ꯫"
 }

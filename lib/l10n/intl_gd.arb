@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-09 14:46:43.246396",
+    "@@last_modified": "2026-12-11 10:56:33.456632",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2613,5 +2613,22 @@
     "subscriptionFullPriceFrom": "Làn phrìs ({price}) bho {date}",
     "subscriptionFullPriceFromDate": "Làn phrìs bho {date}",
     "addACard": "Cuir cairt ris",
-    "fullPriceStruck": "Làn phrìs {price}"
+    "fullPriceStruck": "Làn phrìs {price}",
+    "goals": "Amasan",
+    "activityQuestions": "Ceistean",
+    "goalXpEach": "+{xp} XP gach fear",
+    "jumpToActivityMedia": "Leum chun an deilbh no a’ bhidio",
+    "allGoalsCompletedHint": "Na h-amasan uile deiseil. Briog an-seo nuair a bhios tu deiseil a’ còmhradh.",
+    "allGoalsCompletedHintTouch": "Na h-amasan uile deiseil. Tap an-seo nuair a bhios tu deiseil a’ còmhradh.",
+    "allQuestionsAnsweredHint": "Na ceistean uile freagairte. Briog an-seo nuair a bhios tu deiseil a’ còmhradh.",
+    "allQuestionsAnsweredHintTouch": "Na ceistean uile freagairte. Tap an-seo nuair a bhios tu deiseil a’ còmhradh.",
+    "coursePlanNotChanged": "Cha deach am plana cùrsa atharrachadh. Thoir sùil air a’ cheangal agad agus feuch ris a-rithist.",
+    "courseCanDoListNotSaved": "Chaidh an cùrsa agad a chruthachadh, ach cha deach an liosta {canDo} a shàbhaladh. Thoir sùil air a’ cheangal agad agus feuch ris a-rithist.",
+    "coursePlanSavedCanDoListNotSaved": "Chaidh am plana-cùrsa a shàbhaladh, ach cha deach an liosta {canDo} aige. Thoir sùil air a’ cheangal agad agus feuch ris a-rithist.",
+    "protectedRefusedSetBy": "{refusal} Suidhichte le {teacher}.",
+    "signedInAs": "Clàraichte a-steach mar {account}",
+    "notYou": "Chan e thusa?",
+    "userRole": "Dreuchd",
+    "moderationRefusedName": "Chan eil sìoltachan fèin-obrachail a' ceadachadh an ainm seo. Tagh ainm eile, mas e do thoil e. Ma tha thu a' smaoineachadh gur e mearachd a tha seo, innis don tidsear agad.",
+    "moderationRefusedUsername": "Chan eil sìoltachan fèin-obrachail a' ceadachadh an ainm-cleachdaiche seo. Tagh ainm-cleachdaiche eile, mas e do thoil e. Ma tha thu a' smaoineachadh gur e mearachd a tha seo, innis don tidsear agad."
 }

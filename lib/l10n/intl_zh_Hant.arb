@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 14:46:53.119980",
+    "@@last_modified": "2026-12-11 10:56:38.249493",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10178,5 +10178,22 @@
     "subscriptionFullPriceFrom": "從 {date} 起恢復原價 ({price})",
     "subscriptionFullPriceFromDate": "從 {date} 起恢復原價",
     "addACard": "新增信用卡",
-    "fullPriceStruck": "原價 {price}"
+    "fullPriceStruck": "原價 {price}",
+    "goals": "目標",
+    "activityQuestions": "問題",
+    "goalXpEach": "各 +{xp} 經驗值",
+    "jumpToActivityMedia": "跳至相片或影片",
+    "allGoalsCompletedHint": "所有目標已完成。聊天結束後請點擊這裡。",
+    "allGoalsCompletedHintTouch": "所有目標已完成。聊天結束後請點擊這裡。",
+    "allQuestionsAnsweredHint": "所有問題已回答。聊天結束後請點擊這裡。",
+    "allQuestionsAnsweredHintTouch": "所有問題已回答。聊天結束後請點擊這裡。",
+    "coursePlanNotChanged": "課程計畫未變更。請檢查您的連線並再試一次。",
+    "courseCanDoListNotSaved": "您的課程已建立，但其{canDo}清單未儲存。請檢查您的連線並再試一次。",
+    "coursePlanSavedCanDoListNotSaved": "課程計畫已儲存，但其 {canDo} 清單未儲存。請檢查您的連線並重試。",
+    "protectedRefusedSetBy": "{refusal} 由 {teacher} 設定。",
+    "signedInAs": "以 {account} 身份登入",
+    "notYou": "不是你嗎？",
+    "userRole": "角色",
+    "moderationRefusedName": "自動篩選器不允許使用此名稱。請選擇其他名稱。如果您認為這是錯誤，請告知您的老師。",
+    "moderationRefusedUsername": "自動篩選器不允許使用此使用者名稱。請選擇其他使用者名稱。如果您認為這是錯誤，請告知您的老師。"
 }

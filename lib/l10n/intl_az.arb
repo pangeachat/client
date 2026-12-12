@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-09 14:46:41.065757",
+    "@@last_modified": "2026-12-11 10:56:32.175083",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2613,5 +2613,22 @@
     "subscriptionFullPriceFrom": "{date} tarixindən etibarən tam qiymət ({price})",
     "subscriptionFullPriceFromDate": "{date} tarixindən etibarən tam qiymət",
     "addACard": "Kart əlavə edin",
-    "fullPriceStruck": "Tam qiymət {price}"
+    "fullPriceStruck": "Tam qiymət {price}",
+    "goals": "Məqsədlər",
+    "activityQuestions": "Suallar",
+    "goalXpEach": "Hər biri +{xp} XP",
+    "jumpToActivityMedia": "Şəkilə və ya videoya keçin",
+    "allGoalsCompletedHint": "Bütün məqsədlər tamamlandı. Sohbeti bitirdikdə buraya klikləyin.",
+    "allGoalsCompletedHintTouch": "Bütün məqsədlər tamamlandı. Sohbeti bitirdikdə buraya toxunun.",
+    "allQuestionsAnsweredHint": "Bütün suallar cavablandırıldı. Sohbeti bitirdikdə buraya klikləyin.",
+    "allQuestionsAnsweredHintTouch": "Bütün suallar cavablandırıldı. Sohbeti bitirdikdə buraya toxunun.",
+    "coursePlanNotChanged": "Kurs planı dəyişdirilmədi. Bağlantınızı yoxlayın və yenidən cəhd edin.",
+    "courseCanDoListNotSaved": "Kursunuz yaradıldı, lakin {canDo} siyahısı yadda saxlanılmadı. Bağlantınızı yoxlayın və yenidən cəhd edin.",
+    "coursePlanSavedCanDoListNotSaved": "Kurs planı yadda saxlanıldı, lakin onun {canDo} siyahısı yadda saxlanılmadı. Bağlantınızı yoxlayın və yenidən cəhd edin.",
+    "protectedRefusedSetBy": "{refusal} {teacher} tərəfindən təyin edilib.",
+    "signedInAs": "{account} olaraq daxil olundu",
+    "notYou": "Siz deyilsiniz?",
+    "userRole": "Rol",
+    "moderationRefusedName": "Avtomatik filtr bu ada icazə vermir. Zəhmət olmasa başqa ad seçin. Bunun səhv olduğunu düşünürsünüzsə, müəlliminizə bildirin.",
+    "moderationRefusedUsername": "Avtomatik filtr bu istifadəçi adına icazə vermir. Zəhmət olmasa başqa istifadəçi adı seçin. Bunun səhv olduğunu düşünürsünüzsə, müəlliminizə bildirin."
 }

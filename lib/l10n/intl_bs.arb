@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-09 14:46:41.020941",
+    "@@last_modified": "2026-12-11 10:56:32.119682",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2613,5 +2613,22 @@
     "subscriptionFullPriceFrom": "Puna cijena ({price}) od {date}",
     "subscriptionFullPriceFromDate": "Puna cijena od {date}",
     "addACard": "Dodajte karticu",
-    "fullPriceStruck": "Puna cijena {price}"
+    "fullPriceStruck": "Puna cijena {price}",
+    "goals": "Ciljevi",
+    "activityQuestions": "Pitanja",
+    "goalXpEach": "+{xp} XP svaki",
+    "jumpToActivityMedia": "Skoči na fotografiju ili video",
+    "allGoalsCompletedHint": "Svi ciljevi ispunjeni. Kliknite ovdje kada završite s razgovorom.",
+    "allGoalsCompletedHintTouch": "Svi ciljevi ispunjeni. Dodirnite ovdje kada završite s razgovorom.",
+    "allQuestionsAnsweredHint": "Sva pitanja odgovorena. Kliknite ovdje kada završite s razgovorom.",
+    "allQuestionsAnsweredHintTouch": "Sva pitanja odgovorena. Dodirnite ovdje kada završite s razgovorom.",
+    "coursePlanNotChanged": "Plan kursa nije promijenjen. Provjerite svoju vezu i pokušajte ponovo.",
+    "courseCanDoListNotSaved": "Vaš kurs je kreiran, ali njegova lista {canDo} nije sačuvana. Provjerite vezu i pokušajte ponovo.",
+    "coursePlanSavedCanDoListNotSaved": "Plan kursa je sačuvan, ali njegova lista {canDo} nije. Provjerite vezu i pokušajte ponovo.",
+    "protectedRefusedSetBy": "{refusal} Postavio/la {teacher}.",
+    "signedInAs": "Prijavljeni ste kao {account}",
+    "notYou": "Niste vi?",
+    "userRole": "Uloga",
+    "moderationRefusedName": "Automatski filter ne dozvoljava ovo ime. Molimo odaberite drugo ime. Ako mislite da je ovo greška, recite svom nastavniku.",
+    "moderationRefusedUsername": "Automatski filter ne dozvoljava ovo korisničko ime. Molimo odaberite drugo korisničko ime. Ako mislite da je ovo greška, recite svom nastavniku."
 }

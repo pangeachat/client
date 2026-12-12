@@ -3071,7 +3071,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-12-09 14:46:44.101214",
+    "@@last_modified": "2026-12-11 10:56:33.763710",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10701,5 +10701,22 @@
     "subscriptionFullPriceFrom": "{date} से पूरी कीमत ({price})",
     "subscriptionFullPriceFromDate": "{date} से पूरी कीमत",
     "addACard": "एक कार्ड जोड़ें",
-    "fullPriceStruck": "पूरी कीमत {price}"
+    "fullPriceStruck": "पूरी कीमत {price}",
+    "goals": "लक्ष्य",
+    "activityQuestions": "प्रश्न",
+    "goalXpEach": "प्रत्येक के लिए +{xp} XP",
+    "jumpToActivityMedia": "फ़ोटो या वीडियो पर जाएँ",
+    "allGoalsCompletedHint": "सभी लक्ष्य पूरे हो गए हैं। चैट समाप्त होने पर यहां क्लिक करें।",
+    "allGoalsCompletedHintTouch": "सभी लक्ष्य पूरे हो गए हैं। चैट समाप्त होने पर यहां टैप करें।",
+    "allQuestionsAnsweredHint": "सभी प्रश्नों के उत्तर दे दिए गए हैं। चैट समाप्त होने पर यहां क्लिक करें।",
+    "allQuestionsAnsweredHintTouch": "सभी प्रश्नों के उत्तर दे दिए गए हैं। चैट समाप्त होने पर यहां टैप करें।",
+    "coursePlanNotChanged": "कोर्स प्लान बदला नहीं गया। अपना कनेक्शन जांचें और फिर से कोशिश करें।",
+    "courseCanDoListNotSaved": "आपका कोर्स बन गया है, लेकिन उसकी {canDo} सूची सेव नहीं हुई। अपना कनेक्शन जांचें और फिर से कोशिश करें।",
+    "coursePlanSavedCanDoListNotSaved": "कोर्स प्लान सेव हो गया था, लेकिन उसकी {canDo} सूची नहीं हुई। अपना कनेक्शन जांचें और फिर से कोशिश करें।",
+    "protectedRefusedSetBy": "{refusal} {teacher} द्वारा सेट किया गया।",
+    "signedInAs": "{account} के तौर पर साइन इन किया गया",
+    "notYou": "आप नहीं हैं?",
+    "userRole": "भूमिका",
+    "moderationRefusedName": "एक स्वचालित फ़िल्टर इस नाम की अनुमति नहीं देता है। कृपया कोई दूसरा नाम चुनें। अगर आपको लगता है कि यह एक गलती है, तो अपने शिक्षक को बताएं।",
+    "moderationRefusedUsername": "एक स्वचालित फ़िल्टर इस उपयोगकर्ता नाम की अनुमति नहीं देता है। कृपया कोई दूसरा उपयोगकर्ता नाम चुनें। अगर आपको लगता है कि यह एक गलती है, तो अपने शिक्षक को बताएं।"
 }

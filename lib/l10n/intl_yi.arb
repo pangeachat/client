@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-09 14:46:53.335336",
+    "@@last_modified": "2026-12-11 10:56:38.004118",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2613,5 +2613,22 @@
     "subscriptionFullPriceFrom": "פֿולע פּרייז ({price}) פֿון {date}",
     "subscriptionFullPriceFromDate": "פֿולע פּרייז פֿון {date}",
     "addACard": "לייג צו אַ קאַרטל",
-    "fullPriceStruck": "פֿולע פּרייז {price}"
+    "fullPriceStruck": "פֿולע פּרייז {price}",
+    "goals": "צילן",
+    "activityQuestions": "פֿראַגן",
+    "goalXpEach": "+{xp} עקספּ יעדער",
+    "jumpToActivityMedia": "שפּרינג צו די פֿאָטאָ אָדער ווידעאָ",
+    "allGoalsCompletedHint": "אַלע צילן פֿאַרענדיקט. דריקט דאָ ווען איר זענט פֿאַרטיק מיט שמועסן.",
+    "allGoalsCompletedHintTouch": "אַלע צילן פֿאַרענדיקט. קלאַפּט דאָ ווען איר זענט פֿאַרטיק מיט שמועסן.",
+    "allQuestionsAnsweredHint": "אַלע פֿראַגן געענטפֿערט. דריקט דאָ ווען איר זענט פֿאַרטיק מיט שמועסן.",
+    "allQuestionsAnsweredHintTouch": "אַלע פֿראַגן געענטפֿערט. קלאַפּט דאָ ווען איר זענט פֿאַרטיק מיט שמועסן.",
+    "coursePlanNotChanged": "דער קורס פּלאַן איז נישט געביטן געוואָרן. קאָנטראָליר דיין פֿאַרבינדונג און פּרוּוו ווידער.",
+    "courseCanDoListNotSaved": "דיין קורס איז געוואָרן באשאפן, אָבער זײַן {canDo} רשימה איז נישט געראַטעוועט געוואָרן. קאָנטראָליר דיין פֿאַרבינדונג און פּרוּוו ווידער.",
+    "coursePlanSavedCanDoListNotSaved": "דער קורס פּלאַן איז געראַטעוועט געוואָרן, אָבער זײַן {canDo} רשימה נישט. קאָנטראָליר דײַן פֿאַרבינדונג און פּרוּוו ווידער.",
+    "protectedRefusedSetBy": "{refusal} באַשטימט דורך {teacher}.",
+    "signedInAs": "איינגעשריבן אלס {account}",
+    "notYou": "נישט איר?",
+    "userRole": "ראָלע",
+    "moderationRefusedName": "אַן אױטאָמאַטישער פֿילטער לאָזט ניט צו דעם נאָמען. ביטע קלױבט אױס אַן אַנדער נאָמען. אױב איר מײנט אַז דאָס איז אַ טעות, זאָגט אײַער לערער.",
+    "moderationRefusedUsername": "אַן אױטאָמאַטישער פֿילטער לאָזט ניט צו דעם באַניצער־נאָמען. ביטע קלױבט אױס אַן אַנדער באַניצער־נאָמען. אױב איר מײנט אַז דאָס איז אַ טעות, זאָגט אײַער לערער."
 }

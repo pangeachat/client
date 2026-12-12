@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 14:46:45.328229",
+    "@@last_modified": "2026-12-11 10:56:34.382756",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10145,5 +10145,22 @@
     "subscriptionFullPriceFrom": "Harga penuh ({price}) mulai {date}",
     "subscriptionFullPriceFromDate": "Harga penuh mulai {date}",
     "addACard": "Tambahkan kartu",
-    "fullPriceStruck": "Harga penuh {price}"
+    "fullPriceStruck": "Harga penuh {price}",
+    "goals": "Tujuan",
+    "activityQuestions": "Pertanyaan",
+    "goalXpEach": "+{xp} XP setiap",
+    "jumpToActivityMedia": "Lompat ke foto atau video",
+    "allGoalsCompletedHint": "Semua tujuan selesai. Klik di sini setelah Anda selesai mengobrol.",
+    "allGoalsCompletedHintTouch": "Semua tujuan selesai. Ketuk di sini setelah Anda selesai mengobrol.",
+    "allQuestionsAnsweredHint": "Semua pertanyaan terjawab. Klik di sini setelah Anda selesai mengobrol.",
+    "allQuestionsAnsweredHintTouch": "Semua pertanyaan terjawab. Ketuk di sini setelah Anda selesai mengobrol.",
+    "coursePlanNotChanged": "Rencana kursus tidak diubah. Periksa koneksi Anda dan coba lagi.",
+    "courseCanDoListNotSaved": "Kursus Anda telah dibuat, tetapi daftar {canDo} tidak disimpan. Periksa koneksi Anda dan coba lagi.",
+    "coursePlanSavedCanDoListNotSaved": "Rencana kursus disimpan, tetapi daftar {canDo} tidak. Periksa koneksi Anda dan coba lagi.",
+    "protectedRefusedSetBy": "{refusal} Ditetapkan oleh {teacher}.",
+    "signedInAs": "Masuk sebagai {account}",
+    "notYou": "Bukan Anda?",
+    "userRole": "Peran",
+    "moderationRefusedName": "Filter otomatis tidak mengizinkan nama ini. Harap pilih nama lain. Jika Anda merasa ini adalah kesalahan, beritahu guru Anda.",
+    "moderationRefusedUsername": "Filter otomatis tidak mengizinkan nama pengguna ini. Harap pilih nama pengguna lain. Jika Anda merasa ini adalah kesalahan, beritahu guru Anda."
 }

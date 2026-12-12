@@ -1245,7 +1245,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-09 14:46:53.164616",
+    "@@last_modified": "2026-12-11 10:56:38.012557",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -11026,5 +11026,22 @@
     "subscriptionFullPriceFrom": "由 {date} 起全價 ({price})",
     "subscriptionFullPriceFromDate": "由 {date} 起全價",
     "addACard": "新增信用卡",
-    "fullPriceStruck": "全價 {price}"
+    "fullPriceStruck": "全價 {price}",
+    "goals": "目標",
+    "activityQuestions": "問題",
+    "goalXpEach": "每個 +{xp} 經驗值",
+    "jumpToActivityMedia": "跳到相片或影片",
+    "allGoalsCompletedHint": "所有目標已完成。傾偈結束後請點擊這裡。",
+    "allGoalsCompletedHintTouch": "所有目標已完成。傾偈結束後請點按這裡。",
+    "allQuestionsAnsweredHint": "所有問題已回答。傾偈結束後請點擊這裡。",
+    "allQuestionsAnsweredHintTouch": "所有問題已回答。傾偈結束後請點按這裡。",
+    "coursePlanNotChanged": "課程計劃未更改。請檢查您的連線並重試。",
+    "courseCanDoListNotSaved": "你的課程已建立，但其{canDo}清單未儲存。請檢查你的連線並重試。",
+    "coursePlanSavedCanDoListNotSaved": "課程計劃已儲存，但其{canDo}列表未儲存。請檢查您的連線並重試。",
+    "protectedRefusedSetBy": "{refusal} 由 {teacher} 設定。",
+    "signedInAs": "以 {account} 身份登入",
+    "notYou": "唔係你？",
+    "userRole": "角色",
+    "moderationRefusedName": "自動篩選器不允許使用此名稱。請選擇另一個名稱。如果你認為這是錯誤，請告知你的老師。",
+    "moderationRefusedUsername": "自動篩選器不允許使用此用戶名。請選擇另一個用戶名。如果你認為這是錯誤，請告知你的老師。"
 }

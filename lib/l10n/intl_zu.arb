@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-09 14:46:54.041470",
+    "@@last_modified": "2026-12-11 10:56:38.143018",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2613,5 +2613,22 @@
     "subscriptionFullPriceFrom": "Intengo ephelele ({price}) kusukela ngo-{date}",
     "subscriptionFullPriceFromDate": "Intengo ephelele kusukela ngo-{date}",
     "addACard": "Faka ikhadi",
-    "fullPriceStruck": "Intengo ephelele {price}"
+    "fullPriceStruck": "Intengo ephelele {price}",
+    "goals": "Izinhloso",
+    "activityQuestions": "Imibuzo",
+    "goalXpEach": "+{xp} XP ngayinye",
+    "jumpToActivityMedia": "Yeqa uye esithombeni noma kuvidiyo",
+    "allGoalsCompletedHint": "Zonke izinhloso seziqedile. Chofoza lapha uma usuqedile ukuxoxa.",
+    "allGoalsCompletedHintTouch": "Zonke izinhloso seziqedile. Thepha lapha uma usuqedile ukuxoxa.",
+    "allQuestionsAnsweredHint": "Yonke imibuzo isiphenduliwe. Chofoza lapha uma usuqedile ukuxoxa.",
+    "allQuestionsAnsweredHintTouch": "Yonke imibuzo isiphenduliwe. Thepha lapha uma usuqedile ukuxoxa.",
+    "coursePlanNotChanged": "Uhlelo lwekhosi alushintshwanga. Hlola uxhumano lwakho bese uzama futhi.",
+    "courseCanDoListNotSaved": "Ikhosi yakho idaliwe, kodwa uhlu lwayo lwe-{canDo} alulondoloziwe. Hlola uxhumano lwakho bese uzama futhi.",
+    "coursePlanSavedCanDoListNotSaved": "Uhlelo lwesifundo lugciniwe, kodwa uhlu lwakhe oluthi {canDo} alugcinwanga. Hlola uxhumano lwakho bese uzama futhi.",
+    "protectedRefusedSetBy": "{refusal} Kusethwe ngu {teacher}.",
+    "signedInAs": "Ungene ngemvume njengo-{account}",
+    "notYou": "Akuyena wena?",
+    "userRole": "Indima",
+    "moderationRefusedName": "Isihlungi esizenzakalelayo asilivumi leli gama. Sicela ukhethe elinye igama. Uma ucabanga ukuthi leli yiphutha, tshela uthisha wakho.",
+    "moderationRefusedUsername": "Isihlungi esizenzakalelayo asilivumi leli gama lomsebenzisi. Sicela ukhethe elinye igama lomsebenzisi. Uma ucabanga ukuthi leli yiphutha, tshela uthisha wakho."
 }

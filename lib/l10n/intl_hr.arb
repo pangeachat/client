@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-09 14:46:44.067344",
+    "@@last_modified": "2026-12-11 10:56:34.020642",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10505,5 +10505,22 @@
     "subscriptionFullPriceFrom": "Puna cijena ({price}) od {date}",
     "subscriptionFullPriceFromDate": "Puna cijena od {date}",
     "addACard": "Dodajte karticu",
-    "fullPriceStruck": "Puna cijena {price}"
+    "fullPriceStruck": "Puna cijena {price}",
+    "goals": "Ciljevi",
+    "activityQuestions": "Pitanja",
+    "goalXpEach": "+{xp} XP svaki",
+    "jumpToActivityMedia": "Skoči na fotografiju ili videozapis",
+    "allGoalsCompletedHint": "Svi ciljevi ispunjeni. Kliknite ovdje kada završite s čavrljanjem.",
+    "allGoalsCompletedHintTouch": "Svi ciljevi ispunjeni. Dodirnite ovdje kada završite s čavrljanjem.",
+    "allQuestionsAnsweredHint": "Sva pitanja odgovorena. Kliknite ovdje kada završite s čavrljanjem.",
+    "allQuestionsAnsweredHintTouch": "Sva pitanja odgovorena. Dodirnite ovdje kada završite s čavrljanjem.",
+    "coursePlanNotChanged": "Plan tečaja nije promijenjen. Provjerite vezu i pokušajte ponovno.",
+    "courseCanDoListNotSaved": "Vaš je tečaj izrađen, ali njegov popis {canDo} nije spremljen. Provjerite vezu i pokušajte ponovno.",
+    "coursePlanSavedCanDoListNotSaved": "Plan tečaja je spremljen, ali popis {canDo} nije. Provjerite vezu i pokušajte ponovno.",
+    "protectedRefusedSetBy": "{refusal} Postavio/la {teacher}.",
+    "signedInAs": "Prijavljeni ste kao {account}",
+    "notYou": "Niste vi?",
+    "userRole": "Uloga",
+    "moderationRefusedName": "Automatski filtar ne dopušta ovo ime. Odaberite drugo ime. Ako mislite da je ovo pogreška, recite svom učitelju.",
+    "moderationRefusedUsername": "Automatski filtar ne dopušta ovo korisničko ime. Odaberite drugo korisničko ime. Ako mislite da je ovo pogreška, recite svom učitelju."
 }

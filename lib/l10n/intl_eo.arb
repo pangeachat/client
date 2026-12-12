@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 14:46:42.153729",
+    "@@last_modified": "2026-12-11 10:56:32.870897",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -11014,5 +11014,22 @@
     "subscriptionFullPriceFrom": "Plena prezo ({price}) ekde {date}",
     "subscriptionFullPriceFromDate": "Plena prezo ekde {date}",
     "addACard": "Aldoni karton",
-    "fullPriceStruck": "Plena prezo {price}"
+    "fullPriceStruck": "Plena prezo {price}",
+    "goals": "Celoj",
+    "activityQuestions": "Demandoj",
+    "goalXpEach": "+{xp} SPer ĉiu",
+    "jumpToActivityMedia": "Saltu al la foto aŭ video",
+    "allGoalsCompletedHint": "Ĉiuj celoj plenumitaj. Alklaku ĉi tie kiam vi finos babili.",
+    "allGoalsCompletedHintTouch": "Ĉiuj celoj plenumitaj. Frapu ĉi tie kiam vi finos babili.",
+    "allQuestionsAnsweredHint": "Ĉiuj demandoj responditaj. Alklaku ĉi tie kiam vi finos babili.",
+    "allQuestionsAnsweredHintTouch": "Ĉiuj demandoj responditaj. Frapu ĉi tie kiam vi finos babili.",
+    "coursePlanNotChanged": "La kursplano ne estis ŝanĝita. Kontrolu vian konekton kaj reprovu.",
+    "courseCanDoListNotSaved": "Via kurso estis kreita, sed ĝia {canDo} listo ne estis konservita. Kontrolu vian konekton kaj reprovu.",
+    "coursePlanSavedCanDoListNotSaved": "La kursplano estis konservita, sed ĝia {canDo} listo ne. Kontrolu vian konekton kaj reprovu.",
+    "protectedRefusedSetBy": "{refusal} Fiksita de {teacher}.",
+    "signedInAs": "Ensalutinta kiel {account}",
+    "notYou": "Ĉu ne vi?",
+    "userRole": "Rolo",
+    "moderationRefusedName": "Aŭtomata filtrilo ne permesas ĉi tiun nomon. Bonvolu elekti alian nomon. Se vi pensas, ke tio estas eraro, diru al via instruisto.",
+    "moderationRefusedUsername": "Aŭtomata filtrilo ne permesas ĉi tiun uzantnomon. Bonvolu elekti alian uzantnomon. Se vi pensas, ke tio estas eraro, diru al via instruisto."
 }

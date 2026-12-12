@@ -80,6 +80,11 @@ class FocusRingTapTarget extends StatefulWidget {
   /// named target carries its own semantics node.
   final bool? expanded;
 
+  /// Whether a named target hides [child] from assistive tech. False for a
+  /// target that holds controls of its own (the goal band's "Show more" and
+  /// language offer), which stay reachable as children of the button.
+  final bool excludeChildSemantics;
+
   /// Optional external focus node for the InkWell — for callers that need to
   /// hand the node elsewhere too (the filter pill gives its node to
   /// [MenuAnchor.childFocusNode] so a closing menu returns focus here).
@@ -108,6 +113,7 @@ class FocusRingTapTarget extends StatefulWidget {
     required this.child,
     this.label,
     this.expanded,
+    this.excludeChildSemantics = true,
     this.focusNode,
     this.onHover,
     this.hoverColor,
@@ -162,7 +168,7 @@ class _FocusRingTapTargetState extends State<FocusRingTapTarget> {
         show: showRing,
         strokeAlign: widget.ringStrokeAlign,
         twoTone: widget.twoToneRing,
-        child: label == null
+        child: label == null || !widget.excludeChildSemantics
             ? widget.child
             : ExcludeSemantics(child: widget.child),
       ),

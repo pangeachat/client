@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-09 14:46:51.108276",
+    "@@last_modified": "2026-12-11 10:56:36.995704",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2613,5 +2613,22 @@
     "subscriptionFullPriceFrom": "Tau atoa ({price}) mai le {date}",
     "subscriptionFullPriceFromDate": "Tau atoa mai le {date}",
     "addACard": "Faaopoopo se pepa",
-    "fullPriceStruck": "Tau atoa {price}"
+    "fullPriceStruck": "Tau atoa {price}",
+    "goals": "Sini",
+    "activityQuestions": "Fesili",
+    "goalXpEach": "+{xp} XP taʻitasi",
+    "jumpToActivityMedia": "Alu i le ata poʻo le vitiō",
+    "allGoalsCompletedHint": "Ua maeʻa sini uma. Kiliki iinei pe a uma lau talanoaga.",
+    "allGoalsCompletedHintTouch": "Ua maeʻa sini uma. Paʻi iinei pe a uma lau talanoaga.",
+    "allQuestionsAnsweredHint": "Ua taliina fesili uma. Kiliki iinei pe a uma lau talanoaga.",
+    "allQuestionsAnsweredHintTouch": "Ua taliina fesili uma. Paʻi iinei pe a uma lau talanoaga.",
+    "coursePlanNotChanged": "E leʻi suia le fuafuaga o le kosi. Siaki lau fesoʻotaʻiga ma toe taumafai.",
+    "courseCanDoListNotSaved": "Ua faia lau kosi, ae e leʻi sefeina lona lisi {canDo}. Siaki lau fesoʻotaʻiga ma toe taumafai.",
+    "coursePlanSavedCanDoListNotSaved": "Ua sefe le fuafuaga o le kosi, ae leʻi sefe lona lisi {canDo}. Siaki lau fesoʻotaʻiga ma toe taumafai.",
+    "protectedRefusedSetBy": "{refusal} Faʻatulaga e {teacher}.",
+    "signedInAs": "Saini mai e pei o {account}",
+    "notYou": "E lē o oe lea?",
+    "userRole": "Matafaioi",
+    "moderationRefusedName": "E lē faʻatagaina e le faamama otometi lenei igoa. Faʻamolemole filifili se isi igoa. Afai e te manatu o se mea sese lenei, taʻu i lau faiaʻoga.",
+    "moderationRefusedUsername": "E lē faʻatagaina e le faamama otometi lenei igoa faʻaigoa. Faʻamolemole filifili se isi igoa faʻaigoa. Afai e te manatu o se mea sese lenei, taʻu i lau faiaʻoga."
 }

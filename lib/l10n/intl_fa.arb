@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 14:46:42.779171",
+    "@@last_modified": "2026-12-11 10:56:33.250188",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10160,5 +10160,22 @@
     "subscriptionFullPriceFrom": "قیمت کامل ({price}) از {date}",
     "subscriptionFullPriceFromDate": "قیمت کامل از {date}",
     "addACard": "افزودن کارت",
-    "fullPriceStruck": "قیمت کامل {price}"
+    "fullPriceStruck": "قیمت کامل {price}",
+    "goals": "اهداف",
+    "activityQuestions": "سوالات",
+    "goalXpEach": "+{xp} امتیاز تجربه برای هر کدام",
+    "jumpToActivityMedia": "رفتن به عکس یا ویدیو",
+    "allGoalsCompletedHint": "همه اهداف تکمیل شد. وقتی چتتان تمام شد، اینجا کلیک کنید.",
+    "allGoalsCompletedHintTouch": "همه اهداف تکمیل شد. وقتی چتتان تمام شد، اینجا ضربه بزنید.",
+    "allQuestionsAnsweredHint": "همه سوالات پاسخ داده شد. وقتی چتتان تمام شد، اینجا کلیک کنید.",
+    "allQuestionsAnsweredHintTouch": "همه سوالات پاسخ داده شد. وقتی چتتان تمام شد، اینجا ضربه بزنید.",
+    "coursePlanNotChanged": "برنامه دوره تغییر نکرد. اتصال خود را بررسی کرده و دوباره تلاش کنید.",
+    "courseCanDoListNotSaved": "دوره شما ایجاد شد، اما لیست {canDo} آن ذخیره نشد. اتصال خود را بررسی کرده و دوباره امتحان کنید.",
+    "coursePlanSavedCanDoListNotSaved": "برنامه درسی ذخیره شد، اما لیست {canDo} آن ذخیره نشد. اتصال خود را بررسی کنید و دوباره امتحان کنید.",
+    "protectedRefusedSetBy": "{refusal} توسط {teacher} تنظیم شده است.",
+    "signedInAs": "با نام کاربری {account} وارد شده‌اید",
+    "notYou": "شما نیستید؟",
+    "userRole": "نقش",
+    "moderationRefusedName": "یک فیلتر خودکار این نام را مجاز نمی‌داند. لطفاً نام دیگری انتخاب کنید. اگر فکر می‌کنید این یک اشتباه است، به معلم خود اطلاع دهید.",
+    "moderationRefusedUsername": "یک فیلتر خودکار این نام کاربری را مجاز نمی‌داند. لطفاً نام کاربری دیگری انتخاب کنید. اگر فکر می‌کنید این یک اشتباه است، به معلم خود اطلاع دهید."
 }

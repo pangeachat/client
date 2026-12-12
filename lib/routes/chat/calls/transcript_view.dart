@@ -48,13 +48,18 @@ Future<void> showCallTranscript(
   BuildContext context, {
   required Room room,
   required String callKey,
+  bool allowSpeakerL1 = true,
 }) => showDialog(
   context: context,
   useRootNavigator: false,
   builder: (_) => FullWidthDialog(
     maxWidth: 640,
     maxHeight: 800,
-    dialogContent: CallTranscriptView(room: room, callKey: callKey),
+    dialogContent: CallTranscriptView(
+      room: room,
+      callKey: callKey,
+      allowSpeakerL1: allowSpeakerL1,
+    ),
   ),
 );
 
@@ -166,6 +171,11 @@ class CallTranscriptView extends StatefulWidget {
   final Room room;
   final String callKey;
 
+  /// Whether a half transcribed from this screen may come back in the
+  /// speaker's L1: true for an ordinary call, false for a call played as an
+  /// activity, the same rule the call itself followed.
+  final bool allowSpeakerL1;
+
   /// Injected only by tests, which have no homeserver to read from.
   final RelationsFetcher? fetcher;
 
@@ -225,6 +235,7 @@ class CallTranscriptView extends StatefulWidget {
   const CallTranscriptView({
     required this.room,
     required this.callKey,
+    this.allowSpeakerL1 = true,
     this.fetcher,
     this.audioFetcher,
     this.recordingsLoadController,
@@ -611,6 +622,7 @@ class _CallTranscriptViewState extends State<CallTranscriptView> {
           .getPublicAnalyticsProfile(userId);
       return (l1: profile.baseLanguage, l2: profile.targetLanguage);
     },
+    allowSpeakerL1: widget.allowSpeakerL1,
   );
 
   @override
@@ -1984,8 +1996,7 @@ class _CallTranscriptViewState extends State<CallTranscriptView> {
                   _syncPlayback(mergedRow, displayTurns);
 
                   // The "Full call" recording is a FLOATING card overlaying
-                  // the transcript from the top -- like the activities goals
-                  // dropdown (`ActivityGoalHeaderCard`) -- so expanding the
+                  // the transcript from the top -- so expanding the
                   // per-device rows is visible at ANY scroll position,
                   // including once karaoke has auto-scrolled DOWN into the
                   // turns. Inline at the top of the scroll content (the prior
@@ -3435,7 +3446,7 @@ class _Message extends StatelessWidget {
 /// shimmer while loading or preparing, a compact note (with retry when the
 /// grace has elapsed) when there is none.
 ///
-/// Reuses `ActivityGoalHeaderCard`'s floating chrome -- [Align] top-center, an
+/// A floating card -- [Align] top-center, an
 /// [AnimatedContainer]/[AnimatedSize] that is rounded, shadowed, bordered and
 /// filled with opaque [ColorScheme.surface] -- so it OVERLAYS the transcript
 /// rather than living inside the scroll content: expanding the per-device rows
@@ -3525,8 +3536,7 @@ class _FullCallCard extends StatelessWidget {
                   // Swallow taps that land on the card's own footprint but miss
                   // a real control, so they never fall through to a transcript
                   // turn beneath the overlay (which would seek karaoke from a
-                  // tap the reader meant for the card). Mirrors
-                  // ActivityGoalHeaderCard's own tap guard.
+                  // tap the reader meant for the card).
                   Positioned.fill(
                     child: GestureDetector(
                       behavior: HitTestBehavior.opaque,

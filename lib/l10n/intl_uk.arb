@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-09 14:46:52.262120",
+    "@@last_modified": "2026-12-11 10:56:37.810473",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10072,5 +10072,22 @@
     "subscriptionFullPriceFrom": "Повна ціна ({price}) з {date}",
     "subscriptionFullPriceFromDate": "Повна ціна з {date}",
     "addACard": "Додати картку",
-    "fullPriceStruck": "Повна ціна {price}"
+    "fullPriceStruck": "Повна ціна {price}",
+    "goals": "Цілі",
+    "activityQuestions": "Запитання",
+    "goalXpEach": "+{xp} XP за кожне",
+    "jumpToActivityMedia": "Перейти до фото чи відео",
+    "allGoalsCompletedHint": "Усі цілі досягнуто. Натисніть тут, коли закінчите спілкування.",
+    "allGoalsCompletedHintTouch": "Усі цілі досягнуто. Торкніться тут, коли закінчите спілкування.",
+    "allQuestionsAnsweredHint": "На всі запитання дано відповіді. Натисніть тут, коли закінчите спілкування.",
+    "allQuestionsAnsweredHintTouch": "На всі запитання дано відповіді. Торкніться тут, коли закінчите спілкування.",
+    "coursePlanNotChanged": "План курсу не змінено. Перевірте з’єднання та спробуйте ще раз.",
+    "courseCanDoListNotSaved": "Ваш курс створено, але список {canDo} не збережено. Перевірте з’єднання та спробуйте ще раз.",
+    "coursePlanSavedCanDoListNotSaved": "План курсу збережено, але список {canDo} – ні. Перевірте з’єднання та спробуйте ще раз.",
+    "protectedRefusedSetBy": "{refusal} Встановлено {teacher}.",
+    "signedInAs": "Ви ввійшли як {account}",
+    "notYou": "Не ви?",
+    "userRole": "Роль",
+    "moderationRefusedName": "Автоматичний фільтр не дозволяє використовувати це ім'я. Будь ласка, оберіть інше ім'я. Якщо ви вважаєте, що це помилка, повідомте свого вчителя.",
+    "moderationRefusedUsername": "Автоматичний фільтр не дозволяє використовувати це ім'я користувача. Будь ласка, оберіть інше ім'я користувача. Якщо ви вважаєте, що це помилка, повідомте свого вчителя."
 }

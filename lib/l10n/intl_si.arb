@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-09 14:46:50.733599",
+    "@@last_modified": "2026-12-11 10:56:36.958947",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2613,5 +2613,22 @@
     "subscriptionFullPriceFrom": "{date} සිට සම්පූර්ණ මිල ({price})",
     "subscriptionFullPriceFromDate": "{date} සිට සම්පූර්ණ මිල",
     "addACard": "කාඩ්පතක් එක් කරන්න",
-    "fullPriceStruck": "සම්පූර්ණ මිල {price}"
+    "fullPriceStruck": "සම්පූර්ණ මිල {price}",
+    "goals": "ඉලක්ක",
+    "activityQuestions": "ප්‍රශ්න",
+    "goalXpEach": "එක් එක් සඳහා +{xp} XP",
+    "jumpToActivityMedia": "ඡායාරූපයට හෝ වීඩියෝවට යන්න",
+    "allGoalsCompletedHint": "සියලු ඉලක්ක සම්පූර්ණයි. කතාබස් කිරීම අවසන් වූ විට මෙතන ක්ලික් කරන්න.",
+    "allGoalsCompletedHintTouch": "සියලු ඉලක්ක සම්පූර්ණයි. කතාබස් කිරීම අවසන් වූ විට මෙතන තට්ටු කරන්න.",
+    "allQuestionsAnsweredHint": "සියලු ප්‍රශ්නවලට පිළිතුරු දී ඇත. කතාබස් කිරීම අවසන් වූ විට මෙතන ක්ලික් කරන්න.",
+    "allQuestionsAnsweredHintTouch": "සියලු ප්‍රශ්නවලට පිළිතුරු දී ඇත. කතාබස් කිරීම අවසන් වූ විට මෙතන තට්ටු කරන්න.",
+    "coursePlanNotChanged": "පාඨමාලා සැලැස්ම වෙනස් කර නැත. ඔබගේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
+    "courseCanDoListNotSaved": "ඔබගේ පාඨමාලාව සාදන ලදී, නමුත් එහි {canDo} ලැයිස්තුව සුරැකී නැත. ඔබගේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
+    "coursePlanSavedCanDoListNotSaved": "පාඨමාලා සැලැස්ම සුරැකි නමුත් එහි {canDo} ලැයිස්තුව සුරැකී නැත. ඔබේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
+    "protectedRefusedSetBy": "{teacher} විසින් {refusal} සකසා ඇත.",
+    "signedInAs": "{account} ලෙස පුරනය වී ඇත",
+    "notYou": "ඔබ නොවේද?",
+    "userRole": "භූමිකාව",
+    "moderationRefusedName": "ස්වයංක්‍රීය පෙරහනක් මෙම නමට ඉඩ නොදේ. කරුණාකර වෙනත් නමක් තෝරන්න. මෙය වැරදීමක් යැයි ඔබ සිතන්නේ නම්, ඔබේ ගුරුවරයාට කියන්න.",
+    "moderationRefusedUsername": "ස්වයංක්‍රීය පෙරහනක් මෙම පරිශීලක නාමයට ඉඩ නොදේ. කරුණාකර වෙනත් පරිශීලක නාමයක් තෝරන්න. මෙය වැරදීමක් යැයි ඔබ සිතන්නේ නම්, ඔබේ ගුරුවරයාට කියන්න."
 }

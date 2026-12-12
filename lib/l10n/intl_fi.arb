@@ -3505,7 +3505,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-09 14:46:42.922860",
+    "@@last_modified": "2026-12-11 10:56:33.149102",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10109,5 +10109,22 @@
     "subscriptionFullPriceFrom": "Täysi hinta ({price}) alkaen {date}",
     "subscriptionFullPriceFromDate": "Täysi hinta alkaen {date}",
     "addACard": "Lisää kortti",
-    "fullPriceStruck": "Täysi hinta {price}"
+    "fullPriceStruck": "Täysi hinta {price}",
+    "goals": "Tavoitteet",
+    "activityQuestions": "Kysymykset",
+    "goalXpEach": "+{xp} XP kukin",
+    "jumpToActivityMedia": "Siirry kuvaan tai videoon",
+    "allGoalsCompletedHint": "Kaikki tavoitteet suoritettu. Napsauta tästä, kun olet lopettanut keskustelun.",
+    "allGoalsCompletedHintTouch": "Kaikki tavoitteet suoritettu. Napauta tästä, kun olet lopettanut keskustelun.",
+    "allQuestionsAnsweredHint": "Kaikkiin kysymyksiin vastattu. Napsauta tästä, kun olet lopettanut keskustelun.",
+    "allQuestionsAnsweredHintTouch": "Kaikkiin kysymyksiin vastattu. Napauta tästä, kun olet lopettanut keskustelun.",
+    "coursePlanNotChanged": "Kurssisuunnitelmaa ei muutettu. Tarkista yhteytesi ja yritä uudelleen.",
+    "courseCanDoListNotSaved": "Kurssisi luotiin, mutta sen {canDo}-luetteloa ei tallennettu. Tarkista yhteytesi ja yritä uudelleen.",
+    "coursePlanSavedCanDoListNotSaved": "Kurssisuunnitelma tallennettiin, mutta sen {canDo} -lista ei. Tarkista yhteytesi ja yritä uudelleen.",
+    "protectedRefusedSetBy": "{refusal} Asettanut {teacher}.",
+    "signedInAs": "Kirjautuneena käyttäjänä {account}",
+    "notYou": "Etkö ole sinä?",
+    "userRole": "Rooli",
+    "moderationRefusedName": "Automaattinen suodatin ei salli tätä nimeä. Valitse toinen nimi. Jos uskot tämän olevan virhe, kerro siitä opettajallesi.",
+    "moderationRefusedUsername": "Automaattinen suodatin ei salli tätä käyttäjänimeä. Valitse toinen käyttäjänimi. Jos uskot tämän olevan virhe, kerro siitä opettajallesi."
 }

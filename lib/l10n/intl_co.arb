@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-09 14:46:42.047478",
+    "@@last_modified": "2026-12-11 10:56:32.638037",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2613,5 +2613,22 @@
     "subscriptionFullPriceFrom": "Prezzu pienu ({price}) da u {date}",
     "subscriptionFullPriceFromDate": "Prezzu pienu da u {date}",
     "addACard": "Aghjunghje una carta",
-    "fullPriceStruck": "Prezzu pienu {price}"
+    "fullPriceStruck": "Prezzu pienu {price}",
+    "goals": "Scopi",
+    "activityQuestions": "Dumande",
+    "goalXpEach": "+{xp} XP ognunu",
+    "jumpToActivityMedia": "Saltà à a foto o à u video",
+    "allGoalsCompletedHint": "Tutti i scopi compii. Cliccate quì quandu avete finitu di chjachjarà.",
+    "allGoalsCompletedHintTouch": "Tutti i scopi compii. Toccate quì quandu avete finitu di chjachjarà.",
+    "allQuestionsAnsweredHint": "Tutte e dumande risposte. Cliccate quì quandu avete finitu di chjachjarà.",
+    "allQuestionsAnsweredHintTouch": "Tutte e dumande risposte. Toccate quì quandu avete finitu di chjachjarà.",
+    "coursePlanNotChanged": "U pianu di u corsu ùn hè statu cambiatu. Verificate a vostra cunnessione è riprovate.",
+    "courseCanDoListNotSaved": "U vostru corsu hè statu creatu, ma a so lista {canDo} ùn hè stata salvata. Verificate a vostra cunnessione è riprovate.",
+    "coursePlanSavedCanDoListNotSaved": "U pianu di u corsu hè statu salvatu, ma a so lista {canDo} ùn hè micca stata. Verificate a vostra cunnessione è riprovate.",
+    "protectedRefusedSetBy": "{refusal} Stabilitu da {teacher}.",
+    "signedInAs": "Cunnessu cum'è {account}",
+    "notYou": "Ùn sì micca tù?",
+    "userRole": "Rolu",
+    "moderationRefusedName": "Un filtru automaticu ùn permette micca stu nome. Per piacè, sceglite un altru nome. S'è vo pensate ch'ellu hè un sbagliu, dite à u vostru maestru.",
+    "moderationRefusedUsername": "Un filtru automaticu ùn permette micca stu nome d'utilizatore. Per piacè, sceglite un altru nome d'utilizatore. S'è vo pensate ch'ellu hè un sbagliu, dite à u vostru maestru."
 }

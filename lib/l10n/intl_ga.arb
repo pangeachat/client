@@ -3532,7 +3532,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-09 14:46:43.169467",
+    "@@last_modified": "2026-12-11 10:56:33.488475",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10083,5 +10083,22 @@
     "subscriptionFullPriceFrom": "Lánphraghas ({price}) ó {date}",
     "subscriptionFullPriceFromDate": "Lánphraghas ó {date}",
     "addACard": "Cuir cárta leis",
-    "fullPriceStruck": "Lánphraghas {price}"
+    "fullPriceStruck": "Lánphraghas {price}",
+    "goals": "Spriocanna",
+    "activityQuestions": "Ceisteanna",
+    "goalXpEach": "+{xp} DX an ceann",
+    "jumpToActivityMedia": "Léim chuig an ngrianghraf nó an físeán",
+    "allGoalsCompletedHint": "Tá na spriocanna go léir críochnaithe. Cliceáil anseo nuair atá tú críochnaithe ag comhrá.",
+    "allGoalsCompletedHintTouch": "Tá na spriocanna go léir críochnaithe. Beartaigh anseo nuair atá tú críochnaithe ag comhrá.",
+    "allQuestionsAnsweredHint": "Tá na ceisteanna go léir freagartha. Cliceáil anseo nuair atá tú críochnaithe ag comhrá.",
+    "allQuestionsAnsweredHintTouch": "Tá na ceisteanna go léir freagartha. Beartaigh anseo nuair atá tú críochnaithe ag comhrá.",
+    "coursePlanNotChanged": "Níor athraíodh an plean cúrsa. Seiceáil do nasc agus bain triail eile as.",
+    "courseCanDoListNotSaved": "Cruthaíodh do chúrsa, ach níor sábháladh a liosta {canDo}. Seiceáil do nasc agus bain triail eile as.",
+    "coursePlanSavedCanDoListNotSaved": "Sábháladh an plean cúrsa, ach níor sábháladh a liosta {canDo}. Seiceáil do nasc agus bain triail eile as.",
+    "protectedRefusedSetBy": "{refusal} Socraithe ag {teacher}.",
+    "signedInAs": "Sínithe isteach mar {account}",
+    "notYou": "Ní tú é?",
+    "userRole": "Ról",
+    "moderationRefusedName": "Ní cheadaíonn scagaire uathoibríoch an t-ainm seo. Roghnaigh ainm eile le do thoil. Má cheapann tú gur botún é seo, inis do do mhúinteoir.",
+    "moderationRefusedUsername": "Ní cheadaíonn scagaire uathoibríoch an t-ainm úsáideora seo. Roghnaigh ainm úsáideora eile le do thoil. Má cheapann tú gur botún é seo, inis do do mhúinteoir."
 }

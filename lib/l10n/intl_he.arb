@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-09 14:46:43.908226",
+    "@@last_modified": "2026-12-11 10:56:33.871926",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10983,5 +10983,22 @@
     "subscriptionFullPriceFrom": "מחיר מלא ({price}) מ-{date}",
     "subscriptionFullPriceFromDate": "מחיר מלא מ-{date}",
     "addACard": "הוסף כרטיס",
-    "fullPriceStruck": "מחיר מלא {price}"
+    "fullPriceStruck": "מחיר מלא {price}",
+    "goals": "מטרות",
+    "activityQuestions": "שאלות",
+    "goalXpEach": "+{xp} נקודות ניסיון כל אחד",
+    "jumpToActivityMedia": "קפוץ לתמונה או לווידאו",
+    "allGoalsCompletedHint": "כל המטרות הושלמו. לחץ כאן כשתסיים לשוחח.",
+    "allGoalsCompletedHintTouch": "כל המטרות הושלמו. הקש כאן כשתסיים לשוחח.",
+    "allQuestionsAnsweredHint": "כל השאלות נענו. לחץ כאן כשתסיים לשוחח.",
+    "allQuestionsAnsweredHintTouch": "כל השאלות נענו. הקש כאן כשתסיים לשוחח.",
+    "coursePlanNotChanged": "תוכנית הקורס לא השתנתה. בדוק את החיבור שלך ונסה שוב.",
+    "courseCanDoListNotSaved": "הקורס שלך נוצר, אך רשימת ה-{canDo} שלו לא נשמרה. בדוק את החיבור שלך ונסה שוב.",
+    "coursePlanSavedCanDoListNotSaved": "תוכנית הקורס נשמרה, אך רשימת ה-{canDo} שלה לא. בדוק את החיבור שלך ונסה שוב.",
+    "protectedRefusedSetBy": "{refusal} נקבע על ידי {teacher}.",
+    "signedInAs": "מחובר בתור {account}",
+    "notYou": "זה לא אתה?",
+    "userRole": "תפקיד",
+    "moderationRefusedName": "מסנן אוטומטי אינו מאפשר שם זה. אנא בחר שם אחר. אם לדעתך זו טעות, ספר למורה שלך.",
+    "moderationRefusedUsername": "מסנן אוטומטי אינו מאפשר שם משתמש זה. אנא בחר שם משתמש אחר. אם לדעתך זו טעות, ספר למורה שלך."
 }

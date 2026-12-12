@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:livekit_client/livekit_client.dart' as lk;
 
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
+import 'package:fluffychat/features/protected_courses/room_controls.dart';
 import 'package:fluffychat/features/subscription/widgets/unlock_button.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/extensions/localized_display_name_extension.dart';
@@ -38,6 +39,11 @@ class CallPanel extends StatefulWidget {
   /// Whether an activity call's panel offers Minimize: only where minimizing
   /// docks the call under the activity's goals ([ChatCallHost.docksUnderGoals]).
   final bool canMinimize;
+
+  /// The smallest a call's face is drawn, and the gap under it: with less
+  /// room than this the face leaves. Shared with a call with Pangea Bot.
+  static const double minAvatar = 40;
+  static const double avatarGap = 20;
 
   const CallPanel({
     required this.session,
@@ -351,8 +357,8 @@ class _CallPanelState extends State<CallPanel> {
   );
 
   static const double _fullAvatar = 108;
-  static const double _minAvatar = 40;
-  static const double _avatarGap = 20;
+  static const double _minAvatar = CallPanel.minAvatar;
+  static const double _avatarGap = CallPanel.avatarGap;
 
   Widget _peerPanel(BuildContext context, L10n l10n, ThemeData theme) {
     final peer = session.peer;
@@ -618,6 +624,7 @@ String callStatusLine(L10n l10n, CallSession session) {
       l10n,
       session.error,
       viewer: session.room.client.userID,
+      courseIds: session.room.protectedOwners,
     );
   }
   // Read off the outcome, not the stage: the stage only says so once teardown
@@ -638,6 +645,7 @@ String callStatusLine(L10n l10n, CallSession session) {
         l10n,
         session.error,
         viewer: session.room.client.userID,
+        courseIds: session.room.protectedOwners,
       );
     case CallStage.connecting:
     case CallStage.connected:
@@ -669,6 +677,7 @@ String callStatusLine(L10n l10n, CallSession session) {
         l10n,
         session.error,
         viewer: session.room.client.userID,
+        courseIds: session.room.protectedOwners,
       );
     case CallStage.ended:
       return l10n.callEnded;
@@ -684,8 +693,13 @@ String _declinedLine(L10n l10n, CallSession session) => session.peerWasBusy
 /// What went wrong, specifically. One generic string for every failure made
 /// no-focus, a refused token, an unreachable SFU and being already in a call
 /// all indistinguishable — undiagnosable in the field and unhelpful on screen.
-String callFailureLine(L10n l10n, Object? error, {String? viewer}) {
-  final refusal = ProtectedRefusal.fromError(error);
+String callFailureLine(
+  L10n l10n,
+  Object? error, {
+  String? viewer,
+  Set<String> courseIds = const {},
+}) {
+  final refusal = ProtectedRefusal.fromError(error, courseIds: courseIds);
   if (refusal != null) return refusal.message(l10n, viewer: viewer);
   if (error is AlreadyInACall) return l10n.callFailedBusy;
   if (error is CallTokenException) {

@@ -2945,7 +2945,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-09 14:46:47.057148",
+    "@@last_modified": "2026-12-11 10:56:35.385567",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10850,5 +10850,22 @@
     "subscriptionFullPriceFrom": "Visa kaina ({price}) nuo {date}",
     "subscriptionFullPriceFromDate": "Visa kaina nuo {date}",
     "addACard": "Pridėti kortelę",
-    "fullPriceStruck": "Visa kaina {price}"
+    "fullPriceStruck": "Visa kaina {price}",
+    "goals": "Tikslai",
+    "activityQuestions": "Klausimai",
+    "goalXpEach": "+{xp} XP už kiekvieną",
+    "jumpToActivityMedia": "Pereiti prie nuotraukos ar vaizdo įrašo",
+    "allGoalsCompletedHint": "Visi tikslai pasiekti. Spustelėkite čia, kai baigsite pokalbį.",
+    "allGoalsCompletedHintTouch": "Visi tikslai pasiekti. Bakstelėkite čia, kai baigsite pokalbį.",
+    "allQuestionsAnsweredHint": "Į visus klausimus atsakyta. Spustelėkite čia, kai baigsite pokalbį.",
+    "allQuestionsAnsweredHintTouch": "Į visus klausimus atsakyta. Bakstelėkite čia, kai baigsite pokalbį.",
+    "coursePlanNotChanged": "Kurso planas nebuvo pakeistas. Patikrinkite ryšį ir bandykite dar kartą.",
+    "courseCanDoListNotSaved": "Jūsų kursas buvo sukurtas, bet jo {canDo} sąrašas nebuvo išsaugotas. Patikrinkite ryšį ir bandykite dar kartą.",
+    "coursePlanSavedCanDoListNotSaved": "Kurso planas išsaugotas, bet jo {canDo} sąrašas – ne. Patikrinkite ryšį ir bandykite dar kartą.",
+    "protectedRefusedSetBy": "{refusal} Nustatė {teacher}.",
+    "signedInAs": "Prisijungta kaip {account}",
+    "notYou": "Ne jūs?",
+    "userRole": "Vaidmuo",
+    "moderationRefusedName": "Automatinis filtras neleidžia šio vardo. Pasirinkite kitą vardą. Jei manote, kad tai klaida, praneškite savo mokytojui.",
+    "moderationRefusedUsername": "Automatinis filtras neleidžia šio vartotojo vardo. Pasirinkite kitą vartotojo vardą. Jei manote, kad tai klaida, praneškite savo mokytojui."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-09 14:46:47.128279",
+    "@@last_modified": "2026-12-11 10:56:35.186343",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2613,5 +2613,22 @@
     "subscriptionFullPriceFrom": "Pretium plenum ({price}) a die {date}",
     "subscriptionFullPriceFromDate": "Pretium plenum a die {date}",
     "addACard": "Adde chartam",
-    "fullPriceStruck": "Pretium plenum {price}"
+    "fullPriceStruck": "Pretium plenum {price}",
+    "goals": "Proposita",
+    "activityQuestions": "Quaestiones",
+    "goalXpEach": "+{xp} XP singula",
+    "jumpToActivityMedia": "Ad imaginem vel video salire",
+    "allGoalsCompletedHint": "Omnia proposita perfecta. Hic preme cum fabulari desieris.",
+    "allGoalsCompletedHintTouch": "Omnia proposita perfecta. Hic tange cum fabulari desieris.",
+    "allQuestionsAnsweredHint": "Omnes quaestiones responsae. Hic preme cum fabulari desieris.",
+    "allQuestionsAnsweredHintTouch": "Omnes quaestiones responsae. Hic tange cum fabulari desieris.",
+    "coursePlanNotChanged": "Consilium cursus non mutatum est. Coniunctionem tuam inspice et iterum conare.",
+    "courseCanDoListNotSaved": "Cursus tuus creatus est, sed index {canDo} eius non servatus est. Coniunctionem tuam inspice et iterum conare.",
+    "coursePlanSavedCanDoListNotSaved": "Consilium studiorum servatum est, sed index {canDo} non est. Coniunctionem tuam inspice et iterum conare.",
+    "protectedRefusedSetBy": "{refusal} Positum ab {teacher}.",
+    "signedInAs": "Inscriptus ut {account}",
+    "notYou": "Nonne tu?",
+    "userRole": "Munus",
+    "moderationRefusedName": "Nomen hoc sponte reiectum est. Elige aliud nomen. Si hoc errorem esse putas, dic magistro tuo.",
+    "moderationRefusedUsername": "Nomen usoris hoc sponte reiectum est. Elige aliud nomen usoris. Si hoc errorem esse putas, dic magistro tuo."
 }

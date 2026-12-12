@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-09 14:46:49.528519",
+    "@@last_modified": "2026-12-11 10:56:36.167755",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2613,5 +2613,22 @@
     "subscriptionFullPriceFrom": "Mtengo wonse ({price}) kuyambira {date}",
     "subscriptionFullPriceFromDate": "Mtengo wonse kuyambira {date}",
     "addACard": "Onjezani khadi",
-    "fullPriceStruck": "Mtengo wonse {price}"
+    "fullPriceStruck": "Mtengo wonse {price}",
+    "goals": "Zolinga",
+    "activityQuestions": "Mafunso",
+    "goalXpEach": "+{xp} XP iliyonse",
+    "jumpToActivityMedia": "Pitani ku chithunzi kapena vidiyo",
+    "allGoalsCompletedHint": "Zolinga zonse zakwaniritsidwa. Dinani apa mukamaliza kucheza.",
+    "allGoalsCompletedHintTouch": "Zolinga zonse zakwaniritsidwa. Dinani apa mukamaliza kucheza.",
+    "allQuestionsAnsweredHint": "Mafunso onse ayankhidwa. Dinani apa mukamaliza kucheza.",
+    "allQuestionsAnsweredHintTouch": "Mafunso onse ayankhidwa. Dinani apa mukamaliza kucheza.",
+    "coursePlanNotChanged": "Dongosolo la maphunziro silinasinthidwe. Chongani intaneti yanu ndikuyesanso.",
+    "courseCanDoListNotSaved": "Maphunziro anu adapangidwa, koma mndandanda wake wa {canDo} sunasungidwe. Chongani intaneti yanu ndikuyesanso.",
+    "coursePlanSavedCanDoListNotSaved": "Ndondomeko ya maphunziro yasungidwa, koma mndandanda wake wa {canDo} sunasungidwe. Chongani intaneti yanu ndikuyesanso.",
+    "protectedRefusedSetBy": "{refusal} Zakhazikitsidwa ndi {teacher}.",
+    "signedInAs": "Mwalowa ngati {account}",
+    "notYou": "Si inuyo?",
+    "userRole": "Udindo",
+    "moderationRefusedName": "Chosefa yodziwikiratu siyilola dzina ili. Chonde sankhani dzina lina. Ngati mukuganiza kuti ichi ndi cholakwika, uzani mphunzitsi wanu.",
+    "moderationRefusedUsername": "Chosefa yodziwikiratu siyilola dzina la wogwiritsa ntchito ili. Chonde sankhani dzina lina la wogwiritsa ntchito. Ngati mukuganiza kuti ichi ndi cholakwika, uzani mphunzitsi wanu."
 }

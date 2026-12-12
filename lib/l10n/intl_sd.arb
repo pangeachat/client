@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-09 14:46:50.586898",
+    "@@last_modified": "2026-12-11 10:56:36.671808",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2613,5 +2613,22 @@
     "subscriptionFullPriceFrom": "{date} کان پوري قيمت ({price})",
     "subscriptionFullPriceFromDate": "{date} کان پوري قيمت",
     "addACard": "ڪارڊ شامل ڪريو",
-    "fullPriceStruck": "پوري قيمت {price}"
+    "fullPriceStruck": "پوري قيمت {price}",
+    "goals": "هدف",
+    "activityQuestions": "سوال",
+    "goalXpEach": "+{xp} ايڪس پي هر هڪ",
+    "jumpToActivityMedia": "تصوير يا وڊيو ڏانهن وڃو",
+    "allGoalsCompletedHint": "سڀئي مقصد پورا ٿي ويا. چيٽنگ ختم ڪرڻ کان پوءِ هتي ڪلڪ ڪريو.",
+    "allGoalsCompletedHintTouch": "سڀئي مقصد پورا ٿي ويا. چيٽنگ ختم ڪرڻ کان پوءِ هتي ٽيپ ڪريو.",
+    "allQuestionsAnsweredHint": "سڀني سوالن جا جواب ڏنا ويا. چيٽنگ ختم ڪرڻ کان پوءِ هتي ڪلڪ ڪريو.",
+    "allQuestionsAnsweredHintTouch": "سڀني سوالن جا جواب ڏنا ويا. چيٽنگ ختم ڪرڻ کان پوءِ هتي ٽيپ ڪريو.",
+    "coursePlanNotChanged": "ڪورس پلان تبديل نه ٿيو. پنهنجو ڪنيڪشن چيڪ ڪريو ۽ ٻيهر ڪوشش ڪريو.",
+    "courseCanDoListNotSaved": "توهان جو ڪورس ٺاهيو ويو، پر ان جي {canDo} لسٽ محفوظ نه ٿي. پنهنجو ڪنيڪشن چيڪ ڪريو ۽ ٻيهر ڪوشش ڪريو.",
+    "coursePlanSavedCanDoListNotSaved": "ڪورس پلان محفوظ ڪيو ويو، پر ان جي {canDo} لسٽ نه ڪئي وئي. پنهنجو ڪنيڪشن چيڪ ڪريو ۽ ٻيهر ڪوشش ڪريو.",
+    "protectedRefusedSetBy": "{refusal} {teacher} پاران مقرر ڪيو ويو.",
+    "signedInAs": "{account} جي طور سائن اِن ٿيل",
+    "notYou": "اوھين نه آھيو ڇا؟",
+    "userRole": "ڪردار",
+    "moderationRefusedName": "هڪ خودڪار فلٽر هن نالي جي اجازت نٿو ڏئي. مهرباني ڪري ٻيو نالو چونڊيو. جيڪڏهن توهان سمجهو ٿا ته اها غلطي آهي، پنهنجي استاد کي ٻڌايو.",
+    "moderationRefusedUsername": "هڪ خودڪار فلٽر هن يوزرنيم جي اجازت نٿو ڏئي. مهرباني ڪري ٻيو يوزرنيم چونڊيو. جيڪڏهن توهان سمجهو ٿا ته اها غلطي آهي، پنهنجي استاد کي ٻڌايو."
 }

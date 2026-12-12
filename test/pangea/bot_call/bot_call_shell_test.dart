@@ -17,13 +17,13 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:fluffychat/features/activity_sessions/activity_call_finisher.dart';
 import 'package:fluffychat/features/activity_sessions/activity_call_records.dart';
 import 'package:fluffychat/features/bot/widgets/bot_face_svg.dart';
+import 'package:fluffychat/features/bot_call/bot_call_captions.dart';
+import 'package:fluffychat/features/bot_call/bot_call_controller.dart';
 import 'package:fluffychat/features/bot_call/bot_call_session.dart';
 import 'package:fluffychat/features/bot_call/live_voice_engine.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_buffer.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/activity_goal_header_card.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/activity_goal_header_overlay.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/bot_call_panel.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_constants.dart';
 import 'package:fluffychat/routes/chat/calls/call_panel.dart';
@@ -273,6 +273,83 @@ void main() {
     await tester.pump(const Duration(seconds: 10));
   });
 
+  // A short laptop window cut the call's screen off and a long reply lost
+  // its first lines (#10024).
+  testWidgets('the call fits a short screen, holds more caption lines where '
+      'there is room, and a hint takes their place where both do not fit', (
+    tester,
+  ) async {
+    addTearDown(tester.view.reset);
+    tester.view.devicePixelRatio = 1;
+    final own = ActivityCallFinisher(
+      client: client,
+      store: InMemoryActivityCallStore(),
+      ready: () async => false,
+    );
+    final session = BotCallSession.forTest('!session:x', own, _Engine());
+    BotCallSession.active.value = session;
+    session.controller.caption.value = BotCaption(
+      0,
+      List.filled(80, 'palabra').join(' '),
+    );
+    final captions = find.byType(BotCallCaptions);
+
+    Future<void> showAt(Size size) async {
+      tester.view.physicalSize = size;
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: const Scaffold(
+            body: Stack(
+              children: [
+                BotCallHost(roomId: '!session:x', docksUnderGoals: true),
+              ],
+            ),
+          ),
+        ),
+      );
+      await _frames(tester);
+      expect(tester.takeException(), isNull, reason: 'nothing overflows');
+    }
+
+    // A whole number of lines, as a height: rounded off the division.
+    int captionLines() =>
+        (tester.getSize(captions).height /
+                BotCallCaptions.lineHeightOf(tester.element(captions)))
+            .round();
+
+    // The pane left under a session's header in a 480px and a 600px window.
+    await showAt(const Size(900, 380));
+    expect(captionLines(), 3);
+    await showAt(const Size(900, 500));
+    expect(captionLines(), 3);
+    await showAt(const Size(900, 900));
+    expect(captionLines(), 6);
+
+    final hint = List.filled(30, 'pista').join(' ');
+    session.controller.hint.value = hint;
+    await showAt(const Size(900, 900));
+    expect(captions, findsOneWidget);
+    expect(find.text(hint), findsOneWidget);
+    await showAt(const Size(900, 380));
+    expect(captions, findsNothing);
+    expect(find.text(hint), findsOneWidget);
+    // A hint longer than its room scrolls, with its bar showing.
+    final hintBar = find.ancestor(
+      of: find.text(hint),
+      matching: find.byType(Scrollbar),
+    );
+    expect(hintBar, findsOneWidget);
+    expect(tester.widget<Scrollbar>(hintBar).thumbVisibility, isTrue);
+
+    unawaited(session.hangUp());
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 10));
+  });
+
   testWidgets('minimized, a bot call docks directly under the goals header '
       'and its tile brings the panel back', (tester) async {
     final engine = _Engine();
@@ -293,13 +370,11 @@ void main() {
           body: Stack(
             children: [
               const Positioned.fill(child: Text('the session')),
-              ActivityGoalHeaderOverlay(
-                showDropdown: false,
-                isComplete: false,
-                onDismiss: () {},
-                collapsed: const SizedBox(height: 64),
-                expanded: const SizedBox(height: 240),
-                below: DockedCallTile(
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                child: DockedCallTile(
                   roomId: '!session:x',
                   calls: ValueNotifier<call_ui.CallSession?>(null),
                 ),
@@ -319,23 +394,13 @@ void main() {
     final tile = find.byType(CallMiniTile);
     expect(tile, findsOneWidget);
     expect(find.text('the session'), findsOneWidget);
-    final card = tester.getRect(
-      find
-          .descendant(
-            of: find.byType(ActivityGoalHeaderCard),
-            matching: find.byType(AnimatedContainer),
-          )
-          .first,
-    );
-    final margin = GoalHeaderConstants.cardMargin(
+    final margin = GoalHeaderConstants.dockedCallMargin(
       tester.element(find.byType(DockedCallTile)),
     );
-    expect(tester.getRect(tile).top, closeTo(card.bottom + margin, 0.5));
-    expect(tester.getRect(tile).left, closeTo(card.left, 0.5));
-    expect(tester.getRect(tile).right, closeTo(card.right, 0.5));
+    // At the top of the chat, under the app bar that holds the goal header.
     expect(
       tester.getRect(tile).top,
-      greaterThanOrEqualTo(tester.getRect(find.byType(AppBar)).bottom),
+      closeTo(tester.getRect(find.byType(AppBar)).bottom + margin, 0.5),
     );
 
     await tester.tap(find.text('Pangea Bot'));

@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-09 14:46:48.722333",
+    "@@last_modified": "2026-12-11 10:56:36.233712",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2613,5 +2613,22 @@
     "subscriptionFullPriceFrom": "{date} देखि पूर्ण मूल्य ({price})",
     "subscriptionFullPriceFromDate": "{date} देखि पूर्ण मूल्य",
     "addACard": "कार्ड थप्नुहोस्",
-    "fullPriceStruck": "पूर्ण मूल्य {price}"
+    "fullPriceStruck": "पूर्ण मूल्य {price}",
+    "goals": "लक्ष्यहरू",
+    "activityQuestions": "प्रश्नहरू",
+    "goalXpEach": "प्रत्येक +{xp} XP",
+    "jumpToActivityMedia": "फोटो वा भिडियोमा जानुहोस्",
+    "allGoalsCompletedHint": "सबै लक्ष्यहरू पूरा भए। च्याट गरिसकेपछि यहाँ क्लिक गर्नुहोस्।",
+    "allGoalsCompletedHintTouch": "सबै लक्ष्यहरू पूरा भए। च्याट गरिसकेपछि यहाँ ट्याप गर्नुहोस्।",
+    "allQuestionsAnsweredHint": "सबै प्रश्नहरूको जवाफ दिइयो। च्याट गरिसकेपछि यहाँ क्लिक गर्नुहोस्।",
+    "allQuestionsAnsweredHintTouch": "सबै प्रश्नहरूको जवाफ दिइयो। च्याट गरिसकेपछि यहाँ ट्याप गर्नुहोस्।",
+    "coursePlanNotChanged": "पाठ्यक्रम योजना परिवर्तन भएन। आफ्नो जडान जाँच गर्नुहोस् र फेरि प्रयास गर्नुहोस्।",
+    "courseCanDoListNotSaved": "तपाईंको पाठ्यक्रम सिर्जना गरियो, तर यसको {canDo} सूची बचत भएन। आफ्नो जडान जाँच गर्नुहोस् र फेरि प्रयास गर्नुहोस्।",
+    "coursePlanSavedCanDoListNotSaved": "पाठ्यक्रम योजना सुरक्षित गरियो, तर यसको {canDo} सूची सुरक्षित गरिएन। आफ्नो जडान जाँच गर्नुहोस् र फेरि प्रयास गर्नुहोस्।",
+    "protectedRefusedSetBy": "{refusal} {teacher} द्वारा सेट गरियो।",
+    "signedInAs": "{account} को रूपमा साइन इन गरियो",
+    "notYou": "तपाईं होइन?",
+    "userRole": "भूमिका",
+    "moderationRefusedName": "स्वचालित फिल्टरले यो नामलाई अनुमति दिँदैन। कृपया अर्को नाम छान्नुहोस्। यदि तपाईंलाई यो गल्ती हो जस्तो लाग्छ भने, आफ्नो शिक्षकलाई भन्नुहोस्।",
+    "moderationRefusedUsername": "स्वचालित फिल्टरले यो प्रयोगकर्ता नामलाई अनुमति दिँदैन। कृपया अर्को प्रयोगकर्ता नाम छान्नुहोस्। यदि तपाईंलाई यो गल्ती हो जस्तो लाग्छ भने, आफ्नो शिक्षकलाई भन्नुहोस्।"
 }

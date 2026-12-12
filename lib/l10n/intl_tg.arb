@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-09 14:46:52.298466",
+    "@@last_modified": "2026-12-11 10:56:37.669805",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2613,5 +2613,22 @@
     "subscriptionFullPriceFrom": "Нархи пурра ({price}) аз {date}",
     "subscriptionFullPriceFromDate": "Нархи пурра аз {date}",
     "addACard": "Корт илова кунед",
-    "fullPriceStruck": "Нархи пурра {price}"
+    "fullPriceStruck": "Нархи пурра {price}",
+    "goals": "Ҳадафҳо",
+    "activityQuestions": "Саволҳо",
+    "goalXpEach": "+{xp} XP барои ҳар як",
+    "jumpToActivityMedia": "Ба акс ё видео гузаред",
+    "allGoalsCompletedHint": "Ҳамаи ҳадафҳо иҷро шуданд. Вақте ки сӯҳбатро тамом кардед, инҷоро клик кунед.",
+    "allGoalsCompletedHintTouch": "Ҳамаи ҳадафҳо иҷро шуданд. Вақте ки сӯҳбатро тамом кардед, инҷоро ламс кунед.",
+    "allQuestionsAnsweredHint": "Ҳамаи саволҳо ҷавоб дода шуданд. Вақте ки сӯҳбатро тамом кардед, инҷоро клик кунед.",
+    "allQuestionsAnsweredHintTouch": "Ҳамаи саволҳо ҷавоб дода шуданд. Вақте ки сӯҳбатро тамом кардед, инҷоро ламс кунед.",
+    "coursePlanNotChanged": "Нақшаи курс тағйир дода нашуд. Пайвасти худро тафтиш кунед ва дубора кӯшиш кунед.",
+    "courseCanDoListNotSaved": "Курси шумо сохта шуд, аммо рӯйхати {canDo} захира нашуд. Пайвасти худро тафтиш кунед ва дубора кӯшиш кунед.",
+    "coursePlanSavedCanDoListNotSaved": "Нақшаи курс захира шуд, аммо рӯйхати {canDo} он захира нашуд. Пайвасти худро тафтиш кунед ва дубора кӯшиш кунед.",
+    "protectedRefusedSetBy": "{refusal} Аз ҷониби {teacher} муқаррар шудааст.",
+    "signedInAs": "Ҳамчун {account} ворид шудед",
+    "notYou": "Шумо нестед?",
+    "userRole": "Нақш",
+    "moderationRefusedName": "Филтри автоматӣ ин номро иҷозат намедиҳад. Лутфан номи дигарро интихоб кунед. Агар шумо фикр кунед, ки ин хато аст, ба муаллими худ хабар диҳед.",
+    "moderationRefusedUsername": "Филтри автоматӣ ин номи корбарро иҷозат намедиҳад. Лутфан номи корбари дигарро интихоб кунед. Агар шумо фикр кунед, ки ин хато аст, ба муаллими худ хабар диҳед."
 }

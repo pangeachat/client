@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-09 14:46:52.911730",
+    "@@last_modified": "2026-12-11 10:56:37.566810",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2613,5 +2613,22 @@
     "subscriptionFullPriceFrom": "{date} دىن باشلاپ تولۇق باھا ({price})",
     "subscriptionFullPriceFromDate": "{date} دىن باشلاپ تولۇق باھا",
     "addACard": "كارتىنى قوشۇش",
-    "fullPriceStruck": "تولۇق باھا {price}"
+    "fullPriceStruck": "تولۇق باھا {price}",
+    "goals": "نىشانلار",
+    "activityQuestions": "سوئاللار",
+    "goalXpEach": "ھەر بىرىگە +{xp} تەجرىبە",
+    "jumpToActivityMedia": "رەسىم ياكى سىنغا سەكرەش",
+    "allGoalsCompletedHint": "بارلىق نىشانلار تاماملىنىپ بولدى. پاراڭلىشىپ بولغاندا بۇ يەرنى چېكىڭ.",
+    "allGoalsCompletedHintTouch": "بارلىق نىشانلار تاماملىنىپ بولدى. پاراڭلىشىپ بولغاندا بۇ يەرنى بېسىڭ.",
+    "allQuestionsAnsweredHint": "بارلىق سوئاللارغا جاۋاب بېرىلدى. پاراڭلىشىپ بولغاندا بۇ يەرنى چېكىڭ.",
+    "allQuestionsAnsweredHintTouch": "بارلىق سوئاللارغا جاۋاب بېرىلدى. پاراڭلىشىپ بولغاندا بۇ يەرنى بېسىڭ.",
+    "coursePlanNotChanged": "دەرسلىك پىلانى ئۆزگەرتىلمىدى. ئۇلىنىشىڭىزنى تەكشۈرۈپ قايتا سىناڭ.",
+    "courseCanDoListNotSaved": "دەرسلىكىڭىز قۇرۇلدى، ئەمما ئۇنىڭ {canDo} تىزىملىكى ساقلانمىدى. ئۇلىنىشىڭىزنى تەكشۈرۈپ قايتا سىناڭ.",
+    "coursePlanSavedCanDoListNotSaved": "دەرس پىلانى ساقلاندى، ئەمما ئۇنىڭ {canDo} تىزىملىكى ساقلانمىدى. ئۇلىنىشىڭىزنى تەكشۈرۈپ قايتا سىناڭ.",
+    "protectedRefusedSetBy": "{refusal} {teacher} تەرىپىدىن تەڭشەلدى.",
+    "signedInAs": "{account} تەرىپىدىن كىرگەن",
+    "notYou": "سىز ئەمەسمۇ؟",
+    "userRole": "رول",
+    "moderationRefusedName": "ئاپتوماتىك سۈزگۈچ بۇ ئىسىمنى رۇخسەت قىلمايدۇ. باشقا ئىسىم تاللاڭ. ئەگەر بۇنىڭ خاتالىق دەپ ئويلىسىڭىز، ئوقۇتقۇچىڭىزغا ئېيتىڭ.",
+    "moderationRefusedUsername": "ئاپتوماتىك سۈزگۈچ بۇ ئىشلەتكۈچى نامىنى رۇخسەت قىلمايدۇ. باشقا ئىشلەتكۈچى نامى تاللاڭ. ئەگەر بۇنىڭ خاتالىق دەپ ئويلىسىڭىز، ئوقۇتقۇچىڭىزغا ئېيتىڭ."
 }

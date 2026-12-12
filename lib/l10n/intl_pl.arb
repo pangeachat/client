@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-09 14:46:49.532971",
+    "@@last_modified": "2026-12-11 10:56:36.443161",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10157,5 +10157,22 @@
     "subscriptionFullPriceFrom": "Pełna cena ({price}) od {date}",
     "subscriptionFullPriceFromDate": "Pełna cena od {date}",
     "addACard": "Dodaj kartę",
-    "fullPriceStruck": "Pełna cena {price}"
+    "fullPriceStruck": "Pełna cena {price}",
+    "goals": "Cele",
+    "activityQuestions": "Pytania",
+    "goalXpEach": "+{xp} PD za każdy",
+    "jumpToActivityMedia": "Przejdź do zdjęcia lub wideo",
+    "allGoalsCompletedHint": "Wszystkie cele osiągnięte. Kliknij tutaj, gdy skończysz czatować.",
+    "allGoalsCompletedHintTouch": "Wszystkie cele osiągnięte. Dotknij tutaj, gdy skończysz czatować.",
+    "allQuestionsAnsweredHint": "Wszystkie pytania odpowiedziane. Kliknij tutaj, gdy skończysz czatować.",
+    "allQuestionsAnsweredHintTouch": "Wszystkie pytania odpowiedziane. Dotknij tutaj, gdy skończysz czatować.",
+    "coursePlanNotChanged": "Plan kursu nie został zmieniony. Sprawdź połączenie i spróbuj ponownie.",
+    "courseCanDoListNotSaved": "Twój kurs został utworzony, ale lista {canDo} nie została zapisana. Sprawdź połączenie i spróbuj ponownie.",
+    "coursePlanSavedCanDoListNotSaved": "Plan kursu został zapisany, ale lista {canDo} nie. Sprawdź połączenie i spróbuj ponownie.",
+    "protectedRefusedSetBy": "{refusal} Ustawione przez {teacher}.",
+    "signedInAs": "Zalogowano jako {account}",
+    "notYou": "To nie Ty?",
+    "userRole": "Rola",
+    "moderationRefusedName": "Automatyczny filtr nie zezwala na tę nazwę. Wybierz inną nazwę. Jeśli uważasz, że to błąd, powiadom swojego nauczyciela.",
+    "moderationRefusedUsername": "Automatyczny filtr nie zezwala na tę nazwę użytkownika. Wybierz inną nazwę użytkownika. Jeśli uważasz, że to błąd, powiadom swojego nauczyciela."
 }

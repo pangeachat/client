@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-09 14:46:42.004635",
+    "@@last_modified": "2026-12-11 10:56:32.687321",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10563,5 +10563,22 @@
     "subscriptionFullPriceFrom": "Plná cena ({price}) od {date}",
     "subscriptionFullPriceFromDate": "Plná cena od {date}",
     "addACard": "Přidat kartu",
-    "fullPriceStruck": "Plná cena {price}"
+    "fullPriceStruck": "Plná cena {price}",
+    "goals": "Cíle",
+    "activityQuestions": "Otázky",
+    "goalXpEach": "+{xp} XP za každý",
+    "jumpToActivityMedia": "Přejít na fotku nebo video",
+    "allGoalsCompletedHint": "Všechny cíle splněny. Klikněte sem, až budete s chatováním hotovi.",
+    "allGoalsCompletedHintTouch": "Všechny cíle splněny. Klepněte sem, až budete s chatováním hotovi.",
+    "allQuestionsAnsweredHint": "Všechny otázky zodpovězeny. Klikněte sem, až budete s chatováním hotovi.",
+    "allQuestionsAnsweredHintTouch": "Všechny otázky zodpovězeny. Klepněte sem, až budete s chatováním hotovi.",
+    "coursePlanNotChanged": "Plán kurzu nebyl změněn. Zkontrolujte připojení a zkuste to znovu.",
+    "courseCanDoListNotSaved": "Váš kurz byl vytvořen, ale jeho seznam {canDo} nebyl uložen. Zkontrolujte připojení a zkuste to znovu.",
+    "coursePlanSavedCanDoListNotSaved": "Plán kurzu byl uložen, ale jeho seznam {canDo} nebyl. Zkontrolujte připojení a zkuste to znovu.",
+    "protectedRefusedSetBy": "{refusal} Nastavil {teacher}.",
+    "signedInAs": "Přihlášen jako {account}",
+    "notYou": "Nejste to vy?",
+    "userRole": "Role",
+    "moderationRefusedName": "Automatický filtr toto jméno nepovoluje. Zvolte prosím jiné jméno. Pokud si myslíte, že se jedná o chybu, řekněte to svému učiteli.",
+    "moderationRefusedUsername": "Automatický filtr toto uživatelské jméno nepovoluje. Zvolte prosím jiné uživatelské jméno. Pokud si myslíte, že se jedná o chybu, řekněte to svému učiteli."
 }

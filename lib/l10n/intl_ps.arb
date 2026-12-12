@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-09 14:46:50.140931",
+    "@@last_modified": "2026-12-11 10:56:36.293139",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2613,5 +2613,22 @@
     "subscriptionFullPriceFrom": "بشپړه بیه ({price}) له {date} څخه",
     "subscriptionFullPriceFromDate": "بشپړه بیه له {date} څخه",
     "addACard": "کارت اضافه کړئ",
-    "fullPriceStruck": "بشپړه بیه {price}"
+    "fullPriceStruck": "بشپړه بیه {price}",
+    "goals": "هدفونه",
+    "activityQuestions": "پوښتنې",
+    "goalXpEach": "هره یوه +{xp} XP",
+    "jumpToActivityMedia": "عکس یا ویډیو ته لاړ شئ",
+    "allGoalsCompletedHint": "ټول هدفونه بشپړ شول. کله چې خبرې مو خلاصې شي، دلته کلیک وکړئ.",
+    "allGoalsCompletedHintTouch": "ټول هدفونه بشپړ شول. کله چې خبرې مو خلاصې شي، دلته ټایپ کړئ.",
+    "allQuestionsAnsweredHint": "ټولې پوښتنې ځواب شوې. کله چې خبرې مو خلاصې شي، دلته کلیک وکړئ.",
+    "allQuestionsAnsweredHintTouch": "ټولې پوښتنې ځواب شوې. کله چې خبرې مو خلاصې شي، دلته ټایپ کړئ.",
+    "coursePlanNotChanged": "د کورس پلان بدل نه شو. خپله اړیکه وګورئ او بیا هڅه وکړئ.",
+    "courseCanDoListNotSaved": "ستاسو کورس جوړ شو، مګر د دې {canDo} لیست خوندي نه شو. خپله اړیکه وګورئ او بیا هڅه وکړئ.",
+    "coursePlanSavedCanDoListNotSaved": "د کورس پلان خوندي شو، خو د هغې {canDo} لیست خوندي نه شو. خپله اړیکه وګورئ او بیا هڅه وکړئ.",
+    "protectedRefusedSetBy": "{refusal} د {teacher} لخوا ټاکل شوی.",
+    "signedInAs": "د {account} په توګه ننوتل",
+    "notYou": "تاسو نه یاست؟",
+    "userRole": "رول",
+    "moderationRefusedName": "یو اتوماتیک فلټر دا نوم نه مني. مهرباني وکړئ بل نوم وټاکئ. که تاسو فکر کوئ چې دا یوه تېروتنه ده، خپل ښوونکي ته ووایاست.",
+    "moderationRefusedUsername": "یو اتوماتیک فلټر دا کارن-نوم نه مني. مهرباني وکړئ بل کارن-نوم وټاکئ. که تاسو فکر کوئ چې دا یوه تېروتنه ده، خپل ښوونکي ته ووایاست."
 }

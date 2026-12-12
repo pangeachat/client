@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-09 14:46:53.286047",
+    "@@last_modified": "2026-12-11 10:56:38.089887",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2613,5 +2613,22 @@
     "subscriptionFullPriceFrom": "Iye owo kikun ({price}) lati {date}",
     "subscriptionFullPriceFromDate": "Iye owo kikun lati {date}",
     "addACard": "Fi kaadi kun",
-    "fullPriceStruck": "Iye owo kikun {price}"
+    "fullPriceStruck": "Iye owo kikun {price}",
+    "goals": "Àwọn Àfojúsùn",
+    "activityQuestions": "Àwọn Ìbéèrè",
+    "goalXpEach": "+{xp} XP ọkọ̀ọ̀kan",
+    "jumpToActivityMedia": "Fò lọ sí fọ́tò tàbí fídíò",
+    "allGoalsCompletedHint": "Gbogbo àwọn àfojúsùn ti parí. Tẹ níbí nígbàtí o bá parí ìjíròrò.",
+    "allGoalsCompletedHintTouch": "Gbogbo àwọn àfojúsùn ti parí. Fọwọ́ tẹ̀ níbí nígbàtí o bá parí ìjíròrò.",
+    "allQuestionsAnsweredHint": "Gbogbo àwọn ìbéèrè ti dáhùn. Tẹ níbí nígbàtí o bá parí ìjíròrò.",
+    "allQuestionsAnsweredHintTouch": "Gbogbo àwọn ìbéèrè ti dáhùn. Fọwọ́ tẹ̀ níbí nígbàtí o bá parí ìjíròrò.",
+    "coursePlanNotChanged": "Ìtòlẹ́sẹẹsẹ kọ́ṣẹ́ kò yí padà. Ẹ yẹ àsopọ̀ yín wò, kí ẹ sì tún gbìyànjú.",
+    "courseCanDoListNotSaved": "Ẹ kọ́ṣẹ́ yín, ṣùgbọ́n àtòjọ {canDo} rẹ̀ kò gbà. Ẹ yẹ àsopọ̀ yín wò, kí ẹ sì tún gbìyànjú.",
+    "coursePlanSavedCanDoListNotSaved": "A ti fipamọ ètò ikẹkọọ, ṣugbọn atokọ {canDo} rẹ kò fipamọ. Ṣayẹwo asopọ rẹ ki o tun gbiyanju.",
+    "protectedRefusedSetBy": "{refusal} Ti {teacher} ṣeto.",
+    "signedInAs": "Wọlé sílẹ̀ gẹ́gẹ́ bí {account}",
+    "notYou": "Kìí ṣe ìwọ?",
+    "userRole": "Ipa",
+    "moderationRefusedName": "Àlàyé àṣàyàn kò gbà orúkọ yìí. Jọ̀wọ́, yan orúkọ mìíràn. Tí o bá rò pé àṣìṣe ni, sọ fún olùkọ́ rẹ.",
+    "moderationRefusedUsername": "Àlàyé àṣàyàn kò gbà orúkọ olùmúlò yìí. Jọ̀wọ́, yan orúkọ olùmúlò mìíràn. Tí o bá rò pé àṣìṣe ni, sọ fún olùkọ́ rẹ."
 }

@@ -114,7 +114,7 @@ class OnboardingStepView extends StatelessWidget {
     }
 
     if (step is FreeTrialOnboardingStep) {
-      return FreeTrialStepView(forward: forward);
+      return FreeTrialStepView(client: step.client, forward: forward);
     }
 
     return SizedBox();

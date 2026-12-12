@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-09 14:46:45.303712",
+    "@@last_modified": "2026-12-11 10:56:34.348686",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2613,5 +2613,22 @@
     "subscriptionFullPriceFrom": "Ọnụahịa zuru ezu ({price}) site na {date}",
     "subscriptionFullPriceFromDate": "Ọnụahịa zuru ezu site na {date}",
     "addACard": "Tinye kaadị",
-    "fullPriceStruck": "Ọnụahịa zuru ezu {price}"
+    "fullPriceStruck": "Ọnụahịa zuru ezu {price}",
+    "goals": "Ebumnuche",
+    "activityQuestions": "Ajụjụ",
+    "goalXpEach": "+{xp} XP nke ọ bụla",
+    "jumpToActivityMedia": "Wụga na foto ma ọ bụ vidiyo",
+    "allGoalsCompletedHint": "Emela ebumnuche niile. Pịa ebe a mgbe ịmechara nkata.",
+    "allGoalsCompletedHintTouch": "Emela ebumnuche niile. Metụ ebe a mgbe ịmechara nkata.",
+    "allQuestionsAnsweredHint": "Azala ajụjụ niile. Pịa ebe a mgbe ịmechara nkata.",
+    "allQuestionsAnsweredHintTouch": "Azala ajụjụ niile. Metụ ebe a mgbe ịmechara nkata.",
+    "coursePlanNotChanged": "Emebeghị atụmatụ ọmụmụ ahụ. Lelee njikọ gị wee nwaa ọzọ.",
+    "courseCanDoListNotSaved": "Emebere nkuzi gị, mana echekwaala ndepụta {canDo} ya. Lelee njikọ gị wee nwaa ọzọ.",
+    "coursePlanSavedCanDoListNotSaved": "Echekwara atụmatụ ọmụmụ ihe ahụ, mana echekwaghị ndepụta {canDo} ya. Lelee njikọ gị wee nwaa ọzọ.",
+    "protectedRefusedSetBy": "{refusal} Nke {teacher} setara.",
+    "signedInAs": "Ị banyere dị ka {account}",
+    "notYou": "Ọ bụghị gị?",
+    "userRole": "Ọrụ",
+    "moderationRefusedName": "Ihe nzacha akpaaka anaghị ekwe aha a. Biko họrọ aha ọzọ. Ọ bụrụ na i chere na nke a bụ mmejọ, gwa onye nkuzi gị.",
+    "moderationRefusedUsername": "Ihe nzacha akpaaka anaghị ekwe aha njirimara a. Biko họrọ aha njirimara ọzọ. Ọ bụrụ na i chere na nke a bụ mmejọ, gwa onye nkuzi gị."
 }

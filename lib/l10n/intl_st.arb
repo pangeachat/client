@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-09 14:46:51.516236",
+    "@@last_modified": "2026-12-11 10:56:37.099314",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2613,5 +2613,22 @@
     "subscriptionFullPriceFrom": "Theko e felletseng ({price}) ho tloha ka la {date}",
     "subscriptionFullPriceFromDate": "Theko e felletseng ho tloha ka la {date}",
     "addACard": "Kenya karete",
-    "fullPriceStruck": "Theko e felletseng {price}"
+    "fullPriceStruck": "Theko e felletseng {price}",
+    "goals": "Maikemisetso",
+    "activityQuestions": "Dipotso",
+    "goalXpEach": "+{xp} XP e nngwe le e nngwe",
+    "jumpToActivityMedia": "Tlolela ho senepe kapa video",
+    "allGoalsCompletedHint": "Maikemisetso ohle a phethehiloe. Tobetsa mona ha o qetile ho qoqa.",
+    "allGoalsCompletedHintTouch": "Maikemisetso ohle a phethehiloe. Tlanya mona ha o qetile ho qoqa.",
+    "allQuestionsAnsweredHint": "Dipotso tsohle di arabilwe. Tobetsa mona ha o qetile ho qoqa.",
+    "allQuestionsAnsweredHintTouch": "Dipotso tsohle di arabilwe. Tlanya mona ha o qetile ho qoqa.",
+    "coursePlanNotChanged": "Moralo oa thuto ha oa ka oa fetoloa. Lekola khokahano ea hau 'me u leke hape.",
+    "courseCanDoListNotSaved": "Thupelo ea hau e thehiloe, empa lethathamo la eona la {canDo} ha lea ka la bolokoa. Lekola khokahano ea hau 'me u leke hape.",
+    "coursePlanSavedCanDoListNotSaved": "Moralo oa thupelo o bolokiloe, empa lethathamo la oona la {canDo} ha lea bolokoa. Lekola khokahano ea hau 'me u leke hape.",
+    "protectedRefusedSetBy": "{refusal} E behiloe ke {teacher}.",
+    "signedInAs": "U kene ka lebitso la {account}",
+    "notYou": "Hase uena?",
+    "userRole": "Karolo",
+    "moderationRefusedName": "Sefe e iketsang ha e lumelle lebitso lena. Ka kopo, khetha lebitso le leng. Haeba u nahana hore sena ke phoso, bolella tichere ea hau.",
+    "moderationRefusedUsername": "Sefe e iketsang ha e lumelle lebitso la mosebelisi lena. Ka kopo, khetha lebitso le leng la mosebelisi. Haeba u nahana hore sena ke phoso, bolella tichere ea hau."
 }

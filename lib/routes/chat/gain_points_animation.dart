@@ -13,10 +13,15 @@ class PointsGainedAnimation extends StatefulWidget {
   final String targetID;
   final bool invert;
 
+  /// The overlay this burst opens, so a second burst on the same anchor (a
+  /// goal's, beside the message's own) opens its own rather than being refused.
+  final String? overlayKey;
+
   const PointsGainedAnimation({
     super.key,
     required this.points,
     required this.targetID,
+    this.overlayKey,
     this.invert = false,
   });
 
@@ -26,17 +31,22 @@ class PointsGainedAnimation extends StatefulWidget {
   /// overlay resolved from the chat's context lives in its nested Navigator,
   /// where an anchor in another panel never paints (#8613). No-op when the
   /// anchor isn't mounted: an unlinked follower wouldn't paint either.
-  static void show(String targetId, int points) {
+  static void show(String targetId, int points, {String tag = 'points'}) {
     final anchorContext = MatrixState.pAnyState
         .layerLinkAndKey(targetId)
         .key
         .currentContext;
     if (anchorContext == null) return;
+    final overlayKey = "${targetId}_$tag";
     OverlayUtil.showOverlay(
       context: anchorContext,
-      child: PointsGainedAnimation(points: points, targetID: targetId),
+      child: PointsGainedAnimation(
+        points: points,
+        targetID: targetId,
+        overlayKey: overlayKey,
+      ),
       displayDetails: TransformOverlayDisplayDetails(
-        overlayKey: "${targetId}_points",
+        overlayKey: overlayKey,
         followerAnchor: Alignment.bottomCenter,
         targetAnchor: Alignment.bottomCenter,
         transformTargetId: targetId,
@@ -98,9 +108,11 @@ class PointsGainedAnimationState extends State<PointsGainedAnimation>
     initParticleTrajectories();
     _controller?.forward().then((_) {
       if (!mounted) return;
-      MatrixState.pAnyState.closeOverlay("${widget.targetID}_points");
+      MatrixState.pAnyState.closeOverlay(_overlayKey);
     });
   }
+
+  String get _overlayKey => widget.overlayKey ?? "${widget.targetID}_points";
 
   int get _points => widget.points.clamp(-25, 25);
 
@@ -140,7 +152,7 @@ class PointsGainedAnimationState extends State<PointsGainedAnimation>
         _progressAnimation == null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) {
-          MatrixState.pAnyState.closeOverlay("${widget.targetID}_points");
+          MatrixState.pAnyState.closeOverlay(_overlayKey);
         }
       });
       return const SizedBox();

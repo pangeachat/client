@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-09 14:46:42.961549",
+    "@@last_modified": "2026-12-11 10:56:33.371633",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10424,5 +10424,22 @@
     "subscriptionFullPriceFrom": "Plein tarif ({price}) à partir du {date}",
     "subscriptionFullPriceFromDate": "Plein tarif à partir du {date}",
     "addACard": "Ajouter une carte",
-    "fullPriceStruck": "Plein tarif {price}"
+    "fullPriceStruck": "Plein tarif {price}",
+    "goals": "Objectifs",
+    "activityQuestions": "Questions",
+    "goalXpEach": "+{xp} XP chacun",
+    "jumpToActivityMedia": "Aller à la photo ou à la vidéo",
+    "allGoalsCompletedHint": "Tous les objectifs sont atteints. Cliquez ici lorsque vous avez terminé de discuter.",
+    "allGoalsCompletedHintTouch": "Tous les objectifs sont atteints. Appuyez ici lorsque vous avez terminé de discuter.",
+    "allQuestionsAnsweredHint": "Toutes les questions ont été répondues. Cliquez ici lorsque vous avez terminé de discuter.",
+    "allQuestionsAnsweredHintTouch": "Toutes les questions ont été répondues. Appuyez ici lorsque vous avez terminé de discuter.",
+    "coursePlanNotChanged": "Le plan de cours n'a pas été modifié. Vérifiez votre connexion et réessayez.",
+    "courseCanDoListNotSaved": "Votre cours a été créé, mais sa liste {canDo} n'a pas été enregistrée. Vérifiez votre connexion et réessayez.",
+    "coursePlanSavedCanDoListNotSaved": "Le plan de cours a été enregistré, mais sa liste {canDo} ne l'a pas été. Vérifiez votre connexion et réessayez.",
+    "protectedRefusedSetBy": "{refusal} Défini par {teacher}.",
+    "signedInAs": "Connecté en tant que {account}",
+    "notYou": "Ce n'est pas vous ?",
+    "userRole": "Rôle",
+    "moderationRefusedName": "Un filtre automatique n'autorise pas ce nom. Veuillez choisir un autre nom. Si vous pensez qu'il s'agit d'une erreur, veuillez en informer votre professeur.",
+    "moderationRefusedUsername": "Un filtre automatique n'autorise pas ce nom d'utilisateur. Veuillez choisir un autre nom d'utilisateur. Si vous pensez qu'il s'agit d'une erreur, veuillez en informer votre professeur."
 }

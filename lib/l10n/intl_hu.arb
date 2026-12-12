@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-09 14:46:44.682057",
+    "@@last_modified": "2026-12-11 10:56:34.096691",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10175,5 +10175,22 @@
     "subscriptionFullPriceFrom": "Teljes ár ({price}) {date} dátumtól",
     "subscriptionFullPriceFromDate": "Teljes ár {date} dátumtól",
     "addACard": "Kártya hozzáadása",
-    "fullPriceStruck": "Teljes ár {price}"
+    "fullPriceStruck": "Teljes ár {price}",
+    "goals": "Célok",
+    "activityQuestions": "Kérdések",
+    "goalXpEach": "+{xp} XP minden",
+    "jumpToActivityMedia": "Ugrás a fotóra vagy videóra",
+    "allGoalsCompletedHint": "Minden cél teljesítve. Kattints ide, ha befejezted a csevegést.",
+    "allGoalsCompletedHintTouch": "Minden cél teljesítve. Koppints ide, ha befejezted a csevegést.",
+    "allQuestionsAnsweredHint": "Minden kérdés megválaszolva. Kattints ide, ha befejezted a csevegést.",
+    "allQuestionsAnsweredHintTouch": "Minden kérdés megválaszolva. Koppints ide, ha befejezted a csevegést.",
+    "coursePlanNotChanged": "A kurzusterv nem változott. Ellenőrizd a kapcsolatot, és próbáld újra.",
+    "courseCanDoListNotSaved": "A kurzus létrejött, de a(z) {canDo} lista nem lett elmentve. Ellenőrizze az internetkapcsolatát, és próbálja újra.",
+    "coursePlanSavedCanDoListNotSaved": "A kurzusterv mentve lett, de a(z) {canDo} lista nem. Ellenőrizze a kapcsolatot, és próbálja újra.",
+    "protectedRefusedSetBy": "{refusal} Beállította: {teacher}.",
+    "signedInAs": "Bejelentkezve mint {account}",
+    "notYou": "Nem te vagy?",
+    "userRole": "Szerepkör",
+    "moderationRefusedName": "Egy automatikus szűrő nem engedélyezi ezt a nevet. Kérjük, válasszon másik nevet. Ha úgy gondolja, hogy ez hiba, jelezze tanárának.",
+    "moderationRefusedUsername": "Egy automatikus szűrő nem engedélyezi ezt a felhasználónevet. Kérjük, válasszon másik felhasználónevet. Ha úgy gondolja, hogy ez hiba, jelezze tanárának."
 }
