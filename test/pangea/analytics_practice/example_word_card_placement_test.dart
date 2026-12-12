@@ -234,6 +234,10 @@ void main() {
     if (screen.width >= card.width + 20) {
       expect(card.left, greaterThanOrEqualTo(10 - tolerance));
       expect(card.right, lessThanOrEqualTo(screen.width - 10 + tolerance));
+      final centredLeft = word.center.dx - card.width / 2;
+      if (centredLeft >= 10 && centredLeft + card.width <= screen.width - 10) {
+        expect(card.center.dx, closeTo(word.center.dx, tolerance));
+      }
     }
   }
 
