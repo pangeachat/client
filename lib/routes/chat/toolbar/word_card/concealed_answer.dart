@@ -1,51 +1,38 @@
-import 'dart:ui' as ui;
-
 import 'package:flutter/material.dart';
 
-/// Part of a word card blurred because it would give a practice answer away
-/// (Will, 2026-12-12): the meaning of the word being practised stays blurred,
-/// and its emojis are blurred behind an eye button that reveals them, a
-/// clue the learner may choose to take.
-///
-/// While hidden, the part takes no taps and says nothing to a screen reader,
-/// since its text is the answer.
-class ConcealedAnswer extends StatefulWidget {
-  final Widget child;
+import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/routes/chat/toolbar/message_practice/dotted_border_painter.dart';
 
-  /// The eye button's accessible name. Null for a part that stays hidden.
-  final String? revealLabel;
+/// A box standing in for part of a word card that would give a practice
+/// answer away: a dotted outline with a question mark, the blank the message
+/// toolbar's practice draws (Will, 2026-12-12). It replaces a blur, whose
+/// colours still hinted at the emoji under it.
+class HiddenAnswerBox extends StatelessWidget {
+  /// The side of the square, the size of what it hides.
+  final double size;
 
-  const ConcealedAnswer({required this.child, this.revealLabel, super.key});
-
-  @override
-  State<ConcealedAnswer> createState() => _ConcealedAnswerState();
-}
-
-class _ConcealedAnswerState extends State<ConcealedAnswer> {
-  bool _revealed = false;
+  const HiddenAnswerBox({required this.size, super.key});
 
   @override
   Widget build(BuildContext context) {
-    if (_revealed) return widget.child;
-    final revealLabel = widget.revealLabel;
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        ExcludeSemantics(
-          child: IgnorePointer(
-            child: ImageFiltered(
-              imageFilter: ui.ImageFilter.blur(sigmaX: 8.0, sigmaY: 8.0),
-              child: widget.child,
+    final theme = Theme.of(context);
+    final radius = BorderRadius.circular(AppConfig.borderRadius / 2);
+    return CustomPaint(
+      foregroundPainter: DottedBorderPainter(
+        color: theme.colorScheme.onSurfaceVariant.withAlpha(160),
+        borderRadius: radius,
+      ),
+      child: SizedBox.square(
+        dimension: size,
+        child: Center(
+          child: Text(
+            '?',
+            style: theme.textTheme.titleMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
         ),
-        if (revealLabel != null)
-          IconButton.filledTonal(
-            tooltip: revealLabel,
-            icon: const Icon(Icons.visibility_outlined),
-            onPressed: () => setState(() => _revealed = true),
-          ),
-      ],
+      ),
     );
   }
 }

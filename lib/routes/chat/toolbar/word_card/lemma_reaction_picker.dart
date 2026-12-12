@@ -8,6 +8,7 @@ import 'package:shimmer/shimmer.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
+import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/widgets/shimmer_background.dart';
@@ -32,9 +33,13 @@ class LemmaReactionPicker extends StatefulWidget {
   final bool enableReactions;
 
   /// Emojis that give a practice answer away: the ones shown on the item's
-  /// choices. They stay blurred and untappable even after the learner reveals
-  /// the rest ([ConcealedAnswer]).
+  /// choices. They stay hidden and untappable even after the learner reveals
+  /// the rest ([HiddenAnswerBox]).
   final Set<String> answerEmojis;
+
+  /// Draws every emoji as a [HiddenAnswerBox] until the learner taps one,
+  /// which shows them all but the [answerEmojis].
+  final bool concealEmojis;
 
   /// The messenger that shows the emoji notice, resolved from the context
   /// that opened the card rather than from the card's own. A card in the root
@@ -53,6 +58,7 @@ class LemmaReactionPicker extends StatefulWidget {
     this.form,
     this.messenger,
     this.answerEmojis = const {},
+    this.concealEmojis = false,
   });
 
   @override
@@ -62,6 +68,9 @@ class LemmaReactionPicker extends StatefulWidget {
 class LemmaReactionPickerState extends State<LemmaReactionPicker>
     with LemmaEmojiSetter {
   String? _selectedEmoji;
+
+  /// Whether the learner has asked to see the emojis of a concealed card.
+  bool _revealed = false;
   Map<String, Event> _userReactionEvents = {};
 
   ScaffoldMessengerState? _noticeMessenger;
@@ -242,9 +251,6 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
     }
   }
 
-  Widget _answerConcealed(bool isAnswer, Widget child) =>
-      isAnswer ? ConcealedAnswer(child: child) : child;
-
   @override
   Widget build(BuildContext context) {
     final targetIdBase =
@@ -275,9 +281,14 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
                 : null;
 
             final isAnswer = widget.answerEmojis.contains(emoji);
+            final hidden = isAnswer || (widget.concealEmojis && !_revealed);
             final enabled =
-                !isAnswer &&
+                !hidden &&
                 (selected ? globallyEnableReactions : globallyEnableSelection);
+            // A hidden emoji other than the answer shows them all on a tap.
+            final reveal = hidden && !isAnswer
+                ? () => setState(() => _revealed = true)
+                : null;
 
             return HoverBuilder(
               builder: (context, hovered) => MouseRegion(
@@ -289,7 +300,7 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
                       ? () => emoji != _selectedEmoji
                             ? _setLemmaEmoji(emoji, targetId)
                             : _sendOrRedactReaction(emoji)
-                      : null,
+                      : reveal,
                   child: Stack(
                     children: [
                       ShimmerBackground(
@@ -322,15 +333,28 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
                                     )
                                   : null,
                             ),
-                            child: _answerConcealed(
-                              isAnswer,
-                              Text(
-                                emoji,
-                                style: Theme.of(
-                                  context,
-                                ).textTheme.headlineSmall,
-                              ),
-                            ),
+                            child: hidden
+                                ? Semantics(
+                                    button: reveal != null,
+                                    label: reveal != null
+                                        ? L10n.of(context).showEmojis
+                                        : null,
+                                    child: HiddenAnswerBox(
+                                      size:
+                                          (Theme.of(context)
+                                                  .textTheme
+                                                  .headlineSmall
+                                                  ?.fontSize ??
+                                              24.0) *
+                                          1.3,
+                                    ),
+                                  )
+                                : Text(
+                                    emoji,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.headlineSmall,
+                                  ),
                           ),
                         ),
                       ),

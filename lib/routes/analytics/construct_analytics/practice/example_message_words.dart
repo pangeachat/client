@@ -190,6 +190,15 @@ InlineSpan exampleTargetSpan({
 /// one card is open, a tap on another word of the run opens its card in one
 /// tap ([WordTapTargets]). Each [ExampleWord.overlayId] must be unique among
 /// the words on screen: it keys the card's anchor.
+/// The overlay id of the example word whose card is open, so that word is
+/// drawn selected: underlined in purple, as a selected word is in the chat
+/// (Will, 2026-12-12).
+final ValueNotifier<String?> _openExampleWord = ValueNotifier(null);
+
+void _clearOpenExampleWord(String overlayId) {
+  if (_openExampleWord.value == overlayId) _openExampleWord.value = null;
+}
+
 InlineSpan exampleWordSpan({
   required BuildContext context,
   required ExampleWord word,
@@ -216,26 +225,36 @@ InlineSpan exampleWordSpan({
               key: linkAndKey.key,
               behavior: HitTestBehavior.translucent,
               onTap: () => _openWordCard(context, word, run, langCode),
-              child: word.isTarget
-                  ? TokenRenderingUtil.vocabHighlight(
-                      highlight: true,
-                      child: Text(
-                        slice,
-                        style: style.copyWith(fontWeight: FontWeight.bold),
-                      ),
-                    )
-                  : UnderlineText(
-                      text: slice,
-                      style: style,
-                      underlineColor: TokenRenderingUtil.underlineColor(
-                        context,
-                        (style.color ?? Theme.of(context).colorScheme.primary)
-                            .withAlpha(200),
-                        selected: false,
-                        hovered: hovered,
-                        isNew: false,
-                      ),
+              child: ValueListenableBuilder<String?>(
+                valueListenable: _openExampleWord,
+                builder: (context, openWord, _) {
+                  final onPrimary = Theme.of(context).colorScheme.onPrimary;
+                  // Purple, except on the learner's own purple bubble, where
+                  // the bubble's text colour shows instead.
+                  final purple = style.color == onPrimary
+                      ? onPrimary
+                      : Theme.of(context).colorScheme.primary;
+                  final underline = UnderlineText(
+                    text: slice,
+                    style: word.isTarget
+                        ? style.copyWith(fontWeight: FontWeight.bold)
+                        : style,
+                    underlineColor: TokenRenderingUtil.underlineColor(
+                      context,
+                      purple.withAlpha(200),
+                      selected: openWord == word.overlayId,
+                      hovered: hovered,
+                      isNew: false,
                     ),
+                  );
+                  return word.isTarget
+                      ? TokenRenderingUtil.vocabHighlight(
+                          highlight: true,
+                          child: underline,
+                        )
+                      : underline;
+                },
+              ),
             ),
           ),
         ),
@@ -263,6 +282,7 @@ void _openWordCard(
   final token = word.token;
   final overlayId = word.overlayId;
   speakTappedWord(token, langCode);
+  _openExampleWord.value = overlayId;
   OverlayUtil.showPositionedCard(
     context: context,
     cardToShow: WordZoomWidget(
@@ -277,10 +297,14 @@ void _openWordCard(
       enableAnalyticsNavigation: true,
       concealAnswer: word.conceal,
       answerEmojis: word.answerEmojis,
-      onClose: () => MatrixState.pAnyState.closeOverlay(overlayId),
+      onClose: () {
+        _clearOpenExampleWord(overlayId);
+        MatrixState.pAnyState.closeOverlay(overlayId);
+      },
     ),
     displayDetails: PositionedOverlayDisplayDetails(
       overlayKey: overlayId,
+      onDismiss: () => _clearOpenExampleWord(overlayId),
       transformTargetId: overlayId,
       // WordZoomWidget draws its own card border (call transcripts, #8797).
       addBorder: false,
