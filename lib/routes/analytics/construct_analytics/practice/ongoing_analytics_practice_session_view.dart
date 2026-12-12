@@ -54,22 +54,10 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
               // The prompt, the example and the choices share the panel's
               // height, spread evenly when it has room to spare and
               // scrolling as one list when it does not (Will, 2026-12-11).
-              // A read-aloud item fills the panel instead: its message at
-              // the top, the mic and its tip at the foot, and the takes in
-              // the room between (Will, 2026-12-12).
+              // A read-aloud item fills the panel instead, in three equal
+              // parts: message, takes, mic and tip (Will, 2026-12-12).
               child: readAloud != null
-                  ? Padding(
-                      padding: const EdgeInsets.only(top: 16.0),
-                      child: Column(
-                        children: [
-                          Expanded(child: _readAloud(readAloud)),
-                          const InstructionsInlineTooltip(
-                            instructionsEnum: InstructionsEnum.readAloud,
-                            padding: EdgeInsets.symmetric(vertical: 8.0),
-                          ),
-                        ],
-                      ),
-                    )
+                  ? _readAloud(readAloud)
                   : LayoutBuilder(
                       builder: (context, constraints) => SingleChildScrollView(
                         child: ConstrainedBox(
@@ -429,6 +417,10 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
         heard: heard,
       ),
       onMicUnavailable: () => controller.onMicUnavailable(exercise),
+      footer: const InstructionsInlineTooltip(
+        instructionsEnum: InstructionsEnum.readAloud,
+        padding: EdgeInsets.symmetric(vertical: 8.0),
+      ),
     );
   }
 }
