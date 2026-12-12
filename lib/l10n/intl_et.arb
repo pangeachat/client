@@ -10089,5 +10089,9 @@
     "playLevelMediumTileLine": "Sõnaabi",
     "playLevelHardTileLine": "Kõne",
     "moderationRefusedName": "Automaatne filter ei luba seda nime. Palun vali teine nimi. Kui arvad, et tegemist on veaga, teata sellest oma õpetajale.",
-    "moderationRefusedUsername": "Automaatne filter ei luba seda kasutajanime. Palun vali teine kasutajanimi. Kui arvad, et tegemist on veaga, teata sellest oma õpetajale."
+    "moderationRefusedUsername": "Automaatne filter ei luba seda kasutajanime. Palun vali teine kasutajanimi. Kui arvad, et tegemist on veaga, teata sellest oma õpetajale.",
+    "accountPausedByCourse": "{course} on teie konto peatanud. Selle kohta küsimiseks saatke sõnum kursuse administraatoritele.",
+    "accountPausedByYourCourse": "Teie kursus on teie konto peatanud. Selle kohta küsimiseks saatke sõnum oma kursuse administraatoritele.",
+    "accountPausedByPangea": "Pangea on teie konto peatanud. Selle kohta küsimiseks saatke sõnum Pangea toele.",
+    "accountPausedSendRetry": "Ei saanud saata. Proovige mõne aja pärast uuesti."
 }

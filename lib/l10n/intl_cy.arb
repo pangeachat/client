@@ -2633,5 +2633,9 @@
     "playLevelMediumTileLine": "Cymorth geiriau",
     "playLevelHardTileLine": "Galwad llais",
     "moderationRefusedName": "Nid yw hidlydd awtomatig yn caniatáu'r enw hwn. Dewiswch enw arall. Os credwch fod hwn yn gamgymeriad, dywedwch wrth eich athro.",
-    "moderationRefusedUsername": "Nid yw hidlydd awtomatig yn caniatáu'r enw defnyddiwr hwn. Dewiswch enw defnyddiwr arall. Os credwch fod hwn yn gamgymeriad, dywedwch wrth eich athro."
+    "moderationRefusedUsername": "Nid yw hidlydd awtomatig yn caniatáu'r enw defnyddiwr hwn. Dewiswch enw defnyddiwr arall. Os credwch fod hwn yn gamgymeriad, dywedwch wrth eich athro.",
+    "accountPausedByCourse": "Mae {course} wedi oedi eich cyfrif. I holi am hyn, anfonwch neges at weinyddwyr y cwrs.",
+    "accountPausedByYourCourse": "Mae eich cwrs wedi oedi eich cyfrif. I holi am hyn, anfonwch neges at weinyddwyr eich cwrs.",
+    "accountPausedByPangea": "Mae Pangea wedi oedi eich cyfrif. I holi am hyn, anfonwch neges at gymorth Pangea.",
+    "accountPausedSendRetry": "Methu anfon. Rhowch gynnig arall arni mewn ychydig."
 }

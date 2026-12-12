@@ -93,4 +93,56 @@ void main() {
       isNull,
     );
   });
+
+  group('suspension (course_management/mine)', () {
+    test('a course suspended the account: names the course', () {
+      final status = ProtectedCourseStatus.fromJson({
+        'courses': [],
+        'suspension': {'suspended': true, 'room_id': '!c:x'},
+      });
+      expect(status.suspension?.suspended, isTrue);
+      expect(status.suspension?.roomId, '!c:x');
+      expect(status.suspension?.byPangea, isFalse);
+      expect(status.isSuspended, isTrue);
+      expect(status.hidesAddCourse, isTrue);
+    });
+
+    test('Pangea suspended the account: no course', () {
+      final status = ProtectedCourseStatus.fromJson({
+        'suspension': {'suspended': true, 'room_id': null},
+      });
+      expect(status.isSuspended, isTrue);
+      expect(status.suspension?.roomId, isNull);
+      expect(status.suspension?.byPangea, isTrue);
+    });
+
+    test('a room_id not said, or not a string: suspended, by no one named', () {
+      for (final suspension in [
+        {'suspended': true},
+        {'suspended': true, 'room_id': 3},
+      ]) {
+        final status = ProtectedCourseStatus.fromJson({
+          'suspension': suspension,
+        });
+        expect(status.isSuspended, isTrue);
+        expect(status.suspension?.roomId, isNull);
+        expect(status.suspension?.byPangea, isFalse);
+      }
+    });
+
+    test('not suspended, or not said: nothing is paused', () {
+      final off = ProtectedCourseStatus.fromJson({
+        'suspension': {'suspended': false, 'room_id': null},
+      });
+      expect(off.isSuspended, isFalse);
+      expect(off.hidesAddCourse, isFalse);
+      final unsaid = ProtectedCourseStatus.fromJson({});
+      expect(unsaid.suspension, isNull);
+      expect(unsaid.isSuspended, isFalse);
+      final malformed = ProtectedCourseStatus.fromJson({
+        'suspension': {'suspended': 'yes'},
+      });
+      expect(malformed.isSuspended, isFalse);
+    });
+  });
 }

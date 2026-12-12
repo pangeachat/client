@@ -10285,5 +10285,9 @@
     "playLevelMediumTileLine": "단어 도움말",
     "playLevelHardTileLine": "음성 통화",
     "moderationRefusedName": "자동 필터에서 이 이름을 허용하지 않습니다. 다른 이름을 선택해 주세요. 오류라고 생각하시면 선생님께 말씀해 주세요.",
-    "moderationRefusedUsername": "자동 필터에서 이 사용자 이름을 허용하지 않습니다. 다른 사용자 이름을 선택해 주세요. 오류라고 생각하시면 선생님께 말씀해 주세요."
+    "moderationRefusedUsername": "자동 필터에서 이 사용자 이름을 허용하지 않습니다. 다른 사용자 이름을 선택해 주세요. 오류라고 생각하시면 선생님께 말씀해 주세요.",
+    "accountPausedByCourse": "{course}에서 회원님의 계정을 일시 중지했습니다. 문의하려면 과정 관리자에게 메시지를 보내세요.",
+    "accountPausedByYourCourse": "회원님의 과정에서 계정을 일시 중지했습니다. 문의하려면 과정 관리자에게 메시지를 보내세요.",
+    "accountPausedByPangea": "Pangea에서 회원님의 계정을 일시 중지했습니다. 문의하려면 Pangea 지원팀에 메시지를 보내세요.",
+    "accountPausedSendRetry": "보낼 수 없습니다. 잠시 후 다시 시도하세요."
 }

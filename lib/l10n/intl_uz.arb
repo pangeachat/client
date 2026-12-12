@@ -10096,5 +10096,9 @@
     "playLevelMediumTileLine": "Soʻz yordami",
     "playLevelHardTileLine": "Ovozli qoʻngʻiroq",
     "moderationRefusedName": "Avtomatik filtr bu ismga ruxsat bermaydi. Iltimos, boshqa ism tanlang. Agar bu xato deb o‘ylasangiz, o‘qituvchingizga xabar bering.",
-    "moderationRefusedUsername": "Avtomatik filtr bu foydalanuvchi nomiga ruxsat bermaydi. Iltimos, boshqa foydalanuvchi nomi tanlang. Agar bu xato deb o‘ylasangiz, o‘qituvchingizga xabar bering."
+    "moderationRefusedUsername": "Avtomatik filtr bu foydalanuvchi nomiga ruxsat bermaydi. Iltimos, boshqa foydalanuvchi nomi tanlang. Agar bu xato deb o‘ylasangiz, o‘qituvchingizga xabar bering.",
+    "accountPausedByCourse": "{course} sizning hisobingizni to'xtatdi. Bu haqda so'rash uchun kurs ma'murlariga xabar yuboring.",
+    "accountPausedByYourCourse": "Kurs hisobingizni to'xtatdi. Bu haqda so'rash uchun kurs ma'murlariga xabar yuboring.",
+    "accountPausedByPangea": "Pangea hisobingizni to'xtatdi. Bu haqda so'rash uchun Pangea qo'llab-quvvatlash xizmatiga xabar yuboring.",
+    "accountPausedSendRetry": "Yuborib bo'lmadi. Bir ozdan keyin qayta urinib ko'ring."
 }

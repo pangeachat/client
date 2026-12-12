@@ -2633,5 +2633,9 @@
     "playLevelMediumTileLine": "Taimakon kalma",
     "playLevelHardTileLine": "Kiran murya",
     "moderationRefusedName": "Wani tace-tace ta atomatik bai yarda da wannan sunan ba. Don Allah a zaɓi wani suna. Idan kuna ganin kuskure ne, ku gaya wa malamin ku.",
-    "moderationRefusedUsername": "Wani tace-tace ta atomatik bai yarda da wannan sunan mai amfani ba. Don Allah a zaɓi wani sunan mai amfani. Idan kuna ganin kuskure ne, ku gaya wa malamin ku."
+    "moderationRefusedUsername": "Wani tace-tace ta atomatik bai yarda da wannan sunan mai amfani ba. Don Allah a zaɓi wani sunan mai amfani. Idan kuna ganin kuskure ne, ku gaya wa malamin ku.",
+    "accountPausedByCourse": "{course} ya dakatar da asusunka. Don yin tambaya game da shi, aika saƙo ga masu gudanar da darasin.",
+    "accountPausedByYourCourse": "Darashinka ya dakatar da asusunka. Don yin tambaya game da shi, aika saƙo ga masu gudanar da darasinka.",
+    "accountPausedByPangea": "Pangea ya dakatar da asusunka. Don yin tambaya game da shi, aika saƙo ga tallafin Pangea.",
+    "accountPausedSendRetry": "Ba a iya aikawa ba. Gwada kuma nan da ɗan lokaci."
 }

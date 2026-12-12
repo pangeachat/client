@@ -2633,5 +2633,9 @@
     "playLevelMediumTileLine": "Iranlọwọ ọrọ",
     "playLevelHardTileLine": "Ipe ohun",
     "moderationRefusedName": "Àlàyé àṣàyàn kò gbà orúkọ yìí. Jọ̀wọ́, yan orúkọ mìíràn. Tí o bá rò pé àṣìṣe ni, sọ fún olùkọ́ rẹ.",
-    "moderationRefusedUsername": "Àlàyé àṣàyàn kò gbà orúkọ olùmúlò yìí. Jọ̀wọ́, yan orúkọ olùmúlò mìíràn. Tí o bá rò pé àṣìṣe ni, sọ fún olùkọ́ rẹ."
+    "moderationRefusedUsername": "Àlàyé àṣàyàn kò gbà orúkọ olùmúlò yìí. Jọ̀wọ́, yan orúkọ olùmúlò mìíràn. Tí o bá rò pé àṣìṣe ni, sọ fún olùkọ́ rẹ.",
+    "accountPausedByCourse": "Ẹkọ {course} ti da àkọọlẹ rẹ duro. Lati beere nipa rẹ, fi ifiranṣẹ ranṣẹ si awọn alakoso ẹkọ naa.",
+    "accountPausedByYourCourse": "Ẹkọ rẹ ti da àkọọlẹ rẹ duro. Lati beere nipa rẹ, fi ifiranṣẹ ranṣẹ si awọn alakoso ẹkọ rẹ.",
+    "accountPausedByPangea": "Pangea ti da àkọọlẹ rẹ duro. Lati beere nipa rẹ, fi ifiranṣẹ ranṣẹ si atilẹyin Pangea.",
+    "accountPausedSendRetry": "Ko le firanṣẹ. Gbiyanju lẹẹkansi ni iṣẹju diẹ."
 }

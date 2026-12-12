@@ -2633,5 +2633,9 @@
     "playLevelMediumTileLine": "Ndihmë me fjalë",
     "playLevelHardTileLine": "Thirrje zanore",
     "moderationRefusedName": "Një filtër automatik nuk e lejon këtë emër. Ju lutemi zgjidhni një emër tjetër. Nëse mendoni se ky është një gabim, njoftoni mësuesin tuaj.",
-    "moderationRefusedUsername": "Një filtër automatik nuk e lejon këtë emër përdoruesi. Ju lutemi zgjidhni një emër përdoruesi tjetër. Nëse mendoni se ky është një gabim, njoftoni mësuesin tuaj."
+    "moderationRefusedUsername": "Një filtër automatik nuk e lejon këtë emër përdoruesi. Ju lutemi zgjidhni një emër përdoruesi tjetër. Nëse mendoni se ky është një gabim, njoftoni mësuesin tuaj.",
+    "accountPausedByCourse": "{course} ka pezulluar llogarinë tuaj. Për të pyetur rreth saj, kontaktoni administratorët e kursit.",
+    "accountPausedByYourCourse": "Kursi juaj ka pezulluar llogarinë tuaj. Për të pyetur rreth saj, kontaktoni administratorët e kursit tuaj.",
+    "accountPausedByPangea": "Pangea ka pezulluar llogarinë tuaj. Për të pyetur rreth saj, kontaktoni mbështetjen e Pangea.",
+    "accountPausedSendRetry": "Nuk mund të dërgohej. Provoni përsëri pas pak."
 }

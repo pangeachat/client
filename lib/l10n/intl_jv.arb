@@ -2633,5 +2633,9 @@
     "playLevelMediumTileLine": "Bantuan tembung",
     "playLevelHardTileLine": "Telpon swara",
     "moderationRefusedName": "Filter otomatis ora ngidini jeneng iki. Mangga pilih jeneng liyane. Yen sampeyan ngira iki salah, kandhani guru sampeyan.",
-    "moderationRefusedUsername": "Filter otomatis ora ngidini jeneng panganggo iki. Mangga pilih jeneng panganggo liyane. Yen sampeyan ngira iki salah, kandhani guru sampeyan."
+    "moderationRefusedUsername": "Filter otomatis ora ngidini jeneng panganggo iki. Mangga pilih jeneng panganggo liyane. Yen sampeyan ngira iki salah, kandhani guru sampeyan.",
+    "accountPausedByCourse": "{course} wis ngaso akunmu. Kanggo takon babagan iki, kirim pesen menyang admin kursus.",
+    "accountPausedByYourCourse": "Kursusmu wis ngaso akunmu. Kanggo takon babagan iki, kirim pesen menyang admin kursusmu.",
+    "accountPausedByPangea": "Pangea wis ngaso akunmu. Kanggo takon babagan iki, kirim pesen menyang dhukungan Pangea.",
+    "accountPausedSendRetry": "Ora bisa ngirim. Coba maneh sedhela."
 }

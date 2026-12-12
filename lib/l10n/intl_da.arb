@@ -11009,5 +11009,9 @@
     "playLevelMediumTileLine": "Ord-hjælp",
     "playLevelHardTileLine": "Stemmekald",
     "moderationRefusedName": "Et automatisk filter tillader ikke dette navn. Vælg venligst et andet navn. Hvis du mener, at dette er en fejl, bedes du kontakte din lærer.",
-    "moderationRefusedUsername": "Et automatisk filter tillader ikke dette brugernavn. Vælg venligst et andet brugernavn. Hvis du mener, at dette er en fejl, bedes du kontakte din lærer."
+    "moderationRefusedUsername": "Et automatisk filter tillader ikke dette brugernavn. Vælg venligst et andet brugernavn. Hvis du mener, at dette er en fejl, bedes du kontakte din lærer.",
+    "accountPausedByCourse": "{course} har sat din konto på pause. For at spørge ind til det, send en besked til kursets administratorer.",
+    "accountPausedByYourCourse": "Dit kursus har sat din konto på pause. For at spørge ind til det, send en besked til dit kursus' administratorer.",
+    "accountPausedByPangea": "Pangea har sat din konto på pause. For at spørge ind til det, send en besked til Pangea support.",
+    "accountPausedSendRetry": "Kunne ikke sende. Prøv igen om et øjeblik."
 }

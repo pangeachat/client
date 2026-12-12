@@ -10219,5 +10219,9 @@
     "playLevelMediumTileLine": "Ajuda amb paraules",
     "playLevelHardTileLine": "Trucada de veu",
     "moderationRefusedName": "Un filtre automàtic no permet aquest nom. Si us plau, tria un altre nom. Si creus que és un error, digues-ho al teu professor.",
-    "moderationRefusedUsername": "Un filtre automàtic no permet aquest nom d'usuari. Si us plau, tria un altre nom d'usuari. Si creus que és un error, digues-ho al teu professor."
+    "moderationRefusedUsername": "Un filtre automàtic no permet aquest nom d'usuari. Si us plau, tria un altre nom d'usuari. Si creus que és un error, digues-ho al teu professor.",
+    "accountPausedByCourse": "{course} ha posat en pausa el teu compte. Per preguntar-ne, envia un missatge als administradors del curs.",
+    "accountPausedByYourCourse": "El teu curs ha posat en pausa el teu compte. Per preguntar-ne, envia un missatge als administradors del teu curs.",
+    "accountPausedByPangea": "Pangea ha posat en pausa el teu compte. Per preguntar-ne, envia un missatge al suport de Pangea.",
+    "accountPausedSendRetry": "No s'ha pogut enviar. Torna-ho a provar d'aquí un moment."
 }

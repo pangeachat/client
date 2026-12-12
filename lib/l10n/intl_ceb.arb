@@ -2633,5 +2633,9 @@
     "playLevelMediumTileLine": "Tabang sa pulong",
     "playLevelHardTileLine": "Tawag sa tingog",
     "moderationRefusedName": "Dili gitugot sa automatic filter kining ngalan. Palihug pagpili og laing ngalan. Kung sa imong hunahuna sayop kini, sultihi ang imong magtutudlo.",
-    "moderationRefusedUsername": "Dili gitugot sa automatic filter kining username. Palihug pagpili og laing username. Kung sa imong hunahuna sayop kini, sultihi ang imong magtutudlo."
+    "moderationRefusedUsername": "Dili gitugot sa automatic filter kining username. Palihug pagpili og laing username. Kung sa imong hunahuna sayop kini, sultihi ang imong magtutudlo.",
+    "accountPausedByCourse": "Gipahunong sa {course} ang imong account. Aron mangutana bahin niini, i-message ang mga admin sa kurso.",
+    "accountPausedByYourCourse": "Gipahunong sa imong kurso ang imong account. Aron mangutana bahin niini, i-message ang mga admin sa imong kurso.",
+    "accountPausedByPangea": "Gipahunong sa Pangea ang imong account. Aron mangutana bahin niini, i-message ang suporta sa Pangea.",
+    "accountPausedSendRetry": "Dili makapadala. Sulayi pag-usab sa makadiyot."
 }

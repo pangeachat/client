@@ -2633,5 +2633,9 @@
     "playLevelMediumTileLine": "የቃል እገዛ",
     "playLevelHardTileLine": "የድምጽ ጥሪ",
     "moderationRefusedName": "አውቶማቲክ ማጣሪያ ይህን ስም አይፈቅድም። እባክዎ ሌላ ስም ይምረጡ። ይህ ስህተት ነው ብለው ካሰቡ፣ ለመምህርዎ ይንገሩ።",
-    "moderationRefusedUsername": "አውቶማቲክ ማጣሪያ ይህን የተጠቃሚ ስም አይፈቅድም። እባክዎ ሌላ የተጠቃሚ ስም ይምረጡ። ይህ ስህተት ነው ብለው ካሰቡ፣ ለመምህርዎ ይንገሩ።"
+    "moderationRefusedUsername": "አውቶማቲክ ማጣሪያ ይህን የተጠቃሚ ስም አይፈቅድም። እባክዎ ሌላ የተጠቃሚ ስም ይምረጡ። ይህ ስህተት ነው ብለው ካሰቡ፣ ለመምህርዎ ይንገሩ።",
+    "accountPausedByCourse": "{course} መለያዎን አቁሟል። ስለዚህ ጉዳይ ለመጠየቅ፣ የኮርሱን አስተዳዳሪዎች ያነጋግሩ።",
+    "accountPausedByYourCourse": "ኮርስዎ መለያዎን አቁሟል። ስለዚህ ጉዳይ ለመጠየቅ፣ የኮርስዎን አስተዳዳሪዎች ያነጋግሩ።",
+    "accountPausedByPangea": "Pangea መለያዎን አቁሟል። ስለዚህ ጉዳይ ለመጠየቅ፣ የPangea ድጋፍ ሰጪዎችን ያነጋግሩ።",
+    "accountPausedSendRetry": "መላክ አልተቻለም። ከጥቂት ጊዜ በኋላ እንደገና ይሞክሩ።"
 }

@@ -10721,5 +10721,9 @@
     "playLevelMediumTileLine": "Cabhair focal",
     "playLevelHardTileLine": "Glao gutháin",
     "moderationRefusedName": "Un automatic filtre ne permisse ti nómine. Ples selecter un altri nómine. Si vu crede que it es un erra, di a vor instructor.",
-    "moderationRefusedUsername": "Un automatic filtre ne permisse ti usatornómine. Ples selecter un altri usatornómine. Si vu crede que it es un erra, di a vor instructor."
+    "moderationRefusedUsername": "Un automatic filtre ne permisse ti usatornómine. Ples selecter un altri usatornómine. Si vu crede que it es un erra, di a vor instructor.",
+    "accountPausedByCourse": "Tá do chuntas curtha ar sos ag {course}. Chun fiosrú a dhéanamh faoi, seol teachtaireacht chuig riarthóirí an chúrsa.",
+    "accountPausedByYourCourse": "Tá do chuntas curtha ar sos ag do chúrsa. Chun fiosrú a dhéanamh faoi, seol teachtaireacht chuig riarthóirí do chúrsa.",
+    "accountPausedByPangea": "Tá do chuntas curtha ar sos ag Pangea. Chun fiosrú a dhéanamh faoi, seol teachtaireacht chuig tacaíocht Pangea.",
+    "accountPausedSendRetry": "Níorbh fhéidir a sheoladh. Bain triail eile as i gceann tamaill."
 }

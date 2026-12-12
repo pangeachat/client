@@ -10198,5 +10198,9 @@
     "playLevelMediumTileLine": "單字協助",
     "playLevelHardTileLine": "語音通話",
     "moderationRefusedName": "自動篩選器不允許使用此名稱。請選擇其他名稱。如果您認為這是錯誤，請告知您的老師。",
-    "moderationRefusedUsername": "自動篩選器不允許使用此使用者名稱。請選擇其他使用者名稱。如果您認為這是錯誤，請告知您的老師。"
+    "moderationRefusedUsername": "自動篩選器不允許使用此使用者名稱。請選擇其他使用者名稱。如果您認為這是錯誤，請告知您的老師。",
+    "accountPausedByCourse": "{course} 已暫停您的帳戶。如需詢問，請傳訊息給該課程的管理員。",
+    "accountPausedByYourCourse": "您的課程已暫停您的帳戶。如需詢問，請傳訊息給您課程的管理員。",
+    "accountPausedByPangea": "Pangea 已暫停您的帳戶。如需詢問，請傳訊息給 Pangea 支援。",
+    "accountPausedSendRetry": "無法傳送。請稍後再試一次。"
 }

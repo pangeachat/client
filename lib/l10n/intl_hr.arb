@@ -10525,5 +10525,9 @@
     "playLevelMediumTileLine": "Pomoć za riječi",
     "playLevelHardTileLine": "Glasovni poziv",
     "moderationRefusedName": "Automatski filtar ne dopušta ovo ime. Odaberite drugo ime. Ako mislite da je ovo pogreška, recite svom učitelju.",
-    "moderationRefusedUsername": "Automatski filtar ne dopušta ovo korisničko ime. Odaberite drugo korisničko ime. Ako mislite da je ovo pogreška, recite svom učitelju."
+    "moderationRefusedUsername": "Automatski filtar ne dopušta ovo korisničko ime. Odaberite drugo korisničko ime. Ako mislite da je ovo pogreška, recite svom učitelju.",
+    "accountPausedByCourse": "{course} je pauzirao vaš račun. Za upite, pošaljite poruku administratorima tečaja.",
+    "accountPausedByYourCourse": "Vaš tečaj je pauzirao vaš račun. Za upite, pošaljite poruku administratorima vašeg tečaja.",
+    "accountPausedByPangea": "Pangea je pauzirala vaš račun. Za upite, pošaljite poruku Pangea podršci.",
+    "accountPausedSendRetry": "Slanje neuspješno. Pokušajte ponovo za trenutak."
 }

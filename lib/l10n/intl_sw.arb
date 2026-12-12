@@ -2633,5 +2633,9 @@
     "playLevelMediumTileLine": "Usaidizi wa maneno",
     "playLevelHardTileLine": "Simu ya sauti",
     "moderationRefusedName": "Kichujio otomatiki hakiruhusu jina hili. Tafadhali chagua jina lingine. Ikiwa unafikiri hili ni kosa, mwambie mwalimu wako.",
-    "moderationRefusedUsername": "Kichujio otomatiki hakiruhusu jina hili la mtumiaji. Tafadhali chagua jina lingine la mtumiaji. Ikiwa unafikiri hili ni kosa, mwambie mwalimu wako."
+    "moderationRefusedUsername": "Kichujio otomatiki hakiruhusu jina hili la mtumiaji. Tafadhali chagua jina lingine la mtumiaji. Ikiwa unafikiri hili ni kosa, mwambie mwalimu wako.",
+    "accountPausedByCourse": "{course} imesitisha akaunti yako. Kuuliza kuhusu hilo, tuma ujumbe kwa wasimamizi wa kozi.",
+    "accountPausedByYourCourse": "Kozi yako imesitisha akaunti yako. Kuuliza kuhusu hilo, tuma ujumbe kwa wasimamizi wa kozi yako.",
+    "accountPausedByPangea": "Pangea imesitisha akaunti yako. Kuuliza kuhusu hilo, tuma ujumbe kwa usaidizi wa Pangea.",
+    "accountPausedSendRetry": "Imeshindwa kutuma. Jaribu tena baada ya muda mfupi."
 }

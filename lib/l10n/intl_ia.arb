@@ -11025,5 +11025,9 @@
     "playLevelMediumTileLine": "Adjuta de parolas",
     "playLevelHardTileLine": "Appello vocal",
     "moderationRefusedName": "Un filtro automatic non permitte iste nomine. Per favor, selige un altere nomine. Si tu pensa que isto es un error, informa tu inseniator.",
-    "moderationRefusedUsername": "Un filtro automatic non permitte iste nomine de usator. Per favor, selige un altere nomine de usator. Si tu pensa que isto es un error, informa tu inseniator."
+    "moderationRefusedUsername": "Un filtro automatic non permitte iste nomine de usator. Per favor, selige un altere nomine de usator. Si tu pensa que isto es un error, informa tu inseniator.",
+    "accountPausedByCourse": "{course} ha pausate tu conto. Pro questionar super illo, invia un message al administratores del curso.",
+    "accountPausedByYourCourse": "Tu curso ha pausate tu conto. Pro questionar super illo, invia un message al administratores de tu curso.",
+    "accountPausedByPangea": "Pangea ha pausate tu conto. Pro questionar super illo, invia un message al supporto de Pangea.",
+    "accountPausedSendRetry": "Non poteva inviar. Reprova in un momento."
 }
