@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 14:25:38.611313",
+    "@@last_modified": "2026-12-11 16:29:00.847708",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -10088,6 +10088,11 @@
     "signedInAs": "Conectado(a) como {account}",
     "notYou": "Não é você?",
     "userRole": "Função",
+    "playLevelEasyTileLine": "Ajuda completa",
+    "playLevelMediumTileLine": "Ajuda de palavras",
+    "playLevelHardTileLine": "Chamada de voz",
+    "moderationRefusedName": "Um filtro automático não permite este nome. Por favor, escolha outro nome. Se você acha que isso é um erro, avise seu professor.",
+    "moderationRefusedUsername": "Um filtro automático não permite este nome de usuário. Por favor, escolha outro nome de usuário. Se você acha que isso é um erro, avise seu professor.",
     "accountPausedByCourse": "{course} pausou sua conta. Para perguntar sobre isso, envie uma mensagem aos administradores do curso.",
     "accountPausedByYourCourse": "Seu curso pausou sua conta. Para perguntar sobre isso, envie uma mensagem aos administradores do seu curso.",
     "accountPausedByPangea": "Pangea pausou sua conta. Para perguntar sobre isso, envie uma mensagem ao suporte da Pangea.",

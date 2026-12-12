@@ -2541,7 +2541,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-12 14:25:38.855118",
+    "@@last_modified": "2026-12-11 16:29:00.953732",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11002,6 +11002,11 @@
     "signedInAs": "Sessão iniciada como {account}",
     "notYou": "Não é você?",
     "userRole": "Função",
+    "playLevelEasyTileLine": "Ajuda completa",
+    "playLevelMediumTileLine": "Ajuda de palavras",
+    "playLevelHardTileLine": "Chamada de voz",
+    "moderationRefusedName": "Um filtro automático não permite este nome. Por favor, escolha outro nome. Se acha que isto é um erro, diga ao seu professor.",
+    "moderationRefusedUsername": "Um filtro automático não permite este nome de utilizador. Por favor, escolha outro nome de utilizador. Se acha que isto é um erro, diga ao seu professor.",
     "accountPausedByCourse": "A sua conta foi suspensa por {course}. Para mais informações, contacte os administradores do curso.",
     "accountPausedByYourCourse": "A sua conta foi suspensa pelo seu curso. Para mais informações, contacte os administradores do seu curso.",
     "accountPausedByPangea": "A sua conta foi suspensa pela Pangea. Para mais informações, contacte o suporte da Pangea.",

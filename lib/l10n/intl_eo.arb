@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 14:25:30.382116",
+    "@@last_modified": "2026-12-11 16:28:55.947778",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -11030,6 +11030,11 @@
     "signedInAs": "Ensalutinta kiel {account}",
     "notYou": "Ĉu ne vi?",
     "userRole": "Rolo",
+    "playLevelEasyTileLine": "Plena helpo",
+    "playLevelMediumTileLine": "Vorta helpo",
+    "playLevelHardTileLine": "Voĉvoko",
+    "moderationRefusedName": "Aŭtomata filtrilo ne permesas ĉi tiun nomon. Bonvolu elekti alian nomon. Se vi pensas, ke tio estas eraro, diru al via instruisto.",
+    "moderationRefusedUsername": "Aŭtomata filtrilo ne permesas ĉi tiun uzantnomon. Bonvolu elekti alian uzantnomon. Se vi pensas, ke tio estas eraro, diru al via instruisto.",
     "accountPausedByCourse": "{course} paŭzigis vian konton. Por demandi pri tio, mesaĝu al la administrantoj de la kurso.",
     "accountPausedByYourCourse": "Via kurso paŭzigis vian konton. Por demandi pri tio, mesaĝu al la administrantoj de via kurso.",
     "accountPausedByPangea": "Pangea paŭzigis vian konton. Por demandi pri tio, mesaĝu al la subteno de Pangea.",

@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-12 14:25:33.557239",
+    "@@last_modified": "2026-12-11 16:28:57.786228",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10521,6 +10521,11 @@
     "signedInAs": "Prijavljeni ste kao {account}",
     "notYou": "Niste vi?",
     "userRole": "Uloga",
+    "playLevelEasyTileLine": "Puna pomoć",
+    "playLevelMediumTileLine": "Pomoć za riječi",
+    "playLevelHardTileLine": "Glasovni poziv",
+    "moderationRefusedName": "Automatski filtar ne dopušta ovo ime. Odaberite drugo ime. Ako mislite da je ovo pogreška, recite svom učitelju.",
+    "moderationRefusedUsername": "Automatski filtar ne dopušta ovo korisničko ime. Odaberite drugo korisničko ime. Ako mislite da je ovo pogreška, recite svom učitelju.",
     "accountPausedByCourse": "{course} je pauzirao vaš račun. Za upite, pošaljite poruku administratorima tečaja.",
     "accountPausedByYourCourse": "Vaš tečaj je pauzirao vaš račun. Za upite, pošaljite poruku administratorima vašeg tečaja.",
     "accountPausedByPangea": "Pangea je pauzirala vaš račun. Za upite, pošaljite poruku Pangea podršci.",
