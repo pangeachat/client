@@ -71,6 +71,9 @@ class WordZoomWidget extends StatelessWidget {
   /// which show its meaning.
   final bool concealAnswer;
 
+  /// See [LemmaReactionPicker.answerEmojis]; read only with [concealAnswer].
+  final Set<String> answerEmojis;
+
   const WordZoomWidget({
     super.key,
     required this.token,
@@ -89,6 +92,7 @@ class WordZoomWidget extends StatelessWidget {
     this.maxWidth,
     this.messenger,
     this.concealAnswer = false,
+    this.answerEmojis = const {},
   });
 
   Widget _concealed(BuildContext context, {required Widget child}) =>
@@ -219,6 +223,9 @@ class WordZoomWidget extends StatelessWidget {
                                 enableReactions: enableEmojiReactions,
                                 form: token.content,
                                 messenger: messenger,
+                                answerEmojis: concealAnswer
+                                    ? answerEmojis
+                                    : const {},
                               ),
                             ),
                             LemmaMeaningDisplay(

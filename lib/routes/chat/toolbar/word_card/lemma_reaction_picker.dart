@@ -15,6 +15,7 @@ import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/lemmas/lemma_meaning_builder.dart';
 import 'package:fluffychat/routes/analytics/analytics_navigation_util.dart';
 import 'package:fluffychat/routes/chat/reaction_listener.dart';
+import 'package:fluffychat/routes/chat/toolbar/word_card/concealed_answer.dart';
 import 'package:fluffychat/routes/chat/toolbar/word_card/lemma_emoji_setter_mixin.dart';
 import 'package:fluffychat/utils/frame_phase.dart';
 import 'package:fluffychat/widgets/hover_builder.dart';
@@ -29,6 +30,11 @@ class LemmaReactionPicker extends StatefulWidget {
 
   final bool enableSelection;
   final bool enableReactions;
+
+  /// Emojis that give a practice answer away: the ones shown on the item's
+  /// choices. They stay blurred and untappable even after the learner reveals
+  /// the rest ([ConcealedAnswer]).
+  final Set<String> answerEmojis;
 
   /// The messenger that shows the emoji notice, resolved from the context
   /// that opened the card rather than from the card's own. A card in the root
@@ -46,6 +52,7 @@ class LemmaReactionPicker extends StatefulWidget {
     this.event,
     this.form,
     this.messenger,
+    this.answerEmojis = const {},
   });
 
   @override
@@ -235,6 +242,9 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
     }
   }
 
+  Widget _answerConcealed(bool isAnswer, Widget child) =>
+      isAnswer ? ConcealedAnswer(child: child) : child;
+
   @override
   Widget build(BuildContext context) {
     final targetIdBase =
@@ -264,9 +274,10 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
                 ? const Icon(Icons.add_reaction, size: 12.0)
                 : null;
 
-            final enabled = selected
-                ? globallyEnableReactions
-                : globallyEnableSelection;
+            final isAnswer = widget.answerEmojis.contains(emoji);
+            final enabled =
+                !isAnswer &&
+                (selected ? globallyEnableReactions : globallyEnableSelection);
 
             return HoverBuilder(
               builder: (context, hovered) => MouseRegion(
@@ -311,9 +322,14 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
                                     )
                                   : null,
                             ),
-                            child: Text(
-                              emoji,
-                              style: Theme.of(context).textTheme.headlineSmall,
+                            child: _answerConcealed(
+                              isAnswer,
+                              Text(
+                                emoji,
+                                style: Theme.of(
+                                  context,
+                                ).textTheme.headlineSmall,
+                              ),
                             ),
                           ),
                         ),

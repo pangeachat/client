@@ -40,12 +40,23 @@ class ExampleMessageWords extends StatelessWidget {
   /// ([WordZoomWidget.concealAnswer]): true while the item it answers is open.
   final bool concealTarget;
 
+  /// The emojis on the item's choices, kept blurred on the practised word's
+  /// card ([LemmaReactionPicker.answerEmojis]).
+  final Set<String> answerEmojis;
+
+  /// The words drawn in the target highlight, compared without case, in place
+  /// of the one practised word. A listening item passes every word it asked
+  /// for, so the transcript marks all of them or none (Will, 2026-12-12).
+  final Set<String>? highlightWords;
+
   const ExampleMessageWords({
     required this.info,
     required this.langCode,
     required this.wordHelp,
     this.offline = false,
     this.concealTarget = false,
+    this.answerEmojis = const {},
+    this.highlightWords,
     this.style,
     super.key,
   });
@@ -83,6 +94,13 @@ class ExampleMessageWords extends StatelessWidget {
         .characters
         .toList();
 
+    bool highlighted(PangeaToken token) {
+      final words = highlightWords;
+      return words == null
+          ? token.text.offset == info.targetOffset
+          : words.contains(token.text.content.toLowerCase());
+    }
+
     final run = <ExampleWord>[
       for (final token in info.tokens)
         if (token.lemma.saveVocab &&
@@ -91,8 +109,9 @@ class ExampleMessageWords extends StatelessWidget {
             token: token,
             overlayId:
                 'practice-example-word-${identityHashCode(info)}-${token.text.offset}',
-            isTarget: token.text.offset == info.targetOffset,
+            isTarget: highlighted(token),
             conceal: concealTarget && token.text.offset == info.targetOffset,
+            answerEmojis: answerEmojis,
           ),
     ];
     var runIndex = 0;
@@ -121,7 +140,7 @@ class ExampleMessageWords extends StatelessWidget {
             langCode: langCode,
           ),
         );
-      } else if (token.text.offset == info.targetOffset) {
+      } else if (highlighted(token)) {
         // A target offline with no saved card is still highlighted.
         spans.add(
           exampleTargetSpan(
@@ -231,6 +250,7 @@ typedef ExampleWord = ({
   String overlayId,
   bool isTarget,
   bool conceal,
+  Set<String> answerEmojis,
 });
 
 void _openWordCard(
@@ -256,6 +276,7 @@ void _openWordCard(
       enableEmojiReactions: false,
       enableAnalyticsNavigation: true,
       concealAnswer: word.conceal,
+      answerEmojis: word.answerEmojis,
       onClose: () => MatrixState.pAnyState.closeOverlay(overlayId),
     ),
     displayDetails: PositionedOverlayDisplayDetails(

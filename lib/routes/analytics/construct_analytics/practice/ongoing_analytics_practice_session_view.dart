@@ -188,6 +188,14 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
                                       offline:
                                           controller.session.session?.offline ==
                                           true,
+                                      answerEmojis: {
+                                        for (final choice
+                                            in controller.data.filteredChoices(
+                                              exercise,
+                                              controller.widget.type,
+                                            ))
+                                          ?choice.choiceEmoji,
+                                      },
                                       audioTranslation:
                                           exercise
                                               is VocabAudioPracticeExerciseModel
@@ -197,6 +205,13 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
                                           : null,
                                     ),
                                   ),
+                              ],
+                            ),
+                            Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                // Directly above the choices it acts on
+                                // (Will, 2026-12-12).
                                 if (exercise != null)
                                   AnalyticsPracticeExerciseHintSection(
                                     analyticsPracticeExercise: exercise,
@@ -208,11 +223,6 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
                                           controller.session.hintsUsed,
                                         ),
                                   ),
-                              ],
-                            ),
-                            Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
                                 switch (state) {
                                   AsyncError(error: final error) =>
                                     error is InsufficientDataException

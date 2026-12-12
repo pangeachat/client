@@ -170,15 +170,22 @@ class ExampleMessageBubble extends StatelessWidget {
           ),
         ),
         if (room != null)
-          TextButton(
-            style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
+          // An icon the size of the caption's text, named Open for a screen
+          // reader and on hover (Will, 2026-12-12).
+          IconButton(
+            tooltip: L10n.of(context).open,
+            visualDensity: VisualDensity.compact,
+            iconSize: MediaQuery.textScalerOf(
+              context,
+            ).scale(theme.textTheme.bodySmall?.fontSize ?? 12.0),
+            color: theme.colorScheme.primary,
+            icon: const Icon(Icons.open_in_new),
             onPressed: () => NavigationUtil.goToSpaceRoute(
               source.roomId,
               [],
               context,
               event: source.eventId,
             ),
-            child: Text(L10n.of(context).open),
           ),
       ],
     );

@@ -38,6 +38,9 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
   /// saved on the device.
   final bool offline;
 
+  /// The emojis shown on the item's choices ([ExampleMessageWords.answerEmojis]).
+  final Set<String> answerEmojis;
+
   const AnalyticsPracticeExerciseContent({
     super.key,
     required this.analyticsPracticeExercise,
@@ -48,6 +51,7 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
     this.audioFile,
     this.audioTranslation,
     this.offline = false,
+    this.answerEmojis = const {},
   });
 
   @override
@@ -110,6 +114,10 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
                       translation: audioTranslation ?? '',
                       showHint: showHint,
                       textColor: textColor,
+                      answerWords: {
+                        for (final token in exercise.tokens)
+                          token.text.content.toLowerCase(),
+                      },
                     )
                   : const SizedBox(width: 0),
             ),
@@ -138,6 +146,7 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
             wordHelp: true,
             offline: offline,
             concealTarget: !isComplete,
+            answerEmojis: answerEmojis,
           ),
         ),
       ),
