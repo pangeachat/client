@@ -18,7 +18,6 @@ import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/lemmas/lemma_meaning_builder.dart';
 import 'package:fluffychat/routes/analytics/analytics_navigation_util.dart';
 import 'package:fluffychat/routes/chat/reaction_listener.dart';
-import 'package:fluffychat/routes/chat/toolbar/word_card/concealed_answer.dart';
 import 'package:fluffychat/routes/chat/toolbar/word_card/lemma_emoji_setter_mixin.dart';
 import 'package:fluffychat/utils/frame_phase.dart';
 import 'package:fluffychat/widgets/hover_builder.dart';
@@ -311,15 +310,14 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
                                 .layerLinkAndKey(targetId)
                                 .key,
                             duration: const Duration(milliseconds: 200),
-                            padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
+                              // A face-down card draws its own back, and
+                              // doesn't show which emoji the learner gave
+                              // the word.
                               color:
-                                  // A face-down card doesn't show which
-                                  // emoji the learner gave the word.
-                                  (hidden
-                                      ? hovered
-                                      : globallyEnableSelection &&
-                                            (hovered || selected))
+                                  !hidden &&
+                                      globallyEnableSelection &&
+                                      (hovered || selected)
                                   ? Theme.of(
                                       context,
                                     ).colorScheme.secondary.withAlpha(30)
@@ -327,7 +325,7 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
                               borderRadius: BorderRadius.circular(
                                 AppConfig.borderRadius,
                               ),
-                              border: selected
+                              border: selected && !hidden
                                   ? Border.all(
                                       color: Colors.transparent,
                                       width: 4,
@@ -336,20 +334,16 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
                             ),
                             child: _FlipSwitcher(
                               child: hidden
-                                  ? Semantics(
+                                  ? _FaceDownEmoji(
                                       key: const ValueKey(false),
-                                      button: true,
-                                      label: L10n.of(context).showEmojis,
-                                      child: HiddenAnswerBox(
-                                        size:
-                                            (emojiStyle?.fontSize ?? 24.0) *
-                                            1.3,
-                                      ),
-                                    )
-                                  : Text(
-                                      emoji,
-                                      key: const ValueKey(true),
+                                      emoji: emoji,
                                       style: emojiStyle,
+                                      hovered: hovered,
+                                    )
+                                  : Padding(
+                                      key: const ValueKey(true),
+                                      padding: _emojiPadding,
+                                      child: Text(emoji, style: emojiStyle),
                                     ),
                             ),
                           ),
@@ -383,6 +377,66 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
         ),
       ),
     };
+  }
+}
+
+const EdgeInsets _emojiPadding = EdgeInsets.all(10);
+
+/// The back of an emoji dealt face down on a concealed word card: a raised
+/// tile the size of the emoji's own box, so turning it over moves nothing,
+/// with a question mark on it (Will, 2026-12-13). It replaces a blur, whose
+/// colours still hinted at the emoji under it.
+class _FaceDownEmoji extends StatelessWidget {
+  final String emoji;
+  final TextStyle? style;
+  final bool hovered;
+
+  const _FaceDownEmoji({
+    required this.emoji,
+    required this.style,
+    required this.hovered,
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Semantics(
+      button: true,
+      label: L10n.of(context).showEmojis,
+      excludeSemantics: true,
+      child: AnimatedContainer(
+        duration: FluffyThemes.animationDuration,
+        padding: _emojiPadding,
+        decoration: BoxDecoration(
+          color: hovered
+              ? theme.colorScheme.surfaceContainerHighest
+              : theme.colorScheme.surfaceContainerHigh,
+          borderRadius: BorderRadius.circular(AppConfig.borderRadius),
+          boxShadow: [
+            BoxShadow(
+              color: theme.colorScheme.shadow.withAlpha(hovered ? 110 : 80),
+              blurRadius: hovered ? 6 : 3,
+              offset: Offset(0, hovered ? 3 : 2),
+            ),
+          ],
+        ),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            // The emoji, unpainted, to give the tile its exact size.
+            Opacity(opacity: 0, child: Text(emoji, style: style)),
+            Text(
+              '?',
+              style: style?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 

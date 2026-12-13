@@ -9,6 +9,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/analyti
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/completed_analytics_practice_exercises_view.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/insufficient_data_indicator.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/ongoing_analytics_practice_session_view.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_session_xp_tally.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_start_page.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_timer_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/unsubscribed_practice_page.dart';
@@ -100,26 +101,15 @@ class AnalyticsPracticeView extends StatelessWidget {
     );
   }
 
-  /// Progress + timer are session state, not navigation — they ride at the
-  /// top of the body, inside the same width constraints as the page content.
+  /// The session's clock, its progress and the XP it has earned so far are
+  /// session state, not navigation: they ride at the top of the body, inside
+  /// the same width constraints as the page content. The clock sits on the
+  /// left and the XP on the right (Will, 2026-12-13).
   Widget _progressAndTimer(BuildContext context) => Padding(
     padding: const EdgeInsets.only(top: 8.0, bottom: 4.0),
     child: Row(
       spacing: 8.0,
       children: [
-        Expanded(
-          child: ValueListenableBuilder(
-            valueListenable: controller.progress,
-            builder: (context, progress, _) => AnimatedProgressBar(
-              height: 20.0,
-              widthPercent: progress,
-              barColor: Theme.of(context).colorScheme.primary,
-              backgroundColor: Theme.of(
-                context,
-              ).colorScheme.surfaceContainerHighest,
-            ),
-          ),
-        ),
         ValueListenableBuilder(
           valueListenable: controller.practiceExerciseState,
           builder: (context, state, _) {
@@ -138,6 +128,28 @@ class AnalyticsPracticeView extends StatelessWidget {
                   controller.session.sessionError == null,
             );
           },
+        ),
+        Expanded(
+          child: ValueListenableBuilder(
+            valueListenable: controller.progress,
+            builder: (context, progress, _) => AnimatedProgressBar(
+              height: 20.0,
+              widthPercent: progress,
+              barColor: Theme.of(context).colorScheme.primary,
+              backgroundColor: Theme.of(
+                context,
+              ).colorScheme.surfaceContainerHighest,
+            ),
+          ),
+        ),
+        ListenableBuilder(
+          listenable: Listenable.merge([
+            controller.practiceExerciseState,
+            controller.notifier,
+          ]),
+          builder: (context, _) => PracticeSessionXpTally(
+            xp: controller.session.session?.state.answeredXp ?? 0,
+          ),
         ),
       ],
     ),

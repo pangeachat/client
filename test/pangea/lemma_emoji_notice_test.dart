@@ -438,6 +438,10 @@ void main() {
 
   testWidgets('a concealed card deals its emojis face down and turns over '
       'only the one tapped', (tester) async {
+    // A face-down tile holds its emoji unpainted, for its size.
+    Finder shown(String e) =>
+        find.byWidgetPredicate((w) => w is Text && w.data == e).hitTestable();
+
     await runWithClient(() async {
       await tester.pumpWidget(workspace(card('perro', conceal: true)));
       for (var i = 0; i < 40 && find.text('?').evaluate().isEmpty; i++) {
@@ -448,15 +452,15 @@ void main() {
       }
 
       expect(find.text('?'), findsNWidgets(2), reason: 'one card per emoji');
-      expect(find.text(emoji), findsNothing);
-      expect(find.text(otherEmoji), findsNothing);
+      expect(shown(emoji), findsNothing);
+      expect(shown(otherEmoji), findsNothing);
 
       await tester.tap(find.text('?').first);
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
 
-      expect(find.text(emoji), findsOneWidget, reason: 'the tapped card');
-      expect(find.text(otherEmoji), findsNothing, reason: 'not its neighbour');
+      expect(shown(emoji), findsOneWidget, reason: 'the tapped card');
+      expect(shown(otherEmoji), findsNothing, reason: 'not its neighbour');
       expect(find.text('?'), findsOneWidget);
       expect(noticeSpent(), isFalse, reason: 'a turn chooses nothing');
     }, backend);

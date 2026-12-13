@@ -65,7 +65,7 @@ class WordZoomWidget extends StatelessWidget {
 
   /// Hides what would answer a practice item about this word: the meaning
   /// reads ???, its lemma and part of speech left readable, and the emojis
-  /// are question-mark cards ([HiddenAnswerBox]) turned over one by one; the
+  /// are face-down cards turned over one by one; the
   /// card does not open the word's analytics, which show its meaning.
   final bool concealAnswer;
 
