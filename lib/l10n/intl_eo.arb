@@ -11038,5 +11038,7 @@
     "accountPausedByCourse": "{course} paŭzigis vian konton. Por demandi pri tio, mesaĝu al la administrantoj de la kurso.",
     "accountPausedByYourCourse": "Via kurso paŭzigis vian konton. Por demandi pri tio, mesaĝu al la administrantoj de via kurso.",
     "accountPausedByPangea": "Pangea paŭzigis vian konton. Por demandi pri tio, mesaĝu al la subteno de Pangea.",
-    "accountPausedSendRetry": "Ne eblis sendi. Provu denove post momento."
+    "accountPausedSendRetry": "Ne eblis sendi. Provu denove post momento.",
+    "translationOffInMedium": "Tradukado estas malŝaltita en {level}.",
+    "writingHelpOffInMedium": "Skribhelpo estas malŝaltita en {level}."
 }

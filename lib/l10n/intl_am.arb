@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} መለያዎን አቁሟል። ስለዚህ ጉዳይ ለመጠየቅ፣ የኮርሱን አስተዳዳሪዎች ያነጋግሩ።",
     "accountPausedByYourCourse": "ኮርስዎ መለያዎን አቁሟል። ስለዚህ ጉዳይ ለመጠየቅ፣ የኮርስዎን አስተዳዳሪዎች ያነጋግሩ።",
     "accountPausedByPangea": "Pangea መለያዎን አቁሟል። ስለዚህ ጉዳይ ለመጠየቅ፣ የPangea ድጋፍ ሰጪዎችን ያነጋግሩ።",
-    "accountPausedSendRetry": "መላክ አልተቻለም። ከጥቂት ጊዜ በኋላ እንደገና ይሞክሩ።"
+    "accountPausedSendRetry": "መላክ አልተቻለም። ከጥቂት ጊዜ በኋላ እንደገና ይሞክሩ።",
+    "translationOffInMedium": "ትርጉም በ{level} ጠፍቷል።",
+    "writingHelpOffInMedium": "የጽሑፍ እገዛ በ{level} ጠፍቷል።"
 }

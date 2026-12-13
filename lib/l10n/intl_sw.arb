@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} imesitisha akaunti yako. Kuuliza kuhusu hilo, tuma ujumbe kwa wasimamizi wa kozi.",
     "accountPausedByYourCourse": "Kozi yako imesitisha akaunti yako. Kuuliza kuhusu hilo, tuma ujumbe kwa wasimamizi wa kozi yako.",
     "accountPausedByPangea": "Pangea imesitisha akaunti yako. Kuuliza kuhusu hilo, tuma ujumbe kwa usaidizi wa Pangea.",
-    "accountPausedSendRetry": "Imeshindwa kutuma. Jaribu tena baada ya muda mfupi."
+    "accountPausedSendRetry": "Imeshindwa kutuma. Jaribu tena baada ya muda mfupi.",
+    "translationOffInMedium": "Tafsiri imezimwa katika {level}.",
+    "writingHelpOffInMedium": "Usaidizi wa kuandika umezimwa katika {level}."
 }

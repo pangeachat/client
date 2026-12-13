@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} e emisitse ak'haonte ea hau. Ho botsa ka eona, romella molaetsa ho batsamaisi ba thupelo.",
     "accountPausedByYourCourse": "Thupelo ea hau e emisitse ak'haonte ea hau. Ho botsa ka eona, romella molaetsa ho batsamaisi ba thupelo ea hau.",
     "accountPausedByPangea": "Pangea e emisitse ak'haonte ea hau. Ho botsa ka eona, romella molaetsa ho tšehetso ea Pangea.",
-    "accountPausedSendRetry": "Ha ea ka ea romelloa. Leka hape ka mor'a nakoana."
+    "accountPausedSendRetry": "Ha ea ka ea romelloa. Leka hape ka mor'a nakoana.",
+    "translationOffInMedium": "Phetolelo e tingoe ho {level}.",
+    "writingHelpOffInMedium": "Thuso ea ho ngola e tingoe ho {level}."
 }

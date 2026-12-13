@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} huet däi Kont pauséiert. Fir nozefroen, schreif de Cours-Administrateuren eng Noriicht.",
     "accountPausedByYourCourse": "Däi Cours huet däi Kont pauséiert. Fir nozefroen, schreif den Administrateure vun dengem Cours eng Noriicht.",
     "accountPausedByPangea": "Pangea huet däi Kont pauséiert. Fir nozefroen, schreif dem Pangea Support eng Noriicht.",
-    "accountPausedSendRetry": "Konnt net schécken. Probéier et an engem Moment nach eng Kéier."
+    "accountPausedSendRetry": "Konnt net schécken. Probéier et an engem Moment nach eng Kéier.",
+    "translationOffInMedium": "Iwwersetzung ass ausgeschalt an {level}.",
+    "writingHelpOffInMedium": "Schreifhëllef ass ausgeschalt an {level}."
 }

@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} спря временно акаунта ви. За въпроси, пишете на администраторите на курса.",
     "accountPausedByYourCourse": "Вашият курс спря временно акаунта ви. За въпроси, пишете на администраторите на курса.",
     "accountPausedByPangea": "Pangea спря временно акаунта ви. За въпроси, пишете на поддръжката на Pangea.",
-    "accountPausedSendRetry": "Изпращането е неуспешно. Моля, опитайте отново след малко."
+    "accountPausedSendRetry": "Изпращането е неуспешно. Моля, опитайте отново след малко.",
+    "translationOffInMedium": "Преводът е изключен в {level}.",
+    "writingHelpOffInMedium": "Помощта за писане е изключена в {level}."
 }

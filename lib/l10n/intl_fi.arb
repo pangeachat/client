@@ -10133,5 +10133,7 @@
     "accountPausedByCourse": "{course} on keskeyttänyt tilisi. Kysy asiasta lähettämällä viesti kurssin ylläpitäjille.",
     "accountPausedByYourCourse": "Kurssisi on keskeyttänyt tilisi. Kysy asiasta lähettämällä viesti kurssisi ylläpitäjille.",
     "accountPausedByPangea": "Pangea on keskeyttänyt tilisi. Kysy asiasta lähettämällä viesti Pangean tukeen.",
-    "accountPausedSendRetry": "Lähetys epäonnistui. Yritä uudelleen hetken kuluttua."
+    "accountPausedSendRetry": "Lähetys epäonnistui. Yritä uudelleen hetken kuluttua.",
+    "translationOffInMedium": "Käännös on pois päältä tasolla {level}.",
+    "writingHelpOffInMedium": "Kirjoitusapu on pois päältä tasolla {level}."
 }

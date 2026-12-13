@@ -10093,5 +10093,7 @@
     "accountPausedByCourse": "{course} on teie konto peatanud. Selle kohta küsimiseks saatke sõnum kursuse administraatoritele.",
     "accountPausedByYourCourse": "Teie kursus on teie konto peatanud. Selle kohta küsimiseks saatke sõnum oma kursuse administraatoritele.",
     "accountPausedByPangea": "Pangea on teie konto peatanud. Selle kohta küsimiseks saatke sõnum Pangea toele.",
-    "accountPausedSendRetry": "Ei saanud saata. Proovige mõne aja pärast uuesti."
+    "accountPausedSendRetry": "Ei saanud saata. Proovige mõne aja pärast uuesti.",
+    "translationOffInMedium": "Tõlge on {level} välja lülitatud.",
+    "writingHelpOffInMedium": "Kirjutamisabi on {level} välja lülitatud."
 }

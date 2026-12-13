@@ -10096,5 +10096,7 @@
     "accountPausedByCourse": "{course} 已暂停您的帐户。如需咨询，请联系该课程的管理员。",
     "accountPausedByYourCourse": "您的课程已暂停您的帐户。如需咨询，请联系您课程的管理员。",
     "accountPausedByPangea": "Pangea 已暂停您的帐户。如需咨询，请联系 Pangea 支持。",
-    "accountPausedSendRetry": "无法发送。请稍后重试。"
+    "accountPausedSendRetry": "无法发送。请稍后重试。",
+    "translationOffInMedium": "在{level}中翻译已关闭。",
+    "writingHelpOffInMedium": "在{level}中写作帮助已关闭。"
 }

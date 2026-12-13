@@ -10399,5 +10399,7 @@
     "accountPausedByCourse": "لقد أوقف {course} حسابك مؤقتًا. للاستفسار عن ذلك، راسل مسؤولي الدورة التدريبية.",
     "accountPausedByYourCourse": "لقد أوقفت دورتك التدريبية حسابك مؤقتًا. للاستفسار عن ذلك، راسل مسؤولي دورتك التدريبية.",
     "accountPausedByPangea": "لقد أوقفت Pangea حسابك مؤقتًا. للاستفسار عن ذلك، راسل دعم Pangea.",
-    "accountPausedSendRetry": "تعذر الإرسال. حاول مرة أخرى بعد قليل."
+    "accountPausedSendRetry": "تعذر الإرسال. حاول مرة أخرى بعد قليل.",
+    "translationOffInMedium": "الترجمة متوقفة في {level}.",
+    "writingHelpOffInMedium": "مساعدة الكتابة متوقفة في {level}."
 }

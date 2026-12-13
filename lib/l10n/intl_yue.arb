@@ -11050,5 +11050,7 @@
     "accountPausedByCourse": "{course} 已暫停您的帳戶。如要查詢，請聯絡該課程的管理員。",
     "accountPausedByYourCourse": "您的課程已暫停您的帳戶。如要查詢，請聯絡您課程的管理員。",
     "accountPausedByPangea": "Pangea 已暫停您的帳戶。如要查詢，請聯絡 Pangea 支援。",
-    "accountPausedSendRetry": "無法傳送。請稍後再試。"
+    "accountPausedSendRetry": "無法傳送。請稍後再試。",
+    "translationOffInMedium": "喺{level}入面，翻譯功能已關閉。",
+    "writingHelpOffInMedium": "喺{level}入面，寫作助手功能已關閉。"
 }

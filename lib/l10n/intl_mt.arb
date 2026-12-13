@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} waqqaf il-kont tiegħek. Biex tistaqsi dwar dan, ibgħat messaġġ lill-amministraturi tal-kors.",
     "accountPausedByYourCourse": "Il-kors tiegħek waqqaf il-kont tiegħek. Biex tistaqsi dwar dan, ibgħat messaġġ lill-amministraturi tal-kors tiegħek.",
     "accountPausedByPangea": "Pangea waqqfet il-kont tiegħek. Biex tistaqsi dwar dan, ibgħat messaġġ lill-appoġġ ta' Pangea.",
-    "accountPausedSendRetry": "Ma setax jintbagħat. Erġa' pprova ftit wara."
+    "accountPausedSendRetry": "Ma setax jintbagħat. Erġa' pprova ftit wara.",
+    "translationOffInMedium": "It-traduzzjoni hija mitfija f'{level}'.",
+    "writingHelpOffInMedium": "L-għajnuna fil-kitba hija mitfija f'{level}'."
 }

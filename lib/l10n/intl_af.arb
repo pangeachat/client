@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} het jou rekening onderbreek. Om daaroor te vra, stuur 'n boodskap aan die kursus se administrateurs.",
     "accountPausedByYourCourse": "Jou kursus het jou rekening onderbreek. Om daaroor te vra, stuur 'n boodskap aan jou kursus se administrateurs.",
     "accountPausedByPangea": "Pangea het jou rekening onderbreek. Om daaroor te vra, stuur 'n boodskap aan Pangea-ondersteuning.",
-    "accountPausedSendRetry": "Kon nie stuur nie. Probeer oor 'n oomblik weer."
+    "accountPausedSendRetry": "Kon nie stuur nie. Probeer oor 'n oomblik weer.",
+    "translationOffInMedium": "Vertaling is afgeskakel in {level}.",
+    "writingHelpOffInMedium": "Skryfhulp is afgeskakel in {level}."
 }

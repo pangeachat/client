@@ -10184,5 +10184,7 @@
     "accountPausedByCourse": "{course} حساب شما را متوقف کرده است. برای پرسیدن در مورد آن، به مدیران دوره پیام دهید.",
     "accountPausedByYourCourse": "دوره شما حساب شما را متوقف کرده است. برای پرسیدن در مورد آن، به مدیران دوره خود پیام دهید.",
     "accountPausedByPangea": "Pangea حساب شما را متوقف کرده است. برای پرسیدن در مورد آن، به پشتیبانی Pangea پیام دهید.",
-    "accountPausedSendRetry": "ارسال نشد. لحظاتی دیگر دوباره امتحان کنید."
+    "accountPausedSendRetry": "ارسال نشد. لحظاتی دیگر دوباره امتحان کنید.",
+    "translationOffInMedium": "ترجمه در {level} خاموش است.",
+    "writingHelpOffInMedium": "کمک نوشتاری در {level} خاموش است."
 }

@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} yayimitsa akaunti yanu. Kuti mufunse za izi, tumizirani mauthenga kwa oyang'anira maphunzirowa.",
     "accountPausedByYourCourse": "Maphunziro anu ayimitsa akaunti yanu. Kuti mufunse za izi, tumizirani mauthenga kwa oyang'anira maphunziro anu.",
     "accountPausedByPangea": "Pangea yayimitsa akaunti yanu. Kuti mufunse za izi, tumizirani mauthenga kwa othandizira a Pangea.",
-    "accountPausedSendRetry": "Sizinathe kutumizidwa. Yesaninso pakapita nthawi."
+    "accountPausedSendRetry": "Sizinathe kutumizidwa. Yesaninso pakapita nthawi.",
+    "translationOffInMedium": "Kumasulira kwazimitsidwa mu {level}.",
+    "writingHelpOffInMedium": "Thandizo lolemba lazimitsidwa mu {level}."
 }

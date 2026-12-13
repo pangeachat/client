@@ -10096,5 +10096,7 @@
     "accountPausedByCourse": "{course} ikastaroak zure kontua pausatu du. Horri buruz galdetzeko, bidali mezu bat ikastaroaren administratzaileei.",
     "accountPausedByYourCourse": "Zure ikastaroak zure kontua pausatu du. Horri buruz galdetzeko, bidali mezu bat zure ikastaroaren administratzaileei.",
     "accountPausedByPangea": "Pangeak zure kontua pausatu du. Horri buruz galdetzeko, bidali mezu bat Pangea-ko laguntza-taldeari.",
-    "accountPausedSendRetry": "Ezin izan da bidali. Saiatu berriro pixka batean."
+    "accountPausedSendRetry": "Ezin izan da bidali. Saiatu berriro pixka batean.",
+    "translationOffInMedium": "Itzulpena desaktibatuta dago {level} mailan.",
+    "writingHelpOffInMedium": "Idazketa-laguntza desaktibatuta dago {level} mailan."
 }

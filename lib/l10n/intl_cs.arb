@@ -10587,5 +10587,7 @@
     "accountPausedByCourse": "Kurz {course} pozastavil váš účet. Chcete-li se na to zeptat, napište správcům kurzu.",
     "accountPausedByYourCourse": "Váš kurz pozastavil váš účet. Chcete-li se na to zeptat, napište správcům kurzu.",
     "accountPausedByPangea": "Pangea pozastavila váš účet. Chcete-li se na to zeptat, napište podpoře Pangea.",
-    "accountPausedSendRetry": "Nepodařilo se odeslat. Zkuste to znovu za chvíli."
+    "accountPausedSendRetry": "Nepodařilo se odeslat. Zkuste to znovu za chvíli.",
+    "translationOffInMedium": "Překlad je v {level} vypnutý.",
+    "writingHelpOffInMedium": "Nápověda k psaní je v {level} vypnutá."
 }

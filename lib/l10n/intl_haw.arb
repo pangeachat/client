@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "Ua hoʻomaha ʻo {course} i kāu moʻokāki. No ka nīnau e pili ana, e hoʻouna i ka leka i nā luna o ka papa.",
     "accountPausedByYourCourse": "Ua hoʻomaha kāu papa i kāu moʻokāki. No ka nīnau e pili ana, e hoʻouna i ka leka i nā luna o kāu papa.",
     "accountPausedByPangea": "Ua hoʻomaha ʻo Pangea i kāu moʻokāki. No ka nīnau e pili ana, e hoʻouna i ka leka i ke kākoʻo Pangea.",
-    "accountPausedSendRetry": "ʻAʻole hiki ke hoʻouna. E hoʻāʻo hou ma hope koke iho."
+    "accountPausedSendRetry": "ʻAʻole hiki ke hoʻouna. E hoʻāʻo hou ma hope koke iho.",
+    "translationOffInMedium": "Ua pio ka unuhi ʻōlelo ma {level}.",
+    "writingHelpOffInMedium": "Ua pio ke kōkua kākau ma {level}."
 }

@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} imise i-akhawunti yakho okwesikhashana. Ukuze ubuzise ngayo, thumela umyalezo kubaphathi bekhosi.",
     "accountPausedByYourCourse": "Ikhosi yakho imise i-akhawunti yakho okwesikhashana. Ukuze ubuzise ngayo, thumela umyalezo kubaphathi bekhosi yakho.",
     "accountPausedByPangea": "I-Pangea imise i-akhawunti yakho okwesikhashana. Ukuze ubuzise ngayo, thumela umyalezo kusekelo lwe-Pangea.",
-    "accountPausedSendRetry": "Ayikwazanga ukuthumela. Zama futhi ngomzuzwana."
+    "accountPausedSendRetry": "Ayikwazanga ukuthumela. Zama futhi ngomzuzwana.",
+    "translationOffInMedium": "Ukuhumusha kuvaliwe ku-{level}.",
+    "writingHelpOffInMedium": "Usizo lokubhala luvaliwe ku-{level}."
 }

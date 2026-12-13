@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} نے آپ کا اکاؤنٹ روک دیا ہے۔ اس کے بارے میں پوچھنے کے لیے، کورس کے منتظمین کو پیغام بھیجیں۔",
     "accountPausedByYourCourse": "آپ کے کورس نے آپ کا اکاؤنٹ روک دیا ہے۔ اس کے بارے میں پوچھنے کے لیے، اپنے کورس کے منتظمین کو پیغام بھیجیں۔",
     "accountPausedByPangea": "Pangea نے آپ کا اکاؤنٹ روک دیا ہے۔ اس کے بارے میں پوچھنے کے لیے، Pangea سپورٹ کو پیغام بھیجیں۔",
-    "accountPausedSendRetry": "بھیجا نہیں جا سکا۔ تھوڑی دیر میں دوبارہ کوشش کریں۔"
+    "accountPausedSendRetry": "بھیجا نہیں جا سکا۔ تھوڑی دیر میں دوبارہ کوشش کریں۔",
+    "translationOffInMedium": "{level} میں ترجمہ بند ہے۔",
+    "writingHelpOffInMedium": "{level} میں تحریری مدد بند ہے۔"
 }

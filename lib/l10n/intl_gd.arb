@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "Tha {course} air do chunntas a stad. Gus faighneachd mu dheidhinn, cuir teachdaireachd gu rianadairean a' chùrsa.",
     "accountPausedByYourCourse": "Tha do chùrsa air do chunntas a stad. Gus faighneachd mu dheidhinn, cuir teachdaireachd gu rianadairean a' chùrsa agad.",
     "accountPausedByPangea": "Tha Pangea air do chunntas a stad. Gus faighneachd mu dheidhinn, cuir teachdaireachd gu taic Pangea.",
-    "accountPausedSendRetry": "Cha b' urrainn a chur. Feuch a-rithist ann an tiota."
+    "accountPausedSendRetry": "Cha b' urrainn a chur. Feuch a-rithist ann an tiota.",
+    "translationOffInMedium": "Tha eadar-theangachadh dheth ann an {level}.",
+    "writingHelpOffInMedium": "Tha cuideachadh sgrìobhaidh dheth ann an {level}."
 }

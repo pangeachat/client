@@ -10181,5 +10181,7 @@
     "accountPausedByCourse": "Kurs {course} wstrzymał Twoje konto. Aby zapytać o powód, skontaktuj się z administratorami kursu.",
     "accountPausedByYourCourse": "Twój kurs wstrzymał Twoje konto. Aby zapytać o powód, skontaktuj się z administratorami kursu.",
     "accountPausedByPangea": "Pangea wstrzymała Twoje konto. Aby zapytać o powód, skontaktuj się z pomocą techniczną Pangea.",
-    "accountPausedSendRetry": "Nie udało się wysłać. Spróbuj ponownie za chwilę."
+    "accountPausedSendRetry": "Nie udało się wysłać. Spróbuj ponownie za chwilę.",
+    "translationOffInMedium": "Tłumaczenie jest wyłączone w {level}.",
+    "writingHelpOffInMedium": "Pomoc w pisaniu jest wyłączona w {level}."
 }

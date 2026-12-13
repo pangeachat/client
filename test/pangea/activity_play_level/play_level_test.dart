@@ -409,4 +409,11 @@ void main() {
       );
     });
   });
+
+  test('only Medium turns message translation off', () {
+    expect(
+      {for (final l in PlayLevel.values) l: l.readingTranslationOn},
+      {PlayLevel.easy: true, PlayLevel.medium: false, PlayLevel.hard: true},
+    );
+  });
 }

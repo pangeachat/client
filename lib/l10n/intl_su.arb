@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} parantos ngareureuhkeun akun anjeun. Pikeun naroskeun perkawis éta, kirimkeun pesen ka admin kursus.",
     "accountPausedByYourCourse": "Kursus anjeun parantos ngareureuhkeun akun anjeun. Pikeun naroskeun perkawis éta, kirimkeun pesen ka admin kursus anjeun.",
     "accountPausedByPangea": "Pangea parantos ngareureuhkeun akun anjeun. Pikeun naroskeun perkawis éta, kirimkeun pesen ka dukungan Pangea.",
-    "accountPausedSendRetry": "Teu tiasa ngirim. Cobi deui sakedap."
+    "accountPausedSendRetry": "Teu tiasa ngirim. Cobi deui sakedap.",
+    "translationOffInMedium": "Tarjamahan dipareuman dina {level}.",
+    "writingHelpOffInMedium": "Bantuan nulis dipareuman dina {level}."
 }

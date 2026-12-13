@@ -10096,5 +10096,7 @@
     "accountPausedByCourse": "{course} ir apturējis jūsu kontu. Lai uzzinātu vairāk, sūtiet ziņu kursa administratoriem.",
     "accountPausedByYourCourse": "Jūsu kurss ir apturējis jūsu kontu. Lai uzzinātu vairāk, sūtiet ziņu kursa administratoriem.",
     "accountPausedByPangea": "Pangea ir apturējusi jūsu kontu. Lai uzzinātu vairāk, sūtiet ziņu Pangea atbalsta dienestam.",
-    "accountPausedSendRetry": "Neizdevās nosūtīt. Mēģiniet vēlreiz pēc brīža."
+    "accountPausedSendRetry": "Neizdevās nosūtīt. Mēģiniet vēlreiz pēc brīža.",
+    "translationOffInMedium": "Tulkošana ir izslēgta līmenī {level}.",
+    "writingHelpOffInMedium": "Rakstīšanas palīdzība ir izslēgta līmenī {level}."
 }

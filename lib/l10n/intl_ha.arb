@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} ya dakatar da asusunka. Don yin tambaya game da shi, aika saƙo ga masu gudanar da darasin.",
     "accountPausedByYourCourse": "Darashinka ya dakatar da asusunka. Don yin tambaya game da shi, aika saƙo ga masu gudanar da darasinka.",
     "accountPausedByPangea": "Pangea ya dakatar da asusunka. Don yin tambaya game da shi, aika saƙo ga tallafin Pangea.",
-    "accountPausedSendRetry": "Ba a iya aikawa ba. Gwada kuma nan da ɗan lokaci."
+    "accountPausedSendRetry": "Ba a iya aikawa ba. Gwada kuma nan da ɗan lokaci.",
+    "translationOffInMedium": "An kashe fassarar a {level}.",
+    "writingHelpOffInMedium": "An kashe taimakon rubutu a {level}."
 }

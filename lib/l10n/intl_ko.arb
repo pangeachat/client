@@ -10289,5 +10289,7 @@
     "accountPausedByCourse": "{course}에서 회원님의 계정을 일시 중지했습니다. 문의하려면 과정 관리자에게 메시지를 보내세요.",
     "accountPausedByYourCourse": "회원님의 과정에서 계정을 일시 중지했습니다. 문의하려면 과정 관리자에게 메시지를 보내세요.",
     "accountPausedByPangea": "Pangea에서 회원님의 계정을 일시 중지했습니다. 문의하려면 Pangea 지원팀에 메시지를 보내세요.",
-    "accountPausedSendRetry": "보낼 수 없습니다. 잠시 후 다시 시도하세요."
+    "accountPausedSendRetry": "보낼 수 없습니다. 잠시 후 다시 시도하세요.",
+    "translationOffInMedium": "{level}에서 번역이 꺼져 있습니다.",
+    "writingHelpOffInMedium": "{level}에서 작문 도우미가 꺼져 있습니다."
 }

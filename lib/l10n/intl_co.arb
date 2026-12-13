@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} hà messu in pausa u vostru contu. Per dumandà, mandate un messagiu à l'amministratori di u corsu.",
     "accountPausedByYourCourse": "U vostru corsu hà messu in pausa u vostru contu. Per dumandà, mandate un messagiu à l'amministratori di u vostru corsu.",
     "accountPausedByPangea": "Pangea hà messu in pausa u vostru contu. Per dumandà, mandate un messagiu à u supportu di Pangea.",
-    "accountPausedSendRetry": "Ùn si pò micca mandà. Pruvate di novu in un mumentu."
+    "accountPausedSendRetry": "Ùn si pò micca mandà. Pruvate di novu in un mumentu.",
+    "translationOffInMedium": "A traduzzione hè spenta in {level}.",
+    "writingHelpOffInMedium": "L'aiutu à a scrittura hè spentu in {level}."
 }

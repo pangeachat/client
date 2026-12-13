@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} dɔn stɔp yu akawnt. If yu want fɔ ask bɔt dat, sɛn mɛsej to di kɔs in admin dɛn.",
     "accountPausedByYourCourse": "Yu kɔs dɔn stɔp yu akawnt. If yu want fɔ ask bɔt dat, sɛn mɛsej to yu kɔs in admin dɛn.",
     "accountPausedByPangea": "Pangea dɔn stɔp yu akawnt. If yu want fɔ ask bɔt dat, sɛn mɛsej to Pangea sɔpɔt.",
-    "accountPausedSendRetry": "I nɔ bin ebul fɔ sɛn. Tray bak smɔl tɛm."
+    "accountPausedSendRetry": "I nɔ bin ebul fɔ sɛn. Tray bak smɔl tɛm.",
+    "translationOffInMedium": "Transleshon nɔ de fɔ {level}.",
+    "writingHelpOffInMedium": "Raytin ɛlp nɔ de fɔ {level}."
 }

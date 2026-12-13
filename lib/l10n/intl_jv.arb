@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} wis ngaso akunmu. Kanggo takon babagan iki, kirim pesen menyang admin kursus.",
     "accountPausedByYourCourse": "Kursusmu wis ngaso akunmu. Kanggo takon babagan iki, kirim pesen menyang admin kursusmu.",
     "accountPausedByPangea": "Pangea wis ngaso akunmu. Kanggo takon babagan iki, kirim pesen menyang dhukungan Pangea.",
-    "accountPausedSendRetry": "Ora bisa ngirim. Coba maneh sedhela."
+    "accountPausedSendRetry": "Ora bisa ngirim. Coba maneh sedhela.",
+    "translationOffInMedium": "Terjemahan dipateni ing {level}.",
+    "writingHelpOffInMedium": "Bantuan nulis dipateni ing {level}."
 }

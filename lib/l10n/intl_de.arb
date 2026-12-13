@@ -10083,5 +10083,7 @@
     "accountPausedByCourse": "{course} hat dein Konto pausiert. Um danach zu fragen, schreibe den Administratoren des Kurses eine Nachricht.",
     "accountPausedByYourCourse": "Dein Kurs hat dein Konto pausiert. Um danach zu fragen, schreibe den Administratoren deines Kurses eine Nachricht.",
     "accountPausedByPangea": "Pangea hat dein Konto pausiert. Um danach zu fragen, schreibe dem Pangea-Support eine Nachricht.",
-    "accountPausedSendRetry": "Senden fehlgeschlagen. Versuche es in einem Moment erneut."
+    "accountPausedSendRetry": "Senden fehlgeschlagen. Versuche es in einem Moment erneut.",
+    "translationOffInMedium": "Übersetzung ist in {level} deaktiviert.",
+    "writingHelpOffInMedium": "Schreibhilfe ist in {level} deaktiviert."
 }

@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} દ્વારા તમારું એકાઉન્ટ થોભાવવામાં આવ્યું છે. આ વિશે પૂછવા માટે, કોર્સના એડમિનને મેસેજ કરો.",
     "accountPausedByYourCourse": "તમારા કોર્સ દ્વારા તમારું એકાઉન્ટ થોભાવવામાં આવ્યું છે. આ વિશે પૂછવા માટે, તમારા કોર્સના એડમિનને મેસેજ કરો.",
     "accountPausedByPangea": "Pangea દ્વારા તમારું એકાઉન્ટ થોભાવવામાં આવ્યું છે. આ વિશે પૂછવા માટે, Pangea સપોર્ટને મેસેજ કરો.",
-    "accountPausedSendRetry": "મોકલી શકાયું નથી. થોડીવારમાં ફરી પ્રયાસ કરો."
+    "accountPausedSendRetry": "મોકલી શકાયું નથી. થોડીવારમાં ફરી પ્રયાસ કરો.",
+    "translationOffInMedium": "{level} માં અનુવાદ બંધ છે.",
+    "writingHelpOffInMedium": "{level} માં લેખન સહાય બંધ છે."
 }

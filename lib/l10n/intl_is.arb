@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} hefur gert hlé á aðgangi þínum. Til að spyrjast fyrir um það, sendu skilaboð til stjórnenda námskeiðsins.",
     "accountPausedByYourCourse": "Námskeiðið þitt hefur gert hlé á aðgangi þínum. Til að spyrjast fyrir um það, sendu skilaboð til stjórnenda námskeiðsins þíns.",
     "accountPausedByPangea": "Pangea hefur gert hlé á aðgangi þínum. Til að spyrjast fyrir um það, sendu skilaboð til Pangea þjónustuversins.",
-    "accountPausedSendRetry": "Gat ekki sent. Reyndu aftur eftir smá stund."
+    "accountPausedSendRetry": "Gat ekki sent. Reyndu aftur eftir smá stund.",
+    "translationOffInMedium": "Þýðing er óvirk í {level}.",
+    "writingHelpOffInMedium": "Ritunaraðstoð er óvirk í {level}."
 }

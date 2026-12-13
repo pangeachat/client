@@ -10529,5 +10529,7 @@
     "accountPausedByCourse": "{course} je pauzirao vaš račun. Za upite, pošaljite poruku administratorima tečaja.",
     "accountPausedByYourCourse": "Vaš tečaj je pauzirao vaš račun. Za upite, pošaljite poruku administratorima vašeg tečaja.",
     "accountPausedByPangea": "Pangea je pauzirala vaš račun. Za upite, pošaljite poruku Pangea podršci.",
-    "accountPausedSendRetry": "Slanje neuspješno. Pokušajte ponovo za trenutak."
+    "accountPausedSendRetry": "Slanje neuspješno. Pokušajte ponovo za trenutak.",
+    "translationOffInMedium": "Prijevod je isključen u {level}.",
+    "writingHelpOffInMedium": "Pomoć pri pisanju isključena je u {level}."
 }

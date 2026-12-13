@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} yakamisa account yako. Kuti ubvunze nezvazvo, tumira meseji kune vatariri vekosi.",
     "accountPausedByYourCourse": "Kosi yako yakamisa account yako. Kuti ubvunze nezvazvo, tumira meseji kune vatariri vekosi yako.",
     "accountPausedByPangea": "Pangea yakamisa account yako. Kuti ubvunze nezvazvo, tumira meseji kune rutsigiro rwePangea.",
-    "accountPausedSendRetry": "Haikwanise kutumira. Edza zvakare mushure mechinguva."
+    "accountPausedSendRetry": "Haikwanise kutumira. Edza zvakare mushure mechinguva.",
+    "translationOffInMedium": "Kushandura kwadzimwa mu {level}.",
+    "writingHelpOffInMedium": "Rubatsiro rwekunyora rwakadzimwa mu {level}."
 }

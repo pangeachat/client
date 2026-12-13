@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} akwụsịla akaụntụ gị. Iji jụọ maka ya, ziga ndị nchịkwa ọmụmụ ihe ozi.",
     "accountPausedByYourCourse": "Ọmụmụ ihe gị akwụsịla akaụntụ gị. Iji jụọ maka ya, ziga ndị nchịkwa ọmụmụ ihe gị ozi.",
     "accountPausedByPangea": "Pangea akwụsịla akaụntụ gị. Iji jụọ maka ya, ziga nkwado Pangea ozi.",
-    "accountPausedSendRetry": "Enweghị ike izipu. Gbalịa ọzọ n'oge na-adịghị anya."
+    "accountPausedSendRetry": "Enweghị ike izipu. Gbalịa ọzọ n'oge na-adịghị anya.",
+    "translationOffInMedium": "Ntụgharị asụsụ anaghị arụ ọrụ na {level}.",
+    "writingHelpOffInMedium": "Enyemaka ide ihe anaghị arụ ọrụ na {level}."
 }

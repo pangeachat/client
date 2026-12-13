@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} توهان جو اڪائونٽ روڪي ڇڏيو آهي. ان بابت پڇڻ لاءِ، ڪورس جي منتظمين کي پيغام موڪليو.",
     "accountPausedByYourCourse": "توهان جي ڪورس توهان جو اڪائونٽ روڪي ڇڏيو آهي. ان بابت پڇڻ لاءِ، پنهنجي ڪورس جي منتظمين کي پيغام موڪليو.",
     "accountPausedByPangea": "Pangea توهان جو اڪائونٽ روڪي ڇڏيو آهي. ان بابت پڇڻ لاءِ، Pangea سپورٽ کي پيغام موڪليو.",
-    "accountPausedSendRetry": "موڪلي نه سگهيو. ٿوري دير ۾ ٻيهر ڪوشش ڪريو."
+    "accountPausedSendRetry": "موڪلي نه سگهيو. ٿوري دير ۾ ٻيهر ڪوشش ڪريو.",
+    "translationOffInMedium": "{level} ۾ ترجمو بند آهي.",
+    "writingHelpOffInMedium": "{level} ۾ لکڻ جي مدد بند آهي."
 }

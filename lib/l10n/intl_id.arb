@@ -10169,5 +10169,7 @@
     "accountPausedByCourse": "{course} telah menjeda akun Anda. Untuk menanyakannya, kirim pesan kepada admin kursus.",
     "accountPausedByYourCourse": "Kursus Anda telah menjeda akun Anda. Untuk menanyakannya, kirim pesan kepada admin kursus Anda.",
     "accountPausedByPangea": "Pangea telah menjeda akun Anda. Untuk menanyakannya, kirim pesan kepada dukungan Pangea.",
-    "accountPausedSendRetry": "Tidak dapat mengirim. Coba lagi sebentar lagi."
+    "accountPausedSendRetry": "Tidak dapat mengirim. Coba lagi sebentar lagi.",
+    "translationOffInMedium": "Terjemahan dimatikan di {level}.",
+    "writingHelpOffInMedium": "Bantuan menulis dimatikan di {level}."
 }

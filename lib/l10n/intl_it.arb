@@ -10169,5 +10169,7 @@
     "accountPausedByCourse": "{course} ha messo in pausa il tuo account. Per chiedere informazioni, invia un messaggio agli amministratori del corso.",
     "accountPausedByYourCourse": "Il tuo corso ha messo in pausa il tuo account. Per chiedere informazioni, invia un messaggio agli amministratori del tuo corso.",
     "accountPausedByPangea": "Pangea ha messo in pausa il tuo account. Per chiedere informazioni, invia un messaggio al supporto Pangea.",
-    "accountPausedSendRetry": "Impossibile inviare. Riprova tra un momento."
+    "accountPausedSendRetry": "Impossibile inviare. Riprova tra un momento.",
+    "translationOffInMedium": "La traduzione è disattivata in {level}.",
+    "writingHelpOffInMedium": "L'aiuto alla scrittura è disattivato in {level}."
 }

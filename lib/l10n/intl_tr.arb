@@ -10394,5 +10394,7 @@
     "accountPausedByCourse": "{course}, hesabınızı duraklattı. Bu konuda bilgi almak için kurs yöneticilerine mesaj gönderin.",
     "accountPausedByYourCourse": "Kursunuz hesabınızı duraklattı. Bu konuda bilgi almak için kursunuzun yöneticilerine mesaj gönderin.",
     "accountPausedByPangea": "Pangea hesabınızı duraklattı. Bu konuda bilgi almak için Pangea desteğine mesaj gönderin.",
-    "accountPausedSendRetry": "Gönderilemedi. Lütfen birazdan tekrar deneyin."
+    "accountPausedSendRetry": "Gönderilemedi. Lütfen birazdan tekrar deneyin.",
+    "translationOffInMedium": "Çeviri {level} seviyesinde kapalı.",
+    "writingHelpOffInMedium": "Yazma yardımı {level} seviyesinde kapalı."
 }

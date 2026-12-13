@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} har satt kontoen din på pause. For å spørre om dette, send melding til kursets administratorer.",
     "accountPausedByYourCourse": "Kurset ditt har satt kontoen din på pause. For å spørre om dette, send melding til kursets administratorer.",
     "accountPausedByPangea": "Pangea har satt kontoen din på pause. For å spørre om dette, send melding til Pangea-kundestøtte.",
-    "accountPausedSendRetry": "Kunne ikke sende. Prøv igjen om et øyeblikk."
+    "accountPausedSendRetry": "Kunne ikke sende. Prøv igjen om et øyeblikk.",
+    "translationOffInMedium": "Oversettelse er av i {level}.",
+    "writingHelpOffInMedium": "Skrivehjelp er av i {level}."
 }

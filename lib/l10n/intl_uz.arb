@@ -10100,5 +10100,7 @@
     "accountPausedByCourse": "{course} sizning hisobingizni to'xtatdi. Bu haqda so'rash uchun kurs ma'murlariga xabar yuboring.",
     "accountPausedByYourCourse": "Kurs hisobingizni to'xtatdi. Bu haqda so'rash uchun kurs ma'murlariga xabar yuboring.",
     "accountPausedByPangea": "Pangea hisobingizni to'xtatdi. Bu haqda so'rash uchun Pangea qo'llab-quvvatlash xizmatiga xabar yuboring.",
-    "accountPausedSendRetry": "Yuborib bo'lmadi. Bir ozdan keyin qayta urinib ko'ring."
+    "accountPausedSendRetry": "Yuborib bo'lmadi. Bir ozdan keyin qayta urinib ko'ring.",
+    "translationOffInMedium": "{level}da tarjima oʻchirilgan.",
+    "writingHelpOffInMedium": "{level}da yozish yordami oʻchirilgan."
 }

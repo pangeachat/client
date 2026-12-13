@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} mete kont ou an poz. Pou mande enfòmasyon sou sa, voye yon mesaj bay administratè kou a.",
     "accountPausedByYourCourse": "Kou ou a mete kont ou an poz. Pou mande enfòmasyon sou sa, voye yon mesaj bay administratè kou ou a.",
     "accountPausedByPangea": "Pangea mete kont ou an poz. Pou mande enfòmasyon sou sa, voye yon mesaj bay sipò Pangea.",
-    "accountPausedSendRetry": "Pa t' kapab voye. Eseye ankò nan yon ti moman."
+    "accountPausedSendRetry": "Pa t' kapab voye. Eseye ankò nan yon ti moman.",
+    "translationOffInMedium": "Tradiksyon an koupe nan {level}.",
+    "writingHelpOffInMedium": "Èd pou ekri koupe nan {level}."
 }

@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "Gipahunong sa {course} ang imong account. Aron mangutana bahin niini, i-message ang mga admin sa kurso.",
     "accountPausedByYourCourse": "Gipahunong sa imong kurso ang imong account. Aron mangutana bahin niini, i-message ang mga admin sa imong kurso.",
     "accountPausedByPangea": "Gipahunong sa Pangea ang imong account. Aron mangutana bahin niini, i-message ang suporta sa Pangea.",
-    "accountPausedSendRetry": "Dili makapadala. Sulayi pag-usab sa makadiyot."
+    "accountPausedSendRetry": "Dili makapadala. Sulayi pag-usab sa makadiyot.",
+    "translationOffInMedium": "Ang paghubad gipalong sa {level}.",
+    "writingHelpOffInMedium": "Ang tabang sa pagsulat gipalong sa {level}."
 }

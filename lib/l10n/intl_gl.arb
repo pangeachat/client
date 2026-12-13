@@ -10096,5 +10096,7 @@
     "accountPausedByCourse": "{course} pausou a túa conta. Para preguntar sobre isto, envía unha mensaxe aos administradores do curso.",
     "accountPausedByYourCourse": "O teu curso pausou a túa conta. Para preguntar sobre isto, envía unha mensaxe aos administradores do teu curso.",
     "accountPausedByPangea": "Pangea pausou a túa conta. Para preguntar sobre isto, envía unha mensaxe ao soporte de Pangea.",
-    "accountPausedSendRetry": "Non se puido enviar. Téntao de novo en un momento."
+    "accountPausedSendRetry": "Non se puido enviar. Téntao de novo en un momento.",
+    "translationOffInMedium": "A tradución está desactivada en {level}.",
+    "writingHelpOffInMedium": "A axuda de escritura está desactivada en {level}."
 }

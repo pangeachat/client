@@ -10096,5 +10096,7 @@
     "accountPausedByCourse": "{course} heeft je account gepauzeerd. Neem contact op met de beheerders van de cursus voor meer informatie.",
     "accountPausedByYourCourse": "Je cursus heeft je account gepauzeerd. Neem contact op met de beheerders van je cursus voor meer informatie.",
     "accountPausedByPangea": "Pangea heeft je account gepauzeerd. Neem contact op met de Pangea-ondersteuning voor meer informatie.",
-    "accountPausedSendRetry": "Verzenden mislukt. Probeer het over een ogenblik opnieuw."
+    "accountPausedSendRetry": "Verzenden mislukt. Probeer het over een ogenblik opnieuw.",
+    "translationOffInMedium": "Vertaling is uitgeschakeld in {level}.",
+    "writingHelpOffInMedium": "Schrijfhulp is uitgeschakeld in {level}."
 }

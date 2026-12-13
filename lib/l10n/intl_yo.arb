@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "Ẹkọ {course} ti da àkọọlẹ rẹ duro. Lati beere nipa rẹ, fi ifiranṣẹ ranṣẹ si awọn alakoso ẹkọ naa.",
     "accountPausedByYourCourse": "Ẹkọ rẹ ti da àkọọlẹ rẹ duro. Lati beere nipa rẹ, fi ifiranṣẹ ranṣẹ si awọn alakoso ẹkọ rẹ.",
     "accountPausedByPangea": "Pangea ti da àkọọlẹ rẹ duro. Lati beere nipa rẹ, fi ifiranṣẹ ranṣẹ si atilẹyin Pangea.",
-    "accountPausedSendRetry": "Ko le firanṣẹ. Gbiyanju lẹẹkansi ni iṣẹju diẹ."
+    "accountPausedSendRetry": "Ko le firanṣẹ. Gbiyanju lẹẹkansi ni iṣẹju diẹ.",
+    "translationOffInMedium": "Itumọ ti wa ni pipa ni {level}.",
+    "writingHelpOffInMedium": "Iranlọwọ kikọ ti wa ni pipa ni {level}."
 }

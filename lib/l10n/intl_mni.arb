@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course}na nanggi account pause toukhre. Adugi maramda hangba pamba yadi, course adugi admin-singda message thabiyu.",
     "accountPausedByYourCourse": "Nanggi course-na nanggi account pause toukhre. Adugi maramda hangba pamba yadi, nanggi course adugi admin-singda message thabiyu.",
     "accountPausedByPangea": "Pangea-na nanggi account pause toukhre. Adugi maramda hangba pamba yadi, Pangea support-ta message thabiyu.",
-    "accountPausedSendRetry": "Thaba ngamkhide. Khitang leiraga amuk hanna hotnabiyu."
+    "accountPausedSendRetry": "Thaba ngamkhide. Khitang leiraga amuk hanna hotnabiyu.",
+    "translationOffInMedium": "{level} da translation off touni.",
+    "writingHelpOffInMedium": "{level} da writing help off touni."
 }

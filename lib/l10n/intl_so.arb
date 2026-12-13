@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} ayaa hakisay akoonkaaga. Si aad wax uga weydiiso, farriin u dir maamulayaasha koorsada.",
     "accountPausedByYourCourse": "Koorsadaadu waxay hakisay akoonkaaga. Si aad wax uga weydiiso, farriin u dir maamulayaasha koorsadaada.",
     "accountPausedByPangea": "Pangea ayaa hakisay akoonkaaga. Si aad wax uga weydiiso, farriin u dir taageerada Pangea.",
-    "accountPausedSendRetry": "Lama diri karin. Isku day mar kale daqiiqad gudaheed."
+    "accountPausedSendRetry": "Lama diri karin. Isku day mar kale daqiiqad gudaheed.",
+    "translationOffInMedium": "Tarjumiddu waa dansan tahay {level}.",
+    "writingHelpOffInMedium": "Caawinta qoraalka waa dansan tahay {level}."
 }

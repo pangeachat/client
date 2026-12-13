@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "Mae {course} wedi oedi eich cyfrif. I holi am hyn, anfonwch neges at weinyddwyr y cwrs.",
     "accountPausedByYourCourse": "Mae eich cwrs wedi oedi eich cyfrif. I holi am hyn, anfonwch neges at weinyddwyr eich cwrs.",
     "accountPausedByPangea": "Mae Pangea wedi oedi eich cyfrif. I holi am hyn, anfonwch neges at gymorth Pangea.",
-    "accountPausedSendRetry": "Methu anfon. Rhowch gynnig arall arni mewn ychydig."
+    "accountPausedSendRetry": "Methu anfon. Rhowch gynnig arall arni mewn ychydig.",
+    "translationOffInMedium": "Mae cyfieithu i ffwrdd yn {level}.",
+    "writingHelpOffInMedium": "Mae cymorth ysgrifennu i ffwrdd yn {level}."
 }

@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} ka pezulluar llogarinë tuaj. Për të pyetur rreth saj, kontaktoni administratorët e kursit.",
     "accountPausedByYourCourse": "Kursi juaj ka pezulluar llogarinë tuaj. Për të pyetur rreth saj, kontaktoni administratorët e kursit tuaj.",
     "accountPausedByPangea": "Pangea ka pezulluar llogarinë tuaj. Për të pyetur rreth saj, kontaktoni mbështetjen e Pangea.",
-    "accountPausedSendRetry": "Nuk mund të dërgohej. Provoni përsëri pas pak."
+    "accountPausedSendRetry": "Nuk mund të dërgohej. Provoni përsëri pas pak.",
+    "translationOffInMedium": "Përkthimi është i çaktivizuar në {level}.",
+    "writingHelpOffInMedium": "Ndihma për shkrim është e çaktivizuar në {level}."
 }

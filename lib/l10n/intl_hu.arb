@@ -10199,5 +10199,7 @@
     "accountPausedByCourse": "{course} szünetelteti a fiókodat. Ha kérdésed van, írj üzenetet a kurzus adminisztrátorainak.",
     "accountPausedByYourCourse": "A kurzusod szünetelteti a fiókodat. Ha kérdésed van, írj üzenetet a kurzus adminisztrátorainak.",
     "accountPausedByPangea": "A Pangea szünetelteti a fiókodat. Ha kérdésed van, írj üzenetet a Pangea ügyfélszolgálatának.",
-    "accountPausedSendRetry": "Nem sikerült elküldeni. Próbáld újra később."
+    "accountPausedSendRetry": "Nem sikerült elküldeni. Próbáld újra később.",
+    "translationOffInMedium": "A fordítás ki van kapcsolva a(z) {level} szinten.",
+    "writingHelpOffInMedium": "Az írássegéd ki van kapcsolva a(z) {level} szinten."
 }

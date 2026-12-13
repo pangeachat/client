@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} hat dyn akkount pauzeard. Om der oer te freegjen, stjoer in berjocht nei de behearders fan de kursus.",
     "accountPausedByYourCourse": "Dyn kursus hat dyn akkount pauzeard. Om der oer te freegjen, stjoer in berjocht nei de behearders fan dyn kursus.",
     "accountPausedByPangea": "Pangea hat dyn akkount pauzeard. Om der oer te freegjen, stjoer in berjocht nei de Pangea-stipe.",
-    "accountPausedSendRetry": "Koe net ferstjoere. Besykje it oer in momint nochris."
+    "accountPausedSendRetry": "Koe net ferstjoere. Besykje it oer in momint nochris.",
+    "translationOffInMedium": "Oersetting is út yn {level}.",
+    "writingHelpOffInMedium": "Skriuwhelp is út yn {level}."
 }

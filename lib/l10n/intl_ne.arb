@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} ले तपाईंको खाता रोकेको छ। यस बारे सोध्न, पाठ्यक्रमका प्रशासकहरूलाई सन्देश पठाउनुहोस्।",
     "accountPausedByYourCourse": "तपाईंको पाठ्यक्रमले तपाईंको खाता रोकेको छ। यस बारे सोध्न, तपाईंको पाठ्यक्रमका प्रशासकहरूलाई सन्देश पठाउनुहोस्।",
     "accountPausedByPangea": "Pangea ले तपाईंको खाता रोकेको छ। यस बारे सोध्न, Pangea समर्थनलाई सन्देश पठाउनुहोस्।",
-    "accountPausedSendRetry": "पठाउन सकिएन। एकछिन पछि फेरि प्रयास गर्नुहोस्।"
+    "accountPausedSendRetry": "पठाउन सकिएन। एकछिन पछि फेरि प्रयास गर्नुहोस्।",
+    "translationOffInMedium": "{level} मा अनुवाद बन्द छ।",
+    "writingHelpOffInMedium": "{level} मा लेखन सहायता बन्द छ।"
 }

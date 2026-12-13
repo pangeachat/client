@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} hesabınızı dayandırıb. Bununla bağlı soruşmaq üçün kursun adminlərinə mesaj göndərin.",
     "accountPausedByYourCourse": "Kursunuz hesabınızı dayandırıb. Bununla bağlı soruşmaq üçün kursunuzun adminlərinə mesaj göndərin.",
     "accountPausedByPangea": "Pangea hesabınızı dayandırıb. Bununla bağlı soruşmaq üçün Pangea dəstək xidmətinə mesaj göndərin.",
-    "accountPausedSendRetry": "Göndərilmədi. Bir azdan yenidən cəhd edin."
+    "accountPausedSendRetry": "Göndərilmədi. Bir azdan yenidən cəhd edin.",
+    "translationOffInMedium": "Tərcümə {level} səviyyəsində deaktivdir.",
+    "writingHelpOffInMedium": "Yazı yardımı {level} səviyyəsində deaktivdir."
 }

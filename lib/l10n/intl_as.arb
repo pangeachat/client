@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course}-এ আপোনাৰ একাউণ্ট বিৰতি দিছে। এই বিষয়ে জানিবলৈ, পাঠ্যক্ৰমৰ প্ৰশাসকসকলক মেছেজ কৰক।",
     "accountPausedByYourCourse": "আপোনাৰ পাঠ্যক্ৰমে আপোনাৰ একাউণ্ট বিৰতি দিছে। এই বিষয়ে জানিবলৈ, আপোনাৰ পাঠ্যক্ৰমৰ প্ৰশাসকসকলক মেছেজ কৰক।",
     "accountPausedByPangea": "Pangea-এ আপোনাৰ একাউণ্ট বিৰতি দিছে। এই বিষয়ে জানিবলৈ, Pangea সহায়কক মেছেজ কৰক।",
-    "accountPausedSendRetry": "প্ৰেৰণ কৰিব পৰা নগ'ল। অলপ পিছত আকৌ চেষ্টা কৰক।"
+    "accountPausedSendRetry": "প্ৰেৰণ কৰিব পৰা নগ'ল। অলপ পিছত আকৌ চেষ্টা কৰক।",
+    "translationOffInMedium": "{level}ত অনুবাদ বন্ধ আছে।",
+    "writingHelpOffInMedium": "{level}ত লিখাৰ সহায় বন্ধ আছে।"
 }

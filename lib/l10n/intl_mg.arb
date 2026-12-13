@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "Nampiato ny kaontinao i {course}. Raha hanontany momba izany, dia mandefasa hafatra any amin'ireo mpitantana ny taranja.",
     "accountPausedByYourCourse": "Nampiato ny kaontinao ny taranjao. Raha hanontany momba izany, dia mandefasa hafatra any amin'ireo mpitantana ny taranjao.",
     "accountPausedByPangea": "Nampiato ny kaontinao i Pangea. Raha hanontany momba izany, dia mandefasa hafatra any amin'ny fanohanan'i Pangea.",
-    "accountPausedSendRetry": "Tsy afaka nandefa. Andramo indray afaka fotoana fohy."
+    "accountPausedSendRetry": "Tsy afaka nandefa. Andramo indray afaka fotoana fohy.",
+    "translationOffInMedium": "Tsy mandeha ny fandikana amin'ny {level}.",
+    "writingHelpOffInMedium": "Tsy mandeha ny fanampiana amin'ny fanoratana amin'ny {level}."
 }

@@ -11029,5 +11029,7 @@
     "accountPausedByCourse": "{course} ha pausate tu conto. Pro questionar super illo, invia un message al administratores del curso.",
     "accountPausedByYourCourse": "Tu curso ha pausate tu conto. Pro questionar super illo, invia un message al administratores de tu curso.",
     "accountPausedByPangea": "Pangea ha pausate tu conto. Pro questionar super illo, invia un message al supporto de Pangea.",
-    "accountPausedSendRetry": "Non poteva inviar. Reprova in un momento."
+    "accountPausedSendRetry": "Non poteva inviar. Reprova in un momento.",
+    "translationOffInMedium": "Traduction es disactivate in {level}.",
+    "writingHelpOffInMedium": "Adjuta de scriptura es disactivate in {level}."
 }

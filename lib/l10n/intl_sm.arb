@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "Ua taofia e le {course} lau teugatupe. Ina ia fesili i ai, feʻau i pule o le kosi.",
     "accountPausedByYourCourse": "Ua taofia e lau kosi lau teugatupe. Ina ia fesili i ai, feʻau i pule o lau kosi.",
     "accountPausedByPangea": "Ua taofia e Pangea lau teugatupe. Ina ia fesili i ai, feʻau i le lagolago a Pangea.",
-    "accountPausedSendRetry": "E leʻi mafai ona lafo. Toe taumafai i se taimi lata mai."
+    "accountPausedSendRetry": "E leʻi mafai ona lafo. Toe taumafai i se taimi lata mai.",
+    "translationOffInMedium": "Ua tape le fa'aliliuga i le {level}.",
+    "writingHelpOffInMedium": "Ua tape le fesoasoani tusitusi i le {level}."
 }

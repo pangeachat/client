@@ -10862,5 +10862,7 @@
     "accountPausedByCourse": "{course}によりアカウントが一時停止されました。詳細については、コースの管理者にメッセージを送信してください。",
     "accountPausedByYourCourse": "コースによりアカウントが一時停止されました。詳細については、コースの管理者にメッセージを送信してください。",
     "accountPausedByPangea": "Pangeaによりアカウントが一時停止されました。詳細については、Pangeaサポートにメッセージを送信してください。",
-    "accountPausedSendRetry": "送信できませんでした。しばらくしてからもう一度お試しください。"
+    "accountPausedSendRetry": "送信できませんでした。しばらくしてからもう一度お試しください。",
+    "translationOffInMedium": "{level}では翻訳機能はオフです。",
+    "writingHelpOffInMedium": "{level}では作文ヘルプはオフです。"
 }

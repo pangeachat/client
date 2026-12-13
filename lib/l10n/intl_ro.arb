@@ -10825,5 +10825,7 @@
     "accountPausedByCourse": "{course} ți-a pus contul pe pauză. Pentru a întreba despre asta, trimite un mesaj administratorilor cursului.",
     "accountPausedByYourCourse": "Cursul tău ți-a pus contul pe pauză. Pentru a întreba despre asta, trimite un mesaj administratorilor cursului tău.",
     "accountPausedByPangea": "Pangea ți-a pus contul pe pauză. Pentru a întreba despre asta, trimite un mesaj asistenței Pangea.",
-    "accountPausedSendRetry": "Nu s-a putut trimite. Încearcă din nou mai târziu."
+    "accountPausedSendRetry": "Nu s-a putut trimite. Încearcă din nou mai târziu.",
+    "translationOffInMedium": "Traducerea este dezactivată în {level}.",
+    "writingHelpOffInMedium": "Asistența la scriere este dezactivată în {level}."
 }

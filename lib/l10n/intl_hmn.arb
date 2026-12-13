@@ -2637,5 +2637,7 @@
     "accountPausedByCourse": "{course} tau ncua koj tus account. Yog xav nug txog qhov no, xa lus rau tus thawj tswj hwm ntawm chav kawm.",
     "accountPausedByYourCourse": "Koj chav kawm tau ncua koj tus account. Yog xav nug txog qhov no, xa lus rau tus thawj tswj hwm ntawm koj chav kawm.",
     "accountPausedByPangea": "Pangea tau ncua koj tus account. Yog xav nug txog qhov no, xa lus rau Pangea pab txhawb nqa.",
-    "accountPausedSendRetry": "Xa tsis tau. Sim dua tom qab."
+    "accountPausedSendRetry": "Xa tsis tau. Sim dua tom qab.",
+    "translationOffInMedium": "Kev txhais lus raug kaw hauv {level}.",
+    "writingHelpOffInMedium": "Kev pab sau ntawv raug kaw hauv {level}."
 }
