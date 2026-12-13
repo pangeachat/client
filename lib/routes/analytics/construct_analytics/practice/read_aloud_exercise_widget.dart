@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/pangea_colors.dart';
+import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/analytics/listening_exposure_declaration.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -246,6 +247,19 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
     // The mic is open or its take is being judged: the live recording holds
     // the take's slot.
     final live = starting || recording || phase == ReadAloudPhase.finalizing;
+    final lastTakeIndex = _recorder.takes.length - 1;
+    // What came of the last take; empty while there is nothing to say.
+    final status = phase == ReadAloudPhase.failed
+        ? l10n.readAloudTranscribeFailed
+        : phase == ReadAloudPhase.done && take != null
+        ? (_recorder.allHeard
+              ? l10n.readAloudHeardAll
+              : [
+                  l10n.readAloudNotHeard(_recorder.unheardCount),
+                  if (!_targetHeard && _recorder.triesLeft > 0)
+                    l10n.readAloudTriesLeft(_recorder.triesLeft),
+                ].join(' · '))
+        : '';
 
     final String micLabel = recording
         ? l10n.readAloudStop
@@ -255,16 +269,17 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
         ? l10n.readAloudRecord
         : l10n.readAloudMicLabel(_recorder.unheardCount);
 
-    // The message at the top, the mic with the tip at the foot, and the open
-    // middle between them for what the recording brings: the live bars, the
-    // words as they are heard, then the take (Will, 2026-12-12). Message and
-    // middle each scroll if they outgrow their room.
+    // Three equal parts down the panel, each centring its own content: the
+    // message, the middle that receives the recording (the live bars and
+    // words, then the take), and the mic with the tip. No fixed gaps: the
+    // parts take their share of whatever height there is, and each scrolls
+    // on its own when its content outgrows it, as an occasional huge message
+    // does (Will, 2026-12-12). The take's slot and the hidden Start over keep
+    // their room, so nothing moves as a recording comes in.
     return Column(
       children: [
-        Flexible(
-          child: Align(
-            alignment: Alignment.topCenter,
-            heightFactor: 1.0,
+        Expanded(
+          child: Center(
             child: SingleChildScrollView(
               // The sentence drawn as the chat drew its message, as every
               // practice example is.
@@ -314,127 +329,134 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
           ),
         ),
         Expanded(
-          child: Align(
-            alignment: Alignment.topCenter,
+          child: Center(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(vertical: 16.0),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 spacing: 12.0,
                 children: [
-                  // What the mic is doing: getting ready (nothing is recorded yet, so
-                  // a learner who starts on the tap is told to wait, not cut off), then
-                  // listening, then the live transcript, replace-in-place as it
-                  // settles, as the voice-message recorder shows it while the mic is hot.
-                  if (live)
-                    ConstrainedBox(
-                      constraints: const BoxConstraints(
-                        minHeight: _takeSlotHeight,
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        spacing: 8.0,
-                        children: [
-                          // The words as they are heard, over the bars that
-                          // move with the voice, as a take's words sit over
-                          // its player.
-                          Container(
-                            constraints: const BoxConstraints(minHeight: 24.0),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12.0,
-                            ),
-                            child: Text(
-                              starting
-                                  ? l10n.readAloudStarting
-                                  : _recorder.liveTranscript,
-                              textAlign: TextAlign.center,
-                              style: theme.textTheme.titleMedium?.copyWith(
-                                color: theme.colorScheme.onSurfaceVariant,
-                              ),
-                            ),
-                          ),
-                          SizedBox(
-                            width: 240.0,
-                            child: LiveAmplitudeBars(
-                              amplitudes: _recorder.liveAmplitudes,
-                              color: theme.colorScheme.primary,
-                              alignment: MainAxisAlignment.center,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  // Only the latest take: the comparison that helps is with the
-                  // reference audio, not with earlier tries, and the filled
-                  // sentence already shows what changed. A plain player, not a
-                  // message: a take is a recording on this page, never sent
-                  // (Will, 2026-12-12). Keyed by its number so a retry gets a
+                  // One slot for the recording, whose structure never changes
+                  // so nothing on the page moves: empty before the first take;
+                  // while the mic is open, the words as they are heard over
+                  // the bars that move with the voice; then the take, its
+                  // words in the same place over its player. Each fades into
+                  // the next (Will, 2026-12-12).
+                  //
+                  // Only the latest take is kept: the comparison that helps is
+                  // with the reference audio, not with earlier tries, and the
+                  // filled sentence already shows what changed. A plain
+                  // player, not a message: a take is a recording on this
+                  // page, never sent. Keyed by its number so a retry gets a
                   // fresh player.
-                  // The take holds the same slot the live recording did, so
-                  // nothing moves when one replaces the other.
-                  for (final i in [_recorder.takes.length - 1])
-                    if (!live && i >= 0 && _recorder.takes[i].wav != null)
-                      Container(
-                        constraints: const BoxConstraints(
-                          minHeight: _takeSlotHeight,
-                        ),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minHeight: _takeSlotHeight,
+                    ),
+                    child: AnimatedSwitcher(
+                      duration: FluffyThemes.animationDuration,
+                      layoutBuilder: (current, previous) => Stack(
                         alignment: Alignment.topCenter,
-                        child: Column(
-                          key: ValueKey('read_aloud_take_$i'),
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            _ReadAloudPlayer(
-                              file: PangeaAudioFile(
-                                bytes: _recorder.takes[i].wav!,
-                                name: 'read_aloud_take_$i.wav',
-                                mimeType: 'audio/wav',
-                                duration:
-                                    _recorder.takes[i].duration.inMilliseconds,
-                                waveform: _recorder.takes[i].waveform,
-                                tokens: null,
-                              ),
-                              color: theme.colorScheme.onSurface,
-                              eventId: '${exercise.eventId}_read_aloud_take_$i',
-                              roomId: exercise.roomId ?? '',
-                              autoplay: false,
-                              playbackSpeedController:
-                                  widget.playbackSpeedController,
-                              // The learner's own voice is not exposure to the words, and
-                              // no listening category: hearing a take back is not
-                              // listening, like replaying one's own voice message.
-                              exposure: const ListeningExposureDeclaration.exempt(
-                                'the learner hearing their own read-aloud recording',
-                              ),
-                              heardTranscript: _recorder.takes[i].transcript,
-                            ),
-                          ],
-                        ),
+                        children: [...previous, ?current],
                       ),
-                  if (phase == ReadAloudPhase.done && take != null)
-                    Text(
-                      _recorder.allHeard
-                          ? l10n.readAloudHeardAll
-                          : [
-                              l10n.readAloudNotHeard(_recorder.unheardCount),
-                              if (!_targetHeard && _recorder.triesLeft > 0)
-                                l10n.readAloudTriesLeft(_recorder.triesLeft),
-                            ].join(' · '),
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyMedium,
+                      child: live
+                          ? Column(
+                              key: const ValueKey('read_aloud_live'),
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                // Getting ready is said, not left blank: a
+                                // learner who starts on the tap is told to
+                                // wait, not cut off.
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: Text(
+                                    starting
+                                        ? l10n.readAloudStarting
+                                        : _recorder.liveTranscript,
+                                    textAlign: TextAlign.center,
+                                    style: theme.textTheme.titleMedium
+                                        ?.copyWith(
+                                          color: theme.colorScheme.onSurface,
+                                        ),
+                                  ),
+                                ),
+                                // The height of a take's player, so the bars
+                                // fade into it in place.
+                                SizedBox(
+                                  width: 240.0,
+                                  height: _ReadAloudPlayer.playerHeight,
+                                  child: LiveAmplitudeBars(
+                                    amplitudes: _recorder.liveAmplitudes,
+                                    color: theme.colorScheme.primary,
+                                    alignment: MainAxisAlignment.center,
+                                  ),
+                                ),
+                              ],
+                            )
+                          : lastTakeIndex >= 0 &&
+                                _recorder.takes[lastTakeIndex].wav != null
+                          ? KeyedSubtree(
+                              key: ValueKey('read_aloud_take_$lastTakeIndex'),
+                              child: Builder(
+                                builder: (context) {
+                                  final i = lastTakeIndex;
+                                  return _ReadAloudPlayer(
+                                    file: PangeaAudioFile(
+                                      bytes: _recorder.takes[i].wav!,
+                                      name: 'read_aloud_take_$i.wav',
+                                      mimeType: 'audio/wav',
+                                      duration: _recorder
+                                          .takes[i]
+                                          .duration
+                                          .inMilliseconds,
+                                      waveform: _recorder.takes[i].waveform,
+                                      tokens: null,
+                                    ),
+                                    color: theme.colorScheme.onSurface,
+                                    eventId:
+                                        '${exercise.eventId}_read_aloud_take_$i',
+                                    roomId: exercise.roomId ?? '',
+                                    autoplay: false,
+                                    playbackSpeedController:
+                                        widget.playbackSpeedController,
+                                    // The learner's own voice is not exposure to the words, and
+                                    // no listening category: hearing a take back is not
+                                    // listening, like replaying one's own voice message.
+                                    exposure:
+                                        const ListeningExposureDeclaration.exempt(
+                                          'the learner hearing their own read-aloud recording',
+                                        ),
+                                    heardTranscript:
+                                        _recorder.takes[i].transcript,
+                                  );
+                                },
+                              ),
+                            )
+                          : const SizedBox(
+                              key: ValueKey('read_aloud_no_take'),
+                              width: double.infinity,
+                            ),
                     ),
-                  if (phase == ReadAloudPhase.failed)
-                    Text(
-                      l10n.readAloudTranscribeFailed,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyMedium,
+                  ),
+                  // What came of the take, on a line that is always kept so
+                  // its words fade in without pushing anything.
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 24.0),
+                    child: AnimatedSwitcher(
+                      duration: FluffyThemes.animationDuration,
+                      child: Text(
+                        status,
+                        key: ValueKey(status),
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodyMedium,
+                      ),
                     ),
+                  ),
                 ],
               ),
             ),
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.only(bottom: 8.0),
+        Expanded(
           child: Center(
             child: SingleChildScrollView(
               child: Column(
@@ -471,12 +493,10 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
                   // Discards the recording in progress and begins a fresh one, without
                   // spending a take.
                   // Its room is kept when hidden, so the mic does not move
-                  // when recording starts.
-                  Visibility(
-                    visible: recording,
-                    maintainSize: true,
-                    maintainAnimation: true,
-                    maintainState: true,
+                  // when recording starts; it fades in and out.
+                  AnimatedOpacity(
+                    opacity: recording ? 1.0 : 0.0,
+                    duration: FluffyThemes.animationDuration,
                     child: TextButton.icon(
                       onPressed: recording ? _recorder.restart : null,
                       icon: const Icon(Icons.replay),
@@ -497,6 +517,9 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
 /// One player on a read-aloud item, drawn inside a message bubble in that
 /// bubble's text colour, with the transcript heard from a take under it.
 class _ReadAloudPlayer extends StatelessWidget {
+  /// The height of the player row, which the live bars also take.
+  static const double playerHeight = 60.0;
+
   final PangeaAudioFile file;
   final Color color;
   final String eventId;
@@ -531,12 +554,16 @@ class _ReadAloudPlayer extends StatelessWidget {
         // What was heard sits over the player, as a voice message's words
         // sit over its audio in the example message (Will, 2026-12-12).
         if (transcript.isNotEmpty)
-          Text(
-            transcript,
-            style: theme.textTheme.titleMedium?.copyWith(color: color),
+          SizedBox(
+            width: double.infinity,
+            child: Text(
+              transcript,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleMedium?.copyWith(color: color),
+            ),
           ),
         SizedBox(
-          height: 60.0,
+          height: playerHeight,
           child: AudioPlayerWidget(
             null,
             color: color,
