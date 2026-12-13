@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-12 14:54:17.488279",
+    "@@last_modified": "2026-12-13 08:33:01.459018",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Bonisa ii-emoji",
     "showTranscriptions": "Bonisa iintetho ezibhaliweyo",
     "readAloudMicUnavailableTitle": "Akukho maiki afumanekayo",
-    "readAloudMicUnavailableBody": "Ukuqhelisela ukuthetha kufuna imakrofoni. Kule seshoni iseleyo, amagama obuya kuwafunda ngokuvakalayo aba yimithambo yentsingiselo endaweni yoko."
+    "readAloudMicUnavailableBody": "Ukuqhelisela ukuthetha kufuna imakrofoni. Kule seshoni iseleyo, amagama obuya kuwafunda ngokuvakalayo aba yimithambo yentsingiselo endaweni yoko.",
+    "practiceSkillPausedToday": "Uzilolongile ngala magama namhlanje. Zama kwakhona ngomso.",
+    "practiceSkillNeedsConnection": "Kufuneka uqhagamshelo lwe-intanethi.",
+    "practiceSkillMeaningOnly": "Olu qheliselo lugubungela iintsingiselo kuphela."
 }

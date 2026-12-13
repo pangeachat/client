@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-12 14:54:11.558605",
+    "@@last_modified": "2026-12-13 08:32:56.062781",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "ສະແດງອີໂມຈິ",
     "showTranscriptions": "ສະແດງການຖອດສຽງ",
     "readAloudMicUnavailableTitle": "ບໍ່ມີໄມໂຄຣໂຟນ",
-    "readAloudMicUnavailableBody": "ການຝຶກເວົ້າຕ້ອງໃຊ້ໄມໂຄຣໂຟນ. ສໍາລັບການຮຽນໃນຄັ້ງນີ້, ຄໍາສັບທີ່ທ່ານຈະຕ້ອງອ່ານອອກສຽງຈະປ່ຽນເປັນແບບຝຶກຫັດຄວາມໝາຍແທນ."
+    "readAloudMicUnavailableBody": "ການຝຶກເວົ້າຕ້ອງໃຊ້ໄມໂຄຣໂຟນ. ສໍາລັບການຮຽນໃນຄັ້ງນີ້, ຄໍາສັບທີ່ທ່ານຈະຕ້ອງອ່ານອອກສຽງຈະປ່ຽນເປັນແບບຝຶກຫັດຄວາມໝາຍແທນ.",
+    "practiceSkillPausedToday": "ມື້ນີ້ທ່ານໄດ້ຝຶກຄຳສັບເຫຼົ່ານີ້ດ້ວຍວິທີນີ້. ລອງໃໝ່ມື້ອື່ນ.",
+    "practiceSkillNeedsConnection": "ຕ້ອງການການເຊື່ອມຕໍ່ອິນເຕີເນັດ.",
+    "practiceSkillMeaningOnly": "ການຝຶກນີ້ກວມເອົາຄວາມໝາຍເທົ່ານັ້ນ."
 }

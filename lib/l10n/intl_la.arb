@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-12 14:54:11.265430",
+    "@@last_modified": "2026-12-13 08:32:55.599513",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Monstra emoticona",
     "showTranscriptions": "Monstra transcriptiones",
     "readAloudMicUnavailableTitle": "Microphonium non praesto",
-    "readAloudMicUnavailableBody": "Exercitatio loquendi microphonio indiget. In reliquo huius sessionis, verba quae clare legere velles, in exercitia significationis convertentur."
+    "readAloudMicUnavailableBody": "Exercitatio loquendi microphonio indiget. In reliquo huius sessionis, verba quae clare legere velles, in exercitia significationis convertentur.",
+    "practiceSkillPausedToday": "Hodie his verbis hoc modo usus es. Cras iterum conare.",
+    "practiceSkillNeedsConnection": "Conexione interretiali opus est.",
+    "practiceSkillMeaningOnly": "Haec exercitatio tantum significationes comprehendit."
 }

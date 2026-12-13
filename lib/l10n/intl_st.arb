@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-12 14:54:16.122410",
+    "@@last_modified": "2026-12-13 08:33:00.231478",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Bontsha li-emoji",
     "showTranscriptions": "Bontsha lingoliloeng",
     "readAloudMicUnavailableTitle": "Ha ho maekrofounu o fumanehang",
-    "readAloudMicUnavailableBody": "Boikoetliso ba ho bua bo hloka maekrofounu. Bakeng sa nako e setseng ea thuto ena, mantsoe ao u neng u tla a bala ka lentsoe le phahameng a tla fetoha boikoetliso ba moelelo."
+    "readAloudMicUnavailableBody": "Boikoetliso ba ho bua bo hloka maekrofounu. Bakeng sa nako e setseng ea thuto ena, mantsoe ao u neng u tla a bala ka lentsoe le phahameng a tla fetoha boikoetliso ba moelelo.",
+    "practiceSkillPausedToday": "O sebelisitse mantsoe ana ka tsela ena kajeno. Leka hape hosasane.",
+    "practiceSkillNeedsConnection": "E hloka khokahano ea inthanete.",
+    "practiceSkillMeaningOnly": "Boikoetliso bona bo akaretsa meelelo feela."
 }

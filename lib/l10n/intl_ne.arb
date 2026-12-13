@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-12 14:54:13.048943",
+    "@@last_modified": "2026-12-13 08:32:57.545320",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2629,5 +2629,8 @@
     "showEmojis": "इमोजी देखाउनुहोस्",
     "showTranscriptions": "ट्रान्सक्रिप्सन देखाउनुहोस्",
     "readAloudMicUnavailableTitle": "माइक्रोफोन उपलब्ध छैन",
-    "readAloudMicUnavailableBody": "बोल्ने अभ्यासका लागि माइक्रोफोन चाहिन्छ। यस सत्रको बाँकी अवधिका लागि, तपाईंले ठूलो स्वरमा पढ्ने शब्दहरू अर्थ अभ्यासमा परिणत हुनेछन्।"
+    "readAloudMicUnavailableBody": "बोल्ने अभ्यासका लागि माइक्रोफोन चाहिन्छ। यस सत्रको बाँकी अवधिका लागि, तपाईंले ठूलो स्वरमा पढ्ने शब्दहरू अर्थ अभ्यासमा परिणत हुनेछन्।",
+    "practiceSkillPausedToday": "तपाईंले आज यी शब्दहरू यसरी अभ्यास गर्नुभयो। भोलि फेरि प्रयास गर्नुहोस्।",
+    "practiceSkillNeedsConnection": "इन्टरनेट जडान आवश्यक छ।",
+    "practiceSkillMeaningOnly": "यो अभ्यासले अर्थहरू मात्र समेट्छ।"
 }

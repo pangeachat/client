@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-12 14:54:06.629709",
+    "@@last_modified": "2026-12-13 08:32:51.198566",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Mustrà l'emojis",
     "showTranscriptions": "Mostra e trascrizzioni",
     "readAloudMicUnavailableTitle": "Nisun microfonu dispunibule",
-    "readAloudMicUnavailableBody": "A pratica di parlà richiede un microfonu. Per u restu di sta sessione, e parolle chì leghjeresti à voce alta diventeranu esercizii di significatu invece."
+    "readAloudMicUnavailableBody": "A pratica di parlà richiede un microfonu. Per u restu di sta sessione, e parolle chì leghjeresti à voce alta diventeranu esercizii di significatu invece.",
+    "practiceSkillPausedToday": "Avete praticatu ste parolle cusì oghje. Pruvate torna dumane.",
+    "practiceSkillNeedsConnection": "Ci vole una cunnessione internet.",
+    "practiceSkillMeaningOnly": "Sta pratica copre solu i significati."
 }

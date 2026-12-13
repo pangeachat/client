@@ -4817,6 +4817,18 @@
     "@practiceStartExerciseTypes": {
         "description": "Screen-reader name for the Reading, Listening and Speaking chips on the practice start page."
     },
+    "practiceSkillPausedToday": "You practiced these words this way today. Try again tomorrow.",
+    "@practiceSkillPausedToday": {
+        "description": "Tooltip on a greyed-out exercise type (Reading, Listening or Speaking) on the practice start page, when every word in the session already had that kind of exercise in the last 24 hours."
+    },
+    "practiceSkillNeedsConnection": "Needs an internet connection.",
+    "@practiceSkillNeedsConnection": {
+        "description": "Tooltip on a greyed-out exercise type (Listening or Speaking) on the practice start page while the app is offline, when only Reading works."
+    },
+    "practiceSkillMeaningOnly": "This practice covers meanings only.",
+    "@practiceSkillMeaningOnly": {
+        "description": "Tooltip on a greyed-out exercise type (Listening or Speaking) on the practice start page of a practice tied to one course goal, which practices word meanings only (the Meaning tile)."
+    },
     "ssoDialogTitle": "Waiting for sign in to complete",
     "ssoDialogDesc": "We opened a new tab so you can sign in securely.",
     "ssoDialogHelpText": "🤔 If you didn't see the new tab, please check your popup blocker.",

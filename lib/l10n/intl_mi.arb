@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-12 14:54:12.209099",
+    "@@last_modified": "2026-12-13 08:32:57.445886",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Whakaatu emoji",
     "showTranscriptions": "Whakaatu tuhinga",
     "readAloudMicUnavailableTitle": "Kāore he hopuoro e wātea ana",
-    "readAloudMicUnavailableBody": "Me whai hopuoro te whakaharatau kōrero. Mō te toenga o tēnei wāhanga, ka huri ngā kupu ka pānuitia e koe ki te waha, hei mahi whakamārama i te tikanga."
+    "readAloudMicUnavailableBody": "Me whai hopuoro te whakaharatau kōrero. Mō te toenga o tēnei wāhanga, ka huri ngā kupu ka pānuitia e koe ki te waha, hei mahi whakamārama i te tikanga.",
+    "practiceSkillPausedToday": "Kua whakaharatau koe i ēnei kupu pēnei i tēnei rā. Me ngana anō āpōpō.",
+    "practiceSkillNeedsConnection": "Me whai hononga ipurangi.",
+    "practiceSkillMeaningOnly": "Ko te tikanga anake ka hipokina e tēnei whakaharatau."
 }

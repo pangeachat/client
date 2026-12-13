@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-12 14:54:06.525062",
+    "@@last_modified": "2026-12-13 08:32:51.482355",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10075,5 +10075,8 @@
     "showEmojis": "Emojis anzeigen",
     "showTranscriptions": "Transkriptionen anzeigen",
     "readAloudMicUnavailableTitle": "Kein Mikrofon verfügbar",
-    "readAloudMicUnavailableBody": "Sprechübungen erfordern ein Mikrofon. Für den Rest dieser Sitzung werden Wörter, die du vorlesen würdest, stattdessen zu Bedeutungsübungen."
+    "readAloudMicUnavailableBody": "Sprechübungen erfordern ein Mikrofon. Für den Rest dieser Sitzung werden Wörter, die du vorlesen würdest, stattdessen zu Bedeutungsübungen.",
+    "practiceSkillPausedToday": "Du hast diese Wörter heute so geübt. Versuche es morgen noch einmal.",
+    "practiceSkillNeedsConnection": "Benötigt eine Internetverbindung.",
+    "practiceSkillMeaningOnly": "Diese Übung behandelt nur Bedeutungen."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-12 14:54:14.617079",
+    "@@last_modified": "2026-12-13 08:32:59.084642",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "ايموجيز ڏيکاريو",
     "showTranscriptions": "ٽرانسڪرپشن ڏيکاريو",
     "readAloudMicUnavailableTitle": "مائڪروفون موجود ناهي",
-    "readAloudMicUnavailableBody": "ڳالهائڻ جي مشق لاءِ مائڪروفون جي ضرورت آهي. هن سيشن جي باقي حصي لاءِ، جيڪي لفظ توهان بلند آواز سان پڙهندا، اهي ان جي بدران معنيٰ جي مشق بڻجي ويندا."
+    "readAloudMicUnavailableBody": "ڳالهائڻ جي مشق لاءِ مائڪروفون جي ضرورت آهي. هن سيشن جي باقي حصي لاءِ، جيڪي لفظ توهان بلند آواز سان پڙهندا، اهي ان جي بدران معنيٰ جي مشق بڻجي ويندا.",
+    "practiceSkillPausedToday": "اڄ توهان انهن لفظن جي هن طريقي سان مشق ڪئي. سڀاڻي وري ڪوشش ڪريو.",
+    "practiceSkillNeedsConnection": "انٽرنيٽ ڪنيڪشن جي ضرورت آهي.",
+    "practiceSkillMeaningOnly": "هي مشق صرف معنائون ڍڪي ٿي."
 }

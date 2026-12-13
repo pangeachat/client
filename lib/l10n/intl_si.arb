@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-12 14:54:14.715721",
+    "@@last_modified": "2026-12-13 08:32:59.407944",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "ඉමෝජි පෙන්වන්න",
     "showTranscriptions": "පිටපත් පෙන්වන්න",
     "readAloudMicUnavailableTitle": "මයික්‍රෆෝනයක් නොමැත",
-    "readAloudMicUnavailableBody": "කථා කිරීමේ පුහුණුවට මයික්‍රෆෝනයක් අවශ්‍ය වේ. මෙම සැසියේ ඉතිරි කාලය සඳහා, ඔබ හඬ නඟා කියවන වචන වෙනුවට අර්ථය පිළිබඳ අභ්‍යාස බවට පත්වේ."
+    "readAloudMicUnavailableBody": "කථා කිරීමේ පුහුණුවට මයික්‍රෆෝනයක් අවශ්‍ය වේ. මෙම සැසියේ ඉතිරි කාලය සඳහා, ඔබ හඬ නඟා කියවන වචන වෙනුවට අර්ථය පිළිබඳ අභ්‍යාස බවට පත්වේ.",
+    "practiceSkillPausedToday": "ඔබ අද මෙම වචන පුහුණු කළේ මේ ආකාරයටයි. හෙට නැවත උත්සාහ කරන්න.",
+    "practiceSkillNeedsConnection": "අන්තර්ජාල සම්බන්ධතාවක් අවශ්‍යයි.",
+    "practiceSkillMeaningOnly": "මෙම පුහුණුවෙන් ආවරණය වන්නේ අර්ථයන් පමණි."
 }

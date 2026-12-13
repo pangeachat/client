@@ -2541,7 +2541,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-12 14:54:14.005253",
+    "@@last_modified": "2026-12-13 08:32:58.376098",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11002,5 +11002,8 @@
     "showEmojis": "Mostrar emojis",
     "showTranscriptions": "Mostrar transcrições",
     "readAloudMicUnavailableTitle": "Microfone indisponível",
-    "readAloudMicUnavailableBody": "A prática de fala requer um microfone. Durante o resto desta sessão, as palavras que leria em voz alta tornar-se-ão exercícios de significado."
+    "readAloudMicUnavailableBody": "A prática de fala requer um microfone. Durante o resto desta sessão, as palavras que leria em voz alta tornar-se-ão exercícios de significado.",
+    "practiceSkillPausedToday": "Praticaste estas palavras desta forma hoje. Tenta novamente amanhã.",
+    "practiceSkillNeedsConnection": "É necessária uma ligação à internet.",
+    "practiceSkillMeaningOnly": "Esta prática abrange apenas significados."
 }

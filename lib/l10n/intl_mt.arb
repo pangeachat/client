@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-12 14:54:12.955839",
+    "@@last_modified": "2026-12-13 08:32:57.127834",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Uri l-emojis",
     "showTranscriptions": "Uri t-traskrizzjonijiet",
     "readAloudMicUnavailableTitle": "Ebda mikrofonu disponibbli",
-    "readAloudMicUnavailableBody": "Il-prattika tat-taħdit teħtieġ mikrofonu. Għall-bqija ta' din is-sessjoni, il-kliem li kieku taqra b'leħen għoli jsiru eżerċizzji ta' tifsira minflok."
+    "readAloudMicUnavailableBody": "Il-prattika tat-taħdit teħtieġ mikrofonu. Għall-bqija ta' din is-sessjoni, il-kliem li kieku taqra b'leħen għoli jsiru eżerċizzji ta' tifsira minflok.",
+    "practiceSkillPausedToday": "Illum ipprattikajt dawn il-kliem b'dan il-mod. Erġa' pprova għada.",
+    "practiceSkillNeedsConnection": "Jeħtieġ konnessjoni tal-internet.",
+    "practiceSkillMeaningOnly": "Din il-prattika tkopri tifsiriet biss."
 }

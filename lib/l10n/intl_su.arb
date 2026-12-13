@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-12 14:54:15.554764",
+    "@@last_modified": "2026-12-13 08:33:00.629098",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Témbongkeun emoji",
     "showTranscriptions": "Témbongkeun transkripsi",
     "readAloudMicUnavailableTitle": "Mikropon teu sayogi",
-    "readAloudMicUnavailableBody": "Latihan nyarita peryogi mikropon. Pikeun sésa sési ieu, kecap-kecap anu anjeun bakal dibaca kalawan tarik janten latihan harti."
+    "readAloudMicUnavailableBody": "Latihan nyarita peryogi mikropon. Pikeun sésa sési ieu, kecap-kecap anu anjeun bakal dibaca kalawan tarik janten latihan harti.",
+    "practiceSkillPausedToday": "Anjeun geus ngalatih kecap-kecap ieu ku cara kieu poé ieu. Coba deui isukan.",
+    "practiceSkillNeedsConnection": "Butuh sambungan internét.",
+    "practiceSkillMeaningOnly": "Latihan ieu ngan ukur ngawengku harti."
 }

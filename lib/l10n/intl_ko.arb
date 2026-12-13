@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 14:54:10.502153",
+    "@@last_modified": "2026-12-13 08:32:55.045739",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10281,5 +10281,8 @@
     "showEmojis": "이모티콘 표시",
     "showTranscriptions": "스크립트 표시",
     "readAloudMicUnavailableTitle": "사용 가능한 마이크 없음",
-    "readAloudMicUnavailableBody": "말하기 연습에는 마이크가 필요합니다. 이번 세션의 남은 시간 동안 소리 내어 읽을 단어는 의미 연습으로 대체됩니다."
+    "readAloudMicUnavailableBody": "말하기 연습에는 마이크가 필요합니다. 이번 세션의 남은 시간 동안 소리 내어 읽을 단어는 의미 연습으로 대체됩니다.",
+    "practiceSkillPausedToday": "오늘 이 단어들을 이렇게 연습하셨습니다. 내일 다시 시도해 보세요.",
+    "practiceSkillNeedsConnection": "인터넷 연결이 필요합니다.",
+    "practiceSkillMeaningOnly": "이 연습은 의미만 다룹니다."
 }

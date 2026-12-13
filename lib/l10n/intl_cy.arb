@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-12 14:54:07.682716",
+    "@@last_modified": "2026-12-13 08:32:51.737264",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Dangos emojis",
     "showTranscriptions": "Dangos trawsgrifiadau",
     "readAloudMicUnavailableTitle": "Dim meicroffon ar gael",
-    "readAloudMicUnavailableBody": "Mae angen meicroffon ar ymarfer siarad. Am weddill y sesiwn hon, bydd geiriau y byddech chi'n eu darllen yn uchel yn dod yn ymarferion ystyr yn lle hynny."
+    "readAloudMicUnavailableBody": "Mae angen meicroffon ar ymarfer siarad. Am weddill y sesiwn hon, bydd geiriau y byddech chi'n eu darllen yn uchel yn dod yn ymarferion ystyr yn lle hynny.",
+    "practiceSkillPausedToday": "Rydych chi wedi ymarfer y geiriau hyn fel hyn heddiw. Rhowch gynnig arall yfory.",
+    "practiceSkillNeedsConnection": "Angen cysylltiad rhyngrwyd.",
+    "practiceSkillMeaningOnly": "Mae'r ymarfer hwn yn cynnwys ystyron yn unig."
 }

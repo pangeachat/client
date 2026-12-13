@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-12 14:54:18.052316",
+    "@@last_modified": "2026-12-13 08:33:01.957226",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Fi àwọn ẹ̀mọ́jì hàn",
     "showTranscriptions": "Fi àwọn àkọsílẹ̀ hàn",
     "readAloudMicUnavailableTitle": "Kò sí gbohungbohun tó wà",
-    "readAloudMicUnavailableBody": "Ìṣe sísọ̀rọ̀ nílò gbohungbohun. Fún ìyókù àkókò yìí, àwọn ọ̀rọ̀ tí ìwọ yóò kà jáde yóò di àwọn ìdánilẹ́kọ̀ọ́ ìtumọ̀ dípò."
+    "readAloudMicUnavailableBody": "Ìṣe sísọ̀rọ̀ nílò gbohungbohun. Fún ìyókù àkókò yìí, àwọn ọ̀rọ̀ tí ìwọ yóò kà jáde yóò di àwọn ìdánilẹ́kọ̀ọ́ ìtumọ̀ dípò.",
+    "practiceSkillPausedToday": "O ti ṣe àṣàrò àwọn ọ̀rọ̀ wọ̀nyí lónìí. Gbìyànjú lẹ́ẹ̀kan sí lọ́la.",
+    "practiceSkillNeedsConnection": "Nílò ìsopọ̀ Íńtánẹ́ẹ̀tì.",
+    "practiceSkillMeaningOnly": "Àṣàrò yìí dá lórí ìtumọ̀ nìkan."
 }

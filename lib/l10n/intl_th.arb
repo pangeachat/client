@@ -3071,7 +3071,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-12 14:54:16.077222",
+    "@@last_modified": "2026-12-13 08:33:00.275016",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10717,5 +10717,8 @@
     "showEmojis": "แสดงอิโมจิ",
     "showTranscriptions": "แสดงข้อความถอดเสียง",
     "readAloudMicUnavailableTitle": "ไม่มีไมโครโฟน",
-    "readAloudMicUnavailableBody": "การฝึกพูดต้องใช้ไมโครโฟน สำหรับช่วงที่เหลือของเซสชันนี้ คำที่คุณจะต้องอ่านออกเสียงจะกลายเป็นการฝึกความหมายแทน"
+    "readAloudMicUnavailableBody": "การฝึกพูดต้องใช้ไมโครโฟน สำหรับช่วงที่เหลือของเซสชันนี้ คำที่คุณจะต้องอ่านออกเสียงจะกลายเป็นการฝึกความหมายแทน",
+    "practiceSkillPausedToday": "วันนี้คุณได้ฝึกคำศัพท์เหล่านี้ไปแล้ว ลองอีกครั้งพรุ่งนี้",
+    "practiceSkillNeedsConnection": "ต้องเชื่อมต่ออินเทอร์เน็ต",
+    "practiceSkillMeaningOnly": "การฝึกนี้ครอบคลุมเฉพาะความหมายเท่านั้น"
 }

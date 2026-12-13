@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-12 14:54:14.998037",
+    "@@last_modified": "2026-12-13 08:32:58.150779",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "ایموجي وښایاست",
     "showTranscriptions": "ژباړې وښایاست",
     "readAloudMicUnavailableTitle": "مایکروفون نشته",
-    "readAloudMicUnavailableBody": "د خبرو کولو تمرین لپاره مایکروفون ته اړتیا ده. د دې ناستې پاتې برخې لپاره، هغه کلمې چې تاسو به یې په لوړ غږ ولولئ د معنی تمرینونو ته به بدلې شي."
+    "readAloudMicUnavailableBody": "د خبرو کولو تمرین لپاره مایکروفون ته اړتیا ده. د دې ناستې پاتې برخې لپاره، هغه کلمې چې تاسو به یې په لوړ غږ ولولئ د معنی تمرینونو ته به بدلې شي.",
+    "practiceSkillPausedToday": "تاسو نن دا کلمې په دې ډول تمرین کړې. سبا بیا هڅه وکړئ.",
+    "practiceSkillNeedsConnection": "انټرنیټ پیوستون ته اړتیا لري.",
+    "practiceSkillMeaningOnly": "دا تمرین یوازې معنی پوښي."
 }

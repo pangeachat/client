@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-12 14:54:05.386952",
+    "@@last_modified": "2026-12-13 08:32:50.225383",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Prikaži emotikone",
     "showTranscriptions": "Prikaži transkripcije",
     "readAloudMicUnavailableTitle": "Mikrofon nije dostupan",
-    "readAloudMicUnavailableBody": "Za vježbu govora potreban je mikrofon. Do kraja ove sesije, riječi koje biste čitali naglas postat će vježbe značenja."
+    "readAloudMicUnavailableBody": "Za vježbu govora potreban je mikrofon. Do kraja ove sesije, riječi koje biste čitali naglas postat će vježbe značenja.",
+    "practiceSkillPausedToday": "Danas ste vježbali ove riječi na ovaj način. Pokušajte ponovo sutra.",
+    "practiceSkillNeedsConnection": "Potrebna je internetska veza.",
+    "practiceSkillMeaningOnly": "Ova vježba pokriva samo značenja."
 }

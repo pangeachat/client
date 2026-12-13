@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-12 14:54:10.480685",
+    "@@last_modified": "2026-12-13 08:32:54.650323",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Gosi emojis",
     "showTranscriptions": "Gosi ihe edere",
     "readAloudMicUnavailableTitle": "Enweghị igwe okwu dị",
-    "readAloudMicUnavailableBody": "Omume ikwu okwu chọrọ igwe okwu. Maka oge fọdụrụnụ nke nnọkọ a, okwu ị ga-agụ n'olu dara ụda ga-abụ mmega ahụ pụtara ihe kama."
+    "readAloudMicUnavailableBody": "Omume ikwu okwu chọrọ igwe okwu. Maka oge fọdụrụnụ nke nnọkọ a, okwu ị ga-agụ n'olu dara ụda ga-abụ mmega ahụ pụtara ihe kama.",
+    "practiceSkillPausedToday": "Ị mụtara okwu ndị a otu a taa. Gbalịa ọzọ echi.",
+    "practiceSkillNeedsConnection": "Ọ chọrọ njikọ ịntanetị.",
+    "practiceSkillMeaningOnly": "Omume a na-ekpuchi naanị ihe ọ pụtara."
 }

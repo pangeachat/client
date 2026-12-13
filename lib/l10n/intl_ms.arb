@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-12 14:54:12.159216",
+    "@@last_modified": "2026-12-13 08:32:56.705135",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Tunjukkan emoji",
     "showTranscriptions": "Tunjukkan transkripsi",
     "readAloudMicUnavailableTitle": "Tiada mikrofon tersedia",
-    "readAloudMicUnavailableBody": "Latihan pertuturan memerlukan mikrofon. Untuk sesi ini, perkataan yang anda akan baca dengan kuat akan menjadi latihan makna."
+    "readAloudMicUnavailableBody": "Latihan pertuturan memerlukan mikrofon. Untuk sesi ini, perkataan yang anda akan baca dengan kuat akan menjadi latihan makna.",
+    "practiceSkillPausedToday": "Anda telah berlatih perkataan ini dengan cara ini hari ini. Cuba lagi esok.",
+    "practiceSkillNeedsConnection": "Memerlukan sambungan internet.",
+    "practiceSkillMeaningOnly": "Latihan ini hanya merangkumi maksud."
 }

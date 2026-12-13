@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 14:54:14.053276",
+    "@@last_modified": "2026-12-13 08:32:58.402118",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10817,5 +10817,8 @@
     "showEmojis": "Afișează emoji-uri",
     "showTranscriptions": "Afișează transcrierile",
     "readAloudMicUnavailableTitle": "Microfon indisponibil",
-    "readAloudMicUnavailableBody": "Exercițiile de vorbire necesită un microfon. Pentru restul acestei sesiuni, cuvintele pe care le-ați citi cu voce tare vor deveni exerciții de înțelegere."
+    "readAloudMicUnavailableBody": "Exercițiile de vorbire necesită un microfon. Pentru restul acestei sesiuni, cuvintele pe care le-ați citi cu voce tare vor deveni exerciții de înțelegere.",
+    "practiceSkillPausedToday": "Ai exersat aceste cuvinte în acest fel astăzi. Încearcă din nou mâine.",
+    "practiceSkillNeedsConnection": "Necesită o conexiune la internet.",
+    "practiceSkillMeaningOnly": "Această practică acoperă doar semnificațiile."
 }

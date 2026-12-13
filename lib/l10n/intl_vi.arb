@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 14:54:16.811754",
+    "@@last_modified": "2026-12-13 08:33:01.069011",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7407,5 +7407,8 @@
     "showEmojis": "Hiện biểu tượng cảm xúc",
     "showTranscriptions": "Hiển thị bản chép lời",
     "readAloudMicUnavailableTitle": "Không có micrô",
-    "readAloudMicUnavailableBody": "Bài luyện nói cần có micrô. Trong phần còn lại của buổi học này, các từ bạn đáng lẽ phải đọc to sẽ được thay bằng bài tập nghĩa."
+    "readAloudMicUnavailableBody": "Bài luyện nói cần có micrô. Trong phần còn lại của buổi học này, các từ bạn đáng lẽ phải đọc to sẽ được thay bằng bài tập nghĩa.",
+    "practiceSkillPausedToday": "Hôm nay bạn đã luyện tập những từ này. Hãy thử lại vào ngày mai.",
+    "practiceSkillNeedsConnection": "Cần có kết nối internet.",
+    "practiceSkillMeaningOnly": "Bài luyện tập này chỉ bao gồm nghĩa của từ."
 }

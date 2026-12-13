@@ -1784,7 +1784,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-12 14:54:14.597072",
+    "@@last_modified": "2026-12-13 08:32:59.393890",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11030,5 +11030,8 @@
     "showEmojis": "Prikaži emodžije",
     "showTranscriptions": "Prikaži prepise",
     "readAloudMicUnavailableTitle": "Mikrofon ni na voljo",
-    "readAloudMicUnavailableBody": "Za govorne vaje potrebujete mikrofon. Do konca te seje bodo besede, ki bi jih prebrali na glas, namesto tega postale vaje za pomen."
+    "readAloudMicUnavailableBody": "Za govorne vaje potrebujete mikrofon. Do konca te seje bodo besede, ki bi jih prebrali na glas, namesto tega postale vaje za pomen.",
+    "practiceSkillPausedToday": "Danes ste te besede vadili na ta način. Poskusite znova jutri.",
+    "practiceSkillNeedsConnection": "Potrebna je internetna povezava.",
+    "practiceSkillMeaningOnly": "Ta vaja zajema samo pomene."
 }

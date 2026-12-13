@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-12 14:54:13.428863",
+    "@@last_modified": "2026-12-13 08:32:58.807485",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Onetsani ma emoji",
     "showTranscriptions": "Onetsani zolembedwa",
     "readAloudMicUnavailableTitle": "Palibe maikorofoni",
-    "readAloudMicUnavailableBody": "Kuyeseza kulankhula kumafuna maikorofoni. Kwa gawo lotsala la phunziroli, mawu omwe mungawerenge mokweza adzakhala masewera olimbitsa thupi."
+    "readAloudMicUnavailableBody": "Kuyeseza kulankhula kumafuna maikorofoni. Kwa gawo lotsala la phunziroli, mawu omwe mungawerenge mokweza adzakhala masewera olimbitsa thupi.",
+    "practiceSkillPausedToday": "Mwachita mawu awa lero. Yesaninso mawa.",
+    "practiceSkillNeedsConnection": "Mukufunika intaneti.",
+    "practiceSkillMeaningOnly": "Kuchita kumeneku kumangoyang'ana matanthauzo okha."
 }

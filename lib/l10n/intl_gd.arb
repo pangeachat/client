@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-12 14:54:08.024130",
+    "@@last_modified": "2026-12-13 08:32:52.996943",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Seall Emojis",
     "showTranscriptions": "Seall tar-sgrìobhaidhean",
     "readAloudMicUnavailableTitle": "Chan eil microfòn ri fhaighinn",
-    "readAloudMicUnavailableBody": "Feumaidh cleachdadh labhairt microfòn. Airson a’ chòrr den t-seisean seo, bidh faclan a leughadh tu a-mach nan eacarsaichean brìgh an àite sin."
+    "readAloudMicUnavailableBody": "Feumaidh cleachdadh labhairt microfòn. Airson a’ chòrr den t-seisean seo, bidh faclan a leughadh tu a-mach nan eacarsaichean brìgh an àite sin.",
+    "practiceSkillPausedToday": "Chleachd thu na faclan seo mar seo an-diugh. Feuch a-rithist a-màireach.",
+    "practiceSkillNeedsConnection": "Feumach air ceangal eadar-lìn.",
+    "practiceSkillMeaningOnly": "Tha an cleachdadh seo a’ còmhdach brìgh a-mhàin."
 }

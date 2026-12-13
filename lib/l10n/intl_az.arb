@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-12 14:54:05.596892",
+    "@@last_modified": "2026-12-13 08:32:50.481114",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Emojiləri göstər",
     "showTranscriptions": "Transkripsiyaları göstər",
     "readAloudMicUnavailableTitle": "Mikrofon mövcud deyil",
-    "readAloudMicUnavailableBody": "Danışıq təcrübəsi üçün mikrofon lazımdır. Bu sessiyanın qalan hissəsində, ucadan oxuyacağınız sözlər əvəzinə məna tapşırıqları olacaq."
+    "readAloudMicUnavailableBody": "Danışıq təcrübəsi üçün mikrofon lazımdır. Bu sessiyanın qalan hissəsində, ucadan oxuyacağınız sözlər əvəzinə məna tapşırıqları olacaq.",
+    "practiceSkillPausedToday": "Bu gün bu sözləri bu şəkildə təcrübə etdiniz. Sabah yenidən cəhd edin.",
+    "practiceSkillNeedsConnection": "İnternet bağlantısı tələb olunur.",
+    "practiceSkillMeaningOnly": "Bu təcrübə yalnız mənaları əhatə edir."
 }

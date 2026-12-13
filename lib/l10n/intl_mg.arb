@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-12 14:54:11.753470",
+    "@@last_modified": "2026-12-13 08:32:56.203114",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Asehoy ny emoji",
     "showTranscriptions": "Asehoy ny fandikana",
     "readAloudMicUnavailableTitle": "Tsy misy mikrô",
-    "readAloudMicUnavailableBody": "Mila mikrô ny fampiharana fitenenana. Ho an'ity fizarana ity, ny teny tokony hovakianao mafy dia ho lasa fanazaran-tena amin'ny dikany."
+    "readAloudMicUnavailableBody": "Mila mikrô ny fampiharana fitenenana. Ho an'ity fizarana ity, ny teny tokony hovakianao mafy dia ho lasa fanazaran-tena amin'ny dikany.",
+    "practiceSkillPausedToday": "Efa nianatra ireo teny ireo ianao androany. Andramo indray rahampy.",
+    "practiceSkillNeedsConnection": "Mila fifandraisana amin'ny internet.",
+    "practiceSkillMeaningOnly": "Ity fampiharana ity dia momba ny dikany ihany."
 }

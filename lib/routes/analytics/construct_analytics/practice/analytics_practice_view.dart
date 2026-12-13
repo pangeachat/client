@@ -223,6 +223,7 @@ class AnalyticsPracticeView extends StatelessWidget {
                   ]
                 : const [],
             offline: session.offline,
+            goalPractice: session.missionId != null,
             skills: session.skills,
             availableSkills: session.availableSkills,
             onSkillsChanged: controller.setSkills,

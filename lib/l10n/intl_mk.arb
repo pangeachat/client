@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-12 14:54:11.990232",
+    "@@last_modified": "2026-12-13 08:32:56.441457",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Прикажи емоџи",
     "showTranscriptions": "Прикажи транскрипции",
     "readAloudMicUnavailableTitle": "Нема достапен микрофон",
-    "readAloudMicUnavailableBody": "За вежбање говор е потребен микрофон. До крајот на оваа сесија, зборовите што би ги читале на глас ќе станат вежби за значење."
+    "readAloudMicUnavailableBody": "За вежбање говор е потребен микрофон. До крајот на оваа сесија, зборовите што би ги читале на глас ќе станат вежби за значење.",
+    "practiceSkillPausedToday": "Денес ги вежбавте овие зборови на овој начин. Обидете се повторно утре.",
+    "practiceSkillNeedsConnection": "Потребна е интернет-врска.",
+    "practiceSkillMeaningOnly": "Оваа вежба опфаќа само значења."
 }

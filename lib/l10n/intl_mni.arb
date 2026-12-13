@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-12 14:54:13.524625",
+    "@@last_modified": "2026-12-13 08:32:57.583920",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2629,5 +2629,8 @@
     "showEmojis": "ইমোজিশিং উৎ",
     "showTranscriptions": "Transcription singlak-u",
     "readAloudMicUnavailableTitle": "মাইক্রোফোন অমত্তা ফংদে",
-    "readAloudMicUnavailableBody": "ৱা ঙাংবগী প্রেকটিস তৌনবা মাইক্রোফোন অমা দরকার ওই। থৌরম অসিগী অতোপ্পা শরুকশিংদা, মহাক্না ৱা ঙাংলগা পরিবশিং অদু অর্থ লৈরবা এক্সারসাইজ ওইরগনি।"
+    "readAloudMicUnavailableBody": "ৱা ঙাংবগী প্রেকটিস তৌনবা মাইক্রোফোন অমা দরকার ওই। থৌরম অসিগী অতোপ্পা শরুকশিংদা, মহাক্না ৱা ঙাংলগা পরিবশিং অদু অর্থ লৈরবা এক্সারসাইজ ওইরগনি।",
+    "practiceSkillPausedToday": "ঙসি নহাক্না অসিগুম্বা ৱাহৈশিং অসি প্রেকটিস তৌখি। হন্দক্কী ওইনা থমসি, ঙাঐহাক্কী অমুক তৌবা ঙমগনি।",
+    "practiceSkillNeedsConnection": "ইন্টারনেট কননেক্সন দরকার।",
+    "practiceSkillMeaningOnly": "অসিগুম্বা প্রেকটিস অসিনা অর্তশিং খক্তা কভর তৌই।"
 }

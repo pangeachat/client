@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-12 14:54:10.287592",
+    "@@last_modified": "2026-12-13 08:32:55.370780",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Эмодзи көрсету",
     "showTranscriptions": "Транскрипцияларды көрсету",
     "readAloudMicUnavailableTitle": "Микрофон жоқ",
-    "readAloudMicUnavailableBody": "Сөйлеу жаттығуларына микрофон қажет. Осы сессияның қалған бөлігінде дауыстап оқитын сөздер мағыналық жаттығуларға айналады."
+    "readAloudMicUnavailableBody": "Сөйлеу жаттығуларына микрофон қажет. Осы сессияның қалған бөлігінде дауыстап оқитын сөздер мағыналық жаттығуларға айналады.",
+    "practiceSkillPausedToday": "Бүгін сіз бұл сөздерді осылай жаттықтырдыңыз. Ертең қайталап көріңіз.",
+    "practiceSkillNeedsConnection": "Интернет байланысы қажет.",
+    "practiceSkillMeaningOnly": "Бұл жаттығу тек мағыналарды қамтиды."
 }

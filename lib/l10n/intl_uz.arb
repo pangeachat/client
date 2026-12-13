@@ -2857,7 +2857,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-12 14:54:16.667086",
+    "@@last_modified": "2026-12-13 08:33:01.201613",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10092,5 +10092,8 @@
     "showEmojis": "Emojilarni koʻrsatish",
     "showTranscriptions": "Transkripsiyalarni koʻrsatish",
     "readAloudMicUnavailableTitle": "Mikrofon mavjud emas",
-    "readAloudMicUnavailableBody": "Nutq amaliyoti uchun mikrofon kerak. Ushbu mashg'ulotning qolgan qismida siz baland ovozda o'qiydigan so'zlar buning o'rniga ma'no mashqlariga aylanadi."
+    "readAloudMicUnavailableBody": "Nutq amaliyoti uchun mikrofon kerak. Ushbu mashg'ulotning qolgan qismida siz baland ovozda o'qiydigan so'zlar buning o'rniga ma'no mashqlariga aylanadi.",
+    "practiceSkillPausedToday": "Bugun bu so'zlarni shunday mashq qildingiz. Ertaga yana urinib ko'ring.",
+    "practiceSkillNeedsConnection": "Internetga ulanish kerak.",
+    "practiceSkillMeaningOnly": "Bu mashq faqat ma'nolarni o'z ichiga oladi."
 }

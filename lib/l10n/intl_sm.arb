@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-12 14:54:15.534991",
+    "@@last_modified": "2026-12-13 08:32:59.364854",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Fa'aali emojis",
     "showTranscriptions": "Fa'aali fa'aliliuga",
     "readAloudMicUnavailableTitle": "Leai se masini faaleotelega o maua",
-    "readAloudMicUnavailableBody": "E mana'omia se masini faaleotelega mo le fa'ata'ita'iga tautala. Mo le vaega o totoe o lenei sauniga, o upu e te faitauina leotele o le a avea ma fa'amalositino uiga."
+    "readAloudMicUnavailableBody": "E mana'omia se masini faaleotelega mo le fa'ata'ita'iga tautala. Mo le vaega o totoe o lenei sauniga, o upu e te faitauina leotele o le a avea ma fa'amalositino uiga.",
+    "practiceSkillPausedToday": "Na e fa'ata'ita'iina nei upu i lenei auala i le aso. Toe taumafai taeao.",
+    "practiceSkillNeedsConnection": "Mana'omia se feso'ota'iga initaneti.",
+    "practiceSkillMeaningOnly": "O lenei fa'ata'ita'iga e na'o uiga e aofia ai."
 }

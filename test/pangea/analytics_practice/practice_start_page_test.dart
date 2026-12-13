@@ -53,7 +53,7 @@ void main() {
 
     expect(find.text('8'), findsOneWidget);
     expect(find.text('words to practice'), findsOneWidget);
-    for (final label in ['Reading', 'Listening', 'Speaking']) {
+    for (final label in ['Meaning', 'Listening', 'Speaking']) {
       expect(tester.widget<PracticeSkillTile>(chip(label)).selected, isTrue);
     }
 
@@ -64,7 +64,7 @@ void main() {
   testWidgets('Start spans the page at its foot', (tester) async {
     await pump(tester);
     final page = tester.getRect(find.byType(PracticeStartPage));
-    final start = tester.getRect(find.widgetWithText(ElevatedButton, 'Start'));
+    final start = tester.getRect(find.bySubtype<FilledButton>());
     expect(start.width, page.width - 32.0);
     expect(page.bottom - start.bottom, 16.0);
   });
@@ -108,9 +108,27 @@ void main() {
       isNull,
     );
     expect(
-      tester.widget<PracticeSkillTile>(chip('Reading')).onChanged,
+      tester.widget<PracticeSkillTile>(chip('Meaning')).onChanged,
       isNotNull,
     );
+  });
+
+  testWidgets('a dimmed type says why on a tap', (tester) async {
+    await pump(
+      tester,
+      skills: {LearningSkillsEnum.hearing},
+      available: {LearningSkillsEnum.hearing},
+    );
+
+    await tester.tap(chip('Meaning'));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(
+      find.text(
+        'You practiced these words this way today. Try again tomorrow.',
+      ),
+      findsOneWidget,
+    );
+    expect(changes, isEmpty);
   });
 
   testWidgets('grammar shows its count and no chips', (tester) async {

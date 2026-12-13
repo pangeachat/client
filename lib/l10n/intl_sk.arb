@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-12 14:54:14.822466",
+    "@@last_modified": "2026-12-13 08:32:59.171104",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -11030,5 +11030,8 @@
     "showEmojis": "Zobraziť emoji",
     "showTranscriptions": "Zobraziť prepisy",
     "readAloudMicUnavailableTitle": "Mikrofón nie je k dispozícii",
-    "readAloudMicUnavailableBody": "Na precvičovanie hovorenia je potrebný mikrofón. Počas zvyšku tejto lekcie sa slová, ktoré by ste čítali nahlas, zmenia na cvičenia na pochopenie významu."
+    "readAloudMicUnavailableBody": "Na precvičovanie hovorenia je potrebný mikrofón. Počas zvyšku tejto lekcie sa slová, ktoré by ste čítali nahlas, zmenia na cvičenia na pochopenie významu.",
+    "practiceSkillPausedToday": "Dnes si si precvičil tieto slová. Skús to zajtra znova.",
+    "practiceSkillNeedsConnection": "Vyžaduje internetové pripojenie.",
+    "practiceSkillMeaningOnly": "Toto cvičenie sa zameriava len na významy."
 }

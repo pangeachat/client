@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-12 14:54:15.878905",
+    "@@last_modified": "2026-12-13 08:32:59.485817",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Ratidza maemojis",
     "showTranscriptions": "Ratidza zvinyorwa",
     "readAloudMicUnavailableTitle": "Hapana maikorofoni iripo",
-    "readAloudMicUnavailableBody": "Kudzidzira kutaura kunoda maikorofoni. Kune chikamu chinosara chechiitiko chino, mazwi aunofanira kuverenga zvinonzwika achava maekisesaizi ekunzwisisa."
+    "readAloudMicUnavailableBody": "Kudzidzira kutaura kunoda maikorofoni. Kune chikamu chinosara chechiitiko chino, mazwi aunofanira kuverenga zvinonzwika achava maekisesaizi ekunzwisisa.",
+    "practiceSkillPausedToday": "Wadzidzira mazwi aya nenzira iyi nhasi. Edza zvakare mangwana.",
+    "practiceSkillNeedsConnection": "Inoda internet connection.",
+    "practiceSkillMeaningOnly": "Kudzidzira uku kunongovhara zvinoreva chete."
 }

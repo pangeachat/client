@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-12 14:54:10.980412",
+    "@@last_modified": "2026-12-13 08:32:55.739945",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Эмодзилерди көрсөтүү",
     "showTranscriptions": "Транскрипцияларды көрсөтүү",
     "readAloudMicUnavailableTitle": "Микрофон жок",
-    "readAloudMicUnavailableBody": "Сүйлөө практикасы үчүн микрофон керек. Бул сессиянын калган бөлүгүндө үн чыгарып окуй турган сөздөр маани көнүгүүлөрүнө айланат."
+    "readAloudMicUnavailableBody": "Сүйлөө практикасы үчүн микрофон керек. Бул сессиянын калган бөлүгүндө үн чыгарып окуй турган сөздөр маани көнүгүүлөрүнө айланат.",
+    "practiceSkillPausedToday": "Бүгүн бул сөздөрдү ушундай жол менен машыктырдыңыз. Эртең кайра аракет кылыңыз.",
+    "practiceSkillNeedsConnection": "Интернет байланышы керек.",
+    "practiceSkillMeaningOnly": "Бул практика маанилерди гана камтыйт."
 }

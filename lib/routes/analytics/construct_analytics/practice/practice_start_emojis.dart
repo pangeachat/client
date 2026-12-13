@@ -106,7 +106,7 @@ class _PracticeStartEmojisState extends State<PracticeStartEmojis> {
       context,
     ).colorScheme.surfaceContainerHighest;
     return Padding(
-      padding: const EdgeInsets.only(bottom: 20.0),
+      padding: const EdgeInsets.only(top: 20.0),
       child: ExcludeSemantics(
         child: Wrap(
           alignment: WrapAlignment.center,

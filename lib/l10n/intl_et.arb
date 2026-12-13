@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-12 14:54:07.162291",
+    "@@last_modified": "2026-12-13 08:32:52.188803",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10085,5 +10085,8 @@
     "showEmojis": "Näita emotikone",
     "showTranscriptions": "Näita transkriptsioone",
     "readAloudMicUnavailableTitle": "Mikrofon puudub",
-    "readAloudMicUnavailableBody": "Kõneharjutused vajavad mikrofoni. Selle seansi ülejäänud osas muutuvad valjusti lugemiseks mõeldud sõnad tähendusharjutusteks."
+    "readAloudMicUnavailableBody": "Kõneharjutused vajavad mikrofoni. Selle seansi ülejäänud osas muutuvad valjusti lugemiseks mõeldud sõnad tähendusharjutusteks.",
+    "practiceSkillPausedToday": "Täna harjutasid neid sõnu just nii. Proovi homme uuesti.",
+    "practiceSkillNeedsConnection": "Vajab internetiühendust.",
+    "practiceSkillMeaningOnly": "See harjutus hõlmab ainult tähendusi."
 }

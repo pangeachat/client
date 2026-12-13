@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 14:54:06.663508",
+    "@@last_modified": "2026-12-13 08:32:51.440078",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -11030,5 +11030,8 @@
     "showEmojis": "Montri emotikonojn",
     "showTranscriptions": "Montri transskribaĵojn",
     "readAloudMicUnavailableTitle": "Mankas mikrofono",
-    "readAloudMicUnavailableBody": "Parolpraktiko bezonas mikrofonon. Por la resto de ĉi tiu sesio, vortoj, kiujn vi laŭtlegus, fariĝos signifekzercoj anstataŭe."
+    "readAloudMicUnavailableBody": "Parolpraktiko bezonas mikrofonon. Por la resto de ĉi tiu sesio, vortoj, kiujn vi laŭtlegus, fariĝos signifekzercoj anstataŭe.",
+    "practiceSkillPausedToday": "Vi praktikis ĉi tiujn vortojn tiel hodiaŭ. Provu denove morgaŭ.",
+    "practiceSkillNeedsConnection": "Bezonas interretan konekton.",
+    "practiceSkillMeaningOnly": "Ĉi tiu praktiko kovras nur signifojn."
 }

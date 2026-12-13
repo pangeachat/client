@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-12 14:54:17.727894",
+    "@@last_modified": "2026-12-13 08:33:02.259902",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Bonisa ama-emoji",
     "showTranscriptions": "Bonisa okulotshiwe",
     "readAloudMicUnavailableTitle": "Ayikho imakrofoni etholakalayo",
-    "readAloudMicUnavailableBody": "Ukuzijwayeza ukukhuluma kudinga imakrofoni. Kuyo yonke le seshini, amagama obungawafunda ngokuzwakalayo azoba izivivinyo zencazelo esikhundleni salokho."
+    "readAloudMicUnavailableBody": "Ukuzijwayeza ukukhuluma kudinga imakrofoni. Kuyo yonke le seshini, amagama obungawafunda ngokuzwakalayo azoba izivivinyo zencazelo esikhundleni salokho.",
+    "practiceSkillPausedToday": "Uzijwayeze lawa magama ngale ndlela namuhla. Zama futhi kusasa.",
+    "practiceSkillNeedsConnection": "Kudingeka uxhumano lwe-inthanethi.",
+    "practiceSkillMeaningOnly": "Lokhu kujwayeza kuhlanganisa izincazelo kuphela."
 }

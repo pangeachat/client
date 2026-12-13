@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-12 14:54:16.506056",
+    "@@last_modified": "2026-12-13 08:33:00.733588",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10386,5 +10386,8 @@
     "showEmojis": "Emojileri göster",
     "showTranscriptions": "Transkriptleri göster",
     "readAloudMicUnavailableTitle": "Mikrofon kullanılamıyor",
-    "readAloudMicUnavailableBody": "Konuşma pratiği için bir mikrofona ihtiyacınız var. Bu oturumun geri kalanında, sesli okuyacağınız kelimeler yerine anlam alıştırmaları yapılacaktır."
+    "readAloudMicUnavailableBody": "Konuşma pratiği için bir mikrofona ihtiyacınız var. Bu oturumun geri kalanında, sesli okuyacağınız kelimeler yerine anlam alıştırmaları yapılacaktır.",
+    "practiceSkillPausedToday": "Bugün bu kelimeleri bu şekilde çalıştınız. Yarın tekrar deneyin.",
+    "practiceSkillNeedsConnection": "İnternet bağlantısı gerekiyor.",
+    "practiceSkillMeaningOnly": "Bu alıştırma sadece anlamları kapsar."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-12 14:54:10.369784",
+    "@@last_modified": "2026-12-13 08:32:55.203334",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "ಎಮೋಜಿಗಳನ್ನು ತೋರಿಸಿ",
     "showTranscriptions": "ಲಿಪ್ಯಂತರಗಳನ್ನು ತೋರಿಸಿ",
     "readAloudMicUnavailableTitle": "ಮೈಕ್ರೊಫೋನ್ ಲಭ್ಯವಿಲ್ಲ",
-    "readAloudMicUnavailableBody": "ಮಾತನಾಡುವ ಅಭ್ಯಾಸಕ್ಕೆ ಮೈಕ್ರೊಫೋನ್ ಅಗತ್ಯವಿದೆ. ಈ ಸೆಷನ್‌ನ ಉಳಿದ ಭಾಗಕ್ಕೆ, ನೀವು ಗಟ್ಟಿಯಾಗಿ ಓದಬೇಕಾದ ಪದಗಳು ಅರ್ಥದ ವ್ಯಾಯಾಮಗಳಾಗಿ ಬದಲಾಗುತ್ತವೆ."
+    "readAloudMicUnavailableBody": "ಮಾತನಾಡುವ ಅಭ್ಯಾಸಕ್ಕೆ ಮೈಕ್ರೊಫೋನ್ ಅಗತ್ಯವಿದೆ. ಈ ಸೆಷನ್‌ನ ಉಳಿದ ಭಾಗಕ್ಕೆ, ನೀವು ಗಟ್ಟಿಯಾಗಿ ಓದಬೇಕಾದ ಪದಗಳು ಅರ್ಥದ ವ್ಯಾಯಾಮಗಳಾಗಿ ಬದಲಾಗುತ್ತವೆ.",
+    "practiceSkillPausedToday": "ಇಂದು ನೀವು ಈ ಪದಗಳನ್ನು ಈ ರೀತಿ ಅಭ್ಯಾಸ ಮಾಡಿದ್ದೀರಿ. ನಾಳೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "practiceSkillNeedsConnection": "ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕದ ಅಗತ್ಯವಿದೆ.",
+    "practiceSkillMeaningOnly": "ಈ ಅಭ್ಯಾಸವು ಅರ್ಥಗಳನ್ನು ಮಾತ್ರ ಒಳಗೊಂಡಿದೆ."
 }

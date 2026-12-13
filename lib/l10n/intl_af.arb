@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-12 14:54:05.498849",
+    "@@last_modified": "2026-12-13 08:32:50.497158",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Wys emoji's",
     "showTranscriptions": "Wys transkripsies",
     "readAloudMicUnavailableTitle": "Geen mikrofoon beskikbaar nie",
-    "readAloudMicUnavailableBody": "Spraakoefening benodig 'n mikrofoon. Vir die res van hierdie sessie sal woorde wat jy hardop sou lees, eerder betekenisoefeninge word."
+    "readAloudMicUnavailableBody": "Spraakoefening benodig 'n mikrofoon. Vir die res van hierdie sessie sal woorde wat jy hardop sou lees, eerder betekenisoefeninge word.",
+    "practiceSkillPausedToday": "Jy het vandag hierdie woorde so geoefen. Probeer môre weer.",
+    "practiceSkillNeedsConnection": "Benodig 'n internetverbinding.",
+    "practiceSkillMeaningOnly": "Hierdie oefening dek slegs betekenisse."
 }

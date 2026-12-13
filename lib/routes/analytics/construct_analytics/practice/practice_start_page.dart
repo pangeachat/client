@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -20,6 +21,10 @@ class PracticeStartPage extends StatelessWidget {
   final List<ConstructIdentifier> emojiWords;
   final bool offline;
 
+  /// Whether the session practices one course goal's words, which practice
+  /// meanings only.
+  final bool goalPractice;
+
   /// The exercise types on, and those the session has words for.
   final Set<LearningSkillsEnum> skills;
   final Set<LearningSkillsEnum> availableSkills;
@@ -31,6 +36,7 @@ class PracticeStartPage extends StatelessWidget {
     required this.count,
     required this.emojiWords,
     required this.offline,
+    this.goalPractice = false,
     required this.skills,
     required this.availableSkills,
     required this.onSkillsChanged,
@@ -45,6 +51,15 @@ class PracticeStartPage extends StatelessWidget {
     if (next.isEmpty) return;
     onSkillsChanged(next);
   }
+
+  /// Why [skill] cannot be turned on, shown on its tile on hover and on tap
+  /// (Will, 2026-12-13). Offline and goal practice offer meaning only; past
+  /// those, a type is off because every word had it in the last 24 hours.
+  String _unavailableReason(L10n l10n) => offline
+      ? l10n.practiceSkillNeedsConnection
+      : goalPractice
+      ? l10n.practiceSkillMeaningOnly
+      : l10n.practiceSkillPausedToday;
 
   @override
   Widget build(BuildContext context) {
@@ -70,11 +85,6 @@ class PracticeStartPage extends StatelessWidget {
                     Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        if (emojiWords.isNotEmpty)
-                          PracticeStartEmojis(
-                            words: emojiWords,
-                            offline: offline,
-                          ),
                         MergeSemantics(
                           child: Column(
                             spacing: 4.0,
@@ -97,6 +107,13 @@ class PracticeStartPage extends StatelessWidget {
                             ],
                           ),
                         ),
+                        // Below the count, which they illustrate (Will,
+                        // 2026-12-13).
+                        if (emojiWords.isNotEmpty)
+                          PracticeStartEmojis(
+                            words: emojiWords,
+                            offline: offline,
+                          ),
                       ],
                     ),
                     if (type == ConstructTypeEnum.vocab)
@@ -117,6 +134,7 @@ class PracticeStartPage extends StatelessWidget {
                                     onChanged: availableSkills.contains(skill)
                                         ? (on) => _toggle(skill, on)
                                         : null,
+                                    unavailableReason: _unavailableReason(l10n),
                                   ),
                                 ),
                             ],
@@ -131,11 +149,22 @@ class PracticeStartPage extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.all(16.0),
+          // Full width like an exercise's Continue, but filled in the primary
+          // colour, taller and with a play mark: it is the page's one action
+          // (Will, 2026-12-13).
           child: SizedBox(
             width: double.infinity,
-            child: ElevatedButton(
+            child: FilledButton.icon(
               onPressed: onStart,
-              child: Text(l10n.start, style: const TextStyle(fontSize: 16.0)),
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(56.0),
+                textStyle: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+                elevation: 3.0,
+              ),
+              icon: const Icon(Icons.play_arrow_rounded, size: 28.0),
+              label: Text(l10n.start),
             ),
           ),
         ),
@@ -146,7 +175,8 @@ class PracticeStartPage extends StatelessWidget {
 
 /// One exercise type on the start page: a tile with its icon over its name,
 /// and a check in its corner, so it reads as one of several to turn on and
-/// off. A type the session has no words for is dimmed and cannot be turned
+/// off. Its colours are the dashboard's course access cards: the page behind
+/// it, a hairline edge, and success green when on (Will, 2026-12-13). A type the session has no words for is dimmed and cannot be turned
 /// on (practice-exercises.instructions.md, "Start page").
 class PracticeSkillTile extends StatelessWidget {
   final LearningSkillsEnum skill;
@@ -155,12 +185,22 @@ class PracticeSkillTile extends StatelessWidget {
   /// Null when the type cannot be changed.
   final ValueChanged<bool>? onChanged;
 
+  /// Why the type cannot be turned on, read only while [onChanged] is null.
+  final String unavailableReason;
+
   const PracticeSkillTile({
     required this.skill,
     required this.selected,
     required this.onChanged,
+    required this.unavailableReason,
     super.key,
   });
+
+  /// The type's name here. Reading practice asks what a word means, so its
+  /// tile says Meaning (Will, 2026-12-13); the others keep their skill names.
+  String _label(BuildContext context) => skill == LearningSkillsEnum.reading
+      ? L10n.of(context).meaning
+      : skill.tooltip(context);
 
   @override
   Widget build(BuildContext context) {
@@ -169,21 +209,22 @@ class PracticeSkillTile extends StatelessWidget {
     final enabled = onChanged != null;
     final on = selected && enabled;
     final radius = BorderRadius.circular(AppConfig.borderRadius);
-    final foreground = on ? scheme.onPrimaryContainer : scheme.onSurface;
-    return Semantics(
+    final success = theme.pangea.successGraphic;
+    final tile = Semantics(
       checked: on,
       enabled: enabled,
-      label: skill.tooltip(context),
+      label: _label(context),
+      hint: enabled ? null : unavailableReason,
       excludeSemantics: true,
       child: Opacity(
-        opacity: enabled ? 1.0 : 0.4,
+        opacity: enabled ? 1.0 : 0.5,
         child: Material(
-          color: on ? scheme.primaryContainer : scheme.surfaceContainerHigh,
+          color: scheme.surface,
           shape: RoundedRectangleBorder(
             borderRadius: radius,
             side: BorderSide(
-              color: on ? scheme.primary : scheme.outlineVariant,
-              width: 2.0,
+              color: on ? success : scheme.outlineVariant,
+              width: on ? 1.5 : 1.0,
             ),
           ),
           clipBehavior: Clip.antiAlias,
@@ -201,14 +242,18 @@ class PracticeSkillTile extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       spacing: 8.0,
                       children: [
-                        Icon(skill.icon, size: 32.0, color: foreground),
+                        Icon(
+                          skill.icon,
+                          size: 32.0,
+                          color: scheme.onSurfaceVariant,
+                        ),
                         Text(
-                          skill.tooltip(context),
+                          _label(context),
                           textAlign: TextAlign.center,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.titleSmall?.copyWith(
-                            color: foreground,
+                            color: scheme.onSurface,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -220,9 +265,9 @@ class PracticeSkillTile extends StatelessWidget {
                   top: 6.0,
                   right: 6.0,
                   child: Icon(
-                    on ? Icons.check_circle : Icons.circle_outlined,
+                    on ? Icons.check_circle_outline : Icons.circle_outlined,
                     size: 20.0,
-                    color: on ? scheme.onPrimaryContainer : scheme.outline,
+                    color: on ? success : scheme.outlineVariant,
                   ),
                 ),
               ],
@@ -230,6 +275,14 @@ class PracticeSkillTile extends StatelessWidget {
           ),
         ),
       ),
+    );
+    if (enabled) return tile;
+    // A dimmed type says why on hover, and on a tap, which a phone has no
+    // hover for.
+    return Tooltip(
+      message: unavailableReason,
+      triggerMode: TooltipTriggerMode.tap,
+      child: tile,
     );
   }
 }

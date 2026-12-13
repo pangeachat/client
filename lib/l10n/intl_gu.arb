@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-12 14:54:08.411933",
+    "@@last_modified": "2026-12-13 08:32:52.962112",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "ઇમોજી બતાવો",
     "showTranscriptions": "ટ્રાન્સક્રિપ્શન્સ બતાવો",
     "readAloudMicUnavailableTitle": "માઇક્રોફોન ઉપલબ્ધ નથી",
-    "readAloudMicUnavailableBody": "બોલવાની પ્રેક્ટિસ માટે માઇક્રોફોનની જરૂર છે. આ સત્રના બાકીના ભાગ માટે, તમે મોટેથી વાંચશો તે શબ્દો તેના બદલે અર્થપૂર્ણ કસરતો બની જશે."
+    "readAloudMicUnavailableBody": "બોલવાની પ્રેક્ટિસ માટે માઇક્રોફોનની જરૂર છે. આ સત્રના બાકીના ભાગ માટે, તમે મોટેથી વાંચશો તે શબ્દો તેના બદલે અર્થપૂર્ણ કસરતો બની જશે.",
+    "practiceSkillPausedToday": "તમે આજે આ શબ્દોનો આ રીતે અભ્યાસ કર્યો. આવતીકાલે ફરી પ્રયાસ કરો.",
+    "practiceSkillNeedsConnection": "ઇન્ટરનેટ કનેક્શનની જરૂર છે.",
+    "practiceSkillMeaningOnly": "આ અભ્યાસ ફક્ત અર્થોને આવરી લે છે."
 }

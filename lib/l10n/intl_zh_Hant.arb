@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 14:54:17.555294",
+    "@@last_modified": "2026-12-13 08:33:02.268041",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10194,5 +10194,8 @@
     "showEmojis": "顯示表情符號",
     "showTranscriptions": "顯示轉錄",
     "readAloudMicUnavailableTitle": "沒有可用的麥克風",
-    "readAloudMicUnavailableBody": "口說練習需要麥克風。在本課程的剩餘時間裡，您需要朗讀的單字將改為意義練習。"
+    "readAloudMicUnavailableBody": "口說練習需要麥克風。在本課程的剩餘時間裡，您需要朗讀的單字將改為意義練習。",
+    "practiceSkillPausedToday": "您今天已練習過這些單字。明天再試一次。",
+    "practiceSkillNeedsConnection": "需要網際網路連線。",
+    "practiceSkillMeaningOnly": "此練習僅涵蓋意義。"
 }

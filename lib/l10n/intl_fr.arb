@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-12 14:54:07.660780",
+    "@@last_modified": "2026-12-13 08:32:52.264074",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10440,5 +10440,8 @@
     "showEmojis": "Afficher les émojis",
     "showTranscriptions": "Afficher les transcriptions",
     "readAloudMicUnavailableTitle": "Aucun microphone disponible",
-    "readAloudMicUnavailableBody": "La pratique orale nécessite un microphone. Pour le reste de cette session, les mots que vous devriez lire à voix haute deviendront des exercices de signification à la place."
+    "readAloudMicUnavailableBody": "La pratique orale nécessite un microphone. Pour le reste de cette session, les mots que vous devriez lire à voix haute deviendront des exercices de signification à la place.",
+    "practiceSkillPausedToday": "Vous avez pratiqué ces mots de cette façon aujourd'hui. Réessayez demain.",
+    "practiceSkillNeedsConnection": "Nécessite une connexion internet.",
+    "practiceSkillMeaningOnly": "Cette pratique ne couvre que les significations."
 }

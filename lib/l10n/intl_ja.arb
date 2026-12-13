@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-12 14:54:09.621784",
+    "@@last_modified": "2026-12-13 08:32:54.407402",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10854,5 +10854,8 @@
     "showEmojis": "絵文字を表示",
     "showTranscriptions": "文字起こしを表示",
     "readAloudMicUnavailableTitle": "マイクが利用できません",
-    "readAloudMicUnavailableBody": "スピーキング練習にはマイクが必要です。今回のセッションでは、音読する単語が意味の練習に置き換わります。"
+    "readAloudMicUnavailableBody": "スピーキング練習にはマイクが必要です。今回のセッションでは、音読する単語が意味の練習に置き換わります。",
+    "practiceSkillPausedToday": "今日はこれらの単語をこの方法で練習しました。明日もう一度試してください。",
+    "practiceSkillNeedsConnection": "インターネット接続が必要です。",
+    "practiceSkillMeaningOnly": "この練習は意味のみを対象としています。"
 }

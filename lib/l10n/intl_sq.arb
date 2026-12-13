@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-12 14:54:15.098877",
+    "@@last_modified": "2026-12-13 08:32:59.370214",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Shfaq emoji",
     "showTranscriptions": "Shfaq transkriptimet",
     "readAloudMicUnavailableTitle": "Nuk ka mikrofon të disponueshëm",
-    "readAloudMicUnavailableBody": "Praktika e të folurit kërkon një mikrofon. Për pjesën e mbetur të kësaj seance, fjalët që do të lexonit me zë të lartë do të bëhen ushtrime kuptimi."
+    "readAloudMicUnavailableBody": "Praktika e të folurit kërkon një mikrofon. Për pjesën e mbetur të kësaj seance, fjalët që do të lexonit me zë të lartë do të bëhen ushtrime kuptimi.",
+    "practiceSkillPausedToday": "I praktikove këto fjalë në këtë mënyrë sot. Provo sërish nesër.",
+    "practiceSkillNeedsConnection": "Kërkon lidhje interneti.",
+    "practiceSkillMeaningOnly": "Kjo praktikë mbulon vetëm kuptimet."
 }

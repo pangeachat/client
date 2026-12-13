@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-12 14:54:17.408988",
+    "@@last_modified": "2026-12-13 08:33:01.581934",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10088,5 +10088,8 @@
     "showEmojis": "显示表情符号",
     "showTranscriptions": "显示转录",
     "readAloudMicUnavailableTitle": "无可用麦克风",
-    "readAloudMicUnavailableBody": "口语练习需要麦克风。在本节课的剩余时间里，您将朗读的单词将改为意义练习。"
+    "readAloudMicUnavailableBody": "口语练习需要麦克风。在本节课的剩余时间里，您将朗读的单词将改为意义练习。",
+    "practiceSkillPausedToday": "你今天已经练习过这些单词了。明天再来试试吧。",
+    "practiceSkillNeedsConnection": "需要互联网连接。",
+    "practiceSkillMeaningOnly": "本次练习只涵盖词义。"
 }

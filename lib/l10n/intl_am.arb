@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-12 14:54:05.587122",
+    "@@last_modified": "2026-12-13 08:32:50.623713",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2629,5 +2629,8 @@
     "showEmojis": "ኢሞጂዎችን አሳይ",
     "showTranscriptions": "ጽሑፎችን አሳይ",
     "readAloudMicUnavailableTitle": "ማይክሮፎን የለም",
-    "readAloudMicUnavailableBody": "የንግግር ልምምድ ማይክሮፎን ያስፈልገዋል። ለዚህ ክፍለ ጊዜ፣ ጮክ ብለው የሚያነቧቸው ቃላት በምትኩ የትርጉም ልምምዶች ይሆናሉ።"
+    "readAloudMicUnavailableBody": "የንግግር ልምምድ ማይክሮፎን ያስፈልገዋል። ለዚህ ክፍለ ጊዜ፣ ጮክ ብለው የሚያነቧቸው ቃላት በምትኩ የትርጉም ልምምዶች ይሆናሉ።",
+    "practiceSkillPausedToday": "እነዚህን ቃላት ዛሬ በዚህ መንገድ ተለማመድክ። ነገ እንደገና ሞክር።",
+    "practiceSkillNeedsConnection": "የበይነመረብ ግንኙነት ያስፈልገዋል።",
+    "practiceSkillMeaningOnly": "ይህ ልምምድ ትርጉሞችን ብቻ ይሸፍናል።"
 }

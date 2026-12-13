@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-12 14:54:12.958344",
+    "@@last_modified": "2026-12-13 08:32:57.533913",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Vis emojier",
     "showTranscriptions": "Vis transkripsjoner",
     "readAloudMicUnavailableTitle": "Ingen mikrofon tilgjengelig",
-    "readAloudMicUnavailableBody": "Taletrening krever en mikrofon. For resten av denne økten vil ord du skulle lese høyt, bli omgjort til betydningsøvelser i stedet."
+    "readAloudMicUnavailableBody": "Taletrening krever en mikrofon. For resten av denne økten vil ord du skulle lese høyt, bli omgjort til betydningsøvelser i stedet.",
+    "practiceSkillPausedToday": "Du øvde på disse ordene på denne måten i dag. Prøv igjen i morgen.",
+    "practiceSkillNeedsConnection": "Krever internettilkobling.",
+    "practiceSkillMeaningOnly": "Denne øvelsen dekker kun betydninger."
 }

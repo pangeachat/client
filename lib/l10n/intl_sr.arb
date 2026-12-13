@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 14:54:15.089671",
+    "@@last_modified": "2026-12-13 08:32:59.673998",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -11034,5 +11034,8 @@
     "showEmojis": "Prikaži emodžije",
     "showTranscriptions": "Prikaži transkripcije",
     "readAloudMicUnavailableTitle": "Mikrofon nije dostupan",
-    "readAloudMicUnavailableBody": "Za vežbanje govora potreban je mikrofon. Do kraja ove sesije, reči koje biste čitali naglas postaće vežbe značenja."
+    "readAloudMicUnavailableBody": "Za vežbanje govora potreban je mikrofon. Do kraja ove sesije, reči koje biste čitali naglas postaće vežbe značenja.",
+    "practiceSkillPausedToday": "Danas ste vežbali ove reči na ovaj način. Pokušajte ponovo sutra.",
+    "practiceSkillNeedsConnection": "Potrebna je internet veza.",
+    "practiceSkillMeaningOnly": "Ova vežba pokriva samo značenja."
 }

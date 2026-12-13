@@ -2945,7 +2945,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-12 14:54:11.576683",
+    "@@last_modified": "2026-12-13 08:32:55.856068",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10866,5 +10866,8 @@
     "showEmojis": "Rodyti jaustukus",
     "showTranscriptions": "Rodyti transkripcijas",
     "readAloudMicUnavailableTitle": "Mikrofonas nepasiekiamas",
-    "readAloudMicUnavailableBody": "Kalbos praktikai reikalingas mikrofonas. Likusią šio seanso dalį žodžiai, kuriuos skaitytumėte garsiai, taps prasmės pratimais."
+    "readAloudMicUnavailableBody": "Kalbos praktikai reikalingas mikrofonas. Likusią šio seanso dalį žodžiai, kuriuos skaitytumėte garsiai, taps prasmės pratimais.",
+    "practiceSkillPausedToday": "Šiandien šiuos žodžius praktikavote taip. Bandykite dar kartą rytoj.",
+    "practiceSkillNeedsConnection": "Reikalingas interneto ryšys.",
+    "practiceSkillMeaningOnly": "Ši praktika apima tik reikšmes."
 }

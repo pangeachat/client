@@ -2062,7 +2062,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-12 14:54:07.603009",
+    "@@last_modified": "2026-12-13 08:32:52.298249",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10945,5 +10945,8 @@
     "showEmojis": "Ipakita ang mga emoji",
     "showTranscriptions": "Ipakita ang mga transkripsyon",
     "readAloudMicUnavailableTitle": "Walang available na mikropono",
-    "readAloudMicUnavailableBody": "Kailangan ng mikropono para sa pagsasanay sa pagsasalita. Para sa natitirang bahagi ng sesyon na ito, ang mga salitang babasahin mo nang malakas ay magiging mga pagsasanay sa kahulugan sa halip."
+    "readAloudMicUnavailableBody": "Kailangan ng mikropono para sa pagsasanay sa pagsasalita. Para sa natitirang bahagi ng sesyon na ito, ang mga salitang babasahin mo nang malakas ay magiging mga pagsasanay sa kahulugan sa halip.",
+    "practiceSkillPausedToday": "Pinraktis mo ang mga salitang ito sa ganitong paraan ngayon. Subukan ulit bukas.",
+    "practiceSkillNeedsConnection": "Kailangan ng koneksyon sa internet.",
+    "practiceSkillMeaningOnly": "Ang pagsasanay na ito ay sumasaklaw lamang sa mga kahulugan."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-12 14:54:06.517894",
+    "@@last_modified": "2026-12-13 08:32:51.210111",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10579,5 +10579,8 @@
     "showEmojis": "Zobrazit emoji",
     "showTranscriptions": "Zobrazit přepisy",
     "readAloudMicUnavailableTitle": "Mikrofon není k dispozici",
-    "readAloudMicUnavailableBody": "Cvičení mluvení vyžaduje mikrofon. Po zbytek této lekce se slova, která byste četli nahlas, místo toho stanou cvičením na význam."
+    "readAloudMicUnavailableBody": "Cvičení mluvení vyžaduje mikrofon. Po zbytek této lekce se slova, která byste četli nahlas, místo toho stanou cvičením na význam.",
+    "practiceSkillPausedToday": "Dnes jste tato slova procvičovali tímto způsobem. Zkuste to znovu zítra.",
+    "practiceSkillNeedsConnection": "Je potřeba připojení k internetu.",
+    "practiceSkillMeaningOnly": "Toto cvičení se týká pouze významů."
 }

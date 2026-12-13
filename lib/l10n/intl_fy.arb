@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-12 14:54:08.015803",
+    "@@last_modified": "2026-12-13 08:32:52.637353",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Lit emoji's sjen",
     "showTranscriptions": "Transkripsjes sjen litte",
     "readAloudMicUnavailableTitle": "Gjin mikrofoan beskikber",
-    "readAloudMicUnavailableBody": "Sprek-oefeningen hawwe in mikrofoan nedich. Foar de rest fan dizze sesje wurde wurden dy't jo lûdop lêze soene, ynstee betsjuttings-oefeningen."
+    "readAloudMicUnavailableBody": "Sprek-oefeningen hawwe in mikrofoan nedich. Foar de rest fan dizze sesje wurde wurden dy't jo lûdop lêze soene, ynstee betsjuttings-oefeningen.",
+    "practiceSkillPausedToday": "Jo hawwe dizze wurden hjoed op dizze manier oefene. Besykje it moarn nochris.",
+    "practiceSkillNeedsConnection": "Fereasket in ynternetferbining.",
+    "practiceSkillMeaningOnly": "Dizze oefening behannelet allinich betsjuttingen."
 }

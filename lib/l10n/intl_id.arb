@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 14:54:09.381111",
+    "@@last_modified": "2026-12-13 08:32:53.673075",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10161,5 +10161,8 @@
     "showEmojis": "Tampilkan emoji",
     "showTranscriptions": "Tampilkan transkripsi",
     "readAloudMicUnavailableTitle": "Mikrofon tidak tersedia",
-    "readAloudMicUnavailableBody": "Latihan berbicara memerlukan mikrofon. Untuk sisa sesi ini, kata-kata yang seharusnya Anda baca dengan lantang akan menjadi latihan makna."
+    "readAloudMicUnavailableBody": "Latihan berbicara memerlukan mikrofon. Untuk sisa sesi ini, kata-kata yang seharusnya Anda baca dengan lantang akan menjadi latihan makna.",
+    "practiceSkillPausedToday": "Anda melatih kata-kata ini dengan cara ini hari ini. Coba lagi besok.",
+    "practiceSkillNeedsConnection": "Membutuhkan koneksi internet.",
+    "practiceSkillMeaningOnly": "Latihan ini hanya mencakup makna."
 }

@@ -3532,7 +3532,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-12 14:54:07.732482",
+    "@@last_modified": "2026-12-13 08:32:52.977118",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10099,5 +10099,8 @@
     "showEmojis": "Taispeáin smaointe",
     "showTranscriptions": "Taispeáin tras-scríbhinní",
     "readAloudMicUnavailableTitle": "Níl micreafón ar fáil",
-    "readAloudMicUnavailableBody": "Teastaíonn micreafón le haghaidh cleachtadh cainte. Don chuid eile den seisiún seo, déanfar cleachtaí brí de na focail a léifeá os ard."
+    "readAloudMicUnavailableBody": "Teastaíonn micreafón le haghaidh cleachtadh cainte. Don chuid eile den seisiún seo, déanfar cleachtaí brí de na focail a léifeá os ard.",
+    "practiceSkillPausedToday": "Chleachtaigh tú na focail seo ar an mbealach seo inniu. Bain triail eile as amárach.",
+    "practiceSkillNeedsConnection": "Teastaíonn nasc idirlín.",
+    "practiceSkillMeaningOnly": "Clúdaíonn an cleachtadh seo bríonna amháin."
 }

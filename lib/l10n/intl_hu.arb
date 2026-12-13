@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-12 14:54:08.845513",
+    "@@last_modified": "2026-12-13 08:32:53.768798",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10191,5 +10191,8 @@
     "showEmojis": "Hangulatjelek megjelenítése",
     "showTranscriptions": "Átiratok megjelenítése",
     "readAloudMicUnavailableTitle": "Nincs mikrofon",
-    "readAloudMicUnavailableBody": "A beszédgyakorláshoz mikrofonra van szükség. A munkamenet hátralévő részében a felolvasandó szavak helyett jelentésgyakorlatok lesznek."
+    "readAloudMicUnavailableBody": "A beszédgyakorláshoz mikrofonra van szükség. A munkamenet hátralévő részében a felolvasandó szavak helyett jelentésgyakorlatok lesznek.",
+    "practiceSkillPausedToday": "Ma így gyakoroltad ezeket a szavakat. Próbáld meg holnap újra.",
+    "practiceSkillNeedsConnection": "Internetkapcsolat szükséges.",
+    "practiceSkillMeaningOnly": "Ez a gyakorlat csak a jelentéseket fedi le."
 }

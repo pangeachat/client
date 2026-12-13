@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 14:54:08.610140",
+    "@@last_modified": "2026-12-13 08:32:53.073063",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10999,5 +10999,8 @@
     "showEmojis": "הצג אימוג'י",
     "showTranscriptions": "הצג תעתיקים",
     "readAloudMicUnavailableTitle": "אין מיקרופון זמין",
-    "readAloudMicUnavailableBody": "תרגול דיבור דורש מיקרופון. בשארית השיעור הזה, מילים שהיית קורא בקול יהפכו לתרגילי משמעות במקום זאת."
+    "readAloudMicUnavailableBody": "תרגול דיבור דורש מיקרופון. בשארית השיעור הזה, מילים שהיית קורא בקול יהפכו לתרגילי משמעות במקום זאת.",
+    "practiceSkillPausedToday": "תרגלת את המילים האלה בדרך זו היום. נסה שוב מחר.",
+    "practiceSkillNeedsConnection": "נדרש חיבור לאינטרנט.",
+    "practiceSkillMeaningOnly": "תרגול זה מכסה משמעויות בלבד."
 }

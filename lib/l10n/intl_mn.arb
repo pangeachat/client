@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-12 14:54:12.276140",
+    "@@last_modified": "2026-12-13 08:32:56.954897",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Эможи харуулах",
     "showTranscriptions": "Хөрвүүлгийг харуулах",
     "readAloudMicUnavailableTitle": "Микрофон байхгүй байна",
-    "readAloudMicUnavailableBody": "Ярианы дасгал хийхэд микрофон хэрэгтэй. Энэ удаагийн хичээлийн туршид таны чангаар унших үгс утгын дасгал болж хувирна."
+    "readAloudMicUnavailableBody": "Ярианы дасгал хийхэд микрофон хэрэгтэй. Энэ удаагийн хичээлийн туршид таны чангаар унших үгс утгын дасгал болж хувирна.",
+    "practiceSkillPausedToday": "Та эдгээр үгийг өнөөдөр ийм байдлаар дадлага хийсэн. Маргааш дахин оролдоно уу.",
+    "practiceSkillNeedsConnection": "Интернэт холболт шаардлагатай.",
+    "practiceSkillMeaningOnly": "Энэ дадлага нь зөвхөн утгыг хамарна."
 }

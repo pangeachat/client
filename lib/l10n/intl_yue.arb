@@ -1245,7 +1245,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-12 14:54:17.134824",
+    "@@last_modified": "2026-12-13 08:33:01.439602",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -11042,5 +11042,8 @@
     "showEmojis": "顯示表情符號",
     "showTranscriptions": "顯示轉錄",
     "readAloudMicUnavailableTitle": "無咪高峰",
-    "readAloudMicUnavailableBody": "口語練習需要咪高峰。喺今次練習嘅剩餘時間，所有口語練習會變成意思練習。"
+    "readAloudMicUnavailableBody": "口語練習需要咪高峰。喺今次練習嘅剩餘時間，所有口語練習會變成意思練習。",
+    "practiceSkillPausedToday": "你今日已經練習過呢啲字喇。聽日再試過啦。",
+    "practiceSkillNeedsConnection": "需要網絡連線。",
+    "practiceSkillMeaningOnly": "呢個練習淨係考意思。"
 }

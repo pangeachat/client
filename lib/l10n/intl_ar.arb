@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-12 14:54:05.502689",
+    "@@last_modified": "2026-12-13 08:32:50.265038",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10391,5 +10391,8 @@
     "showEmojis": "إظهار الرموز التعبيرية",
     "showTranscriptions": "إظهار النصوص",
     "readAloudMicUnavailableTitle": "لا يتوفر ميكروفون",
-    "readAloudMicUnavailableBody": "تتطلب ممارسة التحدث ميكروفونًا. لبقية هذه الجلسة، ستتحول الكلمات التي كنت ستقرأها بصوت عالٍ إلى تمارين معاني بدلاً من ذلك."
+    "readAloudMicUnavailableBody": "تتطلب ممارسة التحدث ميكروفونًا. لبقية هذه الجلسة، ستتحول الكلمات التي كنت ستقرأها بصوت عالٍ إلى تمارين معاني بدلاً من ذلك.",
+    "practiceSkillPausedToday": "لقد تدربت على هذه الكلمات بهذه الطريقة اليوم. حاول مرة أخرى غدًا.",
+    "practiceSkillNeedsConnection": "يتطلب اتصالاً بالإنترنت.",
+    "practiceSkillMeaningOnly": "تغطي هذه الممارسة المعاني فقط."
 }

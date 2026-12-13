@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-12 14:54:16.809327",
+    "@@last_modified": "2026-12-13 08:33:01.288755",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2629,5 +2629,8 @@
     "showEmojis": "ایموجیز دکھائیں",
     "showTranscriptions": "ٹرانسکرپشنز دکھائیں",
     "readAloudMicUnavailableTitle": "مائیکروفون دستیاب نہیں",
-    "readAloudMicUnavailableBody": "بولنے کی مشق کے لیے مائیکروفون کی ضرورت ہوتی ہے۔ اس سیشن کے بقیہ حصے کے لیے، جو الفاظ آپ بلند آواز میں پڑھتے، وہ اس کے بجائے معنی کی مشقیں بن جائیں گے۔"
+    "readAloudMicUnavailableBody": "بولنے کی مشق کے لیے مائیکروفون کی ضرورت ہوتی ہے۔ اس سیشن کے بقیہ حصے کے لیے، جو الفاظ آپ بلند آواز میں پڑھتے، وہ اس کے بجائے معنی کی مشقیں بن جائیں گے۔",
+    "practiceSkillPausedToday": "آج آپ نے ان الفاظ کی اس طرح مشق کی۔ کل دوبارہ کوشش کریں۔",
+    "practiceSkillNeedsConnection": "انٹرنیٹ کنکشن درکار ہے۔",
+    "practiceSkillMeaningOnly": "یہ مشق صرف معانی کا احاطہ کرتی ہے۔"
 }

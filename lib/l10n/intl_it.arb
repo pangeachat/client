@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 14:54:09.837274",
+    "@@last_modified": "2026-12-13 08:32:54.420919",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10161,5 +10161,8 @@
     "showEmojis": "Mostra emoji",
     "showTranscriptions": "Mostra trascrizioni",
     "readAloudMicUnavailableTitle": "Nessun microfono disponibile",
-    "readAloudMicUnavailableBody": "La pratica orale richiede un microfono. Per il resto di questa sessione, le parole che avresti letto ad alta voce diventeranno esercizi di significato."
+    "readAloudMicUnavailableBody": "La pratica orale richiede un microfono. Per il resto di questa sessione, le parole che avresti letto ad alta voce diventeranno esercizi di significato.",
+    "practiceSkillPausedToday": "Oggi hai ripassato queste parole in questo modo. Riprova domani.",
+    "practiceSkillNeedsConnection": "Richiede una connessione a Internet.",
+    "practiceSkillMeaningOnly": "Questo esercizio riguarda solo i significati."
 }

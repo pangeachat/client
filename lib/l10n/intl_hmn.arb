@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-12 14:54:08.659497",
+    "@@last_modified": "2026-12-13 08:32:54.086921",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Qhia cov emojis",
     "showTranscriptions": "Qhia cov ntawv sau",
     "readAloudMicUnavailableTitle": "Tsis muaj microphone",
-    "readAloudMicUnavailableBody": "Kev xyaum hais lus yuav tsum muaj microphone. Rau lub sijhawm no, cov lus koj yuav tsum hais yuav hloov mus ua kev xyaum nkag siab."
+    "readAloudMicUnavailableBody": "Kev xyaum hais lus yuav tsum muaj microphone. Rau lub sijhawm no, cov lus koj yuav tsum hais yuav hloov mus ua kev xyaum nkag siab.",
+    "practiceSkillPausedToday": "Hnub no koj tau xyaum cov lus no li no. Sim dua tag kis.",
+    "practiceSkillNeedsConnection": "Yuav tsum muaj internet.",
+    "practiceSkillMeaningOnly": "Qhov kev xyaum no tsuas yog hais txog lub ntsiab lus xwb."
 }

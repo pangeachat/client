@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-12 14:54:09.051593",
+    "@@last_modified": "2026-12-13 08:32:53.631629",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Montre emoji yo",
     "showTranscriptions": "Montre transkripsyon yo",
     "readAloudMicUnavailableTitle": "Pa gen mikwofòn ki disponib",
-    "readAloudMicUnavailableBody": "Pratik pale mande yon mikwofòn. Pou rès sesyon sa a, mo ou ta li awotvwa yo ap vin egzèsis siyifikasyon pito."
+    "readAloudMicUnavailableBody": "Pratik pale mande yon mikwofòn. Pou rès sesyon sa a, mo ou ta li awotvwa yo ap vin egzèsis siyifikasyon pito.",
+    "practiceSkillPausedToday": "Ou te pratike mo sa yo konsa jodi a. Eseye ankò demen.",
+    "practiceSkillNeedsConnection": "Bezwen yon koneksyon entènèt.",
+    "practiceSkillMeaningOnly": "Pratik sa a kouvri sèlman siyifikasyon mo yo."
 }

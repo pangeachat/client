@@ -1316,7 +1316,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-12 14:54:06.470322",
+    "@@last_modified": "2026-12-13 08:32:51.303500",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -11005,5 +11005,8 @@
     "showEmojis": "Vis emojis",
     "showTranscriptions": "Vis transskriptioner",
     "readAloudMicUnavailableTitle": "Ingen mikrofon tilgængelig",
-    "readAloudMicUnavailableBody": "Taletræning kræver en mikrofon. I resten af denne session vil ord, du skulle læse højt, i stedet blive til betydningsøvelser."
+    "readAloudMicUnavailableBody": "Taletræning kræver en mikrofon. I resten af denne session vil ord, du skulle læse højt, i stedet blive til betydningsøvelser.",
+    "practiceSkillPausedToday": "Du øvede disse ord på denne måde i dag. Prøv igen i morgen.",
+    "practiceSkillNeedsConnection": "Kræver en internetforbindelse.",
+    "practiceSkillMeaningOnly": "Denne øvelse dækker kun betydninger."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-12 14:54:15.875972",
+    "@@last_modified": "2026-12-13 08:33:00.481774",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Onyesha emoji",
     "showTranscriptions": "Onyesha manukuu",
     "readAloudMicUnavailableTitle": "Hakuna maikrofoni",
-    "readAloudMicUnavailableBody": "Mazoezi ya kuzungumza yanahitaji maikrofoni. Kwa kipindi chote kilichobaki, maneno unayopaswa kusoma kwa sauti yatakuwa mazoezi ya maana badala yake."
+    "readAloudMicUnavailableBody": "Mazoezi ya kuzungumza yanahitaji maikrofoni. Kwa kipindi chote kilichobaki, maneno unayopaswa kusoma kwa sauti yatakuwa mazoezi ya maana badala yake.",
+    "practiceSkillPausedToday": "Ulifanya mazoezi ya maneno haya hivi leo. Jaribu tena kesho.",
+    "practiceSkillNeedsConnection": "Inahitaji muunganisho wa intaneti.",
+    "practiceSkillMeaningOnly": "Mazoezi haya yanahusu maana pekee."
 }

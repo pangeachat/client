@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-12 14:54:11.534700",
+    "@@last_modified": "2026-12-13 08:32:55.696348",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2629,5 +2629,8 @@
     "showEmojis": "Emojis weisen",
     "showTranscriptions": "Transkriptiounen uweisen",
     "readAloudMicUnavailableTitle": "Kee Mikro verfügbar",
-    "readAloudMicUnavailableBody": "Fir d'Schwätzübunge brauch Dir e Mikro. Fir de Rescht vun dëser Sessioun ginn d'Wierder, déi Dir haart virgelies hätt, elo Bedeitungsübungen."
+    "readAloudMicUnavailableBody": "Fir d'Schwätzübunge brauch Dir e Mikro. Fir de Rescht vun dëser Sessioun ginn d'Wierder, déi Dir haart virgelies hätt, elo Bedeitungsübungen.",
+    "practiceSkillPausedToday": "Dir hutt dës Wierder haut esou geübt. Probéiert et muer nach eng Kéier.",
+    "practiceSkillNeedsConnection": "Braucht eng Internetverbindung.",
+    "practiceSkillMeaningOnly": "Dës Übung deckt nëmmen d'Bedeitungen of."
 }

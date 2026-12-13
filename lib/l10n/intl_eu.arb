@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-12 14:54:07.322738",
+    "@@last_modified": "2026-12-13 08:32:52.241221",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10088,5 +10088,8 @@
     "showEmojis": "Erakutsi emojiak",
     "showTranscriptions": "Transkripzioak erakutsi",
     "readAloudMicUnavailableTitle": "Ez dago mikrofono erabilgarririk",
-    "readAloudMicUnavailableBody": "Ahozko praktikak mikrofono bat behar du. Saio honetan, ozen irakurri beharreko hitzak esanahi-ariketa bihurtuko dira."
+    "readAloudMicUnavailableBody": "Ahozko praktikak mikrofono bat behar du. Saio honetan, ozen irakurri beharreko hitzak esanahi-ariketa bihurtuko dira.",
+    "practiceSkillPausedToday": "Gaur hitz hauek horrela landu dituzu. Saiatu berriro bihar.",
+    "practiceSkillNeedsConnection": "Interneterako konexioa behar da.",
+    "practiceSkillMeaningOnly": "Praktika honek esanahiak soilik lantzen ditu."
 }
