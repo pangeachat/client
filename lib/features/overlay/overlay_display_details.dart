@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'package:fluffychat/features/overlay/message_card_clearance.dart';
+import 'package:fluffychat/features/overlay/word_card_placement.dart';
+
 sealed class OverlayDisplayDetails {
   final String overlayKey;
 
@@ -73,11 +76,18 @@ class TransformOverlayDisplayDetails extends OverlayDisplayDetails {
 
   final Offset? offset;
 
+  /// The scale the target is drawn at, such as a word in a text span drawn at
+  /// the device text size. The follower draws in the target's coordinates, so
+  /// the content is scaled back by this to be drawn at its own size, and
+  /// [offset] is in the target's units. 1 for a target drawn unscaled.
+  final double targetScale;
+
   const TransformOverlayDisplayDetails({
     required this.transformTargetId,
     this.targetAnchor = Alignment.topCenter,
     this.followerAnchor = Alignment.bottomCenter,
     this.offset,
+    this.targetScale = 1.0,
 
     required super.overlayKey,
     super.borderColor,
@@ -100,11 +110,13 @@ class TransformOverlayDisplayDetails extends OverlayDisplayDetails {
     Alignment? targetAnchor,
     Alignment? followerAnchor,
     Offset? offset,
+    double? targetScale,
   }) => TransformOverlayDisplayDetails(
     transformTargetId: transformTargetId ?? this.transformTargetId,
     targetAnchor: targetAnchor ?? this.targetAnchor,
     followerAnchor: followerAnchor ?? this.followerAnchor,
     offset: offset ?? this.offset,
+    targetScale: targetScale ?? this.targetScale,
     overlayKey: overlayKey,
     borderColor: borderColor,
     backgroundColor: backgroundColor,
@@ -166,11 +178,19 @@ class PositionedOverlayDisplayDetails extends TransformOverlayDisplayDetails {
   final bool addBorder;
   final bool isScrollable;
 
+  /// For a word card: open clear of the message the target word is in, above
+  /// or below it, as the chat toolbar's card does ([WordCardPlacement]),
+  /// rather than hanging from the word itself. [maxHeight] is taken as the
+  /// card's height. The message is the nearest [MessageCardClearance] around
+  /// the word, else the text the word is set in.
+  final bool keepMessageClear;
+
   const PositionedOverlayDisplayDetails({
     required this.maxWidth,
     required this.maxHeight,
     this.addBorder = true,
     this.isScrollable = true,
+    this.keepMessageClear = false,
 
     required super.transformTargetId,
     super.targetAnchor,

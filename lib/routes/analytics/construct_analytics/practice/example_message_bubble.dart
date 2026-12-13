@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/features/overlay/message_card_clearance.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/utils/date_time_extension.dart';
@@ -89,8 +90,13 @@ class ExampleMessageBubble extends StatelessWidget {
     super.key,
   });
 
+  /// The whole example, sender line and caption included, is the message a
+  /// word card opened from one of its words keeps clear of.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      MessageCardClearance(child: _example(context));
+
+  Widget _example(BuildContext context) {
     final theme = Theme.of(context);
     final source = this.source;
     final client = source == null ? null : Matrix.of(context).client;
