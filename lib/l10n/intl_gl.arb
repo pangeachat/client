@@ -10014,5 +10014,8 @@
     "claimFreeProOnWeb": "Obter na web",
     "freeProClaimed": "Tes Pro ata o {date}.",
     "alreadyHaveProUntil": "Xa tes Pro ata o {date}. Este código aínda non foi usado, así que podes pasalo.",
-    "alreadyHavePro": "Xa tes Pro. Este código aínda non foi usado, así que podes pasalo."
+    "alreadyHavePro": "Xa tes Pro. Este código aínda non foi usado, así que podes pasalo.",
+    "practiceGrammarName": "Nome da gramática",
+    "practiceCorrectionReview": "Revisión da corrección",
+    "practiceGrammarTypeNothingNow": "Non hai nada que practicar deste xeito agora mesmo. Continúa conversando ou téntao de novo mañá."
 }

@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Funa kwiwebhu",
     "freeProClaimed": "UnePro de kube ngu-{date}.",
     "alreadyHaveProUntil": "Sele unePro de kube ngu-{date}. Le khowudi ayikasetyenziswa, ngoko ungayidlulisela.",
-    "alreadyHavePro": "Sele unePro. Le khowudi ayikasetyenziswa, ngoko ungayidlulisela."
+    "alreadyHavePro": "Sele unePro. Le khowudi ayikasetyenziswa, ngoko ungayidlulisela.",
+    "practiceGrammarName": "Igama legrama",
+    "practiceCorrectionReview": "Uhlaziyo loLungiso",
+    "practiceGrammarTypeNothingNow": "Akukho nto yakuziqhelanisa ngale ndlela okwangoku. Qhubeka uncokola, okanye zama kwakhona ngomso."
 }

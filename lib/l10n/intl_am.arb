@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "በድር ላይ ይጠይቁ",
     "freeProClaimed": "እስከ {date} ድረስ Pro አለዎት።",
     "alreadyHaveProUntil": "እስከ {date} ድረስ Pro አለዎት። ይህ ኮድ ጥቅም ላይ ያልዋለ ነው፣ ስለዚህ ማስተላለፍ ይችላሉ።",
-    "alreadyHavePro": "Pro አለዎት። ይህ ኮድ ጥቅም ላይ ያልዋለ ነው፣ ስለዚህ ማስተላለፍ ይችላሉ።"
+    "alreadyHavePro": "Pro አለዎት። ይህ ኮድ ጥቅም ላይ ያልዋለ ነው፣ ስለዚህ ማስተላለፍ ይችላሉ።",
+    "practiceGrammarName": "ሰዋስው ስም",
+    "practiceCorrectionReview": "የእርምት ግምገማ",
+    "practiceGrammarTypeNothingNow": "በአሁኑ ጊዜ በዚህ መንገድ የሚለማመዱት ምንም ነገር የለም። ማውራትዎን ይቀጥሉ ወይም ነገ እንደገና ይሞክሩ።"
 }

@@ -10317,5 +10317,8 @@
     "claimFreeProOnWeb": "احصل عليه من الويب",
     "freeProClaimed": "لديك Pro حتى {date}.",
     "alreadyHaveProUntil": "لديك Pro بالفعل حتى {date}. هذا الرمز لم يُستخدم بعد، لذا يمكنك تمريره.",
-    "alreadyHavePro": "لديك Pro بالفعل. هذا الرمز لم يُستخدم بعد، لذا يمكنك تمريره."
+    "alreadyHavePro": "لديك Pro بالفعل. هذا الرمز لم يُستخدم بعد، لذا يمكنك تمريره.",
+    "practiceGrammarName": "اسم القاعدة النحوية",
+    "practiceCorrectionReview": "مراجعة التصحيح",
+    "practiceGrammarTypeNothingNow": "لا يوجد شيء للتدرب عليه بهذه الطريقة الآن. استمر في الدردشة، أو حاول مرة أخرى غدًا."
 }

@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Klaim dina wéb",
     "freeProClaimed": "Anjeun gaduh Pro dugi ka {date}.",
     "alreadyHaveProUntil": "Anjeun parantos gaduh Pro dugi ka {date}. Kode ieu masih teu dianggo, janten anjeun tiasa masihkeun ka batur.",
-    "alreadyHavePro": "Anjeun parantos gaduh Pro. Kode ieu masih teu dianggo, janten anjeun tiasa masihkeun ka batur."
+    "alreadyHavePro": "Anjeun parantos gaduh Pro. Kode ieu masih teu dianggo, janten anjeun tiasa masihkeun ka batur.",
+    "practiceGrammarName": "Ngaran tatabasa",
+    "practiceCorrectionReview": "Tilik koreksi",
+    "practiceGrammarTypeNothingNow": "Henteu aya nu tiasa dilatih ku cara ieu ayeuna. Teraskeun ngobrol, atanapi cobian deui énjing."
 }

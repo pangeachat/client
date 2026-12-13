@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Maua i luga o le upega tafaʻilagi",
     "freeProClaimed": "Ua ia te oe le Pro seʻia oʻo i le {date}.",
     "alreadyHaveProUntil": "Ua uma ona ia te oe le Pro seʻia oʻo i le {date}. O lenei code e leʻi faʻaaogaina, o lea e mafai ona e tuʻuina atu i se isi.",
-    "alreadyHavePro": "Ua uma ona ia te oe le Pro. O lenei code e leʻi faʻaaogaina, o lea e mafai ona e tuʻuina atu i se isi."
+    "alreadyHavePro": "Ua uma ona ia te oe le Pro. O lenei code e leʻi faʻaaogaina, o lea e mafai ona e tuʻuina atu i se isi.",
+    "practiceGrammarName": "Igoa o le kalama",
+    "practiceCorrectionReview": "Iloiloga o le faasaʻoga",
+    "practiceGrammarTypeNothingNow": "Leai se mea e faataʻitaʻi ai i le taimi nei. Ia faʻaauau le talatalanoa, pe toe taumafai taeao."
 }

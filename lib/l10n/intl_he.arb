@@ -10922,5 +10922,8 @@
     "claimFreeProOnWeb": "קבל דרך האתר",
     "freeProClaimed": "יש לך Pro עד {date}.",
     "alreadyHaveProUntil": "כבר יש לך Pro עד {date}. הקוד הזה עדיין לא נוצל, אז אתה יכול להעביר אותו הלאה.",
-    "alreadyHavePro": "כבר יש לך Pro. הקוד הזה עדיין לא נוצל, אז אתה יכול להעביר אותו הלאה."
+    "alreadyHavePro": "כבר יש לך Pro. הקוד הזה עדיין לא נוצל, אז אתה יכול להעביר אותו הלאה.",
+    "practiceGrammarName": "שם דקדוקי",
+    "practiceCorrectionReview": "סקירת תיקונים",
+    "practiceGrammarTypeNothingNow": "אין כרגע מה לתרגל בדרך זו. המשך לשוחח, או נסה שוב מחר."
 }

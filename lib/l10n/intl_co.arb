@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Riclamà nant'à u web",
     "freeProClaimed": "Avete Pro finu à u {date}.",
     "alreadyHaveProUntil": "Avete digià Pro finu à u {date}. Stu codice hè sempre inutilizatu, cusì pudete passallu.",
-    "alreadyHavePro": "Avete digià Pro. Stu codice hè sempre inutilizatu, cusì pudete passallu."
+    "alreadyHavePro": "Avete digià Pro. Stu codice hè sempre inutilizatu, cusì pudete passallu.",
+    "practiceGrammarName": "Nome di a grammatica",
+    "practiceCorrectionReview": "Revisione di a currezzione",
+    "practiceGrammarTypeNothingNow": "Nunda da praticà cusì per avà. Cuntinuvate à chjachjarà, o riprovate dumane."
 }

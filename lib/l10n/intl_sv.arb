@@ -10526,5 +10526,8 @@
     "claimFreeProOnWeb": "Hämta på webben",
     "freeProClaimed": "Du har Pro till {date}.",
     "alreadyHaveProUntil": "Du har redan Pro till {date}. Denna kod är fortfarande oanvänd, så du kan ge den vidare.",
-    "alreadyHavePro": "Du har redan Pro. Denna kod är fortfarande oanvänd, så du kan ge den vidare."
+    "alreadyHavePro": "Du har redan Pro. Denna kod är fortfarande oanvänd, så du kan ge den vidare.",
+    "practiceGrammarName": "Grammatiknamn",
+    "practiceCorrectionReview": "Granskning av korrigeringar",
+    "practiceGrammarTypeNothingNow": "Inget att öva på just nu. Fortsätt chatta, eller försök igen imorgon."
 }

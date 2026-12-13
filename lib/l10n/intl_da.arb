@@ -10928,5 +10928,8 @@
     "claimFreeProOnWeb": "Gør krav på nettet",
     "freeProClaimed": "Du har Pro indtil {date}.",
     "alreadyHaveProUntil": "Du har allerede Pro indtil {date}. Denne kode er stadig ubrugt, så du kan give den videre.",
-    "alreadyHavePro": "Du har allerede Pro. Denne kode er stadig ubrugt, så du kan give den videre."
+    "alreadyHavePro": "Du har allerede Pro. Denne kode er stadig ubrugt, så du kan give den videre.",
+    "practiceGrammarName": "Grammatiknavn",
+    "practiceCorrectionReview": "Gennemgang af rettelse",
+    "practiceGrammarTypeNothingNow": "Intet at øve på denne måde lige nu. Fortsæt med at chatte, eller prøv igen i morgen."
 }

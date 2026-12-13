@@ -7,6 +7,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/construct_analytics_details/learning_skills_enum.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_skills_store.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_start_page.dart';
+import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
 
 /// The start page every fresh practice session opens on
 /// (practice-exercises.instructions.md, "Start page").
@@ -143,11 +144,105 @@ void main() {
     expect(changes, isEmpty);
   });
 
-  testWidgets('grammar shows its count and no chips', (tester) async {
-    await pump(tester, type: ConstructTypeEnum.morph);
+  group('grammar', () {
+    late List<Set<PracticeExerciseTypeEnum>> grammarChanges;
 
-    expect(find.text('grammar points to practice'), findsOneWidget);
-    expect(find.byType(PracticeSkillTile), findsNothing);
-    expect(find.text('Start'), findsOneWidget);
+    Future<void> pumpGrammar(
+      WidgetTester tester, {
+      Set<PracticeExerciseTypeEnum> types = PracticeSkillsStore.grammarTypes,
+      Set<PracticeExerciseTypeEnum> available =
+          PracticeSkillsStore.grammarTypes,
+      bool offline = false,
+    }) async {
+      grammarChanges = [];
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: Scaffold(
+            body: PracticeStartPage(
+              type: ConstructTypeEnum.morph,
+              count: 8,
+              emojiWords: const [],
+              offline: offline,
+              skills: const {},
+              availableSkills: const {},
+              onSkillsChanged: changes.add,
+              grammarTypes: types,
+              availableGrammarTypes: available,
+              onGrammarTypesChanged: grammarChanges.add,
+              onStart: () => starts++,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('shows its count and its two tiles, both on', (tester) async {
+      await pumpGrammar(tester);
+
+      expect(find.text('grammar points to practice'), findsOneWidget);
+      for (final label in ['Grammar name', 'Correction review']) {
+        expect(tester.widget<PracticeSkillTile>(chip(label)).selected, isTrue);
+      }
+      expect(chip('Meaning'), findsNothing);
+      expect(find.text('Start'), findsOneWidget);
+    });
+
+    testWidgets('turning a tile off asks for the other', (tester) async {
+      await pumpGrammar(tester);
+
+      await tester.tap(chip('Grammar name'));
+      expect(grammarChanges, [
+        {PracticeExerciseTypeEnum.grammarError},
+      ]);
+    });
+
+    testWidgets('the last tile on stays on', (tester) async {
+      await pumpGrammar(tester, types: {PracticeExerciseTypeEnum.grammarError});
+
+      await tester.tap(chip('Correction review'));
+      expect(grammarChanges, isEmpty);
+    });
+
+    testWidgets('a type with nothing to practice is dimmed and says why', (
+      tester,
+    ) async {
+      await pumpGrammar(
+        tester,
+        types: {PracticeExerciseTypeEnum.grammarCategory},
+        available: {PracticeExerciseTypeEnum.grammarCategory},
+      );
+
+      expect(
+        tester.widget<PracticeSkillTile>(chip('Correction review')).onChanged,
+        isNull,
+      );
+      await tester.tap(chip('Correction review'));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(
+        find.text(
+          'Nothing to practice this way right now. Keep chatting, or try '
+          'again tomorrow.',
+        ),
+        findsOneWidget,
+      );
+      expect(grammarChanges, isEmpty);
+    });
+
+    testWidgets('offline, grammar names without saved labels need a '
+        'connection', (tester) async {
+      await pumpGrammar(
+        tester,
+        types: {PracticeExerciseTypeEnum.grammarError},
+        available: {PracticeExerciseTypeEnum.grammarError},
+        offline: true,
+      );
+
+      await tester.tap(chip('Grammar name'));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('Needs an internet connection.'), findsOneWidget);
+    });
   });
 }

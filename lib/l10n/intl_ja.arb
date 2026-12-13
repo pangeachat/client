@@ -10777,5 +10777,8 @@
     "claimFreeProOnWeb": "ウェブで利用する",
     "freeProClaimed": "{date}までProをご利用いただけます。",
     "alreadyHaveProUntil": "{date}までProをご利用中です。このコードはまだ未使用なので、他の方に譲ることができます。",
-    "alreadyHavePro": "Proをご利用中です。このコードはまだ未使用なので、他の方に譲ることができます。"
+    "alreadyHavePro": "Proをご利用中です。このコードはまだ未使用なので、他の方に譲ることができます。",
+    "practiceGrammarName": "文法名",
+    "practiceCorrectionReview": "添削レビュー",
+    "practiceGrammarTypeNothingNow": "現在、この方法で練習できるものはありません。チャットを続けるか、明日もう一度お試しください。"
 }

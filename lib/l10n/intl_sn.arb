@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Tora pawebhu",
     "freeProClaimed": "Une Pro kusvika {date}.",
     "alreadyHaveProUntil": "Watova nePro kusvika {date}. Kodhi iyi haisati yashandiswa, saka unogona kuipa mumwe munhu.",
-    "alreadyHavePro": "Watova nePro. Kodhi iyi haisati yashandiswa, saka unogona kuipa mumwe munhu."
+    "alreadyHavePro": "Watova nePro. Kodhi iyi haisati yashandiswa, saka unogona kuipa mumwe munhu.",
+    "practiceGrammarName": "Zita regirama",
+    "practiceCorrectionReview": "Ongororo yekugadzirisa",
+    "practiceGrammarTypeNothingNow": "Hapana chekudzidzira nenzira iyi parizvino. Ramba uchitaura, kana edza zvakare mangwana."
 }

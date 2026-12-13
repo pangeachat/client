@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Hawlio ar y we",
     "freeProClaimed": "Mae gennych Pro tan {date}.",
     "alreadyHaveProUntil": "Mae gennych chi Pro eisoes tan {date}. Mae'r cod hwn heb ei ddefnyddio o hyd, felly gallwch ei drosglwyddo.",
-    "alreadyHavePro": "Mae gennych chi Pro eisoes. Mae'r cod hwn heb ei ddefnyddio o hyd, felly gallwch ei drosglwyddo."
+    "alreadyHavePro": "Mae gennych chi Pro eisoes. Mae'r cod hwn heb ei ddefnyddio o hyd, felly gallwch ei drosglwyddo.",
+    "practiceGrammarName": "Enw gramadeg",
+    "practiceCorrectionReview": "Adolygiad cywiriadau",
+    "practiceGrammarTypeNothingNow": "Dim byd i'w ymarfer fel hyn ar hyn o bryd. Daliwch i sgwrsio, neu rhowch gynnig arall yfory."
 }

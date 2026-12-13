@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Karɓa a yanar gizo",
     "freeProClaimed": "Kana da Pro har zuwa {date}.",
     "alreadyHaveProUntil": "Kana da Pro har zuwa {date}. Wannan lambar har yanzu ba a yi amfani da ita ba, don haka za ka iya ba da ita.",
-    "alreadyHavePro": "Kana da Pro. Wannan lambar har yanzu ba a yi amfani da ita ba, don haka za ka iya ba da ita."
+    "alreadyHavePro": "Kana da Pro. Wannan lambar har yanzu ba a yi amfani da ita ba, don haka za ka iya ba da ita.",
+    "practiceGrammarName": "Sunan nahawu",
+    "practiceCorrectionReview": "Bita gyara",
+    "practiceGrammarTypeNothingNow": "Babu abin da za a yi a yanzu. Ci gaba da hira, ko gwada gobe."
 }

@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Angataho amin'ny tranonkala",
     "freeProClaimed": "Manana Pro ianao hatramin'ny {date}.",
     "alreadyHaveProUntil": "Efa manana Pro ianao hatramin'ny {date}. Mbola tsy nampiasaina ity kaody ity, ka azonao omena olon-kafa.",
-    "alreadyHavePro": "Efa manana Pro ianao. Mbola tsy nampiasaina ity kaody ity, ka azonao omena olon-kafa."
+    "alreadyHavePro": "Efa manana Pro ianao. Mbola tsy nampiasaina ity kaody ity, ka azonao omena olon-kafa.",
+    "practiceGrammarName": "Anaran'ny fitsipiky ny fitsipiteny",
+    "practiceCorrectionReview": "Famerenana fanitsiana",
+    "practiceGrammarTypeNothingNow": "Tsy misy azo ampiharina amin'izao fotoana izao. Tohizo ny resaka, na andramo indray rahampitso."
 }

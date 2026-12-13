@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "In interreti vindica",
     "freeProClaimed": "Pro habes usque ad {date}.",
     "alreadyHaveProUntil": "Iam Pro habes usque ad {date}. Hic codex adhuc intactus est, ut eum transmittas.",
-    "alreadyHavePro": "Iam Pro habes. Hic codex adhuc intactus est, ut eum transmittas."
+    "alreadyHavePro": "Iam Pro habes. Hic codex adhuc intactus est, ut eum transmittas.",
+    "practiceGrammarName": "Nomen grammaticae",
+    "practiceCorrectionReview": "Recognitio correctionis",
+    "practiceGrammarTypeNothingNow": "Nihil est quod hoc modo nunc exerceas. Perge fabulari, aut cras iterum conare."
 }

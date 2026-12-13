@@ -10014,5 +10014,8 @@
     "claimFreeProOnWeb": "Saņemt tīmeklī",
     "freeProClaimed": "Jums ir Pro līdz {date}.",
     "alreadyHaveProUntil": "Jums jau ir Pro līdz {date}. Šis kods joprojām nav izmantots, tāpēc varat to nodot tālāk.",
-    "alreadyHavePro": "Jums jau ir Pro. Šis kods joprojām nav izmantots, tāpēc varat to nodot tālāk."
+    "alreadyHavePro": "Jums jau ir Pro. Šis kods joprojām nav izmantots, tāpēc varat to nodot tālāk.",
+    "practiceGrammarName": "Gramatikas nosaukums",
+    "practiceCorrectionReview": "Korekciju pārskats",
+    "practiceGrammarTypeNothingNow": "Šobrīd nav ko praktizēt. Turpiniet tērzēt vai mēģiniet vēlreiz rīt."
 }

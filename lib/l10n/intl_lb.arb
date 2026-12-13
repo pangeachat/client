@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Um Web ufroen",
     "freeProClaimed": "Dir hutt Pro bis de(n) {date}.",
     "alreadyHaveProUntil": "Dir hutt scho Pro bis de(n) {date}. Dëse Code ass nach net benotzt, Dir kënnt en also weiderginn.",
-    "alreadyHavePro": "Dir hutt scho Pro. Dëse Code ass nach net benotzt, Dir kënnt en also weiderginn."
+    "alreadyHavePro": "Dir hutt scho Pro. Dëse Code ass nach net benotzt, Dir kënnt en also weiderginn.",
+    "practiceGrammarName": "Grammatik Numm",
+    "practiceCorrectionReview": "Korrektur Iwwerpréiwung",
+    "practiceGrammarTypeNothingNow": "De Moment gëtt et näischt esou ze üben. Schwätz weider, oder probéier muer nach eng Kéier."
 }

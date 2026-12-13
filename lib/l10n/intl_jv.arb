@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Klaim ing web",
     "freeProClaimed": "Sampeyan duwe Pro nganti {date}.",
     "alreadyHaveProUntil": "Sampeyan wis duwe Pro nganti {date}. Kode iki isih durung digunakake, dadi sampeyan bisa menehi marang wong liya.",
-    "alreadyHavePro": "Sampeyan wis duwe Pro. Kode iki isih durung digunakake, dadi sampeyan bisa menehi marang wong liya."
+    "alreadyHavePro": "Sampeyan wis duwe Pro. Kode iki isih durung digunakake, dadi sampeyan bisa menehi marang wong liya.",
+    "practiceGrammarName": "Jeneng tata basa",
+    "practiceCorrectionReview": "Tinjauan koreksi",
+    "practiceGrammarTypeNothingNow": "Ora ana sing bisa dilatih kanthi cara iki saiki. Terusake ngobrol, utawa coba maneh sesuk."
 }

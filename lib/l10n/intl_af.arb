@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Eis op die web op",
     "freeProClaimed": "Jy het Pro tot {date}.",
     "alreadyHaveProUntil": "Jy het reeds Pro tot {date}. Hierdie kode is nog ongebruik, so jy kan dit aangee.",
-    "alreadyHavePro": "Jy het reeds Pro. Hierdie kode is nog ongebruik, so jy kan dit aangee."
+    "alreadyHavePro": "Jy het reeds Pro. Hierdie kode is nog ongebruik, so jy kan dit aangee.",
+    "practiceGrammarName": "Grammatikanaam",
+    "practiceCorrectionReview": "Korreksie-oorsig",
+    "practiceGrammarTypeNothingNow": "Niks om nou op hierdie manier te oefen nie. Hou aan gesels, of probeer môre weer."
 }

@@ -227,6 +227,12 @@ class AnalyticsPracticeView extends StatelessWidget {
             skills: session.skills,
             availableSkills: session.availableSkills,
             onSkillsChanged: controller.setSkills,
+            grammarPoints: session.type == ConstructTypeEnum.morph
+                ? points
+                : const [],
+            grammarTypes: session.grammarTypes,
+            availableGrammarTypes: session.availableGrammarTypes,
+            onGrammarTypesChanged: controller.setGrammarTypes,
             onStart: controller.beginSession,
           );
         }

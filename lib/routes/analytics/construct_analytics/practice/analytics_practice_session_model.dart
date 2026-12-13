@@ -269,6 +269,18 @@ class AnalyticsPracticeSessionModel {
   /// A vocab session's words, in the order picked; empty for grammar.
   final List<PracticeWord> words;
 
+  /// The exercise types this grammar session practices, and those this
+  /// device had material for when it was picked, for the start page's
+  /// tiles; both empty for vocab.
+  final Set<PracticeExerciseTypeEnum> grammarTypes;
+  final Set<PracticeExerciseTypeEnum> availableGrammarTypes;
+
+  /// A grammar session's targets per exercise type, each picked once when
+  /// its start page opens; empty for vocab. The tiles only decide how the
+  /// session's exercises are shared among them.
+  final Map<PracticeExerciseTypeEnum, List<AnalyticsPracticeTarget>>
+  grammarPools;
+
   /// How many exercises the session plans to show, when fewer than
   /// [AnalyticsPracticeConstants.practiceGroupSize] because some of its words
   /// have no exercise among the start page's chips.
@@ -293,6 +305,9 @@ class AnalyticsPracticeSessionModel {
     this.skills = const {},
     this.availableSkills = const {},
     this.words = const [],
+    this.grammarTypes = const {},
+    this.availableGrammarTypes = const {},
+    this.grammarPools = const {},
     this.plannedSize,
     AnalyticsPracticeSessionState? state,
   }) : id = id ?? const Uuid().v4(),
@@ -385,6 +400,79 @@ class AnalyticsPracticeSessionModel {
       targets.add(word.targetFor(pick));
     }
     return targets;
+  }
+
+  /// A grammar session over [pools], one list of targets per exercise type.
+  /// It practices the [types] that have targets, or every type that has
+  /// some when none of [types] does, sharing its exercises evenly among them
+  /// (practice-exercises.instructions.md, "Start page").
+  factory AnalyticsPracticeSessionModel.grammar({
+    required Map<PracticeExerciseTypeEnum, List<AnalyticsPracticeTarget>> pools,
+    required Set<PracticeExerciseTypeEnum> types,
+    required String userL1,
+    required String userL2,
+    bool offline = false,
+  }) {
+    final available = {
+      for (final entry in pools.entries)
+        if (entry.value.isNotEmpty) entry.key,
+    };
+    var practiced = types.intersection(available);
+    if (practiced.isEmpty) practiced = available;
+    return AnalyticsPracticeSessionModel(
+      type: ConstructTypeEnum.morph,
+      practiceTargets: dealGrammar(
+        pools,
+        practiced,
+        total: AnalyticsPracticeConstants.targetsToGenerate,
+      ),
+      userL1: userL1,
+      userL2: userL2,
+      offline: offline,
+      grammarTypes: practiced,
+      availableGrammarTypes: available,
+      grammarPools: pools,
+    );
+  }
+
+  /// The same grammar targets shared for other start page tiles.
+  AnalyticsPracticeSessionModel withGrammarTypes(
+    Set<PracticeExerciseTypeEnum> types,
+  ) => AnalyticsPracticeSessionModel.grammar(
+    pools: grammarPools,
+    types: types,
+    userL1: userL1,
+    userL2: userL2,
+    offline: offline,
+  );
+
+  /// Corrections first on a tie: they are the learner's own mistakes.
+  static const List<PracticeExerciseTypeEnum> _grammarDealOrder = [
+    PracticeExerciseTypeEnum.grammarError,
+    PracticeExerciseTypeEnum.grammarCategory,
+  ];
+
+  /// The [types]' pools take turns, one target each, up to [total]; a pool
+  /// that runs out leaves its turns to the others, so the planned exercises
+  /// and the spares behind them are shared as evenly as the pools allow.
+  @visibleForTesting
+  static List<AnalyticsPracticeTarget> dealGrammar(
+    Map<PracticeExerciseTypeEnum, List<AnalyticsPracticeTarget>> pools,
+    Set<PracticeExerciseTypeEnum> types, {
+    required int total,
+  }) {
+    final dealt = <AnalyticsPracticeTarget>[];
+    final order = [
+      for (final type in _grammarDealOrder)
+        if (types.contains(type)) pools[type] ?? const [],
+    ];
+    for (var i = 0; dealt.length < total; i++) {
+      if (order.every((pool) => i >= pool.length)) break;
+      for (final pool in order) {
+        if (i < pool.length && dealt.length < total) dealt.add(pool[i]);
+      }
+    }
+    return dealt;
   }
 
   // Maximum activities to attempt (including skips)

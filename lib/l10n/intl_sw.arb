@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Dai kwenye wavuti",
     "freeProClaimed": "Una Pro hadi {date}.",
     "alreadyHaveProUntil": "Tayari una Pro hadi {date}. Msimbo huu bado haujatumika, kwa hivyo unaweza kuupitisha.",
-    "alreadyHavePro": "Tayari una Pro. Msimbo huu bado haujatumika, kwa hivyo unaweza kuupitisha."
+    "alreadyHavePro": "Tayari una Pro. Msimbo huu bado haujatumika, kwa hivyo unaweza kuupitisha.",
+    "practiceGrammarName": "Jina la sarufi",
+    "practiceCorrectionReview": "Pitia masahihisho",
+    "practiceGrammarTypeNothingNow": "Hakuna cha kufanya mazoezi kwa njia hii kwa sasa. Endelea kupiga gumzo, au jaribu tena kesho."
 }

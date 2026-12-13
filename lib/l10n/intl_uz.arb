@@ -10018,5 +10018,8 @@
     "claimFreeProOnWeb": "Veb-saytda oling",
     "freeProClaimed": "Sizda {date}gacha Pro bor.",
     "alreadyHaveProUntil": "Sizda {date}gacha Pro bor. Bu kod hali ishlatilmagan, shuning uchun uni boshqaga berishingiz mumkin.",
-    "alreadyHavePro": "Sizda allaqachon Pro bor. Bu kod hali ishlatilmagan, shuning uchun uni boshqaga berishingiz mumkin."
+    "alreadyHavePro": "Sizda allaqachon Pro bor. Bu kod hali ishlatilmagan, shuning uchun uni boshqaga berishingiz mumkin.",
+    "practiceGrammarName": "Grammatika nomi",
+    "practiceCorrectionReview": "Tuzatishni ko'rib chiqish",
+    "practiceGrammarTypeNothingNow": "Hozircha bu usulda mashq qilish uchun hech narsa yo'q. Suhbatni davom ettiring yoki ertaga qayta urinib ko'ring."
 }

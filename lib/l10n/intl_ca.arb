@@ -10141,5 +10141,8 @@
     "claimFreeProOnWeb": "Reclama a la web",
     "freeProClaimed": "Tens Pro fins al {date}.",
     "alreadyHaveProUntil": "Ja tens Pro fins al {date}. Aquest codi encara no s'ha utilitzat, així que el pots passar a algú altre.",
-    "alreadyHavePro": "Ja tens Pro. Aquest codi encara no s'ha utilitzat, així que el pots passar a algú altre."
+    "alreadyHavePro": "Ja tens Pro. Aquest codi encara no s'ha utilitzat, així que el pots passar a algú altre.",
+    "practiceGrammarName": "Nom de la gramàtica",
+    "practiceCorrectionReview": "Revisió de la correcció",
+    "practiceGrammarTypeNothingNow": "Res a practicar d'aquesta manera ara mateix. Continua xatejant o torna-ho a provar demà."
 }

@@ -10957,5 +10957,8 @@
     "claimFreeProOnWeb": "Preuzmite na vebu",
     "freeProClaimed": "Imate Pro do {date}.",
     "alreadyHaveProUntil": "Već imate Pro do {date}. Ovaj kod je i dalje neiskorišćen, tako da ga možete proslediti.",
-    "alreadyHavePro": "Već imate Pro. Ovaj kod je i dalje neiskorišćen, tako da ga možete proslediti."
+    "alreadyHavePro": "Već imate Pro. Ovaj kod je i dalje neiskorišćen, tako da ga možete proslediti.",
+    "practiceGrammarName": "Naziv gramatike",
+    "practiceCorrectionReview": "Pregled ispravki",
+    "practiceGrammarTypeNothingNow": "Trenutno nema ničega za vežbanje na ovaj način. Nastavite sa ćaskanjem ili pokušajte ponovo sutra."
 }

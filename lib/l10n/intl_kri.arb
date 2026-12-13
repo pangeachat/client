@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Klem na di wɛb",
     "freeProClaimed": "Yu gɛt Pró te {date}.",
     "alreadyHaveProUntil": "Yu dɔn gɛt Pró te {date}. Dis kód stil nɔ yuz, so yu go ebul gi ɔda pɔsin.",
-    "alreadyHavePro": "Yu dɔn gɛt Pró. Dis kód stil nɔ yuz, so yu go ebul gi ɔda pɔsin."
+    "alreadyHavePro": "Yu dɔn gɛt Pró. Dis kód stil nɔ yuz, so yu go ebul gi ɔda pɔsin.",
+    "practiceGrammarName": "Grama in nem",
+    "practiceCorrectionReview": "Korektin rivyu",
+    "practiceGrammarTypeNothingNow": "Natin nɔ de fɔ praktis naw. Kian chat, ɔ tray bak tumara."
 }

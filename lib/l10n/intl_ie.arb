@@ -10640,5 +10640,8 @@
     "claimFreeProOnWeb": "Éiligh ar an ngréasán",
     "freeProClaimed": "Tá Pro agat go dtí {date}.",
     "alreadyHaveProUntil": "Tá Pro agat cheana féin go dtí {date}. Níl an cód seo inúsáidte fós, mar sin is féidir leat é a chur ar aghaidh.",
-    "alreadyHavePro": "Tá Pro agat cheana féin. Níl an cód seo inúsáidte fós, mar sin is féidir leat é a chur ar aghaidh."
+    "alreadyHavePro": "Tá Pro agat cheana féin. Níl an cód seo inúsáidte fós, mar sin is féidir leat é a chur ar aghaidh.",
+    "practiceGrammarName": "Ainm na gramadaí",
+    "practiceCorrectionReview": "Athbhreithniú ceartúcháin",
+    "practiceGrammarTypeNothingNow": "Níl aon rud le cleachtadh mar seo faoi láthair. Lean ort ag comhrá, nó bain triail eile as amárach."
 }

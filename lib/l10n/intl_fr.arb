@@ -10366,5 +10366,8 @@
     "claimFreeProOnWeb": "Obtenir sur le web",
     "freeProClaimed": "Vous avez Pro jusqu'au {date}.",
     "alreadyHaveProUntil": "Vous avez déjà Pro jusqu'au {date}. Ce code est toujours inutilisé, vous pouvez donc le transmettre.",
-    "alreadyHavePro": "Vous avez déjà Pro. Ce code est toujours inutilisé, vous pouvez donc le transmettre."
+    "alreadyHavePro": "Vous avez déjà Pro. Ce code est toujours inutilisé, vous pouvez donc le transmettre.",
+    "practiceGrammarName": "Nom de la grammaire",
+    "practiceCorrectionReview": "Révision des corrections",
+    "practiceGrammarTypeNothingNow": "Rien à pratiquer de cette façon pour le moment. Continuez à discuter ou réessayez demain."
 }

@@ -10117,5 +10117,8 @@
     "claimFreeProOnWeb": "Igénylés a weben",
     "freeProClaimed": "Pro előfizetésed van {date} dátumig.",
     "alreadyHaveProUntil": "Már van Pro előfizetésed {date} dátumig. Ez a kód még fel nem használt, így továbbadhatod.",
-    "alreadyHavePro": "Már van Pro előfizetésed. Ez a kód még fel nem használt, így továbbadhatod."
+    "alreadyHavePro": "Már van Pro előfizetésed. Ez a kód még fel nem használt, így továbbadhatod.",
+    "practiceGrammarName": "Nyelvtani téma neve",
+    "practiceCorrectionReview": "Javítás áttekintése",
+    "practiceGrammarTypeNothingNow": "Jelenleg nincs mit gyakorolni ezen a módon. Folytasd a csevegést, vagy próbáld meg holnap."
 }

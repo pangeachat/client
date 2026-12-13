@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Tuntut di web",
     "freeProClaimed": "Anda mempunyai Pro sehingga {date}.",
     "alreadyHaveProUntil": "Anda sudah mempunyai Pro sehingga {date}. Kod ini masih belum digunakan, jadi anda boleh memberikannya kepada orang lain.",
-    "alreadyHavePro": "Anda sudah mempunyai Pro. Kod ini masih belum digunakan, jadi anda boleh memberikannya kepada orang lain."
+    "alreadyHavePro": "Anda sudah mempunyai Pro. Kod ini masih belum digunakan, jadi anda boleh memberikannya kepada orang lain.",
+    "practiceGrammarName": "Nama tatabahasa",
+    "practiceCorrectionReview": "Semakan pembetulan",
+    "practiceGrammarTypeNothingNow": "Tiada apa-apa untuk dilatih dengan cara ini sekarang. Teruskan berbual, atau cuba lagi esok."
 }

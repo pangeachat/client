@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Gba lori oju opo wẹẹbu",
     "freeProClaimed": "O ni Pro titi di {date}.",
     "alreadyHaveProUntil": "O ti ni Pro titi di {date}. Koodu yii ko tii lo, nitorina o le fi fun elomiran.",
-    "alreadyHavePro": "O ti ni Pro. Koodu yii ko tii lo, nitorina o le fi fun elomiran."
+    "alreadyHavePro": "O ti ni Pro. Koodu yii ko tii lo, nitorina o le fi fun elomiran.",
+    "practiceGrammarName": "Orúkọ gírámà",
+    "practiceCorrectionReview": "Àtúnyẹ̀wò àtúnṣe",
+    "practiceGrammarTypeNothingNow": "Kò sí ohun tí o lè ṣe nípa èyí báyìí. Máa bá ìjíròrò rẹ lọ, tàbí gbìyànjú lẹ́ẹ̀kan sí ní ọ̀la."
 }

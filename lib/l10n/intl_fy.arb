@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Opeaskje op it web",
     "freeProClaimed": "Do hast Pro oant {date}.",
     "alreadyHaveProUntil": "Do hast al Pro oant {date}. Dizze koade is noch net brûkt, dus do kinst him trochjaan.",
-    "alreadyHavePro": "Do hast al Pro. Dizze koade is noch net brûkt, dus do kinst him trochjaan."
+    "alreadyHavePro": "Do hast al Pro. Dizze koade is noch net brûkt, dus do kinst him trochjaan.",
+    "practiceGrammarName": "Grammatika namme",
+    "practiceCorrectionReview": "Korreksje beoardieling",
+    "practiceGrammarTypeNothingNow": "Op dit stuit neat te oefenjen op dizze manier. Bliuw petearje, of besykje it moarn opnij."
 }

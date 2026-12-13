@@ -10502,5 +10502,8 @@
     "claimFreeProOnWeb": "Získat na webu",
     "freeProClaimed": "Máte Pro do {date}.",
     "alreadyHaveProUntil": "Pro už máte do {date}. Tento kód je stále nepoužitý, takže ho můžete předat dál.",
-    "alreadyHavePro": "Pro už máte. Tento kód je stále nepoužitý, takže ho můžete předat dál."
+    "alreadyHavePro": "Pro už máte. Tento kód je stále nepoužitý, takže ho můžete předat dál.",
+    "practiceGrammarName": "Název gramatiky",
+    "practiceCorrectionReview": "Kontrola opravy",
+    "practiceGrammarTypeNothingNow": "Momentálně nic k procvičování. Pokračujte v chatování, nebo to zkuste zítra znovu."
 }

@@ -10868,5 +10868,8 @@
     "claimFreeProOnWeb": "I-claim sa web",
     "freeProClaimed": "Mayroon kang Pro hanggang {date}.",
     "alreadyHaveProUntil": "Mayroon ka nang Pro hanggang {date}. Hindi pa nagagamit ang code na ito, kaya maaari mo itong ipasa.",
-    "alreadyHavePro": "Mayroon ka nang Pro. Hindi pa nagagamit ang code na ito, kaya maaari mo itong ipasa."
+    "alreadyHavePro": "Mayroon ka nang Pro. Hindi pa nagagamit ang code na ito, kaya maaari mo itong ipasa.",
+    "practiceGrammarName": "Pangalan ng grammar",
+    "practiceCorrectionReview": "Pagsusuri ng pagwawasto",
+    "practiceGrammarTypeNothingNow": "Wala kang pwedeng i-practice sa ngayon. Magpatuloy sa pakikipag-chat, o subukan ulit bukas."
 }

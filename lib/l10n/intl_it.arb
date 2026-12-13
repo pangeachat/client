@@ -10087,5 +10087,8 @@
     "claimFreeProOnWeb": "Richiedi sul web",
     "freeProClaimed": "Hai Pro fino al {date}.",
     "alreadyHaveProUntil": "Hai già Pro fino al {date}. Questo codice non è ancora stato usato, quindi puoi passarlo ad altri.",
-    "alreadyHavePro": "Hai già Pro. Questo codice non è ancora stato usato, quindi puoi passarlo ad altri."
+    "alreadyHavePro": "Hai già Pro. Questo codice non è ancora stato usato, quindi puoi passarlo ad altri.",
+    "practiceGrammarName": "Nome grammatica",
+    "practiceCorrectionReview": "Revisione correzione",
+    "practiceGrammarTypeNothingNow": "Niente da praticare in questo modo al momento. Continua a chattare o riprova domani."
 }

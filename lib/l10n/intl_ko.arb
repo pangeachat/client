@@ -10207,5 +10207,8 @@
     "claimFreeProOnWeb": "웹에서 이용하기",
     "freeProClaimed": "{date}까지 Pro를 이용할 수 있습니다.",
     "alreadyHaveProUntil": "{date}까지 이미 Pro를 이용하고 있습니다. 이 코드는 아직 사용되지 않았으므로 다른 사람에게 전달할 수 있습니다.",
-    "alreadyHavePro": "이미 Pro를 이용하고 있습니다. 이 코드는 아직 사용되지 않았으므로 다른 사람에게 전달할 수 있습니다."
+    "alreadyHavePro": "이미 Pro를 이용하고 있습니다. 이 코드는 아직 사용되지 않았으므로 다른 사람에게 전달할 수 있습니다.",
+    "practiceGrammarName": "문법 이름",
+    "practiceCorrectionReview": "첨삭 복습",
+    "practiceGrammarTypeNothingNow": "지금은 연습할 내용이 없습니다. 계속 채팅하거나 내일 다시 시도해 보세요."
 }

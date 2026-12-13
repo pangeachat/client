@@ -10944,5 +10944,8 @@
     "claimFreeProOnWeb": "Reclama in le web",
     "freeProClaimed": "Tu ha Pro usque a {date}.",
     "alreadyHaveProUntil": "Tu ha ja Pro usque a {date}. Iste codice es ancora non usate, dunque tu pote passar lo.",
-    "alreadyHavePro": "Tu ha ja Pro. Iste codice es ancora non usate, dunque tu pote passar lo."
+    "alreadyHavePro": "Tu ha ja Pro. Iste codice es ancora non usate, dunque tu pote passar lo.",
+    "practiceGrammarName": "Nom del grammatica",
+    "practiceCorrectionReview": "Revision de correction",
+    "practiceGrammarTypeNothingNow": "Nihil a practicar de iste maniera nunc. Continua a chatear, o reprova deman."
 }

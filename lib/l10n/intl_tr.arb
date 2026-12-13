@@ -10312,5 +10312,8 @@
     "claimFreeProOnWeb": "Web'den al",
     "freeProClaimed": "{date} tarihine kadar Pro'nuz var.",
     "alreadyHaveProUntil": "{date} tarihine kadar zaten Pro'nuz var. Bu kod hala kullanılmadı, bu yüzden başkasına verebilirsiniz.",
-    "alreadyHavePro": "Zaten Pro'nuz var. Bu kod hala kullanılmadı, bu yüzden başkasına verebilirsiniz."
+    "alreadyHavePro": "Zaten Pro'nuz var. Bu kod hala kullanılmadı, bu yüzden başkasına verebilirsiniz.",
+    "practiceGrammarName": "Dilbilgisi adı",
+    "practiceCorrectionReview": "Düzeltme incelemesi",
+    "practiceGrammarTypeNothingNow": "Şu an bu şekilde pratik yapılacak bir şey yok. Sohbet etmeye devam edin veya yarın tekrar deneyin."
 }

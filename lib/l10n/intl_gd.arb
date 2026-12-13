@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Tagair air an lìon",
     "freeProClaimed": "Tha Pro agad gu {date}.",
     "alreadyHaveProUntil": "Tha Pro agad mu thràth gu {date}. Tha an còd seo fhathast gun chleachdadh, mar sin faodaidh tu a thoirt do chàch.",
-    "alreadyHavePro": "Tha Pro agad mu thràth. Tha an còd seo fhathast gun chleachdadh, mar sin faodaidh tu a thoirt do chàch."
+    "alreadyHavePro": "Tha Pro agad mu thràth. Tha an còd seo fhathast gun chleachdadh, mar sin faodaidh tu a thoirt do chàch.",
+    "practiceGrammarName": "Ainm gràmair",
+    "practiceCorrectionReview": "Ath-sgrùdadh ceartachaidh",
+    "practiceGrammarTypeNothingNow": "Chan eil dad ri chleachdadh san dòigh seo an-dràsta. Cùm a’ cabadaich, no feuch a-rithist a-màireach."
 }

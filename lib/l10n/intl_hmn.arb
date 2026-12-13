@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Thov hauv web",
     "freeProClaimed": "Koj muaj Pro txog rau {date}.",
     "alreadyHaveProUntil": "Koj twb muaj Pro txog rau {date} lawm. Tus lej no tseem tsis tau siv, yog li koj tuaj yeem muab rau lwm tus.",
-    "alreadyHavePro": "Koj twb muaj Pro lawm. Tus lej no tseem tsis tau siv, yog li koj tuaj yeem muab rau lwm tus."
+    "alreadyHavePro": "Koj twb muaj Pro lawm. Tus lej no tseem tsis tau siv, yog li koj tuaj yeem muab rau lwm tus.",
+    "practiceGrammarName": "Lub npe qauv lus",
+    "practiceCorrectionReview": "Rov saib qhov kho",
+    "practiceGrammarTypeNothingNow": "Tsis muaj dab tsi xyaum li no tam sim no. Sib tham ntxiv, lossis sim dua tag kis."
 }

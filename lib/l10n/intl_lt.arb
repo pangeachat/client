@@ -10789,5 +10789,8 @@
     "claimFreeProOnWeb": "Gauti internetu",
     "freeProClaimed": "Turite „Pro“ iki {date}.",
     "alreadyHaveProUntil": "Jūs jau turite „Pro“ iki {date}. Šis kodas dar nepanaudotas, todėl galite jį perduoti.",
-    "alreadyHavePro": "Jūs jau turite „Pro“. Šis kodas dar nepanaudotas, todėl galite jį perduoti."
+    "alreadyHavePro": "Jūs jau turite „Pro“. Šis kodas dar nepanaudotas, todėl galite jį perduoti.",
+    "practiceGrammarName": "Gramatikos pavadinimas",
+    "practiceCorrectionReview": "Klaidų peržiūra",
+    "practiceGrammarTypeNothingNow": "Šiuo metu nėra ką praktikuoti. Tęskite pokalbį arba bandykite dar kartą rytoj."
 }

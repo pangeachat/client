@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Angkona sa web",
     "freeProClaimed": "Ikaw adunay Pro hangtod {date}.",
     "alreadyHaveProUntil": "Ikaw aduna nay Pro hangtod {date}. Kini nga code wala pa magamit, busa mahimo nimo kining ipasa.",
-    "alreadyHavePro": "Ikaw aduna nay Pro. Kini nga code wala pa magamit, busa mahimo nimo kining ipasa."
+    "alreadyHavePro": "Ikaw aduna nay Pro. Kini nga code wala pa magamit, busa mahimo nimo kining ipasa.",
+    "practiceGrammarName": "Ngalan sa gramatika",
+    "practiceCorrectionReview": "Pagribyu sa koreksyon",
+    "practiceGrammarTypeNothingNow": "Wala'y mahimo nga praktison karon. Padayon sa pag-chat, o sulayi pag-usab ugma."
 }

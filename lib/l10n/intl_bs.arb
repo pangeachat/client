@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Preuzmite na webu",
     "freeProClaimed": "Imate Pro do {date}.",
     "alreadyHaveProUntil": "Već imate Pro do {date}. Ovaj kod je još uvijek neiskorišten, tako da ga možete proslijediti.",
-    "alreadyHavePro": "Već imate Pro. Ovaj kod je još uvijek neiskorišten, tako da ga možete proslijediti."
+    "alreadyHavePro": "Već imate Pro. Ovaj kod je još uvijek neiskorišten, tako da ga možete proslijediti.",
+    "practiceGrammarName": "Naziv gramatike",
+    "practiceCorrectionReview": "Pregled ispravki",
+    "practiceGrammarTypeNothingNow": "Trenutno nema ništa za vježbanje na ovaj način. Nastavite razgovarati ili pokušajte ponovo sutra."
 }

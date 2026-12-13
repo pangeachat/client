@@ -10099,5 +10099,8 @@
     "claimFreeProOnWeb": "Odbierz w przeglądarce",
     "freeProClaimed": "Masz Pro do {date}.",
     "alreadyHaveProUntil": "Masz już Pro do {date}. Ten kod jest nadal niewykorzystany, więc możesz go przekazać dalej.",
-    "alreadyHavePro": "Masz już Pro. Ten kod jest nadal niewykorzystany, więc możesz go przekazać dalej."
+    "alreadyHavePro": "Masz już Pro. Ten kod jest nadal niewykorzystany, więc możesz go przekazać dalej.",
+    "practiceGrammarName": "Nazwa gramatyki",
+    "practiceCorrectionReview": "Przegląd poprawek",
+    "practiceGrammarTypeNothingNow": "Na razie nie ma nic do ćwiczenia w ten sposób. Kontynuuj czatowanie lub spróbuj ponownie jutro."
 }

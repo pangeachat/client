@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Reklame sou entènèt la",
     "freeProClaimed": "Ou gen Pro jiska {date}.",
     "alreadyHaveProUntil": "Ou deja gen Pro jiska {date}. Kòd sa a poko itilize, kidonk ou ka bay li.",
-    "alreadyHavePro": "Ou deja gen Pro. Kòd sa a poko itilize, kidonk ou ka bay li."
+    "alreadyHavePro": "Ou deja gen Pro. Kòd sa a poko itilize, kidonk ou ka bay li.",
+    "practiceGrammarName": "Non gramè",
+    "practiceCorrectionReview": "Revizyon koreksyon",
+    "practiceGrammarTypeNothingNow": "Pa gen anyen pou pratike konsa kounye a. Kontinye chat, oswa eseye ankò demen."
 }

@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Kiʻi ma ka pūnaewele",
     "freeProClaimed": "Loaʻa iā ʻoe ka Pro a hiki i ka lā {date}.",
     "alreadyHaveProUntil": "Loaʻa iā ʻoe ka Pro a hiki i ka lā {date}. ʻAʻole i hoʻohana ʻia kēia code, no laila hiki iā ʻoe ke hāʻawi aku.",
-    "alreadyHavePro": "Loaʻa iā ʻoe ka Pro. ʻAʻole i hoʻohana ʻia kēia code, no laila hiki iā ʻoe ke hāʻawi aku."
+    "alreadyHavePro": "Loaʻa iā ʻoe ka Pro. ʻAʻole i hoʻohana ʻia kēia code, no laila hiki iā ʻoe ke hāʻawi aku.",
+    "practiceGrammarName": "Inoa haʻiʻōlelo",
+    "practiceCorrectionReview": "Nānā hoʻoponopono",
+    "practiceGrammarTypeNothingNow": "ʻAʻohe mea e hoʻomaʻamaʻa ma kēia ʻano i kēia manawa. E hoʻomau i ke kamaʻilio ʻana, a i ʻole e hoʻāʻo hou i ka lā ʻapōpō."
 }

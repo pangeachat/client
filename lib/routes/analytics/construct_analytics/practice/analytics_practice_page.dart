@@ -30,6 +30,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/end_pra
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_util.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_session_holder.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_skills_store.dart';
+import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_match.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_recorder.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/vocab_audio_practice_exercise_generator.dart';
@@ -312,6 +313,9 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
         skills: widget.type == ConstructTypeEnum.vocab
             ? await PracticeSkillsStore.load()
             : PracticeSkillsStore.vocabSkills,
+        grammarTypes: widget.type == ConstructTypeEnum.morph
+            ? await PracticeSkillsStore.loadGrammar()
+            : PracticeSkillsStore.grammarTypes,
       );
       if (!current) return;
       if (mounted) setState(() {});
@@ -364,6 +368,18 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
     _prefetchFirstExercise();
     if (mounted) setState(() {});
     await PracticeSkillsStore.save(skills);
+  }
+
+  /// The grammar start page's tiles: share the same targets for the new
+  /// choice, keep it on this device, and generate the new first exercise.
+  Future<void> setGrammarTypes(Set<PracticeExerciseTypeEnum> types) async {
+    PracticeSessionHolder.instance.markInteraction();
+    session.dealGrammarTypes(types);
+    data.clear();
+    progress.value = session.progress;
+    _prefetchFirstExercise();
+    if (mounted) setState(() {});
+    await PracticeSkillsStore.saveGrammar(types);
   }
 
   Future<void> _completeSession() async {

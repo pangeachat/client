@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Nweta na webụ",
     "freeProClaimed": "Ị nwere Pro ruo {date}.",
     "alreadyHaveProUntil": "Ị nweela Pro ruo {date}. Koodu a ka ejibeghị, yabụ ị nwere ike inyefe ya.",
-    "alreadyHavePro": "Ị nweela Pro. Koodu a ka ejibeghị, yabụ ị nwere ike inyefe ya."
+    "alreadyHavePro": "Ị nweela Pro. Koodu a ka ejibeghị, yabụ ị nwere ike inyefe ya.",
+    "practiceGrammarName": "Aha ụtọasụsụ",
+    "practiceCorrectionReview": "Nlele mmezi",
+    "practiceGrammarTypeNothingNow": "Ọ dịghị ihe ị ga-eme n'ụzọ a ugbu a. Gaa n'ihu na-akparịta ụka, ma ọ bụ gbalịa ọzọ echi."
 }

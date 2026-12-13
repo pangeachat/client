@@ -10014,5 +10014,8 @@
     "claimFreeProOnWeb": "Claimen op het web",
     "freeProClaimed": "Je hebt Pro tot {date}.",
     "alreadyHaveProUntil": "Je hebt al Pro tot {date}. Deze code is nog ongebruikt, dus je kunt hem doorgeven.",
-    "alreadyHavePro": "Je hebt al Pro. Deze code is nog ongebruikt, dus je kunt hem doorgeven."
+    "alreadyHavePro": "Je hebt al Pro. Deze code is nog ongebruikt, dus je kunt hem doorgeven.",
+    "practiceGrammarName": "Grammaticanaam",
+    "practiceCorrectionReview": "Correctiebeoordeling",
+    "practiceGrammarTypeNothingNow": "Niets om op deze manier te oefenen nu. Blijf chatten, of probeer het morgen opnieuw."
 }

@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Fáðu á vefnum",
     "freeProClaimed": "Þú ert með Pro til {date}.",
     "alreadyHaveProUntil": "Þú ert nú þegar með Pro til {date}. Þessi kóði er enn ónotaður, svo þú getur gefið hann áfram.",
-    "alreadyHavePro": "Þú ert nú þegar með Pro. Þessi kóði er enn ónotaður, svo þú getur gefið hann áfram."
+    "alreadyHavePro": "Þú ert nú þegar með Pro. Þessi kóði er enn ónotaður, svo þú getur gefið hann áfram.",
+    "practiceGrammarName": "Nafn málfræðiæfingar",
+    "practiceCorrectionReview": "Yfirlit yfir leiðréttingar",
+    "practiceGrammarTypeNothingNow": "Ekkert til að æfa á þennan hátt núna. Haltu áfram að spjalla, eða reyndu aftur á morgun."
 }

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:material_symbols_icons/symbols.dart';
+
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
@@ -8,10 +10,13 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/construct_analytics_details/learning_skills_enum.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_skills_store.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_start_emojis.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_start_grammar_icons.dart';
+import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
+import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_target.dart';
 
 /// What a fresh practice session shows before its clock starts: how many
-/// words or grammar points it practices, those words' emojis, the
-/// exercise-type chips for vocab, and one big Start. See
+/// words or grammar points it practices, those words' emojis or those grammar
+/// points' icons, the exercise-type tiles, and one big Start. See
 /// practice-exercises.instructions.md, "Start page".
 class PracticeStartPage extends StatelessWidget {
   final ConstructTypeEnum type;
@@ -29,6 +34,14 @@ class PracticeStartPage extends StatelessWidget {
   final Set<LearningSkillsEnum> skills;
   final Set<LearningSkillsEnum> availableSkills;
   final ValueChanged<Set<LearningSkillsEnum>> onSkillsChanged;
+
+  /// The grammar points whose icons the row shows; empty for vocab.
+  final List<PracticeTarget> grammarPoints;
+
+  /// The grammar exercise types on, and those the session has material for.
+  final Set<PracticeExerciseTypeEnum> grammarTypes;
+  final Set<PracticeExerciseTypeEnum> availableGrammarTypes;
+  final ValueChanged<Set<PracticeExerciseTypeEnum>>? onGrammarTypesChanged;
   final VoidCallback onStart;
 
   const PracticeStartPage({
@@ -40,16 +53,25 @@ class PracticeStartPage extends StatelessWidget {
     required this.skills,
     required this.availableSkills,
     required this.onSkillsChanged,
+    this.grammarPoints = const [],
+    this.grammarTypes = const {},
+    this.availableGrammarTypes = const {},
+    this.onGrammarTypesChanged,
     required this.onStart,
     super.key,
   });
 
   /// At least one type stays on.
-  void _toggle(LearningSkillsEnum skill, bool on) {
-    final next = {...skills};
-    on ? next.add(skill) : next.remove(skill);
+  static void _toggle<T>(
+    Set<T> current,
+    T type,
+    bool on,
+    ValueChanged<Set<T>>? onChanged,
+  ) {
+    final next = {...current};
+    on ? next.add(type) : next.remove(type);
     if (next.isEmpty) return;
-    onSkillsChanged(next);
+    onChanged?.call(next);
   }
 
   /// Why [skill] cannot be turned on, shown on its tile on hover and on tap
@@ -60,6 +82,81 @@ class PracticeStartPage extends StatelessWidget {
       : goalPractice
       ? l10n.practiceSkillMeaningOnly
       : l10n.practiceSkillPausedToday;
+
+  /// Why a grammar [type] cannot be turned on. Offline, grammar names need
+  /// grammar labels saved on this device; otherwise the session found
+  /// nothing of that type to practice, whether never met or practiced in the
+  /// last 24 hours.
+  String _grammarUnavailableReason(L10n l10n, PracticeExerciseTypeEnum type) =>
+      offline && type == PracticeExerciseTypeEnum.grammarCategory
+      ? l10n.practiceSkillNeedsConnection
+      : l10n.practiceGrammarTypeNothingNow;
+
+  static IconData _grammarIcon(PracticeExerciseTypeEnum type) =>
+      type == PracticeExerciseTypeEnum.grammarError
+      ? Symbols.spellcheck
+      : Symbols.category;
+
+  static String _grammarLabel(L10n l10n, PracticeExerciseTypeEnum type) =>
+      type == PracticeExerciseTypeEnum.grammarError
+      ? l10n.practiceCorrectionReview
+      : l10n.practiceGrammarName;
+
+  /// The session's exercise-type tiles, side by side.
+  Widget _typeTiles(BuildContext context, L10n l10n) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 16.0),
+    child: Semantics(
+      container: true,
+      label: l10n.practiceStartExerciseTypes,
+      child: Row(
+        spacing: 12.0,
+        children: type == ConstructTypeEnum.vocab
+            ? [
+                for (final skill in PracticeSkillsStore.vocabSkills)
+                  Expanded(
+                    child: PracticeSkillTile(
+                      icon: skill.icon,
+                      // Reading practice asks what a word means, so its
+                      // tile says Meaning (Will, 2026-12-13); the others
+                      // keep their skill names.
+                      label: skill == LearningSkillsEnum.reading
+                          ? l10n.meaning
+                          : skill.tooltip(context),
+                      selected: skills.contains(skill),
+                      onChanged: availableSkills.contains(skill)
+                          ? (on) => _toggle(skills, skill, on, onSkillsChanged)
+                          : null,
+                      unavailableReason: _unavailableReason(l10n),
+                    ),
+                  ),
+              ]
+            : [
+                for (final grammarType in PracticeSkillsStore.grammarTypes)
+                  Expanded(
+                    child: PracticeSkillTile(
+                      icon: _grammarIcon(grammarType),
+                      label: _grammarLabel(l10n, grammarType),
+                      selected: grammarTypes.contains(grammarType),
+                      onChanged:
+                          availableGrammarTypes.contains(grammarType) &&
+                              onGrammarTypesChanged != null
+                          ? (on) => _toggle(
+                              grammarTypes,
+                              grammarType,
+                              on,
+                              onGrammarTypesChanged,
+                            )
+                          : null,
+                      unavailableReason: _grammarUnavailableReason(
+                        l10n,
+                        grammarType,
+                      ),
+                    ),
+                  ),
+              ],
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -114,33 +211,11 @@ class PracticeStartPage extends StatelessWidget {
                             words: emojiWords,
                             offline: offline,
                           ),
+                        if (grammarPoints.isNotEmpty)
+                          PracticeStartGrammarIcons(points: grammarPoints),
                       ],
                     ),
-                    if (type == ConstructTypeEnum.vocab)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                        child: Semantics(
-                          container: true,
-                          label: l10n.practiceStartExerciseTypes,
-                          child: Row(
-                            spacing: 12.0,
-                            children: [
-                              for (final skill
-                                  in PracticeSkillsStore.vocabSkills)
-                                Expanded(
-                                  child: PracticeSkillTile(
-                                    skill: skill,
-                                    selected: skills.contains(skill),
-                                    onChanged: availableSkills.contains(skill)
-                                        ? (on) => _toggle(skill, on)
-                                        : null,
-                                    unavailableReason: _unavailableReason(l10n),
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ),
-                      ),
+                    _typeTiles(context, l10n),
                   ],
                 ),
               ),
@@ -179,7 +254,8 @@ class PracticeStartPage extends StatelessWidget {
 /// it, a hairline edge, and success green when on (Will, 2026-12-13). A type the session has no words for is dimmed and cannot be turned
 /// on (practice-exercises.instructions.md, "Start page").
 class PracticeSkillTile extends StatelessWidget {
-  final LearningSkillsEnum skill;
+  final IconData icon;
+  final String label;
   final bool selected;
 
   /// Null when the type cannot be changed.
@@ -189,18 +265,13 @@ class PracticeSkillTile extends StatelessWidget {
   final String unavailableReason;
 
   const PracticeSkillTile({
-    required this.skill,
+    required this.icon,
+    required this.label,
     required this.selected,
     required this.onChanged,
     required this.unavailableReason,
     super.key,
   });
-
-  /// The type's name here. Reading practice asks what a word means, so its
-  /// tile says Meaning (Will, 2026-12-13); the others keep their skill names.
-  String _label(BuildContext context) => skill == LearningSkillsEnum.reading
-      ? L10n.of(context).meaning
-      : skill.tooltip(context);
 
   @override
   Widget build(BuildContext context) {
@@ -213,7 +284,7 @@ class PracticeSkillTile extends StatelessWidget {
     final tile = Semantics(
       checked: on,
       enabled: enabled,
-      label: _label(context),
+      label: label,
       hint: enabled ? null : unavailableReason,
       // The children's own tap is excluded with them, so the toggle is
       // given here for screen readers.
@@ -245,13 +316,9 @@ class PracticeSkillTile extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       spacing: 8.0,
                       children: [
-                        Icon(
-                          skill.icon,
-                          size: 32.0,
-                          color: scheme.onSurfaceVariant,
-                        ),
+                        Icon(icon, size: 32.0, color: scheme.onSurfaceVariant),
                         Text(
-                          _label(context),
+                          label,
                           textAlign: TextAlign.center,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,

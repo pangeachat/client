@@ -10001,5 +10001,8 @@
     "claimFreeProOnWeb": "Im Web einlösen",
     "freeProClaimed": "Du hast Pro bis zum {date}.",
     "alreadyHaveProUntil": "Du hast bereits Pro bis zum {date}. Dieser Code ist noch unbenutzt, du kannst ihn also weitergeben.",
-    "alreadyHavePro": "Du hast bereits Pro. Dieser Code ist noch unbenutzt, du kannst ihn also weitergeben."
+    "alreadyHavePro": "Du hast bereits Pro. Dieser Code ist noch unbenutzt, du kannst ihn also weitergeben.",
+    "practiceGrammarName": "Grammatikname",
+    "practiceCorrectionReview": "Korrekturüberprüfung",
+    "practiceGrammarTypeNothingNow": "Im Moment gibt es nichts zu üben. Chatte weiter oder versuche es morgen noch einmal."
 }

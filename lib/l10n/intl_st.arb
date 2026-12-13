@@ -2640,5 +2640,8 @@
     "claimFreeProOnWeb": "Ipate webong",
     "freeProClaimed": "O na le Pro ho fihlela ka la {date}.",
     "alreadyHaveProUntil": "O se o ntse o na le Pro ho fihlela ka la {date}. Khoutu ena e ntse e sa sebelisoe, kahoo o ka e fetisetsa ho e mong.",
-    "alreadyHavePro": "O se o ntse o na le Pro. Khoutu ena e ntse e sa sebelisoe, kahoo o ka e fetisetsa ho e mong."
+    "alreadyHavePro": "O se o ntse o na le Pro. Khoutu ena e ntse e sa sebelisoe, kahoo o ka e fetisetsa ho e mong.",
+    "practiceGrammarName": "Lebitso la sebōpeho-puo",
+    "practiceCorrectionReview": "Tlhahlobo ea tokiso",
+    "practiceGrammarTypeNothingNow": "Ha ho letho leo u ka le itlhakisetsang ka tsela ena hajoale. Tsoela pele ho qoqa, kapa leka hape hosane."
 }
