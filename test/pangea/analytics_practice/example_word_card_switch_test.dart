@@ -15,6 +15,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/analyti
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_words.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dart';
+import 'package:fluffychat/routes/chat/toolbar/word_card/word_zoom_widget.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../get_test_client.dart';
 import '../word_card_test_matrix.dart';
@@ -125,6 +126,70 @@ void main() {
     expect(cardIsOpen(11), isFalse, reason: 'a tap away still dismisses');
 
     // Let the card repos' storage timer fire before the test ends.
+    await tester.pump(const Duration(seconds: 1));
+  });
+
+  Future<void> pumpWords(
+    WidgetTester tester,
+    ExampleMessageInfo words, {
+    bool concealTarget = false,
+  }) async {
+    await tester.pumpWidget(
+      WordCardTestMatrix(
+        clients: [client],
+        store: store,
+        child: MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: Scaffold(
+            body: Align(
+              alignment: Alignment.bottomCenter,
+              child: ExampleMessageWords(
+                info: words,
+                langCode: 'es',
+                wordHelp: true,
+                concealTarget: concealTarget,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('a second copy of the practised word keeps the answer hidden', (
+    tester,
+  ) async {
+    final twice = ExampleMessageInfo(
+      exampleMessage: const [TextSpan(text: 'gato come gato')],
+      tokens: [_token('gato', 0), _token('come', 5), _token('gato', 10)],
+      targetOffset: 0,
+    );
+    await pumpWords(tester, twice, concealTarget: true);
+
+    await tester.tapAt(
+      tester.getCenter(find.text('gato', findRichText: true).last),
+    );
+    await tester.pump();
+    await tester.pump();
+    final card = tester.widget<WordZoomWidget>(find.byType(WordZoomWidget));
+    expect(card.concealAnswer, isTrue);
+
+    await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('a word opens its card from the keyboard', (tester) async {
+    await pumpWords(tester, info);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pump();
+    await tester.pump();
+    expect(cardIsOpen(0), isTrue, reason: 'Tab reaches the first word');
+
     await tester.pump(const Duration(seconds: 1));
   });
 }

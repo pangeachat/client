@@ -84,7 +84,7 @@ void main() {
     // the full stop is no word and stays text.
     expect(spans.whereType<WidgetSpan>(), hasLength(4));
     expect(_plain(spans), '… [word] [word] [word] [word].');
-    expect(find.byType(GestureDetector), findsNWidgets(4));
+    expect(find.byType(InkWell), findsNWidgets(4));
     final target = tester.widget<RichText>(
       find.text('gato', findRichText: true),
     );

@@ -96,6 +96,12 @@ class ExampleMessageWords extends StatelessWidget {
           : words.contains(token.text.content.toLowerCase());
     }
 
+    // Every copy of the target's word is concealed, not only the one at the
+    // target's position, so a second copy cannot show the answer.
+    final targetConstruct = info.tokens
+        .where((t) => t.text.offset == info.targetOffset)
+        .map((t) => t.vocabConstructID)
+        .firstOrNull;
     final run = <ExampleWord>[
       for (final token in info.tokens)
         if (token.lemma.saveVocab &&
@@ -105,7 +111,11 @@ class ExampleMessageWords extends StatelessWidget {
             overlayId:
                 'practice-example-word-${identityHashCode(info)}-${token.text.offset}',
             isTarget: highlighted(token),
-            conceal: concealTarget && token.text.offset == info.targetOffset,
+            conceal:
+                concealTarget &&
+                (token.text.offset == info.targetOffset ||
+                    (targetConstruct != null &&
+                        token.vocabConstructID == targetConstruct)),
           ),
     ];
     var runIndex = 0;
@@ -227,11 +237,18 @@ InlineSpan exampleWordSpan({
       child: CompositedTransformTarget(
         link: linkAndKey.link,
         child: HoverBuilder(
-          builder: (_, hovered) => MouseRegion(
-            cursor: SystemMouseCursors.click,
-            child: GestureDetector(
+          // An InkWell, not a bare gesture, so the word takes keyboard focus,
+          // shows it, and opens on Enter or Space.
+          builder: (_, hovered) => Material(
+            type: MaterialType.transparency,
+            child: InkWell(
               key: linkAndKey.key,
-              behavior: HitTestBehavior.translucent,
+              mouseCursor: SystemMouseCursors.click,
+              borderRadius: BorderRadius.circular(6.0),
+              splashFactory: NoSplash.splashFactory,
+              hoverColor: Colors.transparent,
+              highlightColor: Colors.transparent,
+              focusColor: Theme.of(context).colorScheme.primary.withAlpha(60),
               onTap: () => _openWordCard(context, word, run, langCode),
               child: ValueListenableBuilder<String?>(
                 valueListenable: _openExampleWord,
