@@ -2062,7 +2062,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-11 16:28:56.711295",
+    "@@last_modified": "2026-12-13 10:51:14.973773",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10955,5 +10955,11 @@
     "accountPausedByPangea": "Sinuspinde ng Pangea ang iyong account. Para magtanong tungkol dito, magpadala ng mensahe sa suporta ng Pangea.",
     "accountPausedSendRetry": "Hindi maipadala. Subukang muli maya-maya.",
     "translationOffInMedium": "Naka-off ang pagsasalin sa {level}.",
-    "writingHelpOffInMedium": "Naka-off ang tulong sa pagsusulat sa {level}."
+    "writingHelpOffInMedium": "Naka-off ang tulong sa pagsusulat sa {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Ang code na ito ay nagbibigay sa iyo ng 1 buwan ng Pro nang libre.} other{Ang code na ito ay nagbibay sa iyo ng {months} buwan ng Pro nang libre.}}",
+    "claimFreePro": "I-claim ang libreng Pro",
+    "claimFreeProOnWeb": "I-claim sa web",
+    "freeProClaimed": "Mayroon kang Pro hanggang {date}.",
+    "alreadyHaveProUntil": "Mayroon ka nang Pro hanggang {date}. Hindi pa nagagamit ang code na ito, kaya maaari mo itong ipasa.",
+    "alreadyHavePro": "Mayroon ka nang Pro. Hindi pa nagagamit ang code na ito, kaya maaari mo itong ipasa."
 }

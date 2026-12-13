@@ -1784,7 +1784,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-11 16:29:01.687258",
+    "@@last_modified": "2026-12-13 10:51:25.617008",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11040,5 +11040,11 @@
     "accountPausedByPangea": "Pangea je začasno ustavila vaš račun. Za vprašanja se obrnite na podporo Pangea.",
     "accountPausedSendRetry": "Ni bilo mogoče poslati. Poskusite znova čez trenutek.",
     "translationOffInMedium": "Prevod je izklopljen v {level}.",
-    "writingHelpOffInMedium": "Pomoč pri pisanju je izklopljena v {level}."
+    "writingHelpOffInMedium": "Pomoč pri pisanju je izklopljena v {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Ta koda vam omogoča 1 mesec brezplačnega Pro.} other{Ta koda vam omogoča {months} mesecev brezplačnega Pro.}}",
+    "claimFreePro": "Uveljavite brezplačni Pro",
+    "claimFreeProOnWeb": "Uveljavite na spletu",
+    "freeProClaimed": "Imate Pro do {date}.",
+    "alreadyHaveProUntil": "Pro že imate do {date}. Ta koda je še neuporabljena, zato jo lahko posredujete naprej.",
+    "alreadyHavePro": "Pro že imate. Ta koda je še neuporabljena, zato jo lahko posredujete naprej."
 }

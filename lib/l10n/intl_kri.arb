@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-11 16:28:58.809449",
+    "@@last_modified": "2026-12-13 10:51:19.630002",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "Pangea dɔn stɔp yu akawnt. If yu want fɔ ask bɔt dat, sɛn mɛsej to Pangea sɔpɔt.",
     "accountPausedSendRetry": "I nɔ bin ebul fɔ sɛn. Tray bak smɔl tɛm.",
     "translationOffInMedium": "Transleshon nɔ de fɔ {level}.",
-    "writingHelpOffInMedium": "Raytin ɛlp nɔ de fɔ {level}."
+    "writingHelpOffInMedium": "Raytin ɛlp nɔ de fɔ {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Dis kód gi yu wan mɔnt frí Pró.} other{Dis kód gi yu {months} mɔnt frí Pró.}}",
+    "claimFreePro": "Klem frí Pró",
+    "claimFreeProOnWeb": "Klem na di wɛb",
+    "freeProClaimed": "Yu gɛt Pró te {date}.",
+    "alreadyHaveProUntil": "Yu dɔn gɛt Pró te {date}. Dis kód stil nɔ yuz, so yu go ebul gi ɔda pɔsin.",
+    "alreadyHavePro": "Yu dɔn gɛt Pró. Dis kód stil nɔ yuz, so yu go ebul gi ɔda pɔsin."
 }

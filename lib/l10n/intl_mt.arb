@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-11 16:29:00.115911",
+    "@@last_modified": "2026-12-13 10:51:22.007968",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "Pangea waqqfet il-kont tiegħek. Biex tistaqsi dwar dan, ibgħat messaġġ lill-appoġġ ta' Pangea.",
     "accountPausedSendRetry": "Ma setax jintbagħat. Erġa' pprova ftit wara.",
     "translationOffInMedium": "It-traduzzjoni hija mitfija f'{level}'.",
-    "writingHelpOffInMedium": "L-għajnuna fil-kitba hija mitfija f'{level}'."
+    "writingHelpOffInMedium": "L-għajnuna fil-kitba hija mitfija f'{level}'.",
+    "freeProCodeOffer": "{months, plural, =1{Dan il-kodiċi jagħtik xahar Pro b’xejn.} other{Dan il-kodiċi jagħtik {months} xhur Pro b’xejn.}}",
+    "claimFreePro": "Ikseb Pro b’xejn",
+    "claimFreeProOnWeb": "Ikseb fuq il-web",
+    "freeProClaimed": "Għandek Pro sa {date}.",
+    "alreadyHaveProUntil": "Diġà għandek Pro sa {date}. Dan il-kodiċi għadu ma ntużax, allura tista’ tgħaddih lil ħaddieħor.",
+    "alreadyHavePro": "Diġà għandek Pro. Dan il-kodiċi għadu ma ntużax, allura tista’ tgħaddih lil ħaddieħor."
 }

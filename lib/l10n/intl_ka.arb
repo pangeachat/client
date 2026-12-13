@@ -1919,7 +1919,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-11 16:28:58.421549",
+    "@@last_modified": "2026-12-13 10:51:18.890020",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10995,5 +10995,11 @@
     "accountPausedByPangea": "Pangea-მ თქვენი ანგარიში დააპაუზა. ამის შესახებ კითხვისთვის, მიწერეთ Pangea-ს მხარდაჭერას.",
     "accountPausedSendRetry": "გაგზავნა ვერ მოხერხდა. სცადეთ ხელახლა ცოტა ხანში.",
     "translationOffInMedium": "თარგმანი გამორთულია {level}-ში.",
-    "writingHelpOffInMedium": "წერის დახმარება გამორთულია {level}-ში."
+    "writingHelpOffInMedium": "წერის დახმარება გამორთულია {level}-ში.",
+    "freeProCodeOffer": "{months, plural, =1{ეს კოდი გაძლევთ 1 თვეს Pro-ს უფასოდ.} other{ეს კოდი გაძლევთ {months} თვეს Pro-ს უფასოდ.}}",
+    "claimFreePro": "მოითხოვეთ უფასო Pro",
+    "claimFreeProOnWeb": "მოითხოვეთ ვებზე",
+    "freeProClaimed": "თქვენ გაქვთ Pro {date}-მდე.",
+    "alreadyHaveProUntil": "თქვენ უკვე გაქვთ Pro {date}-მდე. ეს კოდი ჯერ კიდევ გამოუყენებელია, ასე რომ შეგიძლიათ გადასცეთ სხვას.",
+    "alreadyHavePro": "თქვენ უკვე გაქვთ Pro. ეს კოდი ჯერ კიდევ გამოუყენებელია, ასე რომ შეგიძლიათ გადასცეთ სხვას."
 }

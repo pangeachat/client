@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-11 16:28:56.086449",
+    "@@last_modified": "2026-12-13 10:51:13.802475",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "Pangea hà messu in pausa u vostru contu. Per dumandà, mandate un messagiu à u supportu di Pangea.",
     "accountPausedSendRetry": "Ùn si pò micca mandà. Pruvate di novu in un mumentu.",
     "translationOffInMedium": "A traduzzione hè spenta in {level}.",
-    "writingHelpOffInMedium": "L'aiutu à a scrittura hè spentu in {level}."
+    "writingHelpOffInMedium": "L'aiutu à a scrittura hè spentu in {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Stu codice vi dà 1 mese di Pro gratis.} other{Stu codice vi dà {months} mesi di Pro gratis.}}",
+    "claimFreePro": "Riclamà Pro gratis",
+    "claimFreeProOnWeb": "Riclamà nant'à u web",
+    "freeProClaimed": "Avete Pro finu à u {date}.",
+    "alreadyHaveProUntil": "Avete digià Pro finu à u {date}. Stu codice hè sempre inutilizatu, cusì pudete passallu.",
+    "alreadyHavePro": "Avete digià Pro. Stu codice hè sempre inutilizatu, cusì pudete passallu."
 }

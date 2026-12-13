@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-11 16:28:55.237790",
+    "@@last_modified": "2026-12-13 10:51:12.532153",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "Pangea hesabınızı dayandırıb. Bununla bağlı soruşmaq üçün Pangea dəstək xidmətinə mesaj göndərin.",
     "accountPausedSendRetry": "Göndərilmədi. Bir azdan yenidən cəhd edin.",
     "translationOffInMedium": "Tərcümə {level} səviyyəsində deaktivdir.",
-    "writingHelpOffInMedium": "Yazı yardımı {level} səviyyəsində deaktivdir."
+    "writingHelpOffInMedium": "Yazı yardımı {level} səviyyəsində deaktivdir.",
+    "freeProCodeOffer": "{months, plural, =1{Bu kod sizə 1 ay pulsuz Pro verir.} other{Bu kod sizə {months} ay pulsuz Pro verir.}}",
+    "claimFreePro": "Pulsuz Pro əldə edin",
+    "claimFreeProOnWeb": "Vebdə əldə edin",
+    "freeProClaimed": "{date} tarixinədək Pro sahibisiniz.",
+    "alreadyHaveProUntil": "{date} tarixinədək artıq Pro sahibisiniz. Bu kod hələ istifadə olunmayıb, ona görə də onu başqasına verə bilərsiniz.",
+    "alreadyHavePro": "Artıq Pro sahibisiniz. Bu kod hələ istifadə olunmayıb, ona görə də onu başqasına verə bilərsiniz."
 }

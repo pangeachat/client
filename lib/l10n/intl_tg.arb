@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-11 16:29:02.549012",
+    "@@last_modified": "2026-12-13 10:51:27.716762",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "Pangea ҳисоби шуморо муваққатан боздошт. Барои пурсидан, ба дастгирии Pangea паём фиристед.",
     "accountPausedSendRetry": "Ирсол нашуд. Лутфан, каме пас дубора кӯшиш кунед.",
     "translationOffInMedium": "Тарҷума дар {level} хомӯш аст.",
-    "writingHelpOffInMedium": "Кӯмаки хаттӣ дар {level} хомӯш аст."
+    "writingHelpOffInMedium": "Кӯмаки хаттӣ дар {level} хомӯш аст.",
+    "freeProCodeOffer": "{months, plural, =1{Ин код ба шумо 1 моҳи Pro-ро ройгон медиҳад.} other{Ин код ба шумо {months} моҳи Pro-ро ройгон медиҳад.}}",
+    "claimFreePro": "Pro-ро ройгон гиред",
+    "claimFreeProOnWeb": "Дар веб гиред",
+    "freeProClaimed": "Шумо то {date} Pro доред.",
+    "alreadyHaveProUntil": "Шумо аллакай то {date} Pro доред. Ин код ҳанӯз истифода нашудааст, аз ин рӯ шумо метавонед онро ба дигарон диҳед.",
+    "alreadyHavePro": "Шумо аллакай Pro доред. Ин код ҳанӯз истифода нашудааст, аз ин рӯ шумо метавонед онро ба дигарон диҳед."
 }

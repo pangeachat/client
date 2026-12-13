@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-11 16:28:58.808146",
+    "@@last_modified": "2026-12-13 10:51:19.089529",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "Pangea rationem tuam intermisit. Ut de hoc quaeras, nuntium auxilio Pangeae mitte.",
     "accountPausedSendRetry": "Mittere non potuit. Iterum tenta brevi.",
     "translationOffInMedium": "Interpretatio in {level} abest.",
-    "writingHelpOffInMedium": "Auxilium scribendi in {level} abest."
+    "writingHelpOffInMedium": "Auxilium scribendi in {level} abest.",
+    "freeProCodeOffer": "{months, plural, =1{Hic codex tibi unum mensem Pro gratis dat.} other{Hic codex tibi {months} menses Pro gratis dat.}}",
+    "claimFreePro": "Pro gratis vindica",
+    "claimFreeProOnWeb": "In interreti vindica",
+    "freeProClaimed": "Pro habes usque ad {date}.",
+    "alreadyHaveProUntil": "Iam Pro habes usque ad {date}. Hic codex adhuc intactus est, ut eum transmittas.",
+    "alreadyHavePro": "Iam Pro habes. Hic codex adhuc intactus est, ut eum transmittas."
 }

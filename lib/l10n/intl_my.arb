@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-11 16:29:00.274888",
+    "@@last_modified": "2026-12-13 10:51:22.845555",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "Pangea က သင့်အကောင့်ကို ခဏရပ်ထားပါတယ်။ ဒီအကြောင်းကို မေးမြန်းဖို့အတွက် Pangea ပံ့ပိုးကူညီရေးကို မက်ဆေ့ချ်ပို့ပါ။",
     "accountPausedSendRetry": "ပို့မရပါ။ ခဏနေမှ ထပ်ကြိုးစားပါ။",
     "translationOffInMedium": "{level} တွင် ဘာသာပြန်ခြင်းကို ပိတ်ထားသည်။",
-    "writingHelpOffInMedium": "{level} တွင် စာရေးအကူအညီကို ပိတ်ထားသည်။"
+    "writingHelpOffInMedium": "{level} တွင် စာရေးအကူအညီကို ပိတ်ထားသည်။",
+    "freeProCodeOffer": "{months, plural, =1{ဤကုဒ်သည် သင့်အား Pro ကို ၁ လ အခမဲ့ပေးပါသည်။} other{ဤကုဒ်သည် သင့်အား Pro ကို {months} လ အခမဲ့ပေးပါသည်။}}",
+    "claimFreePro": "Pro ကို အခမဲ့ရယူပါ",
+    "claimFreeProOnWeb": "ဝဘ်ပေါ်တွင် ရယူပါ",
+    "freeProClaimed": "သင်သည် {date} အထိ Pro ရရှိထားပါသည်။",
+    "alreadyHaveProUntil": "သင်သည် {date} အထိ Pro ရရှိထားပြီးဖြစ်သည်။ ဤကုဒ်ကို အသုံးမပြုရသေးပါ၊ ထို့ကြောင့် သင်သည် ၎င်းကို လက်ဆင့်ကမ်းနိုင်ပါသည်။",
+    "alreadyHavePro": "သင်သည် Pro ရရှိထားပြီးဖြစ်သည်။ ဤကုဒ်ကို အသုံးမပြုရသေးပါ၊ ထို့ကြောင့် သင်သည် ၎င်းကို လက်ဆင့်ကမ်းနိုင်ပါသည်။"
 }

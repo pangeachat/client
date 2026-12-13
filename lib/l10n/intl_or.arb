@@ -1,6 +1,6 @@
 {
     "@@locale": "or",
-    "@@last_modified": "2026-12-11 16:29:00.786086",
+    "@@last_modified": "2026-12-13 10:51:23.740514",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ପାସୱାର୍ଡ ପୁନରାବୃତ୍ତି କରନ୍ତୁ",
     "notAnImage": "ଏକ ଛବି ଫାଇଲ୍ ନୁହେଁ।",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "Pangea ଆପଣଙ୍କ ଆକାଉଣ୍ଟକୁ ବିରାମ ଦେଇଛି। ଏହା ବିଷୟରେ ପଚାରିବା ପାଇଁ, Pangea ସପୋର୍ଟକୁ ମେସେଜ୍ କରନ୍ତୁ।",
     "accountPausedSendRetry": "ପଠାଯାଇପାରିଲା ନାହିଁ। କିଛି ସମୟ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
     "translationOffInMedium": "{level}ରେ ଅନୁବାଦ ବନ୍ଦ ଅଛି।",
-    "writingHelpOffInMedium": "{level}ରେ ଲେଖିବା ସହାୟତା ବନ୍ଦ ଅଛି।"
+    "writingHelpOffInMedium": "{level}ରେ ଲେଖିବା ସହାୟତା ବନ୍ଦ ଅଛି।",
+    "freeProCodeOffer": "{months, plural, =1{ଏହି କୋଡ୍ ଆପଣଙ୍କୁ 1 ମାସର ପ୍ରୋ ମାଗଣାରେ ଦେଇଥାଏ।} other{ଏହି କୋଡ୍ ଆପଣଙ୍କୁ {months} ମାସର ପ୍ରୋ ମାଗଣାରେ ଦେଇଥାଏ।}}",
+    "claimFreePro": "ମାଗଣା ପ୍ରୋ ଦାବି କରନ୍ତୁ",
+    "claimFreeProOnWeb": "ୱେବରେ ଦାବି କରନ୍ତୁ",
+    "freeProClaimed": "ଆପଣଙ୍କର {date} ପର୍ଯ୍ୟନ୍ତ ପ୍ରୋ ଅଛି।",
+    "alreadyHaveProUntil": "ଆପଣଙ୍କର {date} ପର୍ଯ୍ୟନ୍ତ ପ୍ରୋ ଅଛି। ଏହି କୋଡ୍ ଏପର୍ଯ୍ୟନ୍ତ ବ୍ୟବହୃତ ହୋଇନାହିଁ, ତେଣୁ ଆପଣ ଏହାକୁ ଅନ୍ୟକୁ ଦେଇପାରିବେ।",
+    "alreadyHavePro": "ଆପଣଙ୍କର ପ୍ରୋ ଅଛି। ଏହି କୋଡ୍ ଏପର୍ଯ୍ୟନ୍ତ ବ୍ୟବହୃତ ହୋଇନାହିଁ, ତେଣୁ ଆପଣ ଏହାକୁ ଅନ୍ୟକୁ ଦେଇପାରିବେ।"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-11 16:28:55.189186",
+    "@@last_modified": "2026-12-13 10:51:14.634465",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "Pangea het jou rekening onderbreek. Om daaroor te vra, stuur 'n boodskap aan Pangea-ondersteuning.",
     "accountPausedSendRetry": "Kon nie stuur nie. Probeer oor 'n oomblik weer.",
     "translationOffInMedium": "Vertaling is afgeskakel in {level}.",
-    "writingHelpOffInMedium": "Skryfhulp is afgeskakel in {level}."
+    "writingHelpOffInMedium": "Skryfhulp is afgeskakel in {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Hierdie kode gee jou 1 maand Pro gratis.} other{Hierdie kode gee jou {months} maande Pro gratis.}}",
+    "claimFreePro": "Eis gratis Pro op",
+    "claimFreeProOnWeb": "Eis op die web op",
+    "freeProClaimed": "Jy het Pro tot {date}.",
+    "alreadyHaveProUntil": "Jy het reeds Pro tot {date}. Hierdie kode is nog ongebruik, so jy kan dit aangee.",
+    "alreadyHavePro": "Jy het reeds Pro. Hierdie kode is nog ongebruik, so jy kan dit aangee."
 }

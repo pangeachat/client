@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-11 16:28:59.030570",
+    "@@last_modified": "2026-12-13 10:51:20.123818",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "Pangea ໄດ້ຢຸດບັນຊີຂອງທ່ານຊົ່ວຄາວ. ຫາກຕ້ອງການສອບຖາມ, ກະລຸນາສົ່ງຂໍ້ຄວາມຫາຝ່າຍຊ່ວຍເຫຼືອຂອງ Pangea.",
     "accountPausedSendRetry": "ບໍ່ສາມາດສົ່ງໄດ້. ກະລຸນາລອງໃໝ່ອີກຄັ້ງໃນພາຍຫຼັງ.",
     "translationOffInMedium": "ການແປພາສາຖືກປິດໄວ້ໃນ {level}.",
-    "writingHelpOffInMedium": "ການຊ່ວຍຂຽນຖືກປິດໄວ້ໃນ {level}."
+    "writingHelpOffInMedium": "ການຊ່ວຍຂຽນຖືກປິດໄວ້ໃນ {level}.",
+    "freeProCodeOffer": "{months, plural, =1{ລະຫັດນີ້ໃຫ້ທ່ານໃຊ້ Pro ຟຣີ 1 ເດືອນ.} other{ລະຫັດນີ້ໃຫ້ທ່ານໃຊ້ Pro ຟຣີ {months} ເດືອນ.}}",
+    "claimFreePro": "ຮັບ Pro ຟຣີ",
+    "claimFreeProOnWeb": "ຮັບຜ່ານເວັບ",
+    "freeProClaimed": "ທ່ານມີ Pro ຈົນເຖິງວັນທີ {date}.",
+    "alreadyHaveProUntil": "ທ່ານມີ Pro ແລ້ວຈົນເຖິງວັນທີ {date}. ລະຫັດນີ້ຍັງບໍ່ໄດ້ໃຊ້, ດັ່ງນັ້ນທ່ານສາມາດສົ່ງຕໍ່ໄດ້.",
+    "alreadyHavePro": "ທ່ານມີ Pro ແລ້ວ. ລະຫັດນີ້ຍັງບໍ່ໄດ້ໃຊ້, ດັ່ງນັ້ນທ່ານສາມາດສົ່ງຕໍ່ໄດ້."
 }

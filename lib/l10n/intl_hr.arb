@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-11 16:28:57.786228",
+    "@@last_modified": "2026-12-13 10:51:16.837322",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10531,5 +10531,11 @@
     "accountPausedByPangea": "Pangea je pauzirala vaš račun. Za upite, pošaljite poruku Pangea podršci.",
     "accountPausedSendRetry": "Slanje neuspješno. Pokušajte ponovo za trenutak.",
     "translationOffInMedium": "Prijevod je isključen u {level}.",
-    "writingHelpOffInMedium": "Pomoć pri pisanju isključena je u {level}."
+    "writingHelpOffInMedium": "Pomoć pri pisanju isključena je u {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Ovaj vam kôd daje 1 mjesec Proa besplatno.} other{Ovaj vam kôd daje {months} mjeseci Proa besplatno.}}",
+    "claimFreePro": "Zatražite besplatni Pro",
+    "claimFreeProOnWeb": "Zatražite na webu",
+    "freeProClaimed": "Imate Pro do {date}.",
+    "alreadyHaveProUntil": "Već imate Pro do {date}. Ovaj kôd je još neiskorišten, tako da ga možete proslijediti.",
+    "alreadyHavePro": "Već imate Pro. Ovaj kôd je još neiskorišten, tako da ga možete proslijediti."
 }

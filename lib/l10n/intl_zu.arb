@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-11 16:29:03.433757",
+    "@@last_modified": "2026-12-13 10:51:29.052577",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "I-Pangea imise i-akhawunti yakho okwesikhashana. Ukuze ubuzise ngayo, thumela umyalezo kusekelo lwe-Pangea.",
     "accountPausedSendRetry": "Ayikwazanga ukuthumela. Zama futhi ngomzuzwana.",
     "translationOffInMedium": "Ukuhumusha kuvaliwe ku-{level}.",
-    "writingHelpOffInMedium": "Usizo lokubhala luvaliwe ku-{level}."
+    "writingHelpOffInMedium": "Usizo lokubhala luvaliwe ku-{level}.",
+    "freeProCodeOffer": "{months, plural, =1{Le khodi ikunikeza inyanga engu-1 yePro mahhala.} other{Le khodi ikunikeza izinyanga ezingu-{months} zePro mahhala.}}",
+    "claimFreePro": "Funa iPro yamahhala",
+    "claimFreeProOnWeb": "Funa kuwebhu",
+    "freeProClaimed": "UnePro kuze kube u-{date}.",
+    "alreadyHaveProUntil": "Usuvele unePro kuze kube u-{date}. Le khodi isengasetshenziswa, ngakho ungayidlulisela.",
+    "alreadyHavePro": "Usuvele unePro. Le khodi isengasetshenziswa, ngakho ungayidlulisela."
 }

@@ -3071,7 +3071,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-11 16:29:02.441755",
+    "@@last_modified": "2026-12-13 10:51:27.364103",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10727,5 +10727,11 @@
     "accountPausedByPangea": "Pangea ได้ระงับบัญชีของคุณ หากต้องการสอบถาม โปรดส่งข้อความถึงฝ่ายสนับสนุนของ Pangea",
     "accountPausedSendRetry": "ส่งไม่ได้ โปรดลองอีกครั้งในภายหลัง",
     "translationOffInMedium": "ปิดการแปลภาษาใน {level}",
-    "writingHelpOffInMedium": "ปิดความช่วยเหลือในการเขียนใน {level}"
+    "writingHelpOffInMedium": "ปิดความช่วยเหลือในการเขียนใน {level}",
+    "freeProCodeOffer": "{months, plural, =1{รหัสนี้ให้ Pro ฟรี 1 เดือน} other{รหัสนี้ให้ Pro ฟรี {months} เดือน}}",
+    "claimFreePro": "รับ Pro ฟรี",
+    "claimFreeProOnWeb": "รับทางเว็บ",
+    "freeProClaimed": "คุณมี Pro จนถึงวันที่ {date}",
+    "alreadyHaveProUntil": "คุณมี Pro อยู่แล้วจนถึงวันที่ {date} รหัสนี้ยังไม่ได้ใช้ คุณสามารถส่งต่อให้ผู้อื่นได้",
+    "alreadyHavePro": "คุณมี Pro อยู่แล้ว รหัสนี้ยังไม่ได้ใช้ คุณสามารถส่งต่อให้ผู้อื่นได้"
 }

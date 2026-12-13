@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 16:29:03.566705",
+    "@@last_modified": "2026-12-13 10:51:29.198967",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10204,5 +10204,11 @@
     "accountPausedByPangea": "Pangea 已暫停您的帳戶。如需詢問，請傳訊息給 Pangea 支援。",
     "accountPausedSendRetry": "無法傳送。請稍後再試一次。",
     "translationOffInMedium": "在 {level} 中關閉翻譯。",
-    "writingHelpOffInMedium": "在 {level} 中關閉寫作輔助。"
+    "writingHelpOffInMedium": "在 {level} 中關閉寫作輔助。",
+    "freeProCodeOffer": "{months, plural, =1{此代碼讓您免費使用 1 個月的 Pro。} other{此代碼讓您免費使用 {months} 個月的 Pro。}}",
+    "claimFreePro": "領取免費 Pro",
+    "claimFreeProOnWeb": "在網頁上領取",
+    "freeProClaimed": "您的 Pro 服務將持續到 {date}。",
+    "alreadyHaveProUntil": "您的 Pro 服務已持續到 {date}。此代碼尚未使用，您可以轉贈。",
+    "alreadyHavePro": "您已經擁有 Pro 服務。此代碼尚未使用，您可以轉贈。"
 }

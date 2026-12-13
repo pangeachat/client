@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-11 16:28:56.678446",
+    "@@last_modified": "2026-12-13 10:51:15.639597",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "Pangea hat dyn akkount pauzeard. Om der oer te freegjen, stjoer in berjocht nei de Pangea-stipe.",
     "accountPausedSendRetry": "Koe net ferstjoere. Besykje it oer in momint nochris.",
     "translationOffInMedium": "Oersetting is út yn {level}.",
-    "writingHelpOffInMedium": "Skriuwhelp is út yn {level}."
+    "writingHelpOffInMedium": "Skriuwhelp is út yn {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Dizze koade jout dy 1 moanne fergees Pro.} other{Dizze koade jout dy {months} moannen fergees Pro.}}",
+    "claimFreePro": "Fergees Pro opeaskje",
+    "claimFreeProOnWeb": "Opeaskje op it web",
+    "freeProClaimed": "Do hast Pro oant {date}.",
+    "alreadyHaveProUntil": "Do hast al Pro oant {date}. Dizze koade is noch net brûkt, dus do kinst him trochjaan.",
+    "alreadyHavePro": "Do hast al Pro. Dizze koade is noch net brûkt, dus do kinst him trochjaan."
 }

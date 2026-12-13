@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-11 16:28:57.507477",
+    "@@last_modified": "2026-12-13 10:51:17.298263",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "Pangea mete kont ou an poz. Pou mande enfòmasyon sou sa, voye yon mesaj bay sipò Pangea.",
     "accountPausedSendRetry": "Pa t' kapab voye. Eseye ankò nan yon ti moman.",
     "translationOffInMedium": "Tradiksyon an koupe nan {level}.",
-    "writingHelpOffInMedium": "Èd pou ekri koupe nan {level}."
+    "writingHelpOffInMedium": "Èd pou ekri koupe nan {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Kòd sa a ba ou 1 mwa Pro gratis.} other{Kòd sa a ba ou {months} mwa Pro gratis.}}",
+    "claimFreePro": "Reklame Pro gratis",
+    "claimFreeProOnWeb": "Reklame sou entènèt la",
+    "freeProClaimed": "Ou gen Pro jiska {date}.",
+    "alreadyHaveProUntil": "Ou deja gen Pro jiska {date}. Kòd sa a poko itilize, kidonk ou ka bay li.",
+    "alreadyHavePro": "Ou deja gen Pro. Kòd sa a poko itilize, kidonk ou ka bay li."
 }

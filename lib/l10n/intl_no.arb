@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-11 16:29:00.375652",
+    "@@last_modified": "2026-12-13 10:51:22.077078",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "Pangea har satt kontoen din på pause. For å spørre om dette, send melding til Pangea-kundestøtte.",
     "accountPausedSendRetry": "Kunne ikke sende. Prøv igjen om et øyeblikk.",
     "translationOffInMedium": "Oversettelse er av i {level}.",
-    "writingHelpOffInMedium": "Skrivehjelp er av i {level}."
+    "writingHelpOffInMedium": "Skrivehjelp er av i {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Denne koden gir deg 1 måned med Pro gratis.} other{Denne koden gir deg {months} måneder med Pro gratis.}}",
+    "claimFreePro": "Få gratis Pro",
+    "claimFreeProOnWeb": "Få på nettet",
+    "freeProClaimed": "Du har Pro til {date}.",
+    "alreadyHaveProUntil": "Du har allerede Pro til {date}. Denne koden er fortsatt ubrukt, så du kan gi den videre.",
+    "alreadyHavePro": "Du har allerede Pro. Denne koden er fortsatt ubrukt, så du kan gi den videre."
 }

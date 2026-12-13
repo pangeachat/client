@@ -3071,7 +3071,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-12-11 16:28:57.417542",
+    "@@last_modified": "2026-12-13 10:51:16.275035",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10727,5 +10727,11 @@
     "accountPausedByPangea": "पेंजिया ने आपका खाता रोक दिया है। इसके बारे में पूछने के लिए, पेंजिया सपोर्ट को मैसेज करें।",
     "accountPausedSendRetry": "भेजा नहीं जा सका। कृपया कुछ देर में फिर से कोशिश करें।",
     "translationOffInMedium": "{level} में अनुवाद बंद है।",
-    "writingHelpOffInMedium": "{level} में लेखन सहायता बंद है।"
+    "writingHelpOffInMedium": "{level} में लेखन सहायता बंद है।",
+    "freeProCodeOffer": "{months, plural, =1{यह कोड आपको 1 महीने का प्रो मुफ़्त देता है।} other{यह कोड आपको {months} महीने का प्रो मुफ़्त देता है।}}",
+    "claimFreePro": "मुफ़्त प्रो का दावा करें",
+    "claimFreeProOnWeb": "वेब पर दावा करें",
+    "freeProClaimed": "आपके पास {date} तक प्रो है।",
+    "alreadyHaveProUntil": "आपके पास {date} तक पहले से ही प्रो है। यह कोड अभी भी अप्रयुक्त है, इसलिए आप इसे आगे बढ़ा सकते हैं।",
+    "alreadyHavePro": "आपके पास पहले से ही प्रो है। यह कोड अभी भी अप्रयुक्त है, इसलिए आप इसे आगे बढ़ा सकते हैं।"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-11 16:28:58.838265",
+    "@@last_modified": "2026-12-13 10:51:19.149817",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "Pangea сиздин аккаунтуңузду тындырды. Бул тууралуу суроо үчүн, Pangea колдоо кызматына жазыңыз.",
     "accountPausedSendRetry": "Жөнөтүлбөй калды. Бир аздан кийин кайра аракет кылыңыз.",
     "translationOffInMedium": "{level} котормо өчүрүлгөн.",
-    "writingHelpOffInMedium": "{level} жазуу жардамы өчүрүлгөн."
+    "writingHelpOffInMedium": "{level} жазуу жардамы өчүрүлгөн.",
+    "freeProCodeOffer": "{months, plural, =1{Бул код сизге 1 ай акысыз Pro берет.} other{Бул код сизге {months} ай акысыз Pro берет.}}",
+    "claimFreePro": "Акысыз Pro алуу",
+    "claimFreeProOnWeb": "Вебден алуу",
+    "freeProClaimed": "Сизде {date} чейин Pro бар.",
+    "alreadyHaveProUntil": "Сизде {date} чейин Pro бар. Бул код колдонула элек, андыктан аны башкага өткөрүп бере аласыз.",
+    "alreadyHavePro": "Сизде Pro бар. Бул код колдонула элек, андыктан аны башкага өткөрүп бере аласыз."
 }

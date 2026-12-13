@@ -1245,7 +1245,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-11 16:29:03.397359",
+    "@@last_modified": "2026-12-13 10:51:28.723449",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -11052,5 +11052,11 @@
     "accountPausedByPangea": "Pangea 已暫停您的帳戶。如要查詢，請聯絡 Pangea 支援。",
     "accountPausedSendRetry": "無法傳送。請稍後再試。",
     "translationOffInMedium": "喺{level}入面，翻譯功能已關閉。",
-    "writingHelpOffInMedium": "喺{level}入面，寫作助手功能已關閉。"
+    "writingHelpOffInMedium": "喺{level}入面，寫作助手功能已關閉。",
+    "freeProCodeOffer": "{months, plural, =1{此代碼讓您免費使用1個月Pro。} other{此代碼讓您免費使用{months}個月Pro。}}",
+    "claimFreePro": "領取免費Pro",
+    "claimFreeProOnWeb": "在網頁上領取",
+    "freeProClaimed": "您擁有Pro會籍直到{date}。",
+    "alreadyHaveProUntil": "您已擁有Pro會籍直到{date}。此代碼尚未使用，您可以轉贈他人。",
+    "alreadyHavePro": "您已擁有Pro會籍。此代碼尚未使用，您可以轉贈他人。"
 }

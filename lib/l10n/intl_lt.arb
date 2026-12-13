@@ -2945,7 +2945,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-11 16:28:59.125643",
+    "@@last_modified": "2026-12-13 10:51:19.978722",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10876,5 +10876,11 @@
     "accountPausedByPangea": "Pangea sustabdė jūsų paskyrą. Norėdami paklausti, parašykite Pangea palaikymo komandai.",
     "accountPausedSendRetry": "Nepavyko išsiųsti. Bandykite dar kartą po akimirkos.",
     "translationOffInMedium": "Vertimas išjungtas {level} lygyje.",
-    "writingHelpOffInMedium": "Rašymo pagalba išjungta {level} lygyje."
+    "writingHelpOffInMedium": "Rašymo pagalba išjungta {level} lygyje.",
+    "freeProCodeOffer": "{months, plural, =1{Šis kodas suteikia jums 1 mėnesį „Pro“ nemokamai.} other{Šis kodas suteikia jums {months} mėnesius „Pro“ nemokamai.}}",
+    "claimFreePro": "Gauti „Pro“ nemokamai",
+    "claimFreeProOnWeb": "Gauti internetu",
+    "freeProClaimed": "Turite „Pro“ iki {date}.",
+    "alreadyHaveProUntil": "Jūs jau turite „Pro“ iki {date}. Šis kodas dar nepanaudotas, todėl galite jį perduoti.",
+    "alreadyHavePro": "Jūs jau turite „Pro“. Šis kodas dar nepanaudotas, todėl galite jį perduoti."
 }

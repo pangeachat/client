@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-11 16:28:56.691126",
+    "@@last_modified": "2026-12-13 10:51:15.051777",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10098,5 +10098,11 @@
     "accountPausedByPangea": "Pangeak zure kontua pausatu du. Horri buruz galdetzeko, bidali mezu bat Pangea-ko laguntza-taldeari.",
     "accountPausedSendRetry": "Ezin izan da bidali. Saiatu berriro pixka batean.",
     "translationOffInMedium": "Itzulpena desaktibatuta dago {level} mailan.",
-    "writingHelpOffInMedium": "Idazketa-laguntza desaktibatuta dago {level} mailan."
+    "writingHelpOffInMedium": "Idazketa-laguntza desaktibatuta dago {level} mailan.",
+    "freeProCodeOffer": "{months, plural, =1{Kode honek hilabete bateko Pro doan ematen dizu.} other{Kode honek {months} hilabeteko Pro doan ematen dizu.}}",
+    "claimFreePro": "Eskuratu doako Pro",
+    "claimFreeProOnWeb": "Eskuratu webean",
+    "freeProClaimed": "Pro duzu {date} arte.",
+    "alreadyHaveProUntil": "Pro duzu {date} arte. Kode hau oraindik erabili gabe dago, beraz, pasa dezakezu.",
+    "alreadyHavePro": "Pro duzu dagoeneko. Kode hau oraindik erabili gabe dago, beraz, pasa dezakezu."
 }

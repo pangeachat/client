@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 16:28:57.812714",
+    "@@last_modified": "2026-12-13 10:51:17.248105",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10171,5 +10171,11 @@
     "accountPausedByPangea": "Pangea telah menjeda akun Anda. Untuk menanyakannya, kirim pesan kepada dukungan Pangea.",
     "accountPausedSendRetry": "Tidak dapat mengirim. Coba lagi sebentar lagi.",
     "translationOffInMedium": "Terjemahan dimatikan di {level}.",
-    "writingHelpOffInMedium": "Bantuan menulis dimatikan di {level}."
+    "writingHelpOffInMedium": "Bantuan menulis dimatikan di {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Kode ini memberi Anda 1 bulan Pro secara gratis.} other{Kode ini memberi Anda {months} bulan Pro secara gratis.}}",
+    "claimFreePro": "Klaim Pro gratis",
+    "claimFreeProOnWeb": "Klaim di web",
+    "freeProClaimed": "Anda memiliki Pro hingga {date}.",
+    "alreadyHaveProUntil": "Anda sudah memiliki Pro hingga {date}. Kode ini belum digunakan, jadi Anda bisa memberikannya kepada orang lain.",
+    "alreadyHavePro": "Anda sudah memiliki Pro. Kode ini belum digunakan, jadi Anda bisa memberikannya kepada orang lain."
 }

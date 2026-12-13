@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-11 16:28:55.239052",
+    "@@last_modified": "2026-12-13 10:51:12.919152",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "Pangea-এ আপোনাৰ একাউণ্ট বিৰতি দিছে। এই বিষয়ে জানিবলৈ, Pangea সহায়কক মেছেজ কৰক।",
     "accountPausedSendRetry": "প্ৰেৰণ কৰিব পৰা নগ'ল। অলপ পিছত আকৌ চেষ্টা কৰক।",
     "translationOffInMedium": "{level}ত অনুবাদ বন্ধ আছে।",
-    "writingHelpOffInMedium": "{level}ত লিখাৰ সহায় বন্ধ আছে।"
+    "writingHelpOffInMedium": "{level}ত লিখাৰ সহায় বন্ধ আছে।",
+    "freeProCodeOffer": "{months, plural, =1{এই কোডটোৱে আপোনাক 1 মাহৰ বাবে বিনামূলীয়া প্ৰ' প্ৰদান কৰে।} other{এই কোডটোৱে আপোনাক {months} মাহৰ বাবে বিনামূলীয়া প্ৰ' প্ৰদান কৰে।}}",
+    "claimFreePro": "বিনামূলীয়া প্ৰ' দাবী কৰক",
+    "claimFreeProOnWeb": "ৱেবত দাবী কৰক",
+    "freeProClaimed": "আপোনাৰ প্ৰ' {date} লৈকে আছে।",
+    "alreadyHaveProUntil": "আপোনাৰ ইতিমধ্যে {date} লৈকে প্ৰ' আছে। এই কোডটো এতিয়াও ব্যৱহাৰ কৰা হোৱা নাই, সেয়েহে আপুনি ইয়াক আনক দিব পাৰে।",
+    "alreadyHavePro": "আপোনাৰ ইতিমধ্যে প্ৰ' আছে। এই কোডটো এতিয়াও ব্যৱহাৰ কৰা হোৱা নাই, সেয়েহে আপুনি ইয়াক আনক দিব পাৰে।"
 }

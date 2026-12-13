@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-11 16:29:01.773242",
+    "@@last_modified": "2026-12-13 10:51:26.055675",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "Pangea yakamisa account yako. Kuti ubvunze nezvazvo, tumira meseji kune rutsigiro rwePangea.",
     "accountPausedSendRetry": "Haikwanise kutumira. Edza zvakare mushure mechinguva.",
     "translationOffInMedium": "Kushandura kwadzimwa mu {level}.",
-    "writingHelpOffInMedium": "Rubatsiro rwekunyora rwakadzimwa mu {level}."
+    "writingHelpOffInMedium": "Rubatsiro rwekunyora rwakadzimwa mu {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Iyi kodhi inokupa mwedzi 1 wePro mahara.} other{Iyi kodhi inokupa {months} mwedzi yePro mahara.}}",
+    "claimFreePro": "Tora Pro yemahara",
+    "claimFreeProOnWeb": "Tora pawebhu",
+    "freeProClaimed": "Une Pro kusvika {date}.",
+    "alreadyHaveProUntil": "Watova nePro kusvika {date}. Kodhi iyi haisati yashandiswa, saka unogona kuipa mumwe munhu.",
+    "alreadyHavePro": "Watova nePro. Kodhi iyi haisati yashandiswa, saka unogona kuipa mumwe munhu."
 }

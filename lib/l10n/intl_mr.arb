@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-11 16:28:59.832523",
+    "@@last_modified": "2026-12-13 10:51:21.023575",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "पँजियाने तुमचे खाते थांबवले आहे. त्याबद्दल विचारण्यासाठी, पँजिया सपोर्टला मेसेज करा.",
     "accountPausedSendRetry": "पाठवता आले नाही. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा.",
     "translationOffInMedium": "{level} मध्ये भाषांतर बंद आहे.",
-    "writingHelpOffInMedium": "{level} मध्ये लेखन मदत बंद आहे."
+    "writingHelpOffInMedium": "{level} मध्ये लेखन मदत बंद आहे.",
+    "freeProCodeOffer": "{months, plural, =1{हा कोड तुम्हाला 1 महिन्यासाठी मोफत प्रो देतो.} other{हा कोड तुम्हाला {months} महिन्यांसाठी मोफत प्रो देतो.}}",
+    "claimFreePro": "मोफत प्रो मिळवा",
+    "claimFreeProOnWeb": "वेबवर दावा करा",
+    "freeProClaimed": "तुमच्याकडे {date} पर्यंत प्रो आहे.",
+    "alreadyHaveProUntil": "तुमच्याकडे {date} पर्यंत प्रो आहे. हा कोड अजून वापरला नाही, त्यामुळे तुम्ही तो पुढे देऊ शकता.",
+    "alreadyHavePro": "तुमच्याकडे आधीच प्रो आहे. हा कोड अजून वापरला नाही, त्यामुळे तुम्ही तो पुढे देऊ शकता."
 }

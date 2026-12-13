@@ -3505,7 +3505,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-11 16:28:57.242345",
+    "@@last_modified": "2026-12-13 10:51:15.215750",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10135,5 +10135,11 @@
     "accountPausedByPangea": "Pangea on keskeyttänyt tilisi. Kysy asiasta lähettämällä viesti Pangean tukeen.",
     "accountPausedSendRetry": "Lähetys epäonnistui. Yritä uudelleen hetken kuluttua.",
     "translationOffInMedium": "Käännös on pois päältä tasolla {level}.",
-    "writingHelpOffInMedium": "Kirjoitusapu on pois päältä tasolla {level}."
+    "writingHelpOffInMedium": "Kirjoitusapu on pois päältä tasolla {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Tämä koodi antaa sinulle yhden kuukauden Pro-jäsenyyttä ilmaiseksi.} other{Tämä koodi antaa sinulle {months} kuukautta Pro-jäsenyyttä ilmaiseksi.}}",
+    "claimFreePro": "Lunasta ilmainen Pro",
+    "claimFreeProOnWeb": "Lunasta verkossa",
+    "freeProClaimed": "Sinulla on Pro-jäsenyys voimassa {date} asti.",
+    "alreadyHaveProUntil": "Sinulla on jo Pro-jäsenyys voimassa {date} asti. Tämä koodi on edelleen käyttämätön, joten voit antaa sen eteenpäin.",
+    "alreadyHavePro": "Sinulla on jo Pro-jäsenyys. Tämä koodi on edelleen käyttämätön, joten voit antaa sen eteenpäin."
 }

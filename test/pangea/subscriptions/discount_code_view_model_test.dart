@@ -47,6 +47,12 @@ void main() {
       });
     }
 
+    test('a blank code cannot be claimed and sends nothing', () async {
+      viewModel.controller.text = '  ';
+      await viewModel.claimFreePro();
+      expect(viewModel.claimLoader.value, isA<AsyncIdle>());
+    });
+
     test('a non-blank code can be validated', () {
       viewModel.controller.text = ' SAVE10 ';
       expect(viewModel.canValidate, isTrue);

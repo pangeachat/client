@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-11 16:28:58.497999",
+    "@@last_modified": "2026-12-13 10:51:18.869725",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "Pangea ನಿಮ್ಮ ಖಾತೆಯನ್ನು ವಿರಾಮಗೊಳಿಸಿದೆ. ಇದರ ಬಗ್ಗೆ ಕೇಳಲು, Pangea ಬೆಂಬಲಕ್ಕೆ ಸಂದೇಶ ಕಳುಹಿಸಿ.",
     "accountPausedSendRetry": "ಕಳುಹಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "translationOffInMedium": "{level} ನಲ್ಲಿ ಅನುವಾದ ಆಫ್ ಆಗಿದೆ.",
-    "writingHelpOffInMedium": "{level} ನಲ್ಲಿ ಬರವಣಿಗೆ ಸಹಾಯ ಆಫ್ ಆಗಿದೆ."
+    "writingHelpOffInMedium": "{level} ನಲ್ಲಿ ಬರವಣಿಗೆ ಸಹಾಯ ಆಫ್ ಆಗಿದೆ.",
+    "freeProCodeOffer": "{months, plural, =1{ಈ ಕೋಡ್ ನಿಮಗೆ 1 ತಿಂಗಳ ಪ್ರೊ ಅನ್ನು ಉಚಿತವಾಗಿ ನೀಡುತ್ತದೆ.} other{ಈ ಕೋಡ್ ನಿಮಗೆ {months} ತಿಂಗಳ ಪ್ರೊ ಅನ್ನು ಉಚಿತವಾಗಿ ನೀಡುತ್ತದೆ.}}",
+    "claimFreePro": "ಉಚಿತ ಪ್ರೊ ಪಡೆಯಿರಿ",
+    "claimFreeProOnWeb": "ವೆಬ್‌ನಲ್ಲಿ ಪಡೆಯಿರಿ",
+    "freeProClaimed": "ನಿಮಗೆ {date} ವರೆಗೆ ಪ್ರೊ ಇದೆ.",
+    "alreadyHaveProUntil": "ನಿಮಗೆ ಈಗಾಗಲೇ {date} ವರೆಗೆ ಪ್ರೊ ಇದೆ. ಈ ಕೋಡ್ ಇನ್ನೂ ಬಳಕೆಯಾಗಿಲ್ಲ, ಆದ್ದರಿಂದ ನೀವು ಇದನ್ನು ಬೇರೆಯವರಿಗೆ ನೀಡಬಹುದು.",
+    "alreadyHavePro": "ನಿಮಗೆ ಈಗಾಗಲೇ ಪ್ರೊ ಇದೆ. ಈ ಕೋಡ್ ಇನ್ನೂ ಬಳಕೆಯಾಗಿಲ್ಲ, ಆದ್ದರಿಂದ ನೀವು ಇದನ್ನು ಬೇರೆಯವರಿಗೆ ನೀಡಬಹುದು."
 }

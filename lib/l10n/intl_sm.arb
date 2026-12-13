@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-11 16:29:01.781232",
+    "@@last_modified": "2026-12-13 10:51:25.751170",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "Ua taofia e Pangea lau teugatupe. Ina ia fesili i ai, feʻau i le lagolago a Pangea.",
     "accountPausedSendRetry": "E leʻi mafai ona lafo. Toe taumafai i se taimi lata mai.",
     "translationOffInMedium": "Ua tape le fa'aliliuga i le {level}.",
-    "writingHelpOffInMedium": "Ua tape le fesoasoani tusitusi i le {level}."
+    "writingHelpOffInMedium": "Ua tape le fesoasoani tusitusi i le {level}.",
+    "freeProCodeOffer": "{months, plural, =1{O lenei code e te maua ai le 1 masina o le Pro e leai se totogi.} other{O lenei code e te maua ai le {months} masina o le Pro e leai se totogi.}}",
+    "claimFreePro": "Maua fua le Pro",
+    "claimFreeProOnWeb": "Maua i luga o le upega tafaʻilagi",
+    "freeProClaimed": "Ua ia te oe le Pro seʻia oʻo i le {date}.",
+    "alreadyHaveProUntil": "Ua uma ona ia te oe le Pro seʻia oʻo i le {date}. O lenei code e leʻi faʻaaogaina, o lea e mafai ona e tuʻuina atu i se isi.",
+    "alreadyHavePro": "Ua uma ona ia te oe le Pro. O lenei code e leʻi faʻaaogaina, o lea e mafai ona e tuʻuina atu i se isi."
 }

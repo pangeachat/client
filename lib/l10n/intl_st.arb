@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-11 16:29:02.201859",
+    "@@last_modified": "2026-12-13 10:51:26.850093",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "Pangea e emisitse ak'haonte ea hau. Ho botsa ka eona, romella molaetsa ho tšehetso ea Pangea.",
     "accountPausedSendRetry": "Ha ea ka ea romelloa. Leka hape ka mor'a nakoana.",
     "translationOffInMedium": "Phetolelo e tingoe ho {level}.",
-    "writingHelpOffInMedium": "Thuso ea ho ngola e tingoe ho {level}."
+    "writingHelpOffInMedium": "Thuso ea ho ngola e tingoe ho {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Khoutu ena e o fa khoeli e le 'ngoe ea Pro mahala.} other{Khoutu ena e o fa likhoeli tse {months} tsa Pro mahala.}}",
+    "claimFreePro": "Ipate Pro mahala",
+    "claimFreeProOnWeb": "Ipate webong",
+    "freeProClaimed": "O na le Pro ho fihlela ka la {date}.",
+    "alreadyHaveProUntil": "O se o ntse o na le Pro ho fihlela ka la {date}. Khoutu ena e ntse e sa sebelisoe, kahoo o ka e fetisetsa ho e mong.",
+    "alreadyHavePro": "O se o ntse o na le Pro. Khoutu ena e ntse e sa sebelisoe, kahoo o ka e fetisetsa ho e mong."
 }

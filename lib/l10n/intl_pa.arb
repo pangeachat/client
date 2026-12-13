@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-11 16:29:00.974392",
+    "@@last_modified": "2026-12-13 10:51:23.505014",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "Pangea ਨੇ ਤੁਹਾਡਾ ਖਾਤਾ ਰੋਕ ਦਿੱਤਾ ਹੈ। ਇਸ ਬਾਰੇ ਪੁੱਛਣ ਲਈ, Pangea ਸਹਾਇਤਾ ਨੂੰ ਸੁਨੇਹਾ ਭੇਜੋ।",
     "accountPausedSendRetry": "ਭੇਜਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਕੁਝ ਦੇਰ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
     "translationOffInMedium": "{level} ਵਿੱਚ ਅਨੁਵਾਦ ਬੰਦ ਹੈ।",
-    "writingHelpOffInMedium": "{level} ਵਿੱਚ ਲਿਖਣ ਦੀ ਸਹਾਇਤਾ ਬੰਦ ਹੈ।"
+    "writingHelpOffInMedium": "{level} ਵਿੱਚ ਲਿਖਣ ਦੀ ਸਹਾਇਤਾ ਬੰਦ ਹੈ।",
+    "freeProCodeOffer": "{months, plural, =1{ਇਹ ਕੋਡ ਤੁਹਾਨੂੰ 1 ਮਹੀਨਾ ਮੁਫ਼ਤ ਪ੍ਰੋ ਦਿੰਦਾ ਹੈ।} other{ਇਹ ਕੋਡ ਤੁਹਾਨੂੰ {months} ਮਹੀਨੇ ਮੁਫ਼ਤ ਪ੍ਰੋ ਦਿੰਦਾ ਹੈ।}}",
+    "claimFreePro": "ਮੁਫ਼ਤ ਪ੍ਰੋ ਦਾ ਦਾਅਵਾ ਕਰੋ",
+    "claimFreeProOnWeb": "ਵੈੱਬ 'ਤੇ ਦਾਅਵਾ ਕਰੋ",
+    "freeProClaimed": "ਤੁਹਾਡੇ ਕੋਲ {date} ਤੱਕ ਪ੍ਰੋ ਹੈ।",
+    "alreadyHaveProUntil": "ਤੁਹਾਡੇ ਕੋਲ ਪਹਿਲਾਂ ਹੀ {date} ਤੱਕ ਪ੍ਰੋ ਹੈ। ਇਹ ਕੋਡ ਅਜੇ ਵੀ ਅਣਵਰਤਿਆ ਹੈ, ਇਸ ਲਈ ਤੁਸੀਂ ਇਸਨੂੰ ਅੱਗੇ ਦੇ ਸਕਦੇ ਹੋ।",
+    "alreadyHavePro": "ਤੁਹਾਡੇ ਕੋਲ ਪਹਿਲਾਂ ਹੀ ਪ੍ਰੋ ਹੈ। ਇਹ ਕੋਡ ਅਜੇ ਵੀ ਅਣਵਰਤਿਆ ਹੈ, ਇਸ ਲਈ ਤੁਸੀਂ ਇਸਨੂੰ ਅੱਗੇ ਦੇ ਸਕਦੇ ਹੋ।"
 }

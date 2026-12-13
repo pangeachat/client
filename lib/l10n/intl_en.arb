@@ -5521,6 +5521,36 @@
     "continueToSubscribe": "Continue to subscribe",
     "invalidDiscountCode": "Invalid discount code",
     "selectDiscountPlan": "Select discount plan",
+    "freeProCodeOffer": "{months, plural, =1{This code gives you 1 month of Pro for free.} other{This code gives you {months} months of Pro for free.}}",
+    "@freeProCodeOffer": {
+        "type": "String",
+        "placeholders": {
+            "months": {
+                "type": "int"
+            }
+        }
+    },
+    "claimFreePro": "Claim free Pro",
+    "claimFreeProOnWeb": "Claim on the web",
+    "freeProClaimed": "You have Pro until {date}.",
+    "@freeProClaimed": {
+        "type": "String",
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "alreadyHaveProUntil": "You already have Pro until {date}. This code is still unused, so you can pass it on.",
+    "@alreadyHaveProUntil": {
+        "type": "String",
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "alreadyHavePro": "You already have Pro. This code is still unused, so you can pass it on.",
     "discountApplied": "{discount} discount applied",
     "@discountApplied": {
         "placeholders": {

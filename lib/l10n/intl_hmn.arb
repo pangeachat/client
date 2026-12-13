@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-11 16:28:57.440344",
+    "@@last_modified": "2026-12-13 10:51:16.394320",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "Pangea tau ncua koj tus account. Yog xav nug txog qhov no, xa lus rau Pangea pab txhawb nqa.",
     "accountPausedSendRetry": "Xa tsis tau. Sim dua tom qab.",
     "translationOffInMedium": "Kev txhais lus raug kaw hauv {level}.",
-    "writingHelpOffInMedium": "Kev pab sau ntawv raug kaw hauv {level}."
+    "writingHelpOffInMedium": "Kev pab sau ntawv raug kaw hauv {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Tus lej no muab 1 hlis Pro pub dawb rau koj.} other{Tus lej no muab {months} hlis Pro pub dawb rau koj.}}",
+    "claimFreePro": "Thov Pro pub dawb",
+    "claimFreeProOnWeb": "Thov hauv web",
+    "freeProClaimed": "Koj muaj Pro txog rau {date}.",
+    "alreadyHaveProUntil": "Koj twb muaj Pro txog rau {date} lawm. Tus lej no tseem tsis tau siv, yog li koj tuaj yeem muab rau lwm tus.",
+    "alreadyHavePro": "Koj twb muaj Pro lawm. Tus lej no tseem tsis tau siv, yog li koj tuaj yeem muab rau lwm tus."
 }

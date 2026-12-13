@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 16:28:58.186462",
+    "@@last_modified": "2026-12-13 10:51:17.685823",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10171,5 +10171,11 @@
     "accountPausedByPangea": "Pangea ha messo in pausa il tuo account. Per chiedere informazioni, invia un messaggio al supporto Pangea.",
     "accountPausedSendRetry": "Impossibile inviare. Riprova tra un momento.",
     "translationOffInMedium": "La traduzione è disattivata in {level}.",
-    "writingHelpOffInMedium": "L'aiuto alla scrittura è disattivato in {level}."
+    "writingHelpOffInMedium": "L'aiuto alla scrittura è disattivato in {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Questo codice ti dà 1 mese di Pro gratis.} other{Questo codice ti dà {months} mesi di Pro gratis.}}",
+    "claimFreePro": "Richiedi Pro gratis",
+    "claimFreeProOnWeb": "Richiedi sul web",
+    "freeProClaimed": "Hai Pro fino al {date}.",
+    "alreadyHaveProUntil": "Hai già Pro fino al {date}. Questo codice non è ancora stato usato, quindi puoi passarlo ad altri.",
+    "alreadyHavePro": "Hai già Pro. Questo codice non è ancora stato usato, quindi puoi passarlo ad altri."
 }

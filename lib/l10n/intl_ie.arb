@@ -3071,7 +3071,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-11 16:28:58.126680",
+    "@@last_modified": "2026-12-13 10:51:17.637627",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10727,5 +10727,11 @@
     "accountPausedByPangea": "Tá do chuntas curtha ar sos ag Pangea. Chun fiosrú a dhéanamh faoi, seol teachtaireacht chuig tacaíocht Pangea.",
     "accountPausedSendRetry": "Níorbh fhéidir a sheoladh. Bain triail eile as i gceann tamaill.",
     "translationOffInMedium": "Tá an t-aistriúchán múchta i {level}.",
-    "writingHelpOffInMedium": "Tá an cúnamh scríbhneoireachta múchta i {level}."
+    "writingHelpOffInMedium": "Tá an cúnamh scríbhneoireachta múchta i {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Tugann an cód seo mí amháin de Pro saor in aisce duit.} other{Tugann an cód seo {months} mhí de Pro saor in aisce duit.}}",
+    "claimFreePro": "Éiligh Pro saor in a aisce",
+    "claimFreeProOnWeb": "Éiligh ar an ngréasán",
+    "freeProClaimed": "Tá Pro agat go dtí {date}.",
+    "alreadyHaveProUntil": "Tá Pro agat cheana féin go dtí {date}. Níl an cód seo inúsáidte fós, mar sin is féidir leat é a chur ar aghaidh.",
+    "alreadyHavePro": "Tá Pro agat cheana féin. Níl an cód seo inúsáidte fós, mar sin is féidir leat é a chur ar aghaidh."
 }

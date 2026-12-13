@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-11 16:29:01.026199",
+    "@@last_modified": "2026-12-13 10:51:24.347217",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "Pangea-na nanggi account pause toukhre. Adugi maramda hangba pamba yadi, Pangea support-ta message thabiyu.",
     "accountPausedSendRetry": "Thaba ngamkhide. Khitang leiraga amuk hanna hotnabiyu.",
     "translationOffInMedium": "{level} da translation off touni.",
-    "writingHelpOffInMedium": "{level} da writing help off touni."
+    "writingHelpOffInMedium": "{level} da writing help off touni.",
+    "freeProCodeOffer": "{months, plural, =1{Pro gi damak thaba chara asina nangbu thaba 1 gi damak laisinna piragani.} other{Pro gi damak thaba chara asina nangbu thaba {months} gi damak laisinna piragani.}}",
+    "claimFreePro": "Pro laisinna lou",
+    "claimFreeProOnWeb": "Web ta lou",
+    "freeProClaimed": "Nangna {date} faoba Pro leire.",
+    "alreadyHaveProUntil": "Nangna {date} faoba Pro leire. Thaba chara asi adumamak sijinnadri, aduna nangna piba yai.",
+    "alreadyHavePro": "Nangna Pro leire. Thaba chara asi adumamak sijinnadri, aduna nangna piba yai."
 }

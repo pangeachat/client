@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 16:28:57.280344",
+    "@@last_modified": "2026-12-13 10:51:16.156733",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -11009,5 +11009,11 @@
     "accountPausedByPangea": "Pangea השהתה את חשבונך. כדי לברר פרטים, שלח הודעה לתמיכה של Pangea.",
     "accountPausedSendRetry": "השליחה נכשלה. נסה שוב בעוד רגע.",
     "translationOffInMedium": "התרגום כבוי ב{level}.",
-    "writingHelpOffInMedium": "עזרה בכתיבה כבויה ב{level}."
+    "writingHelpOffInMedium": "עזרה בכתיבה כבויה ב{level}.",
+    "freeProCodeOffer": "{months, plural, =1{קוד זה מעניק לך חודש אחד של Pro בחינם.} other{קוד זה מעניק לך {months} חודשים של Pro בחינם.}}",
+    "claimFreePro": "קבל Pro בחינם",
+    "claimFreeProOnWeb": "קבל דרך האתר",
+    "freeProClaimed": "יש לך Pro עד {date}.",
+    "alreadyHaveProUntil": "כבר יש לך Pro עד {date}. הקוד הזה עדיין לא נוצל, אז אתה יכול להעביר אותו הלאה.",
+    "alreadyHavePro": "כבר יש לך Pro. הקוד הזה עדיין לא נוצל, אז אתה יכול להעביר אותו הלאה."
 }

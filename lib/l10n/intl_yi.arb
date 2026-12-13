@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-11 16:29:03.308955",
+    "@@last_modified": "2026-12-13 10:51:28.857377",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "פאנגעא האט אפגעשטעלט אייער אקאונט. צו פרעגן וועגן דעם, שיקט א מעסעדזש צו פאנגעא שטיצע.",
     "accountPausedSendRetry": "נישט געקענט שיקן. פרובירט נאכאמאל אין א מאמענט.",
     "translationOffInMedium": "איבערזעצונג איז אויסגעלאָשן אין {level}.",
-    "writingHelpOffInMedium": "שרייבן הילף איז אויסגעלאָשן אין {level}."
+    "writingHelpOffInMedium": "שרייבן הילף איז אויסגעלאָשן אין {level}.",
+    "freeProCodeOffer": "{months, plural, =1{דער קאָד גיט דיר 1 חודש פּראָ בחינם.} other{דער קאָד גיט דיר {months} חדשים פּראָ בחינם.}}",
+    "claimFreePro": "באַקומען פּראָ בחינם",
+    "claimFreeProOnWeb": "באַקומען אויפן וועב",
+    "freeProClaimed": "דו האָסט פּראָ ביז {date}.",
+    "alreadyHaveProUntil": "דו האָסט שוין פּראָ ביז {date}. דער קאָד איז נאָך נישט באַנוצט, אַזוי דו קענסט אים איבערגעבן.",
+    "alreadyHavePro": "דו האָסט שוין פּראָ. דער קאָד איז נאָך נישט באַנוצט, אַזוי דו קענסט אים איבערגעבן."
 }

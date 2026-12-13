@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-11 16:28:56.139363",
+    "@@last_modified": "2026-12-13 10:51:13.901779",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "Mae Pangea wedi oedi eich cyfrif. I holi am hyn, anfonwch neges at gymorth Pangea.",
     "accountPausedSendRetry": "Methu anfon. Rhowch gynnig arall arni mewn ychydig.",
     "translationOffInMedium": "Mae cyfieithu i ffwrdd yn {level}.",
-    "writingHelpOffInMedium": "Mae cymorth ysgrifennu i ffwrdd yn {level}."
+    "writingHelpOffInMedium": "Mae cymorth ysgrifennu i ffwrdd yn {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Mae'r cod hwn yn rhoi 1 mis o Pro am ddim i chi.} other{Mae'r cod hwn yn rhoi {months} mis o Pro am ddim i chi.}}",
+    "claimFreePro": "Hawlio Pro am ddim",
+    "claimFreeProOnWeb": "Hawlio ar y we",
+    "freeProClaimed": "Mae gennych Pro tan {date}.",
+    "alreadyHaveProUntil": "Mae gennych chi Pro eisoes tan {date}. Mae'r cod hwn heb ei ddefnyddio o hyd, felly gallwch ei drosglwyddo.",
+    "alreadyHavePro": "Mae gennych chi Pro eisoes. Mae'r cod hwn heb ei ddefnyddio o hyd, felly gallwch ei drosglwyddo."
 }

@@ -1316,7 +1316,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-11 16:28:55.918860",
+    "@@last_modified": "2026-12-13 10:51:13.669203",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -11015,5 +11015,11 @@
     "accountPausedByPangea": "Pangea har sat din konto på pause. For at spørge ind til det, send en besked til Pangea support.",
     "accountPausedSendRetry": "Kunne ikke sende. Prøv igen om et øjeblik.",
     "translationOffInMedium": "Oversættelse er slået fra i {level}.",
-    "writingHelpOffInMedium": "Skrivehjælp er slået fra i {level}."
+    "writingHelpOffInMedium": "Skrivehjælp er slået fra i {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Denne kode giver dig 1 måneds Pro gratis.} other{Denne kode giver dig {months} måneders Pro gratis.}}",
+    "claimFreePro": "Gør krav på gratis Pro",
+    "claimFreeProOnWeb": "Gør krav på nettet",
+    "freeProClaimed": "Du har Pro indtil {date}.",
+    "alreadyHaveProUntil": "Du har allerede Pro indtil {date}. Denne kode er stadig ubrugt, så du kan give den videre.",
+    "alreadyHavePro": "Du har allerede Pro. Denne kode er stadig ubrugt, så du kan give den videre."
 }

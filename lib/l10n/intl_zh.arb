@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-11 16:29:03.660624",
+    "@@last_modified": "2026-12-13 10:51:28.821272",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10098,5 +10098,11 @@
     "accountPausedByPangea": "Pangea 已暂停您的帐户。如需咨询，请联系 Pangea 支持。",
     "accountPausedSendRetry": "无法发送。请稍后重试。",
     "translationOffInMedium": "在{level}中翻译已关闭。",
-    "writingHelpOffInMedium": "在{level}中写作帮助已关闭。"
+    "writingHelpOffInMedium": "在{level}中写作帮助已关闭。",
+    "freeProCodeOffer": "{months, plural, =1{此兑换码可让您免费使用1个月的Pro会员。} other{此兑换码可让您免费使用{months}个月的Pro会员。}}",
+    "claimFreePro": "领取免费Pro会员",
+    "claimFreeProOnWeb": "在网页上领取",
+    "freeProClaimed": "您的Pro会员有效期至{date}。",
+    "alreadyHaveProUntil": "您的Pro会员有效期至{date}。此兑换码尚未使用，您可以将其转赠他人。",
+    "alreadyHavePro": "您已拥有Pro会员。此兑换码尚未使用，您可以将其转赠他人。"
 }

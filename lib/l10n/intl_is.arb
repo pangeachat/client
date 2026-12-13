@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-11 16:28:58.019601",
+    "@@last_modified": "2026-12-13 10:51:17.866691",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2639,5 +2639,11 @@
     "accountPausedByPangea": "Pangea hefur gert hlé á aðgangi þínum. Til að spyrjast fyrir um það, sendu skilaboð til Pangea þjónustuversins.",
     "accountPausedSendRetry": "Gat ekki sent. Reyndu aftur eftir smá stund.",
     "translationOffInMedium": "Þýðing er óvirk í {level}.",
-    "writingHelpOffInMedium": "Ritunaraðstoð er óvirk í {level}."
+    "writingHelpOffInMedium": "Ritunaraðstoð er óvirk í {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Þessi kóði gefur þér 1 mánuð af Pro frítt.} other{Þessi kóði gefur þér {months} mánuði af Pro frítt.}}",
+    "claimFreePro": "Fáðu Pro frítt",
+    "claimFreeProOnWeb": "Fáðu á vefnum",
+    "freeProClaimed": "Þú ert með Pro til {date}.",
+    "alreadyHaveProUntil": "Þú ert nú þegar með Pro til {date}. Þessi kóði er enn ónotaður, svo þú getur gefið hann áfram.",
+    "alreadyHavePro": "Þú ert nú þegar með Pro. Þessi kóði er enn ónotaður, svo þú getur gefið hann áfram."
 }
