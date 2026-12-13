@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -49,85 +50,183 @@ class PracticeStartPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = L10n.of(context);
-    // Three groups (the words, the exercise types, Start) share the height
-    // evenly, so the page fills a tall panel instead of bunching in its
-    // middle; a panel too short for them scrolls as one.
-    return LayoutBuilder(
-      builder: (context, constraints) => SingleChildScrollView(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            minWidth: constraints.maxWidth,
-            minHeight: constraints.maxHeight,
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (emojiWords.isNotEmpty)
-                    PracticeStartEmojis(words: emojiWords, offline: offline),
-                  MergeSemantics(
-                    child: Column(
-                      spacing: 4.0,
+    // The words and the exercise types share the height evenly, so the page
+    // fills a tall panel instead of bunching in its middle; a panel too short
+    // for them scrolls. Start sits at the foot, full width, where an
+    // exercise keeps its Continue (Will, 2026-12-13).
+    return Column(
+      children: [
+        Expanded(
+          child: LayoutBuilder(
+            builder: (context, constraints) => SingleChildScrollView(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minWidth: constraints.maxWidth,
+                  minHeight: constraints.maxHeight,
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
+                        if (emojiWords.isNotEmpty)
+                          PracticeStartEmojis(
+                            words: emojiWords,
+                            offline: offline,
+                          ),
+                        MergeSemantics(
+                          child: Column(
+                            spacing: 4.0,
+                            children: [
+                              Text(
+                                '$count',
+                                style: theme.textTheme.displayLarge?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              Text(
+                                type == ConstructTypeEnum.vocab
+                                    ? l10n.practiceStartWordCount(count)
+                                    : l10n.practiceStartGrammarCount(count),
+                                textAlign: TextAlign.center,
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (type == ConstructTypeEnum.vocab)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                        child: Semantics(
+                          container: true,
+                          label: l10n.practiceStartExerciseTypes,
+                          child: Row(
+                            spacing: 12.0,
+                            children: [
+                              for (final skill
+                                  in PracticeSkillsStore.vocabSkills)
+                                Expanded(
+                                  child: PracticeSkillTile(
+                                    skill: skill,
+                                    selected: skills.contains(skill),
+                                    onChanged: availableSkills.contains(skill)
+                                        ? (on) => _toggle(skill, on)
+                                        : null,
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: onStart,
+              child: Text(l10n.start, style: const TextStyle(fontSize: 16.0)),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// One exercise type on the start page: a tile with its icon over its name,
+/// and a check in its corner, so it reads as one of several to turn on and
+/// off. A type the session has no words for is dimmed and cannot be turned
+/// on (practice-exercises.instructions.md, "Start page").
+class PracticeSkillTile extends StatelessWidget {
+  final LearningSkillsEnum skill;
+  final bool selected;
+
+  /// Null when the type cannot be changed.
+  final ValueChanged<bool>? onChanged;
+
+  const PracticeSkillTile({
+    required this.skill,
+    required this.selected,
+    required this.onChanged,
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final enabled = onChanged != null;
+    final on = selected && enabled;
+    final radius = BorderRadius.circular(AppConfig.borderRadius);
+    final foreground = on ? scheme.onPrimaryContainer : scheme.onSurface;
+    return Semantics(
+      checked: on,
+      enabled: enabled,
+      label: skill.tooltip(context),
+      excludeSemantics: true,
+      child: Opacity(
+        opacity: enabled ? 1.0 : 0.4,
+        child: Material(
+          color: on ? scheme.primaryContainer : scheme.surfaceContainerHigh,
+          shape: RoundedRectangleBorder(
+            borderRadius: radius,
+            side: BorderSide(
+              color: on ? scheme.primary : scheme.outlineVariant,
+              width: 2.0,
+            ),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: enabled ? () => onChanged!(!selected) : null,
+            child: Stack(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 16.0,
+                    horizontal: 8.0,
+                  ),
+                  child: Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: 8.0,
+                      children: [
+                        Icon(skill.icon, size: 32.0, color: foreground),
                         Text(
-                          '$count',
-                          style: theme.textTheme.displayLarge?.copyWith(
+                          skill.tooltip(context),
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            color: foreground,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        Text(
-                          type == ConstructTypeEnum.vocab
-                              ? l10n.practiceStartWordCount(count)
-                              : l10n.practiceStartGrammarCount(count),
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              if (type == ConstructTypeEnum.vocab)
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                  child: Semantics(
-                    container: true,
-                    label: l10n.practiceStartExerciseTypes,
-                    child: Wrap(
-                      alignment: WrapAlignment.center,
-                      spacing: 8.0,
-                      runSpacing: 8.0,
-                      children: [
-                        for (final skill in PracticeSkillsStore.vocabSkills)
-                          FilterChip(
-                            // The checkmark takes the icon's place when on.
-                            avatar: skills.contains(skill)
-                                ? null
-                                : Icon(skill.icon),
-                            label: Text(skill.tooltip(context)),
-                            selected: skills.contains(skill),
-                            showCheckmark: true,
-                            onSelected: availableSkills.contains(skill)
-                                ? (on) => _toggle(skill, on)
-                                : null,
-                          ),
                       ],
                     ),
                   ),
                 ),
-              FilledButton(
-                onPressed: onStart,
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size(240.0, 64.0),
-                  textStyle: theme.textTheme.titleLarge,
+                Positioned(
+                  top: 6.0,
+                  right: 6.0,
+                  child: Icon(
+                    on ? Icons.check_circle : Icons.circle_outlined,
+                    size: 20.0,
+                    color: on ? scheme.onPrimaryContainer : scheme.outline,
+                  ),
                 ),
-                child: Text(l10n.start),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

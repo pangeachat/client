@@ -46,7 +46,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Finder chip(String label) => find.widgetWithText(FilterChip, label);
+  Finder chip(String label) => find.widgetWithText(PracticeSkillTile, label);
 
   testWidgets('vocab shows the count, chips and Start', (tester) async {
     await pump(tester);
@@ -54,11 +54,19 @@ void main() {
     expect(find.text('8'), findsOneWidget);
     expect(find.text('words to practice'), findsOneWidget);
     for (final label in ['Reading', 'Listening', 'Speaking']) {
-      expect(tester.widget<FilterChip>(chip(label)).selected, isTrue);
+      expect(tester.widget<PracticeSkillTile>(chip(label)).selected, isTrue);
     }
 
     await tester.tap(find.text('Start'));
     expect(starts, 1);
+  });
+
+  testWidgets('Start spans the page at its foot', (tester) async {
+    await pump(tester);
+    final page = tester.getRect(find.byType(PracticeStartPage));
+    final start = tester.getRect(find.widgetWithText(ElevatedButton, 'Start'));
+    expect(start.width, page.width - 32.0);
+    expect(page.bottom - start.bottom, 16.0);
   });
 
   testWidgets('turning a chip off asks for the remaining types', (
@@ -91,16 +99,25 @@ void main() {
       available: {LearningSkillsEnum.reading},
     );
 
-    expect(tester.widget<FilterChip>(chip('Speaking')).onSelected, isNull);
-    expect(tester.widget<FilterChip>(chip('Listening')).onSelected, isNull);
-    expect(tester.widget<FilterChip>(chip('Reading')).onSelected, isNotNull);
+    expect(
+      tester.widget<PracticeSkillTile>(chip('Speaking')).onChanged,
+      isNull,
+    );
+    expect(
+      tester.widget<PracticeSkillTile>(chip('Listening')).onChanged,
+      isNull,
+    );
+    expect(
+      tester.widget<PracticeSkillTile>(chip('Reading')).onChanged,
+      isNotNull,
+    );
   });
 
   testWidgets('grammar shows its count and no chips', (tester) async {
     await pump(tester, type: ConstructTypeEnum.morph);
 
     expect(find.text('grammar points to practice'), findsOneWidget);
-    expect(find.byType(FilterChip), findsNothing);
+    expect(find.byType(PracticeSkillTile), findsNothing);
     expect(find.text('Start'), findsOneWidget);
   });
 }
