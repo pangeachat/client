@@ -40,10 +40,6 @@ class ExampleMessageWords extends StatelessWidget {
   /// ([WordZoomWidget.concealAnswer]): true while the item it answers is open.
   final bool concealTarget;
 
-  /// The emojis on the item's choices, kept blurred on the practised word's
-  /// card ([LemmaReactionPicker.answerEmojis]).
-  final Set<String> answerEmojis;
-
   /// The words drawn in the target highlight, compared without case, in place
   /// of the one practised word. A listening item passes every word it asked
   /// for, so the transcript marks all of them or none (Will, 2026-12-12).
@@ -55,7 +51,6 @@ class ExampleMessageWords extends StatelessWidget {
     required this.wordHelp,
     this.offline = false,
     this.concealTarget = false,
-    this.answerEmojis = const {},
     this.highlightWords,
     this.style,
     super.key,
@@ -111,7 +106,6 @@ class ExampleMessageWords extends StatelessWidget {
                 'practice-example-word-${identityHashCode(info)}-${token.text.offset}',
             isTarget: highlighted(token),
             conceal: concealTarget && token.text.offset == info.targetOffset,
-            answerEmojis: answerEmojis,
           ),
     ];
     var runIndex = 0;
@@ -286,7 +280,6 @@ typedef ExampleWord = ({
   String overlayId,
   bool isTarget,
   bool conceal,
-  Set<String> answerEmojis,
 });
 
 void _openWordCard(
@@ -313,7 +306,6 @@ void _openWordCard(
       enableEmojiReactions: false,
       enableAnalyticsNavigation: true,
       concealAnswer: word.conceal,
-      answerEmojis: word.answerEmojis,
       onClose: () {
         _clearOpenExampleWord(overlayId);
         MatrixState.pAnyState.closeOverlay(overlayId);

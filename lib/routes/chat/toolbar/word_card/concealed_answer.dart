@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/dotted_border_painter.dart';
 
-/// A box standing in for part of a word card that would give a practice
-/// answer away: a dotted outline with a question mark, the blank the message
-/// toolbar's practice draws (Will, 2026-12-12). It replaces a blur, whose
-/// colours still hinted at the emoji under it.
+/// The back of a face-down emoji card on a word card that would give a
+/// practice answer away: a tinted square with a dotted outline and a question
+/// mark, the blank the message toolbar's practice draws (Will, 2026-12-12).
+/// It replaces a blur, whose colours still hinted at the emoji under it.
 class HiddenAnswerBox extends StatelessWidget {
   /// The side of the square, the size of what it hides.
   final double size;
@@ -22,8 +22,13 @@ class HiddenAnswerBox extends StatelessWidget {
         color: theme.colorScheme.onSurfaceVariant.withAlpha(160),
         borderRadius: radius,
       ),
-      child: SizedBox.square(
-        dimension: size,
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          color: theme.colorScheme.onSurfaceVariant.withAlpha(24),
+          borderRadius: radius,
+        ),
         child: Center(
           child: Text(
             '?',

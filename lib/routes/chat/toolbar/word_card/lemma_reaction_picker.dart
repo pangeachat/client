@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'dart:ui' as ui;
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
@@ -8,6 +8,7 @@ import 'package:matrix/matrix.dart';
 import 'package:shimmer/shimmer.dart';
 
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
@@ -33,14 +34,10 @@ class LemmaReactionPicker extends StatefulWidget {
   final bool enableSelection;
   final bool enableReactions;
 
-  /// Emojis that give a practice answer away: the ones shown on the item's
-  /// choices. They stay hidden and untappable even after the learner reveals
-  /// the rest ([HiddenAnswerBox]).
-  final Set<String> answerEmojis;
-
-  /// Blurs every emoji but the [answerEmojis] (which are a
-  /// [HiddenAnswerBox] throughout) until the learner taps the eye or one of
-  /// them.
+  /// Deals every emoji face down, as a question-mark card the learner turns
+  /// over one at a time. On a practice item one of them may be the emoji on
+  /// the right choice: a turn is a gamble on a clue, not a way to read them
+  /// all at a glance (Will, 2026-12-13).
   final bool concealEmojis;
 
   /// The messenger that shows the emoji notice, resolved from the context
@@ -59,7 +56,6 @@ class LemmaReactionPicker extends StatefulWidget {
     this.event,
     this.form,
     this.messenger,
-    this.answerEmojis = const {},
     this.concealEmojis = false,
   });
 
@@ -71,8 +67,8 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
     with LemmaEmojiSetter {
   String? _selectedEmoji;
 
-  /// Whether the learner has asked to see the emojis of a concealed card.
-  bool _revealed = false;
+  /// The emojis of a concealed card the learner has turned face up.
+  final Set<String> _flipped = {};
   Map<String, Event> _userReactionEvents = {};
 
   ScaffoldMessengerState? _noticeMessenger;
@@ -282,19 +278,18 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
                 ? const Icon(Icons.add_reaction, size: 12.0)
                 : null;
 
-            final isAnswer = widget.answerEmojis.contains(emoji);
-            final hidden = isAnswer || (widget.concealEmojis && !_revealed);
+            final hidden = widget.concealEmojis && !_flipped.contains(emoji);
             final enabled =
                 !hidden &&
                 (selected ? globallyEnableReactions : globallyEnableSelection);
-            // A hidden emoji other than the answer shows them all on a tap.
-            final reveal = hidden && !isAnswer
-                ? () => setState(() => _revealed = true)
+            final flip = hidden
+                ? () => setState(() => _flipped.add(emoji))
                 : null;
+            final emojiStyle = Theme.of(context).textTheme.headlineSmall;
 
             return HoverBuilder(
               builder: (context, hovered) => MouseRegion(
-                cursor: enabled
+                cursor: enabled || hidden
                     ? SystemMouseCursors.click
                     : SystemMouseCursors.basic,
                 child: GestureDetector(
@@ -302,7 +297,7 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
                       ? () => emoji != _selectedEmoji
                             ? _setLemmaEmoji(emoji, targetId)
                             : _sendOrRedactReaction(emoji)
-                      : reveal,
+                      : flip,
                   child: Stack(
                     children: [
                       ShimmerBackground(
@@ -319,8 +314,12 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
                               color:
-                                  globallyEnableSelection &&
-                                      (hovered || selected)
+                                  // A face-down card doesn't show which
+                                  // emoji the learner gave the word.
+                                  (hidden
+                                      ? hovered
+                                      : globallyEnableSelection &&
+                                            (hovered || selected))
                                   ? Theme.of(
                                       context,
                                     ).colorScheme.secondary.withAlpha(30)
@@ -335,48 +334,24 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
                                     )
                                   : null,
                             ),
-                            // The answer's emoji is a question-mark
-                            // box, since even a blur's colours give it
-                            // away; the others are only blurred, a clue
-                            // the learner may take with the eye or a tap
-                            // (Will, 2026-12-13).
-                            child: hidden && !isAnswer
-                                ? ExcludeSemantics(
-                                    child: ImageFiltered(
-                                      imageFilter: ui.ImageFilter.blur(
-                                        sigmaX: 8.0,
-                                        sigmaY: 8.0,
+                            child: _FlipSwitcher(
+                              child: hidden
+                                  ? Semantics(
+                                      key: const ValueKey(false),
+                                      button: true,
+                                      label: L10n.of(context).showEmojis,
+                                      child: HiddenAnswerBox(
+                                        size:
+                                            (emojiStyle?.fontSize ?? 24.0) *
+                                            1.3,
                                       ),
-                                      child: Text(
-                                        emoji,
-                                        style: Theme.of(
-                                          context,
-                                        ).textTheme.headlineSmall,
-                                      ),
+                                    )
+                                  : Text(
+                                      emoji,
+                                      key: const ValueKey(true),
+                                      style: emojiStyle,
                                     ),
-                                  )
-                                : hidden
-                                ? Semantics(
-                                    button: reveal != null,
-                                    label: reveal != null
-                                        ? L10n.of(context).showEmojis
-                                        : null,
-                                    child: HiddenAnswerBox(
-                                      size:
-                                          (Theme.of(context)
-                                                  .textTheme
-                                                  .headlineSmall
-                                                  ?.fontSize ??
-                                              24.0) *
-                                          1.3,
-                                    ),
-                                  )
-                                : Text(
-                                    emoji,
-                                    style: Theme.of(
-                                      context,
-                                    ).textTheme.headlineSmall,
-                                  ),
+                            ),
                           ),
                         ),
                       ),
@@ -388,15 +363,6 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
               ),
             );
           }),
-          // The eye that shows the blurred emojis, while any is blurred.
-          if (widget.concealEmojis &&
-              !_revealed &&
-              lemmaInfo.emoji.any((e) => !widget.answerEmojis.contains(e)))
-            IconButton.filledTonal(
-              tooltip: L10n.of(context).showEmojis,
-              icon: const Icon(Icons.visibility_outlined),
-              onPressed: () => setState(() => _revealed = true),
-            ),
         ],
       ),
       _ => ScrollableEmojiRow(
@@ -417,6 +383,33 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
         ),
       ),
     };
+  }
+}
+
+/// Turns its child over like a card when the child changes: the old face
+/// swings edge-on, then the new one swings round from there.
+class _FlipSwitcher extends StatelessWidget {
+  final Widget child;
+
+  const _FlipSwitcher({required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedSwitcher(
+      duration: FluffyThemes.animationDuration,
+      switchInCurve: const Interval(0.5, 1.0, curve: Curves.easeOut),
+      switchOutCurve: const Interval(0.5, 1.0, curve: Curves.easeOut),
+      transitionBuilder: (child, animation) => AnimatedBuilder(
+        animation: animation,
+        child: child,
+        builder: (context, child) => Transform(
+          alignment: Alignment.center,
+          transform: Matrix4.rotationY((1.0 - animation.value) * math.pi / 2),
+          child: child,
+        ),
+      ),
+      child: child,
+    );
   }
 }
 

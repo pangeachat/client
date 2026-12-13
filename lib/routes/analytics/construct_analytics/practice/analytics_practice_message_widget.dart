@@ -19,16 +19,12 @@ class AnalyticsPracticeExerciseExampleMessage extends StatelessWidget {
   /// See [ExampleMessageWords.concealTarget].
   final bool concealTarget;
 
-  /// See [ExampleMessageWords.answerEmojis].
-  final Set<String> answerEmojis;
-
   const AnalyticsPracticeExerciseExampleMessage(
     this.future, {
     required this.langCode,
     required this.wordHelp,
     this.offline = false,
     this.concealTarget = false,
-    this.answerEmojis = const {},
     super.key,
   });
 
@@ -56,7 +52,6 @@ class AnalyticsPracticeExerciseExampleMessage extends StatelessWidget {
               wordHelp: wordHelp,
               offline: offline,
               concealTarget: concealTarget,
-              answerEmojis: answerEmojis,
               style: textStyle?.copyWith(color: textColor),
             ),
           ),

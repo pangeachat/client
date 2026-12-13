@@ -65,12 +65,9 @@ class WordZoomWidget extends StatelessWidget {
 
   /// Hides what would answer a practice item about this word: the meaning
   /// reads ???, its lemma and part of speech left readable, and the emojis
-  /// are question-mark boxes ([HiddenAnswerBox]) until one is tapped; the
+  /// are question-mark cards ([HiddenAnswerBox]) turned over one by one; the
   /// card does not open the word's analytics, which show its meaning.
   final bool concealAnswer;
-
-  /// See [LemmaReactionPicker.answerEmojis]; read only with [concealAnswer].
-  final Set<String> answerEmojis;
 
   const WordZoomWidget({
     super.key,
@@ -90,7 +87,6 @@ class WordZoomWidget extends StatelessWidget {
     this.maxWidth,
     this.messenger,
     this.concealAnswer = false,
-    this.answerEmojis = const {},
   });
 
   void _showNewWordOverlay(BuildContext context) {
@@ -214,9 +210,6 @@ class WordZoomWidget extends StatelessWidget {
                               enableReactions: enableEmojiReactions,
                               form: token.content,
                               messenger: messenger,
-                              answerEmojis: concealAnswer
-                                  ? answerEmojis
-                                  : const {},
                               concealEmojis: concealAnswer,
                             ),
                             LemmaMeaningDisplay(

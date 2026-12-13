@@ -215,15 +215,6 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
                                                     .session
                                                     ?.offline ==
                                                 true,
-                                            answerEmojis: {
-                                              for (final choice
-                                                  in controller.data
-                                                      .filteredChoices(
-                                                        exercise,
-                                                        controller.widget.type,
-                                                      ))
-                                                ?choice.choiceEmoji,
-                                            },
                                             audioTranslation:
                                                 exercise
                                                     is VocabAudioPracticeExerciseModel
