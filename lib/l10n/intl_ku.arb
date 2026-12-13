@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-11 10:56:34.863641",
+    "@@last_modified": "2026-12-11 16:28:58.844311",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2629,6 +2629,15 @@
     "signedInAs": "وەک {account} چوویتە ژوورەوە",
     "notYou": "تۆ نیت؟",
     "userRole": "ڕۆڵ",
+    "playLevelEasyTileLine": "یارمەتی تەواو",
+    "playLevelMediumTileLine": "یارمەتی وشە",
+    "playLevelHardTileLine": "پەیوەندی دەنگی",
+    "moderationRefusedName": "فلتەرێکی خۆکار ڕێگە بەم ناوە نادات. تکایە ناوێکی تر هەڵبژێرە. ئەگەر پێتوایە ئەمە هەڵەیە، بە مامۆستاکەت بڵێ.",
+    "moderationRefusedUsername": "فلتەرێکی خۆکار ڕێگە بەم ناوی بەکارهێنەرە نادات. تکایە ناوی بەکارهێنەرێکی تر هەڵبژێرە. ئەگەر پێتوایە ئەمە هەڵەیە، بە مامۆستاکەت بڵێ.",
+    "accountPausedByCourse": "{course} هەژماری تۆی ڕاگرتووە. بۆ پرسیارکردن لەبارەیەوە، نامە بۆ بەڕێوەبەرانی خولەکە بنێرە.",
+    "accountPausedByYourCourse": "خولەکەت هەژماری تۆی ڕاگرتووە. بۆ پرسیارکردن لەبارەیەوە، نامە بۆ بەڕێوەبەرانی خولەکەت بنێرە.",
+    "accountPausedByPangea": "پەنگیا هەژماری تۆی ڕاگرتووە. بۆ پرسیارکردن لەبارەیەوە، نامە بۆ پشتیوانی پەنگیا بنێرە.",
+    "accountPausedSendRetry": "نەتوانرا بنێردرێت. دوای ماوەیەک دووبارە هەوڵبدەوە.",
     "translationOffInMedium": "وەرگێڕان لە {level} ناچالاکە.",
     "writingHelpOffInMedium": "یارمەتیی نووسین لە {level} ناچالاکە."
 }

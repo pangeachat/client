@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-11 10:56:32.406450",
+    "@@last_modified": "2026-12-11 16:28:55.189186",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2629,6 +2629,15 @@
     "signedInAs": "Aangemeld as {account}",
     "notYou": "Nie jy nie?",
     "userRole": "Rol",
+    "playLevelEasyTileLine": "Volledige hulp",
+    "playLevelMediumTileLine": "Woordhulp",
+    "playLevelHardTileLine": "Stemoproep",
+    "moderationRefusedName": "’n Outomatiese filter laat nie hierdie naam toe nie. Kies asseblief ’n ander naam. As jy dink dit is ’n fout, sê vir jou onderwyser.",
+    "moderationRefusedUsername": "’n Outomatiese filter laat nie hierdie gebruikersnaam toe nie. Kies asseblief ’n ander gebruikersnaam. As jy dink dit is ’n fout, sê vir jou onderwyser.",
+    "accountPausedByCourse": "{course} het jou rekening onderbreek. Om daaroor te vra, stuur 'n boodskap aan die kursus se administrateurs.",
+    "accountPausedByYourCourse": "Jou kursus het jou rekening onderbreek. Om daaroor te vra, stuur 'n boodskap aan jou kursus se administrateurs.",
+    "accountPausedByPangea": "Pangea het jou rekening onderbreek. Om daaroor te vra, stuur 'n boodskap aan Pangea-ondersteuning.",
+    "accountPausedSendRetry": "Kon nie stuur nie. Probeer oor 'n oomblik weer.",
     "translationOffInMedium": "Vertaling is afgeskakel in {level}.",
     "writingHelpOffInMedium": "Skryfhulp is afgeskakel in {level}."
 }

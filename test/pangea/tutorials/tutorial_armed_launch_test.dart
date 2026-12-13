@@ -235,4 +235,85 @@ void main() {
     expect(overlayOpen(), isTrue);
     expect(find.byType(TutorialOverlayWidget), findsOneWidget);
   });
+
+  /// What the app prints for the analytics event that the learner finished
+  /// app tour step [step].
+  String tourStepDone(int step) =>
+      'event: tutorial_progress - parameters: '
+      '{tutorial_name: ${TutorialEnum.appTour.name}, tutorial_step: $step}';
+
+  // A step marked to skip (the app tour's Courses step, for a managed student
+  // with nothing there to show) is passed over, saved as seen but not
+  // reported as finished: the learner never saw it.
+  testWidgets('a step marked to skip is passed straight over', (tester) async {
+    await pumpApp(tester);
+    final count = TutorialEnum.appTour.stepCount;
+    controller.registerLauncher(
+      TutorialEnum.appTour,
+      () async => controller.launchTutorial(
+        context: hostContext,
+        tutorial: TutorialModel(
+          tutorialType: TutorialEnum.appTour,
+          stepsData: [
+            for (var i = 0; i < count; i++)
+              TutorialStepData.single(
+                targetKey: targetId,
+                canShowNextStep: () => true,
+                skip: i == 1 ? () => true : null,
+              ),
+          ],
+        ),
+        isFocused: true,
+      ),
+    );
+
+    controller.requestSequence(TutorialSequences.appTourSequence);
+    await frames(tester);
+    await capturingPrints(() async {
+      controller.forwardTutorial();
+      await frames(tester);
+    });
+
+    expect(saved[TutorialEnum.appTour], 2, reason: 'step 1 counted as done');
+    expect(controller.hasActiveSequence, isTrue);
+    expect(printed, contains(tourStepDone(0)));
+    expect(printed, isNot(contains(tourStepDone(1))));
+  });
+
+  // The same at launch: a tour that starts on a step marked to skip opens on
+  // the next one, which a forward from inside the launch could not relaunch.
+  testWidgets('a tour starting on a step marked to skip opens past it', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    final count = TutorialEnum.appTour.stepCount;
+    controller.registerLauncher(
+      TutorialEnum.appTour,
+      () async => controller.launchTutorial(
+        context: hostContext,
+        tutorial: TutorialModel(
+          tutorialType: TutorialEnum.appTour,
+          stepsData: [
+            for (var i = 0; i < count; i++)
+              TutorialStepData.single(
+                targetKey: targetId,
+                canShowNextStep: () => true,
+                skip: i == 0 ? () => true : null,
+              ),
+          ],
+        ),
+        isFocused: true,
+      ),
+    );
+
+    await capturingPrints(() async {
+      controller.requestSequence(TutorialSequences.appTourSequence);
+      await frames(tester);
+    });
+
+    expect(saved[TutorialEnum.appTour], 1, reason: 'step 0 counted as done');
+    expect(overlayOpen(), isTrue);
+    expect(find.byType(TutorialOverlayWidget), findsOneWidget);
+    expect(printed, isNot(contains(tourStepDone(0))));
+  });
 }

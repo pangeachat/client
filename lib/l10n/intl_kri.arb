@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-11 10:56:34.844481",
+    "@@last_modified": "2026-12-11 16:28:58.809449",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2629,6 +2629,15 @@
     "signedInAs": "Yu don log in as {account}",
     "notYou": "Noh yu?",
     "userRole": "Rol",
+    "playLevelEasyTileLine": "Ful ɛlp",
+    "playLevelMediumTileLine": "Wod ɛlp",
+    "playLevelHardTileLine": "Voys kɔl",
+    "moderationRefusedName": "Wan automatic filter nɔ alaw dis nem. Duya pik ɔda nem. If yu tink dis na mistek, tɛl yu ticha.",
+    "moderationRefusedUsername": "Wan automatic filter nɔ alaw dis yuzanem. Duya pik ɔda yuzanem. If yu tink dis na mistek, tɛl yu ticha.",
+    "accountPausedByCourse": "{course} dɔn stɔp yu akawnt. If yu want fɔ ask bɔt dat, sɛn mɛsej to di kɔs in admin dɛn.",
+    "accountPausedByYourCourse": "Yu kɔs dɔn stɔp yu akawnt. If yu want fɔ ask bɔt dat, sɛn mɛsej to yu kɔs in admin dɛn.",
+    "accountPausedByPangea": "Pangea dɔn stɔp yu akawnt. If yu want fɔ ask bɔt dat, sɛn mɛsej to Pangea sɔpɔt.",
+    "accountPausedSendRetry": "I nɔ bin ebul fɔ sɛn. Tray bak smɔl tɛm.",
     "translationOffInMedium": "Transleshon nɔ de fɔ {level}.",
     "writingHelpOffInMedium": "Raytin ɛlp nɔ de fɔ {level}."
 }

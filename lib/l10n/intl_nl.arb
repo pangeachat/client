@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:36.616119",
+    "@@last_modified": "2026-12-11 16:29:00.815863",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10088,6 +10088,15 @@
     "signedInAs": "Aangemeld als {account}",
     "notYou": "Niet jij?",
     "userRole": "Rol",
+    "playLevelEasyTileLine": "Volledige hulp",
+    "playLevelMediumTileLine": "Woordhulp",
+    "playLevelHardTileLine": "Spraakoproep",
+    "moderationRefusedName": "Een automatisch filter staat deze naam niet toe. Kies een andere naam. Als je denkt dat dit een fout is, vertel het dan aan je docent.",
+    "moderationRefusedUsername": "Een automatisch filter staat deze gebruikersnaam niet toe. Kies een andere gebruikersnaam. Als je denkt dat dit een fout is, vertel het dan aan je docent.",
+    "accountPausedByCourse": "{course} heeft je account gepauzeerd. Neem contact op met de beheerders van de cursus voor meer informatie.",
+    "accountPausedByYourCourse": "Je cursus heeft je account gepauzeerd. Neem contact op met de beheerders van je cursus voor meer informatie.",
+    "accountPausedByPangea": "Pangea heeft je account gepauzeerd. Neem contact op met de Pangea-ondersteuning voor meer informatie.",
+    "accountPausedSendRetry": "Verzenden mislukt. Probeer het over een ogenblik opnieuw.",
     "translationOffInMedium": "Vertaling is uitgeschakeld in {level}.",
     "writingHelpOffInMedium": "Schrijfhulp is uitgeschakeld in {level}."
 }

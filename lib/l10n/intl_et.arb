@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-11 10:56:33.181217",
+    "@@last_modified": "2026-12-11 16:28:56.674185",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10085,6 +10085,15 @@
     "signedInAs": "Sisse logitud kui {account}",
     "notYou": "Kas see pole sina?",
     "userRole": "Roll",
+    "playLevelEasyTileLine": "Täielik abi",
+    "playLevelMediumTileLine": "Sõnaabi",
+    "playLevelHardTileLine": "Kõne",
+    "moderationRefusedName": "Automaatne filter ei luba seda nime. Palun vali teine nimi. Kui arvad, et tegemist on veaga, teata sellest oma õpetajale.",
+    "moderationRefusedUsername": "Automaatne filter ei luba seda kasutajanime. Palun vali teine kasutajanimi. Kui arvad, et tegemist on veaga, teata sellest oma õpetajale.",
+    "accountPausedByCourse": "{course} on teie konto peatanud. Selle kohta küsimiseks saatke sõnum kursuse administraatoritele.",
+    "accountPausedByYourCourse": "Teie kursus on teie konto peatanud. Selle kohta küsimiseks saatke sõnum oma kursuse administraatoritele.",
+    "accountPausedByPangea": "Pangea on teie konto peatanud. Selle kohta küsimiseks saatke sõnum Pangea toele.",
+    "accountPausedSendRetry": "Ei saanud saata. Proovige mõne aja pärast uuesti.",
     "translationOffInMedium": "Tõlge on {level} välja lülitatud.",
     "writingHelpOffInMedium": "Kirjutamisabi on {level} välja lülitatud."
 }
