@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "Boikoetliso ba ho bua bo hloka maekrofounu. Bakeng sa nako e setseng ea thuto ena, mantsoe ao u neng u tla a bala ka lentsoe le phahameng a tla fetoha boikoetliso ba moelelo.",
     "practiceSkillPausedToday": "O sebelisitse mantsoe ana ka tsela ena kajeno. Leka hape hosasane.",
     "practiceSkillNeedsConnection": "E hloka khokahano ea inthanete.",
-    "practiceSkillMeaningOnly": "Boikoetliso bona bo akaretsa meelelo feela."
+    "practiceSkillMeaningOnly": "Boikoetliso bona bo akaretsa meelelo feela.",
+    "playLevelEasyTileLine": "Thuso e felletseng",
+    "playLevelMediumTileLine": "Thuso ea mantsoe",
+    "playLevelHardTileLine": "Mohala oa lentsoe",
+    "moderationRefusedName": "Sefe e iketsang ha e lumelle lebitso lena. Ka kopo, khetha lebitso le leng. Haeba u nahana hore sena ke phoso, bolella tichere ea hau.",
+    "moderationRefusedUsername": "Sefe e iketsang ha e lumelle lebitso la mosebelisi lena. Ka kopo, khetha lebitso le leng la mosebelisi. Haeba u nahana hore sena ke phoso, bolella tichere ea hau.",
+    "accountPausedByCourse": "{course} e emisitse ak'haonte ea hau. Ho botsa ka eona, romella molaetsa ho batsamaisi ba thupelo.",
+    "accountPausedByYourCourse": "Thupelo ea hau e emisitse ak'haonte ea hau. Ho botsa ka eona, romella molaetsa ho batsamaisi ba thupelo ea hau.",
+    "accountPausedByPangea": "Pangea e emisitse ak'haonte ea hau. Ho botsa ka eona, romella molaetsa ho tšehetso ea Pangea.",
+    "accountPausedSendRetry": "Ha ea ka ea romelloa. Leka hape ka mor'a nakoana.",
+    "translationOffInMedium": "Phetolelo e tingoe ho {level}.",
+    "writingHelpOffInMedium": "Thuso ea ho ngola e tingoe ho {level}."
 }

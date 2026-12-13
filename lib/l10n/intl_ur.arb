@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "بولنے کی مشق کے لیے مائیکروفون کی ضرورت ہوتی ہے۔ اس سیشن کے بقیہ حصے کے لیے، جو الفاظ آپ بلند آواز میں پڑھتے، وہ اس کے بجائے معنی کی مشقیں بن جائیں گے۔",
     "practiceSkillPausedToday": "آج آپ نے ان الفاظ کی اس طرح مشق کی۔ کل دوبارہ کوشش کریں۔",
     "practiceSkillNeedsConnection": "انٹرنیٹ کنکشن درکار ہے۔",
-    "practiceSkillMeaningOnly": "یہ مشق صرف معانی کا احاطہ کرتی ہے۔"
+    "practiceSkillMeaningOnly": "یہ مشق صرف معانی کا احاطہ کرتی ہے۔",
+    "playLevelEasyTileLine": "مکمل مدد",
+    "playLevelMediumTileLine": "لفظی مدد",
+    "playLevelHardTileLine": "صوتی کال",
+    "moderationRefusedName": "ایک خودکار فلٹر اس نام کی اجازت نہیں دیتا۔ براہ کرم کوئی دوسرا نام منتخب کریں۔ اگر آپ کو لگتا ہے کہ یہ غلطی ہے تو اپنے استاد کو بتائیں۔",
+    "moderationRefusedUsername": "ایک خودکار فلٹر اس صارف نام کی اجازت نہیں دیتا۔ براہ کرم کوئی دوسرا صارف نام منتخب کریں۔ اگر آپ کو لگتا ہے کہ یہ غلطی ہے تو اپنے استاد کو بتائیں۔",
+    "accountPausedByCourse": "{course} نے آپ کا اکاؤنٹ روک دیا ہے۔ اس کے بارے میں پوچھنے کے لیے، کورس کے منتظمین کو پیغام بھیجیں۔",
+    "accountPausedByYourCourse": "آپ کے کورس نے آپ کا اکاؤنٹ روک دیا ہے۔ اس کے بارے میں پوچھنے کے لیے، اپنے کورس کے منتظمین کو پیغام بھیجیں۔",
+    "accountPausedByPangea": "Pangea نے آپ کا اکاؤنٹ روک دیا ہے۔ اس کے بارے میں پوچھنے کے لیے، Pangea سپورٹ کو پیغام بھیجیں۔",
+    "accountPausedSendRetry": "بھیجا نہیں جا سکا۔ تھوڑی دیر میں دوبارہ کوشش کریں۔",
+    "translationOffInMedium": "{level} میں ترجمہ بند ہے۔",
+    "writingHelpOffInMedium": "{level} میں تحریری مدد بند ہے۔"
 }

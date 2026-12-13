@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "የንግግር ልምምድ ማይክሮፎን ያስፈልገዋል። ለዚህ ክፍለ ጊዜ፣ ጮክ ብለው የሚያነቧቸው ቃላት በምትኩ የትርጉም ልምምዶች ይሆናሉ።",
     "practiceSkillPausedToday": "እነዚህን ቃላት ዛሬ በዚህ መንገድ ተለማመድክ። ነገ እንደገና ሞክር።",
     "practiceSkillNeedsConnection": "የበይነመረብ ግንኙነት ያስፈልገዋል።",
-    "practiceSkillMeaningOnly": "ይህ ልምምድ ትርጉሞችን ብቻ ይሸፍናል።"
+    "practiceSkillMeaningOnly": "ይህ ልምምድ ትርጉሞችን ብቻ ይሸፍናል።",
+    "playLevelEasyTileLine": "ሙሉ እገዛ",
+    "playLevelMediumTileLine": "የቃል እገዛ",
+    "playLevelHardTileLine": "የድምጽ ጥሪ",
+    "moderationRefusedName": "አውቶማቲክ ማጣሪያ ይህን ስም አይፈቅድም። እባክዎ ሌላ ስም ይምረጡ። ይህ ስህተት ነው ብለው ካሰቡ፣ ለመምህርዎ ይንገሩ።",
+    "moderationRefusedUsername": "አውቶማቲክ ማጣሪያ ይህን የተጠቃሚ ስም አይፈቅድም። እባክዎ ሌላ የተጠቃሚ ስም ይምረጡ። ይህ ስህተት ነው ብለው ካሰቡ፣ ለመምህርዎ ይንገሩ።",
+    "accountPausedByCourse": "{course} መለያዎን አቁሟል። ስለዚህ ጉዳይ ለመጠየቅ፣ የኮርሱን አስተዳዳሪዎች ያነጋግሩ።",
+    "accountPausedByYourCourse": "ኮርስዎ መለያዎን አቁሟል። ስለዚህ ጉዳይ ለመጠየቅ፣ የኮርስዎን አስተዳዳሪዎች ያነጋግሩ።",
+    "accountPausedByPangea": "Pangea መለያዎን አቁሟል። ስለዚህ ጉዳይ ለመጠየቅ፣ የPangea ድጋፍ ሰጪዎችን ያነጋግሩ።",
+    "accountPausedSendRetry": "መላክ አልተቻለም። ከጥቂት ጊዜ በኋላ እንደገና ይሞክሩ።",
+    "translationOffInMedium": "ትርጉም በ{level} ጠፍቷል።",
+    "writingHelpOffInMedium": "የጽሑፍ እገዛ በ{level} ጠፍቷል።"
 }

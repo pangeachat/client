@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "Exercitatio loquendi microphonio indiget. In reliquo huius sessionis, verba quae clare legere velles, in exercitia significationis convertentur.",
     "practiceSkillPausedToday": "Hodie his verbis hoc modo usus es. Cras iterum conare.",
     "practiceSkillNeedsConnection": "Conexione interretiali opus est.",
-    "practiceSkillMeaningOnly": "Haec exercitatio tantum significationes comprehendit."
+    "practiceSkillMeaningOnly": "Haec exercitatio tantum significationes comprehendit.",
+    "playLevelEasyTileLine": "Auxilium plenum",
+    "playLevelMediumTileLine": "Auxilium verbi",
+    "playLevelHardTileLine": "Vocis appellatio",
+    "moderationRefusedName": "Nomen hoc sponte reiectum est. Elige aliud nomen. Si hoc errorem esse putas, dic magistro tuo.",
+    "moderationRefusedUsername": "Nomen usoris hoc sponte reiectum est. Elige aliud nomen usoris. Si hoc errorem esse putas, dic magistro tuo.",
+    "accountPausedByCourse": "{course} rationem tuam intermisit. Ut de hoc quaeras, nuntium administratoribus cursus mitte.",
+    "accountPausedByYourCourse": "Cursus tuus rationem tuam intermisit. Ut de hoc quaeras, nuntium administratoribus cursus tui mitte.",
+    "accountPausedByPangea": "Pangea rationem tuam intermisit. Ut de hoc quaeras, nuntium auxilio Pangeae mitte.",
+    "accountPausedSendRetry": "Mittere non potuit. Iterum tenta brevi.",
+    "translationOffInMedium": "Interpretatio in {level} abest.",
+    "writingHelpOffInMedium": "Auxilium scribendi in {level} abest."
 }

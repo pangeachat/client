@@ -11033,5 +11033,16 @@
     "readAloudMicUnavailableBody": "Parolpraktiko bezonas mikrofonon. Por la resto de ĉi tiu sesio, vortoj, kiujn vi laŭtlegus, fariĝos signifekzercoj anstataŭe.",
     "practiceSkillPausedToday": "Vi praktikis ĉi tiujn vortojn tiel hodiaŭ. Provu denove morgaŭ.",
     "practiceSkillNeedsConnection": "Bezonas interretan konekton.",
-    "practiceSkillMeaningOnly": "Ĉi tiu praktiko kovras nur signifojn."
+    "practiceSkillMeaningOnly": "Ĉi tiu praktiko kovras nur signifojn.",
+    "playLevelEasyTileLine": "Plena helpo",
+    "playLevelMediumTileLine": "Vorta helpo",
+    "playLevelHardTileLine": "Voĉvoko",
+    "moderationRefusedName": "Aŭtomata filtrilo ne permesas ĉi tiun nomon. Bonvolu elekti alian nomon. Se vi pensas, ke tio estas eraro, diru al via instruisto.",
+    "moderationRefusedUsername": "Aŭtomata filtrilo ne permesas ĉi tiun uzantnomon. Bonvolu elekti alian uzantnomon. Se vi pensas, ke tio estas eraro, diru al via instruisto.",
+    "accountPausedByCourse": "{course} paŭzigis vian konton. Por demandi pri tio, mesaĝu al la administrantoj de la kurso.",
+    "accountPausedByYourCourse": "Via kurso paŭzigis vian konton. Por demandi pri tio, mesaĝu al la administrantoj de via kurso.",
+    "accountPausedByPangea": "Pangea paŭzigis vian konton. Por demandi pri tio, mesaĝu al la subteno de Pangea.",
+    "accountPausedSendRetry": "Ne eblis sendi. Provu denove post momento.",
+    "translationOffInMedium": "Tradukado estas malŝaltita en {level}.",
+    "writingHelpOffInMedium": "Skribhelpo estas malŝaltita en {level}."
 }

@@ -86,6 +86,11 @@ enum PlayLevel {
   /// Whether writing assistance runs in a session played at this level.
   bool get writingAssistanceOn => this == easy;
 
+  /// Whether a message's toolbar may translate it (text or speech) in a
+  /// session played at this level. Medium is word help only, so its translate
+  /// buttons show disabled. Hard is left as it was.
+  bool get readingTranslationOn => this != medium;
+
   String title(L10n l10n) => switch (this) {
     easy => l10n.playLevelEasy,
     medium => l10n.playLevelMedium,
@@ -96,6 +101,14 @@ enum PlayLevel {
     easy => l10n.playLevelEasyDescription,
     medium => l10n.playLevelMediumDescription,
     hard => l10n.playLevelHardDescription,
+  };
+
+  /// The few words under the level's name on its tile, there every time the
+  /// choice is shown: the walkthrough that reads out [description] shows once.
+  String tileLine(L10n l10n) => switch (this) {
+    easy => l10n.playLevelEasyTileLine,
+    medium => l10n.playLevelMediumTileLine,
+    hard => l10n.playLevelHardTileLine,
   };
 }
 

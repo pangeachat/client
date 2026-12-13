@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "બોલવાની પ્રેક્ટિસ માટે માઇક્રોફોનની જરૂર છે. આ સત્રના બાકીના ભાગ માટે, તમે મોટેથી વાંચશો તે શબ્દો તેના બદલે અર્થપૂર્ણ કસરતો બની જશે.",
     "practiceSkillPausedToday": "તમે આજે આ શબ્દોનો આ રીતે અભ્યાસ કર્યો. આવતીકાલે ફરી પ્રયાસ કરો.",
     "practiceSkillNeedsConnection": "ઇન્ટરનેટ કનેક્શનની જરૂર છે.",
-    "practiceSkillMeaningOnly": "આ અભ્યાસ ફક્ત અર્થોને આવરી લે છે."
+    "practiceSkillMeaningOnly": "આ અભ્યાસ ફક્ત અર્થોને આવરી લે છે.",
+    "playLevelEasyTileLine": "સંપૂર્ણ મદદ",
+    "playLevelMediumTileLine": "શબ્દ મદદ",
+    "playLevelHardTileLine": "વૉઇસ કૉલ",
+    "moderationRefusedName": "એક સ્વચાલિત ફિલ્ટર આ નામને મંજૂરી આપતું નથી. કૃપા કરીને બીજું નામ પસંદ કરો. જો તમને લાગે કે આ ભૂલ છે, તો તમારા શિક્ષકને જણાવો.",
+    "moderationRefusedUsername": "એક સ્વચાલિત ફિલ્ટર આ યુઝરનેમને મંજૂરી આપતું નથી. કૃપા કરીને બીજું યુઝરનેમ પસંદ કરો. જો તમને લાગે કે આ ભૂલ છે, તો તમારા શિક્ષકને જણાવો.",
+    "accountPausedByCourse": "{course} દ્વારા તમારું એકાઉન્ટ થોભાવવામાં આવ્યું છે. આ વિશે પૂછવા માટે, કોર્સના એડમિનને મેસેજ કરો.",
+    "accountPausedByYourCourse": "તમારા કોર્સ દ્વારા તમારું એકાઉન્ટ થોભાવવામાં આવ્યું છે. આ વિશે પૂછવા માટે, તમારા કોર્સના એડમિનને મેસેજ કરો.",
+    "accountPausedByPangea": "Pangea દ્વારા તમારું એકાઉન્ટ થોભાવવામાં આવ્યું છે. આ વિશે પૂછવા માટે, Pangea સપોર્ટને મેસેજ કરો.",
+    "accountPausedSendRetry": "મોકલી શકાયું નથી. થોડીવારમાં ફરી પ્રયાસ કરો.",
+    "translationOffInMedium": "{level} માં અનુવાદ બંધ છે.",
+    "writingHelpOffInMedium": "{level} માં લેખન સહાય બંધ છે."
 }

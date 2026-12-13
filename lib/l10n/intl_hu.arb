@@ -10194,5 +10194,16 @@
     "readAloudMicUnavailableBody": "A beszédgyakorláshoz mikrofonra van szükség. A munkamenet hátralévő részében a felolvasandó szavak helyett jelentésgyakorlatok lesznek.",
     "practiceSkillPausedToday": "Ma így gyakoroltad ezeket a szavakat. Próbáld meg holnap újra.",
     "practiceSkillNeedsConnection": "Internetkapcsolat szükséges.",
-    "practiceSkillMeaningOnly": "Ez a gyakorlat csak a jelentéseket fedi le."
+    "practiceSkillMeaningOnly": "Ez a gyakorlat csak a jelentéseket fedi le.",
+    "playLevelEasyTileLine": "Teljes segítség",
+    "playLevelMediumTileLine": "Szósegítség",
+    "playLevelHardTileLine": "Hanghívás",
+    "moderationRefusedName": "Egy automatikus szűrő nem engedélyezi ezt a nevet. Kérjük, válasszon másik nevet. Ha úgy gondolja, hogy ez hiba, jelezze tanárának.",
+    "moderationRefusedUsername": "Egy automatikus szűrő nem engedélyezi ezt a felhasználónevet. Kérjük, válasszon másik felhasználónevet. Ha úgy gondolja, hogy ez hiba, jelezze tanárának.",
+    "accountPausedByCourse": "{course} szünetelteti a fiókodat. Ha kérdésed van, írj üzenetet a kurzus adminisztrátorainak.",
+    "accountPausedByYourCourse": "A kurzusod szünetelteti a fiókodat. Ha kérdésed van, írj üzenetet a kurzus adminisztrátorainak.",
+    "accountPausedByPangea": "A Pangea szünetelteti a fiókodat. Ha kérdésed van, írj üzenetet a Pangea ügyfélszolgálatának.",
+    "accountPausedSendRetry": "Nem sikerült elküldeni. Próbáld újra később.",
+    "translationOffInMedium": "A fordítás ki van kapcsolva a(z) {level} szinten.",
+    "writingHelpOffInMedium": "Az írássegéd ki van kapcsolva a(z) {level} szinten."
 }

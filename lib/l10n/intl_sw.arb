@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "Mazoezi ya kuzungumza yanahitaji maikrofoni. Kwa kipindi chote kilichobaki, maneno unayopaswa kusoma kwa sauti yatakuwa mazoezi ya maana badala yake.",
     "practiceSkillPausedToday": "Ulifanya mazoezi ya maneno haya hivi leo. Jaribu tena kesho.",
     "practiceSkillNeedsConnection": "Inahitaji muunganisho wa intaneti.",
-    "practiceSkillMeaningOnly": "Mazoezi haya yanahusu maana pekee."
+    "practiceSkillMeaningOnly": "Mazoezi haya yanahusu maana pekee.",
+    "playLevelEasyTileLine": "Usaidizi kamili",
+    "playLevelMediumTileLine": "Usaidizi wa maneno",
+    "playLevelHardTileLine": "Simu ya sauti",
+    "moderationRefusedName": "Kichujio otomatiki hakiruhusu jina hili. Tafadhali chagua jina lingine. Ikiwa unafikiri hili ni kosa, mwambie mwalimu wako.",
+    "moderationRefusedUsername": "Kichujio otomatiki hakiruhusu jina hili la mtumiaji. Tafadhali chagua jina lingine la mtumiaji. Ikiwa unafikiri hili ni kosa, mwambie mwalimu wako.",
+    "accountPausedByCourse": "{course} imesitisha akaunti yako. Kuuliza kuhusu hilo, tuma ujumbe kwa wasimamizi wa kozi.",
+    "accountPausedByYourCourse": "Kozi yako imesitisha akaunti yako. Kuuliza kuhusu hilo, tuma ujumbe kwa wasimamizi wa kozi yako.",
+    "accountPausedByPangea": "Pangea imesitisha akaunti yako. Kuuliza kuhusu hilo, tuma ujumbe kwa usaidizi wa Pangea.",
+    "accountPausedSendRetry": "Imeshindwa kutuma. Jaribu tena baada ya muda mfupi.",
+    "translationOffInMedium": "Tafsiri imezimwa katika {level}.",
+    "writingHelpOffInMedium": "Usaidizi wa kuandika umezimwa katika {level}."
 }

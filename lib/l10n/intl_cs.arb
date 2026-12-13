@@ -10582,5 +10582,16 @@
     "readAloudMicUnavailableBody": "Cvičení mluvení vyžaduje mikrofon. Po zbytek této lekce se slova, která byste četli nahlas, místo toho stanou cvičením na význam.",
     "practiceSkillPausedToday": "Dnes jste tato slova procvičovali tímto způsobem. Zkuste to znovu zítra.",
     "practiceSkillNeedsConnection": "Je potřeba připojení k internetu.",
-    "practiceSkillMeaningOnly": "Toto cvičení se týká pouze významů."
+    "practiceSkillMeaningOnly": "Toto cvičení se týká pouze významů.",
+    "playLevelEasyTileLine": "Plná nápověda",
+    "playLevelMediumTileLine": "Nápověda slov",
+    "playLevelHardTileLine": "Hlasový hovor",
+    "moderationRefusedName": "Automatický filtr toto jméno nepovoluje. Zvolte prosím jiné jméno. Pokud si myslíte, že se jedná o chybu, řekněte to svému učiteli.",
+    "moderationRefusedUsername": "Automatický filtr toto uživatelské jméno nepovoluje. Zvolte prosím jiné uživatelské jméno. Pokud si myslíte, že se jedná o chybu, řekněte to svému učiteli.",
+    "accountPausedByCourse": "Kurz {course} pozastavil váš účet. Chcete-li se na to zeptat, napište správcům kurzu.",
+    "accountPausedByYourCourse": "Váš kurz pozastavil váš účet. Chcete-li se na to zeptat, napište správcům kurzu.",
+    "accountPausedByPangea": "Pangea pozastavila váš účet. Chcete-li se na to zeptat, napište podpoře Pangea.",
+    "accountPausedSendRetry": "Nepodařilo se odeslat. Zkuste to znovu za chvíli.",
+    "translationOffInMedium": "Překlad je v {level} vypnutý.",
+    "writingHelpOffInMedium": "Nápověda k psaní je v {level} vypnutá."
 }

@@ -10524,5 +10524,16 @@
     "readAloudMicUnavailableBody": "Za vježbanje govora potreban je mikrofon. Do kraja ove sesije, riječi koje biste čitali naglas postat će vježbe značenja.",
     "practiceSkillPausedToday": "Danas ste vježbali ove riječi na ovaj način. Pokušajte ponovno sutra.",
     "practiceSkillNeedsConnection": "Potrebna je internetska veza.",
-    "practiceSkillMeaningOnly": "Ova vježba pokriva samo značenja."
+    "practiceSkillMeaningOnly": "Ova vježba pokriva samo značenja.",
+    "playLevelEasyTileLine": "Puna pomoć",
+    "playLevelMediumTileLine": "Pomoć za riječi",
+    "playLevelHardTileLine": "Glasovni poziv",
+    "moderationRefusedName": "Automatski filtar ne dopušta ovo ime. Odaberite drugo ime. Ako mislite da je ovo pogreška, recite svom učitelju.",
+    "moderationRefusedUsername": "Automatski filtar ne dopušta ovo korisničko ime. Odaberite drugo korisničko ime. Ako mislite da je ovo pogreška, recite svom učitelju.",
+    "accountPausedByCourse": "{course} je pauzirao vaš račun. Za upite, pošaljite poruku administratorima tečaja.",
+    "accountPausedByYourCourse": "Vaš tečaj je pauzirao vaš račun. Za upite, pošaljite poruku administratorima vašeg tečaja.",
+    "accountPausedByPangea": "Pangea je pauzirala vaš račun. Za upite, pošaljite poruku Pangea podršci.",
+    "accountPausedSendRetry": "Slanje neuspješno. Pokušajte ponovo za trenutak.",
+    "translationOffInMedium": "Prijevod je isključen u {level}.",
+    "writingHelpOffInMedium": "Pomoć pri pisanju isključena je u {level}."
 }

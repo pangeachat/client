@@ -10948,5 +10948,16 @@
     "readAloudMicUnavailableBody": "Kailangan ng mikropono para sa pagsasanay sa pagsasalita. Para sa natitirang bahagi ng sesyon na ito, ang mga salitang babasahin mo nang malakas ay magiging mga pagsasanay sa kahulugan sa halip.",
     "practiceSkillPausedToday": "Pinraktis mo ang mga salitang ito sa ganitong paraan ngayon. Subukan ulit bukas.",
     "practiceSkillNeedsConnection": "Kailangan ng koneksyon sa internet.",
-    "practiceSkillMeaningOnly": "Ang pagsasanay na ito ay sumasaklaw lamang sa mga kahulugan."
+    "practiceSkillMeaningOnly": "Ang pagsasanay na ito ay sumasaklaw lamang sa mga kahulugan.",
+    "playLevelEasyTileLine": "Buong tulong",
+    "playLevelMediumTileLine": "Tulong sa salita",
+    "playLevelHardTileLine": "Tawag sa boses",
+    "moderationRefusedName": "Hindi pinapayagan ng awtomatikong filter ang pangalang ito. Mangyaring pumili ng ibang pangalan. Kung sa tingin mo ay mali ito, sabihin sa iyong guro.",
+    "moderationRefusedUsername": "Hindi pinapayagan ng awtomatikong filter ang username na ito. Mangyaring pumili ng ibang username. Kung sa tingin mo ay mali ito, sabihin sa iyong guro.",
+    "accountPausedByCourse": "Sinuspinde ng {course} ang iyong account. Para magtanong tungkol dito, magpadala ng mensahe sa mga admin ng kurso.",
+    "accountPausedByYourCourse": "Sinuspinde ng iyong kurso ang iyong account. Para magtanong tungkol dito, magpadala ng mensahe sa mga admin ng iyong kurso.",
+    "accountPausedByPangea": "Sinuspinde ng Pangea ang iyong account. Para magtanong tungkol dito, magpadala ng mensahe sa suporta ng Pangea.",
+    "accountPausedSendRetry": "Hindi maipadala. Subukang muli maya-maya.",
+    "translationOffInMedium": "Naka-off ang pagsasalin sa {level}.",
+    "writingHelpOffInMedium": "Naka-off ang tulong sa pagsusulat sa {level}."
 }

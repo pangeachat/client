@@ -10148,5 +10148,16 @@
     "readAloudMicUnavailableBody": "Taleøvelser krever en mikrofon. For resten av denne økten vil ord du skulle lese høyt, bli omgjort til betydningsøvelser i stedet.",
     "practiceSkillPausedToday": "Du øvde på disse ordene på denne måten i dag. Prøv igjen i morgen.",
     "practiceSkillNeedsConnection": "Krever internettilkobling.",
-    "practiceSkillMeaningOnly": "Denne øvelsen dekker kun betydninger."
+    "practiceSkillMeaningOnly": "Denne øvelsen dekker kun betydninger.",
+    "playLevelEasyTileLine": "Full hjelp",
+    "playLevelMediumTileLine": "Ord-hjelp",
+    "playLevelHardTileLine": "Taleanrop",
+    "moderationRefusedName": "Et automatisk filter tillater ikke dette navnet. Velg et annet navn. Hvis du tror dette er en feil, gi beskjed til læreren din.",
+    "moderationRefusedUsername": "Et automatisk filter tillater ikke dette brukernavnet. Velg et annet brukernavn. Hvis du tror dette er en feil, gi beskjed til læreren din.",
+    "accountPausedByCourse": "{course} har satt kontoen din på pause. For å spørre om dette, send melding til kursets administratorer.",
+    "accountPausedByYourCourse": "Kurset ditt har satt kontoen din på pause. For å spørre om dette, send melding til kursets administratorer.",
+    "accountPausedByPangea": "Pangea har satt kontoen din på pause. For å spørre om dette, send melding til Pangea-kundestøtte.",
+    "accountPausedSendRetry": "Kunne ikke sende. Prøv igjen om et øyeblikk.",
+    "translationOffInMedium": "Oversettelse er av i {level}.",
+    "writingHelpOffInMedium": "Skrivehjelp er av i {level}."
 }

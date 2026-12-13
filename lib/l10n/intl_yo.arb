@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "Ìṣe sísọ̀rọ̀ nílò gbohungbohun. Fún ìyókù àkókò yìí, àwọn ọ̀rọ̀ tí ìwọ yóò kà jáde yóò di àwọn ìdánilẹ́kọ̀ọ́ ìtumọ̀ dípò.",
     "practiceSkillPausedToday": "O ti ṣe àṣàrò àwọn ọ̀rọ̀ wọ̀nyí lónìí. Gbìyànjú lẹ́ẹ̀kan sí lọ́la.",
     "practiceSkillNeedsConnection": "Nílò ìsopọ̀ Íńtánẹ́ẹ̀tì.",
-    "practiceSkillMeaningOnly": "Àṣàrò yìí dá lórí ìtumọ̀ nìkan."
+    "practiceSkillMeaningOnly": "Àṣàrò yìí dá lórí ìtumọ̀ nìkan.",
+    "playLevelEasyTileLine": "Iranlọwọ ni kikun",
+    "playLevelMediumTileLine": "Iranlọwọ ọrọ",
+    "playLevelHardTileLine": "Ipe ohun",
+    "moderationRefusedName": "Àlàyé àṣàyàn kò gbà orúkọ yìí. Jọ̀wọ́, yan orúkọ mìíràn. Tí o bá rò pé àṣìṣe ni, sọ fún olùkọ́ rẹ.",
+    "moderationRefusedUsername": "Àlàyé àṣàyàn kò gbà orúkọ olùmúlò yìí. Jọ̀wọ́, yan orúkọ olùmúlò mìíràn. Tí o bá rò pé àṣìṣe ni, sọ fún olùkọ́ rẹ.",
+    "accountPausedByCourse": "Ẹkọ {course} ti da àkọọlẹ rẹ duro. Lati beere nipa rẹ, fi ifiranṣẹ ranṣẹ si awọn alakoso ẹkọ naa.",
+    "accountPausedByYourCourse": "Ẹkọ rẹ ti da àkọọlẹ rẹ duro. Lati beere nipa rẹ, fi ifiranṣẹ ranṣẹ si awọn alakoso ẹkọ rẹ.",
+    "accountPausedByPangea": "Pangea ti da àkọọlẹ rẹ duro. Lati beere nipa rẹ, fi ifiranṣẹ ranṣẹ si atilẹyin Pangea.",
+    "accountPausedSendRetry": "Ko le firanṣẹ. Gbiyanju lẹẹkansi ni iṣẹju diẹ.",
+    "translationOffInMedium": "Itumọ ti wa ni pipa ni {level}.",
+    "writingHelpOffInMedium": "Iranlọwọ kikọ ti wa ni pipa ni {level}."
 }

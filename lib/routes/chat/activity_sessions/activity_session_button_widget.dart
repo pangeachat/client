@@ -574,11 +574,13 @@ class _PlayChoiceTiles extends StatelessWidget {
       choices: [
         (
           label: l10n.playWithBot,
+          detail: null,
           glyph: _BotAvatarGlyph(size: wide ? 40.0 : 36.0, slot: glyphSlot),
           action: playWithBot,
         ),
         (
           label: l10n.playWithOthers,
+          detail: null,
           glyph: SizedBox(
             height: glyphSlot,
             child: coursemates.isEmpty
@@ -598,8 +600,8 @@ class _PlayChoiceTiles extends StatelessWidget {
 }
 
 /// The level choice: the play buttons' own tiles ([_ChoiceTiles]), one per
-/// level offered, label only, filling the rectangle it is given (the play
-/// buttons' place). A tap goes straight on.
+/// level offered, its name over a few words saying what it is, filling the
+/// rectangle it is given (the play buttons' place). A tap goes straight on.
 class PlayLevelChoices extends StatelessWidget {
   final List<PlayLevel> levels;
   final ValueChanged<PlayLevel?> onChosen;
@@ -630,6 +632,7 @@ class PlayLevelChoices extends StatelessWidget {
         for (final level in levels)
           (
             label: level.title(l10n),
+            detail: level.tileLine(l10n),
             glyph: null,
             action: () => onChosen(level),
           ),
@@ -640,9 +643,12 @@ class PlayLevelChoices extends StatelessWidget {
 
 /// Equal, tall tiles side by side: the activity start page's main choice.
 /// The label (and an optional glyph above it) wraps
-/// rather than scrolls.
+/// rather than scrolls; an optional detail sits under it, quieter.
 class _ChoiceTiles extends StatelessWidget {
-  final List<({String label, Widget? glyph, VoidCallback action})> choices;
+  final List<
+    ({String label, String? detail, Widget? glyph, VoidCallback action})
+  >
+  choices;
 
   /// Overrides the least height, for tiles filling a given rectangle.
   final double? minHeight;
@@ -711,6 +717,24 @@ class _ChoiceTiles extends StatelessWidget {
                             fontWeight: FontWeight.bold,
                           ),
                         ),
+                        // One line on every screen: a second line would
+                        // push this tile's name out of line with the other
+                        // tiles', so a translation too long for it is cut.
+                        // Flexible: the level tiles have a fixed height, so
+                        // at a very large system text size the line gives
+                        // way to the name rather than overflowing the tile.
+                        if (choice.detail case final detail?)
+                          Flexible(
+                            child: Text(
+                              detail,
+                              textAlign: TextAlign.center,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: scheme.onPrimary,
+                              ),
+                            ),
+                          ),
                       ],
                     ),
                   ),

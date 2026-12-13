@@ -10606,5 +10606,16 @@
     "readAloudMicUnavailableBody": "Talövningar kräver en mikrofon. Under resten av denna session kommer ord du skulle läsa högt istället att bli betydelseövningar.",
     "practiceSkillPausedToday": "Du övade på dessa ord på det här sättet idag. Försök igen imorgon.",
     "practiceSkillNeedsConnection": "Kräver internetanslutning.",
-    "practiceSkillMeaningOnly": "Denna övning omfattar endast betydelser."
+    "practiceSkillMeaningOnly": "Denna övning omfattar endast betydelser.",
+    "playLevelEasyTileLine": "Fullständig hjälp",
+    "playLevelMediumTileLine": "Ord-hjälp",
+    "playLevelHardTileLine": "Röstsamtal",
+    "moderationRefusedName": "Ett automatiskt filter tillåter inte detta namn. Välj ett annat namn. Om du tror att detta är ett misstag, berätta det för din lärare.",
+    "moderationRefusedUsername": "Ett automatiskt filter tillåter inte detta användarnamn. Välj ett annat användarnamn. Om du tror att detta är ett misstag, berätta det för din lärare.",
+    "accountPausedByCourse": "{course} har pausat ditt konto. För att fråga om det, meddela kursens administratörer.",
+    "accountPausedByYourCourse": "Din kurs har pausat ditt konto. För att fråga om det, meddela kursens administratörer.",
+    "accountPausedByPangea": "Pangea har pausat ditt konto. För att fråga om det, meddela Pangeas support.",
+    "accountPausedSendRetry": "Kunde inte skicka. Försök igen om en stund.",
+    "translationOffInMedium": "Översättning är avstängd i {level}.",
+    "writingHelpOffInMedium": "Skrivhjälp är avstängd i {level}."
 }

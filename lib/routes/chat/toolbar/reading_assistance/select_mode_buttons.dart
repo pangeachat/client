@@ -11,6 +11,7 @@ import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/features/dosage/dosage_shared_player_tracker.dart';
 import 'package:fluffychat/features/instructions/instructions_enum.dart';
@@ -240,11 +241,15 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
     // This widget owns the select-mode targets and only exists while the
     // toolbar is open, so it registers as their owner; registering while the
     // tutorial is already waiting is itself the launch trigger.
+    // A Medium session hosts none of the chat tutorials (see the chat's
+    // `_hostsChatTutorials`): its translate button is off.
     final tutorials = MatrixState.tutorialOverlayController;
-    tutorials.registerLauncher(
-      TutorialEnum.selectModeButtons,
-      _startSelectModeTutorial,
-    );
+    if (!controller.translationOffByLevel) {
+      tutorials.registerLauncher(
+        TutorialEnum.selectModeButtons,
+        _startSelectModeTutorial,
+      );
+    }
     // The shimmer nudges toward the translate button; the tutorial does that
     // job itself while it runs, and turns the shimmer back on when it moves on.
     _shimmerTranslateButton.value = !tutorials.isCurrentTutorial(
@@ -362,6 +367,14 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
   }
 
   Future<void> updateMode(SelectMode? mode) async {
+    // The one way a mode is chosen (button or tutorial), so a translation the
+    // session's level turns off is never fetched or shown.
+    if (mode != null &&
+        controller.translationOffByLevel &&
+        SelectModeController.translationModes.contains(mode)) {
+      _translationOffByLevel();
+      return;
+    }
     widget.overlayController.updateSelectedSpan(null);
     if (mode == null) {
       matrix?.audioPlayer?.stop();
@@ -432,6 +445,23 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
         );
       }
     }
+  }
+
+  /// A translate button disabled by the session's level (Medium) says only
+  /// that: the language fixes [modeDisabled] offers would not turn it on.
+  void _translationOffByLevel() {
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBarAnnounced(
+      SnackBar(
+        content: Text(
+          L10n.of(
+            context,
+          ).translationOffInMedium(PlayLevel.medium.title(L10n.of(context))),
+        ),
+        showCloseIcon: true,
+      ),
+    );
   }
 
   /// Dismisses the mode-disabled snackbar. With accessible navigation on, a
@@ -750,6 +780,10 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
                               color: theme.toolbarButtonFill,
                               onPressed: enabled
                                   ? () => updateMode(mode)
+                                  : controller.translationOffByLevel &&
+                                        SelectModeController.translationModes
+                                            .contains(mode)
+                                  ? _translationOffByLevel
                                   : modeDisabled,
                               playSound: enabled && mode != SelectMode.audio,
                               // The lip is the fill darkened; a third keeps it

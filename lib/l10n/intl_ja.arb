@@ -10857,5 +10857,16 @@
     "readAloudMicUnavailableBody": "スピーキング練習にはマイクが必要です。今回のセッションでは、音読する単語が意味の練習に置き換わります。",
     "practiceSkillPausedToday": "今日はこれらの単語をこの方法で練習しました。明日もう一度試してください。",
     "practiceSkillNeedsConnection": "インターネット接続が必要です。",
-    "practiceSkillMeaningOnly": "この練習は意味のみを対象としています。"
+    "practiceSkillMeaningOnly": "この練習は意味のみを対象としています。",
+    "playLevelEasyTileLine": "完全なヘルプ",
+    "playLevelMediumTileLine": "単語のヘルプ",
+    "playLevelHardTileLine": "音声通話",
+    "moderationRefusedName": "自動フィルターでこの名前は許可されません。別の名前を選択してください。これが間違いだと思われる場合は、先生に伝えてください。",
+    "moderationRefusedUsername": "自動フィルターでこのユーザー名は許可されません。別のユーザー名を選択してください。これが間違いだと思われる場合は、先生に伝えてください。",
+    "accountPausedByCourse": "{course}によりアカウントが一時停止されました。詳細については、コースの管理者にメッセージを送信してください。",
+    "accountPausedByYourCourse": "コースによりアカウントが一時停止されました。詳細については、コースの管理者にメッセージを送信してください。",
+    "accountPausedByPangea": "Pangeaによりアカウントが一時停止されました。詳細については、Pangeaサポートにメッセージを送信してください。",
+    "accountPausedSendRetry": "送信できませんでした。しばらくしてからもう一度お試しください。",
+    "translationOffInMedium": "{level}では翻訳機能はオフです。",
+    "writingHelpOffInMedium": "{level}では作文ヘルプはオフです。"
 }

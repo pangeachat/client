@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "Mila mikrô ny fampiharana fitenenana. Ho an'ity fizarana ity, ny teny tokony hovakianao mafy dia ho lasa fanazaran-tena amin'ny dikany.",
     "practiceSkillPausedToday": "Efa nianatra ireo teny ireo ianao androany. Andramo indray rahampy.",
     "practiceSkillNeedsConnection": "Mila fifandraisana amin'ny internet.",
-    "practiceSkillMeaningOnly": "Ity fampiharana ity dia momba ny dikany ihany."
+    "practiceSkillMeaningOnly": "Ity fampiharana ity dia momba ny dikany ihany.",
+    "playLevelEasyTileLine": "Fanampiana feno",
+    "playLevelMediumTileLine": "Fanampiana teny",
+    "playLevelHardTileLine": "Antso an-peo",
+    "moderationRefusedName": "Tsy mahazo an'io anarana io ny sivana mandeha ho azy. Mifidiana anarana hafa azafady. Raha heverinao fa fahadisoana ity dia lazao amin'ny mpampianatra anao.",
+    "moderationRefusedUsername": "Tsy mahazo an'io solonanarana io ny sivana mandeha ho azy. Mifidiana solonanarana hafa azafady. Raha heverinao fa fahadisoana ity dia lazao amin'ny mpampianatra anao.",
+    "accountPausedByCourse": "Nampiato ny kaontinao i {course}. Raha hanontany momba izany, dia mandefasa hafatra any amin'ireo mpitantana ny taranja.",
+    "accountPausedByYourCourse": "Nampiato ny kaontinao ny taranjao. Raha hanontany momba izany, dia mandefasa hafatra any amin'ireo mpitantana ny taranjao.",
+    "accountPausedByPangea": "Nampiato ny kaontinao i Pangea. Raha hanontany momba izany, dia mandefasa hafatra any amin'ny fanohanan'i Pangea.",
+    "accountPausedSendRetry": "Tsy afaka nandefa. Andramo indray afaka fotoana fohy.",
+    "translationOffInMedium": "Tsy mandeha ny fandikana amin'ny {level}.",
+    "writingHelpOffInMedium": "Tsy mandeha ny fanampiana amin'ny fanoratana amin'ny {level}."
 }

@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "Il-prattika tat-taħdit teħtieġ mikrofonu. Għall-bqija ta' din is-sessjoni, il-kliem li kieku taqra b'leħen għoli jsiru eżerċizzji ta' tifsira minflok.",
     "practiceSkillPausedToday": "Illum ipprattikajt dawn il-kliem b'dan il-mod. Erġa' pprova għada.",
     "practiceSkillNeedsConnection": "Jeħtieġ konnessjoni tal-internet.",
-    "practiceSkillMeaningOnly": "Din il-prattika tkopri tifsiriet biss."
+    "practiceSkillMeaningOnly": "Din il-prattika tkopri tifsiriet biss.",
+    "playLevelEasyTileLine": "Għajnuna sħiħa",
+    "playLevelMediumTileLine": "Għajnuna bil-kliem",
+    "playLevelHardTileLine": "Sejħa bil-vuċi",
+    "moderationRefusedName": "Filtru awtomatiku ma jippermettix dan l-isem. Jekk jogħġbok agħżel isem ieħor. Jekk taħseb li dan huwa żball, għid lill-għalliem tiegħek.",
+    "moderationRefusedUsername": "Filtru awtomatiku ma jippermettix dan l-isem tal-utent. Jekk jogħġbok agħżel isem tal-utent ieħor. Jekk taħseb li dan huwa żball, għid lill-għalliem tiegħek.",
+    "accountPausedByCourse": "{course} waqqaf il-kont tiegħek. Biex tistaqsi dwar dan, ibgħat messaġġ lill-amministraturi tal-kors.",
+    "accountPausedByYourCourse": "Il-kors tiegħek waqqaf il-kont tiegħek. Biex tistaqsi dwar dan, ibgħat messaġġ lill-amministraturi tal-kors tiegħek.",
+    "accountPausedByPangea": "Pangea waqqfet il-kont tiegħek. Biex tistaqsi dwar dan, ibgħat messaġġ lill-appoġġ ta' Pangea.",
+    "accountPausedSendRetry": "Ma setax jintbagħat. Erġa' pprova ftit wara.",
+    "translationOffInMedium": "It-traduzzjoni hija mitfija f'{level}'.",
+    "writingHelpOffInMedium": "L-għajnuna fil-kitba hija mitfija f'{level}'."
 }

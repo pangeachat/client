@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "Fir d'Schwätzübunge brauch Dir e Mikro. Fir de Rescht vun dëser Sessioun ginn d'Wierder, déi Dir haart virgelies hätt, elo Bedeitungsübungen.",
     "practiceSkillPausedToday": "Dir hutt dës Wierder haut esou geübt. Probéiert et muer nach eng Kéier.",
     "practiceSkillNeedsConnection": "Braucht eng Internetverbindung.",
-    "practiceSkillMeaningOnly": "Dës Übung deckt nëmmen d'Bedeitungen of."
+    "practiceSkillMeaningOnly": "Dës Übung deckt nëmmen d'Bedeitungen of.",
+    "playLevelEasyTileLine": "Komplett Hëllef",
+    "playLevelMediumTileLine": "Wuert Hëllef",
+    "playLevelHardTileLine": "Voice Call",
+    "moderationRefusedName": "En automatesche Filter erlaabt dësen Numm net. Wielt w.e.g. en aneren Numm. Wann Dir mengt, dat wier e Feeler, sot Ärem Enseignant Bescheed.",
+    "moderationRefusedUsername": "En automatesche Filter erlaabt dësen Benotzernumm net. Wielt w.e.g. en aneren Benotzernumm. Wann Dir mengt, dat wier e Feeler, sot Ärem Enseignant Bescheed.",
+    "accountPausedByCourse": "{course} huet däi Kont pauséiert. Fir nozefroen, schreif de Cours-Administrateuren eng Noriicht.",
+    "accountPausedByYourCourse": "Däi Cours huet däi Kont pauséiert. Fir nozefroen, schreif den Administrateure vun dengem Cours eng Noriicht.",
+    "accountPausedByPangea": "Pangea huet däi Kont pauséiert. Fir nozefroen, schreif dem Pangea Support eng Noriicht.",
+    "accountPausedSendRetry": "Konnt net schécken. Probéier et an engem Moment nach eng Kéier.",
+    "translationOffInMedium": "Iwwersetzung ass ausgeschalt an {level}.",
+    "writingHelpOffInMedium": "Schreifhëllef ass ausgeschalt an {level}."
 }

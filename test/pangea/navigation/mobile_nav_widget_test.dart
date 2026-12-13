@@ -6,8 +6,11 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/features/navigation/app_section.dart';
+import 'package:fluffychat/features/tutorials/tutorial_target.dart';
+import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/world/left_panel/floor_chevron.dart';
+import 'package:fluffychat/widgets/layouts/mobile_course_slot.dart';
 import 'package:fluffychat/widgets/layouts/mobile_nav_widget.dart';
 
 /// Coverage for the world_v2 single-column bottom chrome: one floating
@@ -44,6 +47,9 @@ void main() {
     bool hideRail = false,
     bool rememberHeight = true,
     bool settle = true,
+    bool showCourseShortcut = true,
+    bool showCoursesItem = true,
+    MobileCourseSlot? secondCourseSlot,
   }) async {
     tester.view.physicalSize = const Size(400, 800);
     tester.view.devicePixelRatio = 1.0;
@@ -57,6 +63,9 @@ void main() {
             activeSection: activeSection,
             courseShortcutIcon: const Icon(Icons.add),
             courseShortcutLabel: 'Add a course',
+            showCourseShortcut: showCourseShortcut,
+            showCoursesItem: showCoursesItem,
+            secondCourseSlot: secondCourseSlot,
             onCourseShortcutTap: onCourseShortcutTap ?? () {},
             onSectionTap: onSectionTap ?? (_) {},
             cavityChild: cavityChild,
@@ -166,6 +175,74 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(tapped, [AppSection.chats, AppSection.courses]);
+    });
+
+    testWidgets('a hidden course shortcut is not drawn at all', (tester) async {
+      // A managed student with no course and adding one turned off: the slot
+      // is hidden, not shown locked (managed-accounts.instructions.md).
+      await pumpNav(tester, showCourseShortcut: false);
+
+      expect(find.byTooltip('Add a course'), findsNothing);
+      expect(find.byTooltip('Courses'), findsOneWidget);
+    });
+
+    testWidgets('a hidden Courses item is not drawn', (tester) async {
+      // A managed student with fewer than 3 courses and joining off: the
+      // list would only repeat their courses (managed-accounts.instructions.md).
+      await pumpNav(tester, showCoursesItem: false);
+
+      expect(find.byTooltip('Courses'), findsNothing);
+      expect(find.byTooltip('Add a course'), findsOneWidget);
+    });
+
+    testWidgets('the tour\'s Courses step points at the shortcut instead', (
+      tester,
+    ) async {
+      bool tourTargetAbove(String tooltip) => find
+          .ancestor(
+            of: find.byTooltip(tooltip),
+            matching: find.byWidgetPredicate(
+              (w) =>
+                  w is TutorialTarget &&
+                  w.targetId == TutorialTargetIds.navCourses,
+            ),
+          )
+          .evaluate()
+          .isNotEmpty;
+
+      await pumpNav(tester);
+      expect(tourTargetAbove('Add a course'), isFalse);
+
+      await pumpNav(tester, showCoursesItem: false);
+      expect(tourTargetAbove('Add a course'), isTrue);
+    });
+
+    testWidgets('a second course follows the shortcut and opens on tap', (
+      tester,
+    ) async {
+      var tapped = false;
+      await pumpNav(
+        tester,
+        showCoursesItem: false,
+        secondCourseSlot: MobileCourseSlot(
+          icon: const Icon(Icons.school),
+          label: 'Second course',
+          selected: false,
+          hostsCavity: false,
+          onTap: () => tapped = true,
+        ),
+      );
+
+      expect(find.byTooltip('Courses'), findsNothing);
+      // The shortcut holds the first course in the Courses list's order, so
+      // the second comes after it.
+      expect(
+        tester.getCenter(find.byTooltip('Second course')).dx,
+        greaterThan(tester.getCenter(find.byTooltip('Add a course')).dx),
+      );
+      await tester.tap(find.byTooltip('Second course'));
+      await tester.pumpAndSettle();
+      expect(tapped, isTrue);
     });
 
     testWidgets('course shortcut tap invokes onCourseShortcutTap', (

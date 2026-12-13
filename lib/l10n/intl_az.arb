@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "Danışıq təcrübəsi üçün mikrofon lazımdır. Bu sessiyanın qalan hissəsində, ucadan oxuyacağınız sözlər əvəzinə məna tapşırıqları olacaq.",
     "practiceSkillPausedToday": "Bu gün bu sözləri bu şəkildə təcrübə etdiniz. Sabah yenidən cəhd edin.",
     "practiceSkillNeedsConnection": "İnternet bağlantısı tələb olunur.",
-    "practiceSkillMeaningOnly": "Bu təcrübə yalnız mənaları əhatə edir."
+    "practiceSkillMeaningOnly": "Bu təcrübə yalnız mənaları əhatə edir.",
+    "playLevelEasyTileLine": "Tam yardım",
+    "playLevelMediumTileLine": "Söz yardımı",
+    "playLevelHardTileLine": "Səsli zəng",
+    "moderationRefusedName": "Avtomatik filtr bu ada icazə vermir. Zəhmət olmasa başqa ad seçin. Bunun səhv olduğunu düşünürsünüzsə, müəlliminizə bildirin.",
+    "moderationRefusedUsername": "Avtomatik filtr bu istifadəçi adına icazə vermir. Zəhmət olmasa başqa istifadəçi adı seçin. Bunun səhv olduğunu düşünürsünüzsə, müəlliminizə bildirin.",
+    "accountPausedByCourse": "{course} hesabınızı dayandırıb. Bununla bağlı soruşmaq üçün kursun adminlərinə mesaj göndərin.",
+    "accountPausedByYourCourse": "Kursunuz hesabınızı dayandırıb. Bununla bağlı soruşmaq üçün kursunuzun adminlərinə mesaj göndərin.",
+    "accountPausedByPangea": "Pangea hesabınızı dayandırıb. Bununla bağlı soruşmaq üçün Pangea dəstək xidmətinə mesaj göndərin.",
+    "accountPausedSendRetry": "Göndərilmədi. Bir azdan yenidən cəhd edin.",
+    "translationOffInMedium": "Tərcümə {level} səviyyəsində deaktivdir.",
+    "writingHelpOffInMedium": "Yazı yardımı {level} səviyyəsində deaktivdir."
 }

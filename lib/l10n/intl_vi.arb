@@ -7410,5 +7410,16 @@
     "readAloudMicUnavailableBody": "Bài luyện nói cần có micrô. Trong phần còn lại của buổi học này, các từ bạn đáng lẽ phải đọc to sẽ được thay bằng bài tập nghĩa.",
     "practiceSkillPausedToday": "Hôm nay bạn đã luyện tập những từ này. Hãy thử lại vào ngày mai.",
     "practiceSkillNeedsConnection": "Cần có kết nối internet.",
-    "practiceSkillMeaningOnly": "Bài luyện tập này chỉ bao gồm nghĩa của từ."
+    "practiceSkillMeaningOnly": "Bài luyện tập này chỉ bao gồm nghĩa của từ.",
+    "playLevelEasyTileLine": "Hỗ trợ đầy đủ",
+    "playLevelMediumTileLine": "Hỗ trợ từ",
+    "playLevelHardTileLine": "Cuộc gọi thoại",
+    "moderationRefusedName": "Bộ lọc tự động không cho phép tên này. Vui lòng chọn tên khác. Nếu bạn cho rằng đây là lỗi, hãy báo cho giáo viên của bạn.",
+    "moderationRefusedUsername": "Bộ lọc tự động không cho phép tên người dùng này. Vui lòng chọn tên người dùng khác. Nếu bạn cho rằng đây là lỗi, hãy báo cho giáo viên của bạn.",
+    "accountPausedByCourse": "{course} đã tạm dừng tài khoản của bạn. Để hỏi về vấn đề này, hãy nhắn tin cho quản trị viên của khóa học.",
+    "accountPausedByYourCourse": "Khóa học của bạn đã tạm dừng tài khoản của bạn. Để hỏi về vấn đề này, hãy nhắn tin cho quản trị viên khóa học của bạn.",
+    "accountPausedByPangea": "Pangea đã tạm dừng tài khoản của bạn. Để hỏi về vấn đề này, hãy nhắn tin cho bộ phận hỗ trợ của Pangea.",
+    "accountPausedSendRetry": "Không thể gửi. Vui lòng thử lại sau.",
+    "translationOffInMedium": "Bản dịch đã tắt trong {level}.",
+    "writingHelpOffInMedium": "Hỗ trợ viết đã tắt trong {level}."
 }

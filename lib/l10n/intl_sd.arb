@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "ڳالهائڻ جي مشق لاءِ مائڪروفون جي ضرورت آهي. هن سيشن جي باقي حصي لاءِ، جيڪي لفظ توهان بلند آواز سان پڙهندا، اهي ان جي بدران معنيٰ جي مشق بڻجي ويندا.",
     "practiceSkillPausedToday": "اڄ توهان انهن لفظن جي هن طريقي سان مشق ڪئي. سڀاڻي وري ڪوشش ڪريو.",
     "practiceSkillNeedsConnection": "انٽرنيٽ ڪنيڪشن جي ضرورت آهي.",
-    "practiceSkillMeaningOnly": "هي مشق صرف معنائون ڍڪي ٿي."
+    "practiceSkillMeaningOnly": "هي مشق صرف معنائون ڍڪي ٿي.",
+    "playLevelEasyTileLine": "پوري مدد",
+    "playLevelMediumTileLine": "لفظ جي مدد",
+    "playLevelHardTileLine": "وائس ڪال",
+    "moderationRefusedName": "هڪ خودڪار فلٽر هن نالي جي اجازت نٿو ڏئي. مهرباني ڪري ٻيو نالو چونڊيو. جيڪڏهن توهان سمجهو ٿا ته اها غلطي آهي، پنهنجي استاد کي ٻڌايو.",
+    "moderationRefusedUsername": "هڪ خودڪار فلٽر هن يوزرنيم جي اجازت نٿو ڏئي. مهرباني ڪري ٻيو يوزرنيم چونڊيو. جيڪڏهن توهان سمجهو ٿا ته اها غلطي آهي، پنهنجي استاد کي ٻڌايو.",
+    "accountPausedByCourse": "{course} توهان جو اڪائونٽ روڪي ڇڏيو آهي. ان بابت پڇڻ لاءِ، ڪورس جي منتظمين کي پيغام موڪليو.",
+    "accountPausedByYourCourse": "توهان جي ڪورس توهان جو اڪائونٽ روڪي ڇڏيو آهي. ان بابت پڇڻ لاءِ، پنهنجي ڪورس جي منتظمين کي پيغام موڪليو.",
+    "accountPausedByPangea": "Pangea توهان جو اڪائونٽ روڪي ڇڏيو آهي. ان بابت پڇڻ لاءِ، Pangea سپورٽ کي پيغام موڪليو.",
+    "accountPausedSendRetry": "موڪلي نه سگهيو. ٿوري دير ۾ ٻيهر ڪوشش ڪريو.",
+    "translationOffInMedium": "{level} ۾ ترجمو بند آهي.",
+    "writingHelpOffInMedium": "{level} ۾ لکڻ جي مدد بند آهي."
 }

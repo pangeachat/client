@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "කථා කිරීමේ පුහුණුවට මයික්‍රෆෝනයක් අවශ්‍ය වේ. මෙම සැසියේ ඉතිරි කාලය සඳහා, ඔබ හඬ නඟා කියවන වචන වෙනුවට අර්ථය පිළිබඳ අභ්‍යාස බවට පත්වේ.",
     "practiceSkillPausedToday": "ඔබ අද මෙම වචන පුහුණු කළේ මේ ආකාරයටයි. හෙට නැවත උත්සාහ කරන්න.",
     "practiceSkillNeedsConnection": "අන්තර්ජාල සම්බන්ධතාවක් අවශ්‍යයි.",
-    "practiceSkillMeaningOnly": "මෙම පුහුණුවෙන් ආවරණය වන්නේ අර්ථයන් පමණි."
+    "practiceSkillMeaningOnly": "මෙම පුහුණුවෙන් ආවරණය වන්නේ අර්ථයන් පමණි.",
+    "playLevelEasyTileLine": "සම්පූර්ණ උදවු",
+    "playLevelMediumTileLine": "වචන උදවු",
+    "playLevelHardTileLine": "හඬ ඇමතුම",
+    "moderationRefusedName": "ස්වයංක්‍රීය පෙරහනක් මෙම නමට ඉඩ නොදේ. කරුණාකර වෙනත් නමක් තෝරන්න. මෙය වැරදීමක් යැයි ඔබ සිතන්නේ නම්, ඔබේ ගුරුවරයාට කියන්න.",
+    "moderationRefusedUsername": "ස්වයංක්‍රීය පෙරහනක් මෙම පරිශීලක නාමයට ඉඩ නොදේ. කරුණාකර වෙනත් පරිශීලක නාමයක් තෝරන්න. මෙය වැරදීමක් යැයි ඔබ සිතන්නේ නම්, ඔබේ ගුරුවරයාට කියන්න.",
+    "accountPausedByCourse": "{course} ඔබගේ ගිණුම විරාම කර ඇත. ඒ පිළිබඳව විමසීමට, පාඨමාලාවේ පරිපාලකයින්ට පණිවිඩයක් යවන්න.",
+    "accountPausedByYourCourse": "ඔබගේ පාඨමාලාව ඔබගේ ගිණුම විරාම කර ඇත. ඒ පිළිබඳව විමසීමට, ඔබගේ පාඨමාලාවේ පරිපාලකයින්ට පණිවිඩයක් යවන්න.",
+    "accountPausedByPangea": "Pangea ඔබගේ ගිණුම විරාම කර ඇත. ඒ පිළිබඳව විමසීමට, Pangea සහාය අමතන්න.",
+    "accountPausedSendRetry": "යැවීමට නොහැකි විය. මොහොතකින් නැවත උත්සාහ කරන්න.",
+    "translationOffInMedium": "{level} හි පරිවර්තනය අක්‍රියයි.",
+    "writingHelpOffInMedium": "{level} හි ලිවීමේ සහාය අක්‍රියයි."
 }

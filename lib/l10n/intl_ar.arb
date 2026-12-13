@@ -10394,5 +10394,16 @@
     "readAloudMicUnavailableBody": "تتطلب ممارسة التحدث ميكروفونًا. لبقية هذه الجلسة، ستتحول الكلمات التي كنت ستقرأها بصوت عالٍ إلى تمارين معاني بدلاً من ذلك.",
     "practiceSkillPausedToday": "لقد تدربت على هذه الكلمات بهذه الطريقة اليوم. حاول مرة أخرى غدًا.",
     "practiceSkillNeedsConnection": "يتطلب اتصالاً بالإنترنت.",
-    "practiceSkillMeaningOnly": "تغطي هذه الممارسة المعاني فقط."
+    "practiceSkillMeaningOnly": "تغطي هذه الممارسة المعاني فقط.",
+    "playLevelEasyTileLine": "مساعدة كاملة",
+    "playLevelMediumTileLine": "مساعدة بالكلمات",
+    "playLevelHardTileLine": "مكالمة صوتية",
+    "moderationRefusedName": "لا يسمح الفلتر التلقائي بهذا الاسم. الرجاء اختيار اسم آخر. إذا كنت تعتقد أن هذا خطأ، فأخبر معلمك.",
+    "moderationRefusedUsername": "لا يسمح الفلتر التلقائي باسم المستخدم هذا. الرجاء اختيار اسم مستخدم آخر. إذا كنت تعتقد أن هذا خطأ، فأخبر معلمك.",
+    "accountPausedByCourse": "لقد أوقف {course} حسابك مؤقتًا. للاستفسار عن ذلك، راسل مسؤولي الدورة التدريبية.",
+    "accountPausedByYourCourse": "لقد أوقفت دورتك التدريبية حسابك مؤقتًا. للاستفسار عن ذلك، راسل مسؤولي دورتك التدريبية.",
+    "accountPausedByPangea": "لقد أوقفت Pangea حسابك مؤقتًا. للاستفسار عن ذلك، راسل دعم Pangea.",
+    "accountPausedSendRetry": "تعذر الإرسال. حاول مرة أخرى بعد قليل.",
+    "translationOffInMedium": "الترجمة متوقفة في {level}.",
+    "writingHelpOffInMedium": "مساعدة الكتابة متوقفة في {level}."
 }

@@ -48,13 +48,18 @@ Future<void> showCallTranscript(
   BuildContext context, {
   required Room room,
   required String callKey,
+  bool allowSpeakerL1 = true,
 }) => showDialog(
   context: context,
   useRootNavigator: false,
   builder: (_) => FullWidthDialog(
     maxWidth: 640,
     maxHeight: 800,
-    dialogContent: CallTranscriptView(room: room, callKey: callKey),
+    dialogContent: CallTranscriptView(
+      room: room,
+      callKey: callKey,
+      allowSpeakerL1: allowSpeakerL1,
+    ),
   ),
 );
 
@@ -166,6 +171,11 @@ class CallTranscriptView extends StatefulWidget {
   final Room room;
   final String callKey;
 
+  /// Whether a half transcribed from this screen may come back in the
+  /// speaker's L1: true for an ordinary call, false for a call played as an
+  /// activity, the same rule the call itself followed.
+  final bool allowSpeakerL1;
+
   /// Injected only by tests, which have no homeserver to read from.
   final RelationsFetcher? fetcher;
 
@@ -225,6 +235,7 @@ class CallTranscriptView extends StatefulWidget {
   const CallTranscriptView({
     required this.room,
     required this.callKey,
+    this.allowSpeakerL1 = true,
     this.fetcher,
     this.audioFetcher,
     this.recordingsLoadController,
@@ -611,6 +622,7 @@ class _CallTranscriptViewState extends State<CallTranscriptView> {
           .getPublicAnalyticsProfile(userId);
       return (l1: profile.baseLanguage, l2: profile.targetLanguage);
     },
+    allowSpeakerL1: widget.allowSpeakerL1,
   );
 
   @override

@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "Spraakoefening benodig 'n mikrofoon. Vir die res van hierdie sessie sal woorde wat jy hardop sou lees, eerder betekenisoefeninge word.",
     "practiceSkillPausedToday": "Jy het vandag hierdie woorde so geoefen. Probeer môre weer.",
     "practiceSkillNeedsConnection": "Benodig 'n internetverbinding.",
-    "practiceSkillMeaningOnly": "Hierdie oefening dek slegs betekenisse."
+    "practiceSkillMeaningOnly": "Hierdie oefening dek slegs betekenisse.",
+    "playLevelEasyTileLine": "Volledige hulp",
+    "playLevelMediumTileLine": "Woordhulp",
+    "playLevelHardTileLine": "Stemoproep",
+    "moderationRefusedName": "’n Outomatiese filter laat nie hierdie naam toe nie. Kies asseblief ’n ander naam. As jy dink dit is ’n fout, sê vir jou onderwyser.",
+    "moderationRefusedUsername": "’n Outomatiese filter laat nie hierdie gebruikersnaam toe nie. Kies asseblief ’n ander gebruikersnaam. As jy dink dit is ’n fout, sê vir jou onderwyser.",
+    "accountPausedByCourse": "{course} het jou rekening onderbreek. Om daaroor te vra, stuur 'n boodskap aan die kursus se administrateurs.",
+    "accountPausedByYourCourse": "Jou kursus het jou rekening onderbreek. Om daaroor te vra, stuur 'n boodskap aan jou kursus se administrateurs.",
+    "accountPausedByPangea": "Pangea het jou rekening onderbreek. Om daaroor te vra, stuur 'n boodskap aan Pangea-ondersteuning.",
+    "accountPausedSendRetry": "Kon nie stuur nie. Probeer oor 'n oomblik weer.",
+    "translationOffInMedium": "Vertaling is afgeskakel in {level}.",
+    "writingHelpOffInMedium": "Skryfhulp is afgeskakel in {level}."
 }

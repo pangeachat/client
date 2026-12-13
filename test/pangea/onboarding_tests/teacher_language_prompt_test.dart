@@ -282,6 +282,21 @@ void main() {
     expect(answers.savedBase?.langCodeShort, deviceLanguage);
   });
 
+  testWidgets('the account line keeps clear of the dialog\'s top edge', (
+    tester,
+  ) async {
+    saveLanguage(null);
+    await openApp(tester);
+
+    final surfaceTop = tester
+        .getTopLeft(
+          find.descendant(of: dialog, matching: find.byType(Material)).first,
+        )
+        .dy;
+    final lineTop = tester.getTopLeft(inDialog(OnboardingAccountLine)).dy;
+    expect(lineTop - surfaceTop, greaterThanOrEqualTo(16.0));
+  });
+
   testWidgets('an account with a language is not asked', (tester) async {
     saveLanguage(taught);
     addCourse(client, id: '!c:x', l2: taught);

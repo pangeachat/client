@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "Fɔ tɔk prɛktis, yu nid microphone. Fɔ di rɛst pan dis sẹshọn, di wɔd dɛn we yu fɔ rid lawd go bi minin ɛksasayz dɛn insid.",
     "practiceSkillPausedToday": "Yu don praktis dɛn wɔd dɛn ya tide. Tray bak tumara.",
     "practiceSkillNeedsConnection": "Want intanɛt kɔnɛkshɔn.",
-    "practiceSkillMeaningOnly": "Dis praktis na fɔ mining nɔmɔ."
+    "practiceSkillMeaningOnly": "Dis praktis na fɔ mining nɔmɔ.",
+    "playLevelEasyTileLine": "Ful ɛlp",
+    "playLevelMediumTileLine": "Wod ɛlp",
+    "playLevelHardTileLine": "Voys kɔl",
+    "moderationRefusedName": "Wan automatic filter nɔ alaw dis nem. Duya pik ɔda nem. If yu tink dis na mistek, tɛl yu ticha.",
+    "moderationRefusedUsername": "Wan automatic filter nɔ alaw dis yuzanem. Duya pik ɔda yuzanem. If yu tink dis na mistek, tɛl yu ticha.",
+    "accountPausedByCourse": "{course} dɔn stɔp yu akawnt. If yu want fɔ ask bɔt dat, sɛn mɛsej to di kɔs in admin dɛn.",
+    "accountPausedByYourCourse": "Yu kɔs dɔn stɔp yu akawnt. If yu want fɔ ask bɔt dat, sɛn mɛsej to yu kɔs in admin dɛn.",
+    "accountPausedByPangea": "Pangea dɔn stɔp yu akawnt. If yu want fɔ ask bɔt dat, sɛn mɛsej to Pangea sɔpɔt.",
+    "accountPausedSendRetry": "I nɔ bin ebul fɔ sɛn. Tray bak smɔl tɛm.",
+    "translationOffInMedium": "Transleshon nɔ de fɔ {level}.",
+    "writingHelpOffInMedium": "Raytin ɛlp nɔ de fɔ {level}."
 }

@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "Latihan nyarita peryogi mikropon. Pikeun sésa sési ieu, kecap-kecap anu anjeun bakal dibaca kalawan tarik janten latihan harti.",
     "practiceSkillPausedToday": "Anjeun geus ngalatih kecap-kecap ieu ku cara kieu poé ieu. Coba deui isukan.",
     "practiceSkillNeedsConnection": "Butuh sambungan internét.",
-    "practiceSkillMeaningOnly": "Latihan ieu ngan ukur ngawengku harti."
+    "practiceSkillMeaningOnly": "Latihan ieu ngan ukur ngawengku harti.",
+    "playLevelEasyTileLine": "Bantuan lengkep",
+    "playLevelMediumTileLine": "Bantuan kecap",
+    "playLevelHardTileLine": "Telepon sora",
+    "moderationRefusedName": "Saringan otomatis henteu ngidinan ngaran ieu. Mangga pilih ngaran sanes. Upami anjeun nganggap ieu kalepatan, wartosan guru anjeun.",
+    "moderationRefusedUsername": "Saringan otomatis henteu ngidinan ngaran pamaké ieu. Mangga pilih ngaran pamaké sanes. Upami anjeun nganggap ieu kalepatan, wartosan guru anjeun.",
+    "accountPausedByCourse": "{course} parantos ngareureuhkeun akun anjeun. Pikeun naroskeun perkawis éta, kirimkeun pesen ka admin kursus.",
+    "accountPausedByYourCourse": "Kursus anjeun parantos ngareureuhkeun akun anjeun. Pikeun naroskeun perkawis éta, kirimkeun pesen ka admin kursus anjeun.",
+    "accountPausedByPangea": "Pangea parantos ngareureuhkeun akun anjeun. Pikeun naroskeun perkawis éta, kirimkeun pesen ka dukungan Pangea.",
+    "accountPausedSendRetry": "Teu tiasa ngirim. Cobi deui sakedap.",
+    "translationOffInMedium": "Tarjamahan dipareuman dina {level}.",
+    "writingHelpOffInMedium": "Bantuan nulis dipareuman dina {level}."
 }

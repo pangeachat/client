@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "Til að æfa tal þarf hljóðnema. Það sem þú áttir að lesa upphátt í þessari lotu verður í staðinn merkingaræfing.",
     "practiceSkillPausedToday": "Þú æfðir þessi orð svona í dag. Reyndu aftur á morgun.",
     "practiceSkillNeedsConnection": "Þarf nettengingu.",
-    "practiceSkillMeaningOnly": "Þessi æfing nær aðeins yfir merkingar."
+    "practiceSkillMeaningOnly": "Þessi æfing nær aðeins yfir merkingar.",
+    "playLevelEasyTileLine": "Full hjálp",
+    "playLevelMediumTileLine": "Orðahjálp",
+    "playLevelHardTileLine": "Raddhringing",
+    "moderationRefusedName": "Sjálfvirk sía leyfir ekki þetta nafn. Vinsamlegast veldu annað nafn. Ef þú telur þetta vera mistök, segðu kennaranum þínum frá því.",
+    "moderationRefusedUsername": "Sjálfvirk sía leyfir ekki þetta notandanafn. Vinsamlegast veldu annað notandanafn. Ef þú telur þetta vera mistök, segðu kennaranum þínum frá því.",
+    "accountPausedByCourse": "{course} hefur gert hlé á aðgangi þínum. Til að spyrjast fyrir um það, sendu skilaboð til stjórnenda námskeiðsins.",
+    "accountPausedByYourCourse": "Námskeiðið þitt hefur gert hlé á aðgangi þínum. Til að spyrjast fyrir um það, sendu skilaboð til stjórnenda námskeiðsins þíns.",
+    "accountPausedByPangea": "Pangea hefur gert hlé á aðgangi þínum. Til að spyrjast fyrir um það, sendu skilaboð til Pangea þjónustuversins.",
+    "accountPausedSendRetry": "Gat ekki sent. Reyndu aftur eftir smá stund.",
+    "translationOffInMedium": "Þýðing er óvirk í {level}.",
+    "writingHelpOffInMedium": "Ritunaraðstoð er óvirk í {level}."
 }

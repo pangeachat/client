@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "Ukuqhelisela ukuthetha kufuna imakrofoni. Kule seshoni iseleyo, amagama obuya kuwafunda ngokuvakalayo aba yimithambo yentsingiselo endaweni yoko.",
     "practiceSkillPausedToday": "Uzilolongile ngala magama namhlanje. Zama kwakhona ngomso.",
     "practiceSkillNeedsConnection": "Kufuneka uqhagamshelo lwe-intanethi.",
-    "practiceSkillMeaningOnly": "Olu qheliselo lugubungela iintsingiselo kuphela."
+    "practiceSkillMeaningOnly": "Olu qheliselo lugubungela iintsingiselo kuphela.",
+    "playLevelEasyTileLine": "Uncedo olupheleleyo",
+    "playLevelMediumTileLine": "Uncedo lwamagama",
+    "playLevelHardTileLine": "Ifowuni yelizwi",
+    "moderationRefusedName": "Isihluzi esizisebenzelayo asiluvumeli olu hlobo lwegama. Nceda ukhethe elinye igama. Ukuba ucinga ukuba oku kukuphazamiseka, xelela utitshala wakho.",
+    "moderationRefusedUsername": "Isihluzi esizisebenzelayo asiluvumeli olu hlobo lwegama lomsebenzisi. Nceda ukhethe elinye igama lomsebenzisi. Ukuba ucinga ukuba oku kukuphazamiseka, xelela utitshala wakho.",
+    "accountPausedByCourse": "{course} imise iakhawunti yakho. Ukubuza ngayo, thumela umyalezo kubalawuli bekhosi.",
+    "accountPausedByYourCourse": "Ikhosi yakho imise iakhawunti yakho. Ukubuza ngayo, thumela umyalezo kubalawuli bekhosi yakho.",
+    "accountPausedByPangea": "IPangea imise iakhawunti yakho. Ukubuza ngayo, thumela umyalezo kwinkxaso yePangea.",
+    "accountPausedSendRetry": "Ayikwazanga ukuthumela. Zama kwakhona emva kwexeshana.",
+    "translationOffInMedium": "Ukuguqulela akusebenzi ku-{level}.",
+    "writingHelpOffInMedium": "Ukuncedisa ekubhaleni akusebenzi ku-{level}."
 }

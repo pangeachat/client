@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "Ang pagpraktis sa pagsulti nagkinahanglan og mikropono. Alang sa nahibilin niining sesyon, ang mga pulong nga imong basahon og kusog mahimong mga ehersisyo sa kahulogan.",
     "practiceSkillPausedToday": "Gipraktis nimo kini nga mga pulong karon. Sulayi pag-usab ugma.",
     "practiceSkillNeedsConnection": "Nagkinahanglan og koneksyon sa internet.",
-    "practiceSkillMeaningOnly": "Kini nga praktis naglangkob lamang sa mga kahulugan."
+    "practiceSkillMeaningOnly": "Kini nga praktis naglangkob lamang sa mga kahulugan.",
+    "playLevelEasyTileLine": "Tibuok nga tabang",
+    "playLevelMediumTileLine": "Tabang sa pulong",
+    "playLevelHardTileLine": "Tawag sa tingog",
+    "moderationRefusedName": "Dili gitugot sa automatic filter kining ngalan. Palihug pagpili og laing ngalan. Kung sa imong hunahuna sayop kini, sultihi ang imong magtutudlo.",
+    "moderationRefusedUsername": "Dili gitugot sa automatic filter kining username. Palihug pagpili og laing username. Kung sa imong hunahuna sayop kini, sultihi ang imong magtutudlo.",
+    "accountPausedByCourse": "Gipahunong sa {course} ang imong account. Aron mangutana bahin niini, i-message ang mga admin sa kurso.",
+    "accountPausedByYourCourse": "Gipahunong sa imong kurso ang imong account. Aron mangutana bahin niini, i-message ang mga admin sa imong kurso.",
+    "accountPausedByPangea": "Gipahunong sa Pangea ang imong account. Aron mangutana bahin niini, i-message ang suporta sa Pangea.",
+    "accountPausedSendRetry": "Dili makapadala. Sulayi pag-usab sa makadiyot.",
+    "translationOffInMedium": "Ang paghubad gipalong sa {level}.",
+    "writingHelpOffInMedium": "Ang tabang sa pagsulat gipalong sa {level}."
 }

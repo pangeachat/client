@@ -20,6 +20,11 @@ import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_targe
 import 'package:fluffychat/widgets/hover_builder.dart';
 
 const double tokenButtonHeight = 40.0;
+
+/// The blanks' height on a short screen. A row of blanks sits above every
+/// line of the message, so at full height they took most of a short laptop
+/// window or phone (#10024).
+const double shortScreenTokenButtonHeight = 30.0;
 const double tokenButtonDefaultFontSize = 10;
 const int maxEmojisPerLemma = 1;
 
@@ -64,6 +69,9 @@ class TokenPracticeButton extends StatelessWidget {
       listenable: controller,
       builder: (context, _) {
         final practiceMode = controller.practiceMode;
+        final buttonHeight = FluffyThemes.isShortScreen(context)
+            ? shortScreenTokenButtonHeight
+            : tokenButtonHeight;
 
         Widget child;
         if (isActivityCompleteOrNullForToken || _activity == null) {
@@ -72,13 +80,13 @@ class TokenPracticeButton extends StatelessWidget {
             token: token,
             target: _activity,
             emojiStyle: _emojiStyle,
-            width: tokenButtonHeight,
+            width: buttonHeight,
           );
         } else if (practiceMode == MessagePracticeMode.wordMorph) {
           child = _MorphMatchButton(
             active: _isSelected,
             textColor: textColor,
-            width: tokenButtonHeight,
+            width: buttonHeight,
             onTap: () => controller.updatePracticeMorph(
               MorphSelection(token, _activity!.morphFeature!),
             ),
@@ -112,13 +120,47 @@ class TokenPracticeButton extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const SizedBox(height: 4.0),
-                    SizedBox(height: tokenButtonHeight, child: child),
+                    PracticeButtonBox(
+                      height: buttonHeight,
+                      // A finished word's emoji is text. On a laptop it is
+                      // taller than a short screen's blank, so its box grows
+                      // instead of cutting the emoji off.
+                      growsWithText:
+                          practiceMode == MessagePracticeMode.wordEmoji &&
+                          (isActivityCompleteOrNullForToken ||
+                              _activity == null),
+                      child: child,
+                    ),
                   ],
                 ),
         );
       },
     );
   }
+}
+
+/// The box above one word, at the blanks' height. Text in it, such as a
+/// finished word's emoji, makes it taller rather than being cut off: fixed
+/// boxes around text grow with the text (#10024).
+class PracticeButtonBox extends StatelessWidget {
+  final double height;
+  final bool growsWithText;
+  final Widget child;
+
+  const PracticeButtonBox({
+    required this.height,
+    required this.growsWithText,
+    required this.child,
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) => growsWithText
+      ? ConstrainedBox(
+          constraints: BoxConstraints(minHeight: height),
+          child: child,
+        )
+      : SizedBox(height: height, child: child);
 }
 
 /// A blank under one word. Tapping it makes that word the exercise's target,

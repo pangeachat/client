@@ -10095,5 +10095,16 @@
     "readAloudMicUnavailableBody": "Nutq amaliyoti uchun mikrofon kerak. Ushbu mashg'ulotning qolgan qismida siz baland ovozda o'qiydigan so'zlar buning o'rniga ma'no mashqlariga aylanadi.",
     "practiceSkillPausedToday": "Bugun bu so'zlarni shunday mashq qildingiz. Ertaga yana urinib ko'ring.",
     "practiceSkillNeedsConnection": "Internetga ulanish kerak.",
-    "practiceSkillMeaningOnly": "Bu mashq faqat ma'nolarni o'z ichiga oladi."
+    "practiceSkillMeaningOnly": "Bu mashq faqat ma'nolarni o'z ichiga oladi.",
+    "playLevelEasyTileLine": "Toʻliq yordam",
+    "playLevelMediumTileLine": "Soʻz yordami",
+    "playLevelHardTileLine": "Ovozli qoʻngʻiroq",
+    "moderationRefusedName": "Avtomatik filtr bu ismga ruxsat bermaydi. Iltimos, boshqa ism tanlang. Agar bu xato deb o‘ylasangiz, o‘qituvchingizga xabar bering.",
+    "moderationRefusedUsername": "Avtomatik filtr bu foydalanuvchi nomiga ruxsat bermaydi. Iltimos, boshqa foydalanuvchi nomi tanlang. Agar bu xato deb o‘ylasangiz, o‘qituvchingizga xabar bering.",
+    "accountPausedByCourse": "{course} sizning hisobingizni to'xtatdi. Bu haqda so'rash uchun kurs ma'murlariga xabar yuboring.",
+    "accountPausedByYourCourse": "Kurs hisobingizni to'xtatdi. Bu haqda so'rash uchun kurs ma'murlariga xabar yuboring.",
+    "accountPausedByPangea": "Pangea hisobingizni to'xtatdi. Bu haqda so'rash uchun Pangea qo'llab-quvvatlash xizmatiga xabar yuboring.",
+    "accountPausedSendRetry": "Yuborib bo'lmadi. Bir ozdan keyin qayta urinib ko'ring.",
+    "translationOffInMedium": "{level}da tarjima oʻchirilgan.",
+    "writingHelpOffInMedium": "{level}da yozish yordami oʻchirilgan."
 }

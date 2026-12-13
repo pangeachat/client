@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "Pratik pale mande yon mikwofòn. Pou rès sesyon sa a, mo ou ta li awotvwa yo ap vin egzèsis siyifikasyon pito.",
     "practiceSkillPausedToday": "Ou te pratike mo sa yo konsa jodi a. Eseye ankò demen.",
     "practiceSkillNeedsConnection": "Bezwen yon koneksyon entènèt.",
-    "practiceSkillMeaningOnly": "Pratik sa a kouvri sèlman siyifikasyon mo yo."
+    "practiceSkillMeaningOnly": "Pratik sa a kouvri sèlman siyifikasyon mo yo.",
+    "playLevelEasyTileLine": "Èd konplè",
+    "playLevelMediumTileLine": "Èd pou mo",
+    "playLevelHardTileLine": "Apèl vwa",
+    "moderationRefusedName": "Yon filtè otomatik pa pèmèt non sa a. Tanpri chwazi yon lòt non. Si ou panse sa a se yon erè, di pwofesè ou.",
+    "moderationRefusedUsername": "Yon filtè otomatik pa pèmèt non itilizatè sa a. Tanpri chwazi yon lòt non itilizatè. Si ou panse sa a se yon erè, di pwofesè ou.",
+    "accountPausedByCourse": "{course} mete kont ou an poz. Pou mande enfòmasyon sou sa, voye yon mesaj bay administratè kou a.",
+    "accountPausedByYourCourse": "Kou ou a mete kont ou an poz. Pou mande enfòmasyon sou sa, voye yon mesaj bay administratè kou ou a.",
+    "accountPausedByPangea": "Pangea mete kont ou an poz. Pou mande enfòmasyon sou sa, voye yon mesaj bay sipò Pangea.",
+    "accountPausedSendRetry": "Pa t' kapab voye. Eseye ankò nan yon ti moman.",
+    "translationOffInMedium": "Tradiksyon an koupe nan {level}.",
+    "writingHelpOffInMedium": "Èd pou ekri koupe nan {level}."
 }

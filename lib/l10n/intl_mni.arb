@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "ৱা ঙাংবগী প্রেকটিস তৌনবা মাইক্রোফোন অমা দরকার ওই। থৌরম অসিগী অতোপ্পা শরুকশিংদা, মহাক্না ৱা ঙাংলগা পরিবশিং অদু অর্থ লৈরবা এক্সারসাইজ ওইরগনি।",
     "practiceSkillPausedToday": "ঙসি নহাক্না অসিগুম্বা ৱাহৈশিং অসি প্রেকটিস তৌখি। হন্দক্কী ওইনা থমসি, ঙাঐহাক্কী অমুক তৌবা ঙমগনি।",
     "practiceSkillNeedsConnection": "ইন্টারনেট কননেক্সন দরকার।",
-    "practiceSkillMeaningOnly": "অসিগুম্বা প্রেকটিস অসিনা অর্তশিং খক্তা কভর তৌই।"
+    "practiceSkillMeaningOnly": "অসিগুম্বা প্রেকটিস অসিনা অর্তশিং খক্তা কভর তৌই।",
+    "playLevelEasyTileLine": "মপুং ফানা মতেং",
+    "playLevelMediumTileLine": "ৱাহৈ মতেং",
+    "playLevelHardTileLine": "খোনজেল কৌবা",
+    "moderationRefusedName": "ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯐꯤꯜꯇꯔ ꯑꯃꯅꯥ ꯃꯤꯡ ꯑꯁꯤ ꯌꯥꯕꯥ ꯄꯤꯗꯦ꯫ ꯈꯨꯟꯅꯥ ꯃꯤꯡ ꯑꯃꯥ ꯈꯟꯕꯤꯌꯨ꯫ ꯅꯍꯥꯛꯅꯥ ꯑꯁꯤ ꯁꯤꯡꯅꯕꯥ ꯑꯃꯥ ꯅꯤ ꯍꯥꯌꯅꯥ ꯈꯟꯔꯕꯗꯤ, ꯅꯍꯥꯛꯀꯤ ꯑꯣꯖꯥꯗꯥ ꯍꯥꯌꯕꯤꯌꯨ꯫",
+    "moderationRefusedUsername": "ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯐꯤꯜꯇꯔ ꯑꯃꯅꯥ ꯌꯨꯖꯔꯅꯦꯝ ꯑꯁꯤ ꯌꯥꯕꯥ ꯄꯤꯗꯦ꯫ ꯈꯨꯟꯅꯥ ꯌꯨꯖꯔꯅꯦꯝ ꯑꯃꯥ ꯈꯟꯕꯤꯌꯨ꯫ ꯅꯍꯥꯛꯅꯥ ꯑꯁꯤ ꯁꯤꯡꯅꯕꯥ ꯑꯃꯥ ꯅꯤ ꯍꯥꯌꯅꯥ ꯈꯟꯔꯕꯗꯤ, ꯅꯍꯥꯛꯀꯤ ꯑꯣꯖꯥꯗꯥ ꯍꯥꯌꯕꯤꯌꯨ꯫",
+    "accountPausedByCourse": "{course}na nanggi account pause toukhre. Adugi maramda hangba pamba yadi, course adugi admin-singda message thabiyu.",
+    "accountPausedByYourCourse": "Nanggi course-na nanggi account pause toukhre. Adugi maramda hangba pamba yadi, nanggi course adugi admin-singda message thabiyu.",
+    "accountPausedByPangea": "Pangea-na nanggi account pause toukhre. Adugi maramda hangba pamba yadi, Pangea support-ta message thabiyu.",
+    "accountPausedSendRetry": "Thaba ngamkhide. Khitang leiraga amuk hanna hotnabiyu.",
+    "translationOffInMedium": "{level} da translation off touni.",
+    "writingHelpOffInMedium": "{level} da writing help off touni."
 }

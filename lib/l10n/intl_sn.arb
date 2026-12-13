@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "Kudzidzira kutaura kunoda maikorofoni. Kune chikamu chinosara chechiitiko chino, mazwi aunofanira kuverenga zvinonzwika achava maekisesaizi ekunzwisisa.",
     "practiceSkillPausedToday": "Wadzidzira mazwi aya nenzira iyi nhasi. Edza zvakare mangwana.",
     "practiceSkillNeedsConnection": "Inoda internet connection.",
-    "practiceSkillMeaningOnly": "Kudzidzira uku kunongovhara zvinoreva chete."
+    "practiceSkillMeaningOnly": "Kudzidzira uku kunongovhara zvinoreva chete.",
+    "playLevelEasyTileLine": "Rubatsiro rwakakwana",
+    "playLevelMediumTileLine": "Rubatsiro rweizwi",
+    "playLevelHardTileLine": "Kufona kwezwi",
+    "moderationRefusedName": "Sefa inoshanda yega haibvumidze zita iri. Ndapota sarudza rimwe zita. Kana uchifunga kuti ikukanganisa, udza mudzidzisi wako.",
+    "moderationRefusedUsername": "Sefa inoshanda yega haibvumidze zita rekushandisa iri. Ndapota sarudza rimwe zita rekushandisa. Kana uchifunga kuti ikukanganisa, udza mudzidzisi wako.",
+    "accountPausedByCourse": "{course} yakamisa account yako. Kuti ubvunze nezvazvo, tumira meseji kune vatariri vekosi.",
+    "accountPausedByYourCourse": "Kosi yako yakamisa account yako. Kuti ubvunze nezvazvo, tumira meseji kune vatariri vekosi yako.",
+    "accountPausedByPangea": "Pangea yakamisa account yako. Kuti ubvunze nezvazvo, tumira meseji kune rutsigiro rwePangea.",
+    "accountPausedSendRetry": "Haikwanise kutumira. Edza zvakare mushure mechinguva.",
+    "translationOffInMedium": "Kushandura kwadzimwa mu {level}.",
+    "writingHelpOffInMedium": "Rubatsiro rwekunyora rwakadzimwa mu {level}."
 }

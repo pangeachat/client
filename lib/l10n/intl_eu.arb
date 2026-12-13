@@ -10091,5 +10091,16 @@
     "readAloudMicUnavailableBody": "Ahozko praktikak mikrofono bat behar du. Saio honetan, ozen irakurri beharreko hitzak esanahi-ariketa bihurtuko dira.",
     "practiceSkillPausedToday": "Gaur hitz hauek horrela landu dituzu. Saiatu berriro bihar.",
     "practiceSkillNeedsConnection": "Interneterako konexioa behar da.",
-    "practiceSkillMeaningOnly": "Praktika honek esanahiak soilik lantzen ditu."
+    "practiceSkillMeaningOnly": "Praktika honek esanahiak soilik lantzen ditu.",
+    "playLevelEasyTileLine": "Laguntza osoa",
+    "playLevelMediumTileLine": "Hitz-laguntza",
+    "playLevelHardTileLine": "Ahots-deia",
+    "moderationRefusedName": "Izen hau ez du iragazki automatiko batek onartzen. Mesedez, aukeratu beste izen bat. Akats bat dela uste baduzu, esan irakasleari.",
+    "moderationRefusedUsername": "Erabiltzaile-izen hau ez du iragazki automatiko batek onartzen. Mesedez, aukeratu beste erabiltzaile-izen bat. Akats bat dela uste baduzu, esan irakasleari.",
+    "accountPausedByCourse": "{course} ikastaroak zure kontua pausatu du. Horri buruz galdetzeko, bidali mezu bat ikastaroaren administratzaileei.",
+    "accountPausedByYourCourse": "Zure ikastaroak zure kontua pausatu du. Horri buruz galdetzeko, bidali mezu bat zure ikastaroaren administratzaileei.",
+    "accountPausedByPangea": "Pangeak zure kontua pausatu du. Horri buruz galdetzeko, bidali mezu bat Pangea-ko laguntza-taldeari.",
+    "accountPausedSendRetry": "Ezin izan da bidali. Saiatu berriro pixka batean.",
+    "translationOffInMedium": "Itzulpena desaktibatuta dago {level} mailan.",
+    "writingHelpOffInMedium": "Idazketa-laguntza desaktibatuta dago {level} mailan."
 }

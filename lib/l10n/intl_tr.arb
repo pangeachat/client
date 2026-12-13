@@ -10389,5 +10389,16 @@
     "readAloudMicUnavailableBody": "Konuşma pratiği için bir mikrofona ihtiyacınız var. Bu oturumun geri kalanında, sesli okuyacağınız kelimeler yerine anlam alıştırmaları yapılacaktır.",
     "practiceSkillPausedToday": "Bugün bu kelimeleri bu şekilde çalıştınız. Yarın tekrar deneyin.",
     "practiceSkillNeedsConnection": "İnternet bağlantısı gerekiyor.",
-    "practiceSkillMeaningOnly": "Bu alıştırma sadece anlamları kapsar."
+    "practiceSkillMeaningOnly": "Bu alıştırma sadece anlamları kapsar.",
+    "playLevelEasyTileLine": "Tam yardım",
+    "playLevelMediumTileLine": "Kelime yardımı",
+    "playLevelHardTileLine": "Sesli arama",
+    "moderationRefusedName": "Otomatik bir filtre bu isme izin vermiyor. Lütfen başka bir isim seçin. Bunun bir hata olduğunu düşünüyorsanız öğretmeninize bildirin.",
+    "moderationRefusedUsername": "Otomatik bir filtre bu kullanıcı adına izin vermiyor. Lütfen başka bir kullanıcı adı seçin. Bunun bir hata olduğunu düşünüyorsanız öğretmeninize bildirin.",
+    "accountPausedByCourse": "{course}, hesabınızı duraklattı. Bu konuda bilgi almak için kurs yöneticilerine mesaj gönderin.",
+    "accountPausedByYourCourse": "Kursunuz hesabınızı duraklattı. Bu konuda bilgi almak için kursunuzun yöneticilerine mesaj gönderin.",
+    "accountPausedByPangea": "Pangea hesabınızı duraklattı. Bu konuda bilgi almak için Pangea desteğine mesaj gönderin.",
+    "accountPausedSendRetry": "Gönderilemedi. Lütfen birazdan tekrar deneyin.",
+    "translationOffInMedium": "Çeviri {level} seviyesinde kapalı.",
+    "writingHelpOffInMedium": "Yazma yardımı {level} seviyesinde kapalı."
 }

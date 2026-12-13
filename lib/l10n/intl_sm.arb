@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "E mana'omia se masini faaleotelega mo le fa'ata'ita'iga tautala. Mo le vaega o totoe o lenei sauniga, o upu e te faitauina leotele o le a avea ma fa'amalositino uiga.",
     "practiceSkillPausedToday": "Na e fa'ata'ita'iina nei upu i lenei auala i le aso. Toe taumafai taeao.",
     "practiceSkillNeedsConnection": "Mana'omia se feso'ota'iga initaneti.",
-    "practiceSkillMeaningOnly": "O lenei fa'ata'ita'iga e na'o uiga e aofia ai."
+    "practiceSkillMeaningOnly": "O lenei fa'ata'ita'iga e na'o uiga e aofia ai.",
+    "playLevelEasyTileLine": "Fesoasoani atoa",
+    "playLevelMediumTileLine": "Fesoasoani upu",
+    "playLevelHardTileLine": "Valaʻau leo",
+    "moderationRefusedName": "E lē faʻatagaina e le faamama otometi lenei igoa. Faʻamolemole filifili se isi igoa. Afai e te manatu o se mea sese lenei, taʻu i lau faiaʻoga.",
+    "moderationRefusedUsername": "E lē faʻatagaina e le faamama otometi lenei igoa faʻaigoa. Faʻamolemole filifili se isi igoa faʻaigoa. Afai e te manatu o se mea sese lenei, taʻu i lau faiaʻoga.",
+    "accountPausedByCourse": "Ua taofia e le {course} lau teugatupe. Ina ia fesili i ai, feʻau i pule o le kosi.",
+    "accountPausedByYourCourse": "Ua taofia e lau kosi lau teugatupe. Ina ia fesili i ai, feʻau i pule o lau kosi.",
+    "accountPausedByPangea": "Ua taofia e Pangea lau teugatupe. Ina ia fesili i ai, feʻau i le lagolago a Pangea.",
+    "accountPausedSendRetry": "E leʻi mafai ona lafo. Toe taumafai i se taimi lata mai.",
+    "translationOffInMedium": "Ua tape le fa'aliliuga i le {level}.",
+    "writingHelpOffInMedium": "Ua tape le fesoasoani tusitusi i le {level}."
 }

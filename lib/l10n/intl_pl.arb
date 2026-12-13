@@ -10176,5 +10176,16 @@
     "readAloudMicUnavailableBody": "Ćwiczenia mówienia wymagają mikrofonu. Do końca tej sesji słowa, które miałbyś przeczytać na głos, staną się ćwiczeniami ze znaczenia.",
     "practiceSkillPausedToday": "Ćwiczyłeś te słowa w ten sposób dzisiaj. Spróbuj ponownie jutro.",
     "practiceSkillNeedsConnection": "Wymaga połączenia z internetem.",
-    "practiceSkillMeaningOnly": "Te ćwiczenia obejmują tylko znaczenia."
+    "practiceSkillMeaningOnly": "Te ćwiczenia obejmują tylko znaczenia.",
+    "playLevelEasyTileLine": "Pełna pomoc",
+    "playLevelMediumTileLine": "Pomoc słowna",
+    "playLevelHardTileLine": "Rozmowa głosowa",
+    "moderationRefusedName": "Automatyczny filtr nie zezwala na tę nazwę. Wybierz inną nazwę. Jeśli uważasz, że to błąd, powiadom swojego nauczyciela.",
+    "moderationRefusedUsername": "Automatyczny filtr nie zezwala na tę nazwę użytkownika. Wybierz inną nazwę użytkownika. Jeśli uważasz, że to błąd, powiadom swojego nauczyciela.",
+    "accountPausedByCourse": "Kurs {course} wstrzymał Twoje konto. Aby zapytać o powód, skontaktuj się z administratorami kursu.",
+    "accountPausedByYourCourse": "Twój kurs wstrzymał Twoje konto. Aby zapytać o powód, skontaktuj się z administratorami kursu.",
+    "accountPausedByPangea": "Pangea wstrzymała Twoje konto. Aby zapytać o powód, skontaktuj się z pomocą techniczną Pangea.",
+    "accountPausedSendRetry": "Nie udało się wysłać. Spróbuj ponownie za chwilę.",
+    "translationOffInMedium": "Tłumaczenie jest wyłączone w {level}.",
+    "writingHelpOffInMedium": "Pomoc w pisaniu jest wyłączona w {level}."
 }

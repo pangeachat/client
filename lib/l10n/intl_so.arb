@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "Ku celcelinta hadalka waxay u baahan tahay makarafoon. Inta ka hadhay kalfadhigan, ereyada aad akhrin lahayd waxay noqonayaan layliyo macne ah.",
     "practiceSkillPausedToday": "Maanta waxaad erayadan ku tababartay sidan. Berri mar kale isku day.",
     "practiceSkillNeedsConnection": "Wuxuu u baahan yahay isku xirka internetka.",
-    "practiceSkillMeaningOnly": "Tababarkan wuxuu daboolayaa macnayaasha oo kaliya."
+    "practiceSkillMeaningOnly": "Tababarkan wuxuu daboolayaa macnayaasha oo kaliya.",
+    "playLevelEasyTileLine": "Caawinaad buuxda",
+    "playLevelMediumTileLine": "Caawinaad eray",
+    "playLevelHardTileLine": "Wicitaan cod ah",
+    "moderationRefusedName": "Shaandhayn otomaatig ah ayaa diiday magacan. Fadlan dooro magac kale. Haddii aad u malaynayso in tani tahay qalad, u sheeg macallinkaaga.",
+    "moderationRefusedUsername": "Shaandhayn otomaatig ah ayaa diiday magacan isticmaalaha. Fadlan dooro magac isticmaale kale. Haddii aad u malaynayso in tani tahay qalad, u sheeg macallinkaaga.",
+    "accountPausedByCourse": "{course} ayaa hakisay akoonkaaga. Si aad wax uga weydiiso, farriin u dir maamulayaasha koorsada.",
+    "accountPausedByYourCourse": "Koorsadaadu waxay hakisay akoonkaaga. Si aad wax uga weydiiso, farriin u dir maamulayaasha koorsadaada.",
+    "accountPausedByPangea": "Pangea ayaa hakisay akoonkaaga. Si aad wax uga weydiiso, farriin u dir taageerada Pangea.",
+    "accountPausedSendRetry": "Lama diri karin. Isku day mar kale daqiiqad gudaheed.",
+    "translationOffInMedium": "Tarjumiddu waa dansan tahay {level}.",
+    "writingHelpOffInMedium": "Caawinta qoraalka waa dansan tahay {level}."
 }

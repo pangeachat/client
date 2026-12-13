@@ -10869,5 +10869,16 @@
     "readAloudMicUnavailableBody": "Kalbos praktikai reikalingas mikrofonas. Likusią šio seanso dalį žodžiai, kuriuos skaitytumėte garsiai, taps prasmės pratimais.",
     "practiceSkillPausedToday": "Šiandien šiuos žodžius praktikavote taip. Bandykite dar kartą rytoj.",
     "practiceSkillNeedsConnection": "Reikalingas interneto ryšys.",
-    "practiceSkillMeaningOnly": "Ši praktika apima tik reikšmes."
+    "practiceSkillMeaningOnly": "Ši praktika apima tik reikšmes.",
+    "playLevelEasyTileLine": "Visapusiška pagalba",
+    "playLevelMediumTileLine": "Žodžių pagalba",
+    "playLevelHardTileLine": "Balso skambutis",
+    "moderationRefusedName": "Automatinis filtras neleidžia šio vardo. Pasirinkite kitą vardą. Jei manote, kad tai klaida, praneškite savo mokytojui.",
+    "moderationRefusedUsername": "Automatinis filtras neleidžia šio vartotojo vardo. Pasirinkite kitą vartotojo vardą. Jei manote, kad tai klaida, praneškite savo mokytojui.",
+    "accountPausedByCourse": "{course} sustabdė jūsų paskyrą. Norėdami paklausti, parašykite kurso administratoriams.",
+    "accountPausedByYourCourse": "Jūsų kursas sustabdė jūsų paskyrą. Norėdami paklausti, parašykite kurso administratoriams.",
+    "accountPausedByPangea": "Pangea sustabdė jūsų paskyrą. Norėdami paklausti, parašykite Pangea palaikymo komandai.",
+    "accountPausedSendRetry": "Nepavyko išsiųsti. Bandykite dar kartą po akimirkos.",
+    "translationOffInMedium": "Vertimas išjungtas {level} lygyje.",
+    "writingHelpOffInMedium": "Rašymo pagalba išjungta {level} lygyje."
 }

@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "Kuyeseza kulankhula kumafuna maikorofoni. Kwa gawo lotsala la phunziroli, mawu omwe mungawerenge mokweza adzakhala masewera olimbitsa thupi.",
     "practiceSkillPausedToday": "Mwachita mawu awa lero. Yesaninso mawa.",
     "practiceSkillNeedsConnection": "Mukufunika intaneti.",
-    "practiceSkillMeaningOnly": "Kuchita kumeneku kumangoyang'ana matanthauzo okha."
+    "practiceSkillMeaningOnly": "Kuchita kumeneku kumangoyang'ana matanthauzo okha.",
+    "playLevelEasyTileLine": "Thandizo lonse",
+    "playLevelMediumTileLine": "Thandizo la mawu",
+    "playLevelHardTileLine": "Kuyimba mawu",
+    "moderationRefusedName": "Chosefa yodziwikiratu siyilola dzina ili. Chonde sankhani dzina lina. Ngati mukuganiza kuti ichi ndi cholakwika, uzani mphunzitsi wanu.",
+    "moderationRefusedUsername": "Chosefa yodziwikiratu siyilola dzina la wogwiritsa ntchito ili. Chonde sankhani dzina lina la wogwiritsa ntchito. Ngati mukuganiza kuti ichi ndi cholakwika, uzani mphunzitsi wanu.",
+    "accountPausedByCourse": "{course} yayimitsa akaunti yanu. Kuti mufunse za izi, tumizirani mauthenga kwa oyang'anira maphunzirowa.",
+    "accountPausedByYourCourse": "Maphunziro anu ayimitsa akaunti yanu. Kuti mufunse za izi, tumizirani mauthenga kwa oyang'anira maphunziro anu.",
+    "accountPausedByPangea": "Pangea yayimitsa akaunti yanu. Kuti mufunse za izi, tumizirani mauthenga kwa othandizira a Pangea.",
+    "accountPausedSendRetry": "Sizinathe kutumizidwa. Yesaninso pakapita nthawi.",
+    "translationOffInMedium": "Kumasulira kwazimitsidwa mu {level}.",
+    "writingHelpOffInMedium": "Thandizo lolemba lazimitsidwa mu {level}."
 }

@@ -10128,5 +10128,16 @@
     "readAloudMicUnavailableBody": "Puheharjoitukset vaativat mikrofonin. Tämän istunnon loppuun asti ääneen luettavat sanat muuttuvat merkitysharjoituksiksi.",
     "practiceSkillPausedToday": "Harjoittelit näitä sanoja tällä tavalla tänään. Yritä uudelleen huomenna.",
     "practiceSkillNeedsConnection": "Vaatii internetyhteyden.",
-    "practiceSkillMeaningOnly": "Tämä harjoitus kattaa vain merkitykset."
+    "practiceSkillMeaningOnly": "Tämä harjoitus kattaa vain merkitykset.",
+    "playLevelEasyTileLine": "Täysi apu",
+    "playLevelMediumTileLine": "Sana-apu",
+    "playLevelHardTileLine": "Äänipuhelu",
+    "moderationRefusedName": "Automaattinen suodatin ei salli tätä nimeä. Valitse toinen nimi. Jos uskot tämän olevan virhe, kerro siitä opettajallesi.",
+    "moderationRefusedUsername": "Automaattinen suodatin ei salli tätä käyttäjänimeä. Valitse toinen käyttäjänimi. Jos uskot tämän olevan virhe, kerro siitä opettajallesi.",
+    "accountPausedByCourse": "{course} on keskeyttänyt tilisi. Kysy asiasta lähettämällä viesti kurssin ylläpitäjille.",
+    "accountPausedByYourCourse": "Kurssisi on keskeyttänyt tilisi. Kysy asiasta lähettämällä viesti kurssisi ylläpitäjille.",
+    "accountPausedByPangea": "Pangea on keskeyttänyt tilisi. Kysy asiasta lähettämällä viesti Pangean tukeen.",
+    "accountPausedSendRetry": "Lähetys epäonnistui. Yritä uudelleen hetken kuluttua.",
+    "translationOffInMedium": "Käännös on pois päältä tasolla {level}.",
+    "writingHelpOffInMedium": "Kirjoitusapu on pois päältä tasolla {level}."
 }

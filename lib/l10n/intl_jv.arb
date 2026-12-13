@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "Latihan ngomong mbutuhake mikrofon. Kanggo sisa sesi iki, tembung sing kudu diwaca kanthi banter bakal dadi latihan makna.",
     "practiceSkillPausedToday": "Sampeyan wis latihan tembung-tembung iki dina iki. Coba maneh sesuk.",
     "practiceSkillNeedsConnection": "Butuh sambungan internet.",
-    "practiceSkillMeaningOnly": "Latihan iki mung nyakup tegese."
+    "practiceSkillMeaningOnly": "Latihan iki mung nyakup tegese.",
+    "playLevelEasyTileLine": "Bantuan lengkap",
+    "playLevelMediumTileLine": "Bantuan tembung",
+    "playLevelHardTileLine": "Telpon swara",
+    "moderationRefusedName": "Filter otomatis ora ngidini jeneng iki. Mangga pilih jeneng liyane. Yen sampeyan ngira iki salah, kandhani guru sampeyan.",
+    "moderationRefusedUsername": "Filter otomatis ora ngidini jeneng panganggo iki. Mangga pilih jeneng panganggo liyane. Yen sampeyan ngira iki salah, kandhani guru sampeyan.",
+    "accountPausedByCourse": "{course} wis ngaso akunmu. Kanggo takon babagan iki, kirim pesen menyang admin kursus.",
+    "accountPausedByYourCourse": "Kursusmu wis ngaso akunmu. Kanggo takon babagan iki, kirim pesen menyang admin kursusmu.",
+    "accountPausedByPangea": "Pangea wis ngaso akunmu. Kanggo takon babagan iki, kirim pesen menyang dhukungan Pangea.",
+    "accountPausedSendRetry": "Ora bisa ngirim. Coba maneh sedhela.",
+    "translationOffInMedium": "Terjemahan dipateni ing {level}.",
+    "writingHelpOffInMedium": "Bantuan nulis dipateni ing {level}."
 }

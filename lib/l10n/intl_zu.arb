@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "Ukuzijwayeza ukukhuluma kudinga imakrofoni. Kuyo yonke le seshini, amagama obungawafunda ngokuzwakalayo azoba izivivinyo zencazelo esikhundleni salokho.",
     "practiceSkillPausedToday": "Uzijwayeze lawa magama ngale ndlela namuhla. Zama futhi kusasa.",
     "practiceSkillNeedsConnection": "Kudingeka uxhumano lwe-inthanethi.",
-    "practiceSkillMeaningOnly": "Lokhu kujwayeza kuhlanganisa izincazelo kuphela."
+    "practiceSkillMeaningOnly": "Lokhu kujwayeza kuhlanganisa izincazelo kuphela.",
+    "playLevelEasyTileLine": "Usizo olugcwele",
+    "playLevelMediumTileLine": "Usizo lwamagama",
+    "playLevelHardTileLine": "Ucingo lwezwi",
+    "moderationRefusedName": "Isihlungi esizenzakalelayo asilivumi leli gama. Sicela ukhethe elinye igama. Uma ucabanga ukuthi leli yiphutha, tshela uthisha wakho.",
+    "moderationRefusedUsername": "Isihlungi esizenzakalelayo asilivumi leli gama lomsebenzisi. Sicela ukhethe elinye igama lomsebenzisi. Uma ucabanga ukuthi leli yiphutha, tshela uthisha wakho.",
+    "accountPausedByCourse": "{course} imise i-akhawunti yakho okwesikhashana. Ukuze ubuzise ngayo, thumela umyalezo kubaphathi bekhosi.",
+    "accountPausedByYourCourse": "Ikhosi yakho imise i-akhawunti yakho okwesikhashana. Ukuze ubuzise ngayo, thumela umyalezo kubaphathi bekhosi yakho.",
+    "accountPausedByPangea": "I-Pangea imise i-akhawunti yakho okwesikhashana. Ukuze ubuzise ngayo, thumela umyalezo kusekelo lwe-Pangea.",
+    "accountPausedSendRetry": "Ayikwazanga ukuthumela. Zama futhi ngomzuzwana.",
+    "translationOffInMedium": "Ukuhumusha kuvaliwe ku-{level}.",
+    "writingHelpOffInMedium": "Usizo lokubhala luvaliwe ku-{level}."
 }

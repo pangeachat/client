@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "Omume ikwu okwu chọrọ igwe okwu. Maka oge fọdụrụnụ nke nnọkọ a, okwu ị ga-agụ n'olu dara ụda ga-abụ mmega ahụ pụtara ihe kama.",
     "practiceSkillPausedToday": "Ị mụtara okwu ndị a otu a taa. Gbalịa ọzọ echi.",
     "practiceSkillNeedsConnection": "Ọ chọrọ njikọ ịntanetị.",
-    "practiceSkillMeaningOnly": "Omume a na-ekpuchi naanị ihe ọ pụtara."
+    "practiceSkillMeaningOnly": "Omume a na-ekpuchi naanị ihe ọ pụtara.",
+    "playLevelEasyTileLine": "Enyemaka zuru ezu",
+    "playLevelMediumTileLine": "Enyemaka okwu",
+    "playLevelHardTileLine": "Oku olu",
+    "moderationRefusedName": "Ihe nzacha akpaaka anaghị ekwe aha a. Biko họrọ aha ọzọ. Ọ bụrụ na i chere na nke a bụ mmejọ, gwa onye nkuzi gị.",
+    "moderationRefusedUsername": "Ihe nzacha akpaaka anaghị ekwe aha njirimara a. Biko họrọ aha njirimara ọzọ. Ọ bụrụ na i chere na nke a bụ mmejọ, gwa onye nkuzi gị.",
+    "accountPausedByCourse": "{course} akwụsịla akaụntụ gị. Iji jụọ maka ya, ziga ndị nchịkwa ọmụmụ ihe ozi.",
+    "accountPausedByYourCourse": "Ọmụmụ ihe gị akwụsịla akaụntụ gị. Iji jụọ maka ya, ziga ndị nchịkwa ọmụmụ ihe gị ozi.",
+    "accountPausedByPangea": "Pangea akwụsịla akaụntụ gị. Iji jụọ maka ya, ziga nkwado Pangea ozi.",
+    "accountPausedSendRetry": "Enweghị ike izipu. Gbalịa ọzọ n'oge na-adịghị anya.",
+    "translationOffInMedium": "Ntụgharị asụsụ anaghị arụ ọrụ na {level}.",
+    "writingHelpOffInMedium": "Enyemaka ide ihe anaghị arụ ọrụ na {level}."
 }

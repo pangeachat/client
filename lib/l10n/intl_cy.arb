@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "Mae angen meicroffon ar ymarfer siarad. Am weddill y sesiwn hon, bydd geiriau y byddech chi'n eu darllen yn uchel yn dod yn ymarferion ystyr yn lle hynny.",
     "practiceSkillPausedToday": "Rydych chi wedi ymarfer y geiriau hyn fel hyn heddiw. Rhowch gynnig arall yfory.",
     "practiceSkillNeedsConnection": "Angen cysylltiad rhyngrwyd.",
-    "practiceSkillMeaningOnly": "Mae'r ymarfer hwn yn cynnwys ystyron yn unig."
+    "practiceSkillMeaningOnly": "Mae'r ymarfer hwn yn cynnwys ystyron yn unig.",
+    "playLevelEasyTileLine": "Cymorth llawn",
+    "playLevelMediumTileLine": "Cymorth geiriau",
+    "playLevelHardTileLine": "Galwad llais",
+    "moderationRefusedName": "Nid yw hidlydd awtomatig yn caniatáu'r enw hwn. Dewiswch enw arall. Os credwch fod hwn yn gamgymeriad, dywedwch wrth eich athro.",
+    "moderationRefusedUsername": "Nid yw hidlydd awtomatig yn caniatáu'r enw defnyddiwr hwn. Dewiswch enw defnyddiwr arall. Os credwch fod hwn yn gamgymeriad, dywedwch wrth eich athro.",
+    "accountPausedByCourse": "Mae {course} wedi oedi eich cyfrif. I holi am hyn, anfonwch neges at weinyddwyr y cwrs.",
+    "accountPausedByYourCourse": "Mae eich cwrs wedi oedi eich cyfrif. I holi am hyn, anfonwch neges at weinyddwyr eich cwrs.",
+    "accountPausedByPangea": "Mae Pangea wedi oedi eich cyfrif. I holi am hyn, anfonwch neges at gymorth Pangea.",
+    "accountPausedSendRetry": "Methu anfon. Rhowch gynnig arall arni mewn ychydig.",
+    "translationOffInMedium": "Mae cyfieithu i ffwrdd yn {level}.",
+    "writingHelpOffInMedium": "Mae cymorth ysgrifennu i ffwrdd yn {level}."
 }

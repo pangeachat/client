@@ -10102,5 +10102,16 @@
     "readAloudMicUnavailableBody": "Teastaíonn micreafón le haghaidh cleachtadh cainte. Don chuid eile den seisiún seo, déanfar cleachtaí brí de na focail a léifeá os ard.",
     "practiceSkillPausedToday": "Chleachtaigh tú na focail seo ar an mbealach seo inniu. Bain triail eile as amárach.",
     "practiceSkillNeedsConnection": "Teastaíonn nasc idirlín.",
-    "practiceSkillMeaningOnly": "Clúdaíonn an cleachtadh seo bríonna amháin."
+    "practiceSkillMeaningOnly": "Clúdaíonn an cleachtadh seo bríonna amháin.",
+    "playLevelEasyTileLine": "Cabhrú iomlán",
+    "playLevelMediumTileLine": "Cabhrú le focail",
+    "playLevelHardTileLine": "Glao gutha",
+    "moderationRefusedName": "Ní cheadaíonn scagaire uathoibríoch an t-ainm seo. Roghnaigh ainm eile le do thoil. Má cheapann tú gur botún é seo, inis do do mhúinteoir.",
+    "moderationRefusedUsername": "Ní cheadaíonn scagaire uathoibríoch an t-ainm úsáideora seo. Roghnaigh ainm úsáideora eile le do thoil. Má cheapann tú gur botún é seo, inis do do mhúinteoir.",
+    "accountPausedByCourse": "Tá do chuntas curtha ar sos ag {course}. Chun fiosrú faoi, seol teachtaireacht chuig riarthóirí an chúrsa.",
+    "accountPausedByYourCourse": "Tá do chuntas curtha ar sos ag do chúrsa. Chun fiosrú faoi, seol teachtaireacht chuig riarthóirí do chúrsa.",
+    "accountPausedByPangea": "Tá do chuntas curtha ar sos ag Pangea. Chun fiosrú faoi, seol teachtaireacht chuig tacaíocht Pangea.",
+    "accountPausedSendRetry": "Níorbh fhéidir a sheoladh. Bain triail eile as i gceann tamaill.",
+    "translationOffInMedium": "Tá an t-aistriúchán múchta i {level}.",
+    "writingHelpOffInMedium": "Tá an cúnamh scríbhneoireachta múchta i {level}."
 }

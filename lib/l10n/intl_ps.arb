@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "د خبرو کولو تمرین لپاره مایکروفون ته اړتیا ده. د دې ناستې پاتې برخې لپاره، هغه کلمې چې تاسو به یې په لوړ غږ ولولئ د معنی تمرینونو ته به بدلې شي.",
     "practiceSkillPausedToday": "تاسو نن دا کلمې په دې ډول تمرین کړې. سبا بیا هڅه وکړئ.",
     "practiceSkillNeedsConnection": "انټرنیټ پیوستون ته اړتیا لري.",
-    "practiceSkillMeaningOnly": "دا تمرین یوازې معنی پوښي."
+    "practiceSkillMeaningOnly": "دا تمرین یوازې معنی پوښي.",
+    "playLevelEasyTileLine": "بشپړه مرسته",
+    "playLevelMediumTileLine": "د کلمې مرسته",
+    "playLevelHardTileLine": "غږیزه اړیکه",
+    "moderationRefusedName": "یو اتوماتیک فلټر دا نوم نه مني. مهرباني وکړئ بل نوم وټاکئ. که تاسو فکر کوئ چې دا یوه تېروتنه ده، خپل ښوونکي ته ووایاست.",
+    "moderationRefusedUsername": "یو اتوماتیک فلټر دا کارن-نوم نه مني. مهرباني وکړئ بل کارن-نوم وټاکئ. که تاسو فکر کوئ چې دا یوه تېروتنه ده، خپل ښوونکي ته ووایاست.",
+    "accountPausedByCourse": "{course} ستاسو حساب ودرولی دی. د دې په اړه پوښتنې لپاره، د کورس مدیرانو ته پیغام واستوئ.",
+    "accountPausedByYourCourse": "ستاسو کورس ستاسو حساب ودرولی دی. د دې په اړه پوښتنې لپاره، د خپل کورس مدیرانو ته پیغام واستوئ.",
+    "accountPausedByPangea": "Pangea ستاسو حساب ودرولی دی. د دې په اړه پوښتنې لپاره، د Pangea ملاتړ ته پیغام واستوئ.",
+    "accountPausedSendRetry": "استول ونه شول. لږ وروسته بیا هڅه وکړئ.",
+    "translationOffInMedium": "په {level} کې ژباړه بنده ده.",
+    "writingHelpOffInMedium": "په {level} کې د لیکلو مرسته بنده ده."
 }

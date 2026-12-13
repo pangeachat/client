@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "Praktika e të folurit kërkon një mikrofon. Për pjesën e mbetur të kësaj seance, fjalët që do të lexonit me zë të lartë do të bëhen ushtrime kuptimi.",
     "practiceSkillPausedToday": "I praktikove këto fjalë në këtë mënyrë sot. Provo sërish nesër.",
     "practiceSkillNeedsConnection": "Kërkon lidhje interneti.",
-    "practiceSkillMeaningOnly": "Kjo praktikë mbulon vetëm kuptimet."
+    "practiceSkillMeaningOnly": "Kjo praktikë mbulon vetëm kuptimet.",
+    "playLevelEasyTileLine": "Ndihmë e plotë",
+    "playLevelMediumTileLine": "Ndihmë me fjalë",
+    "playLevelHardTileLine": "Thirrje zanore",
+    "moderationRefusedName": "Një filtër automatik nuk e lejon këtë emër. Ju lutemi zgjidhni një emër tjetër. Nëse mendoni se ky është një gabim, njoftoni mësuesin tuaj.",
+    "moderationRefusedUsername": "Një filtër automatik nuk e lejon këtë emër përdoruesi. Ju lutemi zgjidhni një emër përdoruesi tjetër. Nëse mendoni se ky është një gabim, njoftoni mësuesin tuaj.",
+    "accountPausedByCourse": "{course} ka pezulluar llogarinë tuaj. Për të pyetur rreth saj, kontaktoni administratorët e kursit.",
+    "accountPausedByYourCourse": "Kursi juaj ka pezulluar llogarinë tuaj. Për të pyetur rreth saj, kontaktoni administratorët e kursit tuaj.",
+    "accountPausedByPangea": "Pangea ka pezulluar llogarinë tuaj. Për të pyetur rreth saj, kontaktoni mbështetjen e Pangea.",
+    "accountPausedSendRetry": "Nuk mund të dërgohej. Provoni përsëri pas pak.",
+    "translationOffInMedium": "Përkthimi është i çaktivizuar në {level}.",
+    "writingHelpOffInMedium": "Ndihma për shkrim është e çaktivizuar në {level}."
 }

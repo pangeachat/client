@@ -2632,5 +2632,16 @@
     "readAloudMicUnavailableBody": "Pono ka hoʻomaʻamaʻa ʻōlelo i microphone. No ke koena o kēia kau, e lilo nā huaʻōlelo āu e heluhelu leo nui ai i mau hoʻomaʻamaʻa manaʻo.",
     "practiceSkillPausedToday": "Ua hoʻomaʻamaʻa ʻoe i kēia mau huaʻōlelo penei i kēia lā. E hoʻāʻo hou i ka lā ʻapōpō.",
     "practiceSkillNeedsConnection": "Pono ka pūnaewele.",
-    "practiceSkillMeaningOnly": "Hoʻopili wale kēia hoʻomaʻamaʻa i nā manaʻo."
+    "practiceSkillMeaningOnly": "Hoʻopili wale kēia hoʻomaʻamaʻa i nā manaʻo.",
+    "playLevelEasyTileLine": "Kōkua piha",
+    "playLevelMediumTileLine": "Kōkua huaʻōlelo",
+    "playLevelHardTileLine": "Kāhea leo",
+    "moderationRefusedName": "ʻAʻole ʻae ʻia kēia inoa e ka kānana ʻakomi. E koho i kekahi inoa ʻē aʻe. Inā manaʻo ʻoe he hewa kēia, e haʻi aku i kou kumu.",
+    "moderationRefusedUsername": "ʻAʻole ʻae ʻia kēia inoa mea hoʻohana e ka kānana ʻakomi. E koho i kekahi inoa mea hoʻohana ʻē aʻe. Inā manaʻo ʻoe he hewa kēia, e haʻi aku i kou kumu.",
+    "accountPausedByCourse": "Ua hoʻomaha ʻo {course} i kāu moʻokāki. No ka nīnau e pili ana, e hoʻouna i ka leka i nā luna o ka papa.",
+    "accountPausedByYourCourse": "Ua hoʻomaha kāu papa i kāu moʻokāki. No ka nīnau e pili ana, e hoʻouna i ka leka i nā luna o kāu papa.",
+    "accountPausedByPangea": "Ua hoʻomaha ʻo Pangea i kāu moʻokāki. No ka nīnau e pili ana, e hoʻouna i ka leka i ke kākoʻo Pangea.",
+    "accountPausedSendRetry": "ʻAʻole hiki ke hoʻouna. E hoʻāʻo hou ma hope koke iho.",
+    "translationOffInMedium": "Ua pio ka unuhi ʻōlelo ma {level}.",
+    "writingHelpOffInMedium": "Ua pio ke kōkua kākau ma {level}."
 }
