@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-12 13:53:58.429519",
+    "@@last_modified": "2026-12-13 08:32:58.807485",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2449,14 +2449,11 @@
     "readAloudHeardAll": "Mawu onse amveka!",
     "readAloudNotHeard": "{count, plural, =1{Mawu 1 sanamveke} other{Mawu {count} sanamveke}}",
     "readAloudTriesLeft": "{count, plural, =1{Kuyesa kumodzi kwatsala} other{Kuyesa {count} kwatsala}}",
-    "readAloudHeardTranscript": "Kumveka: {transcript}",
     "readAloudTranscribeFailed": "Sitheka kulemba zomwe mwajambula. Chongani intaneti yanu ndikuyesanso.",
-    "readAloudMicUnavailable": "Palibe maiki opezeka, choncho mawu awa ndi masewera a tanthauzo m'malo mwake.",
     "readAloudExample": "Chitsanzo",
     "readAloudStartOver": "Yambaninso",
     "readAloudStarting": "Tikukonza maikolofoni…",
     "readAloudListening": "Tikumvetsera…",
-    "readAloudTake": "Tenga {number}",
     "videoWontPlayHere": "Vidiyo iyi siyingathe kuseweredwa pano.",
     "watchOnYoutube": "Onerani pa YouTube",
     "practiceStartWordCount": "{count, plural, =1{mawu oti muchite} other{mawu oti muchite}}",
@@ -2629,5 +2626,11 @@
     "signedInAs": "Mwalowa ngati {account}",
     "notYou": "Si inuyo?",
     "userRole": "Udindo",
-    "showEmojis": "Onetsani ma emoji"
+    "showEmojis": "Onetsani ma emoji",
+    "showTranscriptions": "Onetsani zolembedwa",
+    "readAloudMicUnavailableTitle": "Palibe maikorofoni",
+    "readAloudMicUnavailableBody": "Kuyeseza kulankhula kumafuna maikorofoni. Kwa gawo lotsala la phunziroli, mawu omwe mungawerenge mokweza adzakhala masewera olimbitsa thupi.",
+    "practiceSkillPausedToday": "Mwachita mawu awa lero. Yesaninso mawa.",
+    "practiceSkillNeedsConnection": "Mukufunika intaneti.",
+    "practiceSkillMeaningOnly": "Kuchita kumeneku kumangoyang'ana matanthauzo okha."
 }

@@ -3517,7 +3517,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-12 13:53:54.089440",
+    "@@last_modified": "2026-12-13 08:32:50.498708",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -9922,14 +9922,11 @@
     "readAloudHeardAll": "Кожнае слова пачута!",
     "readAloudNotHeard": "{count, plural, =1{1 слова не пачута} other{{count} слоў не пачута}}",
     "readAloudTriesLeft": "{count, plural, =1{Засталася 1 спроба} other{Засталося {count} спроб}}",
-    "readAloudHeardTranscript": "Пачута: {transcript}",
     "readAloudTranscribeFailed": "Не атрымалася расшыфраваць ваш запіс. Праверце злучэнне і паспрабуйце яшчэ раз.",
-    "readAloudMicUnavailable": "Мікрафон недаступны, таму гэтае слова з'яўляецца практыкаваннем на значэнне.",
     "readAloudExample": "Прыклад",
     "readAloudStartOver": "Пачаць спачатку",
     "readAloudStarting": "Падрыхтоўка мікрафона…",
     "readAloudListening": "Слухаю…",
-    "readAloudTake": "Спроба {number}",
     "videoWontPlayHere": "Гэта відэа тут не прайграецца.",
     "watchOnYoutube": "Глядзець на YouTube",
     "practiceStartWordCount": "{count, plural, =1{слова для практыкі} other{слоў для практыкі}}",
@@ -10102,5 +10099,11 @@
     "signedInAs": "Вы ўвайшлі як {account}",
     "notYou": "Гэта не вы?",
     "userRole": "Роля",
-    "showEmojis": "Паказаць эмодзі"
+    "showEmojis": "Паказаць эмодзі",
+    "showTranscriptions": "Паказаць транскрыпцыі",
+    "readAloudMicUnavailableTitle": "Мікрафон недаступны",
+    "readAloudMicUnavailableBody": "Для практыкі маўлення патрэбен мікрафон. Да канца гэтай сесіі словы, якія вы павінны былі прачытаць услых, стануць практыкаваннямі на значэнне.",
+    "practiceSkillPausedToday": "Вы практыкавалі гэтыя словы такім чынам сёння. Паспрабуйце яшчэ раз заўтра.",
+    "practiceSkillNeedsConnection": "Патрабуецца падключэнне да інтэрнэту.",
+    "practiceSkillMeaningOnly": "Гэтая практыка ахоплівае толькі значэнні."
 }

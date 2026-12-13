@@ -40,12 +40,18 @@ class ExampleMessageWords extends StatelessWidget {
   /// ([WordZoomWidget.concealAnswer]): true while the item it answers is open.
   final bool concealTarget;
 
+  /// The words drawn in the target highlight, compared without case, in place
+  /// of the one practised word. A listening item passes every word it asked
+  /// for, so the transcript marks all of them or none (Will, 2026-12-12).
+  final Set<String>? highlightWords;
+
   const ExampleMessageWords({
     required this.info,
     required this.langCode,
     required this.wordHelp,
     this.offline = false,
     this.concealTarget = false,
+    this.highlightWords,
     this.style,
     super.key,
   });
@@ -83,6 +89,13 @@ class ExampleMessageWords extends StatelessWidget {
         .characters
         .toList();
 
+    bool highlighted(PangeaToken token) {
+      final words = highlightWords;
+      return words == null
+          ? token.text.offset == info.targetOffset
+          : words.contains(token.text.content.toLowerCase());
+    }
+
     final run = <ExampleWord>[
       for (final token in info.tokens)
         if (token.lemma.saveVocab &&
@@ -91,7 +104,7 @@ class ExampleMessageWords extends StatelessWidget {
             token: token,
             overlayId:
                 'practice-example-word-${identityHashCode(info)}-${token.text.offset}',
-            isTarget: token.text.offset == info.targetOffset,
+            isTarget: highlighted(token),
             conceal: concealTarget && token.text.offset == info.targetOffset,
           ),
     ];
@@ -121,7 +134,7 @@ class ExampleMessageWords extends StatelessWidget {
             langCode: langCode,
           ),
         );
-      } else if (token.text.offset == info.targetOffset) {
+      } else if (highlighted(token)) {
         // A target offline with no saved card is still highlighted.
         spans.add(
           exampleTargetSpan(
@@ -171,6 +184,28 @@ InlineSpan exampleTargetSpan({
 /// one card is open, a tap on another word of the run opens its card in one
 /// tap ([WordTapTargets]). Each [ExampleWord.overlayId] must be unique among
 /// the words on screen: it keys the card's anchor.
+/// The overlay id of the example word whose card is open, so that word is
+/// drawn selected: underlined in purple, as a selected word is in the chat
+/// (Will, 2026-12-12).
+final ValueNotifier<String?> _openExampleWord = ValueNotifier(null);
+
+void _clearOpenExampleWord(String overlayId) {
+  if (_openExampleWord.value == overlayId) _openExampleWord.value = null;
+}
+
+/// A soft rounded tint behind a word, for marking it without changing its
+/// width or its text colour: the read-aloud item marks the words heard and
+/// missed with it, and a word that changed size would move the sentence
+/// (Will, 2026-12-12).
+Widget exampleWordTint({required Color color, required Widget child}) =>
+    DecoratedBox(
+      decoration: BoxDecoration(
+        color: color.withAlpha(70),
+        borderRadius: BorderRadius.circular(6.0),
+      ),
+      child: child,
+    );
+
 InlineSpan exampleWordSpan({
   required BuildContext context,
   required ExampleWord word,
@@ -178,6 +213,7 @@ InlineSpan exampleWordSpan({
   required String slice,
   required TextStyle style,
   required String langCode,
+  Color? tint,
 }) {
   final linkAndKey = MatrixState.pAnyState.layerLinkAndKey(word.overlayId);
   return WidgetSpan(
@@ -197,26 +233,39 @@ InlineSpan exampleWordSpan({
               key: linkAndKey.key,
               behavior: HitTestBehavior.translucent,
               onTap: () => _openWordCard(context, word, run, langCode),
-              child: word.isTarget
-                  ? TokenRenderingUtil.vocabHighlight(
-                      highlight: true,
-                      child: Text(
-                        slice,
-                        style: style.copyWith(fontWeight: FontWeight.bold),
-                      ),
-                    )
-                  : UnderlineText(
-                      text: slice,
-                      style: style,
-                      underlineColor: TokenRenderingUtil.underlineColor(
-                        context,
-                        (style.color ?? Theme.of(context).colorScheme.primary)
-                            .withAlpha(200),
-                        selected: false,
-                        hovered: hovered,
-                        isNew: false,
-                      ),
+              child: ValueListenableBuilder<String?>(
+                valueListenable: _openExampleWord,
+                builder: (context, openWord, _) {
+                  final onPrimary = Theme.of(context).colorScheme.onPrimary;
+                  // Purple, except on the learner's own purple bubble, where
+                  // the bubble's text colour shows instead.
+                  final purple = style.color == onPrimary
+                      ? onPrimary
+                      : Theme.of(context).colorScheme.primary;
+                  final underline = UnderlineText(
+                    text: slice,
+                    style: word.isTarget
+                        ? style.copyWith(fontWeight: FontWeight.bold)
+                        : style,
+                    underlineColor: TokenRenderingUtil.underlineColor(
+                      context,
+                      purple.withAlpha(200),
+                      selected: openWord == word.overlayId,
+                      hovered: hovered,
+                      isNew: false,
                     ),
+                  );
+                  if (tint != null) {
+                    return exampleWordTint(color: tint, child: underline);
+                  }
+                  return word.isTarget
+                      ? TokenRenderingUtil.vocabHighlight(
+                          highlight: true,
+                          child: underline,
+                        )
+                      : underline;
+                },
+              ),
             ),
           ),
         ),
@@ -243,6 +292,7 @@ void _openWordCard(
   final token = word.token;
   final overlayId = word.overlayId;
   speakTappedWord(token, langCode);
+  _openExampleWord.value = overlayId;
   OverlayUtil.showPositionedCard(
     context: context,
     cardToShow: WordZoomWidget(
@@ -256,10 +306,14 @@ void _openWordCard(
       enableEmojiReactions: false,
       enableAnalyticsNavigation: true,
       concealAnswer: word.conceal,
-      onClose: () => MatrixState.pAnyState.closeOverlay(overlayId),
+      onClose: () {
+        _clearOpenExampleWord(overlayId);
+        MatrixState.pAnyState.closeOverlay(overlayId);
+      },
     ),
     displayDetails: PositionedOverlayDisplayDetails(
       overlayKey: overlayId,
+      onDismiss: () => _clearOpenExampleWord(overlayId),
       transformTargetId: overlayId,
       // WordZoomWidget draws its own card border (call transcripts, #8797).
       addBorder: false,

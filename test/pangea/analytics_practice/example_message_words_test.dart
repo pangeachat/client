@@ -46,6 +46,7 @@ Future<List<InlineSpan>> _pumpSpans(
   WidgetTester tester,
   ExampleMessageInfo info, {
   bool wordHelp = true,
+  Set<String>? highlightWords,
 }) async {
   await tester.pumpWidget(
     MaterialApp(
@@ -54,6 +55,7 @@ Future<List<InlineSpan>> _pumpSpans(
           info: info,
           langCode: 'es',
           wordHelp: wordHelp,
+          highlightWords: highlightWords,
         ),
       ),
     ),
@@ -83,12 +85,40 @@ void main() {
     expect(spans.whereType<WidgetSpan>(), hasLength(4));
     expect(_plain(spans), '… [word] [word] [word] [word].');
     expect(find.byType(GestureDetector), findsNWidgets(4));
-    final target = tester.widget<Text>(find.text('gato'));
-    expect(target.style?.fontWeight, FontWeight.bold);
+    final target = tester.widget<RichText>(
+      find.text('gato', findRichText: true),
+    );
+    var bold = false;
+    target.text.visitChildren((span) {
+      bold |= span.style?.fontWeight == FontWeight.bold;
+      return true;
+    });
+    expect(bold, isTrue, reason: 'the practised word is bold');
     expect(
-      find.ancestor(of: find.text('gato'), matching: find.byType(DecoratedBox)),
+      find.ancestor(
+        of: find.text('gato', findRichText: true),
+        matching: find.byType(DecoratedBox),
+      ),
       findsOneWidget,
     );
+  });
+
+  testWidgets('a listening transcript highlights every word it asked for', (
+    tester,
+  ) async {
+    await _pumpSpans(tester, _info(), highlightWords: {'el', 'come'});
+
+    bool highlighted(String word) => find
+        .ancestor(
+          of: find.text(word, findRichText: true),
+          matching: find.byType(DecoratedBox),
+        )
+        .evaluate()
+        .isNotEmpty;
+    expect(highlighted('el'), isTrue);
+    expect(highlighted('come'), isTrue);
+    expect(highlighted('gato'), isFalse, reason: 'not the one target');
+    expect(highlighted('pan'), isFalse);
   });
 
   testWidgets('grammar practice keeps the stored text', (tester) async {

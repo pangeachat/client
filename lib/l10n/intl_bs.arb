@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-12 13:53:54.157572",
+    "@@last_modified": "2026-12-13 08:32:50.225383",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2449,14 +2449,11 @@
     "readAloudHeardAll": "Svaka riječ čuta!",
     "readAloudNotHeard": "{count, plural, =1{1 riječ nije čuta} other{{count} riječi nisu čute}}",
     "readAloudTriesLeft": "{count, plural, =1{1 pokušaj preostao} other{{count} pokušaja preostalo}}",
-    "readAloudHeardTranscript": "Čuto: {transcript}",
     "readAloudTranscribeFailed": "Nije moguće transkribovati vaš snimak. Provjerite vezu i pokušajte ponovo.",
-    "readAloudMicUnavailable": "Mikrofon nije dostupan, pa je ova riječ umjesto toga vježba značenja.",
     "readAloudExample": "Primjer",
     "readAloudStartOver": "Počni ponovo",
     "readAloudStarting": "Pripremam mikrofon…",
     "readAloudListening": "Slušam…",
-    "readAloudTake": "Uzmite {number}",
     "videoWontPlayHere": "Ovaj videozapis se ne može reproducirati ovdje.",
     "watchOnYoutube": "Gledajte na YouTubeu",
     "practiceStartWordCount": "{count, plural, =1{riječ za vježbanje} other{riječi za vježbanje}}",
@@ -2629,5 +2626,11 @@
     "signedInAs": "Prijavljeni ste kao {account}",
     "notYou": "Niste vi?",
     "userRole": "Uloga",
-    "showEmojis": "Prikaži emotikone"
+    "showEmojis": "Prikaži emotikone",
+    "showTranscriptions": "Prikaži transkripcije",
+    "readAloudMicUnavailableTitle": "Mikrofon nije dostupan",
+    "readAloudMicUnavailableBody": "Za vježbu govora potreban je mikrofon. Do kraja ove sesije, riječi koje biste čitali naglas postat će vježbe značenja.",
+    "practiceSkillPausedToday": "Danas ste vježbali ove riječi na ovaj način. Pokušajte ponovo sutra.",
+    "practiceSkillNeedsConnection": "Potrebna je internetska veza.",
+    "practiceSkillMeaningOnly": "Ova vježba pokriva samo značenja."
 }

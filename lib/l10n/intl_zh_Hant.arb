@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 13:54:00.680127",
+    "@@last_modified": "2026-12-13 08:33:02.268041",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10014,14 +10014,11 @@
     "readAloudHeardAll": "每個字都聽到了！",
     "readAloudNotHeard": "{count, plural, =1{1個字未聽到} other{{count}個字未聽到}}",
     "readAloudTriesLeft": "{count, plural, =1{剩下1次機會} other{剩下{count}次機會}}",
-    "readAloudHeardTranscript": "聽到：{transcript}",
     "readAloudTranscribeFailed": "無法轉錄您的錄音。請檢查您的連線並再試一次。",
-    "readAloudMicUnavailable": "沒有可用的麥克風，因此此單字將改為意義練習。",
     "readAloudExample": "範例",
     "readAloudStartOver": "重新開始",
     "readAloudStarting": "準備麥克風…",
     "readAloudListening": "正在聆聽…",
-    "readAloudTake": "第 {number} 次錄音",
     "videoWontPlayHere": "此處無法播放此影片。",
     "watchOnYoutube": "在 YouTube 上觀看",
     "practiceStartWordCount": "{count, plural, =1{個單字要練習} other{個單字要練習}}",
@@ -10194,5 +10191,11 @@
     "signedInAs": "以 {account} 身份登入",
     "notYou": "不是你嗎？",
     "userRole": "角色",
-    "showEmojis": "顯示表情符號"
+    "showEmojis": "顯示表情符號",
+    "showTranscriptions": "顯示轉錄",
+    "readAloudMicUnavailableTitle": "沒有可用的麥克風",
+    "readAloudMicUnavailableBody": "口說練習需要麥克風。在本課程的剩餘時間裡，您需要朗讀的單字將改為意義練習。",
+    "practiceSkillPausedToday": "您今天已練習過這些單字。明天再試一次。",
+    "practiceSkillNeedsConnection": "需要網際網路連線。",
+    "practiceSkillMeaningOnly": "此練習僅涵蓋意義。"
 }

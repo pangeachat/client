@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-12 13:53:57.691272",
+    "@@last_modified": "2026-12-13 08:32:56.062781",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2449,14 +2449,11 @@
     "readAloudHeardAll": "ໄດ້ຍິນທຸກຄຳແລ້ວ!",
     "readAloudNotHeard": "{count, plural, =1{1 ຄຳບໍ່ໄດ້ຍິນ} other{{count} ຄຳບໍ່ໄດ້ຍິນ}}",
     "readAloudTriesLeft": "{count, plural, =1{ເຫຼືອ 1 ຄັ້ງ} other{ເຫຼືອ {count} ຄັ້ງ}}",
-    "readAloudHeardTranscript": "ໄດ້ຍິນ: {transcript}",
     "readAloudTranscribeFailed": "ບໍ່ສາມາດຖອດສຽງບັນທຶກຂອງທ່ານໄດ້. ກວດສອບການເຊື່ອມຕໍ່ຂອງທ່ານ ແລະ ລອງໃໝ່ອີກຄັ້ງ.",
-    "readAloudMicUnavailable": "ບໍ່ມີໄມໂຄຣໂຟນ, ສະນັ້ນຄຳນີ້ຈຶ່ງເປັນການຝຶກຄວາມໝາຍແທນ.",
     "readAloudExample": "ຕົວຢ່າງ",
     "readAloudStartOver": "ເລີ່ມຕົ້ນໃໝ່",
     "readAloudStarting": "ກຳລັງກຽມໄມໂຄຣໂຟນ…",
     "readAloudListening": "ກຳລັງຟັງ…",
-    "readAloudTake": "ຮອບທີ {number}",
     "videoWontPlayHere": "ວິດີໂອນີ້ບໍ່ສາມາດຫຼິ້ນໄດ້ຢູ່ບ່ອນນີ້.",
     "watchOnYoutube": "ເບິ່ງໃນ YouTube",
     "practiceStartWordCount": "{count, plural, =1{ຄຳສັບທີ່ຈະຝຶກ} other{ຄຳສັບທີ່ຈະຝຶກ}}",
@@ -2629,5 +2626,11 @@
     "signedInAs": "ເຂົ້າສູ່ລະບົບໃນນາມ {account}",
     "notYou": "ບໍ່ແມ່ນເຈົ້າບໍ?",
     "userRole": "ບົດບາດ",
-    "showEmojis": "ສະແດງອີໂມຈິ"
+    "showEmojis": "ສະແດງອີໂມຈິ",
+    "showTranscriptions": "ສະແດງການຖອດສຽງ",
+    "readAloudMicUnavailableTitle": "ບໍ່ມີໄມໂຄຣໂຟນ",
+    "readAloudMicUnavailableBody": "ການຝຶກເວົ້າຕ້ອງໃຊ້ໄມໂຄຣໂຟນ. ສໍາລັບການຮຽນໃນຄັ້ງນີ້, ຄໍາສັບທີ່ທ່ານຈະຕ້ອງອ່ານອອກສຽງຈະປ່ຽນເປັນແບບຝຶກຫັດຄວາມໝາຍແທນ.",
+    "practiceSkillPausedToday": "ມື້ນີ້ທ່ານໄດ້ຝຶກຄຳສັບເຫຼົ່ານີ້ດ້ວຍວິທີນີ້. ລອງໃໝ່ມື້ອື່ນ.",
+    "practiceSkillNeedsConnection": "ຕ້ອງການການເຊື່ອມຕໍ່ອິນເຕີເນັດ.",
+    "practiceSkillMeaningOnly": "ການຝຶກນີ້ກວມເອົາຄວາມໝາຍເທົ່ານັ້ນ."
 }

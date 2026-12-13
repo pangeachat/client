@@ -1245,7 +1245,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-12 13:54:00.339633",
+    "@@last_modified": "2026-12-13 08:33:01.439602",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -10862,14 +10862,11 @@
     "readAloudHeardAll": "所有字都聽到了！",
     "readAloudNotHeard": "{count, plural, =1{1個字未聽到} other{{count}個字未聽到}}",
     "readAloudTriesLeft": "{count, plural, =1{剩餘1次機會} other{剩餘{count}次機會}}",
-    "readAloudHeardTranscript": "聽到：{transcript}",
     "readAloudTranscribeFailed": "無法轉錄您的錄音。請檢查您的連線並重試。",
-    "readAloudMicUnavailable": "沒有可用的咪高峰，因此此字將改為意思練習。",
     "readAloudExample": "範例",
     "readAloudStartOver": "重新開始",
     "readAloudStarting": "準備咪高峰中…",
     "readAloudListening": "聆聽中…",
-    "readAloudTake": "第 {number} 次錄音",
     "videoWontPlayHere": "此影片無法在此播放。",
     "watchOnYoutube": "在 YouTube 上觀看",
     "practiceStartWordCount": "{count, plural, =1{個練習詞彙} other{個練習詞彙}}",
@@ -11042,5 +11039,11 @@
     "signedInAs": "以 {account} 身份登入",
     "notYou": "唔係你？",
     "userRole": "角色",
-    "showEmojis": "顯示表情符號"
+    "showEmojis": "顯示表情符號",
+    "showTranscriptions": "顯示轉錄",
+    "readAloudMicUnavailableTitle": "無咪高峰",
+    "readAloudMicUnavailableBody": "口語練習需要咪高峰。喺今次練習嘅剩餘時間，所有口語練習會變成意思練習。",
+    "practiceSkillPausedToday": "你今日已經練習過呢啲字喇。聽日再試過啦。",
+    "practiceSkillNeedsConnection": "需要網絡連線。",
+    "practiceSkillMeaningOnly": "呢個練習淨係考意思。"
 }

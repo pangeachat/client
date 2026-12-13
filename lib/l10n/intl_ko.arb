@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 13:53:57.107341",
+    "@@last_modified": "2026-12-13 08:32:55.045739",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10101,14 +10101,11 @@
     "readAloudHeardAll": "모든 단어를 들었습니다!",
     "readAloudNotHeard": "{count, plural, =1{듣지 못한 단어 1개} other{듣지 못한 단어 {count}개}}",
     "readAloudTriesLeft": "{count, plural, =1{남은 시도 1회} other{남은 시도 {count}회}}",
-    "readAloudHeardTranscript": "들음: {transcript}",
     "readAloudTranscribeFailed": "녹음을 필사할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.",
-    "readAloudMicUnavailable": "사용 가능한 마이크가 없습니다. 대신 이 단어는 의미 연습입니다.",
     "readAloudExample": "예시",
     "readAloudStartOver": "다시 시작",
     "readAloudStarting": "마이크 준비 중…",
     "readAloudListening": "듣는 중…",
-    "readAloudTake": "{number}번째 시도",
     "videoWontPlayHere": "이 동영상은 여기에서 재생되지 않습니다.",
     "watchOnYoutube": "YouTube에서 시청",
     "practiceStartWordCount": "{count, plural, =1{연습할 단어} other{연습할 단어}}",
@@ -10281,5 +10278,11 @@
     "signedInAs": "{account}으로 로그인됨",
     "notYou": "본인이 아니신가요?",
     "userRole": "역할",
-    "showEmojis": "이모티콘 표시"
+    "showEmojis": "이모티콘 표시",
+    "showTranscriptions": "스크립트 표시",
+    "readAloudMicUnavailableTitle": "사용 가능한 마이크 없음",
+    "readAloudMicUnavailableBody": "말하기 연습에는 마이크가 필요합니다. 이번 세션의 남은 시간 동안 소리 내어 읽을 단어는 의미 연습으로 대체됩니다.",
+    "practiceSkillPausedToday": "오늘 이 단어들을 이렇게 연습하셨습니다. 내일 다시 시도해 보세요.",
+    "practiceSkillNeedsConnection": "인터넷 연결이 필요합니다.",
+    "practiceSkillMeaningOnly": "이 연습은 의미만 다룹니다."
 }

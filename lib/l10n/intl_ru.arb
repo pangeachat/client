@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-12 13:53:59.059879",
+    "@@last_modified": "2026-12-13 08:32:58.407294",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -10880,14 +10880,11 @@
     "readAloudHeardAll": "Все слова услышаны!",
     "readAloudNotHeard": "{count, plural, =1{1 слово не услышано} other{{count} слов не услышано}}",
     "readAloudTriesLeft": "{count, plural, =1{Осталась 1 попытка} other{Осталось {count} попыток}}",
-    "readAloudHeardTranscript": "Услышано: {transcript}",
     "readAloudTranscribeFailed": "Не удалось расшифровать вашу запись. Проверьте подключение и попробуйте снова.",
-    "readAloudMicUnavailable": "Микрофон недоступен, поэтому это слово будет упражнением на значение.",
     "readAloudExample": "Пример",
     "readAloudStartOver": "Начать сначала",
     "readAloudStarting": "Подготовка микрофона…",
     "readAloudListening": "Слушаю…",
-    "readAloudTake": "Попытка {number}",
     "videoWontPlayHere": "Это видео здесь не воспроизводится.",
     "watchOnYoutube": "Смотреть на YouTube",
     "practiceStartWordCount": "{count, plural, =1{слово для практики} other{слов для практики}}",
@@ -11059,5 +11056,11 @@
     "protectedRefusedSetBy": "{refusal} Установлено {teacher}.",
     "signedInAs": "Вы вошли как {account}",
     "notYou": "Это не вы?",
-    "showEmojis": "Показать эмодзи"
+    "showEmojis": "Показать эмодзи",
+    "showTranscriptions": "Показывать транскрипции",
+    "readAloudMicUnavailableTitle": "Микрофон недоступен",
+    "readAloudMicUnavailableBody": "Для разговорной практики нужен микрофон. До конца этой сессии упражнения на чтение вслух будут заменены на упражнения на понимание.",
+    "practiceSkillPausedToday": "Сегодня вы практиковали эти слова таким образом. Попробуйте снова завтра.",
+    "practiceSkillNeedsConnection": "Требуется подключение к интернету.",
+    "practiceSkillMeaningOnly": "Эта практика охватывает только значения."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-12 13:53:59.901426",
+    "@@last_modified": "2026-12-13 08:33:00.733588",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10206,14 +10206,11 @@
     "readAloudHeardAll": "Her kelime duyuldu!",
     "readAloudNotHeard": "{count, plural, =1{1 kelime duyulmadı} other{{count} kelime duyulmadı}}",
     "readAloudTriesLeft": "{count, plural, =1{1 deneme kaldı} other{{count} deneme kaldı}}",
-    "readAloudHeardTranscript": "Duyuldu: {transcript}",
     "readAloudTranscribeFailed": "Kaydınız yazıya dökülemedi. Bağlantınızı kontrol edin ve tekrar deneyin.",
-    "readAloudMicUnavailable": "Mikrofon kullanılamıyor, bu yüzden bu kelime bir anlam alıştırması olacak.",
     "readAloudExample": "Örnek",
     "readAloudStartOver": "Baştan başla",
     "readAloudStarting": "Mikrofon hazırlanıyor…",
     "readAloudListening": "Dinleniyor…",
-    "readAloudTake": "Alıştırma {number}",
     "videoWontPlayHere": "Bu video burada oynatılamaz.",
     "watchOnYoutube": "YouTube'da İzle",
     "practiceStartWordCount": "{count, plural, =1{pratik yapılacak kelime} other{pratik yapılacak kelime}}",
@@ -10386,5 +10383,11 @@
     "signedInAs": "{account} olarak oturum açıldı",
     "notYou": "Siz değil misiniz?",
     "userRole": "Rol",
-    "showEmojis": "Emojileri göster"
+    "showEmojis": "Emojileri göster",
+    "showTranscriptions": "Transkriptleri göster",
+    "readAloudMicUnavailableTitle": "Mikrofon kullanılamıyor",
+    "readAloudMicUnavailableBody": "Konuşma pratiği için bir mikrofona ihtiyacınız var. Bu oturumun geri kalanında, sesli okuyacağınız kelimeler yerine anlam alıştırmaları yapılacaktır.",
+    "practiceSkillPausedToday": "Bugün bu kelimeleri bu şekilde çalıştınız. Yarın tekrar deneyin.",
+    "practiceSkillNeedsConnection": "İnternet bağlantısı gerekiyor.",
+    "practiceSkillMeaningOnly": "Bu alıştırma sadece anlamları kapsar."
 }

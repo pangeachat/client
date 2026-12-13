@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-12 13:53:57.239008",
+    "@@last_modified": "2026-12-13 08:32:55.536875",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2449,14 +2449,11 @@
     "readAloudHeardAll": "Ɛvri wɔd dɛn yɛri!",
     "readAloudNotHeard": "{count, plural, =1{1 wɔd nɔ yɛri} other{{count} wɔd dɛn nɔ yɛri}}",
     "readAloudTriesLeft": "{count, plural, =1{1 tray lɛf} other{{count} tray dɛn lɛf}}",
-    "readAloudHeardTranscript": "Yɛri: {transcript}",
     "readAloudTranscribeFailed": "Nɔ ebul fɔ transkrayb yu rikɔdin. Chɛk yu kɔnɛkshɔn ɛn tray bak.",
-    "readAloudMicUnavailable": "Nɔ gɛt mayk, so dis wɔd na minin ɛksasayz insay.",
     "readAloudExample": "Ɛgzampul",
     "readAloudStartOver": "Bigin bak",
     "readAloudStarting": "Di microphone de rɛdi…",
     "readAloudListening": "De lisin…",
-    "readAloudTake": "Tek {number}",
     "videoWontPlayHere": "Dis video nor go play ya.",
     "watchOnYoutube": "Go wach na YouTube",
     "practiceStartWordCount": "{count, plural, =1{wɔd fɔ praktis} other{wɔd dɛn fɔ praktis}}",
@@ -2629,5 +2626,11 @@
     "signedInAs": "Yu don log in as {account}",
     "notYou": "Noh yu?",
     "userRole": "Rol",
-    "showEmojis": "Sho emojis dɛn"
+    "showEmojis": "Sho emojis dɛn",
+    "showTranscriptions": "Sho transkripshɔn dɛn",
+    "readAloudMicUnavailableTitle": "No microphone de dey",
+    "readAloudMicUnavailableBody": "Fɔ tɔk prɛktis, yu nid microphone. Fɔ di rɛst pan dis sẹshọn, di wɔd dɛn we yu fɔ rid lawd go bi minin ɛksasayz dɛn insid.",
+    "practiceSkillPausedToday": "Yu don praktis dɛn wɔd dɛn ya tide. Tray bak tumara.",
+    "practiceSkillNeedsConnection": "Want intanɛt kɔnɛkshɔn.",
+    "practiceSkillMeaningOnly": "Dis praktis na fɔ mining nɔmɔ."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 13:53:56.562558",
+    "@@last_modified": "2026-12-13 08:32:54.420919",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -9981,14 +9981,11 @@
     "readAloudHeardAll": "Tutte le parole ascoltate!",
     "readAloudNotHeard": "{count, plural, =1{1 parola non ascoltata} other{{count} parole non ascoltate}}",
     "readAloudTriesLeft": "{count, plural, =1{1 tentativo rimasto} other{{count} tentativi rimasti}}",
-    "readAloudHeardTranscript": "Ascoltato: {transcript}",
     "readAloudTranscribeFailed": "Impossibile trascrivere la tua registrazione. Controlla la connessione e riprova.",
-    "readAloudMicUnavailable": "Nessun microfono disponibile, quindi questa parola è un esercizio di significato.",
     "readAloudExample": "Esempio",
     "readAloudStartOver": "Ricominciamo",
     "readAloudStarting": "Preparazione del microfono…",
     "readAloudListening": "In ascolto…",
-    "readAloudTake": "Tentativo {number}",
     "videoWontPlayHere": "Questo video non può essere riprodotto qui.",
     "watchOnYoutube": "Guarda su YouTube",
     "practiceStartWordCount": "{count, plural, =1{parola da praticare} other{parole da praticare}}",
@@ -10161,5 +10158,11 @@
     "signedInAs": "Accesso come {account}",
     "notYou": "Non sei tu?",
     "userRole": "Ruolo",
-    "showEmojis": "Mostra emoji"
+    "showEmojis": "Mostra emoji",
+    "showTranscriptions": "Mostra trascrizioni",
+    "readAloudMicUnavailableTitle": "Nessun microfono disponibile",
+    "readAloudMicUnavailableBody": "La pratica orale richiede un microfono. Per il resto di questa sessione, le parole che avresti letto ad alta voce diventeranno esercizi di significato.",
+    "practiceSkillPausedToday": "Oggi hai ripassato queste parole in questo modo. Riprova domani.",
+    "practiceSkillNeedsConnection": "Richiede una connessione a Internet.",
+    "practiceSkillMeaningOnly": "Questo esercizio riguarda solo i significati."
 }

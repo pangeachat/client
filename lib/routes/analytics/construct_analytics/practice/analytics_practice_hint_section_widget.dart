@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:material_symbols_icons/symbols.dart';
 
+import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/morphs/morph_meaning_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_hint_button_widget.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
@@ -25,13 +26,14 @@ class AnalyticsPracticeExerciseHintSection extends StatelessWidget {
     final exercise = analyticsPracticeExercise;
 
     return switch (exercise) {
-      VocabAudioPracticeExerciseModel() => Container(
-        padding: const EdgeInsets.symmetric(vertical: 16.0),
-        constraints: const BoxConstraints(minHeight: 50.0),
-        child: HintButton(
-          onPressed: onPressed,
-          depressed: hintPressed,
-          icon: Symbols.text_to_speech,
+      // Named in words, under the choices whose transcriptions it shows
+      // (Will, 2026-12-12).
+      VocabAudioPracticeExerciseModel() => Padding(
+        padding: const EdgeInsets.only(bottom: 8.0),
+        child: TextButton.icon(
+          onPressed: hintPressed ? null : onPressed,
+          icon: const Icon(Symbols.text_to_speech),
+          label: Text(L10n.of(context).showTranscriptions),
         ),
       ),
       MorphPracticeExerciseModel() => Container(

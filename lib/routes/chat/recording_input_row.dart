@@ -4,6 +4,7 @@ import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/editable_transcript.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/transcript_diff_view.dart';
+import 'package:fluffychat/routes/chat/live_amplitude_bars.dart';
 import 'package:fluffychat/routes/chat/recording_view_model.dart';
 
 class RecordingInputRow extends StatelessWidget {
@@ -24,6 +25,59 @@ class RecordingInputRow extends StatelessWidget {
         '${state.duration.inMinutes.toString().padLeft(2, '0')}:${(state.duration.inSeconds % 60).toString().padLeft(2, '0')}';
     final controlsRow = Row(
       children: [
+        // #Pangea
+        Container(
+          height: buttonBoxSize,
+          width: buttonBoxSize,
+          alignment: Alignment.center,
+          child:
+              // Pangea#
+              IconButton(
+                tooltip: L10n.of(context).cancel,
+                icon: const Icon(Icons.delete_outlined),
+                color: theme.colorScheme.error,
+                // #Pangea
+                // onPressed: state.cancel,
+                onPressed: state.isSending ? null : state.cancel,
+                // Pangea#
+              ),
+          // #Pangea
+        ),
+        // Pangea#
+        // #Pangea
+        // The pilot streaming socket has no resumable pause, so the pause/resume
+        // control is only shown on the batch path (D6).
+        if (!state.isStreaming)
+          // Pangea#
+          if (state.isPaused)
+            IconButton(
+              tooltip: L10n.of(context).resume,
+              icon: const Icon(Icons.play_circle_outline_outlined),
+              // #Pangea
+              // onPressed: state.resume,
+              onPressed: state.isSending ? null : state.resume,
+              // Pangea#
+            )
+          else
+            IconButton(
+              tooltip: L10n.of(context).pause,
+              icon: const Icon(Icons.pause_circle_outline_outlined),
+              // #Pangea
+              // onPressed: state.pause,
+              onPressed: state.isSending ? null : state.pause,
+              // Pangea#
+            ),
+        Text(time),
+        const SizedBox(width: 8),
+        Expanded(
+          // Waveform source: the streaming session's PCM-RMS timeline when
+          // streaming, else the amplitude timeline.
+          child: LiveAmplitudeBars(
+            amplitudes: state.waveformAmplitudes,
+            color: theme.colorScheme.primary,
+            maxHeight: maxDecibalWidth,
+          ),
+        ),
         // #Pangea
         Container(
           height: buttonBoxSize,

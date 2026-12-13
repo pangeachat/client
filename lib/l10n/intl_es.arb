@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-12 13:53:54.677654",
+    "@@last_modified": "2026-12-13 08:32:51.780954",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8149,14 +8149,11 @@
     "readAloudHeardAll": "¡Todas las palabras escuchadas!",
     "readAloudNotHeard": "{count, plural, =1{1 palabra no escuchada} other{{count} palabras no escuchadas}}",
     "readAloudTriesLeft": "{count, plural, =1{1 intento restante} other{{count} intentos restantes}}",
-    "readAloudHeardTranscript": "Escuchado: {transcript}",
     "readAloudTranscribeFailed": "No se pudo transcribir tu grabación. Revisa tu conexión e inténtalo de nuevo.",
-    "readAloudMicUnavailable": "No hay micrófono disponible, así que esta palabra es un ejercicio de significado en su lugar.",
     "readAloudExample": "Ejemplo",
     "readAloudStartOver": "Empezar de nuevo",
     "readAloudStarting": "Preparando el micrófono…",
     "readAloudListening": "Escuchando…",
-    "readAloudTake": "Toma {number}",
     "videoWontPlayHere": "Este video no se puede reproducir aquí.",
     "watchOnYoutube": "Ver en YouTube",
     "practiceStartWordCount": "{count, plural, =1{palabra para practicar} other{palabras para practicar}}",
@@ -8329,5 +8326,11 @@
     "signedInAs": "Sesión iniciada como {account}",
     "notYou": "¿No eres tú?",
     "userRole": "Rol",
-    "showEmojis": "Mostrar emojis"
+    "showEmojis": "Mostrar emojis",
+    "showTranscriptions": "Mostrar transcripciones",
+    "readAloudMicUnavailableTitle": "Micrófono no disponible",
+    "readAloudMicUnavailableBody": "La práctica oral requiere un micrófono. Durante el resto de esta sesión, las palabras que leerías en voz alta se convertirán en ejercicios de significado.",
+    "practiceSkillPausedToday": "Hoy practicaste estas palabras de esta manera. Intenta de nuevo mañana.",
+    "practiceSkillNeedsConnection": "Necesita una conexión a internet.",
+    "practiceSkillMeaningOnly": "Esta práctica cubre solo los significados."
 }

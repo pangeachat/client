@@ -597,6 +597,12 @@ class AnalyticsPracticeSessionState {
   /// Every use the session recorded: its answers, then its bonuses.
   List<OneConstructUse> get recordedUses => [...completedUses, ...bonusUses];
 
+  /// The XP the session's answers have earned so far, a wrong answer's loss
+  /// included, before its bonuses. The header's running tally; the
+  /// completion view reads the counted figure back from analytics
+  /// ([PracticeSessionXp]), which leaves out XP past a word's cap.
+  int get answeredXp => completedUses.fold(0, (sum, use) => sum + use.xp);
+
   double get accuracy {
     if (completedUses.isEmpty) return 0.0;
     final correct = completedUses.where((use) => use.xp > 0).length;

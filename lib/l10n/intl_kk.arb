@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-12 13:53:57.141046",
+    "@@last_modified": "2026-12-13 08:32:55.370780",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2449,14 +2449,11 @@
     "readAloudHeardAll": "Әр сөз естілді!",
     "readAloudNotHeard": "{count, plural, =1{1 сөз естілмеді} other{{count} сөз естілмеді}}",
     "readAloudTriesLeft": "{count, plural, =1{1 әрекет қалды} other{{count} әрекет қалды}}",
-    "readAloudHeardTranscript": "Естілді: {transcript}",
     "readAloudTranscribeFailed": "Жазбаңызды транскрипциялау мүмкін болмады. Байланысыңызды тексеріп, қайталап көріңіз.",
-    "readAloudMicUnavailable": "Микрофон қолжетімді емес, сондықтан бұл сөз мағыналық жаттығу болады.",
     "readAloudExample": "Мысал",
     "readAloudStartOver": "Қайта бастау",
     "readAloudStarting": "Микрофонды дайындау…",
     "readAloudListening": "Тыңдаудамын…",
-    "readAloudTake": "{number} алу",
     "videoWontPlayHere": "Бұл бейне ойнатылмайды.",
     "watchOnYoutube": "YouTube-тан қарау",
     "practiceStartWordCount": "{count, plural, =1{жаттығу сөзі} other{жаттығу сөздері}}",
@@ -2629,5 +2626,11 @@
     "signedInAs": "{account} ретінде кірдіңіз",
     "notYou": "Сіз емессіз бе?",
     "userRole": "Рөл",
-    "showEmojis": "Эмодзи көрсету"
+    "showEmojis": "Эмодзи көрсету",
+    "showTranscriptions": "Транскрипцияларды көрсету",
+    "readAloudMicUnavailableTitle": "Микрофон жоқ",
+    "readAloudMicUnavailableBody": "Сөйлеу жаттығуларына микрофон қажет. Осы сессияның қалған бөлігінде дауыстап оқитын сөздер мағыналық жаттығуларға айналады.",
+    "practiceSkillPausedToday": "Бүгін сіз бұл сөздерді осылай жаттықтырдыңыз. Ертең қайталап көріңіз.",
+    "practiceSkillNeedsConnection": "Интернет байланысы қажет.",
+    "practiceSkillMeaningOnly": "Бұл жаттығу тек мағыналарды қамтиды."
 }

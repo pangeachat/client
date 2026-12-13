@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-12 13:53:59.437248",
+    "@@last_modified": "2026-12-13 08:32:59.485817",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2449,14 +2449,11 @@
     "readAloudHeardAll": "Izwi rega rega ranzwika!",
     "readAloudNotHeard": "{count, plural, =1{Izwi rimwe risina kunzwikwa} other{Mazwi {count} asina kunzwikwa}}",
     "readAloudTriesLeft": "{count, plural, =1{Kuedza kumwe kwasara} other{Kuedza {count} kwasara}}",
-    "readAloudHeardTranscript": "Zvanzwikwa: {transcript}",
     "readAloudTranscribeFailed": "Hatigoni kunyora zvawataura. Tarisa internet yako woedza zvakare.",
-    "readAloudMicUnavailable": "Hapana maiki aripo, saka izwi iri riri kudzidzira zvarinoreva.",
     "readAloudExample": "Muenzaniso",
     "readAloudStartOver": "Tanga patsva",
     "readAloudStarting": "Kugadzirira maikorofoni…",
     "readAloudListening": "Ndichiteerera…",
-    "readAloudTake": "Tora {number}",
     "videoWontPlayHere": "Vhidhiyo iyi haitambe pano.",
     "watchOnYoutube": "Tarisa paYouTube",
     "practiceStartWordCount": "{count, plural, =1{izwi rekudzidzira} other{mazwi ekudzidzira}}",
@@ -2629,5 +2626,11 @@
     "signedInAs": "Wapinda se {account}",
     "notYou": "Haasi iwe here?",
     "userRole": "Basa",
-    "showEmojis": "Ratidza maemojis"
+    "showEmojis": "Ratidza maemojis",
+    "showTranscriptions": "Ratidza zvinyorwa",
+    "readAloudMicUnavailableTitle": "Hapana maikorofoni iripo",
+    "readAloudMicUnavailableBody": "Kudzidzira kutaura kunoda maikorofoni. Kune chikamu chinosara chechiitiko chino, mazwi aunofanira kuverenga zvinonzwika achava maekisesaizi ekunzwisisa.",
+    "practiceSkillPausedToday": "Wadzidzira mazwi aya nenzira iyi nhasi. Edza zvakare mangwana.",
+    "practiceSkillNeedsConnection": "Inoda internet connection.",
+    "practiceSkillMeaningOnly": "Kudzidzira uku kunongovhara zvinoreva chete."
 }

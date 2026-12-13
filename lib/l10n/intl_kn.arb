@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-12 13:53:57.236259",
+    "@@last_modified": "2026-12-13 08:32:55.203334",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2449,14 +2449,11 @@
     "readAloudHeardAll": "ಪ್ರತಿ ಪದ ಕೇಳಿದೆ!",
     "readAloudNotHeard": "{count, plural, =1{1 ಪದ ಕೇಳಿಲ್ಲ} other{{count} ಪದಗಳು ಕೇಳಿಲ್ಲ}}",
     "readAloudTriesLeft": "{count, plural, =1{1 ಪ್ರಯತ್ನ ಬಾಕಿ ಇದೆ} other{{count} ಪ್ರಯತ್ನಗಳು ಬಾಕಿ ಇವೆ}}",
-    "readAloudHeardTranscript": "ಕೇಳಿದ್ದು: {transcript}",
     "readAloudTranscribeFailed": "ನಿಮ್ಮ ರೆಕಾರ್ಡಿಂಗ್ ಅನ್ನು ಲಿಪ್ಯಂತರ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-    "readAloudMicUnavailable": "ಮೈಕ್ರೊಫೋನ್ ಲಭ್ಯವಿಲ್ಲ, ಆದ್ದರಿಂದ ಈ ಪದವು ಅರ್ಥದ ವ್ಯಾಯಾಮವಾಗಿದೆ.",
     "readAloudExample": "ಉದಾಹರಣೆ",
     "readAloudStartOver": "ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ",
     "readAloudStarting": "ಮೈಕ್ರೊಫೋನ್ ಸಿದ್ಧವಾಗುತ್ತಿದೆ…",
     "readAloudListening": "ಕೇಳಲಾಗುತ್ತಿದೆ…",
-    "readAloudTake": "ಟೇಕ್ {number}",
     "videoWontPlayHere": "ಈ ವೀಡಿಯೊ ಇಲ್ಲಿ ಪ್ಲೇ ಆಗುವುದಿಲ್ಲ.",
     "watchOnYoutube": "YouTube ನಲ್ಲಿ ವೀಕ್ಷಿಸಿ",
     "practiceStartWordCount": "{count, plural, =1{ಅಭ್ಯಾಸ ಮಾಡಲು ಪದ} other{ಅಭ್ಯಾಸ ಮಾಡಲು ಪದಗಳು}}",
@@ -2629,5 +2626,11 @@
     "signedInAs": "{account} ಆಗಿ ಸೈನ್ ಇನ್ ಮಾಡಲಾಗಿದೆ",
     "notYou": "ನೀವು ಅಲ್ಲವೇ?",
     "userRole": "ಪಾತ್ರ",
-    "showEmojis": "ಎಮೋಜಿಗಳನ್ನು ತೋರಿಸಿ"
+    "showEmojis": "ಎಮೋಜಿಗಳನ್ನು ತೋರಿಸಿ",
+    "showTranscriptions": "ಲಿಪ್ಯಂತರಗಳನ್ನು ತೋರಿಸಿ",
+    "readAloudMicUnavailableTitle": "ಮೈಕ್ರೊಫೋನ್ ಲಭ್ಯವಿಲ್ಲ",
+    "readAloudMicUnavailableBody": "ಮಾತನಾಡುವ ಅಭ್ಯಾಸಕ್ಕೆ ಮೈಕ್ರೊಫೋನ್ ಅಗತ್ಯವಿದೆ. ಈ ಸೆಷನ್‌ನ ಉಳಿದ ಭಾಗಕ್ಕೆ, ನೀವು ಗಟ್ಟಿಯಾಗಿ ಓದಬೇಕಾದ ಪದಗಳು ಅರ್ಥದ ವ್ಯಾಯಾಮಗಳಾಗಿ ಬದಲಾಗುತ್ತವೆ.",
+    "practiceSkillPausedToday": "ಇಂದು ನೀವು ಈ ಪದಗಳನ್ನು ಈ ರೀತಿ ಅಭ್ಯಾಸ ಮಾಡಿದ್ದೀರಿ. ನಾಳೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "practiceSkillNeedsConnection": "ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕದ ಅಗತ್ಯವಿದೆ.",
+    "practiceSkillMeaningOnly": "ಈ ಅಭ್ಯಾಸವು ಅರ್ಥಗಳನ್ನು ಮಾತ್ರ ಒಳಗೊಂಡಿದೆ."
 }

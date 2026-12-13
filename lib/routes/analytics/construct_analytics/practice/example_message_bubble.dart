@@ -9,7 +9,6 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/utils/date_time_extension.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
-import 'package:fluffychat/utils/navigation_util.dart';
 import 'package:fluffychat/utils/string_color.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -62,44 +61,6 @@ Color practiceBubbleLinkColor(BuildContext context, Color textColor) {
       : theme.colorScheme.onSurface;
 }
 
-/// Something the learner made in practice, such as a read-aloud take, drawn
-/// as their own message: the primary bubble on the right, with [caption]
-/// under it where a sent message shows its time.
-class LearnerMessageBubble extends StatelessWidget {
-  final String caption;
-  final Widget Function(BuildContext context, Color textColor) builder;
-
-  const LearnerMessageBubble({
-    required this.caption,
-    required this.builder,
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Align(
-      alignment: Alignment.centerRight,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          _bubble(context, true, builder),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 2.0),
-            child: Text(
-              caption,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 /// A practice example drawn as the chat draws the message it came from, so
 /// the learner recognises the sentence as one from their own conversations
 /// (Will, 2026-12-11).
@@ -107,16 +68,15 @@ class LearnerMessageBubble extends StatelessWidget {
 /// The learner's own message sits on the right in the primary bubble; anyone
 /// else's sits on the left in the surface bubble, with the sender's avatar
 /// beside it and their name above, as in a group chat. Under the bubble go
-/// the chat's name, the message's date and time, and Open, which shows the
-/// chat scrolled to the message. Chats open on the left and practice on the
-/// right (routing.instructions.md, Panels are independent), so the session
-/// stays open beside it.
+/// the chat's name and the message's date and time. There is no link to the
+/// message: the chat's toolbar would show the meaning the item asks for
+/// (Will, 2026-12-13).
 ///
 /// [builder] draws the bubble's content in the text colour the bubble pairs
 /// with. A session stored before the source was recorded has none: its
 /// example is the primary bubble alone, as before. A chat the learner has
 /// left is no longer on the device, so the sender falls back to their id,
-/// and the chat name and Open are left out.
+/// and the chat name is left out.
 ///
 /// This may deserve a line in practice-exercises.instructions.md under "From
 /// real messages", once that doc is trimmed to its word budget.
@@ -175,17 +135,6 @@ class ExampleMessageBubble extends StatelessWidget {
             ),
           ),
         ),
-        if (room != null)
-          TextButton(
-            style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
-            onPressed: () => NavigationUtil.goToSpaceRoute(
-              source.roomId,
-              [],
-              context,
-              event: source.eventId,
-            ),
-            child: Text(L10n.of(context).open),
-          ),
       ],
     );
 

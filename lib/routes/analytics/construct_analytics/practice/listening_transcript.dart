@@ -18,6 +18,10 @@ class ListeningTranscript extends StatelessWidget {
   final bool showHint;
   final Color textColor;
 
+  /// The words the item asked for, highlighted in the transcript
+  /// ([ExampleMessageWords.highlightWords]).
+  final Set<String> answerWords;
+
   const ListeningTranscript({
     super.key,
     required this.example,
@@ -25,6 +29,7 @@ class ListeningTranscript extends StatelessWidget {
     required this.translation,
     required this.showHint,
     required this.textColor,
+    required this.answerWords,
   });
 
   @override
@@ -73,6 +78,7 @@ class ListeningTranscript extends StatelessWidget {
             info: example,
             langCode: langCode,
             wordHelp: true,
+            highlightWords: answerWords,
             style: textStyle,
           ),
           if (translation.isNotEmpty)

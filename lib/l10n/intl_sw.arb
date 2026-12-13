@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-12 13:53:59.655141",
+    "@@last_modified": "2026-12-13 08:33:00.481774",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2449,14 +2449,11 @@
     "readAloudHeardAll": "Kila neno limesikika!",
     "readAloudNotHeard": "{count, plural, =1{Neno 1 halikusikika} other{Maneno {count} hayakusikika}}",
     "readAloudTriesLeft": "{count, plural, =1{Jaribio 1 limesalia} other{Majaribio {count} yamesalia}}",
-    "readAloudHeardTranscript": "Imesikika: {transcript}",
     "readAloudTranscribeFailed": "Imeshindwa kunakili rekodi yako. Angalia muunganisho wako na ujaribu tena.",
-    "readAloudMicUnavailable": "Hakuna maiki inayopatikana, kwa hivyo neno hili ni zoezi la maana badala yake.",
     "readAloudExample": "Mfano",
     "readAloudStartOver": "Anza upya",
     "readAloudStarting": "Inaandaa maikrofoni…",
     "readAloudListening": "Inasikiliza…",
-    "readAloudTake": "Chukua {number}",
     "videoWontPlayHere": "Video hii haitachezwa hapa.",
     "watchOnYoutube": "Tazama kwenye YouTube",
     "practiceStartWordCount": "{count, plural, =1{neno la kufanyia mazoezi} other{maneno ya kufanyia mazoezi}}",
@@ -2629,5 +2626,11 @@
     "signedInAs": "Umeingia kama {account}",
     "notYou": "Si wewe?",
     "userRole": "Jukumu",
-    "showEmojis": "Onyesha emoji"
+    "showEmojis": "Onyesha emoji",
+    "showTranscriptions": "Onyesha manukuu",
+    "readAloudMicUnavailableTitle": "Hakuna maikrofoni",
+    "readAloudMicUnavailableBody": "Mazoezi ya kuzungumza yanahitaji maikrofoni. Kwa kipindi chote kilichobaki, maneno unayopaswa kusoma kwa sauti yatakuwa mazoezi ya maana badala yake.",
+    "practiceSkillPausedToday": "Ulifanya mazoezi ya maneno haya hivi leo. Jaribu tena kesho.",
+    "practiceSkillNeedsConnection": "Inahitaji muunganisho wa intaneti.",
+    "practiceSkillMeaningOnly": "Mazoezi haya yanahusu maana pekee."
 }

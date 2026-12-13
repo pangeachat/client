@@ -3071,7 +3071,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-12 13:53:59.896370",
+    "@@last_modified": "2026-12-13 08:33:00.275016",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10537,14 +10537,11 @@
     "readAloudHeardAll": "ได้ยินทุกคำแล้ว!",
     "readAloudNotHeard": "{count, plural, =1{ไม่ได้ยิน 1 คำ} other{ไม่ได้ยิน {count} คำ}}",
     "readAloudTriesLeft": "{count, plural, =1{เหลือ 1 ครั้ง} other{เหลือ {count} ครั้ง}}",
-    "readAloudHeardTranscript": "ได้ยิน: {transcript}",
     "readAloudTranscribeFailed": "ถอดเสียงบันทึกของคุณไม่ได้ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
-    "readAloudMicUnavailable": "ไม่มีไมโครโฟน ดังนั้นคำนี้จึงเป็นการฝึกความหมายแทน",
     "readAloudExample": "ตัวอย่าง",
     "readAloudStartOver": "เริ่มใหม่",
     "readAloudStarting": "กำลังเตรียมไมโครโฟน…",
     "readAloudListening": "กำลังฟัง…",
-    "readAloudTake": "ครั้งที่ {number}",
     "videoWontPlayHere": "วิดีโอนี้เล่นที่นี่ไม่ได้",
     "watchOnYoutube": "ดูบน YouTube",
     "practiceStartWordCount": "{count, plural, =1{คำศัพท์ที่จะฝึก} other{คำศัพท์ที่จะฝึก}}",
@@ -10717,5 +10714,11 @@
     "signedInAs": "ลงชื่อเข้าใช้ในชื่อ {account}",
     "notYou": "ไม่ใช่คุณใช่ไหม",
     "userRole": "บทบาท",
-    "showEmojis": "แสดงอิโมจิ"
+    "showEmojis": "แสดงอิโมจิ",
+    "showTranscriptions": "แสดงข้อความถอดเสียง",
+    "readAloudMicUnavailableTitle": "ไม่มีไมโครโฟน",
+    "readAloudMicUnavailableBody": "การฝึกพูดต้องใช้ไมโครโฟน สำหรับช่วงที่เหลือของเซสชันนี้ คำที่คุณจะต้องอ่านออกเสียงจะกลายเป็นการฝึกความหมายแทน",
+    "practiceSkillPausedToday": "วันนี้คุณได้ฝึกคำศัพท์เหล่านี้ไปแล้ว ลองอีกครั้งพรุ่งนี้",
+    "practiceSkillNeedsConnection": "ต้องเชื่อมต่ออินเทอร์เน็ต",
+    "practiceSkillMeaningOnly": "การฝึกนี้ครอบคลุมเฉพาะความหมายเท่านั้น"
 }

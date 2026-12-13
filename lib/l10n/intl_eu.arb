@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-12 13:53:55.522037",
+    "@@last_modified": "2026-12-13 08:32:52.241221",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -9908,14 +9908,11 @@
     "readAloudHeardAll": "Hitz guztiak entzun dira!",
     "readAloudNotHeard": "{count, plural, =1{Hitz 1 ez da entzun} other{{count} hitz ez dira entzun}}",
     "readAloudTriesLeft": "{count, plural, =1{Saiakera 1 geratzen da} other{{count} saiakera geratzen dira}}",
-    "readAloudHeardTranscript": "Entzun da: {transcript}",
     "readAloudTranscribeFailed": "Ezin izan da zure grabaketa transkribatu. Egiaztatu konexioa eta saiatu berriro.",
-    "readAloudMicUnavailable": "Ez dago mikrofono erabilgarririk, beraz, hitz hau esanahi-ariketa bat da horren ordez.",
     "readAloudExample": "Adibidea",
     "readAloudStartOver": "Berriro hasi",
     "readAloudStarting": "Mikrofonoa prestatzen…",
     "readAloudListening": "Entzuten…",
-    "readAloudTake": "{number}. saiakera",
     "videoWontPlayHere": "Bideo hau ez da hemen erreproduzituko.",
     "watchOnYoutube": "Ikusi YouTuben",
     "practiceStartWordCount": "{count, plural, =1{praktikatzeko hitza} other{praktikatzeko hitzak}}",
@@ -10088,5 +10085,11 @@
     "signedInAs": "{account} gisa saioa hasita",
     "notYou": "Ez zara zu?",
     "userRole": "Rola",
-    "showEmojis": "Erakutsi emojiak"
+    "showEmojis": "Erakutsi emojiak",
+    "showTranscriptions": "Transkripzioak erakutsi",
+    "readAloudMicUnavailableTitle": "Ez dago mikrofono erabilgarririk",
+    "readAloudMicUnavailableBody": "Ahozko praktikak mikrofono bat behar du. Saio honetan, ozen irakurri beharreko hitzak esanahi-ariketa bihurtuko dira.",
+    "practiceSkillPausedToday": "Gaur hitz hauek horrela landu dituzu. Saiatu berriro bihar.",
+    "practiceSkillNeedsConnection": "Interneterako konexioa behar da.",
+    "practiceSkillMeaningOnly": "Praktika honek esanahiak soilik lantzen ditu."
 }

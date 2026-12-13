@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
+import 'package:fluffychat/pangea/common/widgets/balanced_wrap.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_choice_card_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_data_service.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_ui_controller.dart';
@@ -40,8 +41,7 @@ class AnalyticsPracticeExerciseChoices extends StatelessWidget {
       // (ListeningTranscript).
       return Padding(
         padding: const EdgeInsets.all(16.0),
-        child: Wrap(
-          alignment: WrapAlignment.center,
+        child: BalancedWrap(
           spacing: 8.0,
           runSpacing: 8.0,
           children: choices

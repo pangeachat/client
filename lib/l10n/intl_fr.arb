@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-12 13:53:55.188414",
+    "@@last_modified": "2026-12-13 08:32:52.264074",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10260,14 +10260,11 @@
     "readAloudHeardAll": "Tous les mots entendus !",
     "readAloudNotHeard": "{count, plural, =1{1 mot non entendu} other{{count} mots non entendus}}",
     "readAloudTriesLeft": "{count, plural, =1{1 essai restant} other{{count} essais restants}}",
-    "readAloudHeardTranscript": "Entendu : {transcript}",
     "readAloudTranscribeFailed": "Impossible de transcrire votre enregistrement. Vérifiez votre connexion et réessayez.",
-    "readAloudMicUnavailable": "Aucun microphone n'est disponible, cet exercice est donc un exercice de sens à la place.",
     "readAloudExample": "Exemple",
     "readAloudStartOver": "Recommencer",
     "readAloudStarting": "Préparation du microphone…",
     "readAloudListening": "Écoute…",
-    "readAloudTake": "Prendre {number}",
     "videoWontPlayHere": "Cette vidéo ne peut pas être lue ici.",
     "watchOnYoutube": "Regarder sur YouTube",
     "practiceStartWordCount": "{count, plural, =1{mot à pratiquer} other{mots à pratiquer}}",
@@ -10440,5 +10437,11 @@
     "signedInAs": "Connecté en tant que {account}",
     "notYou": "Ce n'est pas vous ?",
     "userRole": "Rôle",
-    "showEmojis": "Afficher les émojis"
+    "showEmojis": "Afficher les émojis",
+    "showTranscriptions": "Afficher les transcriptions",
+    "readAloudMicUnavailableTitle": "Aucun microphone disponible",
+    "readAloudMicUnavailableBody": "La pratique orale nécessite un microphone. Pour le reste de cette session, les mots que vous devriez lire à voix haute deviendront des exercices de signification à la place.",
+    "practiceSkillPausedToday": "Vous avez pratiqué ces mots de cette façon aujourd'hui. Réessayez demain.",
+    "practiceSkillNeedsConnection": "Nécessite une connexion internet.",
+    "practiceSkillMeaningOnly": "Cette pratique ne couvre que les significations."
 }

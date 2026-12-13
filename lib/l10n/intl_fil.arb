@@ -2062,7 +2062,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-12 13:53:55.428525",
+    "@@last_modified": "2026-12-13 08:32:52.298249",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10765,14 +10765,11 @@
     "readAloudHeardAll": "Narinig ang bawat salita!",
     "readAloudNotHeard": "{count, plural, =1{1 salita ang hindi narinig} other{{count} salita ang hindi narinig}}",
     "readAloudTriesLeft": "{count, plural, =1{1 subok na lang} other{{count} subok na lang}}",
-    "readAloudHeardTranscript": "Narinig: {transcript}",
     "readAloudTranscribeFailed": "Hindi ma-transcribe ang iyong recording. Tingnan ang iyong koneksyon at subukang muli.",
-    "readAloudMicUnavailable": "Walang available na mikropono, kaya ang salitang ito ay isang pagsasanay sa kahulugan sa halip.",
     "readAloudExample": "Halimbawa",
     "readAloudStartOver": "Magsimula muli",
     "readAloudStarting": "Inihahanda ang mikropono…",
     "readAloudListening": "Nakikinig…",
-    "readAloudTake": "Kumuha ng {number}",
     "videoWontPlayHere": "Hindi puwedeng i-play ang video na ito dito.",
     "watchOnYoutube": "Panoorin sa YouTube",
     "practiceStartWordCount": "{count, plural, =1{salita na isasanay} other{mga salita na isasanay}}",
@@ -10945,5 +10942,11 @@
     "signedInAs": "Naka-sign in bilang {account}",
     "notYou": "Hindi ikaw?",
     "userRole": "Tungkulin",
-    "showEmojis": "Ipakita ang mga emoji"
+    "showEmojis": "Ipakita ang mga emoji",
+    "showTranscriptions": "Ipakita ang mga transkripsyon",
+    "readAloudMicUnavailableTitle": "Walang available na mikropono",
+    "readAloudMicUnavailableBody": "Kailangan ng mikropono para sa pagsasanay sa pagsasalita. Para sa natitirang bahagi ng sesyon na ito, ang mga salitang babasahin mo nang malakas ay magiging mga pagsasanay sa kahulugan sa halip.",
+    "practiceSkillPausedToday": "Pinraktis mo ang mga salitang ito sa ganitong paraan ngayon. Subukan ulit bukas.",
+    "practiceSkillNeedsConnection": "Kailangan ng koneksyon sa internet.",
+    "practiceSkillMeaningOnly": "Ang pagsasanay na ito ay sumasaklaw lamang sa mga kahulugan."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-12 13:53:57.237580",
+    "@@last_modified": "2026-12-13 08:32:55.739945",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2449,14 +2449,11 @@
     "readAloudHeardAll": "Бардык сөздөр угулду!",
     "readAloudNotHeard": "{count, plural, =1{1 сөз угулган жок} other{{count} сөз угулган жок}}",
     "readAloudTriesLeft": "{count, plural, =1{1 аракет калды} other{{count} аракет калды}}",
-    "readAloudHeardTranscript": "Угулду: {transcript}",
     "readAloudTranscribeFailed": "Жазууңузду транскрипциялоо мүмкүн болгон жок. Байланышыңызды текшерип, кайра аракет кылыңыз.",
-    "readAloudMicUnavailable": "Микрофон жеткиликтүү эмес, ошондуктан бул сөз анын ордуна маани көнүгүүсү болот.",
     "readAloudExample": "Мисал",
     "readAloudStartOver": "Башынан баштоо",
     "readAloudStarting": "Микрофон даярдалууда…",
     "readAloudListening": "Угулууда…",
-    "readAloudTake": "{number}-чи аракет",
     "videoWontPlayHere": "Бул видео бул жерде ойнобойт.",
     "watchOnYoutube": "YouTube'дан көрүү",
     "practiceStartWordCount": "{count, plural, =1{кайталоо үчүн сөз} other{кайталоо үчүн сөздөр}}",
@@ -2629,5 +2626,11 @@
     "signedInAs": "{account} катары кирдиңиз",
     "notYou": "Сиз эмеспи?",
     "userRole": "Роль",
-    "showEmojis": "Эмодзилерди көрсөтүү"
+    "showEmojis": "Эмодзилерди көрсөтүү",
+    "showTranscriptions": "Транскрипцияларды көрсөтүү",
+    "readAloudMicUnavailableTitle": "Микрофон жок",
+    "readAloudMicUnavailableBody": "Сүйлөө практикасы үчүн микрофон керек. Бул сессиянын калган бөлүгүндө үн чыгарып окуй турган сөздөр маани көнүгүүлөрүнө айланат.",
+    "practiceSkillPausedToday": "Бүгүн бул сөздөрдү ушундай жол менен машыктырдыңыз. Эртең кайра аракет кылыңыз.",
+    "practiceSkillNeedsConnection": "Интернет байланышы керек.",
+    "practiceSkillMeaningOnly": "Бул практика маанилерди гана камтыйт."
 }

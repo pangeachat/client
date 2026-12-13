@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-12 13:53:59.638731",
+    "@@last_modified": "2026-12-13 08:32:59.364854",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2449,14 +2449,11 @@
     "readAloudHeardAll": "Ua faʻalogoina upu uma!",
     "readAloudNotHeard": "{count, plural, =1{1 upu e leʻi faʻalogoina} other{{count} upu e leʻi faʻalogoina}}",
     "readAloudTriesLeft": "{count, plural, =1{1 taumafaiga o totoe} other{{count} taumafaiga o totoe}}",
-    "readAloudHeardTranscript": "Faʻalogoina: {transcript}",
     "readAloudTranscribeFailed": "E leʻi mafai ona faʻaliliu lau puʻeina. Siaki lau fesoʻotaʻiga ma toe taumafai.",
-    "readAloudMicUnavailable": "E leai se microphone o avanoa, o lea o lenei upu o se faʻamalositino uiga nai lo lena.",
     "readAloudExample": "Faʻataʻitaʻiga",
     "readAloudStartOver": "Toe amata",
     "readAloudStarting": "Saunia le masini faaleotele leo…",
     "readAloudListening": "Faʻalogo…",
-    "readAloudTake": "Ave {number}",
     "videoWontPlayHere": "E lē ta'alo le vitiō i'i.",
     "watchOnYoutube": "Maimoa i le YouTube",
     "practiceStartWordCount": "{count, plural, =1{upu e faataʻitaʻi} other{upu e faataʻitaʻi}}",
@@ -2629,5 +2626,11 @@
     "signedInAs": "Saini mai e pei o {account}",
     "notYou": "E lē o oe lea?",
     "userRole": "Matafaioi",
-    "showEmojis": "Fa'aali emojis"
+    "showEmojis": "Fa'aali emojis",
+    "showTranscriptions": "Fa'aali fa'aliliuga",
+    "readAloudMicUnavailableTitle": "Leai se masini faaleotelega o maua",
+    "readAloudMicUnavailableBody": "E mana'omia se masini faaleotelega mo le fa'ata'ita'iga tautala. Mo le vaega o totoe o lenei sauniga, o upu e te faitauina leotele o le a avea ma fa'amalositino uiga.",
+    "practiceSkillPausedToday": "Na e fa'ata'ita'iina nei upu i lenei auala i le aso. Toe taumafai taeao.",
+    "practiceSkillNeedsConnection": "Mana'omia se feso'ota'iga initaneti.",
+    "practiceSkillMeaningOnly": "O lenei fa'ata'ita'iga e na'o uiga e aofia ai."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-12 13:53:57.986609",
+    "@@last_modified": "2026-12-13 08:32:57.583920",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2449,14 +2449,11 @@
     "readAloudHeardAll": "ৱাহৈ খুদিংমক তাখি!",
     "readAloudNotHeard": "{count, plural, =1{ৱাহৈ ১ তাদ্রি} other{ৱাহৈ {count} তাদ্রি}}",
     "readAloudTriesLeft": "{count, plural, =1{১ চঙনবা লৈরি} other{{count} চঙনবা লৈরি}}",
-    "readAloudHeardTranscript": "তাখি: {transcript}",
     "readAloudTranscribeFailed": "নখোয়গী রিকোর্ডিং অদু ত্রান্সক্রাইব তৌবা ঙমদ্রে। নখোয়গী কনেক্সন চেক তৌদুনা অমুক হন্না ট্রাই তৌউ।",
-    "readAloudMicUnavailable": "মাইক্রোফোন অমত্তা ফংদে, মদুগীদমক ৱাহৈ অসিগী মহুত্তা অর্থগী এক্সারসাইজ অমা ওইরি।",
     "readAloudExample": "উদাহরন",
     "readAloudStartOver": "ꯑꯃꯨꯛ ꯍꯧꯒꯠꯄ",
     "readAloudStarting": "মাইক্রোফোন শেম্নরি…",
     "readAloudListening": "তাঞ্জরি…",
-    "readAloudTake": "লৌ {number}",
     "videoWontPlayHere": "ꯁꯤꯗ ꯚꯤꯗꯤꯑꯣ ꯑꯁꯤ ꯆꯠꯇꯦ꯫",
     "watchOnYoutube": "YouTube ꯗ ꯌꯦꯡꯕꯤꯌꯨ",
     "practiceStartWordCount": "{count, plural, =1{চিনবা ৱাহৈ অম} other{চিনবা ৱাহৈশিং}}",
@@ -2629,5 +2626,11 @@
     "signedInAs": "{account} oina sign in toukhre",
     "notYou": "Nang natte?",
     "userRole": "ꯔꯣꯜ",
-    "showEmojis": "ইমোজিশিং উৎ"
+    "showEmojis": "ইমোজিশিং উৎ",
+    "showTranscriptions": "Transcription singlak-u",
+    "readAloudMicUnavailableTitle": "মাইক্রোফোন অমত্তা ফংদে",
+    "readAloudMicUnavailableBody": "ৱা ঙাংবগী প্রেকটিস তৌনবা মাইক্রোফোন অমা দরকার ওই। থৌরম অসিগী অতোপ্পা শরুকশিংদা, মহাক্না ৱা ঙাংলগা পরিবশিং অদু অর্থ লৈরবা এক্সারসাইজ ওইরগনি।",
+    "practiceSkillPausedToday": "ঙসি নহাক্না অসিগুম্বা ৱাহৈশিং অসি প্রেকটিস তৌখি। হন্দক্কী ওইনা থমসি, ঙাঐহাক্কী অমুক তৌবা ঙমগনি।",
+    "practiceSkillNeedsConnection": "ইন্টারনেট কননেক্সন দরকার।",
+    "practiceSkillMeaningOnly": "অসিগুম্বা প্রেকটিস অসিনা অর্তশিং খক্তা কভর তৌই।"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-12 13:53:56.011191",
+    "@@last_modified": "2026-12-13 08:32:53.073063",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10819,14 +10819,11 @@
     "readAloudHeardAll": "כל מילה נשמעה!",
     "readAloudNotHeard": "{count, plural, =1{מילה אחת לא נשמעה} other{{count} מילים לא נשמעו}}",
     "readAloudTriesLeft": "{count, plural, =1{ניסיון אחד נותר} other{{count} ניסיונות נותרו}}",
-    "readAloudHeardTranscript": "נשמע: {transcript}",
     "readAloudTranscribeFailed": "לא ניתן לתמלל את ההקלטה שלך. בדוק את החיבור שלך ונסה שוב.",
-    "readAloudMicUnavailable": "אין מיקרופון זמין, לכן מילה זו היא תרגיל משמעות במקום זאת.",
     "readAloudExample": "דוגמה",
     "readAloudStartOver": "התחל מחדש",
     "readAloudStarting": "מכין את המיקרופון…",
     "readAloudListening": "מקשיב…",
-    "readAloudTake": "טייק {number}",
     "videoWontPlayHere": "הסרטון הזה לא יופעל כאן.",
     "watchOnYoutube": "צפה ב-YouTube",
     "practiceStartWordCount": "{count, plural, =1{מילה לתרגול} other{מילים לתרגול}}",
@@ -10999,5 +10996,11 @@
     "signedInAs": "מחובר בתור {account}",
     "notYou": "זה לא אתה?",
     "userRole": "תפקיד",
-    "showEmojis": "הצג אימוג'י"
+    "showEmojis": "הצג אימוג'י",
+    "showTranscriptions": "הצג תעתיקים",
+    "readAloudMicUnavailableTitle": "אין מיקרופון זמין",
+    "readAloudMicUnavailableBody": "תרגול דיבור דורש מיקרופון. בשארית השיעור הזה, מילים שהיית קורא בקול יהפכו לתרגילי משמעות במקום זאת.",
+    "practiceSkillPausedToday": "תרגלת את המילים האלה בדרך זו היום. נסה שוב מחר.",
+    "practiceSkillNeedsConnection": "נדרש חיבור לאינטרנט.",
+    "practiceSkillMeaningOnly": "תרגול זה מכסה משמעויות בלבד."
 }

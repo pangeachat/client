@@ -110,6 +110,10 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
                       translation: audioTranslation ?? '',
                       showHint: showHint,
                       textColor: textColor,
+                      answerWords: {
+                        for (final token in exercise.tokens)
+                          token.text.content.toLowerCase(),
+                      },
                     )
                   : const SizedBox(width: 0),
             ),
