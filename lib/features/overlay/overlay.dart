@@ -279,7 +279,10 @@ class OverlayUtil {
         target: target,
       ),
     );
-    final viewport = _cardViewport(context, parent.size);
+    // The insets are read where the card is drawn: the overlay. A word inside
+    // a dialog or under an app bar sees a MediaQuery with the safe area
+    // already taken out, though the overlay still covers the status bar.
+    final viewport = _cardViewport(Overlay.of(context).context, parent.size);
     // A card taller than the whole screen (large device text on a short
     // landscape phone) is held to the screen's height and scrolls.
     final tooTall = displayDetails.maxHeight > viewport.height;
@@ -335,10 +338,11 @@ class OverlayUtil {
 
   /// The part of an overlay of [size] a word card may be drawn in: all of it
   /// but the system's safe-area padding and the on-screen keyboard, the room
-  /// the chat toolbar's card has.
-  static Rect _cardViewport(BuildContext context, Size size) {
-    final padding = MediaQuery.paddingOf(context);
-    final keyboard = MediaQuery.viewInsetsOf(context).bottom;
+  /// the chat toolbar's card has. [overlayContext] is the overlay's own
+  /// context, so the insets are in the overlay's coordinates.
+  static Rect _cardViewport(BuildContext overlayContext, Size size) {
+    final padding = MediaQuery.paddingOf(overlayContext);
+    final keyboard = MediaQuery.viewInsetsOf(overlayContext).bottom;
     return Rect.fromLTRB(
       0,
       padding.top,

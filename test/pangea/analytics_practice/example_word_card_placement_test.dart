@@ -340,6 +340,85 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
   });
 
+  // A word under an app bar or inside a dialog sees a MediaQuery with the
+  // safe area already taken out; the card's overlay still covers the notch.
+  // The message sits where a card fits above it only if the notch is room.
+  for (final host in ['app bar', 'dialog']) {
+    testWidgets('$host: a phone notch is not room for the card', (
+      tester,
+    ) async {
+      const screen = Size(390, 844);
+      const safeArea = EdgeInsets.only(top: 47, bottom: 34);
+      const messageTop = 280.0;
+      final words = oneLine;
+      tester.view.devicePixelRatio = 1.0;
+      tester.view.physicalSize = screen;
+      addTearDown(tester.view.reset);
+
+      // Places the example's top at [messageTop] on the screen.
+      Widget placed(double hostTop) => Padding(
+        padding: EdgeInsets.only(top: messageTop - hostTop),
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: MessageCardClearance(
+            child: ExampleMessageWords(
+              info: example(words),
+              langCode: 'es',
+              wordHelp: true,
+            ),
+          ),
+        ),
+      );
+
+      await tester.pumpWidget(
+        WordCardTestMatrix(
+          clients: [client],
+          store: store,
+          child: MaterialApp(
+            locale: const Locale('en'),
+            localizationsDelegates: L10n.localizationsDelegates,
+            supportedLocales: L10n.supportedLocales,
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(padding: safeArea),
+              child: child!,
+            ),
+            home: host == 'app bar'
+                ? Scaffold(
+                    appBar: AppBar(),
+                    body: placed(safeArea.top + kToolbarHeight),
+                  )
+                : const Scaffold(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      if (host == 'dialog') {
+        showDialog(
+          context: tester.element(find.byType(Scaffold)),
+          builder: (_) => Material(child: placed(safeArea.top)),
+        );
+      }
+      await tester.pumpAndSettle();
+      final message = tester.getRect(find.byType(MessageCardClearance));
+      expect(message.top, closeTo(messageTop, 0.01));
+
+      await tester.tapAt(
+        tester.getCenter(find.text(words.last, findRichText: true).first),
+      );
+      await tester.pump();
+      await tester.pump();
+
+      final card = tester.getRect(find.byType(WordZoomWidget));
+      expect(card.top, greaterThanOrEqualTo(safeArea.top));
+      expect(
+        card.top,
+        closeTo(message.bottom + AppConfig.wordCardGap, 0.01),
+        reason: 'no room above under the notch, so below',
+      );
+      await tester.pump(const Duration(seconds: 1));
+    });
+  }
+
   testWidgets('the card follows its word when the page scrolls', (
     tester,
   ) async {
