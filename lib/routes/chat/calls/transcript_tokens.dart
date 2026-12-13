@@ -10,6 +10,8 @@ import 'package:fluffychat/routes/chat/events/repo/tokens_repo.dart';
 import 'package:fluffychat/routes/chat/events/tokens/token_rendering_util.dart';
 import 'package:fluffychat/routes/chat/events/tokens/tokens_util.dart';
 import 'package:fluffychat/routes/chat/events/tokens/underline_text_widget.dart';
+import 'package:fluffychat/routes/chat/toolbar/word_card/speak_tapped_word.dart';
+import 'package:fluffychat/routes/chat/toolbar/word_card/word_tap_targets.dart';
 import 'package:fluffychat/routes/chat/toolbar/word_card/word_zoom_widget.dart';
 import 'package:fluffychat/widgets/hover_builder.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -148,7 +150,18 @@ class _TappableTokens extends StatelessWidget {
     required this.uid,
   });
 
-  void _openCard(BuildContext context, PangeaToken token, String target) {
+  String _target(int index) => 'call-transcript-token-$uid-$index';
+
+  /// [run] is every word of this stretch, so a tap on another word while this
+  /// card is open opens that word's card in one tap ([WordTapTargets]).
+  void _openCard(
+    BuildContext context,
+    PangeaToken token,
+    String target,
+    List<(PangeaToken, String)> run,
+  ) {
+    if (!context.mounted) return;
+    speakTappedWord(token, langCode);
     OverlayUtil.showPositionedCard(
       context: context,
       cardToShow: WordZoomWidget(
@@ -179,6 +192,18 @@ class _TappableTokens extends StatelessWidget {
         addBorder: false,
         maxWidth: AppConfig.toolbarMinWidth,
         maxHeight: AppConfig.scaledToolbarMaxHeight(context),
+        // Taps on the card's own body never fall through to a word under it.
+        blockPointerThrough: true,
+        aboveBackdrop: WordTapTargets(
+          targets: [
+            for (final (otherToken, otherTarget) in run)
+              if (otherTarget != target)
+                (
+                  targetId: otherTarget,
+                  onTap: () => _openCard(context, otherToken, otherTarget, run),
+                ),
+          ],
+        ),
       ),
     );
   }
@@ -209,6 +234,11 @@ class _TappableTokens extends StatelessWidget {
       return SelectableText(text, style: style);
     }
 
+    final run = [
+      for (final (index, position) in positions.indexed)
+        if (position.token != null) (position.token!, _target(index)),
+    ];
+
     return RichText(
       textScaler: MediaQuery.textScalerOf(context),
       text: TextSpan(
@@ -218,7 +248,7 @@ class _TappableTokens extends StatelessWidget {
             if (position.token == null)
               TextSpan(text: slices[index], style: style)
             else
-              _tokenSpan(context, position.token!, slices[index], index),
+              _tokenSpan(context, position.token!, slices[index], index, run),
         ],
       ),
     );
@@ -229,11 +259,12 @@ class _TappableTokens extends StatelessWidget {
     PangeaToken token,
     String slice,
     int index,
+    List<(PangeaToken, String)> run,
   ) {
     // Unique per span AND per widget instance: `index` separates two words in
     // one stretch, `uid` separates two stretches, so no two rendered words ever
     // share the overlay's GlobalKey.
-    final target = 'call-transcript-token-$uid-$index';
+    final target = _target(index);
     final linkAndKey = MatrixState.pAnyState.layerLinkAndKey(target);
     return WidgetSpan(
       // A WidgetSpan child is already scaled by its placeholder; scaling its
@@ -242,12 +273,12 @@ class _TappableTokens extends StatelessWidget {
         child: CompositedTransformTarget(
           link: linkAndKey.link,
           child: HoverBuilder(
-            builder: (context, hovered) => MouseRegion(
+            builder: (_, hovered) => MouseRegion(
               cursor: SystemMouseCursors.click,
               child: GestureDetector(
                 key: linkAndKey.key,
                 behavior: HitTestBehavior.translucent,
-                onTap: () => _openCard(context, token, target),
+                onTap: () => _openCard(context, token, target, run),
                 child: UnderlineText(
                   text: slice,
                   style: style,

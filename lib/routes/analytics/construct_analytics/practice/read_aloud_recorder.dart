@@ -117,6 +117,14 @@ class ReadAloudRecorder extends ChangeNotifier {
   /// streaming session keeps its own timeline.
   final List<double> _batchAmplitudes = <double>[];
 
+  /// The loudness of the take being recorded, 0 to 100, for the live bars.
+  List<double> get liveAmplitudes =>
+      _session?.amplitudeTimeline ?? _batchAmplitudes;
+
+  /// Redraws the live bars while the mic is on, every 100 ms as the chat's
+  /// voice-message recorder does; frames arrive faster than is worth drawing.
+  Timer? _levelTicker;
+
   /// Bumped by [start] and [cancel], so a start, stop or relay callback still
   /// in flight when the take was discarded cannot touch the next one.
   int _generation = 0;
@@ -242,8 +250,7 @@ class ReadAloudRecorder extends ChangeNotifier {
   Future<void> stop() async {
     if (phase != ReadAloudPhase.recording) return;
     final generation = _generation;
-    phase = ReadAloudPhase.finalizing;
-    notifyListeners();
+    _setPhase(ReadAloudPhase.finalizing);
 
     final session = _session;
     if (session != null) {
@@ -346,6 +353,12 @@ class ReadAloudRecorder extends ChangeNotifier {
   void _setPhase(ReadAloudPhase next) {
     if (_disposed) return;
     phase = next;
+    _levelTicker?.cancel();
+    _levelTicker = next == ReadAloudPhase.recording
+        ? Timer.periodic(const Duration(milliseconds: 100), (_) {
+            if (!_disposed) notifyListeners();
+          })
+        : null;
     notifyListeners();
   }
 
@@ -364,6 +377,7 @@ class ReadAloudRecorder extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _levelTicker?.cancel();
     final session = _session;
     _session = null;
     if (session != null) unawaited(session.teardown());

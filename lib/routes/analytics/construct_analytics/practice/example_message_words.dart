@@ -1,0 +1,406 @@
+import 'package:flutter/material.dart';
+
+import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/features/languages/language_constants.dart';
+import 'package:fluffychat/features/languages/p_language_store.dart';
+import 'package:fluffychat/features/overlay/overlay.dart';
+import 'package:fluffychat/features/overlay/overlay_display_details.dart';
+import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_util.dart';
+import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
+import 'package:fluffychat/routes/chat/events/tokens/token_rendering_util.dart';
+import 'package:fluffychat/routes/chat/events/tokens/underline_text_widget.dart';
+import 'package:fluffychat/routes/chat/toolbar/word_card/speak_tapped_word.dart';
+import 'package:fluffychat/routes/chat/toolbar/word_card/word_tap_targets.dart';
+import 'package:fluffychat/routes/chat/toolbar/word_card/word_zoom_widget.dart';
+import 'package:fluffychat/widgets/hover_builder.dart';
+import 'package:fluffychat/widgets/matrix.dart';
+
+/// The text of a practice example, with every word opening its word card on
+/// a tap (Will, 2026-12-11), so a learner can look up the words around the
+/// target without leaving practice. The practised word is drawn in the
+/// activity target-vocab highlight ([exampleTargetSpan]), and while its item
+/// is open its card hides the meaning and emojis that would answer it
+/// ([concealTarget], Will, 2026-12-12).
+///
+/// Built from the example's tokens. An example stored without them, or whose
+/// tokens do not cover its text, shows its stored text with no word cards.
+class ExampleMessageWords extends StatelessWidget {
+  final ExampleMessageInfo info;
+  final String langCode;
+  final TextStyle? style;
+
+  /// Off for grammar practice, where word cards were not asked for.
+  final bool wordHelp;
+
+  /// An offline session opens only the cards whose word is saved on the
+  /// device ([ConstructIdentifier.wordCardSaved]); the other words stay plain
+  /// rather than open a card that cannot load.
+  final bool offline;
+
+  /// Whether the practised word's card hides its meaning and emojis
+  /// ([WordZoomWidget.concealAnswer]): true while the item it answers is open.
+  final bool concealTarget;
+
+  /// The words drawn in the target highlight, compared without case, in place
+  /// of the one practised word. A listening item passes every word it asked
+  /// for, so the transcript marks all of them or none (Will, 2026-12-12).
+  final Set<String>? highlightWords;
+
+  const ExampleMessageWords({
+    required this.info,
+    required this.langCode,
+    required this.wordHelp,
+    this.offline = false,
+    this.concealTarget = false,
+    this.highlightWords,
+    this.style,
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final spans = wordHelp ? _wordSpans(context) : null;
+    // With its words as buttons, the sentence is also given whole, so a
+    // screen reader reads it in its own voice (accessibility doc, #9266).
+    return WholeTextSemantics(
+      text: info.exampleMessage
+          .map((span) => span is TextSpan ? span.text ?? '' : '')
+          .join(),
+      textInButtons: spans != null,
+      // The words are widgets, which follow the ambient direction rather
+      // than the text's own, so a right-to-left language sets it here.
+      child: RichText(
+        textScaler: MediaQuery.textScalerOf(context),
+        textDirection: exampleTextDirection(langCode),
+        text: TextSpan(style: style, children: spans ?? info.exampleMessage),
+      ),
+    );
+  }
+
+  /// The example with its words as spans, or null when its tokens do not
+  /// cover its text character for character.
+  List<InlineSpan>? _wordSpans(BuildContext context) {
+    if (info.tokens.isEmpty) return null;
+    final markers = info.exampleMessage.where(
+      ExampleMessageUtil.isEllipsisMarker,
+    );
+    final cutBefore =
+        info.exampleMessage.isNotEmpty &&
+        ExampleMessageUtil.isEllipsisMarker(info.exampleMessage.first);
+    final cutAfter =
+        info.exampleMessage.length > 1 &&
+        ExampleMessageUtil.isEllipsisMarker(info.exampleMessage.last);
+    if (markers.length != (cutBefore ? 1 : 0) + (cutAfter ? 1 : 0)) {
+      return null;
+    }
+
+    final chars = info.exampleMessage
+        .where((span) => !ExampleMessageUtil.isEllipsisMarker(span))
+        .map((span) => span is TextSpan ? span.text ?? '' : '')
+        .join()
+        .characters
+        .toList();
+
+    bool highlighted(PangeaToken token) {
+      final words = highlightWords;
+      return words == null
+          ? token.text.offset == info.targetOffset
+          : words.contains(token.text.content.toLowerCase());
+    }
+
+    // Every copy of the target's word is concealed, not only the one at the
+    // target's position, so a second copy cannot show the answer.
+    final targetConstruct = info.tokens
+        .where((t) => t.text.offset == info.targetOffset)
+        .map((t) => t.vocabConstructID)
+        .firstOrNull;
+    final run = <ExampleWord>[
+      for (final token in info.tokens)
+        if (token.lemma.saveVocab &&
+            (!offline || token.vocabConstructID.wordCardSaved))
+          (
+            token: token,
+            overlayId:
+                'practice-example-word-${identityHashCode(info)}-${token.text.offset}',
+            isTarget: highlighted(token),
+            conceal:
+                concealTarget &&
+                (token.text.offset == info.targetOffset ||
+                    (targetConstruct != null &&
+                        token.vocabConstructID == targetConstruct)),
+            offline: offline,
+          ),
+    ];
+    var runIndex = 0;
+
+    final spans = <InlineSpan>[
+      if (cutBefore) const TextSpan(text: ExampleMessageUtil.ellipsisBefore),
+    ];
+    var previousEnd = 0;
+    for (final token in info.tokens) {
+      final start = token.text.offset - info.textOffset;
+      final end = start + token.text.content.characters.length;
+      if (start < previousEnd || end > chars.length) return null;
+      final slice = chars.sublist(start, end).join();
+      if (slice != token.text.content) return null;
+      if (start > previousEnd) {
+        spans.add(TextSpan(text: chars.sublist(previousEnd, start).join()));
+      }
+      if (runIndex < run.length && identical(run[runIndex].token, token)) {
+        spans.add(
+          exampleWordSpan(
+            context: context,
+            word: run[runIndex++],
+            run: run,
+            slice: slice,
+            style: style ?? DefaultTextStyle.of(context).style,
+            langCode: langCode,
+          ),
+        );
+      } else if (highlighted(token)) {
+        // A target offline with no saved card is still highlighted.
+        spans.add(
+          exampleTargetSpan(
+            slice: slice,
+            style: style ?? DefaultTextStyle.of(context).style,
+          ),
+        );
+      } else {
+        spans.add(TextSpan(text: slice));
+      }
+      previousEnd = end;
+    }
+    if (previousEnd < chars.length) {
+      spans.add(TextSpan(text: chars.sublist(previousEnd).join()));
+    }
+    if (cutAfter) {
+      spans.add(const TextSpan(text: ExampleMessageUtil.ellipsisAfter));
+    }
+    return spans;
+  }
+}
+
+/// The practised word, bold in the gold box an activity's target vocab is
+/// drawn in ([TokenRenderingUtil.vocabHighlight]), so the learner sees the
+/// word the exercise is about the way they see it in an activity.
+InlineSpan exampleTargetSpan({
+  required String slice,
+  required TextStyle style,
+}) => WidgetSpan(
+  alignment: PlaceholderAlignment.middle,
+  // A WidgetSpan child is already scaled by its placeholder (#7719).
+  child: MediaQuery.withNoTextScaling(
+    child: TokenRenderingUtil.vocabHighlight(
+      highlight: true,
+      child: Text(slice, style: style.copyWith(fontWeight: FontWeight.bold)),
+    ),
+  ),
+);
+
+/// One word of a practice example, underlined as the chat underlines a word,
+/// that opens its word card on a tap. The card is the chat's own
+/// [WordZoomWidget], opened as the call-transcript and activity-vocab cards
+/// open it: with no backing message event, so the report flag and emoji
+/// reactions stay off and the rest of the card is as in chat.
+///
+/// [run] is every tappable word of the same text, [word] among them; while
+/// one card is open, a tap on another word of the run opens its card in one
+/// tap ([WordTapTargets]). Each [ExampleWord.overlayId] must be unique among
+/// the words on screen: it keys the card's anchor.
+/// The overlay id of the example word whose card is open, so that word is
+/// drawn selected: underlined in purple, as a selected word is in the chat
+/// (Will, 2026-12-12).
+final ValueNotifier<String?> _openExampleWord = ValueNotifier(null);
+
+void _clearOpenExampleWord(String overlayId) {
+  if (_openExampleWord.value == overlayId) _openExampleWord.value = null;
+}
+
+/// The direction an example in [langCode] is laid out in: its words are
+/// widgets, which follow the ambient direction rather than the text's own,
+/// so a right-to-left language must set it. Falls back on the language code
+/// when the language list has not loaded.
+TextDirection exampleTextDirection(String langCode) =>
+    PLanguageStore.byLangCode(langCode)?.textDirection ??
+    (LanguageConstants.rtlLanguageCodes.contains(
+          langCode.split('-').first.toLowerCase(),
+        )
+        ? TextDirection.rtl
+        : TextDirection.ltr);
+
+/// A soft rounded tint behind a word, for marking it without changing its
+/// width or its text colour: the read-aloud item marks the words heard and
+/// missed with it, and a word that changed size would move the sentence
+/// (Will, 2026-12-12). So that colour is not the only mark, [mark] adds a
+/// shape too: an outline round a word heard, a bar under a word missed. A
+/// decoration's border takes no layout room, so the width still holds.
+Widget exampleWordTint({
+  required Color color,
+  required Widget child,
+  ExampleWordMark mark = ExampleWordMark.none,
+}) => DecoratedBox(
+  decoration: BoxDecoration(
+    color: color.withAlpha(70),
+    borderRadius: BorderRadius.circular(6.0),
+    border: switch (mark) {
+      ExampleWordMark.none => null,
+      ExampleWordMark.heard => Border.all(color: color, width: 1.5),
+      ExampleWordMark.missed => Border(
+        bottom: BorderSide(color: color, width: 2.5),
+      ),
+    },
+  ),
+  child: child,
+);
+
+/// The shape that marks a tinted word besides its colour.
+enum ExampleWordMark { none, heard, missed }
+
+InlineSpan exampleWordSpan({
+  required BuildContext context,
+  required ExampleWord word,
+  required List<ExampleWord> run,
+  required String slice,
+  required TextStyle style,
+  required String langCode,
+  Color? tint,
+  ExampleWordMark mark = ExampleWordMark.none,
+}) {
+  final linkAndKey = MatrixState.pAnyState.layerLinkAndKey(word.overlayId);
+  return WidgetSpan(
+    // The target's highlight box sits on the line as [exampleTargetSpan]'s.
+    alignment: word.isTarget
+        ? PlaceholderAlignment.middle
+        : PlaceholderAlignment.bottom,
+    // A WidgetSpan child is already scaled by its placeholder; scaling its
+    // text again squares the device text size (#7719).
+    child: MediaQuery.withNoTextScaling(
+      child: CompositedTransformTarget(
+        link: linkAndKey.link,
+        child: HoverBuilder(
+          // An InkWell, not a bare gesture, so the word takes keyboard focus,
+          // shows it, and opens on Enter or Space.
+          builder: (_, hovered) => Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              key: linkAndKey.key,
+              mouseCursor: SystemMouseCursors.click,
+              borderRadius: BorderRadius.circular(6.0),
+              splashFactory: NoSplash.splashFactory,
+              hoverColor: Colors.transparent,
+              highlightColor: Colors.transparent,
+              focusColor: Theme.of(context).colorScheme.primary.withAlpha(60),
+              onTap: () => _openWordCard(context, word, run, langCode),
+              child: ValueListenableBuilder<String?>(
+                valueListenable: _openExampleWord,
+                builder: (context, openWord, _) {
+                  final onPrimary = Theme.of(context).colorScheme.onPrimary;
+                  // Purple, except on the learner's own purple bubble, where
+                  // the bubble's text colour shows instead.
+                  final purple = style.color == onPrimary
+                      ? onPrimary
+                      : Theme.of(context).colorScheme.primary;
+                  final underline = UnderlineText(
+                    text: slice,
+                    style: word.isTarget
+                        ? style.copyWith(fontWeight: FontWeight.bold)
+                        : style,
+                    underlineColor: TokenRenderingUtil.underlineColor(
+                      context,
+                      purple.withAlpha(200),
+                      selected: openWord == word.overlayId,
+                      hovered: hovered,
+                      isNew: false,
+                    ),
+                  );
+                  if (tint != null) {
+                    return exampleWordTint(
+                      color: tint,
+                      mark: mark,
+                      child: underline,
+                    );
+                  }
+                  return word.isTarget
+                      ? TokenRenderingUtil.vocabHighlight(
+                          highlight: true,
+                          child: underline,
+                        )
+                      : underline;
+                },
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// A tappable word of an example and the id its card is anchored at.
+typedef ExampleWord = ({
+  PangeaToken token,
+  String overlayId,
+  bool isTarget,
+  bool conceal,
+
+  /// In an offline session the card leaves out what needs the network.
+  bool offline,
+});
+
+void _openWordCard(
+  BuildContext context,
+  ExampleWord word,
+  List<ExampleWord> run,
+  String langCode,
+) {
+  if (!context.mounted) return;
+  final token = word.token;
+  final overlayId = word.overlayId;
+  // The word's audio can fall back to the server, so an offline session
+  // does not play it.
+  if (!word.offline) speakTappedWord(token, langCode);
+  _openExampleWord.value = overlayId;
+  OverlayUtil.showPositionedCard(
+    context: context,
+    cardToShow: WordZoomWidget(
+      token: token.text,
+      construct: token.vocabConstructID,
+      langCode: langCode,
+      pos: token.pos,
+      morph: token.morph.map((key, value) => MapEntry(key.name, value)),
+      event: null,
+      enableEmojiSelection: true,
+      enableEmojiReactions: false,
+      enableAnalyticsNavigation: true,
+      concealAnswer: word.conceal,
+      offline: word.offline,
+      onClose: () {
+        _clearOpenExampleWord(overlayId);
+        MatrixState.pAnyState.closeOverlay(overlayId);
+      },
+    ),
+    displayDetails: PositionedOverlayDisplayDetails(
+      overlayKey: overlayId,
+      onDismiss: () => _clearOpenExampleWord(overlayId),
+      transformTargetId: overlayId,
+      // WordZoomWidget draws its own card border (call transcripts, #8797).
+      addBorder: false,
+      maxWidth: AppConfig.toolbarMinWidth,
+      maxHeight: AppConfig.scaledToolbarMaxHeight(context),
+      // Taps on the card's own body never fall through to a word under it.
+      blockPointerThrough: true,
+      aboveBackdrop: WordTapTargets(
+        targets: [
+          for (final other in run)
+            if (other.overlayId != overlayId)
+              (
+                targetId: other.overlayId,
+                onTap: () => _openWordCard(context, other, run, langCode),
+              ),
+        ],
+      ),
+    ),
+  );
+}

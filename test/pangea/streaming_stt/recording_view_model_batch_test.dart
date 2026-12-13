@@ -23,6 +23,7 @@ import 'package:fluffychat/routes/chat/events/streaming_stt/streaming_stt_sessio
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_audio_capture.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_provenance.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_stream_repo.dart';
+import 'package:fluffychat/routes/chat/live_amplitude_bars.dart';
 import 'package:fluffychat/routes/chat/recording_input_row.dart';
 import 'package:fluffychat/routes/chat/recording_view_model.dart';
 import '../get_test_client.dart';
@@ -583,6 +584,14 @@ void main() {
           state.degradationBanner,
           DegradationBannerKind.languageUnsupported,
         );
+
+        // One set of recording controls: a leftover copy once doubled them.
+        expect(find.byIcon(Icons.delete_outlined), findsOneWidget);
+        expect(
+          find.byIcon(Icons.pause_circle_outline_outlined),
+          findsOneWidget,
+        );
+        expect(find.byType(LiveAmplitudeBars), findsOneWidget);
 
         state.cancel();
         await tester.pump();

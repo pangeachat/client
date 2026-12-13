@@ -13,6 +13,7 @@ import 'package:fluffychat/routes/chat/events/tokens/collectable_tokens_mixin.da
 import 'package:fluffychat/routes/chat/events/tokens/token_rendering_util.dart';
 import 'package:fluffychat/routes/chat/events/tokens/tokens_util.dart';
 import 'package:fluffychat/routes/chat/events/tokens/underline_text_widget.dart';
+import 'package:fluffychat/routes/chat/toolbar/word_card/speak_tapped_word.dart';
 import 'package:fluffychat/routes/chat/toolbar/word_card/word_zoom_widget.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -123,6 +124,7 @@ class _TutorialWordBubbleState extends State<TutorialWordBubble>
     // just-collected synchronously, before its first await, and that is what the
     // card reads to decide whether to celebrate it. Not awaited — an analytics
     // round trip must not sit between the learner's tap and the card.
+    if (!_cardOpen) speakTappedWord(token, langCode);
     _showWordCard(token.text, token.pos, langCode);
 
     await collecting;
