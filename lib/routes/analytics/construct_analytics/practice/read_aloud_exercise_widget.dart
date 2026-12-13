@@ -193,6 +193,7 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
       }
       final isWord = isSpokenWord(token.text.content);
       Color? tint;
+      var missed = false;
       if (isWord) {
         final heard =
             wordIndex < _recorder.heard.length && _recorder.heard[wordIndex];
@@ -210,6 +211,7 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
           tint = pangea.successGraphic;
         } else if (missedBefore) {
           tint = pangea.warningGraphic;
+          missed = true;
         }
         wordIndex++;
       }
@@ -223,6 +225,7 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
             style: baseStyle ?? const TextStyle(),
             langCode: exercise.langCode,
             tint: tint,
+            tintMarked: missed,
           ),
         );
       } else if (tint != null) {
@@ -233,6 +236,7 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
             child: MediaQuery.withNoTextScaling(
               child: exampleWordTint(
                 color: tint,
+                marked: missed,
                 child: Text(token.text.content, style: baseStyle),
               ),
             ),

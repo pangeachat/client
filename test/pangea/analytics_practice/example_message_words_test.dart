@@ -162,4 +162,24 @@ void main() {
     expect(restored.tokens[2].text.offset, 18);
     expect(restored.targetOffset, 13);
   });
+
+  testWidgets('a missed word is marked by more than colour', (tester) async {
+    await tester.pumpWidget(
+      Column(
+        children: [
+          exampleWordTint(color: Colors.green, child: const SizedBox()),
+          exampleWordTint(
+            color: Colors.amber,
+            marked: true,
+            child: const SizedBox(),
+          ),
+        ],
+      ),
+    );
+    final boxes = tester
+        .widgetList<DecoratedBox>(find.byType(DecoratedBox))
+        .map((b) => (b.decoration as BoxDecoration).border)
+        .toList();
+    expect(boxes, [isNull, isNotNull]);
+  });
 }

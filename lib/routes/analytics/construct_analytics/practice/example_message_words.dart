@@ -207,15 +207,23 @@ void _clearOpenExampleWord(String overlayId) {
 /// A soft rounded tint behind a word, for marking it without changing its
 /// width or its text colour: the read-aloud item marks the words heard and
 /// missed with it, and a word that changed size would move the sentence
-/// (Will, 2026-12-12).
-Widget exampleWordTint({required Color color, required Widget child}) =>
-    DecoratedBox(
-      decoration: BoxDecoration(
-        color: color.withAlpha(70),
-        borderRadius: BorderRadius.circular(6.0),
-      ),
-      child: child,
-    );
+/// (Will, 2026-12-12). [marked] adds a bar under the word, a mark that is not
+/// colour alone, for a word that was missed; a decoration's border takes no
+/// layout room, so the width still holds.
+Widget exampleWordTint({
+  required Color color,
+  required Widget child,
+  bool marked = false,
+}) => DecoratedBox(
+  decoration: BoxDecoration(
+    color: color.withAlpha(70),
+    borderRadius: BorderRadius.circular(6.0),
+    border: marked
+        ? Border(bottom: BorderSide(color: color, width: 2.5))
+        : null,
+  ),
+  child: child,
+);
 
 InlineSpan exampleWordSpan({
   required BuildContext context,
@@ -225,6 +233,7 @@ InlineSpan exampleWordSpan({
   required TextStyle style,
   required String langCode,
   Color? tint,
+  bool tintMarked = false,
 }) {
   final linkAndKey = MatrixState.pAnyState.layerLinkAndKey(word.overlayId);
   return WidgetSpan(
@@ -274,7 +283,11 @@ InlineSpan exampleWordSpan({
                     ),
                   );
                   if (tint != null) {
-                    return exampleWordTint(color: tint, child: underline);
+                    return exampleWordTint(
+                      color: tint,
+                      marked: tintMarked,
+                      child: underline,
+                    );
                   }
                   return word.isTarget
                       ? TokenRenderingUtil.vocabHighlight(

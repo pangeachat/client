@@ -463,6 +463,21 @@ void main() {
       expect(shown(otherEmoji), findsNothing, reason: 'not its neighbour');
       expect(find.text('?'), findsOneWidget);
       expect(noticeSpent(), isFalse, reason: 'a turn chooses nothing');
+
+      // The other card turns over from the keyboard too: focus it, press
+      // Enter.
+      final inkWells = find.ancestor(
+        of: find.text('?'),
+        matching: find.byType(InkWell),
+      );
+      Focus.of(tester.element(find.text('?'))).requestFocus();
+      final well = tester.widget<InkWell>(inkWells.first);
+      expect(well.onTap, isNotNull, reason: 'a face-down card is focusable');
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(shown(otherEmoji), findsOneWidget, reason: 'Enter turned it over');
     }, backend);
   });
 }

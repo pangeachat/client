@@ -287,11 +287,21 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
             final emojiStyle = Theme.of(context).textTheme.headlineSmall;
 
             return HoverBuilder(
-              builder: (context, hovered) => MouseRegion(
-                cursor: enabled || hidden
-                    ? SystemMouseCursors.click
-                    : SystemMouseCursors.basic,
-                child: GestureDetector(
+              // An InkWell, not a bare gesture, so a face-down card can be
+              // reached and turned over from the keyboard.
+              builder: (context, hovered) => Material(
+                type: MaterialType.transparency,
+                child: InkWell(
+                  mouseCursor: enabled || hidden
+                      ? SystemMouseCursors.click
+                      : SystemMouseCursors.basic,
+                  borderRadius: BorderRadius.circular(AppConfig.borderRadius),
+                  splashFactory: NoSplash.splashFactory,
+                  hoverColor: Colors.transparent,
+                  highlightColor: Colors.transparent,
+                  focusColor: Theme.of(
+                    context,
+                  ).colorScheme.primary.withAlpha(60),
                   onTap: enabled
                       ? () => emoji != _selectedEmoji
                             ? _setLemmaEmoji(emoji, targetId)
@@ -339,6 +349,7 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
                                       emoji: emoji,
                                       style: emojiStyle,
                                       hovered: hovered,
+                                      onFlip: flip,
                                     )
                                   : Padding(
                                       key: const ValueKey(true),
@@ -391,10 +402,14 @@ class _FaceDownEmoji extends StatelessWidget {
   final TextStyle? style;
   final bool hovered;
 
+  /// Given to screen readers, whose tap the excluded children would hide.
+  final VoidCallback? onFlip;
+
   const _FaceDownEmoji({
     required this.emoji,
     required this.style,
     required this.hovered,
+    this.onFlip,
     super.key,
   });
 
@@ -404,6 +419,7 @@ class _FaceDownEmoji extends StatelessWidget {
     return Semantics(
       button: true,
       label: L10n.of(context).showEmojis,
+      onTap: onFlip,
       excludeSemantics: true,
       child: AnimatedContainer(
         duration: FluffyThemes.animationDuration,
