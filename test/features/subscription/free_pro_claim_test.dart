@@ -156,6 +156,18 @@ void main() {
       );
     });
 
+    test('a failed claim keeps the status-based severity', () {
+      expect(
+        PangeaHttpException.severityOf(
+          const ClaimPromoCodeException(
+            ClaimPromoCodeRefusal.failed,
+            statusCode: 429,
+          ),
+        ),
+        SentryLevel.warning,
+      );
+    });
+
     test('expected refusals are info, failures are errors', () {
       expect(
         PangeaHttpException.severityOf(

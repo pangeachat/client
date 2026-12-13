@@ -163,6 +163,7 @@ class PangeaHttpException implements Exception {
   static int? statusCodeOf(Object? error) {
     if (error is PangeaHttpException) return error.statusCode;
     if (error is http.Response) return error.statusCode;
+    if (error is ClaimPromoCodeException) return error.statusCode;
     return null;
   }
 
