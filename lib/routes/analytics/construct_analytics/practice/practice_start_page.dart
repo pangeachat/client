@@ -49,74 +49,86 @@ class PracticeStartPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = L10n.of(context);
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.only(top: 16.0, bottom: 56.0),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (emojiWords.isNotEmpty)
-              PracticeStartEmojis(words: emojiWords, offline: offline),
-            MergeSemantics(
-              child: Column(
-                spacing: 4.0,
+    // Three groups (the words, the exercise types, Start) share the height
+    // evenly, so the page fills a tall panel instead of bunching in its
+    // middle; a panel too short for them scrolls as one.
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            minWidth: constraints.maxWidth,
+            minHeight: constraints.maxHeight,
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    '$count',
-                    style: theme.textTheme.displayLarge?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  Text(
-                    type == ConstructTypeEnum.vocab
-                        ? l10n.practiceStartWordCount(count)
-                        : l10n.practiceStartGrammarCount(count),
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
+                  if (emojiWords.isNotEmpty)
+                    PracticeStartEmojis(words: emojiWords, offline: offline),
+                  MergeSemantics(
+                    child: Column(
+                      spacing: 4.0,
+                      children: [
+                        Text(
+                          '$count',
+                          style: theme.textTheme.displayLarge?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text(
+                          type == ConstructTypeEnum.vocab
+                              ? l10n.practiceStartWordCount(count)
+                              : l10n.practiceStartGrammarCount(count),
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
               ),
-            ),
-            if (type == ConstructTypeEnum.vocab)
-              Padding(
-                padding: const EdgeInsets.only(top: 24.0),
-                child: Semantics(
-                  container: true,
-                  label: l10n.practiceStartExerciseTypes,
-                  child: Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 8.0,
-                    runSpacing: 8.0,
-                    children: [
-                      for (final skill in PracticeSkillsStore.vocabSkills)
-                        FilterChip(
-                          // The checkmark takes the icon's place when on.
-                          avatar: skills.contains(skill)
-                              ? null
-                              : Icon(skill.icon),
-                          label: Text(skill.tooltip(context)),
-                          selected: skills.contains(skill),
-                          showCheckmark: true,
-                          onSelected: availableSkills.contains(skill)
-                              ? (on) => _toggle(skill, on)
-                              : null,
-                        ),
-                    ],
+              if (type == ConstructTypeEnum.vocab)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: Semantics(
+                    container: true,
+                    label: l10n.practiceStartExerciseTypes,
+                    child: Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 8.0,
+                      runSpacing: 8.0,
+                      children: [
+                        for (final skill in PracticeSkillsStore.vocabSkills)
+                          FilterChip(
+                            // The checkmark takes the icon's place when on.
+                            avatar: skills.contains(skill)
+                                ? null
+                                : Icon(skill.icon),
+                            label: Text(skill.tooltip(context)),
+                            selected: skills.contains(skill),
+                            showCheckmark: true,
+                            onSelected: availableSkills.contains(skill)
+                                ? (on) => _toggle(skill, on)
+                                : null,
+                          ),
+                      ],
+                    ),
                   ),
                 ),
+              FilledButton(
+                onPressed: onStart,
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size(240.0, 64.0),
+                  textStyle: theme.textTheme.titleLarge,
+                ),
+                child: Text(l10n.start),
               ),
-            const SizedBox(height: 48.0),
-            FilledButton(
-              onPressed: onStart,
-              style: FilledButton.styleFrom(
-                minimumSize: const Size(240.0, 64.0),
-                textStyle: theme.textTheme.titleLarge,
-              ),
-              child: Text(l10n.start),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
