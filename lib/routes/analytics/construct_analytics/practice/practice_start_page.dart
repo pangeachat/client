@@ -215,6 +215,9 @@ class PracticeSkillTile extends StatelessWidget {
       enabled: enabled,
       label: _label(context),
       hint: enabled ? null : unavailableReason,
+      // The children's own tap is excluded with them, so the toggle is
+      // given here for screen readers.
+      onTap: enabled ? () => onChanged!(!selected) : null,
       excludeSemantics: true,
       child: Opacity(
         opacity: enabled ? 1.0 : 0.5,

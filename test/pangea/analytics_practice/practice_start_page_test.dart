@@ -80,6 +80,18 @@ void main() {
     ]);
   });
 
+  testWidgets('a screen reader can toggle a tile', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pump(tester);
+
+    tester.semantics.tap(find.semantics.byLabel('Speaking'));
+    await tester.pump();
+    expect(changes, [
+      {LearningSkillsEnum.reading, LearningSkillsEnum.hearing},
+    ]);
+    handle.dispose();
+  });
+
   testWidgets('the last chip on stays on', (tester) async {
     await pump(tester, skills: {LearningSkillsEnum.hearing});
 
