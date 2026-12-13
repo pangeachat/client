@@ -8,6 +8,7 @@ import 'package:fluffychat/features/subscription/enums/subscription_type_enum.da
 import 'package:fluffychat/features/subscription/repo_v2/claim_promo_code_repo.dart';
 import 'package:fluffychat/features/subscription/repo_v2/subscription_management_repo.dart';
 import 'package:fluffychat/features/subscription/repo_v2/subscription_status_response.dart';
+import 'package:fluffychat/features/subscription/repo_v2/validate_promo_code_repo.dart';
 import 'package:fluffychat/features/subscription/repo_v2/validate_promo_code_response.dart';
 import 'package:fluffychat/features/subscription/utils/storefront_gate.dart';
 import 'package:fluffychat/features/subscription/widgets/subscription_card.dart';
@@ -183,6 +184,9 @@ class FreeProClaim extends StatelessWidget {
     // One status poll when the learner returns from the browser, the same
     // round a visit to the billing page gets.
     viewModel.webClaimOpened = true;
+    // The claim happens in the browser, out of the app's sight: a cached
+    // "valid" answer could offer the spent code again when the page reopens.
+    await ValidatePromoCodeRepo.instance.clearCache();
     await SubscriptionManagementRepo.setLaunchedBillingPortal();
     await launchUrlString(
       webClaimUrl(Environment.frontendURL, viewModel.controller.text.trim()),
