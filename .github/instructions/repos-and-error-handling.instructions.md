@@ -18,7 +18,7 @@ Prefer `BaseRepo` for anything cached or request-shaped: it implements this cont
 
 ## What `Requests` throws
 
-`Requests` turns any response of 400 or above into a `PangeaHttpException` carrying the status, method, normalized path and the server's short `detail` identifier, so each endpoint's failures group and read clearly in Sentry. The response body stays out, because bodies carry learner content.
+`Requests` turns any response of 400 or above into a `PangeaHttpException` (or a repo parser's more specific error) carrying the status, method, normalized path and the server's short `detail`, so failures group and read clearly in Sentry. The response body stays out, because bodies carry learner content.
 
 Some failures are not reported, because they are the product working or nothing in code can prevent them; the caller still receives the error.
 
@@ -30,7 +30,7 @@ These rules have one home, the reporting sink in `ErrorHandler`; a second copy d
 
 ## Build identity on every event
 
-Every Sentry event carries tags naming the build that produced it (`build_channel`, `build_commit`, `config_override`), so triage can tell from the event whether that build contains a given fix. They are tags, not environments; the allow-list in the org [sentry.instructions.md](../../../.github/.github/instructions/sentry.instructions.md) is unchanged.
+Every Sentry event carries tags naming the build that produced it (`build_channel`, `config_override`, and `build_commit` on CI builds), so triage can tell whether that build contains a fix. They are tags, not environments; the allow-list in the org [sentry.instructions.md](../../../.github/.github/instructions/sentry.instructions.md) is unchanged.
 
 ## Severity policy
 

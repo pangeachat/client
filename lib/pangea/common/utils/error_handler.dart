@@ -171,7 +171,7 @@ class ErrorHandler {
     }
     // A request timeout while the app is not resumed describes the device's
     // sleep, not the network: the OS suspends the socket and every pending
-    // timer fires together on wake (severity table, Timeout row; #9132).
+    // timer fires together on wake (repos-and-error-handling § Severity policy; #9132).
     if (e is TimeoutException && _appNotResumed) return false;
     // silent-ok: a read declined because the device is offline. The banner
     // already says so, and an offline device reports nothing
