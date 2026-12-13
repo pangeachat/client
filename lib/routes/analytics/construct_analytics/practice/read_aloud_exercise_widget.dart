@@ -390,6 +390,11 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
                           child: Text.rich(
                             TextSpan(children: _sentenceSpans(context, style)),
                             style: style,
+                            // The words are widgets, which follow the
+                            // ambient direction, so the language sets it.
+                            textDirection: exampleTextDirection(
+                              exercise.langCode,
+                            ),
                           ),
                         ),
                       ),

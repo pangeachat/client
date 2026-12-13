@@ -201,4 +201,28 @@ void main() {
     expect(find.bySemanticsLabel('… el gato come pan.'), findsOneWidget);
     handle.dispose();
   });
+
+  testWidgets('a right-to-left example keeps its word order', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ExampleMessageWords(
+            info: _info(),
+            langCode: 'ar',
+            wordHelp: true,
+          ),
+        ),
+      ),
+    );
+    final richText = tester.widget<RichText>(
+      find
+          .descendant(
+            of: find.byType(ExampleMessageWords),
+            matching: find.byType(RichText),
+          )
+          .first,
+    );
+    expect(richText.textDirection, TextDirection.rtl);
+    expect(exampleTextDirection('es'), TextDirection.ltr);
+  });
 }

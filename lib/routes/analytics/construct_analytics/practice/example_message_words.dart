@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/features/languages/language_constants.dart';
+import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/overlay/overlay.dart';
 import 'package:fluffychat/features/overlay/overlay_display_details.dart';
 import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
@@ -67,8 +69,11 @@ class ExampleMessageWords extends StatelessWidget {
           .map((span) => span is TextSpan ? span.text ?? '' : '')
           .join(),
       textInButtons: spans != null,
+      // The words are widgets, which follow the ambient direction rather
+      // than the text's own, so a right-to-left language sets it here.
       child: RichText(
         textScaler: MediaQuery.textScalerOf(context),
+        textDirection: exampleTextDirection(langCode),
         text: TextSpan(style: style, children: spans ?? info.exampleMessage),
       ),
     );
@@ -212,6 +217,18 @@ final ValueNotifier<String?> _openExampleWord = ValueNotifier(null);
 void _clearOpenExampleWord(String overlayId) {
   if (_openExampleWord.value == overlayId) _openExampleWord.value = null;
 }
+
+/// The direction an example in [langCode] is laid out in: its words are
+/// widgets, which follow the ambient direction rather than the text's own,
+/// so a right-to-left language must set it. Falls back on the language code
+/// when the language list has not loaded.
+TextDirection exampleTextDirection(String langCode) =>
+    PLanguageStore.byLangCode(langCode)?.textDirection ??
+    (LanguageConstants.rtlLanguageCodes.contains(
+          langCode.split('-').first.toLowerCase(),
+        )
+        ? TextDirection.rtl
+        : TextDirection.ltr);
 
 /// A soft rounded tint behind a word, for marking it without changing its
 /// width or its text colour: the read-aloud item marks the words heard and
