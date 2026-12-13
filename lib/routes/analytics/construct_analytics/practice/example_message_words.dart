@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/overlay/overlay.dart';
 import 'package:fluffychat/features/overlay/overlay_display_details.dart';
+import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_util.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
@@ -59,9 +60,17 @@ class ExampleMessageWords extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final spans = wordHelp ? _wordSpans(context) : null;
-    return RichText(
-      textScaler: MediaQuery.textScalerOf(context),
-      text: TextSpan(style: style, children: spans ?? info.exampleMessage),
+    // With its words as buttons, the sentence is also given whole, so a
+    // screen reader reads it in its own voice (accessibility doc, #9266).
+    return WholeTextSemantics(
+      text: info.exampleMessage
+          .map((span) => span is TextSpan ? span.text ?? '' : '')
+          .join(),
+      textInButtons: spans != null,
+      child: RichText(
+        textScaler: MediaQuery.textScalerOf(context),
+        text: TextSpan(style: style, children: spans ?? info.exampleMessage),
+      ),
     );
   }
 
@@ -207,23 +216,30 @@ void _clearOpenExampleWord(String overlayId) {
 /// A soft rounded tint behind a word, for marking it without changing its
 /// width or its text colour: the read-aloud item marks the words heard and
 /// missed with it, and a word that changed size would move the sentence
-/// (Will, 2026-12-12). [marked] adds a bar under the word, a mark that is not
-/// colour alone, for a word that was missed; a decoration's border takes no
-/// layout room, so the width still holds.
+/// (Will, 2026-12-12). So that colour is not the only mark, [mark] adds a
+/// shape too: an outline round a word heard, a bar under a word missed. A
+/// decoration's border takes no layout room, so the width still holds.
 Widget exampleWordTint({
   required Color color,
   required Widget child,
-  bool marked = false,
+  ExampleWordMark mark = ExampleWordMark.none,
 }) => DecoratedBox(
   decoration: BoxDecoration(
     color: color.withAlpha(70),
     borderRadius: BorderRadius.circular(6.0),
-    border: marked
-        ? Border(bottom: BorderSide(color: color, width: 2.5))
-        : null,
+    border: switch (mark) {
+      ExampleWordMark.none => null,
+      ExampleWordMark.heard => Border.all(color: color, width: 1.5),
+      ExampleWordMark.missed => Border(
+        bottom: BorderSide(color: color, width: 2.5),
+      ),
+    },
   ),
   child: child,
 );
+
+/// The shape that marks a tinted word besides its colour.
+enum ExampleWordMark { none, heard, missed }
 
 InlineSpan exampleWordSpan({
   required BuildContext context,
@@ -233,7 +249,7 @@ InlineSpan exampleWordSpan({
   required TextStyle style,
   required String langCode,
   Color? tint,
-  bool tintMarked = false,
+  ExampleWordMark mark = ExampleWordMark.none,
 }) {
   final linkAndKey = MatrixState.pAnyState.layerLinkAndKey(word.overlayId);
   return WidgetSpan(
@@ -285,7 +301,7 @@ InlineSpan exampleWordSpan({
                   if (tint != null) {
                     return exampleWordTint(
                       color: tint,
-                      marked: tintMarked,
+                      mark: mark,
                       child: underline,
                     );
                   }

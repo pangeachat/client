@@ -1,7 +1,7 @@
 import 'dart:async';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
@@ -67,6 +67,16 @@ ReadAloudPracticeExerciseModel _exercise() => ReadAloudPracticeExerciseModel(
 /// foot row that holds Skip always and Continue once answered. See
 /// practice-exercises.instructions.md, "Speaking practice".
 void main() {
+  // The mic tap stops any word still speaking first; the engine is not under
+  // test here.
+  setUp(() {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('flutter_tts'),
+          (call) async => call.method.startsWith('get') ? [] : 1,
+        );
+  });
+
   testWidgets('renders the sentence and records on the mic tap', (
     tester,
   ) async {

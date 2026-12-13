@@ -18,6 +18,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_al
 import 'package:fluffychat/routes/chat/audio_player.dart';
 import 'package:fluffychat/routes/chat/events/audio_playback_speed_controller.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
+import 'package:fluffychat/routes/chat/events/text_to_speech/tts_controller.dart';
 import 'package:fluffychat/routes/chat/live_amplitude_bars.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/message_audio_card.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
@@ -135,6 +136,10 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
       _autoplayReference = false;
       _referencePlayer++;
     });
+    // A tapped word may still be speaking; the mic must not hear the app
+    // (practice-exercises.instructions.md: playback and recording never
+    // overlap).
+    await TtsController.forceStop();
     await _recorder.start();
   }
 
@@ -194,6 +199,7 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
       final isWord = isSpokenWord(token.text.content);
       Color? tint;
       var missed = false;
+      var heardNow = false;
       if (isWord) {
         final heard =
             wordIndex < _recorder.heard.length && _recorder.heard[wordIndex];
@@ -209,6 +215,7 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
         // a word settling does not change its width and move the sentence.
         if (heard) {
           tint = pangea.successGraphic;
+          heardNow = true;
         } else if (missedBefore) {
           tint = pangea.warningGraphic;
           missed = true;
@@ -225,7 +232,11 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
             style: baseStyle ?? const TextStyle(),
             langCode: exercise.langCode,
             tint: tint,
-            tintMarked: missed,
+            mark: missed
+                ? ExampleWordMark.missed
+                : heardNow
+                ? ExampleWordMark.heard
+                : ExampleWordMark.none,
           ),
         );
       } else if (tint != null) {
@@ -236,7 +247,11 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
             child: MediaQuery.withNoTextScaling(
               child: exampleWordTint(
                 color: tint,
-                marked: missed,
+                mark: missed
+                    ? ExampleWordMark.missed
+                    : heardNow
+                    ? ExampleWordMark.heard
+                    : ExampleWordMark.none,
                 child: Text(token.text.content, style: baseStyle),
               ),
             ),
@@ -367,9 +382,15 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
                     children: [
                       LanguageSemantics(
                         langCode: exercise.langCode,
-                        child: Text.rich(
-                          TextSpan(children: _sentenceSpans(context, style)),
-                          style: style,
+                        // The words are buttons, so the sentence is also
+                        // given whole, to be read in its own voice.
+                        child: WholeTextSemantics(
+                          text: exercise.referenceText,
+                          textInButtons: true,
+                          child: Text.rich(
+                            TextSpan(children: _sentenceSpans(context, style)),
+                            style: style,
+                          ),
                         ),
                       ),
                       // The example's voice sits in its message, as a voice

@@ -163,23 +163,42 @@ void main() {
     expect(restored.targetOffset, 13);
   });
 
-  testWidgets('a missed word is marked by more than colour', (tester) async {
+  testWidgets('heard and missed words are marked by more than colour', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       Column(
         children: [
           exampleWordTint(color: Colors.green, child: const SizedBox()),
           exampleWordTint(
+            color: Colors.green,
+            mark: ExampleWordMark.heard,
+            child: const SizedBox(),
+          ),
+          exampleWordTint(
             color: Colors.amber,
-            marked: true,
+            mark: ExampleWordMark.missed,
             child: const SizedBox(),
           ),
         ],
       ),
     );
-    final boxes = tester
+    final borders = tester
         .widgetList<DecoratedBox>(find.byType(DecoratedBox))
         .map((b) => (b.decoration as BoxDecoration).border)
         .toList();
-    expect(boxes, [isNull, isNotNull]);
+    expect(borders[0], isNull);
+    expect(borders[1], isA<Border>().having((b) => b.top.width, 'top', 1.5));
+    expect(
+      borders[2],
+      isA<Border>().having((b) => b.top, 'top', BorderSide.none),
+    );
+  });
+
+  testWidgets('a screen reader gets the sentence whole', (tester) async {
+    final handle = tester.ensureSemantics();
+    await _pumpSpans(tester, _info());
+    expect(find.bySemanticsLabel('… el gato come pan.'), findsOneWidget);
+    handle.dispose();
   });
 }
