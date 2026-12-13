@@ -90,17 +90,16 @@ class FreeProClaim extends StatelessWidget {
         // A claim made here is reported as such, before the held-Pro check
         // its own refresh would otherwise trip.
         if (state case AsyncLoaded(value: final granted)) {
-          final until = granted.expiresAt;
-          return _Line(
-            icon: Icons.check,
-            color: theme.pangea.success,
-            text: until == null
-                ? l10n.alreadyHavePro
-                : l10n.freeProClaimed(DateFormatter.format(until)),
-          );
+          return _ClaimedPro(until: granted.expiresAt);
         }
         final held = heldPro(subscription.subscriptionStatus);
-        if (held != null) return _AlreadyPro(until: held.until);
+        if (held != null) {
+          // Pro on return from the browser claim is that claim, not Pro held
+          // before: the code is spent, so it is not offered to pass on.
+          return viewModel.webClaimOpened
+              ? _ClaimedPro(until: held.until)
+              : _AlreadyPro(until: held.until);
+        }
 
         final mode = freeProClaimMode(
           isWeb: kIsWeb,
@@ -183,10 +182,29 @@ class FreeProClaim extends StatelessWidget {
   Future<void> _claimOnWeb() async {
     // One status poll when the learner returns from the browser, the same
     // round a visit to the billing page gets.
+    viewModel.webClaimOpened = true;
     await SubscriptionManagementRepo.setLaunchedBillingPortal();
     await launchUrlString(
       webClaimUrl(Environment.frontendURL, viewModel.controller.text.trim()),
       mode: LaunchMode.externalApplication,
+    );
+  }
+}
+
+class _ClaimedPro extends StatelessWidget {
+  final DateTime? until;
+  const _ClaimedPro({required this.until});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    final until = this.until;
+    return _Line(
+      icon: Icons.check,
+      color: Theme.of(context).pangea.success,
+      text: until == null
+          ? l10n.successfullySubscribed
+          : l10n.freeProClaimed(DateFormatter.format(until)),
     );
   }
 }

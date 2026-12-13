@@ -40,6 +40,10 @@ class DiscountCodeViewModel {
   int _generation = 0;
   bool _disposed = false;
 
+  /// Set when the claim is handed to the browser (iOS), so Pro on return is
+  /// read as that claim.
+  bool webClaimOpened = false;
+
   TextEditingController get controller => _controller;
   ValidationLoader get loader => _loader;
   ClaimLoader get claimLoader => _claimLoader;
@@ -86,6 +90,7 @@ class DiscountCodeViewModel {
     _generation++;
     final generation = _generation;
     _setLoaderValue(generation, AsyncLoading());
+    webClaimOpened = false;
     if (!_disposed) _claimLoader.value = AsyncIdle();
 
     final result = await ValidatePromoCodeRepo.instance.get(
