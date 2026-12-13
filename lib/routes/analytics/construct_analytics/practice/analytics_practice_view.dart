@@ -96,6 +96,9 @@ class AnalyticsPracticeView extends StatelessWidget {
           },
         ),
         actions: [_headerActions(context)],
+        // The leading slot centres the close button in its 56px, 8px in
+        // from the edge; the actions keep the same margin on the right.
+        actionsPadding: const EdgeInsets.only(right: 8.0),
       ),
       body: _body(context),
     );
