@@ -199,6 +199,19 @@ void _clearOpenExampleWord(String overlayId) {
   if (_openExampleWord.value == overlayId) _openExampleWord.value = null;
 }
 
+/// A soft rounded tint behind a word, for marking it without changing its
+/// width or its text colour: the read-aloud item marks the words heard and
+/// missed with it, and a word that changed size would move the sentence
+/// (Will, 2026-12-12).
+Widget exampleWordTint({required Color color, required Widget child}) =>
+    DecoratedBox(
+      decoration: BoxDecoration(
+        color: color.withAlpha(70),
+        borderRadius: BorderRadius.circular(6.0),
+      ),
+      child: child,
+    );
+
 InlineSpan exampleWordSpan({
   required BuildContext context,
   required ExampleWord word,
@@ -206,6 +219,7 @@ InlineSpan exampleWordSpan({
   required String slice,
   required TextStyle style,
   required String langCode,
+  Color? tint,
 }) {
   final linkAndKey = MatrixState.pAnyState.layerLinkAndKey(word.overlayId);
   return WidgetSpan(
@@ -247,6 +261,9 @@ InlineSpan exampleWordSpan({
                       isNew: false,
                     ),
                   );
+                  if (tint != null) {
+                    return exampleWordTint(color: tint, child: underline);
+                  }
                   return word.isTarget
                       ? TokenRenderingUtil.vocabHighlight(
                           highlight: true,

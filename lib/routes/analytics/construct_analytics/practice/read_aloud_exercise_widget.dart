@@ -185,9 +185,7 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
         spans.add(TextSpan(text: chars.sublist(previousEnd, start).join()));
       }
       final isWord = isSpokenWord(token.text.content);
-      Color? color;
-      Color? background;
-      var weight = FontWeight.normal;
+      Color? tint;
       if (isWord) {
         final heard =
             wordIndex < _recorder.heard.length && _recorder.heard[wordIndex];
@@ -198,24 +196,16 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
             lastHeard != null &&
             wordIndex < lastHeard.length &&
             !lastHeard[wordIndex];
-        // A highlight behind the word, not coloured text: the success and
-        // warning graphics have no contrast on the primary bubble, while
-        // each container is paired with its own text colour.
+        // A soft rounded tint behind the word. The text keeps the bubble's
+        // own colour and weight, so it stays readable on every bubble and
+        // a word settling does not change its width and move the sentence.
         if (heard) {
-          background = pangea.successContainer;
-          color = pangea.onSuccessContainer;
-          weight = FontWeight.bold;
+          tint = pangea.successGraphic;
         } else if (missedBefore) {
-          background = pangea.warningContainer;
-          color = pangea.onWarningContainer;
+          tint = pangea.warningGraphic;
         }
         wordIndex++;
       }
-      final wordStyle = TextStyle(
-        color: color,
-        backgroundColor: background,
-        fontWeight: weight,
-      );
       if (isTappable) {
         spans.add(
           exampleWordSpan(
@@ -223,12 +213,26 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
             word: run[runIndex++],
             run: run,
             slice: token.text.content,
-            style: (baseStyle ?? const TextStyle()).merge(wordStyle),
+            style: baseStyle ?? const TextStyle(),
             langCode: exercise.langCode,
+            tint: tint,
+          ),
+        );
+      } else if (tint != null) {
+        spans.add(
+          WidgetSpan(
+            alignment: PlaceholderAlignment.baseline,
+            baseline: TextBaseline.alphabetic,
+            child: MediaQuery.withNoTextScaling(
+              child: exampleWordTint(
+                color: tint,
+                child: Text(token.text.content, style: baseStyle),
+              ),
+            ),
           ),
         );
       } else {
-        spans.add(TextSpan(text: token.text.content, style: wordStyle));
+        spans.add(TextSpan(text: token.text.content));
       }
       previousEnd = end > previousEnd ? end : previousEnd;
     }
