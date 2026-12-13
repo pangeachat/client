@@ -9,12 +9,16 @@ import 'package:get_storage/get_storage.dart';
 import 'package:matrix/matrix.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_words.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dart';
+import 'package:fluffychat/routes/chat/events/phonetic_transcription/phonetic_transcription_builder.dart';
+import 'package:fluffychat/routes/chat/events/phonetic_transcription/pt_v2_models.dart';
 import 'package:fluffychat/routes/chat/toolbar/word_card/word_zoom_widget.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../get_test_client.dart';
@@ -191,5 +195,24 @@ void main() {
     expect(cardIsOpen(0), isTrue, reason: 'Tab reaches the first word');
 
     await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('an offline card fetches no pronunciation', (tester) async {
+    late PhoneticTranscriptionBuilderState loader;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: PhoneticTranscriptionBuilder(
+          textLanguage: LanguageModel.unknown,
+          text: 'gato',
+          enabled: false,
+          builder: (context, state) {
+            loader = state;
+            return const SizedBox.shrink();
+          },
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(loader.state, isA<AsyncIdle<PTResponse>>());
   });
 }

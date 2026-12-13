@@ -116,6 +116,7 @@ class ExampleMessageWords extends StatelessWidget {
                 (token.text.offset == info.targetOffset ||
                     (targetConstruct != null &&
                         token.vocabConstructID == targetConstruct)),
+            offline: offline,
           ),
     ];
     var runIndex = 0;
@@ -297,6 +298,9 @@ typedef ExampleWord = ({
   String overlayId,
   bool isTarget,
   bool conceal,
+
+  /// In an offline session the card leaves out what needs the network.
+  bool offline,
 });
 
 void _openWordCard(
@@ -308,7 +312,9 @@ void _openWordCard(
   if (!context.mounted) return;
   final token = word.token;
   final overlayId = word.overlayId;
-  speakTappedWord(token, langCode);
+  // The word's audio can fall back to the server, so an offline session
+  // does not play it.
+  if (!word.offline) speakTappedWord(token, langCode);
   _openExampleWord.value = overlayId;
   OverlayUtil.showPositionedCard(
     context: context,
@@ -323,6 +329,7 @@ void _openWordCard(
       enableEmojiReactions: false,
       enableAnalyticsNavigation: true,
       concealAnswer: word.conceal,
+      offline: word.offline,
       onClose: () {
         _clearOpenExampleWord(overlayId);
         MatrixState.pAnyState.closeOverlay(overlayId);

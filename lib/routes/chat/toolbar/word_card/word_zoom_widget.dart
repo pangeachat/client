@@ -69,6 +69,11 @@ class WordZoomWidget extends StatelessWidget {
   /// card does not open the word's analytics, which show its meaning.
   final bool concealAnswer;
 
+  /// An offline practice session's card: it leaves out the pronunciation
+  /// line, which needs the network (practice-exercises.instructions.md,
+  /// "Offline Practice").
+  final bool offline;
+
   const WordZoomWidget({
     super.key,
     required this.token,
@@ -87,6 +92,7 @@ class WordZoomWidget extends StatelessWidget {
     this.maxWidth,
     this.messenger,
     this.concealAnswer = false,
+    this.offline = false,
   });
 
   void _showNewWordOverlay(BuildContext context) {
@@ -131,6 +137,7 @@ class WordZoomWidget extends StatelessWidget {
               textLanguage: language,
               text: token.content,
               reloadNotifier: reloadNotifier,
+              enabled: !offline,
               builder: (context, transcription) => Container(
                 height: AppConfig.scaledToolbarMaxHeight(context) - 8,
                 padding: const EdgeInsets.all(12.0),
@@ -180,27 +187,28 @@ class WordZoomWidget extends StatelessWidget {
                           spacing: 4.0,
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            PhoneticTranscriptionView(
-                              controller: transcription,
-                              // The card is opened on one construct, so its
-                              // pronunciation taps expose the learner to that
-                              // lemma rather than to whatever the surface form
-                              // parses as.
-                              exposure: ListeningExposureDeclaration([
-                                construct,
-                              ], langCode: langCode),
-                              text: token.content,
-                              textLanguage: language,
-                              pos: pos,
-                              morph: morph,
-                              // The message this word was tapped in, where the
-                              // card was opened from a message at all. The
-                              // analytics and style-example hosts pass no
-                              // event and are roomless.
-                              roomId: event?.room.id,
-                              style: const TextStyle(fontSize: 14.0),
-                              maxLines: 2,
-                            ),
+                            if (!offline)
+                              PhoneticTranscriptionView(
+                                controller: transcription,
+                                // The card is opened on one construct, so its
+                                // pronunciation taps expose the learner to that
+                                // lemma rather than to whatever the surface form
+                                // parses as.
+                                exposure: ListeningExposureDeclaration([
+                                  construct,
+                                ], langCode: langCode),
+                                text: token.content,
+                                textLanguage: language,
+                                pos: pos,
+                                morph: morph,
+                                // The message this word was tapped in, where the
+                                // card was opened from a message at all. The
+                                // analytics and style-example hosts pass no
+                                // event and are roomless.
+                                roomId: event?.room.id,
+                                style: const TextStyle(fontSize: 14.0),
+                                maxLines: 2,
+                              ),
                             LemmaReactionPicker(
                               controller: lemma,
                               constructId: construct,
