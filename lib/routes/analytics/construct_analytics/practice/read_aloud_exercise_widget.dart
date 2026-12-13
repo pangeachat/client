@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import 'package:intl/intl.dart';
+
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/config/themes.dart';
@@ -261,18 +263,53 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
     // the take's slot.
     final live = starting || recording || phase == ReadAloudPhase.finalizing;
     final lastTakeIndex = _recorder.takes.length - 1;
-    // What came of the last take; empty while there is nothing to say.
-    final status = phase == ReadAloudPhase.failed
-        ? l10n.readAloudTranscribeFailed
-        : phase == ReadAloudPhase.done && take != null
-        ? (_recorder.allHeard
-              ? l10n.readAloudHeardAll
-              : [
-                  l10n.readAloudNotHeard(_recorder.unheardCount),
-                  if (!_targetHeard && _recorder.triesLeft > 0)
-                    l10n.readAloudTriesLeft(_recorder.triesLeft),
-                ].join(' · '))
-        : '';
+    // What came of the last take: a big green check when every word was
+    // heard, else the share of the words heard, large, with the tries left
+    // under it (Will, 2026-12-13). Screen readers get the sentence.
+    final settled = phase == ReadAloudPhase.done && take != null;
+    final heardCount = _recorder.heard.where((h) => h).length;
+    final heardShare = _recorder.heard.isEmpty
+        ? 0.0
+        : heardCount / _recorder.heard.length;
+    final Widget result = phase == ReadAloudPhase.failed
+        ? Text(
+            l10n.readAloudTranscribeFailed,
+            key: const ValueKey('read_aloud_failed'),
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyMedium,
+          )
+        : !settled
+        ? const SizedBox(key: ValueKey('read_aloud_no_result'))
+        : _recorder.allHeard
+        ? Icon(
+            Icons.check_circle,
+            key: const ValueKey('read_aloud_all_heard'),
+            size: 48.0,
+            color: theme.pangea.successGraphic,
+            semanticLabel: l10n.readAloudHeardAll,
+          )
+        : Column(
+            key: ValueKey('read_aloud_share_$heardCount'),
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                NumberFormat.percentPattern(
+                  Localizations.localeOf(context).toLanguageTag(),
+                ).format(heardShare),
+                semanticsLabel: l10n.readAloudNotHeard(_recorder.unheardCount),
+                style: theme.textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              if (!_targetHeard && _recorder.triesLeft > 0)
+                Text(
+                  l10n.readAloudTriesLeft(_recorder.triesLeft),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+            ],
+          );
 
     final String micLabel = recording
         ? l10n.readAloudStop
@@ -392,6 +429,9 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
                                     style: theme.textTheme.titleMedium
                                         ?.copyWith(
                                           color: theme.colorScheme.onSurface,
+                                          fontStyle: starting
+                                              ? null
+                                              : FontStyle.italic,
                                         ),
                                   ),
                                 ),
@@ -480,15 +520,10 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
                   // What came of the take, on a line that is always kept so
                   // its words fade in without pushing anything.
                   ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: 24.0),
+                    constraints: const BoxConstraints(minHeight: 48.0),
                     child: AnimatedSwitcher(
                       duration: FluffyThemes.animationDuration,
-                      child: Text(
-                        status,
-                        key: ValueKey(status),
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.bodyMedium,
-                      ),
+                      child: result,
                     ),
                   ),
                 ],
@@ -594,7 +629,6 @@ class _ReadAloudPlayer extends StatelessWidget {
     final transcript = heardTranscript?.trim() ?? '';
     return Column(
       mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // What was heard sits over the player, as a voice message's words
         // sit over its audio in the example message (Will, 2026-12-12).
@@ -604,7 +638,11 @@ class _ReadAloudPlayer extends StatelessWidget {
             child: Text(
               transcript,
               textAlign: TextAlign.center,
-              style: theme.textTheme.titleMedium?.copyWith(color: color),
+              // Italic, as a voice message's transcript is in chat.
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: color,
+                fontStyle: FontStyle.italic,
+              ),
             ),
           ),
         SizedBox(
