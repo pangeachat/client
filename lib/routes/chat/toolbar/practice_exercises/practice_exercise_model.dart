@@ -212,6 +212,7 @@ sealed class PracticeExerciseModel {
           errorLength: json['error_length'] as int,
           eventID: json['event_id'] as String,
           translation: json['translation'] as String?,
+          source: ExampleMessageSource.fromJson(json['source']),
         );
       case PracticeExerciseTypeEnum.readAloud:
         return ReadAloudPracticeExerciseModel(
@@ -390,6 +391,11 @@ class VocabAudioPracticeExerciseModel
   final String? eventId;
   final ExampleMessageInfo exampleMessage;
 
+  /// The part of speech of each wrong choice, by its lemma: the wrong choices
+  /// are words from the learner's own vocabulary, and a pick of one is charged
+  /// to that word (Will, 2026-12-13).
+  final Map<String, String> wrongChoiceCategories;
+
   VocabAudioPracticeExerciseModel({
     required super.tokens,
     required super.langCode,
@@ -397,6 +403,7 @@ class VocabAudioPracticeExerciseModel
     this.roomId,
     this.eventId,
     required this.exampleMessage,
+    this.wrongChoiceCategories = const {},
   });
 
   @override
@@ -405,6 +412,28 @@ class VocabAudioPracticeExerciseModel
     final useType = correct
         ? exerciseType.correctUse
         : exerciseType.incorrectUse;
+
+    // A wrong pick costs the word the learner picked, not the one they
+    // missed: it is the word they took for what they heard. An exercise
+    // built without the wrong choices' categories (one read from JSON)
+    // charges the target, as every wrong pick did before.
+    final wrongCategory = correct ? null : wrongChoiceCategories[choiceContent];
+    if (wrongCategory != null) {
+      return [
+        OneConstructUse(
+          useType: useType,
+          constructType: exerciseType.constructUsesType,
+          metadata: ConstructUseMetaData(
+            roomId: null,
+            timeStamp: DateTime.now(),
+          ),
+          category: wrongCategory,
+          lemma: choiceContent,
+          form: choiceContent,
+          xp: useType.pointValue,
+        ),
+      ];
+    }
 
     // For audio activities, find the token that matches the clicked word
     final matchingToken = tokens.firstWhere(
@@ -589,6 +618,9 @@ class GrammarErrorPracticeExerciseModel
   /// session, because the translation needs the network.
   final String? translation;
 
+  /// The message's chat, sender and time, shown above the example.
+  final ExampleMessageSource? source;
+
   GrammarErrorPracticeExerciseModel({
     required super.tokens,
     required super.langCode,
@@ -598,6 +630,7 @@ class GrammarErrorPracticeExerciseModel
     required this.errorLength,
     required this.eventID,
     this.translation,
+    this.source,
   });
 
   /// Stamp the source message's [eventID] onto each recorded practice use so
@@ -620,6 +653,7 @@ class GrammarErrorPracticeExerciseModel
     json['error_length'] = errorLength;
     json['event_id'] = eventID;
     json['translation'] = translation;
+    json['source'] = source?.toJson();
     return json;
   }
 }

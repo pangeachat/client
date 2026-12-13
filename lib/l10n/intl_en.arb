@@ -2251,6 +2251,14 @@
     "confirmEventUnpin": "Are you sure to permanently unpin the event?",
     "@confirmEventUnpin": {},
     "emojis": "Emojis",
+    "showTranscriptions": "Show transcriptions",
+    "@showTranscriptions": {
+        "description": "Button under a listening practice item's word choices that shows how each choice is pronounced"
+    },
+    "showEmojis": "Show emojis",
+    "@showEmojis": {
+        "description": "Accessible name of the eye button that reveals a word card's blurred emojis while the word is being practised"
+    },
     "@emojis": {},
     "placeCall": "Place call",
     "@placeCall": {},
@@ -4809,6 +4817,18 @@
     "@practiceStartExerciseTypes": {
         "description": "Screen-reader name for the Reading, Listening and Speaking chips on the practice start page."
     },
+    "practiceSkillPausedToday": "You practiced these words this way today. Try again tomorrow.",
+    "@practiceSkillPausedToday": {
+        "description": "Tooltip on a greyed-out exercise type (Reading, Listening or Speaking) on the practice start page, when every word in the session already had that kind of exercise in the last 24 hours."
+    },
+    "practiceSkillNeedsConnection": "Needs an internet connection.",
+    "@practiceSkillNeedsConnection": {
+        "description": "Tooltip on a greyed-out exercise type (Listening or Speaking) on the practice start page while the app is offline, when only Reading works."
+    },
+    "practiceSkillMeaningOnly": "This practice covers meanings only.",
+    "@practiceSkillMeaningOnly": {
+        "description": "Tooltip on a greyed-out exercise type (Listening or Speaking) on the practice start page of a practice tied to one course goal, which practices word meanings only (the Meaning tile)."
+    },
     "ssoDialogTitle": "Waiting for sign in to complete",
     "ssoDialogDesc": "We opened a new tab so you can sign in securely.",
     "ssoDialogHelpText": "🤔 If you didn't see the new tab, please check your popup blocker.",
@@ -6426,37 +6446,21 @@
         },
         "description": "How many more recordings the learner may make on this read-aloud exercise."
     },
-    "readAloudHeardTranscript": "Heard: {transcript}",
-    "@readAloudHeardTranscript": {
-        "type": "String",
-        "placeholders": {
-            "transcript": {
-                "type": "String"
-            }
-        },
-        "description": "The words the recognizer heard in the learner's read-aloud recording."
-    },
     "readAloudTranscribeFailed": "Couldn't transcribe your recording. Check your connection and try again.",
     "@readAloudTranscribeFailed": {
         "description": "Shown when a read-aloud recording could not be transcribed by any route."
     },
-    "readAloudMicUnavailable": "No microphone is available, so this word is a meaning exercise instead.",
-    "@readAloudMicUnavailable": {
-        "description": "Shown when microphone permission is refused or no microphone exists and a read-aloud exercise is swapped for a meaning exercise."
+    "readAloudMicUnavailableTitle": "No microphone available",
+    "@readAloudMicUnavailableTitle": {
+        "description": "Title of the dialog shown when microphone permission is refused or no microphone exists during practice."
+    },
+    "readAloudMicUnavailableBody": "Speaking practice needs a microphone. For the rest of this session, words you would read aloud become meaning exercises instead.",
+    "@readAloudMicUnavailableBody": {
+        "description": "Body of the dialog shown when no microphone is available during practice: read-aloud items are swapped for meaning exercises for the rest of the session."
     },
     "readAloudExample": "Example",
     "@readAloudExample": {
         "description": "Label of the player for the example sentence's audio on a read-aloud exercise."
-    },
-    "readAloudTake": "Take {number}",
-    "@readAloudTake": {
-        "type": "String",
-        "placeholders": {
-            "number": {
-                "type": "int"
-            }
-        },
-        "description": "Label of the player for one of the learner's read-aloud recordings, numbered from 1 in the order they were made."
     },
     "readAloudStartOver": "Start over",
     "@readAloudStartOver": {

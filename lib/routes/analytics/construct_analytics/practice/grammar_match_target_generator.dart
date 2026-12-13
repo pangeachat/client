@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 import 'package:fluffychat/features/analytics/construct_form.dart';
 import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
@@ -63,7 +61,7 @@ class GrammarMatchTargetGenerator {
         continue;
       }
 
-      List<InlineSpan>? exampleMessage;
+      ExampleMessageInfo? exampleMessage;
       final constructForms = construct.cappedUses
           .where((u) => u.form != null)
           .map((u) => ConstructForm(form: u.form!, cId: construct.id))
@@ -98,7 +96,7 @@ class GrammarMatchTargetGenerator {
               exerciseType: exerciseType,
               morphFeature: feature,
             ),
-            exampleMessage: ExampleMessageInfo(exampleMessage: exampleMessage),
+            exampleMessage: exampleMessage,
           ),
         );
         break;
