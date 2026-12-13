@@ -278,9 +278,10 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
         ? l10n.readAloudRecord
         : l10n.readAloudMicLabel(_recorder.unheardCount);
 
-    // Three equal parts down the panel, each centring its own content: the
-    // message, the middle that receives the recording (the live bars and
-    // words, then the take), and the mic with the tip. No fixed gaps: the
+    // Three parts down the panel, each centring its own content: the mic
+    // with the tip gets a quarter, and the message and the middle that
+    // receives the recording (the live bars and words, then the take) split
+    // the rest evenly. No fixed gaps: the
     // parts take their share of whatever height there is, and each scrolls
     // on its own when its content outgrows it, as an occasional huge message
     // does (Will, 2026-12-12). The take's slot and the hidden Start over keep
@@ -288,6 +289,7 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
     return Column(
       children: [
         Expanded(
+          flex: 3,
           child: Center(
             child: SingleChildScrollView(
               // The sentence drawn as the chat drew its message, as every
@@ -338,6 +340,7 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
           ),
         ),
         Expanded(
+          flex: 3,
           child: Center(
             child: SingleChildScrollView(
               child: Column(
@@ -490,6 +493,7 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
           ),
         ),
         Expanded(
+          flex: 2,
           child: Center(
             child: SingleChildScrollView(
               child: Column(

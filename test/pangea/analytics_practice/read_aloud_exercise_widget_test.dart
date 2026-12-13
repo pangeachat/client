@@ -221,4 +221,86 @@ void main() {
     await tester.tap(find.widgetWithText(ElevatedButton, 'Continue'));
     expect(continued, 1);
   });
+
+  // The split holds on every panel: a quarter for the mic, the rest shared
+  // by the message and the recording; a message too long for its part
+  // scrolls inside it instead of pushing the mic off the panel.
+  for (final size in const [
+    Size(320, 420),
+    Size(375, 560),
+    Size(375, 667),
+    Size(390, 844),
+    Size(600, 1000),
+    Size(1000, 1366),
+  ]) {
+    for (final words in const [3, 25, 150]) {
+      testWidgets('keeps its parts at $size with a $words-word message', (
+        tester,
+      ) async {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+        final speed = AudioPlaybackSpeedController();
+        addTearDown(speed.dispose);
+
+        final text = List.filled(words, 'gato').join(' ');
+        await tester.pumpWidget(
+          MaterialApp(
+            localizationsDelegates: L10n.localizationsDelegates,
+            supportedLocales: L10n.supportedLocales,
+            home: Scaffold(
+              body: ReadAloudExerciseWidget(
+                exercise: ReadAloudPracticeExerciseModel(
+                  targetLemma: 'gato',
+                  exampleTokens: [
+                    for (var i = 0; i < words; i++) _token('gato', i * 5),
+                  ],
+                  langCode: 'es',
+                  roomId: '!room',
+                  eventId: r'$evt',
+                  exampleMessage: ExampleMessageInfo(
+                    exampleMessage: [TextSpan(text: text)],
+                  ),
+                ),
+                referenceAudio: null,
+                hearItFirst: true,
+                playbackSpeedController: speed,
+                recorderFactory: (reference) => ReadAloudRecorder(
+                  reference: reference,
+                  hasMicPermission: () async => true,
+                  streamingSessionFactory: null,
+                  captureFactory: _FakeCapture.new,
+                  transcribe: (_) async => const [],
+                ),
+                onRecorded: (_, _) {},
+                onMicUnavailable: () {},
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        void expectParts() {
+          expect(tester.takeException(), isNull);
+          final mic = tester.getRect(find.byType(IconButton).first);
+          final bars = tester.getRect(find.byType(LiveAmplitudeBars));
+          // The mic's quarter is the last one; the recording's part is the
+          // three eighths above it.
+          expect(mic.top, greaterThanOrEqualTo(size.height * 0.75));
+          expect(mic.bottom, lessThanOrEqualTo(size.height));
+          expect(bars.center.dy, greaterThan(size.height * 0.375));
+          expect(bars.center.dy, lessThan(size.height * 0.75));
+        }
+
+        expectParts();
+        final micBefore = tester.getRect(find.byType(IconButton).first);
+
+        await tester.tap(find.byIcon(Icons.mic));
+        await tester.pumpAndSettle();
+        expectParts();
+        // Recording moves nothing.
+        expect(tester.getRect(find.byType(IconButton).first), micBefore);
+      });
+    }
+  }
 }
