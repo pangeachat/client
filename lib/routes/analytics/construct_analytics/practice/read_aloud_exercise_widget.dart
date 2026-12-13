@@ -44,6 +44,10 @@ class ReadAloudExerciseWidget extends StatefulWidget {
   /// Shown under the mic, in its third of the item: the item's tip.
   final Widget? footer;
 
+  /// Where the XP burst for this item's answer rises from: the id its uses
+  /// are recorded against. The result (check or percentage) is the anchor.
+  final String? xpAnchorId;
+
   const ReadAloudExerciseWidget({
     super.key,
     required this.exercise,
@@ -53,6 +57,7 @@ class ReadAloudExerciseWidget extends StatefulWidget {
     required this.recorderFactory,
     required this.onRecorded,
     required this.onMicUnavailable,
+    this.xpAnchorId,
     this.footer,
   });
 
@@ -242,6 +247,17 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
       spans.add(TextSpan(text: chars.sublist(previousEnd).join()));
     }
     return spans;
+  }
+
+  Widget _xpAnchor(Widget child) {
+    final id = widget.xpAnchorId;
+    if (id == null) return child;
+    final anchor = MatrixState.pAnyState.layerLinkAndKey(id);
+    return CompositedTransformTarget(
+      key: anchor.key,
+      link: anchor.link,
+      child: child,
+    );
   }
 
   @override
@@ -519,11 +535,13 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
                   ),
                   // What came of the take, on a line that is always kept so
                   // its words fade in without pushing anything.
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: 48.0),
-                    child: AnimatedSwitcher(
-                      duration: FluffyThemes.animationDuration,
-                      child: result,
+                  _xpAnchor(
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 48.0),
+                      child: AnimatedSwitcher(
+                        duration: FluffyThemes.animationDuration,
+                        child: result,
+                      ),
                     ),
                   ),
                 ],

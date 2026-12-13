@@ -15,6 +15,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/analyti
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_hints_progress_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_page.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_repo.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_ui_controller.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/audio_analytics_practice_continue_button_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/insufficient_data_indicator.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/offline_practice_note.dart';
@@ -417,6 +418,10 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
         heard: heard,
       ),
       onMicUnavailable: () => controller.onMicUnavailable(exercise),
+      xpAnchorId: AnalyticsPracticeUiController.getChoiceTargetId(
+        exercise.heardAnswer,
+        controller.widget.type,
+      ),
       footer: const InstructionsInlineTooltip(
         instructionsEnum: InstructionsEnum.readAloud,
         padding: EdgeInsets.symmetric(vertical: 8.0),
