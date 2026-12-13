@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/app_config.dart';
@@ -61,6 +63,13 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
   /// Room kept for the take, or the live recording before it: its words
   /// over a player, so the page does not shift as one replaces the other.
   static const double _takeSlotHeight = 96.0;
+
+  /// The shape of the faint wave shown before the first take: gentle swells,
+  /// more than any panel is wide (the bars show only what fits).
+  static final List<double> _unfilledWave = List.generate(
+    200,
+    (i) => 30.0 + 22.0 * math.sin(i / 2.6) * math.sin(i / 9.0),
+  );
 
   late final ReadAloudRecorder _recorder;
   bool _recorded = false;
@@ -431,9 +440,33 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
                                 },
                               ),
                             )
-                          : const SizedBox(
-                              key: ValueKey('read_aloud_no_take'),
-                              width: double.infinity,
+                          // Before the first take, a faint wave marks where
+                          // the recording will appear, in the bars' place, so
+                          // the middle of the page is not a hole (Will,
+                          // 2026-12-12).
+                          : Column(
+                              key: const ValueKey('read_aloud_no_take'),
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text('', style: theme.textTheme.titleMedium),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 24.0,
+                                  ),
+                                  child: SizedBox(
+                                    width: double.infinity,
+                                    height: _ReadAloudPlayer.playerHeight,
+                                    child: ExcludeSemantics(
+                                      child: LiveAmplitudeBars(
+                                        amplitudes: _unfilledWave,
+                                        color: theme.colorScheme.onSurface
+                                            .withAlpha(40),
+                                        alignment: MainAxisAlignment.center,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                     ),
                   ),
@@ -478,7 +511,11 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
                           height: 24,
                           child: CircularProgressIndicator.adaptive(),
                         ),
-                        _ => const Icon(Icons.mic),
+                        // With a take made, the next recording replaces
+                        // it, so the button says redo.
+                        _ => Icon(
+                          lastTakeIndex >= 0 ? Icons.replay : Icons.mic,
+                        ),
                       },
                       style: IconButton.styleFrom(
                         backgroundColor: recording
