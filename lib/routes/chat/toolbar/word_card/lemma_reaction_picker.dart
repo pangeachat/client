@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
@@ -37,8 +38,9 @@ class LemmaReactionPicker extends StatefulWidget {
   /// the rest ([HiddenAnswerBox]).
   final Set<String> answerEmojis;
 
-  /// Draws every emoji as a [HiddenAnswerBox] until the learner taps one,
-  /// which shows them all but the [answerEmojis].
+  /// Blurs every emoji but the [answerEmojis] (which are a
+  /// [HiddenAnswerBox] throughout) until the learner taps the eye or one of
+  /// them.
   final bool concealEmojis;
 
   /// The messenger that shows the emoji notice, resolved from the context
@@ -333,7 +335,27 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
                                     )
                                   : null,
                             ),
-                            child: hidden
+                            // The answer's emoji is a question-mark
+                            // box, since even a blur's colours give it
+                            // away; the others are only blurred, a clue
+                            // the learner may take with the eye or a tap
+                            // (Will, 2026-12-13).
+                            child: hidden && !isAnswer
+                                ? ExcludeSemantics(
+                                    child: ImageFiltered(
+                                      imageFilter: ui.ImageFilter.blur(
+                                        sigmaX: 8.0,
+                                        sigmaY: 8.0,
+                                      ),
+                                      child: Text(
+                                        emoji,
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.headlineSmall,
+                                      ),
+                                    ),
+                                  )
+                                : hidden
                                 ? Semantics(
                                     button: reveal != null,
                                     label: reveal != null
@@ -366,6 +388,15 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
               ),
             );
           }),
+          // The eye that shows the blurred emojis, while any is blurred.
+          if (widget.concealEmojis &&
+              !_revealed &&
+              lemmaInfo.emoji.any((e) => !widget.answerEmojis.contains(e)))
+            IconButton.filledTonal(
+              tooltip: L10n.of(context).showEmojis,
+              icon: const Icon(Icons.visibility_outlined),
+              onPressed: () => setState(() => _revealed = true),
+            ),
         ],
       ),
       _ => ScrollableEmojiRow(
