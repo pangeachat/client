@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-13 08:32:52.188803",
+    "@@last_modified": "2026-12-13 10:51:14.894769",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10099,5 +10099,11 @@
     "accountPausedByPangea": "Pangea on teie konto peatanud. Selle kohta küsimiseks saatke sõnum Pangea toele.",
     "accountPausedSendRetry": "Ei saanud saata. Proovige mõne aja pärast uuesti.",
     "translationOffInMedium": "Tõlge on {level} välja lülitatud.",
-    "writingHelpOffInMedium": "Kirjutamisabi on {level} välja lülitatud."
+    "writingHelpOffInMedium": "Kirjutamisabi on {level} välja lülitatud.",
+    "freeProCodeOffer": "{months, plural, =1{See kood annab teile 1 kuu Pro tasuta.} other{See kood annab teile {months} kuud Pro tasuta.}}",
+    "claimFreePro": "Lunasta tasuta Pro",
+    "claimFreeProOnWeb": "Lunasta veebis",
+    "freeProClaimed": "Teil on Pro kuni {date}.",
+    "alreadyHaveProUntil": "Teil on Pro juba kuni {date}. See kood on endiselt kasutamata, nii et saate selle edasi anda.",
+    "alreadyHavePro": "Teil on juba Pro. See kood on endiselt kasutamata, nii et saate selle edasi anda."
 }

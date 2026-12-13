@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-13 08:33:00.733588",
+    "@@last_modified": "2026-12-13 10:51:27.596966",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10400,5 +10400,11 @@
     "accountPausedByPangea": "Pangea hesabınızı duraklattı. Bu konuda bilgi almak için Pangea desteğine mesaj gönderin.",
     "accountPausedSendRetry": "Gönderilemedi. Lütfen birazdan tekrar deneyin.",
     "translationOffInMedium": "Çeviri {level} seviyesinde kapalı.",
-    "writingHelpOffInMedium": "Yazma yardımı {level} seviyesinde kapalı."
+    "writingHelpOffInMedium": "Yazma yardımı {level} seviyesinde kapalı.",
+    "freeProCodeOffer": "{months, plural, =1{Bu kod size 1 ay ücretsiz Pro verir.} other{Bu kod size {months} ay ücretsiz Pro verir.}}",
+    "claimFreePro": "Ücretsiz Pro'yu Al",
+    "claimFreeProOnWeb": "Web'den al",
+    "freeProClaimed": "{date} tarihine kadar Pro'nuz var.",
+    "alreadyHaveProUntil": "{date} tarihine kadar zaten Pro'nuz var. Bu kod hala kullanılmadı, bu yüzden başkasına verebilirsiniz.",
+    "alreadyHavePro": "Zaten Pro'nuz var. Bu kod hala kullanılmadı, bu yüzden başkasına verebilirsiniz."
 }

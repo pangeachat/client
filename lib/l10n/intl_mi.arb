@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-13 08:32:57.445886",
+    "@@last_modified": "2026-12-13 10:51:20.974201",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2643,5 +2643,11 @@
     "accountPausedByPangea": "Kua whakatārewatia tō pūkete e Pangea. Ki te pātai mō tēnei, tukuna he karere ki te tautoko a Pangea.",
     "accountPausedSendRetry": "Kāore i taea te tuku. Ngana anō ā tōna wā.",
     "translationOffInMedium": "Kua weto te whakamaoritanga i te taumata {level}.",
-    "writingHelpOffInMedium": "Kua weto te āwhina tuhi i te taumata {level}."
+    "writingHelpOffInMedium": "Kua weto te āwhina tuhi i te taumata {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Ka hoatu e tēnei waehere kia 1 marama Pro mō te kore utu.} other{Ka hoatu e tēnei waehere kia {months} marama Pro mō te kore utu.}}",
+    "claimFreePro": "Tonoa te Pro kore utu",
+    "claimFreeProOnWeb": "Tonoa i te paetukutuku",
+    "freeProClaimed": "He Pro tōu āpōpō {date}.",
+    "alreadyHaveProUntil": "He Pro kē tōu āpōpō {date}. Kāore anō tēnei waehere kia whakamahia, nō reira ka taea e koe te tuku atu.",
+    "alreadyHavePro": "He Pro kē tōu. Kāore anō tēnei waehere kia whakamahia, nō reira ka taea e koe te tuku atu."
 }

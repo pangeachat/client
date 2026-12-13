@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-13 08:32:52.962112",
+    "@@last_modified": "2026-12-13 10:51:16.386570",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2643,5 +2643,11 @@
     "accountPausedByPangea": "Pangea દ્વારા તમારું એકાઉન્ટ થોભાવવામાં આવ્યું છે. આ વિશે પૂછવા માટે, Pangea સપોર્ટને મેસેજ કરો.",
     "accountPausedSendRetry": "મોકલી શકાયું નથી. થોડીવારમાં ફરી પ્રયાસ કરો.",
     "translationOffInMedium": "{level} માં અનુવાદ બંધ છે.",
-    "writingHelpOffInMedium": "{level} માં લેખન સહાય બંધ છે."
+    "writingHelpOffInMedium": "{level} માં લેખન સહાય બંધ છે.",
+    "freeProCodeOffer": "{months, plural, =1{આ કોડ તમને 1 મહિના માટે મફત પ્રો આપે છે.} other{આ કોડ તમને {months} મહિના માટે મફત પ્રો આપે છે.}}",
+    "claimFreePro": "મફત પ્રો મેળવો",
+    "claimFreeProOnWeb": "વેબ પર દાવો કરો",
+    "freeProClaimed": "તમારી પાસે {date} સુધી પ્રો છે.",
+    "alreadyHaveProUntil": "તમારી પાસે {date} સુધી પ્રો છે. આ કોડ હજુ પણ વણવપરાયેલો છે, તેથી તમે તેને આગળ આપી શકો છો.",
+    "alreadyHavePro": "તમારી પાસે પહેલેથી જ પ્રો છે. આ કોડ હજુ પણ વણવપરાયેલો છે, તેથી તમે તેને આગળ આપી શકો છો."
 }

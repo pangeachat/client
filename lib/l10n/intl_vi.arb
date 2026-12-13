@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-13 08:33:01.069011",
+    "@@last_modified": "2026-12-13 10:51:28.574406",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7421,5 +7421,11 @@
     "accountPausedByPangea": "Pangea đã tạm dừng tài khoản của bạn. Để hỏi về vấn đề này, hãy nhắn tin cho bộ phận hỗ trợ của Pangea.",
     "accountPausedSendRetry": "Không thể gửi. Vui lòng thử lại sau.",
     "translationOffInMedium": "Bản dịch đã tắt trong {level}.",
-    "writingHelpOffInMedium": "Hỗ trợ viết đã tắt trong {level}."
+    "writingHelpOffInMedium": "Hỗ trợ viết đã tắt trong {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Mã này cung cấp cho bạn 1 tháng Pro miễn phí.} other{Mã này cung cấp cho bạn {months} tháng Pro miễn phí.}}",
+    "claimFreePro": "Nhận Pro miễn phí",
+    "claimFreeProOnWeb": "Nhận trên web",
+    "freeProClaimed": "Bạn có Pro đến {date}.",
+    "alreadyHaveProUntil": "Bạn đã có Pro đến {date}. Mã này vẫn chưa được sử dụng, vì vậy bạn có thể chuyển nó cho người khác.",
+    "alreadyHavePro": "Bạn đã có Pro. Mã này vẫn chưa được sử dụng, vì vậy bạn có thể chuyển nó cho người khác."
 }

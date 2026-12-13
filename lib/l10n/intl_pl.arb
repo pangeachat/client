@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-13 08:32:57.938903",
+    "@@last_modified": "2026-12-13 10:51:24.275321",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10187,5 +10187,11 @@
     "accountPausedByPangea": "Pangea wstrzymała Twoje konto. Aby zapytać o powód, skontaktuj się z pomocą techniczną Pangea.",
     "accountPausedSendRetry": "Nie udało się wysłać. Spróbuj ponownie za chwilę.",
     "translationOffInMedium": "Tłumaczenie jest wyłączone w {level}.",
-    "writingHelpOffInMedium": "Pomoc w pisaniu jest wyłączona w {level}."
+    "writingHelpOffInMedium": "Pomoc w pisaniu jest wyłączona w {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Ten kod daje 1 miesiąc Pro za darmo.} other{Ten kod daje {months} miesięcy Pro za darmo.}}",
+    "claimFreePro": "Odbierz darmowe Pro",
+    "claimFreeProOnWeb": "Odbierz w przeglądarce",
+    "freeProClaimed": "Masz Pro do {date}.",
+    "alreadyHaveProUntil": "Masz już Pro do {date}. Ten kod jest nadal niewykorzystany, więc możesz go przekazać dalej.",
+    "alreadyHavePro": "Masz już Pro. Ten kod jest nadal niewykorzystany, więc możesz go przekazać dalej."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-13 08:32:54.407402",
+    "@@last_modified": "2026-12-13 10:51:17.960113",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10868,5 +10868,11 @@
     "accountPausedByPangea": "Pangeaによりアカウントが一時停止されました。詳細については、Pangeaサポートにメッセージを送信してください。",
     "accountPausedSendRetry": "送信できませんでした。しばらくしてからもう一度お試しください。",
     "translationOffInMedium": "{level}では翻訳機能はオフです。",
-    "writingHelpOffInMedium": "{level}では作文ヘルプはオフです。"
+    "writingHelpOffInMedium": "{level}では作文ヘルプはオフです。",
+    "freeProCodeOffer": "{months, plural, =1{このコードで1ヶ月間Proを無料で利用できます。} other{このコードで{months}ヶ月間Proを無料で利用できます。}}",
+    "claimFreePro": "Proを無料で利用する",
+    "claimFreeProOnWeb": "ウェブで利用する",
+    "freeProClaimed": "{date}までProをご利用いただけます。",
+    "alreadyHaveProUntil": "{date}までProをご利用中です。このコードはまだ未使用なので、他の方に譲ることができます。",
+    "alreadyHavePro": "Proをご利用中です。このコードはまだ未使用なので、他の方に譲ることができます。"
 }

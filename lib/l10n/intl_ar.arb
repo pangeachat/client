@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-13 08:32:50.265038",
+    "@@last_modified": "2026-12-13 10:51:12.226379",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10405,5 +10405,11 @@
     "accountPausedByPangea": "لقد أوقفت Pangea حسابك مؤقتًا. للاستفسار عن ذلك، راسل دعم Pangea.",
     "accountPausedSendRetry": "تعذر الإرسال. حاول مرة أخرى بعد قليل.",
     "translationOffInMedium": "الترجمة متوقفة في {level}.",
-    "writingHelpOffInMedium": "مساعدة الكتابة متوقفة في {level}."
+    "writingHelpOffInMedium": "مساعدة الكتابة متوقفة في {level}.",
+    "freeProCodeOffer": "{months, plural, =1{يمنحك هذا الرمز شهرًا واحدًا من Pro مجانًا.} other{يمنحك هذا الرمز {months} أشهر من Pro مجانًا.}}",
+    "claimFreePro": "احصل على Pro مجانًا",
+    "claimFreeProOnWeb": "احصل عليه من الويب",
+    "freeProClaimed": "لديك Pro حتى {date}.",
+    "alreadyHaveProUntil": "لديك Pro بالفعل حتى {date}. هذا الرمز لم يُستخدم بعد، لذا يمكنك تمريره.",
+    "alreadyHavePro": "لديك Pro بالفعل. هذا الرمز لم يُستخدم بعد، لذا يمكنك تمريره."
 }

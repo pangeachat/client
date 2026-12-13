@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-13 08:32:59.171104",
+    "@@last_modified": "2026-12-13 10:51:27.199905",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -11044,5 +11044,11 @@
     "accountPausedByPangea": "Pangea pozastavila váš účet. Ak sa chcete opýtať, napíšte správu podpore Pangea.",
     "accountPausedSendRetry": "Nepodarilo sa odoslať. Skúste to znova o chvíľu.",
     "translationOffInMedium": "Preklad je vypnutý v {level}.",
-    "writingHelpOffInMedium": "Pomoc pri písaní je vypnutá v {level}."
+    "writingHelpOffInMedium": "Pomoc pri písaní je vypnutá v {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Tento kód vám dáva 1 mesiac Pro zadarmo.} other{Tento kód vám dáva {months} mesiacov Pro zadarmo.}}",
+    "claimFreePro": "Získať Pro zadarmo",
+    "claimFreeProOnWeb": "Získať na webe",
+    "freeProClaimed": "Máte Pro do {date}.",
+    "alreadyHaveProUntil": "Už máte Pro do {date}. Tento kód je stále nepoužitý, takže ho môžete posunúť ďalej.",
+    "alreadyHavePro": "Už máte Pro. Tento kód je stále nepoužitý, takže ho môžete posunúť ďalej."
 }

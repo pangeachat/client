@@ -2541,7 +2541,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-13 08:32:58.376098",
+    "@@last_modified": "2026-12-13 10:51:24.378213",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11016,5 +11016,11 @@
     "accountPausedByPangea": "A sua conta foi suspensa pela Pangea. Para mais informações, contacte o suporte da Pangea.",
     "accountPausedSendRetry": "Não foi possível enviar. Tente novamente dentro de momentos.",
     "translationOffInMedium": "A tradução está desativada em {level}.",
-    "writingHelpOffInMedium": "A ajuda de escrita está desativada em {level}."
+    "writingHelpOffInMedium": "A ajuda de escrita está desativada em {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Este código dá-lhe 1 mês de Pro grátis.} other{Este código dá-lhe {months} meses de Pro grátis.}}",
+    "claimFreePro": "Reclamar Pro grátis",
+    "claimFreeProOnWeb": "Reclamar na web",
+    "freeProClaimed": "Tem Pro até {date}.",
+    "alreadyHaveProUntil": "Já tem Pro até {date}. Este código ainda não foi usado, por isso pode passá-lo a outra pessoa.",
+    "alreadyHavePro": "Já tem Pro. Este código ainda não foi usado, por isso pode passá-lo a outra pessoa."
 }

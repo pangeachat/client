@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-13 08:33:01.087731",
+    "@@last_modified": "2026-12-13 10:51:27.924334",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10102,5 +10102,11 @@
     "accountPausedByPangea": "Pangea призупинила ваш обліковий запис. Щоб дізнатися більше, напишіть у службу підтримки Pangea.",
     "accountPausedSendRetry": "Не вдалося надіслати. Спробуйте ще раз за мить.",
     "translationOffInMedium": "Переклад вимкнено на рівні {level}.",
-    "writingHelpOffInMedium": "Допомогу з письмом вимкнено на рівні {level}."
+    "writingHelpOffInMedium": "Допомогу з письмом вимкнено на рівні {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Цей код дає вам 1 місяць Pro безкоштовно.} one{Цей код дає вам {months} місяць Pro безкоштовно.} few{Цей код дає вам {months} місяці Pro безкоштовно.} many{Цей код дає вам {months} місяців Pro безкоштовно.} other{Цей код дає вам {months} місяців Pro безкоштовно.}}",
+    "claimFreePro": "Отримати Pro безкоштовно",
+    "claimFreeProOnWeb": "Отримати в інтернеті",
+    "freeProClaimed": "У вас є Pro до {date}.",
+    "alreadyHaveProUntil": "У вас вже є Pro до {date}. Цей код ще не використано, тож ви можете передати його іншому.",
+    "alreadyHavePro": "У вас вже є Pro. Цей код ще не використано, тож ви можете передати його іншому."
 }

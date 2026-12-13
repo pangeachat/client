@@ -5,7 +5,7 @@ description: "How the client reflects a learner's subscription, takes them to ch
 
 # Subscriptions — Client
 
-The client shows a learner whether they have paid AI access, takes them to checkout where the platform allows it, and lets them manage their plan. It holds no payment state and hands payment to Stripe on the web. The cross-repo design, including why purchase is web-only, is in [subscriptions.instructions.md](../../../.github/.github/instructions/subscriptions.instructions.md).
+The client shows a learner whether they have paid AI access, takes them to checkout where the platform allows it, and lets them manage their plan. The cross-repo design is in [subscriptions.instructions.md](../../../.github/.github/instructions/subscriptions.instructions.md).
 
 ## The experience
 
@@ -16,7 +16,7 @@ The client shows a learner whether they have paid AI access, takes them to check
 
 ## Where entitlement comes from
 
-Entitlement is the `entitlements` list in the choreographer's status response. Server-side grants (seats, trials, comps) show up like a purchase. The org doc's [Platform policy](../../../.github/.github/instructions/subscriptions.instructions.md#platform-policy) sets which plans, prices and checkout a device shows.
+Entitlement is the `entitlements` list in the choreographer's status response. The org doc's [Platform policy](../../../.github/.github/instructions/subscriptions.instructions.md#platform-policy) sets which plans, prices and checkout a device shows.
 
 ## Trial window
 
@@ -24,15 +24,15 @@ An account's trial window is the first days after its creation date, for as long
 
 ## Checkout and discount codes
 
-Checkout opens in the system browser, or in the same tab on the web, and returning counts as a purchase once the subscription shows up.
+Returning from checkout counts as a purchase once the subscription shows up.
 
-A discount code is checked first, so a bad code shows its error in the app and a good one reaches Stripe already applied. The button to the discount-code page appears only where the paywall may appear, except on iOS, where App Review rejected it.
+A discount code is checked first, so a bad code shows its error in the app and a good one reaches Stripe already applied.
 
 ## Gift link
 
 A promo code can arrive as a link, which opens the discount page with the code on every platform, iOS included, and a signed-out visitor's link survives login, signup and onboarding ([routing](routing.instructions.md#a-signed-out-visitors-destination)).
 
-Signed in, the page checks the code at once and opens on the plans with the discount applied. A code that fails (invalid, expired, or already used, since each works once) shows the usual error with the field on every platform. Analytics and error reports name the page without the code ([google-analytics.instructions.md](google-analytics.instructions.md)).
+Signed in, the page checks the code at once. A free-year code ([choreographer subscriptions](../../../2-step-choreographer/.github/instructions/subscriptions.instructions.md)) shows one claim button in place of the plans: on web and Android it claims in place; on iOS it opens the gift link in the system browser, following the storefront table. An account that already has Pro is told until when, and its code stays unused. Any other code opens on the plans with the discount applied. A code that fails the check (invalid, expired, or already used, since each works once) shows the usual error with the field on every platform; one refused at claim shows the error alone. Analytics and error reports name the page without the code ([google-analytics.instructions.md](google-analytics.instructions.md)).
 
 ## When status refreshes
 
@@ -40,7 +40,7 @@ The app fetches status at startup and keeps it until something may change it. It
 
 ## Managing a subscription
 
-Settings shows the plan and billing history, cancels in the app, and opens a Stripe-hosted page only to change the payment card. This is account management, shown on every platform. **Intended — not yet implemented:** seat-sponsored learners (Group or Institution tier) see who sponsors their access in place of a paywall.
+Settings shows the plan and billing history, cancels in the app, and opens a Stripe-hosted page only to change the payment card. **Intended — not yet implemented:** seat-sponsored learners (Group or Institution tier) see who sponsors their access in place of a paywall.
 
 ## The plan card
 

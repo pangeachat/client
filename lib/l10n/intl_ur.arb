@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-13 08:33:01.288755",
+    "@@last_modified": "2026-12-13 10:51:27.856249",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2643,5 +2643,11 @@
     "accountPausedByPangea": "Pangea نے آپ کا اکاؤنٹ روک دیا ہے۔ اس کے بارے میں پوچھنے کے لیے، Pangea سپورٹ کو پیغام بھیجیں۔",
     "accountPausedSendRetry": "بھیجا نہیں جا سکا۔ تھوڑی دیر میں دوبارہ کوشش کریں۔",
     "translationOffInMedium": "{level} میں ترجمہ بند ہے۔",
-    "writingHelpOffInMedium": "{level} میں تحریری مدد بند ہے۔"
+    "writingHelpOffInMedium": "{level} میں تحریری مدد بند ہے۔",
+    "freeProCodeOffer": "{months, plural, =1{یہ کوڈ آپ کو 1 ماہ کا پرو مفت دیتا ہے۔} other{یہ کوڈ آپ کو {months} ماہ کا پرو مفت دیتا ہے۔}}",
+    "claimFreePro": "مفت پرو حاصل کریں",
+    "claimFreeProOnWeb": "ویب پر حاصل کریں",
+    "freeProClaimed": "آپ کے پاس {date} تک پرو ہے۔",
+    "alreadyHaveProUntil": "آپ کے پاس پہلے ہی {date} تک پرو ہے۔ یہ کوڈ ابھی تک استعمال نہیں ہوا ہے، لہذا آپ اسے آگے بھیج سکتے ہیں۔",
+    "alreadyHavePro": "آپ کے پاس پہلے ہی پرو ہے۔ یہ کوڈ ابھی تک استعمال نہیں ہوا ہے، لہذا آپ اسے آگے بھیج سکتے ہیں۔"
 }

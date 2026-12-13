@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-13 08:32:50.289086",
+    "@@last_modified": "2026-12-13 10:51:12.554610",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2643,5 +2643,11 @@
     "accountPausedByPangea": "Pangea спря временно акаунта ви. За въпроси, пишете на поддръжката на Pangea.",
     "accountPausedSendRetry": "Изпращането е неуспешно. Моля, опитайте отново след малко.",
     "translationOffInMedium": "Преводът е изключен в {level}.",
-    "writingHelpOffInMedium": "Помощта за писане е изключена в {level}."
+    "writingHelpOffInMedium": "Помощта за писане е изключена в {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Този код ви дава 1 месец Pro безплатно.} other{Този код ви дава {months} месеца Pro безплатно.}}",
+    "claimFreePro": "Вземете Pro безплатно",
+    "claimFreeProOnWeb": "Вземете от уебсайта",
+    "freeProClaimed": "Имате Pro до {date}.",
+    "alreadyHaveProUntil": "Вече имате Pro до {date}. Този код все още не е използван, така че можете да го предадете.",
+    "alreadyHavePro": "Вече имате Pro. Този код все още не е използван, така че можете да го предадете."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-13 08:32:53.259142",
+    "@@last_modified": "2026-12-13 10:51:16.660941",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2643,5 +2643,11 @@
     "accountPausedByPangea": "Ua hoʻomaha ʻo Pangea i kāu moʻokāki. No ka nīnau e pili ana, e hoʻouna i ka leka i ke kākoʻo Pangea.",
     "accountPausedSendRetry": "ʻAʻole hiki ke hoʻouna. E hoʻāʻo hou ma hope koke iho.",
     "translationOffInMedium": "Ua pio ka unuhi ʻōlelo ma {level}.",
-    "writingHelpOffInMedium": "Ua pio ke kōkua kākau ma {level}."
+    "writingHelpOffInMedium": "Ua pio ke kōkua kākau ma {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Hāʻawi kēia code iā ʻoe i 1 mahina o Pro no ka manuahi.} other{Hāʻawi kēia code iā ʻoe i {months} mahina o Pro no ka manuahi.}}",
+    "claimFreePro": "Kiʻi i ka Pro manuahi",
+    "claimFreeProOnWeb": "Kiʻi ma ka pūnaewele",
+    "freeProClaimed": "Loaʻa iā ʻoe ka Pro a hiki i ka lā {date}.",
+    "alreadyHaveProUntil": "Loaʻa iā ʻoe ka Pro a hiki i ka lā {date}. ʻAʻole i hoʻohana ʻia kēia code, no laila hiki iā ʻoe ke hāʻawi aku.",
+    "alreadyHavePro": "Loaʻa iā ʻoe ka Pro. ʻAʻole i hoʻohana ʻia kēia code, no laila hiki iā ʻoe ke hāʻawi aku."
 }

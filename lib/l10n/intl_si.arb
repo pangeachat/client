@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-13 08:32:59.407944",
+    "@@last_modified": "2026-12-13 10:51:25.530060",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2643,5 +2643,11 @@
     "accountPausedByPangea": "Pangea ඔබගේ ගිණුම විරාම කර ඇත. ඒ පිළිබඳව විමසීමට, Pangea සහාය අමතන්න.",
     "accountPausedSendRetry": "යැවීමට නොහැකි විය. මොහොතකින් නැවත උත්සාහ කරන්න.",
     "translationOffInMedium": "{level} හි පරිවර්තනය අක්‍රියයි.",
-    "writingHelpOffInMedium": "{level} හි ලිවීමේ සහාය අක්‍රියයි."
+    "writingHelpOffInMedium": "{level} හි ලිවීමේ සහාය අක්‍රියයි.",
+    "freeProCodeOffer": "{months, plural, =1{මෙම කේතය ඔබට මාස 1ක Pro නොමිලේ ලබා දෙයි.} other{මෙම කේතය ඔබට මාස {months}ක Pro නොමිලේ ලබා දෙයි.}}",
+    "claimFreePro": "නොමිලේ Pro ලබා ගන්න",
+    "claimFreeProOnWeb": "වෙබය හරහා ලබා ගන්න",
+    "freeProClaimed": "ඔබට {date} දක්වා Pro ඇත.",
+    "alreadyHaveProUntil": "ඔබට දැනටමත් {date} දක්වා Pro ඇත. මෙම කේතය තවමත් භාවිත කර නොමැති බැවින්, ඔබට එය අන් අයට ලබා දිය හැක.",
+    "alreadyHavePro": "ඔබට දැනටමත් Pro ඇත. මෙම කේතය තවමත් භාවිත කර නොමැති බැවින්, ඔබට එය අන් අයට ලබා දිය හැක."
 }

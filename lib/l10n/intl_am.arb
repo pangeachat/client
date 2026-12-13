@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-13 08:32:50.623713",
+    "@@last_modified": "2026-12-13 10:51:12.710268",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2643,5 +2643,11 @@
     "accountPausedByPangea": "Pangea መለያዎን አቁሟል። ስለዚህ ጉዳይ ለመጠየቅ፣ የPangea ድጋፍ ሰጪዎችን ያነጋግሩ።",
     "accountPausedSendRetry": "መላክ አልተቻለም። ከጥቂት ጊዜ በኋላ እንደገና ይሞክሩ።",
     "translationOffInMedium": "ትርጉም በ{level} ጠፍቷል።",
-    "writingHelpOffInMedium": "የጽሑፍ እገዛ በ{level} ጠፍቷል።"
+    "writingHelpOffInMedium": "የጽሑፍ እገዛ በ{level} ጠፍቷል።",
+    "freeProCodeOffer": "{months, plural, =1{ይህ ኮድ የ1 ወር Pro በነጻ ይሰጥዎታል።} other{ይህ ኮድ የ{months} ወራት Pro በነጻ ይሰጥዎታል።}}",
+    "claimFreePro": "ነጻ Pro ይጠይቁ",
+    "claimFreeProOnWeb": "በድር ላይ ይጠይቁ",
+    "freeProClaimed": "እስከ {date} ድረስ Pro አለዎት።",
+    "alreadyHaveProUntil": "እስከ {date} ድረስ Pro አለዎት። ይህ ኮድ ጥቅም ላይ ያልዋለ ነው፣ ስለዚህ ማስተላለፍ ይችላሉ።",
+    "alreadyHavePro": "Pro አለዎት። ይህ ኮድ ጥቅም ላይ ያልዋለ ነው፣ ስለዚህ ማስተላለፍ ይችላሉ።"
 }

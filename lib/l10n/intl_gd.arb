@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-13 08:32:52.996943",
+    "@@last_modified": "2026-12-13 10:51:16.161435",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2643,5 +2643,11 @@
     "accountPausedByPangea": "Tha Pangea air do chunntas a stad. Gus faighneachd mu dheidhinn, cuir teachdaireachd gu taic Pangea.",
     "accountPausedSendRetry": "Cha b' urrainn a chur. Feuch a-rithist ann an tiota.",
     "translationOffInMedium": "Tha eadar-theangachadh dheth ann an {level}.",
-    "writingHelpOffInMedium": "Tha cuideachadh sgrìobhaidh dheth ann an {level}."
+    "writingHelpOffInMedium": "Tha cuideachadh sgrìobhaidh dheth ann an {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Tha an còd seo a' toirt 1 mhìos de Pro dhut an-asgaidh.} other{Tha an còd seo a' toirt {months} mìosan de Pro dhut an-asgaidh.}}",
+    "claimFreePro": "Tagair Pro an-asgaidh",
+    "claimFreeProOnWeb": "Tagair air an lìon",
+    "freeProClaimed": "Tha Pro agad gu {date}.",
+    "alreadyHaveProUntil": "Tha Pro agad mu thràth gu {date}. Tha an còd seo fhathast gun chleachdadh, mar sin faodaidh tu a thoirt do chàch.",
+    "alreadyHavePro": "Tha Pro agad mu thràth. Tha an còd seo fhathast gun chleachdadh, mar sin faodaidh tu a thoirt do chàch."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-13 08:32:53.768798",
+    "@@last_modified": "2026-12-13 10:51:17.485325",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10205,5 +10205,11 @@
     "accountPausedByPangea": "A Pangea szünetelteti a fiókodat. Ha kérdésed van, írj üzenetet a Pangea ügyfélszolgálatának.",
     "accountPausedSendRetry": "Nem sikerült elküldeni. Próbáld újra később.",
     "translationOffInMedium": "A fordítás ki van kapcsolva a(z) {level} szinten.",
-    "writingHelpOffInMedium": "Az írássegéd ki van kapcsolva a(z) {level} szinten."
+    "writingHelpOffInMedium": "Az írássegéd ki van kapcsolva a(z) {level} szinten.",
+    "freeProCodeOffer": "{months, plural, =1{Ez a kód 1 hónap ingyenes Pro-t biztosít.} other{Ez a kód {months} hónap ingyenes Pro-t biztosít.}}",
+    "claimFreePro": "Ingyenes Pro igénylése",
+    "claimFreeProOnWeb": "Igénylés a weben",
+    "freeProClaimed": "Pro előfizetésed van {date} dátumig.",
+    "alreadyHaveProUntil": "Már van Pro előfizetésed {date} dátumig. Ez a kód még fel nem használt, így továbbadhatod.",
+    "alreadyHavePro": "Már van Pro előfizetésed. Ez a kód még fel nem használt, így továbbadhatod."
 }

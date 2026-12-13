@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-13 08:32:56.203114",
+    "@@last_modified": "2026-12-13 10:51:20.627987",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2643,5 +2643,11 @@
     "accountPausedByPangea": "Nampiato ny kaontinao i Pangea. Raha hanontany momba izany, dia mandefasa hafatra any amin'ny fanohanan'i Pangea.",
     "accountPausedSendRetry": "Tsy afaka nandefa. Andramo indray afaka fotoana fohy.",
     "translationOffInMedium": "Tsy mandeha ny fandikana amin'ny {level}.",
-    "writingHelpOffInMedium": "Tsy mandeha ny fanampiana amin'ny fanoratana amin'ny {level}."
+    "writingHelpOffInMedium": "Tsy mandeha ny fanampiana amin'ny fanoratana amin'ny {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Ity kaody ity dia manome anao Pro maimaim-poana mandritra ny 1 volana.} other{Ity kaody ity dia manome anao Pro maimaim-poana mandritra ny {months} volana.}}",
+    "claimFreePro": "Angataho ny Pro maimaim-poana",
+    "claimFreeProOnWeb": "Angataho amin'ny tranonkala",
+    "freeProClaimed": "Manana Pro ianao hatramin'ny {date}.",
+    "alreadyHaveProUntil": "Efa manana Pro ianao hatramin'ny {date}. Mbola tsy nampiasaina ity kaody ity, ka azonao omena olon-kafa.",
+    "alreadyHavePro": "Efa manana Pro ianao. Mbola tsy nampiasaina ity kaody ity, ka azonao omena olon-kafa."
 }

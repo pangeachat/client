@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-13 08:32:58.807485",
+    "@@last_modified": "2026-12-13 10:51:23.360279",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2643,5 +2643,11 @@
     "accountPausedByPangea": "Pangea yayimitsa akaunti yanu. Kuti mufunse za izi, tumizirani mauthenga kwa othandizira a Pangea.",
     "accountPausedSendRetry": "Sizinathe kutumizidwa. Yesaninso pakapita nthawi.",
     "translationOffInMedium": "Kumasulira kwazimitsidwa mu {level}.",
-    "writingHelpOffInMedium": "Thandizo lolemba lazimitsidwa mu {level}."
+    "writingHelpOffInMedium": "Thandizo lolemba lazimitsidwa mu {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Khodi iyi ikupatsani mwezi umodzi wa Pro kwaulere.} other{Khodi iyi ikupatsani miyezi {months} ya Pro kwaulere.}}",
+    "claimFreePro": "Pezani Pro kwaulere",
+    "claimFreeProOnWeb": "Pezani pa intaneti",
+    "freeProClaimed": "Muli ndi Pro mpaka {date}.",
+    "alreadyHaveProUntil": "Muli kale ndi Pro mpaka {date}. Khodi iyi sinagwiritsidwebe ntchito, choncho mutha kuipereka kwa wina.",
+    "alreadyHavePro": "Muli kale ndi Pro. Khodi iyi sinagwiritsidwebe ntchito, choncho mutha kuipereka kwa wina."
 }

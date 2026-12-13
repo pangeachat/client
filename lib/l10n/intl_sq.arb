@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-13 08:32:59.370214",
+    "@@last_modified": "2026-12-13 10:51:26.166947",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2643,5 +2643,11 @@
     "accountPausedByPangea": "Pangea ka pezulluar llogarinë tuaj. Për të pyetur rreth saj, kontaktoni mbështetjen e Pangea.",
     "accountPausedSendRetry": "Nuk mund të dërgohej. Provoni përsëri pas pak.",
     "translationOffInMedium": "Përkthimi është i çaktivizuar në {level}.",
-    "writingHelpOffInMedium": "Ndihma për shkrim është e çaktivizuar në {level}."
+    "writingHelpOffInMedium": "Ndihma për shkrim është e çaktivizuar në {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Ky kod ju jep 1 muaj Pro falas.} other{Ky kod ju jep {months} muaj Pro falas.}}",
+    "claimFreePro": "Kërko Pro falas",
+    "claimFreeProOnWeb": "Kërko në ueb",
+    "freeProClaimed": "Ju keni Pro deri më {date}.",
+    "alreadyHaveProUntil": "Ju tashmë keni Pro deri më {date}. Ky kod është ende i papërdorur, kështu që mund ta kaloni.",
+    "alreadyHavePro": "Ju tashmë keni Pro. Ky kod është ende i papërdorur, kështu që mund ta kaloni."
 }

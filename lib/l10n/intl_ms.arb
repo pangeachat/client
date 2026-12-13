@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-13 08:32:56.705135",
+    "@@last_modified": "2026-12-13 10:51:21.180451",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2643,5 +2643,11 @@
     "accountPausedByPangea": "Pangea telah menjeda akaun anda. Untuk bertanya mengenainya, hantar mesej kepada sokongan Pangea.",
     "accountPausedSendRetry": "Tidak dapat menghantar. Cuba lagi sebentar lagi.",
     "translationOffInMedium": "Terjemahan dimatikan dalam {level}.",
-    "writingHelpOffInMedium": "Bantuan penulisan dimatikan dalam {level}."
+    "writingHelpOffInMedium": "Bantuan penulisan dimatikan dalam {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Kod ini memberi anda 1 bulan Pro secara percuma.} other{Kod ini memberi anda {months} bulan Pro secara percuma.}}",
+    "claimFreePro": "Tuntut Pro percuma",
+    "claimFreeProOnWeb": "Tuntut di web",
+    "freeProClaimed": "Anda mempunyai Pro sehingga {date}.",
+    "alreadyHaveProUntil": "Anda sudah mempunyai Pro sehingga {date}. Kod ini masih belum digunakan, jadi anda boleh memberikannya kepada orang lain.",
+    "alreadyHavePro": "Anda sudah mempunyai Pro. Kod ini masih belum digunakan, jadi anda boleh memberikannya kepada orang lain."
 }

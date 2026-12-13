@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-13 08:33:00.629098",
+    "@@last_modified": "2026-12-13 10:51:26.570858",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2643,5 +2643,11 @@
     "accountPausedByPangea": "Pangea parantos ngareureuhkeun akun anjeun. Pikeun naroskeun perkawis éta, kirimkeun pesen ka dukungan Pangea.",
     "accountPausedSendRetry": "Teu tiasa ngirim. Cobi deui sakedap.",
     "translationOffInMedium": "Tarjamahan dipareuman dina {level}.",
-    "writingHelpOffInMedium": "Bantuan nulis dipareuman dina {level}."
+    "writingHelpOffInMedium": "Bantuan nulis dipareuman dina {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Kode ieu masihan anjeun 1 bulan Pro gratis.} other{Kode ieu masihan anjeun {months} bulan Pro gratis.}}",
+    "claimFreePro": "Klaim Pro gratis",
+    "claimFreeProOnWeb": "Klaim dina wéb",
+    "freeProClaimed": "Anjeun gaduh Pro dugi ka {date}.",
+    "alreadyHaveProUntil": "Anjeun parantos gaduh Pro dugi ka {date}. Kode ieu masih teu dianggo, janten anjeun tiasa masihkeun ka batur.",
+    "alreadyHavePro": "Anjeun parantos gaduh Pro. Kode ieu masih teu dianggo, janten anjeun tiasa masihkeun ka batur."
 }

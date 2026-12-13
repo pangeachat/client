@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-13 08:32:54.117999",
+    "@@last_modified": "2026-12-13 10:51:17.812110",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2643,5 +2643,11 @@
     "accountPausedByPangea": "Pangea-ն դադարեցրել է Ձեր հաշիվը։ Հարցերի դեպքում գրեք Pangea-ի աջակցման թիմին։",
     "accountPausedSendRetry": "Չհաջողվեց ուղարկել։ Խնդրում ենք մի փոքր ուշ նորից փորձել։",
     "translationOffInMedium": "Թարգմանությունն անջատված է {level} մակարդակում։",
-    "writingHelpOffInMedium": "Գրելու օգնությունն անջատված է {level} մակարդակում։"
+    "writingHelpOffInMedium": "Գրելու օգնությունն անջատված է {level} մակարդակում։",
+    "freeProCodeOffer": "{months, plural, =1{Այս կոդը ձեզ տալիս է 1 ամիս անվճար Pro:} other{Այս կոդը ձեզ տալիս է {months} ամիս անվճար Pro:}}",
+    "claimFreePro": "Ստանալ անվճար Pro",
+    "claimFreeProOnWeb": "Ստանալ վեբում",
+    "freeProClaimed": "Դուք ունեք Pro մինչև {date}:",
+    "alreadyHaveProUntil": "Դուք արդեն ունեք Pro մինչև {date}: Այս կոդը դեռ չի օգտագործվել, այնպես որ կարող եք այն փոխանցել:",
+    "alreadyHavePro": "Դուք արդեն ունեք Pro: Այս կոդը դեռ չի օգտագործվել, այնպես որ կարող եք այն փոխանցել:"
 }

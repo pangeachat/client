@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-13 08:32:59.673998",
+    "@@last_modified": "2026-12-13 10:51:26.226451",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -11048,5 +11048,11 @@
     "accountPausedByPangea": "Pangea je pauzirala vaš nalog. Da biste se raspitali o tome, pošaljite poruku Pangea podršci.",
     "accountPausedSendRetry": "Slanje neuspešno. Pokušajte ponovo za trenutak.",
     "translationOffInMedium": "Prevod je isključen u {level}.",
-    "writingHelpOffInMedium": "Pomoć pri pisanju je isključena u {level}."
+    "writingHelpOffInMedium": "Pomoć pri pisanju je isključena u {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Ovaj kod vam daje 1 mesec Pro-a besplatno.} other{Ovaj kod vam daje {months} meseci Pro-a besplatno.}}",
+    "claimFreePro": "Preuzmite besplatan Pro",
+    "claimFreeProOnWeb": "Preuzmite na vebu",
+    "freeProClaimed": "Imate Pro do {date}.",
+    "alreadyHaveProUntil": "Već imate Pro do {date}. Ovaj kod je i dalje neiskorišćen, tako da ga možete proslediti.",
+    "alreadyHavePro": "Već imate Pro. Ovaj kod je i dalje neiskorišćen, tako da ga možete proslediti."
 }

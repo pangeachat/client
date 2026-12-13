@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-13 08:32:55.696348",
+    "@@last_modified": "2026-12-13 10:51:23.339688",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2643,5 +2643,11 @@
     "accountPausedByPangea": "Pangea huet däi Kont pauséiert. Fir nozefroen, schreif dem Pangea Support eng Noriicht.",
     "accountPausedSendRetry": "Konnt net schécken. Probéier et an engem Moment nach eng Kéier.",
     "translationOffInMedium": "Iwwersetzung ass ausgeschalt an {level}.",
-    "writingHelpOffInMedium": "Schreifhëllef ass ausgeschalt an {level}."
+    "writingHelpOffInMedium": "Schreifhëllef ass ausgeschalt an {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Dëse Code gëtt Iech 1 Mount Pro gratis.} other{Dëse Code gëtt Iech {months} Méint Pro gratis.}}",
+    "claimFreePro": "Gratis Pro ufroen",
+    "claimFreeProOnWeb": "Um Web ufroen",
+    "freeProClaimed": "Dir hutt Pro bis de(n) {date}.",
+    "alreadyHaveProUntil": "Dir hutt scho Pro bis de(n) {date}. Dëse Code ass nach net benotzt, Dir kënnt en also weiderginn.",
+    "alreadyHavePro": "Dir hutt scho Pro. Dëse Code ass nach net benotzt, Dir kënnt en also weiderginn."
 }

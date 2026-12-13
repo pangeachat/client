@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-13 08:33:00.481774",
+    "@@last_modified": "2026-12-13 10:51:26.728450",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2643,5 +2643,11 @@
     "accountPausedByPangea": "Pangea imesitisha akaunti yako. Kuuliza kuhusu hilo, tuma ujumbe kwa usaidizi wa Pangea.",
     "accountPausedSendRetry": "Imeshindwa kutuma. Jaribu tena baada ya muda mfupi.",
     "translationOffInMedium": "Tafsiri imezimwa katika {level}.",
-    "writingHelpOffInMedium": "Usaidizi wa kuandika umezimwa katika {level}."
+    "writingHelpOffInMedium": "Usaidizi wa kuandika umezimwa katika {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Msimbo huu unakupa mwezi 1 wa Pro bila malipo.} other{Msimbo huu unakupa miezi {months} ya Pro bila malipo.}}",
+    "claimFreePro": "Dai Pro bila malipo",
+    "claimFreeProOnWeb": "Dai kwenye wavuti",
+    "freeProClaimed": "Una Pro hadi {date}.",
+    "alreadyHaveProUntil": "Tayari una Pro hadi {date}. Msimbo huu bado haujatumika, kwa hivyo unaweza kuupitisha.",
+    "alreadyHavePro": "Tayari una Pro. Msimbo huu bado haujatumika, kwa hivyo unaweza kuupitisha."
 }

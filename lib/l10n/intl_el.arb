@@ -3378,7 +3378,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-13 08:32:51.881930",
+    "@@last_modified": "2026-12-13 10:51:14.693498",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -10974,5 +10974,11 @@
     "accountPausedByPangea": "Η Pangea έχει θέσει τον λογαριασμό σας σε παύση. Για να ρωτήσετε σχετικά, στείλτε μήνυμα στην υποστήριξη της Pangea.",
     "accountPausedSendRetry": "Δεν ήταν δυνατή η αποστολή. Δοκιμάστε ξανά σε λίγο.",
     "translationOffInMedium": "Η μετάφραση είναι απενεργοποιημένη στο {level}.",
-    "writingHelpOffInMedium": "Η βοήθεια γραφής είναι απενεργοποιημένη στο {level}."
+    "writingHelpOffInMedium": "Η βοήθεια γραφής είναι απενεργοποιημένη στο {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Αυτός ο κωδικός σάς δίνει 1 μήνα Pro δωρεάν.} other{Αυτός ο κωδικός σάς δίνει {months} μήνες Pro δωρεάν.}}",
+    "claimFreePro": "Διεκδικήστε δωρεάν Pro",
+    "claimFreeProOnWeb": "Διεκδικήστε στον ιστό",
+    "freeProClaimed": "Έχετε Pro μέχρι {date}.",
+    "alreadyHaveProUntil": "Έχετε ήδη Pro μέχρι {date}. Αυτός ο κωδικός είναι ακόμα αχρησιμοποίητος, οπότε μπορείτε να τον δώσετε.",
+    "alreadyHavePro": "Έχετε ήδη Pro. Αυτός ο κωδικός είναι ακόμα αχρησιμοποίητος, οπότε μπορείτε να τον δώσετε."
 }

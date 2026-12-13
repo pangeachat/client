@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-13 08:32:51.482355",
+    "@@last_modified": "2026-12-13 10:51:13.627855",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10089,5 +10089,11 @@
     "accountPausedByPangea": "Pangea hat dein Konto pausiert. Um danach zu fragen, schreibe dem Pangea-Support eine Nachricht.",
     "accountPausedSendRetry": "Senden fehlgeschlagen. Versuche es in einem Moment erneut.",
     "translationOffInMedium": "Übersetzung ist in {level} deaktiviert.",
-    "writingHelpOffInMedium": "Schreibhilfe ist in {level} deaktiviert."
+    "writingHelpOffInMedium": "Schreibhilfe ist in {level} deaktiviert.",
+    "freeProCodeOffer": "{months, plural, =1{Dieser Code gibt dir 1 Monat Pro gratis.} other{Dieser Code gibt dir {months} Monate Pro gratis.}}",
+    "claimFreePro": "Gratis Pro einlösen",
+    "claimFreeProOnWeb": "Im Web einlösen",
+    "freeProClaimed": "Du hast Pro bis zum {date}.",
+    "alreadyHaveProUntil": "Du hast bereits Pro bis zum {date}. Dieser Code ist noch unbenutzt, du kannst ihn also weitergeben.",
+    "alreadyHavePro": "Du hast bereits Pro. Dieser Code ist noch unbenutzt, du kannst ihn also weitergeben."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-13 08:32:51.988092",
+    "@@last_modified": "2026-12-13 10:51:15.027105",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10190,5 +10190,11 @@
     "accountPausedByPangea": "Pangea حساب شما را متوقف کرده است. برای پرسیدن در مورد آن، به پشتیبانی Pangea پیام دهید.",
     "accountPausedSendRetry": "ارسال نشد. لحظاتی دیگر دوباره امتحان کنید.",
     "translationOffInMedium": "ترجمه در {level} خاموش است.",
-    "writingHelpOffInMedium": "کمک نوشتاری در {level} خاموش است."
+    "writingHelpOffInMedium": "کمک نوشتاری در {level} خاموش است.",
+    "freeProCodeOffer": "{months, plural, =1{این کد به شما ۱ ماه اشتراک حرفه‌ای رایگان می‌دهد.} other{این کد به شما {months} ماه اشتراک حرفه‌ای رایگان می‌دهد.}}",
+    "claimFreePro": "اشتراک حرفه‌ای رایگان را دریافت کنید",
+    "claimFreeProOnWeb": "در وب دریافت کنید",
+    "freeProClaimed": "شما تا {date} اشتراک حرفه‌ای دارید.",
+    "alreadyHaveProUntil": "شما تا {date} اشتراک حرفه‌ای دارید. این کد هنوز استفاده نشده است، بنابراین می‌توانید آن را به دیگری بدهید.",
+    "alreadyHavePro": "شما در حال حاضر اشتراک حرفه‌ای دارید. این کد هنوز استفاده نشده است، بنابراین می‌توانید آن را به دیگری بدهید."
 }

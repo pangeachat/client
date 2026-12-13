@@ -2857,7 +2857,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-13 08:33:01.201613",
+    "@@last_modified": "2026-12-13 10:51:28.552318",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10106,5 +10106,11 @@
     "accountPausedByPangea": "Pangea hisobingizni to'xtatdi. Bu haqda so'rash uchun Pangea qo'llab-quvvatlash xizmatiga xabar yuboring.",
     "accountPausedSendRetry": "Yuborib bo'lmadi. Bir ozdan keyin qayta urinib ko'ring.",
     "translationOffInMedium": "{level}da tarjima oʻchirilgan.",
-    "writingHelpOffInMedium": "{level}da yozish yordami oʻchirilgan."
+    "writingHelpOffInMedium": "{level}da yozish yordami oʻchirilgan.",
+    "freeProCodeOffer": "{months, plural, =1{Bu kod sizga 1 oy bepul Pro beradi.} other{Bu kod sizga {months} oy bepul Pro beradi.}}",
+    "claimFreePro": "Bepul Pro'ni oling",
+    "claimFreeProOnWeb": "Veb-saytda oling",
+    "freeProClaimed": "Sizda {date}gacha Pro bor.",
+    "alreadyHaveProUntil": "Sizda {date}gacha Pro bor. Bu kod hali ishlatilmagan, shuning uchun uni boshqaga berishingiz mumkin.",
+    "alreadyHavePro": "Sizda allaqachon Pro bor. Bu kod hali ishlatilmagan, shuning uchun uni boshqaga berishingiz mumkin."
 }

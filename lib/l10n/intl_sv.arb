@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-13 08:33:00.338806",
+    "@@last_modified": "2026-12-13 10:51:26.500655",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10617,5 +10617,11 @@
     "accountPausedByPangea": "Pangea har pausat ditt konto. För att fråga om det, meddela Pangeas support.",
     "accountPausedSendRetry": "Kunde inte skicka. Försök igen om en stund.",
     "translationOffInMedium": "Översättning är avstängd i {level}.",
-    "writingHelpOffInMedium": "Skrivhjälp är avstängd i {level}."
+    "writingHelpOffInMedium": "Skrivhjälp är avstängd i {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Denna kod ger dig 1 månad Pro gratis.} other{Denna kod ger dig {months} månader Pro gratis.}}",
+    "claimFreePro": "Hämta gratis Pro",
+    "claimFreeProOnWeb": "Hämta på webben",
+    "freeProClaimed": "Du har Pro till {date}.",
+    "alreadyHaveProUntil": "Du har redan Pro till {date}. Denna kod är fortfarande oanvänd, så du kan ge den vidare.",
+    "alreadyHavePro": "Du har redan Pro. Denna kod är fortfarande oanvänd, så du kan ge den vidare."
 }

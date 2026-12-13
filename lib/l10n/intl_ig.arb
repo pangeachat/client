@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-13 08:32:54.650323",
+    "@@last_modified": "2026-12-13 10:51:17.829003",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2643,5 +2643,11 @@
     "accountPausedByPangea": "Pangea akwụsịla akaụntụ gị. Iji jụọ maka ya, ziga nkwado Pangea ozi.",
     "accountPausedSendRetry": "Enweghị ike izipu. Gbalịa ọzọ n'oge na-adịghị anya.",
     "translationOffInMedium": "Ntụgharị asụsụ anaghị arụ ọrụ na {level}.",
-    "writingHelpOffInMedium": "Enyemaka ide ihe anaghị arụ ọrụ na {level}."
+    "writingHelpOffInMedium": "Enyemaka ide ihe anaghị arụ ọrụ na {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Koodu a na-enye gị otu ọnwa Pro n'efu.} other{Koodu a na-enye gị ọnwa Pro {months} n'efu.}}",
+    "claimFreePro": "Nweta Pro n'efu",
+    "claimFreeProOnWeb": "Nweta na webụ",
+    "freeProClaimed": "Ị nwere Pro ruo {date}.",
+    "alreadyHaveProUntil": "Ị nweela Pro ruo {date}. Koodu a ka ejibeghị, yabụ ị nwere ike inyefe ya.",
+    "alreadyHavePro": "Ị nweela Pro. Koodu a ka ejibeghị, yabụ ị nwere ike inyefe ya."
 }

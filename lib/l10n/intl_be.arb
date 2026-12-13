@@ -3517,7 +3517,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-13 08:32:50.498708",
+    "@@last_modified": "2026-12-13 10:51:12.541779",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10116,5 +10116,11 @@
     "accountPausedByPangea": "Pangea прыпыніла ваш уліковы запіс. Каб даведацца пра гэта, напішыце ў службу падтрымкі Pangea.",
     "accountPausedSendRetry": "Не атрымалася адправіць. Паспрабуйце яшчэ раз праз некалькі хвілін.",
     "translationOffInMedium": "Пераклад адключаны ў {level}.",
-    "writingHelpOffInMedium": "Дапамога ў напісанні адключана ў {level}."
+    "writingHelpOffInMedium": "Дапамога ў напісанні адключана ў {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Гэты код дае вам 1 месяц Pro бясплатна.} other{Гэты код дае вам {months} месяцы Pro бясплатна.}}",
+    "claimFreePro": "Атрымаць Pro бясплатна",
+    "claimFreeProOnWeb": "Атрымаць у інтэрнэце",
+    "freeProClaimed": "У вас ёсць Pro да {date}.",
+    "alreadyHaveProUntil": "У вас ужо ёсць Pro да {date}. Гэты код яшчэ не выкарыстаны, таму вы можаце перадаць яго.",
+    "alreadyHavePro": "У вас ужо ёсць Pro. Гэты код яшчэ не выкарыстаны, таму вы можаце перадаць яго."
 }

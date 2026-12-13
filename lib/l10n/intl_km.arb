@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-12-13 08:32:55.231981",
+    "@@last_modified": "2026-12-13 10:51:19.292678",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -2643,5 +2643,11 @@
     "accountPausedByPangea": "Pangea បានផ្អាកគណនីរបស់អ្នក។ ដើម្បីសាកសួរអំពីវា សូមផ្ញើសារទៅកាន់ផ្នែកជំនួយ Pangea។",
     "accountPausedSendRetry": "មិនអាចផ្ញើបានទេ។ សូមព្យាយាមម្ដងទៀតនៅពេលក្រោយ។",
     "translationOffInMedium": "ការបកប្រែត្រូវបានបិទនៅក្នុង {level}។",
-    "writingHelpOffInMedium": "ជំនួយការសរសេរត្រូវបានបិទនៅក្នុង {level}។"
+    "writingHelpOffInMedium": "ជំនួយការសរសេរត្រូវបានបិទនៅក្នុង {level}។",
+    "freeProCodeOffer": "{months, plural, =1{លេខកូដនេះផ្ដល់ជូនលោកអ្នកនូវ Pro រយៈពេល 1 ខែដោយឥតគិតថ្លៃ។} other{លេខកូដនេះផ្ដល់ជូនលោកអ្នកនូវ Pro រយៈពេល {months} ខែដោយឥតគិតថ្លៃ។}}",
+    "claimFreePro": "ទាមទារ Pro ឥតគិតថ្លៃ",
+    "claimFreeProOnWeb": "ទាមទារនៅលើគេហទំព័រ",
+    "freeProClaimed": "លោកអ្នកមាន Pro រហូតដល់ថ្ងៃទី {date}។",
+    "alreadyHaveProUntil": "លោកអ្នកមាន Pro រួចហើយរហូតដល់ថ្ងៃទី {date}។ លេខកូដនេះនៅមិនទាន់បានប្រើទេ ដូច្នេះលោកអ្នកអាចបញ្ជូនវាបន្តបាន។",
+    "alreadyHavePro": "លោកអ្នកមាន Pro រួចហើយ។ លេខកូដនេះនៅមិនទាន់បានប្រើទេ ដូច្នេះលោកអ្នកអាចបញ្ជូនវាបន្តបាន។"
 }

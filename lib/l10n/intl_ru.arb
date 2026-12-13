@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-13 08:32:58.407294",
+    "@@last_modified": "2026-12-13 10:51:24.665888",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11073,5 +11073,11 @@
     "accountPausedByPangea": "Pangea приостановила вашу учетную запись. Чтобы узнать подробности, напишите в службу поддержки Pangea.",
     "accountPausedSendRetry": "Не удалось отправить. Повторите попытку через некоторое время.",
     "translationOffInMedium": "Перевод отключен в {level}.",
-    "writingHelpOffInMedium": "Помощь в написании отключена в {level}."
+    "writingHelpOffInMedium": "Помощь в написании отключена в {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Этот код дает вам 1 месяц Pro бесплатно.} other{Этот код дает вам {months} месяцев Pro бесплатно.}}",
+    "claimFreePro": "Получить Pro бесплатно",
+    "claimFreeProOnWeb": "Получить в интернете",
+    "freeProClaimed": "У вас есть Pro до {date}.",
+    "alreadyHaveProUntil": "У вас уже есть Pro до {date}. Этот код еще не использован, так что вы можете передать его.",
+    "alreadyHavePro": "У вас уже есть Pro. Этот код еще не использован, так что вы можете передать его."
 }

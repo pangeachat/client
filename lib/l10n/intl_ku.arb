@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-13 08:32:55.721519",
+    "@@last_modified": "2026-12-13 10:51:19.305616",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2643,5 +2643,11 @@
     "accountPausedByPangea": "پەنگیا هەژماری تۆی ڕاگرتووە. بۆ پرسیارکردن لەبارەیەوە، نامە بۆ پشتیوانی پەنگیا بنێرە.",
     "accountPausedSendRetry": "نەتوانرا بنێردرێت. دوای ماوەیەک دووبارە هەوڵبدەوە.",
     "translationOffInMedium": "وەرگێڕان لە {level} ناچالاکە.",
-    "writingHelpOffInMedium": "یارمەتیی نووسین لە {level} ناچالاکە."
+    "writingHelpOffInMedium": "یارمەتیی نووسین لە {level} ناچالاکە.",
+    "freeProCodeOffer": "{months, plural, =1{ئەم کۆدە 1 مانگ پرۆ بە خۆڕایی پێت دەدات.} other{ئەم کۆدە {months} مانگ پرۆ بە خۆڕایی پێت دەدات.}}",
+    "claimFreePro": "پرۆی خۆڕایی وەرگرە",
+    "claimFreeProOnWeb": "لە وێبسایت وەرگرە",
+    "freeProClaimed": "تۆ پرۆت هەیە تا {date}.",
+    "alreadyHaveProUntil": "تۆ پێشتر پرۆت هەیە تا {date}. ئەم کۆدە هێشتا بەکارنەهاتووە، بۆیە دەتوانیت بیدەیت بە کەسێکی تر.",
+    "alreadyHavePro": "تۆ پێشتر پرۆت هەیە. ئەم کۆدە هێشتا بەکارنەهاتووە، بۆیە دەتوانیت بیدەیت بە کەسێکی تر."
 }

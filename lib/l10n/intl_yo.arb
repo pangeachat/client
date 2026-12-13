@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-13 08:33:01.957226",
+    "@@last_modified": "2026-12-13 10:51:29.001769",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2643,5 +2643,11 @@
     "accountPausedByPangea": "Pangea ti da àkọọlẹ rẹ duro. Lati beere nipa rẹ, fi ifiranṣẹ ranṣẹ si atilẹyin Pangea.",
     "accountPausedSendRetry": "Ko le firanṣẹ. Gbiyanju lẹẹkansi ni iṣẹju diẹ.",
     "translationOffInMedium": "Itumọ ti wa ni pipa ni {level}.",
-    "writingHelpOffInMedium": "Iranlọwọ kikọ ti wa ni pipa ni {level}."
+    "writingHelpOffInMedium": "Iranlọwọ kikọ ti wa ni pipa ni {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Koodu yii fun ọ ni oṣu 1 ti Pro fun ọfẹ.} other{Koodu yii fun ọ ni oṣu {months} ti Pro fun ọfẹ.}}",
+    "claimFreePro": "Gba Pro ọfẹ",
+    "claimFreeProOnWeb": "Gba lori oju opo wẹẹbu",
+    "freeProClaimed": "O ni Pro titi di {date}.",
+    "alreadyHaveProUntil": "O ti ni Pro titi di {date}. Koodu yii ko tii lo, nitorina o le fi fun elomiran.",
+    "alreadyHavePro": "O ti ni Pro. Koodu yii ko tii lo, nitorina o le fi fun elomiran."
 }

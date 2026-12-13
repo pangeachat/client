@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-13 08:33:01.194570",
+    "@@last_modified": "2026-12-13 10:51:28.336221",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2643,5 +2643,11 @@
     "accountPausedByPangea": "Pangea سىزنىڭ ھېساباتىڭىزنى توختاتتى. بۇ ھەقتە سۈرۈشتۈرۈش ئۈچۈن، Pangea ياردەم مەركىزىگە ئۇچۇر يوللاڭ.",
     "accountPausedSendRetry": "يوللىغىلى بولمىدى. ئازراق تۇرۇپ قايتا سىناڭ.",
     "translationOffInMedium": "{level} دەرىجىدە تەرجىمە قىلىش ئېتىپ قويۇلدى.",
-    "writingHelpOffInMedium": "{level} دەرىجىدە يېزىش ياردىمى ئېتىپ قويۇلدى."
+    "writingHelpOffInMedium": "{level} دەرىجىدە يېزىش ياردىمى ئېتىپ قويۇلدى.",
+    "freeProCodeOffer": "{months, plural, =1{بۇ كود سىزگە 1 ئايلىق ھەقسىز Pro بېرىدۇ.} other{بۇ كود سىزگە {months} ئايلىق ھەقسىز Pro بېرىدۇ.}}",
+    "claimFreePro": "ھەقسىز Pro تەلەپ قىلىڭ",
+    "claimFreeProOnWeb": "توردا تەلەپ قىلىڭ",
+    "freeProClaimed": "سىزنىڭ Pro مۇددىتىڭىز {date} غىچە.",
+    "alreadyHaveProUntil": "سىزنىڭ Pro مۇددىتىڭىز {date} غىچە. بۇ كود يەنىلا ئىشلىتىلمىگەن، شۇڭا ئۇنى باشقىلارغا بېرەلەيسىز.",
+    "alreadyHavePro": "سىزنىڭ Pro مۇددىتىڭىز بار. بۇ كود يەنىلا ئىشلىتىلمىگەن، شۇڭا ئۇنى باشقىلارغا بېرەلەيسىز."
 }

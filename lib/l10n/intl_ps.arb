@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-13 08:32:58.150779",
+    "@@last_modified": "2026-12-13 10:51:23.701792",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2643,5 +2643,11 @@
     "accountPausedByPangea": "Pangea ستاسو حساب ودرولی دی. د دې په اړه پوښتنې لپاره، د Pangea ملاتړ ته پیغام واستوئ.",
     "accountPausedSendRetry": "استول ونه شول. لږ وروسته بیا هڅه وکړئ.",
     "translationOffInMedium": "په {level} کې ژباړه بنده ده.",
-    "writingHelpOffInMedium": "په {level} کې د لیکلو مرسته بنده ده."
+    "writingHelpOffInMedium": "په {level} کې د لیکلو مرسته بنده ده.",
+    "freeProCodeOffer": "{months, plural, =1{دا کوډ تاسو ته د ۱ میاشتې پرو وړیا درکوي.} other{دا کوډ تاسو ته د {months} میاشتو پرو وړیا درکوي.}}",
+    "claimFreePro": "وړیا پرو ترلاسه کړئ",
+    "claimFreeProOnWeb": "په وېب کې ترلاسه کړئ",
+    "freeProClaimed": "تاسو تر {date} پورې پرو لرئ.",
+    "alreadyHaveProUntil": "تاسو تر {date} پورې پرو لرئ. دا کوډ لا تر اوسه نه دی کارول شوی، نو تاسو یې بل چا ته ورکولی شئ.",
+    "alreadyHavePro": "تاسو لا دمخه پرو لرئ. دا کوډ لا تر اوسه نه دی کارول شوی، نو تاسو یې بل چا ته ورکولی شئ."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-13 08:32:51.440078",
+    "@@last_modified": "2026-12-13 10:51:14.284746",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -11044,5 +11044,11 @@
     "accountPausedByPangea": "Pangea paŭzigis vian konton. Por demandi pri tio, mesaĝu al la subteno de Pangea.",
     "accountPausedSendRetry": "Ne eblis sendi. Provu denove post momento.",
     "translationOffInMedium": "Tradukado estas malŝaltita en {level}.",
-    "writingHelpOffInMedium": "Skribhelpo estas malŝaltita en {level}."
+    "writingHelpOffInMedium": "Skribhelpo estas malŝaltita en {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Ĉi tiu kodo donas al vi 1 monaton da Pro senpage.} other{Ĉi tiu kodo donas al vi {months} monatojn da Pro senpage.}}",
+    "claimFreePro": "Akiri senpagan Pro",
+    "claimFreeProOnWeb": "Akiri rete",
+    "freeProClaimed": "Vi havas Pro ĝis {date}.",
+    "alreadyHaveProUntil": "Vi jam havas Pro ĝis {date}. Ĉi tiu kodo estas ankoraŭ neuzata, do vi povas transdoni ĝin.",
+    "alreadyHavePro": "Vi jam havas Pro. Ĉi tiu kodo estas ankoraŭ neuzata, do vi povas transdoni ĝin."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-13 08:32:50.165653",
+    "@@last_modified": "2026-12-13 10:51:12.371826",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10727,5 +10727,11 @@
     "accountPausedByPangea": "Pangea আপনার অ্যাকাউন্ট স্থগিত করেছে। এটি সম্পর্কে জিজ্ঞাসা করতে, Pangea সহায়তাকে বার্তা পাঠান।",
     "accountPausedSendRetry": "পাঠানো যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।",
     "translationOffInMedium": "{level}-এ অনুবাদ বন্ধ আছে।",
-    "writingHelpOffInMedium": "{level}-এ লেখার সহায়তা বন্ধ আছে।"
+    "writingHelpOffInMedium": "{level}-এ লেখার সহায়তা বন্ধ আছে।",
+    "freeProCodeOffer": "{months, plural, =1{এই কোডটি আপনাকে ১ মাসের প্রো বিনামূল্যে দেবে।} other{এই কোডটি আপনাকে {months} মাসের প্রো বিনামূল্যে দেবে।}}",
+    "claimFreePro": "বিনামূল্যে প্রো দাবি করুন",
+    "claimFreeProOnWeb": "ওয়েবে দাবি করুন",
+    "freeProClaimed": "{date} পর্যন্ত আপনার প্রো আছে।",
+    "alreadyHaveProUntil": "{date} পর্যন্ত আপনার ইতিমধ্যেই প্রো আছে। এই কোডটি এখনও অব্যবহৃত, তাই আপনি এটি অন্যকে দিতে পারেন।",
+    "alreadyHavePro": "আপনার ইতিমধ্যেই প্রো আছে। এই কোডটি এখনও অব্যবহৃত, তাই আপনি এটি অন্যকে দিতে পারেন।"
 }

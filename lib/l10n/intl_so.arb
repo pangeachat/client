@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-13 08:32:59.623387",
+    "@@last_modified": "2026-12-13 10:51:26.463359",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2643,5 +2643,11 @@
     "accountPausedByPangea": "Pangea ayaa hakisay akoonkaaga. Si aad wax uga weydiiso, farriin u dir taageerada Pangea.",
     "accountPausedSendRetry": "Lama diri karin. Isku day mar kale daqiiqad gudaheed.",
     "translationOffInMedium": "Tarjumiddu waa dansan tahay {level}.",
-    "writingHelpOffInMedium": "Caawinta qoraalka waa dansan tahay {level}."
+    "writingHelpOffInMedium": "Caawinta qoraalka waa dansan tahay {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Koodhkani waxa uu ku siinayaa 1 bil oo Pro ah oo bilaash ah.} other{Koodhkani waxa uu ku siinayaa {months} bilood oo Pro ah oo bilaash ah.}}",
+    "claimFreePro": "Dalbo Pro bilaash ah",
+    "claimFreeProOnWeb": "Ku dalbo shabakadda",
+    "freeProClaimed": "Waxaad haysataa Pro ilaa {date}.",
+    "alreadyHaveProUntil": "Waxaad hore u haysatay Pro ilaa {date}. Koodhkan weli lama isticmaalin, markaa waad gudbin kartaa.",
+    "alreadyHavePro": "Waxaad hore u haysataa Pro. Koodhkan weli lama isticmaalin, markaa waad gudbin kartaa."
 }

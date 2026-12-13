@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-13 08:32:55.045739",
+    "@@last_modified": "2026-12-13 10:51:18.835609",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10295,5 +10295,11 @@
     "accountPausedByPangea": "Pangea에서 회원님의 계정을 일시 중지했습니다. 문의하려면 Pangea 지원팀에 메시지를 보내세요.",
     "accountPausedSendRetry": "보낼 수 없습니다. 잠시 후 다시 시도하세요.",
     "translationOffInMedium": "{level}에서 번역이 꺼져 있습니다.",
-    "writingHelpOffInMedium": "{level}에서 작문 도우미가 꺼져 있습니다."
+    "writingHelpOffInMedium": "{level}에서 작문 도우미가 꺼져 있습니다.",
+    "freeProCodeOffer": "{months, plural, =1{이 코드로 1개월 Pro를 무료로 이용할 수 있습니다.} other{이 코드로 {months}개월 Pro를 무료로 이용할 수 있습니다.}}",
+    "claimFreePro": "Pro 무료 이용하기",
+    "claimFreeProOnWeb": "웹에서 이용하기",
+    "freeProClaimed": "{date}까지 Pro를 이용할 수 있습니다.",
+    "alreadyHaveProUntil": "{date}까지 이미 Pro를 이용하고 있습니다. 이 코드는 아직 사용되지 않았으므로 다른 사람에게 전달할 수 있습니다.",
+    "alreadyHavePro": "이미 Pro를 이용하고 있습니다. 이 코드는 아직 사용되지 않았으므로 다른 사람에게 전달할 수 있습니다."
 }

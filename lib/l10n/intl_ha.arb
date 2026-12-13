@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-13 08:32:53.025961",
+    "@@last_modified": "2026-12-13 10:51:16.384967",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2643,5 +2643,11 @@
     "accountPausedByPangea": "Pangea ya dakatar da asusunka. Don yin tambaya game da shi, aika saƙo ga tallafin Pangea.",
     "accountPausedSendRetry": "Ba a iya aikawa ba. Gwada kuma nan da ɗan lokaci.",
     "translationOffInMedium": "An kashe fassarar a {level}.",
-    "writingHelpOffInMedium": "An kashe taimakon rubutu a {level}."
+    "writingHelpOffInMedium": "An kashe taimakon rubutu a {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Wannan lambar tana ba ka wata 1 na Pro kyauta.} other{Wannan lambar tana ba ka watanni {months} na Pro kyauta.}}",
+    "claimFreePro": "Karɓi Pro kyauta",
+    "claimFreeProOnWeb": "Karɓa a yanar gizo",
+    "freeProClaimed": "Kana da Pro har zuwa {date}.",
+    "alreadyHaveProUntil": "Kana da Pro har zuwa {date}. Wannan lambar har yanzu ba a yi amfani da ita ba, don haka za ka iya ba da ita.",
+    "alreadyHavePro": "Kana da Pro. Wannan lambar har yanzu ba a yi amfani da ita ba, don haka za ka iya ba da ita."
 }
