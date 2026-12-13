@@ -14,6 +14,7 @@ import 'package:fluffychat/routes/chat/events/audio_playback_speed_controller.da
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_audio_capture.dart';
+import 'package:fluffychat/routes/chat/live_amplitude_bars.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
 
 class _FakeCapture implements SttAudioCaptureApi {
@@ -116,7 +117,7 @@ void main() {
     expect(capture.started, isTrue);
     expect(find.byIcon(Icons.stop), findsOneWidget);
     expect(find.byTooltip('Stop recording'), findsOneWidget);
-    expect(find.text('Listening…'), findsOneWidget);
+    expect(find.byType(LiveAmplitudeBars), findsOneWidget);
   });
 
   testWidgets('says the mic is getting ready until it is live, and never '
@@ -179,7 +180,7 @@ void main() {
     permission.complete(true);
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.stop), findsOneWidget);
-    expect(find.text('Listening…'), findsOneWidget);
+    expect(find.byType(LiveAmplitudeBars), findsOneWidget);
   });
 
   testWidgets('the foot row holds Skip always and Continue once answered', (
