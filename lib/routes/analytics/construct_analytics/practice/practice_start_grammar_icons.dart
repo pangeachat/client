@@ -14,7 +14,15 @@ import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_targe
 class PracticeStartGrammarIcons extends StatelessWidget {
   final List<PracticeTarget> points;
 
-  const PracticeStartGrammarIcons({required this.points, super.key});
+  /// Offline, the built-in icons show and no image is requested: a request
+  /// would only wait for its failure.
+  final bool offline;
+
+  const PracticeStartGrammarIcons({
+    required this.points,
+    required this.offline,
+    super.key,
+  });
 
   static const double _slotSize = 56.0;
   static const Size _iconSize = Size(40.0, 40.0);
@@ -50,7 +58,14 @@ class PracticeStartGrammarIcons extends StatelessWidget {
               SizedBox.square(
                 dimension: _slotSize,
                 child: Center(
-                  child: MorphIcon(feature: feature, tag: tag, size: _iconSize),
+                  child: offline
+                      ? Icon(feature.fallbackIcon, size: _iconSize.width)
+                      : MorphIcon(
+                          feature: feature,
+                          tag: tag,
+                          size: _iconSize,
+                          fallbackWhileLoading: true,
+                        ),
                 ),
               ),
           ],

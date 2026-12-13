@@ -1,7 +1,10 @@
+import 'package:flutter/material.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
 import 'package:fluffychat/pangea/morphs/morph_features_enum.dart';
+import 'package:fluffychat/pangea/morphs/morph_icon.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_start_grammar_icons.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
@@ -146,6 +149,34 @@ void main() {
         (MorphFeaturesEnum.Tense, 'Past'),
         (MorphFeaturesEnum.Number, 'Plur'),
       ]);
+    });
+
+    testWidgets('offline shows the built-in icons and requests none', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: PracticeStartGrammarIcons(
+            points: [
+              _target('fui', _name, tag: 'Past').target,
+              _target(
+                'casas',
+                _name,
+                feature: MorphFeaturesEnum.Number,
+                tag: 'Plur',
+              ).target,
+            ],
+            offline: true,
+          ),
+        ),
+      );
+
+      expect(find.byType(MorphIcon), findsNothing);
+      expect(find.byIcon(MorphFeaturesEnum.Tense.fallbackIcon), findsOneWidget);
+      expect(
+        find.byIcon(MorphFeaturesEnum.Number.fallbackIcon),
+        findsOneWidget,
+      );
     });
   });
 }

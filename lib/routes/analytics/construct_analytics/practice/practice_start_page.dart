@@ -212,7 +212,10 @@ class PracticeStartPage extends StatelessWidget {
                             offline: offline,
                           ),
                         if (grammarPoints.isNotEmpty)
-                          PracticeStartGrammarIcons(points: grammarPoints),
+                          PracticeStartGrammarIcons(
+                            points: grammarPoints,
+                            offline: offline,
+                          ),
                       ],
                     ),
                     _typeTiles(context, l10n),
