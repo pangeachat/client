@@ -111,6 +111,10 @@ class DiscountCodeViewModel {
     );
     final response = result.result;
     if (response != null) {
+      // The code is spent: a cached "valid" answer would offer it again if
+      // the gift link is reopened. Cached answers are keyed by code and plan,
+      // so all are dropped.
+      unawaited(ValidatePromoCodeRepo.instance.clearCache());
       // The grant stands whether or not the page is still open, so the
       // entitlement refresh does not wait on it.
       final refresh = onGranted?.call();
