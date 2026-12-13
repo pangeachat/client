@@ -600,12 +600,14 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
                       label: Text(l10n.readAloudStartOver),
                     ),
                   ),
-                  ?widget.footer,
                 ],
               ),
             ),
           ),
         ),
+        // Outside the scrolling area, so the hint is never cut off when
+        // space runs short.
+        ?widget.footer,
       ],
     );
   }
