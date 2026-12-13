@@ -62,6 +62,9 @@ class ErrorHandler {
   /// those errors in Dart. Off web [body] runs as is: [PlatformDispatcher]
   /// already covers it there.
   ///
+  /// Errors raised outside Dart, such as from browser extensions or injected
+  /// scripts, still arrive through Sentry's browser handler.
+  ///
   /// [body] must initialize the binding and call `runApp` itself — Flutter
   /// requires the two to share a zone.
   ///
