@@ -80,19 +80,15 @@ class FreeProClaim extends StatelessWidget {
     final theme = Theme.of(context);
     final subscription = MatrixState.pangeaController.subscriptionController;
 
-    final held = heldPro(subscription.subscriptionStatus);
-    if (held != null) return _AlreadyPro(until: held.until);
-
-    final mode = freeProClaimMode(
-      isWeb: kIsWeb,
-      platform: defaultTargetPlatform,
-      presentation: subscription.purchasePresentation,
-    );
-    if (mode == FreeProClaimMode.none) return const SizedBox.shrink();
-
-    return ValueListenableBuilder(
-      valueListenable: viewModel.claimLoader,
-      builder: (context, state, _) {
+    // Rebuilds on both the claim and the subscription state: the storefront
+    // may resolve after the page opens (iOS), and a claim made on the web
+    // shows up as Pro on return.
+    return ListenableBuilder(
+      listenable: Listenable.merge([viewModel.claimLoader, subscription.state]),
+      builder: (context, _) {
+        final state = viewModel.claimLoader.value;
+        // A claim made here is reported as such, before the held-Pro check
+        // its own refresh would otherwise trip.
         if (state case AsyncLoaded(value: final granted)) {
           final until = granted.expiresAt;
           return _Line(
@@ -103,6 +99,16 @@ class FreeProClaim extends StatelessWidget {
                 : l10n.freeProClaimed(DateFormatter.format(until)),
           );
         }
+        final held = heldPro(subscription.subscriptionStatus);
+        if (held != null) return _AlreadyPro(until: held.until);
+
+        final mode = freeProClaimMode(
+          isWeb: kIsWeb,
+          platform: defaultTargetPlatform,
+          presentation: subscription.purchasePresentation,
+        );
+        if (mode == FreeProClaimMode.none) return const SizedBox.shrink();
+
         if (state case AsyncError(error: final ClaimPromoCodeException e)) {
           switch (e.refusal) {
             case ClaimPromoCodeRefusal.alreadySubscribed:
@@ -142,11 +148,7 @@ class FreeProClaim extends StatelessWidget {
                   ? null
                   : () => mode == FreeProClaimMode.onWeb
                         ? _claimOnWeb()
-                        : viewModel.claimFreePro(
-                            onGranted: () => subscription.reinitialize(
-                              Matrix.of(context).client.userID,
-                            ),
-                          ),
+                        : _claimInApp(context),
               child: loading
                   ? const SizedBox.square(
                       dimension: 18,
@@ -166,6 +168,15 @@ class FreeProClaim extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+
+  void _claimInApp(BuildContext context) {
+    // The user ID is read now: the refresh runs even if the page has closed.
+    final userID = Matrix.of(context).client.userID;
+    viewModel.claimFreePro(
+      onGranted: () => MatrixState.pangeaController.subscriptionController
+          .reinitialize(userID),
     );
   }
 

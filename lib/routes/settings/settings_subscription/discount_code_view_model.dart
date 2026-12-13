@@ -109,16 +109,19 @@ class DiscountCodeViewModel {
     final result = await ClaimPromoCodeRepo.instance.claim(
       ClaimPromoCodeRequest(userID: _userID, code: _code),
     );
-    if (_disposed) return;
     final response = result.result;
-    if (response == null) {
-      _claimLoader.value = AsyncError(
-        result.error ??
-            const ClaimPromoCodeException(ClaimPromoCodeRefusal.failed),
-      );
+    if (response != null) {
+      // The grant stands whether or not the page is still open, so the
+      // entitlement refresh does not wait on it.
+      final refresh = onGranted?.call();
+      if (!_disposed) _claimLoader.value = AsyncLoaded(response);
+      await refresh;
       return;
     }
-    _claimLoader.value = AsyncLoaded(response);
-    await onGranted?.call();
+    if (_disposed) return;
+    _claimLoader.value = AsyncError(
+      result.error ??
+          const ClaimPromoCodeException(ClaimPromoCodeRefusal.failed),
+    );
   }
 }
