@@ -111,6 +111,8 @@ void main() {
     String langCode, {
     required bool withTokens,
     String? html,
+    double? width = _width,
+    double fontSize = 16,
   }) async {
     final body = bodyOf(parts);
     final event = PangeaMessageEvent(
@@ -143,12 +145,16 @@ void main() {
           child: Scaffold(
             body: Align(
               alignment: Alignment.topLeft,
-              child: SizedBox(
-                width: _width,
+              child: ConstrainedBox(
+                // Null [width]: as wide as the message needs, up to [_width],
+                // as in a chat bubble.
+                constraints: width == null
+                    ? const BoxConstraints(maxWidth: _width)
+                    : BoxConstraints.tightFor(width: width),
                 child: HtmlMessage(
                   html: html ?? body,
                   room: room,
-                  fontSize: 16,
+                  fontSize: fontSize,
                   linkStyle: const TextStyle(),
                   onOpen: (_) {},
                   event: event.event,
@@ -268,6 +274,34 @@ void main() {
       }
     });
   }
+
+  testWidgets('a message wraps the same in a box a hair narrower than it', (
+    tester,
+  ) async {
+    // The toolbar's copy of a selected message gets the width the chat bubble
+    // measured, which comes back a few millionths of a pixel narrower; it
+    // must not move a word to a line its box has no room for. A fractional
+    // font size gives the words fractional widths, as real fonts do.
+    await pump(
+      tester,
+      _hebrew,
+      'he',
+      withTokens: true,
+      width: null,
+      fontSize: 16.3,
+    );
+    final chat = tester.getSize(find.byType(HtmlMessage));
+    final chatLines = tokenRects(tester).map((r) => r.top).toList();
+    await pump(
+      tester,
+      _hebrew,
+      'he',
+      withTokens: true,
+      width: chat.width - 1e-4,
+      fontSize: 16.3,
+    );
+    expect(tokenRects(tester).map((r) => r.top).toList(), chatLines);
+  });
 
   testWidgets('a full stop before a line break stays on its line', (
     tester,
