@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-13 10:51:21.041129",
+    "@@last_modified": "2026-12-14 14:22:55.766334",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2640,5 +2640,10 @@
     "claimFreeProOnWeb": "Вэбээр авах",
     "freeProClaimed": "Та {date} хүртэл Pro эрхтэй байна.",
     "alreadyHaveProUntil": "Та {date} хүртэл Pro эрхтэй байна. Энэ код ашиглагдаагүй байгаа тул та бусдад дамжуулж болно.",
-    "alreadyHavePro": "Та Pro эрхтэй байна. Энэ код ашиглагдаагүй байгаа тул та бусдад дамжуулж болно."
+    "alreadyHavePro": "Та Pro эрхтэй байна. Энэ код ашиглагдаагүй байгаа тул та бусдад дамжуулж болно.",
+    "practiceGrammarName": "Дүрмийн нэр",
+    "practiceCorrectionReview": "Засварын тойм",
+    "practiceGrammarTypeNothingNow": "Одоогоор ийм байдлаар дадлага хийх зүйл алга. Үргэлжлүүлэн чатлаарай, эсвэл маргааш дахин оролдоно уу.",
+    "grammarPractice": "Дүрэм дасгал",
+    "vocabPractice": "Үгийн сангийн дасгал"
 }

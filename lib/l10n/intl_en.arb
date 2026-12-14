@@ -4795,7 +4795,7 @@
     },
     "practiceStartExerciseTypes": "Exercise types",
     "@practiceStartExerciseTypes": {
-        "description": "Screen-reader name for the Reading, Listening and Speaking chips on the practice start page."
+        "description": "Screen-reader name for the exercise type tiles on the practice start page (Meaning, Listening and Speaking for vocabulary; Grammar name and Correction review for grammar)."
     },
     "practiceSkillPausedToday": "You practiced these words this way today. Try again tomorrow.",
     "@practiceSkillPausedToday": {
@@ -4808,6 +4808,18 @@
     "practiceSkillMeaningOnly": "This practice covers meanings only.",
     "@practiceSkillMeaningOnly": {
         "description": "Tooltip on a greyed-out exercise type (Listening or Speaking) on the practice start page of a practice tied to one course goal, which practices word meanings only (the Meaning tile)."
+    },
+    "practiceGrammarName": "Grammar name",
+    "@practiceGrammarName": {
+        "description": "Name of an exercise type tile on the grammar practice start page: exercises where the learner picks the grammar label (for example Past tense) that fits a word."
+    },
+    "practiceCorrectionReview": "Correction review",
+    "@practiceCorrectionReview": {
+        "description": "Name of an exercise type tile on the grammar practice start page: exercises where the learner picks the right fix for a grammar mistake they made in one of their own messages."
+    },
+    "practiceGrammarTypeNothingNow": "Nothing to practice this way right now. Keep chatting, or try again tomorrow.",
+    "@practiceGrammarTypeNothingNow": {
+        "description": "Tooltip on a greyed-out exercise type (Grammar name or Correction review) on the grammar practice start page, when the learner has nothing of that type to practice: none yet, or all of it was practiced in the last 24 hours."
     },
     "ssoDialogTitle": "Waiting for sign in to complete",
     "ssoDialogDesc": "We opened a new tab so you can sign in securely.",
@@ -7048,5 +7060,13 @@
         "description": "At the top of the Who can join? sheet for a Protected course: why the other kinds cannot be picked in the app."
     },
     "moderationRefusedName": "An automatic filter does not allow this name. Please choose another name. If you think this is a mistake, tell your teacher.",
-    "moderationRefusedUsername": "An automatic filter does not allow this username. Please choose another username. If you think this is a mistake, tell your teacher."
+    "moderationRefusedUsername": "An automatic filter does not allow this username. Please choose another username. If you think this is a mistake, tell your teacher.",
+    "grammarPractice": "Grammar practice",
+    "@grammarPractice": {
+        "description": "Title of a grammar practice session, on its start page and while practicing."
+    },
+    "vocabPractice": "Vocab practice",
+    "@vocabPractice": {
+        "description": "Title of a vocabulary practice session, on its start page and while practicing."
+    }
 }

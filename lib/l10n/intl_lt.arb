@@ -2926,7 +2926,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-13 10:51:19.978722",
+    "@@last_modified": "2026-12-14 14:22:54.495330",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10789,5 +10789,10 @@
     "claimFreeProOnWeb": "Gauti internetu",
     "freeProClaimed": "Turite „Pro“ iki {date}.",
     "alreadyHaveProUntil": "Jūs jau turite „Pro“ iki {date}. Šis kodas dar nepanaudotas, todėl galite jį perduoti.",
-    "alreadyHavePro": "Jūs jau turite „Pro“. Šis kodas dar nepanaudotas, todėl galite jį perduoti."
+    "alreadyHavePro": "Jūs jau turite „Pro“. Šis kodas dar nepanaudotas, todėl galite jį perduoti.",
+    "practiceGrammarName": "Gramatikos pavadinimas",
+    "practiceCorrectionReview": "Klaidų peržiūra",
+    "practiceGrammarTypeNothingNow": "Šiuo metu nėra ką praktikuoti. Tęskite pokalbį arba bandykite dar kartą rytoj.",
+    "grammarPractice": "Gramatikos praktika",
+    "vocabPractice": "Žodyno praktika"
 }

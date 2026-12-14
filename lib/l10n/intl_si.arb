@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-13 10:51:25.530060",
+    "@@last_modified": "2026-12-14 14:22:59.252532",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2640,5 +2640,10 @@
     "claimFreeProOnWeb": "වෙබය හරහා ලබා ගන්න",
     "freeProClaimed": "ඔබට {date} දක්වා Pro ඇත.",
     "alreadyHaveProUntil": "ඔබට දැනටමත් {date} දක්වා Pro ඇත. මෙම කේතය තවමත් භාවිත කර නොමැති බැවින්, ඔබට එය අන් අයට ලබා දිය හැක.",
-    "alreadyHavePro": "ඔබට දැනටමත් Pro ඇත. මෙම කේතය තවමත් භාවිත කර නොමැති බැවින්, ඔබට එය අන් අයට ලබා දිය හැක."
+    "alreadyHavePro": "ඔබට දැනටමත් Pro ඇත. මෙම කේතය තවමත් භාවිත කර නොමැති බැවින්, ඔබට එය අන් අයට ලබා දිය හැක.",
+    "practiceGrammarName": "ව්‍යාකරණ නාමය",
+    "practiceCorrectionReview": "නිවැරදි කිරීම් සමාලෝචනය",
+    "practiceGrammarTypeNothingNow": "මේ ආකාරයෙන් පුහුණු වීමට දැනට කිසිවක් නැත. කතාබස් කිරීම දිගටම කරගෙන යන්න, නැතහොත් හෙට නැවත උත්සාහ කරන්න.",
+    "grammarPractice": "ව්‍යාකරණ පුහුණුව",
+    "vocabPractice": "වචන මාලා පුහුණුව"
 }

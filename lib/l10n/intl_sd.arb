@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-13 10:51:25.075544",
+    "@@last_modified": "2026-12-14 14:22:58.954103",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2640,5 +2640,10 @@
     "claimFreeProOnWeb": "ويب تي دعويٰ ڪريو",
     "freeProClaimed": "توهان وٽ {date} تائين پرو آهي.",
     "alreadyHaveProUntil": "توهان وٽ اڳ ۾ ئي {date} تائين پرو آهي. هي ڪوڊ اڃا تائين استعمال نه ٿيو آهي، تنهنڪري توهان ان کي اڳتي وڌائي سگهو ٿا.",
-    "alreadyHavePro": "توهان وٽ اڳ ۾ ئي پرو آهي. هي ڪوڊ اڃا تائين استعمال نه ٿيو آهي، تنهنڪري توهان ان کي اڳتي وڌائي سگهو ٿا."
+    "alreadyHavePro": "توهان وٽ اڳ ۾ ئي پرو آهي. هي ڪوڊ اڃا تائين استعمال نه ٿيو آهي، تنهنڪري توهان ان کي اڳتي وڌائي سگهو ٿا.",
+    "practiceGrammarName": "گرامر جو نالو",
+    "practiceCorrectionReview": "درستگي جو جائزو",
+    "practiceGrammarTypeNothingNow": "هن وقت هن طريقي سان مشق ڪرڻ لاءِ ڪجهه به ناهي. ڳالهيون جاري رکو، يا سڀاڻي وري ڪوشش ڪريو.",
+    "grammarPractice": "گرامر جي مشق",
+    "vocabPractice": "لفظن جي مشق"
 }

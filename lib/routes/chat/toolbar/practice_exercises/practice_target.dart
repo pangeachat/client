@@ -46,15 +46,15 @@ class PracticeTarget {
         morphFeature == null) {
       throw Exception("morphFeature must be defined for morphId activities");
     }
-
-    if (exerciseType == PracticeExerciseTypeEnum.grammarCategory) {
-      _grammarFeature = GrammarConstructsProvider.getFeature(
-        feature: morphFeature!.name,
-      );
-    }
   }
 
-  GrammarFeature? _grammarFeature;
+  /// Looked up when the prompt is first shown, not when the target is built:
+  /// a session picks its grammar targets before they are shown, and the
+  /// grammar labels may have loaded by then.
+  late final GrammarFeature? _grammarFeature =
+      exerciseType == PracticeExerciseTypeEnum.grammarCategory
+      ? GrammarConstructsProvider.getFeature(feature: morphFeature!.name)
+      : null;
 
   String promptText(BuildContext context) {
     switch (exerciseType) {

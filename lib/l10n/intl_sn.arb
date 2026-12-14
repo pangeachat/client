@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-13 10:51:26.055675",
+    "@@last_modified": "2026-12-14 14:22:59.712732",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2640,5 +2640,10 @@
     "claimFreeProOnWeb": "Tora pawebhu",
     "freeProClaimed": "Une Pro kusvika {date}.",
     "alreadyHaveProUntil": "Watova nePro kusvika {date}. Kodhi iyi haisati yashandiswa, saka unogona kuipa mumwe munhu.",
-    "alreadyHavePro": "Watova nePro. Kodhi iyi haisati yashandiswa, saka unogona kuipa mumwe munhu."
+    "alreadyHavePro": "Watova nePro. Kodhi iyi haisati yashandiswa, saka unogona kuipa mumwe munhu.",
+    "practiceGrammarName": "Zita regirama",
+    "practiceCorrectionReview": "Ongororo yekugadzirisa",
+    "practiceGrammarTypeNothingNow": "Hapana chekudzidzira nenzira iyi parizvino. Ramba uchitaura, kana edza zvakare mangwana.",
+    "grammarPractice": "Kudzidzira girama",
+    "vocabPractice": "Kudzidzira mazwi"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-13 10:51:24.275321",
+    "@@last_modified": "2026-12-14 14:22:57.864022",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10099,5 +10099,10 @@
     "claimFreeProOnWeb": "Odbierz w przeglądarce",
     "freeProClaimed": "Masz Pro do {date}.",
     "alreadyHaveProUntil": "Masz już Pro do {date}. Ten kod jest nadal niewykorzystany, więc możesz go przekazać dalej.",
-    "alreadyHavePro": "Masz już Pro. Ten kod jest nadal niewykorzystany, więc możesz go przekazać dalej."
+    "alreadyHavePro": "Masz już Pro. Ten kod jest nadal niewykorzystany, więc możesz go przekazać dalej.",
+    "practiceGrammarName": "Nazwa gramatyki",
+    "practiceCorrectionReview": "Przegląd poprawek",
+    "practiceGrammarTypeNothingNow": "Na razie nie ma nic do ćwiczenia w ten sposób. Kontynuuj czatowanie lub spróbuj ponownie jutro.",
+    "grammarPractice": "Ćwiczenie gramatyki",
+    "vocabPractice": "Ćwiczenie słownictwa"
 }

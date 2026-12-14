@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-13 10:51:14.851335",
+    "@@last_modified": "2026-12-14 14:22:50.279687",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8287,5 +8287,10 @@
     "claimFreeProOnWeb": "Reclamar en la web",
     "freeProClaimed": "Tienes Pro hasta el {date}.",
     "alreadyHaveProUntil": "Ya tienes Pro hasta el {date}. Este código aún no se ha usado, así que puedes pasarlo.",
-    "alreadyHavePro": "Ya tienes Pro. Este código aún no se ha usado, así que puedes pasarlo."
+    "alreadyHavePro": "Ya tienes Pro. Este código aún no se ha usado, así que puedes pasarlo.",
+    "practiceGrammarName": "Nombre de la gramática",
+    "practiceCorrectionReview": "Revisión de correcciones",
+    "practiceGrammarTypeNothingNow": "No hay nada que practicar de esta manera ahora mismo. Sigue chateando o inténtalo de nuevo mañana.",
+    "grammarPractice": "Práctica de gramática",
+    "vocabPractice": "Práctica de vocabulario"
 }

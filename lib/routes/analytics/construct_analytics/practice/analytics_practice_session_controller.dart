@@ -17,6 +17,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/practic
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_skills_store.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/message_practice_exercise_request.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
+import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_generation_repo.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_target.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
@@ -94,6 +95,8 @@ class PracticeSessionController {
     ConstructTypeEnum type, {
     String? missionId,
     Set<LearningSkillsEnum> skills = PracticeSkillsStore.vocabSkills,
+    Set<PracticeExerciseTypeEnum> grammarTypes =
+        PracticeSkillsStore.grammarTypes,
   }) async {
     clear();
     final generation = _generation;
@@ -112,6 +115,7 @@ class PracticeSessionController {
         l2,
         missionId: missionId,
         skills: skills,
+        grammarTypes: grammarTypes,
       );
       if (generation != _generation) return false;
       session = picked;
@@ -136,6 +140,15 @@ class PracticeSessionController {
     if (current == null) return;
     clear();
     session = current.withSkills(skills);
+  }
+
+  /// Share the grammar session's targets for other start page tiles; any
+  /// exercise already loading is dropped.
+  void dealGrammarTypes(Set<PracticeExerciseTypeEnum> types) {
+    final current = session;
+    if (current == null) return;
+    clear();
+    session = current.withGrammarTypes(types);
   }
 
   Future<void> completeSession() async {

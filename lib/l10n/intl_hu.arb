@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-13 10:51:17.485325",
+    "@@last_modified": "2026-12-14 14:22:52.438085",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10117,5 +10117,10 @@
     "claimFreeProOnWeb": "Igénylés a weben",
     "freeProClaimed": "Pro előfizetésed van {date} dátumig.",
     "alreadyHaveProUntil": "Már van Pro előfizetésed {date} dátumig. Ez a kód még fel nem használt, így továbbadhatod.",
-    "alreadyHavePro": "Már van Pro előfizetésed. Ez a kód még fel nem használt, így továbbadhatod."
+    "alreadyHavePro": "Már van Pro előfizetésed. Ez a kód még fel nem használt, így továbbadhatod.",
+    "practiceGrammarName": "Nyelvtani téma neve",
+    "practiceCorrectionReview": "Javítás áttekintése",
+    "practiceGrammarTypeNothingNow": "Jelenleg nincs mit gyakorolni ezen a módon. Folytasd a csevegést, vagy próbáld meg holnap.",
+    "grammarPractice": "Nyelvtani gyakorlás",
+    "vocabPractice": "Szókincsgyakorlás"
 }

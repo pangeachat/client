@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-13 10:51:24.347217",
+    "@@last_modified": "2026-12-14 14:22:56.353465",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2640,5 +2640,10 @@
     "claimFreeProOnWeb": "Web ta lou",
     "freeProClaimed": "Nangna {date} faoba Pro leire.",
     "alreadyHaveProUntil": "Nangna {date} faoba Pro leire. Thaba chara asi adumamak sijinnadri, aduna nangna piba yai.",
-    "alreadyHavePro": "Nangna Pro leire. Thaba chara asi adumamak sijinnadri, aduna nangna piba yai."
+    "alreadyHavePro": "Nangna Pro leire. Thaba chara asi adumamak sijinnadri, aduna nangna piba yai.",
+    "practiceGrammarName": "ব্যাকরণগী মমিং",
+    "practiceCorrectionReview": "সংশোধন য়েংবা",
+    "practiceGrammarTypeNothingNow": "হৌজিক অসিদা করিগুম্বা অমত্তা প্রেকটিস তৌনবা লৈতে। চ্যাট তৌবা চত্থোক্কনবা, নত্ত্রগা হিংনবা অমুক হন্না ট্রাই তৌবীয়ু।",
+    "grammarPractice": "ব্যাকরণ অনুশীলন",
+    "vocabPractice": "শব্দভান্ডার অনুশীলন"
 }

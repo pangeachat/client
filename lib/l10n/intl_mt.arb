@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-13 10:51:22.007968",
+    "@@last_modified": "2026-12-14 14:22:56.845061",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2640,5 +2640,10 @@
     "claimFreeProOnWeb": "Ikseb fuq il-web",
     "freeProClaimed": "Għandek Pro sa {date}.",
     "alreadyHaveProUntil": "Diġà għandek Pro sa {date}. Dan il-kodiċi għadu ma ntużax, allura tista’ tgħaddih lil ħaddieħor.",
-    "alreadyHavePro": "Diġà għandek Pro. Dan il-kodiċi għadu ma ntużax, allura tista’ tgħaddih lil ħaddieħor."
+    "alreadyHavePro": "Diġà għandek Pro. Dan il-kodiċi għadu ma ntużax, allura tista’ tgħaddih lil ħaddieħor.",
+    "practiceGrammarName": "Isem tal-grammatika",
+    "practiceCorrectionReview": "Reviżjoni tal-korrezzjoni",
+    "practiceGrammarTypeNothingNow": "M'hemm xejn x'tipprattika b'dan il-mod bħalissa. Kompli ċċettja, jew erġa' pprova għada.",
+    "grammarPractice": "Prattika tal-grammatika",
+    "vocabPractice": "Prattika tal-vokabularju"
 }

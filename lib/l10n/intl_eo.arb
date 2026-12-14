@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-13 10:51:14.284746",
+    "@@last_modified": "2026-12-14 14:22:50.219736",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10953,5 +10953,10 @@
     "claimFreeProOnWeb": "Akiri rete",
     "freeProClaimed": "Vi havas Pro ĝis {date}.",
     "alreadyHaveProUntil": "Vi jam havas Pro ĝis {date}. Ĉi tiu kodo estas ankoraŭ neuzata, do vi povas transdoni ĝin.",
-    "alreadyHavePro": "Vi jam havas Pro. Ĉi tiu kodo estas ankoraŭ neuzata, do vi povas transdoni ĝin."
+    "alreadyHavePro": "Vi jam havas Pro. Ĉi tiu kodo estas ankoraŭ neuzata, do vi povas transdoni ĝin.",
+    "practiceGrammarName": "Gramatiknomo",
+    "practiceCorrectionReview": "Revizio de korektoj",
+    "practiceGrammarTypeNothingNow": "Nenio por praktiki tiamaniere nun. Daŭrigu babili, aŭ provu denove morgaŭ.",
+    "grammarPractice": "Gramatika praktikado",
+    "vocabPractice": "Vortproviza praktikado"
 }

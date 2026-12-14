@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-13 10:51:23.505014",
+    "@@last_modified": "2026-12-14 14:22:58.260286",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2640,5 +2640,10 @@
     "claimFreeProOnWeb": "ਵੈੱਬ 'ਤੇ ਦਾਅਵਾ ਕਰੋ",
     "freeProClaimed": "ਤੁਹਾਡੇ ਕੋਲ {date} ਤੱਕ ਪ੍ਰੋ ਹੈ।",
     "alreadyHaveProUntil": "ਤੁਹਾਡੇ ਕੋਲ ਪਹਿਲਾਂ ਹੀ {date} ਤੱਕ ਪ੍ਰੋ ਹੈ। ਇਹ ਕੋਡ ਅਜੇ ਵੀ ਅਣਵਰਤਿਆ ਹੈ, ਇਸ ਲਈ ਤੁਸੀਂ ਇਸਨੂੰ ਅੱਗੇ ਦੇ ਸਕਦੇ ਹੋ।",
-    "alreadyHavePro": "ਤੁਹਾਡੇ ਕੋਲ ਪਹਿਲਾਂ ਹੀ ਪ੍ਰੋ ਹੈ। ਇਹ ਕੋਡ ਅਜੇ ਵੀ ਅਣਵਰਤਿਆ ਹੈ, ਇਸ ਲਈ ਤੁਸੀਂ ਇਸਨੂੰ ਅੱਗੇ ਦੇ ਸਕਦੇ ਹੋ।"
+    "alreadyHavePro": "ਤੁਹਾਡੇ ਕੋਲ ਪਹਿਲਾਂ ਹੀ ਪ੍ਰੋ ਹੈ। ਇਹ ਕੋਡ ਅਜੇ ਵੀ ਅਣਵਰਤਿਆ ਹੈ, ਇਸ ਲਈ ਤੁਸੀਂ ਇਸਨੂੰ ਅੱਗੇ ਦੇ ਸਕਦੇ ਹੋ।",
+    "practiceGrammarName": "ਵਿਆਕਰਨ ਦਾ ਨਾਮ",
+    "practiceCorrectionReview": "ਸੁਧਾਰ ਦੀ ਸਮੀਖਿਆ",
+    "practiceGrammarTypeNothingNow": "ਇਸ ਤਰੀਕੇ ਨਾਲ ਅਭਿਆਸ ਕਰਨ ਲਈ ਇਸ ਵੇਲੇ ਕੁਝ ਨਹੀਂ ਹੈ। ਗੱਲਬਾਤ ਜਾਰੀ ਰੱਖੋ, ਜਾਂ ਕੱਲ੍ਹ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    "grammarPractice": "ਵਿਆਕਰਨ ਅਭਿਆਸ",
+    "vocabPractice": "ਸ਼ਬਦਾਵਲੀ ਅਭਿਆਸ"
 }

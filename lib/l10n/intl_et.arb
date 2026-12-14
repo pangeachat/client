@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-13 10:51:14.894769",
+    "@@last_modified": "2026-12-14 14:22:50.638152",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10011,5 +10011,10 @@
     "claimFreeProOnWeb": "Lunasta veebis",
     "freeProClaimed": "Teil on Pro kuni {date}.",
     "alreadyHaveProUntil": "Teil on Pro juba kuni {date}. See kood on endiselt kasutamata, nii et saate selle edasi anda.",
-    "alreadyHavePro": "Teil on juba Pro. See kood on endiselt kasutamata, nii et saate selle edasi anda."
+    "alreadyHavePro": "Teil on juba Pro. See kood on endiselt kasutamata, nii et saate selle edasi anda.",
+    "practiceGrammarName": "Grammatika nimi",
+    "practiceCorrectionReview": "Paranduste ülevaade",
+    "practiceGrammarTypeNothingNow": "Hetkel pole sel viisil midagi harjutada. Jätka vestlemist või proovi homme uuesti.",
+    "grammarPractice": "Grammatikaharjutus",
+    "vocabPractice": "Sõnavaraharjutus"
 }

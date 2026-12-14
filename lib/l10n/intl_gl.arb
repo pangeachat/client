@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-13 10:51:16.123311",
+    "@@last_modified": "2026-12-14 14:22:51.203059",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10014,5 +10014,10 @@
     "claimFreeProOnWeb": "Obter na web",
     "freeProClaimed": "Tes Pro ata o {date}.",
     "alreadyHaveProUntil": "Xa tes Pro ata o {date}. Este código aínda non foi usado, así que podes pasalo.",
-    "alreadyHavePro": "Xa tes Pro. Este código aínda non foi usado, así que podes pasalo."
+    "alreadyHavePro": "Xa tes Pro. Este código aínda non foi usado, así que podes pasalo.",
+    "practiceGrammarName": "Nome da gramática",
+    "practiceCorrectionReview": "Revisión da corrección",
+    "practiceGrammarTypeNothingNow": "Non hai nada que practicar deste xeito agora mesmo. Continúa conversando ou téntao de novo mañá.",
+    "grammarPractice": "Práctica de gramática",
+    "vocabPractice": "Práctica de vocabulario"
 }

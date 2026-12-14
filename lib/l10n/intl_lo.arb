@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-13 10:51:20.123818",
+    "@@last_modified": "2026-12-14 14:22:54.532628",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2640,5 +2640,10 @@
     "claimFreeProOnWeb": "ຮັບຜ່ານເວັບ",
     "freeProClaimed": "ທ່ານມີ Pro ຈົນເຖິງວັນທີ {date}.",
     "alreadyHaveProUntil": "ທ່ານມີ Pro ແລ້ວຈົນເຖິງວັນທີ {date}. ລະຫັດນີ້ຍັງບໍ່ໄດ້ໃຊ້, ດັ່ງນັ້ນທ່ານສາມາດສົ່ງຕໍ່ໄດ້.",
-    "alreadyHavePro": "ທ່ານມີ Pro ແລ້ວ. ລະຫັດນີ້ຍັງບໍ່ໄດ້ໃຊ້, ດັ່ງນັ້ນທ່ານສາມາດສົ່ງຕໍ່ໄດ້."
+    "alreadyHavePro": "ທ່ານມີ Pro ແລ້ວ. ລະຫັດນີ້ຍັງບໍ່ໄດ້ໃຊ້, ດັ່ງນັ້ນທ່ານສາມາດສົ່ງຕໍ່ໄດ້.",
+    "practiceGrammarName": "ຊື່ໄວຍາກອນ",
+    "practiceCorrectionReview": "ທົບທວນການແກ້ໄຂ",
+    "practiceGrammarTypeNothingNow": "ບໍ່ມີຫຍັງໃຫ້ຝຶກແບບນີ້ໃນຕອນນີ້. ສືບຕໍ່ສົນທະນາ, ຫຼືລອງໃໝ່ໃນມື້ອື່ນ.",
+    "grammarPractice": "ຝຶກໄວຍາກອນ",
+    "vocabPractice": "ຝຶກຄຳສັບ"
 }

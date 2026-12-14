@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-13 10:51:24.858985",
+    "@@last_modified": "2026-12-14 14:22:58.767436",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10740,5 +10740,10 @@
     "claimFreeProOnWeb": "Revendică pe web",
     "freeProClaimed": "Ai Pro până la {date}.",
     "alreadyHaveProUntil": "Ai deja Pro până la {date}. Acest cod este încă nefolosit, așa că îl poți da mai departe.",
-    "alreadyHavePro": "Ai deja Pro. Acest cod este încă nefolosit, așa că îl poți da mai departe."
+    "alreadyHavePro": "Ai deja Pro. Acest cod este încă nefolosit, așa că îl poți da mai departe.",
+    "practiceGrammarName": "Numele gramaticii",
+    "practiceCorrectionReview": "Revizuire corecții",
+    "practiceGrammarTypeNothingNow": "Nimic de exersat în acest fel acum. Continuă să conversezi sau încearcă din nou mâine.",
+    "grammarPractice": "Exersare gramatică",
+    "vocabPractice": "Exersare vocabular"
 }

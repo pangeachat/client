@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-13 10:51:28.821272",
+    "@@last_modified": "2026-12-14 14:23:02.824145",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10014,5 +10014,10 @@
     "claimFreeProOnWeb": "在网页上领取",
     "freeProClaimed": "您的Pro会员有效期至{date}。",
     "alreadyHaveProUntil": "您的Pro会员有效期至{date}。此兑换码尚未使用，您可以将其转赠他人。",
-    "alreadyHavePro": "您已拥有Pro会员。此兑换码尚未使用，您可以将其转赠他人。"
+    "alreadyHavePro": "您已拥有Pro会员。此兑换码尚未使用，您可以将其转赠他人。",
+    "practiceGrammarName": "语法名称",
+    "practiceCorrectionReview": "批改复习",
+    "practiceGrammarTypeNothingNow": "目前没有可练习的内容。请继续聊天，或明天再试。",
+    "grammarPractice": "语法练习",
+    "vocabPractice": "词汇练习"
 }

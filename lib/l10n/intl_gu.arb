@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-13 10:51:16.386570",
+    "@@last_modified": "2026-12-14 14:22:51.208965",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2640,5 +2640,10 @@
     "claimFreeProOnWeb": "વેબ પર દાવો કરો",
     "freeProClaimed": "તમારી પાસે {date} સુધી પ્રો છે.",
     "alreadyHaveProUntil": "તમારી પાસે {date} સુધી પ્રો છે. આ કોડ હજુ પણ વણવપરાયેલો છે, તેથી તમે તેને આગળ આપી શકો છો.",
-    "alreadyHavePro": "તમારી પાસે પહેલેથી જ પ્રો છે. આ કોડ હજુ પણ વણવપરાયેલો છે, તેથી તમે તેને આગળ આપી શકો છો."
+    "alreadyHavePro": "તમારી પાસે પહેલેથી જ પ્રો છે. આ કોડ હજુ પણ વણવપરાયેલો છે, તેથી તમે તેને આગળ આપી શકો છો.",
+    "practiceGrammarName": "વ્યાકરણનું નામ",
+    "practiceCorrectionReview": "સુધારણા સમીક્ષા",
+    "practiceGrammarTypeNothingNow": "અત્યારે આ રીતે પ્રેક્ટિસ કરવા માટે કંઈ નથી. ચેટિંગ ચાલુ રાખો અથવા કાલે ફરી પ્રયાસ કરો.",
+    "grammarPractice": "વ્યાકરણનો અભ્યાસ",
+    "vocabPractice": "શબ્દભંડોળનો અભ્યાસ"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-13 10:51:14.634465",
+    "@@last_modified": "2026-12-14 14:22:49.313316",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2640,5 +2640,10 @@
     "claimFreeProOnWeb": "Eis op die web op",
     "freeProClaimed": "Jy het Pro tot {date}.",
     "alreadyHaveProUntil": "Jy het reeds Pro tot {date}. Hierdie kode is nog ongebruik, so jy kan dit aangee.",
-    "alreadyHavePro": "Jy het reeds Pro. Hierdie kode is nog ongebruik, so jy kan dit aangee."
+    "alreadyHavePro": "Jy het reeds Pro. Hierdie kode is nog ongebruik, so jy kan dit aangee.",
+    "practiceGrammarName": "Grammatikanaam",
+    "practiceCorrectionReview": "Korreksie-oorsig",
+    "practiceGrammarTypeNothingNow": "Niks om nou op hierdie manier te oefen nie. Hou aan gesels, of probeer môre weer.",
+    "grammarPractice": "Grammatika-oefening",
+    "vocabPractice": "Woordeskat-oefening"
 }

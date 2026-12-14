@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-13 10:51:17.248105",
+    "@@last_modified": "2026-12-14 14:22:53.357686",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10087,5 +10087,10 @@
     "claimFreeProOnWeb": "Klaim di web",
     "freeProClaimed": "Anda memiliki Pro hingga {date}.",
     "alreadyHaveProUntil": "Anda sudah memiliki Pro hingga {date}. Kode ini belum digunakan, jadi Anda bisa memberikannya kepada orang lain.",
-    "alreadyHavePro": "Anda sudah memiliki Pro. Kode ini belum digunakan, jadi Anda bisa memberikannya kepada orang lain."
+    "alreadyHavePro": "Anda sudah memiliki Pro. Kode ini belum digunakan, jadi Anda bisa memberikannya kepada orang lain.",
+    "practiceGrammarName": "Nama tata bahasa",
+    "practiceCorrectionReview": "Tinjauan koreksi",
+    "practiceGrammarTypeNothingNow": "Tidak ada yang bisa dilatih dengan cara ini sekarang. Teruslah mengobrol, atau coba lagi besok.",
+    "grammarPractice": "Latihan tata bahasa",
+    "vocabPractice": "Latihan kosakata"
 }

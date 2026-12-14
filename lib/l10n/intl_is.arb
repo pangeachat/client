@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-13 10:51:17.866691",
+    "@@last_modified": "2026-12-14 14:22:52.451913",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2640,5 +2640,10 @@
     "claimFreeProOnWeb": "Fáðu á vefnum",
     "freeProClaimed": "Þú ert með Pro til {date}.",
     "alreadyHaveProUntil": "Þú ert nú þegar með Pro til {date}. Þessi kóði er enn ónotaður, svo þú getur gefið hann áfram.",
-    "alreadyHavePro": "Þú ert nú þegar með Pro. Þessi kóði er enn ónotaður, svo þú getur gefið hann áfram."
+    "alreadyHavePro": "Þú ert nú þegar með Pro. Þessi kóði er enn ónotaður, svo þú getur gefið hann áfram.",
+    "practiceGrammarName": "Nafn málfræðiæfingar",
+    "practiceCorrectionReview": "Yfirlit yfir leiðréttingar",
+    "practiceGrammarTypeNothingNow": "Ekkert til að æfa á þennan hátt núna. Haltu áfram að spjalla, eða reyndu aftur á morgun.",
+    "grammarPractice": "Málfræðiæfing",
+    "vocabPractice": "Orðaforðaæfing"
 }

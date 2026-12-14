@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-13 10:51:26.463359",
+    "@@last_modified": "2026-12-14 14:22:59.755620",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2640,5 +2640,10 @@
     "claimFreeProOnWeb": "Ku dalbo shabakadda",
     "freeProClaimed": "Waxaad haysataa Pro ilaa {date}.",
     "alreadyHaveProUntil": "Waxaad hore u haysatay Pro ilaa {date}. Koodhkan weli lama isticmaalin, markaa waad gudbin kartaa.",
-    "alreadyHavePro": "Waxaad hore u haysataa Pro. Koodhkan weli lama isticmaalin, markaa waad gudbin kartaa."
+    "alreadyHavePro": "Waxaad hore u haysataa Pro. Koodhkan weli lama isticmaalin, markaa waad gudbin kartaa.",
+    "practiceGrammarName": "Magaca naxwaha",
+    "practiceCorrectionReview": "Dib u eegista sixitaanka",
+    "practiceGrammarTypeNothingNow": "Hadda ma jirto wax lagu tababarto sidan. Sii wad sheekaysiga, ama berri isku day mar kale.",
+    "grammarPractice": "Layliga naxwaha",
+    "vocabPractice": "Layliga erayada"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-13 10:51:24.665888",
+    "@@last_modified": "2026-12-14 14:22:59.017211",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -10985,5 +10985,10 @@
     "claimFreeProOnWeb": "Получить в интернете",
     "freeProClaimed": "У вас есть Pro до {date}.",
     "alreadyHaveProUntil": "У вас уже есть Pro до {date}. Этот код еще не использован, так что вы можете передать его.",
-    "alreadyHavePro": "У вас уже есть Pro. Этот код еще не использован, так что вы можете передать его."
+    "alreadyHavePro": "У вас уже есть Pro. Этот код еще не использован, так что вы можете передать его.",
+    "practiceGrammarName": "Название грамматики",
+    "practiceCorrectionReview": "Проверка исправлений",
+    "practiceGrammarTypeNothingNow": "Сейчас нечего практиковать таким образом. Продолжайте общаться или попробуйте снова завтра.",
+    "grammarPractice": "Практика грамматики",
+    "vocabPractice": "Практика лексики"
 }

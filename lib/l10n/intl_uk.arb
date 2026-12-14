@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-13 10:51:27.924334",
+    "@@last_modified": "2026-12-14 14:23:00.854116",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10014,5 +10014,10 @@
     "claimFreeProOnWeb": "Отримати в інтернеті",
     "freeProClaimed": "У вас є Pro до {date}.",
     "alreadyHaveProUntil": "У вас вже є Pro до {date}. Цей код ще не використано, тож ви можете передати його іншому.",
-    "alreadyHavePro": "У вас вже є Pro. Цей код ще не використано, тож ви можете передати його іншому."
+    "alreadyHavePro": "У вас вже є Pro. Цей код ще не використано, тож ви можете передати його іншому.",
+    "practiceGrammarName": "Назва граматики",
+    "practiceCorrectionReview": "Перегляд виправлень",
+    "practiceGrammarTypeNothingNow": "Наразі немає чого практикувати таким чином. Продовжуйте спілкуватися або спробуйте ще раз завтра.",
+    "grammarPractice": "Практика граматики",
+    "vocabPractice": "Практика лексики"
 }

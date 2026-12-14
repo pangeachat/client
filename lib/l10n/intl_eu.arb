@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-13 10:51:15.051777",
+    "@@last_modified": "2026-12-14 14:22:57.312460",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10014,5 +10014,10 @@
     "claimFreeProOnWeb": "Eskuratu webean",
     "freeProClaimed": "Pro duzu {date} arte.",
     "alreadyHaveProUntil": "Pro duzu {date} arte. Kode hau oraindik erabili gabe dago, beraz, pasa dezakezu.",
-    "alreadyHavePro": "Pro duzu dagoeneko. Kode hau oraindik erabili gabe dago, beraz, pasa dezakezu."
+    "alreadyHavePro": "Pro duzu dagoeneko. Kode hau oraindik erabili gabe dago, beraz, pasa dezakezu.",
+    "practiceGrammarName": "Gramatika izena",
+    "practiceCorrectionReview": "Zuzenketaren berrikuspena",
+    "practiceGrammarTypeNothingNow": "Ez dago ezer praktikatzeko modu honetan orain. Jarraitu txateatzen, edo saiatu berriro bihar.",
+    "grammarPractice": "Gramatika-praktika",
+    "vocabPractice": "Hiztegi-praktika"
 }
