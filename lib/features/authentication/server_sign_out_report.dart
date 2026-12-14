@@ -38,8 +38,12 @@ class ServerSignOutException implements Exception {
 /// When this app last began ending a session on purpose, per client.
 final Expando<DateTime> _chosenSignOutAt = Expando();
 
+/// When a server sign-out was last reported, per client.
+final Expando<DateTime> _reportedAt = Expando();
+
 extension ServerSignOutReportExtension on Client {
-  /// How long after [markSignOutChosen] a refused token is not reported.
+  /// How long after [markSignOutChosen], or after a report, a refused token
+  /// is not reported.
   static const chosenSignOutWindow = Duration(minutes: 2);
 
   /// Call before ending a session on purpose: Logout, deleting the account,
@@ -51,10 +55,14 @@ extension ServerSignOutReportExtension on Client {
   /// failed deletion does not silence a later real one for long.
   void markSignOutChosen() => _chosenSignOutAt[this] = DateTime.now();
 
-  bool get _signOutWasChosen {
-    final at = _chosenSignOutAt[this];
-    return at != null && DateTime.now().difference(at) < chosenSignOutWindow;
-  }
+  bool get _signOutWasChosen => _within(_chosenSignOutAt[this]);
+
+  /// One sign-out often shows twice: a renewal Synapse refuses with
+  /// `M_UNKNOWN_TOKEN` inside the sync loop is also that sync's error.
+  bool get _alreadyReported => _within(_reportedAt[this]);
+
+  static bool _within(DateTime? at) =>
+      at != null && DateTime.now().difference(at) < chosenSignOutWindow;
 
   /// [refreshAccessToken], reporting a refusal the SDK will sign out on.
   ///
@@ -93,16 +101,22 @@ extension ServerSignOutReportExtension on Client {
   ]) {
     // silent-ok: the person ended this session; the server only agreed.
     if (_signOutWasChosen) return;
-    ErrorHandler.logError(
-      e: ServerSignOutException(reason, e),
-      s: s ?? StackTrace.current,
-      level: SentryLevel.warning,
-      data: {
-        'reason': reason.name,
-        'errcode': e.errcode,
-        'error': e.errorMessage,
-        'status': e.response?.statusCode,
-      },
+    // silent-ok: this sign-out was reported a moment ago.
+    if (_alreadyReported) return;
+    _reportedAt[this] = DateTime.now();
+    unawaited(
+      ErrorHandler.logError(
+        e: ServerSignOutException(reason, e),
+        s: s ?? StackTrace.current,
+        level: SentryLevel.warning,
+        tags: {'sign_out_reason': reason.name, 'errcode': e.errcode},
+        data: {
+          'reason': reason.name,
+          'errcode': e.errcode,
+          'error': e.errorMessage,
+          'status': e.response?.statusCode,
+        },
+      ),
     );
   }
 }

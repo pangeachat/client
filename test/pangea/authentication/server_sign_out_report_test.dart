@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
@@ -35,7 +37,7 @@ void main() {
   );
 
   group('a sync answered with an unknown token', () {
-    late dynamic sub;
+    late StreamSubscription<SyncStatusUpdate> sub;
     setUp(() => sub = client.watchUnknownTokenSignOut());
     tearDown(() => sub.cancel());
 
@@ -123,6 +125,29 @@ void main() {
         "refresh token isn't valid anymore",
       );
     });
+
+    test(
+      'Synapse refuses with an unknown token inside the sync loop: one report',
+      () async {
+        final sub = client.watchUnknownTokenSignOut();
+        addTearDown(sub.cancel);
+        final refusal = {
+          'errcode': 'M_UNKNOWN_TOKEN',
+          'error': 'Invalid refresh token',
+        };
+        api.api['POST']!['/client/v3/refresh'] = (_) => refusal;
+
+        final event = await sentry.capture(() async {
+          // The SDK reports the rethrown refusal as that sync's error too.
+          await client.refreshAccessTokenReportingRefusal().catchError((_) {});
+          syncAnswered(refusal);
+        });
+
+        expect(event.breadcrumbs?.last.data?['reason'], 'refusedRenewal');
+        expect(event.tags?['sign_out_reason'], 'refusedRenewal');
+        await sentry.expectNoReport(() async => syncAnswered(refusal));
+      },
+    );
 
     test('that succeeds is not reported', () async {
       await sentry.expectNoReport(client.refreshAccessTokenReportingRefusal);
