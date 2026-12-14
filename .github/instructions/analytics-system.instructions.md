@@ -19,7 +19,7 @@ A use from a message, or from practice on that message, records the message and 
 
 The more of the work the learner did, the more a use pays (`pointValue`).
 
-- A word the learner wrote or spoke themselves earns on the word and each grammar feature it shows.
+- A word the learner wrote or spoke themselves earns on the word and each grammar feature it shows. A message sent with no writing assistance running is assumed correct and earns the same.
 - Most correct practice answers pay more than any other use. A wrong multiple-choice answer usually costs a little, to discourage guessing.
 - Giving a word an emoji earns once per word, and looking up a new word earns a little.
 
@@ -29,7 +29,7 @@ The more of the work the learner did, the more a use pays (`pointValue`).
 - A flagged word left as written records an ignored use at 0 XP.
 - A lookup pays 1 XP, no more than accepting a translation, and every wrong choice costs 1.
 - Practice started from a finished session credits that session.
-- A message sent with no writing assistance running records `unk` at 0 XP for now. The free tier needs analytics too, so next tokenization marks a message that might contain an error. An unmarked message earns XP. A marked one earns none and shows a flag in the chat, where the learner can fix it themselves, say there is no error, or ask what is wrong ([.github#1080](https://github.com/pangeachat/.github/issues/1080)).
+- A basic check runs on every message, alongside tokenization, and marks one that might contain an error. A marked message earns no XP and shows a flag in the chat, where the learner can fix it themselves, say there is no error, or ask what is wrong. Until it exists every unchecked message earns in full, so free messages and activities played with writing assistance off keep earning ([.github#1080](https://github.com/pangeachat/.github/issues/1080)).
 
 ## Growth and levels
 
