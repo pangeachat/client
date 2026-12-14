@@ -16,6 +16,10 @@ on:
         required: false
         type: string
         default: ""
+      runner:
+        required: false
+        type: string
+        default: macos-15-intel
   workflow_dispatch:
     inputs:
       environment:
@@ -30,16 +34,29 @@ on:
         type: string
         default: ""
         description: "Posted to Release Announcements as the build's Summary (plain text; or paste '## Summary' / '## To Test' markdown sections)"
+      runner:
+        type: choice
+        description: "Mac to build on (-intel = Intel, the others Apple silicon). If GitHub cancels the build after 15 minutes without starting it, run again on another"
+        options:
+          - macos-15-intel
+          - macos-26-intel
+          - macos-15
+          - macos-26
+        default: "macos-15-intel"
 
 permissions:
   contents: read
 
 jobs:
   build_ios_testflight:
-    # Intel for the same reason as build_debug_ios in integrate.yaml: GitHub
-    # mostly fails to find an arm64 macOS runner (none of the 6 dispatches on
-    # 30 November 2026 got one). Move back to arm64 together with that job.
-    runs-on: macos-15-intel
+    # The Mac picked at dispatch. GitHub's free macOS runners run short one
+    # kind at a time: none of 6 arm64 dispatches on 30 November 2026 got a
+    # runner, nor any of 3 Intel attempts on 14 December. A job GitHub cannot
+    # place ends cancelled after 15 minutes with no steps run, and the alert
+    # below says NEVER STARTED; dispatch again on another Mac. Every
+    # option's image has the Xcode 26.3 selected below. The default is Intel,
+    # like build_debug_ios in integrate.yaml; move both back to arm64 together.
+    runs-on: ${{ inputs.runner }}
     environment: ${{ inputs.environment }}
     permissions:
       id-token: write # OIDC token for AWS Secrets Manager
@@ -155,9 +172,10 @@ jobs:
 
   notify_failure:
     needs: build_ios_testflight
-    # Not failure(): a build GitHub cancels itself (no macOS runner within 15
-    # minutes) ends `cancelled`, which failure() skips. !cancelled() keeps a
-    # run someone cancelled by hand quiet.
+    # Not failure(): a build GitHub never placed on a runner shows as cancelled
+    # on the run page, but here its result is neither failure nor cancelled,
+    # so failure() skipped it (30 November). !cancelled() keeps a run someone
+    # cancelled by hand quiet.
     if: ${{ !cancelled() && needs.build_ios_testflight.result != 'success' }}
     permissions:
       id-token: write
@@ -168,7 +186,10 @@ jobs:
     with:
       service_name: "Pangea Chat iOS"
       version: ${{ needs.build_ios_testflight.outputs.version || github.ref_name }}
-      headline: "(${{ inputs.environment }}) TestFlight build ${{ needs.build_ios_testflight.result == 'cancelled' && 'CANCELLED BY GITHUB (no runner or timeout)' || 'FAILED' }}: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+      # The version output comes from the build's third step, so it is empty
+      # when the build never started: every unplaced attempt on 14 December
+      # posted `version: main`.
+      headline: "(${{ inputs.environment }}) TestFlight build ${{ needs.build_ios_testflight.outputs.version == '' && format('NEVER STARTED (GitHub had no {0} runner; dispatch again on another Mac)', inputs.runner) || 'FAILED' }}: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       failed: true
     secrets:
       aws_role_arn: ${{ secrets.AWS_ROLE_ARN_PROD }}
