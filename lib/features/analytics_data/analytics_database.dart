@@ -42,9 +42,15 @@ class AnalyticsDatabaseClosedException implements Exception {
   /// still reported.
   final bool closedBySignOut;
 
+  /// Whether a reload closed the store when it opened a new one in its place
+  /// ([AnalyticsDatabase.close]). A read still running on the old one fails
+  /// this way, so it is dropped like [closedBySignOut].
+  final bool closedByReload;
+
   const AnalyticsDatabaseClosedException(
     this.databaseName, {
     this.closedBySignOut = false,
+    this.closedByReload = false,
   });
 
   @override
@@ -144,6 +150,9 @@ class AnalyticsDatabase with DatabaseFileStorage {
   /// close this instance only learned of from a failure.
   bool _deleted = false;
 
+  /// Whether [close] (a reload replacing this store) is what closed it.
+  bool _replaced = false;
+
   /// Whether this instance's store has been closed or deleted.
   ///
   /// Every box operation runs against a single cached connection — on web,
@@ -202,6 +211,26 @@ class AnalyticsDatabase with DatabaseFileStorage {
       _aggregatedLocalMorphConstructsBoxName,
     );
     _derivedStatsBox = _collection.openBox<Map>(_derivedStatsBoxName);
+  }
+
+  /// Closes this store's connection once the writes already queued have run.
+  /// A reload calls it on the store it replaces: a connection left open
+  /// blocks the store's deletion at sign-out on web (#10085).
+  Future<void> close() async {
+    if (_isClosed) return;
+    _isClosed = true;
+    _replaced = true;
+    Sentry.addBreadcrumb(
+      Breadcrumb(
+        message: 'AnalyticsDatabase.close: replaced by a reload',
+        data: {'database': name},
+      ),
+    );
+    // On native the new store shares this sqflite handle (sqflite returns one
+    // instance per path), so closing it would close the new store too; there
+    // is no second connection to leak there.
+    if (database != null) return;
+    await _lock.synchronized(_collection.close);
   }
 
   Future<void> delete() async {
@@ -279,7 +308,11 @@ class AnalyticsDatabase with DatabaseFileStorage {
   /// without [_lock], so they never queue behind a write.
   Future<T> _guard<T>(Future<T> Function() action) async {
     if (_isClosed) {
-      throw AnalyticsDatabaseClosedException(name, closedBySignOut: _deleted);
+      throw AnalyticsDatabaseClosedException(
+        name,
+        closedBySignOut: _deleted,
+        closedByReload: _replaced,
+      );
     }
 
     try {
@@ -304,7 +337,11 @@ class AnalyticsDatabase with DatabaseFileStorage {
           ),
         );
       }
-      throw AnalyticsDatabaseClosedException(name, closedBySignOut: _deleted);
+      throw AnalyticsDatabaseClosedException(
+        name,
+        closedBySignOut: _deleted,
+        closedByReload: _replaced,
+      );
     }
   }
 
