@@ -14,6 +14,7 @@ import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/user/account_email_extension.dart';
 import 'package:fluffychat/features/user/analytics_profile_model.dart';
 import 'package:fluffychat/features/user/public_profile_model.dart';
+import 'package:fluffychat/features/user/server_account_data_extension.dart';
 import 'package:fluffychat/features/user/user_constants.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -66,6 +67,12 @@ class UserController {
   /// Cached version of the user profile, so it doesn't have
   /// to be read in from client's account data each time it is accessed.
   Profile? _cachedProfile;
+
+  /// Whether [_cachedProfile] is the account's saved profile, or the account
+  /// is known to have none. Until it is, [_cachedProfile] is a blank stand-in,
+  /// and [updateProfile] refuses to save one built on it: that save replaced
+  /// an account's languages with nothing (#10068).
+  bool _profileRead = false;
 
   /// Saves from this device that no sync has brought back yet, oldest first.
   /// Until the newest one arrives, what a sync holds can predate it. See
@@ -128,6 +135,7 @@ class UserController {
 
     final profileData = client.accountData[UserConstants.userProfile]?.content;
     final Profile? fromAccountData = Profile.fromAccountData(profileData);
+    if (fromAccountData != null) _profileRead = true;
     if (fromAccountData != null && fromAccountData != _cachedProfile) {
       _cachedProfile = fromAccountData;
 
@@ -206,9 +214,34 @@ class UserController {
       return fromAccountData;
     }
 
-    _cachedProfile = Profile.migrateFromAccountData();
-    _cachedProfile?.saveProfileData();
-    return _cachedProfile ?? Profile.emptyProfile;
+    // Not cached or saved: the copy on this device can lack a profile the
+    // account has, so whether there is one to migrate is only known once
+    // [_readSavedProfile] has asked the server.
+    return Profile.migrateFromAccountData() ?? Profile.emptyProfile;
+  }
+
+  /// Loads the account's saved profile into [_cachedProfile], asking the
+  /// server when this device's copy has none (#10068). An account the server
+  /// has none for gets its legacy settings migrated, or a blank profile.
+  /// Throws, leaving the profile unread, when the server cannot be read.
+  Future<void> _readSavedProfile() async {
+    await client.readMissingAccountData(UserConstants.userProfile);
+    // Read since, by a sync.
+    if (_profileRead) return;
+
+    final saved = Profile.fromAccountData(
+      client.accountData[UserConstants.userProfile]?.content,
+    );
+    if (saved != null) {
+      _cachedProfile = saved;
+      _profileRead = true;
+      return;
+    }
+
+    final migrated = Profile.migrateFromAccountData();
+    _cachedProfile = migrated ?? Profile.emptyProfile;
+    _profileRead = true;
+    if (migrated != null) await migrated.saveProfileData();
   }
 
   /// Updates the user's profile with the given [update] function and saves it.
@@ -217,6 +250,16 @@ class UserController {
     waitForDataInSync = false,
   }) async {
     await initialize();
+    if (!_profileRead) {
+      // initialize() could not read it; the server may answer now.
+      try {
+        await _readSavedProfile();
+      } catch (e, s) {
+        final refusal = ProfileNotReadException(e);
+        ErrorHandler.logError(e: refusal, s: s, data: {});
+        throw refusal;
+      }
+    }
     final prevHash = profile.hashCode;
     // Every path that changes the target language funnels through here, so
     // this is the single place the autocorrect reset needs to be enforced.
@@ -365,10 +408,14 @@ class UserController {
     // lands.
     final userId = client.userID;
     if (userId == null) return;
-    final accountData = client.accountData[UserConstants.userProfile]?.content;
-    final fromAccountData =
-        Profile.fromAccountData(accountData) ?? Profile.emptyProfile;
-    _cachedProfile ??= fromAccountData;
+    try {
+      await _readSavedProfile();
+    } catch (e, s) {
+      // Not fatal: the app opens on a blank stand-in, and every save waits
+      // until the profile can be read (see updateProfile).
+      _cachedProfile ??= Profile.emptyProfile;
+      ErrorHandler.logError(e: e, s: s, data: {});
+    }
 
     try {
       final resp = await client.getUserProfile(userId);
@@ -404,6 +451,7 @@ class UserController {
     _initializing = false;
     initCompleter = Completer<void>();
     _cachedProfile = null;
+    _profileRead = false;
     _unsyncedSaves.clear();
     _skippedSync = false;
     setPublicProfile(null);
@@ -440,6 +488,9 @@ class UserController {
       // the function fetchUserModel() uses a completer, so it shouldn't
       // re-call the endpoint if it has already been called
       await initialize();
+      // Without the saved profile its L2 is unknown, and deciding from the
+      // blank stand-in sends an account with one to onboarding (#10068).
+      if (!_profileRead) await _readSavedProfile();
       return profile.userSettings.targetLanguage != null &&
           !client.onboardingUnfinished;
     } catch (err, s) {
@@ -889,4 +940,18 @@ class UserController {
       userL2Code!.isNotEmpty &&
       userL1Code != LanguageKeys.unknownLanguage &&
       userL2Code != LanguageKeys.unknownLanguage;
+}
+
+/// A profile save refused because the account's saved profile could not be
+/// read, so the save would have replaced it with one built on a blank
+/// stand-in (#10068).
+class ProfileNotReadException implements Exception {
+  final Object cause;
+
+  const ProfileNotReadException(this.cause);
+
+  @override
+  String toString() =>
+      'Profile save refused: the saved profile is unread '
+      '($cause)';
 }

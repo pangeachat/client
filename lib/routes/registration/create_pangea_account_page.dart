@@ -65,7 +65,9 @@ class CreatePangeaAccountPageState extends State<CreatePangeaAccountPage> {
             .updateProfile((profile) {
               return profile.copyWith(
                 userSettings: profile.userSettings.copyWith(
-                  createdAt: DateTime.now(),
+                  // The saved profile is read before this runs, and may have
+                  // a date this page could not see (#10068).
+                  createdAt: profile.userSettings.createdAt ?? DateTime.now(),
                 ),
               );
             }, waitForDataInSync: true)
