@@ -16,6 +16,10 @@ on:
         required: false
         type: string
         default: ""
+      runner:
+        required: false
+        type: string
+        default: macos-15-intel
   workflow_dispatch:
     inputs:
       environment:
@@ -30,16 +34,29 @@ on:
         type: string
         default: ""
         description: "Posted to Release Announcements as the build's Summary (plain text; or paste '## Summary' / '## To Test' markdown sections)"
+      runner:
+        type: choice
+        description: "Mac to build on (-intel = Intel, the others Apple silicon). If GitHub cancels the build after 15 minutes without starting it, run again on another"
+        options:
+          - macos-15-intel
+          - macos-26-intel
+          - macos-15
+          - macos-26
+        default: "macos-15-intel"
 
 permissions:
   contents: read
 
 jobs:
   build_ios_testflight:
-    # Intel for the same reason as build_debug_ios in integrate.yaml: GitHub
-    # mostly fails to find an arm64 macOS runner (none of the 6 dispatches on
-    # 30 November 2026 got one). Move back to arm64 together with that job.
-    runs-on: macos-15-intel
+    # The Mac picked at dispatch. GitHub's free macOS runners run short one
+    # kind at a time: none of 6 arm64 dispatches on 30 November 2026 got a
+    # runner, nor any of 3 Intel attempts on 14 December. A job GitHub cannot
+    # place ends cancelled after 15 minutes with no steps run, and the alert
+    # below says CANCELLED BY GITHUB; dispatch again on another Mac. Every
+    # option's image has the Xcode 26.3 selected below. The default is Intel,
+    # like build_debug_ios in integrate.yaml; move both back to arm64 together.
+    runs-on: ${{ inputs.runner }}
     environment: ${{ inputs.environment }}
     permissions:
       id-token: write # OIDC token for AWS Secrets Manager
