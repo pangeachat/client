@@ -65,6 +65,31 @@ void main() {
   void serveState(String membership) =>
       api.api['GET']![path('rooms', '/state')] = (_) => courseState(membership);
 
+  /// #10078: a sync that brings a room the local copy lacks as one new event
+  /// alone — the account's own member event after a profile change — leaves
+  /// a joined room with no state and no course plan.
+  Future<void> syncEmptyJoinedRoom() => client.database.transaction(
+    () => client.handleSync(
+      SyncUpdate(
+        nextBatch: '',
+        rooms: RoomsUpdate(
+          join: {
+            roomId: JoinedRoomUpdate(
+              timeline: TimelineUpdate(
+                events: [
+                  stateEvent(EventTypes.RoomMember, {
+                    'membership': 'join',
+                    'displayname': 'New name',
+                  }, stateKey: me),
+                ],
+              ),
+            ),
+          },
+        ),
+      ),
+    ),
+  );
+
   setUpAll(() async {
     final tempDir = await Directory.systemTemp.createTemp('joined_room_test');
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -113,6 +138,7 @@ void main() {
               join: {
                 roomId: JoinedRoomUpdate(
                   state: [
+                    stateEvent(EventTypes.RoomCreate, {'type': 'm.space'}),
                     stateEvent(PangeaEventTypes.coursePlan, {
                       'uuid': 'plan-newer',
                     }),
@@ -149,6 +175,119 @@ void main() {
       expect(await client.loadJoinedRoomFromServer(roomId), isNull);
       expect(client.getRoomById(roomId), isNull);
     });
+  });
+
+  group('an empty joined room (#10078)', () {
+    test('is joined locally but has no state', () async {
+      await syncEmptyJoinedRoom();
+
+      expect(client.getRoomById(roomId)?.membership, Membership.join);
+      expect(client.getRoomById(roomId)?.coursePlan, isNull);
+      expect(client.hasJoinedRoomWithState(roomId), isFalse);
+    });
+
+    test('loadJoinedRoomFromServer fills it with its state', () async {
+      await syncEmptyJoinedRoom();
+      serveState('join');
+
+      final room = await client.loadJoinedRoomFromServer(roomId);
+
+      expect(room?.coursePlan?.uuid, planId);
+      expect(client.hasJoinedRoomWithState(roomId), isTrue);
+    });
+
+    test('ensureJoinedRoomWithState takes it from the server', () async {
+      await syncEmptyJoinedRoom();
+      serveState('join');
+
+      expect(await client.ensureJoinedRoomWithState(roomId), isTrue);
+      expect(client.getRoomById(roomId)?.coursePlan?.uuid, planId);
+    });
+
+    test('ensureJoinedRoomWithState is false when the server says the '
+        'account left', () async {
+      await syncEmptyJoinedRoom();
+      serveState('leave');
+
+      expect(await client.ensureJoinedRoomWithState(roomId), isFalse);
+    });
+
+    test('a class code for it loads the course without a join', () async {
+      await syncEmptyJoinedRoom();
+      api.api['POST']!['/_synapse/client/pangea/v1/knock_with_code'] = (_) => {
+        'rooms': <String>[],
+        'already_joined': [roomId],
+      };
+      serveState('join');
+      var joinCalls = 0;
+      api.api['POST']![path('rooms', '/join')] = (_) {
+        joinCalls++;
+        return {'room_id': roomId};
+      };
+
+      final result = await SpaceCodeController.joinSpaceWithCode(
+        'abc1234',
+        client: client,
+        showLoading: false,
+      );
+
+      expect(result.asValue?.value.roomId, roomId);
+      expect(joinCalls, 0);
+      // Onboarding reads the course straight away instead of waiting 10 s
+      // and going on without it (CLIENT-F9K).
+      expect(
+        await client
+            .getCourseIdByRoomId(roomId)
+            .timeout(const Duration(seconds: 2)),
+        planId,
+      );
+    });
+  });
+
+  group('a joined room with its state', () {
+    Future<void> loadCourse() async {
+      serveState('join');
+      await client.loadJoinedRoomFromServer(roomId);
+    }
+
+    test('ensureJoinedRoomWithState reads nothing from the server', () async {
+      await loadCourse();
+      var reads = 0;
+      api.api['GET']![path('rooms', '/state')] = (_) {
+        reads++;
+        return courseState('join');
+      };
+
+      expect(await client.ensureJoinedRoomWithState(roomId), isTrue);
+      expect(reads, 0);
+    });
+
+    test('a class code for it reads nothing from the server', () async {
+      await loadCourse();
+      api.api['POST']!['/_synapse/client/pangea/v1/knock_with_code'] = (_) => {
+        'rooms': <String>[],
+        'already_joined': [roomId],
+      };
+      var reads = 0;
+      api.api['GET']![path('rooms', '/state')] = (_) {
+        reads++;
+        return courseState('join');
+      };
+
+      final result = await SpaceCodeController.joinSpaceWithCode(
+        'abc1234',
+        client: client,
+        showLoading: false,
+      );
+
+      expect(result.asValue?.value.roomId, roomId);
+      expect(reads, 0);
+    });
+  });
+
+  test('ensureJoinedRoomWithState is false for a room the copy does not '
+      'have joined', () async {
+    expect(await client.ensureJoinedRoomWithState(roomId), isFalse);
   });
 
   group('knockUnlessJoined', () {
