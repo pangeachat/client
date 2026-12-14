@@ -5,7 +5,7 @@ description: "What a learner's public profile holds, when the app publishes it f
 
 # Public profile
 
-A learner's public profile is the part of their account that other people can read: their level and banked goal total in each language, their current languages, and their country and bio. It exists so classmates, teachers and the course leaderboard can see a learner's progress without reading their private [profile](profile.instructions.md) settings. The app publishes it from those settings and from the learner's progress.
+A learner's public profile is the part of their account that other people can read: their level and banked goal total in each language, their current languages, and their country and bio. It exists so other people can see a learner's level, country and bio when they tap the learner's name or find them in a search, without reading their private [profile](profile.instructions.md) settings. The app publishes it from those settings and from the learner's progress.
 
 ## What it holds
 
