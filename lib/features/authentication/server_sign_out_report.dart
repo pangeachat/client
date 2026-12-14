@@ -41,14 +41,26 @@ final Expando<DateTime> _chosenSignOutAt = Expando();
 /// When a server sign-out was last reported, per client.
 final Expando<DateTime> _reportedAt = Expando();
 
+/// A refusal the SDK may sign out on, held until it does, per client.
+final Expando<_HeldRefusal> _held = Expando();
+
+class _HeldRefusal {
+  final ServerSignOutReason reason;
+  final MatrixException error;
+  final StackTrace? stackTrace;
+  final DateTime at = DateTime.now();
+
+  _HeldRefusal(this.reason, this.error, this.stackTrace);
+}
+
 extension ServerSignOutReportExtension on Client {
   /// How long after [markSignOutChosen], or after a report, a refused token
   /// is not reported.
   static const chosenSignOutWindow = Duration(minutes: 2);
 
-  /// How soon after a sync answered with an unknown token a sign-out counts
-  /// as caused by it. The SDK clears the store straight after that sync.
-  static const unknownTokenSignOutWindow = Duration(seconds: 30);
+  /// How soon after a refusal a sign-out counts as caused by it. The SDK
+  /// signs out straight after one.
+  static const refusalSignOutWindow = Duration(seconds: 30);
 
   /// Call before ending a session on purpose: Logout, deleting the account,
   /// or the start-up sign-out of an account from the other environment.
@@ -68,53 +80,61 @@ extension ServerSignOutReportExtension on Client {
   static bool _within(DateTime? at) =>
       at != null && DateTime.now().difference(at) < chosenSignOutWindow;
 
-  /// [refreshAccessToken], reporting a refusal the SDK will sign out on.
+  /// [refreshAccessToken], noting a refusal for [watchServerSignOut].
   ///
   /// The SDK signs out after any [MatrixException] from its `onSoftLogout`
   /// callback and keeps the session after any other failure, such as being
-  /// offline. So only a [MatrixException] is reported.
+  /// offline. So only a [MatrixException] is noted.
   Future<void> refreshAccessTokenReportingRefusal() async {
     try {
       await refreshAccessToken();
     } on MatrixException catch (e, s) {
-      reportServerSignOut(ServerSignOutReason.refusedRenewal, e, s);
+      _hold(ServerSignOutReason.refusedRenewal, e, s);
       rethrow;
     }
   }
 
-  /// Reports a sign-out that follows a sync answered `M_UNKNOWN_TOKEN`
-  /// without `soft_logout`. A soft logout goes to renewal instead, which
-  /// [refreshAccessTokenReportingRefusal] covers.
+  void _hold(ServerSignOutReason reason, MatrixException e, StackTrace? s) {
+    final held = _held[this];
+    // The first refusal is the cause; a sync error after it is its echo.
+    if (held != null &&
+        DateTime.now().difference(held.at) < refusalSignOutWindow) {
+      return;
+    }
+    _held[this] = _HeldRefusal(reason, e, s);
+  }
+
+  /// Reports the refusal behind a sign-out the server caused.
   ///
-  /// The SDK announces the sync's error before it decides what to do with
-  /// it, and it may keep the session: another tab sharing this one may have
-  /// renewed it, and the SDK then takes that tab's token. So the error is
-  /// only remembered here, and reported when the app does sign out soon
-  /// after it. Returns a function that stops watching.
-  Future<void> Function() watchUnknownTokenSignOut() {
-    MatrixException? pending;
-    StackTrace? pendingStack;
-    DateTime? pendingAt;
-    final errors = onSyncStatus.stream.listen((update) {
+  /// A refusal is a refused renewal ([refreshAccessTokenReportingRefusal]) or
+  /// a sync answered `M_UNKNOWN_TOKEN` without `soft_logout`; a soft logout
+  /// goes to renewal instead. The SDK may keep the session after either:
+  /// another tab sharing this one may have renewed it, and the SDK then
+  /// takes that tab's token. So a refusal is only held, and reported when
+  /// the app signs out soon after it. A sync that completes, or a sign-in,
+  /// drops it. Returns a function that stops watching.
+  Future<void> Function() watchServerSignOut() {
+    final syncs = onSyncStatus.stream.listen((update) {
+      if (update.status == SyncStatus.finished) {
+        _held[this] = null;
+        return;
+      }
       final e = update.error?.exception;
       if (e is! MatrixException) return;
       if (e.error != MatrixError.M_UNKNOWN_TOKEN) return;
       if (e.raw['soft_logout'] == true) return;
-      pending = e;
-      pendingStack = update.error?.stackTrace;
-      pendingAt = DateTime.now();
+      _hold(ServerSignOutReason.unknownToken, e, update.error?.stackTrace);
     });
     final signOuts = onLoginStateChanged.stream.listen((state) {
-      final e = pending;
-      final at = pendingAt;
-      if (state == LoginState.loggedIn) pending = null;
-      if (state != LoginState.loggedOut || e == null || at == null) return;
-      pending = null;
-      if (DateTime.now().difference(at) > unknownTokenSignOutWindow) return;
-      reportServerSignOut(ServerSignOutReason.unknownToken, e, pendingStack);
+      final held = _held[this];
+      if (state == LoginState.loggedIn) _held[this] = null;
+      if (state != LoginState.loggedOut || held == null) return;
+      _held[this] = null;
+      if (DateTime.now().difference(held.at) > refusalSignOutWindow) return;
+      reportServerSignOut(held.reason, held.error, held.stackTrace);
     });
     return () async {
-      await errors.cancel();
+      await syncs.cancel();
       await signOuts.cancel();
     };
   }

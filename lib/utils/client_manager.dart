@@ -109,8 +109,8 @@ abstract class ClientManager {
       Logs().w('Token renewal took over ${wait.inSeconds}s; starting without');
     } on MatrixException {
       // silent-ok: the homeserver rejected the session and the SDK has signed
-      // out, so the app starts on the signed-out screen. The renewal itself
-      // reported it (refreshAccessTokenReportingRefusal).
+      // out, so the app starts on the signed-out screen. The sign-out is
+      // reported where it happens (watchServerSignOut).
       Logs().w('The homeserver rejected the session at startup');
     }
   }
@@ -273,7 +273,7 @@ abstract class ClientManager {
         .where((state) => state == LoginState.loggedIn)
         .listen((_) => client.storeSessionBackup());
     // The homeserver ending the session leaves no other trace (#10070).
-    client.watchUnknownTokenSignOut();
+    client.watchServerSignOut();
     return client;
   }
 }

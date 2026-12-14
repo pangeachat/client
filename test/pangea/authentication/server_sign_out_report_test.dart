@@ -31,6 +31,19 @@ void main() {
 
   void signedOut() => client.onLoginStateChanged.add(LoginState.loggedOut);
 
+  /// [SentryCaptureHarness.expectNoReport] for work that adds stream events.
+  /// The harness sends its sentinel as soon as [work] returns, but stream
+  /// events reach their listeners later, so a report they cause could land
+  /// after the sentinel. A zero timer runs only once every pending microtask
+  /// has: the events are delivered and any report is on its way first.
+  Future<void> settle() => Future<void>.delayed(Duration.zero);
+
+  Future<void> expectNoReport(FutureOr<void> Function() work) =>
+      sentry.expectNoReport(() async {
+        await work();
+        await settle();
+      });
+
   void syncAnswered(Map<String, Object?> body) => client.onSyncStatus.add(
     SyncStatusUpdate(
       SyncStatus.error,
@@ -38,11 +51,11 @@ void main() {
     ),
   );
 
-  group('a sync answered with an unknown token', () {
-    late Future<void> Function() stopWatching;
-    setUp(() => stopWatching = client.watchUnknownTokenSignOut());
-    tearDown(() => stopWatching());
+  late Future<void> Function() stopWatching;
+  setUp(() => stopWatching = client.watchServerSignOut());
+  tearDown(() => stopWatching());
 
+  group('a sync answered with an unknown token', () {
     const unknownToken = {
       'errcode': 'M_UNKNOWN_TOKEN',
       'error': 'Invalid access token passed.',
@@ -67,26 +80,30 @@ void main() {
 
     test('is not reported when the session is kept, as with a token another '
         'tab renewed', () async {
-      await sentry.expectNoReport(() async {
+      await expectNoReport(() async {
         syncAnswered(unknownToken);
-        client.onLoginStateChanged.add(LoginState.loggedIn);
+        await settle();
+        // The SDK took the other tab's token, so the next sync completes.
+        client.onSyncStatus.add(SyncStatusUpdate(SyncStatus.finished));
+        await settle();
+        // Much later, an unrelated sign-out.
         signedOut();
       });
     });
 
     test('without a sign-out is not reported', () async {
-      await sentry.expectNoReport(() async => syncAnswered(unknownToken));
+      await expectNoReport(() async => syncAnswered(unknownToken));
     });
 
     test('is not reported when it is a soft logout, which renews', () async {
-      await sentry.expectNoReport(() async {
+      await expectNoReport(() async {
         syncAnswered({...unknownToken, 'soft_logout': true});
         signedOut();
       });
     });
 
     test('is not reported for other sync errors', () async {
-      await sentry.expectNoReport(() async {
+      await expectNoReport(() async {
         syncAnswered({'errcode': 'M_LIMIT_EXCEEDED'});
         signedOut();
       });
@@ -94,7 +111,7 @@ void main() {
 
     test('is not reported after the person chose to sign out', () async {
       client.markSignOutChosen();
-      await sentry.expectNoReport(() async {
+      await expectNoReport(() async {
         syncAnswered(unknownToken);
         signedOut();
       });
@@ -119,55 +136,72 @@ void main() {
       }
     });
 
-    test('the server refuses is reported and still fails', () async {
-      api.api['POST']!['/client/v3/refresh'] = (_) => {
-        'errcode': 'M_FORBIDDEN',
-        'error': "refresh token isn't valid anymore",
-      };
+    test(
+      'the server refuses, then a sign-out, is reported; the renewal still fails',
+      () async {
+        api.api['POST']!['/client/v3/refresh'] = (_) => {
+          'errcode': 'M_FORBIDDEN',
+          'error': "refresh token isn't valid anymore",
+        };
 
-      late Future<void> renewal;
-      final event = await sentry.capture(() {
-        renewal = client.refreshAccessTokenReportingRefusal();
-        renewal.ignore();
-      });
+        late Future<void> renewal;
+        final event = await sentry.capture(() async {
+          renewal = client.refreshAccessTokenReportingRefusal();
+          renewal.ignore();
+          await renewal.catchError((_) {});
+          signedOut();
+        });
 
-      await expectLater(renewal, throwsA(isA<MatrixException>()));
-      expect(event.throwable, isA<ServerSignOutException>());
-      expect(event.breadcrumbs?.last.data?['reason'], 'refusedRenewal');
-      expect(
-        event.breadcrumbs?.last.data?['error'],
-        "refresh token isn't valid anymore",
-      );
-    });
+        await expectLater(renewal, throwsA(isA<MatrixException>()));
+        expect(event.throwable, isA<ServerSignOutException>());
+        expect(event.breadcrumbs?.last.data?['reason'], 'refusedRenewal');
+        expect(
+          event.breadcrumbs?.last.data?['error'],
+          "refresh token isn't valid anymore",
+        );
+      },
+    );
 
     test(
       'Synapse refuses with an unknown token inside the sync loop: one report',
       () async {
-        final stopWatching = client.watchUnknownTokenSignOut();
-        addTearDown(stopWatching);
         final refusal = {
           'errcode': 'M_UNKNOWN_TOKEN',
           'error': 'Invalid refresh token',
         };
         api.api['POST']!['/client/v3/refresh'] = (_) => refusal;
 
+        // The SDK signs out, then hands the refusal back as the sync's error
+        // and clears again.
         final event = await sentry.capture(() async {
           await client.refreshAccessTokenReportingRefusal().catchError((_) {});
+          signedOut();
+        });
+        await expectNoReport(() async {
+          syncAnswered(refusal);
+          signedOut();
         });
 
         expect(event.breadcrumbs?.last.data?['reason'], 'refusedRenewal');
         expect(event.tags?['sign_out_reason'], 'refusedRenewal');
-        // The SDK signs out, then hands the refusal back as the sync's error.
-        await sentry.expectNoReport(() async {
-          signedOut();
-          syncAnswered(refusal);
-          signedOut();
-        });
       },
     );
 
+    test('refused but kept, as when the SDK takes another tab\'s token, is not '
+        'reported', () async {
+      api.api['POST']!['/client/v3/refresh'] = (_) => {
+        'errcode': 'M_UNKNOWN_TOKEN',
+        'error': 'Invalid refresh token',
+      };
+      await expectNoReport(() async {
+        await client.refreshAccessTokenReportingRefusal().catchError((_) {});
+        client.onLoginStateChanged.add(LoginState.loggedIn);
+        signedOut();
+      });
+    });
+
     test('that succeeds is not reported', () async {
-      await sentry.expectNoReport(client.refreshAccessTokenReportingRefusal);
+      await expectNoReport(client.refreshAccessTokenReportingRefusal);
     });
   });
 }
