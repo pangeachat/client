@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/analytics/analytics_constants.dart';
@@ -8,6 +10,7 @@ import 'package:fluffychat/features/analytics_access/course_settings_extension.d
 import 'package:fluffychat/features/analytics_access/grant_analytics_access_extension.dart';
 import 'package:fluffychat/features/analytics_access/join_room_analytics_access_handler.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
+import 'package:fluffychat/features/join_codes/joined_room_from_server_extension.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/quests/repo/quest_plans_repo.dart';
@@ -23,6 +26,10 @@ class JoinResponse {
 }
 
 extension JoinRoomAnalyticsAccessClientExtension on Client {
+  /// How long a join waits for sync to bring the joined room.
+  @visibleForTesting
+  static Duration syncWait = const Duration(seconds: 10);
+
   Future<JoinResponse> joinRoomWithAccessCheck(
     String roomIdOrAlias, {
     List<String>? serverName,
@@ -67,11 +74,12 @@ extension JoinRoomAnalyticsAccessClientExtension on Client {
     final room = getRoomById(roomId);
     if (room == null || room.membership != Membership.join) {
       try {
-        await waitForRoomInSync(
-          roomId,
-          join: true,
-        ).timeout(const Duration(seconds: 10));
+        await waitForRoomInSync(roomId, join: true).timeout(syncWait);
       } on TimeoutException {
+        // A join the server accepted as a no-op (we were already in) sends no
+        // sync, so take the room from the server (#10069).
+        final room = await _loadJoinedRoomOrNull(roomId);
+        if (room != null) return room;
         // Sync lag, not a failed join — proceed without the local room. The
         // callers' post-join step needs that room, so it runs once it lands.
         unawaited(
@@ -80,6 +88,18 @@ extension JoinRoomAnalyticsAccessClientExtension on Client {
       }
     }
     return getRoomById(roomId);
+  }
+
+  /// The room from the server, or null when it can't be read; the join
+  /// stands either way, so a failed read is reported and the caller goes on
+  /// as for sync lag.
+  Future<Room?> _loadJoinedRoomOrNull(String roomId) async {
+    try {
+      return await loadJoinedRoomFromServer(roomId);
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: {'roomId': roomId});
+      return null;
+    }
   }
 
   LanguageModel? _languageByCode(String? langCode) {

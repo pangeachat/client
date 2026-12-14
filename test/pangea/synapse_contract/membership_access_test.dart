@@ -194,6 +194,25 @@ void main() {
       expect(again.roomIds, isNot(contains(roomId)));
     });
 
+    test('a Matrix knock from a joined member is a M_FORBIDDEN', () async {
+      final (roomId, code) = await makeCourse(suffix: 'member-knock');
+      await clientB.knockWithCode(code);
+      await clientB.joinRoomByIdWithAccessCheck(roomId);
+
+      // The course preview reads this refusal as "already in" and takes the
+      // course from the server (knockUnlessJoined, #10069).
+      await expectLater(
+        clientB.knockRoom(roomId),
+        throwsA(
+          isA<MatrixException>().having(
+            (e) => e.error,
+            'errcode',
+            MatrixError.M_FORBIDDEN,
+          ),
+        ),
+      );
+    });
+
     test('an unknown code is a typed 404, not a silent empty 200', () async {
       Object? thrown;
       try {
