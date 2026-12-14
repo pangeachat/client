@@ -5,7 +5,7 @@ description: "Which words and grammar practice drills and in what order: the one
 
 # Practice Targets
 
-A practice target is the word or grammar point an exercise drills. Every [practice exercise](practice-exercises.instructions.md) entry point picks its targets from the learner's own analytics with the ranking below; message practice then applies its own rules.
+A practice target is the word or grammar point an exercise drills. Every [practice exercise](practice-exercises.instructions.md) entry point picks its targets from the learner's own analytics with the ranking below, except a Can-Do's plan words the learner has not used ([objective practice](practice-exercises.instructions.md#objective-practice)); message practice then applies its own rules.
 
 ## Which words come first
 
