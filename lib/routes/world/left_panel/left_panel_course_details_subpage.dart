@@ -98,7 +98,12 @@ class _LeftPanelCourseDetailsSubpageState
       // The panel then shows the room as the local copy holds it.
       ErrorHandler.logError(e: e, s: s, data: {'roomId': spaceId});
     }
-    if (!mounted || widget.spaceId != spaceId) return;
+    if (!mounted) return;
+    if (widget.spaceId != spaceId) {
+      // The panel moved to another course mid-read: coming back reads again.
+      if (_serverReadSpaceId == spaceId) _serverReadSpaceId = null;
+      return;
+    }
     if (!joined) {
       final router = GoRouter.of(context);
       router.replace(

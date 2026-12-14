@@ -5,9 +5,11 @@ import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 import 'package:provider/provider.dart';
 
+import 'package:fluffychat/features/join_codes/joined_room_from_server_extension.dart';
 import 'package:fluffychat/features/navigation/panel_token.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/routes/chat/chat_details/chat_details.dart';
 import 'package:fluffychat/routes/world/left_panel/left_panel_course_details_subpage.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../../utils/test_client.dart';
@@ -185,6 +187,43 @@ void main() {
         _courseId,
       ),
     );
+  });
+
+  testWidgets('an empty joined course is read from the server once, then '
+      'shown', (tester) async {
+    const roomId = '!emptyjoined';
+    late int Function() reads;
+    await tester.runAsync(() async {
+      await _syncEmptyJoinedRoom(syncedClient, roomId);
+      reads = _serveState(syncedApi, syncedClient, roomId, 'join');
+    });
+
+    final router = _router(_FakeMatrixState(syncedClient), roomId);
+    await tester.runAsync(() async {
+      await _pump(tester, router);
+      // The router reads the address on the real event loop.
+      await Future<void>.delayed(Duration.zero);
+      await tester.pump();
+      // The panel waits instead of showing the empty room as a bare chat.
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.byType(ChatDetails), findsNothing);
+      // A redraw while the read waits on the store starts no second read.
+      await tester.pump();
+      expect(syncedClient.hasJoinedRoomWithState(roomId), isFalse);
+      // Let the read finish without drawing what follows: the course page
+      // needs the whole app (avatars, the Pangea controller), which this
+      // harness lacks.
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    });
+
+    expect(reads(), 1);
+    expect(syncedClient.hasJoinedRoomWithState(roomId), isTrue);
+    // Still on the course, not sent to its preview.
+    expect(
+      activeSpaceIdFor(router.routerDelegate.currentConfiguration.uri),
+      roomId,
+    );
+    await tester.pumpWidget(const SizedBox.shrink());
   });
 
   testWidgets('an empty joined course the server says was left opens its '
