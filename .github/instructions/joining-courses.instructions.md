@@ -1,17 +1,17 @@
 ---
-applyTo: "lib/features/join_codes/**,lib/routes/chat_list/**,lib/routes/courses/**,lib/routes/onboarding/**,lib/pangea/spaces/**,lib/utils/url_launcher.dart,lib/config/routes.dart,web/index.html,ios/Runner/Runner.entitlements,android/app/src/main/AndroidManifest.xml"
+applyTo: "lib/features/join_codes/**,lib/features/course_access/**,lib/pangea/common/widgets/course_access_sheet.dart,lib/routes/chat_list/**,lib/routes/courses/**,lib/routes/onboarding/**,lib/pangea/spaces/**,lib/utils/url_launcher.dart,lib/config/routes.dart,web/index.html,ios/Runner/Runner.entitlements,android/app/src/main/AndroidManifest.xml"
 description: "How a learner gets into a course in the app (class link, class code, asking to join), what an admin sees of a request, which invites the app accepts without asking, and how a shared link reaches the app on a phone."
 ---
 
 # Joining Courses — Client Design
 
-A course is a Matrix course space. A learner gets into one in the app by opening a class link, typing a class code, or asking to join. This doc says where each join lands, which invites the app accepts without asking, and how a shared link reaches the app on a phone. Every way into a course, emailed invitations included, is in the org [joining courses](../../../.github/.github/instructions/joining-courses.instructions.md) doc; link shapes are in the org [deep-linking](../../../.github/.github/instructions/deep-linking.instructions.md) contract.
+A course is a Matrix course space. A learner gets into one in the app by opening a class link, typing a class code, or asking to join. Every way into a course, emailed invitations included, is in the org [joining courses](../../../.github/.github/instructions/joining-courses.instructions.md) doc; link shapes are in the org [deep-linking](../../../.github/.github/instructions/deep-linking.instructions.md) contract.
 
 Joining does not by itself change what a learner is learning; a learner whose language differs from the course's can switch from its language chip ([Switching from context](profile.instructions.md#switching-from-context)).
 
 ## Class link
 
-A class link is the course's bare code, `https://app.pangea.chat/<code>`, shared or printed as it is. The code is seven letters and digits, at least one a digit, which tells it apart from an app path such as `/chats`. The same URL opens the web app and the installed app.
+A class link is the course's bare code, `https://app.pangea.chat/<code>`, shared or printed as it is.
 
 Opening it joins straight away; a failed join shows the code form with the error.
 
@@ -25,6 +25,10 @@ Opening it joins straight away; a failed join shows the code form with the error
 ## Class code
 
 Onboarding, the add-course code page and the public course sheet take a code the same way. The server checks it and invites the learner, and the app accepts the invite and opens the course. The code is the authorization, so no admin approves it ([knock with code](../../../synapse-pangea-chat/.github/instructions/knock-with-code.instructions.md)).
+
+## Course access
+
+An admin chooses who can join in one "Who can join?" sheet, on the create-course page and in the course's More section. It lists the four [kinds of course](../../../.github/.github/instructions/course-spaces.instructions.md#kinds-of-course) in the educator dashboard's order and words. The app offers Public, Approval required and Private; Protected is set on the educator dashboard. A Protected course shows Protected as its kind, with the other three locked and the reason given. A course made in the app starts as Approval required.
 
 ## Asking to join
 
@@ -48,8 +52,8 @@ The app joins a learner without asking when the invite comes from their own clas
 
 A shared link reaches the app in one of three ways:
 
-1. **App installed.** iOS Universal Links and Android App Links open the app from the tap, link intact. Both leave the web sign-in pages to the browser, so a sign-in that started there finishes there. On Android, a new path shape opens in the browser until the app's link filter lists it.
-2. **App not installed.** The link opens in the browser and works as on a computer. Nothing carries it through a store install (no deferred deep linking), so a teacher's course-claim email says to tap its button again after signing in, unless their verified email already matches the invitation ([create course space](../../../synapse-pangea-chat/.github/instructions/create-course-space.instructions.md)). The email carries no claim code.
+1. **App installed.** iOS Universal Links and Android App Links open the app from the tap, link intact. Both leave the web sign-in pages to the browser, so a sign-in that started there finishes there.
+2. **App not installed.** The link opens in the browser and works as on a computer. Nothing carries it through a store install (no deferred deep linking), so a teacher's course-claim email says to tap its button again after signing in, unless their verified email already matches the invitation ([create course space](../../../synapse-pangea-chat/.github/instructions/create-course-space.instructions.md)).
 3. **In-app browsers** often do not fire app links; the browser version works there.
 
 Install prompts wait for a tap, because browsers block a page from opening an app or store by itself; an automatic bounce failed silently and lost the link. A small bar offers the app on every page, hidden for two weeks once dismissed. On Android it opens the installed app on the same page, or the Play Store. On iOS it links to the App Store without carrying the page, and its button says it gets the app. It shows on iOS because Safari's Smart App Banner, which opens an installed app with the link, is hidden in Private Browsing and absent from other iOS browsers.

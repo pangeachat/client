@@ -24,12 +24,12 @@ import 'get_test_client.dart';
 /// CLIENT-EYE / CLIENT-EYF — the course invite page resolves its space id by
 /// awaiting the creation completer and then a state sync, and the page is
 /// routed away from while that wait is pending: the Invite button's own
-/// `getSpaceId` call navigates on completion, and every `_isPublic` /
-/// `_requireAnalyticsAccess` future the FutureBuilders created along the way
-/// is parked on the same completer. Each of those read `Matrix.of(context)`
-/// after its await, and `State.context` on a disposed State throws a null
-/// check — twelve times in one second on the reporting device, once per
-/// rebuild that had created a future.
+/// `getSpaceId` call navigates on completion, and (until #9359 moved the
+/// page's settings switches onto the create-course page) every switch's
+/// FutureBuilder parked a lookup on the same completer. Each of those read
+/// `Matrix.of(context)` after its await, and `State.context` on a disposed
+/// State throws a null check — twelve times in one second on the reporting
+/// device, once per rebuild that had created a future.
 ///
 /// The page now resolves the client before it awaits. This disposes the page
 /// mid-wait, completes the creation, and asserts the pending lookup still
@@ -196,8 +196,8 @@ void main() {
           // 30 s timer of its own around the fetch.
           await tester.pump(const Duration(seconds: 31));
 
-          // The parked `_isPublic` futures resumed after the page was gone and
-          // must not spend a directory read on a switch that will never render.
+          // Nothing on the page reads the room directory, before or after it
+          // is gone.
           expect(
             FakeMatrixApi.calledEndpoints.keys.where(
               (path) => path.contains('/directory/list/room/'),
@@ -213,58 +213,49 @@ void main() {
     },
   );
 
-  // A Protected course always shares analytics with its admins: the server
-  // forces it on and refuses turning it off, so the page offers no switch.
+  // The require-analytics switch is set on the create-course page and in the
+  // course's More section (#9359), so this page offers none, for a regular
+  // course or a Protected one, which always shares analytics with its admins.
   for (final protected in [false, true]) {
-    testWidgets(
-      'the require-analytics switch is ${protected ? 'hidden' : 'shown'} '
-      'for a ${protected ? 'Protected' : 'regular'} course',
-      (tester) async {
-        buildCourseSpace(protected: protected);
-        final creation = Completer<String>()..complete(roomId);
-        await http.runWithClient(
-          () async {
-            await tester.pumpWidget(
-              _TestMatrix(
-                clients: [client],
-                store: store,
-                child: MaterialApp(
-                  theme: ThemeData(
-                    extensions: [PangeaColors.of(Brightness.light)],
-                  ),
-                  locale: const Locale('en'),
-                  localizationsDelegates: L10n.localizationsDelegates,
-                  supportedLocales: L10n.supportedLocales,
-                  home: CourseInvitePage(
-                    courseId,
-                    courseCreationCompleter: creation,
-                  ),
+    testWidgets('the page offers no require-analytics switch '
+        'for a ${protected ? 'Protected' : 'regular'} course', (tester) async {
+      buildCourseSpace(protected: protected);
+      final creation = Completer<String>()..complete(roomId);
+      await http.runWithClient(
+        () async {
+          await tester.pumpWidget(
+            _TestMatrix(
+              clients: [client],
+              store: store,
+              child: MaterialApp(
+                theme: ThemeData(
+                  extensions: [PangeaColors.of(Brightness.light)],
+                ),
+                locale: const Locale('en'),
+                localizationsDelegates: L10n.localizationsDelegates,
+                supportedLocales: L10n.supportedLocales,
+                home: CourseInvitePage(
+                  courseId,
+                  courseCreationCompleter: creation,
                 ),
               ),
-            );
-            // Never shown for a Protected course, not even while loading.
-            for (var i = 0; i < 5; i++) {
-              if (protected) {
-                expect(
-                  find.text('Require analytics access to join'),
-                  findsNothing,
-                );
-              }
-              await tester.pump(const Duration(milliseconds: 100));
-            }
-            expect(
-              find.text('Require analytics access to join'),
-              protected ? findsNothing : findsOneWidget,
-            );
-            await tester.pumpWidget(const SizedBox());
-            await tester.pump(const Duration(seconds: 31));
-          },
-          () => MockClient(
-            (_) async =>
-                http.Response('{"errors":[{"message":"Not Found"}]}', 404),
-          ),
-        );
-      },
-    );
+            ),
+          );
+          // Never shown, not even while loading.
+          for (var i = 0; i < 5; i++) {
+            expect(find.text('Require analytics access to join'), findsNothing);
+            await tester.pump(const Duration(milliseconds: 100));
+          }
+          expect(find.byType(CourseInvitePage), findsOneWidget);
+          expect(find.text('Require analytics access to join'), findsNothing);
+          await tester.pumpWidget(const SizedBox());
+          await tester.pump(const Duration(seconds: 31));
+        },
+        () => MockClient(
+          (_) async =>
+              http.Response('{"errors":[{"message":"Not Found"}]}', 404),
+        ),
+      );
+    });
   }
 }
