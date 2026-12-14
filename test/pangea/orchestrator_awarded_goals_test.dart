@@ -46,6 +46,33 @@ void main() {
       expect(reparsed.isGoalCompletedForRole('host', 'order_dish'), isFalse);
     });
 
+    test('reads per-role goal progress, slug first, skipping bad entries', () {
+      final goals = OrchestratorAwardedGoals.fromJson({
+        'awards': <String, dynamic>{},
+        'progress': {
+          'guest': {
+            'slug-1': {'done': 1, 'total': 3},
+            'g2': {'done': 5, 'total': 4},
+            'g3': {'done': 'one', 'total': 3},
+          },
+        },
+      });
+
+      final first = goals.progressForRole('guest', 'g1', goalSlug: 'slug-1');
+      expect(first?.done, 1);
+      expect(first?.total, 3);
+      expect(first?.fraction, closeTo(1 / 3, 0.0001));
+      expect(goals.progressForRole('guest', 'g2')?.fraction, 1.0);
+      expect(goals.progressForRole('guest', 'g3'), isNull);
+      expect(goals.progressForRole('host', 'g1'), isNull);
+      expect(
+        OrchestratorAwardedGoals.fromJson({
+          'awards': <String, dynamic>{},
+        }).progress,
+        isEmpty,
+      );
+    });
+
     test('matches on goal_slug, with legacy id fallback', () {
       // The bot now awards on the content-derived slug.
       final slugAwarded = OrchestratorAwardedGoals.fromJson({

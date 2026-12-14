@@ -180,6 +180,68 @@ void main() {
     expect(toggles, [true, false]);
   });
 
+  group('the goal progress bar (#10084)', () {
+    Room withProgress(Map<String, dynamic> progress) {
+      final room = roleplay();
+      room.setState(
+        activitySessionStateEvent(
+          room,
+          type: PangeaEventTypes.orchestratorAwardedGoals,
+          content: {
+            'awards': <String, dynamic>{},
+            'progress': {'r1': progress},
+          },
+        ),
+      );
+      return room;
+    }
+
+    final bar = find.byKey(const ValueKey('goal-progress-bar'));
+
+    testWidgets('shows the steps done toward the current goal', (tester) async {
+      await pumpHeader(
+        tester,
+        withProgress({
+          'slug-1': {'done': 2, 'total': 3},
+        }),
+      );
+
+      expect(tester.widget<LinearProgressIndicator>(bar).value, 2 / 3);
+    });
+
+    testWidgets('is absent for a goal with no progress recorded', (
+      tester,
+    ) async {
+      await pumpHeader(tester, roleplay());
+
+      expect(bar, findsNothing);
+    });
+
+    testWidgets('is absent for a goal earned in one step', (tester) async {
+      await pumpHeader(
+        tester,
+        withProgress({
+          'slug-1': {'done': 0, 'total': 1},
+        }),
+      );
+
+      expect(bar, findsNothing);
+    });
+
+    testWidgets('ignores progress on a goal that is not the current one', (
+      tester,
+    ) async {
+      await pumpHeader(
+        tester,
+        withProgress({
+          'slug-2': {'done': 1, 'total': 3},
+        }),
+      );
+
+      expect(bar, findsNothing);
+    });
+  });
+
   testWidgets('with every goal earned the band says to tap when done, and '
       'holds no button of its own', (tester) async {
     final l10n = await pumpHeader(

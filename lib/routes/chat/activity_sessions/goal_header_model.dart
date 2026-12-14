@@ -11,6 +11,7 @@ import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_progress_mixin.dart';
+import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_awarded_goals.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
 
 /// What a live session's goal header shows, read once from the room so the
@@ -75,6 +76,15 @@ class GoalHeaderModel with GoalProgressMixin {
   ActivityRoleGoal? get activeGoal => allComplete
       ? null
       : (activeGoalOverride ?? firstIncompleteGoal(goals, isGoalCompleted));
+
+  /// Progress toward the current goal, for the band's bar (#10084); null for
+  /// a goal earned in one step, so its header looks as it always has.
+  GoalProgress? get activeGoalProgress {
+    final goal = activeGoal;
+    if (goal == null) return null;
+    final progress = room.ownGoalProgress(goal);
+    return progress == null || progress.total <= 1 ? null : progress;
+  }
 
   /// Once the summary is on screen it carries the goals itself (#8289). A
   /// role with no goals — a role-less admin, or a legacy plan — still needs

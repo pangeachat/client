@@ -151,6 +151,7 @@ class ActivityGoalBand extends StatelessWidget {
       final language = model.sessionLanguage;
 
       final showList = open && goals.isNotEmpty;
+      final progress = model.activeGoalProgress;
       return Material(
         color: GoalHeaderConstants.bandColor(
           theme,
@@ -166,99 +167,123 @@ class ActivityGoalBand extends StatelessWidget {
           onTap: () => setShowDropdown(!open),
           child: SizedBox(
             height: height,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: _horizontalPadding,
-                vertical: _verticalPadding,
-              ),
-              // The language offer at the start and the session's XP at the
-              // end, each in a slot of the same width, so the text between
-              // them sits in the band's exact middle and never under either.
-              child: Row(
-                children: [
-                  SizedBox(
-                    width: GoalHeaderConstants.xpSlot,
-                    child: Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      // The offer to switch to the session's language.
-                      child: ContextLanguageSwitchTarget(
-                        contentLanguage: language,
-                        builder: (context, canSwitch) => !canSwitch
-                            ? const SizedBox.shrink()
-                            : LanguageFlagChip(
-                                language: language,
-                                langCode: language!.langCode,
-                                width: 24.0,
-                                height: 16.0,
-                                fontSize: 8.0,
-                                radius: 2.0,
-                                borderWidth: 1.0,
-                                alwaysShowCode: false,
-                                tintColor: theme.pangea.warningGraphic,
-                              ),
-                      ),
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: _horizontalPadding,
+                      vertical: _verticalPadding,
                     ),
-                  ),
-                  Expanded(
-                    // Both lines stay mounted and cross-fade. A switcher
-                    // that swaps them keeps the outgoing copies, and quick
-                    // taps left it holding two of the same line, which broke
-                    // the band's layout.
-                    child: Stack(
-                      alignment: Alignment.center,
+                    // The language offer at the start and the session's XP at the
+                    // end, each in a slot of the same width, so the text between
+                    // them sits in the band's exact middle and never under either.
+                    child: Row(
                       children: [
-                        _BandLine(
-                          visible: showList,
-                          child: Text(
-                            _mode(room).goalsLabel(l10n),
-                            textAlign: TextAlign.center,
-                            style: _textStyle(context),
+                        SizedBox(
+                          width: GoalHeaderConstants.xpSlot,
+                          child: Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            // The offer to switch to the session's language.
+                            child: ContextLanguageSwitchTarget(
+                              contentLanguage: language,
+                              builder: (context, canSwitch) => !canSwitch
+                                  ? const SizedBox.shrink()
+                                  : LanguageFlagChip(
+                                      language: language,
+                                      langCode: language!.langCode,
+                                      width: 24.0,
+                                      height: 16.0,
+                                      fontSize: 8.0,
+                                      radius: 2.0,
+                                      borderWidth: 1.0,
+                                      alwaysShowCode: false,
+                                      tintColor: theme.pangea.warningGraphic,
+                                    ),
+                            ),
                           ),
                         ),
-                        _BandLine(
-                          visible: !showList,
-                          // A long goal is cut with "Show more", which opens
-                          // it in place, as the old header did.
-                          // Scrolls when an opened goal is taller than the
-                          // band's capped height ([heightFor]'s maxHeight).
-                          child: LayoutBuilder(
-                            builder: (context, line) => SingleChildScrollView(
-                              child: ConstrainedBox(
-                                constraints: BoxConstraints(
-                                  minHeight: line.maxHeight,
-                                ),
-                                child: Center(
-                                  child: ExpandableText(
-                                    _closedText(l10n, model),
-                                    maxLines: _closedMaxLines,
-                                    textAlign: TextAlign.center,
-                                    style: _textStyle(context),
-                                    expanded: expandedNotifier.value,
-                                    onExpandedChanged: (expanded) =>
-                                        expandedNotifier.value = expanded,
-                                  ),
+                        Expanded(
+                          // Both lines stay mounted and cross-fade. A switcher
+                          // that swaps them keeps the outgoing copies, and quick
+                          // taps left it holding two of the same line, which broke
+                          // the band's layout.
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              _BandLine(
+                                visible: showList,
+                                child: Text(
+                                  _mode(room).goalsLabel(l10n),
+                                  textAlign: TextAlign.center,
+                                  style: _textStyle(context),
                                 ),
                               ),
-                            ),
+                              _BandLine(
+                                visible: !showList,
+                                // A long goal is cut with "Show more", which opens
+                                // it in place, as the old header did.
+                                // Scrolls when an opened goal is taller than the
+                                // band's capped height ([heightFor]'s maxHeight).
+                                child: LayoutBuilder(
+                                  builder: (context, line) =>
+                                      SingleChildScrollView(
+                                        child: ConstrainedBox(
+                                          constraints: BoxConstraints(
+                                            minHeight: line.maxHeight,
+                                          ),
+                                          child: Center(
+                                            child: ExpandableText(
+                                              _closedText(l10n, model),
+                                              maxLines: _closedMaxLines,
+                                              textAlign: TextAlign.center,
+                                              style: _textStyle(context),
+                                              expanded: expandedNotifier.value,
+                                              onExpandedChanged: (expanded) =>
+                                                  expandedNotifier.value =
+                                                      expanded,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          width: GoalHeaderConstants.xpSlot,
+                          child: Align(
+                            alignment: AlignmentDirectional.centerEnd,
+                            child: goals.isEmpty
+                                ? null
+                                : FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: GoalHeaderSessionXp(room: room),
+                                  ),
                           ),
                         ),
                       ],
                     ),
                   ),
-                  SizedBox(
-                    width: GoalHeaderConstants.xpSlot,
-                    child: Align(
-                      alignment: AlignmentDirectional.centerEnd,
-                      child: goals.isEmpty
-                          ? null
-                          : FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: GoalHeaderSessionXp(room: room),
-                            ),
+                ),
+                // Steps done toward the current goal, plain for now (#10084).
+                if (progress != null)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    child: LinearProgressIndicator(
+                      key: const ValueKey('goal-progress-bar'),
+                      value: progress.fraction,
+                      minHeight: 4.0,
+                      color: theme.pangea.goldGraphic,
+                      backgroundColor: theme.pangea.goldGraphic.withAlpha(
+                        50,
+                      ),
                     ),
                   ),
-                ],
-              ),
+              ],
             ),
           ),
         ),
