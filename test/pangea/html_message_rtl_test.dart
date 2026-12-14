@@ -384,6 +384,37 @@ void main() {
     expect(boxes[1].top, greaterThan(boxes[0].bottom - 0.5));
   });
 
+  for (final (name, formatted) in [
+    ('list', '<p>اب</p>\n<ul>\n<li>جد</li>\n<li>هو</li>\n</ul>\n<p>زي</p>'),
+    (
+      'quote',
+      '<p>اب</p>\n<blockquote>\n<p>جد هو</p>\n</blockquote>\n<p>زي</p>',
+    ),
+  ]) {
+    testWidgets('a markdown $name adds no blank lines around it', (
+      tester,
+    ) async {
+      const parts = [
+        ('اب', 'NOUN'),
+        (' ', null),
+        ('جد', 'NOUN'),
+        (' ', null),
+        ('هو', 'PRON'),
+        (' ', null),
+        ('زي', 'NOUN'),
+      ];
+      Future<double> height(String html) async {
+        await pump(tester, parts, 'ar', withTokens: true, html: html);
+        return tester.getSize(find.byType(HtmlMessage)).height;
+      }
+
+      expect(
+        await height(formatted),
+        closeTo(await height(formatted.replaceAll('\n', '')), 1),
+      );
+    });
+  }
+
   testWidgets('a line break after a <br> adds no blank line', (tester) async {
     const parts = [('اب', 'NOUN'), ('\n', null), ('جد', 'NOUN')];
     Future<double> height(String html) async {

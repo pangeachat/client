@@ -414,11 +414,34 @@ class HtmlMessage extends StatelessWidget {
     // Whether a block's line breaks were just added, so the line break that
     // separates blocks in the HTML source adds no blank line of its own.
     var afterBlock = false;
-    for (final child in children) {
+    bool isSpace(dom.Node n) =>
+        (n is! dom.Element || n.localName == 'nontoken') &&
+        (n.text ?? '').trim().isEmpty;
+    // The nearest node on [step]'s side of [i] that is not a space, or null
+    // at the element's edge.
+    dom.Node? neighbor(int i, int step) {
+      for (var j = i + step; j >= 0 && j < children.length; j += step) {
+        if (!isSpace(children[j])) return children[j];
+      }
+      return null;
+    }
+
+    bool startsLines(dom.Node? n) =>
+        n == null ||
+        n is dom.Element &&
+            (blockHtmlTags.contains(n.localName) ||
+                fullLineHtmlTag.contains(n.localName));
+    for (final (i, child) in children.indexed) {
       final text = child.text ?? '';
       if (text.trim().isEmpty && text.contains('\n')) {
-        // Line breaks between sentences of a plain-text message.
-        if (!afterBlock) lineBreaks(text);
+        // Line breaks between sentences of a plain-text message. A break
+        // at the element's edge or beside a block, such as the one a
+        // markdown renderer puts inside a list, only formats the source.
+        if (!afterBlock &&
+            !startsLines(neighbor(i, -1)) &&
+            !startsLines(neighbor(i, 1))) {
+          lineBreaks(text);
+        }
         continue;
       }
       afterBlock = false;
