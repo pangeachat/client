@@ -71,7 +71,7 @@ class WordZoomWidget extends StatelessWidget {
 
   /// An offline practice session's card: it leaves out the pronunciation
   /// line, which needs the network (practice-exercises.instructions.md,
-  /// "Offline Practice").
+  /// "Offline practice").
   final bool offline;
 
   const WordZoomWidget({

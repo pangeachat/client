@@ -19,7 +19,7 @@ class GrammarErrorTargetGenerator {
 
   /// [offline] picks for an offline session: only messages saved on this
   /// device, and no translation, so the exercise goes without its hint. See
-  /// practice-exercises.instructions.md, "Offline Practice".
+  /// practice-exercises.instructions.md, "Offline practice".
   static Future<List<AnalyticsPracticeTarget>> get(
     List<ConstructUses> constructs, {
     bool offline = false,

@@ -569,7 +569,8 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
   }
 
   /// Time a read-aloud item was on screen stays on the displayed clock but
-  /// comes off the speed bonus (practice-exercises.instructions.md, "Scoring").
+  /// comes off the speed bonus (speaking-practice.instructions.md, "What
+  /// counts").
   void _bankReadAloudTime() {
     final shownAt = _readAloudShownAt;
     if (shownAt == null) return;

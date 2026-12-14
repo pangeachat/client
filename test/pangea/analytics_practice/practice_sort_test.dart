@@ -31,8 +31,8 @@ ConstructUses _construct(String lemma, DateTime lastMeaningPractice) =>
     );
 
 /// Words with the same priority come in a random order, so sessions do not
-/// keep drawing the same ones (practice-exercises.instructions.md,
-/// "Standalone Practice — practice sorting").
+/// keep drawing the same ones (practice-targets.instructions.md, "Which words
+/// come first").
 void main() {
   final longAgo = DateTime.now().subtract(const Duration(days: 30));
   final tied = [for (var i = 0; i < 8; i++) _construct('tied$i', longAgo)];

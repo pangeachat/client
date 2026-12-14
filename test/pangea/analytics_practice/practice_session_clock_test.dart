@@ -6,7 +6,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/analyti
 /// The practice clock's zero is the first exercise on screen, not the moment
 /// the session's targets were selected — a slow first generation must not
 /// spend the learner's speed bonus (#8966). See
-/// practice-exercises.instructions.md § Loading & Generation Sequencing.
+/// practice-exercises.instructions.md, "A session's life".
 void main() {
   AnalyticsPracticeSessionModel session() => AnalyticsPracticeSessionModel(
     type: ConstructTypeEnum.vocab,

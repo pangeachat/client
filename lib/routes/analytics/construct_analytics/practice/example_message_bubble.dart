@@ -78,8 +78,7 @@ Color practiceBubbleLinkColor(BuildContext context, Color textColor) {
 /// left is no longer on the device, so the sender falls back to their id,
 /// and the chat name is left out.
 ///
-/// This may deserve a line in practice-exercises.instructions.md under "From
-/// real messages", once that doc is trimmed to its word budget.
+/// This may deserve a line in practice-exercises.instructions.md.
 class ExampleMessageBubble extends StatelessWidget {
   final ExampleMessageSource? source;
   final Widget Function(BuildContext context, Color textColor) builder;

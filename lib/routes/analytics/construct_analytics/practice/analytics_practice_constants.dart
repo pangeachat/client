@@ -10,8 +10,7 @@ class AnalyticsPracticeConstants {
   static const Duration correctAnswerHold = Duration(milliseconds: 1000);
 
   /// How long a live session may sit without user interaction before it is
-  /// auto-ended. See practice-exercises.instructions.md § Session Persistence
-  /// & Lifecycle.
+  /// auto-ended. See practice-exercises.instructions.md, "A session's life".
   static const Duration idleTimeout = Duration(minutes: 30);
   static const int minAttemptsToBypassRecentCooldown = 2;
   static const double incorrectRatioToBypassRecentCooldown = 0.5;
@@ -19,7 +18,7 @@ class AnalyticsPracticeConstants {
 
   /// The most words a read-aloud item asks the learner to read: a window of
   /// the example message around the target word. See
-  /// practice-exercises.instructions.md, "Speaking practice".
+  /// speaking-practice.instructions.md.
   static const int readAloudMaxWords = 8;
   static int get targetsToGenerate => practiceGroupSize + errorBufferSize;
 }

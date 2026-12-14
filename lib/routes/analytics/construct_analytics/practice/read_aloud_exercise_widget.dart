@@ -24,10 +24,10 @@ import 'package:fluffychat/routes/chat/toolbar/message_practice/message_audio_ca
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
-/// One read-aloud item: the sentence, the reference player, every take so
-/// far, the mic, and the verdict. Skip and Continue are not here: they sit at
+/// One read-aloud item: the sentence, the reference player, the latest take,
+/// the mic, and the verdict. Skip and Continue are not here: they sit at
 /// the foot of the page in [ReadAloudContinueRow]. See
-/// practice-exercises.instructions.md, "Speaking practice".
+/// speaking-practice.instructions.md.
 ///
 /// The widget owns the item's [ReadAloudRecorder] and reports upward once:
 /// [onRecorded] with whether the target was heard and which words of the
@@ -137,8 +137,8 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
       _referencePlayer++;
     });
     // A tapped word may still be speaking; the mic must not hear the app
-    // (practice-exercises.instructions.md: playback and recording never
-    // overlap).
+    // (speaking-practice.instructions.md: the reference and the mic do not run
+    // at once).
     await TtsController.forceStop();
     await _recorder.start();
   }
