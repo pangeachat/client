@@ -24,8 +24,8 @@ import 'package:fluffychat/routes/chat/toolbar/message_practice/message_audio_ca
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
-/// One read-aloud item: the sentence, the reference player, every take so
-/// far, the mic, and the verdict. Skip and Continue are not here: they sit at
+/// One read-aloud item: the sentence, the reference player, the latest take,
+/// the mic, and the verdict. Skip and Continue are not here: they sit at
 /// the foot of the page in [ReadAloudContinueRow]. See
 /// speaking-practice.instructions.md.
 ///
