@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
+import 'package:fluffychat/features/authentication/server_sign_out_report.dart';
 import 'package:fluffychat/features/shared_signin/shared_signin_web.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
@@ -83,7 +84,10 @@ Future<void> logoutAccount(
     // NON-destructive flush of the final dosage span while the bearer is still
     // valid; the loggedOut listener disposes the services once logout lands.
     flushTelemetry: () => matrix.flushAccountTelemetry(client.clientName),
-    logout: () => client.logout(),
+    logout: () {
+      client.markSignOutChosen();
+      return client.logout();
+    },
   );
 }
 

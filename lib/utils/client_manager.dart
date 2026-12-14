@@ -10,6 +10,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/config/setting_keys.dart';
+import 'package:fluffychat/features/authentication/server_sign_out_report.dart';
 import 'package:fluffychat/features/connection_status/filtered_network_observer_client.dart';
 import 'package:fluffychat/features/protected_courses/stored_course_management_extension.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -248,7 +249,7 @@ abstract class ClientManager {
           ShareKeysWith.all,
       convertLinebreaksInFormatting: false,
       onSoftLogout: enableSoftLogout
-          ? (client) => client.refreshAccessToken()
+          ? (client) => client.refreshAccessTokenReportingRefusal()
           : null,
       // #Pangea
       shouldReplaceRoomLastEvent: (current, event) =>
@@ -277,6 +278,8 @@ abstract class ClientManager {
     client.onLoginStateChanged.stream
         .where((state) => state == LoginState.loggedIn)
         .listen((_) => client.storeSessionBackup());
+    // The homeserver ending the session leaves no other trace (#10070).
+    client.watchUnknownTokenSignOut();
     return client;
   }
 }

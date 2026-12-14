@@ -15,6 +15,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/activity_sessions/activity_rating_store.dart';
+import 'package:fluffychat/features/authentication/server_sign_out_report.dart';
 import 'package:fluffychat/features/connection_status/network_help_repo.dart';
 import 'package:fluffychat/features/languages/intl_locale_data_fallback.dart';
 import 'package:fluffychat/features/languages/locale_provider.dart';
@@ -201,6 +202,7 @@ Future<void> startGui(List<Client> clients, SharedPreferences store) async {
     final isStagingUser = firstClient!.userID!.domain!.contains("staging");
     final isStagingServer = Environment.synapseURL.contains("staging");
     if (isStagingServer != isStagingUser) {
+      firstClient.markSignOutChosen();
       await firstClient.logout();
     }
   }
