@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:matrix/matrix.dart' hide Profile;
 
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
+import 'package:fluffychat/features/user/server_account_data_extension.dart';
 import 'package:fluffychat/features/user/user_constants.dart';
 import 'package:fluffychat/features/user/user_model.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -35,6 +36,16 @@ extension OnboardingClientExtension on Client {
 
   Map<String, Object?> get _progress =>
       accountData[PangeaEventTypes.onboardingProgress]?.content ?? const {};
+
+  /// Reads from the server what a mark is decided and built from, when this
+  /// device's copy lacks it. Each mark replaces the whole progress record, and
+  /// a copy missing it, or missing the saved L2, wrote a started mark over an
+  /// account past onboarding and sent it back there on every start (#10068).
+  /// Throws, and so refuses the mark, when the server cannot be read.
+  Future<void> _readMarkInputs() async {
+    await readMissingAccountData(PangeaEventTypes.onboardingProgress);
+    await readMissingAccountData(UserConstants.userProfile);
+  }
 
   /// The account whose onboarding reached its end on this client in this
   /// session, whether or not the finished mark has saved yet.
@@ -93,6 +104,7 @@ extension OnboardingClientExtension on Client {
   /// L2 before the marks existed finished onboarding then.
   Future<void> markOnboardingStarted() async {
     _startedHere[this] = userID;
+    await _readMarkInputs();
     if (_progress.isNotEmpty || savedUserSettings?.targetLanguage != null) {
       return;
     }
@@ -110,6 +122,8 @@ extension OnboardingClientExtension on Client {
   /// before that write is back in sync, and this write would overwrite it. An
   /// account that saved its L2 before the marks existed is not in a marked run.
   Future<void> markOnboardingProfileSaved() async {
+    if (onboardingProfileSaved) return;
+    await _readMarkInputs();
     if (onboardingProfileSaved) return;
     if (_progress['started'] != true &&
         savedUserSettings?.targetLanguage != null) {
@@ -129,6 +143,8 @@ extension OnboardingClientExtension on Client {
   /// Marks the level saved, for a run that has started. The profile has a
   /// default level, so the level itself can't say whether one was chosen.
   Future<void> markOnboardingLevelSaved() async {
+    if (onboardingLevelSaved) return;
+    await _readMarkInputs();
     if (onboardingLevelSaved || _progress['started'] != true) return;
     await setAccountData(userID!, PangeaEventTypes.onboardingProgress, {
       ..._progress,
@@ -141,6 +157,7 @@ extension OnboardingClientExtension on Client {
   /// onboarding; an unsaved mark resumes it on the next app open.
   Future<void> markOnboardingFinished() async {
     _finishedHere[this] = userID;
+    await _readMarkInputs();
     await setAccountData(userID!, PangeaEventTypes.onboardingProgress, {
       ..._progress,
       'finished': true,

@@ -46,6 +46,10 @@ void main() {
     client = await getTestClient();
     // An account-data write comes back in sync, as it does from the server.
     FakeMatrixApi.client = client;
+    serverHasNoAccountData([
+      PangeaEventTypes.onboardingProgress,
+      UserConstants.userProfile,
+    ]);
   });
 
   tearDown(() async {
