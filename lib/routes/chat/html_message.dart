@@ -341,6 +341,7 @@ class HtmlMessage extends StatelessWidget {
     BuildContext context,
     TextStyle style,
     int depth,
+    TextStyle spaceStyle,
   ) {
     final spans = _renderWithLineBreaks(
       node.nodes,
@@ -357,9 +358,10 @@ class HtmlMessage extends StatelessWidget {
     }
 
     // Lines of words; a word is the pieces with no space between them, such
-    // as a token and the full stop after it, kept together on one line. A
-    // space ends a word and stays at its end, so a wrapped line starts at the
-    // margin and the space falls off the left edge.
+    // as a token and the full stop after it, kept together on one line. The
+    // spaces between words become the Wrap's spacing, which, like a
+    // paragraph's trailing space, takes no room at the end of a line, so the
+    // words wrap where the plain text did.
     final lines = <List<List<Widget>>>[[]];
     var word = <Widget>[];
     void endWord() {
@@ -389,14 +391,12 @@ class HtmlMessage extends StatelessWidget {
                 textScaler: TextScaler.noScaling,
                 text: TextSpan(style: style, children: [span]),
               );
-        final isSpace = text.trim().isEmpty;
-        if (!isSpace && text != text.trimLeft()) endWord();
-        if (isSpace && word.isEmpty && lines.last.isNotEmpty) {
-          // A space between words ends the word before it.
-          lines.last.last.add(piece);
-        } else {
-          word.add(piece);
+        if (text.trim().isEmpty) {
+          endWord();
+          continue;
         }
+        if (text != text.trimLeft()) endWord();
+        word.add(piece);
         if (text != text.trimRight()) endWord();
       }
       final breaks = _lineBreaksAfter(child, onlyElements);
@@ -406,6 +406,13 @@ class HtmlMessage extends StatelessWidget {
       }
     }
     endWord();
+
+    final spacePainter = TextPainter(
+      text: TextSpan(text: ' ', style: spaceStyle),
+      textDirection: TextDirection.rtl,
+    )..layout();
+    final spaceWidth = spacePainter.width;
+    spacePainter.dispose();
 
     final crossAlignment = isPracticeMode
         ? CrossAxisAlignment.end
@@ -421,6 +428,7 @@ class HtmlMessage extends StatelessWidget {
           else
             Wrap(
               textDirection: TextDirection.rtl,
+              spacing: spaceWidth,
               crossAxisAlignment: isPracticeMode
                   ? WrapCrossAlignment.end
                   : WrapCrossAlignment.center,
@@ -1068,6 +1076,10 @@ class HtmlMessage extends StatelessWidget {
         // #Pangea
         final style = switch (node.localName) {
           'body' => TextStyle(fontSize: fontSize, color: textColor),
+          // Text between words takes the words' style, line height included,
+          // so a message keeps its line spacing when its tokens arrive and
+          // its words become widgets (#10075).
+          'nontoken' => existingStyle,
           'a' => linkStyle,
           'strong' => const TextStyle(fontWeight: FontWeight.bold),
           'em' || 'i' => const TextStyle(fontStyle: FontStyle.italic),
@@ -1107,7 +1119,13 @@ class HtmlMessage extends StatelessWidget {
                     enabled: false,
                     textColor: textColor,
                   ),
-                _flow(node, context, textStyle.merge(style), depth),
+                _flow(
+                  node,
+                  context,
+                  textStyle.merge(style),
+                  depth,
+                  existingStyle,
+                ),
                 if (overlayController != null)
                   ListenableBuilder(
                     listenable: overlayController!.practiceController,

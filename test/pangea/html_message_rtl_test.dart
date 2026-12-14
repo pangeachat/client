@@ -209,6 +209,16 @@ void main() {
       }
     });
 
+    testWidgets('$name keeps its height when its tokens arrive', (
+      tester,
+    ) async {
+      await pump(tester, parts, langCode, withTokens: false);
+      final plain = tester.getSize(find.byType(HtmlMessage)).height;
+      await pump(tester, parts, langCode, withTokens: true);
+      final tokenized = tester.getSize(find.byType(HtmlMessage)).height;
+      expect(tokenized, closeTo(plain, 1));
+    });
+
     testWidgets('$name with tokens: words keep reading order across lines', (
       tester,
     ) async {
