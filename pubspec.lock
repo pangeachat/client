@@ -1559,8 +1559,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "8f06d401cd5add89ec606014fa04af4532f02fee"
-      resolved-ref: "8f06d401cd5add89ec606014fa04af4532f02fee"
+      ref: "262136d6ef5af6f895695be549d758c670eb0560"
+      resolved-ref: "262136d6ef5af6f895695be549d758c670eb0560"
       url: "https://github.com/pangeachat/matrix-dart-sdk.git"
     source: git
     version: "4.1.0"
