@@ -156,7 +156,16 @@ class AnalyticsDatabase with DatabaseFileStorage {
   /// [_isClosedStoreError]).
   bool get isClosed => _isClosed;
 
+  bool _opened = false;
+
+  /// Opens the store once; a second call keeps the open one. Opening again
+  /// replaced the collection and left the first connection open with nothing
+  /// to close it. On web that connection blocked [delete] forever, so a
+  /// sign-out the server caused never finished and the app stayed on the
+  /// signed-in screen (#10085).
   Future<void> open() async {
+    if (_opened) return;
+    _opened = true;
     _collection = await BoxCollection.open(
       name,
       {
