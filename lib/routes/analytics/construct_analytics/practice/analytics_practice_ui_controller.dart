@@ -1,4 +1,5 @@
 import 'package:collection/collection.dart';
+import 'package:just_audio/just_audio.dart';
 
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
@@ -43,6 +44,36 @@ class AnalyticsPracticeUiController {
     accessToken: () =>
         MatrixState.pangeaController.matrixState.client.accessToken,
   );
+
+  /// Whether a choice tap speaks the tapped word.
+  ///
+  /// The listening exercise lets a learner answer while its message is still
+  /// playing, so a tap then speaks nothing and leaves the message playing;
+  /// with the message stopped, the tap speaks the word as usual. Every other
+  /// exercise speaks each tap except the one that completes it, which replays
+  /// the target instead. Elsewhere in the app a word tap still stops other
+  /// audio: that is TtsController's rule, and this only decides whether to
+  /// call it.
+  static bool shouldPlayChoiceAudio(
+    MultipleChoicePracticeExerciseModel exercise, {
+    required bool isComplete,
+    required bool messageAudioPlaying,
+  }) {
+    if (exercise is VocabAudioPracticeExerciseModel) {
+      return !messageAudioPlaying;
+    }
+    return !isComplete;
+  }
+
+  /// Whether the app's message player (the listening exercise's message, in
+  /// practice) is playing right now. A player that reached its end counts as
+  /// stopped.
+  static bool get isMessageAudioPlaying {
+    final player = MatrixState.pangeaController.matrixState.audioPlayer;
+    return player != null &&
+        player.playing &&
+        player.processingState != ProcessingState.completed;
+  }
 
   /// Speak the lemma behind a tapped choice. Wrong taps flip the card to
   /// reveal that lemma, so the reveal gets audio too, not just the correct

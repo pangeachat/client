@@ -493,9 +493,15 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
 
     // Every tap speaks the word it landed on. The audio exercise takes one tap
     // per word it heard, and the tap that finishes it is a word tap like the
-    // rest (#8310); the meaning exercise instead replays its target there, so
-    // it would say the same lemma twice.
-    if (!isComplete || exercise is VocabAudioPracticeExerciseModel) {
+    // rest (#8310), unless its message is still playing: then the tap is an
+    // answer only, and the message plays on. The meaning exercise instead
+    // replays its target on the finishing tap, so it would say the same lemma
+    // twice.
+    if (AnalyticsPracticeUiController.shouldPlayChoiceAudio(
+      exercise,
+      isComplete: isComplete,
+      messageAudioPlaying: AnalyticsPracticeUiController.isMessageAudioPlaying,
+    )) {
       AnalyticsPracticeUiController.playChoiceAudio(
         exercise,
         choiceContent,
