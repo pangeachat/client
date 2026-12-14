@@ -8,11 +8,34 @@ import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 enum KnockOutcome { knocked, alreadyJoined }
 
 extension JoinedRoomFromServerExtension on Client {
+  /// Whether this device's copy holds [roomId] as a joined room with its
+  /// state. A sync can bring a room the copy lacks as one new event alone
+  /// (the account's own member event after a profile change, say), which
+  /// leaves a joined room with no state and no course plan (#10078). Every
+  /// room has a create event and the SDK always loads it, so a joined room
+  /// without one is such an empty room, and only the server can fill it.
+  bool hasJoinedRoomWithState(String roomId) {
+    final room = getRoomById(roomId);
+    return room?.membership == Membership.join &&
+        room?.getState(EventTypes.RoomCreate) != null;
+  }
+
+  /// Whether the account is in [roomId] with the room's state in this copy.
+  /// A locally joined room without its state (#10078) is taken from the
+  /// server first. False when the copy does not have the room joined, or the
+  /// server no longer has the account in it.
+  Future<bool> ensureJoinedRoomWithState(String roomId) async {
+    if (hasJoinedRoomWithState(roomId)) return true;
+    if (getRoomById(roomId)?.membership != Membership.join) return false;
+    return await loadJoinedRoomFromServer(roomId) != null;
+  }
+
   /// Adds a room this account is joined to on the server to the local store,
   /// read from the room's current state, and returns it. Null when the server
   /// says the account is not joined.
   ///
-  /// For a member whose local copy lacks the room (#10069): the server
+  /// For a member whose local copy lacks the room (#10069), or holds it as
+  /// an empty joined room (#10078): the server
   /// treats a join or a code for a room the account is already in as a no-op,
   /// so no sync ever delivers that room, and waiting for one never ends. The
   /// room arrives with its full state (course plan included) and no timeline;
@@ -48,9 +71,10 @@ extension JoinedRoomFromServerExtension on Client {
     await roomsLoading;
     await accountDataLoading;
     await database.transaction(() async {
-      // A sync that brought the joined room while the state was read holds
-      // newer state than this read, so it wins.
-      if (getRoomById(roomId)?.membership == Membership.join) return;
+      // A sync that brought the joined room with its state while the state
+      // was read holds newer state than this read, so it wins. An empty
+      // joined room has nothing to keep (#10078).
+      if (hasJoinedRoomWithState(roomId)) return;
       await handleSync(
         SyncUpdate(
           nextBatch: '',

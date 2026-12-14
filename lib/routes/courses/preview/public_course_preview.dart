@@ -242,11 +242,22 @@ class PublicCoursePreviewController extends State<PublicCoursePreview>
     final roomID = widget.roomID;
 
     final client = Matrix.of(context).client;
-    final r = client.getRoomById(roomID!);
-    if (r != null && r.membership == Membership.join) {
+    var joined = client.hasJoinedRoomWithState(roomID!);
+    if (!joined && client.getRoomById(roomID)?.membership == Membership.join) {
+      // An empty joined room in the local copy (#10078): the course page
+      // would open with no course in it, so take the room from the server.
+      // False means the server no longer has the account in it: ask to join.
+      final loaded = await showFutureLoadingDialog<bool>(
+        context: context,
+        future: () => client.ensureJoinedRoomWithState(roomID),
+      );
+      if (loaded.isError || !mounted) return;
+      joined = loaded.result == true;
+    }
+    if (joined) {
       if (mounted) {
         context.go(
-          WorkspaceNav.openCourse(GoRouterState.of(context).uri, r.id),
+          WorkspaceNav.openCourse(GoRouterState.of(context).uri, roomID),
         );
       }
       return;

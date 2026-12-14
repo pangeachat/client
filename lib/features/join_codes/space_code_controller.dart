@@ -292,7 +292,9 @@ class SpaceCodeController {
       // join the first room in the list of rooms to join.
       for (final roomId in alreadyJoined) {
         final room = client.getRoomById(roomId);
-        if (room?.membership == Membership.join) {
+        // A joined room without its state is an empty copy (#10078): fall
+        // through so the room is taken from the server below.
+        if (client.hasJoinedRoomWithState(roomId)) {
           return JoinResponse(roomId: roomId);
         } else if (room != null) {
           roomIdToJoin = roomId;
