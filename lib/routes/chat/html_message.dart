@@ -324,65 +324,140 @@ class HtmlMessage extends StatelessWidget {
       }
     }
 
-    if (pangeaMessageEvent?.textDirection == TextDirection.rtl) {
-      for (int i = 0; i < result.length; i++) {
-        final tag = result[i];
-        if (blockHtmlTags.contains(tag.htmlTagName) ||
-            fullLineHtmlTag.contains(tag.htmlTagName)) {
-          if (i > 0 && result[i - 1] == ", ") {
-            result[i - 1] = "";
-          }
-          result[i] = ", ";
-        }
-      }
-      result.removeWhere((element) => element == "");
-      if (result[0] == ", ") result[0] = "";
-      if (result.last == ", ") result.last = "";
-      final inverted = _invertTags(result);
-      return inverted.join().trim();
-    }
-
     return result.join().trim();
   }
 
-  List<String> _invertTags(List<String> tags) {
-    final List<(String, int)> stack = [];
-    final List<(int, int)> invertedTags = [];
-    for (int i = 0; i < tags.length; i++) {
-      final tag = tags[i];
-      if (!tag.contains('<') || tag.contains("<token")) {
+  /// Lays out the children of [node], one element, in the message's
+  /// direction.
+  ///
+  /// Flutter places inline widgets left-to-right even inside a right-to-left
+  /// paragraph, and every word of a tokenized message is an inline widget, so
+  /// a right-to-left paragraph of them reads backwards within each line
+  /// (#10075). A right-to-left element holding widgets is laid out as a
+  /// right-to-left [Wrap] instead, one per line, which orders its children by
+  /// direction and wraps in reading order. Everything else stays a paragraph.
+  Widget _flow(
+    dom.Element node,
+    BuildContext context,
+    TextStyle style,
+    int depth,
+  ) {
+    final spans = _renderWithLineBreaks(
+      node.nodes,
+      context,
+      style,
+      depth: depth,
+    );
+    if (pangeaMessageEvent?.textDirection != TextDirection.rtl ||
+        !spans.any(_containsWidget)) {
+      return RichText(
+        textScaler: TextScaler.noScaling,
+        text: TextSpan(style: style, children: spans),
+      );
+    }
+
+    // Lines of words; a word is the pieces with no space between them, such
+    // as a token and the full stop after it, kept together on one line. A
+    // space ends a word and stays at its end, so a wrapped line starts at the
+    // margin and the space falls off the left edge.
+    final lines = <List<List<Widget>>>[[]];
+    var word = <Widget>[];
+    void endWord() {
+      if (word.isNotEmpty) lines.last.add(word);
+      word = [];
+    }
+
+    final onlyElements = node.nodes
+        .whereType<dom.Element>()
+        .where((e) => e.localName != 'nontoken')
+        .toList();
+    for (final child in node.nodes) {
+      final text = child.text ?? '';
+      if (text.trim().isEmpty && text.contains('\n')) {
+        // Line breaks between sentences of a plain-text message.
+        endWord();
+        for (var i = 0; i < '\n'.allMatches(text).length; i++) {
+          lines.add([]);
+        }
         continue;
       }
-
-      int match = -1;
-      if (tag.contains("</")) {
-        match = stack.indexWhere(
-          (element) =>
-              element.$1.htmlTagName == tag.htmlTagName &&
-              !element.$1.contains("</"),
-        );
+      final span = _renderHtml(child, context, style, depth: depth + 1);
+      if (span.toPlainText().isNotEmpty || _containsWidget(span)) {
+        final piece = span is WidgetSpan
+            ? span.child
+            : RichText(
+                textScaler: TextScaler.noScaling,
+                text: TextSpan(style: style, children: [span]),
+              );
+        final isSpace = text.trim().isEmpty;
+        if (!isSpace && text != text.trimLeft()) endWord();
+        if (isSpace && word.isEmpty && lines.last.isNotEmpty) {
+          // A space between words ends the word before it.
+          lines.last.last.add(piece);
+        } else {
+          word.add(piece);
+        }
+        if (text != text.trimRight()) endWord();
       }
-
-      if (match != -1) {
-        // If the tag is already in the stack, we remove it
-        final (matchTag, matchIndex) = stack.removeAt(match);
-        invertedTags.add((matchIndex, i));
-      } else {
-        // If the tag is not in the stack, we add it
-        stack.insert(0, (tag, i));
+      final breaks = _lineBreaksAfter(child, onlyElements);
+      if (breaks > 0) endWord();
+      for (var i = 0; i < breaks; i++) {
+        lines.add([]);
       }
     }
+    endWord();
 
-    for (final (start, end) in invertedTags) {
-      final startTag = tags[start];
-      final endTag = tags[end];
+    final crossAlignment = isPracticeMode
+        ? CrossAxisAlignment.end
+        : CrossAxisAlignment.center;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final line in lines)
+          if (line.isEmpty)
+            // A blank line between blocks.
+            SizedBox(height: style.fontSize ?? fontSize)
+          else
+            Wrap(
+              textDirection: TextDirection.rtl,
+              crossAxisAlignment: isPracticeMode
+                  ? WrapCrossAlignment.end
+                  : WrapCrossAlignment.center,
+              children: [
+                for (final pieces in line)
+                  pieces.length == 1
+                      ? pieces.single
+                      : Row(
+                          mainAxisSize: MainAxisSize.min,
+                          textDirection: TextDirection.rtl,
+                          crossAxisAlignment: crossAlignment,
+                          children: pieces,
+                        ),
+              ],
+            ),
+      ],
+    );
+  }
 
-      tags[start] = endTag;
-      tags[end] = startTag;
+  /// How many line breaks [_renderWithLineBreaks] puts after [node].
+  static int _lineBreaksAfter(dom.Node node, List<dom.Element> onlyElements) {
+    if (node is! dom.Element ||
+        onlyElements.indexOf(node) >= onlyElements.length - 1) {
+      return 0;
     }
+    if (blockHtmlTags.contains(node.localName)) return 2;
+    if (fullLineHtmlTag.contains(node.localName)) return 1;
+    return 0;
+  }
 
-    final inverted = tags.reversed.toList();
-    return inverted;
+  static bool _containsWidget(InlineSpan span) {
+    var found = false;
+    span.visitChildren((child) {
+      if (child is WidgetSpan) found = true;
+      return !found;
+    });
+    return found;
   }
   // Pangea#
 
@@ -1032,18 +1107,7 @@ class HtmlMessage extends StatelessWidget {
                     enabled: false,
                     textColor: textColor,
                   ),
-                RichText(
-                  textScaler: TextScaler.noScaling,
-                  text: TextSpan(
-                    style: textStyle.merge(style),
-                    children: _renderWithLineBreaks(
-                      node.nodes,
-                      context,
-                      textStyle.merge(style ?? const TextStyle()),
-                      depth: depth,
-                    ),
-                  ),
-                ),
+                _flow(node, context, textStyle.merge(style), depth),
                 if (overlayController != null)
                   ListenableBuilder(
                     listenable: overlayController!.practiceController,
@@ -1129,41 +1193,48 @@ class HtmlMessage extends StatelessWidget {
       event.eventId,
       html: html,
       tokensIdentity: _displayTokens,
-      textDirection: pangeaMessageEvent?.textDirection,
       parse: () => parser.parse(_addTokenTags()).body ?? dom.Element.html(''),
     );
-    return WholeTextSemantics(
-      text: _displayedText(parsed).trim(),
-      textInButtons:
-          (tokens?.isNotEmpty ?? false) &&
-          (onClick != null || overlayController != null),
-      child: GestureDetector(
-        // Null (instead of a no-op) when there is neither a toolbar to open nor
-        // an open overlay to shield, so the tap falls through to the host's own
-        // tap handler (the analytics example-message chips wrap this in an
-        // InkWell that opens the toolbar overlay themselves).
-        onTap: overlayController != null || controller.chatController != null
-            ? () {
-                if (overlayController == null) {
-                  controller.chatController?.showToolbar(
-                    pangeaMessageEvent?.event ?? event,
-                    pangeaMessageEvent: pangeaMessageEvent,
-                    nextEvent: nextEvent,
-                    prevEvent: prevEvent,
-                  );
+    // The message's own direction, not the app's: the app lays its chrome
+    // out left-to-right, and a right-to-left message laid out that way sits
+    // at the left of its box with its wrapped lines at the left edge
+    // (#10075).
+    return Directionality(
+      textDirection:
+          pangeaMessageEvent?.textDirection ?? Directionality.of(context),
+      child: WholeTextSemantics(
+        text: _displayedText(parsed).trim(),
+        textInButtons:
+            (tokens?.isNotEmpty ?? false) &&
+            (onClick != null || overlayController != null),
+        child: GestureDetector(
+          // Null (instead of a no-op) when there is neither a toolbar to open nor
+          // an open overlay to shield, so the tap falls through to the host's own
+          // tap handler (the analytics example-message chips wrap this in an
+          // InkWell that opens the toolbar overlay themselves).
+          onTap: overlayController != null || controller.chatController != null
+              ? () {
+                  if (overlayController == null) {
+                    controller.chatController?.showToolbar(
+                      pangeaMessageEvent?.event ?? event,
+                      pangeaMessageEvent: pangeaMessageEvent,
+                      nextEvent: nextEvent,
+                      prevEvent: prevEvent,
+                    );
+                  }
                 }
-              }
-            : null,
-        child: Text.rich(
-          _renderHtml(
-            parsed,
-            context,
-            TextStyle(fontSize: fontSize, color: textColor),
+              : null,
+          child: Text.rich(
+            _renderHtml(
+              parsed,
+              context,
+              TextStyle(fontSize: fontSize, color: textColor),
+            ),
+            style: TextStyle(fontSize: fontSize, color: textColor),
+            maxLines: limitHeight ? 64 : null,
+            overflow: TextOverflow.clip,
+            selectionColor: textColor.withAlpha(128),
           ),
-          style: TextStyle(fontSize: fontSize, color: textColor),
-          maxLines: limitHeight ? 64 : null,
-          overflow: TextOverflow.clip,
-          selectionColor: textColor.withAlpha(128),
         ),
       ),
     );
@@ -1301,9 +1372,4 @@ extension on String {
 
 extension on dom.Element {
   dom.Element get rootElement => parent?.rootElement ?? this;
-}
-
-extension on String {
-  String get htmlTagName =>
-      replaceAll('<', '').replaceAll('>', '').replaceAll('/', '').split(' ')[0];
 }
