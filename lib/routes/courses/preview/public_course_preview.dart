@@ -10,7 +10,7 @@ import 'package:fluffychat/features/analytics_access/join_room_analytics_access_
 import 'package:fluffychat/features/analytics_access/join_room_analytics_access_handler.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_builder.dart';
-import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
+import 'package:fluffychat/features/join_codes/joined_room_from_server_extension.dart';
 import 'package:fluffychat/features/join_codes/space_code_controller.dart';
 import 'package:fluffychat/features/navigation/room_id_url.dart';
 import 'package:fluffychat/features/navigation/token_params/add_course_token.dart';
@@ -254,13 +254,13 @@ class PublicCoursePreviewController extends State<PublicCoursePreview>
 
     final knock = roomSummary?.joinRule == JoinRules.knock;
     if (knock) {
-      final knockResult = await showFutureLoadingDialog(
+      final knockResult = await showFutureLoadingDialog<KnockOutcome>(
         context: context,
         future: () async {
           try {
-            return await client.knockAndRecordRoom(widget.roomID!);
+            return await client.knockUnlessJoined(roomID);
           } catch (e, s) {
-            ErrorHandler.logError(e: e, s: s, data: {'roomID': widget.roomID});
+            ErrorHandler.logError(e: e, s: s, data: {'roomID': roomID});
             rethrow;
           }
         },
@@ -268,7 +268,14 @@ class PublicCoursePreviewController extends State<PublicCoursePreview>
       // Only confirm the knock when it actually reached the server. On failure
       // the loading dialog has already surfaced the error; show "You have
       // knocked" only on success so it can't report a knock that never landed.
-      if (knockResult.result == null) return;
+      final outcome = knockResult.result;
+      if (outcome == null || !mounted) return;
+      if (outcome == KnockOutcome.alreadyJoined) {
+        context.go(
+          WorkspaceNav.openCourse(GoRouterState.of(context).uri, roomID),
+        );
+        return;
+      }
       await showOkAlertDialog(
         context: context,
         title: L10n.of(context).youHaveKnocked,
