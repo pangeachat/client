@@ -64,6 +64,9 @@ void main() {
   /// What the server has been sent, oldest first.
   late List<Map<String, Object?>> saves;
 
+  /// How many times the onboarding marks were asked for.
+  late int progressReads;
+
   setUpAll(() async {
     final tempDir = await Directory.systemTemp.createTemp('profile_unread');
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -99,7 +102,11 @@ void main() {
     final api = FakeMatrixApi();
     api.api['GET']!['/.well-known/matrix/client'] = (_) => {};
     api.api['GET']![_accountDataRoute] = (_) => serverRead();
-    api.api['GET']![_progressRoute] = (_) => progress;
+    progressReads = 0;
+    api.api['GET']![_progressRoute] = (_) {
+      progressReads++;
+      return progress;
+    };
     api.api['PUT']![_accountDataRoute] = (body) {
       saves.add(jsonDecode(body as String) as Map<String, Object?>);
       return {};
@@ -154,6 +161,14 @@ void main() {
       expect(user.profile.userSettings.targetLanguage, 'es');
       expect(await user.finishedOnboarding, isTrue);
       expect(saves, isEmpty);
+    });
+
+    test('marks the server has none of are asked for once', () async {
+      await start(() => _serverProfile);
+
+      expect(await user.finishedOnboarding, isTrue);
+      expect(await user.finishedOnboarding, isTrue);
+      expect(progressReads, 1);
     });
 
     test('an unfinished run on the server is resumed', () async {
