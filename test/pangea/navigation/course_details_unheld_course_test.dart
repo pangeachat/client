@@ -32,29 +32,100 @@ class _FakeMatrixState extends MatrixState {
 const _courseId = '!notheld';
 const _closeKey = Key('the-close-button');
 
-GoRouter _router(MatrixState matrixState) => GoRouter(
-  initialLocation: '/?c=!notheld&left=course',
-  routes: [
-    GoRoute(
-      path: '/',
-      // Like the shell: the course panel renders only while `?c=` names it.
-      builder: (context, state) => activeSpaceIdFor(state.uri) == null
-          ? const SizedBox.shrink()
-          : Provider<MatrixState>.value(
-              value: matrixState,
-              child: LeftPanelCourseDetailsSubpage(
-                param: null,
-                spaceId: activeSpaceIdFor(state.uri),
-                closeButton: const IconButton(
-                  key: _closeKey,
-                  icon: Icon(Icons.close),
-                  onPressed: null,
+GoRouter _router(MatrixState matrixState, [String courseId = _courseId]) =>
+    GoRouter(
+      initialLocation: '/?c=$courseId&left=course',
+      routes: [
+        GoRoute(
+          path: '/',
+          // Like the shell: the course panel renders only while `?c=` names it.
+          builder: (context, state) => activeSpaceIdFor(state.uri) == null
+              ? const SizedBox.shrink()
+              : Provider<MatrixState>.value(
+                  value: matrixState,
+                  child: LeftPanelCourseDetailsSubpage(
+                    param: null,
+                    spaceId: activeSpaceIdFor(state.uri),
+                    closeButton: const IconButton(
+                      key: _closeKey,
+                      icon: Icon(Icons.close),
+                      onPressed: null,
+                    ),
+                  ),
+                ),
+        ),
+      ],
+    );
+
+/// #10078 — a sync that brings a course the local copy lacked as one new
+/// event alone leaves it as a joined room with no state.
+Future<void> _syncEmptyJoinedRoom(Client client, String roomId) =>
+    client.database.transaction(
+      () => client.handleSync(
+        SyncUpdate(
+          nextBatch: '',
+          rooms: RoomsUpdate(
+            join: {
+              roomId: JoinedRoomUpdate(
+                timeline: TimelineUpdate(
+                  events: [
+                    MatrixEvent(
+                      type: EventTypes.RoomMember,
+                      stateKey: client.userID,
+                      senderId: client.userID!,
+                      eventId: '\$member$roomId',
+                      originServerTs: DateTime.fromMillisecondsSinceEpoch(0),
+                      content: {'membership': 'join', 'displayname': 'New'},
+                    ),
+                  ],
                 ),
               ),
-            ),
-    ),
-  ],
-);
+            },
+          ),
+        ),
+      ),
+    );
+
+/// Serves [roomId]'s state with this account's membership as [membership],
+/// and counts the reads.
+int Function() _serveState(
+  FakeMatrixApi api,
+  Client client,
+  String roomId,
+  String membership,
+) {
+  var reads = 0;
+  MatrixEvent state(String type, Map<String, Object?> content, String key) =>
+      MatrixEvent(
+        type: type,
+        stateKey: key,
+        senderId: '@admin:fakeServer.notExisting',
+        eventId: '\$$type$key$roomId',
+        originServerTs: DateTime.fromMillisecondsSinceEpoch(0),
+        content: content,
+      );
+  final path = '/client/v3/rooms/${Uri.encodeComponent(roomId)}/state';
+  api.api['GET']![path] = (_) {
+    reads++;
+    return [
+      state(EventTypes.RoomCreate, {'type': 'm.space'}, '').toJson(),
+      state(EventTypes.RoomMember, {
+        'membership': membership,
+      }, client.userID!).toJson(),
+    ];
+  };
+  return () => reads;
+}
+
+Future<void> _settle(WidgetTester tester, GoRouter router) async {
+  await tester.runAsync(() async {
+    await _pump(tester, router);
+    for (var i = 0; i < 10; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      await tester.pump();
+    }
+  });
+}
 
 Future<void> _pump(WidgetTester tester, GoRouter router) => tester.pumpWidget(
   MaterialApp.router(
@@ -66,12 +137,14 @@ Future<void> _pump(WidgetTester tester, GoRouter router) => tester.pumpWidget(
 
 void main() {
   late Client syncedClient;
+  late FakeMatrixApi syncedApi;
   late Client freshClient;
 
   // Built outside the widget tests: the store's real I/O never completes
   // inside their fake-async zone.
   setUpAll(() async {
     syncedClient = await getTestClient();
+    syncedApi = FakeMatrixApi.currentApi!;
     freshClient = await prepareTestClient();
   });
 
@@ -110,6 +183,33 @@ void main() {
         (t) => t.param?.previewRoomId,
         'previewRoomId',
         _courseId,
+      ),
+    );
+  });
+
+  testWidgets('an empty joined course the server says was left opens its '
+      'preview', (tester) async {
+    const roomId = '!emptyleft';
+    late int Function() reads;
+    await tester.runAsync(() async {
+      await _syncEmptyJoinedRoom(syncedClient, roomId);
+      reads = _serveState(syncedApi, syncedClient, roomId, 'leave');
+    });
+    expect(syncedClient.getRoomById(roomId)?.membership, Membership.join);
+
+    final router = _router(_FakeMatrixState(syncedClient), roomId);
+    await _settle(tester, router);
+
+    // The panel asked the server instead of showing the empty room.
+    expect(reads(), 1);
+    final uri = router.routerDelegate.currentConfiguration.uri;
+    expect(activeSpaceIdFor(uri), isNull);
+    expect(
+      parseOpenPanels(uri).left.last,
+      isA<AddCoursePagePanelToken>().having(
+        (t) => t.param?.previewRoomId,
+        'previewRoomId',
+        roomId,
       ),
     );
   });
