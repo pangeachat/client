@@ -14,9 +14,9 @@ import 'package:fluffychat/features/languages/language_flag_or_fallback.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/user/analytics_profile_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/dropdown_search_bar.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
-import 'package:fluffychat/widgets/pangea_search_bar.dart';
 
 class PLanguageDropdown extends StatefulWidget {
   final List<LanguageModel> languages;
@@ -255,9 +255,8 @@ class PLanguageDropdownState extends State<PLanguageDropdown> {
                       horizontal: 14,
                       vertical: 10,
                     ),
-                    child: PangeaSearchBar(
+                    child: DropdownSearchBar(
                       labelText: L10n.of(context).searchLanguagesHint,
-                      autofocus: true,
                       controller: _searchController,
                     ),
                   ),

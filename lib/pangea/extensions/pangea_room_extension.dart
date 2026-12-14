@@ -25,6 +25,7 @@ import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/extensions/leave_room_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/igc_request_model.dart';

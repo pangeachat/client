@@ -79,6 +79,10 @@ Future<List<TranscriptSegment>> transcribeRecordingPcm(
   required ChunkTranscriber transcribe,
   required String l1,
   required String l2,
+
+  /// Whether the provider may answer in the speaker's L1 as well as [l2]:
+  /// true for an ordinary call, false for a call played as an activity.
+  bool allowSpeakerL1 = true,
   int maxSttPieceBytes = kMaxSttPieceBytes,
 
   /// Checked before each piece is sent. True means the caller's time for the
@@ -110,9 +114,12 @@ Future<List<TranscriptSegment>> transcribeRecordingPcm(
             channels: channels,
           ),
           includeWordTimings: true,
-          // Both the own half and a peer's half: the speaker's L1 comes back
-          // in L1 rather than translated into the L2 (#3351).
-          allowSpeakerL1: true,
+          // Both the own half and a peer's half. An ordinary call accepts the
+          // speaker's L1: its words come back in L1 rather than translated
+          // into the L2 (#3351). A call played as an activity is held to the
+          // L2, as a voice message is: offered the L1, the provider leaned
+          // toward it and heard a beginner's L2 as L1.
+          allowSpeakerL1: allowSpeakerL1,
           config: SpeechToTextAudioConfigModel(
             encoding: AudioEncodingEnum.linear16,
             sampleRateHertz: sttRate,
@@ -239,6 +246,7 @@ Future<List<TranscriptSegment>> transcribeRecordingWav(
   required ChunkTranscriber transcribe,
   required String l1,
   required String l2,
+  bool allowSpeakerL1 = true,
   int maxSttPieceBytes = kMaxSttPieceBytes,
 }) async {
   final parsed = pcmFromWav(bytes);
@@ -257,6 +265,7 @@ Future<List<TranscriptSegment>> transcribeRecordingWav(
     transcribe: transcribe,
     l1: l1,
     l2: l2,
+    allowSpeakerL1: allowSpeakerL1,
     maxSttPieceBytes: maxSttPieceBytes,
   );
 }

@@ -24,6 +24,7 @@ import 'package:fluffychat/features/activity_sessions/activity_roles_room_extens
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_constants.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
@@ -778,6 +779,7 @@ class ChatController extends State<ChatPageWithRoom>
   /// preparation, so the controller never has to know which host does what and
   /// this class grows no per-tutorial switch. See [TutorialLauncher].
   void _registerTutorialLaunchers() {
+    if (!_hostsChatTutorials) return;
     tutorialOverlayController
       ..registerLauncher(
         TutorialEnum.readingAssistance,
@@ -1027,8 +1029,15 @@ class ChatController extends State<ChatPageWithRoom>
       ) ||
       botCallPanelCovers(roomId, docksUnderGoals: room.docksCallUnderGoals);
 
+  /// Whether this chat shows the chat tutorial sequence. A Medium session
+  /// turns off message translation and writing help, the very tools the
+  /// sequence teaches, so none of it runs there: it waits, with its progress
+  /// kept, for the learner's next chat outside Medium.
+  bool get _hostsChatTutorials => room.playLevel != PlayLevel.medium;
+
   bool get _canLaunchTutorialSequence {
     if (_callPanelShowing) return false;
+    if (!_hostsChatTutorials) return false;
     // This trigger — a message carrying a word new to the learner — is the
     // reading-assistance step's own moment. Once that step is seen, the rest of
     // the sequence resumes from its own surfaces (the toolbar, the input bar),
@@ -2333,7 +2342,7 @@ class ChatController extends State<ChatPageWithRoom>
   //   }
   // }
   void _inputFocusListener() {
-    if (!inputFocus.hasFocus) return;
+    if (!inputFocus.hasFocus || !_hostsChatTutorials) return;
     if (!tutorialOverlayController.isCurrentTutorial(
       TutorialEnum.writingAssistance,
     )) {

@@ -12,10 +12,15 @@ class LemmaMeaningDisplay extends StatelessWidget {
   final ConstructIdentifier constructId;
   final LemmaMeaningBuilderState controller;
 
+  /// Shows ??? for the meaning alone, leaving the lemma and its part of
+  /// speech readable, while the meaning answers an open practice item.
+  final bool concealMeaning;
+
   const LemmaMeaningDisplay({
     super.key,
     required this.constructId,
     required this.controller,
+    this.concealMeaning = false,
   });
 
   @override
@@ -47,7 +52,7 @@ class LemmaMeaningDisplay extends StatelessWidget {
               const WidgetSpan(child: SizedBox(width: 8.0)),
               const TextSpan(text: ":"),
               const WidgetSpan(child: SizedBox(width: 8.0)),
-              TextSpan(text: lemmaInfo.meaning),
+              TextSpan(text: concealMeaning ? '???' : lemmaInfo.meaning),
             ],
           ),
         );

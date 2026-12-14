@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import 'package:fluffychat/features/subscription/repo_v2/claim_promo_code_repo.dart';
 import 'package:fluffychat/features/subscription/repo_v2/products_request.dart';
 import 'package:fluffychat/features/subscription/repo_v2/products_response.dart';
 import 'package:fluffychat/features/subscription/repo_v2/validate_promo_code_repo.dart';
@@ -13,6 +14,7 @@ import 'package:fluffychat/routes/settings/settings_subscription/products_provid
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 
 typedef ValidationLoader = ValueNotifier<AsyncState<ValidatePromoCodeResponse>>;
+typedef ClaimLoader = ValueNotifier<AsyncState<ClaimPromoCodeResponse>>;
 
 class DiscountCodeViewModel {
   final String _userID;
@@ -31,14 +33,20 @@ class DiscountCodeViewModel {
 
   final TextEditingController _controller = TextEditingController();
   final ValidationLoader _loader = ValidationLoader(AsyncIdle());
+  final ClaimLoader _claimLoader = ClaimLoader(AsyncIdle());
   final ValueNotifier<ProductPlan?> _selectedSubscription = ValueNotifier(null);
   final ProductsProvider _productsProvider = ProductsProvider();
 
   int _generation = 0;
   bool _disposed = false;
 
+  /// Set when the claim is handed to the browser (iOS), so Pro on return is
+  /// read as that claim.
+  bool webClaimOpened = false;
+
   TextEditingController get controller => _controller;
   ValidationLoader get loader => _loader;
+  ClaimLoader get claimLoader => _claimLoader;
   ValueNotifier<ProductPlan?> get selectedSubscription => _selectedSubscription;
 
   ValueNotifier<AsyncState<List<ProductPlan>>> get productsNotifier =>
@@ -54,6 +62,7 @@ class DiscountCodeViewModel {
     _disposed = true;
     _controller.dispose();
     _loader.dispose();
+    _claimLoader.dispose();
     _selectedSubscription.dispose();
     _productsProvider.dispose();
   }
@@ -81,6 +90,8 @@ class DiscountCodeViewModel {
     _generation++;
     final generation = _generation;
     _setLoaderValue(generation, AsyncLoading());
+    webClaimOpened = false;
+    if (!_disposed) _claimLoader.value = AsyncIdle();
 
     final result = await ValidatePromoCodeRepo.instance.get(
       ValidatePromoCodeRequest(userID: _userID, code: _code),
@@ -91,6 +102,35 @@ class DiscountCodeViewModel {
       response != null
           ? AsyncLoaded(response)
           : AsyncError(result.error ?? "Failed to validate promo code"),
+    );
+  }
+
+  /// Claims a free-year code ([ValidatePromoCodeResponse.claimable]): Pro with
+  /// no checkout (subscriptions.instructions.md § Gift link). [onGranted] runs
+  /// after a grant, to refresh the subscription status.
+  Future<void> claimFreePro({Future<void> Function()? onGranted}) async {
+    if (!canValidate || _claimLoader.value is AsyncLoading) return;
+    _claimLoader.value = AsyncLoading();
+    final result = await ClaimPromoCodeRepo.instance.claim(
+      ClaimPromoCodeRequest(userID: _userID, code: _code),
+    );
+    final response = result.result;
+    if (response != null) {
+      // The code is spent: a cached "valid" answer would offer it again if
+      // the gift link is reopened. Cached answers are keyed by code and plan,
+      // so all are dropped.
+      unawaited(ValidatePromoCodeRepo.instance.clearCache());
+      // The grant stands whether or not the page is still open, so the
+      // entitlement refresh does not wait on it.
+      final refresh = onGranted?.call();
+      if (!_disposed) _claimLoader.value = AsyncLoaded(response);
+      await refresh;
+      return;
+    }
+    if (_disposed) return;
+    _claimLoader.value = AsyncError(
+      result.error ??
+          const ClaimPromoCodeException(ClaimPromoCodeRefusal.failed),
     );
   }
 }

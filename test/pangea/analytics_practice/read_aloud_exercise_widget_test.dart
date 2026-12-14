@@ -1,7 +1,7 @@
 import 'dart:async';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
@@ -14,6 +14,7 @@ import 'package:fluffychat/routes/chat/events/audio_playback_speed_controller.da
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_audio_capture.dart';
+import 'package:fluffychat/routes/chat/live_amplitude_bars.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
 
 class _FakeCapture implements SttAudioCaptureApi {
@@ -66,6 +67,16 @@ ReadAloudPracticeExerciseModel _exercise() => ReadAloudPracticeExerciseModel(
 /// foot row that holds Skip always and Continue once answered. See
 /// practice-exercises.instructions.md, "Speaking practice".
 void main() {
+  // The mic tap stops any word still speaking first; the engine is not under
+  // test here.
+  setUp(() {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('flutter_tts'),
+          (call) async => call.method.startsWith('get') ? [] : 1,
+        );
+  });
+
   testWidgets('renders the sentence and records on the mic tap', (
     tester,
   ) async {
@@ -104,10 +115,9 @@ void main() {
 
     // The words to read are the sentence without its punctuation.
     expect(referenceGiven, ['El', 'gato', 'come']);
-    expect(
-      find.text('Tap the mic and read the sentence aloud'),
-      findsOneWidget,
-    );
+    // The instruction is a tip the session page shows under the mic, not
+    // part of the item.
+    expect(find.text('Tap the mic and read the sentence aloud'), findsNothing);
     expect(find.byIcon(Icons.mic), findsOneWidget);
     expect(find.byTooltip('Record'), findsOneWidget);
 
@@ -117,7 +127,7 @@ void main() {
     expect(capture.started, isTrue);
     expect(find.byIcon(Icons.stop), findsOneWidget);
     expect(find.byTooltip('Stop recording'), findsOneWidget);
-    expect(find.text('Listening…'), findsOneWidget);
+    expect(find.byType(LiveAmplitudeBars), findsOneWidget);
   });
 
   testWidgets('says the mic is getting ready until it is live, and never '
@@ -180,7 +190,7 @@ void main() {
     permission.complete(true);
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.stop), findsOneWidget);
-    expect(find.text('Listening…'), findsOneWidget);
+    expect(find.byType(LiveAmplitudeBars), findsOneWidget);
   });
 
   testWidgets('the foot row holds Skip always and Continue once answered', (
@@ -221,4 +231,86 @@ void main() {
     await tester.tap(find.widgetWithText(ElevatedButton, 'Continue'));
     expect(continued, 1);
   });
+
+  // The split holds on every panel: a quarter for the mic, the rest shared
+  // by the message and the recording; a message too long for its part
+  // scrolls inside it instead of pushing the mic off the panel.
+  for (final size in const [
+    Size(320, 420),
+    Size(375, 560),
+    Size(375, 667),
+    Size(390, 844),
+    Size(600, 1000),
+    Size(1000, 1366),
+  ]) {
+    for (final words in const [3, 25, 150]) {
+      testWidgets('keeps its parts at $size with a $words-word message', (
+        tester,
+      ) async {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+        final speed = AudioPlaybackSpeedController();
+        addTearDown(speed.dispose);
+
+        final text = List.filled(words, 'gato').join(' ');
+        await tester.pumpWidget(
+          MaterialApp(
+            localizationsDelegates: L10n.localizationsDelegates,
+            supportedLocales: L10n.supportedLocales,
+            home: Scaffold(
+              body: ReadAloudExerciseWidget(
+                exercise: ReadAloudPracticeExerciseModel(
+                  targetLemma: 'gato',
+                  exampleTokens: [
+                    for (var i = 0; i < words; i++) _token('gato', i * 5),
+                  ],
+                  langCode: 'es',
+                  roomId: '!room',
+                  eventId: r'$evt',
+                  exampleMessage: ExampleMessageInfo(
+                    exampleMessage: [TextSpan(text: text)],
+                  ),
+                ),
+                referenceAudio: null,
+                hearItFirst: true,
+                playbackSpeedController: speed,
+                recorderFactory: (reference) => ReadAloudRecorder(
+                  reference: reference,
+                  hasMicPermission: () async => true,
+                  streamingSessionFactory: null,
+                  captureFactory: _FakeCapture.new,
+                  transcribe: (_) async => const [],
+                ),
+                onRecorded: (_, _) {},
+                onMicUnavailable: () {},
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        void expectParts() {
+          expect(tester.takeException(), isNull);
+          final mic = tester.getRect(find.byType(IconButton).first);
+          final bars = tester.getRect(find.byType(LiveAmplitudeBars));
+          // The mic's quarter is the last one; the recording's part is the
+          // three eighths above it.
+          expect(mic.top, greaterThanOrEqualTo(size.height * 0.75));
+          expect(mic.bottom, lessThanOrEqualTo(size.height));
+          expect(bars.center.dy, greaterThan(size.height * 0.375));
+          expect(bars.center.dy, lessThan(size.height * 0.75));
+        }
+
+        expectParts();
+        final micBefore = tester.getRect(find.byType(IconButton).first);
+
+        await tester.tap(find.byIcon(Icons.mic));
+        await tester.pumpAndSettle();
+        expectParts();
+        // Recording moves nothing.
+        expect(tester.getRect(find.byType(IconButton).first), micBefore);
+      });
+    }
+  }
 }

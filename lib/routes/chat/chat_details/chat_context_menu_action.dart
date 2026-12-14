@@ -13,6 +13,7 @@ import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/navigation/room_close_location.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/course_image_builder.dart';
 import 'package:fluffychat/pangea/extensions/leave_room_extension.dart';
@@ -120,6 +121,7 @@ extension on ChatContextAction {
         return room.membership == Membership.join;
       case ChatContextAction.leave:
         if (room.membership != Membership.join) return false;
+        if (!room.offersLeave) return false;
         if (!room.isActivitySession) return true;
         return !room.isActivityStarted || !room.hasPickedRole;
       case ChatContextAction.delete:

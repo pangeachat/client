@@ -145,4 +145,84 @@ void main() {
     expect(course(null).isProtectedCourse, isFalse);
     await client.dispose(closeDatabase: true);
   });
+
+  group('suspended_message', () {
+    test('posts room_id, body and txn_id; returns the event', () async {
+      final client = await clientAnswering(200, {'event_id': r'$e'});
+      final eventId = await client.sendSuspendedMessage(
+        '!dm:x',
+        'hello',
+        txnId: 'txn1',
+      );
+      expect(eventId, r'$e');
+      expect(sent.single.method, 'POST');
+      expect(sent.single.url.path, '$base/suspended_message');
+      expect(jsonDecode(sent.single.body), {
+        'room_id': '!dm:x',
+        'body': 'hello',
+        'txn_id': 'txn1',
+      });
+    });
+
+    Future<Object?> failure(int status, Map<String, Object?> body) async {
+      final client = await clientAnswering(status, body);
+      try {
+        await client.sendSuspendedMessage('!dm:x', 'hi', txnId: 't');
+      } catch (e) {
+        return e;
+      }
+      return null;
+    }
+
+    test('409 not suspended: send normally', () async {
+      final e = await failure(409, {'errcode': 'ORG.PANGEA.NOT_SUSPENDED'});
+      expect(
+        e,
+        isA<SuspendedSendException>().having(
+          (e) => e.kind,
+          'kind',
+          SuspendedSendFailure.notSuspended,
+        ),
+      );
+    });
+
+    test('403 not an allowed chat', () async {
+      final e = await failure(403, {
+        'errcode': 'ORG.PANGEA.SUSPENDED_MESSAGE_NOT_ALLOWED',
+      });
+      expect(
+        (e as SuspendedSendException).kind,
+        SuspendedSendFailure.notAllowed,
+      );
+    });
+
+    test('429 and 503: try again', () async {
+      for (final (status, errcode) in [
+        (429, 'M_LIMIT_EXCEEDED'),
+        (503, 'ORG.PANGEA.SUSPENDED_MESSAGE_UNAVAILABLE'),
+      ]) {
+        final e = await failure(status, {'errcode': errcode});
+        expect((e as SuspendedSendException).kind, SuspendedSendFailure.retry);
+      }
+    });
+
+    test('403 moderation refusal arrives as the Matrix refusal', () async {
+      final e = await failure(403, {
+        'errcode': 'M_FORBIDDEN',
+        'error': 'no',
+        'chat.pangea.moderation.rule': 'profanity',
+      });
+      expect(e, isA<MatrixException>());
+      expect((e as MatrixException).error, MatrixError.M_FORBIDDEN);
+      expect(e.raw['chat.pangea.moderation.rule'], 'profanity');
+    });
+
+    test('any other failure stays the typed HTTP failure', () async {
+      final e = await failure(400, {'errcode': 'M_INVALID_PARAM'});
+      expect(
+        e,
+        isA<PangeaHttpException>().having((e) => e.statusCode, 's', 400),
+      );
+    });
+  });
 }

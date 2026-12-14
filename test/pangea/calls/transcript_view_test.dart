@@ -15,6 +15,7 @@ import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics/listening_exposure_buffer.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
+import 'package:fluffychat/features/overlay/message_card_clearance.dart';
 import 'package:fluffychat/features/subscription/widgets/locked_preview_banner.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/shimmer_box.dart';
@@ -650,6 +651,68 @@ void main() {
       // anybody said is the zero.
       expect(find.text('0:00'), findsOneWidget);
       expect(find.text('1:14'), findsOneWidget);
+    });
+
+    // A word card opened from a transcript word keeps clear of the box
+    // marked by [MessageCardClearance]. That box must be the whole turn or
+    // half, its speaker line and time included, or the card covers them.
+    Finder clearanceAround(String text) => find.ancestor(
+      of: find.text(text, findRichText: true).first,
+      matching: find.byType(MessageCardClearance),
+    );
+
+    testWidgets('a word card keeps clear of a turn\'s time, not only its '
+        'words', (tester) async {
+      await pump(
+        tester,
+        serving([
+          half(_me, texts: ['hola'], atMs: [_callStart]),
+          half(_peer, texts: ['muy bien'], atMs: [_callStart + 74000]),
+        ]),
+      );
+
+      for (final (words, stamp) in [('hola', '0:00'), ('muy bien', '1:14')]) {
+        final marker = clearanceAround(words);
+        expect(marker, findsOneWidget, reason: 'one box per turn');
+        expect(
+          find.descendant(of: marker, matching: find.text(stamp)),
+          findsOneWidget,
+          reason: 'the turn\'s time is inside the box the card clears',
+        );
+      }
+    });
+
+    testWidgets('a word card keeps clear of a whole half: its name and every '
+        'segment', (tester) async {
+      await pump(
+        tester,
+        serving([
+          half(_me, texts: ['hola', 'que tal']),
+          half(_peer, texts: ['muy bien gracias']),
+        ]),
+      );
+
+      final marker = clearanceAround('hola');
+      expect(marker, findsOneWidget);
+      expect(
+        find.descendant(of: marker, matching: find.text('You')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: marker,
+          matching: find.text('que tal', findRichText: true),
+        ),
+        findsWidgets,
+      );
+      expect(
+        find.descendant(
+          of: marker,
+          matching: find.text('muy bien gracias', findRichText: true),
+        ),
+        findsNothing,
+        reason: 'the other speaker\'s half is not part of it',
+      );
     });
 
     testWidgets('the clock starts at the first turn, whoever spoke it', (

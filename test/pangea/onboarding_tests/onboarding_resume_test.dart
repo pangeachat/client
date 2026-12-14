@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:matrix/matrix.dart' hide Profile;
 
+import 'package:fluffychat/features/moderation/moderation_refusal.dart';
 import 'package:fluffychat/features/user/user_constants.dart';
 import 'package:fluffychat/features/user/user_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -170,6 +171,24 @@ void main() {
         isA<UserTypeOnboardingStep>(),
       );
       expect(failing.accountData[PangeaEventTypes.onboardingProgress], isNull);
+    });
+
+    // client#10023: the name checks refused the name, so the page stays and
+    // shows why instead of moving on with the old name.
+    test('stays, unmarked, when the server refuses the name', () async {
+      final refusing = await getTestClient(
+        name: 'refused_name',
+        httpClient: _RefusedNameApi(),
+      );
+      addTearDown(refusing.dispose);
+      FakeMatrixApi.client = refusing;
+      final step = profileStep(refusing)..setDisplayName('Refused Name');
+
+      await expectLater(
+        step.execute(),
+        throwsA(predicate((e) => ModerationRefusal.fromError(e!) != null)),
+      );
+      expect(refusing.accountData[PangeaEventTypes.onboardingProgress], isNull);
     });
   });
 
@@ -365,6 +384,28 @@ class _FailingAvatarApi extends FakeMatrixApi {
       return http.StreamedResponse(
         Stream.value(utf8.encode('{"errcode":"M_UNKNOWN","error":"failed"}')),
         500,
+      );
+    }
+    return super.send(request);
+  }
+}
+
+class _RefusedNameApi extends FakeMatrixApi {
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    if (request.method == 'PUT' && request.url.path.endsWith('/displayname')) {
+      return http.StreamedResponse(
+        Stream.value(
+          utf8.encode(
+            jsonEncode({
+              'errcode': 'M_FORBIDDEN',
+              'error': 'An automatic filter does not allow this name.',
+              ModerationRefusal.ruleField: ModerationRefusal.nameNotAllowed,
+              'chat.pangea.moderation.automated': true,
+            }),
+          ),
+        ),
+        403,
       );
     }
     return super.send(request);

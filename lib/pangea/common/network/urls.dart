@@ -180,6 +180,7 @@ class PApiUrls {
   static String subscriptionProducts = "$_subscriptionRoute/products";
   static String validatePromoCode = "$_subscriptionRoute/validate_promo_code";
   static String subscriptionCheckout = "$_subscriptionRoute/checkout";
+  static String claimPromoCode = "$_subscriptionRoute/claim_promo_code";
   static String subscriptionStatus = "$_subscriptionRoute/status";
   static String subscriptionCancel = "$_subscriptionRoute/cancel";
   static String subscriptionHistory = "$_subscriptionRoute/history";
