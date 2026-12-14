@@ -18,6 +18,7 @@ import 'package:fluffychat/features/user/user_constants.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 /// #10068 — a browser tab whose local copy had lost the account's `profile`
@@ -34,6 +35,12 @@ class _FakeMatrixState extends MatrixState {
 const _accountDataRoute =
     '/client/v3/user/%40test%3AfakeServer.notExisting/account_data/'
     '${UserConstants.userProfile}';
+
+const _progressRoute =
+    '/client/v3/user/%40test%3AfakeServer.notExisting/account_data/'
+    '${PangeaEventTypes.onboardingProgress}';
+
+const _notFound = {'errcode': 'M_NOT_FOUND', 'error': 'not found'};
 
 const _serverProfile = {
   UserConstants.userSettings: {
@@ -83,12 +90,16 @@ void main() {
   });
 
   /// Starts the controller on a local copy with no `profile`.
-  Future<void> start(Map<String, Object?> Function() read) async {
+  Future<void> start(
+    Map<String, Object?> Function() read, {
+    Map<String, Object?> progress = _notFound,
+  }) async {
     saves = [];
     serverRead = read;
     final api = FakeMatrixApi();
     api.api['GET']!['/.well-known/matrix/client'] = (_) => {};
     api.api['GET']![_accountDataRoute] = (_) => serverRead();
+    api.api['GET']![_progressRoute] = (_) => progress;
     api.api['PUT']![_accountDataRoute] = (body) {
       saves.add(jsonDecode(body as String) as Map<String, Object?>);
       return {};
@@ -117,6 +128,7 @@ void main() {
     addTearDown(client.dispose);
 
     client.accountData.remove(UserConstants.userProfile);
+    client.accountData.remove(PangeaEventTypes.onboardingProgress);
     final controller = PangeaController(matrixState: _FakeMatrixState(client));
     MatrixState.pangeaController = controller;
     user = controller.userController;
@@ -144,6 +156,12 @@ void main() {
       expect(saves, isEmpty);
     });
 
+    test('an unfinished run on the server is resumed', () async {
+      await start(() => _serverProfile, progress: {'started': true});
+
+      expect(await user.finishedOnboarding, isFalse);
+    });
+
     test('a save keeps the server\'s languages', () async {
       await start(() => _serverProfile);
 
@@ -169,6 +187,19 @@ void main() {
       expect(user.createdAt, DateTime.parse('2026-01-02T00:00:00.000'));
     });
 
+    test('a read that lands after logout marks nothing read', () async {
+      await start(() => {'errcode': 'M_UNKNOWN', 'error': 'unavailable'});
+
+      // Logs out while the server answers, as a logout mid-request does.
+      serverRead = () {
+        user.clear();
+        return _serverProfile;
+      };
+      await expectLater(addCreatedAt(), throwsA(isA<StateError>()));
+
+      expect(saves, isEmpty);
+    });
+
     test('a new account the server has no profile for starts blank, and '
         'saves as before', () async {
       await start(() => {'errcode': 'M_NOT_FOUND', 'error': 'not found'});
@@ -186,10 +217,7 @@ void main() {
         'through on the server\'s profile once it can', () async {
       await start(() => {'errcode': 'M_UNKNOWN', 'error': 'unavailable'});
 
-      await expectLater(
-        addCreatedAt(),
-        throwsA(isA<ProfileNotReadException>()),
-      );
+      await expectLater(addCreatedAt(), throwsA(isA<MatrixException>()));
       expect(saves, isEmpty);
 
       serverRead = () => _serverProfile;

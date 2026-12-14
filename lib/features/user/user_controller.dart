@@ -74,6 +74,10 @@ class UserController {
   /// an account's languages with nothing (#10068).
   bool _profileRead = false;
 
+  /// Bumped by [clear], so a read still out when the account changed is
+  /// dropped instead of marking the next account's profile read.
+  int _profileGeneration = 0;
+
   /// Saves from this device that no sync has brought back yet, oldest first.
   /// Until the newest one arrives, what a sync holds can predate it. See
   /// [_isOlderThanOwnSave].
@@ -223,11 +227,14 @@ class UserController {
   /// Loads the account's saved profile into [_cachedProfile], asking the
   /// server when this device's copy has none (#10068). An account the server
   /// has none for gets its legacy settings migrated, or a blank profile.
-  /// Throws, leaving the profile unread, when the server cannot be read.
+  /// Throws, leaving the profile unread, when the server cannot be read: the
+  /// original error, so ErrorHandler and the caller's error copy still see an
+  /// offline device, an expired token or a logout for what it is.
   Future<void> _readSavedProfile() async {
+    final generation = _profileGeneration;
     await client.readMissingAccountData(UserConstants.userProfile);
-    // Read since, by a sync.
-    if (_profileRead) return;
+    // Read since, by a sync, or by now about another account.
+    if (_profileRead || generation != _profileGeneration) return;
 
     final saved = Profile.fromAccountData(
       client.accountData[UserConstants.userProfile]?.content,
@@ -250,15 +257,13 @@ class UserController {
     waitForDataInSync = false,
   }) async {
     await initialize();
+    // initialize() could not read it; the server may answer now. If not, the
+    // save is refused with the read's error, which the caller reports as it
+    // does a failed save.
+    if (!_profileRead) await _readSavedProfile();
     if (!_profileRead) {
-      // initialize() could not read it; the server may answer now.
-      try {
-        await _readSavedProfile();
-      } catch (e, s) {
-        final refusal = ProfileNotReadException(e);
-        ErrorHandler.logError(e: refusal, s: s, data: {});
-        throw refusal;
-      }
+      // The account changed while the profile was being read.
+      throw StateError('Profile save refused: the account changed');
     }
     final prevHash = profile.hashCode;
     // Every path that changes the target language funnels through here, so
@@ -452,6 +457,7 @@ class UserController {
     initCompleter = Completer<void>();
     _cachedProfile = null;
     _profileRead = false;
+    _profileGeneration++;
     _unsyncedSaves.clear();
     _skippedSync = false;
     setPublicProfile(null);
@@ -491,6 +497,16 @@ class UserController {
       // Without the saved profile its L2 is unknown, and deciding from the
       // blank stand-in sends an account with one to onboarding (#10068).
       if (!_profileRead) await _readSavedProfile();
+      try {
+        await client.readMissingAccountData(
+          PangeaEventTypes.onboardingProgress,
+        );
+      } catch (e, s) {
+        // Decided from this device's marks instead, as before #10068: an
+        // unread run is let into the app with its L2 rather than sent back
+        // to onboarding.
+        ErrorHandler.logError(e: e, s: s, data: {});
+      }
       return profile.userSettings.targetLanguage != null &&
           !client.onboardingUnfinished;
     } catch (err, s) {
@@ -940,18 +956,4 @@ class UserController {
       userL2Code!.isNotEmpty &&
       userL1Code != LanguageKeys.unknownLanguage &&
       userL2Code != LanguageKeys.unknownLanguage;
-}
-
-/// A profile save refused because the account's saved profile could not be
-/// read, so the save would have replaced it with one built on a blank
-/// stand-in (#10068).
-class ProfileNotReadException implements Exception {
-  final Object cause;
-
-  const ProfileNotReadException(this.cause);
-
-  @override
-  String toString() =>
-      'Profile save refused: the saved profile is unread '
-      '($cause)';
 }
