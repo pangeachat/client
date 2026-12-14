@@ -43,6 +43,23 @@ class UnlockedConstructsUpdate {
   const UnlockedConstructsUpdate({required this.constructs, this.targetId});
 }
 
+/// Sends analytics changes to the UI, which answers with the celebrations: the
+/// floating "+N" on the word, the word's growth animation, the level-up badge
+/// and chime, and the grammar-unlocked notice. The XP, word-growth and
+/// grammar-unlock updates carry an optional `targetID`, the element the
+/// learner touched, so the animation appears there and not as a detached
+/// popup; a level-up and a new-construct update have none. `AnalyticsUpdater`
+/// is the mixin for a widget that triggers analytics and shows that feedback.
+///
+/// **A surface that shows live analytics reads the current values when it
+/// builds, and again on every event.** These are broadcast streams with no
+/// replay: a subscriber gets only what is emitted after it subscribed, and
+/// the first construct and activity update fires once, during init. A
+/// `StreamBuilder` on the stream, with `numConstructs` and `derivedData` read
+/// inside the builder, does both. A manual `listen` that only set state when
+/// an event arrived showed stale or zero figures until the next live update
+/// (#8437). `AnalyticsFutureBuilder` wraps this for reads that return a
+/// future.
 class AnalyticsUpdateDispatcher {
   final AnalyticsDataService dataService;
 

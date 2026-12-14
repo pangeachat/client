@@ -621,7 +621,7 @@ void main() {
   });
 
   /// The level number and the XP ring must track live XP on every rendering
-  /// of the cluster (analytics-system.instructions.md, "Key Contracts": read
+  /// of the cluster (the AnalyticsUpdateDispatcher class comment: read
   /// `derivedData` inside a StreamBuilder on the construct stream). The
   /// chat-header avatar had no such subscription, so its badge froze at the
   /// mount-time level while the celebration chip announced a later one

@@ -2,6 +2,9 @@ import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 
+/// Groups identifiers that are the same word written with different casing
+/// ("Hello", "hello"), so the learner sees one word with one XP total and not
+/// a duplicate per spelling.
 class ConstructMergeTable {
   Map<String, Set<ConstructIdentifier>> lemmaTypeGroups = {};
   final Map<ConstructIdentifier, ConstructIdentifier> caseInsensitive = {};
