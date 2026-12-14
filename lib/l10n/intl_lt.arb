@@ -2162,7 +2162,6 @@
     "unreadChatsInApp": "{appname}: {unread} neskaitytų pokalbių",
     "noDatabaseEncryption": "Šios platformos nepalaiko duomenų bazės šifravimo",
     "thereAreCountUsersBlocked": "Šiuo metu užblokuota {count} vartotojų.",
-    "restricted": "Apribota",
     "knockRestricted": "Paspaudimo funkcija apribota",
     "goToSpace": "Eiti į erdvę: {space}",
     "markAsUnread": "Pažymėti kaip neskaitytą",
@@ -2813,17 +2812,8 @@
     "introductions": "Įvados",
     "announcements": "Pranešimai",
     "activities": "Veiklos",
-    "access": "Prieiga",
-    "howSpaceCanBeFound": "Kaip galima rasti šį kursą",
     "private": "Privatus",
-    "cannotBeFoundInSearch": "Negalima rasti paieškoje",
     "public": "Viešas",
-    "visibleToCommunity": "Matomas platesnei Pangea pokalbių bendruomenei per \"Rasti kursą\"",
-    "howSpaceCanBeJoined": "Kaip galima prisijungti prie šio kurso",
-    "canBeFoundVia": "Gali būti rastas per:",
-    "canBeFoundViaInvitation": "• kvietimą",
-    "canBeFoundViaCodeOrLink": "• kodą arba nuorodą",
-    "canBeFoundViaKnock": "• prašymą prisijungti ir administratoriaus patvirtinimą",
     "sendActivities": "Siųsti veiklas",
     "directMessage": "Tiesioginė žinutė",
     "newDirectMessage": "Nauja tiesioginė žinutė",
@@ -2875,7 +2865,6 @@
     "inviteDesc": "Per vartotojo vardą, kodą ar nuorodą",
     "editCourseDesc": "Čia galite redaguoti kurso pavadinimą, aprašymą ir kt.",
     "permissionsDesc": "Nustatykite leidimus, pvz., kas gali pakviesti naudotojus, siųsti žinutes, kurti pokalbius ir kt.",
-    "accessDesc": "Galite padaryti savo kursą atvirą visiems! Arba, padaryti jį privačiu ir saugiu.",
     "deleteDesc": "Tik tik administratori gali ištrinti kursą. Tai yra destruktyvus veiksmas, kuris pašalina visus naudotojus ir ištrina visus pasirinktus pokalbius kurse. Būkite atsargūs.",
     "whatNow": "Kas dabar?",
     "chooseNextActivity": "Pasirinkite savo kitą veiklą!",
@@ -2937,7 +2926,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-07 09:07:26.670565",
+    "@@last_modified": "2026-12-13 10:51:19.978722",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -3595,10 +3584,6 @@
     "@thereAreCountUsersBlocked": {
         "type": "String",
         "count": {}
-    },
-    "@restricted": {
-        "type": "String",
-        "placeholders": {}
     },
     "@knockRestricted": {
         "type": "String",
@@ -6318,47 +6303,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6594,10 +6543,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8380,11 +8325,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Pagal numatytuosius nustatymus, kursai yra viešai ieškomi ir reikalauja administratoriaus patvirtinimo prisijungti. Šiuos nustatymus galite redaguoti bet kada.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Kokią kalbą mokotės?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -9259,11 +9199,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Leisti kitiems ieškoti jūsų kurso",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Niekuomet nepraleiskite pokalbio!",
     "enableNotificationsDesc": "Leiskite pranešimus Pangea Chat ir likite susijungę su savo kalbos draugais!",
     "enableNotifications": "Leiskite pranešimus",
@@ -9356,7 +9291,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Pasirinkite žodžius, kad sužinotumėte daugiau apie juos",
     "requireAnalyticsAccessTitle": "Reikia analitikos prieigos, kad prisijungtumėte",
-    "requireAnalyticsAccessDesc": "Dalyviai turi suteikti prieigą prie savo mokymosi analitikos, kad galėtų prisijungti prie šio kurso",
     "analyticsAccessNoticeTitle": "Reikalinga analitikos prieiga",
     "analyticsAccessNoticeDesc": "Prisijungdami prie šio kurso, sutinkate suteikti administratoriams prieigą prie savo mokymosi analitikos.",
     "@readingAssistanceTutorialCollectToken": {
@@ -9364,10 +9298,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9600,28 +9530,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Tariamojo įrankiai",
-    "audioTranscription": "AI garso transkripcija",
-    "visualLearnerSupport": "Vizualių mokinių palaikymas",
-    "instantWritingTranslation": "Momentinė rašymo vertimas",
     "personalizedPracticeExercises": "Pritaikyti praktikos pratimai",
     "vocabularyFlashcards": "Žodyno kortelės",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10666,14 +10576,11 @@
     "readAloudHeardAll": "Kiekvienas žodis išgirstas!",
     "readAloudNotHeard": "{count, plural, =1{1 žodis neišgirstas} other{{count} žodžiai neišgirsti}}",
     "readAloudTriesLeft": "{count, plural, =1{Liko 1 bandymas} other{Liko {count} bandymai}}",
-    "readAloudHeardTranscript": "Išgirsta: {transcript}",
     "readAloudTranscribeFailed": "Nepavyko transkribuoti jūsų įrašo. Patikrinkite ryšį ir bandykite dar kartą.",
-    "readAloudMicUnavailable": "Nėra mikrofono, todėl šis žodis yra reikšmės pratimas.",
     "readAloudExample": "Pavyzdys",
     "readAloudStartOver": "Pradėti iš naujo",
     "readAloudStarting": "Ruošiamas mikrofonas…",
     "readAloudListening": "Klausausi…",
-    "readAloudTake": "Paimkite {number}",
     "videoWontPlayHere": "Šis vaizdo įrašas čia nebus leidžiamas.",
     "watchOnYoutube": "Žiūrėti „YouTube“",
     "practiceStartWordCount": "{count, plural, =1{žodis praktikai} other{žodžiai praktikai}}",
@@ -10747,17 +10654,6 @@
     "endActivityClaimFailed": "Nepavyko išsiųsti informacijos, kad įvykdėte savo tikslus.",
     "emptyCoursePlan": "Šiame kurse dar nėra veiklų",
     "practiceChooseAType": "Pasirinkite praktikos tipą, kad pradėtumėte",
-    "protectedRefusedMessagesOutside": "Jūsų mokytojas išjungė pranešimus už šio kurso ribų.",
-    "protectedRefusedCallsOutside": "Jūsų mokytojas išjungė skambučius už šio kurso ribų.",
-    "protectedRefusedCoursesOutside": "Jūsų mokytojas išjungė prisijungimą prie kitų kursų.",
-    "protectedRefusedMessages": "Jūsų mokytojas išjungė pranešimus.",
-    "protectedRefusedCalls": "Jūsų mokytojas išjungė skambučius.",
-    "protectedRefusedCourseChats": "Jūsų mokytojas išjungė kurso pokalbius ir sesijas.",
-    "courseChatsTurnedOff": "Jūsų mokytojas išjungė kurso pokalbius. Jie užrakinti, kol mokytojas juos įjungs arba baigsite kursą.",
-    "protectedRefusedTheirMessages": "Šio asmens mokytojas išjungė pranešimus.",
-    "protectedRefusedTheirCalls": "Šio asmens mokytojas išjungė skambučius.",
-    "protectedRefusedTheirCourseChats": "Šio asmens mokytojas išjungė kurso pokalbius ir sesijas.",
-    "protectedRefusedTheirCourses": "Šio asmens mokytojas išjungė prisijungimą prie kitų kursų.",
     "protectedUnavailable": "Šiuo metu tai nepasiekiama, bandykite dar kartą vėliau.",
     "protectedAskedToManage": "Jūsų mokytojas paprašė valdyti jūsų paskyrą {course} kurse",
     "protectedDeclineLeaves": "Jei atsisakysite, paliksite {course} kursą.",
@@ -10777,5 +10673,121 @@
     "seatInviteAppleApprovalNote": "Jei paslėpsite savo el. paštą naudodami „Apple“, mokytojas turės jį patvirtinti.",
     "seatInviteOtherEmailApprovalMessage": "Vis tiek prisijungsite prie kurso, tačiau mokytojas turės patvirtinti šį adresą.",
     "seatInviteUseInvitedEmail": "Naudoti {email}",
-    "seatInviteContinueAnyway": "Vis tiek tęsti"
+    "seatInviteContinueAnyway": "Vis tiek tęsti",
+    "protectedRefusedMessagesOutside": "Žinutės už šio kurso ribų yra išjungtos.",
+    "protectedRefusedCallsOutside": "Skambučiai už šio kurso ribų yra išjungti.",
+    "protectedRefusedCoursesOutside": "Prisijungimas prie kitų kursų yra išjungtas.",
+    "protectedRefusedMessages": "Žinutės yra išjungtos.",
+    "protectedRefusedCalls": "Skambučiai yra išjungti.",
+    "protectedRefusedCourseChats": "Kurso pokalbiai ir sesijos yra išjungti.",
+    "courseChatsTurnedOff": "Kurso pokalbiai išjungti. Jie užrakinti, kol vėl bus įjungti arba baigsite kursą.",
+    "protectedRefusedTheirMessages": "Šiam asmeniui žinutės yra išjungtos.",
+    "protectedRefusedTheirCalls": "Šiam asmeniui skambučiai yra išjungti.",
+    "protectedRefusedTheirCourseChats": "Šiam asmeniui kurso pokalbiai ir sesijos yra išjungti.",
+    "protectedRefusedTheirCourses": "Šiam asmeniui prisijungimas prie kitų kursų yra išjungtas.",
+    "callTranscriptReasonNotCarrier": "{name} skambutis buvo įrašytas kitame įrenginyje, ne šiame, todėl iš šio įrenginio transkripto nėra.",
+    "callTranscriptReasonTapFailed": "{name} įrenginys negalėjo įrašyti savo garso šio skambučio metu, todėl niekas, ką jie pasakė, nebuvo transkribuota.",
+    "callTranscriptReasonTapFailedPartial": "{name} įrenginys nustojo įrašinėti savo garsą skambučio metu, todėl likusi dalis to, ką jie pasakė, trūksta.",
+    "callTranscriptReasonRecoveredPartial": "Programėlė užsidarė {name} įrenginyje skambučio metu. Čia yra tik tai, kas buvo išsaugota prieš jai užsidarant.",
+    "playLevelTitle": "Kaip norite žaisti?",
+    "playLevelEasy": "Lengva",
+    "playLevelMedium": "Vidutinė",
+    "playLevelHard": "Sunku",
+    "activityCallFull": "Ši veikla jau pilna, todėl skambutis buvo atmestas.",
+    "activityCallJoinFailed": "Šio skambučio veikla negalėjo būti atidaryta, todėl skambutis buvo atmestas.",
+    "activityCallIncoming": "Veikla: {title}",
+    "activityCallRecordingNotice": "Šis skambutis yra transkribuojamas ir išsaugomas veikloje. Visi veiklos dalyviai, įskaitant mokytojus, gali jį skaityti ir klausytis.",
+    "activityCallSaving": "Išsaugomas jūsų skambutis ir tikrinami jūsų tikslai",
+    "activityCallStillSaving": "Jūsų skambutis vis dar išsaugomas. Galite išeiti; jis baigsis pats.",
+    "activityCallPartner": "Skambutis",
+    "activityCallAgain": "Skambinti dar kartą",
+    "activityCallAFriend": "Paskambinti draugui",
+    "activityCallImDone": "Aš baigiau",
+    "activityCallPangeaBot": "Paskambinti Pangea Botui",
+    "botCallSayHello": "Pasakykite „labas“, kad pradėtumėte",
+    "botCallShowCaptions": "Antraštės",
+    "botCallHideCaptions": "Slėpti antraštes",
+    "botCallRepeat": "Pakartokite tai dar kartą",
+    "botCallRepeatTooltip": "Pangea Botas pakartoja savo paskutinę eilutę lėčiau",
+    "botCallHint": "Užuomina",
+    "botCallHintTooltip": "Parodyti sakinį, kurį galėtumėte pasakyti toliau",
+    "botCallHintHeading": "Galėtumėte pasakyti",
+    "activityCallCoursemates": "Kurso draugai",
+    "callTimeLeft": "Liko {time}",
+    "botCallDailyCap": "Išnaudojote šiandienos 3 botų skambučius. Bandykite dar kartą rytoj arba paskambinkite draugui.",
+    "botCallNotThisActivity": "Šios veiklos negalima žaisti su botu.",
+    "botCallUnavailable": "Botas šiuo metu negali priimti skambučių. Bandykite dar kartą netrukus.",
+    "activityCallNotScoredTitle": "Jūsų kalba nebus vertinama",
+    "activityCallNotScoredMessage": "Jūsų kalbos vertinimui skambučio metu reikalingas Pro. Vis tiek galite skambinti ir žaisti.",
+    "activityCallAnyway": "Vis tiek skambinti",
+    "activityCallNotReachable": "Jiems dar negalima skambinti. Bandykite dar kartą, kai jie atidarys programėlę.",
+    "activityCallNoFriends": "Dar nėra kontaktų, kuriems būtų galima skambinti. Pirmiausia pradėkite pokalbį su kuo nors.",
+    "playLevelEasyDescription": "Tekstiniai ir balso pranešimai su vertimu, gramatika ir žodžių pagalba.",
+    "playLevelMediumDescription": "Tekstiniai ir balso pranešimai tik su žodžių pagalba.",
+    "playLevelHardDescription": "Balso skambučiai realiuoju laiku.",
+    "tutorialSequenceTitlePlayLevels": "Lygio pasirinkimas",
+    "tutorialPlayLevels": "Uždirbkite daugiau XP aukštesniuose sudėtingumo lygiuose.",
+    "proFeatureListening": "Klausymo praktika ir tarimo vadovai",
+    "proFeatureSpeaking": "Autentiška kalbėjimo praktika",
+    "proFeatureVoiceCalls": "Realaus laiko AI balso skambučiai",
+    "proFeatureTranslationGrammar": "Interaktyvus vertimas ir gramatikos pagalba",
+    "leaveThisActivity": "Palikti šią veiklą?",
+    "subscriptionFreeUntilNoCard": "Nemokamai iki {date}. Kortelės duomenų nėra, todėl jūsų planas baigsis tada.",
+    "subscriptionNoCardEndsOn": "Kortelės duomenų nėra, todėl jūsų planas baigsis {date}.",
+    "subscriptionFullPriceFrom": "Visa kaina ({price}) nuo {date}",
+    "subscriptionFullPriceFromDate": "Visa kaina nuo {date}",
+    "addACard": "Pridėti kortelę",
+    "fullPriceStruck": "Visa kaina {price}",
+    "goals": "Tikslai",
+    "activityQuestions": "Klausimai",
+    "goalXpEach": "+{xp} XP už kiekvieną",
+    "jumpToActivityMedia": "Pereiti prie nuotraukos ar vaizdo įrašo",
+    "allGoalsCompletedHint": "Visi tikslai pasiekti. Spustelėkite čia, kai baigsite pokalbį.",
+    "allGoalsCompletedHintTouch": "Visi tikslai pasiekti. Bakstelėkite čia, kai baigsite pokalbį.",
+    "allQuestionsAnsweredHint": "Į visus klausimus atsakyta. Spustelėkite čia, kai baigsite pokalbį.",
+    "allQuestionsAnsweredHintTouch": "Į visus klausimus atsakyta. Bakstelėkite čia, kai baigsite pokalbį.",
+    "protectedRefusedMediaOutside": "Paveikslėliai ir vaizdo įrašai už šio kurso ribų yra išjungti.",
+    "protectedRefusedMedia": "Paveikslėliai ir vaizdo įrašai yra išjungti.",
+    "coursePlanNotChanged": "Kurso planas nebuvo pakeistas. Patikrinkite ryšį ir bandykite dar kartą.",
+    "courseCanDoListNotSaved": "Jūsų kursas buvo sukurtas, bet jo {canDo} sąrašas nebuvo išsaugotas. Patikrinkite ryšį ir bandykite dar kartą.",
+    "coursePlanSavedCanDoListNotSaved": "Kurso planas išsaugotas, bet jo {canDo} sąrašas – ne. Patikrinkite ryšį ir bandykite dar kartą.",
+    "protectedRefusedSetBy": "{refusal} Nustatė {teacher}.",
+    "whoCanJoin": "Kas gali prisijungti?",
+    "approvalRequired": "Reikalingas patvirtinimas",
+    "courseAccessCodeNote": "Studentai, turintys jūsų kurso kodą arba kvietimą, gali prisijungti iš karto, kad ir ką pasirinktumėte.",
+    "requireAnalyticsAccessSummary": "Mokiniai prisijungę dalijasi su jumis savo mokymosi pažanga.",
+    "courseAccessProtected": "Apsaugotas",
+    "courseKindPublicDesc": "Skirta pasaulinėms mokymosi bendruomenėms.\nĮtraukta į kursų paiešką. Gali prisijungti bet kas.",
+    "courseKindApprovalRequiredDesc": "Skirta internetinėms mokykloms su ribota registracija.\nĮtraukta į kursų paiešką. Jūs patvirtinate, kas prisijungia.",
+    "courseKindPrivateDesc": "Skirta institucijoms be atviros registracijos.\nNeįtraukta į kursų paiešką. Jūs kontroliuojate, kas prisijungia.",
+    "courseKindProtectedDesc": "Skirta institucijoms su nepilnamečiais.\nNeįtraukta į kursų paiešką. Jūs kontroliuojate, kas prisijungia. Studentų paskyras tvarko šis kursas.",
+    "courseKindProtectedHow": "Tik patvirtintas pedagogas gali sukurti apsaugotą kursą iš pedagogo prietaisų skydelio.",
+    "courseKindProtectedLocked": "Šis kursas yra apsaugotas. Jo tipą galima pakeisti tik iš pedagogo prietaisų skydelio.",
+    "signedInAs": "Prisijungta kaip {account}",
+    "notYou": "Ne jūs?",
+    "userRole": "Vaidmuo",
+    "showEmojis": "Rodyti jaustukus",
+    "showTranscriptions": "Rodyti transkripcijas",
+    "readAloudMicUnavailableTitle": "Mikrofonas nepasiekiamas",
+    "readAloudMicUnavailableBody": "Kalbos praktikai reikalingas mikrofonas. Likusią šio seanso dalį žodžiai, kuriuos skaitytumėte garsiai, taps prasmės pratimais.",
+    "practiceSkillPausedToday": "Šiandien šiuos žodžius praktikavote taip. Bandykite dar kartą rytoj.",
+    "practiceSkillNeedsConnection": "Reikalingas interneto ryšys.",
+    "practiceSkillMeaningOnly": "Ši praktika apima tik reikšmes.",
+    "playLevelEasyTileLine": "Visapusiška pagalba",
+    "playLevelMediumTileLine": "Žodžių pagalba",
+    "playLevelHardTileLine": "Balso skambutis",
+    "moderationRefusedName": "Automatinis filtras neleidžia šio vardo. Pasirinkite kitą vardą. Jei manote, kad tai klaida, praneškite savo mokytojui.",
+    "moderationRefusedUsername": "Automatinis filtras neleidžia šio vartotojo vardo. Pasirinkite kitą vartotojo vardą. Jei manote, kad tai klaida, praneškite savo mokytojui.",
+    "accountPausedByCourse": "{course} sustabdė jūsų paskyrą. Norėdami paklausti, parašykite kurso administratoriams.",
+    "accountPausedByYourCourse": "Jūsų kursas sustabdė jūsų paskyrą. Norėdami paklausti, parašykite kurso administratoriams.",
+    "accountPausedByPangea": "Pangea sustabdė jūsų paskyrą. Norėdami paklausti, parašykite Pangea palaikymo komandai.",
+    "accountPausedSendRetry": "Nepavyko išsiųsti. Bandykite dar kartą po akimirkos.",
+    "translationOffInMedium": "Vertimas išjungtas {level} lygyje.",
+    "writingHelpOffInMedium": "Rašymo pagalba išjungta {level} lygyje.",
+    "freeProCodeOffer": "{months, plural, =1{Šis kodas suteikia jums 1 mėnesį „Pro“ nemokamai.} other{Šis kodas suteikia jums {months} mėnesius „Pro“ nemokamai.}}",
+    "claimFreePro": "Gauti „Pro“ nemokamai",
+    "claimFreeProOnWeb": "Gauti internetu",
+    "freeProClaimed": "Turite „Pro“ iki {date}.",
+    "alreadyHaveProUntil": "Jūs jau turite „Pro“ iki {date}. Šis kodas dar nepanaudotas, todėl galite jį perduoti.",
+    "alreadyHavePro": "Jūs jau turite „Pro“. Šis kodas dar nepanaudotas, todėl galite jį perduoti."
 }

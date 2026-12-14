@@ -20,12 +20,15 @@ import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/connection_status/filtered_network_controller.dart';
 import 'package:fluffychat/features/connection_status/network_host_category.dart';
 import 'package:fluffychat/features/connection_status/widgets/filtered_network_note.dart';
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
 import 'package:fluffychat/features/room_summaries/room_summaries_model.dart';
+import 'package:fluffychat/features/room_summaries/room_summary_extension.dart';
 import 'package:fluffychat/features/tutorials/tutorial_target.dart';
 import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -164,6 +167,9 @@ class LargeCardSnapshot {
 
   /// How many open sessions a joinable card offers, for its "Open (N)".
   final int openSessions;
+
+  /// The session level the card names, or null ([PlayLevel.shownOnCard]).
+  final PlayLevel? playLevel;
   final ActivityStarLevel starLevel;
 
   /// True when this is an `available` card the course can't currently staff
@@ -183,6 +189,7 @@ class LargeCardSnapshot {
     required this.participants,
     required this.openSlots,
     this.openSessions = 0,
+    this.playLevel,
     required this.starLevel,
     this.understaffed = false,
   });
@@ -874,17 +881,19 @@ class _WorldMapViewState extends State<WorldMapView>
   /// same discovery cache — and course scope — the course page counts its
   /// "Open (N)" from; at least one, since the pin is joinable.
   int _openSessionCount(String activityId) {
+    final open = _openSessionSummaries(activityId).length;
+    return open > 0 ? open : 1;
+  }
+
+  /// The open sessions of [activityId] in that cache, in the same scope.
+  List<RoomSummaryResponse> _openSessionSummaries(String activityId) {
     final cached = DiscoveredSessionsCache.instance.forActivity(
       activityId,
       course: widget.controller.courseRoom,
     );
-    final open = cached == null
-        ? 0
-        : ActivitySessionSummariesModel(
-            cached,
-            activityId: activityId,
-          ).openSessions.length;
-    return open > 0 ? open : 1;
+    if (cached == null) return const [];
+    final model = ActivitySessionSummariesModel(cached, activityId: activityId);
+    return [for (final id in model.openSessions) ?model.getRoomSummary(id)];
   }
 
   /// Resolves everything [WorldMapLargeCard] needs for [card] — hydrates the
@@ -934,6 +943,17 @@ class _WorldMapViewState extends State<WorldMapView>
       openSessions: state == ActivityPinState.joinable
           ? _openSessionCount(card.activityId)
           : 0,
+      // The level only where it is true: the learner's own session's, else
+      // the one level every open session behind "Open (N)" shares.
+      playLevel: PlayLevel.shownOnCard(
+        own: liveRoom?.playLevel,
+        open: state == ActivityPinState.joinable
+            ? [
+                for (final open in _openSessionSummaries(card.activityId))
+                  open.playLevel,
+              ]
+            : const [],
+      ),
       // Whether the learner has a saved session of it — a played card wears
       // the coin on its photo.
       starLevel: render.starLevelOf(card.activityId),

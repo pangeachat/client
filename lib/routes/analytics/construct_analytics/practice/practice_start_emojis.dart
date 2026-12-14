@@ -41,7 +41,7 @@ class PracticeStartEmojis extends StatefulWidget {
 }
 
 class _PracticeStartEmojisState extends State<PracticeStartEmojis> {
-  static const double _slotSize = 48.0;
+  static const double _slotSize = 56.0;
 
   late List<String?> _emojis;
   int _pending = 0;
@@ -106,7 +106,7 @@ class _PracticeStartEmojisState extends State<PracticeStartEmojis> {
       context,
     ).colorScheme.surfaceContainerHighest;
     return Padding(
-      padding: const EdgeInsets.only(bottom: 20.0),
+      padding: const EdgeInsets.only(top: 20.0),
       child: ExcludeSemantics(
         child: Wrap(
           alignment: WrapAlignment.center,
@@ -118,7 +118,13 @@ class _PracticeStartEmojisState extends State<PracticeStartEmojis> {
                 dimension: _slotSize,
                 child: Center(
                   child: emoji != null
-                      ? Text(emoji, style: const TextStyle(fontSize: 40.0))
+                      ? Text(
+                          emoji,
+                          // Room for the emoji glyph's full height, which a
+                          // 40px font overruns at the default line height.
+                          style: const TextStyle(fontSize: 40.0, height: 1.2),
+                          overflow: TextOverflow.visible,
+                        )
                       : Container(
                           width: 24.0,
                           height: 24.0,

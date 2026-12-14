@@ -2593,7 +2593,6 @@
     "unreadChatsInApp": "{appname}: {unread} μη αναγνωσμένα chats",
     "noDatabaseEncryption": "Η κρυπτογράφηση βάσης δεδομένων δεν υποστηρίζεται σε αυτήν την πλατφόρμα",
     "thereAreCountUsersBlocked": "Αυτήν τη στιγμή υπάρχουν {count} αποκλεισμένοι χρήστες.",
-    "restricted": "Περιορισμένο",
     "knockRestricted": "Περιορισμός χτυπήματος",
     "goToSpace": "Μεταβείτε στον χώρο: {space}",
     "markAsUnread": "Σήμανση ως μη αναγνωσμένο",
@@ -3246,17 +3245,8 @@
     "introductions": "Εισαγωγές",
     "announcements": "Ανακοινώσεις",
     "activities": "Δραστηριότητες",
-    "access": "Πρόσβαση",
-    "howSpaceCanBeFound": "Πώς μπορεί να βρεθεί αυτό το μάθημα",
     "private": "Ιδιωτικό",
-    "cannotBeFoundInSearch": "Δεν μπορεί να βρεθεί στην αναζήτηση",
     "public": "Δημόσιο",
-    "visibleToCommunity": "Ορατό στην ευρύτερη κοινότητα Pangea Chat μέσω \"Βρες ένα μάθημα\"",
-    "howSpaceCanBeJoined": "Πώς μπορεί να ενταχθεί αυτό το μάθημα",
-    "canBeFoundVia": "Μπορεί να βρεθεί μέσω:",
-    "canBeFoundViaInvitation": "• πρόσκληση",
-    "canBeFoundViaCodeOrLink": "• κωδικός ή σύνδεσμος",
-    "canBeFoundViaKnock": "• αίτημα συμμετοχής και έγκριση διαχειριστή",
     "sendActivities": "Αποστολή δραστηριοτήτων",
     "directMessage": "Άμεσο μήνυμα",
     "newDirectMessage": "Νέο άμεσο μήνυμα",
@@ -3308,7 +3298,6 @@
     "inviteDesc": "Με όνομα χρήστη, με κωδικό ή σύνδεσμο",
     "editCourseDesc": "Εδώ μπορείτε να επεξεργαστείτε τον τίτλο, την περιγραφή και άλλα στοιχεία του μαθήματος.",
     "permissionsDesc": "Ορίστε δικαιώματα, όπως ποιος μπορεί να προσκαλεί χρήστες, να στέλνει μηνύματα, να δημιουργεί συνομιλίες κ.λπ.",
-    "accessDesc": "Μπορείτε να κάνετε το μάθημά σας ανοιχτό στον κόσμο! Ή, να το κρατήσετε ιδιωτικό και ασφαλές.",
     "deleteDesc": "Μόνο διαχειριστές μπορούν να διαγράψουν ένα μάθημα. Αυτή είναι μια καταστροφική ενέργεια που αφαιρεί όλους τους χρήστες και διαγράφει όλες τις επιλεγμένες συνομιλίες εντός του μαθήματος. Προχωρήστε με προσοχή.",
     "whatNow": "Τι τώρα;",
     "chooseNextActivity": "Επιλέξτε την επόμενη δραστηριότητά σας!",
@@ -3370,7 +3359,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-07 09:07:21.541631",
+    "@@last_modified": "2026-12-13 10:51:14.693498",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -3689,10 +3678,6 @@
     "@thereAreCountUsersBlocked": {
         "type": "String",
         "count": {}
-    },
-    "@restricted": {
-        "type": "String",
-        "placeholders": {}
     },
     "@knockRestricted": {
         "type": "String",
@@ -6412,47 +6397,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6688,10 +6637,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8474,11 +8419,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Από προεπιλογή, τα μαθήματα είναι δημόσια αναζητήσιμα και απαιτούν έγκριση διαχειριστή για να συμμετάσχετε. Μπορείτε να επεξεργαστείτε αυτές τις ρυθμίσεις οποιαδήποτε στιγμή.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Ποια γλώσσα μαθαίνετε;",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -9353,11 +9293,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Επιτρέψτε στους άλλους να αναζητούν το μάθημά σας",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Ποτέ μην χάσετε μια συνομιλία!",
     "enableNotificationsDesc": "Επιτρέψτε τις ειδοποιήσεις για το Pangea Chat και μείνετε συνδεδεμένοι με τους φίλους σας στη γλώσσα!",
     "enableNotifications": "Επιτρέψτε τις ειδοποιήσεις",
@@ -9450,7 +9385,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Επιλέξτε λέξεις για να μάθετε περισσότερα γι' αυτές",
     "requireAnalyticsAccessTitle": "Απαιτείται πρόσβαση σε αναλύσεις για να συμμετάσχετε",
-    "requireAnalyticsAccessDesc": "Οι συμμετέχοντες πρέπει να παραχωρήσουν πρόσβαση στις αναλύσεις μάθησής τους για να συμμετάσχουν σε αυτό το μάθημα",
     "analyticsAccessNoticeTitle": "Απαιτείται πρόσβαση σε αναλύσεις",
     "analyticsAccessNoticeDesc": "Με την συμμετοχή σας σε αυτό το μάθημα, συμφωνείτε να παραχωρήσετε στους διαχειριστές πρόσβαση στις αναλύσεις μάθησής σας.",
     "@readingAssistanceTutorialCollectToken": {
@@ -9458,10 +9392,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9694,28 +9624,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Εργαλεία προφοράς",
-    "audioTranscription": "Αυτόματη μεταγραφή ήχου",
-    "visualLearnerSupport": "Υποστήριξη οπτικών μαθητών",
-    "instantWritingTranslation": "Άμεση μετάφραση γραπτού κειμένου",
     "personalizedPracticeExercises": "Προσωποποιημένες ασκήσεις πρακτικής",
     "vocabularyFlashcards": "Κάρτες λεξιλογίου",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10760,14 +10670,11 @@
     "readAloudHeardAll": "Όλες οι λέξεις ακούστηκαν!",
     "readAloudNotHeard": "{count, plural, =1{1 λέξη δεν ακούστηκε} other{{count} λέξεις δεν ακούστηκαν}}",
     "readAloudTriesLeft": "{count, plural, =1{1 προσπάθεια απέμεινε} other{{count} προσπάθειες απέμειναν}}",
-    "readAloudHeardTranscript": "Ακούστηκε: {transcript}",
     "readAloudTranscribeFailed": "Αδυναμία μεταγραφής της ηχογράφησής σας. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
-    "readAloudMicUnavailable": "Δεν υπάρχει διαθέσιμο μικρόφωνο, οπότε αυτή η λέξη είναι μια άσκηση σημασίας.",
     "readAloudExample": "Παράδειγμα",
     "readAloudStartOver": "Ξανά από την αρχή",
     "readAloudStarting": "Ετοιμάζω το μικρόφωνο…",
     "readAloudListening": "Ακούω…",
-    "readAloudTake": "Λήψη {number}",
     "videoWontPlayHere": "Αυτό το βίντεο δεν θα αναπαραχθεί εδώ.",
     "watchOnYoutube": "Παρακολουθήστε στο YouTube",
     "practiceStartWordCount": "{count, plural, =1{λέξη για εξάσκηση} other{λέξεις για εξάσκηση}}",
@@ -10841,17 +10748,6 @@
     "endActivityClaimFailed": "Δεν ήταν δυνατή η αποστολή ότι ολοκληρώσατε τους στόχους σας.",
     "emptyCoursePlan": "Αυτό το μάθημα δεν έχει ακόμα δραστηριότητες",
     "practiceChooseAType": "Επιλέξτε έναν τύπο εξάσκησης για να ξεκινήσετε",
-    "protectedRefusedMessagesOutside": "Ο καθηγητής σας έχει απενεργοποιήσει τα μηνύματα εκτός αυτού του μαθήματος.",
-    "protectedRefusedCallsOutside": "Ο καθηγητής σας έχει απενεργοποιήσει τις κλήσεις εκτός αυτού του μαθήματος.",
-    "protectedRefusedCoursesOutside": "Ο καθηγητής σας έχει απενεργοποιήσει τη συμμετοχή σε άλλα μαθήματα.",
-    "protectedRefusedMessages": "Ο καθηγητής σας έχει απενεργοποιήσει τα μηνύματα.",
-    "protectedRefusedCalls": "Ο καθηγητής σας έχει απενεργοποιήσει τις κλήσεις.",
-    "protectedRefusedCourseChats": "Ο καθηγητής σας έχει απενεργοποιήσει τις συνομιλίες και τις συνεδρίες μαθήματος.",
-    "courseChatsTurnedOff": "Ο εκπαιδευτικός σας απενεργοποίησε τις συνομιλίες του μαθήματος. Παραμένουν κλειδωμένες μέχρι να τις ενεργοποιήσει ή να αποφοιτήσετε.",
-    "protectedRefusedTheirMessages": "Ο καθηγητής αυτού του ατόμου έχει απενεργοποιήσει τα μηνύματα.",
-    "protectedRefusedTheirCalls": "Ο καθηγητής αυτού του ατόμου έχει απενεργοποιήσει τις κλήσεις.",
-    "protectedRefusedTheirCourseChats": "Ο καθηγητής αυτού του ατόμου έχει απενεργοποιήσει τις συνομιλίες και τις συνεδρίες μαθήματος.",
-    "protectedRefusedTheirCourses": "Ο καθηγητής αυτού του ατόμου έχει απενεργοποιήσει τη συμμετοχή σε άλλα μαθήματα.",
     "protectedUnavailable": "Αυτό δεν είναι διαθέσιμο αυτή τη στιγμή, δοκιμάστε ξανά αργότερα.",
     "protectedAskedToManage": "Ο καθηγητής σας ζήτησε να διαχειριστεί τον λογαριασμό σας στο {course}",
     "protectedDeclineLeaves": "Εάν αρνηθείτε, θα αποχωρήσετε από το {course}.",
@@ -10871,5 +10767,121 @@
     "seatInviteAppleApprovalNote": "Εάν αποκρύψετε το email σας με την Apple, ο καθηγητής σας θα πρέπει να το εγκρίνει.",
     "seatInviteOtherEmailApprovalMessage": "Θα εγγραφείτε κανονικά στο μάθημα, αλλά ο καθηγητής σας θα πρέπει να εγκρίνει αυτήν τη διεύθυνση.",
     "seatInviteUseInvitedEmail": "Χρησιμοποιήστε το {email}",
-    "seatInviteContinueAnyway": "Συνέχεια ούτως ή άλλως"
+    "seatInviteContinueAnyway": "Συνέχεια ούτως ή άλλως",
+    "protectedRefusedMessagesOutside": "Τα μηνύματα εκτός αυτού του μαθήματος είναι απενεργοποιημένα.",
+    "protectedRefusedCallsOutside": "Οι κλήσεις εκτός αυτού του μαθήματος είναι απενεργοποιημένες.",
+    "protectedRefusedCoursesOutside": "Η συμμετοχή σε άλλα μαθήματα είναι απενεργοποιημένη.",
+    "protectedRefusedMessages": "Τα μηνύματα είναι απενεργοποιημένα.",
+    "protectedRefusedCalls": "Οι κλήσεις είναι απενεργοποιημένες.",
+    "protectedRefusedCourseChats": "Οι συνομιλίες και οι συνεδρίες μαθήματος είναι απενεργοποιημένες.",
+    "courseChatsTurnedOff": "Οι συνομιλίες μαθήματος είναι απενεργοποιημένες. Είναι κλειδωμένες μέχρι να ενεργοποιηθούν ξανά ή να αποφοιτήσετε.",
+    "protectedRefusedTheirMessages": "Τα μηνύματα είναι απενεργοποιημένα για αυτό το άτομο.",
+    "protectedRefusedTheirCalls": "Οι κλήσεις είναι απενεργοποιημένες για αυτό το άτομο.",
+    "protectedRefusedTheirCourseChats": "Οι συνομιλίες και οι συνεδρίες μαθήματος είναι απενεργοποιημένες για αυτό το άτομο.",
+    "protectedRefusedTheirCourses": "Η συμμετοχή σε άλλα μαθήματα είναι απενεργοποιημένη για αυτό το άτομο.",
+    "callTranscriptReasonNotCarrier": "Η κλήση του/της {name} καταγράφηκε σε άλλη συσκευή του/της, όχι σε αυτήν, οπότε δεν υπάρχει μεταγραφή από αυτήν τη συσκευή.",
+    "callTranscriptReasonTapFailed": "Η συσκευή του/της {name} δεν μπόρεσε να καταγράψει τον δικό της ήχο κατά τη διάρκεια αυτής της κλήσης, οπότε τίποτα από όσα είπε δεν μεταγράφηκε.",
+    "callTranscriptReasonTapFailedPartial": "Η συσκευή του/της {name} σταμάτησε να καταγράφει τον δικό της ήχο στη μέση της κλήσης, οπότε το υπόλοιπο από όσα είπε λείπει.",
+    "callTranscriptReasonRecoveredPartial": "Η εφαρμογή έκλεισε στη συσκευή του/της {name} κατά τη διάρκεια της κλήσης. Εδώ υπάρχει μόνο ό,τι αποθηκεύτηκε πριν κλείσει.",
+    "playLevelTitle": "Πώς θέλετε να παίξετε;",
+    "playLevelEasy": "Εύκολο",
+    "playLevelMedium": "Μεσαίο",
+    "playLevelHard": "Δύσκολο",
+    "activityCallFull": "Αυτή η δραστηριότητα είναι ήδη πλήρης, οπότε η κλήση απορρίφθηκε.",
+    "activityCallJoinFailed": "Η δραστηριότητα για αυτήν την κλήση δεν μπόρεσε να ανοίξει, οπότε η κλήση απορρίφθηκε.",
+    "activityCallIncoming": "Δραστηριότητα: {title}",
+    "activityCallRecordingNotice": "Αυτή η κλήση μεταγράφεται και αποθηκεύεται στη δραστηριότητα. Όλοι οι συμμετέχοντες στη δραστηριότητα, συμπεριλαμβανομένων των εκπαιδευτικών, μπορούν να τη διαβάσουν και να την ακούσουν.",
+    "activityCallSaving": "Αποθηκεύεται η κλήση σας και ελέγχονται οι στόχοι σας",
+    "activityCallStillSaving": "Η κλήση σας αποθηκεύεται ακόμα. Μπορείτε να φύγετε. Θα ολοκληρωθεί από μόνη της.",
+    "activityCallPartner": "Κλήση",
+    "activityCallAgain": "Καλέστε ξανά",
+    "activityCallAFriend": "Καλέστε έναν φίλο",
+    "activityCallImDone": "Τελείωσα",
+    "activityCallPangeaBot": "Καλέστε το Pangea Bot",
+    "botCallSayHello": "Πείτε γεια για να ξεκινήσετε",
+    "botCallShowCaptions": "Υπότιτλοι",
+    "botCallHideCaptions": "Απόκρυψη υποτίτλων",
+    "botCallRepeat": "Πείτε το ξανά",
+    "botCallRepeatTooltip": "Το Pangea Bot λέει την τελευταία του ατάκα ξανά, πιο αργά",
+    "botCallHint": "Υπόδειξη",
+    "botCallHintTooltip": "Εμφάνιση μιας πρότασης που θα μπορούσατε να πείτε στη συνέχεια",
+    "botCallHintHeading": "Θα μπορούσατε να πείτε",
+    "activityCallCoursemates": "Συμμαθητές",
+    "callTimeLeft": "Απομένουν {time}",
+    "botCallDailyCap": "Έχετε χρησιμοποιήσει τις 3 σημερινές κλήσεις bot. Δοκιμάστε ξανά αύριο ή καλέστε έναν φίλο.",
+    "botCallNotThisActivity": "Αυτή η δραστηριότητα δεν μπορεί να παιχτεί με το bot.",
+    "botCallUnavailable": "Το bot δεν μπορεί να δεχτεί κλήσεις αυτή τη στιγμή. Δοκιμάστε ξανά σύντομα.",
+    "activityCallNotScoredTitle": "Η ομιλία σας δεν θα βαθμολογηθεί",
+    "activityCallNotScoredMessage": "Η βαθμολόγηση όσων λέτε σε μια κλήση απαιτεί Pro. Μπορείτε ακόμα να καλέσετε και να παίξετε.",
+    "activityCallAnyway": "Καλέστε ούτως ή άλλως",
+    "activityCallNotReachable": "Δεν μπορούν να κληθούν ακόμα. Δοκιμάστε ξανά μόλις ανοίξουν την εφαρμογή.",
+    "activityCallNoFriends": "Δεν υπάρχουν ακόμα επαφές για κλήση. Ξεκινήστε πρώτα μια συνομιλία με κάποιον.",
+    "playLevelEasyDescription": "Μηνύματα κειμένου και φωνής με μετάφραση, γραμματική και βοήθεια λέξεων.",
+    "playLevelMediumDescription": "Μηνύματα κειμένου και φωνής μόνο με βοήθεια λέξεων.",
+    "playLevelHardDescription": "Φωνητικές κλήσεις σε πραγματικό χρόνο.",
+    "tutorialSequenceTitlePlayLevels": "Επιλογή επιπέδου",
+    "tutorialPlayLevels": "Κερδίστε περισσότερους Πόντους Εμπειρίας σε υψηλότερα επίπεδα δυσκολίας.",
+    "proFeatureListening": "Εξάσκηση ακρόασης και οδηγοί προφοράς",
+    "proFeatureSpeaking": "Πρακτική εξάσκηση αυθεντικής ομιλίας",
+    "proFeatureVoiceCalls": "Φωνητικές κλήσεις AI σε πραγματικό χρόνο",
+    "proFeatureTranslationGrammar": "Διαδραστική μετάφραση και βοήθεια γραμματικής",
+    "leaveThisActivity": "Να φύγετε από αυτήν τη δραστηριότητα;",
+    "subscriptionFreeUntilNoCard": "Δωρεάν έως {date}. Δεν υπάρχει καταχωρισμένη κάρτα, οπότε το πρόγραμμά σας λήγει τότε.",
+    "subscriptionNoCardEndsOn": "Δεν υπάρχει καταχωρισμένη κάρτα, οπότε το πρόγραμμά σας λήγει στις {date}.",
+    "subscriptionFullPriceFrom": "Πλήρης τιμή ({price}) από {date}",
+    "subscriptionFullPriceFromDate": "Πλήρης τιμή από {date}",
+    "addACard": "Προσθήκη κάρτας",
+    "fullPriceStruck": "Πλήρης τιμή {price}",
+    "goals": "Στόχοι",
+    "activityQuestions": "Ερωτήσεις",
+    "goalXpEach": "+{xp} XP το καθένα",
+    "jumpToActivityMedia": "Μετάβαση στη φωτογραφία ή το βίντεο",
+    "allGoalsCompletedHint": "Όλοι οι στόχοι ολοκληρώθηκαν. Κάντε κλικ εδώ όταν τελειώσετε τη συνομιλία.",
+    "allGoalsCompletedHintTouch": "Όλοι οι στόχοι ολοκληρώθηκαν. Πατήστε εδώ όταν τελειώσετε τη συνομιλία.",
+    "allQuestionsAnsweredHint": "Όλες οι ερωτήσεις απαντήθηκαν. Κάντε κλικ εδώ όταν τελειώσετε τη συνομιλία.",
+    "allQuestionsAnsweredHintTouch": "Όλες οι ερωτήσεις απαντήθηκαν. Πατήστε εδώ όταν τελειώσετε τη συνομιλία.",
+    "protectedRefusedMediaOutside": "Οι εικόνες και τα βίντεο εκτός αυτού του μαθήματος είναι απενεργοποιημένα.",
+    "protectedRefusedMedia": "Οι εικόνες και τα βίντεο είναι απενεργοποιημένα.",
+    "coursePlanNotChanged": "Το σχέδιο μαθήματος δεν άλλαξε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
+    "courseCanDoListNotSaved": "Το μάθημά σας δημιουργήθηκε, αλλά η λίστα {canDo} δεν αποθηκεύτηκε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
+    "coursePlanSavedCanDoListNotSaved": "Το πρόγραμμα μαθημάτων αποθηκεύτηκε, αλλά η λίστα {canDo} όχι. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
+    "protectedRefusedSetBy": "{refusal} Ορίστηκε από {teacher}.",
+    "whoCanJoin": "Ποιος μπορεί να συμμετάσχει;",
+    "approvalRequired": "Απαιτείται έγκριση",
+    "courseAccessCodeNote": "Οι μαθητές με τον κωδικό μαθήματος ή μια πρόσκληση μπορούν να συμμετάσχουν αμέσως, ό,τι κι αν επιλέξετε.",
+    "requireAnalyticsAccessSummary": "Οι μαθητές μοιράζονται την πρόοδό τους στην εκμάθηση μαζί σας όταν συμμετέχουν.",
+    "courseAccessProtected": "Προστατευμένο",
+    "courseKindPublicDesc": "Για παγκόσμιες κοινότητες μάθησης.\nΕμφανίζεται στην αναζήτηση μαθημάτων. Οποιοσδήποτε μπορεί να συμμετάσχει.",
+    "courseKindApprovalRequiredDesc": "Για διαδικτυακά σχολεία με ελεγχόμενη εγγραφή.\nΕμφανίζεται στην αναζήτηση μαθημάτων. Εσείς εγκρίνετε ποιος συμμετέχει.",
+    "courseKindPrivateDesc": "Για ιδρύματα χωρίς ανοιχτή εγγραφή.\nΔεν εμφανίζεται στην αναζήτηση μαθημάτων. Εσείς ελέγχετε ποιος συμμετέχει.",
+    "courseKindProtectedDesc": "Για ιδρύματα με ανηλίκους.\nΔεν εμφανίζεται στην αναζήτηση μαθημάτων. Εσείς ελέγχετε ποιος συμμετέχει. Οι λογαριασμοί μαθητών διαχειρίζονται από αυτό το μάθημα.",
+    "courseKindProtectedHow": "Μόνο ένας επαληθευμένος εκπαιδευτικός μπορεί να δημιουργήσει ένα Προστατευμένο μάθημα, από τον πίνακα ελέγχου εκπαιδευτικών.",
+    "courseKindProtectedLocked": "Αυτό το μάθημα είναι Προστατευμένο. Ο τύπος του μπορεί να αλλάξει μόνο από τον πίνακα ελέγχου εκπαιδευτικών.",
+    "signedInAs": "Συνδεδεμένος ως {account}",
+    "notYou": "Δεν είστε εσείς;",
+    "userRole": "Ρόλος",
+    "showEmojis": "Εμφάνιση emoji",
+    "showTranscriptions": "Εμφάνιση μεταγραφών",
+    "readAloudMicUnavailableTitle": "Δεν υπάρχει διαθέσιμο μικρόφωνο",
+    "readAloudMicUnavailableBody": "Η εξάσκηση ομιλίας απαιτεί μικρόφωνο. Για το υπόλοιπο αυτής της συνεδρίας, οι λέξεις που θα διαβάζατε δυνατά γίνονται ασκήσεις σημασίας.",
+    "practiceSkillPausedToday": "Σήμερα εξασκήσατε αυτές τις λέξεις με αυτόν τον τρόπο. Δοκιμάστε ξανά αύριο.",
+    "practiceSkillNeedsConnection": "Απαιτείται σύνδεση στο διαδίκτυο.",
+    "practiceSkillMeaningOnly": "Αυτή η εξάσκηση καλύπτει μόνο τις σημασίες.",
+    "playLevelEasyTileLine": "Πλήρης βοήθεια",
+    "playLevelMediumTileLine": "Βοήθεια λέξεων",
+    "playLevelHardTileLine": "Φωνητική κλήση",
+    "moderationRefusedName": "Ένα αυτόματο φίλτρο δεν επιτρέπει αυτό το όνομα. Παρακαλώ επιλέξτε άλλο όνομα. Αν πιστεύετε ότι αυτό είναι λάθος, ενημερώστε τον δάσκαλό σας.",
+    "moderationRefusedUsername": "Ένα αυτόματο φίλτρο δεν επιτρέπει αυτό το όνομα χρήστη. Παρακαλώ επιλέξτε άλλο όνομα χρήστη. Αν πιστεύετε ότι αυτό είναι λάθος, ενημερώστε τον δάσκαλό σας.",
+    "accountPausedByCourse": "Το μάθημα {course} έχει θέσει τον λογαριασμό σας σε παύση. Για να ρωτήσετε σχετικά, στείλτε μήνυμα στους διαχειριστές του μαθήματος.",
+    "accountPausedByYourCourse": "Το μάθημά σας έχει θέσει τον λογαριασμό σας σε παύση. Για να ρωτήσετε σχετικά, στείλτε μήνυμα στους διαχειριστές του μαθήματός σας.",
+    "accountPausedByPangea": "Η Pangea έχει θέσει τον λογαριασμό σας σε παύση. Για να ρωτήσετε σχετικά, στείλτε μήνυμα στην υποστήριξη της Pangea.",
+    "accountPausedSendRetry": "Δεν ήταν δυνατή η αποστολή. Δοκιμάστε ξανά σε λίγο.",
+    "translationOffInMedium": "Η μετάφραση είναι απενεργοποιημένη στο {level}.",
+    "writingHelpOffInMedium": "Η βοήθεια γραφής είναι απενεργοποιημένη στο {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Αυτός ο κωδικός σάς δίνει 1 μήνα Pro δωρεάν.} other{Αυτός ο κωδικός σάς δίνει {months} μήνες Pro δωρεάν.}}",
+    "claimFreePro": "Διεκδικήστε δωρεάν Pro",
+    "claimFreeProOnWeb": "Διεκδικήστε στον ιστό",
+    "freeProClaimed": "Έχετε Pro μέχρι {date}.",
+    "alreadyHaveProUntil": "Έχετε ήδη Pro μέχρι {date}. Αυτός ο κωδικός είναι ακόμα αχρησιμοποίητος, οπότε μπορείτε να τον δώσετε.",
+    "alreadyHavePro": "Έχετε ήδη Pro. Αυτός ο κωδικός είναι ακόμα αχρησιμοποίητος, οπότε μπορείτε να τον δώσετε."
 }

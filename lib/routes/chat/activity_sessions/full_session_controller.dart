@@ -56,9 +56,6 @@ class FullSessionController extends State<FullSession>
   double get roleCardOpacity => 1.0;
 
   @override
-  bool get goalsStartCollapsed => false;
-
-  @override
   bool get showRoleCards => true;
 
   @override

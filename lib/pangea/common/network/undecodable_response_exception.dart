@@ -1,8 +1,10 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/pangea/common/utils/self_describing_error.dart';
 
 /// A response whose status said success but whose body is not JSON — in
 /// production, an `activity_session_previews` body that stopped partway
@@ -18,7 +20,7 @@ import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 /// body arrived. Like [PangeaHttpException], this carries what makes the
 /// report diagnosable and never the body, which holds learner content
 /// (repos-and-error-handling.instructions.md).
-class UndecodableResponseException implements Exception {
+class UndecodableResponseException implements SelfDescribingError {
   final int statusCode;
   final String method;
 
@@ -83,6 +85,10 @@ class UndecodableResponseException implements Exception {
 
   /// What the report says about the response. The lengths differ per event,
   /// so they ride as data and stay out of [toString], which is the title.
+  @override
+  SentryLevel? get reportLevel => null;
+
+  @override
   Map<String, dynamic> get reportData => {
     'status': statusCode,
     'body_length': bodyLength,

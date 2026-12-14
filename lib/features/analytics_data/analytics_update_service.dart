@@ -33,6 +33,11 @@ import 'package:fluffychat/pangea/lemmas/user_lemma_info_extension.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 class AnalyticsUpdateService with WidgetsBindingObserver {
+  /// How many write batches may wait on the device before an upload to the
+  /// analytics room. Adding analytics uploads once more than this many are
+  /// waiting, or once more than ten minutes have passed since the last
+  /// update, so the app does not write to the room on every message. The
+  /// five-minute timer started in [start] requests an upload as well.
   static const int _maxMessagesCached = 10;
 
   /// How long a flush waits for the server's copy of what it sent before
@@ -771,6 +776,13 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     return true;
   }
 
+  /// Hides [constructIds] from the learner, which the UI calls deleting
+  /// (analytics-system.instructions.md, "Blocking constructs"). The blocked
+  /// list is one state event, `PangeaEventTypes.analyticsSettings`, in the
+  /// current language's analytics room, so one word or many is a single write
+  /// and the list follows the learner across devices. Only vocab constructs
+  /// are offered for blocking. Uses of a blocked construct are still collected
+  /// and stored; they are hidden, not dropped.
   Future<void> blockConstructs(List<ConstructIdentifier> constructIds) async {
     final analyticsRoom = await _getAnalyticsRoom();
     if (analyticsRoom == null) return;
@@ -784,6 +796,7 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     await analyticsRoom.setAnalyticsSettings(updated);
   }
 
+  /// Restores [constructIds], undoing [blockConstructs], in one write.
   Future<void> unblockConstructs(List<ConstructIdentifier> constructIds) async {
     final analyticsRoom = await _getAnalyticsRoom();
     if (analyticsRoom == null) return;

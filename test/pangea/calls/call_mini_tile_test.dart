@@ -11,12 +11,14 @@ import 'package:matrix/matrix.dart' as matrix;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/goal_header_constants.dart';
 import 'package:fluffychat/routes/chat/calls/call_capture.dart';
 import 'package:fluffychat/routes/chat/calls/call_media.dart';
 import 'package:fluffychat/routes/chat/calls/call_panel.dart';
 import 'package:fluffychat/routes/chat/calls/call_service.dart';
 import 'package:fluffychat/routes/chat/calls/call_session.dart';
 import 'package:fluffychat/routes/chat/calls/call_token_repo.dart';
+import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 import 'package:fluffychat/routes/chat/calls/pcm_chunker.dart';
 import 'package:fluffychat/routes/chat/events/speech_to_text/speech_to_text_response_model.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -90,7 +92,7 @@ void main() {
 
   late CallSession session;
 
-  Future<CallSession> aSession() async {
+  Future<CallSession> aSession({String? activityRoomId}) async {
     final client = matrix.Client(
       'call-mini-tile-test',
       httpClient: matrix.FakeMatrixApi(),
@@ -119,6 +121,7 @@ void main() {
       userL2: 'es',
       analytics: (eventId, uses, language) async {},
       onReleased: (_) {},
+      activityRoomId: activityRoomId,
       mediaOverride: _StubMedia(),
       captureOverride: CallCaptureService(sink: _NullSink()),
     );
@@ -184,6 +187,236 @@ void main() {
       reason: 'without this the call screen can be clicked through on web',
     );
     handle.dispose();
+  });
+
+  // One order for every call in the app: camera, mute, hang up last.
+  testWidgets("a direct-chat call's controls are camera, mute, then hang up "
+      'last', (tester) async {
+    await pumpCallUi(tester, CallPanel(session: session));
+    double x(IconData icon) => tester.getCenter(find.byIcon(icon)).dx;
+    expect(x(Icons.videocam_off), lessThan(x(Icons.mic)));
+    expect(x(Icons.mic), lessThan(x(Icons.call_end)));
+  });
+
+  group('a call played for an activity', () {
+    late CallSession activityCall;
+    setUp(
+      () async =>
+          activityCall = await aSession(activityRoomId: '!activity:server'),
+    );
+    tearDown(() => activityCall.dispose());
+
+    // Minimized from the control row, next to Mute and Hang up, never from
+    // a top bar; never full screen. A direct-chat call keeps its top bar.
+    testWidgets('its panel minimizes from the control row and has no full '
+        "screen; a direct-chat call's panel is unchanged", (tester) async {
+      final handle = tester.ensureSemantics();
+      // On a screen with no goals header to dock under, minimizing would
+      // show nothing new: it is not offered.
+      await pumpCallUi(tester, CallPanel(session: activityCall));
+      var l10n = L10n.of(tester.element(find.byType(CallPanel)));
+      expect(find.byIcon(Icons.expand_more), findsNothing);
+      expect(find.text(l10n.callMinimize), findsNothing);
+
+      // On its session's screen, which docks, it is.
+      await pumpCallUi(
+        tester,
+        CallPanel(session: activityCall, canMinimize: true),
+      );
+      l10n = L10n.of(tester.element(find.byType(CallPanel)));
+      // The control and its caption, as every button in the row.
+      final minimize = find.byIcon(Icons.expand_more);
+      expect(minimize, findsOneWidget);
+      expect(find.text(l10n.callMinimize), findsOneWidget);
+      expect(
+        tester.getCenter(minimize).dy,
+        closeTo(tester.getCenter(find.byIcon(Icons.call_end)).dy, 1),
+        reason: 'in the control row with Hang up, not at the top',
+      );
+      expect(find.bySemanticsLabel(l10n.callFullscreen), findsNothing);
+      expect(find.byIcon(Icons.fullscreen), findsNothing);
+      // One order for a call played as an activity: minimize, camera, mute,
+      // and hang up last, so the red button is always in the same place.
+      double x(IconData icon) => tester.getCenter(find.byIcon(icon)).dx;
+      expect(x(Icons.expand_more), lessThan(x(Icons.videocam_off)));
+      expect(x(Icons.videocam_off), lessThan(x(Icons.mic)));
+      expect(x(Icons.mic), lessThan(x(Icons.call_end)));
+
+      await tester.tap(minimize);
+      await tester.pump();
+      expect(activityCall.minimized, isTrue);
+      activityCall.expand();
+
+      await pumpCallUi(tester, CallPanel(session: session));
+      l10n = L10n.of(tester.element(find.byType(CallPanel)));
+      expect(find.bySemanticsLabel(l10n.callMinimize), findsOneWidget);
+      expect(find.bySemanticsLabel(l10n.callFullscreen), findsOneWidget);
+      expect(
+        tester.getCenter(find.byIcon(Icons.expand_more)).dy,
+        lessThan(tester.getRect(find.byType(CallPanel)).top + 80),
+        reason: "a direct-chat call's minimize stays in its top bar",
+      );
+      handle.dispose();
+    });
+
+    // Minimized, the session shows its own screen with the call as one
+    // slim tile at the top of the chat, directly under the app bar that
+    // holds the goal header (#9929); tapping the tile brings the panel back.
+    testWidgets('minimized, it docks at the top of the chat under the goal '
+        'header and its tile brings the panel back', (tester) async {
+      final calls = ValueNotifier<CallSession?>(activityCall);
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: Scaffold(
+            appBar: AppBar(title: const Text('Session')),
+            body: Stack(
+              children: [
+                const Positioned.fill(child: Text('the session')),
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  child: DockedCallTile(
+                    roomId: '!activity:server',
+                    calls: calls,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(CallMiniTile), findsNothing);
+
+      activityCall.minimize();
+      await tester.pumpAndSettle();
+      final tile = find.byType(CallMiniTile);
+      expect(tile, findsOneWidget);
+      expect(find.text('the session'), findsOneWidget);
+      final margin = GoalHeaderConstants.dockedCallMargin(
+        tester.element(find.byType(DockedCallTile)),
+      );
+      final appBar = tester.getRect(find.byType(AppBar));
+      expect(tester.getRect(tile).top, closeTo(appBar.bottom + margin, 0.5));
+      expect(
+        tester.getRect(tile).center.dx,
+        closeTo(appBar.center.dx, 0.5),
+        reason: 'centred in the chat',
+      );
+      expect(
+        DockedCallTile.lastHeight.value,
+        tester.getRect(tile).height + 2 * margin,
+        reason: 'the timeline spacer grows by the tile and its margins',
+      );
+
+      await tester.tap(
+        find.text(callStatusLine(L10n.of(tester.element(tile)), activityCall)),
+      );
+      await tester.pumpAndSettle();
+      expect(activityCall.minimized, isFalse);
+      expect(find.byType(CallMiniTile), findsNothing);
+    });
+
+    // The session screen decides whether it docks, and the host and the
+    // docked tile read the same session: on the very frame the call is
+    // minimized, expanded, the session re-entered, or the goals header
+    // removed, exactly one call UI is on screen.
+    testWidgets('on every frame of every change exactly one call UI shows', (
+      tester,
+    ) async {
+      final calls = ValueNotifier<CallSession?>(activityCall);
+      Future<void> pumpScreen({required bool open, required bool docks}) =>
+          tester.pumpWidget(
+            MaterialApp(
+              locale: const Locale('en'),
+              localizationsDelegates: L10n.localizationsDelegates,
+              supportedLocales: L10n.supportedLocales,
+              home: Scaffold(
+                body: open
+                    ? Stack(
+                        children: [
+                          ChatCallHost(
+                            roomId: '!activity:server',
+                            docksUnderGoals: docks,
+                            calls: calls,
+                          ),
+                          if (docks)
+                            Positioned(
+                              top: 0,
+                              left: 0,
+                              right: 0,
+                              child: DockedCallTile(
+                                roomId: '!activity:server',
+                                calls: calls,
+                              ),
+                            ),
+                        ],
+                      )
+                    : const SizedBox.shrink(),
+              ),
+            ),
+          );
+      int callUis() =>
+          find.byType(CallPanel).evaluate().length +
+          find.byType(CallMiniTile).evaluate().length;
+
+      // Settled once, so the app's localizations are loaded; every change
+      // below is checked on its own single frame.
+      await pumpScreen(open: true, docks: true);
+      await tester.pumpAndSettle();
+      expect(callUis(), 1);
+      expect(find.byType(CallPanel), findsOneWidget);
+
+      activityCall.minimize();
+      await tester.pump();
+      expect(callUis(), 1, reason: 'the frame it is minimized');
+      expect(find.byType(CallMiniTile), findsOneWidget);
+
+      // Leaving and coming back (still minimized): the tile on the first
+      // frame back.
+      await pumpScreen(open: false, docks: true);
+      await tester.pump();
+      expect(callUis(), 0);
+      await pumpScreen(open: true, docks: true);
+      expect(callUis(), 1, reason: 'the first frame of the re-entered screen');
+      expect(find.byType(CallMiniTile), findsOneWidget);
+
+      // The goals header goes while it is minimized: its panel, same frame.
+      await pumpScreen(open: true, docks: false);
+      expect(callUis(), 1, reason: 'the frame the header is gone');
+      expect(find.byType(CallPanel), findsOneWidget);
+
+      await pumpScreen(open: true, docks: true);
+      expect(callUis(), 1);
+      activityCall.expand();
+      await tester.pump();
+      expect(callUis(), 1, reason: 'the frame it is expanded');
+      expect(find.byType(CallPanel), findsOneWidget);
+    });
+
+    // The app itself can put it full screen (a call on another account, the
+    // device-switch prompt): the way back out is then shown, and only that.
+    testWidgets('put full screen by the app, its panel offers only the way '
+        'out of full screen', (tester) async {
+      final handle = tester.ensureSemantics();
+      activityCall.showFullscreen();
+      await pumpCallUi(tester, CallPanel(session: activityCall));
+      final l10n = L10n.of(tester.element(find.byType(CallPanel)));
+      expect(find.bySemanticsLabel(l10n.callExitFullscreen), findsOneWidget);
+      expect(find.bySemanticsLabel(l10n.callMinimize), findsNothing);
+      expect(find.bySemanticsLabel(l10n.callFullscreen), findsNothing);
+
+      await tester.tap(find.byIcon(Icons.fullscreen_exit));
+      await tester.pumpAndSettle();
+      expect(activityCall.fullscreen, isFalse);
+      expect(find.bySemanticsLabel(l10n.callExitFullscreen), findsNothing);
+      expect(find.byIcon(Icons.fullscreen), findsNothing);
+      handle.dispose();
+    });
   });
 
   // Fullscreen puts the panel ABOVE the router: the global call tile renders

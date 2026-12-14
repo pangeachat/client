@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:fluffychat/features/tutorials/tutorial_enum.dart';
 import 'package:fluffychat/features/tutorials/tutorial_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/widgets/matrix.dart';
 
 /// The catalog of sequences a host can request. Which of a sequence's tutorials
 /// this learner still needs is decided by the controller — see
@@ -44,6 +45,9 @@ class TutorialSequences {
   static TutorialSequence get activityRolesSequence => [
     TutorialEnum.activityRoles,
   ];
+
+  /// The level choice, the first time the learner is asked how to play.
+  static TutorialSequence get playLevelsSequence => [TutorialEnum.playLevels];
 }
 
 /// Sequence-level presentation: the display title under the card's progress
@@ -57,7 +61,8 @@ enum TutorialSequenceKind {
   appTour,
   chat,
   openSessions,
-  activityRoles;
+  activityRoles,
+  playLevels;
 
   String title(L10n l10n) => switch (this) {
     TutorialSequenceKind.worldOrientation =>
@@ -69,6 +74,7 @@ enum TutorialSequenceKind {
     TutorialSequenceKind.openSessions => l10n.tutorialSequenceTitleOpenSessions,
     TutorialSequenceKind.activityRoles =>
       l10n.tutorialSequenceTitleActivityRoles,
+    TutorialSequenceKind.playLevels => l10n.tutorialSequenceTitlePlayLevels,
   };
 
   TutorialSequence get sequence => switch (this) {
@@ -81,6 +87,7 @@ enum TutorialSequenceKind {
     TutorialSequenceKind.openSessions => TutorialSequences.openSessionsSequence,
     TutorialSequenceKind.activityRoles =>
       TutorialSequences.activityRolesSequence,
+    TutorialSequenceKind.playLevels => TutorialSequences.playLevelsSequence,
   };
 
   /// The kind of [sequence], matched by content against the catalog — the
@@ -104,7 +111,12 @@ enum TutorialSequenceKind {
 class TutorialProgressSource {
   const TutorialProgressSource();
 
-  bool isEnabled(TutorialEnum tutorial) => tutorial.globallyEnabled;
+  /// Offered while unseen, and only to an account with a language: one
+  /// without is answering the language question over the app
+  /// (TeacherLanguagePrompt), and the greeting is in that language.
+  bool isEnabled(TutorialEnum tutorial) =>
+      tutorial.globallyEnabled &&
+      MatrixState.pangeaController.userController.userL2 != null;
 
   int resumeStep(TutorialEnum tutorial) => tutorial.stepProgress;
 

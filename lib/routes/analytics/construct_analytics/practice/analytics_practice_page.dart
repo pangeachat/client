@@ -23,6 +23,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/analyti
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_data_service.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_notifier.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_controller.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_ui_controller.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_view.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/end_practice_session_dialog.dart';
@@ -41,6 +42,7 @@ import 'package:fluffychat/routes/chat/events/streaming_stt/stt_audio_capture.da
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/message_practice_exercise_request.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_target.dart';
+import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -84,7 +86,7 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
   StreamSubscription<void>? _languageStreamSubscription;
 
   PracticeTarget? _cachedTarget;
-  List<InlineSpan>? _cachedExampleMessage;
+  ExampleMessageInfo? _cachedExampleMessage;
 
   final AudioPlaybackSpeedController audioPlaybackSpeedController =
       AudioPlaybackSpeedController();
@@ -150,7 +152,7 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
   Future<double> get levelProgress =>
       _analyticsController.levelProgress(_l2!.langCodeShort);
 
-  Future<List<InlineSpan>?> get exampleMessage async {
+  Future<ExampleMessageInfo?> get exampleMessage async {
     final exercise = practiceExercise;
     if (exercise == null) return null;
 
@@ -159,13 +161,10 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
       return _cachedExampleMessage;
     }
 
-    final List<InlineSpan>? message = switch (exercise) {
-      VocabAudioPracticeExerciseModel() =>
-        exercise.exampleMessage.exampleMessage,
-      MorphCategoryPracticeExerciseModel() =>
-        exercise.exampleMessageInfo.exampleMessage,
-      ReadAloudPracticeExerciseModel() =>
-        exercise.exampleMessage.exampleMessage,
+    final ExampleMessageInfo? message = switch (exercise) {
+      VocabAudioPracticeExerciseModel() => exercise.exampleMessage,
+      MorphCategoryPracticeExerciseModel() => exercise.exampleMessageInfo,
+      ReadAloudPracticeExerciseModel() => exercise.exampleMessage,
       _ => await ExampleMessageUtil.getExampleMessage(
         await _analyticsController.getTargetTokenConstruct(
           exercise.practiceTarget,
@@ -605,9 +604,16 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
   /// remaining read-aloud items become meaning exercises for the same words.
   Future<void> onMicUnavailable(ReadAloudPracticeExerciseModel exercise) async {
     _holderState.micUnavailable = true;
+    // Says what happens next and waits for the learner's OK, so the switch to
+    // a meaning exercise is not a surprise (Will, 2026-12-12). Asked once: the
+    // refusal is remembered for the session.
     if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBarAnnounced(
-        SnackBar(content: Text(L10n.of(context).readAloudMicUnavailable)),
+      final l10n = L10n.of(context);
+      await showOkAlertDialog(
+        context: context,
+        title: l10n.readAloudMicUnavailableTitle,
+        message: l10n.readAloudMicUnavailableBody,
+        okLabel: l10n.ok,
       );
     }
     final meaning = await _meaningInsteadOf(exercise);

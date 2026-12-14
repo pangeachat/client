@@ -2787,17 +2787,8 @@
     "introductions": "བཀའ་རྟེན་ཚུལ།",
     "announcements": "सूचना",
     "activities": "क्रियाकलापहरू",
-    "access": "प्रवेश",
-    "howSpaceCanBeFound": "यस कोर्सलाई कसरी भेट्टाउने",
     "private": "निजी",
-    "cannotBeFoundInSearch": "खोजीमा भेट्टाउन सकिँदैन",
     "public": "सार्वजनिक",
-    "visibleToCommunity": "\"फाइन्ड अ कोर्स\" मार्फत व्यापक पाङ्गिया च्याट समुदायलाई देख्न सकिन्छ",
-    "howSpaceCanBeJoined": "यस कोर्समा कसरी सामेल हुने",
-    "canBeFoundVia": "माध्यमबाट भेट्टाउन सकिन्छ:",
-    "canBeFoundViaInvitation": "• निमन्त्रणा",
-    "canBeFoundViaCodeOrLink": "• कोड वा लिङ्क",
-    "canBeFoundViaKnock": "• अनुरोध गर्न र प्रशासकको स्वीकृति",
     "sendActivities": "क्रियाकलापहरू पठाउनुहोस्",
     "directMessage": "གནང་བའི་ཚེས་ཁུལ།",
     "newDirectMessage": "གནང་བའི་ཚེས་ཁུལ་གསར་པ།",
@@ -2849,7 +2840,6 @@
     "inviteDesc": "མིང་ཚིགས་ལུས་པ། ལུས་པ་ལས་གནང་། ལུས་པ་ལས་འབད།",
     "editCourseDesc": "འདིའི་ནང་ཁུངས་སྤྱོད་ལེན་འབད་ནས་སློབ་ཚན་མཐོ་རིང་བསྐྱར་བསྐྱར་བཟོ།",
     "permissionsDesc": "གནད་སྡེའི་གནད་སྡེ་ལས་འགན་ཁུངས་སྤྱོད་ལེན་འབད། ལུས་པ་ལས་འབད་མི་ཚོའི་ལས་འགན་ལས་འགན་ཁུངས་ལ་འགྱོ།",
-    "accessDesc": "ཁྱེད་རང་གི་སློབ་ཚན་ལ་འགྱོ་བ་ལུས་པ་ལས་འབད་ནས་འབད་རོགས། ຫོད་ན་ཁྱེད་རང་གི་སློབ་ཚན་གང་འདི་ལས་འགན་ལས་འབད་ན་གནང་བ།",
     "deleteDesc": "གནད་སྡེ་ལས་འགན་ལས་འབད་ན་དགོས། འདི་ནས་ལས་འགན་ལས་འབད་ན་སྤྱོད་ལེན་འབད་མི་ཚོའི་ལས་འགན་ལས་འབད་ན་ལས་འགན་ལས་འབད།",
     "whatNow": "ད་ལྟ་ག་རེ་ཡོད།",
     "chooseNextActivity": "ཁྱེད་རང་གི་ཤེས་ཡོད་ལུས་པ་ཚུ་གནང་བ།",
@@ -2891,7 +2881,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-07 09:07:21.221640",
+    "@@last_modified": "2026-12-13 10:51:12.871220",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -5566,47 +5556,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -5845,10 +5799,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@accessDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@deleteDesc": {
         "type": "String",
         "placeholders": {}
@@ -6081,7 +6031,6 @@
     "unreadChatsInApp": "{appname}: {unread} མེད་ལེན་ཚོད་ཚིག",
     "noDatabaseEncryption": "གདམ་ཁ་ལག་ལེན་འབད་མི་ཚུལ་ལ་འབྱོར་མི་འདུག",
     "thereAreCountUsersBlocked": "ད་ལྟ་ན་ཁྱེད་རང་གིས {count} ལག་ལེན་མེད་ཚོད་ཚིག་ཡོད།",
-    "restricted": "གདན་སྤྱོད་བྱེད",
     "knockRestricted": "ཁྱེད་རང་གི་ལེན་སྤྱོད་བྱེད་མི་འདུག",
     "goToSpace": "ནང་ལ་ནོར་བརྗེ་བ: {space}",
     "markAsUnread": "མེད་ལེན་བྱེད",
@@ -6187,10 +6136,6 @@
     "@thereAreCountUsersBlocked": {
         "type": "String",
         "count": {}
-    },
-    "@restricted": {
-        "type": "String",
-        "placeholders": {}
     },
     "@knockRestricted": {
         "type": "String",
@@ -6944,11 +6889,6 @@
     },
     "chatWithSupport": "Chat with Support",
     "@chatWithSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "newCourseAccess": "Biy default, kursi biyo publicly searchable e biyo require admin approval to join. Yu can edit these settings at any time.",
-    "@newCourseAccess": {
         "type": "String",
         "placeholders": {}
     },
@@ -8093,11 +8033,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Bolehkah orang lain mencari kursus anda",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Nek se miss a chat!",
     "enableNotificationsDesc": "Allow notifications for Pangea Chat and stay connected with your language buddies!",
     "enableNotifications": "Allow notifications",
@@ -8190,7 +8125,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Pilih kata-kata untuk belajar lebih lanjut tentang mereka",
     "requireAnalyticsAccessTitle": "Memerlukan akses analitik untuk bergabung",
-    "requireAnalyticsAccessDesc": "Peserta harus memberikan akses ke analitik pembelajaran mereka untuk bergabung dengan kursus ini",
     "analyticsAccessNoticeTitle": "Akses Analitik Diperlukan",
     "analyticsAccessNoticeDesc": "Dengan bergabung dengan kursus ini, Anda setuju untuk memberikan akses kepada admin ke analitik pembelajaran Anda.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8198,10 +8132,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8434,28 +8364,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Tukang sebutan",
-    "audioTranscription": "Transkripsi audio AI",
-    "visualLearnerSupport": "Dukungan pembelajar visual",
-    "instantWritingTranslation": "Terjemahan tulisan instan",
     "personalizedPracticeExercises": "Latihan praktik yang dipersonalisasi",
     "vocabularyFlashcards": "Kartu flash kosakata",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -9500,14 +9410,11 @@
     "readAloudHeardAll": "ཚིག་ཚང་མ་གོ་སོང་།",
     "readAloudNotHeard": "{count, plural, =1{ཚིག་གཅིག་གོ་མ་སོང་།} other{ཚིག་ {count} གོ་མ་སོང་།}}",
     "readAloudTriesLeft": "{count, plural, =1{ཐེངས་གཅིག་ལྷག་འདུག} other{ཐེངས་ {count} ལྷག་འདུག}}",
-    "readAloudHeardTranscript": "གོ་བ་ནི། {transcript}",
     "readAloudTranscribeFailed": "ཁྱེད་ཀྱི་སྒྲ་ཕབ་དེ་ཡིག་ཐོག་ཏུ་ཕབ་མ་ཐུབ། དྲ་རྒྱའི་འབྲེལ་མཐུད་ལ་བསྐྱར་དུ་ལྟ་ཞིབ་བྱས་ནས་བསྐྱར་དུ་ཚོད་ལྟ་བྱོས།",
-    "readAloudMicUnavailable": "མིང་སྒྲ་ཕབ་འཕྲུལ་ཆས་མེད་པས། ཚིག་འདི་དོན་དག་གི་སྦྱོང་བརྡར་ཞིག་ཏུ་བརྩི་རྒྱུ་ཡིན།",
     "readAloudExample": "དཔེ་མཚོན།",
     "readAloudStartOver": "སླར་ཡང་འགོ་འཛུགས་",
     "readAloudStarting": "ไมโครโฟนགྲ་སྒྲིག་བྱེད་བཞིན་པ་…",
     "readAloudListening": "ཉན་བཞིན་པ་…",
-    "readAloudTake": "ལེན་ {number}",
     "videoWontPlayHere": "བརྙན་འདི་འདིར་འཁྲབ་མི་ཐུབ།",
     "watchOnYoutube": "YouTube ཐོག་ཏུ་ལྟ་བ།",
     "practiceStartWordCount": "{count, plural, =1{སྦྱོང་བརྡར་བྱེད་རྒྱུའི་ཚིག་} other{སྦྱོང་བརྡར་བྱེད་རྒྱུའི་ཚིག་}}",
@@ -9581,17 +9488,6 @@
     "endActivityClaimFailed": "ཁྱེད་ཀྱིས་དམིགས་ཡུལ་ཚང་མ་མཇུག་བསྒྲིལ་བའི་གནས་ཚུལ་དེ་ང་ཚོས་བསྐུར་མ་ཐུབ།",
     "emptyCoursePlan": "སློབ་ཚན་འདིར་ད་དུང་བྱེད་སྒོ་གང་ཡང་མི་འདུག",
     "practiceChooseAType": "སྦྱོང་བརྡར་གྱི་རིགས་ཤིག་འདེམས་ནས་འགོ་འཛུགས་བྱེད་དགོས།",
-    "protectedRefusedMessagesOutside": "ཁྱེད་ཀྱི་དགེ་རྒན་གྱིས་སློབ་ཚན་འདིའི་ཕྱི་རོལ་གྱི་འཕྲིན་ཡིག་བཀག་འགོག་བྱས་འདུག",
-    "protectedRefusedCallsOutside": "ཁྱེད་ཀྱི་དགེ་རྒན་གྱིས་སློབ་ཚན་འདིའི་ཕྱི་རོལ་གྱི་ཁ་པར་བཀག་འགོག་བྱས་འདུག",
-    "protectedRefusedCoursesOutside": "ཁྱེད་ཀྱི་དགེ་རྒན་གྱིས་སློབ་ཚན་གཞན་ལ་ཞུགས་པ་བཀག་འགོག་བྱས་འདུག",
-    "protectedRefusedMessages": "ཁྱེད་ཀྱི་དགེ་རྒན་གྱིས་འཕྲིན་ཡིག་བཀག་འགོག་བྱས་འདུག",
-    "protectedRefusedCalls": "ཁྱེད་ཀྱི་དགེ་རྒན་གྱིས་ཁ་པར་བཀག་འགོག་བྱས་འདུག",
-    "protectedRefusedCourseChats": "ཁྱེད་ཀྱི་དགེ་རྒན་གྱིས་སློབ་ཚན་གྱི་ཁ་བརྡ་དང་དུས་ཚོད་བཀག་འགོག་བྱས་འདུག",
-    "courseChatsTurnedOff": "ཁྱེད་ཀྱི་དགེ་རྒན་གྱིས་སློབ་ཚན་གྱི་གླེང་མོལ་བཀག་ཡོད། དགེ་རྒན་གྱིས་ཕྱེ་བའམ་ཁྱེད་སློབ་ཐོན་མ་བྱུང་བར་དུ་དེ་དག་ཟྭ་བརྒྱབ་ཡོད།",
-    "protectedRefusedTheirMessages": "མི་འདིའི་དགེ་རྒན་གྱིས་འཕྲིན་ཡིག་བཀག་འགོག་བྱས་འདུག",
-    "protectedRefusedTheirCalls": "མི་འདིའི་དགེ་རྒན་གྱིས་ཁ་པར་བཀག་འགོག་བྱས་འདུག",
-    "protectedRefusedTheirCourseChats": "མི་འདིའི་དགེ་རྒན་གྱིས་སློབ་ཚན་གྱི་ཁ་བརྡ་དང་དུས་ཚོད་བཀག་འགོག་བྱས་འདུག",
-    "protectedRefusedTheirCourses": "མི་འདིའི་དགེ་རྒན་གྱིས་སློབ་ཚན་གཞན་ལ་ཞུགས་པ་བཀག་འགོག་བྱས་འདུག",
     "protectedUnavailable": "འདི་ད་ལྟ་མི་འདུག རྗེས་སུ་ཡང་བསྐྱར་ཚོད་ལྟ་བྱོས།",
     "protectedAskedToManage": "ཁྱེད་ཀྱི་དགེ་རྒན་གྱིས་ {course} ནང་དུ་ཁྱེད་ཀྱི་គណན་དོ་དམ་བྱེད་དུ་བཅུག་འདུག",
     "protectedDeclineLeaves": "གལ་ཏེ་ཁྱེད་ཀྱིས་མི་འདོད་ན་ཁྱེད་རང་ {course} ནས་འགྲོ་ངེས།",
@@ -9611,5 +9507,121 @@
     "seatInviteAppleApprovalNote": "གལ་ཏེ་ཁྱེད་ཀྱིས་ཨེ་ཕཱལ་བརྒྱུད་ནས་ཁྱེད་ཀྱི་གློག་འཕྲིན་སྦས་ཡོད་ན། ཁྱེད་ཀྱི་དགེ་རྒན་གྱིས་དེ་ལ་ཆོག་མཆན་སྤྲོད་དགོས།",
     "seatInviteOtherEmailApprovalMessage": "ཁྱེད་ད་དུང་སློབ་ཚན་ནང་ཞུགས་ཐུབ་ཀྱི་རེད། འོན་ཀྱང་ཁྱེད་ཀྱི་དགེ་རྒན་གྱིས་གློག་འཕྲིན་ཁ་བྱང་འདི་ལ་ཆོག་མཆན་སྤྲོད་དགོས།",
     "seatInviteUseInvitedEmail": "{email}བེད་སྤྱོད་གནང་།",
-    "seatInviteContinueAnyway": "གང་ལྟར་མུ་མཐུད་གནང་།"
+    "seatInviteContinueAnyway": "གང་ལྟར་མུ་མཐུད་གནང་།",
+    "protectedRefusedMessagesOutside": "སློབ་ཚན་འདིའི་ཕྱིའི་འཕྲིན་རྣམས་བཀག་ཡོད།",
+    "protectedRefusedCallsOutside": "སློབ་ཚན་འདིའི་ཕྱིའི་བརྡ་འཕྲིན་རྣམས་བཀག་ཡོད།",
+    "protectedRefusedCoursesOutside": "སློབ་ཚན་གཞན་ལ་ཞུགས་པ་བཀག་ཡོད།",
+    "protectedRefusedMessages": "འཕྲིན་རྣམས་བཀག་ཡོད།",
+    "protectedRefusedCalls": "བརྡ་འཕྲིན་རྣམས་བཀག་ཡོད།",
+    "protectedRefusedCourseChats": "སློབ་ཚན་གྱི་ཁ་བརྡ་དང་དུས་ཚོད་རྣམས་བཀག་ཡོད།",
+    "courseChatsTurnedOff": "སློབ་ཚན་གྱི་ཁ་བརྡ་བཀག་ཡོད། དེ་དག་སླར་གསོ་མ་བྱས་བར་རམ་ཡང་ན་ཁྱེད་རང་མཐར་ཕྱིན་མ་བྱུང་བར་དུ་བཀག་ཡོད།",
+    "protectedRefusedTheirMessages": "མི་འདིའི་འཕྲིན་རྣམས་བཀག་ཡོད།",
+    "protectedRefusedTheirCalls": "མི་འདིའི་བརྡ་འཕྲིན་རྣམས་བཀག་ཡོད།",
+    "protectedRefusedTheirCourseChats": "མི་འདིའི་སློབ་ཚན་གྱི་ཁ་བརྡ་དང་དུས་ཚོད་རྣམས་བཀག་ཡོད།",
+    "protectedRefusedTheirCourses": "མི་འདིའི་སློབ་ཚན་གཞན་ལ་ཞུགས་པ་བཀག་ཡོད།",
+    "callTranscriptReasonNotCarrier": "{name}གི་ཁ་པར་གྱི་སྐད་ཆ་དེ་ཁོང་གི་ཡོ་བྱད་གཞན་ཞིག་ནས་བསྡུས་པ་རེད། འདི་ནས་མ་བསྡུས་པས་སྐད་ཆ་དེ་འདི་ནས་ཐོན་མེད།",
+    "callTranscriptReasonTapFailed": "{name}གི་ཡོ་བྱད་ཀྱིས་ཁ་པར་འདིའི་སྐབས་སུ་རང་ཉིད་ཀྱི་སྒྲ་བསྡུ་ཐུབ་མེད་པས་ཁོང་གིས་བཤད་པའི་སྐད་ཆ་གང་ཡང་བསྡུ་ཐུབ་མེད།",
+    "callTranscriptReasonTapFailedPartial": "{name}གི་ཡོ་བྱད་ཀྱིས་ཁ་པར་གྱི་སྐབས་སུ་རང་ཉིད་ཀྱི་སྒྲ་བསྡུ་མཚམས་བཞག་པས་ཁོང་གིས་བཤད་པའི་སྐད་ཆ་གཞན་དག་ཚང་མ་མེད།",
+    "callTranscriptReasonRecoveredPartial": "ཁ་པར་གྱི་སྐབས་སུ་ {name}གི་ཡོ་བྱད་ཐོག་ཏུ་མཉེན་ཆས་དེ་བརྒྱབ་སོང་། དེ་མ་བརྒྱབ་གོང་དུ་ཉར་ཚགས་བྱས་པ་དེ་འདིར་ཡོད།",
+    "playLevelTitle": "ཁྱེད་ཀྱིས་ཇི་ལྟར་རྩེད་འདོད་ཡོད།",
+    "playLevelEasy": "སླ་པོ།",
+    "playLevelMedium": "འབྲིང་།",
+    "playLevelHard": "དཀའ་པོ།",
+    "activityCallFull": "བྱེད་སྒོ་འདི་ཁེངས་ཚར་བས་ཁ་པར་དེ་བཀག་པ་རེད།",
+    "activityCallJoinFailed": "ཁ་པར་འདིའི་བྱེད་སྒོ་འབྱེད་མ་ཐུབ་པས་ཁ་པར་དེ་བཀག་པ་རེད།",
+    "activityCallIncoming": "བྱེད་སྒོ། {title}",
+    "activityCallRecordingNotice": "ཁ་པར་འདི་བྱེད་སྒོ་ནང་དུ་བསྡུས་ནས་ཉར་ཚགས་བྱས་ཡོད། དགེ་རྒན་ཚུད་པའི་བྱེད་སྒོ་ནང་གི་མི་ཚང་མས་དེ་ཀློག་པ་དང་ཉན་ཐུབ།",
+    "activityCallSaving": "ཁྱེད་ཀྱི་ཁ་པར་ཉར་ཚགས་བྱེད་པ་དང་དམིགས་ཡུལ་ལ་ཞིབ་བཤེར་བྱེད་པ།",
+    "activityCallStillSaving": "ཁྱེད་ཀྱི་ཁ་པར་ད་དུང་ཉར་ཚགས་བྱེད་བཞིན་ཡོད། ཁྱེད་ཀྱིས་འགྲོ་ཆོག དེ་རང་ཉིད་ཀྱིས་ཚར་བར་བྱེད་ངེས།",
+    "activityCallPartner": "ཁ་པར།",
+    "activityCallAgain": "ཡང་བསྐྱར་ཁ་པར་གཏོང་བ།",
+    "activityCallAFriend": "གྲོགས་པོ་ཞིག་ལ་ཁ་པར་གཏོང་བ།",
+    "activityCallImDone": "ང་ཚར་སོང་།",
+    "activityCallPangeaBot": "Pangea Bot ལ་ཁ་པར་གཏོང་བ།",
+    "botCallSayHello": "འགོ་འཛུགས་པར་བཀྲ་ཤིས་བདེ་ལེགས་ཞུས་དང་།",
+    "botCallShowCaptions": "འགྲེལ་བཤད།",
+    "botCallHideCaptions": "འགྲེལ་བཤད་སྦེད་པ།",
+    "botCallRepeat": "ཡང་བསྐྱར་བཤད་དང་།",
+    "botCallRepeatTooltip": "Pangea Bot གྱིས་དེའི་མཇུག་གི་ཡིག་ཕྲེང་དེ་ཡང་བསྐྱར་དལ་པོར་བཤད་པ།",
+    "botCallHint": "བརྡ་སྟོན།",
+    "botCallHintTooltip": "ཁྱེད་ཀྱིས་རྗེས་སུ་བཤད་ཆོག་པའི་ཚིག་གཅིག་སྟོན་པ།",
+    "botCallHintHeading": "ཁྱེད་ཀྱིས་བཤད་ཆོག",
+    "activityCallCoursemates": "སློབ་གྲོགས།",
+    "callTimeLeft": "{time} ལྷག",
+    "botCallDailyCap": "ཁྱེད་ཀྱིས་དེ་རིང་གི་བོཊ་ཁ་པར་གསུམ་བེད་སྤྱོད་ཚར་འདུག སང་ཉིན་ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད་པ་དང་ཡང་ན་གྲོགས་པོ་ཞིག་ལ་ཁ་པར་གཏོང་བ།",
+    "botCallNotThisActivity": "བྱེད་སྒོ་འདི་བོཊ་དང་མཉམ་དུ་རྩེད་མི་ཐུབ།",
+    "botCallUnavailable": "བོཊ་ཀྱིས་ད་ལྟ་ཁ་པར་ལེན་མི་ཐུབ། མགྱོགས་པོར་ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད་པ།",
+    "activityCallNotScoredTitle": "ཁྱེད་ཀྱི་སྐད་ཆར་སྐར་མ་མི་སྤྲོད།",
+    "activityCallNotScoredMessage": "ཁ་པར་ཐོག་ཏུ་ཁྱེད་ཀྱིས་བཤད་པར་སྐར་མ་སྤྲོད་པར་ Pro དགོས། ཁྱེད་ཀྱིས་ད་དུང་ཁ་པར་གཏོང་བ་དང་རྩེད་ཆོག",
+    "activityCallAnyway": "གང་ལྟར་ཁ་པར་གཏོང་བ།",
+    "activityCallNotReachable": "ཁོང་ཚོར་ད་དུང་ཁ་པར་གཏོང་མི་ཐུབ། ཁོང་ཚོས་མཉེན་ཆས་བརྒྱབ་རྗེས་ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད་པ།",
+    "activityCallNoFriends": "ད་དུང་ཁ་པར་གཏོང་རྒྱུའི་འབྲེལ་གཏུགས་མི་སྣ་མེད། ཐོག་མར་མི་ཞིག་དང་མཉམ་དུ་ཁ་བརྡ་འགོ་འཛུགས་པ།",
+    "playLevelEasyDescription": "སྐད་ཆ་དང་སྐད་གདངས་ཀྱི་འཕྲིན་ཡིག་དང་བསྒྱུར་བ་དང་། དག་ཆ། ཚིག་རོགས་བྱེད་པ་བཅས་ཡོད།",
+    "playLevelMediumDescription": "སྐད་ཆ་དང་སྐད་གདངས་ཀྱི་འཕྲིན་ཡིག་དང་ཚིག་རོགས་བྱེད་པ་ཙམ་ཡོད།",
+    "playLevelHardDescription": "དུས་ཐོག་སྐད་གདངས་བརྒྱུད་འབྲེལ་བྱེད་པ།",
+    "tutorialSequenceTitlePlayLevels": "རིམ་པ་འདེམས་པ།",
+    "tutorialPlayLevels": "དཀའ་ངལ་ཆེ་བའི་རིམ་པ་ནས་ XP མང་བ་བླངས་པ།",
+    "proFeatureListening": "ཉན་པའི་སྦྱོང་བརྡར་དང་སྒྲ་གདངས་ཀྱི་ལམ་སྟོན།",
+    "proFeatureSpeaking": "ངོ་མ་བཤད་པའི་སྦྱོང་བརྡར།",
+    "proFeatureVoiceCalls": "དུས་ཐོག་གི་རང་བྱུང་བློ་རིག་གི་སྐད་འཕྲིན།",
+    "proFeatureTranslationGrammar": "ཕན་ཚུན་འབྲེལ་བའི་འགྱུར་དང་བརྡ་སྤྲོད་ཀྱི་རོགས་རམ།",
+    "leaveThisActivity": "བྱེད་སྒོ་འདི་ནས་འགྲོ་དགོས་སམ།",
+    "subscriptionFreeUntilNoCard": "{date}བར་རིན་མེད་ཡིན། དེའི་རྗེས་སུ་ཁྱེད་ཀྱི་འཆར་གཞི་མཇུག་རྫོགས་རྒྱུ་རེད།",
+    "subscriptionNoCardEndsOn": "ཁྱེད་ཀྱི་འཆར་གཞི་{date}ཉིན་མཇུག་རྫོགས་རྒྱུ་རེད།",
+    "subscriptionFullPriceFrom": "{date}ནས་རིན་གོང་ཆ་ཚང་({price})",
+    "subscriptionFullPriceFromDate": "{date}ནས་རིན་གོང་ཆ་ཚང་",
+    "addACard": "ཁ་པར་ཨང་གྲངས་འགོད་པ།",
+    "fullPriceStruck": "རིན་གོང་ཆ་ཚང་ {price}",
+    "goals": "དམིགས་ཡུལ།",
+    "activityQuestions": "དྲི་བ།",
+    "goalXpEach": "+{xp} ཉམས་མྱོང་རེ་རེ།",
+    "jumpToActivityMedia": "པར་རིས་སམ་བརྙན་ཐུང་ལ་མཆོངས་།",
+    "allGoalsCompletedHint": "དམིགས་ཡུལ་ཚང་མ་ལེགས་འགྲུབ་བྱུང་། ཁ་བརྡ་ཚར་དུས་འདིར་མནོན།",
+    "allGoalsCompletedHintTouch": "དམིགས་ཡུལ་ཚང་མ་ལེགས་འགྲུབ་བྱུང་། ཁ་བརྡ་ཚར་དུས་འདིར་རེག",
+    "allQuestionsAnsweredHint": "དྲི་བ་ཚང་མར་ལན་བཏབ། ཁ་བརྡ་ཚར་དུས་འདིར་མནོན།",
+    "allQuestionsAnsweredHintTouch": "དྲི་བ་ཚང་མར་ལན་བཏབ། ཁ་བརྡ་ཚར་དུས་འདིར་རེག",
+    "protectedRefusedMediaOutside": "སློབ་ཚན་འདིའི་ཕྱི་རོལ་གྱི་པར་དང་བརྙན་ཐག་བཀག་ཡོད།",
+    "protectedRefusedMedia": "པར་དང་བརྙན་ཐག་བཀག་ཡོད།",
+    "coursePlanNotChanged": "སློབ་ཚན་གྱི་འཆར་གཞི་མ་བསྒྱུར། ཁྱེད་ཀྱི་འབྲེལ་མཐུད་ཞིབ་བཤེར་བྱས་ནས་བསྐྱར་དུ་ཚོད་ལྟ་བྱེད་རོགས།",
+    "courseCanDoListNotSaved": "ཁྱེད་ཀྱི་སློབ་ཚན་བཟོས་ཚར་འདུག འོན་ཀྱང་དེའི་{canDo}ཐོ་གཞུང་ཉར་ཚགས་བྱས་མི་འདུག དྲ་རྒྱའི་འབྲེལ་མཐུད་ལ་ཞིབ་བཤེར་བྱས་ནས་བསྐྱར་དུ་ཚོད་ལྟ་བྱེད་རོགས།",
+    "coursePlanSavedCanDoListNotSaved": "སློབ་ཚན་འཆར་གཞི་ཉར་ཚགས་བྱས་ཟིན་ཀྱང་། དེའི་{canDo}ཐོ་གཞུང་ཉར་ཚགས་བྱས་མེད། ཁྱེད་ཀྱི་འབྲེལ་མཐུད་ཞིབ་བཤེར་བྱས་ནས་བསྐྱར་དུ་ཚོད་ལྟ་བྱེད་རོགས།",
+    "protectedRefusedSetBy": "{refusal} {teacher} གྱིས་བཀོད་སྒྲིག་བྱས་པ་རེད།",
+    "whoCanJoin": "སུས་མཉམ་ཞུགས་བྱེད་ཐུབ་བམ།",
+    "approvalRequired": "ཆོག་མཆན་དགོས།",
+    "courseAccessCodeNote": "ཁྱེད་ཀྱི་སློབ་ཚན་ཨང་གྲངས་སམ་གདན་ཞུ་ཡོད་པའི་སློབ་མ་ཚོས་ཁྱེད་ཀྱིས་གང་འདེམས་རུང་འཕྲལ་དུ་མཉམ་ཞུགས་བྱེད་ཐུབ།",
+    "requireAnalyticsAccessSummary": "སློབ་མ་ཚོས་ཁྱེད་ལ་མཉམ་ཞུགས་བྱེད་སྐབས་སློབ་སྦྱོང་གི་ཡར་རྒྱས་མཉམ་སྤྱོད་བྱེད་ཀྱི་རེད།",
+    "courseAccessProtected": "སྲུང་སྐྱོབས་བྱས་པ།",
+    "courseKindPublicDesc": "སློབ་སྦྱོང་གི་འཛམ་གླིང་སྤྱི་ཚོགས་ཆེད་དུ།\nསློབ་ཚན་འཚོལ་བཤེར་ནང་དུ་ཐོ་འགོད་བྱས་ཡོད། སུ་ཡིན་ཡང་མཉམ་ཞུགས་བྱེད་ཆོག",
+    "courseKindApprovalRequiredDesc": "དྲ་ཐོག་སློབ་གྲྭ་ཁག་ལ་ཞུགས་པར་ཆོག་མཆན་དགོས།\nསློབ་ཚན་འཚོལ་བཤེར་ནང་དུ་ཐོ་འགོད་བྱས་ཡོད། སུ་ཞུགས་པ་ཁྱེད་ཀྱིས་ཆོག་མཆན་གནང་དགོས།",
+    "courseKindPrivateDesc": "སྒོ་དབྱེའི་ཞུགས་རྐྱེན་མེད་པའི་སློབ་གཉེར་ཁང་ཁག་ཆེད་དུ།\nསློབ་ཚན་འཚོལ་བཤེར་ནང་དུ་ཐོ་འགོད་བྱས་མེད། སུ་ཞུགས་པ་ཁྱེད་ཀྱིས་ཚོད་འཛིན་བྱེད་ཆོག",
+    "courseKindProtectedDesc": "ལོ་ན་མ་སོན་པའི་སློབ་མ་ཡོད་པའི་སློབ་གཉེར་ཁང་ཁག་ཆེད་དུ།\nསློབ་ཚན་འཚོལ་བཤེར་ནང་དུ་ཐོ་འགོད་བྱས་མེད། སུ་ཞུགས་པ་ཁྱེད་ཀྱིས་ཚོད་འཛིན་བྱེད་ཆོག སློབ་མའི་རྩིས་ཁྲ་འདི་སློབ་ཚན་གྱིས་དོ་དམ་བྱེད་ཀྱི་རེད།",
+    "courseKindProtectedHow": "ར་སྤྲོད་བྱས་པའི་སློབ་གཉེར་བ་ཞིག་གིས་མ་གཏོགས་སློབ་གཉེར་བའི་དོ་དམ་སྒེའུ་ཁུང་ནས་སློབ་ཚན་སྲུང་སྐྱོབ་བྱེད་མི་ཐུབ།",
+    "courseKindProtectedLocked": "འདི་ནི་སྲུང་སྐྱོབ་བྱས་པའི་སློབ་ཚན་ཞིག་རེད། དེའི་རིགས་སློབ་གཉེར་བའི་དོ་དམ་སྒེའུ་ཁུང་ནས་མ་གཏོགས་བསྒྱུར་མི་ཐུབ།",
+    "signedInAs": "{account}་ཡིས་ནང་བསྐྱོད་བྱས་ཡོད།",
+    "notYou": "ཁྱེད་རང་མིན་ནམ།",
+    "userRole": "བེད་སྤྱོད་པའི་ནུས་པ།",
+    "showEmojis": "རིས་མཚོན་སྟོན་",
+    "showTranscriptions": "ཡིག་བཤུས་སྟོན་",
+    "readAloudMicUnavailableTitle": "ไมโครโฟนไม่พร้อมใช้งาน",
+    "readAloudMicUnavailableBody": "การฝึกพูดต้องใช้ไมโครโฟน สำหรับเซสชันที่เหลือนี้ คำที่คุณจะอ่านออกเสียงจะกลายเป็นการฝึกความหมายแทน",
+    "practiceSkillPausedToday": "དེ་རིང་ཁྱེད་ཀྱིས་ཚིག་འདི་དག་ལ་སྦྱངས་པ་བྱས་ཚར་འདུག སང་ཉིན་ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད་རོགས།",
+    "practiceSkillNeedsConnection": "དྲ་རྒྱ་དགོས།",
+    "practiceSkillMeaningOnly": "སྦྱངས་པ་འདིས་དོན་གཅིག་པུ་ཁྱབ་པར་བྱེད།",
+    "playLevelEasyTileLine": "རོགས་པ་ཆ་ཚང་།",
+    "playLevelMediumTileLine": "ཚིག་རོགས།",
+    "playLevelHardTileLine": "སྐད་བརྡ་ཁ་པར།",
+    "moderationRefusedName": "རང་འགུལ་ཚགས་འབྱེད་འཕྲུལ་ཆས་ཀྱིས་མིང་འདི་འདོགས་པར་ཆོག་མཆན་མ་སྤྲད། མིང་གཞན་ཞིག་འདོགས་རོགས། གལ་ཏེ་འདི་ནོར་འཁྲུལ་ཞིག་ཡིན་པར་འདོད་ན། ཁྱེད་ཀྱི་དགེ་རྒན་ལ་བཤད་རོགས།",
+    "moderationRefusedUsername": "རང་འགུལ་ཚགས་འབྱེད་འཕྲུལ་ཆས་ཀྱིས་སྤྱོད་མིང་འདི་འདོགས་པར་ཆོག་མཆན་མ་སྤྲད། སྤྱོད་མིང་གཞན་ཞིག་འདོགས་རོགས། གལ་ཏེ་འདི་ནོར་འཁྲུལ་ཞིག་ཡིན་པར་འདོད་ན། ཁྱེད་ཀྱི་དགེ་རྒན་ལ་བཤད་རོགས།",
+    "accountPausedByCourse": "{course} གྱིས་ཁྱེད་ཀྱི་ལག་ཁྱེར་མཚམས་བཞག་འདུག དེའི་སྐོར་འདྲི་རྩད་བྱེད་པར་སློབ་ཚན་གྱི་འཛིན་སྐྱོང་པ་ལ་འཕྲིན་བསྐུར།",
+    "accountPausedByYourCourse": "ཁྱེད་ཀྱི་སློབ་ཚན་གྱིས་ཁྱེད་ཀྱི་ལག་ཁྱེར་མཚམས་བཞག་འདུག དེའི་སྐོར་འདྲི་རྩད་བྱེད་པར་ཁྱེད་ཀྱི་སློབ་ཚན་གྱི་འཛིན་སྐྱོང་པ་ལ་འཕྲིན་བསྐུར།",
+    "accountPausedByPangea": "Pangea ཡིས་ཁྱེད་ཀྱི་ལག་ཁྱེར་མཚམས་བཞག་འདུག དེའི་སྐོར་འདྲི་རྩད་བྱེད་པར་ Pangea རྒྱབ་སྐྱོར་ལ་འཕྲིན་བསྐུར།",
+    "accountPausedSendRetry": "བསྐུར་མ་ཐུབ། ཅུང་ཙམ་ནས་བསྐྱར་དུ་ཚོད་ལྟ་བྱོས།",
+    "translationOffInMedium": "སྐད་སྒྱུར་ {level} ནང་དུ་བཀག་ཡོད།",
+    "writingHelpOffInMedium": "འབྲི་རོགས་ {level} ནང་དུ་བཀག་ཡོད།",
+    "freeProCodeOffer": "{months, plural, =1{ཨིན་ཀི་རོ་ཟླ་བ་གཅིག་རིན་མེད་ཐོབ་པའི་ཨང་གྲངས་འདི་རེད།} other{ཨིན་ཀི་རོ་ཟླ་བ་ {months} རིན་མེད་ཐོབ་པའི་ཨང་གྲངས་འདི་རེད།}}",
+    "claimFreePro": "རིན་མེད་ཨིན་ཀི་རོ་བླངས།",
+    "claimFreeProOnWeb": "ཝེབ་ནས་བླངས།",
+    "freeProClaimed": "ཁྱེད་ལ་ {date} བར་དུ་ཨིན་ཀི་རོ་ཡོད།",
+    "alreadyHaveProUntil": "ཁྱེད་ལ་ {date} བར་དུ་ཨིན་ཀི་རོ་ཡོད། ཨང་གྲངས་འདི་ད་དུང་བེད་སྤྱོད་བྱས་མེད་པས་ཁྱེད་ཀྱིས་གཞན་ལ་སྤྲོད་ཆོག",
+    "alreadyHavePro": "ཁྱེད་ལ་ཨིན་ཀི་རོ་ཡོད། ཨང་གྲངས་འདི་ད་དུང་བེད་སྤྱོད་བྱས་མེད་པས་ཁྱེད་ཀྱིས་གཞན་ལ་སྤྲོད་ཆོག"
 }

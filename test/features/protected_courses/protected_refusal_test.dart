@@ -7,6 +7,7 @@ import 'package:fluffychat/features/protected_courses/protected_course_status_st
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 
 /// The body Synapse sends when a Protected course's control refuses an action
 /// (synapse-pangea-chat student_invitations/controls.py): `M_FORBIDDEN` with
@@ -71,31 +72,39 @@ void main() {
     test('outside the course names what is off and where', () {
       expect(
         messageFor(refusal('outside.dms')),
-        'Your teacher has turned off messages outside this course.',
+        'Messages outside this course are turned off.',
       );
       expect(
         messageFor(refusal('outside.calls')),
-        'Your teacher has turned off calls outside this course.',
+        'Calls outside this course are turned off.',
       );
       expect(
         messageFor(refusal('outside.other_courses')),
-        'Your teacher has turned off joining other courses.',
+        'Joining other courses is turned off.',
       );
     });
 
     test('inside the course drops "outside this course"', () {
-      expect(
-        messageFor(refusal('in_course.dms')),
-        'Your teacher has turned off messages.',
-      );
-      expect(
-        messageFor(refusal('in_course.calls')),
-        'Your teacher has turned off calls.',
-      );
+      expect(messageFor(refusal('in_course.dms')), 'Messages are turned off.');
+      expect(messageFor(refusal('in_course.calls')), 'Calls are turned off.');
       expect(
         messageFor(refusal('in_course.other_courses')),
-        'Your teacher has turned off course chats and sessions.',
+        'Course chats and sessions are turned off.',
       );
+    });
+
+    test('images and videos off says where, as messages do', () {
+      expect(
+        messageFor(refusal('outside.media')),
+        'Images and videos outside this course are turned off.',
+      );
+      expect(
+        messageFor(refusal('in_course.media')),
+        'Images and videos are turned off.',
+      );
+      expect(ProtectedRefusal('outside.media').isDecision, isTrue);
+      expect(ProtectedRefusal('in_course.media').isDecision, isTrue);
+      expect(ProtectedRefusal('media').isDecision, isFalse);
     });
 
     test('unavailable asks to try again later', () {
@@ -170,19 +179,19 @@ void main() {
     test("reads the other person's teacher's control", () {
       expect(
         to(outsider, 'outside.dms'),
-        "This person's teacher has turned off messages.",
+        "Messages are turned off for this person.",
       );
       expect(
         to(outsider, 'in_course.dms'),
-        "This person's teacher has turned off messages.",
+        "Messages are turned off for this person.",
       );
       expect(
         to(outsider, 'outside.calls'),
-        "This person's teacher has turned off calls.",
+        "Calls are turned off for this person.",
       );
       expect(
         to(outsider, 'outside.other_courses'),
-        "This person's teacher has turned off joining other courses.",
+        "Joining other courses is turned off for this person.",
       );
       expect(
         to(outsider, 'unavailable'),
@@ -193,33 +202,28 @@ void main() {
     test('the managed student reads their own teacher\'s', () {
       expect(
         to(student, 'outside.dms'),
-        'Your teacher has turned off messages outside this course.',
+        'Messages outside this course are turned off.',
       );
     });
   });
 
   test('every control reads its own sentence, for you and for them', () {
     const expected = {
-      ('outside.dms', 'you'):
-          'Your teacher has turned off messages outside this course.',
-      ('outside.calls', 'you'):
-          'Your teacher has turned off calls outside this course.',
-      ('outside.other_courses', 'you'):
-          'Your teacher has turned off joining other courses.',
-      ('in_course.dms', 'you'): 'Your teacher has turned off messages.',
-      ('in_course.calls', 'you'): 'Your teacher has turned off calls.',
+      ('outside.dms', 'you'): 'Messages outside this course are turned off.',
+      ('outside.calls', 'you'): 'Calls outside this course are turned off.',
+      ('outside.other_courses', 'you'): 'Joining other courses is turned off.',
+      ('in_course.dms', 'you'): 'Messages are turned off.',
+      ('in_course.calls', 'you'): 'Calls are turned off.',
       ('in_course.other_courses', 'you'):
-          'Your teacher has turned off course chats and sessions.',
-      ('outside.dms', 'them'): "This person's teacher has turned off messages.",
-      ('outside.calls', 'them'): "This person's teacher has turned off calls.",
+          'Course chats and sessions are turned off.',
+      ('outside.dms', 'them'): "Messages are turned off for this person.",
+      ('outside.calls', 'them'): "Calls are turned off for this person.",
       ('outside.other_courses', 'them'):
-          "This person's teacher has turned off joining other courses.",
-      ('in_course.dms', 'them'):
-          "This person's teacher has turned off messages.",
-      ('in_course.calls', 'them'):
-          "This person's teacher has turned off calls.",
+          "Joining other courses is turned off for this person.",
+      ('in_course.dms', 'them'): "Messages are turned off for this person.",
+      ('in_course.calls', 'them'): "Calls are turned off for this person.",
       ('in_course.other_courses', 'them'):
-          "This person's teacher has turned off course chats and sessions.",
+          "Course chats and sessions are turned off for this person.",
       ('unavailable', 'you'):
           "This isn't available right now, try again later.",
       ('unavailable', 'them'):
@@ -239,5 +243,79 @@ void main() {
         reason: '$control / $by',
       );
     }
+  });
+
+  group('a suspended account', () {
+    const viewer = '@s:x';
+    tearDown(ProtectedCourseStatusStore.instance.clear);
+
+    test("Synapse's M_USER_SUSPENDED reads as the suspension", () {
+      final error = MatrixException.fromJson({
+        'errcode': 'M_USER_SUSPENDED',
+        'error': 'Your account has been suspended',
+      });
+      final refusal = ProtectedRefusal.fromError(error);
+      expect(refusal?.control, ProtectedRefusal.suspended);
+      expect(refusal?.isDecision, isTrue);
+    });
+
+    test("choreo's 403 account_suspended reads as the suspension", () {
+      final error = PangeaHttpException(
+        statusCode: 403,
+        method: 'POST',
+        path: '/choreo/x',
+        detail: 'account_suspended',
+      );
+      expect(
+        ProtectedRefusal.fromError(error)?.control,
+        ProtectedRefusal.suspended,
+      );
+      final other = PangeaHttpException(
+        statusCode: 503,
+        method: 'POST',
+        path: '/choreo/x',
+        detail: 'suspension_indeterminate',
+      );
+      expect(ProtectedRefusal.fromError(other), isNull);
+    });
+
+    test('names Pangea when its team suspended the account', () {
+      ProtectedCourseStatusStore.instance.debugSet(
+        viewer,
+        ProtectedCourseStatus.fromJson({
+          'suspension': {'suspended': true, 'room_id': null},
+        }),
+      );
+      expect(
+        const ProtectedRefusal(
+          ProtectedRefusal.suspended,
+        ).message(l10n, viewer: viewer),
+        l10n.accountPausedByPangea,
+      );
+    });
+
+    test('a course the app has not loaded reads as "your course"', () {
+      ProtectedCourseStatusStore.instance.debugSet(
+        viewer,
+        ProtectedCourseStatus.fromJson({
+          'suspension': {'suspended': true, 'room_id': '!c:x'},
+        }),
+      );
+      expect(
+        const ProtectedRefusal(
+          ProtectedRefusal.suspended,
+        ).message(l10n, viewer: viewer),
+        l10n.accountPausedByYourCourse,
+      );
+    });
+
+    test('before /mine says, reads as "your course"', () {
+      expect(
+        const ProtectedRefusal(
+          ProtectedRefusal.suspended,
+        ).message(l10n, viewer: viewer),
+        l10n.accountPausedByYourCourse,
+      );
+    });
   });
 }

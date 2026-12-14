@@ -9,6 +9,7 @@ import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_constants.dart';
 import 'package:fluffychat/features/activity_sessions/bot_activty_role_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/join_codes/join_rule_extension.dart';
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
@@ -50,6 +51,9 @@ extension LaunchActivitySession on Client {
   /// after 10 seconds without it). Course sharing and the bot invite may
   /// still be running.
   ///
+  /// [playLevel] is how the starter chose to play; it is written once into the
+  /// plan reference as `play_level` (see [PlayLevel.storedFor]).
+  ///
   /// [onStage] reports each step as it starts, so a waiting learner can be
   /// told what is happening.
   ///
@@ -63,6 +67,7 @@ extension LaunchActivitySession on Client {
     ActivityPlanModel activity,
     ActivityRole? role, {
     Room? primarySpace,
+    PlayLevel playLevel = PlayLevel.easy,
     bool requireCourseLink = false,
     void Function(ActivityLaunchStage stage)? onStage,
   }) async {
@@ -128,6 +133,10 @@ extension LaunchActivitySession on Client {
                 ActivitySessionConstants.versionId: activity.versionId,
               if (primarySpace != null)
                 ActivitySessionConstants.sourceCourseId: primarySpace.id,
+              ActivitySessionConstants.playLevel: PlayLevel.storedFor(
+                playLevel,
+                seats: activity.req.numberOfParticipants,
+              ).value,
             },
           ),
           if (activity.sessionAvatarURL case final avatarURL?)

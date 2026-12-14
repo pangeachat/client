@@ -79,12 +79,21 @@ Future<List<TranscriptSegment>> transcribeRecordingPcm(
   required ChunkTranscriber transcribe,
   required String l1,
   required String l2,
+
+  /// Whether the provider may answer in the speaker's L1 as well as [l2]:
+  /// true for an ordinary call, false for a call played as an activity.
+  bool allowSpeakerL1 = true,
   int maxSttPieceBytes = kMaxSttPieceBytes,
 
   /// Checked before each piece is sent. True means the caller's time for the
   /// recording-based half is spent: the result is an empty list -- never a
   /// partial half -- and the live half stands.
   bool Function()? overBudget,
+
+  /// Told this recording's speaking time ([spokenMsOf] over its word timings,
+  /// on the recording's own timeline) just before the segments are returned;
+  /// not called when the result is empty for a failure or the budget.
+  void Function(int? spokenMs)? onSpokenMs,
 }) async {
   try {
     // Downsample only the STT copy, and only for mono (every recording here is
@@ -105,9 +114,12 @@ Future<List<TranscriptSegment>> transcribeRecordingPcm(
             channels: channels,
           ),
           includeWordTimings: true,
-          // Both the own half and a peer's half: the speaker's L1 comes back
-          // in L1 rather than translated into the L2 (#3351).
-          allowSpeakerL1: true,
+          // Both the own half and a peer's half. An ordinary call accepts the
+          // speaker's L1: its words come back in L1 rather than translated
+          // into the L2 (#3351). A call played as an activity is held to the
+          // L2, as a voice message is: offered the L1, the provider leaned
+          // toward it and heard a beginner's L2 as L1.
+          allowSpeakerL1: allowSpeakerL1,
           config: SpeechToTextAudioConfigModel(
             encoding: AudioEncodingEnum.linear16,
             sampleRateHertz: sttRate,
@@ -136,11 +148,16 @@ Future<List<TranscriptSegment>> transcribeRecordingPcm(
         Logs().i('Recording-based call transcription skipped: over budget');
         return const [];
       }
-      return buildRecordingSegments(
-        await transcribePiece(sttPcm),
-        startedAtMs,
-        durationMs,
+      final response = await transcribePiece(sttPcm);
+      onSpokenMs?.call(
+        response.hasUsableTranscript
+            ? spokenMsOf(
+                response.transcript.wordTimings ?? const [],
+                withinMs: durationMs,
+              )
+            : null,
       );
+      return buildRecordingSegments(response, startedAtMs, durationMs);
     }
 
     // A long call: transcribe it in cap-sized pieces and merge their word
@@ -196,6 +213,7 @@ Future<List<TranscriptSegment>> transcribeRecordingPcm(
       }
       texts.add(transcript.text);
     }
+    onSpokenMs?.call(spokenMsOf(merged, withinMs: durationMs));
     return buildRecordingSegmentsFromTimings(
       merged,
       texts.join(' '),
@@ -228,6 +246,7 @@ Future<List<TranscriptSegment>> transcribeRecordingWav(
   required ChunkTranscriber transcribe,
   required String l1,
   required String l2,
+  bool allowSpeakerL1 = true,
   int maxSttPieceBytes = kMaxSttPieceBytes,
 }) async {
   final parsed = pcmFromWav(bytes);
@@ -246,6 +265,7 @@ Future<List<TranscriptSegment>> transcribeRecordingWav(
     transcribe: transcribe,
     l1: l1,
     l2: l2,
+    allowSpeakerL1: allowSpeakerL1,
     maxSttPieceBytes: maxSttPieceBytes,
   );
 }
@@ -339,6 +359,9 @@ bool _tagEquals(Uint8List bytes, int offset, String tag) {
 /// [ByteData.getInt16] rather than an `Int16List` view, whose endianness is the
 /// host's and breaks on the web. Returns [pcm] unchanged when [fromRate] <=
 /// [toRate].
+///
+/// Not the upload resampler (pcm_resample.dart): this one only feeds
+/// speech-to-text, and stays until transcription is checked against that one.
 Uint8List _downsamplePcm16Mono(Uint8List pcm, int fromRate, int toRate) {
   if (fromRate <= toRate) return pcm;
   final input = ByteData.sublistView(pcm);

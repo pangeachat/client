@@ -240,8 +240,9 @@ extension QuestsClientExtension on Client {
   /// recorded completions stay complete. A caller that read [byActivity]
   /// before an await passes the [sessionsByActivity]
   /// ([savedSessionsByActivity]) and [practiceXpByUseByRoom]
-  /// ([MissionXpCache.practiceXpByUseByRoom]) read with it, so each entry's
-  /// practice by use adds up to its breakdown's practice.
+  /// ([MissionXpCache.practiceXpByUseByRoom]) and [speakingXpByUseByRoom]
+  /// ([MissionXpCache.speakingXpByUseByRoom]) read with it, so each entry's
+  /// practice and speaking by use add up to its breakdown's figures.
   Map<String, CanDoProgress> canDoProgress(
     QuestOutline outline, {
     required int xpToComplete,
@@ -250,6 +251,7 @@ extension QuestsClientExtension on Client {
     Map<String, CanDoProgress> recorded = const {},
     Map<String, List<Room>>? sessionsByActivity,
     Map<String, Map<ConstructUseTypeEnum, int>>? practiceXpByUseByRoom,
+    Map<String, Map<ConstructUseTypeEnum, int>>? speakingXpByUseByRoom,
   }) {
     final courseOutline = outline.toCourseLoOutline(xpToComplete: xpToComplete);
     final rollup =
@@ -269,6 +271,7 @@ extension QuestsClientExtension on Client {
           byActivity,
           sessions,
           practiceXpByUseByRoom,
+          speakingXpByUseByRoom,
         ),
     };
   }
@@ -279,6 +282,7 @@ extension QuestsClientExtension on Client {
     Map<String, MissionXpBreakdown> byActivity,
     Map<String, List<Room>> sessionsByActivity,
     Map<String, Map<ConstructUseTypeEnum, int>>? practiceXpByUseByRoom,
+    Map<String, Map<ConstructUseTypeEnum, int>>? speakingXpByUseByRoom,
   ) {
     final breakdown = missionXpBreakdown(group, byActivity: byActivity);
     // The split reads the resolver's inputs, so they only part on a bug; the
@@ -307,6 +311,13 @@ extension QuestsClientExtension on Client {
           group,
           sessionsByActivity: sessionsByActivity,
           practiceXpByUseByRoom: practiceXpByUseByRoom,
+        ),
+      ),
+      speakingByUse: CanDoProgress.speakingByUseOf(
+        missionSpeakingXpByUse(
+          group,
+          sessionsByActivity: sessionsByActivity,
+          speakingXpByUseByRoom: speakingXpByUseByRoom,
         ),
       ),
     );
@@ -360,6 +371,30 @@ extension QuestsClientExtension on Client {
     }
     for (final lemma in group.creditedLemmas) {
       add(cache.practiceXpByUseByLemma[lemma]);
+    }
+    return xp;
+  }
+
+  /// [group]'s speaking XP by construct use type over the same saved sessions
+  /// as [missionXpBreakdown]'s speaking, so it adds up to that figure: the
+  /// teacher dashboard tells call speech from voice messages by it. Speaking
+  /// is in-room only, so no word adds to it. Pass [sessionsByActivity] as for
+  /// [missionSkillXp], and [speakingXpByUseByRoom] as for [canDoProgress].
+  Map<ConstructUseTypeEnum, int> missionSpeakingXpByUse(
+    QuestObjectiveGroup group, {
+    Map<String, List<Room>>? sessionsByActivity,
+    Map<String, Map<ConstructUseTypeEnum, int>>? speakingXpByUseByRoom,
+  }) {
+    final byRoom =
+        speakingXpByUseByRoom ?? MissionXpCache.instance.speakingXpByUseByRoom;
+    final xp = <ConstructUseTypeEnum, int>{};
+    final sessions = sessionsByActivity ?? savedSessionsByActivity;
+    for (final activityId in _creditedActivityIds(group, sessions.keys)) {
+      for (final room in sessions[activityId] ?? const <Room>[]) {
+        byRoom[room.id]?.forEach(
+          (use, value) => xp[use] = (xp[use] ?? 0) + value,
+        );
+      }
     }
     return xp;
   }

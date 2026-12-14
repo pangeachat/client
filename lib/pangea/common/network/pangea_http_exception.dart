@@ -7,6 +7,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/moderation/moderation_refusal.dart';
 import 'package:fluffychat/features/subscription/repo_v2/checkout_exceptions.dart';
+import 'package:fluffychat/features/subscription/repo_v2/claim_promo_code_repo.dart';
 import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
 
 import 'package:fluffychat/features/connection_status/tls_failure/tls_failure_stub.dart'
@@ -162,6 +163,7 @@ class PangeaHttpException implements Exception {
   static int? statusCodeOf(Object? error) {
     if (error is PangeaHttpException) return error.statusCode;
     if (error is http.Response) return error.statusCode;
+    if (error is ClaimPromoCodeException) return error.statusCode;
     return null;
   }
 
@@ -271,6 +273,9 @@ class PangeaHttpException implements Exception {
       return SentryLevel.info;
     }
     if (error is ConflictCheckoutException) return SentryLevel.info;
+    if (error is ClaimPromoCodeException && error.isExpected) {
+      return SentryLevel.info;
+    }
     switch (statusCodeOf(error)) {
       case 401:
       case 404:

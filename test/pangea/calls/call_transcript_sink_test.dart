@@ -93,11 +93,13 @@ void main() {
     Set<int> failOn = const {},
     Set<int> unsubscribedOn = const {},
     Set<int> hangOn = const {},
+    bool allowSpeakerL1 = true,
   }) {
     sent = [];
     return CallTranscriptSink(
       userL1: 'en',
       userL2: 'es',
+      allowSpeakerL1: allowSpeakerL1,
       transcribe: (request) async {
         final index = sent.length;
         sent.add(request);
@@ -144,13 +146,23 @@ void main() {
       expect(sent.single.config.sampleRateHertz, 16000);
       expect(sent.single.config.userL1, 'en');
       expect(sent.single.config.userL2, 'es');
-      // A call accepts the speaker's L1 back, untranslated (#3351).
+      // An ordinary call accepts the speaker's L1 back, untranslated (#3351).
       expect(sent.single.allowSpeakerL1, isTrue);
       expect(
         String.fromCharCodes(sent.single.audioContent.sublist(0, 4)),
         'RIFF',
         reason: 'the route takes a container, not bare samples',
       );
+    });
+
+    test('a call played as an activity is held to the L2', () async {
+      // Offered the L1, the provider heard a beginner's Spanish as English.
+      final s = sink(allowSpeakerL1: false);
+      await s.deliver(chunk(0));
+
+      expect(sent, hasLength(1));
+      expect(sent.single.allowSpeakerL1, isFalse);
+      expect(sent.single.config.userL2, 'es');
     });
 
     test('a chunk is transcribed once however often it is delivered', () async {

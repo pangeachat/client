@@ -6,6 +6,7 @@ import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/instructions/instructions_enum.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
+import 'package:fluffychat/pangea/common/widgets/pressable_button.dart';
 
 class InstructionsInlineTooltip extends StatelessWidget {
   final InstructionsEnum instructionsEnum;
@@ -141,36 +142,68 @@ class InlineTooltipState extends State<InlineTooltip>
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          DecoratedBox(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppConfig.borderRadius),
-              color:
-                  widget.backgroundColor ??
-                  Theme.of(context).pangea.goldFixedDim,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.only(right: 6.0),
-                    child: Icon(
-                      widget.icon ?? Icons.lightbulb,
-                      size: 20,
-                      color: Theme.of(context).pangea.onGoldFixed,
+          // Raised like the message toolbar's buttons, and pressed to close
+          // where it can be closed (Will, 2026-12-12).
+          PressableButton(
+            borderRadius: BorderRadius.circular(AppConfig.borderRadius),
+            color: Theme.of(context).pangea.goldFixed,
+            colorFactor: 0.3,
+            focusable: false,
+            onPressed: widget.closable ? _closeTooltip : null,
+            builder: (context, depressed, shadowColor) => DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(AppConfig.borderRadius),
+                // The paler fixed gold: the bright fill read as low contrast
+                // under its dark ink (Will, 2026-12-12).
+                color:
+                    widget.backgroundColor ??
+                    Theme.of(context).pangea.goldFixed,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 8,
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(right: 6.0),
+                      child: Icon(
+                        widget.icon ?? Icons.lightbulb,
+                        size: 20,
+                        color: Theme.of(context).pangea.onGoldFixed,
+                      ),
                     ),
-                  ),
-                  Flexible(
-                    child: Center(
-                      child: Semantics(
-                        container: true,
-                        child: widget.richText != null
-                            ? RichText(
-                                textScaler: MediaQuery.textScalerOf(context),
-                                text: TextSpan(
-                                  children: widget.richText,
+                    Flexible(
+                      child: Center(
+                        child: Semantics(
+                          container: true,
+                          child: widget.richText != null
+                              ? RichText(
+                                  textScaler: MediaQuery.textScalerOf(context),
+                                  text: TextSpan(
+                                    children: widget.richText,
+                                    style:
+                                        widget.textStyle ??
+                                        (FluffyThemes.isColumnMode(context)
+                                                ? Theme.of(
+                                                    context,
+                                                  ).textTheme.titleSmall
+                                                : Theme.of(
+                                                    context,
+                                                  ).textTheme.bodyMedium)
+                                            ?.copyWith(
+                                              color: Theme.of(
+                                                context,
+                                              ).pangea.onGoldFixed,
+                                            ),
+                                  ),
+                                  textAlign: TextAlign.center,
+                                )
+                              : Text(
+                                  widget.message,
                                   style:
                                       widget.textStyle ??
                                       (FluffyThemes.isColumnMode(context)
@@ -185,56 +218,38 @@ class InlineTooltipState extends State<InlineTooltip>
                                               context,
                                             ).pangea.onGoldFixed,
                                           ),
+                                  textAlign: TextAlign.center,
                                 ),
-                                textAlign: TextAlign.center,
-                              )
-                            : Text(
-                                widget.message,
-                                style:
-                                    widget.textStyle ??
-                                    (FluffyThemes.isColumnMode(context)
-                                            ? Theme.of(
-                                                context,
-                                              ).textTheme.titleSmall
-                                            : Theme.of(
-                                                context,
-                                              ).textTheme.bodyMedium)
-                                        ?.copyWith(
-                                          color: Theme.of(
-                                            context,
-                                          ).pangea.onGoldFixed,
-                                        ),
-                                textAlign: TextAlign.center,
-                              ),
-                      ),
-                    ),
-                  ),
-                  if (widget.closable) ...[
-                    const SizedBox(width: 4.0),
-                    IconButton(
-                      tooltip: L10n.of(context).closeHint,
-                      // Even padding, so the focus ring circles the X instead
-                      // of hugging it off-centre.
-                      padding: const EdgeInsets.all(2.0),
-                      constraints: const BoxConstraints(),
-                      // Material's focus wash all but vanishes on the gold fill
-                      // (#9278), so the X wears the shared ring in the fill's
-                      // own ink.
-                      style: ButtonStyle(
-                        side: FocusRingTapTarget.ringSideProperty(
-                          context,
-                          color: Theme.of(context).pangea.onGoldFixed,
                         ),
                       ),
-                      icon: Icon(
-                        Icons.close_outlined,
-                        size: 20,
-                        color: Theme.of(context).pangea.onGoldFixed,
-                      ),
-                      onPressed: _closeTooltip,
                     ),
+                    if (widget.closable) ...[
+                      const SizedBox(width: 4.0),
+                      IconButton(
+                        tooltip: L10n.of(context).closeHint,
+                        // Even padding, so the focus ring circles the X instead
+                        // of hugging it off-centre.
+                        padding: const EdgeInsets.all(2.0),
+                        constraints: const BoxConstraints(),
+                        // Material's focus wash all but vanishes on the gold fill
+                        // (#9278), so the X wears the shared ring in the fill's
+                        // own ink.
+                        style: ButtonStyle(
+                          side: FocusRingTapTarget.ringSideProperty(
+                            context,
+                            color: Theme.of(context).pangea.onGoldFixed,
+                          ),
+                        ),
+                        icon: Icon(
+                          Icons.close_outlined,
+                          size: 20,
+                          color: Theme.of(context).pangea.onGoldFixed,
+                        ),
+                        onPressed: _closeTooltip,
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ),

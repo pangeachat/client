@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-07 09:07:21.658751",
+    "@@last_modified": "2026-12-13 10:51:13.627855",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -2245,7 +2245,6 @@
     },
     "gallery": "Galerie",
     "files": "Dateien",
-    "restricted": "Beschränkt",
     "knockRestricted": "Anklopfen beschränkt",
     "searchIn": "In Chat \"{chat}\" suchen ...",
     "@searchIn": {
@@ -2732,7 +2731,6 @@
     "@knocking": {},
     "@gallery": {},
     "@files": {},
-    "@restricted": {},
     "@knockRestricted": {},
     "@searchMore": {},
     "@unread": {},
@@ -3416,17 +3414,8 @@
     "introductions": "Vorstellungen",
     "announcements": "Ankündigungen",
     "activities": "Aktivitäten",
-    "access": "Zugang",
-    "howSpaceCanBeFound": "Wie dieser Kurs gefunden werden kann",
     "private": "Privat",
-    "cannotBeFoundInSearch": "In der Suche nicht auffindbar",
     "public": "Öffentlich",
-    "visibleToCommunity": "Sichtbar für die breitere Pangea-Chat-Community über \"Einen Kurs finden\"",
-    "howSpaceCanBeJoined": "Wie dieser Kurs beigetreten werden kann",
-    "canBeFoundVia": "Kann gefunden werden über:",
-    "canBeFoundViaInvitation": "• Einladung",
-    "canBeFoundViaCodeOrLink": "• Code oder Link",
-    "canBeFoundViaKnock": "• Anfrage zum Beitritt und Admin-Genehmigung",
     "sendActivities": "Aktivitäten senden",
     "directMessage": "Direktnachricht",
     "newDirectMessage": "Neue Direktnachricht",
@@ -3478,7 +3467,6 @@
     "inviteDesc": "Per Benutzername, Code oder Link",
     "editCourseDesc": "Hier können Sie den Kurstitel, die Beschreibung usw. bearbeiten.",
     "permissionsDesc": "Berechtigungen festlegen, z. B. wer Einladungen senden, Nachrichten schicken, Chats erstellen kann usw.",
-    "accessDesc": "Sie können Ihren Kurs für die Welt öffnen! Oder machen Sie Ihren Kurs privat und sicher.",
     "deleteDesc": "Nur Administratoren können einen Kurs löschen. Dies ist eine zerstörerische Aktion, die alle Benutzer entfernt und alle ausgewählten Chats im Kurs löscht. Bitte vorsichtig vorgehen.",
     "whatNow": "Was jetzt?",
     "chooseNextActivity": "Wählen Sie Ihre nächste Aktivität!",
@@ -5741,47 +5729,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6017,10 +5969,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7803,11 +7751,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Standardmäßig sind Kurse öffentlich durchsuchbar und erfordern die Genehmigung eines Administrators, um beizutreten. Sie können diese Einstellungen jederzeit bearbeiten.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Welche Sprache lernst du?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8468,11 +8411,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Erlaube anderen, nach deinem Kurs zu suchen",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Verpasse keinen Chat!",
     "enableNotificationsDesc": "Erlaube Benachrichtigungen für Pangea Chat und bleibe mit deinen Sprachfreunden verbunden!",
     "enableNotifications": "Benachrichtigungen erlauben",
@@ -8565,7 +8503,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Wählen Sie Wörter aus, um mehr über sie zu erfahren",
     "requireAnalyticsAccessTitle": "Analytikzugang erforderlich, um beizutreten",
-    "requireAnalyticsAccessDesc": "Teilnehmer müssen den Zugriff auf ihre Lernanalysen gewähren, um an diesem Kurs teilzunehmen",
     "analyticsAccessNoticeTitle": "Analytikzugang erforderlich",
     "analyticsAccessNoticeDesc": "Durch die Teilnahme an diesem Kurs stimmen Sie zu, den Administratoren Zugriff auf Ihre Lernanalysen zu gewähren.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8573,10 +8510,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8809,28 +8742,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Aussprachewerkzeuge",
-    "audioTranscription": "KI-Audio-Transkription",
-    "visualLearnerSupport": "Unterstützung für visuelle Lernende",
-    "instantWritingTranslation": "Sofortige Schreibübersetzung",
     "personalizedPracticeExercises": "Personalisierte Übungsaufgaben",
     "vocabularyFlashcards": "Wortschatzkarten",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -9875,14 +9788,11 @@
     "readAloudHeardAll": "Alle Wörter gehört!",
     "readAloudNotHeard": "{count, plural, =1{1 Wort nicht gehört} other{{count} Wörter nicht gehört}}",
     "readAloudTriesLeft": "{count, plural, =1{1 Versuch übrig} other{{count} Versuche übrig}}",
-    "readAloudHeardTranscript": "Gehört: {transcript}",
     "readAloudTranscribeFailed": "Deine Aufnahme konnte nicht transkribiert werden. Überprüfe deine Verbindung und versuche es erneut.",
-    "readAloudMicUnavailable": "Es ist kein Mikrofon verfügbar, daher ist dieses Wort stattdessen eine Bedeutungsübung.",
     "readAloudExample": "Beispiel",
     "readAloudStartOver": "Von vorne beginnen",
     "readAloudStarting": "Mikrofon wird vorbereitet…",
     "readAloudListening": "Höre zu…",
-    "readAloudTake": "Versuch {number}",
     "videoWontPlayHere": "Dieses Video kann hier nicht abgespielt werden.",
     "watchOnYoutube": "Auf YouTube ansehen",
     "practiceStartWordCount": "{count, plural, =1{Wort zum Üben} other{Wörter zum Üben}}",
@@ -9956,17 +9866,6 @@
     "endActivityClaimFailed": "Wir konnten nicht übermitteln, dass du deine Ziele erreicht hast.",
     "emptyCoursePlan": "Dieser Kurs hat noch keine Aktivitäten",
     "practiceChooseAType": "Wähle eine Übungsart, um zu beginnen",
-    "protectedRefusedMessagesOutside": "Dein Lehrer hat Nachrichten außerhalb dieses Kurses deaktiviert.",
-    "protectedRefusedCallsOutside": "Dein Lehrer hat Anrufe außerhalb dieses Kurses deaktiviert.",
-    "protectedRefusedCoursesOutside": "Dein Lehrer hat das Beitreten zu anderen Kursen deaktiviert.",
-    "protectedRefusedMessages": "Dein Lehrer hat Nachrichten deaktiviert.",
-    "protectedRefusedCalls": "Dein Lehrer hat Anrufe deaktiviert.",
-    "protectedRefusedCourseChats": "Dein Lehrer hat Kurs-Chats und -Sitzungen deaktiviert.",
-    "courseChatsTurnedOff": "Dein Lehrer hat die Kurschats deaktiviert. Sie bleiben gesperrt, bis dein Lehrer sie wieder aktiviert oder du den Kurs abschließt.",
-    "protectedRefusedTheirMessages": "Der Lehrer dieser Person hat Nachrichten deaktiviert.",
-    "protectedRefusedTheirCalls": "Der Lehrer dieser Person hat Anrufe deaktiviert.",
-    "protectedRefusedTheirCourseChats": "Der Lehrer dieser Person hat Kurs-Chats und -Sitzungen deaktiviert.",
-    "protectedRefusedTheirCourses": "Der Lehrer dieser Person hat das Beitreten zu anderen Kursen deaktiviert.",
     "protectedUnavailable": "Dies ist im Moment nicht verfügbar, versuche es später noch einmal.",
     "protectedAskedToManage": "Dein Lehrer hat angefragt, dein Konto in {course} zu verwalten.",
     "protectedDeclineLeaves": "Wenn du ablehnst, verlässt du {course}.",
@@ -9986,5 +9885,121 @@
     "seatInviteAppleApprovalNote": "Wenn du deine E-Mail-Adresse bei Apple verbirgst, muss dein Lehrer sie genehmigen.",
     "seatInviteOtherEmailApprovalMessage": "Du nimmst trotzdem am Kurs teil, aber dein Lehrer muss diese Adresse genehmigen.",
     "seatInviteUseInvitedEmail": "{email} verwenden",
-    "seatInviteContinueAnyway": "Trotzdem fortfahren"
+    "seatInviteContinueAnyway": "Trotzdem fortfahren",
+    "protectedRefusedMessagesOutside": "Nachrichten außerhalb dieses Kurses sind deaktiviert.",
+    "protectedRefusedCallsOutside": "Anrufe außerhalb dieses Kurses sind deaktiviert.",
+    "protectedRefusedCoursesOutside": "Der Beitritt zu anderen Kursen ist deaktiviert.",
+    "protectedRefusedMessages": "Nachrichten sind deaktiviert.",
+    "protectedRefusedCalls": "Anrufe sind deaktiviert.",
+    "protectedRefusedCourseChats": "Kurs-Chats und -Sitzungen sind deaktiviert.",
+    "courseChatsTurnedOff": "Kurs-Chats sind deaktiviert. Sie sind gesperrt, bis sie wieder aktiviert werden oder du den Kurs abschließt.",
+    "protectedRefusedTheirMessages": "Nachrichten sind für diese Person deaktiviert.",
+    "protectedRefusedTheirCalls": "Anrufe sind für diese Person deaktiviert.",
+    "protectedRefusedTheirCourseChats": "Kurs-Chats und -Sitzungen sind für diese Person deaktiviert.",
+    "protectedRefusedTheirCourses": "Der Beitritt zu anderen Kursen ist für diese Person deaktiviert.",
+    "callTranscriptReasonNotCarrier": "Der Anruf von {name} wurde auf einem anderen Gerät aufgezeichnet, nicht auf diesem, daher wurde von diesem Gerät kein Transkript erstellt.",
+    "callTranscriptReasonTapFailed": "Das Gerät von {name} konnte während dieses Anrufs den eigenen Ton nicht aufzeichnen, daher wurde nichts von dem, was gesagt wurde, transkribiert.",
+    "callTranscriptReasonTapFailedPartial": "Das Gerät von {name} hat die eigene Tonaufnahme während des Anrufs teilweise unterbrochen, daher fehlt der Rest dessen, was gesagt wurde.",
+    "callTranscriptReasonRecoveredPartial": "Die App auf dem Gerät von {name} wurde während des Anrufs geschlossen. Nur das, was vor dem Schließen gespeichert wurde, ist hier verfügbar.",
+    "playLevelTitle": "Wie möchtest du spielen?",
+    "playLevelEasy": "Einfach",
+    "playLevelMedium": "Mittel",
+    "playLevelHard": "Schwer",
+    "activityCallFull": "Diese Aktivität ist bereits voll, daher wurde der Anruf abgelehnt.",
+    "activityCallJoinFailed": "Die Aktivität für diesen Anruf konnte nicht geöffnet werden, daher wurde der Anruf abgelehnt.",
+    "activityCallIncoming": "Aktivität: {title}",
+    "activityCallRecordingNotice": "Dieser Anruf wird transkribiert und in der Aktivität gespeichert. Jeder in der Aktivität, einschließlich der Lehrer, kann ihn lesen und anhören.",
+    "activityCallSaving": "Dein Anruf wird gespeichert und deine Ziele werden überprüft",
+    "activityCallStillSaving": "Dein Anruf wird noch gespeichert. Du kannst gehen; er wird von selbst abgeschlossen.",
+    "activityCallPartner": "Anruf",
+    "activityCallAgain": "Nochmal anrufen",
+    "activityCallAFriend": "Einen Freund anrufen",
+    "activityCallImDone": "Ich bin fertig",
+    "activityCallPangeaBot": "Pangea Bot anrufen",
+    "botCallSayHello": "Sag Hallo, um zu beginnen",
+    "botCallShowCaptions": "Untertitel",
+    "botCallHideCaptions": "Untertitel ausblenden",
+    "botCallRepeat": "Das nochmal sagen",
+    "botCallRepeatTooltip": "Pangea Bot sagt seine letzte Zeile noch einmal, langsamer",
+    "botCallHint": "Tipp",
+    "botCallHintTooltip": "Zeige einen Satz, den du als Nächstes sagen könntest",
+    "botCallHintHeading": "Du könntest sagen",
+    "activityCallCoursemates": "Kurskollegen",
+    "callTimeLeft": "Noch {time}",
+    "botCallDailyCap": "Du hast heute deine 3 Bot-Anrufe verbraucht. Versuche es morgen noch einmal oder rufe einen Freund an.",
+    "botCallNotThisActivity": "Diese Aktivität kann nicht mit dem Bot gespielt werden.",
+    "botCallUnavailable": "Der Bot kann im Moment keine Anrufe entgegennehmen. Versuche es bald noch einmal.",
+    "activityCallNotScoredTitle": "Deine Sprache wird nicht bewertet",
+    "activityCallNotScoredMessage": "Die Bewertung deiner Sprache in einem Anruf erfordert Pro. Du kannst trotzdem anrufen und spielen.",
+    "activityCallAnyway": "Trotzdem anrufen",
+    "activityCallNotReachable": "Sie können noch nicht angerufen werden. Versuche es erneut, sobald sie die App geöffnet haben.",
+    "activityCallNoFriends": "Noch keine Kontakte zum Anrufen. Beginne zuerst ein Gespräch mit jemandem.",
+    "playLevelEasyDescription": "Text- und Sprachnachrichten mit Übersetzungs-, Grammatik- und Wort-Hilfe.",
+    "playLevelMediumDescription": "Text- und Sprachnachrichten nur mit Wort-Hilfe.",
+    "playLevelHardDescription": "Sprachanrufe in Echtzeit.",
+    "tutorialSequenceTitlePlayLevels": "Wähle ein Level",
+    "tutorialPlayLevels": "Verdiene mehr XP in höheren Schwierigkeitsgraden.",
+    "proFeatureListening": "Hörverständnisübungen und Aussprachehilfen",
+    "proFeatureSpeaking": "Authentische Sprechübungen",
+    "proFeatureVoiceCalls": "KI-Sprachanrufe in Echtzeit",
+    "proFeatureTranslationGrammar": "Interaktive Übersetzungs- und Grammatik-Hilfe",
+    "leaveThisActivity": "Diese Aktivität verlassen?",
+    "subscriptionFreeUntilNoCard": "Kostenlos bis {date}. Keine Karte hinterlegt, daher endet Ihr Abo dann.",
+    "subscriptionNoCardEndsOn": "Keine Karte hinterlegt, daher endet Ihr Abo am {date}.",
+    "subscriptionFullPriceFrom": "Voller Preis ({price}) ab {date}",
+    "subscriptionFullPriceFromDate": "Voller Preis ab {date}",
+    "addACard": "Karte hinzufügen",
+    "fullPriceStruck": "Voller Preis {price}",
+    "goals": "Ziele",
+    "activityQuestions": "Fragen",
+    "goalXpEach": "+{xp} EP pro",
+    "jumpToActivityMedia": "Zum Foto oder Video springen",
+    "allGoalsCompletedHint": "Alle Ziele erreicht. Klicken Sie hier, wenn Sie mit dem Chatten fertig sind.",
+    "allGoalsCompletedHintTouch": "Alle Ziele erreicht. Tippen Sie hier, wenn Sie mit dem Chatten fertig sind.",
+    "allQuestionsAnsweredHint": "Alle Fragen beantwortet. Klicken Sie hier, wenn Sie mit dem Chatten fertig sind.",
+    "allQuestionsAnsweredHintTouch": "Alle Fragen beantwortet. Tippen Sie hier, wenn Sie mit dem Chatten fertig sind.",
+    "protectedRefusedMediaOutside": "Bilder und Videos außerhalb dieses Kurses sind deaktiviert.",
+    "protectedRefusedMedia": "Bilder und Videos sind deaktiviert.",
+    "coursePlanNotChanged": "Der Kursplan wurde nicht geändert. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "courseCanDoListNotSaved": "Ihr Kurs wurde erstellt, aber Ihre {canDo}-Liste wurde nicht gespeichert. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "coursePlanSavedCanDoListNotSaved": "Der Kursplan wurde gespeichert, aber die Liste „{canDo}“ nicht. Überprüfe deine Verbindung und versuche es erneut.",
+    "protectedRefusedSetBy": "{refusal} Festgelegt von {teacher}.",
+    "whoCanJoin": "Wer kann beitreten?",
+    "approvalRequired": "Genehmigung erforderlich",
+    "courseAccessCodeNote": "Schüler mit deinem Kurscode oder einer Einladung können sofort beitreten, egal was du wählst.",
+    "requireAnalyticsAccessSummary": "Schüler teilen ihren Lernfortschritt mit dir, wenn sie beitreten.",
+    "courseAccessProtected": "Geschützt",
+    "courseKindPublicDesc": "Für globale Lerngemeinschaften.\nIn der Kurssuche aufgeführt. Jeder kann beitreten.",
+    "courseKindApprovalRequiredDesc": "Für Online-Schulen mit eingeschränkter Anmeldung.\nIn der Kurssuche aufgeführt. Sie genehmigen, wer beitritt.",
+    "courseKindPrivateDesc": "Für Institutionen ohne offene Anmeldung.\nNicht in der Kurssuche aufgeführt. Sie kontrollieren, wer beitritt.",
+    "courseKindProtectedDesc": "Für Institutionen mit Minderjährigen.\nNicht in der Kurssuche aufgeführt. Sie kontrollieren, wer beitritt. Studentenkonten werden von diesem Kurs verwaltet.",
+    "courseKindProtectedHow": "Nur ein verifizierter Pädagoge kann einen Kurs als „Geschützt“ kennzeichnen, über das Pädagogen-Dashboard.",
+    "courseKindProtectedLocked": "Dieser Kurs ist „Geschützt“. Seine Art kann nur über das Pädagogen-Dashboard geändert werden.",
+    "signedInAs": "Angemeldet als {account}",
+    "notYou": "Nicht Sie?",
+    "userRole": "Rolle",
+    "showEmojis": "Emojis anzeigen",
+    "showTranscriptions": "Transkriptionen anzeigen",
+    "readAloudMicUnavailableTitle": "Kein Mikrofon verfügbar",
+    "readAloudMicUnavailableBody": "Sprechübungen erfordern ein Mikrofon. Für den Rest dieser Sitzung werden Wörter, die du vorlesen würdest, stattdessen zu Bedeutungsübungen.",
+    "practiceSkillPausedToday": "Du hast diese Wörter heute so geübt. Versuche es morgen noch einmal.",
+    "practiceSkillNeedsConnection": "Benötigt eine Internetverbindung.",
+    "practiceSkillMeaningOnly": "Diese Übung behandelt nur Bedeutungen.",
+    "playLevelEasyTileLine": "Volle Hilfe",
+    "playLevelMediumTileLine": "Worthilfe",
+    "playLevelHardTileLine": "Sprachanruf",
+    "moderationRefusedName": "Ein automatischer Filter erlaubt diesen Namen nicht. Bitte wähle einen anderen Namen. Wenn du denkst, dass dies ein Fehler ist, informiere deinen Lehrer.",
+    "moderationRefusedUsername": "Ein automatischer Filter erlaubt diesen Benutzernamen nicht. Bitte wähle einen anderen Benutzernamen. Wenn du denkst, dass dies ein Fehler ist, informiere deinen Lehrer.",
+    "accountPausedByCourse": "{course} hat dein Konto pausiert. Um danach zu fragen, schreibe den Administratoren des Kurses eine Nachricht.",
+    "accountPausedByYourCourse": "Dein Kurs hat dein Konto pausiert. Um danach zu fragen, schreibe den Administratoren deines Kurses eine Nachricht.",
+    "accountPausedByPangea": "Pangea hat dein Konto pausiert. Um danach zu fragen, schreibe dem Pangea-Support eine Nachricht.",
+    "accountPausedSendRetry": "Senden fehlgeschlagen. Versuche es in einem Moment erneut.",
+    "translationOffInMedium": "Übersetzung ist in {level} deaktiviert.",
+    "writingHelpOffInMedium": "Schreibhilfe ist in {level} deaktiviert.",
+    "freeProCodeOffer": "{months, plural, =1{Dieser Code gibt dir 1 Monat Pro gratis.} other{Dieser Code gibt dir {months} Monate Pro gratis.}}",
+    "claimFreePro": "Gratis Pro einlösen",
+    "claimFreeProOnWeb": "Im Web einlösen",
+    "freeProClaimed": "Du hast Pro bis zum {date}.",
+    "alreadyHaveProUntil": "Du hast bereits Pro bis zum {date}. Dieser Code ist noch unbenutzt, du kannst ihn also weitergeben.",
+    "alreadyHavePro": "Du hast bereits Pro. Dieser Code ist noch unbenutzt, du kannst ihn also weitergeben."
 }

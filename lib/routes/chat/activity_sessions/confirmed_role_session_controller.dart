@@ -195,9 +195,6 @@ class ConfirmedRoleSessionController extends State<ConfirmedRoleSession>
   }
 
   @override
-  bool get goalsStartCollapsed => true;
-
-  @override
   List<ActivityRoleGoal>? get selectedRoleGoals {
     final roleId = widget.room.ownRoleState?.id;
     if (roleId == null) return null;

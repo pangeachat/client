@@ -20,9 +20,13 @@ import 'package:url_launcher/url_launcher_string.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/activity_sessions/activity_auto_save_service.dart';
+import 'package:fluffychat/features/activity_sessions/activity_call_finisher.dart';
+import 'package:fluffychat/features/activity_sessions/activity_call_seats.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_state_repair.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/activity_sessions/play_with_bot_intent.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
+import 'package:fluffychat/features/bot_call/bot_call_session.dart';
 import 'package:fluffychat/features/connection_status/connection_status_controller.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_buffer.dart';
 import 'package:fluffychat/features/dosage/dosage_engagement_tracker.dart';
@@ -45,6 +49,7 @@ import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/p_vguard.dart';
 import 'package:fluffychat/pangea/common/utils/suspension_gate.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_provider.dart';
+import 'package:fluffychat/routes/chat/calls/active_call.dart' show CallStage;
 import 'package:fluffychat/routes/chat/calls/call_audio_pending_store.dart';
 import 'package:fluffychat/routes/chat/calls/call_notification.dart';
 import 'package:fluffychat/routes/chat/calls/call_record.dart';
@@ -53,6 +58,7 @@ import 'package:fluffychat/routes/chat/calls/call_service.dart';
 import 'package:fluffychat/routes/chat/calls/call_session.dart' as call_ui;
 import 'package:fluffychat/routes/chat/calls/ios_call_screen.dart';
 import 'package:fluffychat/routes/chat/calls/recording_transcription.dart';
+import 'package:fluffychat/routes/chat/calls/transcript_repo.dart';
 import 'package:fluffychat/routes/chat/calls/whole_call_transcriber.dart';
 import 'package:fluffychat/routes/chat/events/utils/pending_reports.dart';
 import 'package:fluffychat/utils/client_manager.dart';
@@ -144,6 +150,8 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
 
   final Map<String, AnalyticsDataService> _analyticsServices = {};
   final Map<String, ActivityAutoSaveService> _activityAutoSaveServices = {};
+  final Map<String, ActivityCallFinisher> _activityCallFinishers = {};
+  final Map<String, HardSessionDmAutoAccept> _hardSessionDmAutoAccepts = {};
   final Map<String, ActivityRolesStateRepair> _activityRolesStateRepairs = {};
   final Map<String, PendingReportReplay> _pendingReportReplays = {};
   final Map<String, CallService> _callServices = {};
@@ -284,13 +292,29 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
 
   void _fillPeerHalves(Room room, String callKey) {
     if (!Environment.callRecordingTranscript) return;
-    unawaited(
-      WholeCallTranscriber.forCall(
+    Future<void> fill() async {
+      // The transcriber gates on this too; checked first here so a learner it
+      // would not run for costs no lookup.
+      if (!_isSubscribed()) return;
+      // Only the room and the key are known here, so whether the call was
+      // played as an activity is read off its ring: such a call is held to
+      // the L2, as its own halves were.
+      final activity = await callPlayedAsActivity(
+        fetch: relationsFetcherFor(room.client),
+        roomId: room.id,
+        callKey: callKey,
+      );
+      await WholeCallTranscriber.forCall(
         room: room,
         transcribe: callAudioTranscriberFor(room.client),
         isSubscribed: _isSubscribed,
         peerLanguages: _peerCallLanguages,
-      ).transcribeAtCallEnd(callKey).catchError((Object e, StackTrace s) {
+        allowSpeakerL1: !activity,
+      ).transcribeAtCallEnd(callKey);
+    }
+
+    unawaited(
+      fill().catchError((Object e, StackTrace s) {
         Logs().w('Could not fill in a call transcript', e, s);
       }),
     );
@@ -393,7 +417,17 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
     /// another account, so there is no chat pane it could be shown in. See
     /// [call_ui.CallSession.fullscreen].
     bool fullscreen = false,
+
+    /// The activity session this call is played for, or null for an ordinary
+    /// call. Tags the ring and the call card, and has the activity's finisher
+    /// follow the call (activities-by-call plan, section 6).
+    String? activityRoomId,
   }) {
+    // #Pangea
+    // A live call with Pangea Bot is the one call: nothing places or answers
+    // another into it, as with a friend call elsewhere.
+    BotCallSession.refuseWhileLive();
+    // Pangea#
     final existing = activeCall.value;
     if (existing != null) {
       if (existing.isFailed) {
@@ -460,6 +494,7 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
       // that becomes fullscreen after it would show one frame of the
       // control-less mini tile first.
       fullscreen: fullscreen,
+      activityRoomId: activityRoomId,
       // The two strings Android renders for the ongoing call. They can only
       // come from here: the plugin has no translations, and the session has
       // no context.
@@ -508,6 +543,37 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
         session.dispose();
       },
     );
+    final session = activeCall.value;
+    if (activityRoomId != null && session != null) {
+      final finisher = ActivityCallFinisher.forClient(room.client);
+      if (finisher == null) {
+        ErrorHandler.logError(
+          e: StateError('No activity call finisher for a tagged call'),
+          data: {},
+        );
+      } else {
+        unawaited(
+          finisher.watchCall(
+            sessionRoomId: activityRoomId,
+            dmRoomId: room.id,
+            state: () => ActivityCallState(
+              callKey: session.callKey,
+              answered: session.hadPeer,
+              over:
+                  session.isOver ||
+                  session.stage == CallStage.ended ||
+                  session.stage == CallStage.failed ||
+                  session.stage == CallStage.declined,
+              finishReason: session.finishReason,
+            ),
+            listen: (onChange) {
+              session.addListener(onChange);
+              return () => session.removeListener(onChange);
+            },
+          ),
+        );
+      }
+    }
   }
   // Pangea#
 
@@ -523,6 +589,13 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
   /// moment someone tapped answer -- and answering did nothing at all. The SFU
   /// is the rendezvous point: join it, and let presence decide from there
   /// whether anyone is actually on the other end.
+  ///
+  /// A ring for an activity session played by call takes a seat in it first
+  /// and opens the activity, not the DM ([answerActivityRing]). That answer
+  /// is asynchronous: it is held in [activityAnswers] under the ring's event
+  /// id until it settles, and asks [activityAnswerWanted] for that id, when
+  /// set, whether it is still wanted once the seat is taken. An ordinary ring
+  /// is answered before this returns, exactly as before.
   void answerRing(IncomingCallNotification ring) {
     final room = ring.event.room;
     // The account this ring reached must still be signed in. Between the
@@ -532,6 +605,129 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
       Logs().w('Cannot answer: that account is no longer signed in');
       return;
     }
+    // #Pangea
+    final activityRoomId = ring.activityRoomId;
+    if (activityRoomId != null) {
+      final id = ring.event.eventId;
+      // One answer per ring: a second tap while the seat is being taken
+      // waits on the first rather than racing it for the seat.
+      if (activityAnswers.containsKey(id)) return;
+      final answering = _answerActivityRing(
+        ring,
+        activityRoomId,
+        stillWanted: activityAnswerWanted.remove(id),
+      );
+      activityAnswers[id] = answering;
+      unawaited(
+        answering.whenComplete(() {
+          if (identical(activityAnswers[id], answering)) {
+            activityAnswers.remove(id);
+          }
+        }),
+      );
+      return;
+    }
+    _answerOrdinaryRing(ring);
+  }
+
+  /// Activity answers still settling, by ring event id (see [answerRing]).
+  final Map<String, Future<void>> activityAnswers = {};
+
+  /// Whether an activity answer is still wanted once its seat is taken, by
+  /// ring event id, set by the caller of [answerRing] before it calls.
+  final Map<String, bool Function()> activityAnswerWanted = {};
+
+  /// [answerRing] for a ring that names an activity session.
+  Future<void> _answerActivityRing(
+    IncomingCallNotification ring,
+    String activityRoomId, {
+    bool Function()? stillWanted,
+  }) {
+    final room = ring.event.room;
+    final client = room.client;
+    void tell(String Function(L10n l10n) text) {
+      final context =
+          FluffyChatApp.router.routerDelegate.navigatorKey.currentContext ??
+          this.context;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBarAnnounced(SnackBar(content: Text(text(L10n.of(context)))));
+    }
+
+    return answerActivityRing(
+      // The same rule [startCall] applies: one call at a time, so a live call
+      // elsewhere turns this one down as busy, before any seat is taken.
+      busy: () {
+        if (BotCallSession.active.value != null) return true;
+        final live = activeCall.value;
+        return live != null &&
+            !live.isFailed &&
+            !live.isOver &&
+            (live.room.client != client || live.room.id != room.id);
+      },
+      turnDownBusy: () => callServiceForClient(client).decline(
+        room,
+        notificationEventId: ring.event.eventId,
+        reason: CallService.declineBusy,
+      ),
+      takeSeat: (wanted) =>
+          takeActivitySeat(client, activityRoomId, stillWanted: wanted),
+      // The account must still be signed in once the seat is settled, and the
+      // learner must not have ended the system call screen meanwhile.
+      stillWanted: () =>
+          widget.clients.contains(client) &&
+          !isSigningOut(client) &&
+          (stillWanted?.call() ?? true),
+      answer: () {
+        try {
+          startCall(
+            room,
+            video: ring.isVideo,
+            notificationEventId: ring.event.eventId,
+            callerMembershipEventId: ring.membershipEventId,
+            answeredRingLifetime: ring.lifetime,
+            // Inside the activity's screen, which is where the learner is
+            // taken. A call on another account has no screen of its own to
+            // be shown in, so it covers the app, as an ordinary one does.
+            fullscreen: !identical(client, this.client),
+            activityRoomId: activityRoomId,
+          );
+          return true;
+        } on AlreadyInACall {
+          Logs().w('Answering while already on a call elsewhere');
+          unawaited(
+            callServiceForClient(client).decline(
+              room,
+              notificationEventId: ring.event.eventId,
+              reason: CallService.declineBusy,
+            ),
+          );
+          return false;
+        }
+      },
+      openSession: () {
+        // A learner without Pro is told their speech will not be scored
+        // (owner decision D5); the call goes on.
+        if (!_isSubscribed()) tell((l10n) => l10n.activityCallNotScoredTitle);
+        // Only on the active account, as an ordinary answer goes to its DM.
+        if (!identical(client, this.client)) return;
+        final router = FluffyChatApp.router;
+        final uri = router.routeInformationProvider.value.uri;
+        router.go(WorkspaceNav.openRoomById(uri, activityRoomId));
+      },
+      turnDown: () => callServiceForClient(
+        client,
+      ).decline(room, notificationEventId: ring.event.eventId),
+      tellFull: () => tell((l10n) => l10n.activityCallFull),
+      tellFailed: () => tell((l10n) => l10n.activityCallJoinFailed),
+    );
+  }
+
+  /// [answerRing] for an ordinary ring: unchanged from before activities
+  /// could be played by call.
+  void _answerOrdinaryRing(IncomingCallNotification ring) {
+    final room = ring.event.room;
+    // Pangea#
     // A call for ANOTHER account has no chat pane it could be shown in:
     // `ChatPage` resolves its room through the ACTIVE client, so navigating
     // there would land on RoomUnavailablePanel with a connected call playing
@@ -1227,6 +1423,7 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
           // notification extension must not keep a signed-out session's token.
           unawaited(NseSession.clear());
           PlayWithBotIntent.clear();
+          PlayLevelIntent.clear();
           _accountsChanged();
           // Pangea#
         }
@@ -1257,19 +1454,18 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
           if (identical(backgroundPush?.client, c)) {
             unawaited(backgroundPush?.setupPush());
           }
-          final finished =
-              await pangeaController.userController.finishedOnboarding;
+          final entersApp = await PAuthGaurd.entersApp(client);
           // Not unconditionally the world map. This state also means "the
           // session finished restoring", which on a cold start lands AFTER the
           // app has resolved the URL the user opened — and going to the map
           // then throws that URL away. See [PAuthGaurd.loggedInLanding].
           final current =
               FluffyChatApp.router.routeInformationProvider.value.uri;
-          if (!finished) await PAuthGaurd.preserveDestination(current);
+          if (!entersApp) await PAuthGaurd.preserveDestination(current);
           if (!mounted) return;
           final landing = PAuthGaurd.loggedInLanding(
             current: FluffyChatApp.router.routeInformationProvider.value.uri,
-            finishedOnboarding: finished,
+            entersApp: entersApp,
           );
           if (landing != null) FluffyChatApp.router.go(landing);
         } else {
@@ -1300,6 +1496,17 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
     }
     _activityRolesStateRepairs[name] ??= ActivityRolesStateRepair(client: c)
       ..start();
+    _activityCallFinishers[name] ??= ActivityCallFinisher(
+      client: c,
+      // Bound to this account's analytics now, so a bot call turn is never
+      // credited to whichever account is active when it lands.
+      credit: ActivityCallFinisher.creditTo(_analyticsServices[name]!),
+      // After an activity call, its credit reaches the teacher now.
+      uploadAnalytics: () async => analyticsServiceFor(
+        name,
+      )?.updateService.sendLocalAnalyticsToAnalyticsRoom(),
+    )..start();
+    _hardSessionDmAutoAccepts[name] ??= HardSessionDmAutoAccept(c)..start();
     // Reports the app was killed before the module confirmed, resent with
     // their original report ids.
     _pendingReportReplays[name] ??= PendingReportReplay(client: c)..start();
@@ -1374,12 +1581,19 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
       // one this teardown actually disposed and not whatever occupies the key
       // by the time it finishes.
       final disposingCall = _callServices[clientName];
+      // The departing account's call finisher OBJECT, which every account
+      // has (a bot call's owner, whether or not a friend call ever made a
+      // call service), read before anything is torn down: a successor
+      // reusing the name must never lose its own bot call.
+      final departingFinisher = _activityCallFinishers[clientName];
       final disposingAnalytics = _analyticsServices[clientName];
       // Pangea#
       try {
         _activityAutoSaveServices[clientName]?.dispose();
         _activityRolesStateRepairs[clientName]?.dispose();
         _pendingReportReplays[clientName]?.dispose();
+        _activityCallFinishers[clientName]?.dispose();
+        _hardSessionDmAutoAccepts[clientName]?.dispose();
         // The CALL first, and not just the service. Disposing the service
         // retracts this account's MatrixRTC membership, which is bookkeeping;
         // the LiveKit connection, the microphone, the recorder and Android's
@@ -1395,12 +1609,18 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
           activeCall.value = null;
           live.dispose();
         }
+        // And a call with Pangea Bot on this account, the same way.
+        if (departingFinisher != null) {
+          unawaited(BotCallSession.endForTeardown(finisher: departingFinisher));
+        }
         await disposingCall?.dispose();
         await disposingAnalytics?.dispose();
       } finally {
         _activityAutoSaveServices.remove(clientName);
         _activityRolesStateRepairs.remove(clientName);
         _pendingReportReplays.remove(clientName);
+        _activityCallFinishers.remove(clientName);
+        _hardSessionDmAutoAccepts.remove(clientName);
         // #Pangea
         // Only if it is still the service this teardown disposed. Disposal
         // awaits network work, and a new account can claim the same name in
@@ -1529,6 +1749,11 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
       for (final service in _callServices.values) {
         unawaited(service.flushPendingCallTranscripts());
       }
+      // A call copy or finish request for an activity played by call that
+      // could not be made before is tried again.
+      for (final finisher in _activityCallFinishers.values) {
+        unawaited(finisher.run());
+      }
     }
   }
 
@@ -1547,6 +1772,7 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
     // session hangs up (idempotent) and still writes the record.
     activeCall.value?.dispose();
     activeCall.value = null;
+    unawaited(BotCallSession.endForTeardown());
     // Pangea#
 
     onRoomKeyRequestSub.values.map((s) => s.cancel());

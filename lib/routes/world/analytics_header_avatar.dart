@@ -112,8 +112,8 @@ class AnalyticsHeaderAvatarInternal extends StatelessWidget {
             excludeFromSemantics: true,
             // Level + XP ring re-read on every construct-stream tick, the
             // same way the full bar and the web cluster do — subscribed
-            // during build, per analytics-system.instructions.md "Key
-            // Contracts". Without this the badge froze at the level it
+            // during build, per the AnalyticsUpdateDispatcher class
+            // comment. Without this the badge froze at the level it
             // mounted with while the chip celebrated a later one (#8437).
             child: StreamBuilder(
               stream: viewModel.constructUpdateStream,

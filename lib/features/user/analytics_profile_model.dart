@@ -89,7 +89,7 @@ class AnalyticsProfileModel {
         final variantOffset = v[AnalyticsConstants.xpOffset];
         if (variantLevel is int && variantLevel > level) level = variantLevel;
         // Largest, not sum. The offset exists so a level never visibly drops
-        // (analytics-system.instructions.md, "Level Protection"); the largest
+        // (analytics-system.instructions.md, "Growth and levels"); the largest
         // any variant recorded is the highest level this learner was ever
         // protected at, which is the guarantee being preserved. Summing would
         // publish a level higher than any they actually saw.

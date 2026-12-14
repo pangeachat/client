@@ -14,6 +14,7 @@ import 'package:fluffychat/features/activity_sessions/activity_session_constants
 import 'package:fluffychat/features/activity_sessions/activity_summary_analytics_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
@@ -112,6 +113,10 @@ class RoomSummaryResponse {
   /// v3 rooms, whose plan body is not embedded and leaves [activityPlan] null;
   /// coursemate-session discovery on the world map keys off it.
   final String? activityId;
+
+  /// How the session is played, read from the `play_level` key the room
+  /// preview projects beside the plan's other keys. Absent reads as easy.
+  final PlayLevel playLevel;
   final ActivityPlanModel? activityPlan;
   final ActivityRolesModel? activityRoles;
   final ActivitySummaryModel? activitySummary;
@@ -135,6 +140,7 @@ class RoomSummaryResponse {
   RoomSummaryResponse({
     required this.membershipSummary,
     this.activityId,
+    this.playLevel = PlayLevel.easy,
     this.activityPlan,
     this.activityRoles,
     this.activitySummary,
@@ -404,6 +410,11 @@ class RoomSummaryResponse {
       activityId: planEntry is Map<String, dynamic>
           ? planEntry[ActivitySessionConstants.activityId] as String?
           : null,
+      playLevel: PlayLevel.fromValue(
+        planEntry is Map<String, dynamic>
+            ? planEntry[ActivitySessionConstants.playLevel]
+            : null,
+      ),
       activityPlan: plan,
       activityRoles: roles,
       activitySummary: summary,
@@ -422,6 +433,7 @@ class RoomSummaryResponse {
 
   Map<String, dynamic> toJson() {
     return {
+      'playLevel': playLevel.value,
       'activityPlan': activityPlan?.toJson(),
       'activityRoles': activityRoles?.toJson(),
       'activitySummary': activitySummary?.toJson(),

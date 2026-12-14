@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-07 09:07:20.900872",
+    "@@last_modified": "2026-12-13 10:51:13.771293",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -2370,8 +2370,6 @@
     "@knock": {},
     "knocking": "S'està picant",
     "@knocking": {},
-    "restricted": "Restringit",
-    "@restricted": {},
     "knockRestricted": "No es pot picar a la porta",
     "@knockRestricted": {},
     "goToSpace": "Ves a l'espai {space}",
@@ -3278,17 +3276,8 @@
     "introductions": "Presentacions",
     "announcements": "Anuncis",
     "activities": "Activitats",
-    "access": "Accés",
-    "howSpaceCanBeFound": "Com es pot trobar aquest curs",
     "private": "Privat",
-    "cannotBeFoundInSearch": "No es pot trobar a la cerca",
     "public": "Públic",
-    "visibleToCommunity": "Visible per a la comunitat més àmplia de Pangea Chat a través de \"Troba un curs\"",
-    "howSpaceCanBeJoined": "Com es pot unir a aquest curs",
-    "canBeFoundVia": "Es pot trobar a través de:",
-    "canBeFoundViaInvitation": "• invitació",
-    "canBeFoundViaCodeOrLink": "• codi o enllaç",
-    "canBeFoundViaKnock": "• sol·licitud d'entrada i aprovació de l'administrador",
     "sendActivities": "Envia activitats",
     "directMessage": "Missatge directe",
     "newDirectMessage": "Nou missatge directe",
@@ -3340,7 +3329,6 @@
     "inviteDesc": "Per nom d'usuari, per codi o enllaç",
     "editCourseDesc": "Aquí pots editar el títol del curs, la descripció, etc.",
     "permissionsDesc": "Estableix permisos com qui pot convidar usuaris, enviar missatges, crear xats, etc.",
-    "accessDesc": "Pots fer que el teu curs sigui obert al món! O bé, fer que el teu curs sigui privat i segur.",
     "deleteDesc": "Només els administradors poden eliminar un curs. Aquesta és una acció destructiva que elimina tots els usuaris i elimina tots els xats seleccionats dins del curs. Procedeix amb precaució.",
     "whatNow": "I ara què?",
     "chooseNextActivity": "Tria la teva propera activitat!",
@@ -5667,47 +5655,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -5943,10 +5895,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7729,11 +7677,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Per defecte, els cursos són cercables públicament i requereixen l'aprovació de l'administrador per unir-se. Podeu editar aquestes configuracions en qualsevol moment.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Quina llengua estàs aprenent?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8608,11 +8551,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Permetre que altres busquin el teu curs",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "No et perdis cap xat!",
     "enableNotificationsDesc": "Permet notificacions per a Pangea Chat i mantingues't connectat amb els teus companys d'idioma!",
     "enableNotifications": "Permet notificacions",
@@ -8705,7 +8643,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Selecciona paraules per aprendre'n més",
     "requireAnalyticsAccessTitle": "Requereix accés a l'analítica per unir-se",
-    "requireAnalyticsAccessDesc": "Els participants han de concedir accés a les seves analítiques d'aprenentatge per unir-se a aquest curs",
     "analyticsAccessNoticeTitle": "Accés a l'analítica requerit",
     "analyticsAccessNoticeDesc": "En unir-te a aquest curs, acceptes concedir als administradors accés a les teves analítiques d'aprenentatge.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8713,10 +8650,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8949,28 +8882,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Eines de pronunciació",
-    "audioTranscription": "Transcripció d'àudio AI",
-    "visualLearnerSupport": "Suport per a aprenents visuals",
-    "instantWritingTranslation": "Traducció instantània de textos",
     "personalizedPracticeExercises": "Exercicis de pràctica personalitzats",
     "vocabularyFlashcards": "Targetes de vocabulari",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10015,14 +9928,11 @@
     "readAloudHeardAll": "Totes les paraules escoltades!",
     "readAloudNotHeard": "{count, plural, =1{1 paraula no escoltada} other{{count} paraules no escoltades}}",
     "readAloudTriesLeft": "{count, plural, =1{1 intent restant} other{{count} intents restants}}",
-    "readAloudHeardTranscript": "Escoltat: {transcript}",
     "readAloudTranscribeFailed": "No s'ha pogut transcriure la teva gravació. Comprova la teva connexió i torna-ho a provar.",
-    "readAloudMicUnavailable": "No hi ha cap micròfon disponible, així que aquesta paraula és un exercici de significat en el seu lloc.",
     "readAloudExample": "Exemple",
     "readAloudStartOver": "Tornar a començar",
     "readAloudStarting": "Preparant el micròfon…",
     "readAloudListening": "Escolto…",
-    "readAloudTake": "Presa {number}",
     "videoWontPlayHere": "Aquest vídeo no es pot reproduir aquí.",
     "watchOnYoutube": "Mira'l a YouTube",
     "practiceStartWordCount": "{count, plural, =1{paraula per practicar} other{paraules per practicar}}",
@@ -10096,17 +10006,6 @@
     "endActivityClaimFailed": "No hem pogut enviar que has acabat els teus objectius.",
     "emptyCoursePlan": "Aquest curs encara no té activitats",
     "practiceChooseAType": "Tria un tipus de pràctica per començar",
-    "protectedRefusedMessagesOutside": "El teu professor ha desactivat els missatges fora d'aquest curs.",
-    "protectedRefusedCallsOutside": "El teu professor ha desactivat les trucades fora d'aquest curs.",
-    "protectedRefusedCoursesOutside": "El teu professor ha desactivat la unió a altres cursos.",
-    "protectedRefusedMessages": "El teu professor ha desactivat els missatges.",
-    "protectedRefusedCalls": "El teu professor ha desactivat les trucades.",
-    "protectedRefusedCourseChats": "El teu professor ha desactivat els xats i les sessions del curs.",
-    "courseChatsTurnedOff": "El teu professor ha desactivat els xats del curs. Estan bloquejats fins que el teu professor els activi o et graduïs.",
-    "protectedRefusedTheirMessages": "El professor d'aquesta persona ha desactivat els missatges.",
-    "protectedRefusedTheirCalls": "El professor d'aquesta persona ha desactivat les trucades.",
-    "protectedRefusedTheirCourseChats": "El professor d'aquesta persona ha desactivat els xats i les sessions del curs.",
-    "protectedRefusedTheirCourses": "El professor d'aquesta persona ha desactivat la unió a altres cursos.",
     "protectedUnavailable": "Això no està disponible ara mateix, torna-ho a provar més tard.",
     "protectedAskedToManage": "El teu professor ha demanat gestionar el teu compte a {course}",
     "protectedDeclineLeaves": "Si ho rebutges, deixaràs {course}.",
@@ -10126,5 +10025,121 @@
     "seatInviteAppleApprovalNote": "Si amagues el teu correu electrònic amb Apple, el teu professor haurà d'aprovar-lo.",
     "seatInviteOtherEmailApprovalMessage": "Et podràs unir al curs, però el teu professor haurà d'aprovar aquesta adreça.",
     "seatInviteUseInvitedEmail": "Utilitza {email}",
-    "seatInviteContinueAnyway": "Continua igualment"
+    "seatInviteContinueAnyway": "Continua igualment",
+    "protectedRefusedMessagesOutside": "Els missatges fora d'aquest curs estan desactivats.",
+    "protectedRefusedCallsOutside": "Les trucades fora d'aquest curs estan desactivades.",
+    "protectedRefusedCoursesOutside": "Unir-se a altres cursos està desactivat.",
+    "protectedRefusedMessages": "Els missatges estan desactivats.",
+    "protectedRefusedCalls": "Les trucades estan desactivades.",
+    "protectedRefusedCourseChats": "Els xats i les sessions del curs estan desactivats.",
+    "courseChatsTurnedOff": "Els xats del curs estan desactivats. Estan bloquejats fins que es tornin a activar o et graduïs.",
+    "protectedRefusedTheirMessages": "Els missatges estan desactivats per a aquesta persona.",
+    "protectedRefusedTheirCalls": "Les trucades estan desactivades per a aquesta persona.",
+    "protectedRefusedTheirCourseChats": "Els xats i les sessions del curs estan desactivats per a aquesta persona.",
+    "protectedRefusedTheirCourses": "Unir-se a altres cursos està desactivat per a aquesta persona.",
+    "callTranscriptReasonNotCarrier": "La trucada de {name} es va gravar en un altre dels seus dispositius, no en aquest, així que no es va generar cap transcripció des d'aquest dispositiu.",
+    "callTranscriptReasonTapFailed": "El dispositiu de {name} no va poder gravar el seu propi àudio durant aquesta trucada, així que no es va transcriure res del que va dir.",
+    "callTranscriptReasonTapFailedPartial": "El dispositiu de {name} va deixar de gravar el seu propi àudio a mitja trucada, així que falta la resta del que va dir.",
+    "callTranscriptReasonRecoveredPartial": "L'aplicació es va tancar al dispositiu de {name} durant la trucada. Només hi ha el que es va desar abans que es tanqués.",
+    "playLevelTitle": "Com vols jugar?",
+    "playLevelEasy": "Fàcil",
+    "playLevelMedium": "Mitjà",
+    "playLevelHard": "Difícil",
+    "activityCallFull": "Aquesta activitat ja està plena, així que la trucada ha estat rebutjada.",
+    "activityCallJoinFailed": "No s'ha pogut obrir l'activitat per a aquesta trucada, així que la trucada ha estat rebutjada.",
+    "activityCallIncoming": "Activitat: {title}",
+    "activityCallRecordingNotice": "Aquesta trucada es transcriu i es desa a l'activitat. Tothom a l'activitat, inclosos els professors, la pot llegir i escoltar.",
+    "activityCallSaving": "Desant la teva trucada i comprovant els teus objectius",
+    "activityCallStillSaving": "La teva trucada encara s'està desant. Pots marxar; s'acabarà sola.",
+    "activityCallPartner": "Trucada",
+    "activityCallAgain": "Torna a trucar",
+    "activityCallAFriend": "Truca a un amic",
+    "activityCallImDone": "Ja he acabat",
+    "activityCallPangeaBot": "Truca al bot Pangea",
+    "botCallSayHello": "Saluda per començar",
+    "botCallShowCaptions": "Subtítols",
+    "botCallHideCaptions": "Amaga els subtítols",
+    "botCallRepeat": "Repeteix això",
+    "botCallRepeatTooltip": "El bot Pangea repeteix la seva última frase, més lentament",
+    "botCallHint": "Pista",
+    "botCallHintTooltip": "Mostra una frase que podries dir a continuació",
+    "botCallHintHeading": "Podries dir",
+    "activityCallCoursemates": "Companys de curs",
+    "callTimeLeft": "{time} restants",
+    "botCallDailyCap": "Has utilitzat les 3 trucades de bot d'avui. Torna-ho a provar demà, o truca a un amic.",
+    "botCallNotThisActivity": "Aquesta activitat no es pot jugar amb el bot.",
+    "botCallUnavailable": "El bot no pot rebre trucades ara mateix. Torna-ho a provar aviat.",
+    "activityCallNotScoredTitle": "La teva parla no serà puntuada",
+    "activityCallNotScoredMessage": "Puntuar el que dius en una trucada requereix Pro. Encara pots trucar i jugar.",
+    "activityCallAnyway": "Truca igualment",
+    "activityCallNotReachable": "Encara no se'ls pot trucar. Torna-ho a provar un cop obrin l'aplicació.",
+    "activityCallNoFriends": "Encara no hi ha contactes per trucar. Comença una conversa amb algú primer.",
+    "playLevelEasyDescription": "Missatges de text i de veu amb traducció, gramàtica i ajuda amb paraules.",
+    "playLevelMediumDescription": "Missatges de text i de veu només amb ajuda amb paraules.",
+    "playLevelHardDescription": "Trucades de veu en temps real.",
+    "tutorialSequenceTitlePlayLevels": "Escollir un nivell",
+    "tutorialPlayLevels": "Guanya més XP en nivells de dificultat més alts.",
+    "proFeatureListening": "Pràctica d'escolta i guies de pronunciació",
+    "proFeatureSpeaking": "Pràctica de conversa autèntica",
+    "proFeatureVoiceCalls": "Trucades de veu amb IA en temps real",
+    "proFeatureTranslationGrammar": "Traducció interactiva i ajuda gramatical",
+    "leaveThisActivity": "Vols sortir d'aquesta activitat?",
+    "subscriptionFreeUntilNoCard": "Gratuït fins al {date}. No hi ha cap targeta registrada, així que el teu pla finalitza aleshores.",
+    "subscriptionNoCardEndsOn": "No hi ha cap targeta registrada, així que el teu pla finalitza el {date}.",
+    "subscriptionFullPriceFrom": "Preu complet ({price}) a partir del {date}",
+    "subscriptionFullPriceFromDate": "Preu complet a partir del {date}",
+    "addACard": "Afegeix una targeta",
+    "fullPriceStruck": "Preu complet {price}",
+    "goals": "Objectius",
+    "activityQuestions": "Preguntes",
+    "goalXpEach": "+{xp} XP cadascun",
+    "jumpToActivityMedia": "Ves a la foto o el vídeo",
+    "allGoalsCompletedHint": "Tots els objectius completats. Fes clic aquí quan hagis acabat de xatejar.",
+    "allGoalsCompletedHintTouch": "Tots els objectius completats. Toca aquí quan hagis acabat de xatejar.",
+    "allQuestionsAnsweredHint": "Totes les preguntes contestades. Fes clic aquí quan hagis acabat de xatejar.",
+    "allQuestionsAnsweredHintTouch": "Totes les preguntes contestades. Toca aquí quan hagis acabat de xatejar.",
+    "protectedRefusedMediaOutside": "Les imatges i els vídeos de fora d'aquest curs estan desactivats.",
+    "protectedRefusedMedia": "Les imatges i els vídeos estan desactivats.",
+    "coursePlanNotChanged": "No s'ha canviat el pla del curs. Comprova la connexió i torna-ho a provar.",
+    "courseCanDoListNotSaved": "S'ha creat el curs, però no s'ha desat la llista de {canDo}. Comprova la connexió i torna-ho a provar.",
+    "coursePlanSavedCanDoListNotSaved": "S'ha desat el pla del curs, però la seva llista de {canDo} no. Comprova la teva connexió i torna-ho a provar.",
+    "protectedRefusedSetBy": "{refusal} Establert per {teacher}.",
+    "whoCanJoin": "Qui es pot unir?",
+    "approvalRequired": "Aprovació necessària",
+    "courseAccessCodeNote": "Els estudiants amb el teu codi de curs o una invitació es poden unir de seguida, sigui quina sigui la teva elecció.",
+    "requireAnalyticsAccessSummary": "Els estudiants comparteixen el seu progrés d'aprenentatge amb tu quan s'uneixen.",
+    "courseAccessProtected": "Protegit",
+    "courseKindPublicDesc": "Per a comunitats d'aprenentatge globals.\nEs mostra a la cerca de cursos. Qualsevol s'hi pot unir.",
+    "courseKindApprovalRequiredDesc": "Per a escoles en línia amb inscripció restringida.\nEs mostra a la cerca de cursos. Tu aproves qui s'hi uneix.",
+    "courseKindPrivateDesc": "Per a institucions sense inscripció oberta.\nNo es mostra a la cerca de cursos. Tu controles qui s'hi uneix.",
+    "courseKindProtectedDesc": "Per a institucions amb menors.\nNo es mostra a la cerca de cursos. Tu controles qui s'hi uneix. Els comptes dels estudiants són gestionats per aquest curs.",
+    "courseKindProtectedHow": "Només un educador verificat pot crear un curs protegit, des del panell de control de l'educador.",
+    "courseKindProtectedLocked": "Aquest curs està protegit. El seu tipus només es pot canviar des del panell de control de l'educador.",
+    "signedInAs": "Sessió iniciada com a {account}",
+    "notYou": "No ets tu?",
+    "userRole": "Rol",
+    "showEmojis": "Mostra emojis",
+    "showTranscriptions": "Mostra les transcripcions",
+    "readAloudMicUnavailableTitle": "Micròfon no disponible",
+    "readAloudMicUnavailableBody": "La pràctica oral requereix un micròfon. Durant la resta d'aquesta sessió, les paraules que hauries de llegir en veu alta es convertiran en exercicis de significat.",
+    "practiceSkillPausedToday": "Avui has practicat aquestes paraules d'aquesta manera. Torna-ho a provar demà.",
+    "practiceSkillNeedsConnection": "Cal una connexió a internet.",
+    "practiceSkillMeaningOnly": "Aquesta pràctica només inclou significats.",
+    "playLevelEasyTileLine": "Ajuda completa",
+    "playLevelMediumTileLine": "Ajuda amb paraules",
+    "playLevelHardTileLine": "Trucada de veu",
+    "moderationRefusedName": "Un filtre automàtic no permet aquest nom. Si us plau, tria un altre nom. Si creus que és un error, digues-ho al teu professor.",
+    "moderationRefusedUsername": "Un filtre automàtic no permet aquest nom d'usuari. Si us plau, tria un altre nom d'usuari. Si creus que és un error, digues-ho al teu professor.",
+    "accountPausedByCourse": "{course} ha posat en pausa el teu compte. Per preguntar-ne, envia un missatge als administradors del curs.",
+    "accountPausedByYourCourse": "El teu curs ha posat en pausa el teu compte. Per preguntar-ne, envia un missatge als administradors del teu curs.",
+    "accountPausedByPangea": "Pangea ha posat en pausa el teu compte. Per preguntar-ne, envia un missatge al suport de Pangea.",
+    "accountPausedSendRetry": "No s'ha pogut enviar. Torna-ho a provar d'aquí un moment.",
+    "translationOffInMedium": "La traducció està desactivada a {level}.",
+    "writingHelpOffInMedium": "L'ajuda per escriure està desactivada a {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Aquest codi et dona 1 mes de Pro gratuït.} other{Aquest codi et dona {months} mesos de Pro gratuïts.}}",
+    "claimFreePro": "Reclama Pro gratuït",
+    "claimFreeProOnWeb": "Reclama a la web",
+    "freeProClaimed": "Tens Pro fins al {date}.",
+    "alreadyHaveProUntil": "Ja tens Pro fins al {date}. Aquest codi encara no s'ha utilitzat, així que el pots passar a algú altre.",
+    "alreadyHavePro": "Ja tens Pro. Aquest codi encara no s'ha utilitzat, així que el pots passar a algú altre."
 }

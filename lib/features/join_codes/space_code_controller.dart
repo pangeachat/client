@@ -12,6 +12,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/analytics_access/join_room_analytics_access_extension.dart';
 import 'package:fluffychat/features/analytics_access/join_room_analytics_access_handler.dart';
+import 'package:fluffychat/features/join_codes/joined_room_from_server_extension.dart';
 import 'package:fluffychat/features/join_codes/joined_target.dart';
 import 'package:fluffychat/features/join_codes/knock_with_code_extension.dart';
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
@@ -291,7 +292,9 @@ class SpaceCodeController {
       // join the first room in the list of rooms to join.
       for (final roomId in alreadyJoined) {
         final room = client.getRoomById(roomId);
-        if (room?.membership == Membership.join) {
+        // A joined room without its state is an empty copy (#10078): fall
+        // through so the room is taken from the server below.
+        if (client.hasJoinedRoomWithState(roomId)) {
           return JoinResponse(roomId: roomId);
         } else if (room != null) {
           roomIdToJoin = roomId;
@@ -307,6 +310,14 @@ class SpaceCodeController {
       roomIdToJoin ??= alreadyJoined.firstOrNull ?? resp.roomIds.firstOrNull;
       if (roomIdToJoin == null) {
         throw NotFoundException();
+      }
+
+      // The server already has us in this room, so a join changes nothing
+      // there and no sync will bring it: a local copy that lacks the room
+      // would wait for it forever (#10069). Take it from the server instead.
+      if (alreadyJoined.contains(roomIdToJoin)) {
+        final room = await client.loadJoinedRoomFromServer(roomIdToJoin);
+        if (room != null) return JoinResponse(roomId: roomIdToJoin);
       }
 
       final joinResp = await client.joinRoomByIdWithAccessCheck(roomIdToJoin);

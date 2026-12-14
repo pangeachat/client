@@ -23,6 +23,8 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_constants.dart';
+import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
@@ -52,7 +54,10 @@ import 'package:fluffychat/features/overlay/overlay_display_details.dart';
 import 'package:fluffychat/features/overlay/overlay_position.dart';
 import 'package:fluffychat/features/overlay/transparent_backdrop.dart';
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
+import 'package:fluffychat/features/protected_courses/room_controls.dart';
+import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/subscription/widgets/paywall_card.dart';
+import 'package:fluffychat/features/tutorials/chat_tutorial_trigger.dart';
 import 'package:fluffychat/features/tutorials/tutorial_constants.dart';
 import 'package:fluffychat/features/tutorials/tutorial_enum.dart';
 import 'package:fluffychat/features/tutorials/tutorial_model.dart';
@@ -73,8 +78,12 @@ import 'package:fluffychat/pangea/spaces/load_participants_builder.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_background.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_extension.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/goal_earning_message.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/goal_header_session_xp.dart';
+import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 import 'package:fluffychat/routes/chat/chat_view.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_star_animation.dart';
+import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_output.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/suggestion_card.dart';
 import 'package:fluffychat/routes/chat/choreographer/assistance_state_enum.dart';
@@ -109,6 +118,7 @@ import 'package:fluffychat/routes/chat/events/text_to_speech/message_read_aloud_
 import 'package:fluffychat/routes/chat/events/token_info_feedback/show_token_feedback_dialog.dart';
 import 'package:fluffychat/routes/chat/events/token_info_feedback/token_info_feedback_request.dart';
 import 'package:fluffychat/routes/chat/events/tokens/tokens_util.dart';
+import 'package:fluffychat/routes/chat/gain_points_animation.dart';
 import 'package:fluffychat/routes/chat/growth_animation.dart';
 import 'package:fluffychat/routes/chat/message_analytics_feedback.dart';
 import 'package:fluffychat/routes/chat/recording_view_model.dart';
@@ -514,20 +524,10 @@ class ChatController extends State<ChatPageWithRoom>
     final shareItems = widget.shareItems;
     if (shareItems == null || shareItems.isEmpty) return;
     if (!room.otherPartyCanReceiveMessages) {
-      final theme = Theme.of(context);
       // #Pangea
-      ScaffoldMessenger.of(context).showSnackBarAnnounced(
-        SnackBar(
-          backgroundColor: theme.colorScheme.errorContainer,
-          closeIconColor: theme.colorScheme.onErrorContainer,
-          content: Text(
-            L10n.of(context).otherPartyNotLoggedIn,
-            style: TextStyle(color: theme.colorScheme.onErrorContainer),
-          ),
-          showCloseIcon: true,
-        ),
-        assertive: true,
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showErrorSnackBar(L10n.of(context).otherPartyNotLoggedIn);
       // Pangea#
       return;
     }
@@ -752,42 +752,24 @@ class ChatController extends State<ChatPageWithRoom>
         MatrixState.pangeaController.userController.userL2?.langCodeShort;
     if (timeline == null || l2 == null) return;
 
-    // The timeline's own head, not the sync payload: the listener used to
+    // Read from the timeline, not the sync payload: the listener used to
     // require the sync batch's event to equal the timeline head, and lost the
     // message whenever the timeline hadn't absorbed it yet.
-    final event = timeline.events.firstOrNull;
-    if (event == null) return;
-    if (event.type != EventTypes.Message) return;
-    if (event.messageType != MessageTypes.Text) return;
-    if (event.redacted || !event.status.isSynced) return;
-
-    final pangeaMessageEvent = PangeaMessageEvent(
-      event: event,
-      timeline: timeline,
-      ownMessage: event.senderId == Matrix.of(context).client.userID,
+    final trigger = ChatTutorialTrigger.find(
+      timeline,
+      targetLanguage: l2,
+      userId: Matrix.of(context).client.userID,
     );
+    if (trigger == null) return;
 
-    final msgLang = pangeaMessageEvent.correctedSent?.langCode.split('-').first;
-
-    if (msgLang != l2) return;
-
-    final newTokens = TokensUtil.instance.getNewTokensByEvent(
-      pangeaMessageEvent,
-    );
-    if (newTokens.isEmpty) return;
-    final newTokenText = newTokens.first;
-    final token = pangeaMessageEvent.correctedSent?.tokens?.firstWhereOrNull(
-      (t) => newTokenText == t.text,
-    );
-    if (token == null) return;
-
-    _startAssistanceTutorialSequence(event, token);
+    _startAssistanceTutorialSequence(trigger.event, trigger.token);
   }
 
   /// Registers what this chat can put on screen. Each launcher owns its own
   /// preparation, so the controller never has to know which host does what and
   /// this class grows no per-tutorial switch. See [TutorialLauncher].
   void _registerTutorialLaunchers() {
+    if (!_hostsChatTutorials) return;
     tutorialOverlayController
       ..registerLauncher(
         TutorialEnum.readingAssistance,
@@ -852,6 +834,9 @@ class ChatController extends State<ChatPageWithRoom>
       await Future.delayed(FluffyThemes.animationDuration);
       if (!mounted) return;
     }
+    // Requested before a call's panel came over this chat: it stays queued
+    // and launches when a host next asks, never over the call.
+    if (_callPanelShowing) return;
 
     tutorialOverlayController.launchTutorial(
       context: context,
@@ -876,7 +861,7 @@ class ChatController extends State<ChatPageWithRoom>
   }
 
   Future<void> _launchWritingAssistanceTutorial() async {
-    if (!mounted) return;
+    if (!mounted || _callPanelShowing) return;
     tutorialOverlayController.launchTutorial(
       context: context,
       tutorial: TutorialModel(
@@ -910,6 +895,53 @@ class ChatController extends State<ChatPageWithRoom>
     activeGoalNotifier.value = room.currentGoal;
   }
 
+  /// What the goals paid bursts on the learner's own message that earned
+  /// them, rather than under the diamond (#9929). With no such message in
+  /// view (a goal awarded at the summary or during a call, or judged on
+  /// someone else's message) there is no burst: the diamond and the session
+  /// XP still show it.
+  void _burstGoalXp(Set<ActivityRoleGoal> goals) {
+    final awardKey = room.ownAwardKey;
+    final events = timeline?.events;
+    if (awardKey == null || events == null) return;
+    if (!GoalHeaderSessionXp.shows(room)) return;
+
+    final latestOutputEvent = events.firstWhereOrNull(
+      (e) => e.type == PangeaEventTypes.orchestratorOutput,
+    );
+    OrchestratorOutput? latestOutput;
+    if (latestOutputEvent != null) {
+      try {
+        latestOutput = OrchestratorOutput.fromJson(latestOutputEvent.content);
+      } catch (e, s) {
+        ErrorHandler.logError(e: e, s: s, data: latestOutputEvent.content);
+      }
+    }
+
+    final eventId = goalEarningEventId(
+      goals: goals,
+      awardKey: awardKey,
+      awarded: room.orchestratorAwardedGoals,
+      latestOutput: latestOutput,
+    );
+    final earningMessage = eventId == null
+        ? null
+        : events.firstWhereOrNull((e) => e.eventId == eventId);
+    if (earningMessage == null ||
+        earningMessage.senderId != room.client.userID ||
+        earningMessage.type != EventTypes.Message) {
+      return;
+    }
+    // Its own overlay, since the message's analytics burst is usually still
+    // up on the same anchor. The burst caps its particles below one goal's
+    // XP, so several goals at once look the same as one.
+    PointsGainedAnimation.show(
+      earningMessage.eventId,
+      kGoalXp,
+      tag: 'goal_points',
+    );
+  }
+
   Future<void> _goalCompletionListener(Set<ActivityRoleGoal> goals) async {
     if (goals.isEmpty) return;
 
@@ -920,6 +952,8 @@ class ChatController extends State<ChatPageWithRoom>
       activeGoalNotifier.value = room.currentGoal;
       return;
     }
+
+    _burstGoalXp(goals);
 
     final completer = Completer();
     GoalStarAnimation.show(
@@ -974,7 +1008,26 @@ class ChatController extends State<ChatPageWithRoom>
     }
   }
 
+  /// A call's panel covers this chat: the chat tutorial and the message
+  /// toolbar must not open over it. They are not marked done, so they still
+  /// come once the call is gone.
+  bool get _callPanelShowing =>
+      callPanelCovers(
+        roomId,
+        Matrix.of(context).activeCall.value,
+        docksUnderGoals: room.docksCallUnderGoals,
+      ) ||
+      botCallPanelCovers(roomId, docksUnderGoals: room.docksCallUnderGoals);
+
+  /// Whether this chat shows the chat tutorial sequence. A Medium session
+  /// turns off message translation and writing help, the very tools the
+  /// sequence teaches, so none of it runs there: it waits, with its progress
+  /// kept, for the learner's next chat outside Medium.
+  bool get _hostsChatTutorials => room.playLevel != PlayLevel.medium;
+
   bool get _canLaunchTutorialSequence {
+    if (_callPanelShowing) return false;
+    if (!_hostsChatTutorials) return false;
     // This trigger — a message carrying a word new to the learner — is the
     // reading-assistance step's own moment. Once that step is seen, the rest of
     // the sequence resumes from its own surfaces (the toolbar, the input bar),
@@ -1074,6 +1127,10 @@ class ChatController extends State<ChatPageWithRoom>
     activityController.confettiNotifier.addListener(_activityConfettiListener);
 
     activeGoalNotifier = ValueNotifier(room.currentGoal);
+    // A new current goal starts cut short again in the goal band.
+    activeGoalNotifier.addListener(
+      () => activityController.goalTextExpanded.value = false,
+    );
 
     // Re-fetch the localized activity plan once on session open. The plan cache
     // keys on the canonical version, which a re-translation does NOT bump, so a
@@ -1767,7 +1824,10 @@ class ChatController extends State<ChatPageWithRoom>
             }
             return;
           }
-          final protectedRefusal = ProtectedRefusal.fromError(err);
+          final protectedRefusal = ProtectedRefusal.fromError(
+            err,
+            courseIds: room.protectedOwners,
+          );
           if (protectedRefusal != null) {
             ErrorHandler.logError(
               e: err,
@@ -2272,7 +2332,7 @@ class ChatController extends State<ChatPageWithRoom>
   //   }
   // }
   void _inputFocusListener() {
-    if (!inputFocus.hasFocus) return;
+    if (!inputFocus.hasFocus || !_hostsChatTutorials) return;
     if (!tutorialOverlayController.isCurrentTutorial(
       TutorialEnum.writingAssistance,
     )) {
@@ -2530,6 +2590,14 @@ class ChatController extends State<ChatPageWithRoom>
     // });
     // Pangea#
     inputFocus.requestFocus();
+  }
+
+  /// Scrolls up to the activity's photo or video, which sits with the plan
+  /// at the top of the chat (#9929).
+  void jumpToActivityMedia() {
+    activityController.setShowDropdown(false);
+    final plan = room.getState(PangeaEventTypes.activityPlan);
+    if (plan is Event) scrollToEventId(plan.eventId, highlightEvent: false);
   }
 
   // #Pangea
@@ -3065,6 +3133,7 @@ class ChatController extends State<ChatPageWithRoom>
     // Shared with the message select overlay's semantics gate (#8721): a
     // message this returns on must announce no select button.
     if (!event.canOpenToolbar) return;
+    if (_callPanelShowing) return;
 
     // Close emoji picker, if open
     if (showEmojiPicker) {

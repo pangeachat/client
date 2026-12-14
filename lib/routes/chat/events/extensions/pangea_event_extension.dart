@@ -6,6 +6,8 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/routes/chat/calls/call_notification.dart';
+import 'package:fluffychat/routes/chat/calls/call_record.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_record_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/message_constants.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -101,10 +103,22 @@ extension PangeaEvent on Event {
   bool get canOpenToolbar =>
       !redacted && text != '' && status != EventStatus.sending;
 
+  /// A call card for a call played for an activity session that was talked
+  /// on or turned down: written to the DM like any card (the activity's copy,
+  /// the dashboard and the session count read it), but never shown there,
+  /// since the call happened on the activity's screen. A MISSED one still
+  /// shows, as any missed call does, because it notifies the person it
+  /// missed. Known by the tag on the card itself, the field the ring carries.
+  bool get isHiddenActivityCallCard =>
+      type == PangeaEventTypes.call &&
+      CallNotification.activityRoomIdOf(content) != null &&
+      !CallRecord.isMissed(content);
+
   bool get isVisibleLastEvent {
     if (content.tryGet(MessageConstants.transcription) != null) {
       return false;
     }
+    if (isHiddenActivityCallCard) return false;
 
     if ({
       EventTypes.RoomPinnedEvents,

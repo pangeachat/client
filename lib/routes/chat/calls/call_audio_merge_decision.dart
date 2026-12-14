@@ -1,5 +1,6 @@
 import 'package:fluffychat/routes/chat/calls/call_audio_closure.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_event.dart';
+import 'package:fluffychat/routes/chat/calls/call_audio_opus.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_repo.dart';
 
 /// What this device should do about one call's `pangea.call_audio` halves.
@@ -221,7 +222,9 @@ int _compareCandidates(_Candidate a, _Candidate b) {
 /// this app's own codec, mono, a known start on the SFU clock, and not cut
 /// short by the recording ceiling.
 bool _isPlaceable(CallAudioRecording half) =>
-    half.content.codec == kCallAudioCodec &&
+    // A WAV half, or an Ogg Opus one (the download decodes it to a WAV).
+    (half.content.codec == kCallAudioCodec ||
+        half.content.codec == kCallAudioOpusCodec) &&
     half.content.channels == 1 &&
     half.content.fileStartSfuMs != null &&
     half.content.truncated == false;

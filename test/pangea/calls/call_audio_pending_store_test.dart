@@ -11,6 +11,28 @@ import 'package:fluffychat/routes/chat/calls/call_audio_pending_store.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  // A half whose app was killed mid-call is rebuilt from its spooled raw
+  // audio and uploaded like one finished in the call: at 16 kHz.
+  test('a 48 kHz spooled half closes to a 16 kHz recording of the same '
+      'duration', () async {
+    final pcm = Uint8List(48000 * 2); // one second of 48 kHz mono silence
+    final closed = await closeSpooledRecording(
+      PendingCallAudio({
+        'spooled_bytes': pcm.length,
+        'audio_content': {'sample_rate': 48000, 'channels': 1},
+      }),
+      pcm,
+      encode: null,
+    );
+    final wav = ByteData.sublistView(closed!.wav);
+    expect(wav.getUint32(24, Endian.little), 16000, reason: 'header rate');
+    expect(wav.getUint32(40, Endian.little), 16000 * 2, reason: 'data bytes');
+    final audio = closed.item.audioContent;
+    expect(audio['sample_rate'], 16000);
+    expect(audio['duration_ms'], 1000);
+    expect(audio['size'], closed.wav.length);
+  });
+
   late Directory dir;
   late FileCallAudioPendingStore store;
 

@@ -559,7 +559,6 @@
     "unreadChatsInApp": "{appname}: {unread} chat non lege",
     "noDatabaseEncryption": "Le encryption del base de datos non es supportate in iste piattaforma",
     "thereAreCountUsersBlocked": "Actualmente, il ha {count} usatores bloccate.",
-    "restricted": "Restricte",
     "knockRestricted": "Knock restricte",
     "goToSpace": "Vade a le spatio: {space}",
     "markAsUnread": "Marca como non lege",
@@ -1212,17 +1211,8 @@
     "introductions": "Introductiones",
     "announcements": "Anuncios",
     "activities": "Activitates",
-    "access": "Acceso",
-    "howSpaceCanBeFound": "Como iste curso pote esser trovate",
     "private": "Privat",
-    "cannotBeFoundInSearch": "Non pote esser trovate in le recerca",
     "public": "Public",
-    "visibleToCommunity": "Visibile a le communitate plus large de Pangea Chat via \"Trova un curso\"",
-    "howSpaceCanBeJoined": "Como iste curso pote esser juncite",
-    "canBeFoundVia": "Pote esser trovate via:",
-    "canBeFoundViaInvitation": "• invitation",
-    "canBeFoundViaCodeOrLink": "• codice o ligamine",
-    "canBeFoundViaKnock": "• requesto de aderir e approbation del administrator",
     "sendActivities": "Manda actividades",
     "directMessage": "Message directe",
     "newDirectMessage": " nove message directe",
@@ -1274,7 +1264,6 @@
     "inviteDesc": "Per nomine de usator, per codice o ligamine",
     "editCourseDesc": "Ici tu pote modificar le titulo del curso, description, etc.",
     "permissionsDesc": "Configura le permissiones como qui pote invitar usatores, mandar message, crear chats, etc.",
-    "accessDesc": "Tu pote face tu curso aperte al mundo! O, face tu curso private e secure.",
     "deleteDesc": "Solo le administratores pote delere un curso. Iste es un action destructive que remove tote le usatores e delere tote le chats selectate in le curso. Procede con cautela.",
     "whatNow": "Que face ora?",
     "chooseNextActivity": "Selige tu proxime activitate!",
@@ -1336,7 +1325,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-07 09:07:24.805163",
+    "@@last_modified": "2026-12-13 10:51:17.206037",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -3742,10 +3731,6 @@
     "@thereAreCountUsersBlocked": {
         "type": "String",
         "count": {}
-    },
-    "@restricted": {
-        "type": "String",
-        "placeholders": {}
     },
     "@knockRestricted": {
         "type": "String",
@@ -6473,47 +6458,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6749,10 +6698,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8535,11 +8480,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Per default, kursusene er offentlig søkbare og krever admin-godkjenning for å bli med. Du kan redigere disse innstillingene når som helst.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Kia lingvo vi lernas?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -9414,11 +9354,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Permet a l'autri de cercar per ton cors",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Nekas neperduokite pokalbio!",
     "enableNotificationsDesc": "Leiskite pranešimus Pangea pokalbiui ir likite susijungę su savo kalbos draugais!",
     "enableNotifications": "Leiskite pranešimus",
@@ -9511,7 +9446,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Selecciona palabras para aprender más sobre ellas",
     "requireAnalyticsAccessTitle": "Requiere acceso a análisis para unirse",
-    "requireAnalyticsAccessDesc": "Los participantes deben otorgar acceso a sus análisis de aprendizaje para unirse a este curso",
     "analyticsAccessNoticeTitle": "Acceso a Análisis Requerido",
     "analyticsAccessNoticeDesc": "Al unirte a este curso, aceptas otorgar a los administradores acceso a tus análisis de aprendizaje.",
     "@readingAssistanceTutorialCollectToken": {
@@ -9519,10 +9453,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9755,28 +9685,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Alat pengucapan",
-    "audioTranscription": "Transkripsi audio AI",
-    "visualLearnerSupport": "Dukungan pembelajar visual",
-    "instantWritingTranslation": "Terjemahan tulisan instan",
     "personalizedPracticeExercises": "Latihan praktik yang dipersonalisasi",
     "vocabularyFlashcards": "Kartu flash kosakata",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10821,14 +10731,11 @@
     "readAloudHeardAll": "Omne parola audite!",
     "readAloudNotHeard": "{count, plural, =1{1 parola non audite} other{{count} parolas non audite}}",
     "readAloudTriesLeft": "{count, plural, =1{1 tentativa remanente} other{{count} tentativas remanente}}",
-    "readAloudHeardTranscript": "Audite: {transcript}",
     "readAloudTranscribeFailed": "Non poteva transcribir tu registration. Verifica tu connexion e reprova.",
-    "readAloudMicUnavailable": "Nulle microphono es disponibile, ergo iste parola es un exercitio de significato in su loco.",
     "readAloudExample": "Exemplo",
     "readAloudStartOver": "Recomenciar",
     "readAloudStarting": "Preparante le microphono…",
     "readAloudListening": "Ascoltante…",
-    "readAloudTake": "Prende {number}",
     "videoWontPlayHere": "Iste video non va reproducer hic.",
     "watchOnYoutube": "Regardar in YouTube",
     "practiceStartWordCount": "{count, plural, =1{parola a practicar} other{parolas a practicar}}",
@@ -10902,17 +10809,6 @@
     "endActivityClaimFailed": "Nos non poteva inviar que tu ha finite tu scopos.",
     "emptyCoursePlan": "Iste curso non ha activitates ancora",
     "practiceChooseAType": "Selige un typo de practica pro comenciar",
-    "protectedRefusedMessagesOutside": "Tu maestro ha disactivate messages foras de iste curso.",
-    "protectedRefusedCallsOutside": "Tu maestro ha disactivate appellos foras de iste curso.",
-    "protectedRefusedCoursesOutside": "Tu maestro ha disactivate le participation a altere cursos.",
-    "protectedRefusedMessages": "Tu maestro ha disactivate messages.",
-    "protectedRefusedCalls": "Tu maestro ha disactivate appellos.",
-    "protectedRefusedCourseChats": "Tu maestro ha disactivate le chats e sessiones del curso.",
-    "courseChatsTurnedOff": "Tu professor ha disactivate le chats del curso. Illos es blocate usque tu professor los activa o tu termina le curso.",
-    "protectedRefusedTheirMessages": "Le maestro de iste persona ha disactivate messages.",
-    "protectedRefusedTheirCalls": "Le maestro de iste persona ha disactivate appellos.",
-    "protectedRefusedTheirCourseChats": "Le maestro de iste persona ha disactivate le chats e sessiones del curso.",
-    "protectedRefusedTheirCourses": "Le maestro de iste persona ha disactivate le participation a altere cursos.",
     "protectedUnavailable": "Isto non es disponibile nunc, reprova plus tarde.",
     "protectedAskedToManage": "Tu maestro ha demandate de gerer tu conto in {course}",
     "protectedDeclineLeaves": "Si tu declina, tu quitara {course}.",
@@ -10932,5 +10828,121 @@
     "seatInviteAppleApprovalNote": "Si tu cela tu celar tu e-mail con Apple, tu maestro debera approbar lo.",
     "seatInviteOtherEmailApprovalMessage": "Tu ancora unira le curso, ma tu maestro debera approbar iste adresse.",
     "seatInviteUseInvitedEmail": "Usa {email}",
-    "seatInviteContinueAnyway": "Continuar de tote modos"
+    "seatInviteContinueAnyway": "Continuar de tote modos",
+    "protectedRefusedMessagesOutside": "Le messages foras de iste curso es disactivate.",
+    "protectedRefusedCallsOutside": "Le appellos foras de iste curso es disactivate.",
+    "protectedRefusedCoursesOutside": "Le participation a altere cursos es disactivate.",
+    "protectedRefusedMessages": "Le messages es disactivate.",
+    "protectedRefusedCalls": "Le appellos es disactivate.",
+    "protectedRefusedCourseChats": "Le chats e sessiones del curso es disactivate.",
+    "courseChatsTurnedOff": "Le chats del curso es disactivate. Illos es blocate usque illos es reactivate o tu gradua.",
+    "protectedRefusedTheirMessages": "Le messages es disactivate pro iste persona.",
+    "protectedRefusedTheirCalls": "Le appellos es disactivate pro iste persona.",
+    "protectedRefusedTheirCourseChats": "Le chats e sessiones del curso es disactivate pro iste persona.",
+    "protectedRefusedTheirCourses": "Le participation a altere cursos es disactivate pro iste persona.",
+    "callTranscriptReasonNotCarrier": "Le appello de {name} esseva registrate in un altere de lor apparatos, non iste, dunque nulle transcripto veniva de iste apparato.",
+    "callTranscriptReasonTapFailed": "Le apparato de {name} non poteva registrar su proprie audio durante iste appello, dunque nihil de lo que illes diceva esseva transcribite.",
+    "callTranscriptReasonTapFailedPartial": "Le apparato de {name} cessava de registrar su proprie audio a medietate del appello, dunque le resto de lo que illes diceva manca.",
+    "callTranscriptReasonRecoveredPartial": "Le app se claudeva in le apparato de {name} durante le appello. Solmente lo que esseva salvate ante que illo se claudeva es hic.",
+    "playLevelTitle": "Como vole tu jocar?",
+    "playLevelEasy": "Facile",
+    "playLevelMedium": "Medie",
+    "playLevelHard": "Difficile",
+    "activityCallFull": "Iste activitate es ja plen, dunque le appello esseva refusate.",
+    "activityCallJoinFailed": "Le activitate pro iste appello non poteva esser aperite, dunque le appello esseva refusate.",
+    "activityCallIncoming": "Activitate: {title}",
+    "activityCallRecordingNotice": "Iste appello es transcribite e salvate in le activitate. Omne persona in le activitate, includente professores, pote leger lo e ascoltar lo.",
+    "activityCallSaving": "Salvar tu appello e verificar tu scopos",
+    "activityCallStillSaving": "Tu appello es ancora in curso de esser salvate. Tu pote partir; illo finira per se mesme.",
+    "activityCallPartner": "Appello",
+    "activityCallAgain": "Appellar de novo",
+    "activityCallAFriend": "Appellar un amico",
+    "activityCallImDone": "Io ha finite",
+    "activityCallPangeaBot": "Appellar Pangea Bot",
+    "botCallSayHello": "Dice \"salve\" pro comenciar",
+    "botCallShowCaptions": "Subtitulos",
+    "botCallHideCaptions": "Celar subtitulos",
+    "botCallRepeat": "Dice illo de novo",
+    "botCallRepeatTooltip": "Pangea Bot dice su ultime linea de novo, plus lentemente",
+    "botCallHint": "Indicio",
+    "botCallHintTooltip": "Monstra un phrase que tu poterea dicer postea",
+    "botCallHintHeading": "Tu poterea dicer",
+    "activityCallCoursemates": "Companiones de curso",
+    "callTimeLeft": "{time} remanente",
+    "botCallDailyCap": "Tu ha usate le 3 appellos de bot de hodie. Prova de novo deman, o appella un amico.",
+    "botCallNotThisActivity": "Iste activitate non pote esser jocate con le bot.",
+    "botCallUnavailable": "Le bot non pote prender appellos nunc. Prova de novo tosto.",
+    "activityCallNotScoredTitle": "Tu discurso non essera punctuate",
+    "activityCallNotScoredMessage": "Punctuation de lo que tu dice in un appello require Pro. Tu pote ancora appellar e jocar.",
+    "activityCallAnyway": "Appellar de tote modos",
+    "activityCallNotReachable": "Illes non pote esser appellate ancora. Prova de novo un vice que illes aperi le app.",
+    "activityCallNoFriends": "Nulle contactos a appellar ancora. Comencia un conversation con alcuno primo.",
+    "playLevelEasyDescription": "Messages de texto e vocal con traduction, grammatica e adjuta de vocabulario.",
+    "playLevelMediumDescription": "Messages de texto e vocal solmente con adjuta de vocabulario.",
+    "playLevelHardDescription": "Appellos vocal in tempore real.",
+    "tutorialSequenceTitlePlayLevels": "Seliger un nivello",
+    "tutorialPlayLevels": "Gania plus XP a nivellos de difficultate superior.",
+    "proFeatureListening": "Practica de ascolto e guidas de pronunciation",
+    "proFeatureSpeaking": "Practica de expression oral authentic",
+    "proFeatureVoiceCalls": "Appellos vocal de IA in tempore real",
+    "proFeatureTranslationGrammar": "Traduction interactive e adjuta grammatical",
+    "leaveThisActivity": "Quitar iste activitate?",
+    "subscriptionFreeUntilNoCard": "Gratuite usque a {date}. Nec carta in archivo, dunque tu plano fini ibi.",
+    "subscriptionNoCardEndsOn": "Nec carta in archivo, dunque tu plano fini a {date}.",
+    "subscriptionFullPriceFrom": "Precio plen ({price}) desde {date}",
+    "subscriptionFullPriceFromDate": "Precio plen desde {date}",
+    "addACard": "Adder un carta",
+    "fullPriceStruck": "Precio plen {price}",
+    "goals": "Objectivos",
+    "activityQuestions": "Questiones",
+    "goalXpEach": "+{xp} XP cata un",
+    "jumpToActivityMedia": "Saltar al photo o video",
+    "allGoalsCompletedHint": "Tote le objectivos complite. Clicca hic quando tu ha finite de chatear.",
+    "allGoalsCompletedHintTouch": "Tote le objectivos complite. Tappa hic quando tu ha finite de chatear.",
+    "allQuestionsAnsweredHint": "Tote le questiones respondite. Clicca hic quando tu ha finite de chatear.",
+    "allQuestionsAnsweredHintTouch": "Tote le questiones respondite. Tappa hic quando tu ha finite de chatear.",
+    "protectedRefusedMediaOutside": "Imagines e videos foras de iste curso es disactivate.",
+    "protectedRefusedMedia": "Imagines e videos es disactivate.",
+    "coursePlanNotChanged": "Le plano del curso non esseva cambiate. Verifica tu connexion e reprova.",
+    "courseCanDoListNotSaved": "Tu curso esseva create, ma su lista de {canDo} non esseva salvate. Verifica tu connexion e reprova.",
+    "coursePlanSavedCanDoListNotSaved": "Le plano de curso esseva salveguardate, ma su lista de {canDo} non lo esseva. Verifica tu connexion e reprova.",
+    "protectedRefusedSetBy": "{refusal} Stablite per {teacher}.",
+    "whoCanJoin": "Qui pote adherer?",
+    "approvalRequired": "Approbation requirite",
+    "courseAccessCodeNote": "Studentes con tu codice de curso o un invitation pote adherer immediatemente, non importa lo que tu selige.",
+    "requireAnalyticsAccessSummary": "Le studentes condivide lor progresso de apprender con vos quando illos se junge.",
+    "courseAccessProtected": "Protegite",
+    "courseKindPublicDesc": "Pro communitates global de apprender.\nListate in le cerca de cursos. Alicuno pote adherer.",
+    "courseKindApprovalRequiredDesc": "Pro scholas in linea con registration controlate.\nListate in le cerca de cursos. Tu approba qui adhere.",
+    "courseKindPrivateDesc": "Pro institutiones sin registration aperte.\nNon listate in le cerca de cursos. Tu controla qui adhere.",
+    "courseKindProtectedDesc": "Pro institutiones con minores.\nNon listate in le cerca de cursos. Tu controla qui adhere. Le contos de studentes es gerite per iste curso.",
+    "courseKindProtectedHow": "Solmente un educator verificate pote crear un curso Protegite, del panel de controlo del educator.",
+    "courseKindProtectedLocked": "Iste curso es Protegite. Su typo pote esser cambiate solmente del panel de controlo del educator.",
+    "signedInAs": "Connectite como {account}",
+    "notYou": "Non tu?",
+    "userRole": "Rolo",
+    "showEmojis": "Monstrar emojis",
+    "showTranscriptions": "Monstrar transcriptiones",
+    "readAloudMicUnavailableTitle": "Nulle microphono disponibile",
+    "readAloudMicUnavailableBody": "Le practica de parlar require un microphono. Pro le resto de iste session, le parolas que tu legeria a alte voce devenira exercitios de signification in vice.",
+    "practiceSkillPausedToday": "Tu practicava iste parolas assi hodie. Reprova deman.",
+    "practiceSkillNeedsConnection": "Require un connexion a internet.",
+    "practiceSkillMeaningOnly": "Iste practica coperi solmente significatos.",
+    "playLevelEasyTileLine": "Adjuta complete",
+    "playLevelMediumTileLine": "Adjuta de parolas",
+    "playLevelHardTileLine": "Appello vocal",
+    "moderationRefusedName": "Un filtro automatic non permitte iste nomine. Per favor, selige un altere nomine. Si tu pensa que isto es un error, informa tu inseniator.",
+    "moderationRefusedUsername": "Un filtro automatic non permitte iste nomine de usator. Per favor, selige un altere nomine de usator. Si tu pensa que isto es un error, informa tu inseniator.",
+    "accountPausedByCourse": "{course} ha pausate tu conto. Pro questionar super illo, invia un message al administratores del curso.",
+    "accountPausedByYourCourse": "Tu curso ha pausate tu conto. Pro questionar super illo, invia un message al administratores de tu curso.",
+    "accountPausedByPangea": "Pangea ha pausate tu conto. Pro questionar super illo, invia un message al supporto de Pangea.",
+    "accountPausedSendRetry": "Non poteva inviar. Reprova in un momento.",
+    "translationOffInMedium": "Traduction es disactivate in {level}.",
+    "writingHelpOffInMedium": "Adjuta de scriptura es disactivate in {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Iste codice te da 1 mense de Pro gratuite.} other{Iste codice te da {months} menses de Pro gratuite.}}",
+    "claimFreePro": "Reclama Pro gratuite",
+    "claimFreeProOnWeb": "Reclama in le web",
+    "freeProClaimed": "Tu ha Pro usque a {date}.",
+    "alreadyHaveProUntil": "Tu ha ja Pro usque a {date}. Iste codice es ancora non usate, dunque tu pote passar lo.",
+    "alreadyHavePro": "Tu ha ja Pro. Iste codice es ancora non usate, dunque tu pote passar lo."
 }

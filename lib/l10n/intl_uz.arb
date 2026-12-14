@@ -2439,8 +2439,6 @@
         "type": "String",
         "count": {}
     },
-    "restricted": "Cheklangan",
-    "@restricted": {},
     "knockRestricted": "Taqillatish cheklangan",
     "@knockRestricted": {},
     "goToSpace": "Maydonga o‘tish: {space}",
@@ -2857,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-07 09:07:32.509328",
+    "@@last_modified": "2026-12-13 10:51:28.552318",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -3399,17 +3397,8 @@
     "introductions": "Tanishuvlar",
     "announcements": "E'lonlar",
     "activities": "Faoliyatlar",
-    "access": "Kirish",
-    "howSpaceCanBeFound": "Bu kurs qanday topilishi mumkin",
     "private": "Maxfiy",
-    "cannotBeFoundInSearch": "Qidiruvda topilmaydi",
     "public": "Jamoat",
-    "visibleToCommunity": "\"Find a course\" orqali keng Pangea Chat jamoatiga ko'rinadi",
-    "howSpaceCanBeJoined": "Bu kurs qanday qo'shilishi mumkin",
-    "canBeFoundVia": "Topilishi mumkin:",
-    "canBeFoundViaInvitation": "• taklifnoma orqali",
-    "canBeFoundViaCodeOrLink": "• kod yoki havola orqali",
-    "canBeFoundViaKnock": "• so'rov yuborish va administrator tasdiqlashi",
     "sendActivities": "Faoliyatlarni yuborish",
     "directMessage": "To'g'ridan-to'g'ri xabar",
     "newDirectMessage": "Yangi to'g'ridan-to'g'ri xabar",
@@ -3461,7 +3450,6 @@
     "inviteDesc": "Foydalanuvchi nomi, kod yoki havola orqali",
     "editCourseDesc": "Bu yerda siz kurs nomi, tavsifi va boshqalarni tahrirlashingiz mumkin.",
     "permissionsDesc": "Kimlar foydalanuvchilarni taklif qilish, xabar yuborish, chatlar yaratish va boshqalar kabi ruxsatlarni belgilash.",
-    "accessDesc": "Kursingizni dunyo uchun ochishingiz mumkin! Yoki, kursingizni shaxsiy va xavfsiz qiling.",
     "deleteDesc": "Faqat administratorlar kursni o‘chirishi mumkin. Bu xavfli harakat bo‘lib, barcha foydalanuvchilarni olib tashlaydi va kurs ichidagi barcha tanlangan chatlarni o‘chiradi. Ehtiyot bo‘ling.",
     "whatNow": "Endi nima qilish kerak?",
     "chooseNextActivity": "Keyingi faoliyatingizni tanlang!",
@@ -3824,7 +3812,6 @@
     "publicInviteDescChat": "Ushbu chatga taklif qilish uchun foydalanuvchilarni qidiring.",
     "publicInviteDescSpace": "Ushbu maydonga taklif qilish uchun foydalanuvchilarni qidiring.",
     "chatWithSupport": "Qo'llab-quvvatlash bilan chat",
-    "newCourseAccess": "Standart holda, kurslar ochiq qidiruvda bo'lib, ularga qo'shilish uchun admin tasdiqlashi talab etiladi. Siz bu sozlamalarni istalgan vaqtda o'zgartirishingiz mumkin.",
     "onboardingLanguagesTitle": "Qaysi tilni o'rganmoqdasiz?",
     "supportSubtitle": "Savollaringiz bormi? Biz yordam berishga tayyormiz!",
     "autoIGCToolName": "Yuborishda avtomatik tekshirish",
@@ -6092,47 +6079,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6368,10 +6319,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7852,10 +7799,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@onboardingLanguagesTitle": {
         "type": "String",
         "placeholders": {}
@@ -8485,11 +8428,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Boshqalar sizning kursingizni qidirishiga ruxsat berish",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Hech qachon suhbatni o'tkazib yubormang!",
     "enableNotificationsDesc": "Pangea Chat uchun bildirishnomalarni ruxsat bering va til do'stlaringiz bilan bog'laning!",
     "enableNotifications": "Bildirishnomalarni ruxsat berish",
@@ -8582,7 +8520,6 @@
     },
     "readingAssistanceTutorialCollectToken": "O'rganish uchun so'zlarni tanlang",
     "requireAnalyticsAccessTitle": "Qo'shilish uchun analitika kirishini talab qiladi",
-    "requireAnalyticsAccessDesc": "Ishtirokchilar ushbu kursga qo'shilish uchun o'zlarining o'rganish analitikalariga kirish huquqini berishlari kerak",
     "analyticsAccessNoticeTitle": "Analitika kirishi talab qilinadi",
     "analyticsAccessNoticeDesc": "Ushbu kursga qo'shilish orqali siz adminlarga o'z o'rganish analitikangizga kirish huquqini berishga rozi bo'lasiz.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8590,10 +8527,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8826,28 +8759,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Talaffuz vositalari",
-    "audioTranscription": "AI audio transkriptsiyasi",
-    "visualLearnerSupport": "Vizual o'quvchilarni qo'llab-quvvatlash",
-    "instantWritingTranslation": "Zudlik bilan yozuv tarjimasi",
     "personalizedPracticeExercises": "Shaxsiylashtirilgan mashq vazifalari",
     "vocabularyFlashcards": "Lug'at kartochkalari",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -9892,14 +9805,11 @@
     "readAloudHeardAll": "Har bir soʻz eshitildi!",
     "readAloudNotHeard": "{count, plural, =1{1 ta soʻz eshitilmadi} other{{count} ta soʻz eshitilmadi}}",
     "readAloudTriesLeft": "{count, plural, =1{1 ta urinish qoldi} other{{count} ta urinish qoldi}}",
-    "readAloudHeardTranscript": "Eshitildi: {transcript}",
     "readAloudTranscribeFailed": "Yozuvni transkripsiya qilib boʻlmadi. Ulanishingizni tekshiring va qayta urinib koʻring.",
-    "readAloudMicUnavailable": "Mikrofon mavjud emas, shuning uchun bu soʻz maʼno mashqi sifatida beriladi.",
     "readAloudExample": "Misol",
     "readAloudStartOver": "Qaytadan boshlash",
     "readAloudStarting": "Mikrofon tayyorlanmoqda…",
     "readAloudListening": "Tinglanmoqda…",
-    "readAloudTake": "{number} qabul qiling",
     "videoWontPlayHere": "Bu video bu yerda ijro etilmaydi.",
     "watchOnYoutube": "YouTube'da tomosha qiling",
     "practiceStartWordCount": "{count, plural, =1{mashq qilish uchun soʻz} other{mashq qilish uchun soʻzlar}}",
@@ -9973,17 +9883,6 @@
     "endActivityClaimFailed": "Maqsadlaringizni tugatganingizni yubora olmadik.",
     "emptyCoursePlan": "Bu kursda hali hech qanday mashg'ulotlar yo'q",
     "practiceChooseAType": "Boshlash uchun mashq turini tanlang",
-    "protectedRefusedMessagesOutside": "Oʻqituvchingiz ushbu kursdan tashqaridagi xabarlarni oʻchirib qoʻydi.",
-    "protectedRefusedCallsOutside": "Oʻqituvchingiz ushbu kursdan tashqaridagi qoʻngʻiroqlarni oʻchirib qoʻydi.",
-    "protectedRefusedCoursesOutside": "Oʻqituvchingiz boshqa kurslarga qoʻshilishni oʻchirib qoʻydi.",
-    "protectedRefusedMessages": "Oʻqituvchingiz xabarlarni oʻchirib qoʻydi.",
-    "protectedRefusedCalls": "Oʻqituvchingiz qoʻngʻiroqlarni oʻchirib qoʻydi.",
-    "protectedRefusedCourseChats": "Oʻqituvchingiz kurs chatlari va mashgʻulotlarini oʻchirib qoʻydi.",
-    "courseChatsTurnedOff": "O‘qituvchingiz kurs suhbatlarini o‘chirib qo‘ydi. O‘qituvchingiz ularni yoqmaguncha yoki siz kursni tamomlamaguningizcha ular qulflangan bo‘ladi.",
-    "protectedRefusedTheirMessages": "Bu shaxsning oʻqituvchisi xabarlarni oʻchirib qoʻydi.",
-    "protectedRefusedTheirCalls": "Bu shaxsning oʻqituvchisi qoʻngʻiroqlarni oʻchirib qoʻydi.",
-    "protectedRefusedTheirCourseChats": "Bu shaxsning oʻqituvchisi kurs chatlari va mashgʻulotlarini oʻchirib qoʻydi.",
-    "protectedRefusedTheirCourses": "Bu shaxsning oʻqituvchisi boshqa kurslarga qoʻshilishni oʻchirib qoʻydi.",
     "protectedUnavailable": "Bu hozircha mavjud emas, keyinroq qayta urinib koʻring.",
     "protectedAskedToManage": "Oʻqituvchingiz {course} kursida hisobingizni boshqarishni soʻradi",
     "protectedDeclineLeaves": "Agar rad etsangiz, {course} kursini tark etasiz.",
@@ -10003,5 +9902,121 @@
     "seatInviteAppleApprovalNote": "Agar emailingizni Apple bilan yashirsangiz, oʻqituvchingiz uni tasdiqlashi kerak boʻladi.",
     "seatInviteOtherEmailApprovalMessage": "Siz kursga qoʻshilasiz, lekin oʻqituvchingiz bu manzilni tasdiqlashi kerak boʻladi.",
     "seatInviteUseInvitedEmail": "{email} dan foydalanish",
-    "seatInviteContinueAnyway": "Baribir davom etish"
+    "seatInviteContinueAnyway": "Baribir davom etish",
+    "protectedRefusedMessagesOutside": "Ushbu kursdan tashqaridagi xabarlar oʻchirilgan.",
+    "protectedRefusedCallsOutside": "Ushbu kursdan tashqaridagi qoʻngʻiroqlar oʻchirilgan.",
+    "protectedRefusedCoursesOutside": "Boshqa kurslarga qoʻshilish oʻchirilgan.",
+    "protectedRefusedMessages": "Xabarlar oʻchirilgan.",
+    "protectedRefusedCalls": "Qoʻngʻiroqlar oʻchirilgan.",
+    "protectedRefusedCourseChats": "Kurs chatlari va sessiyalari oʻchirilgan.",
+    "courseChatsTurnedOff": "Kurs chatlari oʻchirilgan. Ular qayta yoqilmaguncha yoki siz bitirmaguningizcha qulflangan boʻladi.",
+    "protectedRefusedTheirMessages": "Bu shaxs uchun xabarlar oʻchirilgan.",
+    "protectedRefusedTheirCalls": "Bu shaxs uchun qoʻngʻiroqlar oʻchirilgan.",
+    "protectedRefusedTheirCourseChats": "Bu shaxs uchun kurs chatlari va sessiyalari oʻchirilgan.",
+    "protectedRefusedTheirCourses": "Bu shaxs uchun boshqa kurslarga qoʻshilish oʻchirilgan.",
+    "callTranscriptReasonNotCarrier": "{name}ning qoʻngʻirogʻi ularning boshqa qurilmasida yozib olingan, bu qurilmada emas, shuning uchun bu qurilmadan transkript olinmadi.",
+    "callTranscriptReasonTapFailed": "{name}ning qurilmasi ushbu qoʻngʻiroq paytida oʻz audiosini yozib ololmadi, shuning uchun ular aytgan hech narsa transkript qilinmadi.",
+    "callTranscriptReasonTapFailedPartial": "{name}ning qurilmasi qoʻngʻiroqning oʻrtasida oʻz audiosini yozib olishni toʻxtatdi, shuning uchun ular aytgan qolgan qismi yoʻq.",
+    "callTranscriptReasonRecoveredPartial": "Qoʻngʻiroq paytida {name}ning qurilmasida ilova yopildi. Faqat yopilishidan oldin saqlangan narsalar shu yerda.",
+    "playLevelTitle": "Qanday oʻynashni xohlaysiz?",
+    "playLevelEasy": "Oson",
+    "playLevelMedium": "Oʻrta",
+    "playLevelHard": "Qiyin",
+    "activityCallFull": "Bu faoliyat allaqachon toʻla, shuning uchun qoʻngʻiroq rad etildi.",
+    "activityCallJoinFailed": "Bu qoʻngʻiroq uchun faoliyat ochilmadi, shuning uchun qoʻngʻiroq rad etildi.",
+    "activityCallIncoming": "Faoliyat: {title}",
+    "activityCallRecordingNotice": "Bu qoʻngʻiroq transkript qilinadi va faoliyatda saqlanadi. Faoliyatdagi hamma, shu jumladan oʻqituvchilar ham uni oʻqishi va tinglashi mumkin.",
+    "activityCallSaving": "Qoʻngʻirogʻingizni saqlash va maqsadlaringizni tekshirish",
+    "activityCallStillSaving": "Qoʻngʻirogʻingiz hali ham saqlanmoqda. Siz chiqib ketishingiz mumkin; u oʻz-oʻzidan tugaydi.",
+    "activityCallPartner": "Qoʻngʻiroq",
+    "activityCallAgain": "Qayta qoʻngʻiroq qilish",
+    "activityCallAFriend": "Doʻstga qoʻngʻiroq qilish",
+    "activityCallImDone": "Men tugatdim",
+    "activityCallPangeaBot": "Pangea Botga qoʻngʻiroq qilish",
+    "botCallSayHello": "Boshlash uchun salom ayting",
+    "botCallShowCaptions": "Sarlavhalar",
+    "botCallHideCaptions": "Sarlavhalarni yashirish",
+    "botCallRepeat": "Yana ayting",
+    "botCallRepeatTooltip": "Pangea Bot oʻzining oxirgi gapini yana, sekinroq aytadi",
+    "botCallHint": "Maslahat",
+    "botCallHintTooltip": "Keyin aytishingiz mumkin boʻlgan jumlani koʻrsatish",
+    "botCallHintHeading": "Siz aytishingiz mumkin",
+    "activityCallCoursemates": "Kursdoshlar",
+    "callTimeLeft": "{time} qoldi",
+    "botCallDailyCap": "Bugungi 3 ta bot qoʻngʻirogʻidan foydalandingiz. Ertaga yana urinib koʻring yoki doʻstingizga qoʻngʻiroq qiling.",
+    "botCallNotThisActivity": "Bu faoliyatni bot bilan oʻynab boʻlmaydi.",
+    "botCallUnavailable": "Bot hozir qoʻngʻiroqlarni qabul qila olmaydi. Tez orada yana urinib koʻring.",
+    "activityCallNotScoredTitle": "Nutqingiz baholanmaydi",
+    "activityCallNotScoredMessage": "Qoʻngʻiroqda aytganlaringizni baholash uchun Pro kerak. Siz hali ham qoʻngʻiroq qilib oʻynashingiz mumkin.",
+    "activityCallAnyway": "Baribir qoʻngʻiroq qilish",
+    "activityCallNotReachable": "Ularga hali qoʻngʻiroq qilib boʻlmaydi. Ular ilovani ochgandan keyin yana urinib koʻring.",
+    "activityCallNoFriends": "Hali qoʻngʻiroq qilish uchun kontaktlar yoʻq. Avval kimdir bilan suhbatni boshlang.",
+    "playLevelEasyDescription": "Tarjima, grammatika va soʻz yordami bilan matnli va ovozli xabarlar.",
+    "playLevelMediumDescription": "Faqat soʻz yordami bilan matnli va ovozli xabarlar.",
+    "playLevelHardDescription": "Haqiqiy vaqtdagi ovozli qoʻngʻiroqlar.",
+    "tutorialSequenceTitlePlayLevels": "Darajani tanlash",
+    "tutorialPlayLevels": "Qiyinroq darajalarda koʻproq XP ishlang.",
+    "proFeatureListening": "Tinglash amaliyoti va talaffuz boʻyicha qoʻllanmalar",
+    "proFeatureSpeaking": "Haqiqiy gapirish amaliyoti",
+    "proFeatureVoiceCalls": "Haqiqiy vaqt rejimida AI ovozli qoʻngʻiroqlar",
+    "proFeatureTranslationGrammar": "Interaktiv tarjima va grammatika yordami",
+    "leaveThisActivity": "Bu mashg'ulotdan chiqasizmi?",
+    "subscriptionFreeUntilNoCard": "{date}gacha bepul. Kartangiz roʻyxatdan oʻtmagan, shuning uchun rejangiz shu sanada tugaydi.",
+    "subscriptionNoCardEndsOn": "Kartangiz roʻyxatdan oʻtmagan, shuning uchun rejangiz {date}da tugaydi.",
+    "subscriptionFullPriceFrom": "{date}dan boshlab toʻliq narx ({price})",
+    "subscriptionFullPriceFromDate": "{date}dan boshlab toʻliq narx",
+    "addACard": "Karta qoʻshish",
+    "fullPriceStruck": "Toʻliq narx {price}",
+    "goals": "Maqsadlar",
+    "activityQuestions": "Savollar",
+    "goalXpEach": "Har biri uchun +{xp} XP",
+    "jumpToActivityMedia": "Rasm yoki videoga oʻtish",
+    "allGoalsCompletedHint": "Barcha maqsadlar bajarildi. Suhbatni tugatganingizda shu yerni bosing.",
+    "allGoalsCompletedHintTouch": "Barcha maqsadlar bajarildi. Suhbatni tugatganingizda shu yerni bosing.",
+    "allQuestionsAnsweredHint": "Barcha savollarga javob berildi. Suhbatni tugatganingizda shu yerni bosing.",
+    "allQuestionsAnsweredHintTouch": "Barcha savollarga javob berildi. Suhbatni tugatganingizda shu yerni bosing.",
+    "protectedRefusedMediaOutside": "Ushbu kursdan tashqaridagi rasmlar va videolar oʻchirilgan.",
+    "protectedRefusedMedia": "Rasmlar va videolar oʻchirilgan.",
+    "coursePlanNotChanged": "Kurs rejasi oʻzgartirilmadi. Internet aloqangizni tekshiring va qayta urinib koʻring.",
+    "courseCanDoListNotSaved": "Kursingiz yaratildi, ammo uning {canDo} roʻyxati saqlanmadi. Ulanishingizni tekshiring va qayta urinib koʻring.",
+    "coursePlanSavedCanDoListNotSaved": "Kurs rejasi saqlandi, ammo uning {canDo} roʻyxati saqlanmadi. Ulanishingizni tekshiring va qayta urinib koʻring.",
+    "protectedRefusedSetBy": "{refusal} {teacher} tomonidan oʻrnatilgan.",
+    "whoCanJoin": "Kimlar qoʻshila oladi?",
+    "approvalRequired": "Tasdiqlash talab qilinadi",
+    "courseAccessCodeNote": "Kurs kodingiz yoki taklifnomangizga ega boʻlgan talabalar, nima tanlashingizdan qatʼi nazar, darhol qoʻshila oladilar.",
+    "requireAnalyticsAccessSummary": "O‘quvchilar qo‘shilganlarida o‘rganish jarayonlarini siz bilan bo‘lishadilar.",
+    "courseAccessProtected": "Himoyalangan",
+    "courseKindPublicDesc": "Ta'lim oluvchilarning global hamjamiyatlari uchun.\nKurs qidiruvida ro'yxatga olingan. Har kim qo'shilishi mumkin.",
+    "courseKindApprovalRequiredDesc": "Cheklangan ro'yxatga olishga ega onlayn maktablar uchun.\nKurs qidiruvida ro'yxatga olingan. Kim qo'shilishini siz tasdiqlaysiz.",
+    "courseKindPrivateDesc": "Ochiq ro'yxatga olishsiz muassasalar uchun.\nKurs qidiruvida ro'yxatga olinmagan. Kim qo'shilishini siz nazorat qilasiz.",
+    "courseKindProtectedDesc": "Voyaga yetmaganlar bilan muassasalar uchun.\nKurs qidiruvida ro'yxatga olinmagan. Kim qo'shilishini siz nazorat qilasiz. Talaba hisoblari ushbu kurs tomonidan boshqariladi.",
+    "courseKindProtectedHow": "Faqat tasdiqlangan o'qituvchi o'qituvchi boshqaruv panelidan himoyalangan kurs yaratishi mumkin.",
+    "courseKindProtectedLocked": "Ushbu kurs himoyalangan. Uning turi faqat o'qituvchi boshqaruv panelidan o'zgartirilishi mumkin.",
+    "signedInAs": "{account} sifatida tizimga kirgan",
+    "notYou": "Siz emasmisiz?",
+    "userRole": "Rol",
+    "showEmojis": "Emojilarni koʻrsatish",
+    "showTranscriptions": "Transkripsiyalarni koʻrsatish",
+    "readAloudMicUnavailableTitle": "Mikrofon mavjud emas",
+    "readAloudMicUnavailableBody": "Nutq amaliyoti uchun mikrofon kerak. Ushbu mashg'ulotning qolgan qismida siz baland ovozda o'qiydigan so'zlar buning o'rniga ma'no mashqlariga aylanadi.",
+    "practiceSkillPausedToday": "Bugun bu so'zlarni shunday mashq qildingiz. Ertaga yana urinib ko'ring.",
+    "practiceSkillNeedsConnection": "Internetga ulanish kerak.",
+    "practiceSkillMeaningOnly": "Bu mashq faqat ma'nolarni o'z ichiga oladi.",
+    "playLevelEasyTileLine": "Toʻliq yordam",
+    "playLevelMediumTileLine": "Soʻz yordami",
+    "playLevelHardTileLine": "Ovozli qoʻngʻiroq",
+    "moderationRefusedName": "Avtomatik filtr bu ismga ruxsat bermaydi. Iltimos, boshqa ism tanlang. Agar bu xato deb o‘ylasangiz, o‘qituvchingizga xabar bering.",
+    "moderationRefusedUsername": "Avtomatik filtr bu foydalanuvchi nomiga ruxsat bermaydi. Iltimos, boshqa foydalanuvchi nomi tanlang. Agar bu xato deb o‘ylasangiz, o‘qituvchingizga xabar bering.",
+    "accountPausedByCourse": "{course} sizning hisobingizni to'xtatdi. Bu haqda so'rash uchun kurs ma'murlariga xabar yuboring.",
+    "accountPausedByYourCourse": "Kurs hisobingizni to'xtatdi. Bu haqda so'rash uchun kurs ma'murlariga xabar yuboring.",
+    "accountPausedByPangea": "Pangea hisobingizni to'xtatdi. Bu haqda so'rash uchun Pangea qo'llab-quvvatlash xizmatiga xabar yuboring.",
+    "accountPausedSendRetry": "Yuborib bo'lmadi. Bir ozdan keyin qayta urinib ko'ring.",
+    "translationOffInMedium": "{level}da tarjima oʻchirilgan.",
+    "writingHelpOffInMedium": "{level}da yozish yordami oʻchirilgan.",
+    "freeProCodeOffer": "{months, plural, =1{Bu kod sizga 1 oy bepul Pro beradi.} other{Bu kod sizga {months} oy bepul Pro beradi.}}",
+    "claimFreePro": "Bepul Pro'ni oling",
+    "claimFreeProOnWeb": "Veb-saytda oling",
+    "freeProClaimed": "Sizda {date}gacha Pro bor.",
+    "alreadyHaveProUntil": "Sizda {date}gacha Pro bor. Bu kod hali ishlatilmagan, shuning uchun uni boshqaga berishingiz mumkin.",
+    "alreadyHavePro": "Sizda allaqachon Pro bor. Bu kod hali ishlatilmagan, shuning uchun uni boshqaga berishingiz mumkin."
 }

@@ -2286,7 +2286,6 @@
     "unreadChatsInApp": "{appname}: {unread} การสนทนาที่ไม่ได้อ่าน",
     "noDatabaseEncryption": "การเข้ารหัสฐานข้อมูลไม่ได้รับการสนับสนุนบนแพลตฟอร์มนี้",
     "thereAreCountUsersBlocked": "ขณะนี้มีผู้ใช้ที่ถูกบล็อกจำนวน {count}",
-    "restricted": "ถูกจำกัด",
     "knockRestricted": "การเคาะถูกจำกัด",
     "goToSpace": "ไปยังพื้นที่: {space}",
     "markAsUnread": "ทำเครื่องหมายว่าไม่ได้อ่าน",
@@ -2940,17 +2939,8 @@
     "introductions": "คำแนะนำ",
     "announcements": "ประกาศ",
     "activities": "กิจกรรม",
-    "access": "การเข้าถึง",
-    "howSpaceCanBeFound": "วิธีที่สามารถค้นหาห้องนี้ได้",
     "private": "ส่วนตัว",
-    "cannotBeFoundInSearch": "ไม่สามารถค้นหาได้ในผลการค้นหา",
     "public": "สาธารณะ",
-    "visibleToCommunity": "มองเห็นได้ในชุมชน Pangea Chat กว้างขึ้นผ่าน \"ค้นหาคอร์ส\"",
-    "howSpaceCanBeJoined": "วิธีการเข้าร่วมคอร์สนี้",
-    "canBeFoundVia": "สามารถค้นหาได้โดย:",
-    "canBeFoundViaInvitation": "• คำเชิญ",
-    "canBeFoundViaCodeOrLink": "• รหัสหรือลิงก์",
-    "canBeFoundViaKnock": "• คำขอเข้าร่วมและการอนุมัติจากผู้ดูแลระบบ",
     "sendActivities": "ส่งกิจกรรม",
     "directMessage": "ข้อความส่วนตัว",
     "newDirectMessage": "ข้อความส่วนตัวใหม่",
@@ -3001,7 +2991,6 @@
     "inviteDesc": "เชิญโดยชื่อผู้ใช้ โดยรหัส หรือ ลิงก์",
     "editCourseDesc": "ที่นี่คุณสามารถแก้ไขชื่อคำอธิบายของหลักสูตร ฯลฯ",
     "permissionsDesc": "ตั้งค่าสิทธิ์ เช่น ใครสามารถเชิญผู้ใช้ ส่งข้อความ สร้างแชท ฯลฯ",
-    "accessDesc": "คุณสามารถทำให้หลักสูตรของคุณเปิดสู่โลก หรือ ทำให้เป็นส่วนตัวและปลอดภัย",
     "deleteDesc": "เฉพาะผู้ดูแลระบบเท่านั้นที่สามารถลบหลักสูตรได้ นี่เป็นการดำเนินการที่ทำลายล้าง ซึ่งจะลบผู้ใช้ทั้งหมดและลบแชทที่เลือกภายในหลักสูตร โปรดดำเนินการด้วยความระมัดระวัง",
     "whatNow": "ตอนนี้ทำอะไรดี?",
     "chooseNextActivity": "เลือกกิจกรรมถัดไปของคุณ!",
@@ -3063,7 +3052,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-07 09:07:31.496792",
+    "@@last_modified": "2026-12-13 10:51:27.364103",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -3446,10 +3435,6 @@
     "@thereAreCountUsersBlocked": {
         "type": "String",
         "count": {}
-    },
-    "@restricted": {
-        "type": "String",
-        "placeholders": {}
     },
     "@knockRestricted": {
         "type": "String",
@@ -6169,47 +6154,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6445,10 +6394,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8231,11 +8176,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "ตามค่าเริ่มต้น หลักสูตรจะสามารถค้นหาได้สาธารณะและต้องการการอนุมัติจากผู้ดูแลระบบเพื่อเข้าร่วม คุณสามารถแก้ไขการตั้งค่าเหล่านี้ได้ตลอดเวลา",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "คุณกำลังเรียนภาษาอะไรอยู่?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -9110,11 +9050,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "อนุญาตให้ผู้อื่นค้นหาหลักสูตรของคุณ",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "ไม่พลาดการสนทนา!",
     "enableNotificationsDesc": "อนุญาตการแจ้งเตือนสำหรับ Pangea Chat และเชื่อมต่อกับเพื่อนที่พูดภาษาของคุณ!",
     "enableNotifications": "อนุญาตการแจ้งเตือน",
@@ -9207,7 +9142,6 @@
     },
     "readingAssistanceTutorialCollectToken": "เลือกคำเพื่อเรียนรู้เพิ่มเติมเกี่ยวกับพวกเขา",
     "requireAnalyticsAccessTitle": "ต้องการการเข้าถึงการวิเคราะห์เพื่อเข้าร่วม",
-    "requireAnalyticsAccessDesc": "ผู้เข้าร่วมต้องอนุญาตการเข้าถึงการวิเคราะห์การเรียนรู้ของตนเพื่อเข้าร่วมหลักสูตรนี้",
     "analyticsAccessNoticeTitle": "ต้องการการเข้าถึงการวิเคราะห์",
     "analyticsAccessNoticeDesc": "โดยการเข้าร่วมหลักสูตรนี้ คุณตกลงที่จะอนุญาตให้ผู้ดูแลระบบเข้าถึงการวิเคราะห์การเรียนรู้ของคุณ",
     "@readingAssistanceTutorialCollectToken": {
@@ -9215,10 +9149,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9451,28 +9381,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "เครื่องมือการออกเสียง",
-    "audioTranscription": "การถอดเสียง AI",
-    "visualLearnerSupport": "การสนับสนุนผู้เรียนแบบมองเห็น",
-    "instantWritingTranslation": "การแปลการเขียนทันที",
     "personalizedPracticeExercises": "แบบฝึกหัดการฝึกฝนที่ปรับให้เหมาะสม",
     "vocabularyFlashcards": "แฟลชการ์ดคำศัพท์",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10517,14 +10427,11 @@
     "readAloudHeardAll": "ได้ยินทุกคำแล้ว!",
     "readAloudNotHeard": "{count, plural, =1{ไม่ได้ยิน 1 คำ} other{ไม่ได้ยิน {count} คำ}}",
     "readAloudTriesLeft": "{count, plural, =1{เหลือ 1 ครั้ง} other{เหลือ {count} ครั้ง}}",
-    "readAloudHeardTranscript": "ได้ยิน: {transcript}",
     "readAloudTranscribeFailed": "ถอดเสียงบันทึกของคุณไม่ได้ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
-    "readAloudMicUnavailable": "ไม่มีไมโครโฟน ดังนั้นคำนี้จึงเป็นการฝึกความหมายแทน",
     "readAloudExample": "ตัวอย่าง",
     "readAloudStartOver": "เริ่มใหม่",
     "readAloudStarting": "กำลังเตรียมไมโครโฟน…",
     "readAloudListening": "กำลังฟัง…",
-    "readAloudTake": "ครั้งที่ {number}",
     "videoWontPlayHere": "วิดีโอนี้เล่นที่นี่ไม่ได้",
     "watchOnYoutube": "ดูบน YouTube",
     "practiceStartWordCount": "{count, plural, =1{คำศัพท์ที่จะฝึก} other{คำศัพท์ที่จะฝึก}}",
@@ -10598,17 +10505,6 @@
     "endActivityClaimFailed": "เราไม่สามารถส่งข้อมูลว่าคุณทำเป้าหมายเสร็จสิ้นได้",
     "emptyCoursePlan": "หลักสูตรนี้ยังไม่มีกิจกรรม",
     "practiceChooseAType": "เลือกประเภทการฝึกเพื่อเริ่มต้น",
-    "protectedRefusedMessagesOutside": "ครูของคุณปิดข้อความนอกคอร์สนี้แล้ว",
-    "protectedRefusedCallsOutside": "ครูของคุณปิดการโทรนอกคอร์สนี้แล้ว",
-    "protectedRefusedCoursesOutside": "ครูของคุณปิดการเข้าร่วมคอร์สอื่นแล้ว",
-    "protectedRefusedMessages": "ครูของคุณปิดข้อความแล้ว",
-    "protectedRefusedCalls": "ครูของคุณปิดการโทรแล้ว",
-    "protectedRefusedCourseChats": "ครูของคุณปิดการแชทและเซสชันของคอร์สแล้ว",
-    "courseChatsTurnedOff": "ครูของคุณปิดแชทของหลักสูตรแล้ว แชทจะถูกล็อกไว้จนกว่าครูจะเปิดอีกครั้งหรือคุณจบหลักสูตร",
-    "protectedRefusedTheirMessages": "ครูของบุคคลนี้ปิดข้อความแล้ว",
-    "protectedRefusedTheirCalls": "ครูของบุคคลนี้ปิดการโทรแล้ว",
-    "protectedRefusedTheirCourseChats": "ครูของบุคคลนี้ปิดการแชทและเซสชันของคอร์สแล้ว",
-    "protectedRefusedTheirCourses": "ครูของบุคคลนี้ปิดการเข้าร่วมคอร์สอื่นแล้ว",
     "protectedUnavailable": "ไม่สามารถใช้งานได้ในขณะนี้ โปรดลองอีกครั้งในภายหลัง",
     "protectedAskedToManage": "ครูของคุณขอจัดการบัญชีของคุณใน {course}",
     "protectedDeclineLeaves": "หากคุณปฏิเสธ คุณจะออกจาก {course}",
@@ -10628,5 +10524,121 @@
     "seatInviteAppleApprovalNote": "หากคุณซ่อนอีเมลของคุณกับ Apple ครูของคุณจะต้องอนุมัติ",
     "seatInviteOtherEmailApprovalMessage": "คุณจะยังคงเข้าร่วมหลักสูตร แต่ครูของคุณจะต้องอนุมัติที่อยู่นี้",
     "seatInviteUseInvitedEmail": "ใช้อีเมล {email}",
-    "seatInviteContinueAnyway": "ดำเนินการต่อ"
+    "seatInviteContinueAnyway": "ดำเนินการต่อ",
+    "protectedRefusedMessagesOutside": "ปิดข้อความนอกหลักสูตรนี้",
+    "protectedRefusedCallsOutside": "ปิดการโทรนอกหลักสูตรนี้",
+    "protectedRefusedCoursesOutside": "ปิดการเข้าร่วมหลักสูตรอื่น",
+    "protectedRefusedMessages": "ปิดข้อความ",
+    "protectedRefusedCalls": "ปิดการโทร",
+    "protectedRefusedCourseChats": "ปิดการแชทและเซสชันของหลักสูตร",
+    "courseChatsTurnedOff": "ปิดการแชทของหลักสูตร การแชทจะถูกล็อกจนกว่าจะเปิดอีกครั้งหรือคุณสำเร็จการศึกษา",
+    "protectedRefusedTheirMessages": "ปิดข้อความสำหรับบุคคลนี้",
+    "protectedRefusedTheirCalls": "ปิดการโทรสำหรับบุคคลนี้",
+    "protectedRefusedTheirCourseChats": "ปิดการแชทและเซสชันของหลักสูตรสำหรับบุคคลนี้",
+    "protectedRefusedTheirCourses": "ปิดการเข้าร่วมหลักสูตรอื่นสำหรับบุคคลนี้",
+    "callTranscriptReasonNotCarrier": "การโทรของ {name} ถูกบันทึกบนอุปกรณ์อื่นของพวกเขา ไม่ใช่อุปกรณ์นี้ ดังนั้นจึงไม่มีการถอดเสียงจากอุปกรณ์นี้",
+    "callTranscriptReasonTapFailed": "อุปกรณ์ของ {name} ไม่สามารถบันทึกเสียงของตัวเองได้ในระหว่างการโทรนี้ ดังนั้นจึงไม่มีการถอดเสียงสิ่งที่พวกเขาพูด",
+    "callTranscriptReasonTapFailedPartial": "อุปกรณ์ของ {name} หยุดบันทึกเสียงของตัวเองระหว่างการโทร ดังนั้นส่วนที่เหลือของสิ่งที่พวกเขาพูดจึงขาดหายไป",
+    "callTranscriptReasonRecoveredPartial": "แอปปิดบนอุปกรณ์ของ {name} ระหว่างการโทร มีเพียงสิ่งที่บันทึกไว้ก่อนที่แอปจะปิดเท่านั้นที่อยู่ที่นี่",
+    "playLevelTitle": "คุณต้องการเล่นอย่างไร?",
+    "playLevelEasy": "ง่าย",
+    "playLevelMedium": "ปานกลาง",
+    "playLevelHard": "ยาก",
+    "activityCallFull": "กิจกรรมนี้เต็มแล้ว ดังนั้นการโทรจึงถูกปฏิเสธ",
+    "activityCallJoinFailed": "ไม่สามารถเปิดกิจกรรมสำหรับการโทรนี้ได้ ดังนั้นการโทรจึงถูกปฏิเสธ",
+    "activityCallIncoming": "กิจกรรม: {title}",
+    "activityCallRecordingNotice": "การโทรนี้จะถูกถอดเสียงและบันทึกในกิจกรรม ทุกคนในกิจกรรม รวมถึงครูผู้สอน สามารถอ่านและฟังได้",
+    "activityCallSaving": "กำลังบันทึกการโทรของคุณและตรวจสอบเป้าหมายของคุณ",
+    "activityCallStillSaving": "การโทรของคุณยังคงถูกบันทึกอยู่ คุณสามารถออกได้ มันจะเสร็จสิ้นเอง",
+    "activityCallPartner": "โทร",
+    "activityCallAgain": "โทรอีกครั้ง",
+    "activityCallAFriend": "โทรหาเพื่อน",
+    "activityCallImDone": "ฉันทำเสร็จแล้ว",
+    "activityCallPangeaBot": "โทรหา Pangea Bot",
+    "botCallSayHello": "ทักทายเพื่อเริ่มต้น",
+    "botCallShowCaptions": "คำบรรยาย",
+    "botCallHideCaptions": "ซ่อนคำบรรยาย",
+    "botCallRepeat": "พูดอีกครั้ง",
+    "botCallRepeatTooltip": "Pangea Bot พูดประโยคสุดท้ายอีกครั้ง ช้าลง",
+    "botCallHint": "คำใบ้",
+    "botCallHintTooltip": "แสดงประโยคที่คุณสามารถพูดต่อไปได้",
+    "botCallHintHeading": "คุณสามารถพูดว่า",
+    "activityCallCoursemates": "เพื่อนร่วมชั้น",
+    "callTimeLeft": "เหลือ {time}",
+    "botCallDailyCap": "คุณใช้การโทรบอทครบ 3 ครั้งสำหรับวันนี้แล้ว ลองอีกครั้งในวันพรุ่งนี้ หรือโทรหาเพื่อน",
+    "botCallNotThisActivity": "กิจกรรมนี้ไม่สามารถเล่นกับบอทได้",
+    "botCallUnavailable": "บอทไม่สามารถรับสายได้ในขณะนี้ โปรดลองอีกครั้งในไม่ช้า",
+    "activityCallNotScoredTitle": "คำพูดของคุณจะไม่ถูกให้คะแนน",
+    "activityCallNotScoredMessage": "การให้คะแนนสิ่งที่คุณพูดในการโทรต้องใช้ Pro คุณยังคงสามารถโทรและเล่นได้",
+    "activityCallAnyway": "โทรต่อไป",
+    "activityCallNotReachable": "ยังไม่สามารถโทรหาพวกเขาได้ ลองอีกครั้งเมื่อพวกเขาเปิดแอป",
+    "activityCallNoFriends": "ยังไม่มีผู้ติดต่อให้โทร เริ่มการสนทนากับใครบางคนก่อน",
+    "playLevelEasyDescription": "ข้อความและข้อความเสียงพร้อมการแปล ไวยากรณ์ และตัวช่วยคำศัพท์",
+    "playLevelMediumDescription": "ข้อความและข้อความเสียงพร้อมตัวช่วยคำศัพท์",
+    "playLevelHardDescription": "การโทรด้วยเสียงแบบเรียลไทม์",
+    "tutorialSequenceTitlePlayLevels": "การเลือกระดับ",
+    "tutorialPlayLevels": "รับ XP มากขึ้นในระดับความยากที่สูงขึ้น",
+    "proFeatureListening": "ฝึกฟังและคู่มือการออกเสียง",
+    "proFeatureSpeaking": "ฝึกพูดแบบเจ้าของภาษา",
+    "proFeatureVoiceCalls": "โทรคุยกับ AI แบบเรียลไทม์",
+    "proFeatureTranslationGrammar": "การแปลแบบโต้ตอบและความช่วยเหลือด้านไวยากรณ์",
+    "leaveThisActivity": "ออกจากกิจกรรมนี้หรือไม่",
+    "subscriptionFreeUntilNoCard": "ฟรีจนถึงวันที่ {date} ไม่มีบัตรในระบบ แผนของคุณจะสิ้นสุดในวันนั้น",
+    "subscriptionNoCardEndsOn": "ไม่มีบัตรในระบบ แผนของคุณจะสิ้นสุดในวันที่ {date}",
+    "subscriptionFullPriceFrom": "ราคาเต็ม ({price}) ตั้งแต่วันที่ {date}",
+    "subscriptionFullPriceFromDate": "ราคาเต็มตั้งแต่วันที่ {date}",
+    "addACard": "เพิ่มบัตร",
+    "fullPriceStruck": "ราคาเต็ม {price}",
+    "goals": "เป้าหมาย",
+    "activityQuestions": "คำถาม",
+    "goalXpEach": "+{xp} XP ต่อชิ้น",
+    "jumpToActivityMedia": "ข้ามไปยังรูปภาพหรือวิดีโอ",
+    "allGoalsCompletedHint": "ทำเป้าหมายครบแล้ว คลิกที่นี่เมื่อคุณสนทนาเสร็จ",
+    "allGoalsCompletedHintTouch": "ทำเป้าหมายครบแล้ว แตะที่นี่เมื่อคุณสนทนาเสร็จ",
+    "allQuestionsAnsweredHint": "ตอบคำถามครบแล้ว คลิกที่นี่เมื่อคุณสนทนาเสร็จ",
+    "allQuestionsAnsweredHintTouch": "ตอบคำถามครบแล้ว แตะที่นี่เมื่อคุณสนทนาเสร็จ",
+    "protectedRefusedMediaOutside": "ปิดรูปภาพและวิดีโอจากภายนอกคอร์สนี้แล้ว",
+    "protectedRefusedMedia": "ปิดรูปภาพและวิดีโอแล้ว",
+    "coursePlanNotChanged": "แผนหลักสูตรไม่มีการเปลี่ยนแปลง ตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง",
+    "courseCanDoListNotSaved": "สร้างคอร์สของคุณแล้ว แต่รายการ {canDo} ยังไม่ได้บันทึก โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+    "coursePlanSavedCanDoListNotSaved": "บันทึกแผนการเรียนแล้ว แต่รายการ {canDo} ยังไม่ได้บันทึก โปรดตรวจสอบการเชื่อมต่อและลองอีกครั้ง",
+    "protectedRefusedSetBy": "{refusal} กำหนดโดย {teacher}",
+    "whoCanJoin": "ใครเข้าร่วมได้บ้าง?",
+    "approvalRequired": "ต้องได้รับการอนุมัติ",
+    "courseAccessCodeNote": "นักเรียนที่มีรหัสคอร์สหรือคำเชิญของคุณสามารถเข้าร่วมได้ทันที ไม่ว่าคุณจะเลือกอะไรก็ตาม",
+    "requireAnalyticsAccessSummary": "นักเรียนจะแชร์ความคืบหน้าในการเรียนรู้กับคุณเมื่อเข้าร่วม",
+    "courseAccessProtected": "มีการป้องกัน",
+    "courseKindPublicDesc": "สำหรับชุมชนการเรียนรู้ทั่วโลก\nแสดงในผลการค้นหาคอร์ส ทุกคนสามารถเข้าร่วมได้",
+    "courseKindApprovalRequiredDesc": "สำหรับโรงเรียนออนไลน์ที่มีการจำกัดการลงทะเบียน\nแสดงในผลการค้นหาคอร์ส คุณเป็นผู้พิจารณาอนุมัติผู้เข้าร่วม",
+    "courseKindPrivateDesc": "สำหรับสถาบันที่ไม่มีการลงทะเบียนแบบเปิด\nไม่แสดงในผลการค้นหาคอร์ส คุณเป็นผู้ควบคุมผู้เข้าร่วม",
+    "courseKindProtectedDesc": "สำหรับสถาบันที่มีผู้เยาว์\nไม่แสดงในผลการค้นหาคอร์ส คุณเป็นผู้ควบคุมผู้เข้าร่วม บัญชีนักเรียนจะได้รับการจัดการโดยคอร์สนี้",
+    "courseKindProtectedHow": "เฉพาะนักการศึกษาที่ได้รับการยืนยันเท่านั้นที่สามารถสร้างคอร์สแบบ Protected ได้จากแดชบอร์ดของนักการศึกษา",
+    "courseKindProtectedLocked": "คอร์สนี้เป็นแบบ Protected ประเภทของคอร์สสามารถเปลี่ยนแปลงได้จากแดชบอร์ดของนักการศึกษาเท่านั้น",
+    "signedInAs": "ลงชื่อเข้าใช้ในชื่อ {account}",
+    "notYou": "ไม่ใช่คุณใช่ไหม",
+    "userRole": "บทบาท",
+    "showEmojis": "แสดงอิโมจิ",
+    "showTranscriptions": "แสดงข้อความถอดเสียง",
+    "readAloudMicUnavailableTitle": "ไม่มีไมโครโฟน",
+    "readAloudMicUnavailableBody": "การฝึกพูดต้องใช้ไมโครโฟน สำหรับช่วงที่เหลือของเซสชันนี้ คำที่คุณจะต้องอ่านออกเสียงจะกลายเป็นการฝึกความหมายแทน",
+    "practiceSkillPausedToday": "วันนี้คุณได้ฝึกคำศัพท์เหล่านี้ไปแล้ว ลองอีกครั้งพรุ่งนี้",
+    "practiceSkillNeedsConnection": "ต้องเชื่อมต่ออินเทอร์เน็ต",
+    "practiceSkillMeaningOnly": "การฝึกนี้ครอบคลุมเฉพาะความหมายเท่านั้น",
+    "playLevelEasyTileLine": "ความช่วยเหลือเต็มรูปแบบ",
+    "playLevelMediumTileLine": "ความช่วยเหลือคำศัพท์",
+    "playLevelHardTileLine": "การโทรด้วยเสียง",
+    "moderationRefusedName": "ตัวกรองอัตโนมัติไม่อนุญาตให้ใช้ชื่อนี้ โปรดเลือกชื่ออื่น หากคุณคิดว่านี่เป็นข้อผิดพลาด โปรดแจ้งครูของคุณ",
+    "moderationRefusedUsername": "ตัวกรองอัตโนมัติไม่อนุญาตให้ใช้ชื่อผู้ใช้นี้ โปรดเลือกชื่อผู้ใช้อื่น หากคุณคิดว่านี่เป็นข้อผิดพลาด โปรดแจ้งครูของคุณ",
+    "accountPausedByCourse": "{course} ได้ระงับบัญชีของคุณ หากต้องการสอบถาม โปรดส่งข้อความถึงผู้ดูแลระบบของคอร์ส",
+    "accountPausedByYourCourse": "คอร์สของคุณได้ระงับบัญชีของคุณ หากต้องการสอบถาม โปรดส่งข้อความถึงผู้ดูแลระบบของคอร์สของคุณ",
+    "accountPausedByPangea": "Pangea ได้ระงับบัญชีของคุณ หากต้องการสอบถาม โปรดส่งข้อความถึงฝ่ายสนับสนุนของ Pangea",
+    "accountPausedSendRetry": "ส่งไม่ได้ โปรดลองอีกครั้งในภายหลัง",
+    "translationOffInMedium": "ปิดการแปลภาษาใน {level}",
+    "writingHelpOffInMedium": "ปิดความช่วยเหลือในการเขียนใน {level}",
+    "freeProCodeOffer": "{months, plural, =1{รหัสนี้ให้ Pro ฟรี 1 เดือน} other{รหัสนี้ให้ Pro ฟรี {months} เดือน}}",
+    "claimFreePro": "รับ Pro ฟรี",
+    "claimFreeProOnWeb": "รับทางเว็บ",
+    "freeProClaimed": "คุณมี Pro จนถึงวันที่ {date}",
+    "alreadyHaveProUntil": "คุณมี Pro อยู่แล้วจนถึงวันที่ {date} รหัสนี้ยังไม่ได้ใช้ คุณสามารถส่งต่อให้ผู้อื่นได้",
+    "alreadyHavePro": "คุณมี Pro อยู่แล้ว รหัสนี้ยังไม่ได้ใช้ คุณสามารถส่งต่อให้ผู้อื่นได้"
 }

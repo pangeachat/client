@@ -15,8 +15,8 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
-import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
 import 'package:fluffychat/pangea/common/utils/repeated_error_counter.dart';
+import 'package:fluffychat/pangea/common/utils/self_describing_error.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 
 class ErrorHandler {
@@ -61,6 +61,9 @@ class ErrorHandler {
   /// landed in one catch-all issue (CLIENT-B01, #9190). A guarded zone keeps
   /// those errors in Dart. Off web [body] runs as is: [PlatformDispatcher]
   /// already covers it there.
+  ///
+  /// Errors raised outside Dart, such as from browser extensions or injected
+  /// scripts, still arrive through Sentry's browser handler.
   ///
   /// [body] must initialize the binding and call `runApp` itself — Flutter
   /// requires the two to share a zone.
@@ -168,7 +171,7 @@ class ErrorHandler {
     }
     // A request timeout while the app is not resumed describes the device's
     // sleep, not the network: the OS suspends the socket and every pending
-    // timer fires together on wake (severity table, Timeout row; #9132).
+    // timer fires together on wake (repos-and-error-handling § Severity policy; #9132).
     if (e is TimeoutException && _appNotResumed) return false;
     // silent-ok: a read declined because the device is offline. The banner
     // already says so, and an offline device reports nothing
@@ -192,6 +195,10 @@ class ErrorHandler {
 
   /// Keys already reported this session via [logErrorOnce].
   static final Set<String> _reportedOnceKeys = {};
+
+  /// The [SelfDescribingError]s already reported, so a failure that reaches
+  /// two handlers is still one event.
+  static final Expando<bool> _reportedErrors = Expando();
 
   /// The grouping key and session cap key for the expired-token condition.
   static const List<String> _expiredTokenFingerprint = [
@@ -319,6 +326,9 @@ class ErrorHandler {
   /// per status + endpoint. Sentry groups by stack trace otherwise, and these
   /// all share one frame in [Requests], so every HTTP failure in the app
   /// collapsed into a single catch-all issue (#8469).
+  ///
+  /// A [SelfDescribingError] adds its own data to the report, and is reported
+  /// once however many handlers pass it here.
   static Future<void> logError({
     required Object e,
     StackTrace? s,
@@ -327,6 +337,11 @@ class ErrorHandler {
     Map<String, String>? tags,
   }) async {
     if (!shouldReport(e)) return;
+
+    if (e is SelfDescribingError) {
+      if (_reportedErrors[e] ?? false) return;
+      _reportedErrors[e] = true;
+    }
 
     // One condition is one report regardless of which call surfaced it. An
     // expired token or a connection that never reaches a server fails every
@@ -343,9 +358,9 @@ class ErrorHandler {
 
     debugPrint("error message: $e");
 
-    // An undecodable response describes itself: its status and lengths are
-    // the report, and no call site has them to pass.
-    final reported = e is UndecodableResponseException
+    // A self-describing error carries data that no call site has to pass,
+    // such as an undecodable response's status and lengths.
+    final reported = e is SelfDescribingError
         ? {...data, ...e.reportData}
         : data;
     Sentry.addBreadcrumb(Breadcrumb(data: reported));
@@ -357,6 +372,7 @@ class ErrorHandler {
       withScope: (scope) {
         scope.level =
             level ??
+            (e is SelfDescribingError ? e.reportLevel : null) ??
             (collapsed != null
                 ? SentryLevel.warning
                 : PangeaHttpException.severityOf(e));

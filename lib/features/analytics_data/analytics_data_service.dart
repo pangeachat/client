@@ -43,6 +43,9 @@ class AnalyticsStreamUpdate {
   /// [XPGainedEvent.totalPoints]. Read only by the XP gain/loss animation.
   final int totalPoints;
 
+  /// Constructs just blocked, and constructs just restored. Kept apart
+  /// because listeners react differently: the vocab list drops what was
+  /// blocked, the blocked-vocab page drops what was restored.
   final Set<ConstructIdentifier>? blockedConstructs;
   final Set<ConstructIdentifier>? restoredConstructs;
 
@@ -923,6 +926,13 @@ class AnalyticsDataService {
     if (newData.level > prevData.level) {
       events.add(LevelUpEvent(prevData.level, newData.level));
     } else if (newData.level < prevData.level || newData.totalXP < 0) {
+      // Level protection (analytics-system.instructions.md, "Growth and
+      // levels"): negative-XP uses are not meant to lower the level a learner
+      // sees, so the shortfall to the previous level's floor is stored as an
+      // XP offset and added to the total from here on. A total that has gone
+      // below zero is only brought back to zero, which is level 1 whatever
+      // the previous level was. Blocking constructs may lower a level, and it
+      // does not come through here.
       final lowerLevelXP = newData.totalXP < 0
           ? 0
           : DerivedAnalyticsDataModel.calculateXpWithLevel(prevData.level);
@@ -1112,6 +1122,9 @@ class AnalyticsDataService {
     _invalidateCaches();
   }
 
+  /// Puts restored constructs' XP back into the total. Like
+  /// [updateBlockedConstructs] it only recomputes: no XP-gained or level-up
+  /// event is added, so a restore shows no animation.
   Future<void> updateRestoredConstructs(
     Set<ConstructIdentifier> constructIds,
     String language,

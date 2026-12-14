@@ -191,8 +191,13 @@ class _SummaryBlock extends StatelessWidget {
 }
 
 /// Placeholder shown where a card will land while it is being generated.
-class _SummaryLoading extends StatelessWidget {
-  const _SummaryLoading();
+/// The summary's waiting state: an italic line over a spinner. Also what an
+/// activity played by call shows while the call is saved before the summary
+/// can be made, with [text] saying so.
+class ActivitySummaryLoading extends StatelessWidget {
+  final String? text;
+
+  const ActivitySummaryLoading({super.key, this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -201,7 +206,7 @@ class _SummaryLoading extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          L10n.of(context).generatingSummary,
+          text ?? L10n.of(context).generatingSummary,
           style: const TextStyle(fontStyle: FontStyle.italic),
           textAlign: TextAlign.center,
         ),
@@ -333,7 +338,7 @@ class ActivityParticipantSummaries extends StatelessWidget {
             participantId: selected.userId,
           ),
         if (selected.isLoading)
-          const _SummaryLoading()
+          const ActivitySummaryLoading()
         else if (participant != null) ...[
           if (selected.updateFailed)
             Text(

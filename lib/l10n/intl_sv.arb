@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-07 09:07:31.229851",
+    "@@last_modified": "2026-12-13 10:51:26.500655",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -2387,7 +2387,6 @@
     "unreadChatsInApp": "{appname}: {unread} olästa chattar",
     "noDatabaseEncryption": "Databas-kryptering stöds inte på denna plattform",
     "thereAreCountUsersBlocked": "Just nu är {count} användare blockerade.",
-    "restricted": "Begränsad",
     "knockRestricted": "Knackbegränsad",
     "goToSpace": "Gå till utrymme: {space}",
     "markAsUnread": "Markera som oläst",
@@ -3038,17 +3037,8 @@
     "introductions": "Introduktioner",
     "announcements": "Meddelanden",
     "activities": "Aktiviteter",
-    "access": "Åtkomst",
-    "howSpaceCanBeFound": "Hur denna kurs kan hittas",
     "private": "Privat",
-    "cannotBeFoundInSearch": "Kan inte hittas i sökningen",
     "public": "Offentlig",
-    "visibleToCommunity": "Synlig för det bredare Pangea Chat-samhället via \"Hitta en kurs\"",
-    "howSpaceCanBeJoined": "Hur denna kurs kan anslutas",
-    "canBeFoundVia": "Kan hittas via:",
-    "canBeFoundViaInvitation": "• inbjudan",
-    "canBeFoundViaCodeOrLink": "• kod eller länk",
-    "canBeFoundViaKnock": "• begär att gå med och administratörsgodkännande",
     "sendActivities": "Skicka aktiviteter",
     "directMessage": "Direktmeddelande",
     "newDirectMessage": "Nytt direktmeddelande",
@@ -3100,7 +3090,6 @@
     "inviteDesc": "Via användarnamn, kod eller länk",
     "editCourseDesc": "Här kan du redigera kursens titel, beskrivning, etc.",
     "permissionsDesc": "Ställ in behörigheter som vem som kan bjuda in användare, skicka meddelanden, skapa chattar, etc.",
-    "accessDesc": "Du kan göra din kurs öppen för världen! Eller, gör din kurs privat och säker.",
     "deleteDesc": "Endast administratörer kan radera en kurs. Detta är en destruktiv åtgärd som tar bort alla användare och raderar alla valda chattar inom kursen. Fortsätt med försiktighet.",
     "whatNow": "Vad nu?",
     "chooseNextActivity": "Välj din nästa aktivitet!",
@@ -3332,10 +3321,6 @@
     "@thereAreCountUsersBlocked": {
         "type": "String",
         "count": {}
-    },
-    "@restricted": {
-        "type": "String",
-        "placeholders": {}
     },
     "@knockRestricted": {
         "type": "String",
@@ -6055,47 +6040,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6331,10 +6280,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8117,11 +8062,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Som standard är kurser offentligt sökbara och kräver administratörsgodkännande för att gå med. Du kan redigera dessa inställningar när som helst.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Vilket språk lär du dig?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8996,11 +8936,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Tillåt andra att söka efter din kurs",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Missa aldrig en chatt!",
     "enableNotificationsDesc": "Tillåt aviseringar för Pangea Chat och håll kontakten med dina språkkompisar!",
     "enableNotifications": "Tillåt aviseringar",
@@ -9093,7 +9028,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Välj ord för att lära dig mer om dem",
     "requireAnalyticsAccessTitle": "Kräv analysåtkomst för att delta",
-    "requireAnalyticsAccessDesc": "Deltagare måste ge åtkomst till sina lärandeanalyser för att delta i den här kursen",
     "analyticsAccessNoticeTitle": "Analysåtkomst krävs",
     "analyticsAccessNoticeDesc": "Genom att delta i den här kursen godkänner du att ge administratörer åtkomst till dina lärandeanalyser.",
     "@readingAssistanceTutorialCollectToken": {
@@ -9101,10 +9035,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9337,28 +9267,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Uttalsverktyg",
-    "audioTranscription": "AI ljudtranskription",
-    "visualLearnerSupport": "Stöd för visuella inlärare",
-    "instantWritingTranslation": "Omedelbar skrivöversättning",
     "personalizedPracticeExercises": "Personliga övningar",
     "vocabularyFlashcards": "Ordförråds flashcards",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10403,14 +10313,11 @@
     "readAloudHeardAll": "Alla ord hörda!",
     "readAloudNotHeard": "{count, plural, =1{1 ord hördes inte} other{{count} ord hördes inte}}",
     "readAloudTriesLeft": "{count, plural, =1{1 försök kvar} other{{count} försök kvar}}",
-    "readAloudHeardTranscript": "Hördes: {transcript}",
     "readAloudTranscribeFailed": "Kunde inte transkribera din inspelning. Kontrollera din anslutning och försök igen.",
-    "readAloudMicUnavailable": "Ingen mikrofon är tillgänglig, så det här ordet är istället en betydelseövning.",
     "readAloudExample": "Exempel",
     "readAloudStartOver": "Börja om",
     "readAloudStarting": "Förbereder mikrofonen…",
     "readAloudListening": "Lyssnar…",
-    "readAloudTake": "Ta {number}",
     "videoWontPlayHere": "Den här videon kan inte spelas upp här.",
     "watchOnYoutube": "Titta på YouTube",
     "practiceStartWordCount": "{count, plural, =1{ord att öva} other{ord att öva}}",
@@ -10484,17 +10391,6 @@
     "endActivityClaimFailed": "Vi kunde inte skicka att du klarade dina mål.",
     "emptyCoursePlan": "Den här kursen har inga aktiviteter än",
     "practiceChooseAType": "Välj en övningstyp att börja med",
-    "protectedRefusedMessagesOutside": "Din lärare har stängt av meddelanden utanför den här kursen.",
-    "protectedRefusedCallsOutside": "Din lärare har stängt av samtal utanför den här kursen.",
-    "protectedRefusedCoursesOutside": "Din lärare har stängt av möjligheten att gå med i andra kurser.",
-    "protectedRefusedMessages": "Din lärare har stängt av meddelanden.",
-    "protectedRefusedCalls": "Din lärare har stängt av samtal.",
-    "protectedRefusedCourseChats": "Din lärare har stängt av kurschattar och sessioner.",
-    "courseChatsTurnedOff": "Din lärare har stängt av kurschattarna. De är låsta tills din lärare slår på dem igen eller du slutför kursen.",
-    "protectedRefusedTheirMessages": "Den här personens lärare har stängt av meddelanden.",
-    "protectedRefusedTheirCalls": "Den här personens lärare har stängt av samtal.",
-    "protectedRefusedTheirCourseChats": "Den här personens lärare har stängt av kurschattar och sessioner.",
-    "protectedRefusedTheirCourses": "Den här personens lärare har stängt av möjligheten att gå med i andra kurser.",
     "protectedUnavailable": "Det här är inte tillgängligt just nu, försök igen senare.",
     "protectedAskedToManage": "Din lärare bad om att få hantera ditt konto i {course}",
     "protectedDeclineLeaves": "Om du tackar nej lämnar du {course}.",
@@ -10514,5 +10410,121 @@
     "seatInviteAppleApprovalNote": "Om du döljer din e-post med Apple måste din lärare godkänna den.",
     "seatInviteOtherEmailApprovalMessage": "Du kommer fortfarande att gå med i kursen, men din lärare måste godkänna den här adressen.",
     "seatInviteUseInvitedEmail": "Använd {email}",
-    "seatInviteContinueAnyway": "Fortsätt ändå"
+    "seatInviteContinueAnyway": "Fortsätt ändå",
+    "protectedRefusedMessagesOutside": "Meddelanden utanför den här kursen är avstängda.",
+    "protectedRefusedCallsOutside": "Samtal utanför den här kursen är avstängda.",
+    "protectedRefusedCoursesOutside": "Att gå med i andra kurser är avstängt.",
+    "protectedRefusedMessages": "Meddelanden är avstängda.",
+    "protectedRefusedCalls": "Samtal är avstängda.",
+    "protectedRefusedCourseChats": "Kurschattar och sessioner är avstängda.",
+    "courseChatsTurnedOff": "Kurschattar är avstängda. De är låsta tills de slås på igen eller du tar examen.",
+    "protectedRefusedTheirMessages": "Meddelanden är avstängda för den här personen.",
+    "protectedRefusedTheirCalls": "Samtal är avstängda för den här personen.",
+    "protectedRefusedTheirCourseChats": "Kurschattar och sessioner är avstängda för den här personen.",
+    "protectedRefusedTheirCourses": "Att gå med i andra kurser är avstängt för den här personen.",
+    "callTranscriptReasonNotCarrier": "{name}s samtal spelades in på en annan av deras enheter, inte den här, så ingen transkription kom från den här enheten.",
+    "callTranscriptReasonTapFailed": "{name}s enhet kunde inte spela in sitt eget ljud under samtalet, så inget de sa transkriberades.",
+    "callTranscriptReasonTapFailedPartial": "{name}s enhet slutade spela in sitt eget ljud en bit in i samtalet, så resten av vad de sa saknas.",
+    "callTranscriptReasonRecoveredPartial": "Appen stängdes på {name}s enhet under samtalet. Bara det som sparades innan den stängdes finns här.",
+    "playLevelTitle": "Hur vill du spela?",
+    "playLevelEasy": "Lätt",
+    "playLevelMedium": "Medel",
+    "playLevelHard": "Svår",
+    "activityCallFull": "Denna aktivitet är redan full, så samtalet avvisades.",
+    "activityCallJoinFailed": "Aktiviteten för detta samtal kunde inte öppnas, så samtalet avvisades.",
+    "activityCallIncoming": "Aktivitet: {title}",
+    "activityCallRecordingNotice": "Detta samtal transkriberas och sparas i aktiviteten. Alla i aktiviteten, inklusive lärare, kan läsa och lyssna på det.",
+    "activityCallSaving": "Sparar ditt samtal och kontrollerar dina mål",
+    "activityCallStillSaving": "Ditt samtal sparas fortfarande. Du kan lämna; det kommer att slutföras av sig självt.",
+    "activityCallPartner": "Samtal",
+    "activityCallAgain": "Ring igen",
+    "activityCallAFriend": "Ring en vän",
+    "activityCallImDone": "Jag är klar",
+    "activityCallPangeaBot": "Ring Pangea Bot",
+    "botCallSayHello": "Säg hej för att börja",
+    "botCallShowCaptions": "Undertexter",
+    "botCallHideCaptions": "Dölj undertexter",
+    "botCallRepeat": "Säg det igen",
+    "botCallRepeatTooltip": "Pangea Bot säger sin sista replik igen, långsammare",
+    "botCallHint": "Tips",
+    "botCallHintTooltip": "Visa en mening du kan säga härnäst",
+    "botCallHintHeading": "Du kan säga",
+    "activityCallCoursemates": "Kurskamrater",
+    "callTimeLeft": "{time} kvar",
+    "botCallDailyCap": "Du har använt dagens 3 botsamtal. Försök igen imorgon, eller ring en vän.",
+    "botCallNotThisActivity": "Denna aktivitet kan inte spelas med botten.",
+    "botCallUnavailable": "Botten kan inte ta emot samtal just nu. Försök igen snart.",
+    "activityCallNotScoredTitle": "Ditt tal kommer inte att bedömas",
+    "activityCallNotScoredMessage": "Att bedöma vad du säger i ett samtal kräver Pro. Du kan fortfarande ringa och spela.",
+    "activityCallAnyway": "Ring ändå",
+    "activityCallNotReachable": "De kan inte ringas ännu. Försök igen när de öppnar appen.",
+    "activityCallNoFriends": "Inga kontakter att ringa ännu. Börja en konversation med någon först.",
+    "playLevelEasyDescription": "Text- och röstmeddelanden med översättning, grammatik och ordhjälp.",
+    "playLevelMediumDescription": "Text- och röstmeddelanden med endast ordhjälp.",
+    "playLevelHardDescription": "Röstsamtal i realtid.",
+    "tutorialSequenceTitlePlayLevels": "Välja nivå",
+    "tutorialPlayLevels": "Tjäna mer XP på högre svårighetsnivåer.",
+    "proFeatureListening": "Lyssningsträning och uttalsguider",
+    "proFeatureSpeaking": "Autentisk talövning",
+    "proFeatureVoiceCalls": "AI-röstsamtal i realtid",
+    "proFeatureTranslationGrammar": "Interaktiv översättning och grammatikhjälp",
+    "leaveThisActivity": "Avsluta den här aktiviteten?",
+    "subscriptionFreeUntilNoCard": "Gratis till {date}. Inget kort registrerat, så din plan avslutas då.",
+    "subscriptionNoCardEndsOn": "Inget kort registrerat, så din plan avslutas {date}.",
+    "subscriptionFullPriceFrom": "Fullt pris ({price}) från {date}",
+    "subscriptionFullPriceFromDate": "Fullt pris från {date}",
+    "addACard": "Lägg till ett kort",
+    "fullPriceStruck": "Fullt pris {price}",
+    "goals": "Mål",
+    "activityQuestions": "Frågor",
+    "goalXpEach": "+{xp} XP vardera",
+    "jumpToActivityMedia": "Gå till fotot eller videon",
+    "allGoalsCompletedHint": "Alla mål slutförda. Klicka här när du är klar med chatten.",
+    "allGoalsCompletedHintTouch": "Alla mål slutförda. Tryck här när du är klar med chatten.",
+    "allQuestionsAnsweredHint": "Alla frågor besvarade. Klicka här när du är klar med chatten.",
+    "allQuestionsAnsweredHintTouch": "Alla frågor besvarade. Tryck här när du är klar med chatten.",
+    "protectedRefusedMediaOutside": "Bilder och videor utanför den här kursen är avstängda.",
+    "protectedRefusedMedia": "Bilder och videor är avstängda.",
+    "coursePlanNotChanged": "Kursplanen ändrades inte. Kontrollera din anslutning och försök igen.",
+    "courseCanDoListNotSaved": "Din kurs skapades, men dess {canDo}-lista sparades inte. Kontrollera din anslutning och försök igen.",
+    "coursePlanSavedCanDoListNotSaved": "Kursplanen sparades, men dess {canDo}-lista sparades inte. Kontrollera din anslutning och försök igen.",
+    "protectedRefusedSetBy": "{refusal} Anges av {teacher}.",
+    "whoCanJoin": "Vem kan gå med?",
+    "approvalRequired": "Godkännande krävs",
+    "courseAccessCodeNote": "Elever med din kurskod eller en inbjudan kan gå med direkt, oavsett vad du väljer.",
+    "requireAnalyticsAccessSummary": "Elever delar sina framsteg med dig när de går med.",
+    "courseAccessProtected": "Skyddad",
+    "courseKindPublicDesc": "För globala lärandegemenskaper.\nListas i kurssökning. Vem som helst kan gå med.",
+    "courseKindApprovalRequiredDesc": "För online-skolor med kontrollerad inskrivning.\nListas i kurssökning. Du godkänner vem som går med.",
+    "courseKindPrivateDesc": "För institutioner utan öppen inskrivning.\nListas inte i kurssökning. Du kontrollerar vem som går med.",
+    "courseKindProtectedDesc": "För institutioner med minderåriga.\nListas inte i kurssökning. Du kontrollerar vem som går med. Studentkonton hanteras av denna kurs.",
+    "courseKindProtectedHow": "Endast en verifierad pedagog kan skapa en skyddad kurs, från pedagogens instrumentpanel.",
+    "courseKindProtectedLocked": "Denna kurs är skyddad. Dess typ kan endast ändras från pedagogens instrumentpanel.",
+    "signedInAs": "Inloggad som {account}",
+    "notYou": "Inte du?",
+    "userRole": "Roll",
+    "showEmojis": "Visa emojier",
+    "showTranscriptions": "Visa transkriptioner",
+    "readAloudMicUnavailableTitle": "Ingen mikrofon tillgänglig",
+    "readAloudMicUnavailableBody": "Talövningar kräver en mikrofon. Under resten av denna session kommer ord du skulle läsa högt istället att bli betydelseövningar.",
+    "practiceSkillPausedToday": "Du övade på dessa ord på det här sättet idag. Försök igen imorgon.",
+    "practiceSkillNeedsConnection": "Kräver internetanslutning.",
+    "practiceSkillMeaningOnly": "Denna övning omfattar endast betydelser.",
+    "playLevelEasyTileLine": "Fullständig hjälp",
+    "playLevelMediumTileLine": "Ord-hjälp",
+    "playLevelHardTileLine": "Röstsamtal",
+    "moderationRefusedName": "Ett automatiskt filter tillåter inte detta namn. Välj ett annat namn. Om du tror att detta är ett misstag, berätta det för din lärare.",
+    "moderationRefusedUsername": "Ett automatiskt filter tillåter inte detta användarnamn. Välj ett annat användarnamn. Om du tror att detta är ett misstag, berätta det för din lärare.",
+    "accountPausedByCourse": "{course} har pausat ditt konto. För att fråga om det, meddela kursens administratörer.",
+    "accountPausedByYourCourse": "Din kurs har pausat ditt konto. För att fråga om det, meddela kursens administratörer.",
+    "accountPausedByPangea": "Pangea har pausat ditt konto. För att fråga om det, meddela Pangeas support.",
+    "accountPausedSendRetry": "Kunde inte skicka. Försök igen om en stund.",
+    "translationOffInMedium": "Översättning är avstängd i {level}.",
+    "writingHelpOffInMedium": "Skrivhjälp är avstängd i {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Denna kod ger dig 1 månad Pro gratis.} other{Denna kod ger dig {months} månader Pro gratis.}}",
+    "claimFreePro": "Hämta gratis Pro",
+    "claimFreeProOnWeb": "Hämta på webben",
+    "freeProClaimed": "Du har Pro till {date}.",
+    "alreadyHaveProUntil": "Du har redan Pro till {date}. Denna kod är fortfarande oanvänd, så du kan ge den vidare.",
+    "alreadyHavePro": "Du har redan Pro. Denna kod är fortfarande oanvänd, så du kan ge den vidare."
 }

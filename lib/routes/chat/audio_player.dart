@@ -12,6 +12,7 @@ import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/analytics/listening_exposure_declaration.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/features/dosage/dosage_shared_player_tracker.dart';
+import 'package:fluffychat/routes/chat/calls/call_audio_opus.dart';
 import 'package:fluffychat/routes/chat/events/audio_playback_speed_controller.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/message_audio_card.dart';
 import 'package:fluffychat/utils/error_reporter.dart';
@@ -403,7 +404,13 @@ class AudioPlayerState extends State<AudioPlayerWidget> {
     // audioPlayer.play().onError(
     //   ErrorReporter(context, 'Unable to play audio message').onErrorCallback,
     // );
-    final fileToPlay = widget.matrixFile ?? matrixFile;
+    final downloaded = widget.matrixFile ?? matrixFile;
+    // A call recording uploaded as Ogg Opus plays as the WAV it decodes to
+    // (not every platform's player takes Ogg); any other audio as it is.
+    final fileToPlay = downloaded == null
+        ? null
+        : await callRecordingFileToPlay(widget.event, downloaded);
+    if (!mounted) return;
     final matrixFilePlayer = MultiPlatformAudioPlayer(
       audioPlayer: audioPlayer,
       bytes: fileToPlay!.bytes,

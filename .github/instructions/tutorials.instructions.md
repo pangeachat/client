@@ -14,7 +14,7 @@ A tutorial is a short guided overlay: the screen darkens around what is lit, and
 1. On first reaching the map or a course, the bot greets the learner with one target-language word to tap and collect, once ever.
 2. On the world map, one card shows the map, the next lights an easy activity; a tap opens it.
 3. In a course, one card welcomes the learner.
-4. On an activity's start page, the open-sessions list and role picker each get one card.
+4. On an activity's start page, the open-sessions list and role picker each get one card; the level choice gets one for all levels, then one per level.
 5. After a first finished activity, the next map visit offers a tour of Chats, Courses, Analytics, Practice and World; World hands a course-code arrival to the world-map tutorial.
 6. In chat, the first target-language message with a new word starts the reading- and writing-assistance tutorials.
 
@@ -53,6 +53,7 @@ By who re-decides them.
 - **The greeting word is the app's existing, already-translated "Welcome!", above the sentence, not inside it.** It needs no new translation or AI call; inside, it would force English word order.
 - **The greeting always shows,** as plain text if the word can't be looked up, styled new only if word analysis says so.
 - **The open-sessions card behaves like the role picker's;** tapping a session joins it.
+- **Level cards only show, and only where all three levels are offered.**
 
 ### Accessibility
 

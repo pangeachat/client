@@ -97,6 +97,23 @@ void main() {
     );
   });
 
+  test('speaking by use splits the speaking part: voice messages and call '
+      'speech apart', () {
+    final xp = MissionRoomXp.of([
+      use(ConstructUseTypeEnum.wa, 40),
+      use(ConstructUseTypeEnum.pvm, 20),
+      use(ConstructUseTypeEnum.pvc, 12),
+      use(ConstructUseTypeEnum.corLM, 10),
+    ]);
+    expect(xp.speakingByUse, {
+      'r1': {ConstructUseTypeEnum.pvm: 20, ConstructUseTypeEnum.pvc: 12},
+    });
+    expect(
+      xp.speakingByUse['r1']!.values.fold<int>(0, (a, b) => a + b),
+      xp.speaking['r1'],
+    );
+  });
+
   test('uses outside any room are not in-room XP', () {
     final xp = MissionRoomXp.of([
       use(ConstructUseTypeEnum.corLM, 10, roomId: null),

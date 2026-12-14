@@ -10,9 +10,12 @@ import 'package:get_storage/get_storage.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
+import 'package:fluffychat/features/activity_sessions/activity_session_constants.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/chat_details/chat_context_menu_action.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat_list/chat_list.dart';
 import 'activity_session_fixtures.dart';
 import 'get_test_client.dart';
@@ -291,6 +294,50 @@ void main() {
     // Equality, not containment: the start page carries none of the chat
     // header's extras either.
     expect(startPage, list.difference({ChatContextAction.open}));
+  });
+
+  /// [buildSession] played by call (Hard), both seats taken, no call yet.
+  Room buildHardSession() {
+    final room = buildSession(roomId: '!hard:fakeServer.notExisting');
+    final plan = Map<String, Object?>.from(
+      room.getState(PangeaEventTypes.activityPlan)!.content,
+    )..[ActivitySessionConstants.playLevel] = PlayLevel.hard.value;
+    setStateEvent(room, PangeaEventTypes.activityPlan, plan);
+    return room;
+  }
+
+  testWidgets('a Hard session before its first call offers only Leave', (
+    tester,
+  ) async {
+    final room = buildHardSession();
+    final context = await pumpContext(tester);
+
+    expect(actionsFor(context, room, ChatMenuSource.chatHeader), {
+      ChatContextAction.leave,
+    });
+    expect(actionsFor(context, room, ChatMenuSource.chatList), {
+      ChatContextAction.open,
+      ChatContextAction.leave,
+    });
+  });
+
+  testWidgets('a Hard session gets its full menu once a call copy lands', (
+    tester,
+  ) async {
+    final room = buildHardSession();
+    room.lastEvent = Event(
+      type: EventTypes.Message,
+      content: {'msgtype': 'm.text', 'body': 'Hola'},
+      senderId: userId,
+      eventId: r'$copy',
+      originServerTs: DateTime.now(),
+      room: room,
+    );
+    final context = await pumpContext(tester);
+
+    final header = actionsFor(context, room, ChatMenuSource.chatHeader);
+    expect(header, contains(ChatContextAction.endActivity));
+    expect(header, isNot(contains(ChatContextAction.leave)));
   });
 
   testWidgets('a session offers neither pin nor mark-unread', (tester) async {

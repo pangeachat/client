@@ -2491,8 +2491,6 @@
         "type": "String",
         "count": {}
     },
-    "restricted": "Rajoitettu",
-    "@restricted": {},
     "knockRestricted": "Koputus rajoitettu",
     "@knockRestricted": {},
     "goToSpace": "Siirry tilaan: {space}",
@@ -3373,17 +3371,8 @@
     "introductions": "Esittelyt",
     "announcements": "Ilmoitukset",
     "activities": "Toiminnot",
-    "access": "Pääsy",
-    "howSpaceCanBeFound": "Kuinka tämä kurssi löytyy",
     "private": "Yksityinen",
-    "cannotBeFoundInSearch": "Ei löydy haussa",
     "public": "Julkinen",
-    "visibleToCommunity": "Näkyvissä laajemman Pangea Chat -yhteisön kautta \"Löydä kurssi\"",
-    "howSpaceCanBeJoined": "Kuinka tähän kurssiin voi liittyä",
-    "canBeFoundVia": "Löydettävissä kautta:",
-    "canBeFoundViaInvitation": "• kutsu",
-    "canBeFoundViaCodeOrLink": "• koodi tai linkki",
-    "canBeFoundViaKnock": "• pyytää liittymistä ja ylläpidon hyväksyntä",
     "sendActivities": "Lähetä aktiviteetteja",
     "directMessage": "Yksityisviesti",
     "newDirectMessage": "Uusi yksityisviesti",
@@ -3435,7 +3424,6 @@
     "inviteDesc": "Kutsulla käyttäjänimellä, koodilla tai linkillä",
     "editCourseDesc": "Täällä voit muokata kurssin otsikkoa, kuvausta jne.",
     "permissionsDesc": "Aseta oikeudet, kuten kuka voi kutsua käyttäjiä, lähettää viestejä, luoda keskusteluja jne.",
-    "accessDesc": "Voit tehdä kurssistasi avoimen maailmalle! Tai tehdä siitä yksityisen ja turvallisen.",
     "deleteDesc": "Vain ylläpitäjät voivat poistaa kurssin. Tämä on tuhoava toimenpide, joka poistaa kaikki käyttäjät ja poistaa kaikki valitut keskustelut kurssin sisällä. Toimi varoen.",
     "whatNow": "Mitä nyt?",
     "chooseNextActivity": "Valitse seuraava toimintosi!",
@@ -3497,7 +3485,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-07 09:07:22.477084",
+    "@@last_modified": "2026-12-13 10:51:15.215750",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -5708,47 +5696,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -5984,10 +5936,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7770,11 +7718,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Oletusarvoisesti kurssit ovat julkisesti haettavissa ja vaativat ylläpitäjän hyväksynnän liittymiseen. Voit muokata näitä asetuksia milloin tahansa.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Mitä kieltä opit?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8518,11 +8461,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Salli muiden etsiä kurssiasi",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Älä koskaan jää ilman keskustelua!",
     "enableNotificationsDesc": "Salli ilmoitukset Pangea Chatista ja pysy yhteydessä kielikavereihisi!",
     "enableNotifications": "Salli ilmoitukset",
@@ -8615,7 +8553,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Valitse sanoja oppiaksesi niistä lisää",
     "requireAnalyticsAccessTitle": "Vaadi analytiikkapääsy liittymiseen",
-    "requireAnalyticsAccessDesc": "Osallistujien on myönnettävä pääsy oppimisanalyyseihinsa liittyäkseen tähän kurssiin",
     "analyticsAccessNoticeTitle": "Analytiikkapääsy vaaditaan",
     "analyticsAccessNoticeDesc": "Liittymällä tähän kurssiin hyväksyt, että ylläpitäjät saavat pääsyn oppimisanalyyseihisi.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8623,10 +8560,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8859,28 +8792,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Äänteentunnistustyökalut",
-    "audioTranscription": "AI-äänitallennus",
-    "visualLearnerSupport": "Visuaalisen oppijan tuki",
-    "instantWritingTranslation": "Välitön kirjoitustulkkaus",
     "personalizedPracticeExercises": "Personoidut harjoitustehtävät",
     "vocabularyFlashcards": "Sanastokortit",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -9925,14 +9838,11 @@
     "readAloudHeardAll": "Kaikki sanat kuultu!",
     "readAloudNotHeard": "{count, plural, =1{1 sanaa ei kuultu} other{{count} sanaa ei kuultu}}",
     "readAloudTriesLeft": "{count, plural, =1{1 yritys jäljellä} other{{count} yritystä jäljellä}}",
-    "readAloudHeardTranscript": "Kuultu: {transcript}",
     "readAloudTranscribeFailed": "Nauhoitustasi ei voitu litteroida. Tarkista yhteytesi ja yritä uudelleen.",
-    "readAloudMicUnavailable": "Mikrofonia ei ole saatavilla, joten tämä sana on sen sijaan merkitysharjoitus.",
     "readAloudExample": "Esimerkki",
     "readAloudStartOver": "Aloita alusta",
     "readAloudStarting": "Valmistellaan mikrofonia…",
     "readAloudListening": "Kuunnellaan…",
-    "readAloudTake": "Ota {number}",
     "videoWontPlayHere": "Tätä videota ei voi toistaa täällä.",
     "watchOnYoutube": "Katso YouTubessa",
     "practiceStartWordCount": "{count, plural, =1{sana harjoiteltavana} other{sanaa harjoiteltavana}}",
@@ -10006,17 +9916,6 @@
     "endActivityClaimFailed": "Emme voineet lähettää tietoa tavoitteiden suorittamisesta.",
     "emptyCoursePlan": "Tällä kurssilla ei ole vielä tehtäviä",
     "practiceChooseAType": "Valitse harjoitustyyppi aloittaaksesi",
-    "protectedRefusedMessagesOutside": "Opettajasi on poistanut käytöstä viestit tämän kurssin ulkopuolella.",
-    "protectedRefusedCallsOutside": "Opettajasi on poistanut käytöstä puhelut tämän kurssin ulkopuolella.",
-    "protectedRefusedCoursesOutside": "Opettajasi on poistanut käytöstä muihin kursseihin liittymisen.",
-    "protectedRefusedMessages": "Opettajasi on poistanut käytöstä viestit.",
-    "protectedRefusedCalls": "Opettajasi on poistanut käytöstä puhelut.",
-    "protectedRefusedCourseChats": "Opettajasi on poistanut käytöstä kurssikeskustelut ja -istunnot.",
-    "courseChatsTurnedOff": "Opettajasi on poistanut kurssin keskustelut käytöstä. Ne pysyvät lukittuina, kunnes opettajasi ottaa ne käyttöön tai suoritat kurssin.",
-    "protectedRefusedTheirMessages": "Tämän henkilön opettaja on poistanut viestit käytöstä.",
-    "protectedRefusedTheirCalls": "Tämän henkilön opettaja on poistanut puhelut käytöstä.",
-    "protectedRefusedTheirCourseChats": "Tämän henkilön opettaja on poistanut kurssikeskustelut ja -istunnot käytöstä.",
-    "protectedRefusedTheirCourses": "Tämän henkilön opettaja on poistanut muihin kursseihin liittymisen käytöstä.",
     "protectedUnavailable": "Tämä ei ole juuri nyt saatavilla, yritä myöhemmin uudelleen.",
     "protectedAskedToManage": "Opettajasi pyysi hallinnoimaan tiliäsi kurssilla {course}",
     "protectedDeclineLeaves": "Jos kieltäydyt, poistut kurssilta {course}.",
@@ -10036,5 +9935,121 @@
     "seatInviteAppleApprovalNote": "Jos piilotat sähköpostiosoitteesi Applella, opettajasi täytyy hyväksyä se.",
     "seatInviteOtherEmailApprovalMessage": "Liityt kurssille, mutta opettajasi täytyy hyväksyä tämä osoite.",
     "seatInviteUseInvitedEmail": "Käytä osoitetta {email}",
-    "seatInviteContinueAnyway": "Jatka silti"
+    "seatInviteContinueAnyway": "Jatka silti",
+    "protectedRefusedMessagesOutside": "Tämän kurssin ulkopuoliset viestit on poistettu käytöstä.",
+    "protectedRefusedCallsOutside": "Tämän kurssin ulkopuoliset puhelut on poistettu käytöstä.",
+    "protectedRefusedCoursesOutside": "Muiden kurssien liittyminen on poistettu käytöstä.",
+    "protectedRefusedMessages": "Viestit on poistettu käytöstä.",
+    "protectedRefusedCalls": "Puhelut on poistettu käytöstä.",
+    "protectedRefusedCourseChats": "Kurssikeskustelut ja -istunnot on poistettu käytöstä.",
+    "courseChatsTurnedOff": "Kurssikeskustelut on poistettu käytöstä. Ne ovat lukittuina, kunnes ne otetaan uudelleen käyttöön tai valmistut.",
+    "protectedRefusedTheirMessages": "Viestit on poistettu käytöstä tälle henkilölle.",
+    "protectedRefusedTheirCalls": "Puhelut on poistettu käytöstä tälle henkilölle.",
+    "protectedRefusedTheirCourseChats": "Kurssikeskustelut ja -istunnot on poistettu käytöstä tälle henkilölle.",
+    "protectedRefusedTheirCourses": "Muiden kurssien liittyminen on poistettu käytöstä tälle henkilölle.",
+    "callTranscriptReasonNotCarrier": "{name}n puhelu nauhoitettiin toisella laitteella, ei tällä, joten puhtaaksikirjoitusta ei saatu tältä laitteelta.",
+    "callTranscriptReasonTapFailed": "{name}n laite ei pystynyt nauhoittamaan omaa ääntään tämän puhelun aikana, joten mitään sanottua ei litteroitu.",
+    "callTranscriptReasonTapFailedPartial": "{name}n laite lopetti oman äänensä nauhoittamisen kesken puhelun, joten loppu puheesta puuttuu.",
+    "callTranscriptReasonRecoveredPartial": "Sovellus sulkeutui {name}n laitteella puhelun aikana. Tässä on vain se, mikä tallennettiin ennen sulkeutumista.",
+    "playLevelTitle": "Miten haluat pelata?",
+    "playLevelEasy": "Helppo",
+    "playLevelMedium": "Keskitaso",
+    "playLevelHard": "Vaikea",
+    "activityCallFull": "Tämä aktiviteetti on jo täynnä, joten puhelu hylättiin.",
+    "activityCallJoinFailed": "Tämän puhelun aktiviteettia ei voitu avata, joten puhelu hylättiin.",
+    "activityCallIncoming": "Aktiviteetti: {title}",
+    "activityCallRecordingNotice": "Tämä puhelu litteroidaan ja tallennetaan aktiviteettiin. Kaikki aktiviteetissa olevat, mukaan lukien opettajat, voivat lukea ja kuunnella sen.",
+    "activityCallSaving": "Tallennetaan puheluasi ja tarkistetaan tavoitteitasi",
+    "activityCallStillSaving": "Puheluasi tallennetaan edelleen. Voit poistua; se valmistuu itsestään.",
+    "activityCallPartner": "Puhelu",
+    "activityCallAgain": "Soita uudelleen",
+    "activityCallAFriend": "Soita ystävälle",
+    "activityCallImDone": "Olen valmis",
+    "activityCallPangeaBot": "Soita Pangea Botille",
+    "botCallSayHello": "Aloita sanomalla hei",
+    "botCallShowCaptions": "Tekstitykset",
+    "botCallHideCaptions": "Piilota tekstitykset",
+    "botCallRepeat": "Sano se uudelleen",
+    "botCallRepeatTooltip": "Pangea Bot sanoo viimeisen lauseensa uudelleen, hitaammin",
+    "botCallHint": "Vihje",
+    "botCallHintTooltip": "Näytä lause, jonka voisit sanoa seuraavaksi",
+    "botCallHintHeading": "Voisit sanoa",
+    "activityCallCoursemates": "Kurssikaverit",
+    "callTimeLeft": "Aikaa jäljellä: {time}",
+    "botCallDailyCap": "Olet käyttänyt tämän päivän 3 bottipuhelua. Yritä uudelleen huomenna tai soita ystävälle.",
+    "botCallNotThisActivity": "Tätä aktiviteettia ei voi pelata botin kanssa.",
+    "botCallUnavailable": "Botti ei voi ottaa puheluita juuri nyt. Yritä pian uudelleen.",
+    "activityCallNotScoredTitle": "Puhettasi ei pisteytetä",
+    "activityCallNotScoredMessage": "Puhelun puheen pisteytys vaatii Pron. Voit silti soittaa ja pelata.",
+    "activityCallAnyway": "Soita silti",
+    "activityCallNotReachable": "Heille ei voi vielä soittaa. Yritä uudelleen, kun he avaavat sovelluksen.",
+    "activityCallNoFriends": "Ei vielä yhteystietoja, joille soittaa. Aloita ensin keskustelu jonkun kanssa.",
+    "playLevelEasyDescription": "Teksti- ja ääniviestit käännös-, kielioppi- ja sanastoavun kera.",
+    "playLevelMediumDescription": "Teksti- ja ääniviestit sanastoavun kera.",
+    "playLevelHardDescription": "Reaaliaikaiset äänipuhelut.",
+    "tutorialSequenceTitlePlayLevels": "Tason valitseminen",
+    "tutorialPlayLevels": "Ansaitse enemmän XP:tä korkeammilla vaikeustasoilla.",
+    "proFeatureListening": "Kuunteluharjoituksia ja ääntämisoppaita",
+    "proFeatureSpeaking": "Aitoja puheharjoituksia",
+    "proFeatureVoiceCalls": "Reaaliaikaiset tekoälypuhelut",
+    "proFeatureTranslationGrammar": "Interaktiivinen käännös- ja kielioppiapu",
+    "leaveThisActivity": "Haluatko poistua tästä aktiviteetista?",
+    "subscriptionFreeUntilNoCard": "Ilmainen {date} asti. Korttitietoja ei ole, joten tilauksesi päättyy silloin.",
+    "subscriptionNoCardEndsOn": "Korttitietoja ei ole, joten tilauksesi päättyy {date}.",
+    "subscriptionFullPriceFrom": "Täysi hinta ({price}) alkaen {date}",
+    "subscriptionFullPriceFromDate": "Täysi hinta alkaen {date}",
+    "addACard": "Lisää kortti",
+    "fullPriceStruck": "Täysi hinta {price}",
+    "goals": "Tavoitteet",
+    "activityQuestions": "Kysymykset",
+    "goalXpEach": "+{xp} XP kukin",
+    "jumpToActivityMedia": "Siirry kuvaan tai videoon",
+    "allGoalsCompletedHint": "Kaikki tavoitteet suoritettu. Napsauta tästä, kun olet lopettanut keskustelun.",
+    "allGoalsCompletedHintTouch": "Kaikki tavoitteet suoritettu. Napauta tästä, kun olet lopettanut keskustelun.",
+    "allQuestionsAnsweredHint": "Kaikkiin kysymyksiin vastattu. Napsauta tästä, kun olet lopettanut keskustelun.",
+    "allQuestionsAnsweredHintTouch": "Kaikkiin kysymyksiin vastattu. Napauta tästä, kun olet lopettanut keskustelun.",
+    "protectedRefusedMediaOutside": "Tämän kurssin ulkopuoliset kuvat ja videot on poistettu käytöstä.",
+    "protectedRefusedMedia": "Kuvat ja videot on poistettu käytöstä.",
+    "coursePlanNotChanged": "Kurssisuunnitelmaa ei muutettu. Tarkista yhteytesi ja yritä uudelleen.",
+    "courseCanDoListNotSaved": "Kurssisi luotiin, mutta sen {canDo}-luetteloa ei tallennettu. Tarkista yhteytesi ja yritä uudelleen.",
+    "coursePlanSavedCanDoListNotSaved": "Kurssisuunnitelma tallennettiin, mutta sen {canDo} -lista ei. Tarkista yhteytesi ja yritä uudelleen.",
+    "protectedRefusedSetBy": "{refusal} Asettanut {teacher}.",
+    "whoCanJoin": "Kuka voi liittyä?",
+    "approvalRequired": "Hyväksyntä vaaditaan",
+    "courseAccessCodeNote": "Opiskelijat, joilla on kurssikoodisi tai kutsu, voivat liittyä heti, riippumatta valinnastasi.",
+    "requireAnalyticsAccessSummary": "Oppilaat jakavat oppimisen edistymisensä kanssasi liittyessään.",
+    "courseAccessProtected": "Suojattu",
+    "courseKindPublicDesc": "Globaaleille oppimisyhteisöille.\nNäkyy kurssihaussa. Kuka tahansa voi liittyä.",
+    "courseKindApprovalRequiredDesc": "Verkkokouluille, joissa on valvottu ilmoittautuminen.\nNäkyy kurssihaussa. Sinä hyväksyt liittyjät.",
+    "courseKindPrivateDesc": "Oppilaitoksille, joissa ei ole avointa ilmoittautumista.\nEi näy kurssihaussa. Sinä hallitset liittyjiä.",
+    "courseKindProtectedDesc": "Oppilaitoksille, joissa on alaikäisiä.\nEi näy kurssihaussa. Sinä hallitset liittyjiä. Tämän kurssin opiskelijatilit ovat kurssin hallinnassa.",
+    "courseKindProtectedHow": "Vain vahvistettu opettaja voi luoda suojatun kurssin opettajan hallintapaneelista.",
+    "courseKindProtectedLocked": "Tämä kurssi on suojattu. Sen tyyppiä voi muuttaa vain opettajan hallintapaneelista.",
+    "signedInAs": "Kirjautuneena käyttäjänä {account}",
+    "notYou": "Etkö ole sinä?",
+    "userRole": "Rooli",
+    "showEmojis": "Näytä emojit",
+    "showTranscriptions": "Näytä litteroinnit",
+    "readAloudMicUnavailableTitle": "Mikrofonia ei saatavilla",
+    "readAloudMicUnavailableBody": "Puheharjoitukset vaativat mikrofonin. Tämän istunnon loppuun asti ääneen luettavat sanat muuttuvat merkitysharjoituksiksi.",
+    "practiceSkillPausedToday": "Harjoittelit näitä sanoja tällä tavalla tänään. Yritä uudelleen huomenna.",
+    "practiceSkillNeedsConnection": "Vaatii internetyhteyden.",
+    "practiceSkillMeaningOnly": "Tämä harjoitus kattaa vain merkitykset.",
+    "playLevelEasyTileLine": "Täysi apu",
+    "playLevelMediumTileLine": "Sana-apu",
+    "playLevelHardTileLine": "Äänipuhelu",
+    "moderationRefusedName": "Automaattinen suodatin ei salli tätä nimeä. Valitse toinen nimi. Jos uskot tämän olevan virhe, kerro siitä opettajallesi.",
+    "moderationRefusedUsername": "Automaattinen suodatin ei salli tätä käyttäjänimeä. Valitse toinen käyttäjänimi. Jos uskot tämän olevan virhe, kerro siitä opettajallesi.",
+    "accountPausedByCourse": "{course} on keskeyttänyt tilisi. Kysy asiasta lähettämällä viesti kurssin ylläpitäjille.",
+    "accountPausedByYourCourse": "Kurssisi on keskeyttänyt tilisi. Kysy asiasta lähettämällä viesti kurssisi ylläpitäjille.",
+    "accountPausedByPangea": "Pangea on keskeyttänyt tilisi. Kysy asiasta lähettämällä viesti Pangean tukeen.",
+    "accountPausedSendRetry": "Lähetys epäonnistui. Yritä uudelleen hetken kuluttua.",
+    "translationOffInMedium": "Käännös on pois päältä tasolla {level}.",
+    "writingHelpOffInMedium": "Kirjoitusapu on pois päältä tasolla {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Tämä koodi antaa sinulle yhden kuukauden Pro-jäsenyyttä ilmaiseksi.} other{Tämä koodi antaa sinulle {months} kuukautta Pro-jäsenyyttä ilmaiseksi.}}",
+    "claimFreePro": "Lunasta ilmainen Pro",
+    "claimFreeProOnWeb": "Lunasta verkossa",
+    "freeProClaimed": "Sinulla on Pro-jäsenyys voimassa {date} asti.",
+    "alreadyHaveProUntil": "Sinulla on jo Pro-jäsenyys voimassa {date} asti. Tämä koodi on edelleen käyttämätön, joten voit antaa sen eteenpäin.",
+    "alreadyHavePro": "Sinulla on jo Pro-jäsenyys. Tämä koodi on edelleen käyttämätön, joten voit antaa sen eteenpäin."
 }

@@ -52,6 +52,52 @@ String? personRefusedByControls(
   return null;
 }
 
+/// Whether this account's own controls refuse sending an image, video or
+/// sticker (controls.py `_media`) in a room the courses [owners] own (none:
+/// outside every course), with [other] when it is a room of two. A direct
+/// message no course owns reads [other] as [personRefusedByControls] does;
+/// elsewhere each managing course asks `in_course.media` when it owns the
+/// room, `outside.media` otherwise. Never with [other] when it is one of
+/// [alwaysReachable] or an admin of a managing course; an admin check the
+/// client cannot answer ([isAdmin] null) is no refusal. A course that leaves
+/// `media` out allows it.
+String? mediaRefusedByControls(
+  ProtectedCourseStatus? status,
+  String? other,
+  Set<String> owners, {
+  required Set<String> alwaysReachable,
+  required bool? Function(String courseId) isMember,
+  required bool? Function(String courseId) isAdmin,
+}) {
+  if (status == null || status.courses.isEmpty) return null;
+  if (other != null) {
+    if (owners.isEmpty) {
+      return personRefusedByControls(
+        status,
+        other,
+        ProtectedControls.media,
+        alwaysReachable: alwaysReachable,
+        isMember: isMember,
+        isAdmin: isAdmin,
+      );
+    }
+    if (alwaysReachable.contains(other)) return null;
+    for (final course in status.courses) {
+      if (isAdmin(course.roomId) != false) return null;
+    }
+  }
+  for (final course in status.courses) {
+    if (course.isAdmin) continue;
+    final group = owners.contains(course.roomId)
+        ? ProtectedControls.inCourse
+        : ProtectedControls.outside;
+    if (course.allows(group, ProtectedControls.media) == false) {
+      return '$group.${ProtectedControls.media}';
+    }
+  }
+  return null;
+}
+
 /// [personRefusedByControls] for a call, as the call button asks it.
 bool callRefusedByControls(
   ProtectedCourseStatus? status,

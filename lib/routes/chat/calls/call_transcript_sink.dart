@@ -39,6 +39,11 @@ class CallTranscriptSink implements CallAudioSink {
   final String userL1;
   final String userL2;
 
+  /// Whether the provider may answer in the speaker's L1 as well as the L2.
+  /// True for an ordinary call, false for a call played as an activity. See
+  /// the request built in [deliver] for why.
+  final bool allowSpeakerL1;
+
   /// Keyed by chunk index rather than appended.
   ///
   /// Deliveries deliberately overlap — the recorder hands each chunk over as it
@@ -92,6 +97,7 @@ class CallTranscriptSink implements CallAudioSink {
     required this.transcribe,
     required this.userL1,
     required this.userL2,
+    this.allowSpeakerL1 = true,
     this.settleWithin = defaultSettleWithin,
     this.trimSettings = const SpeechTrimSettings(),
     CallUploadGate? gate,
@@ -134,6 +140,24 @@ class CallTranscriptSink implements CallAudioSink {
         durationMs: _placements[index]!.durationMs,
       ),
   ]);
+
+  /// How long this speaker spoke across the chunks that came back, from their
+  /// word timings ([spokenMsOf]), each chunk's timings bounded by its own
+  /// audio. Null when no chunk carried a usable timed word.
+  int? get spokenMs {
+    int? total;
+    for (final MapEntry(key: index, value: result) in _byIndex.entries) {
+      if (!result.hasUsableTranscript) continue;
+      final timings = result.transcript.wordTimings;
+      if (timings == null) continue;
+      final spoken = spokenMsOf(
+        timings,
+        withinMs: _placements[index]!.durationMs,
+      );
+      if (spoken != null) total = (total ?? 0) + spoken;
+    }
+    return total;
+  }
 
   /// Whether [close] settled everything it still had in flight.
   ///
@@ -268,9 +292,12 @@ class CallTranscriptSink implements CallAudioSink {
       // giving up `stt_tokens`, and `constructs()` is gated on those --
       // the credit would silently go to zero on every call.
       includeWordTimings: true,
-      // A learner in a call speaks their L1 too; its words come back in L1
-      // rather than translated into the L2 (#3351).
-      allowSpeakerL1: true,
+      // An ordinary call accepts the speaker's L1: a learner in a call speaks
+      // their L1 too, and its words come back in L1 rather than translated
+      // into the L2 (#3351). A call played as an activity is held to the L2,
+      // as a voice message is: offered the L1, the provider leaned toward it
+      // and heard a beginner's L2 as L1.
+      allowSpeakerL1: allowSpeakerL1,
       config: SpeechToTextAudioConfigModel(
         encoding: AudioEncodingEnum.linear16,
         sampleRateHertz: chunk.sampleRate,

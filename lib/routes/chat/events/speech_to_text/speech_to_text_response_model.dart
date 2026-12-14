@@ -188,13 +188,26 @@ class SpeechToTextResponseModel extends BaseResponse {
       eventId: eventId,
       timeStamp: DateTime.now(),
     );
-    for (final sstToken in transcript.sttTokens) {
-      final token = sstToken.token;
-      if (!token.lemma.saveVocab) continue;
-      constructs.addAll(token.allUses(useType, metadata, useType.pointValue));
-    }
-    return constructs;
+    return spokenUses(
+      transcript.sttTokens.map((sttToken) => sttToken.token),
+      metadata,
+      useType,
+    );
   }
+
+  /// The uses of words SPOKEN as [tokens]: each word saved as vocabulary,
+  /// scored as [useType]. Shared with a bot call's turns, whose tokens come
+  /// without the timings an STT token carries, so spoken words are credited
+  /// the same way whatever kind of call or message they came from.
+  static List<OneConstructUse> spokenUses(
+    Iterable<PangeaToken> tokens,
+    ConstructUseMetaData metadata,
+    ConstructUseTypeEnum useType,
+  ) => [
+    for (final token in tokens)
+      if (token.lemma.saveVocab)
+        ...token.allUses(useType, metadata, useType.pointValue),
+  ];
 }
 
 class SpeechToTextResult {
