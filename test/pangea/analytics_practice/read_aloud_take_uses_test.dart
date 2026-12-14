@@ -34,8 +34,8 @@ ReadAloudPracticeExerciseModel _exercise() => ReadAloudPracticeExerciseModel(
   ),
 );
 
-/// What one recorded take earns. See practice-exercises.instructions.md,
-/// "Speaking practice", What counts.
+/// What one recorded take earns. See speaking-practice.instructions.md, "What
+/// counts".
 void main() {
   test('the target earns the read-aloud use; every other heard vocabulary '
       'word earns the voice-message word use', () {

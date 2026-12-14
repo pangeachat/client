@@ -61,8 +61,8 @@ typedef ReadAloudTranscribe = Future<List<String>?> Function(Uint8List wav);
 /// and says which of its words were heard. Live through the streaming relay
 /// where the target language is routed for streaming, so the words settle as
 /// they are spoken; otherwise through the batch route, so they fill in together
-/// after the recording ends (practice-exercises.instructions.md, "Speaking
-/// practice"). Transport-only and widget-free, so it is unit-tested with the
+/// after the recording ends (speaking-practice.instructions.md). Transport-only
+/// and widget-free, so it is unit-tested with the
 /// streaming session's fakes.
 class ReadAloudRecorder extends ChangeNotifier {
   ReadAloudRecorder({

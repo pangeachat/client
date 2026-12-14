@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import 'package:collection/collection.dart';
 import 'package:flutter_linkify/flutter_linkify.dart';
@@ -509,34 +510,36 @@ class HtmlMessage extends StatelessWidget {
     final crossAlignment = isPracticeMode
         ? CrossAxisAlignment.end
         : CrossAxisAlignment.center;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (final line in lines)
-          if (line.isEmpty)
-            // A blank line, as tall as a line of text.
-            SizedBox(height: lineHeight)
-          else
-            Wrap(
-              textDirection: TextDirection.rtl,
-              spacing: spaceWidth,
-              crossAxisAlignment: isPracticeMode
-                  ? WrapCrossAlignment.end
-                  : WrapCrossAlignment.center,
-              children: [
-                for (final pieces in line)
-                  pieces.length == 1
-                      ? pieces.single
-                      : Row(
-                          mainAxisSize: MainAxisSize.min,
-                          textDirection: TextDirection.rtl,
-                          crossAxisAlignment: crossAlignment,
-                          children: pieces,
-                        ),
-              ],
-            ),
-      ],
+    return _WholePixelWidth(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final line in lines)
+            if (line.isEmpty)
+              // A blank line, as tall as a line of text.
+              SizedBox(height: lineHeight)
+            else
+              Wrap(
+                textDirection: TextDirection.rtl,
+                spacing: spaceWidth,
+                crossAxisAlignment: isPracticeMode
+                    ? WrapCrossAlignment.end
+                    : WrapCrossAlignment.center,
+                children: [
+                  for (final pieces in line)
+                    pieces.length == 1
+                        ? pieces.single
+                        : Row(
+                            mainAxisSize: MainAxisSize.min,
+                            textDirection: TextDirection.rtl,
+                            crossAxisAlignment: crossAlignment,
+                            children: pieces,
+                          ),
+                ],
+              ),
+        ],
+      ),
     );
   }
 
@@ -1443,6 +1446,44 @@ class HtmlMessage extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Reports its child's width rounded up to a whole pixel, as a paragraph of
+/// text does. The selected message's toolbar copy is given the width the chat
+/// bubble measured, and that width comes back a few millionths of a pixel
+/// narrower; without the slack, [_flow]'s [Wrap] moves its last word to a new
+/// line in a box sized for one line less, and the word is cut off (#10075).
+class _WholePixelWidth extends SingleChildRenderObjectWidget {
+  const _WholePixelWidth({required Widget super.child});
+
+  @override
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderWholePixelWidth();
+}
+
+class _RenderWholePixelWidth extends RenderProxyBox {
+  @override
+  double computeMinIntrinsicWidth(double height) =>
+      super.computeMinIntrinsicWidth(height).ceilToDouble();
+
+  @override
+  double computeMaxIntrinsicWidth(double height) =>
+      super.computeMaxIntrinsicWidth(height).ceilToDouble();
+
+  @override
+  Size computeDryLayout(BoxConstraints constraints) {
+    final size = super.computeDryLayout(constraints);
+    return constraints.constrain(Size(size.width.ceilToDouble(), size.height));
+  }
+
+  @override
+  void performLayout() {
+    final child = this.child!;
+    child.layout(constraints, parentUsesSize: true);
+    size = constraints.constrain(
+      Size(child.size.width.ceilToDouble(), child.size.height),
     );
   }
 }

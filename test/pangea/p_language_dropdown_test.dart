@@ -38,7 +38,7 @@ class _FakeMatrixState extends MatrixState {
 /// #8495 — languages the learner already has analytics in sort to the top
 /// of the target-language dropdown, so the two or three they actually move
 /// between are reachable without scrolling or searching
-/// (profile.instructions.md, "Switching from context"). The base-language
+/// (language-switching.instructions.md, point 2). The base-language
 /// dropdown is untouched, and a learner with no analytics yet sees today's
 /// plain alphabetical list.
 void main() {

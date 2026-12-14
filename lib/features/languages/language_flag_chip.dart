@@ -21,8 +21,8 @@ import 'package:fluffychat/pangea/common/widgets/network_svg.dart';
 ///
 /// [tintColor] overrides the ring/background color (default
 /// `colorScheme.primary`) — the context language chips use this to signal a
-/// mismatch with the learner's target language (profile.instructions.md,
-/// "Switching from context").
+/// mismatch with the learner's target language (language-switching.instructions.md,
+/// "Where a switch is offered").
 class LanguageFlagChip extends StatelessWidget {
   final LanguageModel? language;
   final String langCode;

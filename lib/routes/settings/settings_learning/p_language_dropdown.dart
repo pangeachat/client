@@ -131,7 +131,7 @@ class PLanguageDropdownState extends State<PLanguageDropdown> {
             // Languages the learner already has analytics in sort to the top
             // of the L2 list, so the two or three they actually move between
             // are reachable without scrolling or searching —
-            // profile.instructions.md, "Switching from context". Null for the
+            // language-switching.instructions.md, point 2. Null for the
             // base-language list, which this rule doesn't apply to.
             final analytics = widget.isL2List
                 ? MatrixState
@@ -301,8 +301,8 @@ class LanguageDropDownEntry extends StatelessWidget {
   final bool enabled;
 
   /// This language's entry in the learner's analytics. Non-null adds a level
-  /// caption below the name (profile.instructions.md, "Switching from
-  /// context") and, when [languageModel] also has a usable flag, promotes
+  /// caption below the name (language-switching.instructions.md,
+  /// point 2) and, when [languageModel] also has a usable flag, promotes
   /// the leading icon from [Avatar]'s hashed-letter circle to
   /// [LanguageFlagChip]. A language with analytics but no usable flag (a
   /// variant-disambiguated base language, one lacking a flag asset, or one

@@ -8,8 +8,8 @@ import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exerc
 extension ConstructPracticeExtension on List<ConstructUses> {
   /// Highest priority first. Scores are coarse, so many constructs tie; a
   /// shuffle before the stable sort puts tied ones in a random order, so
-  /// sessions do not keep drawing the same ones (practice-exercises.
-  /// instructions.md, "Standalone Practice — practice sorting").
+  /// sessions do not keep drawing the same ones (practice-targets.
+  /// instructions.md, "Which words come first").
   List<ConstructUses> practiceSort(
     PracticeExerciseTypeEnum type, {
     Random? random,

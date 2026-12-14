@@ -1,0 +1,26 @@
+---
+applyTo: "lib/routes/chat/toolbar/practice_exercises/practice_selection*,lib/routes/analytics/construct_analytics/practice/*target_generator.dart,lib/routes/analytics/construct_analytics/practice/construct_practice_extension.dart,lib/routes/chat/toolbar/message_practice/**"
+description: "Which words and grammar practice drills and in what order: the one score and three tiers every entry point shares, and how message practice picks and keeps a message's targets."
+---
+
+# Practice Targets
+
+A practice target is the word or grammar point an exercise drills. Every [practice exercise](practice-exercises.instructions.md) entry point picks its targets from the learner's own analytics with the ranking below, except a Can-Do's plan words the learner has not used ([objective practice](practice-exercises.instructions.md#objective-practice)); message practice then applies its own rules.
+
+## Which words come first
+
+All practice ranks words by one score: days since the word was last practised in that exercise type (20 if never), times 10 for a content word or 7 for a function word. Words then fall into three tiers by how the learner last used them in chat, so words they needed help with get far more practice than words they already produce:
+
+- **Suppressed**: last written correctly with writing assistance, and not missed in practice since. Scored zero, so it comes last.
+- **Active**: last offered a translation, a grammar correction or a suggestion, taken or not, or missed in practice since. Score doubled.
+- **Maintenance**: everything else, by age.
+
+In standalone practice, ties come in random order so sessions vary, and a word answered correctly in that exercise type in the last 24 hours waits, unless the learner has been missing it lately; read-aloud has no such wait. Grammar practice takes the learner's own recent corrections first, then the weakest grammar values; a correction whose sentence was practised in the last 24 hours is left out, offline too.
+
+A vocab session shares its words, one exercise each, as evenly as it can among the exercise types the learner has on, which keeps [speaking](speaking-practice.instructions.md) in most sessions without letting an item that needs a microphone and the network dominate it. Listening and read-aloud both need a word with an example message, so they take turns at the few such words.
+
+**Intended — not yet implemented:** a word typed with no writing assistance run is suppressed too, and a few correct practice answers in a row move an active word to maintenance.
+
+## Message practice
+
+A message's targets are its practicable words, one per lemma, up to five for each mode (listening, meaning, emoji and grammar): for grammar the five best scored, for the others five drawn at random from the eight best. They are kept for two days, so reopening the message shows the same ones; a mode's icon turns gold when all its words are done. A correct answer plays the word, under the Choices audio setting. Within one open toolbar, returning to a word shows the same exercise; exercises are kept no longer, so a learner does not get the same drill in separate sittings and a correction to a word shows at once. Exercises are assembled on the device; the content they use, such as a word's meanings, is fetched once and cached, so making an exercise is not a paid call of its own. Correct emoji and meaning choices become the learner's own note on that word, shown on word cards and in analytics.

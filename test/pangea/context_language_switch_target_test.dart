@@ -36,7 +36,7 @@ class _FakeMatrixState extends MatrixState {
 }
 
 /// #8495 — the tap/tint decision every context language chip shares
-/// (profile.instructions.md, "Switching from context", point 6): the
+/// (language-switching.instructions.md, point 1): the
 /// activity start page's info row, a course's info chips, and a running
 /// session's goal header all route through this one widget.
 void main() {

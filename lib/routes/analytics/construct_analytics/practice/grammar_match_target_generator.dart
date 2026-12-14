@@ -18,7 +18,7 @@ class GrammarMatchTargetGenerator {
 
   /// [offline] picks for an offline session: only example messages saved on
   /// this device, and only with grammar labels saved on it. See
-  /// practice-exercises.instructions.md, "Offline Practice".
+  /// practice-exercises.instructions.md, "Offline practice".
   static Future<List<AnalyticsPracticeTarget>> get(
     List<ConstructUses> constructs, {
     bool offline = false,

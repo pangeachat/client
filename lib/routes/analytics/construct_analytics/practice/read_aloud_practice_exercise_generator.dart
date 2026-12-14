@@ -18,7 +18,7 @@ import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exerc
 
 /// Builds a read-aloud exercise: the example sentence the learner met the
 /// target word in, which they read aloud. See
-/// practice-exercises.instructions.md, "Speaking practice".
+/// speaking-practice.instructions.md.
 class ReadAloudPracticeExerciseGenerator {
   static Future<MessagePracticeExerciseResponse> get(
     MessagePracticeExerciseRequest req,

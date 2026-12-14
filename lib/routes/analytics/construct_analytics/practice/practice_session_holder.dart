@@ -14,7 +14,7 @@ import 'package:fluffychat/widgets/matrix.dart';
 /// The state bag for one standalone practice session. Owned by
 /// [PracticeSessionHolder], NOT by the practice panel widget, so closing the
 /// panel keeps the session alive and reopening resumes it. See
-/// practice-exercises.instructions.md § Session Persistence & Lifecycle.
+/// practice-exercises.instructions.md, "A session's life".
 class PracticeSessionState {
   final ConstructTypeEnum type;
 
@@ -41,13 +41,12 @@ class PracticeSessionState {
   /// skipping, taking a hint, or reopening the panel. Distinct from
   /// [AnalyticsPracticeSessionModel.startedAt], which never moves: this one is
   /// what the idle timeout measures, so a slow-but-active learner is never cut
-  /// off. See practice-exercises.instructions.md § Session Persistence &
-  /// Lifecycle.
+  /// off. See practice-exercises.instructions.md, "A session's life".
   DateTime lastInteractionAt = DateTime.now();
 
   /// The microphone was refused or is absent, so this session's remaining
   /// read-aloud items become meaning exercises; the next session tries again
-  /// (practice-exercises.instructions.md, "Microphone").
+  /// (speaking-practice.instructions.md, "Transcription and the microphone").
   bool micUnavailable = false;
 
   /// The first exercise, generating while the start page shows so Start is

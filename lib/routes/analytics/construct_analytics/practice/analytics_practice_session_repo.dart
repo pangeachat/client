@@ -25,7 +25,7 @@ import 'package:fluffychat/widgets/matrix.dart';
 
 class InsufficientDataException implements Exception {
   /// The session was to run offline, so what it lacks is data saved on this
-  /// device. See practice-exercises.instructions.md, "Offline Practice".
+  /// device. See practice-exercises.instructions.md, "Offline practice".
   final bool offline;
 
   const InsufficientDataException({this.offline = false});
@@ -93,7 +93,7 @@ class AnalyticsPracticeSessionRepo {
       if (offline) {
         await LemmaInfoRepo.instance.cacheReady;
         // Offline a session has meaning exercises only
-        // (practice-exercises.instructions.md, "Offline Practice").
+        // (practice-exercises.instructions.md, "Offline practice").
         for (final target in await VocabMeaningTargetGenerator.get(
           vocabConstructs,
           offline: true,

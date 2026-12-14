@@ -89,7 +89,7 @@ String _text(ReadAloudPracticeExerciseModel e) =>
     e.exampleMessage.exampleMessage.map((s) => (s as TextSpan).text).join();
 
 /// A read-aloud item reads at most eight words around the target
-/// (practice-exercises.instructions.md, "Speaking practice").
+/// (speaking-practice.instructions.md).
 void main() {
   test('keeps the whole sentence that holds the target, cut at its stops', () {
     final trimmed = ReadAloudPracticeExerciseGenerator.trimToSentence(

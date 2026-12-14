@@ -242,7 +242,7 @@ class AnalyticsPracticeSessionModel {
   /// screen — NOT when the session's targets were picked. Null until then, so
   /// a slow first generation never spends the learner's speed bonus before
   /// they can answer anything (#8966). See
-  /// practice-exercises.instructions.md § Loading & Generation Sequencing.
+  /// practice-exercises.instructions.md, "A session's life".
   DateTime? startedAt;
 
   final ConstructTypeEnum type;
@@ -257,7 +257,7 @@ class AnalyticsPracticeSessionModel {
 
   /// Started while the app could not reach Pangea, so built only from what
   /// this device has. Kept for the whole session. See
-  /// practice-exercises.instructions.md, "Offline Practice".
+  /// practice-exercises.instructions.md, "Offline practice".
   final bool offline;
 
   /// The exercise types this vocab session practices, and those this device
@@ -363,8 +363,8 @@ class AnalyticsPracticeSessionModel {
   /// One exercise per word: each gets the type among [skills] it can take
   /// that has been dealt least so far. An even share keeps speaking in every
   /// session that has it on without an item that needs a microphone and the
-  /// network dominating it (practice-exercises.instructions.md, "Speaking
-  /// practice").
+  /// network dominating it (practice-targets.instructions.md, "Which words come
+  /// first").
   @visibleForTesting
   static List<AnalyticsPracticeTarget> dealSkills(
     List<PracticeWord> words,
@@ -491,7 +491,7 @@ class AnalyticsPracticeSessionModel {
 
   /// Time a read-aloud item was on screen. It stays on the displayed clock but
   /// is taken off the speed bonus, because rushing a read defeats the point
-  /// (practice-exercises.instructions.md, "Scoring").
+  /// (speaking-practice.instructions.md, "What counts").
   void addReadAloudSeconds(int seconds) => state = state.copyWith(
     readAloudSeconds: state.readAloudSeconds + seconds,
   );

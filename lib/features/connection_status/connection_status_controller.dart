@@ -64,7 +64,7 @@ class ConnectionStatusController {
   /// Whether the app cannot reach Pangea now: the connection is lost, or this
   /// network blocks the chat server or the Pangea API. Either way a banner is
   /// up, and practice started now runs offline. See
-  /// practice-exercises.instructions.md, "Offline Practice".
+  /// practice-exercises.instructions.md, "Offline practice".
   bool get cannotReachPangea =>
       status.value.isLost ||
       FilteredNetworkController.instance.blocked.value.any((c) => c.stopsApp);

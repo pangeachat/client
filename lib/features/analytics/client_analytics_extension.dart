@@ -333,7 +333,7 @@ extension AnalyticsClientExtension on Client {
   /// The message [use] came from. [savedOnly] reads only the messages saved
   /// on this device and never asks the server, for an offline practice
   /// session; a message that is not saved is then null. See
-  /// practice-exercises.instructions.md, "Offline Practice".
+  /// practice-exercises.instructions.md, "Offline practice".
   Future<PangeaMessageEvent?> getEventByConstructUse(
     OneConstructUse use, {
     bool savedOnly = false,

@@ -293,10 +293,7 @@ class AnalyticsDataService {
   Future<void> _initDatabase(Client client, int run) async {
     _invalidateCaches();
 
-    // #8525: pairs with the _closeDatabase crumb. Reopening REPLACES
-    // _analyticsClient without closing the outgoing one, so a later
-    // closed-store failure can also mean "a previous instance's connection
-    // went away"; the crumb trail is what distinguishes the two.
+    // #8525: pairs with the _closeDatabase crumb.
     Sentry.addBreadcrumb(
       Breadcrumb(
         message: 'AnalyticsDataService._initDatabase',
@@ -312,8 +309,18 @@ class AnalyticsDataService {
       await database.delete();
       throw _closedBySignOut;
     }
+    final replaced = _analyticsClient?.database;
     _analyticsClient = _AnalyticsClient(client: client, database: database);
     if (!databaseReady.isCompleted) databaseReady.complete();
+    // The store this run replaces is closed: its connection, left open, would
+    // block the store's deletion at sign-out on web forever (#10085).
+    if (replaced != null && !identical(replaced, database)) {
+      try {
+        await replaced.close();
+      } catch (e, s) {
+        ErrorHandler.logError(e: e, s: s, data: {'database': replaced.name});
+      }
+    }
 
     if (client.isLogged()) {
       // Pin the dosage account mxid the moment we know we are logged in, BEFORE

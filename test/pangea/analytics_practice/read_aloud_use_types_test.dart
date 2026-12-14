@@ -6,7 +6,7 @@ import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exerc
 
 /// The read-aloud use types join voice messages and calls as speaking, a
 /// heard target earns what a listening answer earns, and a miss costs nothing
-/// (practice-exercises.instructions.md, "Scoring").
+/// (speaking-practice.instructions.md, "What counts").
 void main() {
   test('read-aloud uses are speaking', () {
     expect(

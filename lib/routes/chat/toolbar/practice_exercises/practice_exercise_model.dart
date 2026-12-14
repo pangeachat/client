@@ -465,8 +465,7 @@ class VocabAudioPracticeExerciseModel
 }
 
 /// The read-aloud exercise: the learner reads [exampleTokens] aloud and the
-/// target word must be heard (practice-exercises.instructions.md, "Speaking
-/// practice").
+/// target word must be heard (speaking-practice.instructions.md).
 ///
 /// A multiple-choice model with one hidden choice, the target's surface form,
 /// which the learner's voice picks. That keeps the exercise inside the session
@@ -517,7 +516,7 @@ class ReadAloudPracticeExerciseModel
   /// The uses one recorded take earns. The target's read-aloud use, correct
   /// or not, decides the item; every other word heard earns the use a spoken
   /// word in a voice message earns, vocabulary only, and a word not heard
-  /// earns nothing and is never a miss (practice-exercises.instructions.md,
+  /// earns nothing and is never a miss (speaking-practice.instructions.md,
   /// "What counts"). [heard] is per [referenceTokens].
   List<OneConstructUse> takeUses({
     required bool targetHeard,
