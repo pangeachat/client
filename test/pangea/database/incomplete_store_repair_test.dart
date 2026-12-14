@@ -180,4 +180,33 @@ void main() {
       );
     },
   );
+
+  test(
+    'a failed repair is reported and the store is kept, never deleted',
+    () async {
+      final seeded = await openTab();
+      await signIn(seeded, prevBatch: 'since-1');
+      await fullSync(seeded);
+
+      var attempts = 0;
+      late Future<DatabaseApi> built;
+      final event = await sentry.capture(
+        () => built = flutterMatrixSdkDatabaseBuilder(
+          clientName,
+          constructDatabase: (_) {
+            attempts++;
+            return openTab();
+          },
+          repairStore: (_, _) async => throw StateError('repair failed'),
+        ),
+      );
+      await built;
+
+      expect(event.throwable, isA<StateError>());
+      expect(attempts, 1, reason: 'no delete-and-retry');
+      final after = await (await openTab()).getClient(clientName);
+      expect(after!['prev_batch'], 'since-1');
+      expect(after['token'], 'token-1');
+    },
+  );
 }

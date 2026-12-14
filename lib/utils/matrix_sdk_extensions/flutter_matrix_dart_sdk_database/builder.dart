@@ -19,18 +19,22 @@ import 'sqlcipher_stub.dart'
 /// Opens the Matrix SDK database, retrying once if the first attempt fails.
 ///
 /// [constructDatabase] exists only so a test can fail the first attempt; it
-/// defaults to the real [_constructDatabase].
+/// defaults to the real [_constructDatabase]. [repairStore] exists only so a
+/// test can fail the repair; it defaults to [repairIncompleteStore].
 Future<DatabaseApi> flutterMatrixSdkDatabaseBuilder(
   String clientName, {
   @visibleForTesting
   Future<MatrixSdkDatabase> Function(String clientName)? constructDatabase,
+  @visibleForTesting
+  Future<bool> Function(DatabaseApi database, String clientName)? repairStore,
 }) async {
   final construct = constructDatabase ?? _constructDatabase;
+  final repair = repairStore ?? repairIncompleteStore;
   MatrixSdkDatabase? database;
   try {
     database = await construct(clientName);
     await database.open();
-    return await _repairIfIncomplete(database, clientName);
+    return await _repairIfIncomplete(database, clientName, repair);
   } catch (e, s) {
     ErrorHandler.logError(e: e, s: s, data: {"clientID": clientName});
     Logs().wtf('Unable to construct database!', e, s);
@@ -79,7 +83,7 @@ Future<DatabaseApi> flutterMatrixSdkDatabaseBuilder(
       );
       rethrow;
     }
-    return await _repairIfIncomplete(database, clientName);
+    return await _repairIfIncomplete(database, clientName, repair);
   }
 }
 
@@ -89,9 +93,10 @@ Future<DatabaseApi> flutterMatrixSdkDatabaseBuilder(
 Future<DatabaseApi> _repairIfIncomplete(
   MatrixSdkDatabase database,
   String clientName,
+  Future<bool> Function(DatabaseApi database, String clientName) repair,
 ) async {
   try {
-    await repairIncompleteStore(database, clientName);
+    await repair(database, clientName);
   } catch (e, s) {
     ErrorHandler.logError(e: e, s: s, data: {"clientID": clientName});
   }

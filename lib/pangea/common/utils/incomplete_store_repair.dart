@@ -19,7 +19,7 @@ class IncompleteStoreException implements Exception {
   @override
   String toString() =>
       'The local store had a sync position but no push rules; '
-      'reloaded the account from the server';
+      'cleared it so the account is loaded again from the server';
 }
 
 /// The account data type every full sync writes. Synapse always sends the
@@ -44,6 +44,9 @@ Future<bool> repairIncompleteStore(
   final accountData = await database.getAccountData();
   if (accountData.containsKey(_alwaysSyncedAccountData)) return false;
 
+  // Cleared first, so the report only says what happened. A failed clear is
+  // the caller's to report.
+  await database.clearCache();
   ErrorHandler.logError(
     e: const IncompleteStoreException(),
     s: StackTrace.current,
@@ -54,6 +57,5 @@ Future<bool> repairIncompleteStore(
       'account_data_count': accountData.length,
     },
   );
-  await database.clearCache();
   return true;
 }
