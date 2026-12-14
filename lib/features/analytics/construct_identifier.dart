@@ -119,8 +119,7 @@ class ConstructIdentifier {
   /// collections never reached `==` for differing categories and so already
   /// behaved strictly; only direct comparisons saw the wildcard. Strict `==`
   /// makes both agree (#8441). `'other'` means "unclassifiable" and is
-  /// filtered out of aggregations by [isInvalid] — see
-  /// analytics-system.instructions.md, Key Contracts.
+  /// filtered out of every aggregation and display by [isInvalid].
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
