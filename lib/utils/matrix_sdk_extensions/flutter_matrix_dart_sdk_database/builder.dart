@@ -9,6 +9,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:universal_html/html.dart' as html;
 
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/incomplete_store_repair.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'cipher.dart';
 
@@ -29,7 +30,7 @@ Future<DatabaseApi> flutterMatrixSdkDatabaseBuilder(
   try {
     database = await construct(clientName);
     await database.open();
-    return database;
+    return await _repairIfIncomplete(database, clientName);
   } catch (e, s) {
     ErrorHandler.logError(e: e, s: s, data: {"clientID": clientName});
     Logs().wtf('Unable to construct database!', e, s);
@@ -70,7 +71,6 @@ Future<DatabaseApi> flutterMatrixSdkDatabaseBuilder(
     try {
       database = await construct(clientName);
       await database.open();
-      return database;
     } catch (retryError, retryStack) {
       ErrorHandler.logError(
         e: retryError,
@@ -79,7 +79,23 @@ Future<DatabaseApi> flutterMatrixSdkDatabaseBuilder(
       );
       rethrow;
     }
+    return await _repairIfIncomplete(database, clientName);
   }
+}
+
+/// Runs [repairIncompleteStore] on a database that opened. Kept apart from
+/// the open's error handling above: a failed repair must not delete the
+/// database. It is reported, and the client starts from the store as it is.
+Future<DatabaseApi> _repairIfIncomplete(
+  MatrixSdkDatabase database,
+  String clientName,
+) async {
+  try {
+    await repairIncompleteStore(database, clientName);
+  } catch (e, s) {
+    ErrorHandler.logError(e: e, s: s, data: {"clientID": clientName});
+  }
+  return database;
 }
 
 /// A database-open failure with the cipher key removed from its text.
