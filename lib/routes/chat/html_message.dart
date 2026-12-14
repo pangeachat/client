@@ -381,10 +381,35 @@ class HtmlMessage extends StatelessWidget {
       }
     }
 
+    // A run of plain text can hold line breaks: the whole message before its
+    // tokens arrive, or a number or emoji ending a line. Split it so each
+    // break starts a new line, as the break between two words does.
+    final children = <dom.Node>[
+      for (final child in node.nodes)
+        if (child is dom.Element &&
+            child.localName == 'nontoken' &&
+            child.text.contains('\n') &&
+            child.text.trim().isNotEmpty)
+          for (final (i, part) in child.text.split('\n').indexed) ...[
+            if (i > 0) dom.Text('\n'),
+            if (part.isNotEmpty) (dom.Element.tag('nontoken')..text = part),
+          ]
+        else
+          child,
+    ];
+
+    final spacePainter = TextPainter(
+      text: TextSpan(text: ' ', style: spaceStyle),
+      textDirection: TextDirection.rtl,
+    )..layout();
+    final spaceWidth = spacePainter.width;
+    final lineHeight = spacePainter.height;
+    spacePainter.dispose();
+
     // Whether a block's line breaks were just added, so the line break that
     // separates blocks in the HTML source adds no blank line of its own.
     var afterBlock = false;
-    for (final child in node.nodes) {
+    for (final child in children) {
       final text = child.text ?? '';
       if (text.trim().isEmpty && text.contains('\n')) {
         // Line breaks between sentences of a plain-text message.
@@ -392,15 +417,33 @@ class HtmlMessage extends StatelessWidget {
         continue;
       }
       afterBlock = false;
+      if (text.trim().isEmpty &&
+          (child is! dom.Element || child.localName == 'nontoken')) {
+        // A space between words.
+        endWord();
+        continue;
+      }
       final span = _renderHtml(child, context, style, depth: depth + 1);
-      if (span.toPlainText().isNotEmpty || _containsWidget(span)) {
-        if (text.trim().isEmpty) {
+      final plain = span.toPlainText();
+      final isRule = child is dom.Element && child.localName == 'hr';
+      if (plain.trim().isEmpty && !_containsWidget(span)) {
+        // A <br>, or an element that draws nothing.
+        if (plain.contains('\n')) {
+          lineBreaks(plain);
+        } else {
           endWord();
-          continue;
         }
-        // A word carries the line break after it ([_addTokenTags]); here
-        // the break starts a new line rather than making the word two lines
-        // tall.
+      } else if (isRule) {
+        // A divider takes a line of its own.
+        endWord();
+        if (lines.last.isNotEmpty) lines.add([]);
+        lines.last.add([(span as WidgetSpan).child]);
+        lines.add([]);
+      } else {
+        // A token's text ends with the line break after it, which
+        // [_addTokenTags] also leaves at the start of the next node. That
+        // node starts the new line, so the break is counted once and the
+        // token is one line tall.
         final tokenSpan =
             span is TextSpan &&
                 child is dom.Element &&
@@ -417,12 +460,7 @@ class HtmlMessage extends StatelessWidget {
               );
         if (text != text.trimLeft()) endWord();
         word.add(piece);
-        final trailing = text.substring(text.trimRight().length);
-        if (tokenSpan != null && trailing.contains('\n')) {
-          lineBreaks(trailing);
-        } else if (trailing.isNotEmpty) {
-          endWord();
-        }
+        if (text != text.trimRight()) endWord();
       }
       final breaks = _lineBreaksAfter(child, onlyElements);
       if (breaks > 0) {
@@ -435,13 +473,6 @@ class HtmlMessage extends StatelessWidget {
     }
     endWord();
 
-    final spacePainter = TextPainter(
-      text: TextSpan(text: ' ', style: spaceStyle),
-      textDirection: TextDirection.rtl,
-    )..layout();
-    final spaceWidth = spacePainter.width;
-    spacePainter.dispose();
-
     final crossAlignment = isPracticeMode
         ? CrossAxisAlignment.end
         : CrossAxisAlignment.center;
@@ -451,8 +482,8 @@ class HtmlMessage extends StatelessWidget {
       children: [
         for (final line in lines)
           if (line.isEmpty)
-            // A blank line between blocks.
-            SizedBox(height: style.fontSize ?? fontSize)
+            // A blank line, as tall as a line of text.
+            SizedBox(height: lineHeight)
           else
             Wrap(
               textDirection: TextDirection.rtl,
@@ -862,7 +893,6 @@ class HtmlMessage extends StatelessWidget {
             ? false
             : node.children.first.attributes['checked'] == 'true';
 
-        // #Pangea
         final markers = <InlineSpan>[
           if (!isCheckbox) ...[
             if (node.parent?.localName == 'ul')
@@ -941,7 +971,6 @@ class HtmlMessage extends StatelessWidget {
             ),
           );
         }
-        // Pangea#
         return WidgetSpan(
           child: Padding(
             padding: EdgeInsets.only(left: fontSize),
@@ -949,9 +978,7 @@ class HtmlMessage extends StatelessWidget {
               textScaler: TextScaler.noScaling,
               TextSpan(
                 children: [
-                  // #Pangea
                   ...markers,
-                  // Pangea#
                   // #Pangea
                   // ..._renderWithLineBreaks(node.nodes, context, depth: depth),
                   ..._renderWithLineBreaks(
@@ -970,17 +997,11 @@ class HtmlMessage extends StatelessWidget {
       case 'blockquote':
         return WidgetSpan(
           child: Container(
-            // #Pangea
-            // padding: const EdgeInsets.only(left: 8.0),
             padding: const EdgeInsetsDirectional.only(start: 8.0),
-            // Pangea#
             decoration: BoxDecoration(
-              // #Pangea
-              // border: Border(left: BorderSide(color: textColor, width: 5)),
               border: BorderDirectional(
                 start: BorderSide(color: textColor, width: 5),
               ),
-              // Pangea#
             ),
             child: _flowsRightToLeft(node)
                 ? _flow(
@@ -1023,8 +1044,10 @@ class HtmlMessage extends StatelessWidget {
               padding: isInline
                   ? const EdgeInsets.symmetric(horizontal: 4.0)
                   : const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
+              // Code reads left-to-right, even in a right-to-left message.
               child: Text.rich(
                 textScaler: TextScaler.noScaling,
+                textDirection: TextDirection.ltr,
                 TextSpan(
                   text: node.text,
                   style: const TextStyle(color: hightlightTextColor),
@@ -1069,7 +1092,6 @@ class HtmlMessage extends StatelessWidget {
               onTap: () => setState(() {
                 obscure = !obscure;
               }),
-              // #Pangea
               child: _flowsRightToLeft(node)
                   ? Row(
                       mainAxisSize: MainAxisSize.min,
@@ -1107,7 +1129,6 @@ class HtmlMessage extends StatelessWidget {
                         ),
                       ],
                     )
-                  // Pangea#
                   : Text.rich(
                       textScaler: TextScaler.noScaling,
                       TextSpan(
@@ -1172,7 +1193,6 @@ class HtmlMessage extends StatelessWidget {
               onTap: () => setState(() {
                 obscure = !obscure;
               }),
-              // #Pangea
               child: _flowsRightToLeft(node)
                   ? _flow(
                       node,
@@ -1183,7 +1203,6 @@ class HtmlMessage extends StatelessWidget {
                       depth,
                       existingStyle,
                     )
-                  // Pangea#
                   : Text.rich(
                       textScaler: TextScaler.noScaling,
                       TextSpan(

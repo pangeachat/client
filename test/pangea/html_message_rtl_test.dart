@@ -336,6 +336,90 @@ void main() {
     );
   });
 
+  for (final (name, gap) in [('line', '\n'), ('paragraph', '\n\n')]) {
+    testWidgets('a reply with a $name break keeps its height with tokens', (
+      tester,
+    ) async {
+      final parts = [
+        ('الف', 'NOUN'),
+        (' ', null),
+        ('باء', 'NOUN'),
+        (gap, null),
+        ('جيم', 'NOUN'),
+        (' ', null),
+        ('دال', 'NOUN'),
+      ];
+      await pump(tester, parts, 'ar', withTokens: false);
+      final plain = tester.getSize(find.byType(HtmlMessage)).height;
+      await pump(tester, parts, 'ar', withTokens: true);
+      final tokenized = tester.getSize(find.byType(HtmlMessage)).height;
+      expect(tokenized, closeTo(plain, 1));
+    });
+  }
+
+  testWidgets('a number before a line break leaves its line one line tall', (
+    tester,
+  ) async {
+    const parts = [
+      ('الف', 'NOUN'),
+      (' ', null),
+      ('باء', 'NOUN'),
+      (' 5\n\n', null),
+      ('جيم', 'NOUN'),
+    ];
+    await pump(tester, parts, 'ar', withTokens: true);
+    final boxes = tokenRects(tester);
+    final top = tester.getRect(find.byType(HtmlMessage)).top;
+    expect(boxes[0].top, closeTo(top, 4));
+    expect(boxes[2].top, greaterThan(boxes[0].bottom));
+  });
+
+  testWidgets('a <br> in a right-to-left message starts a new line', (
+    tester,
+  ) async {
+    const parts = [('اب', 'NOUN'), ('\n', null), ('جد', 'NOUN')];
+    await pump(tester, parts, 'ar', withTokens: true, html: 'اب<br>جد');
+    final boxes = tokenRects(tester);
+    expect(boxes, hasLength(2));
+    expect(boxes[1].top, greaterThan(boxes[0].bottom - 0.5));
+  });
+
+  testWidgets('a right-to-left message keeps its divider and image text', (
+    tester,
+  ) async {
+    const parts = [('اب', 'NOUN'), (' ', null), ('جد', 'NOUN')];
+    await pump(
+      tester,
+      parts,
+      'ar',
+      withTokens: true,
+      html:
+          '<p>اب <img src="https://example.com/a.png" alt="ALT"></p>'
+          '<hr><p>جد</p>',
+    );
+    expect(find.byType(Divider), findsOneWidget);
+    expect(
+      find.byWidgetPredicate(
+        (w) => w is RichText && w.text.toPlainText().contains('ALT'),
+      ),
+      findsWidgets,
+    );
+  });
+
+  testWidgets('code in a right-to-left message reads left-to-right', (
+    tester,
+  ) async {
+    const parts = [('اب', 'NOUN'), (' ', null), ('f(x);', null)];
+    await pump(
+      tester,
+      parts,
+      'ar',
+      withTokens: true,
+      html: 'اب <code>f(x);</code>',
+    );
+    expect(paragraphOf(tester, 'f(x);').textDirection, TextDirection.ltr);
+  });
+
   testWidgets('a left-to-right message stays left-to-right', (tester) async {
     await pump(
       tester,
