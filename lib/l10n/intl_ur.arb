@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-13 10:51:27.856249",
+    "@@last_modified": "2026-12-14 14:23:07.015467",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2643,5 +2643,7 @@
     "alreadyHavePro": "آپ کے پاس پہلے ہی پرو ہے۔ یہ کوڈ ابھی تک استعمال نہیں ہوا ہے، لہذا آپ اسے آگے بھیج سکتے ہیں۔",
     "practiceGrammarName": "گرامر کا نام",
     "practiceCorrectionReview": "تصحیح کا جائزہ",
-    "practiceGrammarTypeNothingNow": "اس طرح ابھی مشق کرنے کے لیے کچھ نہیں ہے۔ بات چیت جاری رکھیں، یا کل دوبارہ کوشش کریں۔"
+    "practiceGrammarTypeNothingNow": "اس طرح ابھی مشق کرنے کے لیے کچھ نہیں ہے۔ بات چیت جاری رکھیں، یا کل دوبارہ کوشش کریں۔",
+    "grammarPractice": "گرائمر کی مشق",
+    "vocabPractice": "الفاظ کی مشق"
 }

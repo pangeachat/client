@@ -3497,7 +3497,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-13 10:51:12.541779",
+    "@@last_modified": "2026-12-14 14:22:49.336272",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10031,5 +10031,7 @@
     "alreadyHavePro": "У вас ужо ёсць Pro. Гэты код яшчэ не выкарыстаны, таму вы можаце перадаць яго.",
     "practiceGrammarName": "Назва граматыкі",
     "practiceCorrectionReview": "Агляд выпраўленняў",
-    "practiceGrammarTypeNothingNow": "Зараз няма чаго практыкаваць такім чынам. Працягвайце размаўляць або паспрабуйце яшчэ раз заўтра."
+    "practiceGrammarTypeNothingNow": "Зараз няма чаго практыкаваць такім чынам. Працягвайце размаўляць або паспрабуйце яшчэ раз заўтра.",
+    "grammarPractice": "Практыкаванне граматыкі",
+    "vocabPractice": "Практыкаванне лексікі"
 }

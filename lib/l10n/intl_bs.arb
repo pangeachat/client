@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-13 10:51:12.483822",
+    "@@last_modified": "2026-12-14 14:22:49.370226",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2643,5 +2643,7 @@
     "alreadyHavePro": "Već imate Pro. Ovaj kod je još uvijek neiskorišten, tako da ga možete proslijediti.",
     "practiceGrammarName": "Naziv gramatike",
     "practiceCorrectionReview": "Pregled ispravki",
-    "practiceGrammarTypeNothingNow": "Trenutno nema ništa za vježbanje na ovaj način. Nastavite razgovarati ili pokušajte ponovo sutra."
+    "practiceGrammarTypeNothingNow": "Trenutno nema ništa za vježbanje na ovaj način. Nastavite razgovarati ili pokušajte ponovo sutra.",
+    "grammarPractice": "Vježbanje gramatike",
+    "vocabPractice": "Vježbanje rječnika"
 }

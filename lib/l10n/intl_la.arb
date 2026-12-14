@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-13 10:51:19.089529",
+    "@@last_modified": "2026-12-14 14:23:40.353823",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2643,5 +2643,7 @@
     "alreadyHavePro": "Iam Pro habes. Hic codex adhuc intactus est, ut eum transmittas.",
     "practiceGrammarName": "Nomen grammaticae",
     "practiceCorrectionReview": "Recognitio correctionis",
-    "practiceGrammarTypeNothingNow": "Nihil est quod hoc modo nunc exerceas. Perge fabulari, aut cras iterum conare."
+    "practiceGrammarTypeNothingNow": "Nihil est quod hoc modo nunc exerceas. Perge fabulari, aut cras iterum conare.",
+    "grammarPractice": "Grammatica exercitatio",
+    "vocabPractice": "Vocabulorum exercitatio"
 }

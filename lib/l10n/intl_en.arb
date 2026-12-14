@@ -7060,5 +7060,13 @@
         "description": "At the top of the Who can join? sheet for a Protected course: why the other kinds cannot be picked in the app."
     },
     "moderationRefusedName": "An automatic filter does not allow this name. Please choose another name. If you think this is a mistake, tell your teacher.",
-    "moderationRefusedUsername": "An automatic filter does not allow this username. Please choose another username. If you think this is a mistake, tell your teacher."
+    "moderationRefusedUsername": "An automatic filter does not allow this username. Please choose another username. If you think this is a mistake, tell your teacher.",
+    "grammarPractice": "Grammar practice",
+    "@grammarPractice": {
+        "description": "Title of a grammar practice session, on its start page and while practicing."
+    },
+    "vocabPractice": "Vocab practice",
+    "@vocabPractice": {
+        "description": "Title of a vocabulary practice session, on its start page and while practicing."
+    }
 }

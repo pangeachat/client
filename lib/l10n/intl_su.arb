@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-13 10:51:26.570858",
+    "@@last_modified": "2026-12-14 14:23:38.931156",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2643,5 +2643,7 @@
     "alreadyHavePro": "Anjeun parantos gaduh Pro. Kode ieu masih teu dianggo, janten anjeun tiasa masihkeun ka batur.",
     "practiceGrammarName": "Ngaran tatabasa",
     "practiceCorrectionReview": "Tilik koreksi",
-    "practiceGrammarTypeNothingNow": "Henteu aya nu tiasa dilatih ku cara ieu ayeuna. Teraskeun ngobrol, atanapi cobian deui énjing."
+    "practiceGrammarTypeNothingNow": "Henteu aya nu tiasa dilatih ku cara ieu ayeuna. Teraskeun ngobrol, atanapi cobian deui énjing.",
+    "grammarPractice": "Latihan tatabasa",
+    "vocabPractice": "Latihan kosakata"
 }

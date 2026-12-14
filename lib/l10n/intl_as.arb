@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-13 10:51:12.919152",
+    "@@last_modified": "2026-12-14 14:22:49.314965",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2643,5 +2643,7 @@
     "alreadyHavePro": "আপোনাৰ ইতিমধ্যে প্ৰ' আছে। এই কোডটো এতিয়াও ব্যৱহাৰ কৰা হোৱা নাই, সেয়েহে আপুনি ইয়াক আনক দিব পাৰে।",
     "practiceGrammarName": "ব্যাকৰণৰ নাম",
     "practiceCorrectionReview": "সংশোধন পৰ্যালোচনা",
-    "practiceGrammarTypeNothingNow": "এই মুহূৰ্তত এইদৰে অনুশীলন কৰিবলৈ একো নাই। কথা পাতি থাকক, অথবা কাইলৈ পুনৰ চেষ্টা কৰক।"
+    "practiceGrammarTypeNothingNow": "এই মুহূৰ্তত এইদৰে অনুশীলন কৰিবলৈ একো নাই। কথা পাতি থাকক, অথবা কাইলৈ পুনৰ চেষ্টা কৰক।",
+    "grammarPractice": "ব্যাকৰণ অনুশীলন",
+    "vocabPractice": "শব্দভাণ্ডাৰ অনুশীলন"
 }

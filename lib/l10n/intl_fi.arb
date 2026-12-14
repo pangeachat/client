@@ -3485,7 +3485,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-13 10:51:15.215750",
+    "@@last_modified": "2026-12-14 14:22:50.740626",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10054,5 +10054,7 @@
     "alreadyHavePro": "Sinulla on jo Pro-jäsenyys. Tämä koodi on edelleen käyttämätön, joten voit antaa sen eteenpäin.",
     "practiceGrammarName": "Kieliopin nimi",
     "practiceCorrectionReview": "Korjausten tarkistus",
-    "practiceGrammarTypeNothingNow": "Ei harjoiteltavaa tällä tavalla juuri nyt. Jatka keskustelua tai yritä uudelleen huomenna."
+    "practiceGrammarTypeNothingNow": "Ei harjoiteltavaa tällä tavalla juuri nyt. Jatka keskustelua tai yritä uudelleen huomenna.",
+    "grammarPractice": "Kielioppiharjoittelu",
+    "vocabPractice": "Sanastoharjoittelu"
 }

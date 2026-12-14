@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-13 10:51:15.073302",
+    "@@last_modified": "2026-12-14 14:22:50.845826",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10369,5 +10369,7 @@
     "alreadyHavePro": "Vous avez déjà Pro. Ce code est toujours inutilisé, vous pouvez donc le transmettre.",
     "practiceGrammarName": "Nom de la grammaire",
     "practiceCorrectionReview": "Révision des corrections",
-    "practiceGrammarTypeNothingNow": "Rien à pratiquer de cette façon pour le moment. Continuez à discuter ou réessayez demain."
+    "practiceGrammarTypeNothingNow": "Rien à pratiquer de cette façon pour le moment. Continuez à discuter ou réessayez demain.",
+    "grammarPractice": "Pratique de la grammaire",
+    "vocabPractice": "Pratique du vocabulaire"
 }

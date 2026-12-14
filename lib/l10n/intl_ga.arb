@@ -3512,7 +3512,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-13 10:51:16.076476",
+    "@@last_modified": "2026-12-14 14:22:51.082153",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10028,5 +10028,7 @@
     "alreadyHavePro": "Tá Pro agat cheana féin. Níl an cód seo in úsáid fós, mar sin is féidir leat é a chur ar aghaidh.",
     "practiceGrammarName": "Ainm gramadaí",
     "practiceCorrectionReview": "Athbhreithniú ceartúcháin",
-    "practiceGrammarTypeNothingNow": "Níl aon rud le cleachtadh ar an mbealach seo faoi láthair. Lean ort ag comhrá, nó bain triail eile as amárach."
+    "practiceGrammarTypeNothingNow": "Níl aon rud le cleachtadh ar an mbealach seo faoi láthair. Lean ort ag comhrá, nó bain triail eile as amárach.",
+    "grammarPractice": "Cleachtadh gramadaí",
+    "vocabPractice": "Cleachtadh foclóra"
 }

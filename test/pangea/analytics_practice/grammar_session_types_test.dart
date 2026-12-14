@@ -7,8 +7,15 @@ import 'package:fluffychat/pangea/morphs/morph_features_enum.dart';
 import 'package:fluffychat/pangea/morphs/morph_icon.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_start_grammar_icons.dart';
+import 'package:fluffychat/routes/chat/choreographer/choreo_record_model.dart';
+import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_model.dart';
+import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_status_enum.dart';
+import 'package:fluffychat/routes/chat/choreographer/igc/replacement_type_enum.dart';
+import 'package:fluffychat/routes/chat/choreographer/igc/span_choice_type_enum.dart';
+import 'package:fluffychat/routes/chat/choreographer/igc/span_data_model.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dart';
+import 'package:fluffychat/routes/chat/toolbar/practice_exercises/message_practice_exercise_request.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_target.dart';
 
@@ -33,6 +40,47 @@ AnalyticsPracticeTarget _target(
     exerciseType: type,
     morphFeature: type == _name ? feature : null,
   ),
+);
+
+/// A correction exercise built on an accepted fix of [kind].
+AnalyticsPracticeTarget _correction(ReplacementTypeEnum kind) {
+  final record = ChoreoRecordModel(
+    originalText: 'la libro',
+    choreoSteps: [],
+    openMatches: [],
+  );
+  record.addRecord('el libro', match: _match(kind));
+  return AnalyticsPracticeTarget(
+    target: _target('el', _error).target,
+    grammarErrorInfo: GrammarErrorRequestInfo(
+      choreo: record,
+      stepIndex: 0,
+      eventID: r'$event',
+      translation: null,
+      sentText: 'el libro',
+    ),
+  );
+}
+
+PangeaMatch _match(ReplacementTypeEnum kind) => PangeaMatch(
+  match: SpanData(
+    message: null,
+    shortMessage: null,
+    choices: [
+      SpanChoice(
+        value: 'el',
+        type: SpanChoiceTypeEnum.suggestion,
+        selected: true,
+      ),
+      SpanChoice(value: 'los', type: SpanChoiceTypeEnum.distractor),
+    ],
+    offset: 0,
+    length: 2,
+    fullText: 'el libro',
+    type: kind,
+    rule: null,
+  ),
+  status: PangeaMatchStatusEnum.accepted,
 );
 
 List<AnalyticsPracticeTarget> _pool(
@@ -132,23 +180,41 @@ void main() {
   });
 
   group('icon row', () {
-    test('each grammar value once, corrections without an icon', () {
+    test('each grammar value once, then each correction\'s area', () {
       final points = [
-        _target('fui', _name, tag: 'Past').target,
-        _target('error', _error).target,
-        _target('era', _name, tag: 'Past').target,
-        _target(
-          'casas',
-          _name,
-          feature: MorphFeaturesEnum.Number,
-          tag: 'Plur',
-        ).target,
+        _target('fui', _name, tag: 'Past'),
+        _correction(ReplacementTypeEnum.genderAgreement),
+        _target('era', _name, tag: 'Past'),
+        _correction(ReplacementTypeEnum.genderAgreement),
+        _target('casas', _name, feature: MorphFeaturesEnum.Number, tag: 'Plur'),
+        _correction(ReplacementTypeEnum.wordOrder),
       ];
 
       expect(PracticeStartGrammarIcons.valuesOf(points), [
         (MorphFeaturesEnum.Tense, 'Past'),
         (MorphFeaturesEnum.Number, 'Plur'),
+        (MorphFeaturesEnum.Gender, null),
       ]);
+    });
+
+    test('a correction in an area already shown adds no icon', () {
+      expect(
+        PracticeStartGrammarIcons.valuesOf([
+          _target('fui', _name, tag: 'Past'),
+          _correction(ReplacementTypeEnum.verbTense),
+        ]),
+        [(MorphFeaturesEnum.Tense, 'Past')],
+      );
+    });
+
+    test('corrections alone still show their areas', () {
+      expect(
+        PracticeStartGrammarIcons.valuesOf([
+          _correction(ReplacementTypeEnum.numberAgreement),
+          _correction(ReplacementTypeEnum.preposition),
+        ]),
+        [(MorphFeaturesEnum.Number, null)],
+      );
     });
 
     testWidgets('offline shows the built-in icons and requests none', (
@@ -158,13 +224,13 @@ void main() {
         MaterialApp(
           home: PracticeStartGrammarIcons(
             points: [
-              _target('fui', _name, tag: 'Past').target,
+              _target('fui', _name, tag: 'Past'),
               _target(
                 'casas',
                 _name,
                 feature: MorphFeaturesEnum.Number,
                 tag: 'Plur',
-              ).target,
+              ),
             ],
             offline: true,
           ),
@@ -176,6 +242,29 @@ void main() {
       expect(
         find.byIcon(MorphFeaturesEnum.Number.fallbackIcon),
         findsOneWidget,
+      );
+    });
+  });
+
+  group('correction review', () {
+    test('takes grammar fixes, not translation fixes', () {
+      ChoreoRecordStepModel step(ReplacementTypeEnum kind) {
+        final record = ChoreoRecordModel(
+          originalText: 'la libro',
+          choreoSteps: [],
+          openMatches: [],
+        );
+        record.addRecord('el libro', match: _match(kind));
+        return record.choreoSteps.single;
+      }
+
+      expect(
+        step(ReplacementTypeEnum.genderAgreement).isGrammarErrorPracticeTarget,
+        isTrue,
+      );
+      expect(
+        step(ReplacementTypeEnum.translation).isGrammarErrorPracticeTarget,
+        isFalse,
       );
     });
   });

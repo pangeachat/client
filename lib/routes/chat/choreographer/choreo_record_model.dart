@@ -429,7 +429,12 @@ class ChoreoRecordStepModel {
     final match = acceptedOrIgnoredMatch;
     if (match == null) return false;
 
+    // A translation fix is vocab, not grammar: it stays out of grammar
+    // practice (practice-exercises.instructions.md, Session Lifecycle).
+    // [PangeaMatch.isGrammarMatch] alone still counts today's translation
+    // edits as grammar (pangeachat/.github#479).
     return match.isGrammarMatch &&
+        !match.isTranslationMatch &&
         match.match.bestChoice != null &&
         match.status == PangeaMatchStatusEnum.accepted;
   }

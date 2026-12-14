@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-13 10:51:13.901779",
+    "@@last_modified": "2026-12-14 14:22:50.050404",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2643,5 +2643,7 @@
     "alreadyHavePro": "Mae gennych chi Pro eisoes. Mae'r cod hwn heb ei ddefnyddio o hyd, felly gallwch ei drosglwyddo.",
     "practiceGrammarName": "Enw gramadeg",
     "practiceCorrectionReview": "Adolygiad cywiriadau",
-    "practiceGrammarTypeNothingNow": "Dim byd i'w ymarfer fel hyn ar hyn o bryd. Daliwch i sgwrsio, neu rhowch gynnig arall yfory."
+    "practiceGrammarTypeNothingNow": "Dim byd i'w ymarfer fel hyn ar hyn o bryd. Daliwch i sgwrsio, neu rhowch gynnig arall yfory.",
+    "grammarPractice": "Ymarfer gramadeg",
+    "vocabPractice": "Ymarfer geirfa"
 }

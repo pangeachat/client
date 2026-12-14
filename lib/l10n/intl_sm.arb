@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-13 10:51:25.751170",
+    "@@last_modified": "2026-12-14 14:22:59.542436",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2643,5 +2643,7 @@
     "alreadyHavePro": "Ua uma ona ia te oe le Pro. O lenei code e leʻi faʻaaogaina, o lea e mafai ona e tuʻuina atu i se isi.",
     "practiceGrammarName": "Igoa o le kalama",
     "practiceCorrectionReview": "Iloiloga o le faasaʻoga",
-    "practiceGrammarTypeNothingNow": "Leai se mea e faataʻitaʻi ai i le taimi nei. Ia faʻaauau le talatalanoa, pe toe taumafai taeao."
+    "practiceGrammarTypeNothingNow": "Leai se mea e faataʻitaʻi ai i le taimi nei. Ia faʻaauau le talatalanoa, pe toe taumafai taeao.",
+    "grammarPractice": "Faʻataʻitaʻiga o le kalama",
+    "vocabPractice": "Faʻataʻitaʻiga o upu"
 }

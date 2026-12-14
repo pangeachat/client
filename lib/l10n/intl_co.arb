@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-13 10:51:13.802475",
+    "@@last_modified": "2026-12-14 14:22:50.145472",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2643,5 +2643,7 @@
     "alreadyHavePro": "Avete digià Pro. Stu codice hè sempre inutilizatu, cusì pudete passallu.",
     "practiceGrammarName": "Nome di a grammatica",
     "practiceCorrectionReview": "Revisione di a currezzione",
-    "practiceGrammarTypeNothingNow": "Nunda da praticà cusì per avà. Cuntinuvate à chjachjarà, o riprovate dumane."
+    "practiceGrammarTypeNothingNow": "Nunda da praticà cusì per avà. Cuntinuvate à chjachjarà, o riprovate dumane.",
+    "grammarPractice": "Pratica di grammatica",
+    "vocabPractice": "Pratica di vucabulariu"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-13 10:51:16.837322",
+    "@@last_modified": "2026-12-14 14:22:51.714242",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10450,5 +10450,7 @@
     "alreadyHavePro": "Već imate Pro. Ovaj kôd je još neiskorišten, tako da ga možete proslijediti.",
     "practiceGrammarName": "Naziv gramatike",
     "practiceCorrectionReview": "Pregled ispravaka",
-    "practiceGrammarTypeNothingNow": "Trenutno nema ničega za vježbanje na ovaj način. Nastavite razgovarati ili pokušajte ponovno sutra."
+    "practiceGrammarTypeNothingNow": "Trenutno nema ničega za vježbanje na ovaj način. Nastavite razgovarati ili pokušajte ponovno sutra.",
+    "grammarPractice": "Vježbanje gramatike",
+    "vocabPractice": "Vježbanje rječnika"
 }

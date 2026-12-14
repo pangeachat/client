@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-13 10:51:19.305616",
+    "@@last_modified": "2026-12-14 14:22:53.965129",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2643,5 +2643,7 @@
     "alreadyHavePro": "تۆ پێشتر پرۆت هەیە. ئەم کۆدە هێشتا بەکارنەهاتووە، بۆیە دەتوانیت بیدەیت بە کەسێکی تر.",
     "practiceGrammarName": "ناوی ڕێزمان",
     "practiceCorrectionReview": "پێداچوونەوەی ڕاستکردنەوە",
-    "practiceGrammarTypeNothingNow": "هیچ شتێک نییە بۆ ڕاهێنان بەم شێوەیە لە ئێستادا. بەردەوام بە لە چاتکردن، یان سبەی دووبارە هەوڵبدەوە."
+    "practiceGrammarTypeNothingNow": "هیچ شتێک نییە بۆ ڕاهێنان بەم شێوەیە لە ئێستادا. بەردەوام بە لە چاتکردن، یان سبەی دووبارە هەوڵبدەوە.",
+    "grammarPractice": "ڕاهێنانی ڕێزمان",
+    "vocabPractice": "ڕاهێنانی وشەسازی"
 }

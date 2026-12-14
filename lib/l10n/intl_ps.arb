@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-13 10:51:23.701792",
+    "@@last_modified": "2026-12-14 14:22:58.315101",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2643,5 +2643,7 @@
     "alreadyHavePro": "تاسو لا دمخه پرو لرئ. دا کوډ لا تر اوسه نه دی کارول شوی، نو تاسو یې بل چا ته ورکولی شئ.",
     "practiceGrammarName": "د ګرامر نوم",
     "practiceCorrectionReview": "د سمون بیاکتنه",
-    "practiceGrammarTypeNothingNow": "اوس مهال د دې لارې د تمرین لپاره هیڅ شی نشته. خبرو ته دوام ورکړئ، یا سبا بیا هڅه وکړئ."
+    "practiceGrammarTypeNothingNow": "اوس مهال د دې لارې د تمرین لپاره هیڅ شی نشته. خبرو ته دوام ورکړئ، یا سبا بیا هڅه وکړئ.",
+    "grammarPractice": "د ګرامر تمرین",
+    "vocabPractice": "د لغتونو تمرین"
 }

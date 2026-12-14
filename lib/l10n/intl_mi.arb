@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-13 10:51:20.974201",
+    "@@last_modified": "2026-12-14 14:23:02.353537",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2643,5 +2643,7 @@
     "alreadyHavePro": "He Pro kē tōu. Kāore anō tēnei waehere kia whakamahia, nō reira ka taea e koe te tuku atu.",
     "practiceGrammarName": "Ingoa wetereo",
     "practiceCorrectionReview": "Arotake whakatikatika",
-    "practiceGrammarTypeNothingNow": "Kāore he mea hei whakaharatau i tēnei wā. Me kōrero tonu, me ngana anō āpōpō."
+    "practiceGrammarTypeNothingNow": "Kāore he mea hei whakaharatau i tēnei wā. Me kōrero tonu, me ngana anō āpōpō.",
+    "grammarPractice": "Mahi wetereo",
+    "vocabPractice": "Mahi kupu"
 }

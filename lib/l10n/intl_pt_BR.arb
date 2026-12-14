@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-13 10:51:24.550700",
+    "@@last_modified": "2026-12-14 14:22:58.671187",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -10017,5 +10017,7 @@
     "alreadyHavePro": "Você já tem Pro. Este código ainda não foi usado, então você pode passá-lo adiante.",
     "practiceGrammarName": "Nome da gramática",
     "practiceCorrectionReview": "Revisão de correção",
-    "practiceGrammarTypeNothingNow": "Nada para praticar assim agora. Continue conversando ou tente novamente amanhã."
+    "practiceGrammarTypeNothingNow": "Nada para praticar assim agora. Continue conversando ou tente novamente amanhã.",
+    "grammarPractice": "Prática de gramática",
+    "vocabPractice": "Prática de vocabulário"
 }

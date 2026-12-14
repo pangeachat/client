@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-13 10:51:26.500655",
+    "@@last_modified": "2026-12-14 14:23:00.263950",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10529,5 +10529,7 @@
     "alreadyHavePro": "Du har redan Pro. Denna kod är fortfarande oanvänd, så du kan ge den vidare.",
     "practiceGrammarName": "Grammatiknamn",
     "practiceCorrectionReview": "Granskning av korrigeringar",
-    "practiceGrammarTypeNothingNow": "Inget att öva på just nu. Fortsätt chatta, eller försök igen imorgon."
+    "practiceGrammarTypeNothingNow": "Inget att öva på just nu. Fortsätt chatta, eller försök igen imorgon.",
+    "grammarPractice": "Grammatikövning",
+    "vocabPractice": "Ordförrådsövning"
 }

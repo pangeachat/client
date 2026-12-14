@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-13 10:51:17.685823",
+    "@@last_modified": "2026-12-14 14:22:53.025860",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10090,5 +10090,7 @@
     "alreadyHavePro": "Hai già Pro. Questo codice non è ancora stato usato, quindi puoi passarlo ad altri.",
     "practiceGrammarName": "Nome grammatica",
     "practiceCorrectionReview": "Revisione correzione",
-    "practiceGrammarTypeNothingNow": "Niente da praticare in questo modo al momento. Continua a chattare o riprova domani."
+    "practiceGrammarTypeNothingNow": "Niente da praticare in questo modo al momento. Continua a chattare o riprova domani.",
+    "grammarPractice": "Esercizi di grammatica",
+    "vocabPractice": "Esercizi di vocabolario"
 }

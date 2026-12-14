@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-13 10:51:13.627855",
+    "@@last_modified": "2026-12-14 14:22:49.993516",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10004,5 +10004,7 @@
     "alreadyHavePro": "Du hast bereits Pro. Dieser Code ist noch unbenutzt, du kannst ihn also weitergeben.",
     "practiceGrammarName": "Grammatikname",
     "practiceCorrectionReview": "Korrekturüberprüfung",
-    "practiceGrammarTypeNothingNow": "Im Moment gibt es nichts zu üben. Chatte weiter oder versuche es morgen noch einmal."
+    "practiceGrammarTypeNothingNow": "Im Moment gibt es nichts zu üben. Chatte weiter oder versuche es morgen noch einmal.",
+    "grammarPractice": "Grammatikübung",
+    "vocabPractice": "Vokabelübung"
 }

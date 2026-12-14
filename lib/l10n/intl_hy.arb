@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-13 10:51:17.812110",
+    "@@last_modified": "2026-12-14 14:22:52.442288",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2643,5 +2643,7 @@
     "alreadyHavePro": "Դուք արդեն ունեք Pro: Այս կոդը դեռ չի օգտագործվել, այնպես որ կարող եք այն փոխանցել:",
     "practiceGrammarName": "Քերականության անվանում",
     "practiceCorrectionReview": "Ուղղման վերանայում",
-    "practiceGrammarTypeNothingNow": "Այս պահին այս կերպ պարապելու ոչինչ չկա։ Շարունակեք զրուցել կամ նորից փորձեք վաղը։"
+    "practiceGrammarTypeNothingNow": "Այս պահին այս կերպ պարապելու ոչինչ չկա։ Շարունակեք զրուցել կամ նորից փորձեք վաղը։",
+    "grammarPractice": "Քերականության պրակտիկա",
+    "vocabPractice": "Բառապաշարի պրակտիկա"
 }

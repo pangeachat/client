@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-13 10:51:29.052577",
+    "@@last_modified": "2026-12-14 14:23:05.213130",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2643,5 +2643,7 @@
     "alreadyHavePro": "Usuvele unePro. Le khodi isengasetshenziswa, ngakho ungayidlulisela.",
     "practiceGrammarName": "Igama lohlelo lolimi",
     "practiceCorrectionReview": "Ukubuyekeza ukulungiswa",
-    "practiceGrammarTypeNothingNow": "Akukho ongakuzijwayeza ngale ndlela okwamanje. Qhubeka uxoxe, noma uzame futhi kusasa."
+    "practiceGrammarTypeNothingNow": "Akukho ongakuzijwayeza ngale ndlela okwamanje. Qhubeka uxoxe, noma uzame futhi kusasa.",
+    "grammarPractice": "Ukuzijwayeza uhlelo lolimi",
+    "vocabPractice": "Ukuzijwayeza amagama"
 }

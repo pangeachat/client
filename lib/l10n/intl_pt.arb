@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-13 10:51:25.399347",
+    "@@last_modified": "2026-12-14 14:22:58.320059",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -10955,5 +10955,7 @@
     "alreadyHavePro": "Já tem Pro. Este código ainda não foi usado, por isso pode passá-lo a outra pessoa.",
     "practiceGrammarName": "Nome da gramática",
     "practiceCorrectionReview": "Revisão da correção",
-    "practiceGrammarTypeNothingNow": "Nada para praticar assim agora. Continue conversando ou tente novamente amanhã."
+    "practiceGrammarTypeNothingNow": "Nada para praticar assim agora. Continue conversando ou tente novamente amanhã.",
+    "grammarPractice": "Prática de gramática",
+    "vocabPractice": "Prática de vocabulário"
 }

@@ -79,12 +79,18 @@ class AnalyticsPracticeView extends StatelessWidget {
           valueListenable: controller.practiceExerciseState,
           builder: (context, _, _) {
             final label = controller.session.session?.missionLabel;
-            if (label == null) return Text(L10n.of(context).practice);
+            final l10n = L10n.of(context);
+            final title = Text(
+              controller.widget.type == ConstructTypeEnum.morph
+                  ? l10n.grammarPractice
+                  : l10n.vocabPractice,
+            );
+            if (label == null) return title;
             return Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(L10n.of(context).practice),
+                title,
                 Text(
                   label,
                   style: Theme.of(context).textTheme.bodySmall,
@@ -228,7 +234,7 @@ class AnalyticsPracticeView extends StatelessWidget {
             availableSkills: session.availableSkills,
             onSkillsChanged: controller.setSkills,
             grammarPoints: session.type == ConstructTypeEnum.morph
-                ? points
+                ? session.plannedTargets
                 : const [],
             grammarTypes: session.grammarTypes,
             availableGrammarTypes: session.availableGrammarTypes,

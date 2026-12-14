@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-13 10:51:20.475862",
+    "@@last_modified": "2026-12-14 14:22:58.962212",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2643,5 +2643,7 @@
     "alreadyHavePro": "Веќе имате Про. Овој код е сè уште неискористен, па можете да го предадете.",
     "practiceGrammarName": "Име на граматика",
     "practiceCorrectionReview": "Преглед на корекции",
-    "practiceGrammarTypeNothingNow": "Моментално нема ништо за вежбање на овој начин. Продолжете да разговарате или обидете се повторно утре."
+    "practiceGrammarTypeNothingNow": "Моментално нема ништо за вежбање на овој начин. Продолжете да разговарате или обидете се повторно утре.",
+    "grammarPractice": "Вежбање граматика",
+    "vocabPractice": "Вежбање речник"
 }

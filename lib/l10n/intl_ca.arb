@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-13 10:51:13.771293",
+    "@@last_modified": "2026-12-14 14:22:49.965481",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10144,5 +10144,7 @@
     "alreadyHavePro": "Ja tens Pro. Aquest codi encara no s'ha utilitzat, així que el pots passar a algú altre.",
     "practiceGrammarName": "Nom de la gramàtica",
     "practiceCorrectionReview": "Revisió de la correcció",
-    "practiceGrammarTypeNothingNow": "Res a practicar d'aquesta manera ara mateix. Continua xatejant o torna-ho a provar demà."
+    "practiceGrammarTypeNothingNow": "Res a practicar d'aquesta manera ara mateix. Continua xatejant o torna-ho a provar demà.",
+    "grammarPractice": "Pràctica de gramàtica",
+    "vocabPractice": "Pràctica de vocabulari"
 }

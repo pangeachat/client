@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-13 10:51:28.857377",
+    "@@last_modified": "2026-12-14 14:23:02.047959",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2643,5 +2643,7 @@
     "alreadyHavePro": "דו האָסט שוין פּראָ. דער קאָד איז נאָך נישט באַנוצט, אַזוי דו קענסט אים איבערגעבן.",
     "practiceGrammarName": "גראַמאַטיק נאָמען",
     "practiceCorrectionReview": "קאָרעקטירונג איבערבליק",
-    "practiceGrammarTypeNothingNow": "גאָרנישט צו פּראַקטיצירן אַזוי איצט. האַלטן שמועסן, אָדער פּרובירן ווידער מאָרגן."
+    "practiceGrammarTypeNothingNow": "גאָרנישט צו פּראַקטיצירן אַזוי איצט. האַלטן שמועסן, אָדער פּרובירן ווידער מאָרגן.",
+    "grammarPractice": "גראַמאַטיק פּראַקטיק",
+    "vocabPractice": "וואָקאַבולאַר פּראַקטיק"
 }

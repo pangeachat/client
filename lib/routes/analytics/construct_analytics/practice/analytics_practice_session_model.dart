@@ -502,7 +502,12 @@ class AnalyticsPracticeSessionModel {
   /// The distinct words (vocab) or grammar points among the exercises the
   /// session plans to show, which the start page counts. A spare standing in
   /// for a failed or skipped exercise can change them a little.
-  List<PracticeTarget> get plannedPoints {
+  List<PracticeTarget> get plannedPoints => [
+    for (final planned in plannedTargets) planned.target,
+  ];
+
+  /// The exercises behind [plannedPoints], one per point.
+  List<AnalyticsPracticeTarget> get plannedTargets {
     final seen = <Object>{};
     return [
       for (final planned in practiceTargets.take(_completionGoal))
@@ -511,7 +516,7 @@ class AnalyticsPracticeSessionModel {
               ? planned.target.tokens.first.vocabConstructID
               : planned.target,
         ))
-          planned.target,
+          planned,
     ];
   }
 

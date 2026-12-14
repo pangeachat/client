@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-13 10:51:29.198967",
+    "@@last_modified": "2026-12-14 14:23:02.732345",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10123,5 +10123,7 @@
     "alreadyHavePro": "您已經擁有 Pro 服務。此代碼尚未使用，您可以轉贈。",
     "practiceGrammarName": "文法名稱",
     "practiceCorrectionReview": "更正複習",
-    "practiceGrammarTypeNothingNow": "暫時沒有這方面的練習。請繼續聊天，或明天再試一次。"
+    "practiceGrammarTypeNothingNow": "暫時沒有這方面的練習。請繼續聊天，或明天再試一次。",
+    "grammarPractice": "文法練習",
+    "vocabPractice": "詞彙練習"
 }

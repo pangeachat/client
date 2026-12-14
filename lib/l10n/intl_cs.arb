@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-13 10:51:13.706671",
+    "@@last_modified": "2026-12-14 14:22:50.160779",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10505,5 +10505,7 @@
     "alreadyHavePro": "Pro už máte. Tento kód je stále nepoužitý, takže ho můžete předat dál.",
     "practiceGrammarName": "Název gramatiky",
     "practiceCorrectionReview": "Kontrola opravy",
-    "practiceGrammarTypeNothingNow": "Momentálně nic k procvičování. Pokračujte v chatování, nebo to zkuste zítra znovu."
+    "practiceGrammarTypeNothingNow": "Momentálně nic k procvičování. Pokračujte v chatování, nebo to zkuste zítra znovu.",
+    "grammarPractice": "Procvičování gramatiky",
+    "vocabPractice": "Procvičování slovní zásoby"
 }

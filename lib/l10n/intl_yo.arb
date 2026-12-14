@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-13 10:51:29.001769",
+    "@@last_modified": "2026-12-14 14:23:02.175109",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2643,5 +2643,7 @@
     "alreadyHavePro": "O ti ni Pro. Koodu yii ko tii lo, nitorina o le fi fun elomiran.",
     "practiceGrammarName": "Orúkọ gírámà",
     "practiceCorrectionReview": "Àtúnyẹ̀wò àtúnṣe",
-    "practiceGrammarTypeNothingNow": "Kò sí ohun tí o lè ṣe nípa èyí báyìí. Máa bá ìjíròrò rẹ lọ, tàbí gbìyànjú lẹ́ẹ̀kan sí ní ọ̀la."
+    "practiceGrammarTypeNothingNow": "Kò sí ohun tí o lè ṣe nípa èyí báyìí. Máa bá ìjíròrò rẹ lọ, tàbí gbìyànjú lẹ́ẹ̀kan sí ní ọ̀la.",
+    "grammarPractice": "Ìdánilẹ́kọ̀ọ́ girama",
+    "vocabPractice": "Ìdánilẹ́kọ̀ọ́ fún àwọn ọ̀rọ̀ tuntun"
 }

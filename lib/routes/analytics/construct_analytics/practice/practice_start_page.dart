@@ -8,11 +8,11 @@ import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/construct_analytics_details/learning_skills_enum.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_skills_store.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_start_emojis.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_start_grammar_icons.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
-import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_target.dart';
 
 /// What a fresh practice session shows before its clock starts: how many
 /// words or grammar points it practices, those words' emojis or those grammar
@@ -36,7 +36,7 @@ class PracticeStartPage extends StatelessWidget {
   final ValueChanged<Set<LearningSkillsEnum>> onSkillsChanged;
 
   /// The grammar points whose icons the row shows; empty for vocab.
-  final List<PracticeTarget> grammarPoints;
+  final List<AnalyticsPracticeTarget> grammarPoints;
 
   /// The grammar exercise types on, and those the session has material for.
   final Set<PracticeExerciseTypeEnum> grammarTypes;

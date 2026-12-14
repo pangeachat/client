@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-13 10:51:21.180451",
+    "@@last_modified": "2026-12-14 14:22:56.569382",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2643,5 +2643,7 @@
     "alreadyHavePro": "Anda sudah mempunyai Pro. Kod ini masih belum digunakan, jadi anda boleh memberikannya kepada orang lain.",
     "practiceGrammarName": "Nama tatabahasa",
     "practiceCorrectionReview": "Semakan pembetulan",
-    "practiceGrammarTypeNothingNow": "Tiada apa-apa untuk dilatih dengan cara ini sekarang. Teruskan berbual, atau cuba lagi esok."
+    "practiceGrammarTypeNothingNow": "Tiada apa-apa untuk dilatih dengan cara ini sekarang. Teruskan berbual, atau cuba lagi esok.",
+    "grammarPractice": "Latihan tatabahasa",
+    "vocabPractice": "Latihan kosa kata"
 }

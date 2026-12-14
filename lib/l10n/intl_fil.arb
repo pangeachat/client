@@ -2043,7 +2043,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-13 10:51:14.973773",
+    "@@last_modified": "2026-12-14 14:22:50.728642",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10871,5 +10871,7 @@
     "alreadyHavePro": "Mayroon ka nang Pro. Hindi pa nagagamit ang code na ito, kaya maaari mo itong ipasa.",
     "practiceGrammarName": "Pangalan ng grammar",
     "practiceCorrectionReview": "Pagsusuri ng pagwawasto",
-    "practiceGrammarTypeNothingNow": "Wala kang pwedeng i-practice sa ngayon. Magpatuloy sa pakikipag-chat, o subukan ulit bukas."
+    "practiceGrammarTypeNothingNow": "Wala kang pwedeng i-practice sa ngayon. Magpatuloy sa pakikipag-chat, o subukan ulit bukas.",
+    "grammarPractice": "Pagsasanay sa grammar",
+    "vocabPractice": "Pagsasanay sa bokabularyo"
 }

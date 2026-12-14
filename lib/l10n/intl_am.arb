@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-13 10:51:12.710268",
+    "@@last_modified": "2026-12-14 14:22:49.535648",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2643,5 +2643,7 @@
     "alreadyHavePro": "Pro አለዎት። ይህ ኮድ ጥቅም ላይ ያልዋለ ነው፣ ስለዚህ ማስተላለፍ ይችላሉ።",
     "practiceGrammarName": "ሰዋስው ስም",
     "practiceCorrectionReview": "የእርምት ግምገማ",
-    "practiceGrammarTypeNothingNow": "በአሁኑ ጊዜ በዚህ መንገድ የሚለማመዱት ምንም ነገር የለም። ማውራትዎን ይቀጥሉ ወይም ነገ እንደገና ይሞክሩ።"
+    "practiceGrammarTypeNothingNow": "በአሁኑ ጊዜ በዚህ መንገድ የሚለማመዱት ምንም ነገር የለም። ማውራትዎን ይቀጥሉ ወይም ነገ እንደገና ይሞክሩ።",
+    "grammarPractice": "ሰዋሰው ልምምድ",
+    "vocabPractice": "የቃላት ልምምድ"
 }

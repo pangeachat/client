@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-13 10:51:14.894769",
+    "@@last_modified": "2026-12-14 14:22:50.638152",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10014,5 +10014,7 @@
     "alreadyHavePro": "Teil on juba Pro. See kood on endiselt kasutamata, nii et saate selle edasi anda.",
     "practiceGrammarName": "Grammatika nimi",
     "practiceCorrectionReview": "Paranduste ülevaade",
-    "practiceGrammarTypeNothingNow": "Hetkel pole sel viisil midagi harjutada. Jätka vestlemist või proovi homme uuesti."
+    "practiceGrammarTypeNothingNow": "Hetkel pole sel viisil midagi harjutada. Jätka vestlemist või proovi homme uuesti.",
+    "grammarPractice": "Grammatikaharjutus",
+    "vocabPractice": "Sõnavaraharjutus"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-13 10:51:19.630002",
+    "@@last_modified": "2026-12-14 14:22:53.857031",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2643,5 +2643,7 @@
     "alreadyHavePro": "Yu dɔn gɛt Pró. Dis kód stil nɔ yuz, so yu go ebul gi ɔda pɔsin.",
     "practiceGrammarName": "Grama in nem",
     "practiceCorrectionReview": "Korektin rivyu",
-    "practiceGrammarTypeNothingNow": "Natin nɔ de fɔ praktis naw. Kian chat, ɔ tray bak tumara."
+    "practiceGrammarTypeNothingNow": "Natin nɔ de fɔ praktis naw. Kian chat, ɔ tray bak tumara.",
+    "grammarPractice": "Grammar patis",
+    "vocabPractice": "Vocab patis"
 }

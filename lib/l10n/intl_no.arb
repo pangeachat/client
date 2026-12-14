@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-13 10:51:22.077078",
+    "@@last_modified": "2026-12-14 14:22:57.867931",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2643,5 +2643,7 @@
     "alreadyHavePro": "Du har allerede Pro. Denne koden er fortsatt ubrukt, så du kan gi den videre.",
     "practiceGrammarName": "Grammatikknavn",
     "practiceCorrectionReview": "Gjennomgang av rettelser",
-    "practiceGrammarTypeNothingNow": "Ingenting å øve på akkurat nå. Fortsett å chatte, eller prøv igjen i morgen."
+    "practiceGrammarTypeNothingNow": "Ingenting å øve på akkurat nå. Fortsett å chatte, eller prøv igjen i morgen.",
+    "grammarPractice": "Grammatikkøvelse",
+    "vocabPractice": "Ordforrådsøvelse"
 }

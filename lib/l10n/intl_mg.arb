@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-13 10:51:20.627987",
+    "@@last_modified": "2026-12-14 14:22:55.057065",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2643,5 +2643,7 @@
     "alreadyHavePro": "Efa manana Pro ianao. Mbola tsy nampiasaina ity kaody ity, ka azonao omena olon-kafa.",
     "practiceGrammarName": "Anaran'ny fitsipiky ny fitsipiteny",
     "practiceCorrectionReview": "Famerenana fanitsiana",
-    "practiceGrammarTypeNothingNow": "Tsy misy azo ampiharina amin'izao fotoana izao. Tohizo ny resaka, na andramo indray rahampitso."
+    "practiceGrammarTypeNothingNow": "Tsy misy azo ampiharina amin'izao fotoana izao. Tohizo ny resaka, na andramo indray rahampitso.",
+    "grammarPractice": "Fanazaran-tena amin'ny fitsipiky ny fiteny",
+    "vocabPractice": "Fanazaran-tena amin'ny voambolana"
 }

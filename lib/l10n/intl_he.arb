@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-13 10:51:16.156733",
+    "@@last_modified": "2026-12-14 14:22:57.004372",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10925,5 +10925,7 @@
     "alreadyHavePro": "כבר יש לך Pro. הקוד הזה עדיין לא נוצל, אז אתה יכול להעביר אותו הלאה.",
     "practiceGrammarName": "שם דקדוקי",
     "practiceCorrectionReview": "סקירת תיקונים",
-    "practiceGrammarTypeNothingNow": "אין כרגע מה לתרגל בדרך זו. המשך לשוחח, או נסה שוב מחר."
+    "practiceGrammarTypeNothingNow": "אין כרגע מה לתרגל בדרך זו. המשך לשוחח, או נסה שוב מחר.",
+    "grammarPractice": "תרגול דקדוק",
+    "vocabPractice": "תרגול אוצר מילים"
 }

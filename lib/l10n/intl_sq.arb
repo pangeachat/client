@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-13 10:51:26.166947",
+    "@@last_modified": "2026-12-14 14:22:59.947906",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2643,5 +2643,7 @@
     "alreadyHavePro": "Ju tashmë keni Pro. Ky kod është ende i papërdorur, kështu që mund ta kaloni.",
     "practiceGrammarName": "Emri i gramatikës",
     "practiceCorrectionReview": "Rishikimi i korrigjimit",
-    "practiceGrammarTypeNothingNow": "Asgjë për të praktikuar në këtë mënyrë tani. Vazhdoni të bisedoni, ose provoni përsëri nesër."
+    "practiceGrammarTypeNothingNow": "Asgjë për të praktikuar në këtë mënyrë tani. Vazhdoni të bisedoni, ose provoni përsëri nesër.",
+    "grammarPractice": "Praktikë gramatikore",
+    "vocabPractice": "Praktikë fjalori"
 }

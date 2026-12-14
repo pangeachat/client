@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-13 10:51:26.226451",
+    "@@last_modified": "2026-12-14 14:22:59.807610",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -10960,5 +10960,7 @@
     "alreadyHavePro": "Već imate Pro. Ovaj kod je i dalje neiskorišćen, tako da ga možete proslediti.",
     "practiceGrammarName": "Naziv gramatike",
     "practiceCorrectionReview": "Pregled ispravki",
-    "practiceGrammarTypeNothingNow": "Trenutno nema ničega za vežbanje na ovaj način. Nastavite sa ćaskanjem ili pokušajte ponovo sutra."
+    "practiceGrammarTypeNothingNow": "Trenutno nema ničega za vežbanje na ovaj način. Nastavite sa ćaskanjem ili pokušajte ponovo sutra.",
+    "grammarPractice": "Vežbanje gramatike",
+    "vocabPractice": "Vežbanje rečnika"
 }

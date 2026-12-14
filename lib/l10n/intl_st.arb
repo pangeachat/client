@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-13 10:51:26.850093",
+    "@@last_modified": "2026-12-14 14:22:59.987236",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2643,5 +2643,7 @@
     "alreadyHavePro": "O se o ntse o na le Pro. Khoutu ena e ntse e sa sebelisoe, kahoo o ka e fetisetsa ho e mong.",
     "practiceGrammarName": "Lebitso la sebōpeho-puo",
     "practiceCorrectionReview": "Tlhahlobo ea tokiso",
-    "practiceGrammarTypeNothingNow": "Ha ho letho leo u ka le itlhakisetsang ka tsela ena hajoale. Tsoela pele ho qoqa, kapa leka hape hosane."
+    "practiceGrammarTypeNothingNow": "Ha ho letho leo u ka le itlhakisetsang ka tsela ena hajoale. Tsoela pele ho qoqa, kapa leka hape hosane.",
+    "grammarPractice": "Boitlwaetso ba sebōpeho-puo",
+    "vocabPractice": "Boitlwaetso ba mantsoe"
 }
