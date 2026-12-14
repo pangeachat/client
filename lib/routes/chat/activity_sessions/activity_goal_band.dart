@@ -278,9 +278,7 @@ class ActivityGoalBand extends StatelessWidget {
                       value: progress.fraction,
                       minHeight: 4.0,
                       color: theme.pangea.goldGraphic,
-                      backgroundColor: theme.pangea.goldGraphic.withAlpha(
-                        50,
-                      ),
+                      backgroundColor: theme.pangea.goldGraphic.withAlpha(50),
                     ),
                   ),
               ],
