@@ -48,6 +48,9 @@ extension JoinedRoomFromServerExtension on Client {
     await roomsLoading;
     await accountDataLoading;
     await database.transaction(() async {
+      // A sync that brought the joined room while the state was read holds
+      // newer state than this read, so it wins.
+      if (getRoomById(roomId)?.membership == Membership.join) return;
       await handleSync(
         SyncUpdate(
           nextBatch: '',

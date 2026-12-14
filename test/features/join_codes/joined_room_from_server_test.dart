@@ -103,6 +103,36 @@ void main() {
       expect(room!.summary.mJoinedMemberCount, 2);
     });
 
+    test('keeps a joined room a sync already brought', () async {
+      // The sync loop applied newer state while the state was being read.
+      await client.database.transaction(
+        () => client.handleSync(
+          SyncUpdate(
+            nextBatch: '',
+            rooms: RoomsUpdate(
+              join: {
+                roomId: JoinedRoomUpdate(
+                  state: [
+                    stateEvent(PangeaEventTypes.coursePlan, {
+                      'uuid': 'plan-newer',
+                    }),
+                    stateEvent(EventTypes.RoomMember, {
+                      'membership': 'join',
+                    }, stateKey: me),
+                  ],
+                ),
+              },
+            ),
+          ),
+        ),
+      );
+      serveState('join');
+
+      final room = await client.loadJoinedRoomFromServer(roomId);
+
+      expect(room?.coursePlan?.uuid, 'plan-newer');
+    });
+
     test('adds nothing when the server says the account left', () async {
       serveState('leave');
 
@@ -184,6 +214,32 @@ void main() {
     // Onboarding reads the course straight away instead of waiting for a
     // sync that never comes (CLIENT-F9K).
     expect(await client.getCourseIdByRoomId(roomId), planId);
+  });
+
+  test('a class code still joins when the server no longer has the account '
+      'in the room', () async {
+    JoinRoomAnalyticsAccessClientExtension.syncWait = const Duration(
+      milliseconds: 50,
+    );
+    api.api['POST']!['/_synapse/client/pangea/v1/knock_with_code'] = (_) => {
+      'rooms': <String>[],
+      'already_joined': [roomId],
+    };
+    serveState('leave');
+    var joinCalls = 0;
+    api.api['POST']![path('rooms', '/join')] = (_) {
+      joinCalls++;
+      return {'room_id': roomId};
+    };
+
+    final result = await SpaceCodeController.joinSpaceWithCode(
+      'abc1234',
+      client: client,
+      showLoading: false,
+    );
+
+    expect(result.asValue?.value.roomId, roomId);
+    expect(joinCalls, 1);
   });
 
   test('a join the server accepts with no sync loads the room from the '
