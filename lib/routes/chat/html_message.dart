@@ -381,18 +381,23 @@ class HtmlMessage extends StatelessWidget {
       }
     }
 
-    // A run of plain text can hold line breaks: the whole message before its
-    // tokens arrive, or a number or emoji ending a line. Split it so each
-    // break starts a new line, as the break between two words does.
+    // A run of plain text, such as the whole message before its tokens
+    // arrive or a number between two words, is split at its line breaks and
+    // at the edges of its spaces. Each break starts a new line, and the
+    // spaces around the text become the gap between words, as they do
+    // around a token, so the text takes no extra room.
     final children = <dom.Node>[
       for (final child in node.nodes)
         if (child is dom.Element &&
             child.localName == 'nontoken' &&
-            child.text.contains('\n') &&
             child.text.trim().isNotEmpty)
           for (final (i, part) in child.text.split('\n').indexed) ...[
             if (i > 0) dom.Text('\n'),
-            if (part.isNotEmpty) (dom.Element.tag('nontoken')..text = part),
+            if (part != part.trimLeft()) dom.Text(' '),
+            if (part.trim().isNotEmpty) ...[
+              dom.Element.tag('nontoken')..text = part.trim(),
+              if (part != part.trimRight()) dom.Text(' '),
+            ],
           ]
         else
           child,
@@ -430,6 +435,9 @@ class HtmlMessage extends StatelessWidget {
         // A <br>, or an element that draws nothing.
         if (plain.contains('\n')) {
           lineBreaks(plain);
+          // A <br> is often followed by a line break in the HTML source,
+          // which adds no blank line of its own.
+          afterBlock = true;
         } else {
           endWord();
         }

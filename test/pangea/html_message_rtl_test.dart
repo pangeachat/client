@@ -384,6 +384,29 @@ void main() {
     expect(boxes[1].top, greaterThan(boxes[0].bottom - 0.5));
   });
 
+  testWidgets('a line break after a <br> adds no blank line', (tester) async {
+    const parts = [('اب', 'NOUN'), ('\n', null), ('جد', 'NOUN')];
+    Future<double> height(String html) async {
+      await pump(tester, parts, 'ar', withTokens: true, html: html);
+      return tester.getSize(find.byType(HtmlMessage)).height;
+    }
+
+    expect(await height('اب<br />\nجد'), closeTo(await height('اب<br>جد'), 1));
+  });
+
+  testWidgets('a number between words takes one space on each side', (
+    tester,
+  ) async {
+    // Two words around a number, so it wraps as the plain text did.
+    const parts = [('اب', 'NOUN'), (' 3 ', null), ('جد', 'NOUN')];
+    await pump(tester, parts, 'ar', withTokens: true);
+    final boxes = tokenRects(tester);
+    expect(boxes[0].top, closeTo(boxes[1].top, 0.5));
+    // The test font draws every glyph, a space included, as a square.
+    const glyph = 16.0;
+    expect(boxes[0].left - boxes[1].right, closeTo(3 * glyph, 1));
+  });
+
   testWidgets('a right-to-left message keeps its divider and image text', (
     tester,
   ) async {
