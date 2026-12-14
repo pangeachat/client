@@ -37,7 +37,7 @@ How a learner's progress through a course's Can-Dos is counted and shown. Org do
 ## Progress in another language
 
 - XP is kept per target language, so progress shows only for content in the language the learner is learning now. A session counts when it was saved under that language. A course with no language recorded counts.
-- A course in another language shows "Switch to {language}" in place of its progress. Its details and Practice first offer [the switch](profile.instructions.md#switching-from-context), then carry on.
+- A course in another language shows "Switch to {language}" in place of its progress. Its details and Practice first offer [the switch](language-switching.instructions.md#where-a-switch-is-offered), then carry on.
 - A course in the learner's base language cannot be switched to: it says so and shows no Practice.
 
 ## The next Can-Do

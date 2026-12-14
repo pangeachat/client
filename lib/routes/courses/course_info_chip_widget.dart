@@ -21,7 +21,7 @@ class CourseInfoChip extends StatelessWidget {
 
   /// Overrides both the icon and text color — the language chip uses this to
   /// signal a mismatch with the learner's target language
-  /// (profile.instructions.md, "Switching from context").
+  /// (language-switching.instructions.md).
   final Color? color;
 
   const CourseInfoChip({
@@ -188,8 +188,7 @@ class CourseInfoChipsState extends State<CourseInfoChips> {
           ),
         if (outline != null) ...[
           // Doubles as the switch to this course's language when it isn't the
-          // learner's target (profile.instructions.md, "Switching from
-          // context").
+          // learner's target (language-switching.instructions.md).
           ContextLanguageSwitchTarget(
             contentLanguage: PLanguageStore.byLangCode(
               outline.quest.targetLanguage,

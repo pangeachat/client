@@ -36,7 +36,7 @@ class _FakeMatrixState extends MatrixState {
 }
 
 /// #8495 — the language switcher's row-level decisions
-/// (profile.instructions.md, "Switching from context"): the current
+/// (language-switching.instructions.md, point 2): the current
 /// language is marked and inert, the base language is refused and inert,
 /// everything else is tappable. Deliberately doesn't tap a selectable row —
 /// that starts UserController.updateTargetLanguage's real profile write,

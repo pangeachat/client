@@ -188,8 +188,8 @@ class _ObjectiveDetailsViewState extends State<ObjectiveDetailsView> {
 /// Where the detail page would be, for a Mission that only a course in
 /// another language holds (#9559): which language it is in and, when the
 /// learner can switch to it (not their base language), the switch — the
-/// same write as every other inline switch (profile.instructions.md,
-/// "Switching from context"). Once switched, the page re-resolves into the
+/// same write as every other inline switch (language-switching.instructions.md,
+/// "Where a switch is offered"). Once switched, the page re-resolves into the
 /// Mission itself.
 class _OtherLanguageNotice extends StatelessWidget {
   final Room room;
