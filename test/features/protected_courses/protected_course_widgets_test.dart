@@ -14,6 +14,7 @@ import 'package:matrix/matrix.dart' hide Profile;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_media_enum.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart';
@@ -25,6 +26,7 @@ import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/protected_courses/course_chats_notice_repo.dart';
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
+import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/features/protected_courses/room_controls.dart';
 import 'package:fluffychat/features/tutorials/tutorial_enum.dart';
 import 'package:fluffychat/features/tutorials/tutorial_model.dart';
@@ -32,23 +34,30 @@ import 'package:fluffychat/features/tutorials/tutorial_overlay_controller.dart';
 import 'package:fluffychat/features/tutorials/tutorial_seen_backfill.dart';
 import 'package:fluffychat/features/tutorials/tutorial_sequences.dart';
 import 'package:fluffychat/features/tutorials/tutorial_step_model.dart';
+import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/pangea/common/utils/open_dialogs.dart';
+import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
 import 'package:fluffychat/pangea/spaces/space_gone_gate.dart';
 import 'package:fluffychat/routes/chat/calls/call_panel.dart';
+import 'package:fluffychat/routes/chat/chat_details/chat_context_menu_action.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat_list/activity_template_chat_list_item.dart';
+import 'package:fluffychat/routes/chat_list/chat_list.dart';
 import 'package:fluffychat/routes/chat_list/extended_space_rooms_chunk.dart';
 import 'package:fluffychat/routes/settings/protected_courses/managed_by_page.dart';
 import 'package:fluffychat/routes/settings/protected_courses/managed_by_tiles.dart';
 import 'package:fluffychat/routes/settings/protected_courses/protected_course_prompt.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
+import 'package:fluffychat/routes/settings/settings_security/settings_security.dart';
 import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import 'package:fluffychat/widgets/navi_rail_item.dart';
+import 'package:fluffychat/widgets/navigation_rail.dart';
 import '../../pangea/get_test_client.dart';
 
 /// The student side of Protected courses (managed-accounts.instructions.md):
@@ -201,11 +210,13 @@ class _Server extends http.BaseClient {
   }
 }
 
-MatrixException _refusal(String control) => MatrixException.fromJson({
-  'errcode': 'M_FORBIDDEN',
-  'error': 'Invites have been disabled on this server',
-  'org.pangea.control': control,
-});
+MatrixException _refusal(String control, {String? by}) =>
+    MatrixException.fromJson({
+      'errcode': 'M_FORBIDDEN',
+      'error': 'Invites have been disabled on this server',
+      'org.pangea.control': control,
+      'org.pangea.control_by': ?by,
+    });
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -366,6 +377,25 @@ void main() {
       expect(find.text(asked), findsNothing);
       expect(server.posts.single.$1, 'answer');
       expect(server.posts.single.$2, {'room_id': course, 'accept': true});
+    });
+
+    testWidgets('the ask stays until the student chooses', (tester) async {
+      server.mine = {
+        'asked': [
+          {'room_id': course},
+        ],
+      };
+      await open(tester, const ProtectedCoursePrompt());
+      expect(find.text(asked), findsOneWidget);
+
+      // Tapping outside it, and the system back, leave it open.
+      await tester.tapAt(const Offset(2, 2));
+      await settle(tester);
+      expect(find.text(asked), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await settle(tester);
+      expect(find.text(asked), findsOneWidget);
+      expect(server.posts, isEmpty);
     });
 
     testWidgets('Decline says it leaves the course and answers accept: false', (
@@ -757,6 +787,12 @@ void main() {
             room: client.getRoomById(adminCourse)!,
           ),
         );
+    // Read as not managed by it, so Leave stays and only the analytics row
+    // differs (a course that manages the student hides Leave too).
+    ProtectedCourseStatusStore.instance.debugSet(
+      client.userID!,
+      const ProtectedCourseStatus(),
+    );
     late List<String> regular, protected;
     await open(
       tester,
@@ -777,6 +813,89 @@ void main() {
     expect(regular, contains(row));
     expect(protected, isNot(contains(row)));
     expect(protected.length, regular.length - 1);
+  });
+
+  // A managed student cannot leave the course that manages them, so neither
+  // place that offers Leave on a course shows it there
+  // (managed-accounts.instructions.md). The student is a member of [course],
+  // not its admin.
+  group('Leave on a course that manages the student', () {
+    setUp(() {
+      final room = client.getRoomById(course)!;
+      room.setState(
+        Event(
+          type: PangeaEventTypes.courseManagement,
+          content: {'protected': true},
+          stateKey: '',
+          senderId: '@teacher:fakeServer.notExisting',
+          eventId: '\$management',
+          originServerTs: DateTime.now(),
+          room: room,
+        ),
+      );
+    });
+
+    void managedBy(List<String> courses) => ProtectedCourseStatusStore.instance
+        .debugSet(client.userID!, ProtectedCourseStatus(managedBy: courses));
+
+    testWidgets('is not in the settings rows', (tester) async {
+      await open(tester, const SizedBox.shrink());
+      final context = tester.element(find.byType(Scaffold));
+      List<String> titles() => courseSettingsButtons(
+        context,
+        SpaceDetailsController(),
+        client.getRoomById(course)!,
+      ).map((b) => b.title).toList();
+
+      managedBy([course]);
+      expect(titles(), isNot(contains('Leave')));
+      managedBy([]);
+      expect(titles(), contains('Leave'));
+    });
+
+    testWidgets('is not in the menu', (tester) async {
+      await open(tester, const SizedBox.shrink());
+      final context = tester.element(find.byType(Scaffold));
+      Set<ChatContextAction> actions() =>
+          chatContextMenuItems(
+                context,
+                room: client.getRoomById(course)!,
+                source: ChatMenuSource.chatList,
+              )
+              .whereType<PopupMenuItem<ChatContextAction>>()
+              .map((item) => item.value!)
+              .toSet();
+
+      managedBy([course]);
+      expect(actions(), isNot(contains(ChatContextAction.leave)));
+      managedBy([]);
+      expect(actions(), contains(ChatContextAction.leave));
+    });
+
+    testWidgets('the settings rows follow the status as it arrives', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        CourseSettingsButtonsBuilder(
+          controller: SpaceDetailsController(),
+          room: client.getRoomById(course)!,
+          builder: (context, buttons) => Column(
+            children: [for (final button in buttons) Text(button.title)],
+          ),
+        ),
+      );
+      // Not read yet: a Protected course's member is taken to be managed.
+      expect(find.text('Leave'), findsNothing);
+
+      managedBy([]);
+      await tester.pump();
+      expect(find.text('Leave'), findsOneWidget);
+
+      managedBy([course]);
+      await tester.pump();
+      expect(find.text('Leave'), findsNothing);
+    });
   });
 
   testWidgets('Managed by names each managing course, not one it admins', (
@@ -807,7 +926,10 @@ void main() {
     final page = parseOpenPanels(
       uri,
     ).right.whereType<SettingsPagePanelToken>().single;
-    expect(page.param?.subpage, 'managed');
+    expect(page.param?.subpage, 'security/managed');
+    // Back returns to Security, not to the Settings menu.
+    expect(page.param?.isPushed, isTrue);
+    expect(page.param?.poppedParam?.subpage, 'security');
     expect(page.param?.roomId, course);
     expect(WorkspaceNav.openManagedRoomId(uri), course);
   });
@@ -1518,5 +1640,343 @@ void main() {
       _refusal('unavailable').toLocalizedString(context),
       "This isn't available right now, try again later.",
     );
+  });
+
+  testWidgets('Managed by sits under Settings, Security', (tester) async {
+    server.mine = {
+      'courses': [
+        {'room_id': course, 'admin': false},
+      ],
+    };
+    await openRouted(tester, const SettingsSecurity());
+    expect(find.text('Managed by Spanish 2'), findsOneWidget);
+  });
+
+  testWidgets('Security shows nothing for a student no course manages', (
+    tester,
+  ) async {
+    server.mine = {'courses': []};
+    await openRouted(tester, const SettingsSecurity());
+    expect(find.textContaining('Managed by'), findsNothing);
+  });
+
+  testWidgets(
+    'a refusal names the teacher who set the control, from the course state',
+    (tester) async {
+      final room = client.getRoomById(course)!;
+      room.setState(
+        Event(
+          type: EventTypes.RoomMember,
+          content: {'membership': 'join', 'displayname': 'Ms Lee'},
+          stateKey: '@lee:fakeServer.notExisting',
+          senderId: '@lee:fakeServer.notExisting',
+          eventId: '\$lee',
+          originServerTs: DateTime.now(),
+          room: room,
+        ),
+      );
+      room.setState(
+        Event(
+          type: PangeaEventTypes.courseManagement,
+          content: {'protected': true},
+          stateKey: '',
+          senderId: '@lee:fakeServer.notExisting',
+          eventId: '\$pl',
+          originServerTs: DateTime.now(),
+          room: room,
+        ),
+      );
+      server.mine = {
+        'courses': [
+          {
+            'room_id': course,
+            'admin': false,
+            'management': {
+              'outside': {'dms': false},
+            },
+          },
+        ],
+      };
+      late BuildContext context;
+      await open(
+        tester,
+        Builder(
+          builder: (c) {
+            context = c;
+            return const SizedBox();
+          },
+        ),
+      );
+      await tester.runAsync(
+        () => ProtectedCourseStatusStore.instance.refresh(client),
+      );
+      expect(
+        _refusal('outside.dms', by: 'you').toLocalizedString(context),
+        'Messages outside this course are turned off. Set by Ms Lee.',
+      );
+    },
+  );
+
+  testWidgets('a server in-course refusal names who set the rooms course', (
+    tester,
+  ) async {
+    void setBy(String roomId, String userId, String name) {
+      final room = client.getRoomById(roomId)!;
+      room.setState(
+        Event(
+          type: EventTypes.RoomMember,
+          content: {'membership': 'join', 'displayname': name},
+          stateKey: userId,
+          senderId: userId,
+          eventId: '\$m$userId',
+          originServerTs: DateTime.now(),
+          room: room,
+        ),
+      );
+      room.setState(
+        Event(
+          type: PangeaEventTypes.courseManagement,
+          content: {'protected': true},
+          stateKey: '',
+          senderId: userId,
+          eventId: '\$pl$userId',
+          originServerTs: DateTime.now(),
+          room: room,
+        ),
+      );
+    }
+
+    setBy(course, '@lee:fakeServer.notExisting', 'Ms Lee');
+    setBy(adminCourse, '@ortiz:fakeServer.notExisting', 'Mr Ortiz');
+    Map<String, Object?> managing(String roomId) => {
+      'room_id': roomId,
+      'admin': false,
+      'management': {
+        'in_course': {'dms': false},
+      },
+    };
+    server.mine = {
+      'courses': [managing(course), managing(adminCourse)],
+    };
+    late BuildContext context;
+    await open(
+      tester,
+      Builder(
+        builder: (c) {
+          context = c;
+          return const SizedBox();
+        },
+      ),
+    );
+    await tester.runAsync(
+      () => ProtectedCourseStatusStore.instance.refresh(client),
+    );
+    // The server's own M_FORBIDDEN, read with the course that owns the room.
+    String say(Set<String> owners) => ProtectedRefusal.fromError(
+      _refusal('in_course.dms', by: 'you'),
+      courseIds: owners,
+    )!.message(L10n.of(context), viewer: client.userID);
+    expect(say({course}), 'Messages are turned off. Set by Ms Lee.');
+    expect(say({adminCourse}), 'Messages are turned off. Set by Mr Ortiz.');
+    // No room context: unnamed rather than the wrong teacher.
+    expect(say({}), 'Messages are turned off.');
+    // A refusal that does not say it is the viewer's own course's (control_by
+    // missing, or the other person's) never names the viewer's teacher.
+    for (final by in [null, 'them']) {
+      final other = ProtectedRefusal.fromError(
+        _refusal('in_course.dms', by: by),
+        courseIds: {course},
+      )!.message(L10n.of(context), viewer: client.userID);
+      expect(other, isNot(contains('Set by')));
+    }
+  });
+
+  testWidgets('an in-course refusal names only the teacher of its own course', (
+    tester,
+  ) async {
+    void setBy(String roomId, String userId, String name) {
+      final room = client.getRoomById(roomId)!;
+      room.setState(
+        Event(
+          type: EventTypes.RoomMember,
+          content: {'membership': 'join', 'displayname': name},
+          stateKey: userId,
+          senderId: userId,
+          eventId: '\$m$userId',
+          originServerTs: DateTime.now(),
+          room: room,
+        ),
+      );
+      room.setState(
+        Event(
+          type: PangeaEventTypes.courseManagement,
+          content: {'protected': true},
+          stateKey: '',
+          senderId: userId,
+          eventId: '\$pl$userId',
+          originServerTs: DateTime.now(),
+          room: room,
+        ),
+      );
+    }
+
+    setBy(course, '@lee:fakeServer.notExisting', 'Ms Lee');
+    setBy(adminCourse, '@ortiz:fakeServer.notExisting', 'Mr Ortiz');
+    Map<String, Object?> managing(String roomId) => {
+      'room_id': roomId,
+      'admin': false,
+      'management': {
+        'in_course': {'dms': false},
+      },
+    };
+    server.mine = {
+      'courses': [managing(course), managing(adminCourse)],
+    };
+    late BuildContext context;
+    await open(
+      tester,
+      Builder(
+        builder: (c) {
+          context = c;
+          return const SizedBox();
+        },
+      ),
+    );
+    await tester.runAsync(
+      () => ProtectedCourseStatusStore.instance.refresh(client),
+    );
+    String say(Set<String> owners) => ProtectedRefusal(
+      'in_course.dms',
+      controlBy: 'you',
+      courseIds: owners,
+    ).message(L10n.of(context), viewer: client.userID);
+    expect(say({course}), 'Messages are turned off. Set by Ms Lee.');
+    expect(say({adminCourse}), 'Messages are turned off. Set by Mr Ortiz.');
+    // The course is not known: no teacher is named rather than the wrong one.
+    expect(say({}), 'Messages are turned off.');
+  });
+
+  testWidgets('a course with no known setter is not named', (tester) async {
+    server.mine = {
+      'courses': [
+        {
+          'room_id': course,
+          'admin': false,
+          'management': {
+            'outside': {'dms': false},
+          },
+        },
+      ],
+    };
+    late BuildContext context;
+    await open(
+      tester,
+      Builder(
+        builder: (c) {
+          context = c;
+          return const SizedBox();
+        },
+      ),
+    );
+    await tester.runAsync(
+      () => ProtectedCourseStatusStore.instance.refresh(client),
+    );
+    expect(
+      _refusal('outside.dms').toLocalizedString(context),
+      'Messages outside this course are turned off.',
+    );
+  });
+
+  // A managed student who cannot join other courses, with two courses: the
+  // rail shows the courses and no Courses item, and the app tour's Courses
+  // step points at the first (managed-accounts.instructions.md).
+  group('The rail with the Courses list hidden', () {
+    void manage() => ProtectedCourseStatusStore.instance.debugSet(
+      client.userID!,
+      ProtectedCourseStatus.fromJson({
+        'courses': [
+          {'room_id': course, 'admin': false},
+        ],
+        'controls': {
+          'outside': {'other_courses': false},
+        },
+      }),
+    );
+
+    Future<void> openRail(WidgetTester tester) async {
+      // Wide enough for the rail: narrower screens use the phone bar.
+      tester.view.physicalSize = const Size(1200, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await openRouted(
+        tester,
+        Builder(
+          builder: (context) => SpacesNavigationRail(
+            state: GoRouterState.of(context),
+            activeSpaceId: null,
+            naviRailWidth: FluffyThemes.navRailWidth,
+            showNavRail: true,
+          ),
+        ),
+      );
+    }
+
+    Finder railItem(String toolTip) => find.byWidgetPredicate(
+      (w) => w is NaviRailItem && w.toolTip == toolTip,
+    );
+
+    bool tourPointsAt(WidgetTester tester, String toolTip) =>
+        tester.widget<NaviRailItem>(railItem(toolTip)).tutorialTargetId ==
+        TutorialTargetIds.navCourses;
+
+    testWidgets('shows the courses and no Courses item', (tester) async {
+      manage();
+      await openRail(tester);
+
+      expect(railItem('Courses'), findsNothing);
+      // No activity in either course: the list orders them by title.
+      expect(tourPointsAt(tester, 'French 1'), isTrue);
+      expect(tourPointsAt(tester, 'Spanish 2'), isFalse);
+    });
+
+    testWidgets('keeps the Courses item while an invitation waits', (
+      tester,
+    ) async {
+      manage();
+      final invited = Room(
+        id: '!german:fakeServer.notExisting',
+        client: client,
+        membership: Membership.invite,
+      );
+      invited.setState(
+        Event(
+          type: EventTypes.RoomCreate,
+          content: {'type': 'm.space'},
+          stateKey: '',
+          senderId: '@teacher:fakeServer.notExisting',
+          eventId: '\$createGerman',
+          originServerTs: DateTime.now(),
+          room: invited,
+        ),
+      );
+      client.rooms.add(invited);
+      await openRail(tester);
+
+      expect(tourPointsAt(tester, 'Courses'), isTrue);
+      expect(tourPointsAt(tester, 'French 1'), isFalse);
+    });
+
+    testWidgets('follows the status as it arrives', (tester) async {
+      await openRail(tester);
+      expect(tourPointsAt(tester, 'Courses'), isTrue);
+      final courseList = tester.state(find.byType(RovingFocusGroup));
+
+      manage();
+      await settle(tester);
+      expect(railItem('Courses'), findsNothing);
+      expect(tourPointsAt(tester, 'French 1'), isTrue);
+      // The courses keep their places, so focus on one is not lost.
+      expect(tester.state(find.byType(RovingFocusGroup)), same(courseList));
+    });
   });
 }

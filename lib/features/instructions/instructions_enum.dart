@@ -28,6 +28,8 @@ enum InstructionsEnum {
   setLemmaEmoji,
   disableLanguageTools,
   selectMeaning,
+  selectHeardWords,
+  readAloud,
   dismissSupportChat,
   shimmerNewToken,
   shimmerTranslation,
@@ -54,6 +56,8 @@ extension InstructionsEnumExtension on InstructionsEnum {
         return l10n.clickMessageTitle;
       case InstructionsEnum.chooseWordAudio:
       case InstructionsEnum.selectMeaning:
+      case InstructionsEnum.selectHeardWords:
+      case InstructionsEnum.readAloud:
       case InstructionsEnum.chooseEmoji:
       case InstructionsEnum.chooseLemmaMeaning:
       case InstructionsEnum.chooseMorphs:
@@ -155,6 +159,10 @@ extension InstructionsEnumExtension on InstructionsEnum {
         return l10n.disableLanguageToolsDesc;
       case InstructionsEnum.selectMeaning:
         return l10n.selectMeaning;
+      case InstructionsEnum.selectHeardWords:
+        return l10n.selectAllWords;
+      case InstructionsEnum.readAloud:
+        return l10n.readAloudInstruction;
       case InstructionsEnum.courseDescription:
         return l10n.courseDescription;
       case InstructionsEnum.listenFirst:

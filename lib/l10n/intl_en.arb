@@ -2251,6 +2251,14 @@
     "confirmEventUnpin": "Are you sure to permanently unpin the event?",
     "@confirmEventUnpin": {},
     "emojis": "Emojis",
+    "showTranscriptions": "Show transcriptions",
+    "@showTranscriptions": {
+        "description": "Button under a listening practice item's word choices that shows how each choice is pronounced"
+    },
+    "showEmojis": "Show emojis",
+    "@showEmojis": {
+        "description": "Accessible name of the eye button that reveals a word card's blurred emojis while the word is being practised"
+    },
     "@emojis": {},
     "placeCall": "Place call",
     "@placeCall": {},
@@ -4809,6 +4817,18 @@
     "@practiceStartExerciseTypes": {
         "description": "Screen-reader name for the Reading, Listening and Speaking chips on the practice start page."
     },
+    "practiceSkillPausedToday": "You practiced these words this way today. Try again tomorrow.",
+    "@practiceSkillPausedToday": {
+        "description": "Tooltip on a greyed-out exercise type (Reading, Listening or Speaking) on the practice start page, when every word in the session already had that kind of exercise in the last 24 hours."
+    },
+    "practiceSkillNeedsConnection": "Needs an internet connection.",
+    "@practiceSkillNeedsConnection": {
+        "description": "Tooltip on a greyed-out exercise type (Listening or Speaking) on the practice start page while the app is offline, when only Reading works."
+    },
+    "practiceSkillMeaningOnly": "This practice covers meanings only.",
+    "@practiceSkillMeaningOnly": {
+        "description": "Tooltip on a greyed-out exercise type (Listening or Speaking) on the practice start page of a practice tied to one course goal, which practices word meanings only (the Meaning tile)."
+    },
     "ssoDialogTitle": "Waiting for sign in to complete",
     "ssoDialogDesc": "We opened a new tab so you can sign in securely.",
     "ssoDialogHelpText": "🤔 If you didn't see the new tab, please check your popup blocker.",
@@ -5106,6 +5126,9 @@
     "playLevelMediumDescription": "Text and voice messages with just word help.",
     "playLevelHard": "Hard",
     "playLevelHardDescription": "Realtime voice calls.",
+    "playLevelEasyTileLine": "Full help",
+    "playLevelMediumTileLine": "Word help",
+    "playLevelHardTileLine": "Voice call",
     "openRole": "Open: {role}",
     "@openRole": {
         "placeholders": {
@@ -5429,6 +5452,16 @@
             "total": {}
         }
     },
+    "signedInAs": "Signed in as {account}",
+    "@signedInAs": {
+        "placeholders": {
+            "account": {
+                "type": "String"
+            }
+        }
+    },
+    "notYou": "Not you?",
+    "userRole": "Role",
     "selectImageFromDevice": "Select image from device",
     "dinoAvatarLabel": "A dinosaur with sunglasses",
     "bearAvatarLabel": "A friendly bear",
@@ -5508,6 +5541,36 @@
     "continueToSubscribe": "Continue to subscribe",
     "invalidDiscountCode": "Invalid discount code",
     "selectDiscountPlan": "Select discount plan",
+    "freeProCodeOffer": "{months, plural, =1{This code gives you 1 month of Pro for free.} other{This code gives you {months} months of Pro for free.}}",
+    "@freeProCodeOffer": {
+        "type": "String",
+        "placeholders": {
+            "months": {
+                "type": "int"
+            }
+        }
+    },
+    "claimFreePro": "Claim free Pro",
+    "claimFreeProOnWeb": "Claim on the web",
+    "freeProClaimed": "You have Pro until {date}.",
+    "@freeProClaimed": {
+        "type": "String",
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "alreadyHaveProUntil": "You already have Pro until {date}. This code is still unused, so you can pass it on.",
+    "@alreadyHaveProUntil": {
+        "type": "String",
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "alreadyHavePro": "You already have Pro. This code is still unused, so you can pass it on.",
     "discountApplied": "{discount} discount applied",
     "@discountApplied": {
         "placeholders": {
@@ -5840,6 +5903,24 @@
     "@leaveThisActivity": {
         "type": "String",
         "placeholders": {}
+    },
+    "translationOffInMedium": "Translation is off in {level}.",
+    "@translationOffInMedium": {
+        "type": "String",
+        "placeholders": {
+            "level": {
+                "type": "String"
+            }
+        }
+    },
+    "writingHelpOffInMedium": "Writing help is off in {level}.",
+    "@writingHelpOffInMedium": {
+        "type": "String",
+        "placeholders": {
+            "level": {
+                "type": "String"
+            }
+        }
     },
     "tutorialPlayLevels": "Earn more XP at higher levels of difficulty.",
     "tutorialOpenSessions": "These are activities other people are playing. Join one to chat, but be aware they might not respond right away.",
@@ -6365,37 +6446,21 @@
         },
         "description": "How many more recordings the learner may make on this read-aloud exercise."
     },
-    "readAloudHeardTranscript": "Heard: {transcript}",
-    "@readAloudHeardTranscript": {
-        "type": "String",
-        "placeholders": {
-            "transcript": {
-                "type": "String"
-            }
-        },
-        "description": "The words the recognizer heard in the learner's read-aloud recording."
-    },
     "readAloudTranscribeFailed": "Couldn't transcribe your recording. Check your connection and try again.",
     "@readAloudTranscribeFailed": {
         "description": "Shown when a read-aloud recording could not be transcribed by any route."
     },
-    "readAloudMicUnavailable": "No microphone is available, so this word is a meaning exercise instead.",
-    "@readAloudMicUnavailable": {
-        "description": "Shown when microphone permission is refused or no microphone exists and a read-aloud exercise is swapped for a meaning exercise."
+    "readAloudMicUnavailableTitle": "No microphone available",
+    "@readAloudMicUnavailableTitle": {
+        "description": "Title of the dialog shown when microphone permission is refused or no microphone exists during practice."
+    },
+    "readAloudMicUnavailableBody": "Speaking practice needs a microphone. For the rest of this session, words you would read aloud become meaning exercises instead.",
+    "@readAloudMicUnavailableBody": {
+        "description": "Body of the dialog shown when no microphone is available during practice: read-aloud items are swapped for meaning exercises for the rest of the session."
     },
     "readAloudExample": "Example",
     "@readAloudExample": {
         "description": "Label of the player for the example sentence's audio on a read-aloud exercise."
-    },
-    "readAloudTake": "Take {number}",
-    "@readAloudTake": {
-        "type": "String",
-        "placeholders": {
-            "number": {
-                "type": "int"
-            }
-        },
-        "description": "Label of the player for one of the learner's read-aloud recordings, numbered from 1 in the order they were made."
     },
     "readAloudStartOver": "Start over",
     "@readAloudStartOver": {
@@ -6609,27 +6674,48 @@
     },
     "protectedRefusedMessagesOutside": "Messages outside this course are turned off.",
     "@protectedRefusedMessagesOutside": {
-        "description": "Shown when a Protected course's teacher has turned off direct messages with people outside the course. The wording does not name the teacher: say what is turned off, not who turned it off."
+        "description": "Shown when a Protected course's teacher has turned off direct messages with people outside the course. The teacher who set it is named after it when the app knows them."
     },
     "protectedRefusedCallsOutside": "Calls outside this course are turned off.",
     "@protectedRefusedCallsOutside": {
-        "description": "Shown when a Protected course's teacher has turned off calls with people outside the course. The wording does not name the teacher: say what is turned off, not who turned it off."
+        "description": "Shown when a Protected course's teacher has turned off calls with people outside the course. The teacher who set it is named after it when the app knows them."
     },
     "protectedRefusedCoursesOutside": "Joining other courses is turned off.",
     "@protectedRefusedCoursesOutside": {
-        "description": "Shown when a Protected course's teacher has turned off joining other courses. The wording does not name the teacher: say what is turned off, not who turned it off."
+        "description": "Shown when a Protected course's teacher has turned off joining other courses. The teacher who set it is named after it when the app knows them."
     },
     "protectedRefusedMessages": "Messages are turned off.",
     "@protectedRefusedMessages": {
-        "description": "Shown when a Protected course's teacher has turned off direct messages between members of the course. The wording does not name the teacher: say what is turned off, not who turned it off."
+        "description": "Shown when a Protected course's teacher has turned off direct messages between members of the course. The teacher who set it is named after it when the app knows them."
+    },
+    "accountPausedByCourse": "{course} has paused your account. To ask about it, message the course's admins.",
+    "@accountPausedByCourse": {
+        "description": "One plain line shown to a student whose account a Protected course's admin suspended, in place of the message box and on any refused action. The course's admins are who to ask.",
+        "placeholders": {
+            "course": {
+                "type": "String"
+            }
+        }
+    },
+    "accountPausedByYourCourse": "Your course has paused your account. To ask about it, message your course's admins.",
+    "@accountPausedByYourCourse": {
+        "description": "The same line as accountPausedByCourse when the app does not know the course's name yet."
+    },
+    "accountPausedByPangea": "Pangea has paused your account. To ask about it, message Pangea support.",
+    "@accountPausedByPangea": {
+        "description": "One plain line shown to a student whose account Pangea's team suspended, in place of the message box and on any refused action."
+    },
+    "accountPausedSendRetry": "Could not send. Try again in a moment.",
+    "@accountPausedSendRetry": {
+        "description": "Shown when a suspended student's message to a course admin or Pangea support could not be sent right now (throttled or the server was busy)."
     },
     "protectedRefusedCalls": "Calls are turned off.",
     "@protectedRefusedCalls": {
-        "description": "Shown when a Protected course's teacher has turned off calls between members of the course. The wording does not name the teacher: say what is turned off, not who turned it off."
+        "description": "Shown when a Protected course's teacher has turned off calls between members of the course. The teacher who set it is named after it when the app knows them."
     },
     "protectedRefusedCourseChats": "Course chats and sessions are turned off.",
     "@protectedRefusedCourseChats": {
-        "description": "Shown when a Protected course's teacher has turned off taking part in the course's chats and activity sessions (the dashboard's 'Course chats and sessions' control). The wording does not name the teacher: say what is turned off, not who turned it off."
+        "description": "Shown when a Protected course's teacher has turned off taking part in the course's chats and activity sessions (the dashboard's 'Course chats and sessions' control). The teacher who set it is named after it when the app knows them."
     },
     "courseChatsTurnedOff": "Course chats are turned off. They're locked until they are turned on again or you graduate.",
     "@courseChatsTurnedOff": {
@@ -6637,19 +6723,31 @@
     },
     "protectedRefusedTheirMessages": "Messages are turned off for this person.",
     "@protectedRefusedTheirMessages": {
-        "description": "Shown to someone who is not a managed student when the person they tried to message is a managed student whose teacher turned messages off. The wording does not name the teacher: say what is turned off, not who turned it off."
+        "description": "Shown to someone who is not a managed student when the person they tried to message is a managed student whose teacher turned messages off. It does not name the other person's teacher, whom the app cannot know."
     },
     "protectedRefusedTheirCalls": "Calls are turned off for this person.",
     "@protectedRefusedTheirCalls": {
-        "description": "Shown to someone who is not a managed student when the person they tried to call is a managed student whose teacher turned calls off. The wording does not name the teacher: say what is turned off, not who turned it off."
+        "description": "Shown to someone who is not a managed student when the person they tried to call is a managed student whose teacher turned calls off. It does not name the other person's teacher, whom the app cannot know."
     },
     "protectedRefusedTheirCourseChats": "Course chats and sessions are turned off for this person.",
     "@protectedRefusedTheirCourseChats": {
-        "description": "Shown when the other person is a managed student whose teacher turned off taking part in the course's chats and activity sessions (the dashboard's 'Course chats and sessions' control). The wording does not name the teacher: say what is turned off, not who turned it off."
+        "description": "Shown when the other person is a managed student whose teacher turned off taking part in the course's chats and activity sessions (the dashboard's 'Course chats and sessions' control). It does not name the other person's teacher, whom the app cannot know."
     },
     "protectedRefusedTheirCourses": "Joining other courses is turned off for this person.",
     "@protectedRefusedTheirCourses": {
-        "description": "Shown to someone who is not a managed student when a managed student's teacher refused joining them to another course. The wording does not name the teacher: say what is turned off, not who turned it off."
+        "description": "Shown to someone who is not a managed student when a managed student's teacher refused joining them to another course. It does not name the other person's teacher, whom the app cannot know."
+    },
+    "protectedRefusedSetBy": "{refusal} Set by {teacher}.",
+    "@protectedRefusedSetBy": {
+        "description": "Follows the sentence saying what a Protected course has turned off, naming the teacher (or teachers, comma separated) who set it, e.g. 'Messages are turned off. Set by Ms Lee.'",
+        "placeholders": {
+            "refusal": {
+                "type": "String"
+            },
+            "teacher": {
+                "type": "String"
+            }
+        }
     },
     "protectedRefusedMediaOutside": "Images and videos outside this course are turned off.",
     "@protectedRefusedMediaOutside": {
@@ -6907,5 +7005,27 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "courseCanDoListNotSaved": "Your course was created, but its {canDo} list wasn't saved. Check your connection and try again.",
+    "@courseCanDoListNotSaved": {
+        "description": "canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
+        "placeholders": {
+            "canDo": {
+                "type": "String"
+            }
+        }
+    },
+    "coursePlanNotChanged": "The course plan wasn't changed. Check your connection and try again.",
+    "@coursePlanNotChanged": {},
+    "coursePlanSavedCanDoListNotSaved": "The course plan was saved, but its {canDo} list wasn't. Check your connection and try again.",
+    "@coursePlanSavedCanDoListNotSaved": {
+        "description": "canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
+        "placeholders": {
+            "canDo": {
+                "type": "String"
+            }
+        }
+    },
+    "moderationRefusedName": "An automatic filter does not allow this name. Please choose another name. If you think this is a mistake, tell your teacher.",
+    "moderationRefusedUsername": "An automatic filter does not allow this username. Please choose another username. If you think this is a mistake, tell your teacher."
 }

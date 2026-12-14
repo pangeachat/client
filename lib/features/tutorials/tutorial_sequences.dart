@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:fluffychat/features/tutorials/tutorial_enum.dart';
 import 'package:fluffychat/features/tutorials/tutorial_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/widgets/matrix.dart';
 
 /// The catalog of sequences a host can request. Which of a sequence's tutorials
 /// this learner still needs is decided by the controller — see
@@ -110,7 +111,12 @@ enum TutorialSequenceKind {
 class TutorialProgressSource {
   const TutorialProgressSource();
 
-  bool isEnabled(TutorialEnum tutorial) => tutorial.globallyEnabled;
+  /// Offered while unseen, and only to an account with a language: one
+  /// without is answering the language question over the app
+  /// (TeacherLanguagePrompt), and the greeting is in that language.
+  bool isEnabled(TutorialEnum tutorial) =>
+      tutorial.globallyEnabled &&
+      MatrixState.pangeaController.userController.userL2 != null;
 
   int resumeStep(TutorialEnum tutorial) => tutorial.stepProgress;
 

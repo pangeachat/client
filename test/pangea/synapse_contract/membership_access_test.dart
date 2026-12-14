@@ -363,9 +363,9 @@ void main() {
 
       await space.leaveSpace();
 
-      // SERVER truth, not the local cache: leaveSpace swallows failures and
-      // the SDK drops rooms locally even when the server refuses the leave —
-      // a local-cache assertion here is green by construction.
+      // SERVER truth, not the local cache: leaveSpace swallows a chat's
+      // failed leave, and the SDK drops a room locally when the server calls
+      // it unknown — a local-cache assertion here is green by construction.
       final spaceState = await ContractHarness.serverState(clientA, spaceId);
       expect(
         spaceState['m.room.member']?[clientA.userID]?['membership'],

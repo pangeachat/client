@@ -9,6 +9,7 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/features/analytics_access/course_settings_extension.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
+import 'package:fluffychat/features/course_plans/courses/can_do_list_not_saved_exception.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_builder.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_client_extension.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
@@ -18,6 +19,7 @@ import 'package:fluffychat/features/protected_courses/protected_courses_extensio
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
+import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/courses/course_cta_row.dart';
@@ -107,6 +109,30 @@ class CourseInvitePageController extends State<CourseInvitePage>
       );
     }
 
+    return spaceId;
+  }
+
+  /// The new course's id, once the course has its own Can-Do list: what each
+  /// button opens. It joins the save that started when the course was made,
+  /// or tries again after one failed. A failure is the loading dialog's to
+  /// show, and the admin can tap again.
+  Future<String> _courseWithCanDoList() async {
+    final client = Matrix.of(context).client;
+    final spaceId = await getSpaceId();
+    final course = client.getRoomById(spaceId);
+    if (course == null) {
+      throw CanDoListNotSavedException(
+        save: CanDoListSave.newCourse,
+        reason: CanDoListNotSavedReason.courseNotSynced,
+        roomId: spaceId,
+        questId: widget.courseId,
+      );
+    }
+    // After a reload this page finds the course by its quest, and that can be
+    // a course someone else runs. Only a course's admin saves its list.
+    if (course.isRoomAdmin) {
+      await course.writeNewCanDoList(widget.courseId);
+    }
     return spaceId;
   }
 
@@ -258,7 +284,7 @@ class CourseInvitePageController extends State<CourseInvitePage>
           onPressed: () async {
             final resp = await showFutureLoadingDialog(
               context: context,
-              future: getSpaceId,
+              future: _courseWithCanDoList,
             );
             if (mounted && !resp.isError) {
               // world_v2: token nav, not the legacy /rooms/spaces
@@ -280,7 +306,7 @@ class CourseInvitePageController extends State<CourseInvitePage>
           onPressed: () async {
             final resp = await showFutureLoadingDialog(
               context: context,
-              future: getSpaceId,
+              future: _courseWithCanDoList,
             );
             if (mounted && !resp.isError) {
               // world_v2: token nav to the course card (see #7082).

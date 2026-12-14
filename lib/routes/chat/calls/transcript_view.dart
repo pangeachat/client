@@ -12,6 +12,7 @@ import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/features/dosage/dosage_shared_player_tracker.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
+import 'package:fluffychat/features/overlay/message_card_clearance.dart';
 import 'package:fluffychat/features/subscription/widgets/locked_preview_banner.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/full_width_dialog.dart';
@@ -48,13 +49,18 @@ Future<void> showCallTranscript(
   BuildContext context, {
   required Room room,
   required String callKey,
+  bool allowSpeakerL1 = true,
 }) => showDialog(
   context: context,
   useRootNavigator: false,
   builder: (_) => FullWidthDialog(
     maxWidth: 640,
     maxHeight: 800,
-    dialogContent: CallTranscriptView(room: room, callKey: callKey),
+    dialogContent: CallTranscriptView(
+      room: room,
+      callKey: callKey,
+      allowSpeakerL1: allowSpeakerL1,
+    ),
   ),
 );
 
@@ -166,6 +172,11 @@ class CallTranscriptView extends StatefulWidget {
   final Room room;
   final String callKey;
 
+  /// Whether a half transcribed from this screen may come back in the
+  /// speaker's L1: true for an ordinary call, false for a call played as an
+  /// activity, the same rule the call itself followed.
+  final bool allowSpeakerL1;
+
   /// Injected only by tests, which have no homeserver to read from.
   final RelationsFetcher? fetcher;
 
@@ -225,6 +236,7 @@ class CallTranscriptView extends StatefulWidget {
   const CallTranscriptView({
     required this.room,
     required this.callKey,
+    this.allowSpeakerL1 = true,
     this.fetcher,
     this.audioFetcher,
     this.recordingsLoadController,
@@ -611,6 +623,7 @@ class _CallTranscriptViewState extends State<CallTranscriptView> {
           .getPublicAnalyticsProfile(userId);
       return (l1: profile.baseLanguage, l2: profile.targetLanguage);
     },
+    allowSpeakerL1: widget.allowSpeakerL1,
   );
 
   @override
@@ -3133,18 +3146,22 @@ class _HalfSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            name,
-            style: theme.textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w600,
+      // A word card opened from this half keeps clear of the whole half, its
+      // name and every segment, not only the segment the word is in.
+      child: MessageCardClearance(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              name,
+              style: theme.textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
             ),
-          ),
-          const SizedBox(height: 6),
-          ..._body(),
-        ],
+            const SizedBox(height: 6),
+            ..._body(),
+          ],
+        ),
       ),
     );
   }

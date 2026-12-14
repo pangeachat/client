@@ -216,6 +216,7 @@ void main() {
     ChunkTranscriber? transcribe,
     String? userL1,
     String? userL2,
+    bool allowSpeakerL1 = true,
     // The STT piece cap. Defaults to production (7MB); the multi-piece tests
     // shrink it so a short recording splits into several STT requests.
     int sttPieceBytes = 7000000,
@@ -258,6 +259,7 @@ void main() {
     transcribe: transcribe,
     userL1: userL1,
     userL2: userL2,
+    allowSpeakerL1: allowSpeakerL1,
     maxSttPieceBytes: sttPieceBytes,
     upload: (bytes, {required filename, required contentType}) async {
       uploads.add((bytes: bytes, filename: filename, contentType: contentType));
@@ -1953,6 +1955,27 @@ void main() {
         // The audio half still uploaded and sent -- transcription is additive.
         expect(uploads, hasLength(1));
         expect(sent, hasLength(1));
+      },
+    );
+
+    test(
+      'a call played as an activity holds its recording to the L2',
+      () async {
+        // Offered the L1, the provider heard a beginner's Spanish as English.
+        bool? reqAllowL1;
+        final r = recorder(
+          transcribe: (req) async {
+            reqAllowL1 = req.allowSpeakerL1;
+            return spokenWord('hola', timed: true);
+          },
+          userL1: 'en',
+          userL2: 'es',
+          allowSpeakerL1: false,
+        );
+        recordOneRun(r);
+        await r.finish(wasCarrier: true, callKey: _callKey);
+
+        expect(reqAllowL1, isFalse);
       },
     );
 

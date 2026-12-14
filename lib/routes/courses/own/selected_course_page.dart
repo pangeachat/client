@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart' as sdk;
-import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 
 import 'package:fluffychat/features/analytics_access/course_settings_model.dart';
+import 'package:fluffychat/features/course_plans/courses/can_do_list_not_saved_exception.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_builder.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_model.dart';
@@ -21,6 +21,7 @@ import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/courses/add_course_tile_content.dart';
 import 'package:fluffychat/routes/courses/own/selected_course_view.dart';
+import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 enum SelectedCourseMode { launch, addToSpace }
@@ -118,7 +119,8 @@ class SelectedCourseController extends State<SelectedCourse>
     final client = Matrix.of(context).client;
     final Completer<String> completer = Completer<String>();
     // Navigation does not wait: the new-course page shows its own progress
-    // while the space creation and its Can-Do list (capped read) finish.
+    // while the space is created, and its buttons wait for the course's own
+    // Can-Do list, whose save starts as soon as the space exists.
     client
         .createPangeaSpace(
           name: course.title,
@@ -143,9 +145,9 @@ class SelectedCourseController extends State<SelectedCourse>
           ],
           spaceChild: 0,
         )
-        .then<void>((spaceId) async {
-          await _writeNewCanDoList(client, spaceId, courseId);
+        .then<void>((spaceId) {
           completer.complete(spaceId);
+          _saveNewCanDoList(client, spaceId, courseId);
         })
         .catchError((error) => completer.completeError(error));
 
@@ -160,41 +162,64 @@ class SelectedCourseController extends State<SelectedCourse>
     );
   }
 
-  /// The new course's own Can-Do list, from the list its members are shown.
-  /// Never fails the creation: an error is logged and the course reads the
-  /// shared quest until the Studio's first publish.
-  Future<void> _writeNewCanDoList(
-    sdk.Client client,
-    String spaceId,
-    String questId,
-  ) async {
-    try {
-      final room = client.getRoomById(spaceId);
-      if (room == null) {
-        ErrorHandler.logError(
-          e: 'Course created without its own Can-Do list: room not in sync',
-          data: {'room_id': spaceId},
-          level: SentryLevel.warning,
-        );
-        return;
-      }
-      await room.writeNewCanDoList(questId);
-    } catch (e, s) {
+  /// Starts saving the new course's own Can-Do list, so the course gets it
+  /// even if the admin leaves the new-course page at once. That page's buttons
+  /// wait on the same save and show its failure, and let the admin try again.
+  /// This reports the failure (once, however many handlers it reaches), so the
+  /// team can give the course its list if the admin never tries again.
+  void _saveNewCanDoList(sdk.Client client, String spaceId, String questId) {
+    final room = client.getRoomById(spaceId);
+    if (room == null) {
+      // createPangeaSpace gave up waiting for the room and reported that. The
+      // new-course page's buttons save the list once the room arrives.
       ErrorHandler.logError(
-        e: e,
-        s: s,
-        data: {'room_id': spaceId},
-        level: SentryLevel.warning,
+        e: CanDoListNotSavedException(
+          save: CanDoListSave.newCourse,
+          reason: CanDoListNotSavedReason.courseNotSynced,
+          roomId: spaceId,
+          questId: questId,
+        ),
+        data: {},
       );
+      return;
     }
+    unawaited(
+      room
+          .writeNewCanDoList(questId)
+          .catchError(
+            (Object e, StackTrace s) =>
+                ErrorHandler.logError(e: e, s: s, data: {}),
+          ),
+    );
   }
 
+  /// Gives the space this quest behind a loading dialog. The new quest's
+  /// Can-Do list is read first, which can take a while on a slow connection,
+  /// and a failure stays on this page, so the admin can tap again.
   Future<void> addCourseToSpace(CoursePlanModel course) async {
-    if (widget.spaceId == null) {
+    final result = await showFutureLoadingDialog(
+      context: context,
+      future: () => _attachCourse(course),
+    );
+    final spaceId = result.result;
+    if (!mounted || spaceId == null) return;
+    context.go(
+      WorkspaceNav.openCourse(
+        GoRouterState.of(context).uri,
+        spaceId,
+        tab: SpaceSettingsTabs.course,
+      ),
+    );
+  }
+
+  /// Returns the space's id once it has the quest.
+  Future<String> _attachCourse(CoursePlanModel course) async {
+    final spaceId = widget.spaceId;
+    if (spaceId == null) {
       throw Exception("Space ID is null");
     }
 
-    final space = Matrix.of(context).client.getRoomById(widget.spaceId!);
+    final space = Matrix.of(context).client.getRoomById(spaceId);
 
     if (space == null) {
       throw Exception("Space not found");
@@ -212,15 +237,7 @@ class SelectedCourseController extends State<SelectedCourse>
     if (space.topic.isEmpty) {
       await space.setDescription(course.description);
     }
-
-    if (!mounted) return;
-    context.go(
-      WorkspaceNav.openCourse(
-        GoRouterState.of(context).uri,
-        space.id,
-        tab: SpaceSettingsTabs.course,
-      ),
-    );
+    return space.id;
   }
 
   @override
