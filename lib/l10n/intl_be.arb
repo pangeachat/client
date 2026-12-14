@@ -10025,6 +10025,8 @@
     "allGoalsCompletedHintTouch": "Усе мэты выкананы. Націсніце тут, калі скончыце чат.",
     "allQuestionsAnsweredHint": "На ўсе пытанні дадзены адказы. Націсніце тут, калі скончыце чат.",
     "allQuestionsAnsweredHintTouch": "На ўсе пытанні дадзены адказы. Націсніце тут, калі скончыце чат.",
+    "protectedRefusedMediaOutside": "Выявы і відэа па-за межамі гэтага курса адключаны.",
+    "protectedRefusedMedia": "Выявы і відэа адключаны.",
     "coursePlanNotChanged": "План курса не быў зменены. Праверце злучэнне і паспрабуйце яшчэ раз.",
     "coursePlanSavedCanDoListNotSaved": "План курса захаваны, але спіс {canDo} — не. Праверце злучэнне і паспрабуйце яшчэ раз.",
     "courseCanDoListNotSaved": "Ваш курс быў створаны, але яго спіс {canDo} не быў захаваны. Праверце злучэнне і паспрабуйце яшчэ раз.",

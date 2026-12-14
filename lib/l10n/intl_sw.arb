@@ -2605,6 +2605,8 @@
     "allGoalsCompletedHintTouch": "Malengo yote yametimizwa. Gonga hapa ukimaliza kupiga gumzo.",
     "allQuestionsAnsweredHint": "Maswali yote yamejibiwa. Bofya hapa ukimaliza kupiga gumzo.",
     "allQuestionsAnsweredHintTouch": "Maswali yote yamejibiwa. Gonga hapa ukimaliza kupiga gumzo.",
+    "protectedRefusedMediaOutside": "Picha na video za nje ya kozi hii zimezimwa.",
+    "protectedRefusedMedia": "Picha na video zimezimwa.",
     "coursePlanNotChanged": "Mpango wa kozi haukubadilishwa. Angalia muunganisho wako na ujaribu tena.",
     "courseCanDoListNotSaved": "Kozi yako iliundwa, lakini orodha yake ya {canDo} haikuhifadhiwa. Angalia muunganisho wako na ujaribu tena.",
     "coursePlanSavedCanDoListNotSaved": "Mpango wa kozi umehifadhiwa, lakini orodha yake ya {canDo} haikuhifadhiwa. Angalia muunganisho wako na ujaribu tena.",

@@ -2605,6 +2605,8 @@
     "allGoalsCompletedHintTouch": "Kua oti katoa ngā whāinga. Paoa ki konei ina oti i a koe te kōrero.",
     "allQuestionsAnsweredHint": "Kua whakautua katoatia ngā pātai. Pāwhiri ki konei ina oti i a koe te kōrero.",
     "allQuestionsAnsweredHintTouch": "Kua whakautua katoatia ngā pātai. Paoa ki konei ina oti i a koe te kōrero.",
+    "protectedRefusedMediaOutside": "Kua whakawetohia ngā whakaahua me ngā ataata i waho o tēnei akoranga.",
+    "protectedRefusedMedia": "Kua whakawetohia ngā whakaahua me ngā ataata.",
     "coursePlanNotChanged": "Kāore i hurihia te mahere akoranga. Tirohia tō hononga ka ngana anō.",
     "courseCanDoListNotSaved": "I hangaia tō akoranga, engari kāore i tiakina tō rārangi {canDo}. Tirohia tō hononga ka ngana anō.",
     "coursePlanSavedCanDoListNotSaved": "I tiakina te mahere akoranga, engari kāore i tiakina tō rārangi {canDo}. Tirohia tō hononga ka ngana anō.",

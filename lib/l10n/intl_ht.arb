@@ -2605,6 +2605,8 @@
     "allGoalsCompletedHintTouch": "Tout objektif yo fini. Tape la a lè w fin chat.",
     "allQuestionsAnsweredHint": "Tout kesyon yo reponn. Klike la a lè w fin chat.",
     "allQuestionsAnsweredHintTouch": "Tout kesyon yo reponn. Tape la a lè w fin chat.",
+    "protectedRefusedMediaOutside": "Imaj ak videyo andeyò kou sa a enfim.",
+    "protectedRefusedMedia": "Imaj ak videyo enfim.",
     "coursePlanNotChanged": "Plan kou a pa te chanje. Tcheke koneksyon ou epi eseye ankò.",
     "courseCanDoListNotSaved": "Kou ou a te kreye, men lis {canDo} li a pa te sove. Tcheke koneksyon ou epi eseye ankò.",
     "coursePlanSavedCanDoListNotSaved": "Plan kou a te sove, men lis {canDo} li a pa t sove. Tcheke koneksyon ou epi eseye ankò.",

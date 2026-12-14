@@ -10922,6 +10922,8 @@
     "allGoalsCompletedHintTouch": "Todos os objetivos concluídos. Toque aqui quando terminar de conversar.",
     "allQuestionsAnsweredHint": "Todas as perguntas respondidas. Clique aqui quando terminar de conversar.",
     "allQuestionsAnsweredHintTouch": "Todas as perguntas respondidas. Toque aqui quando terminar de conversar.",
+    "protectedRefusedMediaOutside": "Imagens e vídeos fora deste curso estão desativados.",
+    "protectedRefusedMedia": "Imagens e vídeos estão desativados.",
     "coursePlanNotChanged": "O plano do curso não foi alterado. Verifique a sua ligação e tente novamente.",
     "courseCanDoListNotSaved": "O seu curso foi criado, mas a sua lista de {canDo} não foi guardada. Verifique a sua ligação e tente novamente.",
     "coursePlanSavedCanDoListNotSaved": "O plano do curso foi guardado, mas a sua lista {canDo} não foi. Verifique a sua ligação e tente novamente.",

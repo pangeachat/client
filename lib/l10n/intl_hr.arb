@@ -10444,6 +10444,8 @@
     "allGoalsCompletedHintTouch": "Svi ciljevi ispunjeni. Dodirnite ovdje kada završite s čavrljanjem.",
     "allQuestionsAnsweredHint": "Sva pitanja odgovorena. Kliknite ovdje kada završite s čavrljanjem.",
     "allQuestionsAnsweredHintTouch": "Sva pitanja odgovorena. Dodirnite ovdje kada završite s čavrljanjem.",
+    "protectedRefusedMediaOutside": "Slike i videozapisi izvan ovog tečaja su isključeni.",
+    "protectedRefusedMedia": "Slike i videozapisi su isključeni.",
     "coursePlanNotChanged": "Plan tečaja nije promijenjen. Provjerite vezu i pokušajte ponovno.",
     "courseCanDoListNotSaved": "Vaš je tečaj izrađen, ali njegov popis {canDo} nije spremljen. Provjerite vezu i pokušajte ponovno.",
     "coursePlanSavedCanDoListNotSaved": "Plan tečaja je spremljen, ali popis {canDo} nije. Provjerite vezu i pokušajte ponovno.",

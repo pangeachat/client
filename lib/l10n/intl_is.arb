@@ -2605,6 +2605,8 @@
     "allGoalsCompletedHintTouch": "Öllum markmiðum lokið. Bankaðu hér þegar þú ert búinn að spjalla.",
     "allQuestionsAnsweredHint": "Öllum spurningum svarað. Smelltu hér þegar þú ert búinn að spjalla.",
     "allQuestionsAnsweredHintTouch": "Öllum spurningum svarað. Bankaðu hér þegar þú ert búinn að spjalla.",
+    "protectedRefusedMediaOutside": "Myndir og myndbönd utan þessa námskeiðs eru óvirk.",
+    "protectedRefusedMedia": "Myndir og myndbönd eru óvirk.",
     "coursePlanNotChanged": "Námskeiðsáætluninni var ekki breytt. Athugaðu tenginguna þína og reyndu aftur.",
     "courseCanDoListNotSaved": "Námskeiðið þitt var búið til, en {canDo} listinn var ekki vistaður. Athugaðu tenginguna þína og reyndu aftur.",
     "coursePlanSavedCanDoListNotSaved": "Námsáætlunin var vistuð, en {canDo} listinn hennar ekki. Athugaðu tenginguna þína og reyndu aftur.",

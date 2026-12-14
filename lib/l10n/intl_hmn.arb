@@ -2605,6 +2605,8 @@
     "allGoalsCompletedHintTouch": "Tag nrho cov hom phiaj tiav lawm. Coj qhov no thaum koj tham tiav.",
     "allQuestionsAnsweredHint": "Tag nrho cov lus nug teb tiav lawm. Nyem qhov no thaum koj tham tiav.",
     "allQuestionsAnsweredHintTouch": "Tag nrho cov lus nug teb tiav lawm. Coj qhov no thaum koj tham tiav.",
+    "protectedRefusedMediaOutside": "Cov duab thiab yeeb yaj kiab sab nraud ntawm zaj kawm no raug kaw lawm.",
+    "protectedRefusedMedia": "Cov duab thiab yeeb yaj kiab raug kaw lawm.",
     "coursePlanNotChanged": "Txoj kev npaj kawm tsis tau hloov. Tshawb xyuas koj qhov kev sib txuas thiab sim dua.",
     "courseCanDoListNotSaved": "Koj qhov kev kawm tau tsim lawm, tiam sis nws daim ntawv {canDo} tsis tau raug cawm. Saib koj qhov kev sib txuas thiab sim dua.",
     "coursePlanSavedCanDoListNotSaved": "Txoj kev kawm tau raug cawm, tiam sis nws daim ntawv {canDo} tsis tau. Tshawb xyuas koj qhov kev sib txuas thiab sim dua.",

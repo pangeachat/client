@@ -10117,6 +10117,8 @@
     "allGoalsCompletedHintTouch": "所有目標已完成。聊天結束後請點擊這裡。",
     "allQuestionsAnsweredHint": "所有問題已回答。聊天結束後請點擊這裡。",
     "allQuestionsAnsweredHintTouch": "所有問題已回答。聊天結束後請點擊這裡。",
+    "protectedRefusedMediaOutside": "此課程以外的圖片和影片已關閉。",
+    "protectedRefusedMedia": "圖片和影片已關閉。",
     "coursePlanNotChanged": "課程計畫未變更。請檢查您的連線並再試一次。",
     "courseCanDoListNotSaved": "您的課程已建立，但其{canDo}清單未儲存。請檢查您的連線並再試一次。",
     "coursePlanSavedCanDoListNotSaved": "課程計畫已儲存，但其 {canDo} 清單未儲存。請檢查您的連線並重試。",

@@ -10941,6 +10941,8 @@
     "allGoalsCompletedHintTouch": "Tote le objectivos complite. Tappa hic quando tu ha finite de chatear.",
     "allQuestionsAnsweredHint": "Tote le questiones respondite. Clicca hic quando tu ha finite de chatear.",
     "allQuestionsAnsweredHintTouch": "Tote le questiones respondite. Tappa hic quando tu ha finite de chatear.",
+    "protectedRefusedMediaOutside": "Imagines e videos foras de iste curso es disactivate.",
+    "protectedRefusedMedia": "Imagines e videos es disactivate.",
     "coursePlanNotChanged": "Le plano del curso non esseva cambiate. Verifica tu connexion e reprova.",
     "courseCanDoListNotSaved": "Tu curso esseva create, ma su lista de {canDo} non esseva salvate. Verifica tu connexion e reprova.",
     "coursePlanSavedCanDoListNotSaved": "Le plano de curso esseva salveguardate, ma su lista de {canDo} non lo esseva. Verifica tu connexion e reprova.",

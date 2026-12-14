@@ -2605,6 +2605,8 @@
     "allGoalsCompletedHintTouch": "Zolinga zonse zakwaniritsidwa. Dinani apa mukamaliza kucheza.",
     "allQuestionsAnsweredHint": "Mafunso onse ayankhidwa. Dinani apa mukamaliza kucheza.",
     "allQuestionsAnsweredHintTouch": "Mafunso onse ayankhidwa. Dinani apa mukamaliza kucheza.",
+    "protectedRefusedMediaOutside": "Zithunzi ndi mavidiyo akunja kwa maphunzirowa azimitsidwa.",
+    "protectedRefusedMedia": "Zithunzi ndi mavidiyo azimitsidwa.",
     "coursePlanNotChanged": "Dongosolo la maphunziro silinasinthidwe. Chongani intaneti yanu ndikuyesanso.",
     "courseCanDoListNotSaved": "Maphunziro anu adapangidwa, koma mndandanda wake wa {canDo} sunasungidwe. Chongani intaneti yanu ndikuyesanso.",
     "coursePlanSavedCanDoListNotSaved": "Ndondomeko ya maphunziro yasungidwa, koma mndandanda wake wa {canDo} sunasungidwe. Chongani intaneti yanu ndikuyesanso.",

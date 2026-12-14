@@ -2605,6 +2605,8 @@
     "allGoalsCompletedHintTouch": "Kabeh tujuan wis rampung. Tutul ing kene yen sampeyan wis rampung ngobrol.",
     "allQuestionsAnsweredHint": "Kabeh pitakonan wis dijawab. Klik ing kene yen sampeyan wis rampung ngobrol.",
     "allQuestionsAnsweredHintTouch": "Kabeh pitakonan wis dijawab. Tutul ing kene yen sampeyan wis rampung ngobrol.",
+    "protectedRefusedMediaOutside": "Gambar lan video ing njaba kursus iki dipateni.",
+    "protectedRefusedMedia": "Gambar lan video dipateni.",
     "coursePlanNotChanged": "Rencana kursus ora diganti. Priksa sambunganmu banjur coba maneh.",
     "courseCanDoListNotSaved": "Kursusmu wis digawe, nanging dhaptar {canDo} durung disimpen. Priksa sambunganmu banjur coba maneh.",
     "coursePlanSavedCanDoListNotSaved": "Rencana kursus wis disimpen, nanging daftar {canDo} durung. Priksa sambunganmu banjur coba maneh.",

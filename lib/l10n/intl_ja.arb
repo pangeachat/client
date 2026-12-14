@@ -10774,6 +10774,8 @@
     "allGoalsCompletedHintTouch": "すべての目標を達成しました。チャットが終了したらここをタップしてください。",
     "allQuestionsAnsweredHint": "すべての質問に回答しました。チャットが終了したらここをクリックしてください。",
     "allQuestionsAnsweredHintTouch": "すべての質問に回答しました。チャットが終了したらここをタップしてください。",
+    "protectedRefusedMediaOutside": "このコース外の画像と動画はオフになっています。",
+    "protectedRefusedMedia": "画像と動画はオフになっています。",
     "coursePlanNotChanged": "コースプランは変更されませんでした。接続を確認して、もう一度お試しください。",
     "courseCanDoListNotSaved": "コースは作成されましたが、{canDo}リストは保存されませんでした。接続を確認して、もう一度お試しください。",
     "coursePlanSavedCanDoListNotSaved": "コースプランは保存されましたが、{canDo}リストは保存されませんでした。接続を確認して、もう一度お試しください。",

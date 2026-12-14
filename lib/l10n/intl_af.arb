@@ -2605,6 +2605,8 @@
     "allGoalsCompletedHintTouch": "Alle doelwitte voltooi. Tik hier wanneer jy klaar geklets het.",
     "allQuestionsAnsweredHint": "Alle vrae beantwoord. Klik hier wanneer jy klaar geklets het.",
     "allQuestionsAnsweredHintTouch": "Alle vrae beantwoord. Tik hier wanneer jy klaar geklets het.",
+    "protectedRefusedMediaOutside": "Prente en video's buite hierdie kursus is afgeskakel.",
+    "protectedRefusedMedia": "Prente en video's is afgeskakel.",
     "coursePlanNotChanged": "Die kursusplan is nie verander nie. Kontroleer jou verbinding en probeer weer.",
     "courseCanDoListNotSaved": "Jou kursus is geskep, maar die {canDo}-lys is nie gestoor nie. Gaan jou verbinding na en probeer weer.",
     "coursePlanSavedCanDoListNotSaved": "Die kursusplan is gestoor, maar die {canDo}-lys is nie. Kontroleer jou verbinding en probeer weer.",

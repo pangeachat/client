@@ -10011,6 +10011,8 @@
     "allGoalsCompletedHintTouch": "Alle doelen voltooid. Tik hier als je klaar bent met chatten.",
     "allQuestionsAnsweredHint": "Alle vragen beantwoord. Klik hier als je klaar bent met chatten.",
     "allQuestionsAnsweredHintTouch": "Alle vragen beantwoord. Tik hier als je klaar bent met chatten.",
+    "protectedRefusedMediaOutside": "Afbeeldingen en video's buiten deze cursus zijn uitgeschakeld.",
+    "protectedRefusedMedia": "Afbeeldingen en video's zijn uitgeschakeld.",
     "coursePlanNotChanged": "Het cursusplan is niet gewijzigd. Controleer je verbinding en probeer het opnieuw.",
     "courseCanDoListNotSaved": "Je cursus is aangemaakt, maar de {canDo}-lijst is niet opgeslagen. Controleer je verbinding en probeer het opnieuw.",
     "coursePlanSavedCanDoListNotSaved": "Het cursusplan is opgeslagen, maar de {canDo}-lijst niet. Controleer je verbinding en probeer het opnieuw.",

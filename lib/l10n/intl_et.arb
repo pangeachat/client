@@ -10008,6 +10008,8 @@
     "allGoalsCompletedHintTouch": "Kõik eesmärgid täidetud. Puuduta siia, kui oled vestluse lõpetanud.",
     "allQuestionsAnsweredHint": "Kõikidele küsimustele on vastatud. Klõpsa siia, kui oled vestluse lõpetanud.",
     "allQuestionsAnsweredHintTouch": "Kõikidele küsimustele on vastatud. Puuduta siia, kui oled vestluse lõpetanud.",
+    "protectedRefusedMediaOutside": "Pildid ja videod väljaspool seda kursust on välja lülitatud.",
+    "protectedRefusedMedia": "Pildid ja videod on välja lülitatud.",
     "coursePlanNotChanged": "Kursuse plaani ei muudetud. Kontrolli oma ühendust ja proovi uuesti.",
     "courseCanDoListNotSaved": "Sinu kursus loodi, kuid selle {canDo} loendit ei salvestatud. Kontrolli oma ühendust ja proovi uuesti.",
     "coursePlanSavedCanDoListNotSaved": "Kursuseplaan salvestati, kuid selle {canDo} loendit mitte. Kontrolli oma ühendust ja proovi uuesti.",

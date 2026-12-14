@@ -2605,6 +2605,8 @@
     "allGoalsCompletedHintTouch": "Zonke iinjongo zigqityiwe. Thepha apha xa ugqibile ukuncokola.",
     "allQuestionsAnsweredHint": "Yonke imibuzo iphendulwe. Cofa apha xa ugqibile ukuncokola.",
     "allQuestionsAnsweredHintTouch": "Yonke imibuzo iphendulwe. Thepha apha xa ugqibile ukuncokola.",
+    "protectedRefusedMediaOutside": "Imifanekiso neevidiyo ezingaphandle kwesi sifundo zivaliwe.",
+    "protectedRefusedMedia": "Imifanekiso neevidiyo zivaliwe.",
     "coursePlanNotChanged": "Isicwangciso sekhosi asitshintshanga. Jonga uqhagamshelo lwakho uze uzame kwakhona.",
     "courseCanDoListNotSaved": "Ikhosi yakho yenziwe, kodwa uluhlu lwayo lwe-{canDo} alugcinwanga. Jonga uqhagamshelwano lwakho uze uzame kwakhona.",
     "coursePlanSavedCanDoListNotSaved": "Isicwangciso sekhosi sigciniwe, kodwa uluhlu lwaso lwe-{canDo} alugcinwanga. Jonga uqhagamshelwano lwakho uze uzame kwakhona.",

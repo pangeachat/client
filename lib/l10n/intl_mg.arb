@@ -2605,6 +2605,8 @@
     "allGoalsCompletedHintTouch": "Tanjona rehetra vita. Tsindrio eto rehefa vita ny resaka.",
     "allQuestionsAnsweredHint": "Fanontaniana rehetra voavaly. Tsindrio eto rehefa vita ny resaka.",
     "allQuestionsAnsweredHintTouch": "Fanontaniana rehetra voavaly. Tsindrio eto rehefa vita ny resaka.",
+    "protectedRefusedMediaOutside": "Tsy azo ampiasaina ny sary sy horonan-tsary ivelan'ity fianarana ity.",
+    "protectedRefusedMedia": "Tsy azo ampiasaina ny sary sy horonan-tsary.",
     "coursePlanNotChanged": "Tsy niova ny drafitry ny taranja. Hamarino ny fifandraisanao ary andramo indray.",
     "courseCanDoListNotSaved": "Voaforona ny taranjao, saingy tsy voatahiry ny lisitry ny {canDo} azy. Hamarino ny fifandraisanao ary andramo indray.",
     "coursePlanSavedCanDoListNotSaved": "Voatahiry ny drafitry ny fianarana, saingy tsy voatahiry ny lisitry ny {canDo}. Hamarino ny fifandraisanao ary andramo indray.",

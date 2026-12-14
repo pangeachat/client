@@ -2605,6 +2605,8 @@
     "allGoalsCompletedHintTouch": "Omnia proposita perfecta. Hic tange cum fabulari desieris.",
     "allQuestionsAnsweredHint": "Omnes quaestiones responsae. Hic preme cum fabulari desieris.",
     "allQuestionsAnsweredHintTouch": "Omnes quaestiones responsae. Hic tange cum fabulari desieris.",
+    "protectedRefusedMediaOutside": "Imagines et pelliculae extra hunc cursum prohibentur.",
+    "protectedRefusedMedia": "Imagines et pelliculae prohibentur.",
     "coursePlanNotChanged": "Consilium cursus non mutatum est. Coniunctionem tuam inspice et iterum conare.",
     "courseCanDoListNotSaved": "Cursus tuus creatus est, sed index {canDo} eius non servatus est. Coniunctionem tuam inspice et iterum conare.",
     "coursePlanSavedCanDoListNotSaved": "Consilium studiorum servatum est, sed index {canDo} non est. Coniunctionem tuam inspice et iterum conare.",

@@ -2605,6 +2605,8 @@
     "allGoalsCompletedHintTouch": "Bütün məqsədlər tamamlandı. Sohbeti bitirdikdə buraya toxunun.",
     "allQuestionsAnsweredHint": "Bütün suallar cavablandırıldı. Sohbeti bitirdikdə buraya klikləyin.",
     "allQuestionsAnsweredHintTouch": "Bütün suallar cavablandırıldı. Sohbeti bitirdikdə buraya toxunun.",
+    "protectedRefusedMediaOutside": "Bu kursdan kənar şəkillər və videolar söndürülüb.",
+    "protectedRefusedMedia": "Şəkillər və videolar söndürülüb.",
     "coursePlanNotChanged": "Kurs planı dəyişdirilmədi. Bağlantınızı yoxlayın və yenidən cəhd edin.",
     "courseCanDoListNotSaved": "Kursunuz yaradıldı, lakin {canDo} siyahısı yadda saxlanılmadı. Bağlantınızı yoxlayın və yenidən cəhd edin.",
     "coursePlanSavedCanDoListNotSaved": "Kurs planı yadda saxlanıldı, lakin onun {canDo} siyahısı yadda saxlanılmadı. Bağlantınızı yoxlayın və yenidən cəhd edin.",

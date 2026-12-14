@@ -2605,6 +2605,8 @@
     "allGoalsCompletedHintTouch": "Svi ciljevi ispunjeni. Dodirnite ovdje kada završite s razgovorom.",
     "allQuestionsAnsweredHint": "Sva pitanja odgovorena. Kliknite ovdje kada završite s razgovorom.",
     "allQuestionsAnsweredHintTouch": "Sva pitanja odgovorena. Dodirnite ovdje kada završite s razgovorom.",
+    "protectedRefusedMediaOutside": "Slike i videozapisi izvan ovog kursa su isključeni.",
+    "protectedRefusedMedia": "Slike i videozapisi su isključeni.",
     "coursePlanNotChanged": "Plan kursa nije promijenjen. Provjerite svoju vezu i pokušajte ponovo.",
     "courseCanDoListNotSaved": "Vaš kurs je kreiran, ali njegova lista {canDo} nije sačuvana. Provjerite vezu i pokušajte ponovo.",
     "coursePlanSavedCanDoListNotSaved": "Plan kursa je sačuvan, ali njegova lista {canDo} nije. Provjerite vezu i pokušajte ponovo.",

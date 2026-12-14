@@ -10011,6 +10011,8 @@
     "allGoalsCompletedHintTouch": "Visi mērķi izpildīti. Pieskarieties šeit, kad esat beidzis tērzēšanu.",
     "allQuestionsAnsweredHint": "Visi jautājumi atbildēti. Noklikšķiniet šeit, kad esat beidzis tērzēšanu.",
     "allQuestionsAnsweredHintTouch": "Visi jautājumi atbildēti. Pieskarieties šeit, kad esat beidzis tērzēšanu.",
+    "protectedRefusedMediaOutside": "Attēli un video ārpus šī kursa ir izslēgti.",
+    "protectedRefusedMedia": "Attēli un video ir izslēgti.",
     "coursePlanNotChanged": "Kursa plāns netika mainīts. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
     "courseCanDoListNotSaved": "Jūsu kurss tika izveidots, taču tā {canDo} saraksts netika saglabāts. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
     "coursePlanSavedCanDoListNotSaved": "Kursa plāns tika saglabāts, bet tā {canDo} saraksts netika. Pārbaudiet savienojumu un mēģiniet vēlreiz.",

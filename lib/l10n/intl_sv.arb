@@ -10523,6 +10523,8 @@
     "allGoalsCompletedHintTouch": "Alla mål slutförda. Tryck här när du är klar med chatten.",
     "allQuestionsAnsweredHint": "Alla frågor besvarade. Klicka här när du är klar med chatten.",
     "allQuestionsAnsweredHintTouch": "Alla frågor besvarade. Tryck här när du är klar med chatten.",
+    "protectedRefusedMediaOutside": "Bilder och videor utanför den här kursen är avstängda.",
+    "protectedRefusedMedia": "Bilder och videor är avstängda.",
     "coursePlanNotChanged": "Kursplanen ändrades inte. Kontrollera din anslutning och försök igen.",
     "courseCanDoListNotSaved": "Din kurs skapades, men dess {canDo}-lista sparades inte. Kontrollera din anslutning och försök igen.",
     "coursePlanSavedCanDoListNotSaved": "Kursplanen sparades, men dess {canDo}-lista sparades inte. Kontrollera din anslutning och försök igen.",

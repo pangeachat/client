@@ -2605,6 +2605,8 @@
     "allGoalsCompletedHintTouch": "Sadaya tujuan parantos réngsé. Ketok di dieu upami anjeun parantos réngsé ngobrol.",
     "allQuestionsAnsweredHint": "Sadaya patarosan parantos dijawab. Pencét di dieu upami anjeun parantos réngsé ngobrol.",
     "allQuestionsAnsweredHintTouch": "Sadaya patarosan parantos dijawab. Ketok di dieu upami anjeun parantos réngsé ngobrol.",
+    "protectedRefusedMediaOutside": "Gambar sareng pidéo di luar kursus ieu dipareuman.",
+    "protectedRefusedMedia": "Gambar sareng pidéo dipareuman.",
     "coursePlanNotChanged": "Rencana kursus henteu dirobih. Pariksa sambungan anjeun teras cobian deui.",
     "courseCanDoListNotSaved": "Kursus anjeun parantos didamel, tapi daptar {canDo} na henteu disimpen. Pariksa sambungan anjeun teras cobian deui.",
     "coursePlanSavedCanDoListNotSaved": "Rencana kursus disimpen, tapi daptar {canDo} na henteu. Pariksa sambungan anjeun teras cobian deui.",

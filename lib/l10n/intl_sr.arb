@@ -10954,6 +10954,8 @@
     "allGoalsCompletedHintTouch": "Svi ciljevi ispunjeni. Dodirnite ovde kada završite sa ćaskanjem.",
     "allQuestionsAnsweredHint": "Sva pitanja odgovorena. Kliknite ovde kada završite sa ćaskanjem.",
     "allQuestionsAnsweredHintTouch": "Sva pitanja odgovorena. Dodirnite ovde kada završite sa ćaskanjem.",
+    "protectedRefusedMediaOutside": "Slike i video snimci van ovog kursa su isključeni.",
+    "protectedRefusedMedia": "Slike i video snimci su isključeni.",
     "coursePlanNotChanged": "Plan kursa nije promenjen. Proverite vezu i pokušajte ponovo.",
     "courseCanDoListNotSaved": "Vaš kurs je kreiran, ali njegova {canDo} lista nije sačuvana. Proverite vezu i pokušajte ponovo.",
     "coursePlanSavedCanDoListNotSaved": "Plan kursa je sačuvan, ali njegova {canDo} lista nije. Proverite vezu i pokušajte ponovo.",

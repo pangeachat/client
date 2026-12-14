@@ -2605,6 +2605,8 @@
     "allGoalsCompletedHintTouch": "Semua matlamat selesai. Ketik di sini apabila anda selesai berbual.",
     "allQuestionsAnsweredHint": "Semua soalan dijawab. Klik di sini apabila anda selesai berbual.",
     "allQuestionsAnsweredHintTouch": "Semua soalan dijawab. Ketik di sini apabila anda selesai berbual.",
+    "protectedRefusedMediaOutside": "Imej dan video di luar kursus ini dimatikan.",
+    "protectedRefusedMedia": "Imej dan video dimatikan.",
     "coursePlanNotChanged": "Pelan kursus tidak diubah. Semak sambungan anda dan cuba lagi.",
     "courseCanDoListNotSaved": "Kursus anda telah dibuat, tetapi senarai {canDo} tidak disimpan. Semak sambungan anda dan cuba lagi.",
     "coursePlanSavedCanDoListNotSaved": "Pelan kursus telah disimpan, tetapi senarai {canDo} tidak. Semak sambungan anda dan cuba lagi.",

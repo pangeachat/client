@@ -10983,6 +10983,8 @@
     "allGoalsCompletedHintTouch": "Все цели выполнены. Нажмите здесь, когда закончите чат.",
     "allQuestionsAnsweredHint": "На все вопросы даны ответы. Нажмите здесь, когда закончите чат.",
     "allQuestionsAnsweredHintTouch": "На все вопросы даны ответы. Нажмите здесь, когда закончите чат.",
+    "protectedRefusedMediaOutside": "Изображения и видео вне этого курса отключены.",
+    "protectedRefusedMedia": "Изображения и видео отключены.",
     "coursePlanNotChanged": "План курса не изменен. Проверьте подключение и повторите попытку.",
     "coursePlanSavedCanDoListNotSaved": "План курса сохранен, но список {canDo} — нет. Проверьте подключение и повторите попытку.",
     "courseCanDoListNotSaved": "Ваш курс создан, но список {canDo} не сохранен. Проверьте подключение и повторите попытку.",

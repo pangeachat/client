@@ -2605,6 +2605,8 @@
     "allGoalsCompletedHintTouch": "An kammala dukkan manufofi. Danna nan idan ka gama hira.",
     "allQuestionsAnsweredHint": "An amsa dukkan tambayoyi. Danna nan idan ka gama hira.",
     "allQuestionsAnsweredHintTouch": "An amsa dukkan tambayoyi. Danna nan idan ka gama hira.",
+    "protectedRefusedMediaOutside": "An kashe hotuna da bidiyo a wajen wannan kwas.",
+    "protectedRefusedMedia": "An kashe hotuna da bidiyo.",
     "coursePlanNotChanged": "Ba a canza tsarin darasin ba. Duba haɗinka kuma sake gwadawa.",
     "courseCanDoListNotSaved": "An ƙirƙiri darasin ku, amma ba a adana jerin {canDo} ɗin sa ba. Duba haɗin ku kuma sake gwadawa.",
     "coursePlanSavedCanDoListNotSaved": "An adana shirin karatun, amma ba a adana jerin {canDo} ɗinsa ba. Duba haɗin intanet ɗinka kuma sake gwadawa.",

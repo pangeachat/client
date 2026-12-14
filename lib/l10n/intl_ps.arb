@@ -2605,6 +2605,8 @@
     "allGoalsCompletedHintTouch": "ټول هدفونه بشپړ شول. کله چې خبرې مو خلاصې شي، دلته ټایپ کړئ.",
     "allQuestionsAnsweredHint": "ټولې پوښتنې ځواب شوې. کله چې خبرې مو خلاصې شي، دلته کلیک وکړئ.",
     "allQuestionsAnsweredHintTouch": "ټولې پوښتنې ځواب شوې. کله چې خبرې مو خلاصې شي، دلته ټایپ کړئ.",
+    "protectedRefusedMediaOutside": "د دې کورس څخه بهر عکسونه او ویډیوګانې بندې دي.",
+    "protectedRefusedMedia": "عکسونه او ویډیوګانې بندې دي.",
     "coursePlanNotChanged": "د کورس پلان بدل نه شو. خپله اړیکه وګورئ او بیا هڅه وکړئ.",
     "courseCanDoListNotSaved": "ستاسو کورس جوړ شو، مګر د دې {canDo} لیست خوندي نه شو. خپله اړیکه وګورئ او بیا هڅه وکړئ.",
     "coursePlanSavedCanDoListNotSaved": "د کورس پلان خوندي شو، خو د هغې {canDo} لیست خوندي نه شو. خپله اړیکه وګورئ او بیا هڅه وکړئ.",

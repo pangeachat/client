@@ -7,6 +7,7 @@ import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/bot_activty_role_room_extension.dart';
 import 'package:fluffychat/features/bot/bot_room_extension.dart';
+import 'package:fluffychat/features/protected_courses/room_controls.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_constants.dart';
@@ -95,50 +96,48 @@ class PangeaChatInputRow extends StatelessWidget {
                               icon: const Icon(Icons.add_outlined),
                               onSelected:
                                   controller.onAddPopupMenuButtonSelected,
-                              itemBuilder: (BuildContext context) =>
-                                  <PopupMenuEntry<AddPopupMenuActions>>[
-                                    if (canPoll)
-                                      PopupMenuItem(
-                                        value: AddPopupMenuActions.poll,
-                                        child: ListTile(
-                                          leading: CircleAvatar(
-                                            backgroundColor: theme
-                                                .colorScheme
-                                                .primaryContainer,
-                                            foregroundColor: theme
-                                                .colorScheme
-                                                .onPrimaryContainer,
-                                            child: const Icon(
-                                              Icons.poll_outlined,
-                                            ),
-                                          ),
-                                          title: Text(
-                                            L10n.of(context).startPoll,
-                                          ),
-                                          contentPadding: const EdgeInsets.all(
-                                            0,
+                              itemBuilder: (BuildContext context) {
+                                // Read as the menu opens: a Protected course
+                                // that turned images and videos off hides
+                                // them; the server refuses them anyway.
+                                final media =
+                                    controller.room.mediaRefusal == null;
+                                return <PopupMenuEntry<AddPopupMenuActions>>[
+                                  if (canPoll)
+                                    PopupMenuItem(
+                                      value: AddPopupMenuActions.poll,
+                                      child: ListTile(
+                                        leading: CircleAvatar(
+                                          backgroundColor: theme
+                                              .colorScheme
+                                              .primaryContainer,
+                                          foregroundColor: theme
+                                              .colorScheme
+                                              .onPrimaryContainer,
+                                          child: const Icon(
+                                            Icons.poll_outlined,
                                           ),
                                         ),
+                                        title: Text(L10n.of(context).startPoll),
+                                        contentPadding: const EdgeInsets.all(0),
                                       ),
-                                    if (!isBotDM)
-                                      PopupMenuItem<AddPopupMenuActions>(
-                                        value: AddPopupMenuActions.file,
-                                        child: ListTile(
-                                          leading: const CircleAvatar(
-                                            backgroundColor: Colors.green,
-                                            foregroundColor: Colors.white,
-                                            child: Icon(
-                                              Icons.attachment_outlined,
-                                            ),
-                                          ),
-                                          title: Text(
-                                            L10n.of(context).sendFile,
-                                          ),
-                                          contentPadding: const EdgeInsets.all(
-                                            0,
+                                    ),
+                                  if (!isBotDM)
+                                    PopupMenuItem<AddPopupMenuActions>(
+                                      value: AddPopupMenuActions.file,
+                                      child: ListTile(
+                                        leading: const CircleAvatar(
+                                          backgroundColor: Colors.green,
+                                          foregroundColor: Colors.white,
+                                          child: Icon(
+                                            Icons.attachment_outlined,
                                           ),
                                         ),
+                                        title: Text(L10n.of(context).sendFile),
+                                        contentPadding: const EdgeInsets.all(0),
                                       ),
+                                    ),
+                                  if (media)
                                     PopupMenuItem<AddPopupMenuActions>(
                                       value: AddPopupMenuActions.image,
                                       child: ListTile(
@@ -151,65 +150,65 @@ class PangeaChatInputRow extends StatelessWidget {
                                         contentPadding: const EdgeInsets.all(0),
                                       ),
                                     ),
+                                  if (media && PlatformInfos.isMobile)
+                                    PopupMenuItem<AddPopupMenuActions>(
+                                      value: AddPopupMenuActions.photoCamera,
+                                      child: ListTile(
+                                        leading: const CircleAvatar(
+                                          backgroundColor: Colors.purple,
+                                          foregroundColor: Colors.white,
+                                          child: Icon(
+                                            Icons.camera_alt_outlined,
+                                          ),
+                                        ),
+                                        title: Text(
+                                          L10n.of(context).openCamera,
+                                        ),
+                                        contentPadding: const EdgeInsets.all(0),
+                                      ),
+                                    ),
+                                  if (media && !isBotDM)
                                     if (PlatformInfos.isMobile)
                                       PopupMenuItem<AddPopupMenuActions>(
-                                        value: AddPopupMenuActions.photoCamera,
+                                        value: AddPopupMenuActions.videoCamera,
                                         child: ListTile(
                                           leading: const CircleAvatar(
-                                            backgroundColor: Colors.purple,
+                                            backgroundColor: Colors.red,
                                             foregroundColor: Colors.white,
                                             child: Icon(
-                                              Icons.camera_alt_outlined,
+                                              Icons.videocam_outlined,
                                             ),
                                           ),
                                           title: Text(
-                                            L10n.of(context).openCamera,
+                                            L10n.of(context).openVideoCamera,
                                           ),
                                           contentPadding: const EdgeInsets.all(
                                             0,
                                           ),
                                         ),
                                       ),
-                                    if (!isBotDM)
-                                      if (PlatformInfos.isMobile)
-                                        PopupMenuItem<AddPopupMenuActions>(
-                                          value:
-                                              AddPopupMenuActions.videoCamera,
-                                          child: ListTile(
-                                            leading: const CircleAvatar(
-                                              backgroundColor: Colors.red,
-                                              foregroundColor: Colors.white,
-                                              child: Icon(
-                                                Icons.videocam_outlined,
-                                              ),
+                                  if (!isBotDM)
+                                    if (PlatformInfos.isMobile)
+                                      PopupMenuItem<AddPopupMenuActions>(
+                                        value: AddPopupMenuActions.location,
+                                        child: ListTile(
+                                          leading: const CircleAvatar(
+                                            backgroundColor: Colors.brown,
+                                            foregroundColor: Colors.white,
+                                            child: Icon(
+                                              Icons.gps_fixed_outlined,
                                             ),
-                                            title: Text(
-                                              L10n.of(context).openVideoCamera,
-                                            ),
-                                            contentPadding:
-                                                const EdgeInsets.all(0),
+                                          ),
+                                          title: Text(
+                                            L10n.of(context).shareLocation,
+                                          ),
+                                          contentPadding: const EdgeInsets.all(
+                                            0,
                                           ),
                                         ),
-                                    if (!isBotDM)
-                                      if (PlatformInfos.isMobile)
-                                        PopupMenuItem<AddPopupMenuActions>(
-                                          value: AddPopupMenuActions.location,
-                                          child: ListTile(
-                                            leading: const CircleAvatar(
-                                              backgroundColor: Colors.brown,
-                                              foregroundColor: Colors.white,
-                                              child: Icon(
-                                                Icons.gps_fixed_outlined,
-                                              ),
-                                            ),
-                                            title: Text(
-                                              L10n.of(context).shareLocation,
-                                            ),
-                                            contentPadding:
-                                                const EdgeInsets.all(0),
-                                          ),
-                                        ),
-                                  ],
+                                      ),
+                                ];
+                              },
                             ),
                           );
                         },
