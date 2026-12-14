@@ -9,7 +9,6 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:universal_html/html.dart' as html;
 
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
-import 'package:fluffychat/pangea/common/utils/incomplete_store_repair.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'cipher.dart';
 
@@ -19,22 +18,18 @@ import 'sqlcipher_stub.dart'
 /// Opens the Matrix SDK database, retrying once if the first attempt fails.
 ///
 /// [constructDatabase] exists only so a test can fail the first attempt; it
-/// defaults to the real [_constructDatabase]. [repairStore] exists only so a
-/// test can fail the repair; it defaults to [repairIncompleteStore].
+/// defaults to the real [_constructDatabase].
 Future<DatabaseApi> flutterMatrixSdkDatabaseBuilder(
   String clientName, {
   @visibleForTesting
   Future<MatrixSdkDatabase> Function(String clientName)? constructDatabase,
-  @visibleForTesting
-  Future<bool> Function(DatabaseApi database, String clientName)? repairStore,
 }) async {
   final construct = constructDatabase ?? _constructDatabase;
-  final repair = repairStore ?? repairIncompleteStore;
   MatrixSdkDatabase? database;
   try {
     database = await construct(clientName);
     await database.open();
-    return await _repairIfIncomplete(database, clientName, repair);
+    return database;
   } catch (e, s) {
     ErrorHandler.logError(e: e, s: s, data: {"clientID": clientName});
     Logs().wtf('Unable to construct database!', e, s);
@@ -75,6 +70,7 @@ Future<DatabaseApi> flutterMatrixSdkDatabaseBuilder(
     try {
       database = await construct(clientName);
       await database.open();
+      return database;
     } catch (retryError, retryStack) {
       ErrorHandler.logError(
         e: retryError,
@@ -83,24 +79,7 @@ Future<DatabaseApi> flutterMatrixSdkDatabaseBuilder(
       );
       rethrow;
     }
-    return await _repairIfIncomplete(database, clientName, repair);
   }
-}
-
-/// Runs [repairIncompleteStore] on a database that opened. Kept apart from
-/// the open's error handling above: a failed repair must not delete the
-/// database. It is reported, and the client starts from the store as it is.
-Future<DatabaseApi> _repairIfIncomplete(
-  MatrixSdkDatabase database,
-  String clientName,
-  Future<bool> Function(DatabaseApi database, String clientName) repair,
-) async {
-  try {
-    await repair(database, clientName);
-  } catch (e, s) {
-    ErrorHandler.logError(e: e, s: s, data: {"clientID": clientName});
-  }
-  return database;
 }
 
 /// A database-open failure with the cipher key removed from its text.

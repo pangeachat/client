@@ -22,6 +22,7 @@ import 'package:fluffychat/features/user/pangea_push_rules_extension.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/p_vguard.dart';
+import 'package:fluffychat/pangea/extensions/local_store_check_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_provider.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_session_holder.dart';
@@ -60,9 +61,19 @@ class PangeaController {
     _initAnalytics();
     subscriptionController.initialize(userID);
     matrixState.client.setPangeaPushRules();
+    _reloadIfLocalStoreIncomplete();
     TtsController.setAvailableLanguages();
     ObservedKeyboardStore.initialize();
     KeyboardPromptDismissalStore.initialize();
+  }
+
+  /// See [LocalStoreCheckExtension.reloadIfLocalStoreIncomplete] (#10070).
+  Future<void> _reloadIfLocalStoreIncomplete() async {
+    try {
+      await matrixState.client.reloadIfLocalStoreIncomplete();
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: {});
+    }
   }
 
   Future<void> _onLogin(BuildContext context, String? userID) async {
