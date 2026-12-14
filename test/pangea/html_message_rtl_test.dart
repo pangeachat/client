@@ -110,12 +110,14 @@ void main() {
     List<(String, String?)> parts,
     String langCode, {
     required bool withTokens,
+    String? html,
   }) async {
     final body = bodyOf(parts);
     final event = PangeaMessageEvent(
       event: Event(
         type: EventTypes.Message,
-        eventId: '\$rtl-$langCode-$withTokens:fakeServer.notExisting',
+        eventId:
+            '\$rtl-$langCode-$withTokens-${(html ?? body).hashCode}:fakeServer.notExisting',
         senderId: '@bot:fakeServer.notExisting',
         originServerTs: DateTime.now(),
         content: {
@@ -144,7 +146,7 @@ void main() {
               child: SizedBox(
                 width: _width,
                 child: HtmlMessage(
-                  html: body,
+                  html: html ?? body,
                   room: room,
                   fontSize: 16,
                   linkStyle: const TextStyle(),
@@ -266,6 +268,73 @@ void main() {
       }
     });
   }
+
+  testWidgets('a full stop before a line break stays on its line', (
+    tester,
+  ) async {
+    const parts = [
+      ('الف', 'NOUN'),
+      (' ', null),
+      ('باء', 'NOUN'),
+      ('.', 'PUNCT'),
+      ('\n\n', null),
+      ('جيم', 'NOUN'),
+      (' ', null),
+      ('دال', 'NOUN'),
+      ('.', 'PUNCT'),
+    ];
+    await pump(tester, parts, 'ar', withTokens: true);
+    final boxes = tokenRects(tester);
+    // الف باء . | جيم دال .
+    expect(boxes[2].top, closeTo(boxes[1].top, 0.5));
+    expect(boxes[2].right, lessThanOrEqualTo(boxes[1].left + 0.5));
+    expect(boxes[3].top, greaterThan(boxes[2].bottom));
+    expect(boxes[3].right, closeTo(boxes[0].right, 1));
+  });
+
+  for (final (tag, open, close) in [
+    ('list', '<ul><li>', '</li></ul>'),
+    ('blockquote', '<blockquote>', '</blockquote>'),
+  ]) {
+    testWidgets('words in a right-to-left $tag read right-to-left', (
+      tester,
+    ) async {
+      const parts = [('اب', 'NOUN'), (' ', null), ('جد', 'NOUN')];
+      await pump(
+        tester,
+        parts,
+        'ar',
+        withTokens: true,
+        html: '$openاب جد$close',
+      );
+      final boxes = tokenRects(tester);
+      expect(boxes, hasLength(2));
+      expect(boxes[0].top, closeTo(boxes[1].top, 0.5));
+      expect(boxes[0].left, greaterThan(boxes[1].right - 0.5));
+    });
+  }
+
+  testWidgets('a line break between paragraphs adds no blank line', (
+    tester,
+  ) async {
+    const parts = [
+      ('الف', 'NOUN'),
+      (' ', null),
+      ('باء', 'NOUN'),
+      ('جيم', 'NOUN'),
+      (' ', null),
+      ('دال', 'NOUN'),
+    ];
+    Future<double> secondParagraphTop(String html) async {
+      await pump(tester, parts, 'ar', withTokens: true, html: html);
+      return tokenRects(tester)[2].top;
+    }
+
+    expect(
+      await secondParagraphTop('<p>الف باء</p>\n<p>جيم دال</p>'),
+      closeTo(await secondParagraphTop('<p>الف باء</p><p>جيم دال</p>'), 0.5),
+    );
+  });
 
   testWidgets('a left-to-right message stays left-to-right', (tester) async {
     await pump(

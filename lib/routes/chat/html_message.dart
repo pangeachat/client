@@ -343,17 +343,18 @@ class HtmlMessage extends StatelessWidget {
     int depth,
     TextStyle spaceStyle,
   ) {
-    final spans = _renderWithLineBreaks(
-      node.nodes,
-      context,
-      style,
-      depth: depth,
-    );
-    if (pangeaMessageEvent?.textDirection != TextDirection.rtl ||
-        !spans.any(_containsWidget)) {
+    if (!_flowsRightToLeft(node)) {
       return RichText(
         textScaler: TextScaler.noScaling,
-        text: TextSpan(style: style, children: spans),
+        text: TextSpan(
+          style: style,
+          children: _renderWithLineBreaks(
+            node.nodes,
+            context,
+            style,
+            depth: depth,
+          ),
+        ),
       );
     }
 
@@ -373,34 +374,61 @@ class HtmlMessage extends StatelessWidget {
         .whereType<dom.Element>()
         .where((e) => e.localName != 'nontoken')
         .toList();
+    void lineBreaks(String text) {
+      endWord();
+      for (var i = 0; i < '\n'.allMatches(text).length; i++) {
+        lines.add([]);
+      }
+    }
+
+    // Whether a block's line breaks were just added, so the line break that
+    // separates blocks in the HTML source adds no blank line of its own.
+    var afterBlock = false;
     for (final child in node.nodes) {
       final text = child.text ?? '';
       if (text.trim().isEmpty && text.contains('\n')) {
         // Line breaks between sentences of a plain-text message.
-        endWord();
-        for (var i = 0; i < '\n'.allMatches(text).length; i++) {
-          lines.add([]);
-        }
+        if (!afterBlock) lineBreaks(text);
         continue;
       }
+      afterBlock = false;
       final span = _renderHtml(child, context, style, depth: depth + 1);
       if (span.toPlainText().isNotEmpty || _containsWidget(span)) {
-        final piece = span is WidgetSpan
-            ? span.child
-            : RichText(
-                textScaler: TextScaler.noScaling,
-                text: TextSpan(style: style, children: [span]),
-              );
         if (text.trim().isEmpty) {
           endWord();
           continue;
         }
+        // A word carries the line break after it ([_addTokenTags]); here
+        // the break starts a new line rather than making the word two lines
+        // tall.
+        final tokenSpan =
+            span is TextSpan &&
+                child is dom.Element &&
+                child.localName == 'token'
+            ? span.children?.whereType<WidgetSpan>().singleOrNull
+            : null;
+        final piece = span is WidgetSpan
+            ? span.child
+            : tokenSpan != null
+            ? tokenSpan.child
+            : RichText(
+                textScaler: TextScaler.noScaling,
+                text: TextSpan(style: style, children: [span]),
+              );
         if (text != text.trimLeft()) endWord();
         word.add(piece);
-        if (text != text.trimRight()) endWord();
+        final trailing = text.substring(text.trimRight().length);
+        if (tokenSpan != null && trailing.contains('\n')) {
+          lineBreaks(trailing);
+        } else if (trailing.isNotEmpty) {
+          endWord();
+        }
       }
       final breaks = _lineBreaksAfter(child, onlyElements);
-      if (breaks > 0) endWord();
+      if (breaks > 0) {
+        endWord();
+        afterBlock = true;
+      }
       for (var i = 0; i < breaks; i++) {
         lines.add([]);
       }
@@ -447,6 +475,12 @@ class HtmlMessage extends StatelessWidget {
       ],
     );
   }
+
+  /// Whether [node] is laid out by [_flow]'s right-to-left [Wrap]: a
+  /// right-to-left message's element holding words, which render as widgets.
+  bool _flowsRightToLeft(dom.Element node) =>
+      pangeaMessageEvent?.textDirection == TextDirection.rtl &&
+      node.querySelector('token, nontoken') != null;
 
   /// How many line breaks [_renderWithLineBreaks] puts after [node].
   static int _lineBreaksAfter(dom.Node node, List<dom.Element> onlyElements) {
@@ -828,6 +862,86 @@ class HtmlMessage extends StatelessWidget {
             ? false
             : node.children.first.attributes['checked'] == 'true';
 
+        // #Pangea
+        final markers = <InlineSpan>[
+          if (!isCheckbox) ...[
+            if (node.parent?.localName == 'ul')
+              // #Pangea
+              // const TextSpan(text: '• '),
+              TextSpan(text: '• ', style: existingStyle),
+            // Pangea#
+            if (node.parent?.localName == 'ol')
+              TextSpan(
+                // #Pangea
+                // text:
+                //     '${(node.parent?.nodes.whereType<dom.Element>().toList().indexOf(node) ?? 0) + (int.tryParse(node.parent?.attributes['start'] ?? '1') ?? 1)}. ',
+                text:
+                    '${(node.parent?.nodes.whereType<dom.Element>().where((e) => e.localName != 'nontoken').toList().indexOf(node) ?? 0) + (int.tryParse(node.parent?.attributes['start'] ?? '1') ?? 1)}. ',
+                style: existingStyle,
+                // Pangea#
+              ),
+          ],
+          if (node.className == 'task-list-item')
+            WidgetSpan(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                child: SizedBox.square(
+                  dimension: fontSize + 2,
+                  child: CupertinoCheckbox(
+                    checkColor: textColor,
+                    side: BorderSide(color: textColor),
+                    activeColor: textColor.withAlpha(64),
+                    value: staticallyChecked || checkedByReaction != null,
+                    onChanged:
+                        eventId == null ||
+                            checkboxIndex == null ||
+                            staticallyChecked ||
+                            !room.canSendDefaultMessages ||
+                            (checkedByReaction != null &&
+                                checkedByReaction.senderId !=
+                                    room.client.userID)
+                        ? null
+                        : (_) => showFutureLoadingDialog(
+                            context: context,
+                            future: () => checkedByReaction != null
+                                ? room.redactEvent(checkedByReaction.eventId)
+                                : room.checkCheckbox(eventId, checkboxIndex),
+                          ),
+                  ),
+                ),
+              ),
+            ),
+        ];
+        if (_flowsRightToLeft(node)) {
+          return WidgetSpan(
+            child: Padding(
+              padding: EdgeInsetsDirectional.only(start: fontSize),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text.rich(
+                    textScaler: TextScaler.noScaling,
+                    TextSpan(
+                      children: markers,
+                      style: TextStyle(fontSize: fontSize, color: textColor),
+                    ),
+                  ),
+                  Flexible(
+                    child: _flow(
+                      node,
+                      context,
+                      textStyle,
+                      depth,
+                      existingStyle,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+        // Pangea#
         return WidgetSpan(
           child: Padding(
             padding: EdgeInsets.only(left: fontSize),
@@ -835,59 +949,9 @@ class HtmlMessage extends StatelessWidget {
               textScaler: TextScaler.noScaling,
               TextSpan(
                 children: [
-                  if (!isCheckbox) ...[
-                    if (node.parent?.localName == 'ul')
-                      // #Pangea
-                      // const TextSpan(text: '• '),
-                      TextSpan(text: '• ', style: existingStyle),
-                    // Pangea#
-                    if (node.parent?.localName == 'ol')
-                      TextSpan(
-                        // #Pangea
-                        // text:
-                        //     '${(node.parent?.nodes.whereType<dom.Element>().toList().indexOf(node) ?? 0) + (int.tryParse(node.parent?.attributes['start'] ?? '1') ?? 1)}. ',
-                        text:
-                            '${(node.parent?.nodes.whereType<dom.Element>().where((e) => e.localName != 'nontoken').toList().indexOf(node) ?? 0) + (int.tryParse(node.parent?.attributes['start'] ?? '1') ?? 1)}. ',
-                        style: existingStyle,
-                        // Pangea#
-                      ),
-                  ],
-                  if (node.className == 'task-list-item')
-                    WidgetSpan(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                        child: SizedBox.square(
-                          dimension: fontSize + 2,
-                          child: CupertinoCheckbox(
-                            checkColor: textColor,
-                            side: BorderSide(color: textColor),
-                            activeColor: textColor.withAlpha(64),
-                            value:
-                                staticallyChecked || checkedByReaction != null,
-                            onChanged:
-                                eventId == null ||
-                                    checkboxIndex == null ||
-                                    staticallyChecked ||
-                                    !room.canSendDefaultMessages ||
-                                    (checkedByReaction != null &&
-                                        checkedByReaction.senderId !=
-                                            room.client.userID)
-                                ? null
-                                : (_) => showFutureLoadingDialog(
-                                    context: context,
-                                    future: () => checkedByReaction != null
-                                        ? room.redactEvent(
-                                            checkedByReaction.eventId,
-                                          )
-                                        : room.checkCheckbox(
-                                            eventId,
-                                            checkboxIndex,
-                                          ),
-                                  ),
-                          ),
-                        ),
-                      ),
-                    ),
+                  // #Pangea
+                  ...markers,
+                  // Pangea#
                   // #Pangea
                   // ..._renderWithLineBreaks(node.nodes, context, depth: depth),
                   ..._renderWithLineBreaks(
@@ -906,28 +970,44 @@ class HtmlMessage extends StatelessWidget {
       case 'blockquote':
         return WidgetSpan(
           child: Container(
-            padding: const EdgeInsets.only(left: 8.0),
+            // #Pangea
+            // padding: const EdgeInsets.only(left: 8.0),
+            padding: const EdgeInsetsDirectional.only(start: 8.0),
+            // Pangea#
             decoration: BoxDecoration(
-              border: Border(left: BorderSide(color: textColor, width: 5)),
-            ),
-            child: Text.rich(
-              textScaler: TextScaler.noScaling,
-              TextSpan(
-                children: _renderWithLineBreaks(
-                  node.nodes,
-                  context,
-                  // #Pangea
-                  textStyle.copyWith(fontStyle: FontStyle.italic),
-                  // Pangea#
-                  depth: depth,
-                ),
+              // #Pangea
+              // border: Border(left: BorderSide(color: textColor, width: 5)),
+              border: BorderDirectional(
+                start: BorderSide(color: textColor, width: 5),
               ),
-              style: TextStyle(
-                fontStyle: FontStyle.italic,
-                fontSize: fontSize,
-                color: textColor,
-              ),
+              // Pangea#
             ),
+            child: _flowsRightToLeft(node)
+                ? _flow(
+                    node,
+                    context,
+                    textStyle.copyWith(fontStyle: FontStyle.italic),
+                    depth,
+                    existingStyle,
+                  )
+                : Text.rich(
+                    textScaler: TextScaler.noScaling,
+                    TextSpan(
+                      children: _renderWithLineBreaks(
+                        node.nodes,
+                        context,
+                        // #Pangea
+                        textStyle.copyWith(fontStyle: FontStyle.italic),
+                        // Pangea#
+                        depth: depth,
+                      ),
+                    ),
+                    style: TextStyle(
+                      fontStyle: FontStyle.italic,
+                      fontSize: fontSize,
+                      color: textColor,
+                    ),
+                  ),
           ),
         );
       case 'code':
@@ -989,50 +1069,94 @@ class HtmlMessage extends StatelessWidget {
               onTap: () => setState(() {
                 obscure = !obscure;
               }),
-              child: Text.rich(
-                textScaler: TextScaler.noScaling,
-                TextSpan(
-                  children: [
-                    WidgetSpan(
-                      child: Icon(
-                        obscure ? Icons.arrow_right : Icons.arrow_drop_down,
-                        size: fontSize * 1.2,
-                        color: textColor,
-                      ),
-                    ),
-                    if (obscure)
-                      ...node.nodes
-                          .where(
-                            (node) =>
-                                node is dom.Element &&
-                                node.localName == 'summary',
-                          )
-                          .map(
-                            // #Pangea
-                            // (node) => _renderHtml(node, context, depth: depth),
-                            (node) => _renderHtml(
-                              node,
+              // #Pangea
+              child: _flowsRightToLeft(node)
+                  ? Row(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                          obscure ? Icons.arrow_left : Icons.arrow_drop_down,
+                          size: fontSize * 1.2,
+                          color: textColor,
+                        ),
+                        Flexible(
+                          child: obscure
+                              ? _flow(
+                                  node.children.firstWhere(
+                                    (child) => child.localName == 'summary',
+                                    orElse: () => dom.Element.tag('summary'),
+                                  ),
+                                  context,
+                                  textStyle.merge(
+                                    TextStyle(
+                                      fontSize: fontSize,
+                                      color: textColor,
+                                    ),
+                                  ),
+                                  depth,
+                                  existingStyle,
+                                )
+                              : _flow(
+                                  node,
+                                  context,
+                                  textStyle,
+                                  depth,
+                                  existingStyle,
+                                ),
+                        ),
+                      ],
+                    )
+                  // Pangea#
+                  : Text.rich(
+                      textScaler: TextScaler.noScaling,
+                      TextSpan(
+                        children: [
+                          WidgetSpan(
+                            child: Icon(
+                              obscure
+                                  ? Icons.arrow_right
+                                  : Icons.arrow_drop_down,
+                              size: fontSize * 1.2,
+                              color: textColor,
+                            ),
+                          ),
+                          if (obscure)
+                            ...node.nodes
+                                .where(
+                                  (node) =>
+                                      node is dom.Element &&
+                                      node.localName == 'summary',
+                                )
+                                .map(
+                                  // #Pangea
+                                  // (node) => _renderHtml(node, context, depth: depth),
+                                  (node) => _renderHtml(
+                                    node,
+                                    context,
+                                    textStyle.merge(
+                                      TextStyle(
+                                        fontSize: fontSize,
+                                        color: textColor,
+                                      ),
+                                    ),
+                                    depth: depth,
+                                  ),
+                                  // Pangea#
+                                )
+                          else
+                            ..._renderWithLineBreaks(
+                              node.nodes,
                               context,
-                              textStyle.merge(
-                                TextStyle(fontSize: fontSize, color: textColor),
-                              ),
+                              // #Pangea
+                              textStyle,
+                              // Pangea#
                               depth: depth,
                             ),
-                            // Pangea#
-                          )
-                    else
-                      ..._renderWithLineBreaks(
-                        node.nodes,
-                        context,
-                        // #Pangea
-                        textStyle,
-                        // Pangea#
-                        depth: depth,
+                        ],
                       ),
-                  ],
-                ),
-                style: TextStyle(fontSize: fontSize, color: textColor),
-              ),
+                      style: TextStyle(fontSize: fontSize, color: textColor),
+                    ),
             ),
           ),
         );
@@ -1048,26 +1172,38 @@ class HtmlMessage extends StatelessWidget {
               onTap: () => setState(() {
                 obscure = !obscure;
               }),
-              child: Text.rich(
-                textScaler: TextScaler.noScaling,
-                TextSpan(
-                  children: _renderWithLineBreaks(
-                    node.nodes,
-                    context,
-                    // #Pangea
-                    textStyle.copyWith(
-                      backgroundColor: obscure ? textColor : null,
+              // #Pangea
+              child: _flowsRightToLeft(node)
+                  ? _flow(
+                      node,
+                      context,
+                      textStyle.copyWith(
+                        backgroundColor: obscure ? textColor : null,
+                      ),
+                      depth,
+                      existingStyle,
+                    )
+                  // Pangea#
+                  : Text.rich(
+                      textScaler: TextScaler.noScaling,
+                      TextSpan(
+                        children: _renderWithLineBreaks(
+                          node.nodes,
+                          context,
+                          // #Pangea
+                          textStyle.copyWith(
+                            backgroundColor: obscure ? textColor : null,
+                          ),
+                          // Pangea#
+                          depth: depth,
+                        ),
+                      ),
+                      style: TextStyle(
+                        fontSize: fontSize,
+                        color: textColor,
+                        backgroundColor: obscure ? textColor : null,
+                      ),
                     ),
-                    // Pangea#
-                    depth: depth,
-                  ),
-                ),
-                style: TextStyle(
-                  fontSize: fontSize,
-                  color: textColor,
-                  backgroundColor: obscure ? textColor : null,
-                ),
-              ),
             ),
           ),
         );
