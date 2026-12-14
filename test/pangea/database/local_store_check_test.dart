@@ -109,7 +109,56 @@ void main() {
       expect(await reloaded, isTrue);
       expect(cacheClears, 1);
       expect(event.throwable, isA<IncompleteLocalStoreException>());
-      expect(requests, ['joined_rooms', 'profile']);
+      expect(requests, ['joined_rooms', 'profile', 'joined_rooms', 'profile']);
+    },
+  );
+
+  test('settings saved while the check runs are not a gap', () async {
+    hasCourse();
+    var first = true;
+    api.api['GET']![profilePath] = (_) {
+      requests.add('profile');
+      if (first) {
+        first = false;
+        // A first save of the settings: the next sync stores it.
+        Timer(const Duration(milliseconds: 5), () async {
+          await hasStoredProfile();
+          client.onSync.add(SyncUpdate(nextBatch: 'next'));
+        });
+      }
+      return {'user_settings': {}};
+    };
+
+    await sentry.expectNoReport(() async {
+      expect(await client.reloadIfLocalStoreIncomplete(), isFalse);
+    });
+    expect(cacheClears, 0);
+  });
+
+  test(
+    'a failed request reloads nothing, and a later call tries again',
+    () async {
+      hasCourse();
+      await hasStoredProfile();
+      api.api['GET']![joinedRoomsPath] = (_) {
+        requests.add('joined_rooms');
+        return {'errcode': 'M_UNKNOWN', 'error': 'server error'};
+      };
+
+      await expectLater(
+        client.reloadIfLocalStoreIncomplete(),
+        throwsA(isA<MatrixException>()),
+      );
+      expect(cacheClears, 0);
+
+      api.api['GET']![joinedRoomsPath] = (_) {
+        requests.add('joined_rooms');
+        return {
+          'joined_rooms': [course],
+        };
+      };
+      expect(await client.reloadIfLocalStoreIncomplete(), isFalse);
+      expect(requests, ['joined_rooms', 'joined_rooms']);
     },
   );
 

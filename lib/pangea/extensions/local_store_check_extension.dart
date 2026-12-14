@@ -24,7 +24,7 @@ class IncompleteLocalStoreException implements Exception {
   @override
   String toString() =>
       "This device's copy of the account lacked joined rooms or saved "
-      'settings the server has; loaded the account again from the server';
+      'settings the server has; loading the account again from the server';
 }
 
 /// Per client, the accounts already checked this session. Start-up code can
@@ -33,8 +33,8 @@ class IncompleteLocalStoreException implements Exception {
 final Expando<Set<String>> _checked = Expando();
 
 extension LocalStoreCheckExtension on Client {
-  /// How long the check waits for a sync to bring a room the server lists
-  /// but this copy lacks, before counting it as missing.
+  /// How long the check waits for a sync to bring a room or the settings
+  /// the server has but this copy lacks, before counting them as missing.
   @visibleForTesting
   static Duration syncWait = const Duration(seconds: 10);
 
@@ -47,25 +47,42 @@ extension LocalStoreCheckExtension on Client {
   /// copy, which later syncs can restore while rooms are still missing.
   /// The settings are compared with the stored copy, not with
   /// [accountData], which code reading the server may have filled in.
+  ///
+  /// The reload empties the room list until its full sync is stored, so an
+  /// open chat shows as unavailable for that time. That is the price of a
+  /// copy that would otherwise stay incomplete for good.
+  ///
+  /// A failed request leaves the account unchecked, so a later call tries
+  /// again.
   Future<bool> reloadIfLocalStoreIncomplete() async {
     final startUserId = userID;
     if (startUserId == null) return false;
-    if (!(_checked[this] ??= {}).add(startUserId)) return false;
+    final checked = _checked[this] ??= {};
+    if (!checked.add(startUserId)) return false;
+    try {
+      return await _reloadIfIncomplete(startUserId);
+    } catch (_) {
+      checked.remove(startUserId);
+      rethrow;
+    }
+  }
 
+  Future<bool> _reloadIfIncomplete(String userId) async {
     await firstSyncReceived;
-    final userId = userID;
-    if (userId != startUserId || prevBatch == null) return false;
+    if (userID != userId || prevBatch == null) return false;
 
     var missingRooms = await _joinedRoomsMissingHere();
-    if (missingRooms.isNotEmpty) {
-      // A room joined while the request was out arrives in the next sync.
+    var missingSettings = await _settingsMissingHere(userId);
+    if (missingRooms.isNotEmpty || missingSettings) {
+      // A room joined, or settings saved, while the requests were out
+      // arrive in the next sync.
       await onSync.stream.first.timeout(
         syncWait,
         onTimeout: () => SyncUpdate(nextBatch: ''),
       );
       missingRooms = await _joinedRoomsMissingHere();
+      missingSettings = await _settingsMissingHere(userId);
     }
-    final missingSettings = await _settingsMissingHere(startUserId);
 
     if (missingRooms.isEmpty && !missingSettings) return false;
     if (userID != userId) return false;

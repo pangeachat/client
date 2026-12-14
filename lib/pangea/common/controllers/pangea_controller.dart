@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get_storage/get_storage.dart';
@@ -68,7 +69,11 @@ class PangeaController {
   }
 
   /// See [LocalStoreCheckExtension.reloadIfLocalStoreIncomplete] (#10070).
+  ///
+  /// Web only: there every tab shares one copy of the account, which is how
+  /// it loses parts. Elsewhere the reload would only cost a full sync.
   Future<void> _reloadIfLocalStoreIncomplete() async {
+    if (!kIsWeb) return;
     try {
       await matrixState.client.reloadIfLocalStoreIncomplete();
     } catch (e, s) {
