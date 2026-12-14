@@ -11,16 +11,16 @@ How a learner's progress through a course's Can-Dos is counted and shown. Org do
 
 1. Each Can-Do in a course shows the learner's progress toward the course's XP threshold as a percent.
 2. Playing its activities and practising its words earn XP. At 100% the Can-Do is complete in that course.
-3. Every 2,500 XP on a Can-Do also earns a star on the learner's profile, which is never lost.
+3. Every 2,000 XP on a Can-Do also earns a star on the learner's profile, which is never lost.
 4. The app points the learner to their next Can-Do.
 
 ## Stars and goal diamonds
 
-- A **star** belongs to the learner's profile, not to a course: one for every 2,500 XP on a Can-Do, about three call activities or five typed ones, with no cap. No instructor's threshold touches a star, and a star is never lost.
-- The 2,500 is one value we expect to tune. No star count means mastery, because nobody knows what mastery is in XP. A Can-Do's words stop paying as each reaches its [cap](analytics-system.instructions.md#growth-and-levels), so its stars slow down without a limit being set.
+- A **star** belongs to the learner's profile, not to a course: one for every 2,000 XP on a Can-Do, about three activities played on Easy, with no cap. No instructor's threshold touches a star, and a star is never lost.
+- The 2,000 is one value we expect to tune. No star count means mastery, because nobody knows what mastery is in XP. A Can-Do's words stop paying as each reaches its [cap](analytics-system.instructions.md#growth-and-levels), so its stars slow down without a limit being set.
 - The analytics bar counts the learner's stars in their current language. The count shimmers until known, because a zero would read as no progress.
 - In a course, a Can-Do shows its percent and a complete mark at 100%, not a star. The course page's circles show a number until the Can-Do is complete. No activity has a star.
-- A **goal diamond** marks one activity goal, worth 50 XP: outlined while open, gold once earned.
+- A **goal diamond** marks one activity goal: outlined while open, gold once earned. A goal is worth more the less support the session was played with: 50 XP on Easy, 100 on Medium and 150 on Hard ([levels](../../../.github/.github/instructions/activities-by-call.instructions.md#how-to-play-easy-medium-hard)). This is what separates the levels, since a word earns the same on each. **Intended — not yet implemented:** today every goal is worth 50.
 - Diamonds show in the session's goal header and the start page's role cards. Activity cards and chat rows count no goals; a card shows the activity's XP instead, because a best-session diamond count undersold a replayed activity.
 - Teachers asked for stars to mean Can-Dos: a goal count said little about what a student can do.
 
@@ -28,7 +28,7 @@ How a learner's progress through a course's Can-Dos is counted and shown. Org do
 
 ## What fills a Can-Do
 
-- Each activity the course lists for it adds the XP of the learner's saved sessions: [message XP](analytics-system.instructions.md#what-earns-xp), 50 XP per goal, and practice done in the session. Repeat sessions add up; the per-word XP cap is the only limit on replaying.
+- Each activity the course lists for it adds the XP of the learner's saved sessions: [message XP](analytics-system.instructions.md#what-earns-xp), each goal at its level's value, and practice done in the session. Repeat sessions add up, goals included; the per-word XP cap is the only limit on replaying.
 - A session counts once it is saved, which finishing does.
 - A saved session counts in whichever course it was played, or none, so an activity's card, its Can-Do's meter and its start page show one number.
 - Totals are per course: two courses can give one Can-Do different activities, and each sums only its own.

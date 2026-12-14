@@ -9,20 +9,22 @@ The course page is a course's main view. It opens on the **Can-Do circles** and 
 
 ## The Can-Do circles
 
-- One numbered circle per Can-Do that has activities, in course order. A gold ring shows its XP, a complete Can-Do shows its gold star, and the [next Can-Do](quests.instructions.md#the-next-can-do) is tinted. Its tooltip is its statement and its accessible name carries its state and XP, so colour is never the only carrier.
+- One numbered circle per Can-Do that has activities, in course order. A gold ring shows its XP as a percent of the course's threshold, a complete Can-Do shows a check, and the [next Can-Do](quests.instructions.md#the-next-can-do) is tinted. Its tooltip is its statement and its accessible name carries its state and XP, so colour is never the only carrier.
 - A tap shows that Can-Do. A pointer marks the **Can-Do on show**: the one the learner picked, else the next Can-Do. The [course's map](world-map.instructions.md#the-can-do-on-show) and the [collapsed course bar](world-map.instructions.md#the-course-context-bar) show the same one. Opening an activity sets it to that activity's Can-Do, so closing the session returns there.
 - **Class location:** a quiet grey bubble marks the circle the teacher's due dates put the class on: the first Can-Do still due, else the last dated one. Today a due date blocks, hides and locks nothing; locking is being brought back ([course progression](../../../.github/.github/instructions/course-spaces.instructions.md#progression)).
 - **A bell** marks a circle not on show when a coursemate has pinged one of its sessions and it is still open, because the map shows only the Can-Do on show.
 - While progress loads the circles shimmer, so nothing reads as zero. A course preview shows empty rings.
 - No activity count sits beside the progress: it read as a second requirement.
 
+**Intended — not yet implemented:** today a complete Can-Do shows a gold star here, on the card and in the full plan. The star is moving to the learner's profile ([Can-Do progress](quests.instructions.md#stars-and-goal-diamonds)).
+
 ## The Can-Do card
 
 Top to bottom, for the Can-Do on show:
 
 1. The Can-Do's number, the teacher's due date, and **Practice** with the Can-Do's word count, which opens [practice on its words](practice-exercises.instructions.md#objective-practice). The course's note sits below.
-2. Its star and statement, linking to the Can-Do's detail page.
-3. The Conversation and Practice legend and a bar of XP toward the star.
+2. Its statement, with a check once complete, linking to the Can-Do's detail page.
+3. The Conversation and Practice legend and a bar of XP toward the course's threshold.
 4. **Play**, the page's one solid button, pulsing while the Can-Do is unfinished. It opens the activity row's first card. Its label says whether it continues a session the learner is in, starts the next activity or replays a finished one.
 5. The activity row.
 
@@ -44,7 +46,7 @@ The row holds every activity of the Can-Do, as [activity cards](activities.instr
 ## The full course plan
 
 - A "See full course plan" link under the card lists every Can-Do with its circle, statement and activities. It is a text link because educators asked to read the course's shape; it is not for choosing what to do next.
-- Labels mark the next Can-Do as current and the class location. A complete Can-Do shows its star and muted text, and its activities stay playable. Each state is said in words, never by colour alone.
+- Labels mark the next Can-Do as current and the class location. A complete Can-Do shows its check and muted text, and its activities stay playable. Each state is said in words, never by colour alone.
 
 ## The Chats section
 
