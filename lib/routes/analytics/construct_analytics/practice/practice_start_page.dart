@@ -94,7 +94,7 @@ class PracticeStartPage extends StatelessWidget {
 
   static IconData _grammarIcon(PracticeExerciseTypeEnum type) =>
       type == PracticeExerciseTypeEnum.grammarError
-      ? Symbols.spellcheck
+      ? PracticeStartGrammarIcons.correctionIcon
       : Symbols.category;
 
   static String _grammarLabel(L10n l10n, PracticeExerciseTypeEnum type) =>
@@ -206,12 +206,14 @@ class PracticeStartPage extends StatelessWidget {
                         ),
                         // Below the count, which they illustrate (Will,
                         // 2026-12-13).
-                        if (emojiWords.isNotEmpty)
+                        // Always there, at one height, so a tile change
+                        // never moves the page (Will, 2026-12-14).
+                        if (type == ConstructTypeEnum.vocab)
                           PracticeStartEmojis(
                             words: emojiWords,
                             offline: offline,
-                          ),
-                        if (grammarPoints.isNotEmpty)
+                          )
+                        else
                           PracticeStartGrammarIcons(
                             points: grammarPoints,
                             offline: offline,

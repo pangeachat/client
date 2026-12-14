@@ -7,6 +7,7 @@ import 'package:fluffychat/pangea/morphs/morph_features_enum.dart';
 import 'package:fluffychat/pangea/morphs/morph_icon.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_start_grammar_icons.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_start_icon_lines.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_record_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_status_enum.dart';
@@ -180,40 +181,48 @@ void main() {
   });
 
   group('icon row', () {
-    test('each grammar value once, then each correction\'s area', () {
+    test('one icon per exercise, in order', () {
       final points = [
         _target('fui', _name, tag: 'Past'),
         _correction(ReplacementTypeEnum.genderAgreement),
-        _target('era', _name, tag: 'Past'),
-        _correction(ReplacementTypeEnum.genderAgreement),
         _target('casas', _name, feature: MorphFeaturesEnum.Number, tag: 'Plur'),
+        _correction(ReplacementTypeEnum.genderAgreement),
         _correction(ReplacementTypeEnum.wordOrder),
       ];
 
       expect(PracticeStartGrammarIcons.valuesOf(points), [
         (MorphFeaturesEnum.Tense, 'Past'),
+        (MorphFeaturesEnum.Gender, null),
         (MorphFeaturesEnum.Number, 'Plur'),
         (MorphFeaturesEnum.Gender, null),
+        (null, null),
       ]);
     });
 
-    test('a correction in an area already shown adds no icon', () {
-      expect(
-        PracticeStartGrammarIcons.valuesOf([
-          _target('fui', _name, tag: 'Past'),
-          _correction(ReplacementTypeEnum.verbTense),
-        ]),
-        [(MorphFeaturesEnum.Tense, 'Past')],
-      );
+    test('lines are about equal, longer first', () {
+      expect(PracticeStartIconLines.lineLengths(0, 9), isEmpty);
+      expect(PracticeStartIconLines.lineLengths(6, 9), [6]);
+      expect(PracticeStartIconLines.lineLengths(10, 9), [5, 5]);
+      expect(PracticeStartIconLines.lineLengths(9, 5), [5, 4]);
+      expect(PracticeStartIconLines.lineLengths(10, 3), [3, 3, 2, 2]);
+      expect(PracticeStartIconLines.lineLengths(4, 0), [1, 1, 1, 1]);
     });
 
-    test('corrections alone still show their areas', () {
+    testWidgets('a correction with no area shows the Correction review icon', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: PracticeStartGrammarIcons(
+            points: [_correction(ReplacementTypeEnum.wordOrder)],
+            offline: true,
+          ),
+        ),
+      );
+
       expect(
-        PracticeStartGrammarIcons.valuesOf([
-          _correction(ReplacementTypeEnum.numberAgreement),
-          _correction(ReplacementTypeEnum.preposition),
-        ]),
-        [(MorphFeaturesEnum.Number, null)],
+        find.byIcon(PracticeStartGrammarIcons.correctionIcon),
+        findsOneWidget,
       );
     });
 
