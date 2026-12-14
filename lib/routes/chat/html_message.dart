@@ -435,11 +435,13 @@ class HtmlMessage extends StatelessWidget {
       final text = child.text ?? '';
       if (text.trim().isEmpty && text.contains('\n')) {
         // Line breaks between sentences of a plain-text message. A break
-        // at the element's edge or beside a block, such as the one a
-        // markdown renderer puts inside a list, only formats the source.
+        // at the element's edges or right after a block, such as the ones
+        // a markdown renderer puts inside a list, only formats the source.
+        // A break after a word still puts a block that follows on its own
+        // line.
         if (!afterBlock &&
             !startsLines(neighbor(i, -1)) &&
-            !startsLines(neighbor(i, 1))) {
+            neighbor(i, 1) != null) {
           lineBreaks(text);
         }
         continue;

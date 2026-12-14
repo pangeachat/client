@@ -415,6 +415,21 @@ void main() {
     });
   }
 
+  testWidgets('a line break after a word puts a list on its own line', (
+    tester,
+  ) async {
+    const parts = [('اب', 'NOUN'), ('\n', null), ('جد', 'NOUN')];
+    await pump(
+      tester,
+      parts,
+      'ar',
+      withTokens: true,
+      html: 'اب\n<ul><li>جد</li></ul>',
+    );
+    final boxes = tokenRects(tester);
+    expect(boxes[1].top, greaterThan(boxes[0].bottom - 0.5));
+  });
+
   testWidgets('a line break after a <br> adds no blank line', (tester) async {
     const parts = [('اب', 'NOUN'), ('\n', null), ('جد', 'NOUN')];
     Future<double> height(String html) async {
