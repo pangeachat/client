@@ -549,7 +549,6 @@ class ActivityChatController {
     // regenerates, unmounting [context], so capture what the result needs now.
     final messenger = ScaffoldMessenger.of(context);
     final l10n = L10n.of(context);
-    final spinnerColor = Theme.of(context).colorScheme.onInverseSurface;
 
     // Regeneration takes a while, so say it has started. Clearing the current
     // snackbar first keeps this one at the front of the queue, which closing
@@ -562,10 +561,7 @@ class ActivityChatController {
           children: [
             SizedBox.square(
               dimension: 16.0,
-              child: CircularProgressIndicator(
-                strokeWidth: 2.0,
-                color: spinnerColor,
-              ),
+              child: CircularProgressIndicator(strokeWidth: 2.0),
             ),
             Expanded(child: Text(l10n.summaryFeedbackProcessing)),
           ],

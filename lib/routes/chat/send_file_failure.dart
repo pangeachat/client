@@ -16,20 +16,10 @@ extension SendFileFailureMessenger on ScaffoldMessengerState {
   /// left the chat by then, so this reads only the messenger's own context.
   void showSendFileFailure(Object error) {
     clearSnackBars();
-    final theme = Theme.of(context);
-    showSnackBarAnnounced(
-      SnackBar(
-        backgroundColor: theme.colorScheme.errorContainer,
-        closeIconColor: theme.colorScheme.onErrorContainer,
-        content: Text(
-          ModerationRefusal.fromError(error)?.message(L10n.of(context)) ??
-              error.toLocalizedString(context),
-          style: TextStyle(color: theme.colorScheme.onErrorContainer),
-        ),
-        duration: const Duration(seconds: 30),
-        showCloseIcon: true,
-      ),
-      assertive: true,
+    showErrorSnackBar(
+      ModerationRefusal.fromError(error)?.message(L10n.of(context)) ??
+          error.toLocalizedString(context),
+      duration: const Duration(seconds: 30),
     );
   }
 }
