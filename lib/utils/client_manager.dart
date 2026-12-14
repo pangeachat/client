@@ -6,13 +6,12 @@ import 'package:collection/collection.dart';
 import 'package:flutter_vodozemac/flutter_vodozemac.dart' as vod;
 import 'package:matrix/encryption/utils/key_verification.dart';
 import 'package:matrix/matrix.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/config/setting_keys.dart';
+import 'package:fluffychat/features/authentication/server_sign_out_report.dart';
 import 'package:fluffychat/features/connection_status/filtered_network_observer_client.dart';
 import 'package:fluffychat/features/protected_courses/stored_course_management_extension.dart';
-import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/calls/call_timeline_event.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat/events/extensions/pangea_event_extension.dart';
@@ -108,15 +107,11 @@ abstract class ClientManager {
     } on TimeoutException {
       // silent-ok: offline or slow network; the SDK retries on the next sync.
       Logs().w('Token renewal took over ${wait.inSeconds}s; starting without');
-    } on MatrixException catch (e, s) {
-      // The homeserver rejected the session and the SDK has signed out, so
-      // the app starts on the signed-out screen.
-      ErrorHandler.logError(
-        e: e,
-        s: s,
-        data: {'client_name': client.clientName},
-        level: SentryLevel.warning,
-      );
+    } on MatrixException {
+      // silent-ok: the homeserver rejected the session and the SDK has signed
+      // out, so the app starts on the signed-out screen. The sign-out is
+      // reported where it happens (watchServerSignOut).
+      Logs().w('The homeserver rejected the session at startup');
     }
   }
 
@@ -248,7 +243,7 @@ abstract class ClientManager {
           ShareKeysWith.all,
       convertLinebreaksInFormatting: false,
       onSoftLogout: enableSoftLogout
-          ? (client) => client.refreshAccessToken()
+          ? (client) => client.refreshAccessTokenReportingRefusal()
           : null,
       // #Pangea
       shouldReplaceRoomLastEvent: (current, event) =>
@@ -277,6 +272,8 @@ abstract class ClientManager {
     client.onLoginStateChanged.stream
         .where((state) => state == LoginState.loggedIn)
         .listen((_) => client.storeSessionBackup());
+    // The homeserver ending the session leaves no other trace (#10070).
+    client.watchServerSignOut();
     return client;
   }
 }
