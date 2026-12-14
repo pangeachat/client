@@ -74,7 +74,7 @@ dependencies:
       # the commented-out semver range above: that reopens the drift this pin
       # prevents. test/pangea/calls/sdk_voip_surface_test.dart locks the SDK
       # surface the calls depend on.
-      ref: 8f06d401cd5add89ec606014fa04af4532f02fee
+      ref: 262136d6ef5af6f895695be549d758c670eb0560
   # Pangea#
   mime: ^2.0.0
   opus_caf_converter_dart: ^1.0.1
