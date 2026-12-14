@@ -12,7 +12,9 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
+import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/features/protected_courses/room_controls.dart';
+import 'package:fluffychat/pangea/common/config/environment.dart';
 import '../../pangea/get_test_client.dart';
 
 /// Which rooms the client reads as a direct message for the Protected course
@@ -101,6 +103,8 @@ void main() {
     bool inCourseCalls = true,
     bool outsideCalls = false,
     bool outsideDms = false,
+    bool? outsideMedia,
+    bool? inCourseMedia,
   }) => ProtectedCourseStatusStore.instance.debugSet(
     client.userID!,
     ProtectedCourseStatus.fromJson({
@@ -113,11 +117,13 @@ void main() {
               'other_courses': true,
               'dms': true,
               'calls': inCourseCalls,
+              'media': ?inCourseMedia,
             },
             'outside': {
               'other_courses': false,
               'dms': outsideDms,
               'calls': outsideCalls,
+              'media': ?outsideMedia,
             },
           },
         },
@@ -232,5 +238,142 @@ void main() {
     controls(inCourseCalls: false);
     expect(await settled(() => dm.callRefusal), isNull);
     expect(await settled(() => dm.sendRefusal), isNull);
+  });
+
+  test('images and videos off: refused in a group, not with the teacher, '
+      'and allowed in a course Protected before the switch', () async {
+    final group = chat('!three:fakeServer.notExisting', [outsider, classmate]);
+    final dm = chat('!dm:fakeServer.notExisting', [teacher], direct: true);
+    controls();
+    expect(await settled(() => group.mediaRefusal), isNull);
+    controls(outsideMedia: false);
+    final refusal = await settled(() => group.mediaRefusal);
+    expect(refusal?.control, 'outside.media');
+    expect(refusal?.controlBy, 'you');
+    expect(await settled(() => dm.mediaRefusal), isNull);
+    // A classmate whose membership was not loaded: in the course.
+    final mate = chat('!mate:fakeServer.notExisting', [classmate]);
+    expect(await settled(() => mate.mediaRefusal), isNull);
+    controls(outsideMedia: true, inCourseMedia: false);
+    expect(
+      (await settled(() => mate.mediaRefusal))?.control,
+      'in_course.media',
+    );
+    expect(await settled(() => group.mediaRefusal), isNull);
+    // A room of two whose other person is not known: not sure, nothing hidden.
+    final unknown = Room(
+      id: '!unknown:fakeServer.notExisting',
+      client: client,
+      summary: RoomSummary.fromJson({
+        'm.joined_member_count': 2,
+        'm.invited_member_count': 0,
+      }),
+    );
+    client.rooms.add(unknown);
+    expect(await settled(() => unknown.mediaRefusal), isNull);
+  });
+
+  group('a suspended account', () {
+    void suspended({bool value = true}) =>
+        ProtectedCourseStatusStore.instance.debugSet(
+          client.userID!,
+          ProtectedCourseStatus.fromJson({
+            'courses': [
+              {'room_id': course, 'admin': false, 'management': {}},
+            ],
+            'suspension': {'suspended': value, 'room_id': course},
+          }),
+        );
+
+    /// [chat] with its join rule, as the app makes direct chats.
+    Room dm(String id, String other, {String joinRule = 'invite'}) {
+      final room = chat(id, [other], direct: true);
+      room.setState(
+        state(room, EventTypes.RoomJoinRules, {'join_rule': joinRule}),
+      );
+      return room;
+    }
+
+    test('keeps the box in a direct chat with a managing course\'s admin, '
+        'whose membership has not loaded', () async {
+      final teacherDm = dm('!t:fakeServer.notExisting', teacher);
+      suspended();
+      expect(teacherDm.suspendedMessageAllowed, isTrue);
+      expect(teacherDm.sendRefusal, isNull);
+      // No calls there either.
+      expect(teacherDm.callRefusal?.control, ProtectedRefusal.suspended);
+    });
+
+    test('keeps the box in a direct chat with Pangea support', () {
+      final supportDm = dm(
+        '!sup:fakeServer.notExisting',
+        Environment.supportUserId,
+      );
+      suspended();
+      expect(supportDm.suspendedMessageAllowed, isTrue);
+    });
+
+    test('pauses a direct chat with a classmate', () async {
+      final classmateDm = dm('!c:fakeServer.notExisting', classmate);
+      suspended();
+      expect(
+        (await settled(() => classmateDm.sendRefusal))?.control,
+        ProtectedRefusal.suspended,
+      );
+    });
+
+    test('pauses a chat with the admin anyone may join, or not marked '
+        'direct', () {
+      final public = dm(
+        '!p:fakeServer.notExisting',
+        teacher,
+        joinRule: 'public',
+      );
+      final unmarked = chat('!u:fakeServer.notExisting', [teacher]);
+      unmarked.setState(
+        state(unmarked, EventTypes.RoomJoinRules, {'join_rule': 'invite'}),
+      );
+      suspended();
+      expect(public.suspendedMessageAllowed, isFalse);
+      expect(unmarked.suspendedMessageAllowed, isFalse);
+      expect(public.sendRefusal?.control, ProtectedRefusal.suspended);
+    });
+
+    test('pauses a chat where a third person is knocking', () {
+      final knocked = dm('!k:fakeServer.notExisting', teacher);
+      knocked.setState(
+        state(knocked, EventTypes.RoomMember, {
+          'membership': 'knock',
+        }, stateKey: outsider),
+      );
+      suspended();
+      expect(knocked.suspendedMessageAllowed, isFalse);
+    });
+
+    test('pauses a chat the admin has left', () {
+      final left = dm('!l:fakeServer.notExisting', teacher);
+      left.setState(
+        state(left, EventTypes.RoomMember, {
+          'membership': 'leave',
+        }, stateKey: teacher),
+      );
+      suspended();
+      expect(left.suspendedMessageAllowed, isFalse);
+    });
+
+    test("refuses joining a course's rooms", () {
+      suspended();
+      expect(
+        client.getRoomById(course)!.joinChildRefusal('!x:x')?.control,
+        ProtectedRefusal.suspended,
+      );
+    });
+
+    test('reinstated: nothing is paused', () {
+      final classmateDm = dm('!c2:fakeServer.notExisting', classmate);
+      suspended(value: false);
+      expect(classmateDm.sendRefusal, isNull);
+      expect(classmateDm.callRefusal, isNull);
+    });
   });
 }

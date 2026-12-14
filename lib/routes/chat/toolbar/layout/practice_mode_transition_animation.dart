@@ -4,7 +4,9 @@ import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/overlay/overlay.dart';
 import 'package:fluffychat/routes/chat/toolbar/layout/message_selection_positioner.dart';
 import 'package:fluffychat/routes/chat/toolbar/layout/overlay_center_content.dart';
+import 'package:fluffychat/routes/chat/toolbar/message_practice/practice_bar.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/practice_header.dart';
+import 'package:fluffychat/routes/chat/toolbar/message_practice/practice_scroll_area.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/reading_assistance_input_bar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -164,26 +166,30 @@ class CenteredMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder(
-      valueListenable: controller.finishedTransition,
-      builder: (context, finished, _) {
-        final overlayController = controller.widget.overlayController;
-        return Opacity(
-          opacity: finished ? 1.0 : 0.0,
-          child: GestureDetector(
-            onTap: controller.widget.host.clearSelectedEvents,
-            child: LayoutBuilder(
-              builder: (context, constraints) => SingleChildScrollView(
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+    final overlayController = controller.widget.overlayController;
+    final onClose = controller.widget.host.clearSelectedEvents;
+    final spacing = FluffyThemes.isShortScreen(context) ? 12.0 : 20.0;
+    return Column(
+      children: [
+        PracticeBar(overlayController.practiceController, onClose: onClose),
+        Expanded(
+          child: ValueListenableBuilder(
+            valueListenable: controller.finishedTransition,
+            builder: (context, finished, _) => Opacity(
+              opacity: finished ? 1.0 : 0.0,
+              child: GestureDetector(
+                onTap: onClose,
+                child: PracticeScrollArea(
+                  // Right under the bar, so the practice types stay close to
+                  // the way out on every screen (#10024).
                   child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      SizedBox(width: controller.parentWidth, height: 20.0),
-                      // Header, message and answers are one block, so an answer
-                      // is never more than a card away from the blank it fills
-                      // (#6259). Taps inside the block stay inside it — only
-                      // the backdrop and the header's close leave practice.
+                      SizedBox(width: controller.parentWidth, height: spacing),
+                      // Types, message and answers are one block, so an
+                      // answer is never more than a card away from the
+                      // blank it fills (#6259). Taps inside the block stay
+                      // inside it: only the backdrop and the bar's close
+                      // leave practice.
                       GestureDetector(
                         onTap: () {},
                         behavior: HitTestBehavior.opaque,
@@ -193,8 +199,6 @@ class CenteredMessage extends StatelessWidget {
                           children: [
                             PracticeHeader(
                               overlayController.practiceController,
-                              onClose:
-                                  controller.widget.host.clearSelectedEvents,
                             ),
                             Padding(
                               padding: const EdgeInsets.symmetric(
@@ -219,21 +223,20 @@ class CenteredMessage extends StatelessWidget {
                               overlayController.practiceController,
                               maxWidth: overlayController.maxWidth,
                               selectedToken: overlayController.selectedToken,
-                              onClose:
-                                  controller.widget.host.clearSelectedEvents,
+                              onClose: onClose,
                             ),
                           ],
                         ),
                       ),
-                      const SizedBox(height: 20.0),
+                      SizedBox(height: spacing),
                     ],
                   ),
                 ),
               ),
             ),
           ),
-        );
-      },
+        ),
+      ],
     );
   }
 }

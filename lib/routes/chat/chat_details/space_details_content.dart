@@ -12,6 +12,7 @@ import 'package:fluffychat/features/instructions/instructions_inline_tooltip.dar
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/token_params/room_subpage_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -278,20 +279,50 @@ class _CourseCardBody extends StatelessWidget {
       padding: EdgeInsets.only(
         bottom: FluffyThemes.isColumnMode(context) ? 12.0 : 4.0,
       ),
-      child: CourseOverview(
+      child: CourseSettingsButtonsBuilder(
         controller: controller,
         room: room,
-        moreButtons: courseSettingsButtons(context, controller, room),
-        onInvite: controller.openInvite,
-        initialSection: controller.widget.activeTab,
+        builder: (context, buttons) => CourseOverview(
+          controller: controller,
+          room: room,
+          moreButtons: buttons,
+          onInvite: controller.openInvite,
+          initialSection: controller.widget.activeTab,
+        ),
       ),
     );
   }
 }
 
+/// Builds [courseSettingsButtons] for [room], and again whenever the managed
+/// status arrives or changes: whether Leave is offered depends on it
+/// ([ProtectedCourseRoom.offersLeave]).
+class CourseSettingsButtonsBuilder extends StatelessWidget {
+  final SpaceDetailsController controller;
+  final Room room;
+  final Widget Function(BuildContext context, List<ButtonDetails> buttons)
+  builder;
+
+  const CourseSettingsButtonsBuilder({
+    required this.controller,
+    required this.room,
+    required this.builder,
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: ProtectedCourseStatusStore.instance,
+    builder: (context, _) =>
+        builder(context, courseSettingsButtons(context, controller, room)),
+  );
+}
+
 /// The More section's settings rows. The course page shows only the rows
-/// enabled for this user; the All settings subpage shows every row, with
-/// admin-only ones disabled (not hidden) for non-admins (#8578).
+/// enabled for this user; the All settings subpage shows every row listed
+/// here, with admin-only ones disabled (not hidden) for non-admins (#8578).
+/// Rows that do not apply are left out of both, such as Leave where the app
+/// does not offer it ([ProtectedCourseRoom.offersLeave]).
 @visibleForTesting
 List<ButtonDetails> courseSettingsButtons(
   BuildContext context,
@@ -321,7 +352,7 @@ List<ButtonDetails> courseSettingsButtons(
     if (!room.isProtectedCourse)
       ButtonDetails(
         title: l10n.requireAnalyticsAccessTitle,
-        description: l10n.requireAnalyticsAccessDesc,
+        description: l10n.requireAnalyticsAccessSummary,
         icon: const Icon(Symbols.bar_chart_4_bars, size: 30.0),
         onPressed: () => showFutureLoadingDialog(
           context: context,
@@ -339,19 +370,27 @@ List<ButtonDetails> courseSettingsButtons(
       enabled: room.isRoomAdmin,
     ),
     ButtonDetails(
-      title: l10n.access,
-      description: l10n.accessDesc,
-      icon: const Icon(Icons.shield_outlined, size: 30.0),
-      onPressed: () => controller.openCoursePage(RoomSubpageEnum.access),
+      title: l10n.whoCanJoin,
+      description: room.isProtectedCourse
+          ? l10n.courseAccessProtected
+          : controller.courseAccess?.label(l10n),
+      icon: Icon(
+        room.isProtectedCourse
+            ? Icons.shield_outlined
+            : controller.courseAccess?.icon ?? Icons.shield_outlined,
+        size: 30.0,
+      ),
+      onPressed: controller.chooseCourseAccess,
       enabled: room.isRoomAdmin && room.spaceParents.isEmpty,
     ),
-    ButtonDetails(
-      title: l10n.leave,
-      description: l10n.leaveDesc,
-      icon: const Icon(Icons.logout_outlined, size: 30.0),
-      onPressed: controller.leaveCourse,
-      enabled: room.membership == Membership.join,
-    ),
+    if (room.offersLeave)
+      ButtonDetails(
+        title: l10n.leave,
+        description: l10n.leaveDesc,
+        icon: const Icon(Icons.logout_outlined, size: 30.0),
+        onPressed: controller.leaveCourse,
+        enabled: room.membership == Membership.join,
+      ),
     ButtonDetails(
       title: l10n.delete,
       description: l10n.deleteDesc,
@@ -406,8 +445,11 @@ class _CourseSectionSubpage extends StatelessWidget {
           client: room.client,
         ),
         SpaceSettingsTabs.more => SingleChildScrollView(
-          child: CourseSettingsButtonList(
-            buttons: courseSettingsButtons(context, controller, room),
+          child: CourseSettingsButtonsBuilder(
+            controller: controller,
+            room: room,
+            builder: (context, buttons) =>
+                CourseSettingsButtonList(buttons: buttons),
           ),
         ),
         _ => SingleChildScrollView(

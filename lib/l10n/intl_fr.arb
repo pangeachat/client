@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-11 10:56:33.371633",
+    "@@last_modified": "2026-12-13 10:51:15.073302",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -2341,8 +2341,6 @@
         "type": "String",
         "count": {}
     },
-    "restricted": "Limité",
-    "@restricted": {},
     "knockRestricted": "Frapper à la porte limité",
     "@knockRestricted": {},
     "groupName": "Nom du chat",
@@ -3207,17 +3205,8 @@
     "introductions": "Présentations",
     "announcements": "Annonces",
     "activities": "Activités",
-    "access": "Accès",
-    "howSpaceCanBeFound": "Comment ce cours peut être trouvé",
     "private": "Privé",
-    "cannotBeFoundInSearch": "Impossible à trouver dans la recherche",
     "public": "Public",
-    "visibleToCommunity": "Visible à la communauté plus large de Pangea Chat via \"Trouver un cours\"",
-    "howSpaceCanBeJoined": "Comment ce cours peut être rejoint",
-    "canBeFoundVia": "Peut être trouvé via :",
-    "canBeFoundViaInvitation": "• invitation",
-    "canBeFoundViaCodeOrLink": "• code ou lien",
-    "canBeFoundViaKnock": "• demande de rejoindre et approbation de l'administrateur",
     "sendActivities": "Envoyer des activités",
     "directMessage": "Message direct",
     "newDirectMessage": "Nouveau message direct",
@@ -3269,7 +3258,6 @@
     "inviteDesc": "Par nom d'utilisateur, par code ou lien",
     "editCourseDesc": "Ici, vous pouvez modifier le titre du cours, la description, etc.",
     "permissionsDesc": "Définissez les autorisations telles que qui peut inviter des utilisateurs, envoyer des messages, créer des discussions, etc.",
-    "accessDesc": "Vous pouvez rendre votre cours accessible au monde entier ! Ou, rendre votre cours privé et sécurisé.",
     "deleteDesc": "Seuls les administrateurs peuvent supprimer un cours. Il s'agit d'une action destructive qui supprime tous les utilisateurs et supprime toutes les discussions sélectionnées dans le cours. Proceed with caution.",
     "whatNow": "Et maintenant ?",
     "chooseNextActivity": "Choisissez votre prochaine activité !",
@@ -5947,47 +5935,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6223,10 +6175,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8009,11 +7957,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Par défaut, les cours sont recherchables publiquement et nécessitent l'approbation d'un administrateur pour rejoindre. Vous pouvez modifier ces paramètres à tout moment.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Quelle langue apprenez-vous ?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8873,11 +8816,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Autoriser les autres à rechercher votre cours",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Ne manquez jamais une discussion !",
     "enableNotificationsDesc": "Autorisez les notifications pour Pangea Chat et restez connecté avec vos amis de langue !",
     "enableNotifications": "Autoriser les notifications",
@@ -8970,7 +8908,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Sélectionnez des mots pour en savoir plus à leur sujet",
     "requireAnalyticsAccessTitle": "Accès aux analyses requis pour rejoindre",
-    "requireAnalyticsAccessDesc": "Les participants doivent accorder l'accès à leurs analyses d'apprentissage pour rejoindre ce cours",
     "analyticsAccessNoticeTitle": "Accès aux analyses requis",
     "analyticsAccessNoticeDesc": "En rejoignant ce cours, vous acceptez d'accorder aux administrateurs l'accès à vos analyses d'apprentissage.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8978,10 +8915,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10260,14 +10193,11 @@
     "readAloudHeardAll": "Tous les mots entendus !",
     "readAloudNotHeard": "{count, plural, =1{1 mot non entendu} other{{count} mots non entendus}}",
     "readAloudTriesLeft": "{count, plural, =1{1 essai restant} other{{count} essais restants}}",
-    "readAloudHeardTranscript": "Entendu : {transcript}",
     "readAloudTranscribeFailed": "Impossible de transcrire votre enregistrement. Vérifiez votre connexion et réessayez.",
-    "readAloudMicUnavailable": "Aucun microphone n'est disponible, cet exercice est donc un exercice de sens à la place.",
     "readAloudExample": "Exemple",
     "readAloudStartOver": "Recommencer",
     "readAloudStarting": "Préparation du microphone…",
     "readAloudListening": "Écoute…",
-    "readAloudTake": "Prendre {number}",
     "videoWontPlayHere": "Cette vidéo ne peut pas être lue ici.",
     "watchOnYoutube": "Regarder sur YouTube",
     "practiceStartWordCount": "{count, plural, =1{mot à pratiquer} other{mots à pratiquer}}",
@@ -10433,11 +10363,48 @@
     "allGoalsCompletedHintTouch": "Tous les objectifs sont atteints. Appuyez ici lorsque vous avez terminé de discuter.",
     "allQuestionsAnsweredHint": "Toutes les questions ont été répondues. Cliquez ici lorsque vous avez terminé de discuter.",
     "allQuestionsAnsweredHintTouch": "Toutes les questions ont été répondues. Appuyez ici lorsque vous avez terminé de discuter.",
+    "protectedRefusedMediaOutside": "Les images et les vidéos en dehors de ce cours sont désactivées.",
+    "protectedRefusedMedia": "Les images et les vidéos sont désactivées.",
     "coursePlanNotChanged": "Le plan de cours n'a pas été modifié. Vérifiez votre connexion et réessayez.",
     "courseCanDoListNotSaved": "Votre cours a été créé, mais sa liste {canDo} n'a pas été enregistrée. Vérifiez votre connexion et réessayez.",
     "coursePlanSavedCanDoListNotSaved": "Le plan de cours a été enregistré, mais sa liste {canDo} ne l'a pas été. Vérifiez votre connexion et réessayez.",
     "protectedRefusedSetBy": "{refusal} Défini par {teacher}.",
+    "whoCanJoin": "Qui peut s'inscrire ?",
+    "approvalRequired": "Approbation requise",
+    "courseAccessCodeNote": "Les étudiants disposant de votre code de cours ou d'une invitation peuvent s'inscrire immédiatement, quel que soit votre choix.",
+    "requireAnalyticsAccessSummary": "Les élèves partagent leurs progrès d'apprentissage avec vous lorsqu'ils rejoignent.",
+    "courseAccessProtected": "Protégé",
+    "courseKindPublicDesc": "Pour les communautés d'apprentissage mondiales.\nRépertorié dans la recherche de cours. Tout le monde peut s'inscrire.",
+    "courseKindApprovalRequiredDesc": "Pour les écoles en ligne avec inscription contrôlée.\nRépertorié dans la recherche de cours. Vous approuvez les inscriptions.",
+    "courseKindPrivateDesc": "Pour les institutions sans inscription ouverte.\nNon répertorié dans la recherche de cours. Vous contrôlez les inscriptions.",
+    "courseKindProtectedDesc": "Pour les institutions avec des mineurs.\nNon répertorié dans la recherche de cours. Vous contrôlez les inscriptions. Les comptes étudiants sont gérés par ce cours.",
+    "courseKindProtectedHow": "Seul un éducateur vérifié peut créer un cours Protégé, depuis le tableau de bord de l'éducateur.",
+    "courseKindProtectedLocked": "Ce cours est Protégé. Son type ne peut être modifié que depuis le tableau de bord de l'éducateur.",
     "signedInAs": "Connecté en tant que {account}",
     "notYou": "Ce n'est pas vous ?",
-    "userRole": "Rôle"
+    "userRole": "Rôle",
+    "showEmojis": "Afficher les émojis",
+    "showTranscriptions": "Afficher les transcriptions",
+    "readAloudMicUnavailableTitle": "Aucun microphone disponible",
+    "readAloudMicUnavailableBody": "La pratique orale nécessite un microphone. Pour le reste de cette session, les mots que vous devriez lire à voix haute deviendront des exercices de signification à la place.",
+    "practiceSkillPausedToday": "Vous avez pratiqué ces mots de cette façon aujourd'hui. Réessayez demain.",
+    "practiceSkillNeedsConnection": "Nécessite une connexion internet.",
+    "practiceSkillMeaningOnly": "Cette pratique ne couvre que les significations.",
+    "playLevelEasyTileLine": "Aide complète",
+    "playLevelMediumTileLine": "Aide par mot",
+    "playLevelHardTileLine": "Appel vocal",
+    "moderationRefusedName": "Un filtre automatique n'autorise pas ce nom. Veuillez choisir un autre nom. Si vous pensez qu'il s'agit d'une erreur, veuillez en informer votre professeur.",
+    "moderationRefusedUsername": "Un filtre automatique n'autorise pas ce nom d'utilisateur. Veuillez choisir un autre nom d'utilisateur. Si vous pensez qu'il s'agit d'une erreur, veuillez en informer votre professeur.",
+    "accountPausedByCourse": "{course} a mis votre compte en pause. Pour en savoir plus, contactez les administrateurs du cours.",
+    "accountPausedByYourCourse": "Votre cours a mis votre compte en pause. Pour en savoir plus, contactez les administrateurs de votre cours.",
+    "accountPausedByPangea": "Pangea a mis votre compte en pause. Pour en savoir plus, contactez l'assistance Pangea.",
+    "accountPausedSendRetry": "Échec de l'envoi. Veuillez réessayer dans un instant.",
+    "translationOffInMedium": "La traduction est désactivée en {level}.",
+    "writingHelpOffInMedium": "L'aide à la rédaction est désactivée en {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Ce code vous offre 1 mois de Pro gratuit.} other{Ce code vous offre {months} mois de Pro gratuits.}}",
+    "claimFreePro": "Obtenir Pro gratuitement",
+    "claimFreeProOnWeb": "Obtenir sur le web",
+    "freeProClaimed": "Vous avez Pro jusqu'au {date}.",
+    "alreadyHaveProUntil": "Vous avez déjà Pro jusqu'au {date}. Ce code est toujours inutilisé, vous pouvez donc le transmettre.",
+    "alreadyHavePro": "Vous avez déjà Pro. Ce code est toujours inutilisé, vous pouvez donc le transmettre."
 }

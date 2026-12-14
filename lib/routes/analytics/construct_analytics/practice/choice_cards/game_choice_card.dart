@@ -99,8 +99,13 @@ class _GameChoiceCardState extends State<GameChoiceCard>
         ? theme.pangea.successGraphic.withValues(alpha: 0.3)
         : theme.pangea.errorGraphic.withValues(alpha: 0.3);
 
+    // The XP burst is hosted in the overlay nearest this anchor, found
+    // through the registry's key; a card that gives only the link gets no
+    // burst ([PointsGainedAnimation.show]).
+    final anchor = MatrixState.pAnyState.layerLinkAndKey(widget.targetId);
     return CompositedTransformTarget(
-      link: MatrixState.pAnyState.layerLinkAndKey(widget.targetId).link,
+      key: anchor.key,
+      link: anchor.link,
       child: HoverBuilder(
         builder: (context, hovered) => SizedBox(
           width: widget.shrinkWrap ? null : double.infinity,

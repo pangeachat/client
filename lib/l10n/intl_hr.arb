@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-11 10:56:34.020642",
+    "@@last_modified": "2026-12-13 10:51:16.837322",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -2365,8 +2365,6 @@
             }
         }
     },
-    "restricted": "Ograničeni",
-    "@restricted": {},
     "roomUpgradeDescription": "Razgovor će se tada ponovo stvoriti s novom verzijom sobe. Svi sudionici će biti obaviješteni da se moraju prebaciti na novi razgovor. Više o verzijama soba možeš saznati na https://spec.matrix.org/latest/rooms/",
     "@roomUpgradeDescription": {},
     "verifyOtherDeviceDescription": "Kada potvrdiš jedan drugi uređaj, ti uređaji mogu razmjenjivati ključeve, povećavajući tvoju ukupnu sigurnost. 💪 Kada pokreneš provjeru, pojavit će se skočni prozor u aplikaciji na oba uređaja. Tamo ćeš tada vidjeti niz emojija ili brojeve koje moraš međusobno usporediti. Najbolje je imati oba uređaja pri ruci prije nego što započneš provjeru. 🤳",
@@ -3119,17 +3117,8 @@
     "introductions": "Uvodne informacije",
     "announcements": "Obavijesti",
     "activities": "Aktivnosti",
-    "access": "Pristup",
-    "howSpaceCanBeFound": "Kako se može pronaći ovaj tečaj",
     "private": "Privatno",
-    "cannotBeFoundInSearch": "Ne može se pronaći u pretraživanju",
     "public": "Javno",
-    "visibleToCommunity": "Vidljivo široj zajednici Pangea Chata putem \"Pronađi tečaj\"",
-    "howSpaceCanBeJoined": "Kako se može pridružiti ovom tečaju",
-    "canBeFoundVia": "Može se pronaći putem:",
-    "canBeFoundViaInvitation": "• pozivnice",
-    "canBeFoundViaCodeOrLink": "• koda ili linka",
-    "canBeFoundViaKnock": "• zahtjeva za pridruživanje i odobrenja administratora",
     "sendActivities": "Pošalji aktivnosti",
     "directMessage": "Izravna poruka",
     "newDirectMessage": "Nova izravna poruka",
@@ -3181,7 +3170,6 @@
     "inviteDesc": "Po korisničkom imenu, po kodu ili linku",
     "editCourseDesc": "Ovdje možete urediti naslov tečaja, opis itd.",
     "permissionsDesc": "Postavite dopuštenja poput tko može pozvati korisnike, slati poruke, stvarati chatove itd.",
-    "accessDesc": "Možete učiniti svoj tečaj otvorenim za svijet! Ili, učiniti svoj tečaj privatnim i sigurnim.",
     "deleteDesc": "Samo administratori mogu izbrisati tečaj. Ovo je destruktivna radnja koja uklanja sve korisnike i briše sve odabrane chatove unutar tečaja. Budite oprezni.",
     "whatNow": "Što sada?",
     "chooseNextActivity": "Odaberite svoju sljedeću aktivnost!",
@@ -6013,47 +6001,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6289,10 +6241,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8075,11 +8023,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Prema zadanim postavkama, tečajevi su javno pretraživi i zahtijevaju odobrenje administratora za pridruživanje. Ove postavke možete urediti u bilo kojem trenutku.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Koji jezik učite?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8954,11 +8897,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Dopusti drugima da pretražuju tvoj tečaj",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Nikada ne propustite razgovor!",
     "enableNotificationsDesc": "Dopustite obavijesti za Pangea Chat i ostanite povezani sa svojim jezičnim prijateljima!",
     "enableNotifications": "Dopustite obavijesti",
@@ -9051,7 +8989,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Odaberite riječi kako biste saznali više o njima",
     "requireAnalyticsAccessTitle": "Zahtijeva pristup analitici za pridruživanje",
-    "requireAnalyticsAccessDesc": "Sudionici moraju odobriti pristup svojim analitikama učenja kako bi se pridružili ovom tečaju",
     "analyticsAccessNoticeTitle": "Potrebna analitika",
     "analyticsAccessNoticeDesc": "Pridruživanjem ovom tečaju, slažete se da administratorima omogućite pristup vašim analitikama učenja.",
     "@readingAssistanceTutorialCollectToken": {
@@ -9059,10 +8996,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10341,14 +10274,11 @@
     "readAloudHeardAll": "Svaka riječ čuta!",
     "readAloudNotHeard": "{count, plural, =1{1 riječ nije čuta} other{{count} riječi nisu čute}}",
     "readAloudTriesLeft": "{count, plural, =1{1 pokušaj preostao} other{{count} pokušaja preostalo}}",
-    "readAloudHeardTranscript": "Čuto: {transcript}",
     "readAloudTranscribeFailed": "Nije moguće transkribirati tvoju snimku. Provjeri vezu i pokušaj ponovno.",
-    "readAloudMicUnavailable": "Mikrofon nije dostupan, pa je ova riječ umjesto toga vježba značenja.",
     "readAloudExample": "Primjer",
     "readAloudStartOver": "Počni ispočetka",
     "readAloudStarting": "Pripremam mikrofon…",
     "readAloudListening": "Slušam…",
-    "readAloudTake": "Pokušaj {number}",
     "videoWontPlayHere": "Ovaj se videozapis ovdje neće reproducirati.",
     "watchOnYoutube": "Gledaj na YouTubeu",
     "practiceStartWordCount": "{count, plural, =1{riječ za vježbanje} other{riječi za vježbanje}}",
@@ -10514,11 +10444,48 @@
     "allGoalsCompletedHintTouch": "Svi ciljevi ispunjeni. Dodirnite ovdje kada završite s čavrljanjem.",
     "allQuestionsAnsweredHint": "Sva pitanja odgovorena. Kliknite ovdje kada završite s čavrljanjem.",
     "allQuestionsAnsweredHintTouch": "Sva pitanja odgovorena. Dodirnite ovdje kada završite s čavrljanjem.",
+    "protectedRefusedMediaOutside": "Slike i videozapisi izvan ovog tečaja su isključeni.",
+    "protectedRefusedMedia": "Slike i videozapisi su isključeni.",
     "coursePlanNotChanged": "Plan tečaja nije promijenjen. Provjerite vezu i pokušajte ponovno.",
     "courseCanDoListNotSaved": "Vaš je tečaj izrađen, ali njegov popis {canDo} nije spremljen. Provjerite vezu i pokušajte ponovno.",
     "coursePlanSavedCanDoListNotSaved": "Plan tečaja je spremljen, ali popis {canDo} nije. Provjerite vezu i pokušajte ponovno.",
     "protectedRefusedSetBy": "{refusal} Postavio/la {teacher}.",
+    "whoCanJoin": "Tko se može pridružiti?",
+    "approvalRequired": "Potrebno odobrenje",
+    "courseAccessCodeNote": "Studenti s vašim kodom tečaja ili pozivnicom mogu se odmah pridružiti, bez obzira na vaš odabir.",
+    "requireAnalyticsAccessSummary": "Učenici dijele svoj napredak u učenju s vama kada se pridruže.",
+    "courseAccessProtected": "Zaštićeno",
+    "courseKindPublicDesc": "Za globalne zajednice učenja.\nNavedeno u pretrazi tečajeva. Svatko se može pridružiti.",
+    "courseKindApprovalRequiredDesc": "Za online škole s ograničenim upisom.\nNavedeno u pretrazi tečajeva. Vi odobravate tko se pridružuje.",
+    "courseKindPrivateDesc": "Za institucije bez otvorenog upisa.\nNije navedeno u pretrazi tečajeva. Vi kontrolirate tko se pridružuje.",
+    "courseKindProtectedDesc": "Za institucije s maloljetnicima.\nNije navedeno u pretrazi tečajeva. Vi kontrolirate tko se pridružuje. Studentskim računima upravlja ovaj tečaj.",
+    "courseKindProtectedHow": "Samo provjereni edukator može napraviti zaštićeni tečaj, s nadzorne ploče edukatora.",
+    "courseKindProtectedLocked": "Ovaj je tečaj zaštićen. Njegova se vrsta može promijeniti samo s nadzorne ploče edukatora.",
     "signedInAs": "Prijavljeni ste kao {account}",
     "notYou": "Niste vi?",
-    "userRole": "Uloga"
+    "userRole": "Uloga",
+    "showEmojis": "Prikaži emotikone",
+    "showTranscriptions": "Prikaži transkripcije",
+    "readAloudMicUnavailableTitle": "Nema dostupnog mikrofona",
+    "readAloudMicUnavailableBody": "Za vježbanje govora potreban je mikrofon. Do kraja ove sesije, riječi koje biste čitali naglas postat će vježbe značenja.",
+    "practiceSkillPausedToday": "Danas ste vježbali ove riječi na ovaj način. Pokušajte ponovno sutra.",
+    "practiceSkillNeedsConnection": "Potrebna je internetska veza.",
+    "practiceSkillMeaningOnly": "Ova vježba pokriva samo značenja.",
+    "playLevelEasyTileLine": "Puna pomoć",
+    "playLevelMediumTileLine": "Pomoć za riječi",
+    "playLevelHardTileLine": "Glasovni poziv",
+    "moderationRefusedName": "Automatski filtar ne dopušta ovo ime. Odaberite drugo ime. Ako mislite da je ovo pogreška, recite svom učitelju.",
+    "moderationRefusedUsername": "Automatski filtar ne dopušta ovo korisničko ime. Odaberite drugo korisničko ime. Ako mislite da je ovo pogreška, recite svom učitelju.",
+    "accountPausedByCourse": "{course} je pauzirao vaš račun. Za upite, pošaljite poruku administratorima tečaja.",
+    "accountPausedByYourCourse": "Vaš tečaj je pauzirao vaš račun. Za upite, pošaljite poruku administratorima vašeg tečaja.",
+    "accountPausedByPangea": "Pangea je pauzirala vaš račun. Za upite, pošaljite poruku Pangea podršci.",
+    "accountPausedSendRetry": "Slanje neuspješno. Pokušajte ponovo za trenutak.",
+    "translationOffInMedium": "Prijevod je isključen u {level}.",
+    "writingHelpOffInMedium": "Pomoć pri pisanju isključena je u {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Ovaj vam kôd daje 1 mjesec Proa besplatno.} other{Ovaj vam kôd daje {months} mjeseci Proa besplatno.}}",
+    "claimFreePro": "Zatražite besplatni Pro",
+    "claimFreeProOnWeb": "Zatražite na webu",
+    "freeProClaimed": "Imate Pro do {date}.",
+    "alreadyHaveProUntil": "Već imate Pro do {date}. Ovaj kôd je još neiskorišten, tako da ga možete proslijediti.",
+    "alreadyHavePro": "Već imate Pro. Ovaj kôd je još neiskorišten, tako da ga možete proslijediti."
 }

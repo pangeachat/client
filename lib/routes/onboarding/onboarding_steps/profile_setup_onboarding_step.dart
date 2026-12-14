@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:fluffychat/features/moderation/moderation_refusal.dart';
 import 'package:fluffychat/features/user/own_profile_client_extension.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_client_extension.dart';
@@ -64,6 +65,9 @@ class ProfileSetupOnboardingStep extends OnboardingStep {
         await client.setOwnDisplayName(displayName);
       }
     } catch (e, s) {
+      // A name the server's name checks refused stops here: the page shows
+      // why and stays until another name passes (onboarding.instructions.md).
+      if (ModerationRefusal.fromError(e) != null) rethrow;
       saved = false;
       ErrorHandler.logError(e: e, s: s, data: {});
     }

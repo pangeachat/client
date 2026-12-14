@@ -449,7 +449,6 @@
     "unreadChatsInApp": "{appname}: {unread} 未讀聊天",
     "noDatabaseEncryption": "此平台不支援資料庫加密",
     "thereAreCountUsersBlocked": "目前有 {count} 位用戶被封鎖。",
-    "restricted": "受限制",
     "knockRestricted": "敲門受限",
     "goToSpace": "前往空間：{space}",
     "markAsUnread": "標記為未讀",
@@ -1110,17 +1109,8 @@
     "introductions": "介紹",
     "announcements": "公告",
     "activities": "活動",
-    "access": "存取",
-    "howSpaceCanBeFound": "呢個課程點樣可以搵到",
     "private": "私人",
-    "cannotBeFoundInSearch": "喺搜尋中搵唔到",
     "public": "公開",
-    "visibleToCommunity": "可以喺「搵課程」中俾 Pangea Chat 社群睇到",
-    "howSpaceCanBeJoined": "點樣加入呢個課程",
-    "canBeFoundVia": "可以通過以下方式搵到：",
-    "canBeFoundViaInvitation": "• 邀請",
-    "canBeFoundViaCodeOrLink": "• 代碼或連結",
-    "canBeFoundViaKnock": "• 請求加入同管理員批准",
     "sendActivities": "發送活動",
     "directMessage": "直接訊息",
     "newDirectMessage": "新直接訊息",
@@ -1172,7 +1162,6 @@
     "inviteDesc": "按用戶名、代碼或連結邀請",
     "editCourseDesc": "喺呢度你可以編輯課程標題、描述等。",
     "permissionsDesc": "設定權限，例如邊個可以邀請用戶、發送訊息、建立聊天等。",
-    "accessDesc": "你可以將課程開放畀全世界！或者，將課程設為私密同安全。",
     "deleteDesc": "只有管理員可以刪除課程。呢個係破壞性操作，會移除所有用戶同刪除課程內所有選擇嘅聊天。請小心操作。",
     "whatNow": "而家點？",
     "chooseNextActivity": "揀你下一個活動！",
@@ -1245,7 +1234,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-11 10:56:38.012557",
+    "@@last_modified": "2026-12-13 10:51:28.723449",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -3402,10 +3391,6 @@
     "@thereAreCountUsersBlocked": {
         "type": "String",
         "count": {}
-    },
-    "@restricted": {
-        "type": "String",
-        "placeholders": {}
     },
     "@knockRestricted": {
         "type": "String",
@@ -6165,47 +6150,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6441,10 +6390,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8591,11 +8536,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "默認情況下，課程是公開可搜索的，並且需要管理員批准才能加入。您可以隨時編輯這些設置。",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "你正在學習什麼語言？",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -9475,11 +9415,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "允許其他人搜尋你的課程",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "永遠不會錯過聊天！",
     "enableNotificationsDesc": "允許 Pangea Chat 的通知，與你的語言夥伴保持聯繫！",
     "enableNotifications": "允許通知",
@@ -9572,7 +9507,6 @@
     },
     "readingAssistanceTutorialCollectToken": "選擇單詞以了解更多信息",
     "requireAnalyticsAccessTitle": "需要分析訪問才能加入",
-    "requireAnalyticsAccessDesc": "參與者必須授予訪問其學習分析的權限才能加入此課程",
     "analyticsAccessNoticeTitle": "需要分析訪問",
     "analyticsAccessNoticeDesc": "通過加入此課程，您同意授予管理員訪問您的學習分析的權限。",
     "@readingAssistanceTutorialCollectToken": {
@@ -9580,10 +9514,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10862,14 +10792,11 @@
     "readAloudHeardAll": "所有字都聽到了！",
     "readAloudNotHeard": "{count, plural, =1{1個字未聽到} other{{count}個字未聽到}}",
     "readAloudTriesLeft": "{count, plural, =1{剩餘1次機會} other{剩餘{count}次機會}}",
-    "readAloudHeardTranscript": "聽到：{transcript}",
     "readAloudTranscribeFailed": "無法轉錄您的錄音。請檢查您的連線並重試。",
-    "readAloudMicUnavailable": "沒有可用的咪高峰，因此此字將改為意思練習。",
     "readAloudExample": "範例",
     "readAloudStartOver": "重新開始",
     "readAloudStarting": "準備咪高峰中…",
     "readAloudListening": "聆聽中…",
-    "readAloudTake": "第 {number} 次錄音",
     "videoWontPlayHere": "此影片無法在此播放。",
     "watchOnYoutube": "在 YouTube 上觀看",
     "practiceStartWordCount": "{count, plural, =1{個練習詞彙} other{個練習詞彙}}",
@@ -11035,11 +10962,48 @@
     "allGoalsCompletedHintTouch": "所有目標已完成。傾偈結束後請點按這裡。",
     "allQuestionsAnsweredHint": "所有問題已回答。傾偈結束後請點擊這裡。",
     "allQuestionsAnsweredHintTouch": "所有問題已回答。傾偈結束後請點按這裡。",
+    "protectedRefusedMediaOutside": "此課程以外嘅圖片同影片已關閉。",
+    "protectedRefusedMedia": "圖片同影片已關閉。",
     "coursePlanNotChanged": "課程計劃未更改。請檢查您的連線並重試。",
     "courseCanDoListNotSaved": "你的課程已建立，但其{canDo}清單未儲存。請檢查你的連線並重試。",
     "coursePlanSavedCanDoListNotSaved": "課程計劃已儲存，但其{canDo}列表未儲存。請檢查您的連線並重試。",
     "protectedRefusedSetBy": "{refusal} 由 {teacher} 設定。",
+    "whoCanJoin": "誰可以加入？",
+    "approvalRequired": "需要批准",
+    "courseAccessCodeNote": "無論您選擇哪種方式，擁有您的課程代碼或邀請的學生都可以立即加入。",
+    "requireAnalyticsAccessSummary": "學生加入時會同你分享佢哋嘅學習進度。",
+    "courseAccessProtected": "受保護",
+    "courseKindPublicDesc": "適用於全球學習社群。\n會在課程搜尋中列出。任何人都可以加入。",
+    "courseKindApprovalRequiredDesc": "適用於設有入學門檻的線上學校。\n會在課程搜尋中列出。您可審批加入者。",
+    "courseKindPrivateDesc": "適用於不設公開招生的機構。\n不會在課程搜尋中列出。您可控制加入者。",
+    "courseKindProtectedDesc": "適用於有未成年學生的機構。\n不會在課程搜尋中列出。您可控制加入者。學生帳戶由本課程管理。",
+    "courseKindProtectedHow": "只有經過驗證的教育工作者才能在教育工作者儀表板中建立受保護課程。",
+    "courseKindProtectedLocked": "此課程受保護。其類型只能在教育工作者儀表板中更改。",
     "signedInAs": "以 {account} 身份登入",
     "notYou": "唔係你？",
-    "userRole": "角色"
+    "userRole": "角色",
+    "showEmojis": "顯示表情符號",
+    "showTranscriptions": "顯示轉錄",
+    "readAloudMicUnavailableTitle": "無咪高峰",
+    "readAloudMicUnavailableBody": "口語練習需要咪高峰。喺今次練習嘅剩餘時間，所有口語練習會變成意思練習。",
+    "practiceSkillPausedToday": "你今日已經練習過呢啲字喇。聽日再試過啦。",
+    "practiceSkillNeedsConnection": "需要網絡連線。",
+    "practiceSkillMeaningOnly": "呢個練習淨係考意思。",
+    "playLevelEasyTileLine": "完整提示",
+    "playLevelMediumTileLine": "詞語提示",
+    "playLevelHardTileLine": "語音通話",
+    "moderationRefusedName": "自動篩選器不允許使用此名稱。請選擇另一個名稱。如果你認為這是錯誤，請告知你的老師。",
+    "moderationRefusedUsername": "自動篩選器不允許使用此用戶名。請選擇另一個用戶名。如果你認為這是錯誤，請告知你的老師。",
+    "accountPausedByCourse": "{course} 已暫停您的帳戶。如要查詢，請聯絡該課程的管理員。",
+    "accountPausedByYourCourse": "您的課程已暫停您的帳戶。如要查詢，請聯絡您課程的管理員。",
+    "accountPausedByPangea": "Pangea 已暫停您的帳戶。如要查詢，請聯絡 Pangea 支援。",
+    "accountPausedSendRetry": "無法傳送。請稍後再試。",
+    "translationOffInMedium": "喺{level}入面，翻譯功能已關閉。",
+    "writingHelpOffInMedium": "喺{level}入面，寫作助手功能已關閉。",
+    "freeProCodeOffer": "{months, plural, =1{此代碼讓您免費使用1個月Pro。} other{此代碼讓您免費使用{months}個月Pro。}}",
+    "claimFreePro": "領取免費Pro",
+    "claimFreeProOnWeb": "在網頁上領取",
+    "freeProClaimed": "您擁有Pro會籍直到{date}。",
+    "alreadyHaveProUntil": "您已擁有Pro會籍直到{date}。此代碼尚未使用，您可以轉贈他人。",
+    "alreadyHavePro": "您已擁有Pro會籍。此代碼尚未使用，您可以轉贈他人。"
 }

@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:collection/collection.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/pangea/common/models/llm_feedback_model.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
@@ -216,12 +217,27 @@ class SelectModeController with LemmaEmojiSetter {
       modes = matchesL1 ? [] : _audioModes;
     }
 
+    if (translationOffByLevel) {
+      modes = modes.where((m) => !translationModes.contains(m)).toList();
+    }
+
     if (enableRefresh) {
       modes = [...modes, SelectMode.requestRegenerate];
     }
 
     return modes;
   }
+
+  /// The modes that translate a message.
+  static const translationModes = {
+    SelectMode.translate,
+    SelectMode.speechTranslation,
+  };
+
+  /// Whether this message's session level turns translation off: its
+  /// translate buttons show disabled and say so when tapped.
+  bool get translationOffByLevel =>
+      !messageEvent.room.playLevel.readingTranslationOn;
 
   bool get isLoading => currentModeStateNotifier?.value is AsyncLoading;
 

@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-11 10:56:37.568473",
+    "@@last_modified": "2026-12-13 10:51:27.596966",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -2413,8 +2413,6 @@
     "@files": {},
     "knockRestricted": "Tıklatma kısıtlı",
     "@knockRestricted": {},
-    "restricted": "Kısıtlı",
-    "@restricted": {},
     "swipeRightToLeftToReply": "Yanıtlamak için sağdan sola kaydır",
     "@swipeRightToLeftToReply": {},
     "alwaysUse24HourFormat": "false",
@@ -3222,17 +3220,8 @@
     "introductions": "Tanıtımlar",
     "announcements": "Duyurular",
     "activities": "Aktiviteler",
-    "access": "Erişim",
-    "howSpaceCanBeFound": "Bu kurs nasıl bulunabilir",
     "private": "Özel",
-    "cannotBeFoundInSearch": "Aramada bulunamaz",
     "public": "Genel",
-    "visibleToCommunity": "\"Bir kurs bul\" aracılığıyla Pangea Chat topluluğuna görünür",
-    "howSpaceCanBeJoined": "Bu kurs nasıl katılabilir",
-    "canBeFoundVia": "Şu yollarla bulunabilir:",
-    "canBeFoundViaInvitation": "• davet",
-    "canBeFoundViaCodeOrLink": "• kod veya bağlantı",
-    "canBeFoundViaKnock": "• katılma isteği ve yönetici onayı",
     "sendActivities": "Aktiviteleri gönder",
     "directMessage": "Özel Mesaj",
     "newDirectMessage": "Yeni özel mesaj",
@@ -3284,7 +3273,6 @@
     "inviteDesc": "Kullanıcı adı, kod veya bağlantı ile",
     "editCourseDesc": "Burada kurs başlığını, açıklamasını vb. düzenleyebilirsiniz.",
     "permissionsDesc": "Kimin kullanıcı davet edebileceği, mesaj gönderebileceği, sohbet oluşturabileceği gibi izinleri ayarlayın.",
-    "accessDesc": "Kursunuzu dünyaya açık hale getirebilirsiniz! Ya da, kursunuzu özel ve güvenli yapabilirsiniz.",
     "deleteDesc": "Sadece yöneticiler kursu silebilir. Bu, tüm kullanıcıları kaldıran ve kurs içindeki tüm seçili sohbetleri silen yıkıcı bir işlemdir. Dikkatli ilerleyin.",
     "whatNow": "Şimdi ne olacak?",
     "chooseNextActivity": "Bir sonraki etkinliğinizi seçin!",
@@ -5878,47 +5866,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6154,10 +6106,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7940,11 +7888,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Varsayılan olarak, kurslar herkese açık olarak aranabilir ve katılmak için yönetici onayı gerektirir. Bu ayarları istediğiniz zaman düzenleyebilirsiniz.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Hangi dili öğreniyorsunuz?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8819,11 +8762,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Diğerlerinin kursunuzu aramasına izin ver",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Sohbeti asla kaçırmayın!",
     "enableNotificationsDesc": "Pangea Sohbeti için bildirimlere izin verin ve dil arkadaşlarınızla bağlantıda kalın!",
     "enableNotifications": "Bildirimlere izin ver",
@@ -8916,7 +8854,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Daha fazla bilgi edinmek için kelimeleri seçin",
     "requireAnalyticsAccessTitle": "Katılmak için analiz erişimi gereklidir",
-    "requireAnalyticsAccessDesc": "Katılımcıların bu kursa katılmak için öğrenme analizlerine erişim izni vermesi gerekmektedir",
     "analyticsAccessNoticeTitle": "Analiz Erişimi Gereklidir",
     "analyticsAccessNoticeDesc": "Bu kursa katılarak, yöneticilere öğrenme analizlerinize erişim izni vermeyi kabul edersiniz.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8924,10 +8861,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10206,14 +10139,11 @@
     "readAloudHeardAll": "Her kelime duyuldu!",
     "readAloudNotHeard": "{count, plural, =1{1 kelime duyulmadı} other{{count} kelime duyulmadı}}",
     "readAloudTriesLeft": "{count, plural, =1{1 deneme kaldı} other{{count} deneme kaldı}}",
-    "readAloudHeardTranscript": "Duyuldu: {transcript}",
     "readAloudTranscribeFailed": "Kaydınız yazıya dökülemedi. Bağlantınızı kontrol edin ve tekrar deneyin.",
-    "readAloudMicUnavailable": "Mikrofon kullanılamıyor, bu yüzden bu kelime bir anlam alıştırması olacak.",
     "readAloudExample": "Örnek",
     "readAloudStartOver": "Baştan başla",
     "readAloudStarting": "Mikrofon hazırlanıyor…",
     "readAloudListening": "Dinleniyor…",
-    "readAloudTake": "Alıştırma {number}",
     "videoWontPlayHere": "Bu video burada oynatılamaz.",
     "watchOnYoutube": "YouTube'da İzle",
     "practiceStartWordCount": "{count, plural, =1{pratik yapılacak kelime} other{pratik yapılacak kelime}}",
@@ -10379,11 +10309,48 @@
     "allGoalsCompletedHintTouch": "Tüm hedefler tamamlandı. Sohbeti bitirdiğinizde buraya dokunun.",
     "allQuestionsAnsweredHint": "Tüm sorular yanıtlandı. Sohbeti bitirdiğinizde buraya tıklayın.",
     "allQuestionsAnsweredHintTouch": "Tüm sorular yanıtlandı. Sohbeti bitirdiğinizde buraya dokunun.",
+    "protectedRefusedMediaOutside": "Bu kurs dışındaki resimler ve videolar kapatıldı.",
+    "protectedRefusedMedia": "Resimler ve videolar kapatıldı.",
     "coursePlanNotChanged": "Kurs planı değiştirilemedi. Bağlantınızı kontrol edip tekrar deneyin.",
     "courseCanDoListNotSaved": "Kursunuz oluşturuldu, ancak {canDo} listeniz kaydedilemedi. Bağlantınızı kontrol edin ve tekrar deneyin.",
     "coursePlanSavedCanDoListNotSaved": "Ders planı kaydedildi ancak {canDo} listesi kaydedilemedi. Bağlantınızı kontrol edip tekrar deneyin.",
     "protectedRefusedSetBy": "{refusal} Ayarlayan: {teacher}.",
+    "whoCanJoin": "Kimler katılabilir?",
+    "approvalRequired": "Onay gerekli",
+    "courseAccessCodeNote": "Kurs kodunuz veya davetiyeniz olan öğrenciler, ne seçerseniz seçin, hemen katılabilirler.",
+    "requireAnalyticsAccessSummary": "Öğrenciler katıldıklarında öğrenme ilerlemelerini sizinle paylaşır.",
+    "courseAccessProtected": "Korumalı",
+    "courseKindPublicDesc": "Genel öğrenme toplulukları için.\nDers aramasında listelenir. Herkes katılabilir.",
+    "courseKindApprovalRequiredDesc": "Kayıtları kontrollü çevrimiçi okullar için.\nDers aramasında listelenir. Kimin katılacağını siz onaylarsınız.",
+    "courseKindPrivateDesc": "Açık kaydı olmayan kurumlar için.\nDers aramasında listelenmez. Kimin katılacağını siz kontrol edersiniz.",
+    "courseKindProtectedDesc": "Küçük yaşta öğrencileri olan kurumlar için.\nDers aramasında listelenmez. Kimin katılacağını siz kontrol edersiniz. Öğrenci hesapları bu kurs tarafından yönetilir.",
+    "courseKindProtectedHow": "Sadece doğrulanmış bir eğitimci, eğitimci panosundan Korumalı bir kurs oluşturabilir.",
+    "courseKindProtectedLocked": "Bu kurs Korumalıdır. Türü sadece eğitimci panosundan değiştirilebilir.",
     "signedInAs": "{account} olarak oturum açıldı",
     "notYou": "Siz değil misiniz?",
-    "userRole": "Rol"
+    "userRole": "Rol",
+    "showEmojis": "Emojileri göster",
+    "showTranscriptions": "Transkriptleri göster",
+    "readAloudMicUnavailableTitle": "Mikrofon kullanılamıyor",
+    "readAloudMicUnavailableBody": "Konuşma pratiği için bir mikrofona ihtiyacınız var. Bu oturumun geri kalanında, sesli okuyacağınız kelimeler yerine anlam alıştırmaları yapılacaktır.",
+    "practiceSkillPausedToday": "Bugün bu kelimeleri bu şekilde çalıştınız. Yarın tekrar deneyin.",
+    "practiceSkillNeedsConnection": "İnternet bağlantısı gerekiyor.",
+    "practiceSkillMeaningOnly": "Bu alıştırma sadece anlamları kapsar.",
+    "playLevelEasyTileLine": "Tam yardım",
+    "playLevelMediumTileLine": "Kelime yardımı",
+    "playLevelHardTileLine": "Sesli arama",
+    "moderationRefusedName": "Otomatik bir filtre bu isme izin vermiyor. Lütfen başka bir isim seçin. Bunun bir hata olduğunu düşünüyorsanız öğretmeninize bildirin.",
+    "moderationRefusedUsername": "Otomatik bir filtre bu kullanıcı adına izin vermiyor. Lütfen başka bir kullanıcı adı seçin. Bunun bir hata olduğunu düşünüyorsanız öğretmeninize bildirin.",
+    "accountPausedByCourse": "{course}, hesabınızı duraklattı. Bu konuda bilgi almak için kurs yöneticilerine mesaj gönderin.",
+    "accountPausedByYourCourse": "Kursunuz hesabınızı duraklattı. Bu konuda bilgi almak için kursunuzun yöneticilerine mesaj gönderin.",
+    "accountPausedByPangea": "Pangea hesabınızı duraklattı. Bu konuda bilgi almak için Pangea desteğine mesaj gönderin.",
+    "accountPausedSendRetry": "Gönderilemedi. Lütfen birazdan tekrar deneyin.",
+    "translationOffInMedium": "Çeviri {level} seviyesinde kapalı.",
+    "writingHelpOffInMedium": "Yazma yardımı {level} seviyesinde kapalı.",
+    "freeProCodeOffer": "{months, plural, =1{Bu kod size 1 ay ücretsiz Pro verir.} other{Bu kod size {months} ay ücretsiz Pro verir.}}",
+    "claimFreePro": "Ücretsiz Pro'yu Al",
+    "claimFreeProOnWeb": "Web'den al",
+    "freeProClaimed": "{date} tarihine kadar Pro'nuz var.",
+    "alreadyHaveProUntil": "{date} tarihine kadar zaten Pro'nuz var. Bu kod hala kullanılmadı, bu yüzden başkasına verebilirsiniz.",
+    "alreadyHavePro": "Zaten Pro'nuz var. Bu kod hala kullanılmadı, bu yüzden başkasına verebilirsiniz."
 }

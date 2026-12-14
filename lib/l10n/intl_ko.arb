@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:34.866263",
+    "@@last_modified": "2026-12-13 10:51:18.835609",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -2410,8 +2410,6 @@
     },
     "gallery": "갤러리",
     "@gallery": {},
-    "restricted": "스페이스 멤버로 제한",
-    "@restricted": {},
     "knockRestricted": "스페이스 멤버만 참가 요청 가능",
     "@knockRestricted": {},
     "swipeRightToLeftToReply": "오른쪽에서 왼쪽으로 스와이프해서 답장",
@@ -3256,17 +3254,8 @@
     "introductions": "소개",
     "announcements": "공지사항",
     "activities": "활동",
-    "access": "접근",
-    "howSpaceCanBeFound": "이 강좌를 찾는 방법",
     "private": "비공개",
-    "cannotBeFoundInSearch": "검색에서 찾을 수 없음",
     "public": "공개",
-    "visibleToCommunity": "\"강좌 찾기\"를 통해 더 넓은 판게아 채팅 커뮤니티에 표시됨",
-    "howSpaceCanBeJoined": "이 강좌에 참여하는 방법",
-    "canBeFoundVia": "다음 방법으로 찾을 수 있음:",
-    "canBeFoundViaInvitation": "• 초대",
-    "canBeFoundViaCodeOrLink": "• 코드 또는 링크",
-    "canBeFoundViaKnock": "• 요청 후 관리자 승인",
     "sendActivities": "활동 보내기",
     "directMessage": "개인 메시지",
     "newDirectMessage": "새 개인 메시지",
@@ -3318,7 +3307,6 @@
     "inviteDesc": "사용자 이름, 코드 또는 링크로 초대",
     "editCourseDesc": "여기서 코스 제목, 설명 등을 편집할 수 있습니다.",
     "permissionsDesc": "초대할 수 있는 사용자, 메시지 보내기, 채팅 만들기 등의 권한을 설정하세요.",
-    "accessDesc": "코스를 공개하거나 비공개로 안전하게 설정할 수 있습니다!",
     "deleteDesc": "코스는 관리자만 삭제할 수 있습니다. 이는 모든 사용자와 선택된 채팅을 삭제하는 파괴적인 작업입니다. 신중히 진행하세요.",
     "whatNow": "이제 무엇을 할까요?",
     "chooseNextActivity": "다음 활동을 선택하세요!",
@@ -5773,47 +5761,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6049,10 +6001,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7835,11 +7783,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "기본적으로 과정은 공개적으로 검색 가능하며 참여하려면 관리자 승인이 필요합니다. 언제든지 이러한 설정을 수정할 수 있습니다.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "어떤 언어를 배우고 있나요?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8714,11 +8657,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "다른 사람들이 당신의 강좌를 검색할 수 있도록 허용",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "채팅을 놓치지 마세요!",
     "enableNotificationsDesc": "Pangea Chat의 알림을 허용하고 언어 친구들과 연결 상태를 유지하세요!",
     "enableNotifications": "알림 허용",
@@ -8811,7 +8749,6 @@
     },
     "readingAssistanceTutorialCollectToken": "배우고 싶은 단어를 선택하세요",
     "requireAnalyticsAccessTitle": "참여를 위해 분석 접근 권한 필요",
-    "requireAnalyticsAccessDesc": "참여자는 이 과정에 참여하기 위해 학습 분석에 대한 접근 권한을 부여해야 합니다.",
     "analyticsAccessNoticeTitle": "분석 접근 권한 필요",
     "analyticsAccessNoticeDesc": "이 과정에 참여함으로써, 귀하는 관리자에게 귀하의 학습 분석에 대한 접근 권한을 부여하는 것에 동의합니다.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8819,10 +8756,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10101,14 +10034,11 @@
     "readAloudHeardAll": "모든 단어를 들었습니다!",
     "readAloudNotHeard": "{count, plural, =1{듣지 못한 단어 1개} other{듣지 못한 단어 {count}개}}",
     "readAloudTriesLeft": "{count, plural, =1{남은 시도 1회} other{남은 시도 {count}회}}",
-    "readAloudHeardTranscript": "들음: {transcript}",
     "readAloudTranscribeFailed": "녹음을 필사할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.",
-    "readAloudMicUnavailable": "사용 가능한 마이크가 없습니다. 대신 이 단어는 의미 연습입니다.",
     "readAloudExample": "예시",
     "readAloudStartOver": "다시 시작",
     "readAloudStarting": "마이크 준비 중…",
     "readAloudListening": "듣는 중…",
-    "readAloudTake": "{number}번째 시도",
     "videoWontPlayHere": "이 동영상은 여기에서 재생되지 않습니다.",
     "watchOnYoutube": "YouTube에서 시청",
     "practiceStartWordCount": "{count, plural, =1{연습할 단어} other{연습할 단어}}",
@@ -10274,11 +10204,48 @@
     "allGoalsCompletedHintTouch": "모든 목표 달성. 채팅이 끝나면 여기를 탭하세요.",
     "allQuestionsAnsweredHint": "모든 질문에 답변했습니다. 채팅이 끝나면 여기를 클릭하세요.",
     "allQuestionsAnsweredHintTouch": "모든 질문에 답변했습니다. 채팅이 끝나면 여기를 탭하세요.",
+    "protectedRefusedMediaOutside": "이 코스 외부의 이미지와 동영상은 꺼져 있습니다.",
+    "protectedRefusedMedia": "이미지와 동영상은 꺼져 있습니다.",
     "coursePlanNotChanged": "코스 계획이 변경되지 않았습니다. 연결 상태를 확인하고 다시 시도해 주세요.",
     "courseCanDoListNotSaved": "코스가 생성되었지만, {canDo} 목록이 저장되지 않았습니다. 연결 상태를 확인하고 다시 시도하세요.",
     "coursePlanSavedCanDoListNotSaved": "수강 계획은 저장되었지만, {canDo} 목록은 저장되지 않았습니다. 연결 상태를 확인하고 다시 시도해 주세요.",
     "protectedRefusedSetBy": "{refusal} {teacher}님이 설정했습니다.",
+    "whoCanJoin": "누가 참여할 수 있나요?",
+    "approvalRequired": "승인 필요",
+    "courseAccessCodeNote": "코스 코드 또는 초대가 있는 학생은 무엇을 선택하든 즉시 참여할 수 있습니다.",
+    "requireAnalyticsAccessSummary": "학생들이 참여하면 학습 진행 상황을 공유합니다.",
+    "courseAccessProtected": "보호됨",
+    "courseKindPublicDesc": "학습을 위한 글로벌 커뮤니티입니다.\n코스 검색에 표시됩니다. 누구나 참여할 수 있습니다.",
+    "courseKindApprovalRequiredDesc": "등록이 제한된 온라인 학교용입니다.\n코스 검색에 표시됩니다. 참여자를 승인합니다.",
+    "courseKindPrivateDesc": "공개 등록이 없는 기관용입니다.\n코스 검색에 표시되지 않습니다. 참여자를 관리합니다.",
+    "courseKindProtectedDesc": "미성년자가 있는 기관용입니다.\n코스 검색에 표시되지 않습니다. 참여자를 관리합니다. 학생 계정은 이 코스에서 관리됩니다.",
+    "courseKindProtectedHow": "인증된 교육자만 교육자 대시보드에서 보호된 코스를 만들 수 있습니다.",
+    "courseKindProtectedLocked": "이 코스는 보호됩니다. 코스 종류는 교육자 대시보드에서만 변경할 수 있습니다.",
     "signedInAs": "{account}으로 로그인됨",
     "notYou": "본인이 아니신가요?",
-    "userRole": "역할"
+    "userRole": "역할",
+    "showEmojis": "이모티콘 표시",
+    "showTranscriptions": "스크립트 표시",
+    "readAloudMicUnavailableTitle": "사용 가능한 마이크 없음",
+    "readAloudMicUnavailableBody": "말하기 연습에는 마이크가 필요합니다. 이번 세션의 남은 시간 동안 소리 내어 읽을 단어는 의미 연습으로 대체됩니다.",
+    "practiceSkillPausedToday": "오늘 이 단어들을 이렇게 연습하셨습니다. 내일 다시 시도해 보세요.",
+    "practiceSkillNeedsConnection": "인터넷 연결이 필요합니다.",
+    "practiceSkillMeaningOnly": "이 연습은 의미만 다룹니다.",
+    "playLevelEasyTileLine": "전체 도움말",
+    "playLevelMediumTileLine": "단어 도움말",
+    "playLevelHardTileLine": "음성 통화",
+    "moderationRefusedName": "자동 필터에서 이 이름을 허용하지 않습니다. 다른 이름을 선택해 주세요. 오류라고 생각하시면 선생님께 말씀해 주세요.",
+    "moderationRefusedUsername": "자동 필터에서 이 사용자 이름을 허용하지 않습니다. 다른 사용자 이름을 선택해 주세요. 오류라고 생각하시면 선생님께 말씀해 주세요.",
+    "accountPausedByCourse": "{course}에서 회원님의 계정을 일시 중지했습니다. 문의하려면 과정 관리자에게 메시지를 보내세요.",
+    "accountPausedByYourCourse": "회원님의 과정에서 계정을 일시 중지했습니다. 문의하려면 과정 관리자에게 메시지를 보내세요.",
+    "accountPausedByPangea": "Pangea에서 회원님의 계정을 일시 중지했습니다. 문의하려면 Pangea 지원팀에 메시지를 보내세요.",
+    "accountPausedSendRetry": "보낼 수 없습니다. 잠시 후 다시 시도하세요.",
+    "translationOffInMedium": "{level}에서 번역이 꺼져 있습니다.",
+    "writingHelpOffInMedium": "{level}에서 작문 도우미가 꺼져 있습니다.",
+    "freeProCodeOffer": "{months, plural, =1{이 코드로 1개월 Pro를 무료로 이용할 수 있습니다.} other{이 코드로 {months}개월 Pro를 무료로 이용할 수 있습니다.}}",
+    "claimFreePro": "Pro 무료 이용하기",
+    "claimFreeProOnWeb": "웹에서 이용하기",
+    "freeProClaimed": "{date}까지 Pro를 이용할 수 있습니다.",
+    "alreadyHaveProUntil": "{date}까지 이미 Pro를 이용하고 있습니다. 이 코드는 아직 사용되지 않았으므로 다른 사람에게 전달할 수 있습니다.",
+    "alreadyHavePro": "이미 Pro를 이용하고 있습니다. 이 코드는 아직 사용되지 않았으므로 다른 사람에게 전달할 수 있습니다."
 }

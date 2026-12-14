@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:32.870897",
+    "@@last_modified": "2026-12-13 10:51:14.284746",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -2000,7 +2000,6 @@
     "unreadChatsInApp": "{appname}: {unread} nelegitaj konversacioj",
     "noDatabaseEncryption": "Datumbaza ĉifrado ne estas subtenata en ĉi tiu platformo",
     "thereAreCountUsersBlocked": "Nuntempe estas {count} uzantoj blokitaj.",
-    "restricted": "Restriktita",
     "knockRestricted": "Knock limigita",
     "goToSpace": "Iru al spaco: {space}",
     "markAsUnread": "Marki kiel nelegitan",
@@ -2659,17 +2658,8 @@
     "introductions": "Enkondukoj",
     "announcements": "Anoncoj",
     "activities": "Aktivecoj",
-    "access": "Aksesoj",
-    "howSpaceCanBeFound": "Kiel ĉi tiu kurso povas esti trovita",
     "private": "Private",
-    "cannotBeFoundInSearch": "Ne povas esti trovita en serĉo",
     "public": "Publika",
-    "visibleToCommunity": "Videbla al la pli vasta Pangea Chat-komunumo per \"Trovu kurson\"",
-    "howSpaceCanBeJoined": "Kiel oni povas aliĝi al ĉi tiu kurso",
-    "canBeFoundVia": "Eblas trovi per:",
-    "canBeFoundViaInvitation": "• invito",
-    "canBeFoundViaCodeOrLink": "• kodo aŭ ligilo",
-    "canBeFoundViaKnock": "• peto aliĝi kaj administranto aprobas",
     "sendActivities": "Sendu agadojn",
     "directMessage": "Rekta mesaĝo",
     "newDirectMessage": "Nova rekta mesaĝo",
@@ -2721,7 +2711,6 @@
     "inviteDesc": "Per uzantnomo, per kodo aŭ ligilo",
     "editCourseDesc": "Ĉi tie vi povas redakti la titolon, priskribon, ktp. de la kurso.",
     "permissionsDesc": "Agordi permesojn kiel kiu povas inviti uzantojn, sendi mesaĝojn, krei babilejojn, ktp.",
-    "accessDesc": "Vi povas fari vian kurson malfermita al la mondo! Aŭ, fari vian kurson private kaj sekura.",
     "deleteDesc": "Nur administrantoj povas forigi kurson. Ĉi tio estas detrua ago kiu forigas ĉiujn uzantojn kaj forigas ĉiujn elektitajn babilejojn ene de la kurso. Estu singarda.",
     "whatNow": "Kio nun?",
     "chooseNextActivity": "Elektu vian sekvan agadon!",
@@ -3767,10 +3756,6 @@
     "@thereAreCountUsersBlocked": {
         "type": "String",
         "count": {}
-    },
-    "@restricted": {
-        "type": "String",
-        "placeholders": {}
     },
     "@knockRestricted": {
         "type": "String",
@@ -6522,47 +6507,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6798,10 +6747,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8584,11 +8529,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Laŭ la defaŭlto, kursoj estas publike serĉeblaj kaj postulas administran aprobon por aliĝi. Vi povas redakti ĉi tiujn agordojn iam ajn.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Kian lingvon vi lernas?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -9463,11 +9403,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Permesi aliajn serĉi vian kurson",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Neniam maltrafu chaton!",
     "enableNotificationsDesc": "Permesu notifikojn por Pangea Chat kaj restu konektita kun viaj lingvaj amikoj!",
     "enableNotifications": "Permesu notifikojn",
@@ -9560,7 +9495,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Elektu vortojn por lerni pli pri ili",
     "requireAnalyticsAccessTitle": "Postuli aliron al analitiko por aliĝi",
-    "requireAnalyticsAccessDesc": "Partoprenantoj devas doni aliron al siaj lernaj analitiko por aliĝi al ĉi tiu kurso",
     "analyticsAccessNoticeTitle": "Aldona aliro al analitiko postulata",
     "analyticsAccessNoticeDesc": "Per aliĝo al ĉi tiu kurso, vi konsentas doni al administrantoj aliron al viaj lernaj analitiko.",
     "@readingAssistanceTutorialCollectToken": {
@@ -9568,10 +9502,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10850,14 +10780,11 @@
     "readAloudHeardAll": "Ĉiu vorto aŭdita!",
     "readAloudNotHeard": "{count, plural, =1{1 vorto ne aŭdita} other{{count} vortoj ne aŭditaj}}",
     "readAloudTriesLeft": "{count, plural, =1{1 provo restas} other{{count} provoj restas}}",
-    "readAloudHeardTranscript": "Aŭdita: {transcript}",
     "readAloudTranscribeFailed": "Ne eblis transskribi vian registradon. Kontrolu vian konekton kaj reprovu.",
-    "readAloudMicUnavailable": "Neniu mikrofono disponeblas, do ĉi tiu vorto estas signifo-ekzerco anstataŭe.",
     "readAloudExample": "Ekzemplo",
     "readAloudStartOver": "Rekomenci",
     "readAloudStarting": "Pretigas la mikrofonon…",
     "readAloudListening": "Aŭskultas…",
-    "readAloudTake": "Provo {number}",
     "videoWontPlayHere": "Ĉi tiu video ne ludos ĉi tie.",
     "watchOnYoutube": "Spektu en YouTube",
     "practiceStartWordCount": "{count, plural, =1{vorto por ekzerci} other{vortoj por ekzerci}}",
@@ -11023,11 +10950,48 @@
     "allGoalsCompletedHintTouch": "Ĉiuj celoj plenumitaj. Frapu ĉi tie kiam vi finos babili.",
     "allQuestionsAnsweredHint": "Ĉiuj demandoj responditaj. Alklaku ĉi tie kiam vi finos babili.",
     "allQuestionsAnsweredHintTouch": "Ĉiuj demandoj responditaj. Frapu ĉi tie kiam vi finos babili.",
+    "protectedRefusedMediaOutside": "Bildoj kaj filmetoj ekster ĉi tiu kurso estas malŝaltitaj.",
+    "protectedRefusedMedia": "Bildoj kaj filmetoj estas malŝaltitaj.",
     "coursePlanNotChanged": "La kursplano ne estis ŝanĝita. Kontrolu vian konekton kaj reprovu.",
     "courseCanDoListNotSaved": "Via kurso estis kreita, sed ĝia {canDo} listo ne estis konservita. Kontrolu vian konekton kaj reprovu.",
     "coursePlanSavedCanDoListNotSaved": "La kursplano estis konservita, sed ĝia {canDo} listo ne. Kontrolu vian konekton kaj reprovu.",
     "protectedRefusedSetBy": "{refusal} Fiksita de {teacher}.",
+    "whoCanJoin": "Kiu povas aliĝi?",
+    "approvalRequired": "Aprobo necesa",
+    "courseAccessCodeNote": "Studentoj kun via kurskodo aŭ invito povas aliĝi tuj, kion ajn vi elektas.",
+    "requireAnalyticsAccessSummary": "Studentoj kunhavigas sian lernan progreson kun vi kiam ili aliĝas.",
+    "courseAccessProtected": "Protektita",
+    "courseKindPublicDesc": "Por tutmondaj lernokomunumoj.\nListigita en kursoserĉo. Ĉiu povas aliĝi.",
+    "courseKindApprovalRequiredDesc": "Por retaj lernejoj kun kontrolita aliĝo.\nListigita en kursoserĉo. Vi aprobas kiu aliĝas.",
+    "courseKindPrivateDesc": "Por institucioj sen malferma aliĝo.\nNe listigita en kursoserĉo. Vi regas kiu aliĝas.",
+    "courseKindProtectedDesc": "Por institucioj kun neplenaĝuloj.\nNe listigita en kursoserĉo. Vi regas kiu aliĝas. Studentaj kontoj estas administrataj de ĉi tiu kurso.",
+    "courseKindProtectedHow": "Nur kontrolita edukisto povas krei Protektitan kurson, el la edukista panelo.",
+    "courseKindProtectedLocked": "Ĉi tiu kurso estas Protektita. Ĝia tipo povas esti ŝanĝita nur el la edukista panelo.",
     "signedInAs": "Ensalutinta kiel {account}",
     "notYou": "Ĉu ne vi?",
-    "userRole": "Rolo"
+    "userRole": "Rolo",
+    "showEmojis": "Montri emotikonojn",
+    "showTranscriptions": "Montri transskribaĵojn",
+    "readAloudMicUnavailableTitle": "Mankas mikrofono",
+    "readAloudMicUnavailableBody": "Parolpraktiko bezonas mikrofonon. Por la resto de ĉi tiu sesio, vortoj, kiujn vi laŭtlegus, fariĝos signifekzercoj anstataŭe.",
+    "practiceSkillPausedToday": "Vi praktikis ĉi tiujn vortojn tiel hodiaŭ. Provu denove morgaŭ.",
+    "practiceSkillNeedsConnection": "Bezonas interretan konekton.",
+    "practiceSkillMeaningOnly": "Ĉi tiu praktiko kovras nur signifojn.",
+    "playLevelEasyTileLine": "Plena helpo",
+    "playLevelMediumTileLine": "Vorta helpo",
+    "playLevelHardTileLine": "Voĉvoko",
+    "moderationRefusedName": "Aŭtomata filtrilo ne permesas ĉi tiun nomon. Bonvolu elekti alian nomon. Se vi pensas, ke tio estas eraro, diru al via instruisto.",
+    "moderationRefusedUsername": "Aŭtomata filtrilo ne permesas ĉi tiun uzantnomon. Bonvolu elekti alian uzantnomon. Se vi pensas, ke tio estas eraro, diru al via instruisto.",
+    "accountPausedByCourse": "{course} paŭzigis vian konton. Por demandi pri tio, mesaĝu al la administrantoj de la kurso.",
+    "accountPausedByYourCourse": "Via kurso paŭzigis vian konton. Por demandi pri tio, mesaĝu al la administrantoj de via kurso.",
+    "accountPausedByPangea": "Pangea paŭzigis vian konton. Por demandi pri tio, mesaĝu al la subteno de Pangea.",
+    "accountPausedSendRetry": "Ne eblis sendi. Provu denove post momento.",
+    "translationOffInMedium": "Tradukado estas malŝaltita en {level}.",
+    "writingHelpOffInMedium": "Skribhelpo estas malŝaltita en {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Ĉi tiu kodo donas al vi 1 monaton da Pro senpage.} other{Ĉi tiu kodo donas al vi {months} monatojn da Pro senpage.}}",
+    "claimFreePro": "Akiri senpagan Pro",
+    "claimFreeProOnWeb": "Akiri rete",
+    "freeProClaimed": "Vi havas Pro ĝis {date}.",
+    "alreadyHaveProUntil": "Vi jam havas Pro ĝis {date}. Ĉi tiu kodo estas ankoraŭ neuzata, do vi povas transdoni ĝin.",
+    "alreadyHavePro": "Vi jam havas Pro. Ĉi tiu kodo estas ankoraŭ neuzata, do vi povas transdoni ĝin."
 }

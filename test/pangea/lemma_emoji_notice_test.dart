@@ -164,20 +164,24 @@ void main() {
     brightness: brightness,
   );
 
-  WordZoomWidget card(String word, {ScaffoldMessengerState? messenger}) =>
-      WordZoomWidget(
-        token: PangeaTokenText(offset: 0, content: word, length: word.length),
-        construct: ConstructIdentifier(
-          lemma: word,
-          type: ConstructTypeEnum.vocab,
-          category: 'NOUN',
-        ),
-        langCode: 'es',
-        pos: 'NOUN',
-        enableEmojiSelection: true,
-        enableEmojiReactions: false,
-        messenger: messenger,
-      );
+  WordZoomWidget card(
+    String word, {
+    ScaffoldMessengerState? messenger,
+    bool conceal = false,
+  }) => WordZoomWidget(
+    token: PangeaTokenText(offset: 0, content: word, length: word.length),
+    construct: ConstructIdentifier(
+      lemma: word,
+      type: ConstructTypeEnum.vocab,
+      category: 'NOUN',
+    ),
+    langCode: 'es',
+    pos: 'NOUN',
+    enableEmojiSelection: true,
+    enableEmojiReactions: false,
+    messenger: messenger,
+    concealAnswer: conceal,
+  );
 
   /// Opens [child] in the root overlay, as a page with no Navigator of its own
   /// does.
@@ -488,6 +492,51 @@ void main() {
       }, backend);
     });
   }
+
+  testWidgets('a concealed card deals its emojis face down and turns over '
+      'only the one tapped', (tester) async {
+    // A face-down tile holds its emoji unpainted, for its size.
+    Finder shown(String e) =>
+        find.byWidgetPredicate((w) => w is Text && w.data == e).hitTestable();
+
+    await runWithClient(() async {
+      await tester.pumpWidget(workspace(card('perro', conceal: true)));
+      for (var i = 0; i < 40 && find.text('?').evaluate().isEmpty; i++) {
+        await tester.runAsync(
+          () => Future.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump(const Duration(seconds: 1));
+      }
+
+      expect(find.text('?'), findsNWidgets(2), reason: 'one card per emoji');
+      expect(shown(emoji), findsNothing);
+      expect(shown(otherEmoji), findsNothing);
+
+      await tester.tap(find.text('?').first);
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(shown(emoji), findsOneWidget, reason: 'the tapped card');
+      expect(shown(otherEmoji), findsNothing, reason: 'not its neighbour');
+      expect(find.text('?'), findsOneWidget);
+      expect(noticeSpent(), isFalse, reason: 'a turn chooses nothing');
+
+      // The other card turns over from the keyboard too: focus it, press
+      // Enter.
+      final inkWells = find.ancestor(
+        of: find.text('?'),
+        matching: find.byType(InkWell),
+      );
+      Focus.of(tester.element(find.text('?'))).requestFocus();
+      final well = tester.widget<InkWell>(inkWells.first);
+      expect(well.onTap, isNotNull, reason: 'a face-down card is focusable');
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(shown(otherEmoji), findsOneWidget, reason: 'Enter turned it over');
+    }, backend);
+  });
 }
 
 /// A Spanish learner whose profile has loaded, holding it in memory so a case

@@ -195,6 +195,7 @@ class ReadAloudPracticeExerciseGenerator {
           if (cutAfter) const TextSpan(text: ExampleMessageUtil.ellipsisAfter),
         ],
         textOffset: window.first.text.offset,
+        source: exercise.exampleMessage.source,
       ),
     );
   }

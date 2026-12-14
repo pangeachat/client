@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-11 10:56:33.250188",
+    "@@last_modified": "2026-12-13 10:51:15.027105",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -2464,8 +2464,6 @@
         "type": "String",
         "count": {}
     },
-    "restricted": "محدودشده",
-    "@restricted": {},
     "knockRestricted": "در زدن محدود",
     "@knockRestricted": {},
     "goToSpace": "رفتن به فضا: {space}",
@@ -3311,17 +3309,8 @@
     "introductions": "معرفی‌ها",
     "announcements": "اعلامیه‌ها",
     "activities": "فعالیت‌ها",
-    "access": "دسترسی",
-    "howSpaceCanBeFound": "چگونه این دوره قابل پیدا کردن است",
     "private": "خصوصی",
-    "cannotBeFoundInSearch": "در جستجو قابل پیدا کردن نیست",
     "public": "عمومی",
-    "visibleToCommunity": "قابل مشاهده برای جامعه گسترده‌تر چت پنگئا از طریق \"پیدا کردن دوره\"",
-    "howSpaceCanBeJoined": "چگونه می‌توان به این دوره پیوست",
-    "canBeFoundVia": "می‌تواند از طریق:",
-    "canBeFoundViaInvitation": "• دعوت‌نامه",
-    "canBeFoundViaCodeOrLink": "• کد یا لینک",
-    "canBeFoundViaKnock": "• درخواست پیوستن و تایید مدیر",
     "sendActivities": "ارسال فعالیت‌ها",
     "directMessage": "پیام مستقیم",
     "newDirectMessage": "پیام مستقیم جدید",
@@ -3373,7 +3362,6 @@
     "inviteDesc": "با نام کاربری، با کد یا لینک",
     "editCourseDesc": "در اینجا می‌توانید عنوان، توضیحات و موارد دیگر دوره را ویرایش کنید.",
     "permissionsDesc": "مجوزها را تنظیم کنید، مانند اینکه چه کسی می‌تواند کاربران را دعوت کند، پیام ارسال کند، چت ایجاد کند و غیره.",
-    "accessDesc": "می‌توانید دوره خود را برای جهان باز کنید! یا، دوره خود را خصوصی و امن کنید.",
     "deleteDesc": "فقط مدیران می‌توانند دوره را حذف کنند. این یک اقدام مخرب است که تمام کاربران را حذف می‌کند و تمام چت‌های انتخاب شده درون دوره را حذف می‌کند. با احتیاط اقدام کنید.",
     "whatNow": "حالا چه؟",
     "chooseNextActivity": "انتخاب فعالیت بعدی شما!",
@@ -5673,47 +5661,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -5949,10 +5901,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7735,11 +7683,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "به طور پیش‌فرض، دوره‌ها به صورت عمومی قابل جستجو هستند و برای پیوستن به آن‌ها نیاز به تأیید مدیر دارند. شما می‌توانید این تنظیمات را در هر زمان ویرایش کنید.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "شما در حال یادگیری چه زبانی هستید؟",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8609,11 +8552,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "اجازه دهید دیگران دوره شما را جستجو کنند",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "هرگز یک چت را از دست ندهید!",
     "enableNotificationsDesc": "اجازه دهید اعلان‌ها برای چت Pangea فعال شوند و با دوستان زبان خود در ارتباط باشید!",
     "enableNotifications": "اجازه دهید اعلان‌ها فعال شوند",
@@ -8706,7 +8644,6 @@
     },
     "readingAssistanceTutorialCollectToken": "کلمات را برای یادگیری بیشتر انتخاب کنید",
     "requireAnalyticsAccessTitle": "برای پیوستن به دسترسی به تجزیه و تحلیل نیاز است",
-    "requireAnalyticsAccessDesc": "شرکت‌کنندگان باید دسترسی به تجزیه و تحلیل یادگیری خود را برای پیوستن به این دوره اعطا کنند",
     "analyticsAccessNoticeTitle": "دسترسی به تجزیه و تحلیل مورد نیاز است",
     "analyticsAccessNoticeDesc": "با پیوستن به این دوره، شما موافقت می‌کنید که به مدیران دسترسی به تجزیه و تحلیل یادگیری خود را اعطا کنید.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8714,10 +8651,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9996,14 +9929,11 @@
     "readAloudHeardAll": "همه کلمات شنیده شد!",
     "readAloudNotHeard": "{count, plural, =1{۱ کلمه شنیده نشد} other{{count} کلمه شنیده نشد}}",
     "readAloudTriesLeft": "{count, plural, =1{۱ تلاش باقی مانده} other{{count} تلاش باقی مانده}}",
-    "readAloudHeardTranscript": "شنیده شد: {transcript}",
     "readAloudTranscribeFailed": "ضبط شما قابل رونویسی نبود. اتصال خود را بررسی کنید و دوباره امتحان کنید.",
-    "readAloudMicUnavailable": "میکروفونی در دسترس نیست، بنابراین این کلمه به جای آن یک تمرین معنایی است.",
     "readAloudExample": "مثال",
     "readAloudStartOver": "شروع مجدد",
     "readAloudStarting": "آماده‌سازی میکروفون…",
     "readAloudListening": "در حال گوش دادن…",
-    "readAloudTake": "برداشت {number}",
     "videoWontPlayHere": "این ویدئو اینجا پخش نمی‌شود.",
     "watchOnYoutube": "در یوتیوب تماشا کنید",
     "practiceStartWordCount": "{count, plural, =1{کلمه برای تمرین} other{کلمه برای تمرین}}",
@@ -10169,11 +10099,48 @@
     "allGoalsCompletedHintTouch": "همه اهداف تکمیل شد. وقتی چتتان تمام شد، اینجا ضربه بزنید.",
     "allQuestionsAnsweredHint": "همه سوالات پاسخ داده شد. وقتی چتتان تمام شد، اینجا کلیک کنید.",
     "allQuestionsAnsweredHintTouch": "همه سوالات پاسخ داده شد. وقتی چتتان تمام شد، اینجا ضربه بزنید.",
+    "protectedRefusedMediaOutside": "تصاویر و ویدیوهای خارج از این دوره غیرفعال هستند.",
+    "protectedRefusedMedia": "تصاویر و ویدیوها غیرفعال هستند.",
     "coursePlanNotChanged": "برنامه دوره تغییر نکرد. اتصال خود را بررسی کرده و دوباره تلاش کنید.",
     "courseCanDoListNotSaved": "دوره شما ایجاد شد، اما لیست {canDo} آن ذخیره نشد. اتصال خود را بررسی کرده و دوباره امتحان کنید.",
     "coursePlanSavedCanDoListNotSaved": "برنامه درسی ذخیره شد، اما لیست {canDo} آن ذخیره نشد. اتصال خود را بررسی کنید و دوباره امتحان کنید.",
     "protectedRefusedSetBy": "{refusal} توسط {teacher} تنظیم شده است.",
+    "whoCanJoin": "چه کسی می‌تواند بپیوندد؟",
+    "approvalRequired": "نیاز به تأیید",
+    "courseAccessCodeNote": "دانش‌آموزانی که کد دوره یا دعوت‌نامه شما را دارند، هر انتخابی که داشته باشید، می‌توانند بلافاصله بپیوندند.",
+    "requireAnalyticsAccessSummary": "دانش‌آموزان هنگام پیوستن، پیشرفت یادگیری خود را با شما به اشتراک می‌گذارند.",
+    "courseAccessProtected": "محافظت‌شده",
+    "courseKindPublicDesc": "برای جوامع جهانی یادگیری.\nدر جستجوی دوره‌ها فهرست می‌شود. هر کسی می‌تواند بپیوندد.",
+    "courseKindApprovalRequiredDesc": "برای مدارس آنلاین با ثبت‌نام محدود.\nدر جستجوی دوره‌ها فهرست می‌شود. شما تأیید می‌کنید چه کسی بپیوندد.",
+    "courseKindPrivateDesc": "برای مؤسسات بدون ثبت‌نام آزاد.\nدر جستجوی دوره‌ها فهرست نمی‌شود. شما کنترل می‌کنید چه کسی بپیوندد.",
+    "courseKindProtectedDesc": "برای مؤسسات دارای افراد زیر سن قانونی.\nدر جستجوی دوره‌ها فهرست نمی‌شود. شما کنترل می‌کنید چه کسی بپیوندد. حساب‌های دانش‌آموزان توسط این دوره مدیریت می‌شوند.",
+    "courseKindProtectedHow": "فقط یک مربی تأیید شده می‌تواند از طریق داشبورد مربی، یک دوره محافظت‌شده ایجاد کند.",
+    "courseKindProtectedLocked": "این دوره محافظت‌شده است. نوع آن فقط از طریق داشبورد مربی قابل تغییر است.",
     "signedInAs": "با نام کاربری {account} وارد شده‌اید",
     "notYou": "شما نیستید؟",
-    "userRole": "نقش"
+    "userRole": "نقش",
+    "showEmojis": "نمایش اموجی‌ها",
+    "showTranscriptions": "نمایش رونوشت‌ها",
+    "readAloudMicUnavailableTitle": "میکروفون در دسترس نیست",
+    "readAloudMicUnavailableBody": "تمرین گفتاری به میکروفون نیاز دارد. برای بقیه این جلسه، کلماتی که باید با صدای بلند بخوانید، به جای آن به تمرینات معنایی تبدیل می‌شوند.",
+    "practiceSkillPausedToday": "شما امروز این کلمات را به این روش تمرین کردید. فردا دوباره امتحان کنید.",
+    "practiceSkillNeedsConnection": "نیاز به اتصال اینترنت دارد.",
+    "practiceSkillMeaningOnly": "این تمرین فقط معانی را پوشش می‌دهد.",
+    "playLevelEasyTileLine": "راهنمایی کامل",
+    "playLevelMediumTileLine": "راهنمایی کلمه",
+    "playLevelHardTileLine": "تماس صوتی",
+    "moderationRefusedName": "یک فیلتر خودکار این نام را مجاز نمی‌داند. لطفاً نام دیگری انتخاب کنید. اگر فکر می‌کنید این یک اشتباه است، به معلم خود اطلاع دهید.",
+    "moderationRefusedUsername": "یک فیلتر خودکار این نام کاربری را مجاز نمی‌داند. لطفاً نام کاربری دیگری انتخاب کنید. اگر فکر می‌کنید این یک اشتباه است، به معلم خود اطلاع دهید.",
+    "accountPausedByCourse": "{course} حساب شما را متوقف کرده است. برای پرسیدن در مورد آن، به مدیران دوره پیام دهید.",
+    "accountPausedByYourCourse": "دوره شما حساب شما را متوقف کرده است. برای پرسیدن در مورد آن، به مدیران دوره خود پیام دهید.",
+    "accountPausedByPangea": "Pangea حساب شما را متوقف کرده است. برای پرسیدن در مورد آن، به پشتیبانی Pangea پیام دهید.",
+    "accountPausedSendRetry": "ارسال نشد. لحظاتی دیگر دوباره امتحان کنید.",
+    "translationOffInMedium": "ترجمه در {level} خاموش است.",
+    "writingHelpOffInMedium": "کمک نوشتاری در {level} خاموش است.",
+    "freeProCodeOffer": "{months, plural, =1{این کد به شما ۱ ماه اشتراک حرفه‌ای رایگان می‌دهد.} other{این کد به شما {months} ماه اشتراک حرفه‌ای رایگان می‌دهد.}}",
+    "claimFreePro": "اشتراک حرفه‌ای رایگان را دریافت کنید",
+    "claimFreeProOnWeb": "در وب دریافت کنید",
+    "freeProClaimed": "شما تا {date} اشتراک حرفه‌ای دارید.",
+    "alreadyHaveProUntil": "شما تا {date} اشتراک حرفه‌ای دارید. این کد هنوز استفاده نشده است، بنابراین می‌توانید آن را به دیگری بدهید.",
+    "alreadyHavePro": "شما در حال حاضر اشتراک حرفه‌ای دارید. این کد هنوز استفاده نشده است، بنابراین می‌توانید آن را به دیگری بدهید."
 }

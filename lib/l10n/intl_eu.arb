@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-11 10:56:33.264132",
+    "@@last_modified": "2026-12-13 10:51:15.051777",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -2411,8 +2411,6 @@
     },
     "searchMore": "Bilatu gehiago...",
     "@searchMore": {},
-    "restricted": "Mugatuta",
-    "@restricted": {},
     "knockRestricted": "Eskatu baimena sarrera mugatua duen txatean",
     "@knockRestricted": {},
     "swipeRightToLeftToReply": "Herrestatu eskuin-ezker erantzuteko",
@@ -3403,17 +3401,8 @@
     "introductions": "Aurkezpenak",
     "announcements": "Albisteak",
     "activities": "Jarduerak",
-    "access": "Sarrera",
-    "howSpaceCanBeFound": "Nola aurki daiteke ikastaro hau",
     "private": "Pribatua",
-    "cannotBeFoundInSearch": "Ez da bilaketetan aurki daiteke",
     "public": "Publikoa",
-    "visibleToCommunity": "Ikusgai Pangea Chat komunitate zabalagoaren bidez \"Ikusi ikastaroa\"",
-    "howSpaceCanBeJoined": "Nola elkartu ikastaro hau",
-    "canBeFoundVia": "Aurki daiteke bidez:",
-    "canBeFoundViaInvitation": "• gonbidapena",
-    "canBeFoundViaCodeOrLink": "• kodea edo esteka",
-    "canBeFoundViaKnock": "• eskatu elkartzeko eta administratzailearen onespena",
     "sendActivities": "Bidali ekintzak",
     "directMessage": "Mezu zuzena",
     "newDirectMessage": "Mezu zuzena berria",
@@ -3465,7 +3454,6 @@
     "inviteDesc": "Erabiltzaile-izena, kodea edo esteka bidez",
     "editCourseDesc": "Hemen ikastaroaren izena, deskribapena, eta abar editatu ditzakezu",
     "permissionsDesc": "Ezarri baimenak, hala nola nor gonbidatu dezakeen erabiltzaileak, mezularitza bidali, txateak sortu, eta abar",
-    "accessDesc": "Zure ikastaroa mundu osoari irekita egin dezakezu! Edo, ikastaroa pribatua eta segurua egin",
     "deleteDesc": "Administratzaileek bakarrik ezabatu dezakete ikastaroa. Hau ekintza suntsitzailea da, erabiltzaile guztiak ezabatzen ditu eta ikastaroaren barruan aukeratutako txat guztiak ezabatzen ditu. Kontuz ibili",
     "whatNow": "Zer orain?",
     "chooseNextActivity": "Hurrengo jarduera aukeratu!",
@@ -5760,47 +5748,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6036,10 +5988,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7822,11 +7770,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Lehenetsitako, ikastaroak publikoan bilatzeko modukoak dira eta administratzailearen onarpena behar dute bat egiteko. Ezarpen hauek edonon aldatu ditzakezu.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Zer hizkuntza ikasten ari zara?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8521,11 +8464,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Utzi besteek zure ikastaroa bilatzea",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Ez galdu txat bat ere!",
     "enableNotificationsDesc": "Baieztatu Pangea Chat-eko jakinarazpenak eta mantendu harremanetan zure hizkuntza lagunekin!",
     "enableNotifications": "Baieztatu jakinarazpenak",
@@ -8618,7 +8556,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Hitzak hautatu ikasteko gehiago jakiteko",
     "requireAnalyticsAccessTitle": "Analitika sarbidea beharrezkoa da bat egiteko",
-    "requireAnalyticsAccessDesc": "Parte-hartzaileek ikaskuntza analitikaren sarbidea eman behar dute ikastaro honetan parte hartzeko",
     "analyticsAccessNoticeTitle": "Analitika Sarbidea Beharrezkoa",
     "analyticsAccessNoticeDesc": "Ikastaro honetan parte hartuz, administratzaileei zure ikaskuntza analitikaren sarbidea emateko ados zaude.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8626,10 +8563,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9908,14 +9841,11 @@
     "readAloudHeardAll": "Hitz guztiak entzun dira!",
     "readAloudNotHeard": "{count, plural, =1{Hitz 1 ez da entzun} other{{count} hitz ez dira entzun}}",
     "readAloudTriesLeft": "{count, plural, =1{Saiakera 1 geratzen da} other{{count} saiakera geratzen dira}}",
-    "readAloudHeardTranscript": "Entzun da: {transcript}",
     "readAloudTranscribeFailed": "Ezin izan da zure grabaketa transkribatu. Egiaztatu konexioa eta saiatu berriro.",
-    "readAloudMicUnavailable": "Ez dago mikrofono erabilgarririk, beraz, hitz hau esanahi-ariketa bat da horren ordez.",
     "readAloudExample": "Adibidea",
     "readAloudStartOver": "Berriro hasi",
     "readAloudStarting": "Mikrofonoa prestatzen…",
     "readAloudListening": "Entzuten…",
-    "readAloudTake": "{number}. saiakera",
     "videoWontPlayHere": "Bideo hau ez da hemen erreproduzituko.",
     "watchOnYoutube": "Ikusi YouTuben",
     "practiceStartWordCount": "{count, plural, =1{praktikatzeko hitza} other{praktikatzeko hitzak}}",
@@ -10081,11 +10011,48 @@
     "allGoalsCompletedHintTouch": "Helburu guztiak osatuta. Sakatu hemen txateatzen amaitzen duzunean.",
     "allQuestionsAnsweredHint": "Galdera guztiak erantzunda. Egin klik hemen txateatzen amaitzen duzunean.",
     "allQuestionsAnsweredHintTouch": "Galdera guztiak erantzunda. Sakatu hemen txateatzen amaitzen duzunean.",
+    "protectedRefusedMediaOutside": "Ikastaro honetatik kanpoko irudiak eta bideoak desaktibatuta daude.",
+    "protectedRefusedMedia": "Irudiak eta bideoak desaktibatuta daude.",
     "coursePlanNotChanged": "Ikastaroaren plana ez da aldatu. Egiaztatu zure konexioa eta saiatu berriro.",
     "courseCanDoListNotSaved": "Zure ikastaroa sortu da, baina {canDo} zerrenda ez da gorde. Egiaztatu konexioa eta saiatu berriro.",
     "coursePlanSavedCanDoListNotSaved": "Ikastaro-plana gorde da, baina {canDo} zerrenda ez. Egiaztatu konexioa eta saiatu berriro.",
     "protectedRefusedSetBy": "{refusal} {teacher}k ezarria.",
+    "whoCanJoin": "Nork har dezake parte?",
+    "approvalRequired": "Onarpena behar da",
+    "courseAccessCodeNote": "Zure ikastaro-kodea edo gonbidapena duten ikasleek berehala har dezakete parte, zuk aukeratzen duzuna edozein dela ere.",
+    "requireAnalyticsAccessSummary": "Ikasleek haien ikaskuntza-aurrerapena zurekin partekatzen dute bat egiten dutenean.",
+    "courseAccessProtected": "Babestua",
+    "courseKindPublicDesc": "Ikaskuntza-komunitate globalentzat.\nIkastaroen bilaketan agertzen da. Edonork bat egin dezake.",
+    "courseKindApprovalRequiredDesc": "Matrikula mugatua duten lineako eskoletarako.\nIkastaroen bilaketan agertzen da. Zuk onartzen duzu nork bat egiten duen.",
+    "courseKindPrivateDesc": "Matrikula irekirik ez duten erakundeentzat.\nEz da agertzen ikastaroen bilaketan. Zuk kontrolatzen duzu nork bat egiten duen.",
+    "courseKindProtectedDesc": "Adin txikikoak dituzten erakundeentzat.\nEz da agertzen ikastaroen bilaketan. Zuk kontrolatzen duzu nork bat egiten duen. Ikasleen kontuak ikastaro honek kudeatzen ditu.",
+    "courseKindProtectedHow": "Egiaztatutako hezitzaile batek bakarrik egin dezake ikastaro bat Babestua, hezitzailearen paneletik.",
+    "courseKindProtectedLocked": "Ikastaro hau Babestua da. Bere mota hezitzailearen paneletik bakarrik alda daiteke.",
     "signedInAs": "{account} gisa saioa hasita",
     "notYou": "Ez zara zu?",
-    "userRole": "Rola"
+    "userRole": "Rola",
+    "showEmojis": "Erakutsi emojiak",
+    "showTranscriptions": "Transkripzioak erakutsi",
+    "readAloudMicUnavailableTitle": "Ez dago mikrofono erabilgarririk",
+    "readAloudMicUnavailableBody": "Ahozko praktikak mikrofono bat behar du. Saio honetan, ozen irakurri beharreko hitzak esanahi-ariketa bihurtuko dira.",
+    "practiceSkillPausedToday": "Gaur hitz hauek horrela landu dituzu. Saiatu berriro bihar.",
+    "practiceSkillNeedsConnection": "Interneterako konexioa behar da.",
+    "practiceSkillMeaningOnly": "Praktika honek esanahiak soilik lantzen ditu.",
+    "playLevelEasyTileLine": "Laguntza osoa",
+    "playLevelMediumTileLine": "Hitz-laguntza",
+    "playLevelHardTileLine": "Ahots-deia",
+    "moderationRefusedName": "Izen hau ez du iragazki automatiko batek onartzen. Mesedez, aukeratu beste izen bat. Akats bat dela uste baduzu, esan irakasleari.",
+    "moderationRefusedUsername": "Erabiltzaile-izen hau ez du iragazki automatiko batek onartzen. Mesedez, aukeratu beste erabiltzaile-izen bat. Akats bat dela uste baduzu, esan irakasleari.",
+    "accountPausedByCourse": "{course} ikastaroak zure kontua pausatu du. Horri buruz galdetzeko, bidali mezu bat ikastaroaren administratzaileei.",
+    "accountPausedByYourCourse": "Zure ikastaroak zure kontua pausatu du. Horri buruz galdetzeko, bidali mezu bat zure ikastaroaren administratzaileei.",
+    "accountPausedByPangea": "Pangeak zure kontua pausatu du. Horri buruz galdetzeko, bidali mezu bat Pangea-ko laguntza-taldeari.",
+    "accountPausedSendRetry": "Ezin izan da bidali. Saiatu berriro pixka batean.",
+    "translationOffInMedium": "Itzulpena desaktibatuta dago {level} mailan.",
+    "writingHelpOffInMedium": "Idazketa-laguntza desaktibatuta dago {level} mailan.",
+    "freeProCodeOffer": "{months, plural, =1{Kode honek hilabete bateko Pro doan ematen dizu.} other{Kode honek {months} hilabeteko Pro doan ematen dizu.}}",
+    "claimFreePro": "Eskuratu doako Pro",
+    "claimFreeProOnWeb": "Eskuratu webean",
+    "freeProClaimed": "Pro duzu {date} arte.",
+    "alreadyHaveProUntil": "Pro duzu {date} arte. Kode hau oraindik erabili gabe dago, beraz, pasa dezakezu.",
+    "alreadyHavePro": "Pro duzu dagoeneko. Kode hau oraindik erabili gabe dago, beraz, pasa dezakezu."
 }

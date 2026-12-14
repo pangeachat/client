@@ -4,6 +4,7 @@ import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/editable_transcript.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/transcript_diff_view.dart';
+import 'package:fluffychat/routes/chat/live_amplitude_bars.dart';
 import 'package:fluffychat/routes/chat/recording_view_model.dart';
 
 class RecordingInputRow extends StatelessWidget {
@@ -69,35 +70,12 @@ class RecordingInputRow extends StatelessWidget {
         Text(time),
         const SizedBox(width: 8),
         Expanded(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              const width = 4;
-              // #Pangea
-              // Waveform source: the streaming session's PCM-RMS timeline when
-              // streaming, else today's amplitude timeline (byte-identical off).
-              final amplitudes = state.waveformAmplitudes;
-              // Pangea#
-              return Row(
-                mainAxisSize: .min,
-                mainAxisAlignment: .end,
-                children: amplitudes.reversed
-                    .take((constraints.maxWidth / (width + 2)).floor())
-                    .toList()
-                    .reversed
-                    .map(
-                      (amplitude) => Container(
-                        margin: const EdgeInsets.only(left: 2),
-                        width: width.toDouble(),
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.primary,
-                          borderRadius: BorderRadius.circular(2),
-                        ),
-                        height: maxDecibalWidth * (amplitude / 100),
-                      ),
-                    )
-                    .toList(),
-              );
-            },
+          // Waveform source: the streaming session's PCM-RMS timeline when
+          // streaming, else the amplitude timeline.
+          child: LiveAmplitudeBars(
+            amplitudes: state.waveformAmplitudes,
+            color: theme.colorScheme.primary,
+            maxHeight: maxDecibalWidth,
           ),
         ),
         // #Pangea

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 
 import 'package:async/async.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:matrix/matrix.dart' show MatrixException;
 
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
@@ -105,5 +106,72 @@ void main() {
 
     completer.complete();
     await tester.pumpAndSettle();
+  });
+
+  testWidgets('a refused leave shows why and is reported once', (tester) async {
+    final reported = <String>[];
+    final debugPrintBefore = debugPrint;
+    debugPrint = (message, {wrapWidth}) {
+      if (message != null && message.startsWith('error message:')) {
+        reported.add(message);
+      }
+    };
+    try {
+      late Future<Result<void>> result;
+      await openDialog(
+        tester,
+        (context) => result = showFutureLoadingDialog(
+          context: context,
+          future: () async => throw MatrixException.fromJson({
+            'errcode': 'M_FORBIDDEN',
+            'error': 'This event is not allowed in this context',
+          }),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('No permission'), findsOneWidget);
+      expect(reported, hasLength(1));
+
+      await tester.tap(find.byType(TextButton).last);
+      await tester.pumpAndSettle();
+      expect((await result).isError, isTrue);
+    } finally {
+      debugPrint = debugPrintBefore;
+    }
+  });
+
+  testWidgets('a failure is still reported once its screen has gone', (
+    tester,
+  ) async {
+    late BuildContext gone;
+    await tester.pumpWidget(
+      Builder(
+        builder: (context) {
+          gone = context;
+          return const SizedBox();
+        },
+      ),
+    );
+    await tester.pumpWidget(const SizedBox());
+    expect(gone.mounted, isFalse);
+
+    final reported = <String>[];
+    final debugPrintBefore = debugPrint;
+    debugPrint = (message, {wrapWidth}) {
+      if (message != null && message.startsWith('error message:')) {
+        reported.add(message);
+      }
+    };
+    try {
+      final result = await showFutureLoadingDialog(
+        context: gone,
+        future: () async => throw Exception('refused'),
+        delay: false,
+      );
+      expect(result.isError, isTrue);
+    } finally {
+      debugPrint = debugPrintBefore;
+    }
+    expect(reported, ['error message: Exception: refused']);
   });
 }
