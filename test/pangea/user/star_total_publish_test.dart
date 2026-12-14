@@ -60,7 +60,7 @@ class _FakeMatrixState extends MatrixState {
 /// The published total is a high-water mark: it is raised, never lowered, and
 /// a publish that changes nothing must not happen at all — the count is
 /// recomputed on every sweep, so a writer that published each recount would PUT
-/// the whole profile continuously. See profile.instructions.md.
+/// the whole profile continuously. See public-profile.instructions.md.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   sqfliteFfiInit();

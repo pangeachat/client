@@ -180,7 +180,7 @@ class ActivityAutoSaveService {
   /// language by their plan, so a total counted before those plans land is too
   /// low and the recount is what corrects it. Nothing awaits this: the publish
   /// only ever raises the number, so a run that counted an incomplete set is
-  /// ignored rather than believed. See profile.instructions.md.
+  /// ignored rather than believed. See public-profile.instructions.md.
   void _publishStarTotal() {
     // `initState` runs `initMatrix()` — which starts this service — BEFORE it
     // assigns `MatrixState.pangeaController`, and a restored, already-synced

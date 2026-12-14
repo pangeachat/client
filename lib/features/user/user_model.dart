@@ -18,7 +18,7 @@ import '../languages/language_model.dart';
 /// The learner's learning settings: target and base language, self-reported
 /// level, gender, country and bio. Private to the learner, apart from
 /// country and bio, which [UserController.updatePublicProfile] copies to the
-/// public profile (profile.instructions.md, "What other people can see").
+/// public profile (public-profile.instructions.md, "Who can read it").
 class UserSettings {
   final DateTime? dateOfBirth;
   final DateTime? createdAt;

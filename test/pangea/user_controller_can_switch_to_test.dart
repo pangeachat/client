@@ -4,7 +4,7 @@ import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 
 /// #8495 — the composed rule behind a content language chip's tint/tap
-/// (profile.instructions.md, "Switching from context", point 6): a chip
+/// (language-switching.instructions.md, point 1): a chip
 /// offers a switch unless its language is already the target, or is the
 /// learner's base language.
 void main() {

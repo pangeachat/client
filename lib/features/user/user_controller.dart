@@ -312,8 +312,8 @@ class UserController {
   /// True when [language] is the learner's base language, short-code
   /// compared (so 'es' matches a base of 'es-MX') — the rule
   /// [IdenticalLanguageException] enforces inside the profile write
-  /// (profile.instructions.md, "A switch to the learner's base language is
-  /// refused before it starts"). Callers that offer a switch before it's
+  /// (language-switching.instructions.md, "A switch to the learner's base
+  /// language is refused before it starts"). Callers that offer a switch before it's
   /// attempted — the language switcher sheet's row list — use this to know
   /// up front, rather than reacting to the throw.
   static bool isBaseLanguage(LanguageModel language, String? baseLangCode) {
@@ -332,8 +332,8 @@ class UserController {
   }
 
   /// Whether a content language chip should tint itself and offer a switch
-  /// to [language] (profile.instructions.md, "Switching from context",
-  /// point 6): not when it's already the learner's target, and not when
+  /// to [language] (language-switching.instructions.md,
+  /// point 1): not when it's already the learner's target, and not when
   /// it's their base language — a switch there is refused, so there's
   /// nothing to offer.
   static bool canSwitchTo(
@@ -345,7 +345,7 @@ class UserController {
       !isBaseLanguage(language, baseLangCode);
 
   /// Switches the learner's target language — the one write every inline
-  /// switch path shares (profile.instructions.md, "Switching from context"):
+  /// switch path shares (language-switching.instructions.md):
   /// the send-time mismatch popup, the reading-toolbar snackbar, and the
   /// language switcher sheet. Throws [IdenticalLanguageException] rather
   /// than writing when [language] is the learner's base language.
@@ -686,7 +686,7 @@ class UserController {
   ///
   /// Only the language being studied is published, as with the level: it is the
   /// one other people read and the one this device is best placed to count.
-  /// See profile.instructions.md.
+  /// See public-profile.instructions.md.
   Future<void> updateAnalyticsStars({
     required String languageCode,
     required int stars,
@@ -786,7 +786,7 @@ class UserController {
   ///
   /// They are kept in the private settings and copied here, rather than
   /// living only in the public profile, so the settings page saves everything
-  /// through one path (profile.instructions.md, "How the public profile stays
+  /// through one path (public-profile.instructions.md, "How it stays
   /// in sync").
   Future<void> updatePublicProfile() async {
     final current = publicProfile;

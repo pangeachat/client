@@ -8,7 +8,7 @@ import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart'
 /// count can be wrong makes it too LOW — a device part-way through its first
 /// sync is missing rooms, and a session's language only arrives once its
 /// activity plan has been fetched — so a smaller number never wins. See
-/// profile.instructions.md.
+/// public-profile.instructions.md.
 void main() {
   AnalyticsProfileModel withStars(String langCode, int stars) {
     final profile = AnalyticsProfileModel();

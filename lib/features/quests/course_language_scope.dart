@@ -79,7 +79,7 @@ class CourseLanguageScope {
 
   /// [course]'s language when the learner could switch to it — not their
   /// current target and not their base language, the same rule the language
-  /// chip uses (profile.instructions.md, "Switching from context"). Null
+  /// chip uses (language-switching.instructions.md). Null
   /// when there is nothing to offer: the course is in their current
   /// language, in their base language (a switch there is refused), or has no
   /// language.
