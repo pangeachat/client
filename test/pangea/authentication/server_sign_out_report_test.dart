@@ -29,6 +29,8 @@ void main() {
     await sentry.close();
   });
 
+  void signedOut() => client.onLoginStateChanged.add(LoginState.loggedOut);
+
   void syncAnswered(Map<String, Object?> body) => client.onSyncStatus.add(
     SyncStatusUpdate(
       SyncStatus.error,
@@ -37,18 +39,21 @@ void main() {
   );
 
   group('a sync answered with an unknown token', () {
-    late StreamSubscription<SyncStatusUpdate> sub;
-    setUp(() => sub = client.watchUnknownTokenSignOut());
-    tearDown(() => sub.cancel());
+    late Future<void> Function() stopWatching;
+    setUp(() => stopWatching = client.watchUnknownTokenSignOut());
+    tearDown(() => stopWatching());
 
-    test('is reported with what the server sent', () async {
-      final event = await sentry.capture(
-        () => syncAnswered({
-          'errcode': 'M_UNKNOWN_TOKEN',
-          'error': 'Invalid access token passed.',
-          'soft_logout': false,
-        }),
-      );
+    const unknownToken = {
+      'errcode': 'M_UNKNOWN_TOKEN',
+      'error': 'Invalid access token passed.',
+      'soft_logout': false,
+    };
+
+    test('then a sign-out is reported with what the server sent', () async {
+      final event = await sentry.capture(() {
+        syncAnswered(unknownToken);
+        signedOut();
+      });
 
       expect(event.throwable, isA<ServerSignOutException>());
       expect(event.level, SentryLevel.warning);
@@ -60,30 +65,39 @@ void main() {
       });
     });
 
+    test('is not reported when the session is kept, as with a token another '
+        'tab renewed', () async {
+      await sentry.expectNoReport(() async {
+        syncAnswered(unknownToken);
+        client.onLoginStateChanged.add(LoginState.loggedIn);
+        signedOut();
+      });
+    });
+
+    test('without a sign-out is not reported', () async {
+      await sentry.expectNoReport(() async => syncAnswered(unknownToken));
+    });
+
     test('is not reported when it is a soft logout, which renews', () async {
-      await sentry.expectNoReport(
-        () async => syncAnswered({
-          'errcode': 'M_UNKNOWN_TOKEN',
-          'error': 'expired',
-          'soft_logout': true,
-        }),
-      );
+      await sentry.expectNoReport(() async {
+        syncAnswered({...unknownToken, 'soft_logout': true});
+        signedOut();
+      });
     });
 
     test('is not reported for other sync errors', () async {
-      await sentry.expectNoReport(
-        () async => syncAnswered({'errcode': 'M_LIMIT_EXCEEDED'}),
-      );
+      await sentry.expectNoReport(() async {
+        syncAnswered({'errcode': 'M_LIMIT_EXCEEDED'});
+        signedOut();
+      });
     });
 
     test('is not reported after the person chose to sign out', () async {
       client.markSignOutChosen();
-      await sentry.expectNoReport(
-        () async => syncAnswered({
-          'errcode': 'M_UNKNOWN_TOKEN',
-          'error': 'Invalid access token passed.',
-        }),
-      );
+      await sentry.expectNoReport(() async {
+        syncAnswered(unknownToken);
+        signedOut();
+      });
     });
   });
 
@@ -129,8 +143,8 @@ void main() {
     test(
       'Synapse refuses with an unknown token inside the sync loop: one report',
       () async {
-        final sub = client.watchUnknownTokenSignOut();
-        addTearDown(sub.cancel);
+        final stopWatching = client.watchUnknownTokenSignOut();
+        addTearDown(stopWatching);
         final refusal = {
           'errcode': 'M_UNKNOWN_TOKEN',
           'error': 'Invalid refresh token',
@@ -138,14 +152,17 @@ void main() {
         api.api['POST']!['/client/v3/refresh'] = (_) => refusal;
 
         final event = await sentry.capture(() async {
-          // The SDK reports the rethrown refusal as that sync's error too.
           await client.refreshAccessTokenReportingRefusal().catchError((_) {});
-          syncAnswered(refusal);
         });
 
         expect(event.breadcrumbs?.last.data?['reason'], 'refusedRenewal');
         expect(event.tags?['sign_out_reason'], 'refusedRenewal');
-        await sentry.expectNoReport(() async => syncAnswered(refusal));
+        // The SDK signs out, then hands the refusal back as the sync's error.
+        await sentry.expectNoReport(() async {
+          signedOut();
+          syncAnswered(refusal);
+          signedOut();
+        });
       },
     );
 

@@ -46,6 +46,10 @@ extension ServerSignOutReportExtension on Client {
   /// is not reported.
   static const chosenSignOutWindow = Duration(minutes: 2);
 
+  /// How soon after a sync answered with an unknown token a sign-out counts
+  /// as caused by it. The SDK clears the store straight after that sync.
+  static const unknownTokenSignOutWindow = Duration(seconds: 30);
+
   /// Call before ending a session on purpose: Logout, deleting the account,
   /// or the start-up sign-out of an account from the other environment.
   ///
@@ -78,21 +82,42 @@ extension ServerSignOutReportExtension on Client {
     }
   }
 
-  /// Reports each sync the SDK signs out on: `M_UNKNOWN_TOKEN` without
-  /// `soft_logout`. A soft logout goes to renewal instead, which
+  /// Reports a sign-out that follows a sync answered `M_UNKNOWN_TOKEN`
+  /// without `soft_logout`. A soft logout goes to renewal instead, which
   /// [refreshAccessTokenReportingRefusal] covers.
-  StreamSubscription<SyncStatusUpdate> watchUnknownTokenSignOut() =>
-      onSyncStatus.stream.listen((update) {
-        final e = update.error?.exception;
-        if (e is! MatrixException) return;
-        if (e.error != MatrixError.M_UNKNOWN_TOKEN) return;
-        if (e.raw['soft_logout'] == true) return;
-        reportServerSignOut(
-          ServerSignOutReason.unknownToken,
-          e,
-          update.error?.stackTrace,
-        );
-      });
+  ///
+  /// The SDK announces the sync's error before it decides what to do with
+  /// it, and it may keep the session: another tab sharing this one may have
+  /// renewed it, and the SDK then takes that tab's token. So the error is
+  /// only remembered here, and reported when the app does sign out soon
+  /// after it. Returns a function that stops watching.
+  Future<void> Function() watchUnknownTokenSignOut() {
+    MatrixException? pending;
+    StackTrace? pendingStack;
+    DateTime? pendingAt;
+    final errors = onSyncStatus.stream.listen((update) {
+      final e = update.error?.exception;
+      if (e is! MatrixException) return;
+      if (e.error != MatrixError.M_UNKNOWN_TOKEN) return;
+      if (e.raw['soft_logout'] == true) return;
+      pending = e;
+      pendingStack = update.error?.stackTrace;
+      pendingAt = DateTime.now();
+    });
+    final signOuts = onLoginStateChanged.stream.listen((state) {
+      final e = pending;
+      final at = pendingAt;
+      if (state == LoginState.loggedIn) pending = null;
+      if (state != LoginState.loggedOut || e == null || at == null) return;
+      pending = null;
+      if (DateTime.now().difference(at) > unknownTokenSignOutWindow) return;
+      reportServerSignOut(ServerSignOutReason.unknownToken, e, pendingStack);
+    });
+    return () async {
+      await errors.cancel();
+      await signOuts.cancel();
+    };
+  }
 
   void reportServerSignOut(
     ServerSignOutReason reason,
