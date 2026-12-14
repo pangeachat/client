@@ -17,6 +17,10 @@ import 'sqlcipher_stub.dart'
 
 /// Opens the Matrix SDK database, retrying once if the first attempt fails.
 ///
+/// `MatrixSdkDatabase.init` opens the store, so this does not open it again:
+/// a second open leaves a connection nothing closes, and on web that
+/// connection blocks the store's deletion (#10085).
+///
 /// [constructDatabase] exists only so a test can fail the first attempt; it
 /// defaults to the real [_constructDatabase].
 Future<DatabaseApi> flutterMatrixSdkDatabaseBuilder(
@@ -28,7 +32,6 @@ Future<DatabaseApi> flutterMatrixSdkDatabaseBuilder(
   MatrixSdkDatabase? database;
   try {
     database = await construct(clientName);
-    await database.open();
     return database;
   } catch (e, s) {
     ErrorHandler.logError(e: e, s: s, data: {"clientID": clientName});
@@ -69,7 +72,6 @@ Future<DatabaseApi> flutterMatrixSdkDatabaseBuilder(
     // failure still terminates.
     try {
       database = await construct(clientName);
-      await database.open();
       return database;
     } catch (retryError, retryStack) {
       ErrorHandler.logError(

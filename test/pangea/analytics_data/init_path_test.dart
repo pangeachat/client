@@ -23,6 +23,7 @@ import 'package:fluffychat/features/user/public_profile_model.dart';
 import 'package:fluffychat/features/user/user_constants.dart';
 import 'package:fluffychat/features/user/user_model.dart' as pangea;
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'analytics_fixtures.dart';
@@ -719,5 +720,34 @@ void main() {
       () => service.updateDispatcher.sendActivityAnalyticsUpdate(null),
       returnsNormally,
     );
+  });
+
+  // #10085: a reload opens a new store, and the one it replaces stayed open.
+  // On web that connection blocked the store's deletion at sign-out forever.
+  test('a reload closes the store it replaces, and a read left on it is '
+      'not reported', () async {
+    final replacement = await freshDatabase(name: 'analytics_reload_new');
+    final (service, _, replaced) = await loggedInService(
+      reopenedStore: replacement,
+    );
+    await service.initCompleter.future.timeout(const Duration(seconds: 10));
+
+    await service.reinitialize().timeout(const Duration(seconds: 10));
+
+    expect(replaced.isClosed, isTrue);
+    expect(replacement.isClosed, isFalse);
+    final error = await replaced.getLocalUseLanguages().then<Object?>(
+      (_) => null,
+      onError: (Object e) => e,
+    );
+    expect(
+      error,
+      isA<AnalyticsDatabaseClosedException>().having(
+        (e) => e.closedByReload,
+        'closedByReload',
+        isTrue,
+      ),
+    );
+    expect(ErrorHandler.shouldReport(error), isFalse);
   });
 }

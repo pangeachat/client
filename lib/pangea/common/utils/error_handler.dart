@@ -164,9 +164,11 @@ class ErrorHandler {
     // run during logout land here, and nothing in code can fix that (#9738).
     if (e is NotLoggedInException) return false;
     // silent-ok: sign-out deleted the analytics store under a read that was
-    // still running, the same race as above (#9802). A store closed by
-    // anything else is still reported.
-    if (e is AnalyticsDatabaseClosedException && e.closedBySignOut) {
+    // still running, the same race as above (#9802), or a reload closed the
+    // store it replaced under one (#10085). A store closed by anything else
+    // is still reported.
+    if (e is AnalyticsDatabaseClosedException &&
+        (e.closedBySignOut || e.closedByReload)) {
       return false;
     }
     // A request timeout while the app is not resumed describes the device's

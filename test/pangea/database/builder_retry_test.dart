@@ -7,6 +7,7 @@ import 'package:matrix/matrix.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'package:fluffychat/utils/matrix_sdk_extensions/flutter_matrix_dart_sdk_database/builder.dart';
+import '../../utils/store_open_counter.dart';
 
 /// The builder deletes the database file on a failed open and then retries
 /// once, because that cleanup is what used to make the *next* app launch
@@ -90,5 +91,24 @@ void main() {
     );
 
     expect(attempts, 1);
+  });
+
+  // #10085: `MatrixSdkDatabase.init` already opens the store. A second open
+  // leaves a connection nothing closes, and on web it blocks the store's
+  // deletion.
+  test('opens the store once', () async {
+    final counter = await StoreOpenCounter.open();
+    addTearDown(counter.close);
+
+    await flutterMatrixSdkDatabaseBuilder(
+      'builder_retry_test',
+      constructDatabase: (_) => MatrixSdkDatabase.init(
+        'builder_retry_test',
+        database: counter,
+        sqfliteFactory: databaseFactoryFfi,
+      ),
+    );
+
+    expect(counter.opens, 1);
   });
 }
