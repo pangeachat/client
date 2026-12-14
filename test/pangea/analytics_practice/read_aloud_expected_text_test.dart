@@ -7,7 +7,7 @@ import 'package:fluffychat/routes/chat/events/speech_to_text/speech_to_text_requ
 
 /// The sentence a read-aloud item asks for travels as the choreographer's
 /// `expected_text` hint on both transcription routes. See
-/// practice-exercises.instructions.md, "Speaking practice", Transcription.
+/// speaking-practice.instructions.md, "Transcription and the microphone".
 void main() {
   SpeechToTextRequestModel request(String? hint) => buildVoiceSttRequest(
     audioContent: Uint8List(44),

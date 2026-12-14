@@ -11,7 +11,7 @@ class VocabAudioTargetGenerator {
 
   /// Picks words that have an example message to hear or read: the listening
   /// targets, which the session repo also alternates into read-aloud targets
-  /// (practice-exercises.instructions.md, "Speaking practice").
+  /// (practice-targets.instructions.md, "Which words come first").
   static Future<List<AnalyticsPracticeTarget>> get(
     List<ConstructUses> constructs,
   ) async {

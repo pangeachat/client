@@ -8,7 +8,7 @@ import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.
 /// The one confirm-then-discard prompt for the held practice session. Ending
 /// throws away in-progress work, so both paths that end one — the panel's End
 /// control and starting the other section's practice over it — ask first. See
-/// practice-exercises.instructions.md § Session Persistence & Lifecycle.
+/// practice-exercises.instructions.md, "A session's life".
 class EndPracticeSessionDialog {
   /// Asks, and drops the held session if confirmed. Returns whether it ended,
   /// so callers close or navigate only on a yes.

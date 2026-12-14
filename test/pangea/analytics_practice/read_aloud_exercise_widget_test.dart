@@ -65,7 +65,7 @@ ReadAloudPracticeExerciseModel _exercise() => ReadAloudPracticeExerciseModel(
 
 /// The read-aloud item before any take: the sentence and the mic; and the
 /// foot row that holds Skip always and Continue once answered. See
-/// practice-exercises.instructions.md, "Speaking practice".
+/// speaking-practice.instructions.md.
 void main() {
   // The mic tap stops any word still speaking first; the engine is not under
   // test here.

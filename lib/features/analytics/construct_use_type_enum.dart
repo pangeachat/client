@@ -384,7 +384,8 @@ enum ConstructUseTypeEnum {
       case ConstructUseTypeEnum.aud:
       // A read-aloud miss is as likely the recognizer's as the learner's, and
       // there is no guessing a read, so it costs nothing — unlike a wrong
-      // multiple-choice pick (practice-exercises.instructions.md, "Scoring").
+      // multiple-choice pick (speaking-practice.instructions.md, "What
+      // counts").
       case ConstructUseTypeEnum.incRA:
         return 0;
 

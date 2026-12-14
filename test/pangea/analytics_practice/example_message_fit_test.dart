@@ -38,7 +38,7 @@ const _quoted = 'Ahora, construyan una política interna.';
 
 /// An example is built only from tokens that fit the text it shows: a token
 /// read at the wrong offset stitches the words into the wrong characters
-/// (practice-exercises.instructions.md, "Speaking practice").
+/// (speaking-practice.instructions.md).
 void main() {
   group('tokensFitText', () {
     test('tokens for the sentence alone do not fit a text with a paragraph '

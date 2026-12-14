@@ -280,7 +280,7 @@ class UserToolSettings {
   /// Read-aloud practice plays the example sentence before the learner
   /// records. On by default: listen-then-repeat is the loop teachers asked
   /// for, and it keeps a learner from guessing at a sentence they cannot yet
-  /// read (practice-exercises.instructions.md, "Speaking practice").
+  /// read (speaking-practice.instructions.md).
   final bool hearItFirst;
 
   /// The user's explicit autocorrect choice, or null when they have never
