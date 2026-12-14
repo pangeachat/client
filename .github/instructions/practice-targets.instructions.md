@@ -15,7 +15,7 @@ All practice ranks words by one score: days since the word was last practised in
 - **Active**: last offered a translation, a grammar correction or a suggestion, taken or not, or missed in practice since. Score doubled.
 - **Maintenance**: everything else, by age.
 
-In standalone practice, ties come in random order so sessions vary, and a word answered correctly in that exercise type in the last 24 hours waits, unless the learner has been missing it lately; read-aloud has no such wait. Grammar practice takes the learner's own recent corrections first, then the weakest grammar values; a sentence practised in the last 24 hours is left out, offline too.
+In standalone practice, ties come in random order so sessions vary, and a word answered correctly in that exercise type in the last 24 hours waits, unless the learner has been missing it lately; read-aloud has no such wait. Grammar practice takes the learner's own recent corrections first, then the weakest grammar values; a correction whose sentence was practised in the last 24 hours is left out, offline too.
 
 A vocab session shares its words, one exercise each, as evenly as it can among the exercise types the learner has on, which keeps [speaking](speaking-practice.instructions.md) in most sessions without letting an item that needs a microphone and the network dominate it. Listening and read-aloud both need a word with an example message, so they take turns at the few such words.
 

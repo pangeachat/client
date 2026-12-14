@@ -17,7 +17,7 @@ The first three are standalone practice, which needs a subscription. Which words
 
 ### Objective practice
 
-A Can-Do's Practice button ([client#9438](https://github.com/pangeachat/client/issues/9438)) drills that Can-Do's target vocabulary, from the first joined course that carries it. The learner's own uses of those words come first; each word not drawn from them gets a meaning exercise built from the course plan, so a Can-Do's words can be practised before they come up in conversation. With no joined course behind it, the usual session runs. The Can-Do is in the URL, so the session survives a panel swap and can be linked. Its XP counts toward every Can-Do whose word list holds the word ([quests](quests.instructions.md#what-fills-a-can-do)).
+A Can-Do's Practice button ([client#9438](https://github.com/pangeachat/client/issues/9438)) drills that Can-Do's target vocabulary, from the first joined course that carries it. The learner's own uses of those words come first; other words from the course plan, set phrases aside, fill the remaining places with meaning exercises, so a Can-Do's words can be practised before they come up in conversation. With no joined course behind it, the usual session runs. The Can-Do is in the URL, so the session survives a panel swap and can be linked. Its XP counts toward every Can-Do whose word list holds the word ([quests](quests.instructions.md#what-fills-a-can-do)).
 
 ## Start page
 
