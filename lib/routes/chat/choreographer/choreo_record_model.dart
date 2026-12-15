@@ -1,4 +1,7 @@
 import 'dart:convert';
+import 'dart:math';
+
+import 'package:characters/characters.dart';
 
 import 'package:fluffychat/routes/chat/choreographer/choreo_edit_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_model.dart';
@@ -238,6 +241,45 @@ class ChoreoRecordModel {
     }
 
     return text;
+  }
+
+  /// Where the words that the correction at [stepIndex] put in now sit in
+  /// [stepText], in grapheme clusters, once the edits after it have moved them.
+  /// Null when the record does not hold them where the match says, as in one
+  /// rebuilt from an old event.
+  ({int start, int end})? correctedSpan(int stepIndex) {
+    final match = choreoSteps[stepIndex].acceptedOrIgnoredMatch?.match;
+    final choice = match?.selectedChoice?.value;
+    if (match == null || choice == null) return null;
+
+    final corrected = stepText(stepIndex: stepIndex).characters;
+    final placed = corrected.skip(match.offset).take(match.length);
+    if (placed.toString() != choice) return null;
+
+    // Edits count UTF-16 units.
+    var start = corrected.take(match.offset).toString().length;
+    var end = start + choice.length;
+    for (final step in choreoSteps.skip(stepIndex + 1)) {
+      final edit = step.edits;
+      if (edit == null) return null;
+      final moved = edit.insert.length - edit.length;
+      final editEnd = edit.offset + edit.length;
+      if (edit.offset >= end) continue;
+      if (editEnd <= start) {
+        start += moved;
+      } else {
+        start = min(start, edit.offset);
+        end = max(end, editEnd);
+      }
+      end += moved;
+    }
+
+    final text = stepText();
+    if (start < 0 || end < start || end > text.length) return null;
+    return (
+      start: text.substring(0, start).characters.length,
+      end: text.substring(0, end).characters.length,
+    );
   }
 
   void addRecord(
