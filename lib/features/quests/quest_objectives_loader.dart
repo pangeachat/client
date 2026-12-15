@@ -62,6 +62,7 @@ class QuestObjectivesLoader {
     MissionXpCache.instance
       ..ensureWired()
       ..addListener(_onXpChanged);
+    _progression.addListener(_restoreOwnCourse);
 
     // Activity-card text is served in the resolved display language (#8577)
     // and [QuestRepo.outline] keys its cache on it — but nothing asked again
@@ -132,6 +133,11 @@ class QuestObjectivesLoader {
   /// re-request every course whose outline failed, since failures are
   /// deliberately never cached ([QuestRepo.outline]).
   final JoinedObjectiveCache _objectiveCache = JoinedObjectiveCache();
+
+  /// Only the course this loader shows, whose progress is resolved from here
+  /// until [_objectiveCache] has every joined course: the reads of the others
+  /// can take many seconds more (#9864).
+  final JoinedObjectiveCache _ownCourseCache = JoinedObjectiveCache();
   StreamSubscription? _starsSub;
   StreamSubscription? _displayLanguageSub;
   StreamSubscription? _courseMissionsSub;
@@ -167,6 +173,7 @@ class QuestObjectivesLoader {
     _starsSub?.cancel();
     _displayLanguageSub?.cancel();
     MissionXpCache.instance.removeListener(_onXpChanged);
+    _progression.removeListener(_restoreOwnCourse);
     _courseMissionsSub?.cancel();
     _coursePlanSub?.cancel();
     _planArrivalTimer?.cancel();
@@ -219,6 +226,14 @@ class QuestObjectivesLoader {
   static void _setShared(ProgressionResolution value) {
     _sharedProgressionReady = true;
     _progression.value = value;
+  }
+
+  /// The shared resolution outlives a test, so a test that reads its starting
+  /// state clears it first.
+  @visibleForTesting
+  static void resetSharedForTest() {
+    _sharedProgressionReady = false;
+    _progression.value = ProgressionResolution.empty;
   }
 
   void _onXpChanged() => _resolveProgression(_loadGeneration);
@@ -377,26 +392,57 @@ class QuestObjectivesLoader {
   /// cheap: no network, no reads beyond room state the client already holds
   /// and the XP maps the shared cache keeps current.
   ///
-  /// Publishes nothing before the first rebuild lands, so a course whose
-  /// outlines aren't in yet keeps its muted empty bar rather than briefly
-  /// showing a denominator resolved from another course's cache.
+  /// Before the first rebuild lands it publishes only this loader's course,
+  /// added to what is already shared: [sharedProgressionReady] stays false, so
+  /// a count across courses waits for all of them.
   void _resolveProgression(int loadGen) {
-    if (_disposed || _objectiveCache.outlines.isEmpty) return;
-    final resolution = _objectiveCache.resolution(
-      client.userXpByActivity(MissionXpCache.instance.creditedXpByRoom),
-      practiceXpByLemma: MissionXpCache.instance.practiceXpByLemma,
-      recordedByCourse: MissionXpCache.instance.recordedByCourse,
-      inScope: (courseId) => CourseLanguageScope.courseInTargetLanguage(
-        client.getRoomById(courseId),
-      ),
-    );
+    final allCourses = _objectiveCache.outlines.isNotEmpty;
+    final cache = allCourses ? _objectiveCache : _ownCourseCache;
+    if (_disposed || cache.outlines.isEmpty) return;
+    final resolution = _resolutionOf(cache);
     if (loadGen != _loadGeneration) return;
     // Checked after the resolution, whose reads are what start reloading a
     // plan that has just expired from the cache.
     final plansAwaited = _countedPlanLoading;
     _plansAwaited = plansAwaited;
     if (plansAwaited) _recheckPlans();
-    _setShared(resolution);
+    if (allCourses) {
+      _setShared(resolution);
+    } else {
+      _progression.value = _progression.value.withCourseFrom(
+        resolution,
+        cache.outlines.single.courseId,
+      );
+    }
+  }
+
+  ProgressionResolution _resolutionOf(JoinedObjectiveCache cache) =>
+      cache.resolution(
+        client.userXpByActivity(MissionXpCache.instance.creditedXpByRoom),
+        practiceXpByLemma: MissionXpCache.instance.practiceXpByLemma,
+        recordedByCourse: MissionXpCache.instance.recordedByCourse,
+        inScope: (courseId) => CourseLanguageScope.courseInTargetLanguage(
+          client.getRoomById(courseId),
+        ),
+      );
+
+  /// Puts this loader's course back when another publisher left it out: the
+  /// map resolves without a course whose read failed for it, which took an
+  /// open course's progress back to loading (#9864). Resolved from current XP,
+  /// and only while this loader lives, so no old figure outlasts the page.
+  void _restoreOwnCourse() {
+    final courseId = _courseId;
+    if (_disposed ||
+        courseId == null ||
+        _ownCourseCache.outlines.firstOrNull?.courseId != courseId ||
+        _progression.value.forCourse(courseId) != null ||
+        client.getRoomById(courseId)?.membership != Membership.join) {
+      return;
+    }
+    final own = _resolutionOf(_ownCourseCache);
+    // Out of the learner's language: left out on purpose.
+    if (own.quests.isEmpty) return;
+    _progression.value = _progression.value.withCourseFrom(own, courseId);
   }
 
   /// While a plan this course counts is loading, checks every
@@ -570,7 +616,9 @@ class QuestObjectivesLoader {
     );
     final outline = outlineResult.result?.forRules(rules);
 
-    if (_disposed) return;
+    // A slow read of a course this loader has since left must not replace what
+    // it holds for the one it shows now.
+    if (_disposed || loadGen != _loadGeneration) return;
 
     if (outline == null) {
       _rebuildSettled = true;
@@ -587,6 +635,14 @@ class QuestObjectivesLoader {
     _updateQuest(AsyncLoaded(outline), loadGen);
 
     try {
+      if (courseRoomId != null) {
+        await _ownCourseCache.rebuildFromJoinedCourses(
+          client,
+          onlyRoomId: courseRoomId,
+          onError: reportCourseOutlineFailure,
+        );
+        _resolveProgression(loadGen);
+      }
       await _objectiveCache.rebuildFromJoinedCourses(
         client,
         // The SAME reporter the world map's rebuild passes — one throttle

@@ -220,6 +220,19 @@ class ProgressionResolution {
   /// with no in-scope quest) gets a neutral band, never a wall.
   static const ProgressionResolution empty = ProgressionResolution(quests: []);
 
+  /// This resolution with [courseId]'s entry replaced by the one in [other],
+  /// or removed when [other] has none (the course is out of scope there).
+  ProgressionResolution withCourseFrom(
+    ProgressionResolution other,
+    String courseId,
+  ) => ProgressionResolution(
+    quests: [
+      for (final quest in quests)
+        if (quest.courseId != courseId) quest,
+      ?other.forCourse(courseId),
+    ],
+  );
+
   /// This course's resolved quest, or null when it isn't in scope (not joined,
   /// or the resolution hasn't landed). Callers fail soft on null rather than
   /// falling back to another course's numbers.
