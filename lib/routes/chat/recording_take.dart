@@ -10,8 +10,8 @@ import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/streaming_stt_session.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/wav_writer.dart';
 
-import 'package:fluffychat/routes/chat/browser_microphone_stub.dart'
-    if (dart.library.js_interop) 'package:fluffychat/routes/chat/browser_microphone_web.dart';
+import 'package:fluffychat/routes/chat/recording_browser_microphone_stub.dart'
+    if (dart.library.js_interop) 'package:fluffychat/routes/chat/recording_browser_microphone_web.dart';
 
 /// Why a recording ended before the learner ended it.
 enum RecordingEnd {

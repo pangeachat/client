@@ -150,9 +150,9 @@ class StreamingSttSession {
   bool _teardownDone = false;
   String? _tempPath;
 
-  /// Set only after `_awaitOpen()==true` AND `capture.start()` succeeded (the mic
+  /// Set only after `_live.connect()==true` AND `capture.start()` succeeded (the mic
   /// is live). H8: the ONLY gate separating a POST-`ready` terminal (degrade)
-  /// from a PRE-`ready` terminal (`_awaitOpen()==false` -> normal batch recorder).
+  /// from a PRE-`ready` terminal (`_live.connect()==false` -> normal batch recorder).
   bool _openedAndMicStarted = false;
 
   /// Guards a `closed`-then-`error` double fire of the degrade path.
@@ -280,7 +280,7 @@ class StreamingSttSession {
     }
     // H8: the mic is live AND we are past `ready` — the ONLY gate that lets a
     // later terminal state degrade to batch (a PRE-`ready` terminal never gets
-    // here; it resolves _awaitOpen() false -> start() false -> batch recorder).
+    // here; it resolves _live.connect() false -> start() false -> batch recorder).
     _openedAndMicStarted = true;
     // The mic is live: arm the no-frames watchdog so a mic that starts but
     // delivers nothing (a mid-stream death `record` never surfaces) still

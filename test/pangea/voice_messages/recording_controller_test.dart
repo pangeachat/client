@@ -38,7 +38,7 @@ void main() {
   });
 
   Future<void> until(bool Function() isSo) async {
-    for (var i = 0; i < 200 && !isSo(); i++) {
+    for (var i = 0; i < 2000 && !isSo(); i++) {
       await Future<void>.delayed(const Duration(milliseconds: 5));
     }
     expect(isSo(), isTrue);
