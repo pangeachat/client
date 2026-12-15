@@ -132,6 +132,11 @@ class QuestObjectivesLoader {
   /// re-request every course whose outline failed, since failures are
   /// deliberately never cached ([QuestRepo.outline]).
   final JoinedObjectiveCache _objectiveCache = JoinedObjectiveCache();
+
+  /// Only the course this loader shows, whose progress is resolved from here
+  /// until [_objectiveCache] has every joined course: the reads of the others
+  /// can take many seconds more (#9864).
+  final JoinedObjectiveCache _ownCourseCache = JoinedObjectiveCache();
   StreamSubscription? _starsSub;
   StreamSubscription? _displayLanguageSub;
   StreamSubscription? _courseMissionsSub;
@@ -377,12 +382,14 @@ class QuestObjectivesLoader {
   /// cheap: no network, no reads beyond room state the client already holds
   /// and the XP maps the shared cache keeps current.
   ///
-  /// Publishes nothing before the first rebuild lands, so a course whose
-  /// outlines aren't in yet keeps its muted empty bar rather than briefly
-  /// showing a denominator resolved from another course's cache.
+  /// Before the first rebuild lands it publishes only this loader's course,
+  /// added to what is already shared: [sharedProgressionReady] stays false, so
+  /// a count across courses waits for all of them.
   void _resolveProgression(int loadGen) {
-    if (_disposed || _objectiveCache.outlines.isEmpty) return;
-    final resolution = _objectiveCache.resolution(
+    final allCourses = _objectiveCache.outlines.isNotEmpty;
+    final cache = allCourses ? _objectiveCache : _ownCourseCache;
+    if (_disposed || cache.outlines.isEmpty) return;
+    final resolution = cache.resolution(
       client.userXpByActivity(MissionXpCache.instance.creditedXpByRoom),
       practiceXpByLemma: MissionXpCache.instance.practiceXpByLemma,
       recordedByCourse: MissionXpCache.instance.recordedByCourse,
@@ -396,7 +403,11 @@ class QuestObjectivesLoader {
     final plansAwaited = _countedPlanLoading;
     _plansAwaited = plansAwaited;
     if (plansAwaited) _recheckPlans();
-    _setShared(resolution);
+    if (allCourses) {
+      _setShared(resolution);
+    } else {
+      _progression.value = _progression.value.mergedWith(resolution);
+    }
   }
 
   /// While a plan this course counts is loading, checks every
@@ -585,6 +596,15 @@ class QuestObjectivesLoader {
       reportEmptyQuest(questId, courseRoomId: courseRoomId);
     }
     _updateQuest(AsyncLoaded(outline), loadGen);
+
+    if (courseRoomId != null) {
+      await _ownCourseCache.rebuildFromJoinedCourses(
+        client,
+        onlyRoomId: courseRoomId,
+        onError: reportCourseOutlineFailure,
+      );
+      _resolveProgression(loadGen);
+    }
 
     try {
       await _objectiveCache.rebuildFromJoinedCourses(

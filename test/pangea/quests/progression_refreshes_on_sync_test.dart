@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:async/async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart' hide Result;
@@ -108,12 +110,8 @@ void main() {
 
   /// The joined course space the panel is showing, carrying the quest uuid the
   /// outline resolves from.
-  void registerCourseSpace() {
-    final space = Room(
-      id: courseRoomId,
-      client: client,
-      membership: Membership.join,
-    );
+  void registerCourseSpace({String roomId = courseRoomId}) {
+    final space = Room(id: roomId, client: client, membership: Membership.join);
     space.setState(
       stateEvent(
         space,
@@ -221,6 +219,47 @@ void main() {
       ),
     );
   }
+
+  test('a course shows its progress while another is still loading, and the '
+      'star count across courses waits for both', () async {
+    stubOutline();
+    final stubbed = QuestRepo.debugBuildOutline!;
+    final otherRead = Completer<void>();
+    const otherRoomId = '!other:fakeServer.notExisting';
+    QuestRepo.debugBuildOutline = (id, {courseRoomId}) async {
+      if (courseRoomId == otherRoomId) await otherRead.future;
+      return stubbed(id, courseRoomId: courseRoomId);
+    };
+    registerCourseSpace();
+    registerCourseSpace(roomId: otherRoomId);
+    registerSession();
+    MissionXpCache.instance.seed(
+      xpByRoom: {sessionId: kDefaultXpToCompleteObjective},
+    );
+    expect(QuestObjectivesLoader.sharedProgressionReady, isFalse);
+
+    final loader = QuestObjectivesLoader(client: client);
+    addTearDown(loader.dispose);
+    final load = loader.loadOutline(questId, courseRoomId: courseRoomId);
+    await pumpEventQueue();
+
+    expect(loader.progressLoading, isFalse);
+    expect(loader.missionProgress(missionId)?.satisfied, isTrue);
+    expect(loader.progression.value.forCourse(otherRoomId), isNull);
+    expect(QuestObjectivesLoader.sharedProgressionReady, isFalse);
+
+    // An XP change meanwhile still reaches the course, and only it.
+    MissionXpCache.instance.seed(xpByRoom: {sessionId: 10});
+    await pumpEventQueue();
+    expect(loader.missionProgress(missionId)?.xp, 10);
+    expect(QuestObjectivesLoader.sharedProgressionReady, isFalse);
+
+    otherRead.complete();
+    await load;
+    expect(loader.progression.value.forCourse(otherRoomId), isNotNull);
+    expect(loader.progression.value.quests, hasLength(2));
+    expect(QuestObjectivesLoader.sharedProgressionReady, isTrue);
+  });
 
   test('a goal awarded while the panel is open updates its Mission XP '
       'without a reload', () async {
