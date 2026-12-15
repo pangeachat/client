@@ -8003,11 +8003,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "Snimanje nije uspjelo. Provjerite svoja audio dopuštenja i pokušajte ponovo.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "O meni",
     "@aboutMeHint": {
         "type": "String",
@@ -9825,7 +9820,6 @@
     "readAloudNoVoiceAndroid": "Vaš uređaj još nema visokokvalitetan glas za {language}. Instalirajte podatke o glasu za svoj mehanizam za pretvaranje teksta u govor, a zatim pokušajte ponovno.",
     "readAloudOpenVoiceSettings": "Otvori postavke glasa",
     "streamingSttDegradedLiveBanner": "Transkripcija uživo radi na rezervnoj usluzi. Kvaliteta može varirati, provjerite tekst.",
-    "streamingSttDegradedToBatchBanner": "Transkripcija uživo trenutno nije dostupna. Vaša poruka je transkribirana na standardni način, bez uređivanja uživo. Radimo na tome da je vratimo.",
     "streamingSttLanguageUnsupportedBanner": "Transkripcija uživo još nije dostupna za ovaj jezik. Radimo na tome.",
     "formLabel": "Obrazac za {name}",
     "botDisplayName": "Pangea Bot",
@@ -10455,5 +10449,22 @@
     "courseInviteOtherEmailMessage": "I dalje ćete se pridružiti tečaju.",
     "accountPausedByCourse": "{course} je pauzirao vaš račun. Za upite kontaktirajte administratore tečaja.",
     "accountPausedByYourCourse": "Vaš tečaj je pauzirao vaš račun. Za upite kontaktirajte administratore tečaja.",
-    "accountPausedByPangea": "Pangea je pauzirala vaš račun. Za upite kontaktirajte Pangea podršku."
+    "accountPausedByPangea": "Pangea je pauzirala vaš račun. Za upite kontaktirajte Pangea podršku.",
+    "voiceMessageHoldOrTap": "Držite ili dodirnite za snimanje glasovne poruke",
+    "recordingHoldHint": "Pustite za slanje, povucite lijevo za odustajanje",
+    "recordingSending": "Slanje vaše glasovne poruke…",
+    "recordingSent": "Glasovna poruka poslana",
+    "recordingCanceled": "Snimanje otkazano",
+    "recordingCheckWords": "Snimanje zaustavljeno. Provjerite svoje riječi, zatim pošaljite.",
+    "recordingLetGoTooSoon": "Ništa nije snimljeno. Nastavite držati dok govorite ili dodirnite jednom za snimanje bez ruku.",
+    "recordingNoSound": "Nije snimljen nikakav zvuk, pa ništa nije poslano. Provjerite mikrofon i pokušajte ponovno.",
+    "recordingSendFailed": "Vaša glasovna poruka nije poslana. Možete pokušati ponovno.",
+    "recordingLiveWordsStopped": "Transkripcija uživo je zaustavljena, ali i dalje snimate. Vaša poruka će biti transkribirana kada je pošaljete.",
+    "recordingLimitReached": "Snimanje je zaustavljeno na ograničenju od 5 minuta. I dalje možete poslati ono što ste rekli.",
+    "recordingInterrupted": "Poziv ili druga aplikacija zaustavila je snimanje. I dalje možete poslati ono što ste rekli.",
+    "recordingMicrophoneStopped": "Mikrofon je prestao raditi. I dalje možete poslati ono što ste rekli.",
+    "recordingMicrophoneOffTitle": "Mikrofon je isključen",
+    "recordingMicrophoneOffApp": "Za snimanje glasovne poruke, dopustite Pangea Chatu korištenje mikrofona u postavkama vašeg uređaja. Zatim pokušajte ponovno.",
+    "recordingMicrophoneOffWeb": "Za snimanje glasovne poruke, dopustite mikrofon za ovu stranicu u postavkama vašeg preglednika. Zatim pokušajte ponovno.",
+    "recordingMicrophoneUnavailable": "Mikrofon se nije pokrenuo. Provjerite je li spojen i da ga ne koristi druga aplikacija, zatim pokušajte ponovno."
 }

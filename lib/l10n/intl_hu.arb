@@ -7673,11 +7673,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "A felvétel nem sikerült. Kérjük, ellenőrizze az audio engedélyeit, és próbálja újra.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "Rólam",
     "@aboutMeHint": {
         "type": "String",
@@ -9495,7 +9490,6 @@
     "readAloudNoVoiceAndroid": "Az eszközödön még nincs kiváló minőségű {language} hang. Telepíts hangadatokat a szövegfelolvasó motorodhoz, majd próbáld újra.",
     "readAloudOpenVoiceSettings": "Hangbeállítások megnyitása",
     "streamingSttDegradedLiveBanner": "Az élő átírás egy biztonsági szolgáltatáson fut. A minőség változhat, kérjük, ellenőrizze a szöveget.",
-    "streamingSttDegradedToBatchBanner": "Az élő átírás jelenleg nem elérhető. Az üzenetét a szokásos módon írtuk át, élő szerkesztés nélkül. Dolgozunk a visszaállításon.",
     "streamingSttLanguageUnsupportedBanner": "Az élő átírás még nem érhető el ehhez a nyelvhez. Dolgozunk rajta.",
     "formLabel": "{name} űrlap",
     "botDisplayName": "Pangea Bot",
@@ -10125,5 +10119,22 @@
     "courseInviteOtherEmailMessage": "Így is csatlakozni fogsz a kurzushoz.",
     "accountPausedByCourse": "{course} szünetelteti a fiókodat. Ha kérdésed van, vedd fel a kapcsolatot a kurzus adminisztrátoraival.",
     "accountPausedByYourCourse": "A kurzusod szünetelteti a fiókodat. Ha kérdésed van, vedd fel a kapcsolatot a kurzus adminisztrátoraival.",
-    "accountPausedByPangea": "A Pangea szünetelteti a fiókodat. Ha kérdésed van, vedd fel a kapcsolatot a Pangea ügyfélszolgálatával."
+    "accountPausedByPangea": "A Pangea szünetelteti a fiókodat. Ha kérdésed van, vedd fel a kapcsolatot a Pangea ügyfélszolgálatával.",
+    "voiceMessageHoldOrTap": "Tartsa lenyomva vagy koppintson a hangüzenet rögzítéséhez",
+    "recordingHoldHint": "Engedje el a küldéshez, csúsztassa balra a megszakításhoz",
+    "recordingSending": "Hangüzenet küldése…",
+    "recordingSent": "Hangüzenet elküldve",
+    "recordingCanceled": "Felvétel megszakítva",
+    "recordingCheckWords": "Felvétel leállítva. Ellenőrizze a szavait, majd küldje el.",
+    "recordingLetGoTooSoon": "Semmi sem került rögzítésre. Tartsa lenyomva, amíg beszél, vagy koppintson egyszer a kihangosított felvételhez.",
+    "recordingNoSound": "Nem rögzítettünk hangot, így semmi sem került elküldésre. Ellenőrizze a mikrofont, és próbálja újra.",
+    "recordingSendFailed": "A hangüzenetét nem sikerült elküldeni. Megpróbálhatja újra.",
+    "recordingLiveWordsStopped": "Az élő átírás leállt, de még mindig rögzít. Az üzenet átírásra kerül, amikor elküldi.",
+    "recordingLimitReached": "A felvétel leállt az 5 perces limitnél. Még mindig elküldheti, amit mondott.",
+    "recordingInterrupted": "Hívás vagy más alkalmazás leállította a felvételt. Még mindig elküldheti, amit mondott.",
+    "recordingMicrophoneStopped": "A mikrofon leállt. Még mindig elküldheti, amit mondott.",
+    "recordingMicrophoneOffTitle": "A mikrofon ki van kapcsolva",
+    "recordingMicrophoneOffApp": "Hangüzenet rögzítéséhez engedélyezze a Pangea Chat számára a mikrofon használatát az eszköz beállításaiban. Ezután próbálja újra.",
+    "recordingMicrophoneOffWeb": "Hangüzenet rögzítéséhez engedélyezze a mikrofont ehhez az oldalhoz a böngésző beállításaiban. Ezután próbálja újra.",
+    "recordingMicrophoneUnavailable": "A mikrofon nem indult el. Ellenőrizze, hogy csatlakoztatva van-e, és hogy más alkalmazás nem használja-e, majd próbálja újra."
 }

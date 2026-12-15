@@ -8509,11 +8509,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "Registrado malsukcesis. Bonvolu kontroli viajn aŭdajn permesojn kaj provi denove.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "Pri mi",
     "@aboutMeHint": {
         "type": "String",
@@ -10331,7 +10326,6 @@
     "readAloudNoVoiceAndroid": "Via aparato ankoraŭ ne havas altkvalitan {language} voĉon. Instalu voĉajn datumojn por via tekst-al-parola motoro, poste reprovu.",
     "readAloudOpenVoiceSettings": "Malfermi voĉajn agordojn",
     "streamingSttDegradedLiveBanner": "Viva transskribo funkcias per rezerva servo. Kvalito povas varii, bonvolu kontroli la tekston.",
-    "streamingSttDegradedToBatchBanner": "Viva transskribo ne disponeblas nun. Via mesaĝo estis transskribita laŭ la norma maniero, sen viva redaktado. Ni laboras por restarigi ĝin.",
     "streamingSttLanguageUnsupportedBanner": "Viva transskribo ankoraŭ ne disponeblas por ĉi tiu lingvo. Ni laboras pri tio.",
     "formLabel": "{name} formularo",
     "botDisplayName": "Pangea Bot",
@@ -10961,5 +10955,22 @@
     "courseInviteOtherEmailMessage": "Vi ankoraŭ aliĝos al la kurso.",
     "accountPausedByCourse": "{course} paŭzis vian konton. Por demandi pri tio, kontaktu la administrantojn de la kurso.",
     "accountPausedByYourCourse": "Via kurso paŭzis vian konton. Por demandi pri tio, kontaktu la administrantojn de via kurso.",
-    "accountPausedByPangea": "Pangea paŭzis vian konton. Por demandi pri tio, kontaktu la subtenon de Pangea."
+    "accountPausedByPangea": "Pangea paŭzis vian konton. Por demandi pri tio, kontaktu la subtenon de Pangea.",
+    "voiceMessageHoldOrTap": "Tenu aŭ frapu por registri voĉmesaĝon",
+    "recordingHoldHint": "Liberigu por sendi, glitu maldekstren por nuligi",
+    "recordingSending": "Sendante vian voĉmesaĝon…",
+    "recordingSent": "Voĉmesaĝo sendita",
+    "recordingCanceled": "Registrado nuligita",
+    "recordingCheckWords": "Registrado haltigita. Kontrolu viajn vortojn, poste sendu.",
+    "recordingLetGoTooSoon": "Nenio estis registrita. Daŭre tenu dum vi parolas, aŭ frapu unufoje por registri senmane.",
+    "recordingNoSound": "Neniu sono estis registrita, do nenio estis sendita. Kontrolu vian mikrofonon kaj reprovu.",
+    "recordingSendFailed": "Via voĉmesaĝo ne estis sendita. Vi povas reprovi.",
+    "recordingLiveWordsStopped": "Viva transskribo haltis, sed vi ankoraŭ registras. Via mesaĝo estos transskribita kiam vi sendos ĝin.",
+    "recordingLimitReached": "Registrado haltis ĉe la 5-minuta limo. Vi ankoraŭ povas sendi tion, kion vi diris.",
+    "recordingInterrupted": "Voko aŭ alia aplikaĵo haltigis la registradon. Vi ankoraŭ povas sendi tion, kion vi diris.",
+    "recordingMicrophoneStopped": "La mikrofono ĉesis funkcii. Vi ankoraŭ povas sendi tion, kion vi diris.",
+    "recordingMicrophoneOffTitle": "La mikrofono estas malŝaltita",
+    "recordingMicrophoneOffApp": "Por registri voĉmesaĝon, permesu al Pangea Chat uzi la mikrofonon en la agordoj de via aparato. Poste reprovu.",
+    "recordingMicrophoneOffWeb": "Por registri voĉmesaĝon, permesu la mikrofonon por ĉi tiu retejo en la agordoj de via retumilo. Poste reprovu.",
+    "recordingMicrophoneUnavailable": "La mikrofono ne ekfunkciis. Kontrolu, ke ĝi estas konektita kaj ke neniu alia aplikaĵo uzas ĝin, poste reprovu."
 }

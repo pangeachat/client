@@ -4,10 +4,10 @@ import 'dart:typed_data';
 import 'package:flutter/foundation.dart';
 
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_match.dart';
-import 'package:fluffychat/routes/chat/audio_player.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/streaming_stt_session.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_audio_capture.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/wav_writer.dart';
+import 'package:fluffychat/routes/chat/recording_waveform.dart';
 
 enum ReadAloudPhase {
   idle,
@@ -362,17 +362,8 @@ class ReadAloudRecorder extends ChangeNotifier {
     notifyListeners();
   }
 
-  List<int>? _waveformFromAmplitudes(List<double> amps) {
-    if (amps.isEmpty) return null;
-    const waveCount = AudioPlayerWidget.wavesCount;
-    final step = amps.length < waveCount
-        ? 1
-        : (amps.length / waveCount).round();
-    return [
-      for (var i = 0; i < amps.length; i += step)
-        (amps[i] / 100 * 1024).round(),
-    ];
-  }
+  List<int>? _waveformFromAmplitudes(List<double> amps) =>
+      amps.isEmpty ? null : RecordingWaveform.fromAmplitudes(amps);
 
   @override
   void dispose() {

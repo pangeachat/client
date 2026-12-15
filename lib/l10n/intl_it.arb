@@ -7673,11 +7673,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "Registrazione fallita. Controlla le tue autorizzazioni audio e riprova.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "Informazioni su di me",
     "@aboutMeHint": {
         "type": "String",
@@ -9465,7 +9460,6 @@
     "readAloudNoVoiceAndroid": "Il tuo dispositivo non ha ancora una voce {language} di alta qualità. Installa i dati vocali per il tuo motore di sintesi vocale, quindi riprova.",
     "readAloudOpenVoiceSettings": "Apri impostazioni voce",
     "streamingSttDegradedLiveBanner": "La trascrizione in tempo reale è in esecuzione su un servizio di backup. La qualità potrebbe variare, si prega di controllare il testo.",
-    "streamingSttDegradedToBatchBanner": "La trascrizione in tempo reale non è disponibile al momento. Il tuo messaggio è stato trascritto in modo standard, senza modifiche in tempo reale. Stiamo lavorando per ripristinarla.",
     "streamingSttLanguageUnsupportedBanner": "La trascrizione in tempo reale non è ancora disponibile per questa lingua. Ci stiamo lavorando.",
     "formLabel": "Modulo {name}",
     "botDisplayName": "Pangea Bot",
@@ -10095,5 +10089,22 @@
     "courseInviteOtherEmailMessage": "Ti unirai comunque al corso.",
     "accountPausedByCourse": "{course} ha messo in pausa il tuo account. Per informazioni, contatta gli amministratori del corso.",
     "accountPausedByYourCourse": "Il tuo corso ha messo in pausa il tuo account. Per informazioni, contatta gli amministratori del tuo corso.",
-    "accountPausedByPangea": "Pangea ha messo in pausa il tuo account. Per informazioni, contatta il supporto Pangea."
+    "accountPausedByPangea": "Pangea ha messo in pausa il tuo account. Per informazioni, contatta il supporto Pangea.",
+    "voiceMessageHoldOrTap": "Tieni premuto o tocca per registrare un messaggio vocale",
+    "recordingHoldHint": "Rilascia per inviare, scorri a sinistra per annullare",
+    "recordingSending": "Invio del messaggio vocale…",
+    "recordingSent": "Messaggio vocale inviato",
+    "recordingCanceled": "Registrazione annullata",
+    "recordingCheckWords": "Registrazione interrotta. Controlla le tue parole, poi invia.",
+    "recordingLetGoTooSoon": "Non è stato registrato nulla. Continua a tenere premuto mentre parli, oppure tocca una volta per registrare a mani libere.",
+    "recordingNoSound": "Nessun suono è stato registrato, quindi nulla è stato inviato. Controlla il microfono e riprova.",
+    "recordingSendFailed": "Il tuo messaggio vocale non è stato inviato. Puoi riprovare.",
+    "recordingLiveWordsStopped": "La trascrizione in tempo reale è stata interrotta, ma stai ancora registrando. Il tuo messaggio verrà trascritto quando lo invierai.",
+    "recordingLimitReached": "Registrazione interrotta al limite di 5 minuti. Puoi comunque inviare ciò che hai detto.",
+    "recordingInterrupted": "Una chiamata o un'altra app ha interrotto la registrazione. Puoi comunque inviare ciò che hai detto.",
+    "recordingMicrophoneStopped": "Il microfono ha smesso di funzionare. Puoi comunque inviare ciò che hai detto.",
+    "recordingMicrophoneOffTitle": "Il microfono è spento",
+    "recordingMicrophoneOffApp": "Per registrare un messaggio vocale, consenti a Pangea Chat di usare il microfono nelle impostazioni del tuo dispositivo. Poi riprova.",
+    "recordingMicrophoneOffWeb": "Per registrare un messaggio vocale, consenti il microfono per questo sito nelle impostazioni del tuo browser. Poi riprova.",
+    "recordingMicrophoneUnavailable": "Il microfono non si è avviato. Controlla che sia collegato e che nessuna altra app lo stia usando, poi riprova."
 }

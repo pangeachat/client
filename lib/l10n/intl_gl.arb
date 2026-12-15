@@ -7750,11 +7750,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "A gravación fallou. Por favor, verifica os teus permisos de audio e intenta de novo.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "Sobre min",
     "@aboutMeHint": {
         "type": "String",
@@ -9392,7 +9387,6 @@
     "readAloudNoVoiceAndroid": "O teu dispositivo aínda non ten unha voz de {language} de alta calidade. Instala os datos de voz para o teu motor de texto a voz e téntao de novo.",
     "readAloudOpenVoiceSettings": "Abrir a configuración de voz",
     "streamingSttDegradedLiveBanner": "A transcrición en directo está a executarse nun servizo de respaldo. A calidade pode variar, revisa o texto.",
-    "streamingSttDegradedToBatchBanner": "A transcrición en directo non está dispoñible neste momento. A túa mensaxe transcribiuse do xeito estándar, sen edición en directo. Estamos a traballar para restaurala.",
     "streamingSttLanguageUnsupportedBanner": "A transcrición en directo aínda non está dispoñible para este idioma. Estamos a traballar niso.",
     "formLabel": "Formulario de {name}",
     "botDisplayName": "Pangea Bot",
@@ -10022,5 +10016,22 @@
     "courseInviteOtherEmailMessage": "Igualmente te unirás ao curso.",
     "accountPausedByCourse": "{course} pausou a túa conta. Para preguntar sobre iso, ponte en contacto cos administradores do curso.",
     "accountPausedByYourCourse": "O teu curso pausou a túa conta. Para preguntar sobre iso, ponte en contacto cos administradores do teu curso.",
-    "accountPausedByPangea": "Pangea pausou a túa conta. Para preguntar sobre iso, ponte en contacto co soporte de Pangea."
+    "accountPausedByPangea": "Pangea pausou a túa conta. Para preguntar sobre iso, ponte en contacto co soporte de Pangea.",
+    "voiceMessageHoldOrTap": "Mantén premido ou toca para gravar unha mensaxe de voz",
+    "recordingHoldHint": "Solta para enviar, desliza á esquerda para cancelar",
+    "recordingSending": "Enviando a túa mensaxe de voz…",
+    "recordingSent": "Mensaxe de voz enviada",
+    "recordingCanceled": "Gravación cancelada",
+    "recordingCheckWords": "Gravación detida. Revisa as túas palabras e despois envía.",
+    "recordingLetGoTooSoon": "Non se gravou nada. Mantén premido mentres falas, ou toca unha vez para gravar sen mans.",
+    "recordingNoSound": "Non se gravou ningún son, polo que non se enviou nada. Comproba o teu micrófono e téntao de novo.",
+    "recordingSendFailed": "A túa mensaxe de voz non se enviou. Podes tentalo de novo.",
+    "recordingLiveWordsStopped": "A transcrición en directo detívose, pero aínda estás gravando. A túa mensaxe transcribirase cando a envíes.",
+    "recordingLimitReached": "A gravación detívose ao alcanzar o límite de 5 minutos. Aínda podes enviar o que dixeches.",
+    "recordingInterrupted": "Unha chamada ou outra aplicación detivo a gravación. Aínda podes enviar o que dixeches.",
+    "recordingMicrophoneStopped": "O micrófono deixou de funcionar. Aínda podes enviar o que dixeches.",
+    "recordingMicrophoneOffTitle": "O micrófono está apagado",
+    "recordingMicrophoneOffApp": "Para gravar unha mensaxe de voz, permite que Pangea Chat use o micrófono na configuración do teu dispositivo. Despois téntao de novo.",
+    "recordingMicrophoneOffWeb": "Para gravar unha mensaxe de voz, permite o micrófono para este sitio na configuración do teu navegador. Despois téntao de novo.",
+    "recordingMicrophoneUnavailable": "O micrófono non se iniciou. Comproba que estea conectado e que ningunha outra aplicación o estea usando, despois téntao de novo."
 }

@@ -10,8 +10,7 @@ import 'package:fluffychat/routes/chat/degradation_banner.dart';
 /// an X that invokes [DegradationBanner.onDismiss] exactly once per tap —
 /// independent of [RecordingViewModelState]. The wiring that DECIDES which
 /// kind applies (provider-frame degrade, all-providers-down batch degrade,
-/// gate-rejected language) is covered by the integration tests in
-/// recording_view_model_streaming_test.dart / recording_view_model_batch_test.dart.
+/// gate-rejected language) is covered by test/pangea/voice_messages/.
 void main() {
   Future<void> pumpBanner(
     WidgetTester tester,
@@ -78,9 +77,8 @@ void main() {
 
     expect(
       find.text(
-        'Live transcription is unavailable right now. Your message was '
-        "transcribed the standard way, without live editing. We're working "
-        'to restore it.',
+        'Live transcription stopped, but you are still recording. Your message '
+        'will be transcribed when you send it.',
       ),
       findsOneWidget,
     );

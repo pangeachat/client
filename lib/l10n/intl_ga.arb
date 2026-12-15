@@ -7757,11 +7757,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "Theip ar an taifeadadh. Seiceáil do cheadanna gutháin le do thoil agus déan iarracht arís.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "Fúm",
     "@aboutMeHint": {
         "type": "String",
@@ -9403,7 +9398,6 @@
     "readAloudNoVoiceAndroid": "Níl guth ardcháilíochta {language} ar do ghléas go fóill. Suiteáil sonraí gutha d'inneall téacs-go-hurlabhra, ansin bain triail as arís.",
     "readAloudOpenVoiceSettings": "Oscail socruithe gutha",
     "streamingSttDegradedLiveBanner": "Tá trascríobh beo ag rith ar sheirbhís chúltaca. D'fhéadfadh an cháilíocht a bheith éagsúil, seiceáil an téacs le do thoil.",
-    "streamingSttDegradedToBatchBanner": "Níl trascríobh beo ar fáil faoi láthair. Rinneadh do theachtaireacht a thrascríobh ar an ngnáthbhealach, gan eagarthóireacht bheo. Táimid ag obair chun é a chur ar ais.",
     "streamingSttLanguageUnsupportedBanner": "Níl trascríobh beo ar fáil don teanga seo fós. Táimid ag obair air.",
     "formLabel": "Foirm {name}",
     "botDisplayName": "Pangea Bot",
@@ -10033,5 +10027,22 @@
     "courseInviteOtherEmailMessage": "Rachaidh tú isteach sa chúrsa fós.",
     "accountPausedByCourse": "Chuir {course} do chuntas ar sos. Chun fiosrú faoi, déan teagmháil le riarthóirí an chúrsa.",
     "accountPausedByYourCourse": "Chuir do chúrsa do chuntas ar sos. Chun fiosrú faoi, déan teagmháil le riarthóirí do chúrsa.",
-    "accountPausedByPangea": "Chuir Pangea do chuntas ar sos. Chun fiosrú faoi, déan teagmháil le tacaíocht Pangea."
+    "accountPausedByPangea": "Chuir Pangea do chuntas ar sos. Chun fiosrú faoi, déan teagmháil le tacaíocht Pangea.",
+    "voiceMessageHoldOrTap": "Coinnigh nó tapáil chun teachtaireacht ghutha a thaifeadadh",
+    "recordingHoldHint": "Scaoil chun a sheoladh, sleamhnaigh ar chlé chun a chealú",
+    "recordingSending": "Ag seoladh do theachtaireachta gutha…",
+    "recordingSent": "Teachtaireacht ghutha seolta",
+    "recordingCanceled": "Taifeadadh curtha ar ceal",
+    "recordingCheckWords": "Taifeadadh stoptha. Seiceáil do chuid focal, ansin seol.",
+    "recordingLetGoTooSoon": "Níor taifeadadh aon rud. Coinnigh ort ag caint, nó tapáil uair amháin chun taifeadadh gan lámha.",
+    "recordingNoSound": "Níor taifeadadh aon fhuaim, mar sin níor seoladh aon rud. Seiceáil do mhicreafón agus bain triail eile as.",
+    "recordingSendFailed": "Níor seoladh do theachtaireacht ghutha. Is féidir leat triail eile a bhaint as.",
+    "recordingLiveWordsStopped": "Stop an trascríobh beo, ach tá tú fós ag taifeadadh. Déanfar do theachtaireacht a thrascríobh nuair a sheolfaidh tú í.",
+    "recordingLimitReached": "Stop an taifeadadh ag an teorainn 5 nóiméad. Is féidir leat an méid a dúirt tú a sheoladh fós.",
+    "recordingInterrupted": "Chuir glao nó aip eile stop leis an taifeadadh. Is féidir leat an méid a dúirt tú a sheoladh fós.",
+    "recordingMicrophoneStopped": "Stop an micreafón ag obair. Is féidir leat an méid a dúirt tú a sheoladh fós.",
+    "recordingMicrophoneOffTitle": "Tá an micreafón múchta",
+    "recordingMicrophoneOffApp": "Chun teachtaireacht ghutha a thaifeadadh, ceadaigh do Pangea Chat an micreafón a úsáid i socruithe do ghléis. Ansin bain triail eile as.",
+    "recordingMicrophoneOffWeb": "Chun teachtaireacht ghutha a thaifeadadh, ceadaigh an micreafón don suíomh seo i socruithe do bhrabhsálaí. Ansin bain triail eile as.",
+    "recordingMicrophoneUnavailable": "Níor thosaigh an micreafón. Seiceáil go bhfuil sé ceangailte agus nach bhfuil aon aip eile á úsáid, ansin bain triail eile as."
 }

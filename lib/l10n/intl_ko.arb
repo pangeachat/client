@@ -7763,11 +7763,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "녹음에 실패했습니다. 오디오 권한을 확인하고 다시 시도해 주세요.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "내 소개",
     "@aboutMeHint": {
         "type": "String",
@@ -9585,7 +9580,6 @@
     "readAloudNoVoiceAndroid": "기기에 고품질 {language} 음성이 아직 없습니다. 텍스트 음성 변환 엔진용 음성 데이터를 설치한 후 다시 시도하세요.",
     "readAloudOpenVoiceSettings": "음성 설정 열기",
     "streamingSttDegradedLiveBanner": "실시간 스크립트가 백업 서비스에서 실행 중입니다. 품질이 저하될 수 있으니 텍스트를 확인해 주세요.",
-    "streamingSttDegradedToBatchBanner": "현재 실시간 스크립트를 사용할 수 없습니다. 메시지는 실시간 편집 없이 일반적인 방식으로 스크립트 처리되었습니다. 복구 중입니다.",
     "streamingSttLanguageUnsupportedBanner": "이 언어는 아직 실시간 스크립트를 지원하지 않습니다. 현재 작업 중입니다.",
     "formLabel": "{name} 양식",
     "botDisplayName": "판게아 봇",
@@ -10215,5 +10209,22 @@
     "courseInviteOtherEmailMessage": "그래도 코스에 참여하게 됩니다.",
     "accountPausedByCourse": "{course}에서 회원님 계정을 일시 중지했습니다. 자세한 내용은 코스 관리자에게 문의하세요.",
     "accountPausedByYourCourse": "회원님의 코스에서 회원님 계정을 일시 중지했습니다. 자세한 내용은 코스 관리자에게 문의하세요.",
-    "accountPausedByPangea": "Pangea에서 회원님 계정을 일시 중지했습니다. 자세한 내용은 Pangea 지원팀에 문의하세요."
+    "accountPausedByPangea": "Pangea에서 회원님 계정을 일시 중지했습니다. 자세한 내용은 Pangea 지원팀에 문의하세요.",
+    "voiceMessageHoldOrTap": "음성 메시지를 녹음하려면 길게 누르거나 탭하세요",
+    "recordingHoldHint": "보내려면 손을 떼고, 취소하려면 왼쪽으로 미세요",
+    "recordingSending": "음성 메시지 보내는 중…",
+    "recordingSent": "음성 메시지 전송됨",
+    "recordingCanceled": "녹음 취소됨",
+    "recordingCheckWords": "녹음이 중지되었습니다. 내용을 확인한 후 보내세요.",
+    "recordingLetGoTooSoon": "녹음된 내용이 없습니다. 말하는 동안 계속 누르고 있거나, 한 번 탭하여 핸즈프리로 녹음하세요.",
+    "recordingNoSound": "녹음된 소리가 없어 전송되지 않았습니다. 마이크를 확인하고 다시 시도하세요.",
+    "recordingSendFailed": "음성 메시지를 보내지 못했습니다. 다시 시도할 수 있습니다.",
+    "recordingLiveWordsStopped": "실시간 전사가 중지되었지만, 녹음은 계속되고 있습니다. 메시지는 전송 시 전사됩니다.",
+    "recordingLimitReached": "5분 제한에 도달하여 녹음이 중지되었습니다. 말한 내용을 보낼 수 있습니다.",
+    "recordingInterrupted": "통화 또는 다른 앱으로 인해 녹음이 중지되었습니다. 말한 내용을 보낼 수 있습니다.",
+    "recordingMicrophoneStopped": "마이크 작동이 중지되었습니다. 말한 내용을 보낼 수 있습니다.",
+    "recordingMicrophoneOffTitle": "마이크가 꺼져 있습니다",
+    "recordingMicrophoneOffApp": "음성 메시지를 녹음하려면 기기 설정에서 Pangea Chat이 마이크를 사용하도록 허용하세요. 그런 다음 다시 시도하세요.",
+    "recordingMicrophoneOffWeb": "음성 메시지를 녹음하려면 브라우저 설정에서 이 사이트의 마이크를 허용하세요. 그런 다음 다시 시도하세요.",
+    "recordingMicrophoneUnavailable": "마이크가 시작되지 않았습니다. 연결되어 있고 다른 앱에서 사용하고 있지 않은지 확인한 후 다시 시도하세요."
 }
