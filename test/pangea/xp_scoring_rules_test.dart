@@ -1,137 +1,15 @@
-import 'dart:convert';
-
-import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
-
+import 'package:characters/characters.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:matrix/matrix.dart' show Membership, Room;
 
-import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
-import 'package:fluffychat/pangea/common/constants/model_keys.dart';
-import 'package:fluffychat/pangea/lemmas/lemma.dart';
-import 'package:fluffychat/pangea/morphs/morph_features_enum.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_record_model.dart';
-import 'package:fluffychat/routes/chat/choreographer/choreographer.dart';
-import 'package:fluffychat/routes/chat/choreographer/igc/igc_response_model.dart';
-import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_status_enum.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/replacement_type_enum.dart';
-import 'package:fluffychat/routes/chat/choreographer/igc/span_choice_type_enum.dart';
-import 'package:fluffychat/routes/chat/choreographer/igc/span_data_model.dart';
-import 'package:fluffychat/routes/chat/choreographer/text_editing/edit_type_enum.dart';
-import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
-import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dart';
-import 'package:fluffychat/routes/chat/events/models/representation_content_model.dart';
-import 'package:fluffychat/widgets/matrix.dart';
-import 'fake_pangea_controller.dart';
-import 'get_test_client.dart';
+import 'xp_scoring_fixtures.dart';
 
 /// The agreed scoring rules (#10060): what a use is worth, and what a sent
 /// message records for the words writing assistance touched.
-
-/// One token per word of [text], at the code point offsets the server sends,
-/// each showing one grammar feature besides its part of speech.
-List<PangeaToken> _tokens(String text) => [
-  for (final word in RegExp(r'\S+').allMatches(text))
-    PangeaToken(
-      text: PangeaTokenText.fromJson({
-        'content': word.group(0)!,
-        'offset': text.substring(0, word.start).runes.length,
-      }),
-      lemma: Lemma(text: word.group(0)!, saveVocab: true, form: word.group(0)!),
-      pos: 'NOUN',
-      morph: const {MorphFeaturesEnum.Number: 'Sing'},
-    ),
-];
-
-PangeaMatch _match({
-  required int offset,
-  required int length,
-  required String choice,
-  required PangeaMatchStatusEnum status,
-  ReplacementTypeEnum type = ReplacementTypeEnum.verbConjugation,
-  String fullText = '',
-}) => PangeaMatch(
-  status: status,
-  match: SpanData(
-    message: null,
-    shortMessage: null,
-    choices: [
-      SpanChoice(
-        value: choice,
-        type: SpanChoiceTypeEnum.suggestion,
-        selected: !status.isOpen,
-        timestamp: status.isOpen ? null : DateTime(2026, 12, 15),
-      ),
-    ],
-    offset: offset,
-    length: length,
-    fullText: fullText,
-    type: type,
-    rule: null,
-  ),
-);
-
-/// The record of [typed], with [from] corrected to [to].
-ChoreoRecordModel _corrected({
-  required String typed,
-  required String from,
-  required String to,
-  PangeaMatchStatusEnum status = PangeaMatchStatusEnum.accepted,
-  ReplacementTypeEnum type = ReplacementTypeEnum.verbConjugation,
-}) {
-  final at = typed.indexOf(from);
-  return ChoreoRecordModel(
-    choreoSteps: [],
-    openMatches: [],
-    originalText: typed,
-  )..addRecord(
-    typed.replaceFirst(from, to),
-    match: _match(
-      offset: at,
-      length: to.length,
-      choice: to,
-      status: status,
-      type: type,
-    ),
-  );
-}
-
-List<OneConstructUse> _uses(String text, ChoreoRecordModel? choreo) =>
-    PangeaRepresentation(
-      langCode: 'es',
-      text: text,
-      originalSent: true,
-      originalWritten: true,
-    ).vocabAndMorphUses(
-      tokens: _tokens(text),
-      choreo: choreo,
-      metadata: ConstructUseMetaData(
-        roomId: '!room:test',
-        eventId: r'$event',
-        timeStamp: DateTime(2026, 12, 15),
-      ),
-    );
-
-/// Each word's uses as `type:xp`, the grammar ones marked with a `g`.
-Map<String, List<String>> _byWord(List<OneConstructUse> uses) {
-  final out = <String, List<String>>{};
-  for (final use in uses) {
-    final grammar = use.constructType == ConstructTypeEnum.morph ? 'g ' : '';
-    (out[use.form!] ??= []).add('$grammar${use.useType.name}:${use.xp}');
-  }
-  return out;
-}
-
-const _own = ['wa:3', 'g wa:3', 'g wa:3'];
-
-/// [choreo] as it comes back from the saved message, which is what a finished
-/// activity is scored from.
-ChoreoRecordModel _readBack(ChoreoRecordModel choreo) =>
-    ChoreoRecordModel.fromJson(jsonDecode(jsonEncode(choreo.toJson())));
-
 void main() {
   group('XP values', () {
     test('looking a word up pays no more than accepting a translation', () {
@@ -181,47 +59,26 @@ void main() {
 
   group('a word writing assistance supplied earns on the word only', () {
     test('accepted correction', () {
-      final choreo = _corrected(typed: 'yo come pan', from: 'come', to: 'como');
-      expect(_byWord(_uses('yo como pan', choreo)), {
-        'yo': _own,
-        'como': ['corIGC:2'],
-        'pan': _own,
+      final choreo = recordOf(typed: 'yo come pan', from: 'come', to: 'como');
+      expect(scored('yo como pan', choreo), {
+        'yo': own,
+        'como': corrected,
+        'pan': own,
       });
     });
 
     test('accepted translation, over several words', () {
-      final choreo = _corrected(
+      final choreo = recordOf(
         typed: 'quiero the house',
         from: 'the house',
         to: 'la casa',
         type: ReplacementTypeEnum.translation,
       );
-      expect(_byWord(_uses('quiero la casa', choreo)), {
-        'quiero': _own,
+      expect(scored('quiero la casa', choreo), {
+        'quiero': own,
         'la': ['corIt:1'],
         'casa': ['corIt:1'],
       });
-    });
-
-    test('automatic fix to punctuation, accents or capitals', () {
-      for (final type in [
-        ReplacementTypeEnum.punct,
-        ReplacementTypeEnum.diacritics,
-        ReplacementTypeEnum.cap,
-      ]) {
-        final choreo = _corrected(
-          typed: 'un cafe solo',
-          from: 'cafe',
-          to: 'café',
-          status: PangeaMatchStatusEnum.automatic,
-          type: type,
-        );
-        expect(_byWord(_uses('un café solo', choreo)), {
-          'un': _own,
-          'café': ['corIGC:2'],
-          'solo': _own,
-        }, reason: type.name);
-      }
     });
 
     test('accepted orchestrator suggestion', () {
@@ -230,9 +87,159 @@ void main() {
         openMatches: [],
         originalText: '',
       )..addSuggestionString('quiero pan');
-      expect(_byWord(_uses('quiero pan', choreo)), {
+      expect(scored('quiero pan', choreo), {
         'quiero': ['sug:1'],
         'pan': ['sug:1'],
+      });
+    });
+
+    test('where a character takes several code points', () {
+      final emoji = recordOf(
+        typed: '👩‍👩‍👧 yo come pan',
+        from: 'come',
+        to: 'como',
+      );
+      expect(
+        scored('👩‍👩‍👧 yo como pan', emoji, words: RegExp('yo|como|pan')),
+        {'yo': own, 'como': corrected, 'pan': own},
+      );
+
+      final hindi = recordOf(
+        typed: 'मैं हिन्दी सीखता हूँ',
+        from: 'सीखता',
+        to: 'सीखती',
+      );
+      expect(scored('मैं हिन्दी सीखती हूँ', hindi), {
+        'मैं': own,
+        'हिन्दी': own,
+        'सीखती': corrected,
+        'हूँ': own,
+      });
+    });
+  });
+
+  group('an automatic fix pays a correction for the words it changed', () {
+    ChoreoRecordModel automatic(
+      String typed,
+      String from,
+      String to,
+      ReplacementTypeEnum type,
+    ) => recordOf(
+      typed: typed,
+      from: from,
+      to: to,
+      status: PangeaMatchStatusEnum.automatic,
+      type: type,
+    );
+
+    test('to punctuation, accents or capitals', () {
+      for (final type in [
+        ReplacementTypeEnum.punct,
+        ReplacementTypeEnum.diacritics,
+        ReplacementTypeEnum.cap,
+      ]) {
+        final choreo = automatic('un cafe solo', 'cafe', 'café', type);
+        expect(scored('un café solo', choreo), {
+          'un': own,
+          'café': fixed,
+          'solo': own,
+        }, reason: type.name);
+      }
+    });
+
+    test("and full XP for the learner's own words it carries", () {
+      const typed = 'que haces hoy';
+      const sent = '¿Qué haces hoy?';
+      expect(
+        scored(sent, automatic(typed, typed, sent, ReplacementTypeEnum.punct)),
+        {'Qué': fixed, 'haces': own, 'hoy': fixed},
+      );
+
+      // "a" is in "vas" too, so the server sends the word beside it.
+      final accent = automatic(
+        'vas a la plage',
+        'a la',
+        'à la',
+        ReplacementTypeEnum.diacritics,
+      );
+      expect(scored('vas à la plage', accent), {
+        'vas': own,
+        'à': fixed,
+        'la': own,
+        'plage': own,
+      });
+    });
+
+    test('in a script without spaces', () {
+      final choreo = automatic(
+        '今天很好',
+        '今天很好',
+        '今天很好。',
+        ReplacementTypeEnum.punct,
+      );
+      expect(scored('今天很好。', choreo, words: RegExp('今天|很|好')), {
+        '今天': own,
+        '很': own,
+        '好': fixed,
+      });
+    });
+
+    test('and for its whole text when the letters do not pair up', () {
+      final choreo = automatic(
+        'mon coeur bat',
+        'mon coeur',
+        'mon cœur',
+        ReplacementTypeEnum.spell,
+      );
+      expect(scored('mon cœur bat', choreo), {
+        'mon': fixed,
+        'cœur': fixed,
+        'bat': own,
+      });
+    });
+
+    test('but not once undone, though applied with another', () {
+      final choreo =
+          ChoreoRecordModel(
+              choreoSteps: [],
+              openMatches: [],
+              originalText: 'hola mama voy',
+            )
+            // Fixes applied together put their whole change on the first.
+            ..addRecord(
+              'Hola mamá voy',
+              match: match(
+                offset: 0,
+                length: 4,
+                choice: 'Hola',
+                status: PangeaMatchStatusEnum.automatic,
+                type: ReplacementTypeEnum.cap,
+              ),
+            )
+            ..addRecord(
+              'Hola mamá voy',
+              match: match(
+                offset: 5,
+                length: 4,
+                choice: 'mamá',
+                status: PangeaMatchStatusEnum.automatic,
+                type: ReplacementTypeEnum.diacritics,
+              ),
+            );
+      expect(scored('Hola mamá voy', choreo), {
+        'Hola': fixed,
+        'mamá': fixed,
+        'voy': own,
+      });
+
+      choreo.undoCorrection(
+        choreo.choreoSteps.first,
+        textAfter: 'hola mamá voy',
+      );
+      expect(scored('hola mamá voy', choreo), {
+        'hola': own,
+        'mamá': fixed,
+        'voy': own,
       });
     });
   });
@@ -245,45 +252,68 @@ void main() {
         originalText: 'hola amigo',
       );
       for (final choreo in [null, unchanged]) {
-        expect(_byWord(_uses('hola amigo', choreo)), {
-          'hola': _own,
-          'amigo': _own,
-        });
+        expect(scored('hola amigo', choreo), {'hola': own, 'amigo': own});
       }
     });
 
     test('a short word spelled inside a corrected one', () {
-      final choreo = _corrected(
-        typed: 'hola voy a la playa',
-        from: 'hola',
-        to: 'Hola',
-        status: PangeaMatchStatusEnum.automatic,
-        type: ReplacementTypeEnum.cap,
+      final choreo = recordOf(
+        typed: 'ola voy a la playa',
+        from: 'ola',
+        to: 'hola',
       );
-      expect(_byWord(_uses('Hola voy a la playa', choreo)), {
-        'Hola': ['corIGC:2'],
-        'voy': _own,
-        'a': _own,
-        'la': _own,
-        'playa': _own,
+      expect(scored('hola voy a la playa', choreo), {
+        'hola': corrected,
+        'voy': own,
+        'a': own,
+        'la': own,
+        'playa': own,
       });
     });
 
     test('the same word written right elsewhere, after later edits moved '
         'both', () {
-      final choreo = _corrected(
-        typed: 'cafe y café',
-        from: 'cafe',
-        to: 'café',
-        status: PangeaMatchStatusEnum.automatic,
-        type: ReplacementTypeEnum.diacritics,
-      )..addLearnerEdit(before: 'café y café', after: 'quiero un café y café');
-      // Both share a form, so read the uses in order.
-      final uses = _uses(
-        'quiero un café y café',
-        choreo,
-      ).where((u) => u.form == 'café');
-      expect(uses.map((u) => u.useType.name), ['corIGC', 'wa', 'wa', 'wa']);
+      final choreo = recordOf(typed: 'cafe y café', from: 'cafe', to: 'café')
+        ..addLearnerEdit(before: 'café y café', after: 'quiero un café y café');
+      expect(scored('quiero un café y café', choreo), {
+        'quiero': own,
+        'un': own,
+        'café': [...corrected, ...own],
+        'y': own,
+      });
+    });
+
+    test("words typed after the record's last step", () {
+      // What records held before #9877.
+      final choreo = recordOf(typed: 'yo come', from: 'come', to: 'como');
+      for (final sent in ['yo como a la una', 'hoy yo como']) {
+        final words = scored(sent, choreo);
+        expect(words.remove('como'), corrected, reason: sent);
+        expect(words.values, everyElement(own), reason: sent);
+      }
+    });
+
+    test('a correction the record does not hold where it says', () {
+      for (final offset in [-1, 0, 40]) {
+        final choreo =
+            ChoreoRecordModel(
+              choreoSteps: [],
+              openMatches: [],
+              originalText: 'yo come',
+            )..addRecord(
+              'yo como',
+              match: match(
+                offset: offset,
+                length: 4,
+                choice: 'como',
+                status: PangeaMatchStatusEnum.accepted,
+              ),
+            );
+        expect(scored('yo como', choreo), {
+          'yo': own,
+          'como': own,
+        }, reason: '$offset');
+      }
     });
   });
 
@@ -296,7 +326,7 @@ void main() {
     }) => ChoreoRecordModel(
       choreoSteps: [],
       openMatches: [
-        _match(
+        match(
           offset: text.substring(0, text.indexOf(word)).characters.length,
           length: word.characters.length,
           choice: 'x',
@@ -313,15 +343,11 @@ void main() {
         PangeaMatchStatusEnum.viewed,
         PangeaMatchStatusEnum.undo,
       ]) {
-        expect(
-          _byWord(_uses('yo come pan', flagged('yo come pan', 'come', status))),
-          {
-            'yo': _own,
-            'come': ['ignIGC:0'],
-            'pan': _own,
-          },
-          reason: status.name,
-        );
+        expect(scored('yo come pan', flagged('yo come pan', 'come', status)), {
+          'yo': own,
+          'come': ignored,
+          'pan': own,
+        }, reason: status.name);
       }
     });
 
@@ -332,109 +358,33 @@ void main() {
         PangeaMatchStatusEnum.open,
         type: ReplacementTypeEnum.translation,
       );
-      expect(_byWord(_uses('quiero bread', choreo))['bread'], ['ignIt:0']);
+      expect(scored('quiero bread', choreo)['bread'], ['ignIt:0']);
     });
 
     test('in a script whose characters take several code points', () {
       const text = 'मैं हिन्दी सीखती हूँ';
       final choreo = flagged(text, 'सीखती', PangeaMatchStatusEnum.open);
-      final uses = _byWord(_uses(text, choreo));
-      expect(uses['सीखती'], ['ignIGC:0']);
-      expect(uses['हिन्दी'], _own);
-      expect(uses['हूँ'], _own);
+      expect(scored(text, choreo), {
+        'मैं': own,
+        'हिन्दी': own,
+        'सीखती': ignored,
+        'हूँ': own,
+      });
     });
   });
 
   test('the record read back from the message scores as it did when sent', () {
-    final choreo = _corrected(typed: 'yo come pan', from: 'come', to: 'como');
+    final choreo = recordOf(typed: 'yo come pan', from: 'come', to: 'como');
     choreo.openMatches.add(
-      _match(
+      match(
         offset: 8,
         length: 3,
         choice: 'x',
         status: PangeaMatchStatusEnum.viewed,
       ),
     );
-    final sent = _byWord(_uses('yo como pan', choreo));
-    expect(sent['como'], ['corIGC:2']);
-    expect(sent['pan'], ['ignIGC:0']);
-    expect(_byWord(_uses('yo como pan', _readBack(choreo))), sent);
-  });
-
-  test('a message written in the composer, with several fixes applied at once '
-      'and one suggestion left', () async {
-    TestWidgetsFlutterBinding.ensureInitialized();
-    // Disposing a choreographer stops text-to-speech, and an unanswered engine
-    // call never returns.
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(
-          const MethodChannel('flutter_tts'),
-          (call) async => call.method.startsWith('get') ? [] : 1,
-        );
-    MatrixState.pangeaController = FakePangeaController();
-    final client = await getTestClient();
-    addTearDown(client.dispose);
-    final room = Room(
-      id: '!wa:fakeServer.notExisting',
-      client: client,
-      membership: Membership.join,
-    );
-    final composer = Choreographer(inputFocus: FocusNode(), room: room);
-    addTearDown(composer.dispose);
-    // Waits out the read its orchestrator starts, which must not outlive the
-    // client.
-    await room.getTimeline();
-
-    const typed = 'hola voy a tomar cafe pero no gusta el te';
-    for (final char in typed.split('')) {
-      composer.textController.text += char;
-    }
-    // Begins the record, as a check does, with nothing pasted.
-    composer.onPaste('');
-    Map<String, dynamic> match(String word, String choice, String type) => {
-      ModelKey.offset: typed.indexOf(word),
-      ModelKey.length: word.length,
-      'choices': [
-        {'value': choice, 'type': 'suggestion'},
-      ],
-      'type': type,
-    };
-    composer.igcController.loadResponse(
-      IGCResponseModel.fromJson({
-        'original_input': typed,
-        'full_text_correction': null,
-        'matches': [
-          match('hola', '¡Hola!', 'punct'),
-          match('cafe', 'café', 'diacritics'),
-          match('gusta', 'me gusta', 'verb_conjugation'),
-          match('el te', 'el té', 'diacritics'),
-        ],
-        ModelKey.userL1: 'en',
-        ModelKey.userL2: 'es',
-      }),
-      checkedText: typed,
-    );
-    await composer.igcController.acceptNormalizationMatches();
-    await pumpEventQueue();
-
-    final message = composer.textController.text;
-    expect(message, '¡Hola! voy a tomar café pero no gusta el té');
-    composer.textController.setSystemText('', EditTypeEnum.other);
-    final record = (await composer.getMessageContent(message)).choreo!;
-
-    for (final choreo in [record, _readBack(record)]) {
-      expect(_byWord(_uses(message, choreo)), {
-        '¡Hola!': ['corIGC:2'],
-        'voy': _own,
-        'a': _own,
-        'tomar': _own,
-        'café': ['corIGC:2'],
-        'pero': _own,
-        'no': _own,
-        'gusta': ['ignIGC:0'],
-        'el': ['corIGC:2'],
-        'té': ['corIGC:2'],
-      });
-    }
+    final sent = {'yo': own, 'como': corrected, 'pan': ignored};
+    expect(scored('yo como pan', choreo), sent);
+    expect(scored('yo como pan', readBack(choreo)), sent);
   });
 }

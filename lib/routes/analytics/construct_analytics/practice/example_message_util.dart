@@ -7,7 +7,6 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
 import 'package:fluffychat/features/analytics/construct_use_model.dart';
-import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
@@ -108,7 +107,7 @@ class ExampleMessageUtil {
     bool noBold = false,
   }) async {
     final List<List<InlineSpan>> allSpans = [];
-    for (final use in construct.cappedUses) {
+    for (final use in construct.exampleUses) {
       if (allSpans.length >= maxMessages) break;
       final event = await client.getEventByConstructUse(use);
       if (event == null) continue;
@@ -130,7 +129,7 @@ class ExampleMessageUtil {
     bool savedOnly = false,
     int maxContextChars = defaultMaxContextChars,
   }) async {
-    final uses = List<OneConstructUse>.from(construct.cappedUses);
+    final uses = construct.exampleUses;
     uses.shuffle(); // Shuffle to get a random example message each time
 
     for (final use in uses) {

@@ -94,4 +94,7 @@ class ChoreoEditModel {
   String editedText(String originalText) {
     return originalText.replaceRange(offset, offset + length, insert);
   }
+
+  bool appliesTo(String text) =>
+      offset >= 0 && length >= 0 && offset + length <= text.length;
 }

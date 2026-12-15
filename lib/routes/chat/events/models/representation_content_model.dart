@@ -4,6 +4,7 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_record_model.dart';
+import 'package:fluffychat/routes/chat/choreographer/choreo_record_suppliers_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/completed_it_step_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_status_enum.dart';
@@ -170,11 +171,7 @@ class PangeaRepresentation {
 
     // Tokens count code points; a match counts grapheme clusters.
     final offsets = GraphemeOffsetIndex.fromText(text);
-    final recordHoldsText = choreo.stepText() == text;
-    final correctedSpans = [
-      for (var i = 0; i < choreo.choreoSteps.length; i++)
-        recordHoldsText ? choreo.correctedSpan(i) : null,
-    ];
+    final suppliers = choreo.suppliersOf(text);
     for (final token in tokensToSave) {
       final start = offsets.graphemeStartOfCodepoint(token.text.offset);
 
@@ -188,7 +185,11 @@ class PangeaRepresentation {
         continue;
       }
 
-      final step = _getStepForToken(token, start, choreo, correctedSpans);
+      final step = _getStepForToken(
+        token,
+        choreo,
+        suppliers.skip(start).take(token.text.length).toSet(),
+      );
       uses.addAll(
         _getUsesForToken(token, metadata, step, choreo.suggestionStrings),
       );
@@ -215,36 +216,20 @@ class PangeaRepresentation {
         .toList();
   }
 
-  /// The step that supplied [token], which starts at grapheme [start], or null
-  /// when the learner wrote it. [correctedSpans] holds
-  /// [ChoreoRecordModel.correctedSpan] for each step: the text alone would
-  /// claim the learner's own "a" for a correction to "Hola".
+  /// The step that supplied [token], or null when the learner wrote it. The
+  /// text alone would claim the learner's own "a" for a correction to "Hola",
+  /// so a correction must be among the [suppliers] of the token's characters.
+  /// The retired translation flow kept no place for its words.
   ChoreoRecordStepModel? _getStepForToken(
     PangeaToken token,
-    int start,
     ChoreoRecordModel choreo,
-    List<({int start, int end})?> correctedSpans,
+    Set<ChoreoRecordStepModel?> suppliers,
   ) {
     ChoreoRecordStepModel? tokenStep;
-    for (final (i, step) in choreo.choreoSteps.indexed) {
-      final igcMatch = step.acceptedOrIgnoredMatch;
-      final itStep = step.itStep;
-      if (itStep == null &&
-          (igcMatch == null ||
-              igcMatch.status == PangeaMatchStatusEnum.viewed)) {
-        continue;
-      }
-
-      final choices = step.choices;
-      if (choices == null || choices.isEmpty) {
-        continue;
-      }
-
-      final span = correctedSpans[i];
+    for (final step in choreo.choreoSteps) {
       final stepContainsToken =
-          step.selectedChoice?.contains(token.text.content) == true &&
-          (span == null ||
-              (start < span.end && start + token.text.length > span.start));
+          (step.itStep != null || suppliers.contains(step)) &&
+          step.selectedChoice?.contains(token.text.content) == true;
 
       // if the step contains the token, and the token hasn't been assigned a step
       // (or the assigned step is an IGC step, but an IT step contains the token)
@@ -288,30 +273,23 @@ class PangeaRepresentation {
       );
     }
 
-    final status = tokenStep.acceptedOrIgnoredMatch?.status;
-    if (status != null &&
-        status != PangeaMatchStatusEnum.accepted &&
-        status != PangeaMatchStatusEnum.automatic) {
+    if (tokenStep.itStep != null) {
+      return _getUsesForITToken(token, tokenStep.itStep!, metadata);
+    }
+
+    final match = tokenStep.acceptedOrIgnoredMatch!;
+    if (match.status == PangeaMatchStatusEnum.automatic) {
+      // Written by the learner and never offered as a correction, so practice
+      // and the usage counts read it as theirs; only its XP is a correction's.
       return [
         token.toVocabUse(
-          _ignoredUseType(tokenStep.acceptedOrIgnoredMatch!),
+          ConstructUseTypeEnum.wa,
           metadata,
-          0,
+          ConstructUseTypeEnum.corIGC.pointValue,
         ),
       ];
     }
-
-    if (tokenStep.itStep != null) {
-      return _getUsesForITToken(token, tokenStep.itStep!, metadata);
-    } else if (tokenStep.acceptedOrIgnoredMatch!.match.choices != null) {
-      return _getUsesForIGCToken(
-        token,
-        tokenStep.acceptedOrIgnoredMatch!,
-        metadata,
-      );
-    }
-
-    return [];
+    return _getUsesForIGCToken(token, match, metadata);
   }
 
   List<OneConstructUse> _getUsesForITToken(

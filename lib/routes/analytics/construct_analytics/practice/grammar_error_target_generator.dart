@@ -25,7 +25,7 @@ class GrammarErrorTargetGenerator {
     bool offline = false,
   }) async {
     final client = MatrixState.pangeaController.matrixState.client;
-    final seenEventIDs = <String>{};
+    final Map<String, PangeaMessageEvent?> seenEventIDs = {};
 
     // Enforce the 24-hour rule at the sentence (event) level: any message
     // practiced within the cooldown is excluded (see [recentlyPracticedEventIDs]).
@@ -37,7 +37,8 @@ class GrammarErrorTargetGenerator {
         continue;
       }
 
-      // Not ignIGC: a target needs a correction the learner accepted.
+      // Not ignIGC: an exercise needs a correction the learner accepted, and
+      // looking up the message of every flagged word would be wasted.
       final errorUses = construct.cappedUses.where(
         (u) =>
             // ignore: deprecated_member_use_from_same_package
@@ -45,6 +46,7 @@ class GrammarErrorTargetGenerator {
             u.useType == ConstructUseTypeEnum.corIGC ||
             u.useType == ConstructUseTypeEnum.incIGC,
       );
+      if (errorUses.isEmpty) continue;
 
       for (final use in errorUses) {
         final eventID = use.metadata.eventId;
@@ -52,20 +54,25 @@ class GrammarErrorTargetGenerator {
         if (recentlyPracticedIDs.contains(eventID)) {
           continue; // Practiced this sentence within the last 24 hours.
         }
-        if (!seenEventIDs.add(eventID)) continue;
-
-        // One message at a time, so the lookups stop once the session is full:
-        // a corIGC use can also be an automatic fix, which is never a target.
-        final event = await client.getEventByConstructUse(
-          use,
-          savedOnly: offline,
-        );
-        if (event == null) continue;
-
-        targets.addAll(await _getTargetFromEvent(event, offline: offline));
-        if (targets.length >= AnalyticsPracticeConstants.targetsToGenerate) {
-          return targets;
+        if (seenEventIDs.containsKey(eventID) &&
+            seenEventIDs[eventID] == null) {
+          continue; // Already checked this event and it had no valid grammar error match
         }
+
+        final event =
+            seenEventIDs[eventID] ??
+            await client.getEventByConstructUse(use, savedOnly: offline);
+
+        seenEventIDs[eventID] = event;
+      }
+    }
+
+    final events = seenEventIDs.values.whereType<PangeaMessageEvent>();
+    for (final event in events) {
+      final eventTargets = await _getTargetFromEvent(event, offline: offline);
+      targets.addAll(eventTargets);
+      if (targets.length >= AnalyticsPracticeConstants.targetsToGenerate) {
+        return targets;
       }
     }
 

@@ -629,6 +629,11 @@ enum ConstructUseTypeEnum {
     }
   }
 
+  /// Whether the learner left a word as written after writing assistance
+  /// flagged it, so its message shows the word uncorrected.
+  bool get isIgnoredChatUse =>
+      this == ConstructUseTypeEnum.ignIGC || this == ConstructUseTypeEnum.ignIt;
+
   /// Whether this is an incorrect answer in any practice exercise.
   bool get isIncorrectPractice {
     switch (this) {

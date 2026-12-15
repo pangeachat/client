@@ -237,7 +237,6 @@ class Choreographer extends ChangeNotifier {
         () => requestWritingAssistance(),
       );
     }
-    textController.editType = EditTypeEnum.keyboard;
   }
 
   Future<void> requestWritingAssistance({bool manual = false}) async {
