@@ -160,6 +160,14 @@ class SpanData {
     return choices![index];
   }
 
+  /// This span with none of its choices picked.
+  SpanData get withoutSelection => copyWith(
+    choices: [
+      for (final c in choices ?? <SpanChoice>[])
+        SpanChoice(value: c.value, type: c.type, feedback: c.feedback),
+    ],
+  );
+
   bool get isSelectedChoiceCorrection =>
       selectedChoice != null && selectedChoice!.type.isSuggestion;
 

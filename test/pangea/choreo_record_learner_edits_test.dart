@@ -165,6 +165,9 @@ void main() {
       ],
       ['cómo'],
     );
+    final undone = record.choreoSteps.first.acceptedOrIgnoredMatch!;
+    expect(undone.status, PangeaMatchStatusEnum.viewed);
+    expect(undone.match.selectedChoice, isNull);
   });
 
   test('the saved record reads back the same', () {

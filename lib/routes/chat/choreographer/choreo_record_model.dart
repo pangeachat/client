@@ -299,7 +299,7 @@ class ChoreoRecordModel {
     choreoSteps[index] = ChoreoRecordStepModel(
       edits: step.edits,
       acceptedOrIgnoredMatch: PangeaMatch(
-        match: step.acceptedOrIgnoredMatch!.match,
+        match: step.acceptedOrIgnoredMatch!.match.withoutSelection,
         status: PangeaMatchStatusEnum.viewed,
       ),
     );
