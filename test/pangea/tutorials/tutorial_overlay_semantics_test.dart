@@ -76,12 +76,19 @@ void main() {
     TutorialSequenceKind? kind = TutorialSequenceKind.chat,
     int totalSteps = 4,
     FocusNode? behindFocus,
+    double textScale = 1.0,
   }) {
     final target = MatrixState.pAnyState.layerLinkAndKey(targetId);
     return MaterialApp(
       locale: const Locale('en'),
       localizationsDelegates: L10n.localizationsDelegates,
       supportedLocales: L10n.supportedLocales,
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(
+          context,
+        ).copyWith(textScaler: TextScaler.linear(textScale)),
+        child: child!,
+      ),
       home: Scaffold(
         body: Stack(
           children: [
@@ -220,6 +227,24 @@ void main() {
       expect(find.text(l10n.next), findsNothing);
       expect(find.text(l10n.skip), findsOneWidget);
       expect(focusedLabel(), 'tutorial message');
+    });
+
+    testWidgets('keeps half the row when large text makes Skip long', (
+      tester,
+    ) async {
+      // The test font's square glyphs at 3x stand in for a long translation:
+      // Skip alone would take most of the row.
+      await tester.pumpWidget(
+        harness(tutorial: model(TutorialEnum.playLevels), textScale: 3),
+      );
+      await pumpFrames(tester);
+      expect(tester.takeException(), isNull);
+      final next = find.byKey(const ValueKey('tutorial-next'));
+      final row = find.ancestor(of: next, matching: find.byType(Row)).first;
+      expect(
+        tester.getSize(next).width,
+        greaterThanOrEqualTo((tester.getSize(row).width - 8) / 2),
+      );
     });
 
     testWidgets('is on the greeting', (tester) async {

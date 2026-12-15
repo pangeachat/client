@@ -330,51 +330,66 @@ class _TutorialActionRow extends StatelessWidget {
     final theme = Theme.of(context);
     final textStyle = theme.textTheme.labelMedium;
     const minimumSize = Size(0, 30);
+    const spacing = 8.0;
     return Padding(
       padding: const EdgeInsets.only(top: 4.0),
-      child: Row(
-        spacing: 8.0,
-        mainAxisAlignment: onSkip == null
-            ? MainAxisAlignment.end
-            : MainAxisAlignment.spaceBetween,
-        children: [
-          // Skip takes only its own width, one short word in every locale, so
-          // a long way on ("Give me a tour") has the rest. Two flexible
-          // children would each stop at half the row.
-          if (onSkip != null)
-            TextButton(
-              key: const ValueKey('tutorial-skip'),
-              onPressed: onSkip,
-              style: TextButton.styleFrom(
-                foregroundColor: theme.colorScheme.onSurfaceVariant,
-                textStyle: textStyle,
-                minimumSize: minimumSize,
-                padding: const EdgeInsets.symmetric(horizontal: 8.0),
-              ),
-              child: Text(skipLabel, maxLines: 1),
-            ),
-          // Keyed, so keyboard focus stays on Next from one card to the next
-          // even where Skip comes or goes beside it.
-          if (onNext != null)
-            Flexible(
-              key: const ValueKey('tutorial-next'),
-              child: ElevatedButton(
-                onPressed: onNext,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: theme.colorScheme.primary,
-                  foregroundColor: theme.colorScheme.onPrimary,
-                  textStyle: textStyle,
-                  minimumSize: minimumSize,
-                  padding: const EdgeInsets.symmetric(horizontal: 14.0),
+      child: LayoutBuilder(
+        builder: (context, constraints) => Row(
+          spacing: spacing,
+          mainAxisAlignment: onSkip == null
+              ? MainAxisAlignment.end
+              : MainAxisAlignment.spaceBetween,
+          children: [
+            // Skip takes its own width, so a long way on ("Give me a tour")
+            // has the rest, where two flexible children would each stop at
+            // half the row. Capped at that half: at large text sizes a long
+            // Skip (German, Kyrgyz) would otherwise leave Next no room.
+            if (onSkip != null)
+              ConstrainedBox(
+                key: const ValueKey('tutorial-skip'),
+                constraints: BoxConstraints(
+                  maxWidth: onNext == null
+                      ? constraints.maxWidth
+                      : (constraints.maxWidth - spacing) / 2,
                 ),
-                child: Text(
-                  nextLabel,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                child: TextButton(
+                  onPressed: onSkip,
+                  style: TextButton.styleFrom(
+                    foregroundColor: theme.colorScheme.onSurfaceVariant,
+                    textStyle: textStyle,
+                    minimumSize: minimumSize,
+                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                  ),
+                  child: Text(
+                    skipLabel,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
               ),
-            ),
-        ],
+            // Keyed, so keyboard focus stays on Next from one card to the next
+            // even where Skip comes or goes beside it.
+            if (onNext != null)
+              Flexible(
+                key: const ValueKey('tutorial-next'),
+                child: ElevatedButton(
+                  onPressed: onNext,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: theme.colorScheme.primary,
+                    foregroundColor: theme.colorScheme.onPrimary,
+                    textStyle: textStyle,
+                    minimumSize: minimumSize,
+                    padding: const EdgeInsets.symmetric(horizontal: 14.0),
+                  ),
+                  child: Text(
+                    nextLabel,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
