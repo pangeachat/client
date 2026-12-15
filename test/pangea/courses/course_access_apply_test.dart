@@ -79,15 +79,47 @@ void main() {
       expect(server.joinRuleBody?['access_code'], 'abc1234');
     },
   );
+
+  // Callers recognize a lost connection by its ClientException, so the read
+  // must throw that error itself and not a wrapper around it (#10101). An
+  // error left unhandled by the other read fails the test too.
+  for (final (name, listing, joinRule) in [
+    ('listing', true, false),
+    ('join rule', false, true),
+    ('listing and join rule', true, true),
+  ]) {
+    test('a lost connection on the $name read is thrown as itself', () async {
+      server.dropListingRead = listing;
+      server.dropJoinRuleRead = joinRule;
+
+      await expectLater(
+        room.fetchCourseAccess(),
+        throwsA(isA<http.ClientException>()),
+      );
+      await pumpEventQueue();
+      expect(server.reads, unorderedEquals(['directory', 'join_rules']));
+    });
+  }
+
+  test('the setting is read from the server', () async {
+    server.joinRule = 'public';
+
+    expect(await room.fetchCourseAccess(), CourseAccess.public);
+  });
 }
 
-/// Answers the two access writes itself and records them in order; everything
-/// else goes to [FakeMatrixApi].
+/// Answers the access reads and writes itself and records them in order;
+/// everything else goes to [FakeMatrixApi].
 class _AccessServer extends http.BaseClient {
   final FakeMatrixApi _fallback = FakeMatrixApi();
   final List<String> writes = [];
+  final List<String> reads = [];
   Map<String, dynamic>? joinRuleBody;
   bool failJoinRules = false;
+
+  /// Reads that never reach the server, as when the connection has dropped.
+  bool dropListingRead = false;
+  bool dropJoinRuleRead = false;
 
   /// The join rule the server holds, which the synced state can lag.
   String joinRule = 'knock';
@@ -104,7 +136,14 @@ class _AccessServer extends http.BaseClient {
       return _json({'event_id': '\$new'});
     }
     if (request.method == 'GET' && path.contains('/state/m.room.join_rules')) {
+      reads.add('join_rules');
+      if (dropJoinRuleRead) throw _noConnection(request);
       return _json({'join_rule': joinRule, 'access_code': 'abc1234'});
+    }
+    if (request.method == 'GET' && path.contains('/directory/list/room/')) {
+      reads.add('directory');
+      if (dropListingRead) throw _noConnection(request);
+      return _json({'visibility': 'public'});
     }
     if (request.method == 'PUT' && path.contains('/directory/list/room/')) {
       writes.add('directory');
@@ -112,6 +151,9 @@ class _AccessServer extends http.BaseClient {
     }
     return _fallback.send(request);
   }
+
+  http.ClientException _noConnection(http.BaseRequest request) =>
+      http.ClientException('Failed to fetch', request.url);
 
   http.StreamedResponse _json(Map<String, dynamic> body, [int status = 200]) =>
       http.StreamedResponse(
