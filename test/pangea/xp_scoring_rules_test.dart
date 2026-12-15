@@ -230,6 +230,24 @@ void main() {
       expect(scored('ven hola', before), {'ven': own, 'hola': fixed});
     });
 
+    test("also against the learner's own punctuation", () {
+      final choreo = automatic(
+        'un cafe!',
+        'cafe',
+        'café',
+        ReplacementTypeEnum.diacritics,
+      );
+      expect(scored('un café!', choreo), {'un': own, 'café': fixed});
+    });
+
+    test('also within one character built from several letters', () {
+      // Korean "하" to "한", which adds its last letter.
+      const typed = '\u1112\u1161';
+      const sent = '$typed\u11AB';
+      final choreo = automatic(typed, typed, sent, ReplacementTypeEnum.spell);
+      expect(scored(sent, choreo), {sent: fixed});
+    });
+
     test('but not for the word across an apostrophe', () {
       final choreo = automatic(
         "l'ecole ferme",
