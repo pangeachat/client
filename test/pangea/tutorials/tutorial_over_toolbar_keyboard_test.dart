@@ -184,6 +184,14 @@ void main() {
 
       await press(tester, LogicalKeyboardKey.tab);
       expect(isFocused(tester, 'Skip'), isTrue, reason: 'card $card');
+      // The last card, about the message box, is the only one that lights
+      // nothing to tap.
+      if (card == 6) {
+        await press(tester, LogicalKeyboardKey.tab);
+        expect(isFocused(tester, 'Next'), isTrue);
+      } else {
+        expect(find.text('Next'), findsNothing, reason: 'card $card');
+      }
       await press(tester, LogicalKeyboardKey.tab);
       expect(focused(), message, reason: 'card $card');
 

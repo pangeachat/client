@@ -179,6 +179,14 @@ class TutorialStepTemplate {
   /// would mislead (the greeting). A branch suppresses it via [choices].
   final bool showsSkip;
 
+  /// Whether what this step lights is the thing to tap, so the card shows no
+  /// Next ([TutorialOverlayWidget.showsNext]): the map's pin, a tour stop's
+  /// button, a chat tool. False where the light only shows what the card
+  /// describes: the course panel, the level tiles, the message box. A step the
+  /// host arms needs no mark, since arming already says the tap is the
+  /// learner's own.
+  final bool lightsTapTarget;
+
   const TutorialStepTemplate({
     required this.tooltip,
     required this.tooltipSize,
@@ -187,6 +195,7 @@ class TutorialStepTemplate {
     this.choices = const [],
     this.dimsBackground = true,
     this.showsSkip = true,
+    this.lightsTapTarget = false,
   });
 
   TutorialStepStyle resolve(L10n l10n, List<String> args) => TutorialStepStyle(
@@ -200,6 +209,7 @@ class TutorialStepTemplate {
     ],
     dimsBackground: dimsBackground,
     showsSkip: showsSkip,
+    lightsTapTarget: lightsTapTarget,
   );
 }
 
@@ -220,6 +230,9 @@ class TutorialStepStyle {
   /// See [TutorialStepTemplate.showsSkip].
   final bool showsSkip;
 
+  /// See [TutorialStepTemplate.lightsTapTarget].
+  final bool lightsTapTarget;
+
   const TutorialStepStyle({
     required this.tooltip,
     required this.tooltipSize,
@@ -228,6 +241,7 @@ class TutorialStepStyle {
     this.choices = const [],
     this.dimsBackground = true,
     this.showsSkip = true,
+    this.lightsTapTarget = false,
   });
 
   bool get isBranch => choices.isNotEmpty;

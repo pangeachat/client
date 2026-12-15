@@ -5881,13 +5881,6 @@
     "@edited": {},
     "attach": "Attach",
     "@attach": {},
-    "tutorialSequenceTitleWorldOrientation": "Exploring the world",
-    "tutorialSequenceTitleCourseOrientation": "Exploring your course",
-    "tutorialSequenceTitleAppTour": "App tour",
-    "tutorialSequenceTitleChat": "Language tools",
-    "tutorialSequenceTitleOpenSessions": "Open sessions",
-    "tutorialSequenceTitleActivityRoles": "Choosing a role",
-    "tutorialSequenceTitlePlayLevels": "Choosing a level",
     "leaveThisActivity": "Leave this activity?",
     "@leaveThisActivity": {
         "type": "String",
