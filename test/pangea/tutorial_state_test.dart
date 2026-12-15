@@ -754,7 +754,7 @@ void main() {
   });
 
   // ===========================================================================
-  // Sequence identity: the card's title and Skip control come from the kind
+  // Sequence identity: the card's Skip control comes from the kind
   // ===========================================================================
   group('TutorialSequenceKind', () {
     test('matches every catalog sequence by content', () {
@@ -771,7 +771,7 @@ void main() {
       );
     });
 
-    test('an ad-hoc sequence matches nothing — no title, no skip', () {
+    test('an ad-hoc sequence matches nothing — no skip', () {
       expect(TutorialSequenceKind.of(_single), isNull);
       expect(TutorialSequenceKind.of(null), isNull);
     });
@@ -1053,6 +1053,26 @@ void main() {
       expect(greeting.isBubble, isTrue);
     });
 
+    test('a bubble is the way forward, so its card shows no Next; a plain '
+        'greeting leaves nothing to tap, so its card does', () {
+      bool showsNext(TutorialGreeting greeting) =>
+          TutorialOverlayWidget.showsNext(
+            data: TutorialModel.welcome(greeting).dataAt(0),
+            style: const TutorialStepStyle(
+              tooltip: 'x',
+              tooltipSize: Size(1, 1),
+            ),
+            wordBubble: greeting,
+          );
+      expect(
+        showsNext(
+          TutorialGreeting('Bienvenido', token: token(), langCode: 'es'),
+        ),
+        isFalse,
+      );
+      expect(showsNext(const TutorialGreeting('Welcome!')), isTrue);
+    });
+
     test('a greeting with no token is not a bubble — the fallback paths leave '
         'the word in a language the learner already speaks', () {
       expect(const TutorialGreeting('Welcome').isBubble, isFalse);
@@ -1156,10 +1176,30 @@ void main() {
     });
   });
 
+  // Which cards light something to tap, and so show no Next (#10106). Open
+  // sessions and the role picker are absent because their host arms them.
+  test('the cards that light something to tap', () {
+    expect(
+      {
+        for (final tutorial in TutorialEnum.values)
+          tutorial: [
+            for (var i = 0; i < tutorial.stepCount; i++)
+              if (tutorial.stepTemplates[i].lightsTapTarget) i,
+          ],
+      }..removeWhere((_, steps) => steps.isEmpty),
+      {
+        TutorialEnum.worldMap: [1],
+        TutorialEnum.appTour: [1, 2, 3, 4, 5],
+        TutorialEnum.readingAssistance: [0],
+        TutorialEnum.selectModeButtons: [0, 1, 2, 3],
+      },
+    );
+  });
+
   // Which cards carry the sequence-wide Skip control. The interesting case is
   // the one-step run: skipping there is the same act as finishing, which a tap
-  // anywhere already performs. See tutorials.instructions.md, "No Skip on a
-  // single-card run".
+  // anywhere already performs. See tutorials.instructions.md, "Skip ends the
+  // whole walkthrough".
   group('TutorialOverlayWidget.showsSkip', () {
     const plain = TutorialStepStyle(tooltip: 'x', tooltipSize: Size(1, 1));
     const branch = TutorialStepStyle(

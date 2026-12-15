@@ -23,8 +23,8 @@ import 'package:fluffychat/widgets/matrix.dart';
 class TutorialOverlayWidget extends StatefulWidget {
   final TutorialOverlayState model;
 
-  /// The running sequence's catalog identity: the card's title and whether it
-  /// carries the sequence-wide Skip control. Null for an uncatalogued sequence.
+  /// The running sequence's catalog identity: whether its cards carry the
+  /// sequence-wide Skip control. Null for an uncatalogued sequence.
   final TutorialSequenceKind? sequenceKind;
 
   final VoidCallback forward;
@@ -64,6 +64,22 @@ class TutorialOverlayWidget extends StatefulWidget {
       totalSteps > 1 &&
       !style.isBranch &&
       style.showsSkip;
+
+  /// Whether this card carries a Next button: every card with nothing to tap
+  /// (#10106). A card that lights something to tap
+  /// ([TutorialStepTemplate.lightsTapTarget]), an armed step, whose tap is the
+  /// learner's own choice, and the greeting's word each leave that as the way
+  /// forward, and a branch's choices are its own. A greeting that fell
+  /// back to plain text has no word to tap, so it does get Next.
+  static bool showsNext({
+    required TutorialStepData data,
+    required TutorialStepStyle style,
+    required TutorialGreeting? wordBubble,
+  }) =>
+      !style.isBranch &&
+      !data.isArmed &&
+      !style.lightsTapTarget &&
+      !(wordBubble?.isBubble ?? false);
 
   @override
   State<TutorialOverlayWidget> createState() => _TutorialOverlayWidgetState();
@@ -361,6 +377,13 @@ class _TutorialOverlayWidgetState extends State<TutorialOverlayWidget> {
       totalSteps: widget.totalSteps,
     );
 
+    final wordBubble = data.wordBubble?.call();
+    final showsNext = TutorialOverlayWidget.showsNext(
+      data: data,
+      style: step.style,
+      wordBubble: wordBubble,
+    );
+
     // What a tap anywhere does — on the scrim and on the card alike. An armed
     // step completes on it (a tap inside the spotlight ALSO falls through to
     // the lit target, see the barrier below). A branch step is asking a
@@ -382,11 +405,11 @@ class _TutorialOverlayWidgetState extends State<TutorialOverlayWidget> {
       key: const ValueKey('tutorial-step-card'),
       step: step,
       anchor: _anchorRect,
-      sequenceKind: widget.sequenceKind,
       showsSkip: showsSkip,
+      showsNext: showsNext,
       completedSteps: widget.completedSteps,
       totalSteps: widget.totalSteps,
-      wordBubble: data.wordBubble?.call(),
+      wordBubble: wordBubble,
       visible: showsCard,
       onAdvance: () => _next(step),
       onSkipSequence: _skipSequence,
@@ -696,8 +719,8 @@ class _TutorialStepCard extends StatelessWidget {
   const _TutorialStepCard({
     required this.step,
     required this.anchor,
-    required this.sequenceKind,
     required this.showsSkip,
+    required this.showsNext,
     required this.completedSteps,
     required this.totalSteps,
     required this.wordBubble,
@@ -714,10 +737,11 @@ class _TutorialStepCard extends StatelessWidget {
   /// The box containing everything the step lit; null when nothing is.
   final Rect? anchor;
 
-  final TutorialSequenceKind? sequenceKind;
-
   /// See [TutorialOverlayWidget.showsSkip].
   final bool showsSkip;
+
+  /// See [TutorialOverlayWidget.showsNext].
+  final bool showsNext;
 
   final int completedSteps;
   final int totalSteps;
@@ -731,7 +755,7 @@ class _TutorialStepCard extends StatelessWidget {
   /// floor at every step (#9050).
   final bool visible;
 
-  /// Advances past this step — a branch's advance choice.
+  /// Advances past this step — Next, or a branch's advance choice.
   final VoidCallback onAdvance;
 
   final VoidCallback onSkipSequence;
@@ -822,10 +846,10 @@ class _TutorialStepCard extends StatelessWidget {
       width: style.tooltipSize.width,
       height: style.tooltipSize.height,
       padding: _tooltipPadding,
-      sequenceKind: sequenceKind,
       // On an armed card it is a real click target like everywhere else: the
       // card sits above the armed step's pointer barrier.
       onSkip: showsSkip ? onSkipSequence : null,
+      onNext: showsNext ? onAdvance : null,
       currentStep: completedSteps,
       totalSteps: totalSteps,
       text: style.tooltip,

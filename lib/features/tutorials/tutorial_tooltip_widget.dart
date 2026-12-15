@@ -14,12 +14,11 @@ class TutorialTooltipWidget extends StatefulWidget {
   final int currentStep;
   final int totalSteps;
 
-  /// Names the running sequence, under the progress bar, so back-to-back
-  /// sequences read as different walkthroughs rather than one restarting.
-  final String? sequenceTitle;
-
   /// Skips the whole sequence. Null hides the control.
   final VoidCallback? onSkip;
+
+  /// Moves on to the next card. Null hides the button.
+  final VoidCallback? onNext;
 
   /// A branch step's answers. Rendered inside the card, below the progress row,
   /// so the card grows to contain them — floating them over its bottom edge left
@@ -45,8 +44,8 @@ class TutorialTooltipWidget extends StatefulWidget {
     required this.text,
     required this.currentStep,
     required this.totalSteps,
-    this.sequenceTitle,
     this.onSkip,
+    this.onNext,
     this.choices = const [],
     this.onChoice,
     this.wordBubble,
@@ -82,12 +81,33 @@ class _TutorialTooltipWidgetState extends State<TutorialTooltipWidget> {
     });
   }
 
+  /// A step can drop the button that moved to it: the map introduction has
+  /// Next and the pin card after it has none. The focus that button held goes
+  /// to the message, since an unmounted control leaves it nowhere (#9050).
+  @override
+  void didUpdateWidget(TutorialTooltipWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final droppedNext = oldWidget.onNext != null && widget.onNext == null;
+    final droppedSkip = oldWidget.onSkip != null && widget.onSkip == null;
+    if (!droppedNext && !droppedSkip) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final focused = FocusManager.instance.primaryFocus;
+      if (focused == null || focused is FocusScopeNode) {
+        _focusNode.requestFocus();
+      }
+    });
+  }
+
   @override
   void dispose() {
     FocusManager.instance.removeHighlightModeListener(_onHighlightModeChanged);
     _focusNode.dispose();
     super.dispose();
   }
+
+  String _choiceLabel(TutorialChoiceOutcome outcome) =>
+      widget.choices.firstWhere((choice) => choice.outcome == outcome).label;
 
   void _onHighlightModeChanged(FocusHighlightMode _) {
     if (mounted) setState(() {});
@@ -171,7 +191,7 @@ class _TutorialTooltipWidgetState extends State<TutorialTooltipWidget> {
     final card = Container(
       // Tighter on top than elsewhere: the message block centers itself in the
       // card's slack, so top padding stacks onto that slack. Sides and bottom
-      // match, so the bottom row (buttons, skip/title) sits at the same
+      // match, so the bottom row (buttons, Skip) sits at the same
       // distance from every edge it touches.
       padding: const EdgeInsets.fromLTRB(14.0, 4.0, 14.0, 14.0),
       // Styled like a message from the bot, not a generic tooltip: the same
@@ -245,45 +265,23 @@ class _TutorialTooltipWidgetState extends State<TutorialTooltipWidget> {
               ],
             ),
           ),
-          // Under the progress bar, the card's bottom line. A branch step
-          // carries no title row — it is already a question with two answers,
-          // and a label wedged against them read as part of neither.
-          if (choices.isEmpty &&
-              (widget.sequenceTitle != null || widget.onSkip != null))
-            _TutorialSequenceRow(
-              title: widget.sequenceTitle,
-              onSkip: widget.onSkip,
-            ),
+          // Under the progress bar, the card's bottom line. A branch step's
+          // two answers take the same places, in the same styles.
           if (choices.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 4.0),
-              child: Row(
-                spacing: 8.0,
-                children: [
-                  // The declining choice always sits LEFT of the advancing one
-                  // — the same corner the Skip control lives in, so the way
-                  // out of a walkthrough is in one place everywhere.
-                  for (final choice in [
-                    ...choices.where(
-                      (c) => c.outcome == TutorialChoiceOutcome.decline,
-                    ),
-                    ...choices.where(
-                      (c) => c.outcome != TutorialChoiceOutcome.decline,
-                    ),
-                  ])
-                    Expanded(
-                      child: _TutorialChoiceButton(
-                        label: choice.label,
-                        // The app's colour hierarchy: the filled primary leads
-                        // (the advancing choice); the decline is a fully filled
-                        // tonal secondaryContainer button, as in the CTA row.
-                        secondary:
-                            choice.outcome != TutorialChoiceOutcome.advance,
-                        onPressed: () => widget.onChoice?.call(choice.outcome),
-                      ),
-                    ),
-                ],
-              ),
+            _TutorialActionRow(
+              skipLabel: _choiceLabel(TutorialChoiceOutcome.decline),
+              onSkip: () =>
+                  widget.onChoice?.call(TutorialChoiceOutcome.decline),
+              nextLabel: _choiceLabel(TutorialChoiceOutcome.advance),
+              onNext: () =>
+                  widget.onChoice?.call(TutorialChoiceOutcome.advance),
+            )
+          else if (widget.onSkip != null || widget.onNext != null)
+            _TutorialActionRow(
+              skipLabel: L10n.of(context).skip,
+              onSkip: widget.onSkip,
+              nextLabel: L10n.of(context).next,
+              onNext: widget.onNext,
             ),
         ],
       ),
@@ -301,87 +299,77 @@ class _TutorialTooltipWidgetState extends State<TutorialTooltipWidget> {
   }
 }
 
-/// The line under the progress bar: which walkthrough this is, and the way
-/// out of it. The skip is a real labelled button because the overlay hides
-/// everything under it from assistive tech, so every control it adds must
-/// stand on its own.
-class _TutorialSequenceRow extends StatelessWidget {
-  final String? title;
+/// The line under the progress bar: the way out at its start, the way on at
+/// its end. The way on is the app's usual primary button, kept small so the
+/// message stays the card's subject; the way out is plain text. Real labelled
+/// buttons because the overlay hides everything under it from assistive tech,
+/// so every control it adds must stand on its own.
+class _TutorialActionRow extends StatelessWidget {
+  final String skipLabel;
   final VoidCallback? onSkip;
+  final String nextLabel;
+  final VoidCallback? onNext;
 
-  const _TutorialSequenceRow({required this.title, required this.onSkip});
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    // The way out sits bottom-LEFT and the walkthrough's name bottom-right —
-    // the same corners the branch step's choices take.
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4.0),
-      child: Row(
-        children: [
-          if (onSkip != null)
-            TextButton(
-              onPressed: onSkip,
-              style: TextButton.styleFrom(
-                visualDensity: VisualDensity.compact,
-                minimumSize: const Size(0, 28),
-                padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                textStyle: theme.textTheme.labelSmall,
-              ),
-              child: Text(L10n.of(context).skip),
-            ),
-          Expanded(
-            child: title == null
-                ? const SizedBox.shrink()
-                : Text(
-                    title!,
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.end,
-                  ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _TutorialChoiceButton extends StatelessWidget {
-  final String label;
-  final bool secondary;
-  final VoidCallback onPressed;
-
-  const _TutorialChoiceButton({
-    required this.label,
-    required this.secondary,
-    required this.onPressed,
+  const _TutorialActionRow({
+    required this.skipLabel,
+    required this.onSkip,
+    required this.nextLabel,
+    required this.onNext,
   });
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return ElevatedButton(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: secondary ? scheme.secondaryContainer : scheme.primary,
-        foregroundColor: secondary
-            ? scheme.onSecondaryContainer
-            : scheme.onPrimary,
-        padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 6.0),
-        minimumSize: const Size(0, 36),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20.0),
-        ),
-      ),
-      onPressed: onPressed,
-      child: Text(
-        label,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        textAlign: TextAlign.center,
+    final theme = Theme.of(context);
+    final textStyle = theme.textTheme.labelMedium;
+    const minimumSize = Size(0, 30);
+    return Padding(
+      padding: const EdgeInsets.only(top: 4.0),
+      child: Row(
+        spacing: 8.0,
+        mainAxisAlignment: onSkip == null
+            ? MainAxisAlignment.end
+            : MainAxisAlignment.spaceBetween,
+        children: [
+          if (onSkip != null)
+            Flexible(
+              key: const ValueKey('tutorial-skip'),
+              child: TextButton(
+                onPressed: onSkip,
+                style: TextButton.styleFrom(
+                  foregroundColor: theme.colorScheme.onSurfaceVariant,
+                  textStyle: textStyle,
+                  minimumSize: minimumSize,
+                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                ),
+                child: Text(
+                  skipLabel,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ),
+          // Keyed, so keyboard focus stays on Next from one card to the next
+          // even where Skip comes or goes beside it.
+          if (onNext != null)
+            Flexible(
+              key: const ValueKey('tutorial-next'),
+              child: ElevatedButton(
+                onPressed: onNext,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: theme.colorScheme.primary,
+                  foregroundColor: theme.colorScheme.onPrimary,
+                  textStyle: textStyle,
+                  minimumSize: minimumSize,
+                  padding: const EdgeInsets.symmetric(horizontal: 14.0),
+                ),
+                child: Text(
+                  nextLabel,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
