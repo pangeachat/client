@@ -193,6 +193,45 @@ void main() {
     });
   });
 
+  group('withCourseFrom', () {
+    ProgressionResolution of(Map<String, int> xpByCourse) =>
+        ProgressionResolution(
+          quests: [
+            for (final MapEntry(:key, :value) in xpByCourse.entries)
+              ...resolveProgression(
+                outlines: [
+                  outline(
+                    ['m1'],
+                    {
+                      'm1': {'a'},
+                    },
+                    courseId: key,
+                  ),
+                ],
+                xpByActivity: {'a': value},
+              ).quests,
+          ],
+        );
+
+    test('replaces only the named course', () {
+      final r = of({
+        'c1': 10,
+        'c2': 10,
+      }).withCourseFrom(of({'c1': 20, 'c2': 20}), 'c1');
+      expect(r.quests, hasLength(2));
+      expect(r.forCourse('c1')?.rollup['m1']?.xp, 20);
+      expect(r.forCourse('c2')?.rollup['m1']?.xp, 10);
+    });
+
+    test('removes the course when the other resolution leaves it out', () {
+      final r = of({
+        'c1': 10,
+        'c2': 10,
+      }).withCourseFrom(ProgressionResolution.empty, 'c1');
+      expect(r.quests.map((q) => q.courseId), ['c2']);
+    });
+  });
+
   group('missionGradient', () {
     final r = resolveProgression(
       outlines: [
