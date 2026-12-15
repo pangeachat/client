@@ -11,9 +11,10 @@ import 'package:fluffychat/pangea/common/constants/local.key.dart';
 /// logged-in landing (PAuthGaurd; routing.instructions.md § A signed-out
 /// visitor's destination). TTL-stamped entries ride it — the
 /// [destination] itself, the DM invite link's pending user id
-/// ([dmInviteUserId]) and a seat invitation's id ([pendingInvitation]). The
-/// last two have their own consumer in the shell because they must act when
-/// tapped logged in too.
+/// ([dmInviteUserId]), a seat invitation's id ([pendingInvitation]) and a
+/// course's ([pendingCourseInvitation]). The DM invite and the seat invitation
+/// have their own consumer in the shell because they must act when tapped
+/// logged in too.
 class SpaceCodeRepo {
   static final GetStorage _spaceStorage = GetStorage('class_storage');
 
@@ -154,14 +155,14 @@ class SpaceCodeRepo {
   /// `/` guard on every landing (PAuthGaurd.stashInvitation) and consumed
   /// once after sign-in by the shell (PendingClaimsConsumer). Same box, same
   /// TTL as [destination].
-  static PendingInvitation? get pendingInvitation {
-    final raw = _readFresh(
-      PLocalKey.cachedInvitation,
-      PLocalKey.cachedInvitationAt,
-    );
+  static PendingInvitation? get pendingInvitation =>
+      _readInvitation(PLocalKey.cachedInvitation, PLocalKey.cachedInvitationAt);
+
+  static PendingInvitation? _readInvitation(String key, String stampKey) {
+    final raw = _readFresh(key, stampKey);
     if (raw == null) return null;
     final pending = PendingInvitation.decode(raw);
-    if (pending == null) clearPendingInvitation();
+    if (pending == null) _clearStamped(key, stampKey);
     return pending;
   }
 
@@ -178,9 +179,51 @@ class SpaceCodeRepo {
   /// Clears the stored invitation only while it is still [invitationId], so a
   /// newer link stored meanwhile is kept for its own open.
   static Future<void> clearPendingInvitationIf(String invitationId) async {
-    if (pendingInvitation?.invitationId != invitationId) return;
-    await clearPendingInvitation();
+    if (pendingInvitation?.invitationId == invitationId) {
+      await clearPendingInvitation();
+    }
+    if (pendingCourseInvitation?.invitationId == invitationId) {
+      await clearPendingCourseInvitation();
+    }
   }
+
+  /// The course a teacher's claim link carried (`?cinv=<id>`), for as long as
+  /// that link is the stored [destination]: another link opened since takes
+  /// its place. Only the signed-out screens read it. Its code claims the
+  /// course by joining after sign-in, so nothing opens it then and the landing
+  /// clears it (PAuthGaurd.consumeCachedDestination).
+  static PendingInvitation? get pendingCourseInvitation {
+    // Read before the destination is compared, so that a stale entry is
+    // cleared even when its destination went first.
+    final pending = _readInvitation(
+      PLocalKey.cachedCourseInvitation,
+      PLocalKey.cachedCourseInvitationAt,
+    );
+    final code = pending?.claimCode;
+    return code != null && code == pendingJoinCode ? pending : null;
+  }
+
+  static Future<void> setPendingCourseInvitation(PendingInvitation pending) =>
+      _writeStamped(
+        PLocalKey.cachedCourseInvitation,
+        PLocalKey.cachedCourseInvitationAt,
+        pending.encode(),
+      );
+
+  /// Every signed-in navigation asks for this, so storage is written only when
+  /// there is an entry to clear.
+  static Future<void> clearPendingCourseInvitation() async {
+    if (!_spaceStorage.hasData(PLocalKey.cachedCourseInvitation)) return;
+    await _clearStamped(
+      PLocalKey.cachedCourseInvitation,
+      PLocalKey.cachedCourseInvitationAt,
+    );
+  }
+
+  /// The invitation the sign-up and login pages show. A claim link comes
+  /// first, because it counts only while it is the last link opened.
+  static PendingInvitation? get arrivedInvitation =>
+      pendingCourseInvitation ?? pendingInvitation;
 
   /// Whether the last opened invitation went to the teacher for approval
   /// (the account's address did not match it). Onboarding reads it, with

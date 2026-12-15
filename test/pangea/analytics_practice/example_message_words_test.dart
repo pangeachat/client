@@ -8,6 +8,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/example
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_words.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dart';
+import 'package:fluffychat/routes/chat/events/tokens/highlight_style.dart';
 
 PangeaToken _token(String text, int offset, {bool saveVocab = true}) =>
     PangeaToken(
@@ -97,7 +98,7 @@ void main() {
     expect(
       find.ancestor(
         of: find.text('gato', findRichText: true),
-        matching: find.byType(DecoratedBox),
+        matching: find.byType(HighlightBox),
       ),
       findsOneWidget,
     );
@@ -111,7 +112,7 @@ void main() {
     bool highlighted(String word) => find
         .ancestor(
           of: find.text(word, findRichText: true),
-          matching: find.byType(DecoratedBox),
+          matching: find.byType(HighlightBox),
         )
         .evaluate()
         .isNotEmpty;

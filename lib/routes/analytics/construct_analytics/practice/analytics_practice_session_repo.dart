@@ -41,13 +41,18 @@ class AnalyticsPracticeSessionRepo {
   ///
   /// A vocab session's words are picked here once, whatever [skills] the
   /// learner has on at the start page; [skills] only decides which exercise
-  /// each word gets (see [AnalyticsPracticeSessionModel.vocab]).
+  /// each word gets (see [AnalyticsPracticeSessionModel.vocab]). A grammar
+  /// session's targets are likewise picked once, and [grammarTypes] only
+  /// shares the session among them (see
+  /// [AnalyticsPracticeSessionModel.grammar]).
   static Future<AnalyticsPracticeSessionModel> get(
     ConstructTypeEnum type,
     LanguageModel userL1,
     LanguageModel userL2, {
     String? missionId,
     Set<LearningSkillsEnum> skills = PracticeSkillsStore.vocabSkills,
+    Set<PracticeExerciseTypeEnum> grammarTypes =
+        PracticeSkillsStore.grammarTypes,
   }) async {
     if (!MatrixState
         .pangeaController
@@ -158,38 +163,29 @@ class AnalyticsPracticeSessionRepo {
       );
     }
 
-    final targets = <AnalyticsPracticeTarget>[
-      ...await GrammarErrorTargetGenerator.get(
-        vocabConstructs,
-        offline: offline,
-      ),
-    ];
-    if (targets.length < AnalyticsPracticeConstants.targetsToGenerate) {
-      final morphConstructs = await analytics
-          .getAggregatedConstructs(
-            ConstructTypeEnum.morph,
-            userL2.langCodeShort,
-          )
-          .then((map) => map.values.toList());
-      final morphs = await GrammarMatchTargetGenerator.get(
-        morphConstructs,
-        offline: offline,
-      );
-      final remainingCount =
-          AnalyticsPracticeConstants.targetsToGenerate - targets.length;
-      targets.addAll(morphs.take(remainingCount));
-    }
-
-    if (targets.isEmpty) {
+    // Both kinds of grammar target are picked every time, so the start page
+    // can offer either and share the session between them; the tiles decide
+    // the share (practice-exercises.instructions.md, "Start page").
+    final morphConstructs = await analytics
+        .getAggregatedConstructs(ConstructTypeEnum.morph, userL2.langCodeShort)
+        .then((map) => map.values.toList());
+    final picked = await Future.wait([
+      GrammarErrorTargetGenerator.get(vocabConstructs, offline: offline),
+      GrammarMatchTargetGenerator.get(morphConstructs, offline: offline),
+    ]);
+    final pools = {
+      PracticeExerciseTypeEnum.grammarError: picked[0]..shuffle(),
+      PracticeExerciseTypeEnum.grammarCategory: picked[1]..shuffle(),
+    };
+    if (pools.values.every((pool) => pool.isEmpty)) {
       throw InsufficientDataException(offline: offline);
     }
 
-    targets.shuffle();
-    return AnalyticsPracticeSessionModel(
+    return AnalyticsPracticeSessionModel.grammar(
+      pools: pools,
+      types: grammarTypes,
       userL1: userL1Code,
       userL2: userL2Code,
-      type: type,
-      practiceTargets: targets,
       offline: offline,
     );
   }

@@ -41,8 +41,8 @@ By who re-decides them.
 - **Never on an empty or still-loading screen.** Pointing at nothing is worse than nothing.
 - **Veterans skip what they have already lived.** An account with a finished activity at sign-in skips the greeting, map, tour and role tutorials, which annoyed veterans; the rest may be new. Accepted: a reset then sign-out re-skips them; leaving every old activity room makes an account look new.
 - **The tour comes before the map introduction, never before the greeting.** The tour answers "what now?", but "great job!" before any hello (after a reset, or on a pre-tutorial account) seems forgetful.
-- **Skip ends the whole walkthrough, named beside it.** The learner refused the walkthrough, not the card; the name tells consecutive ones apart.
-- **No Skip on a single-card run (skipping is finishing), the greeting (Skip there is ambiguous), or the tour offer (its "no" is the skip).**
+- **Skip ends the whole walkthrough, and is quieter than Next.** The learner refused the walkthrough, not the card. A single-card run, the greeting and the tour offer have none: skipping there is finishing, ambiguous, or the offer's own "no".
+- **A card with nothing to tap shows Next.** With only the message to tap, a teacher couldn't see how to go on. A card that highlights something to tap, like a role, the map's pin, a tour stop or a chat tool, keeps that as the way forward. The greeting shows Next too, since tapping its word only opens the word's card.
 - **Walking away keeps the learner's place; only finishing or skipping counts as done.**
 - **One walkthrough at a time; later ones wait, even behind a start-page card.** There is one spotlight; a dropped one never appears.
 - **A card does what it describes only when plainly wanted; otherwise it just shows.** The tour's Practice stop only shows: Practice unlocks at ten words.
@@ -57,4 +57,4 @@ By who re-decides them.
 
 ### Accessibility
 
-- **Screen-reader and keyboard users can do everything a tap does.** The message is the continue button (no Next button), and a start-page card leaves its lit target reachable. Trapping a screen-reader user blocks launch ([accessibility](accessibility.instructions.md)). Unassigned.
+- **Screen-reader and keyboard users can do everything a tap does.** Next and the message both continue, and a start-page card leaves its lit target reachable. Trapping a screen-reader user blocks launch ([accessibility](accessibility.instructions.md)). Unassigned.

@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-13 10:51:19.149817",
+    "@@last_modified": "2026-12-15 13:36:01.608532",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2640,5 +2640,12 @@
     "claimFreeProOnWeb": "Вебден алуу",
     "freeProClaimed": "Сизде {date} чейин Pro бар.",
     "alreadyHaveProUntil": "Сизде {date} чейин Pro бар. Бул код колдонула элек, андыктан аны башкага өткөрүп бере аласыз.",
-    "alreadyHavePro": "Сизде Pro бар. Бул код колдонула элек, андыктан аны башкага өткөрүп бере аласыз."
+    "alreadyHavePro": "Сизде Pro бар. Бул код колдонула элек, андыктан аны башкага өткөрүп бере аласыз.",
+    "practiceGrammarName": "Грамматиканын аталышы",
+    "practiceCorrectionReview": "Оңдоону карап чыгуу",
+    "practiceGrammarTypeNothingNow": "Учурда мындай жол менен машыгууга эч нерсе жок. Сүйлөшүүнү улантыңыз же эртең кайра аракет кылыңыз.",
+    "grammarPractice": "Грамматикалык практика",
+    "vocabPractice": "Сөздүк практикасы",
+    "courseInviteEmailHint": "Курсуңуз сизди табышы үчүн {email} колдонуңуз.",
+    "courseInviteOtherEmailMessage": "Сиз дагы эле курска кошуласыз."
 }

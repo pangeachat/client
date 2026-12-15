@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-13 10:51:27.716762",
+    "@@last_modified": "2026-12-15 13:36:06.168231",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2640,5 +2640,12 @@
     "claimFreeProOnWeb": "Дар веб гиред",
     "freeProClaimed": "Шумо то {date} Pro доред.",
     "alreadyHaveProUntil": "Шумо аллакай то {date} Pro доред. Ин код ҳанӯз истифода нашудааст, аз ин рӯ шумо метавонед онро ба дигарон диҳед.",
-    "alreadyHavePro": "Шумо аллакай Pro доред. Ин код ҳанӯз истифода нашудааст, аз ин рӯ шумо метавонед онро ба дигарон диҳед."
+    "alreadyHavePro": "Шумо аллакай Pro доред. Ин код ҳанӯз истифода нашудааст, аз ин рӯ шумо метавонед онро ба дигарон диҳед.",
+    "practiceGrammarName": "Номи грамматикӣ",
+    "practiceCorrectionReview": "Баррасии ислоҳ",
+    "practiceGrammarTypeNothingNow": "Ҳоло чизе барои машқ кардан нест. Сӯҳбатро давом диҳед ё фардо дубора кӯшиш кунед.",
+    "grammarPractice": "Машқи грамматикӣ",
+    "vocabPractice": "Машқи луғат",
+    "courseInviteEmailHint": "Барои он ки курсатон шуморо пайдо кунад, {email}-ро истифода баред.",
+    "courseInviteOtherEmailMessage": "Шумо ба ҳар ҳол ба курс ҳамроҳ мешавед."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-13 10:51:21.023575",
+    "@@last_modified": "2026-12-15 13:36:02.666943",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2640,5 +2640,12 @@
     "claimFreeProOnWeb": "वेबवर दावा करा",
     "freeProClaimed": "तुमच्याकडे {date} पर्यंत प्रो आहे.",
     "alreadyHaveProUntil": "तुमच्याकडे {date} पर्यंत प्रो आहे. हा कोड अजून वापरला नाही, त्यामुळे तुम्ही तो पुढे देऊ शकता.",
-    "alreadyHavePro": "तुमच्याकडे आधीच प्रो आहे. हा कोड अजून वापरला नाही, त्यामुळे तुम्ही तो पुढे देऊ शकता."
+    "alreadyHavePro": "तुमच्याकडे आधीच प्रो आहे. हा कोड अजून वापरला नाही, त्यामुळे तुम्ही तो पुढे देऊ शकता.",
+    "practiceGrammarName": "व्याकरणाचे नाव",
+    "practiceCorrectionReview": "दुरुस्तीचे पुनरावलोकन",
+    "practiceGrammarTypeNothingNow": "सध्या या प्रकारे सराव करण्यासाठी काहीही नाही. चॅट करत रहा, किंवा उद्या पुन्हा प्रयत्न करा.",
+    "grammarPractice": "व्याकरण सराव",
+    "vocabPractice": "शब्दसंग्रह सराव",
+    "courseInviteEmailHint": "तुमचा कोर्स तुम्हाला शोधू शकेल यासाठी {email} वापरा.",
+    "courseInviteOtherEmailMessage": "तुम्ही तरीही कोर्समध्ये सामील व्हाल."
 }

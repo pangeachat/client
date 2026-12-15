@@ -6,6 +6,7 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/features/authentication/email_address_policy.dart';
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/features/moderation/moderation_refusal.dart';
+import 'package:fluffychat/features/student_invitations/pending_claims.dart';
 import 'package:fluffychat/features/student_invitations/student_invitation_api.dart';
 import 'package:fluffychat/features/user/own_profile_client_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -46,7 +47,8 @@ class SignupPageController extends State<SignupPage> {
 
   PreviousLoginInfo? prevInfo;
 
-  /// The address the teacher invited, when a seat invitation is waiting.
+  /// The invitation the visitor arrived with, and the address it names.
+  PendingInvitation? _invitation;
   String? _invitedEmail;
 
   @override
@@ -259,12 +261,12 @@ class SignupPageController extends State<SignupPage> {
   void onInvitationDropped() => setState(() {});
 
   Future<void> _fillInvitedEmail() async {
-    final invitation = SpaceCodeRepo.pendingInvitation;
+    final invitation = _invitation = SpaceCodeRepo.arrivedInvitation;
     if (invitation == null) return;
     final api = widget.invitationApi ?? StudentInvitationApi.signedOut();
     try {
-      _invitedEmail = (await api.hint(invitation.invitationId)).invitedEmail;
-      // silent-ok: the student can still type the address themselves.
+      _invitedEmail = (await api.hint(invitation)).invitedEmail;
+      // silent-ok: they can still type the address themselves.
     } catch (_) {
       return;
     }
@@ -273,7 +275,7 @@ class SignupPageController extends State<SignupPage> {
   }
 
   /// Whether to go on signing up: asks first when the typed address is not the
-  /// invited one, and puts the invited one back when the student picks it.
+  /// invited one, and puts the invited one back when that is picked.
   /// Closing the question without an answer signs up with neither.
   Future<bool> _confirmEmail() async {
     final invitedEmail = _invitedEmail;
@@ -286,7 +288,9 @@ class SignupPageController extends State<SignupPage> {
     final result = await showOkCancelAlertDialog(
       context: context,
       title: l10n.seatInviteOtherEmailTitle(invitedEmail),
-      message: l10n.seatInviteOtherEmailApprovalMessage,
+      message: _invitation?.claimCode == null
+          ? l10n.seatInviteOtherEmailApprovalMessage
+          : l10n.courseInviteOtherEmailMessage,
       okLabel: l10n.seatInviteUseInvitedEmail(invitedEmail),
       cancelLabel: l10n.seatInviteContinueAnyway,
       // There is no Cancel: tapping outside is the way back to the form, and

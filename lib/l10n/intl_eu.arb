@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-13 10:51:15.051777",
+    "@@last_modified": "2026-12-15 13:35:56.951580",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10014,5 +10014,12 @@
     "claimFreeProOnWeb": "Eskuratu webean",
     "freeProClaimed": "Pro duzu {date} arte.",
     "alreadyHaveProUntil": "Pro duzu {date} arte. Kode hau oraindik erabili gabe dago, beraz, pasa dezakezu.",
-    "alreadyHavePro": "Pro duzu dagoeneko. Kode hau oraindik erabili gabe dago, beraz, pasa dezakezu."
+    "alreadyHavePro": "Pro duzu dagoeneko. Kode hau oraindik erabili gabe dago, beraz, pasa dezakezu.",
+    "practiceGrammarName": "Gramatika izena",
+    "practiceCorrectionReview": "Zuzenketaren berrikuspena",
+    "practiceGrammarTypeNothingNow": "Ez dago ezer praktikatzeko modu honetan orain. Jarraitu txateatzen, edo saiatu berriro bihar.",
+    "grammarPractice": "Gramatika-praktika",
+    "vocabPractice": "Hiztegi-praktika",
+    "courseInviteEmailHint": "Erabili {email} zure ikastaroak aurki zaitzan.",
+    "courseInviteOtherEmailMessage": "Dena den, ikastaroan sartuko zara."
 }

@@ -215,8 +215,11 @@ class JoinedObjectiveCache {
   /// Keyed by course ROOM id, not quest uuid: one quest launched into two
   /// rooms is two courses, and uuid keys collapsed them to a single entry
   /// (last room won), crossing their star totals (#8087).
+  ///
+  /// [onlyRoomId] builds from that one joined course instead of all of them.
   Future<void> rebuildFromJoinedCourses(
     Client client, {
+    String? onlyRoomId,
     void Function(
       String roomId,
       String questId,
@@ -225,16 +228,17 @@ class JoinedObjectiveCache {
     )?
     onError,
   }) {
+    final rooms = client.joinedCourseRooms
+        .where((room) => onlyRoomId == null || room.id == onlyRoomId)
+        .toList();
     final questIdByRoom = <String, String>{
-      for (final room in client.joinedCourseRooms)
-        room.id: room.coursePlan!.uuid,
+      for (final room in rooms) room.id: room.coursePlan!.uuid,
     };
     final modes = <String, TeacherModeModel>{
-      for (final room in client.joinedCourseRooms) room.id: room.teacherMode,
+      for (final room in rooms) room.id: room.teacherMode,
     };
     final rules = <String, CourseListRules>{
-      for (final room in client.joinedCourseRooms)
-        room.id: room.courseListRules,
+      for (final room in rooms) room.id: room.courseListRules,
     };
     return rebuild(
       questIdByRoom.keys.toList(),

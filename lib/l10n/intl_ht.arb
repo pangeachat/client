@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-13 10:51:17.298263",
+    "@@last_modified": "2026-12-15 13:35:58.635839",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2640,5 +2640,12 @@
     "claimFreeProOnWeb": "Reklame sou entènèt la",
     "freeProClaimed": "Ou gen Pro jiska {date}.",
     "alreadyHaveProUntil": "Ou deja gen Pro jiska {date}. Kòd sa a poko itilize, kidonk ou ka bay li.",
-    "alreadyHavePro": "Ou deja gen Pro. Kòd sa a poko itilize, kidonk ou ka bay li."
+    "alreadyHavePro": "Ou deja gen Pro. Kòd sa a poko itilize, kidonk ou ka bay li.",
+    "practiceGrammarName": "Non gramè",
+    "practiceCorrectionReview": "Revizyon koreksyon",
+    "practiceGrammarTypeNothingNow": "Pa gen anyen pou pratike konsa kounye a. Kontinye chat, oswa eseye ankò demen.",
+    "grammarPractice": "Pratik gramè",
+    "vocabPractice": "Pratik vokabilè",
+    "courseInviteEmailHint": "Itilize {email} pou kou a ka jwenn ou.",
+    "courseInviteOtherEmailMessage": "W ap toujou antre nan kou a."
 }

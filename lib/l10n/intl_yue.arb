@@ -1226,7 +1226,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-13 10:51:28.723449",
+    "@@last_modified": "2026-12-15 13:36:06.894663",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -10965,5 +10965,12 @@
     "claimFreeProOnWeb": "在網頁上領取",
     "freeProClaimed": "您擁有Pro會籍直到{date}。",
     "alreadyHaveProUntil": "您已擁有Pro會籍直到{date}。此代碼尚未使用，您可以轉贈他人。",
-    "alreadyHavePro": "您已擁有Pro會籍。此代碼尚未使用，您可以轉贈他人。"
+    "alreadyHavePro": "您已擁有Pro會籍。此代碼尚未使用，您可以轉贈他人。",
+    "practiceGrammarName": "文法名稱",
+    "practiceCorrectionReview": "更正複習",
+    "practiceGrammarTypeNothingNow": "暫時冇嘢可以練習。繼續傾偈，或者聽日再試吓。",
+    "grammarPractice": "文法練習",
+    "vocabPractice": "詞彙練習",
+    "courseInviteEmailHint": "用{email}，咁你嘅課程就搵到你。",
+    "courseInviteOtherEmailMessage": "你仍然會加入課程。"
 }

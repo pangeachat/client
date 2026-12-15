@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-13 10:51:24.550700",
+    "@@last_modified": "2026-12-15 13:36:04.237498",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -10014,5 +10014,12 @@
     "claimFreeProOnWeb": "Resgatar na web",
     "freeProClaimed": "Você tem Pro até {date}.",
     "alreadyHaveProUntil": "Você já tem Pro até {date}. Este código ainda não foi usado, então você pode passá-lo adiante.",
-    "alreadyHavePro": "Você já tem Pro. Este código ainda não foi usado, então você pode passá-lo adiante."
+    "alreadyHavePro": "Você já tem Pro. Este código ainda não foi usado, então você pode passá-lo adiante.",
+    "practiceGrammarName": "Nome da gramática",
+    "practiceCorrectionReview": "Revisão de correção",
+    "practiceGrammarTypeNothingNow": "Nada para praticar assim agora. Continue conversando ou tente novamente amanhã.",
+    "grammarPractice": "Prática de gramática",
+    "vocabPractice": "Prática de vocabulário",
+    "courseInviteEmailHint": "Use {email} para que seu curso te encontre.",
+    "courseInviteOtherEmailMessage": "Você ainda entrará no curso."
 }

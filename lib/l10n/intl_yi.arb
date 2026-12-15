@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-13 10:51:28.857377",
+    "@@last_modified": "2026-12-15 13:36:07.390252",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2640,5 +2640,12 @@
     "claimFreeProOnWeb": "באַקומען אויפן וועב",
     "freeProClaimed": "דו האָסט פּראָ ביז {date}.",
     "alreadyHaveProUntil": "דו האָסט שוין פּראָ ביז {date}. דער קאָד איז נאָך נישט באַנוצט, אַזוי דו קענסט אים איבערגעבן.",
-    "alreadyHavePro": "דו האָסט שוין פּראָ. דער קאָד איז נאָך נישט באַנוצט, אַזוי דו קענסט אים איבערגעבן."
+    "alreadyHavePro": "דו האָסט שוין פּראָ. דער קאָד איז נאָך נישט באַנוצט, אַזוי דו קענסט אים איבערגעבן.",
+    "practiceGrammarName": "גראַמאַטיק נאָמען",
+    "practiceCorrectionReview": "קאָרעקטירונג איבערבליק",
+    "practiceGrammarTypeNothingNow": "גאָרנישט צו פּראַקטיצירן אַזוי איצט. האַלטן שמועסן, אָדער פּרובירן ווידער מאָרגן.",
+    "grammarPractice": "גראַמאַטיק פּראַקטיק",
+    "vocabPractice": "וואָקאַבולאַר פּראַקטיק",
+    "courseInviteEmailHint": "ניצט {email} כּדי אײַער קורס זאָל אײַך געפֿינען.",
+    "courseInviteOtherEmailMessage": "איר װעט נאָך אַלץ בײַטרעטן צום קורס."
 }

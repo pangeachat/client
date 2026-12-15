@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-13 10:51:13.647280",
+    "@@last_modified": "2026-12-15 13:35:55.778774",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2640,5 +2640,12 @@
     "claimFreeProOnWeb": "Angkona sa web",
     "freeProClaimed": "Ikaw adunay Pro hangtod {date}.",
     "alreadyHaveProUntil": "Ikaw aduna nay Pro hangtod {date}. Kini nga code wala pa magamit, busa mahimo nimo kining ipasa.",
-    "alreadyHavePro": "Ikaw aduna nay Pro. Kini nga code wala pa magamit, busa mahimo nimo kining ipasa."
+    "alreadyHavePro": "Ikaw aduna nay Pro. Kini nga code wala pa magamit, busa mahimo nimo kining ipasa.",
+    "practiceGrammarName": "Ngalan sa gramatika",
+    "practiceCorrectionReview": "Pagribyu sa koreksyon",
+    "practiceGrammarTypeNothingNow": "Wala'y mahimo nga praktison karon. Padayon sa pag-chat, o sulayi pag-usab ugma.",
+    "grammarPractice": "Pagpraktis sa gramatika",
+    "vocabPractice": "Pagpraktis sa bokabularyo",
+    "courseInviteEmailHint": "Gamita ang {email} aron makit-an ka sa imong kurso.",
+    "courseInviteOtherEmailMessage": "Apil ka gihapon sa kurso."
 }

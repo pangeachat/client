@@ -1297,7 +1297,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-13 10:51:13.669203",
+    "@@last_modified": "2026-12-15 13:35:55.866712",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10928,5 +10928,12 @@
     "claimFreeProOnWeb": "Gør krav på nettet",
     "freeProClaimed": "Du har Pro indtil {date}.",
     "alreadyHaveProUntil": "Du har allerede Pro indtil {date}. Denne kode er stadig ubrugt, så du kan give den videre.",
-    "alreadyHavePro": "Du har allerede Pro. Denne kode er stadig ubrugt, så du kan give den videre."
+    "alreadyHavePro": "Du har allerede Pro. Denne kode er stadig ubrugt, så du kan give den videre.",
+    "practiceGrammarName": "Grammatiknavn",
+    "practiceCorrectionReview": "Gennemgang af rettelse",
+    "practiceGrammarTypeNothingNow": "Intet at øve på denne måde lige nu. Fortsæt med at chatte, eller prøv igen i morgen.",
+    "grammarPractice": "Grammatikøvelse",
+    "vocabPractice": "Ordforrådsøvelse",
+    "courseInviteEmailHint": "Brug {email}, så dit kursus kan finde dig.",
+    "courseInviteOtherEmailMessage": "Du vil stadig deltage i kurset."
 }

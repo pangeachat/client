@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-13 10:51:27.856249",
+    "@@last_modified": "2026-12-15 13:36:06.312136",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2640,5 +2640,12 @@
     "claimFreeProOnWeb": "ویب پر حاصل کریں",
     "freeProClaimed": "آپ کے پاس {date} تک پرو ہے۔",
     "alreadyHaveProUntil": "آپ کے پاس پہلے ہی {date} تک پرو ہے۔ یہ کوڈ ابھی تک استعمال نہیں ہوا ہے، لہذا آپ اسے آگے بھیج سکتے ہیں۔",
-    "alreadyHavePro": "آپ کے پاس پہلے ہی پرو ہے۔ یہ کوڈ ابھی تک استعمال نہیں ہوا ہے، لہذا آپ اسے آگے بھیج سکتے ہیں۔"
+    "alreadyHavePro": "آپ کے پاس پہلے ہی پرو ہے۔ یہ کوڈ ابھی تک استعمال نہیں ہوا ہے، لہذا آپ اسے آگے بھیج سکتے ہیں۔",
+    "practiceGrammarName": "گرامر کا نام",
+    "practiceCorrectionReview": "تصحیح کا جائزہ",
+    "practiceGrammarTypeNothingNow": "اس طرح ابھی مشق کرنے کے لیے کچھ نہیں ہے۔ بات چیت جاری رکھیں، یا کل دوبارہ کوشش کریں۔",
+    "grammarPractice": "گرائمر کی مشق",
+    "vocabPractice": "الفاظ کی مشق",
+    "courseInviteEmailHint": "اپنے کورس کو تلاش کرنے کے لیے {email} استعمال کریں۔",
+    "courseInviteOtherEmailMessage": "آپ پھر بھی کورس میں شامل ہوں گے۔"
 }

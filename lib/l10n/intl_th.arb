@@ -3052,7 +3052,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-13 10:51:27.364103",
+    "@@last_modified": "2026-12-15 13:36:06.097581",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10640,5 +10640,12 @@
     "claimFreeProOnWeb": "รับทางเว็บ",
     "freeProClaimed": "คุณมี Pro จนถึงวันที่ {date}",
     "alreadyHaveProUntil": "คุณมี Pro อยู่แล้วจนถึงวันที่ {date} รหัสนี้ยังไม่ได้ใช้ คุณสามารถส่งต่อให้ผู้อื่นได้",
-    "alreadyHavePro": "คุณมี Pro อยู่แล้ว รหัสนี้ยังไม่ได้ใช้ คุณสามารถส่งต่อให้ผู้อื่นได้"
+    "alreadyHavePro": "คุณมี Pro อยู่แล้ว รหัสนี้ยังไม่ได้ใช้ คุณสามารถส่งต่อให้ผู้อื่นได้",
+    "practiceGrammarName": "ชื่อไวยากรณ์",
+    "practiceCorrectionReview": "ทบทวนการแก้ไข",
+    "practiceGrammarTypeNothingNow": "ตอนนี้ไม่มีอะไรให้ฝึกด้วยวิธีนี้ ลองแชทต่อไป หรือลองอีกครั้งในวันพรุ่งนี้",
+    "grammarPractice": "ฝึกไวยากรณ์",
+    "vocabPractice": "ฝึกคำศัพท์",
+    "courseInviteEmailHint": "ใช้ {email} เพื่อให้คอร์สของคุณหาคุณเจอ",
+    "courseInviteOtherEmailMessage": "คุณจะยังคงเข้าร่วมคอร์ส"
 }

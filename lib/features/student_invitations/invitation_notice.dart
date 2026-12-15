@@ -5,12 +5,14 @@ import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/features/student_invitations/pending_claims.dart';
 import 'package:fluffychat/features/student_invitations/student_invitation_api.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/routes/home/join_course_badge.dart';
 
-/// The seat invitation card on the sign-up and login pages (SPEC §4 Student
-/// 3): the course name and invited address from the public hint, so the
-/// student signs in with the invited address. Nothing is sent from here;
-/// the invitation is opened after sign-in.
+/// The invitation card on the sign-up and login pages (SPEC §4 Student 3):
+/// the course name and invited address from the public hint, so a student
+/// signs in with the address their teacher invited, and a teacher who opened a
+/// claim link with the one the course was requested from. Nothing is sent from
+/// here; a seat invitation is opened after sign-in.
 ///
 /// An invitation the module no longer knows (withdrawn, used) is dropped,
 /// and [fallback] (the class code card) shows instead: the class code still
@@ -51,25 +53,26 @@ class _InvitationNoticeState extends State<InvitationNotice> {
 
   Future<void> _loadHint() async {
     try {
-      final hint = await _api.hint(widget.pending.invitationId);
+      final hint = await _api.hint(widget.pending);
       if (mounted) setState(() => _hint = hint);
-    } on StudentInvitationApiException catch (e) {
+    } on PangeaHttpException catch (e, s) {
       if (e.statusCode != 404) {
-        _keepWithoutHint();
+        _keepWithoutHint(e, s);
         return;
       }
       await SpaceCodeRepo.clearPendingInvitationIf(widget.pending.invitationId);
       if (!mounted) return;
       setState(() => _gone = true);
       widget.onDropped?.call();
-    } catch (_) {
-      _keepWithoutHint();
+    } catch (e, s) {
+      _keepWithoutHint(e, s);
     }
   }
 
-  // silent-ok: the hint only names the course; without it the card still
-  // shows, and the open after sign-in decides.
-  void _keepWithoutHint() {
+  /// The card still shows, and the open after sign-in decides. Reported,
+  /// because without the hint nothing tells the student which address to use.
+  void _keepWithoutHint(Object e, StackTrace s) {
+    logInvitationError(e, s);
     if (mounted) setState(() => _hint = const InvitationHint());
   }
 
@@ -107,7 +110,9 @@ class _InvitationNoticeState extends State<InvitationNotice> {
                   ),
                   if (invitedEmail != null)
                     Text(
-                      l10n.seatInviteEmailHint(invitedEmail),
+                      widget.pending.claimCode == null
+                          ? l10n.seatInviteEmailHint(invitedEmail)
+                          : l10n.courseInviteEmailHint(invitedEmail),
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),

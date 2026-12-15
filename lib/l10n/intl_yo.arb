@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-13 10:51:29.001769",
+    "@@last_modified": "2026-12-15 13:36:07.424391",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2640,5 +2640,12 @@
     "claimFreeProOnWeb": "Gba lori oju opo wẹẹbu",
     "freeProClaimed": "O ni Pro titi di {date}.",
     "alreadyHaveProUntil": "O ti ni Pro titi di {date}. Koodu yii ko tii lo, nitorina o le fi fun elomiran.",
-    "alreadyHavePro": "O ti ni Pro. Koodu yii ko tii lo, nitorina o le fi fun elomiran."
+    "alreadyHavePro": "O ti ni Pro. Koodu yii ko tii lo, nitorina o le fi fun elomiran.",
+    "practiceGrammarName": "Orúkọ gírámà",
+    "practiceCorrectionReview": "Àtúnyẹ̀wò àtúnṣe",
+    "practiceGrammarTypeNothingNow": "Kò sí ohun tí o lè ṣe nípa èyí báyìí. Máa bá ìjíròrò rẹ lọ, tàbí gbìyànjú lẹ́ẹ̀kan sí ní ọ̀la.",
+    "grammarPractice": "Ìdánilẹ́kọ̀ọ́ girama",
+    "vocabPractice": "Ìdánilẹ́kọ̀ọ́ fún àwọn ọ̀rọ̀ tuntun",
+    "courseInviteEmailHint": "Lo {email} kí ìkẹ́kọ̀ọ́ rẹ lè rí ọ.",
+    "courseInviteOtherEmailMessage": "Wàá ṣì darapọ̀ mọ́ ìkẹ́kọ̀ọ́ náà."
 }

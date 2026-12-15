@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-13 10:51:15.073302",
+    "@@last_modified": "2026-12-15 13:35:57.306108",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10366,5 +10366,12 @@
     "claimFreeProOnWeb": "Obtenir sur le web",
     "freeProClaimed": "Vous avez Pro jusqu'au {date}.",
     "alreadyHaveProUntil": "Vous avez déjà Pro jusqu'au {date}. Ce code est toujours inutilisé, vous pouvez donc le transmettre.",
-    "alreadyHavePro": "Vous avez déjà Pro. Ce code est toujours inutilisé, vous pouvez donc le transmettre."
+    "alreadyHavePro": "Vous avez déjà Pro. Ce code est toujours inutilisé, vous pouvez donc le transmettre.",
+    "practiceGrammarName": "Nom de la grammaire",
+    "practiceCorrectionReview": "Révision des corrections",
+    "practiceGrammarTypeNothingNow": "Rien à pratiquer de cette façon pour le moment. Continuez à discuter ou réessayez demain.",
+    "grammarPractice": "Pratique de la grammaire",
+    "vocabPractice": "Pratique du vocabulaire",
+    "courseInviteEmailHint": "Utilisez {email} pour que votre cours vous trouve.",
+    "courseInviteOtherEmailMessage": "Vous rejoindrez quand même le cours."
 }

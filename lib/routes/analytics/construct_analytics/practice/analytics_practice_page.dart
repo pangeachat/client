@@ -41,6 +41,7 @@ import 'package:fluffychat/routes/chat/events/streaming_stt/streaming_stt_sessio
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_audio_capture.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/message_practice_exercise_request.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
+import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_target.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
@@ -312,6 +313,9 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
         skills: widget.type == ConstructTypeEnum.vocab
             ? await PracticeSkillsStore.load()
             : PracticeSkillsStore.vocabSkills,
+        grammarTypes: widget.type == ConstructTypeEnum.morph
+            ? await PracticeSkillsStore.loadGrammar()
+            : PracticeSkillsStore.grammarTypes,
       );
       if (!current) return;
       if (mounted) setState(() {});
@@ -364,6 +368,18 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
     _prefetchFirstExercise();
     if (mounted) setState(() {});
     await PracticeSkillsStore.save(skills);
+  }
+
+  /// The grammar start page's tiles: share the same targets for the new
+  /// choice, keep it on this device, and generate the new first exercise.
+  Future<void> setGrammarTypes(Set<PracticeExerciseTypeEnum> types) async {
+    PracticeSessionHolder.instance.markInteraction();
+    session.dealGrammarTypes(types);
+    data.clear();
+    progress.value = session.progress;
+    _prefetchFirstExercise();
+    if (mounted) setState(() {});
+    await PracticeSkillsStore.saveGrammar(types);
   }
 
   Future<void> _completeSession() async {

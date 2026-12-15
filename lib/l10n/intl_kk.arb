@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-13 10:51:25.240174",
+    "@@last_modified": "2026-12-15 13:36:00.674031",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2640,5 +2640,12 @@
     "claimFreeProOnWeb": "Веб-сайттан алу",
     "freeProClaimed": "Сізде {date} дейін Pro бар.",
     "alreadyHaveProUntil": "Сізде {date} дейін Pro бар. Бұл код әлі пайдаланылмаған, сондықтан оны басқаға бере аласыз.",
-    "alreadyHavePro": "Сізде Pro бар. Бұл код әлі пайдаланылмаған, сондықтан оны басқаға бере аласыз."
+    "alreadyHavePro": "Сізде Pro бар. Бұл код әлі пайдаланылмаған, сондықтан оны басқаға бере аласыз.",
+    "practiceGrammarName": "Грамматика атауы",
+    "practiceCorrectionReview": "Түзетуді қарап шығу",
+    "practiceGrammarTypeNothingNow": "Қазір бұл жолмен жаттығатын ештеңе жоқ. Сөйлесуді жалғастырыңыз немесе ертең қайталап көріңіз.",
+    "grammarPractice": "Грамматикалық жаттығу",
+    "vocabPractice": "Сөздік жаттығу",
+    "courseInviteEmailHint": "Курсыңыз сізді табуы үшін {email} пайдаланыңыз.",
+    "courseInviteOtherEmailMessage": "Сіз әлі де курсқа қосыласыз."
 }

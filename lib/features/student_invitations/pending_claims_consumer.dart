@@ -8,7 +8,6 @@ import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/student_invitations/pending_claims_flow.dart';
 import 'package:fluffychat/features/student_invitations/student_invitation_api.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/spaces/space_gone_gate.dart';
 import 'package:fluffychat/routes/settings/protected_courses/protected_course_name.dart';
@@ -57,8 +56,7 @@ PendingClaimsFlow pendingClaimsFlowFor(BuildContext context, Client client) {
         ),
       );
     },
-    // Ids and bodies stay out: the error carries status + errcode.
-    onError: _logError,
+    onError: logInvitationError,
     askConsent: (roomId) => _askConsent(context, roomId),
     leaveCourse: (roomId) => _leaveCourse(context, client, roomId),
   );
@@ -112,12 +110,6 @@ Future<void> _leaveCourse(
     router.go(WorkspaceNav.clearAll());
   }
 }
-
-void _logError(Object e, StackTrace s) => ErrorHandler.logError(
-  e: e,
-  s: s,
-  data: const {'feature': 'student_invitations'},
-);
 
 /// Headless shell resident (like DmInviteFerryConsumer) for the student side
 /// after sign-in: opens a stored seat invitation and shows what happened.
@@ -183,7 +175,7 @@ class _PendingClaimsConsumerState extends State<PendingClaimsConsumer> {
     try {
       await pendingClaimsFlowFor(context, client).consumeInvitation();
     } catch (e, s) {
-      _logError(e, s);
+      logInvitationError(e, s);
     } finally {
       _running = false;
     }

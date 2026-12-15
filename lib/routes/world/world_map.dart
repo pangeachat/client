@@ -844,9 +844,9 @@ class WorldMapController extends State<WorldMap>
             (mapContext is CoursePreviewMapContext
                 ? mapContext.listRules
                 : CourseListRules.none);
-        _ensureScopedCourseOutline(mapContext, rules);
+        _ensureScopedCourseOutline(mapContext, rules, courseRoom?.id);
         try {
-          await _pinsManager.loadCourseScopedPins(
+          final loaded = await _pinsManager.loadCourseScopedPins(
             mapContext.coursePlanId,
             rules: rules,
             // Joined-member reads may include the quest owner's private
@@ -855,7 +855,7 @@ class WorldMapController extends State<WorldMap>
             courseRoomId: courseRoom?.id,
           );
 
-          if (!mounted) return;
+          if (!mounted || !loaded) return;
           // Same as the world load: a fresh set decides whether the chosen
           // level has content, so re-resolve before the pins render.
           setState(_resolveCefrFallback);
@@ -889,8 +889,13 @@ class WorldMapController extends State<WorldMap>
   Future<void> _ensureScopedCourseOutline(
     CourseMapContext scope,
     CourseListRules rules,
+    String? courseRoomId,
   ) async {
-    await _pinsManager.ensureScopedCourseOutline(scope, rules: rules);
+    await _pinsManager.ensureScopedCourseOutline(
+      scope,
+      rules: rules,
+      courseRoomId: courseRoomId,
+    );
     if (mounted) setState(() {});
   }
 

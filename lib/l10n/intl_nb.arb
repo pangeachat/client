@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-13 10:51:22.255840",
+    "@@last_modified": "2026-12-15 13:36:02.927278",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10071,5 +10071,12 @@
     "claimFreeProOnWeb": "Få på nett",
     "freeProClaimed": "Du har Pro til {date}.",
     "alreadyHaveProUntil": "Du har allerede Pro til {date}. Denne koden er fortsatt ubrukt, så du kan gi den videre.",
-    "alreadyHavePro": "Du har allerede Pro. Denne koden er fortsatt ubrukt, så du kan gi den videre."
+    "alreadyHavePro": "Du har allerede Pro. Denne koden er fortsatt ubrukt, så du kan gi den videre.",
+    "practiceGrammarName": "Grammatikknavn",
+    "practiceCorrectionReview": "Gjennomgang av rettelser",
+    "practiceGrammarTypeNothingNow": "Ingenting å øve på akkurat nå. Fortsett å chatte, eller prøv igjen i morgen.",
+    "grammarPractice": "Grammatikkøvelse",
+    "vocabPractice": "Ordforrådsøvelse",
+    "courseInviteEmailHint": "Bruk {email} slik at kurset finner deg.",
+    "courseInviteOtherEmailMessage": "Du blir fortsatt med på kurset."
 }

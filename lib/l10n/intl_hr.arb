@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-13 10:51:16.837322",
+    "@@last_modified": "2026-12-15 13:35:58.699148",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10447,5 +10447,12 @@
     "claimFreeProOnWeb": "Zatražite na webu",
     "freeProClaimed": "Imate Pro do {date}.",
     "alreadyHaveProUntil": "Već imate Pro do {date}. Ovaj kôd je još neiskorišten, tako da ga možete proslijediti.",
-    "alreadyHavePro": "Već imate Pro. Ovaj kôd je još neiskorišten, tako da ga možete proslijediti."
+    "alreadyHavePro": "Već imate Pro. Ovaj kôd je još neiskorišten, tako da ga možete proslijediti.",
+    "practiceGrammarName": "Naziv gramatike",
+    "practiceCorrectionReview": "Pregled ispravaka",
+    "practiceGrammarTypeNothingNow": "Trenutno nema ničega za vježbanje na ovaj način. Nastavite razgovarati ili pokušajte ponovno sutra.",
+    "grammarPractice": "Vježbanje gramatike",
+    "vocabPractice": "Vježbanje rječnika",
+    "courseInviteEmailHint": "Koristite {email} kako bi vas tečaj pronašao.",
+    "courseInviteOtherEmailMessage": "I dalje ćete se pridružiti tečaju."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-13 10:51:12.226379",
+    "@@last_modified": "2026-12-15 13:36:00.845668",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10317,5 +10317,12 @@
     "claimFreeProOnWeb": "احصل عليه من الويب",
     "freeProClaimed": "لديك Pro حتى {date}.",
     "alreadyHaveProUntil": "لديك Pro بالفعل حتى {date}. هذا الرمز لم يُستخدم بعد، لذا يمكنك تمريره.",
-    "alreadyHavePro": "لديك Pro بالفعل. هذا الرمز لم يُستخدم بعد، لذا يمكنك تمريره."
+    "alreadyHavePro": "لديك Pro بالفعل. هذا الرمز لم يُستخدم بعد، لذا يمكنك تمريره.",
+    "practiceGrammarName": "اسم القاعدة النحوية",
+    "practiceCorrectionReview": "مراجعة التصحيح",
+    "practiceGrammarTypeNothingNow": "لا يوجد شيء للتدرب عليه بهذه الطريقة الآن. استمر في الدردشة، أو حاول مرة أخرى غدًا.",
+    "grammarPractice": "تدريب القواعد",
+    "vocabPractice": "تدريب المفردات",
+    "courseInviteEmailHint": "استخدم {email} حتى تتمكن الدورة التدريبية من العثور عليك.",
+    "courseInviteOtherEmailMessage": "ستظل تنضم إلى الدورة التدريبية."
 }

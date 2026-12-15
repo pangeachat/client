@@ -11,6 +11,7 @@ import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_even
 import 'package:fluffychat/routes/chat/events/models/language_detection_model.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/events/models/tokens_event_content_model.dart';
+import 'package:fluffychat/routes/chat/events/tokens/highlight_style.dart';
 import 'package:fluffychat/routes/chat/events/tokens/underline_text_widget.dart';
 import 'package:fluffychat/routes/chat/html_message.dart';
 import 'package:fluffychat/routes/chat/html_message_parse_cache.dart';
@@ -113,6 +114,7 @@ void main() {
     String? html,
     double? width = _width,
     double fontSize = 16,
+    Set<String>? vocabLemmas,
   }) async {
     final body = bodyOf(parts);
     final event = PangeaMessageEvent(
@@ -160,6 +162,7 @@ void main() {
                   event: event.event,
                   pangeaMessageEvent: event,
                   controller: FakeMessageToolbarHost(room),
+                  vocabLemmas: vocabLemmas,
                 ),
               ),
             ),
@@ -536,5 +539,88 @@ void main() {
       boxes[0].left,
       closeTo(tester.getRect(find.byType(HtmlMessage)).left, 1),
     );
+  });
+
+  group('target-vocab highlight (#10094)', () {
+    // "and a window, and a sofa": the conjunction is a token of its own,
+    // written joined to the noun.
+    const arabicAnd = [
+      ('غرفة', 'NOUN'),
+      (' ', null),
+      ('و', 'CCONJ'),
+      ('نافذة', 'NOUN'),
+      (' ', null),
+      ('و', 'CCONJ'),
+      ('أريكة', 'NOUN'),
+      ('.', 'PUNCT'),
+    ];
+    const spanish = [
+      ('Hoy', 'ADV'),
+      (' ', null),
+      ('hace', 'VERB'),
+      (' ', null),
+      ('sol', 'NOUN'),
+      (',', 'PUNCT'),
+      (' ', null),
+      ('amigo', 'NOUN'),
+      ('.', 'PUNCT'),
+    ];
+
+    testWidgets('a highlighted noun stays joined to the "و" before it', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        arabicAnd,
+        'ar',
+        withTokens: true,
+        vocabLemmas: {'نافذة', 'أريكة'},
+      );
+      expect(find.byType(HighlightBox), findsNWidgets(2));
+      final boxes = tokenRects(tester);
+      // غرفة | و نافذة | و أريكة .
+      expect(boxes[2].right, closeTo(boxes[1].left, 0.01));
+      expect(boxes[4].right, closeTo(boxes[3].left, 0.01));
+      expect(boxes[5].right, closeTo(boxes[4].left, 0.01));
+    });
+
+    for (final (name, parts, langCode, vocab) in [
+      ('Arabic', arabicAnd, 'ar', {'نافذة', 'أريكة'}),
+      ('Spanish', spanish, 'es', {'hace sol', 'amigo'}),
+    ]) {
+      testWidgets('$name words keep their places when highlighted', (
+        tester,
+      ) async {
+        // The bot's plain text, before its tokens arrive.
+        await pump(tester, parts, langCode, withTokens: false, width: null);
+        final plain = tester.getSize(find.byType(HtmlMessage));
+
+        await pump(tester, parts, langCode, withTokens: true, width: null);
+        expect(find.byType(HighlightBox), findsNothing);
+        final size = tester.getSize(find.byType(HtmlMessage));
+        expect(size.height, closeTo(plain.height, 1));
+        // A wrapped right-to-left message is as wide as its longest line once
+        // it has tokens, highlighted or not; its plain text fills the bubble.
+        if (langCode == 'es') expect(size.width, closeTo(plain.width, 1));
+        final boxes = tokenRects(tester);
+        expect(
+          boxes.map((b) => b.top).toSet().length,
+          greaterThan(1),
+          reason: 'the message must wrap',
+        );
+
+        await pump(
+          tester,
+          parts,
+          langCode,
+          withTokens: true,
+          width: null,
+          vocabLemmas: vocab,
+        );
+        expect(find.byType(HighlightBox), findsWidgets);
+        expect(tester.getSize(find.byType(HtmlMessage)), size);
+        expect(tokenRects(tester), boxes);
+      });
+    }
   });
 }

@@ -420,9 +420,14 @@ extension QuestsClientExtension on Client {
     )) {
       final questId = room.coursePlan?.uuid;
       if (questId == null) continue;
+      // Read as the course page reads it, so the two share one read and a
+      // Can-Do the teacher added is found.
+      final rules = room.courseListRules;
       final outline = (await QuestRepo.outline(
         questId,
         courseRoomId: room.id,
+        courseLoIds: rules.missions?.allLoIds ?? const {},
+        copyRevision: rules.revision,
       )).result;
       // silent-ok: a course whose outline fails is reported where it loads
       // (reportCourseOutlineFailure); the next joined course may carry it.

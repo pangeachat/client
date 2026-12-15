@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-13 10:51:27.199905",
+    "@@last_modified": "2026-12-15 13:36:04.728998",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -10953,5 +10953,12 @@
     "claimFreeProOnWeb": "Získať na webe",
     "freeProClaimed": "Máte Pro do {date}.",
     "alreadyHaveProUntil": "Už máte Pro do {date}. Tento kód je stále nepoužitý, takže ho môžete posunúť ďalej.",
-    "alreadyHavePro": "Už máte Pro. Tento kód je stále nepoužitý, takže ho môžete posunúť ďalej."
+    "alreadyHavePro": "Už máte Pro. Tento kód je stále nepoužitý, takže ho môžete posunúť ďalej.",
+    "practiceGrammarName": "Názov gramatiky",
+    "practiceCorrectionReview": "Kontrola opráv",
+    "practiceGrammarTypeNothingNow": "Momentálne tu nie je nič na precvičovanie. Pokračujte v chatovaní alebo to skúste zajtra.",
+    "grammarPractice": "Gramatické cvičenia",
+    "vocabPractice": "Slovíčkové cvičenia",
+    "courseInviteEmailHint": "Použite {email}, aby vás váš kurz našiel.",
+    "courseInviteOtherEmailMessage": "Stále sa pripojíte ku kurzu."
 }

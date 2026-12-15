@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 
 import 'package:fluffychat/features/tutorials/tutorial_enum.dart';
 import 'package:fluffychat/features/tutorials/tutorial_model.dart';
-import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 /// The catalog of sequences a host can request. Which of a sequence's tutorials
@@ -50,11 +49,11 @@ class TutorialSequences {
   static TutorialSequence get playLevelsSequence => [TutorialEnum.playLevels];
 }
 
-/// Sequence-level presentation: the display title under the card's progress
-/// bar, beside the sequence-wide Skip control every card carries. Attached
-/// to the sequence rather than the tutorial because both describe the *run*
-/// the learner is walking — two sequences share [TutorialEnum.welcome], and a
-/// run's identity survives the seen-filter dropping tutorials out of it.
+/// Sequence-level identity: what the sequence-wide Skip control every card
+/// carries ends. Attached to the sequence rather than the tutorial because it
+/// describes the *run* the learner is walking — two sequences share
+/// [TutorialEnum.welcome], and a run's identity survives the seen-filter
+/// dropping tutorials out of it.
 enum TutorialSequenceKind {
   worldOrientation,
   courseOrientation,
@@ -63,19 +62,6 @@ enum TutorialSequenceKind {
   openSessions,
   activityRoles,
   playLevels;
-
-  String title(L10n l10n) => switch (this) {
-    TutorialSequenceKind.worldOrientation =>
-      l10n.tutorialSequenceTitleWorldOrientation,
-    TutorialSequenceKind.courseOrientation =>
-      l10n.tutorialSequenceTitleCourseOrientation,
-    TutorialSequenceKind.appTour => l10n.tutorialSequenceTitleAppTour,
-    TutorialSequenceKind.chat => l10n.tutorialSequenceTitleChat,
-    TutorialSequenceKind.openSessions => l10n.tutorialSequenceTitleOpenSessions,
-    TutorialSequenceKind.activityRoles =>
-      l10n.tutorialSequenceTitleActivityRoles,
-    TutorialSequenceKind.playLevels => l10n.tutorialSequenceTitlePlayLevels,
-  };
 
   TutorialSequence get sequence => switch (this) {
     TutorialSequenceKind.worldOrientation =>
@@ -94,7 +80,7 @@ enum TutorialSequenceKind {
   /// controller holds the requested tutorial list, not a kind, so identity is
   /// recovered rather than threaded through. Matched against the *requested*
   /// (unfiltered) sequence: the seen-filter runs after the request. An ad-hoc
-  /// sequence (a test's) matches nothing — no title, no skip.
+  /// sequence (a test's) matches nothing — no skip.
   static TutorialSequenceKind? of(TutorialSequence? sequence) {
     if (sequence == null) return null;
     for (final kind in values) {

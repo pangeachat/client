@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-13 10:51:16.660941",
+    "@@last_modified": "2026-12-15 13:35:58.249995",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2640,5 +2640,12 @@
     "claimFreeProOnWeb": "Kiʻi ma ka pūnaewele",
     "freeProClaimed": "Loaʻa iā ʻoe ka Pro a hiki i ka lā {date}.",
     "alreadyHaveProUntil": "Loaʻa iā ʻoe ka Pro a hiki i ka lā {date}. ʻAʻole i hoʻohana ʻia kēia code, no laila hiki iā ʻoe ke hāʻawi aku.",
-    "alreadyHavePro": "Loaʻa iā ʻoe ka Pro. ʻAʻole i hoʻohana ʻia kēia code, no laila hiki iā ʻoe ke hāʻawi aku."
+    "alreadyHavePro": "Loaʻa iā ʻoe ka Pro. ʻAʻole i hoʻohana ʻia kēia code, no laila hiki iā ʻoe ke hāʻawi aku.",
+    "practiceGrammarName": "Inoa haʻiʻōlelo",
+    "practiceCorrectionReview": "Nānā hoʻoponopono",
+    "practiceGrammarTypeNothingNow": "ʻAʻohe mea e hoʻomaʻamaʻa ma kēia ʻano i kēia manawa. E hoʻomau i ke kamaʻilio ʻana, a i ʻole e hoʻāʻo hou i ka lā ʻapōpō.",
+    "grammarPractice": "Hoʻomaʻamaʻa grammar",
+    "vocabPractice": "Hoʻomaʻamaʻa huaʻōlelo",
+    "courseInviteEmailHint": "E hoʻohana iā {email} i loaʻa ai ʻoe i kāu papa.",
+    "courseInviteOtherEmailMessage": "E komo nō ʻoe i ka papa."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-13 10:51:28.609457",
+    "@@last_modified": "2026-12-15 13:36:06.994449",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2640,5 +2640,12 @@
     "claimFreeProOnWeb": "Funa kwiwebhu",
     "freeProClaimed": "UnePro de kube ngu-{date}.",
     "alreadyHaveProUntil": "Sele unePro de kube ngu-{date}. Le khowudi ayikasetyenziswa, ngoko ungayidlulisela.",
-    "alreadyHavePro": "Sele unePro. Le khowudi ayikasetyenziswa, ngoko ungayidlulisela."
+    "alreadyHavePro": "Sele unePro. Le khowudi ayikasetyenziswa, ngoko ungayidlulisela.",
+    "practiceGrammarName": "Igama legrama",
+    "practiceCorrectionReview": "Uhlaziyo loLungiso",
+    "practiceGrammarTypeNothingNow": "Akukho nto yakuziqhelanisa ngale ndlela okwangoku. Qhubeka uncokola, okanye zama kwakhona ngomso.",
+    "grammarPractice": "Uqheliso lwegrama",
+    "vocabPractice": "Uqheliso lwesigama",
+    "courseInviteEmailHint": "Sebenzisa {email} ukuze ikhosi yakho ikufumane.",
+    "courseInviteOtherEmailMessage": "Usazokujoyina ikhosi."
 }

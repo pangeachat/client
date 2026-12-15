@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-13 10:51:20.475862",
+    "@@last_modified": "2026-12-15 13:36:02.480675",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2640,5 +2640,12 @@
     "claimFreeProOnWeb": "Земи на веб",
     "freeProClaimed": "Имате Про до {date}.",
     "alreadyHaveProUntil": "Веќе имате Про до {date}. Овој код е сè уште неискористен, па можете да го предадете.",
-    "alreadyHavePro": "Веќе имате Про. Овој код е сè уште неискористен, па можете да го предадете."
+    "alreadyHavePro": "Веќе имате Про. Овој код е сè уште неискористен, па можете да го предадете.",
+    "practiceGrammarName": "Име на граматика",
+    "practiceCorrectionReview": "Преглед на корекции",
+    "practiceGrammarTypeNothingNow": "Моментално нема ништо за вежбање на овој начин. Продолжете да разговарате или обидете се повторно утре.",
+    "grammarPractice": "Вежбање граматика",
+    "vocabPractice": "Вежбање речник",
+    "courseInviteEmailHint": "Користете {email} за да може курсот да ве најде.",
+    "courseInviteOtherEmailMessage": "Сепак ќе се приклучите на курсот."
 }

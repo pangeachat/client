@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-13 10:51:17.812110",
+    "@@last_modified": "2026-12-15 13:35:59.069894",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2640,5 +2640,12 @@
     "claimFreeProOnWeb": "Ստանալ վեբում",
     "freeProClaimed": "Դուք ունեք Pro մինչև {date}:",
     "alreadyHaveProUntil": "Դուք արդեն ունեք Pro մինչև {date}: Այս կոդը դեռ չի օգտագործվել, այնպես որ կարող եք այն փոխանցել:",
-    "alreadyHavePro": "Դուք արդեն ունեք Pro: Այս կոդը դեռ չի օգտագործվել, այնպես որ կարող եք այն փոխանցել:"
+    "alreadyHavePro": "Դուք արդեն ունեք Pro: Այս կոդը դեռ չի օգտագործվել, այնպես որ կարող եք այն փոխանցել:",
+    "practiceGrammarName": "Քերականության անվանում",
+    "practiceCorrectionReview": "Ուղղման վերանայում",
+    "practiceGrammarTypeNothingNow": "Այս պահին այս կերպ պարապելու ոչինչ չկա։ Շարունակեք զրուցել կամ նորից փորձեք վաղը։",
+    "grammarPractice": "Քերականության պրակտիկա",
+    "vocabPractice": "Բառապաշարի պրակտիկա",
+    "courseInviteEmailHint": "Օգտագործեք {email}, որպեսզի ձեր դասընթացը գտնի ձեզ։",
+    "courseInviteOtherEmailMessage": "Դուք, միևնույն է, կմիանաք դասընթացին։"
 }

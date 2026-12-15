@@ -1765,7 +1765,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-13 10:51:25.617008",
+    "@@last_modified": "2026-12-15 13:36:04.603678",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10953,5 +10953,12 @@
     "claimFreeProOnWeb": "Uveljavite na spletu",
     "freeProClaimed": "Imate Pro do {date}.",
     "alreadyHaveProUntil": "Pro že imate do {date}. Ta koda je še neuporabljena, zato jo lahko posredujete naprej.",
-    "alreadyHavePro": "Pro že imate. Ta koda je še neuporabljena, zato jo lahko posredujete naprej."
+    "alreadyHavePro": "Pro že imate. Ta koda je še neuporabljena, zato jo lahko posredujete naprej.",
+    "practiceGrammarName": "Ime slovnice",
+    "practiceCorrectionReview": "Pregled popravkov",
+    "practiceGrammarTypeNothingNow": "Trenutno ni ničesar za vadbo na ta način. Nadaljujte s klepetom ali poskusite znova jutri.",
+    "grammarPractice": "Vadba slovnice",
+    "vocabPractice": "Vadba besedišča",
+    "courseInviteEmailHint": "Uporabite {email}, da vas bo tečaj našel.",
+    "courseInviteOtherEmailMessage": "Še vedno se boste pridružili tečaju."
 }

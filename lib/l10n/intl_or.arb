@@ -1,6 +1,6 @@
 {
     "@@locale": "or",
-    "@@last_modified": "2026-12-13 10:51:23.740514",
+    "@@last_modified": "2026-12-15 13:36:03.947385",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ପାସୱାର୍ଡ ପୁନରାବୃତ୍ତି କରନ୍ତୁ",
     "notAnImage": "ଏକ ଛବି ଫାଇଲ୍ ନୁହେଁ।",
@@ -2640,5 +2640,12 @@
     "claimFreeProOnWeb": "ୱେବରେ ଦାବି କରନ୍ତୁ",
     "freeProClaimed": "ଆପଣଙ୍କର {date} ପର୍ଯ୍ୟନ୍ତ ପ୍ରୋ ଅଛି।",
     "alreadyHaveProUntil": "ଆପଣଙ୍କର {date} ପର୍ଯ୍ୟନ୍ତ ପ୍ରୋ ଅଛି। ଏହି କୋଡ୍ ଏପର୍ଯ୍ୟନ୍ତ ବ୍ୟବହୃତ ହୋଇନାହିଁ, ତେଣୁ ଆପଣ ଏହାକୁ ଅନ୍ୟକୁ ଦେଇପାରିବେ।",
-    "alreadyHavePro": "ଆପଣଙ୍କର ପ୍ରୋ ଅଛି। ଏହି କୋଡ୍ ଏପର୍ଯ୍ୟନ୍ତ ବ୍ୟବହୃତ ହୋଇନାହିଁ, ତେଣୁ ଆପଣ ଏହାକୁ ଅନ୍ୟକୁ ଦେଇପାରିବେ।"
+    "alreadyHavePro": "ଆପଣଙ୍କର ପ୍ରୋ ଅଛି। ଏହି କୋଡ୍ ଏପର୍ଯ୍ୟନ୍ତ ବ୍ୟବହୃତ ହୋଇନାହିଁ, ତେଣୁ ଆପଣ ଏହାକୁ ଅନ୍ୟକୁ ଦେଇପାରିବେ।",
+    "practiceGrammarName": "ବ୍ୟାକରଣ ନାମ",
+    "practiceCorrectionReview": "ସଂଶୋଧନ ସମୀକ୍ଷା",
+    "practiceGrammarTypeNothingNow": "ବର୍ତ୍ତମାନ ଏହି ଉପାୟରେ ଅଭ୍ୟାସ କରିବାକୁ କିଛି ନାହିଁ। ଚାଟ୍ କରିବା ଜାରି ରଖନ୍ତୁ, କିମ୍ବା ଆସନ୍ତାକାଲି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+    "grammarPractice": "ବ୍ୟାକରଣ ଅଭ୍ୟାସ",
+    "vocabPractice": "ଶବ୍ଦକୋଷ ଅଭ୍ୟାସ",
+    "courseInviteEmailHint": "ଆପଣଙ୍କ କୋର୍ସ ଆପଣଙ୍କୁ ଖୋଜିବା ପାଇଁ {email} ବ୍ୟବହାର କରନ୍ତୁ।",
+    "courseInviteOtherEmailMessage": "ଆପଣ ତଥାପି କୋର୍ସରେ ଯୋଗଦେବେ।"
 }

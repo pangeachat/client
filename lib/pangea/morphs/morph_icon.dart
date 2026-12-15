@@ -11,7 +11,16 @@ class MorphIcon extends StatelessWidget {
   final String? tag;
   final Size? size;
 
-  const MorphIcon({super.key, required this.feature, this.tag, this.size});
+  /// Show the built-in icon while the image loads, in place of a spinner.
+  final bool fallbackWhileLoading;
+
+  const MorphIcon({
+    super.key,
+    required this.feature,
+    this.tag,
+    this.size,
+    this.fallbackWhileLoading = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -27,6 +36,7 @@ class MorphIcon extends StatelessWidget {
           ? {"white": theme.cardColor.hexValue.toString(), "black": "white"}
           : {},
       errorIcon: fallbackIcon,
+      loadingPlaceholder: fallbackWhileLoading ? fallbackIcon : null,
       width: size?.width,
       height: size?.height,
     );

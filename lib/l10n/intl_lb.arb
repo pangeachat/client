@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-13 10:51:23.339688",
+    "@@last_modified": "2026-12-15 13:36:01.863527",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2640,5 +2640,12 @@
     "claimFreeProOnWeb": "Um Web ufroen",
     "freeProClaimed": "Dir hutt Pro bis de(n) {date}.",
     "alreadyHaveProUntil": "Dir hutt scho Pro bis de(n) {date}. Dëse Code ass nach net benotzt, Dir kënnt en also weiderginn.",
-    "alreadyHavePro": "Dir hutt scho Pro. Dëse Code ass nach net benotzt, Dir kënnt en also weiderginn."
+    "alreadyHavePro": "Dir hutt scho Pro. Dëse Code ass nach net benotzt, Dir kënnt en also weiderginn.",
+    "practiceGrammarName": "Grammatik Numm",
+    "practiceCorrectionReview": "Korrektur Iwwerpréiwung",
+    "practiceGrammarTypeNothingNow": "De Moment gëtt et näischt esou ze üben. Schwätz weider, oder probéier muer nach eng Kéier.",
+    "grammarPractice": "Grammatikübung",
+    "vocabPractice": "Vokabulärübung",
+    "courseInviteEmailHint": "Benotzt {email} fir datt Äre Cours Iech fënnt.",
+    "courseInviteOtherEmailMessage": "Dir gitt trotzdem an de Cours."
 }

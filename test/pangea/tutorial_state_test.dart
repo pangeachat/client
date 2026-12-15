@@ -13,6 +13,7 @@ import 'package:fluffychat/features/tutorials/tutorial_seen_backfill.dart';
 import 'package:fluffychat/features/tutorials/tutorial_sequences.dart';
 import 'package:fluffychat/features/tutorials/tutorial_state_transition_events.dart';
 import 'package:fluffychat/features/tutorials/tutorial_step_model.dart';
+import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dart';
@@ -754,7 +755,7 @@ void main() {
   });
 
   // ===========================================================================
-  // Sequence identity: the card's title and Skip control come from the kind
+  // Sequence identity: the card's Skip control comes from the kind
   // ===========================================================================
   group('TutorialSequenceKind', () {
     test('matches every catalog sequence by content', () {
@@ -771,7 +772,7 @@ void main() {
       );
     });
 
-    test('an ad-hoc sequence matches nothing — no title, no skip', () {
+    test('an ad-hoc sequence matches nothing — no skip', () {
       expect(TutorialSequenceKind.of(_single), isNull);
       expect(TutorialSequenceKind.of(null), isNull);
     });
@@ -1053,6 +1054,27 @@ void main() {
       expect(greeting.isBubble, isTrue);
     });
 
+    test('the greeting shows Next whether or not its word can be tapped, since '
+        'tapping it only opens the word', () async {
+      final l10n = await lookupL10n(const Locale('en'));
+      for (final greeting in [
+        TutorialGreeting('Bienvenido', token: token(), langCode: 'es'),
+        const TutorialGreeting('Welcome!'),
+      ]) {
+        expect(
+          TutorialOverlayWidget.showsNext(
+            data: TutorialModel.welcome(greeting).dataAt(0),
+            style: TutorialEnum.welcome.stepTemplates.single.resolve(
+              l10n,
+              const [],
+            ),
+          ),
+          isTrue,
+          reason: greeting.word,
+        );
+      }
+    });
+
     test('a greeting with no token is not a bubble — the fallback paths leave '
         'the word in a language the learner already speaks', () {
       expect(const TutorialGreeting('Welcome').isBubble, isFalse);
@@ -1156,10 +1178,30 @@ void main() {
     });
   });
 
+  // Which cards light something to tap, and so show no Next (#10106). Open
+  // sessions and the role picker are absent because their host arms them.
+  test('the cards that light something to tap', () {
+    expect(
+      {
+        for (final tutorial in TutorialEnum.values)
+          tutorial: [
+            for (var i = 0; i < tutorial.stepCount; i++)
+              if (tutorial.stepTemplates[i].lightsTapTarget) i,
+          ],
+      }..removeWhere((_, steps) => steps.isEmpty),
+      {
+        TutorialEnum.worldMap: [1],
+        TutorialEnum.appTour: [1, 2, 3, 4, 5],
+        TutorialEnum.readingAssistance: [0],
+        TutorialEnum.selectModeButtons: [0, 1, 2, 3],
+      },
+    );
+  });
+
   // Which cards carry the sequence-wide Skip control. The interesting case is
   // the one-step run: skipping there is the same act as finishing, which a tap
-  // anywhere already performs. See tutorials.instructions.md, "No Skip on a
-  // single-card run".
+  // anywhere already performs. See tutorials.instructions.md, "Skip ends the
+  // whole walkthrough".
   group('TutorialOverlayWidget.showsSkip', () {
     const plain = TutorialStepStyle(tooltip: 'x', tooltipSize: Size(1, 1));
     const branch = TutorialStepStyle(

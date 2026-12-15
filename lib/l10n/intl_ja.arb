@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-13 10:51:17.960113",
+    "@@last_modified": "2026-12-15 13:36:00.689986",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10777,5 +10777,12 @@
     "claimFreeProOnWeb": "ウェブで利用する",
     "freeProClaimed": "{date}までProをご利用いただけます。",
     "alreadyHaveProUntil": "{date}までProをご利用中です。このコードはまだ未使用なので、他の方に譲ることができます。",
-    "alreadyHavePro": "Proをご利用中です。このコードはまだ未使用なので、他の方に譲ることができます。"
+    "alreadyHavePro": "Proをご利用中です。このコードはまだ未使用なので、他の方に譲ることができます。",
+    "practiceGrammarName": "文法名",
+    "practiceCorrectionReview": "添削レビュー",
+    "practiceGrammarTypeNothingNow": "現在、この方法で練習できるものはありません。チャットを続けるか、明日もう一度お試しください。",
+    "grammarPractice": "文法練習",
+    "vocabPractice": "語彙練習",
+    "courseInviteEmailHint": "コースであなたを見つけられるように、{email}を使用してください。",
+    "courseInviteOtherEmailMessage": "それでもコースに参加できます。"
 }

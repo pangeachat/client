@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-13 10:51:20.627987",
+    "@@last_modified": "2026-12-15 13:36:02.318903",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2640,5 +2640,12 @@
     "claimFreeProOnWeb": "Angataho amin'ny tranonkala",
     "freeProClaimed": "Manana Pro ianao hatramin'ny {date}.",
     "alreadyHaveProUntil": "Efa manana Pro ianao hatramin'ny {date}. Mbola tsy nampiasaina ity kaody ity, ka azonao omena olon-kafa.",
-    "alreadyHavePro": "Efa manana Pro ianao. Mbola tsy nampiasaina ity kaody ity, ka azonao omena olon-kafa."
+    "alreadyHavePro": "Efa manana Pro ianao. Mbola tsy nampiasaina ity kaody ity, ka azonao omena olon-kafa.",
+    "practiceGrammarName": "Anaran'ny fitsipiky ny fitsipiteny",
+    "practiceCorrectionReview": "Famerenana fanitsiana",
+    "practiceGrammarTypeNothingNow": "Tsy misy azo ampiharina amin'izao fotoana izao. Tohizo ny resaka, na andramo indray rahampitso.",
+    "grammarPractice": "Fanazaran-tena amin'ny fitsipiky ny fiteny",
+    "vocabPractice": "Fanazaran-tena amin'ny voambolana",
+    "courseInviteEmailHint": "Ampiasao ny {email} mba hahitan'ny taranja anao.",
+    "courseInviteOtherEmailMessage": "Mbola hiditra amin'ny taranja ihany ianao."
 }

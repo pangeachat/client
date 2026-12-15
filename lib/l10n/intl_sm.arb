@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-13 10:51:25.751170",
+    "@@last_modified": "2026-12-15 13:36:05.071476",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2640,5 +2640,12 @@
     "claimFreeProOnWeb": "Maua i luga o le upega tafaʻilagi",
     "freeProClaimed": "Ua ia te oe le Pro seʻia oʻo i le {date}.",
     "alreadyHaveProUntil": "Ua uma ona ia te oe le Pro seʻia oʻo i le {date}. O lenei code e leʻi faʻaaogaina, o lea e mafai ona e tuʻuina atu i se isi.",
-    "alreadyHavePro": "Ua uma ona ia te oe le Pro. O lenei code e leʻi faʻaaogaina, o lea e mafai ona e tuʻuina atu i se isi."
+    "alreadyHavePro": "Ua uma ona ia te oe le Pro. O lenei code e leʻi faʻaaogaina, o lea e mafai ona e tuʻuina atu i se isi.",
+    "practiceGrammarName": "Igoa o le kalama",
+    "practiceCorrectionReview": "Iloiloga o le faasaʻoga",
+    "practiceGrammarTypeNothingNow": "Leai se mea e faataʻitaʻi ai i le taimi nei. Ia faʻaauau le talatalanoa, pe toe taumafai taeao.",
+    "grammarPractice": "Faʻataʻitaʻiga o le kalama",
+    "vocabPractice": "Faʻataʻitaʻiga o upu",
+    "courseInviteEmailHint": "Fa'aaoga le {email} ina ia maua oe e lau kosi.",
+    "courseInviteOtherEmailMessage": "O le a e auai lava i le kosi."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-13 10:51:28.574406",
+    "@@last_modified": "2026-12-15 13:36:06.663323",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7365,5 +7365,12 @@
     "claimFreeProOnWeb": "Nhận trên web",
     "freeProClaimed": "Bạn có Pro đến {date}.",
     "alreadyHaveProUntil": "Bạn đã có Pro đến {date}. Mã này vẫn chưa được sử dụng, vì vậy bạn có thể chuyển nó cho người khác.",
-    "alreadyHavePro": "Bạn đã có Pro. Mã này vẫn chưa được sử dụng, vì vậy bạn có thể chuyển nó cho người khác."
+    "alreadyHavePro": "Bạn đã có Pro. Mã này vẫn chưa được sử dụng, vì vậy bạn có thể chuyển nó cho người khác.",
+    "practiceGrammarName": "Tên ngữ pháp",
+    "practiceCorrectionReview": "Ôn tập sửa lỗi",
+    "practiceGrammarTypeNothingNow": "Hiện tại không có gì để luyện tập theo cách này. Hãy tiếp tục trò chuyện hoặc thử lại vào ngày mai.",
+    "grammarPractice": "Luyện ngữ pháp",
+    "vocabPractice": "Luyện từ vựng",
+    "courseInviteEmailHint": "Sử dụng {email} để khóa học tìm thấy bạn.",
+    "courseInviteOtherEmailMessage": "Bạn vẫn sẽ tham gia khóa học."
 }

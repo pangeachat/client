@@ -3497,7 +3497,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-13 10:51:12.541779",
+    "@@last_modified": "2026-12-15 13:35:57.086220",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10028,5 +10028,12 @@
     "claimFreeProOnWeb": "Атрымаць у інтэрнэце",
     "freeProClaimed": "У вас ёсць Pro да {date}.",
     "alreadyHaveProUntil": "У вас ужо ёсць Pro да {date}. Гэты код яшчэ не выкарыстаны, таму вы можаце перадаць яго.",
-    "alreadyHavePro": "У вас ужо ёсць Pro. Гэты код яшчэ не выкарыстаны, таму вы можаце перадаць яго."
+    "alreadyHavePro": "У вас ужо ёсць Pro. Гэты код яшчэ не выкарыстаны, таму вы можаце перадаць яго.",
+    "practiceGrammarName": "Назва граматыкі",
+    "practiceCorrectionReview": "Агляд выпраўленняў",
+    "practiceGrammarTypeNothingNow": "Зараз няма чаго практыкаваць такім чынам. Працягвайце размаўляць або паспрабуйце яшчэ раз заўтра.",
+    "grammarPractice": "Практыкаванне граматыкі",
+    "vocabPractice": "Практыкаванне лексікі",
+    "courseInviteEmailHint": "Выкарыстоўвайце {email}, каб ваш курс вас знайшоў.",
+    "courseInviteOtherEmailMessage": "Вы ўсё роўна далучыцеся да курсу."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-13 10:51:13.627855",
+    "@@last_modified": "2026-12-15 13:36:38.739920",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10001,5 +10001,12 @@
     "claimFreeProOnWeb": "Im Web einlösen",
     "freeProClaimed": "Du hast Pro bis zum {date}.",
     "alreadyHaveProUntil": "Du hast bereits Pro bis zum {date}. Dieser Code ist noch unbenutzt, du kannst ihn also weitergeben.",
-    "alreadyHavePro": "Du hast bereits Pro. Dieser Code ist noch unbenutzt, du kannst ihn also weitergeben."
+    "alreadyHavePro": "Du hast bereits Pro. Dieser Code ist noch unbenutzt, du kannst ihn also weitergeben.",
+    "practiceGrammarName": "Grammatikname",
+    "practiceCorrectionReview": "Korrekturüberprüfung",
+    "practiceGrammarTypeNothingNow": "Im Moment gibt es nichts zu üben. Chatte weiter oder versuche es morgen noch einmal.",
+    "grammarPractice": "Grammatikübung",
+    "vocabPractice": "Vokabelübung",
+    "courseInviteEmailHint": "Verwende {email}, damit dein Kurs dich findet.",
+    "courseInviteOtherEmailMessage": "Du nimmst trotzdem am Kurs teil."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-13 10:51:12.532153",
+    "@@last_modified": "2026-12-15 13:35:54.854243",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2640,5 +2640,12 @@
     "claimFreeProOnWeb": "Vebdə əldə edin",
     "freeProClaimed": "{date} tarixinədək Pro sahibisiniz.",
     "alreadyHaveProUntil": "{date} tarixinədək artıq Pro sahibisiniz. Bu kod hələ istifadə olunmayıb, ona görə də onu başqasına verə bilərsiniz.",
-    "alreadyHavePro": "Artıq Pro sahibisiniz. Bu kod hələ istifadə olunmayıb, ona görə də onu başqasına verə bilərsiniz."
+    "alreadyHavePro": "Artıq Pro sahibisiniz. Bu kod hələ istifadə olunmayıb, ona görə də onu başqasına verə bilərsiniz.",
+    "practiceGrammarName": "Qrammatika adı",
+    "practiceCorrectionReview": "Düzəlişə baxış",
+    "practiceGrammarTypeNothingNow": "Hal-hazırda bu şəkildə məşq etmək üçün heç nə yoxdur. Söhbətə davam edin və ya sabah yenidən cəhd edin.",
+    "grammarPractice": "Qrammatika təcrübəsi",
+    "vocabPractice": "Lüğət təcrübəsi",
+    "courseInviteEmailHint": "Kursunuz sizi tapsın deyə {email} istifadə edin.",
+    "courseInviteOtherEmailMessage": "Yenə də kursa qoşulacaqsınız."
 }

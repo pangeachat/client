@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-13 10:51:19.089529",
+    "@@last_modified": "2026-12-15 13:36:01.644966",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2640,5 +2640,12 @@
     "claimFreeProOnWeb": "In interreti vindica",
     "freeProClaimed": "Pro habes usque ad {date}.",
     "alreadyHaveProUntil": "Iam Pro habes usque ad {date}. Hic codex adhuc intactus est, ut eum transmittas.",
-    "alreadyHavePro": "Iam Pro habes. Hic codex adhuc intactus est, ut eum transmittas."
+    "alreadyHavePro": "Iam Pro habes. Hic codex adhuc intactus est, ut eum transmittas.",
+    "practiceGrammarName": "Nomen grammaticae",
+    "practiceCorrectionReview": "Recognitio correctionis",
+    "practiceGrammarTypeNothingNow": "Nihil est quod hoc modo nunc exerceas. Perge fabulari, aut cras iterum conare.",
+    "grammarPractice": "Grammatica exercitatio",
+    "vocabPractice": "Vocabulorum exercitatio",
+    "courseInviteEmailHint": "Utere {email} ut cursus tuus te inveniat.",
+    "courseInviteOtherEmailMessage": "Tamen cursum coniunges."
 }
