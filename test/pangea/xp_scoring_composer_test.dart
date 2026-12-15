@@ -370,7 +370,49 @@ void main() {
     });
   });
 
+  test('a fix taken back leaves the words corrected before it', () async {
+    type('yo quiero the red house aqui');
+    await check([edit('the red house', 'la casa roja', 'translation')]);
+    await accept('la casa roja');
+    await check([edit('yo', 'Yo', 'cap'), edit('aqui', 'aquí', 'diacritics')]);
+    composer.igcController.updateMatchStatus(
+      composer.igcController.matches.firstWhere(
+        (m) => m.updatedMatch.match.selectedChoice?.value == 'Yo',
+      ),
+      PangeaMatchStatusEnum.undo,
+    );
+    await pumpEventQueue();
+    const translated = ['corIt:1'];
+    await expectScored('yo quiero la casa roja aquí', {
+      'yo': ignored,
+      'quiero': own,
+      'la': translated,
+      'casa': translated,
+      'roja': translated,
+      'aquí': fixed,
+    });
+  });
+
   group('a correction the learner changes afterwards', () {
+    test('also once words in front of it moved it', () async {
+      type('vivo en el casa grande');
+      await check([edit('el casa', 'la casa', 'article')]);
+      await accept('la casa');
+      for (final text in ['y vivo', 'yo vivo', 'yo  vivo']) {
+        composer.textController.text = '$text en la casa grande';
+      }
+      change('yo  vivo', 'yo vivo');
+      change('casa', 'casita');
+      await expectScored('yo vivo en la casita grande', {
+        'yo': own,
+        'vivo': own,
+        'en': own,
+        'la': corrected,
+        'casita': own,
+        'grande': own,
+      });
+    });
+
     test('still counts for its other words', () async {
       type('vivo en el casa');
       await check([edit('el casa', 'la casa', 'article')]);

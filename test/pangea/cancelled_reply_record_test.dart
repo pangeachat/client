@@ -14,7 +14,7 @@ import 'activity_play_level/start_page_harness.dart';
 /// Closing a reply empties the composer, and the record of what was in it must
 /// go too. The next message would be sent with the dropped one's text in its
 /// record, and scored against it (#10060). Closing an edit puts the unsent text
-/// back, and its record with it.
+/// back, so its record stays, with what it knows of pasted text.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 

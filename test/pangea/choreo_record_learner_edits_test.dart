@@ -160,7 +160,8 @@ void main() {
     expect(
       [
         for (final step in record.choreoSteps)
-          if (step.acceptedOrIgnoredMatch != null) step.selectedChoice,
+          if (step.acceptedOrIgnoredMatch?.status.isOpen == false)
+            step.selectedChoice,
       ],
       ['cómo'],
     );

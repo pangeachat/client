@@ -286,7 +286,8 @@ class ChoreoRecordModel {
   /// Takes back [step], a correction the learner undid, leaving the composer
   /// at [textAfter]; false when [step] is not in this record. The last step
   /// leaves the record. An earlier one, which later steps were measured
-  /// against, stays as a plain edit with the undo after it.
+  /// against, stays as a flag looked at and not taken, with the undo after it:
+  /// its edit can hold the fixes applied with it, so it is not the learner's.
   bool undoCorrection(ChoreoRecordStepModel step, {required String textAfter}) {
     final index = choreoSteps.indexWhere((s) => identical(s, step));
     if (index < 0) return false;
@@ -295,7 +296,13 @@ class ChoreoRecordModel {
       choreoSteps.removeAt(index);
       return true;
     }
-    choreoSteps[index] = ChoreoRecordStepModel(edits: step.edits);
+    choreoSteps[index] = ChoreoRecordStepModel(
+      edits: step.edits,
+      acceptedOrIgnoredMatch: PangeaMatch(
+        match: step.acceptedOrIgnoredMatch!.match,
+        status: PangeaMatchStatusEnum.viewed,
+      ),
+    );
     addRecord(textAfter);
     return true;
   }
