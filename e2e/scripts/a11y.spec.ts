@@ -100,7 +100,17 @@ test.describe("Accessibility (axe-core)", () => {
       await gotoSurface(
         page,
         "/?left=chats",
-        page.getByRole("button", { name: intl.chatWithSupport }).first(),
+        // Any button inside the list. While the first sync runs the list holds
+        // only filter checkboxes and placeholder rows, which are not buttons, so
+        // this proves the chats loaded. Don't wait for one named row: rows below
+        // the fold are never built, so it disappears once the account has enough
+        // chats.
+        page
+          .getByRole("group", {
+            name: intl.listLabel.replace("{description}", intl.chats),
+          })
+          .getByRole("button")
+          .first(),
       );
       const violations = await auditPage(page);
       expect(violations, formatViolations(violations)).toHaveLength(0);

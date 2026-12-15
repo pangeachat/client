@@ -99,7 +99,9 @@ test.describe("Structural a11y gates", () => {
 
   const surfaces: { name: string; path: string; sentinel: (p: any) => any }[] = [
     { name: "world map", path: "/", sentinel: (p) => p.getByRole("textbox", { name: intl.mapSearchHint }) },
-    { name: "chat list", path: "/?left=chats", sentinel: (p) => p.getByRole("button", { name: intl.chatWithSupport }).first() },
+    // Any button inside the list: it proves the chats loaded, whatever chats the
+    // account has. See the chat list test in a11y.spec.ts.
+    { name: "chat list", path: "/?left=chats", sentinel: (p) => p.getByRole("group", { name: intl.listLabel.replace("{description}", intl.chats) }).getByRole("button").first() },
     { name: "settings", path: "/?right=settings", sentinel: (p) => p.getByRole("button", { name: intl.learningSettings }).first() },
   ];
 
