@@ -102,9 +102,9 @@ test.describe("Accessibility (axe-core)", () => {
         "/?left=chats",
         // Any button inside the list. While the first sync runs the list holds
         // only filter checkboxes and placeholder rows, which are not buttons, so
-        // this proves the chats loaded. Don't wait for one named row: rows below
-        // the fold are never built, so it disappears once the account has enough
-        // chats.
+        // this proves the chats loaded. Don't wait for one named row: rows far
+        // below the fold are not in the accessibility tree, so it can't be found
+        // once the account has enough chats.
         page
           .getByRole("group", {
             name: intl.listLabel.replace("{description}", intl.chats),
