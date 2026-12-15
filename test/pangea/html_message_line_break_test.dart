@@ -44,11 +44,14 @@ void main() {
 
   /// A token for each word, number, emoji and full stop of [html]'s text, as
   /// the choreographer sends them.
-  List<PangeaToken> tokensOf(String html) {
+  ///
+  /// With [breakTokens] each line break has one too, as in messages from
+  /// before May 2026.
+  List<PangeaToken> tokensOf(String html, {required bool breakTokens}) {
     final body = html.replaceAll(RegExp('<[^>]+>'), '');
     return [
       for (final m in RegExp(
-        r'\p{L}+|\d+|\.|😀',
+        breakTokens ? r'\p{L}+|\d+|\.|😀|\n' : r'\p{L}+|\d+|\.|😀',
         unicode: true,
       ).allMatches(body))
         PangeaToken.fromJson({
@@ -59,7 +62,9 @@ void main() {
           },
           'lemma': {'text': m[0], 'save_vocab': true, 'form': m[0]},
           'morph': {
-            'pos': m[0] == '.'
+            'pos': m[0] == '\n'
+                ? 'SPACE'
+                : m[0] == '.'
                 ? 'PUNCT'
                 : RegExp(r'\p{L}', unicode: true).hasMatch(m[0]!)
                 ? 'NOUN'
@@ -77,18 +82,22 @@ void main() {
     List<String> words, {
     required bool withTokens,
     bool isPracticeMode = false,
+    bool breakTokens = false,
   }) async {
     final message = PangeaMessageEvent(
       event: Event(
         type: EventTypes.Message,
-        eventId: '\$breaks-$withTokens-${html.hashCode}:fakeServer.notExisting',
+        eventId:
+            '\$breaks-$withTokens-$breakTokens-${html.hashCode}:fakeServer.notExisting',
         senderId: '@bot:fakeServer.notExisting',
         originServerTs: DateTime.now(),
         content: {
           'msgtype': 'm.text',
           'body': html,
           MessageConstants.tokensSent: PangeaMessageTokens(
-            tokens: withTokens ? tokensOf(html) : const [],
+            tokens: withTokens
+                ? tokensOf(html, breakTokens: breakTokens)
+                : const [],
             detections: [LanguageDetectionModel(langCode: 'es', confidence: 1)],
           ).toJson(),
         },
@@ -208,6 +217,37 @@ void main() {
       }
     }
   }
+
+  for (final (html, line) in [
+    ('<p>Hola amigo.\nVamos hoy.</p>', 1),
+    ('<p>Hola amigo.\n\nVamos hoy.</p>', 2),
+  ]) {
+    testWidgets('a break that is a token itself is drawn ($line)', (
+      tester,
+    ) async {
+      final (height, drawn) = await layOut(
+        tester,
+        html,
+        ['Hola', 'Vamos'],
+        withTokens: true,
+        breakTokens: true,
+      );
+      expect(height, closeTo((line + 1) * _line, 1));
+      expect(drawn, [0, line]);
+    });
+  }
+
+  testWidgets('a message without tokens stays one paragraph', (tester) async {
+    // Split up, its links would be read out of order by a screen reader.
+    const body = 'Mira esto.\nHola gatos.';
+    await layOut(tester, body, [], withTokens: false);
+    expect(
+      find.byWidgetPredicate(
+        (w) => w is RichText && w.text.toPlainText() == body,
+      ),
+      findsOneWidget,
+    );
+  });
 
   for (final (name, html, height) in [
     ('two paragraphs', '<p>Hola amigo.</p><p>Vamos hoy.</p>', 58.0),

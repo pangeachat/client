@@ -221,7 +221,11 @@ class HtmlMessage extends StatelessWidget {
   late final List<PangeaToken>? tokens = _displayTokens
       ?.where(
         (t) =>
-            !_skippedPos.contains(t.pos) && !t.lemma.text.contains(_digitRegex),
+            !_skippedPos.contains(t.pos) &&
+            !t.lemma.text.contains(_digitRegex) &&
+            // Messages from before May 2026 can hold a token for a line
+            // break. It is no word, and as one the break would not be drawn.
+            t.text.content.trim().isNotEmpty,
       )
       .toList();
 
@@ -546,19 +550,26 @@ class HtmlMessage extends StatelessWidget {
   /// The lines of [nontoken], a run of text between words or tags, without
   /// the line breaks that only format the HTML source: those after a `<br>`,
   /// and a single one with no word beside it, such as between two blocks.
+  ///
+  /// A run with nothing beside it on its lines, such as a whole message
+  /// before its tokens arrive, stays in one piece.
   static List<String> _linesOf(dom.Element nontoken) {
-    final text = nontoken.text;
     final previous = nontoken.previousElementSibling?.localName;
-    if (previous == 'br') {
-      return text.replaceFirst(RegExp(r'^\n+'), '').split('\n');
+    final next = nontoken.nextElementSibling?.localName;
+    final text = previous == 'br'
+        ? nontoken.text.replaceFirst(RegExp(r'^\n+'), '')
+        : nontoken.text;
+    if ((previous == null || previous == 'br') &&
+        (next == null || next == 'br')) {
+      return [text];
     }
     final besideWord =
         previous == 'token' ||
         previous != null &&
             !blockHtmlTags.contains(previous) &&
             !fullLineHtmlTag.contains(previous) &&
-            nontoken.nextElementSibling?.localName == 'token';
-    return text == '\n' && !besideWord ? const [''] : text.split('\n');
+            next == 'token';
+    return text == '\n' && !besideWord ? const [] : text.split('\n');
   }
 
   static bool _containsWidget(InlineSpan span) {
@@ -1260,10 +1271,13 @@ class HtmlMessage extends StatelessWidget {
       block:
       default:
         // #Pangea
-        if (node.localName == 'nontoken' && node.text.contains('\n')) {
+        if (node.localName == 'nontoken' &&
+            node.parent != null &&
+            node.text.contains('\n')) {
           // Each line is its own inline widget, like a word, with the breaks
           // between them in the paragraph. A break inside the widget would
           // make it two lines tall beside the words on its line (#10097).
+          // The lines are drawn from new nodes, which have no parent.
           return TextSpan(
             style: existingStyle,
             children: [
