@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/features/student_invitations/student_invitation_api.dart';
+import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 
 enum ClaimNoticeKind {
   claimed,
@@ -123,7 +124,7 @@ class PendingClaimsFlow {
         );
         if (opened.outcome == OpenOutcome.needsConsent) {
           // The module asked again after the consent it asked for.
-          throw const StudentInvitationApiException(200, 'M_BAD_JSON');
+          throw StateError('An open asked for consent it had been given');
         }
       }
       // Kept while the teacher's approval is outstanding; any other answer
@@ -139,12 +140,11 @@ class PendingClaimsFlow {
           OpenOutcome.needsConsent => ClaimNoticeKind.failed,
         }, roomId: opened.roomId),
       );
-    } on StudentInvitationApiException catch (e, s) {
+    } on PangeaHttpException catch (e, s) {
       if (e.statusCode == 404) {
         await SpaceCodeRepo.setSeatApprovalPending(false);
         notify(const ClaimNotice(ClaimNoticeKind.notLive));
-      } else if (e.errcode ==
-          StudentInvitationApiException.alreadyClaimedInCourse) {
+      } else if (e.detail == StudentInvitationApi.alreadyClaimedInCourse) {
         await SpaceCodeRepo.setSeatApprovalPending(false);
         notify(const ClaimNotice(ClaimNoticeKind.alreadyClaimed));
       } else {

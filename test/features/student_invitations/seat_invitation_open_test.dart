@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/features/student_invitations/invitation_notice.dart';
@@ -17,6 +18,7 @@ import 'package:fluffychat/features/student_invitations/pending_claims.dart';
 import 'package:fluffychat/features/student_invitations/pending_claims_flow.dart';
 import 'package:fluffychat/features/student_invitations/student_invitation_api.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/courses/private/course_code_page.dart';
 import '../../pangea/sentry_capture_harness.dart';
 
@@ -416,6 +418,22 @@ void main() {
     }
   });
 
+  test('no failure names the invitation, whose id opens it', () async {
+    for (final answer in <http.Response Function(http.Request)>[
+      (request) => throw http.ClientException('Failed to fetch', request.url),
+      (_) => json(500, {'errcode': 'M_UNKNOWN'}),
+      (_) => http.Response('<!DOCTYPE html><!-- $inv -->', 200),
+      (_) => json(200, {'result': inv}),
+    ]) {
+      routes['POST $prefix/student_invitations/$inv/open'] = answer;
+
+      await expectLater(
+        api().open(accessToken: token, invitationId: inv),
+        throwsA(predicate((e) => !'$e'.contains(inv), 'names no invitation')),
+      );
+    }
+  });
+
   Widget host(Widget child) => MaterialApp(
     localizationsDelegates: L10n.localizationsDelegates,
     supportedLocales: L10n.supportedLocales,
@@ -428,6 +446,7 @@ void main() {
     setUp(() async {
       sentry = SentryEventCounter();
       await sentry.init();
+      ErrorHandler.resetReportedOnceKeysForTest();
       await SpaceCodeRepo.setPendingInvitation(const PendingInvitation(inv));
     });
     tearDown(() => sentry.close());
@@ -435,22 +454,46 @@ void main() {
     Future<void> showCard(WidgetTester tester) async {
       await tester.pumpWidget(
         host(
-          InvitationNotice(pending: const PendingInvitation(inv), api: api()),
+          InvitationNotice(
+            key: UniqueKey(),
+            pending: const PendingInvitation(inv),
+            api: api(),
+          ),
         ),
       );
       await tester.pumpAndSettle();
       await tester.runAsync(pumpEventQueue);
     }
 
-    testWidgets('keeps the card and is reported', (tester) async {
+    testWidgets('keeps the card and is reported as an error', (tester) async {
       // What the app's own web address answers: its page, with a 200.
       routes['GET $prefix/student_invitations/hint'] = (_) =>
           http.Response('<!DOCTYPE html>', 200);
       await showCard(tester);
 
-      expect(sentry.events, 1);
+      expect(sentry.levels, [SentryLevel.error]);
       expect(find.text('Join your course'), findsOneWidget);
       expect(SpaceCodeRepo.pendingInvitation?.invitationId, inv);
+    });
+
+    testWidgets('for lack of a connection is one warning, however often the '
+        'card is shown', (tester) async {
+      routes['GET $prefix/student_invitations/hint'] = (request) =>
+          throw http.ClientException('Failed to fetch', request.url);
+      await showCard(tester);
+      await showCard(tester);
+
+      expect(calls('student_invitations/hint'), hasLength(2));
+      expect(sentry.levels, [SentryLevel.warning]);
+      expect(find.text('Join your course'), findsOneWidget);
+    });
+
+    testWidgets('for too many requests is a warning', (tester) async {
+      routes['GET $prefix/student_invitations/hint'] = (_) =>
+          json(429, {'errcode': 'M_LIMIT_EXCEEDED'});
+      await showCard(tester);
+
+      expect(sentry.levels, [SentryLevel.warning]);
     });
 
     testWidgets('for a withdrawn invitation is not reported', (tester) async {
