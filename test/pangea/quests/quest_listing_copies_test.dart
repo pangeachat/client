@@ -11,6 +11,8 @@ import 'package:http/testing.dart';
 
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
+import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/routes/world/world_map_pins_manager.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../fake_pangea_controller.dart';
@@ -294,23 +296,42 @@ void main() {
         );
       },
     );
+  });
 
-    test('its map markers ask for the same activities and Can-Dos', () async {
-      final sent = <http.Request>[];
-      await serving(
-        listing(),
-        [],
-        sent: sent,
-        () => QuestRepo.questActivityCards(
-          'q1',
-          activityIds: {'x1'},
-          extraLoIds: ['lo-added'],
-        ),
-      );
-      expect(jsonDecode(sent.single.body), {
-        'l1': 'en',
-        'activity_ids': ['x1'],
-        'extra_lo_ids': ['lo-added'],
+  group("a course's map", () {
+    final placed = listing();
+    for (final entry in placed['activities'] as List) {
+      entry['plan']['coordinates'] = [2.35, 48.85];
+    }
+    test('shares the course page\'s one read of the listing', () async {
+      final requests = <Uri>[];
+      final manager = WorldMapPinsManager();
+      await serving(placed, requests, () async {
+        await Future.wait([
+          QuestRepo.outline('q1', courseRoomId: '!r'),
+          manager.loadCourseScopedPins('q1', courseRoomId: '!r'),
+        ]);
+      });
+      expect(requests, hasLength(1));
+      expect(manager.focusPoints, isNotEmpty);
+    });
+
+    test('keeps its pins while the server has asked us to wait', () async {
+      addTearDown(QuestRepo.activityReadPause.reset);
+      final requests = <Uri>[];
+      final manager = WorldMapPinsManager();
+      await serving(placed, requests, () async {
+        await manager.loadCourseScopedPins('q1', courseRoomId: '!r');
+        final shown = manager.focusPoints;
+        expect(shown, isNotEmpty);
+
+        // Every course waits, not only the one that got the 429.
+        QuestRepo.activityReadPause.recordFailure(
+          PangeaHttpException(statusCode: 429, method: 'GET', path: '/choreo'),
+        );
+        await manager.loadCourseScopedPins('q1', courseRoomId: '!other');
+        expect(manager.focusPoints, shown);
+        expect(requests, hasLength(1));
       });
     });
   });

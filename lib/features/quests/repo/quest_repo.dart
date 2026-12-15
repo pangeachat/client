@@ -19,6 +19,7 @@ import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/repo/activity_v2_mapper.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
+import 'package:fluffychat/pangea/common/network/concurrent_read_limit.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
@@ -201,12 +202,18 @@ class QuestOutline {
   /// for the shared quest and for a course without a copy.
   final CourseCredit credit;
 
+  /// A map card for every activity in the listing, placed or not: what a
+  /// course shows is decided over the whole listing
+  /// ([restrictCardsForCourse]), and the map keeps the placed ones.
+  final List<QuestActivityCard> listedCards;
+
   const QuestOutline({
     required this.quest,
     required this.groups,
     this.addedGroups = const [],
     this.familyIdsByActivity = const {},
     this.credit = CourseCredit.none,
+    this.listedCards = const [],
   });
 
   /// This outline with [groups], [quest] and [credit] replaced and everything
@@ -221,6 +228,7 @@ class QuestOutline {
     addedGroups: addedGroups,
     familyIdsByActivity: familyIdsByActivity,
     credit: credit ?? this.credit,
+    listedCards: listedCards,
   );
 
   /// A copy with each Mission's activities filtered to the course's pins for
@@ -696,34 +704,6 @@ class QuestRepo {
 
   // The single-activity read moved to ActivityPlanRepo (choreo GET /v2/activity,
   // cached via BaseRepo) — see activity_plan_repo.dart.
-  /// Map cards for a single quest — every activity the choreo course listing
-  /// returns, placed or not: what a course shows is decided over the whole
-  /// listing ([restrictCardsForCourse]), and the caller keeps the placed
-  /// ones. [courseRoomId] admits the quest owner's private
-  /// activities when the caller is a joined member of that course.
-  static Future<Result<List<QuestActivityCard>>> questActivityCards(
-    String questId, {
-    String? courseRoomId,
-    List<String> extraLoIds = const [],
-    Set<String> activityIds = const {},
-  }) async {
-    final bodyResult = await _questOutlineBodies(
-      questId,
-      courseRoomId: courseRoomId,
-      extraLoIds: extraLoIds,
-      activityIds: activityIds,
-    );
-    final body = bodyResult.result;
-    if (body == null) {
-      return Result.error(
-        bodyResult.error ?? "Failed to fetch quest activities",
-      );
-    }
-    final cards = questActivityEntriesFromJson(
-      body,
-    ).map((e) => QuestActivityCard.fromJson(cmsDocShapeFromEntry(e))).toList();
-    return Result.value(dedupeByActivityId(cards, (c) => c.activityId));
-  }
 
   /// The course outline from one choreo read: the quest's Missions keyed by
   /// id, text in the display language, and its full activity plans, each
@@ -738,6 +718,7 @@ class QuestRepo {
           ({ActivityPlanModel plan, List<String> refs, List<String> familyIds})
         >
         activities,
+        List<QuestActivityCard> cards,
       })
     >
   >
@@ -761,8 +742,13 @@ class QuestRepo {
         );
       }
       final missions = questMissionsFromJson(body);
+      final listed = questActivityEntriesFromJson(body);
+      final cards = dedupeByActivityId([
+        for (final entry in listed)
+          QuestActivityCard.fromJson(cmsDocShapeFromEntry(entry)),
+      ], (card) => card.activityId);
       final entries = dedupeByActivityId(
-        questActivityEntriesFromJson(body)
+        listed
             .map(
               (e) => (
                 plan: activityPlanFromV2(cmsDocShapeFromEntry(e)),
@@ -785,6 +771,7 @@ class QuestRepo {
 
       return Result.value((
         missions: missions,
+        cards: cards,
         activities: [
           for (var i = 0; i < entries.length; i++)
             (
@@ -866,6 +853,20 @@ class QuestRepo {
   static final Map<String, Result<QuestOutline>> _outlineCache = {};
   static final Map<String, Future<Result<QuestOutline>>> _outlineInflight = {};
 
+  /// The app start asks for every joined course's outline together, and each
+  /// costs the server about 14 reads of its own: 41 at once made choreo answer
+  /// 503 (#9864).
+  static ConcurrentReadLimit _outlineReads = _newOutlineReads();
+
+  static ConcurrentReadLimit _newOutlineReads() => ConcurrentReadLimit(
+    maxRunning: maxOutlineReads,
+    maxHold: const Duration(seconds: 20),
+  );
+
+  /// The most outlines read at once.
+  @visibleForTesting
+  static const int maxOutlineReads = 4;
+
   /// Test seam for [outline]: replaces [_buildOutline] when set, so the
   /// cache-on-success / never-cache-errors contract is testable without the
   /// networked read layer.
@@ -880,6 +881,7 @@ class QuestRepo {
   static void resetOutlineCacheForTest() {
     _outlineCache.clear();
     _outlineInflight.clear();
+    _outlineReads = _newOutlineReads();
   }
 
   /// The full outline: quest + objective groups (LOs in order, each with its
@@ -887,7 +889,9 @@ class QuestRepo {
   /// id, course room, display language); transient errors are returned but
   /// never cached (see
   /// [_outlineCache]). Concurrent
-  /// calls for the same key share one in-flight read. [courseRoomId] admits
+  /// calls for the same key share one in-flight read. At most
+  /// [maxOutlineReads] run at once, the last one asked for first.
+  /// [courseRoomId] admits
   /// the quest owner's private activities when the caller is a joined member
   /// of that course. Pass [forceRefresh] to bypass the cache.
   ///
@@ -920,20 +924,26 @@ class QuestRepo {
       final cached = _outlineCache[cacheKey];
       if (cached != null) return Future.value(cached);
       final inflight = _outlineInflight[cacheKey];
-      if (inflight != null) return inflight;
+      if (inflight != null) {
+        _outlineReads.moveToFront(cacheKey);
+        return inflight;
+      }
     }
 
-    final future = debugBuildOutline != null
-        ? debugBuildOutline!(questId, courseRoomId: courseRoomId)
-        // forceRefresh travels down to [quest] so an explicit refresh also
-        // bypasses the persisted removed verdict, not just this memo.
-        : _buildOutline(
-            questId,
-            courseRoomId: courseRoomId,
-            forceRefresh: forceRefresh,
-            courseLoIds: courseLoIds,
-            activityIds: previewIds,
-          );
+    final future = _outlineReads.run(
+      cacheKey,
+      () => debugBuildOutline != null
+          ? debugBuildOutline!(questId, courseRoomId: courseRoomId)
+          // forceRefresh travels down to [quest] so an explicit refresh also
+          // bypasses the persisted removed verdict, not just this memo.
+          : _buildOutline(
+              questId,
+              courseRoomId: courseRoomId,
+              forceRefresh: forceRefresh,
+              courseLoIds: courseLoIds,
+              activityIds: previewIds,
+            ),
+    );
     _outlineInflight[cacheKey] = future;
 
     final outline = await future;
@@ -1014,6 +1024,7 @@ class QuestRepo {
           quest: quest,
           groups: groups,
           addedGroups: addedGroups,
+          listedCards: read.cards,
           familyIdsByActivity: {
             for (final a in read.activities)
               if (a.familyIds.isNotEmpty) a.plan.activityId: a.familyIds,
