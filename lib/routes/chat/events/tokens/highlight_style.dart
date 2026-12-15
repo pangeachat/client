@@ -26,17 +26,50 @@ TextStyle highlightTextStyle({
   backgroundColor: fill ? color : null,
 );
 
-/// The rounded backfill box behind `TokenRenderingUtil.vocabHighlight`, now
-/// color-parameterized (was gold-hardcoded): [color] drawn at alpha 50 with a
-/// 12px radius and 4px horizontal padding around [child].
-Widget highlightBox({required Color color, required Widget child}) =>
-    DecoratedBox(
-      decoration: BoxDecoration(
-        color: color.withAlpha(50),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 4),
-        child: child,
-      ),
-    );
+/// How far a [HighlightBox] reaches past each side of its word. Half a space at
+/// the message font size, so the boxes of two neighbouring words meet rather
+/// than overlap.
+const double highlightOverhang = 2;
+
+/// The rounded backfill box behind `TokenRenderingUtil.vocabHighlight`: [color]
+/// at alpha 50 with a 12px radius, drawn [highlightOverhang] past each side of
+/// [child].
+///
+/// The overhang is painted, not laid out, so a highlighted word takes exactly
+/// the room of a plain one. Padding would split a word written joined to the
+/// token before it, as Arabic "و" is, and could move words to another line
+/// when a message's tokens arrive after its text (#10094).
+class HighlightBox extends StatelessWidget {
+  final Color color;
+  final Widget child;
+
+  const HighlightBox({super.key, required this.color, required this.child});
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    painter: _HighlightPainter(color.withAlpha(50)),
+    child: child,
+  );
+}
+
+class _HighlightPainter extends CustomPainter {
+  final Color color;
+
+  const _HighlightPainter(this.color);
+
+  @override
+  void paint(Canvas canvas, Size size) => canvas.drawRRect(
+    RRect.fromLTRBR(
+      -highlightOverhang,
+      0,
+      size.width + highlightOverhang,
+      size.height,
+      const Radius.circular(12),
+    ),
+    Paint()..color = color,
+  );
+
+  @override
+  bool shouldRepaint(_HighlightPainter oldDelegate) =>
+      oldDelegate.color != color;
+}
