@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:ui' show TextRange;
 
 import 'package:characters/characters.dart';
@@ -11,117 +12,117 @@ extension ChoreoRecordSuppliersExtension on ChoreoRecordModel {
   /// For each grapheme cluster of [sentText], as a match counts, the last step
   /// whose correction supplied it, or null where the learner wrote it.
   List<ChoreoRecordStepModel?> suppliersOf(String sentText) {
-    var text = originalText;
-    // The text before the latest change. Corrections applied together put their
-    // whole change on the first one's step.
-    var before = text;
-    // One for each UTF-16 unit, as edits count.
-    var suppliers = List<ChoreoRecordStepModel?>.filled(text.length, null);
-
+    final message = _ReplayedText(originalText);
     for (final step in choreoSteps) {
       final edit = step.edits ?? const ChoreoEditModel();
-      if (!edit.appliesTo(text)) break;
-      final edited = edit.editedText(text);
-      if (edited != text) {
-        suppliers = _suppliersAfter(edit, text, suppliers);
-        before = text;
-        text = edited;
-      }
-      for (final range in _suppliedBy(step, before: before, text: text)) {
-        suppliers.fillRange(range.start, range.end, step);
-      }
+      // silent-ok: a stored record can hold an edit that does not fit its text
+      // (CLIENT-E42). From there on the message counts as the learner's.
+      if (!edit.appliesTo(message.text)) break;
+      message
+        ..apply(edit, typed: step.acceptedOrIgnoredMatch == null)
+        ..credit(step);
+    }
+    // Words typed after the last step, which records lacked before #9877.
+    message.apply(
+      ChoreoEditModel.fromText(
+        originalText: message.text,
+        editedText: sentText,
+      ),
+      typed: true,
+    );
+    return message.suppliersByCharacter();
+  }
+}
+
+/// A message as its record replays it, with the step that supplied each UTF-16
+/// unit, as edits count, or null where the learner wrote it.
+class _ReplayedText {
+  String text;
+  List<ChoreoRecordStepModel?> _suppliers;
+
+  /// Where the last edit that changed [text] did so. Fixes applied together
+  /// share it: the first one's step holds the edit, and the others' are empty.
+  List<TextRange> _changed = [];
+
+  _ReplayedText(this.text) : _suppliers = List.filled(text.length, null);
+
+  /// Makes [edit]. What the learner [typed] over a correction is theirs, even
+  /// where the two share letters.
+  void apply(ChoreoEditModel edit, {required bool typed}) {
+    final edited = edit.editedText(text);
+    if (edited == text) return;
+
+    if (typed) {
+      _suppliers.fillRange(edit.offset, edit.offset + edit.length, null);
     }
 
-    // Words typed after the last step, which records lacked before #9877.
-    final rest = ChoreoEditModel.fromText(
-      originalText: text,
-      editedText: sentText,
-    );
-    suppliers = _suppliersAfter(rest, text, suppliers);
+    final suppliers = <ChoreoRecordStepModel?>[];
+    final changed = <TextRange>[];
+    var copied = 0;
+    for (final change in edit.changesTo(text)) {
+      suppliers.addAll(_suppliers.getRange(copied, change.offset));
+      copied = change.offset + change.length;
+      final start = suppliers.length;
+      suppliers.addAll(List.filled(change.insert.length, null));
+      final end = suppliers.length;
+      changed.add(TextRange(start: start, end: end));
+
+      // Punctuation taken out can only be marked on the letter it stood against.
+      final beside = _beside(edited, start, end);
+      if (beside != null &&
+          change.insert.trim().isEmpty &&
+          text.substring(change.offset, copied).trim().isNotEmpty) {
+        changed.add(TextRange(start: beside, end: beside + 1));
+      }
+    }
+    text = edited;
+    _suppliers = suppliers..addAll(_suppliers.skip(copied));
+    _changed = changed;
+  }
+
+  /// Marks what [step]'s correction supplied: all of an accepted one, but only
+  /// what an automatic one changed, since it can carry the learner's own words.
+  void credit(ChoreoRecordStepModel step) {
+    final correction = step.correctionIn(text);
+    if (correction == null) return;
+
+    final automatic =
+        step.acceptedOrIgnoredMatch?.status == PangeaMatchStatusEnum.automatic;
+    for (final range in automatic ? _changed : [correction]) {
+      final start = max(range.start, correction.start);
+      final end = min(range.end, correction.end);
+      if (start < end) _suppliers.fillRange(start, end, step);
+    }
+  }
+
+  List<ChoreoRecordStepModel?> suppliersByCharacter() {
+    // Punctuation counts for the word it stands against.
+    for (final marks in _punctuation.allMatches(text)) {
+      final beside = _beside(text, marks.start, marks.end);
+      if (beside == null) continue;
+      _suppliers[beside] ??= _suppliers
+          .getRange(marks.start, marks.end)
+          .nonNulls
+          .firstOrNull;
+    }
 
     final perCharacter = <ChoreoRecordStepModel?>[];
     var start = 0;
-    for (final character in sentText.characters) {
-      perCharacter.add(suppliers[start]);
-      start += character.length;
+    for (final character in text.characters) {
+      final end = start + character.length;
+      perCharacter.add(_suppliers.getRange(start, end).nonNulls.firstOrNull);
+      start = end;
     }
     return perCharacter;
   }
 
-  /// [suppliers] of [text] once [edit] is made to it. Letters replaced one for
-  /// one, as an automatic fix does, keep theirs. Anything else [edit] puts in
-  /// has none.
-  static List<ChoreoRecordStepModel?> _suppliersAfter(
-    ChoreoEditModel edit,
-    String text,
-    List<ChoreoRecordStepModel?> suppliers,
-  ) {
-    final start = edit.offset;
-    final end = start + edit.length;
-    final removed = _letter.allMatches(text.substring(start, end)).toList();
-    final letters = _letter.allMatches(edit.insert).toList();
-    final inserted = List<ChoreoRecordStepModel?>.filled(
-      edit.insert.length,
-      null,
-    );
-    if (letters.length == removed.length) {
-      for (final (i, letter) in letters.indexed) {
-        inserted.fillRange(
-          letter.start,
-          letter.end,
-          suppliers
-              .getRange(start + removed[i].start, start + removed[i].end)
-              .nonNulls
-              .firstOrNull,
-        );
-      }
-    }
-    return [...suppliers.take(start), ...inserted, ...suppliers.skip(end)];
+  /// Where in [text] the punctuation from [start] to [end] belongs: the unit
+  /// before it or, at the start of a word, the one after it.
+  static int? _beside(String text, int start, int end) {
+    if (start > 0 && text[start - 1].trim().isNotEmpty) return start - 1;
+    if (end < text.length && text[end].trim().isNotEmpty) return end;
+    return null;
   }
 
-  /// The parts of [text] that [step]'s correction supplied: all of an accepted
-  /// one, but only the letters an automatic one changed from [before], since it
-  /// can carry the learner's own words around them.
-  static List<TextRange> _suppliedBy(
-    ChoreoRecordStepModel step, {
-    required String before,
-    required String text,
-  }) {
-    final correction = step.acceptedOrIgnoredMatch;
-    final choice = correction?.match.selectedChoice?.value ?? '';
-    if (correction == null ||
-        correction.status.isOpen ||
-        choice.isEmpty ||
-        correction.match.offset < 0) {
-      return const [];
-    }
-
-    final start = text.characters
-        .take(correction.match.offset)
-        .toString()
-        .length;
-    // Not where the match says, as in a record rebuilt from an old event.
-    if (!text.startsWith(choice, start)) return const [];
-
-    final whole = TextRange(start: start, end: start + choice.length);
-    if (correction.status == PangeaMatchStatusEnum.accepted) return [whole];
-
-    final lettersBefore = _letter.allMatches(before).toList();
-    final letters = _letter.allMatches(text).toList();
-    // They do not pair up, as when "oe" became "œ".
-    if (letters.length != lettersBefore.length) return [whole];
-    return [
-      for (final (i, letter) in letters.indexed)
-        if (letter[0] != lettersBefore[i][0] &&
-            letter.start < whole.end &&
-            letter.end > whole.start)
-          TextRange(start: letter.start, end: letter.end),
-    ];
-  }
-
-  /// A letter or digit, with the accents and punctuation against it.
-  static final _letter = RegExp(
-    r'[^\p{L}\p{N}\s]*[\p{L}\p{N}][^\p{L}\p{N}\s]*',
-    unicode: true,
-  );
+  static final _punctuation = RegExp(r'[^\p{L}\p{N}\s]+', unicode: true);
 }

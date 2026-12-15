@@ -31,6 +31,34 @@ void main() async {
       assert(retrieved == editedText);
     });
 
+    test("an edit over several fixes holds each as a change of its own", () {
+      List<List<Object>> changes(String originalText, String editedText) => [
+        for (final change in ChoreoEditModel.fromText(
+          originalText: originalText,
+          editedText: editedText,
+        ).changesTo(originalText))
+          [change.offset, change.length, change.insert],
+      ];
+
+      expect(changes("ma soeur va a Lyon", "Ma sœur va à Lyon."), [
+        [0, 1, "M"],
+        [4, 2, "œ"],
+        [12, 1, "à"],
+        [18, 0, "."],
+      ]);
+      expect(changes("hola, amigo", "hola amigo"), [
+        [4, 1, ""],
+      ]);
+      expect(changes("hola", "hola"), isEmpty);
+      expect(changes("", "hola"), [
+        [0, 0, "hola"],
+      ]);
+
+      // Too long to compare.
+      final long = "a" * 5000;
+      expect(changes("m$long", "M$long."), hasLength(1));
+    });
+
     test("Test that addRecord and lastText work correctly", () {
       final List<String> steps = [];
 

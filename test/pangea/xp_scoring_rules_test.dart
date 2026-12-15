@@ -1,9 +1,14 @@
+import 'dart:convert';
+
 import 'package:characters/characters.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/routes/chat/choreographer/choreo_edit_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_record_model.dart';
+import 'package:fluffychat/routes/chat/choreographer/completed_it_step_model.dart';
+import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_status_enum.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/replacement_type_enum.dart';
 import 'xp_scoring_fixtures.dart';
@@ -90,6 +95,35 @@ void main() {
       expect(scored('quiero pan', choreo), {
         'quiero': ['sug:1'],
         'pan': ['sug:1'],
+      });
+    });
+
+    test('translation from the retired flow, which kept no place', () {
+      final choreo = ChoreoRecordModel(
+        choreoSteps: [
+          ChoreoRecordStepModel(
+            itStep: const CompletedITStepModel([
+              ContinuanceModel(
+                probability: 1,
+                level: 1,
+                text: 'la casa',
+                description: '',
+                indexSavedByServer: 0,
+                wasClicked: true,
+                inDictionary: true,
+                hasInfo: false,
+                gold: true,
+              ),
+            ], chosen: 0),
+          ),
+        ],
+        openMatches: [],
+        originalText: 'quiero la casa',
+      );
+      expect(scored('quiero la casa', choreo), {
+        'quiero': own,
+        'la': ['corIt:1'],
+        'casa': ['corIt:1'],
       });
     });
 
@@ -184,7 +218,46 @@ void main() {
       });
     });
 
-    test('and for its whole text when the letters do not pair up', () {
+    test('also where it only puts in or takes out a mark', () {
+      const type = ReplacementTypeEnum.punct;
+      final put = automatic('hola amigo', 'hola', '¡hola', type);
+      expect(scored('¡hola amigo', put), {'hola': fixed, 'amigo': own});
+
+      final taken = automatic('hola, amigo', 'hola,', 'hola', type);
+      expect(scored('hola amigo', taken), {'hola': fixed, 'amigo': own});
+
+      final before = automatic('ven ¡hola', '¡hola', 'hola', type);
+      expect(scored('ven hola', before), {'ven': own, 'hola': fixed});
+    });
+
+    test('but not for the word across an apostrophe', () {
+      final choreo = automatic(
+        "l'ecole ferme",
+        "l'ecole",
+        "l'école",
+        ReplacementTypeEnum.diacritics,
+      );
+      expect(scored("l'école ferme", choreo, words: RegExp("l'|école|ferme")), {
+        "l'": own,
+        'école': fixed,
+        'ferme': own,
+      });
+    });
+
+    test('but not where it only moves the spaces', () {
+      const type = ReplacementTypeEnum.punct;
+      final apart = automatic('ven porfavor', 'porfavor', 'por favor', type);
+      expect(scored('ven por favor', apart), {
+        'ven': own,
+        'por': own,
+        'favor': own,
+      });
+
+      final together = automatic('ven a hora', 'a hora', 'ahora', type);
+      expect(scored('ven ahora', together), {'ven': own, 'ahora': own});
+    });
+
+    test('also where it leaves fewer letters', () {
       final choreo = automatic(
         'mon coeur bat',
         'mon coeur',
@@ -192,7 +265,7 @@ void main() {
         ReplacementTypeEnum.spell,
       );
       expect(scored('mon cœur bat', choreo), {
-        'mon': fixed,
+        'mon': own,
         'cœur': fixed,
         'bat': own,
       });
@@ -293,6 +366,41 @@ void main() {
       }
     });
 
+    test('a choice looked at and not taken', () {
+      final choice = match(
+        offset: 3,
+        length: 4,
+        choice: 'come',
+        status: PangeaMatchStatusEnum.accepted,
+      );
+      final choreo =
+          ChoreoRecordModel(
+            choreoSteps: [],
+            openMatches: [],
+            originalText: 'yo come',
+          )..addRecord(
+            'yo come',
+            match: PangeaMatch(
+              match: choice.match,
+              status: PangeaMatchStatusEnum.viewed,
+            ),
+          );
+      expect(scored('yo come', choreo), {'yo': own, 'come': own});
+    });
+
+    test('a stored edit that does not fit its text', () {
+      final choreo = ChoreoRecordModel(
+        choreoSteps: [
+          ChoreoRecordStepModel(
+            edits: const ChoreoEditModel(offset: 18, length: 1, insert: 'o'),
+          ),
+        ],
+        openMatches: [],
+        originalText: 'yo como',
+      );
+      expect(scored('yo como', choreo), {'yo': own, 'como': own});
+    });
+
     test('a correction the record does not hold where it says', () {
       for (final offset in [-1, 0, 40]) {
         final choreo =
@@ -386,5 +494,15 @@ void main() {
     final sent = {'yo': own, 'como': corrected, 'pan': ignored};
     expect(scored('yo como pan', choreo), sent);
     expect(scored('yo como pan', readBack(choreo)), sent);
+
+    // An older message says so in two keys.
+    final older = jsonEncode(
+      choreo.toJson(),
+    ).replaceAll(r'\"selected_at\"', r'\"selected\":true,\"timestamp\"');
+    expect(older, contains('timestamp'));
+    expect(
+      scored('yo como pan', ChoreoRecordModel.fromJson(jsonDecode(older))),
+      sent,
+    );
   });
 }

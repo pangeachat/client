@@ -83,6 +83,23 @@ void main() {
     expect(record.stepText(), '¿cómo estas');
   });
 
+  test('so is one to a word the correction left as it was', () {
+    final record = ChoreoRecordModel(
+      originalText: 'a la casa',
+      choreoSteps: [],
+      openMatches: [],
+    );
+    record.addRecord('à la casa', match: _automatic('à la casa', 'à la'));
+
+    record.addLearnerEdit(before: 'à la casa', after: "à l'casa");
+
+    // Put in the original text, it would leave no "à la" for the correction.
+    expect(record.originalText, 'a la casa');
+    expect(record.choreoSteps, hasLength(2));
+    expect(record.choreoSteps.last.acceptedOrIgnoredMatch, isNull);
+    expect(record.stepText(), "à l'casa");
+  });
+
   test('a record that lost track of the composer keeps what it has', () {
     // An accepted orchestrator suggestion fills the composer without a step,
     // so the record still reads "" while the composer holds the suggestion.

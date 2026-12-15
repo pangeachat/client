@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart' show Membership, Room;
 
+import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreographer.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/igc_response_model.dart';
@@ -53,6 +54,11 @@ void main() {
       composer.textController.text += char;
     }
   }
+
+  /// The learner changes [from], the first in the composer, to [to].
+  void change(String from, String to) => composer.textController.text = composer
+      .currentText
+      .replaceFirst(from, to);
 
   /// The check's edit of [from], the first in the composer, to [to].
   Map<String, dynamic> edit(String from, String to, String type) => {
@@ -252,6 +258,173 @@ void main() {
       'yo': own,
       'como': corrected,
       'café': fixed,
+    });
+  });
+
+  group('punctuation a fix put after a word', () {
+    setUp(() async {
+      type('me gusta la playa');
+      await check([edit('playa', 'playa.', 'punct')]);
+    });
+
+    const words = {'me': own, 'gusta': own, 'la': own};
+
+    test('counts for that word', () async {
+      await expectScored('me gusta la playa.', {...words, 'playa': fixed});
+    });
+
+    test('no longer does once the learner takes it out', () async {
+      change('.', '');
+      type(' en verano');
+      await expectScored('me gusta la playa en verano', {
+        ...words,
+        'playa': own,
+        'en': own,
+        'verano': own,
+      });
+    });
+
+    test('or puts their own in its place', () async {
+      change('.', '');
+      type('!');
+      await expectScored('me gusta la playa!', {...words, 'playa': own});
+    });
+
+    test('or types on in front of it', () async {
+      for (final (i, char) in ' en verano'.characters.indexed) {
+        composer.textController.text = composer.currentText.replaceRange(
+          17 + i,
+          17 + i,
+          char,
+        );
+      }
+      await expectScored('me gusta la playa en verano.', {
+        ...words,
+        'playa': own,
+        'en': own,
+        'verano': own,
+      });
+    });
+  });
+
+  group('fixes applied together claim only the words they changed', () {
+    // Spelling is fixed without asking where only such a letter differs, which
+    // the app works out for the learner's language.
+    setUp(
+      () => MatrixState.pangeaController = FakePangeaController(
+        userL2: LanguageModel(langCode: 'fr', displayName: 'French'),
+      ),
+    );
+
+    test('when one of them leaves fewer letters', () async {
+      type('ma soeur va a la plage avec moi');
+      await check([
+        edit('soeur', 'sœur', 'spell'),
+        edit('a la plage avec', 'à la plage avec', 'diacritics'),
+        edit('moi', 'moi.', 'punct'),
+      ]);
+      await expectScored('ma sœur va à la plage avec moi.', {
+        'ma': own,
+        'sœur': fixed,
+        'va': own,
+        'à': fixed,
+        'la': own,
+        'plage': own,
+        'avec': own,
+        'moi': fixed,
+      });
+    });
+
+    test('and an accepted correction between them keeps its words', () async {
+      type('je vis dans la maisson');
+      await check([edit('la maisson', 'la maison', 'spell')]);
+      await accept('la maison');
+      type(' de ma soeur');
+      await check([edit('je', 'Je', 'cap'), edit('soeur', 'sœur', 'spell')]);
+      await expectScored('Je vis dans la maison de ma sœur', {
+        'Je': fixed,
+        'vis': own,
+        'dans': own,
+        'la': corrected,
+        'maison': corrected,
+        'de': own,
+        'ma': own,
+        'sœur': fixed,
+      });
+    });
+
+    test('a later fix leaves earlier words alone', () async {
+      type('vivo en the house grande y bonita');
+      await check([edit('the house', 'la casa', 'translation')]);
+      await accept('la casa');
+      await check([edit('grande y bonita', 'grande y bonita.', 'punct')]);
+      await expectScored('vivo en la casa grande y bonita.', {
+        'vivo': own,
+        'en': own,
+        'la': ['corIt:1'],
+        'casa': ['corIt:1'],
+        'grande': own,
+        'y': own,
+        'bonita': fixed,
+      });
+    });
+  });
+
+  group('a correction the learner changes afterwards', () {
+    test('still counts for its other words', () async {
+      type('vivo en el casa');
+      await check([edit('el casa', 'la casa', 'article')]);
+      await accept('la casa');
+      type('s');
+      change('casas', 'casitas');
+      await expectScored('vivo en la casitas', {
+        'vivo': own,
+        'en': own,
+        'la': corrected,
+        'casitas': own,
+      });
+    });
+
+    test('but not for a word spelled anew', () async {
+      type('yo come');
+      await check([edit('come', 'como', 'verb_conjugation')]);
+      await accept('como');
+      type('s');
+      await expectScored('yo comos', {'yo': own, 'comos': own});
+    });
+
+    test('nor for a message typed over it', () async {
+      type('vivo en el casa hoy');
+      await check([edit('el casa', 'la casa', 'article')]);
+      await accept('la casa');
+      // With everything selected, the first key takes its place.
+      composer.textController.text = 'a';
+      type(' mi me gusta');
+      await expectScored('a mi me gusta', {
+        'a': own,
+        'mi': own,
+        'me': own,
+        'gusta': own,
+      });
+    });
+  });
+
+  test('a wrong choice taken first counts on the word too', () async {
+    type('yo come');
+    await check([
+      {
+        ...edit('come', 'como', 'verb_conjugation'),
+        'choices': [
+          {'value': 'como', 'type': 'suggestion'},
+          {'value': 'comes', 'type': 'distractor'},
+        ],
+      },
+    ]);
+    (await open('como')).selectChoice(1);
+    await accept('como');
+    await expectScored('yo como', {
+      'yo': own,
+      'como': ['corIGC:2', 'incIGC:-1'],
     });
   });
 }

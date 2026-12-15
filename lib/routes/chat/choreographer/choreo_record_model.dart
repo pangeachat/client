@@ -1,4 +1,7 @@
 import 'dart:convert';
+import 'dart:ui' show TextRange;
+
+import 'package:characters/characters.dart';
 
 import 'package:fluffychat/routes/chat/choreographer/choreo_edit_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_model.dart';
@@ -298,13 +301,19 @@ class ChoreoRecordModel {
   }
 
   /// [edit], made to the latest step's text, as the same edit to
-  /// [originalText]; null when it starts before or inside some step's change.
+  /// [originalText]; null when it starts before or inside some step's change
+  /// or correction.
   ChoreoEditModel? _beforeAllSteps(ChoreoEditModel edit) {
     var offset = edit.offset;
-    for (final step in choreoSteps.reversed) {
+    for (var i = choreoSteps.length - 1; i >= 0; i--) {
+      final step = choreoSteps[i];
       final changed = step.edits;
       if (changed == null) return null;
       if (offset < changed.offset + changed.insert.length) return null;
+      if (step.acceptedOrIgnoredMatch != null) {
+        final correction = step.correctionIn(stepText(stepIndex: i));
+        if (correction != null && offset < correction.end) return null;
+      }
       offset -= changed.insert.length - changed.length;
     }
     return ChoreoEditModel(
@@ -404,6 +413,27 @@ class ChoreoRecordStepModel {
     }
 
     return acceptedOrIgnoredMatch?.match.selectedChoice?.value;
+  }
+
+  /// Where this step's correction is in [text], the composer's after the step;
+  /// null when it has none there.
+  TextRange? correctionIn(String text) {
+    final correction = acceptedOrIgnoredMatch;
+    final choice = correction?.match.selectedChoice?.value ?? '';
+    if (correction == null ||
+        correction.status.isOpen ||
+        choice.isEmpty ||
+        correction.match.offset < 0) {
+      return null;
+    }
+
+    final start = text.characters
+        .take(correction.match.offset)
+        .toString()
+        .length;
+    // silent-ok: a step rebuilt from an old event can lack its correction
+    if (!text.startsWith(choice, start)) return null;
+    return TextRange(start: start, end: start + choice.length);
   }
 
   bool get isGrammarErrorPracticeTarget {
