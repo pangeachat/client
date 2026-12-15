@@ -184,6 +184,21 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  testWidgets('a phone on its side can scroll to Create account', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(667, 320);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pumpEmailForm(tester);
+    expect(tester.takeException(), isNull);
+
+    final button = find.widgetWithText(ElevatedButton, 'Create account');
+    await tester.ensureVisible(button);
+    await tester.pumpAndSettle();
+    expect(tester.getRect(button).bottom, lessThanOrEqualTo(320));
+  });
+
   testWidgets('without an invitation the address is empty', (tester) async {
     await SpaceCodeRepo.clearPendingInvitation();
     await pumpEmailForm(tester);
