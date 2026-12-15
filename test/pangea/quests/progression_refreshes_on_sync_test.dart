@@ -263,8 +263,8 @@ void main() {
     expect(QuestObjectivesLoader.sharedProgressionReady, isTrue);
   });
 
-  test('a map update that could not read the open course leaves its progress '
-      'in place until the learner leaves the course', () async {
+  test('an open course keeps its progress through a map update that could not '
+      'read it, and none of it outlasts the page', () async {
     stubOutline();
     final stubbed = QuestRepo.debugBuildOutline!;
     const otherRoomId = '!other:fakeServer.notExisting';
@@ -285,7 +285,6 @@ void main() {
 
     QuestRepo.debugBuildOutline = stubbed;
     final loader = QuestObjectivesLoader(client: client);
-    addTearDown(loader.dispose);
     await loader.loadOutline(questId, courseRoomId: courseRoomId);
 
     MissionXpCache.instance.seed(xpByRoom: {sessionId: 10});
@@ -293,7 +292,7 @@ void main() {
     await pumpEventQueue();
     expect(loader.missionProgress(missionId)?.xp, 10);
 
-    client.getRoomById(courseRoomId)!.membership = Membership.leave;
+    loader.dispose();
     map.recomputeProgress(client);
     await pumpEventQueue();
     expect(loader.progression.value.forCourse(courseRoomId), isNull);

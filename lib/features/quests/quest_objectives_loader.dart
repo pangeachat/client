@@ -62,6 +62,7 @@ class QuestObjectivesLoader {
     MissionXpCache.instance
       ..ensureWired()
       ..addListener(_onXpChanged);
+    _progression.addListener(_restoreOwnCourse);
 
     // Activity-card text is served in the resolved display language (#8577)
     // and [QuestRepo.outline] keys its cache on it — but nothing asked again
@@ -172,6 +173,7 @@ class QuestObjectivesLoader {
     _starsSub?.cancel();
     _displayLanguageSub?.cancel();
     MissionXpCache.instance.removeListener(_onXpChanged);
+    _progression.removeListener(_restoreOwnCourse);
     _courseMissionsSub?.cancel();
     _coursePlanSub?.cancel();
     _planArrivalTimer?.cancel();
@@ -212,8 +214,8 @@ class QuestObjectivesLoader {
   /// notifier fired there marks every listening builder dirty mid-build,
   /// which the framework rejects. A microtask runs once the build has
   /// unwound, and the pins manager's own copy stays synchronous for the map.
-  static void publishProgression(ProgressionResolution value, Client? client) =>
-      scheduleMicrotask(() => _setShared(value, client));
+  static void publishProgression(ProgressionResolution value) =>
+      scheduleMicrotask(() => _setShared(value));
 
   /// Whether [sharedProgression] holds a real resolution yet — one resolved
   /// from loaded outlines. Until then its value is the empty placeholder, so
@@ -221,19 +223,9 @@ class QuestObjectivesLoader {
   static bool get sharedProgressionReady => _sharedProgressionReady;
   static bool _sharedProgressionReady = false;
 
-  /// A publisher whose read of a course failed resolves without it, so that
-  /// course keeps the entry another publisher gave it, as long as it is still
-  /// joined on the same plan and in the learner's language. Dropping it took
-  /// an open course's progress back to loading (#9864).
-  static void _setShared(ProgressionResolution value, Client? client) {
+  static void _setShared(ProgressionResolution value) {
     _sharedProgressionReady = true;
-    _progression.value = value.keepingFrom(_progression.value, (quest) {
-      final room = client?.getRoomById(quest.courseId);
-      return room != null &&
-          room.membership == Membership.join &&
-          room.coursePlan?.uuid == quest.questId &&
-          CourseLanguageScope.courseInTargetLanguage(room);
-    });
+    _progression.value = value;
   }
 
   /// The shared resolution outlives a test, so a test that reads its starting
@@ -407,14 +399,7 @@ class QuestObjectivesLoader {
     final allCourses = _objectiveCache.outlines.isNotEmpty;
     final cache = allCourses ? _objectiveCache : _ownCourseCache;
     if (_disposed || cache.outlines.isEmpty) return;
-    final resolution = cache.resolution(
-      client.userXpByActivity(MissionXpCache.instance.creditedXpByRoom),
-      practiceXpByLemma: MissionXpCache.instance.practiceXpByLemma,
-      recordedByCourse: MissionXpCache.instance.recordedByCourse,
-      inScope: (courseId) => CourseLanguageScope.courseInTargetLanguage(
-        client.getRoomById(courseId),
-      ),
-    );
+    final resolution = _resolutionOf(cache);
     if (loadGen != _loadGeneration) return;
     // Checked after the resolution, whose reads are what start reloading a
     // plan that has just expired from the cache.
@@ -422,13 +407,42 @@ class QuestObjectivesLoader {
     _plansAwaited = plansAwaited;
     if (plansAwaited) _recheckPlans();
     if (allCourses) {
-      _setShared(resolution, client);
+      _setShared(resolution);
     } else {
       _progression.value = _progression.value.withCourseFrom(
         resolution,
         cache.outlines.single.courseId,
       );
     }
+  }
+
+  ProgressionResolution _resolutionOf(JoinedObjectiveCache cache) =>
+      cache.resolution(
+        client.userXpByActivity(MissionXpCache.instance.creditedXpByRoom),
+        practiceXpByLemma: MissionXpCache.instance.practiceXpByLemma,
+        recordedByCourse: MissionXpCache.instance.recordedByCourse,
+        inScope: (courseId) => CourseLanguageScope.courseInTargetLanguage(
+          client.getRoomById(courseId),
+        ),
+      );
+
+  /// Puts this loader's course back when another publisher left it out: the
+  /// map resolves without a course whose read failed for it, which took an
+  /// open course's progress back to loading (#9864). Resolved from current XP,
+  /// and only while this loader lives, so no old figure outlasts the page.
+  void _restoreOwnCourse() {
+    final courseId = _courseId;
+    if (_disposed ||
+        courseId == null ||
+        _ownCourseCache.outlines.firstOrNull?.courseId != courseId ||
+        _progression.value.forCourse(courseId) != null ||
+        client.getRoomById(courseId)?.membership != Membership.join) {
+      return;
+    }
+    final own = _resolutionOf(_ownCourseCache);
+    // Out of the learner's language: left out on purpose.
+    if (own.quests.isEmpty) return;
+    _progression.value = _progression.value.withCourseFrom(own, courseId);
   }
 
   /// While a plan this course counts is loading, checks every

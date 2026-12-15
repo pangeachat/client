@@ -233,19 +233,6 @@ class ProgressionResolution {
     ],
   );
 
-  /// This resolution plus each of [previous]'s courses it has no entry for and
-  /// [keep] accepts.
-  ProgressionResolution keepingFrom(
-    ProgressionResolution previous,
-    bool Function(QuestProgress quest) keep,
-  ) => ProgressionResolution(
-    quests: [
-      ...quests,
-      for (final quest in previous.quests)
-        if (forCourse(quest.courseId) == null && keep(quest)) quest,
-    ],
-  );
-
   /// This course's resolved quest, or null when it isn't in scope (not joined,
   /// or the resolution hasn't landed). Callers fail soft on null rather than
   /// falling back to another course's numbers.
