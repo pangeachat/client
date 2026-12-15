@@ -138,6 +138,11 @@ class WorldMapPinsManager {
   /// world, or a selected quest's activities). Thin: id, title, point.
   List<QuestActivityCard> _pins = [];
 
+  /// The course load [_pins] is waiting for, null on the world map. Course
+  /// reads can finish out of order, so one the learner has since left must not
+  /// put its pins on the map.
+  Object? _courseLoad;
+
   Map<String, PinSignals> _signals = {};
 
   /// The learner's goal checkmarks per activity — the pins' checkmark display
@@ -739,9 +744,12 @@ class WorldMapPinsManager {
   /// (Will's decision). Skipped when the course is already a joined course (its
   /// outline is in the objective cache) or already resolved for this scope.
   /// [rules] is the course's own list and pins: a previewed course's, from its
-  /// room preview; none for a plan picked in "Start my own".
+  /// room preview; none for a plan picked in "Start my own". [courseRoomId] is
+  /// the course's room when the learner is in it but the joined-course cache is
+  /// not built yet, so this shares the course page's read.
   Future<void> ensureScopedCourseOutline(
     CourseMapContext scope, {
+    String? courseRoomId,
     CourseListRules rules = CourseListRules.none,
   }) async {
     if (_scopedCourseOutlineScope == scope) return;
@@ -759,6 +767,7 @@ class WorldMapPinsManager {
       // with the plan's selections.
       final outline = (await QuestRepo.outline(
         coursePlanId,
+        courseRoomId: courseRoomId,
         courseLoIds: rules.missions?.allLoIds ?? const {},
         copyRevision: rules.revision,
         activityIds: rules.activityIds,
@@ -777,11 +786,14 @@ class WorldMapPinsManager {
   int get courseScopedCopyRevision => _courseScopedCopyRevision;
   int _courseScopedCopyRevision = 0;
 
-  Future<void> loadCourseScopedPins(
+  /// False when the learner moved on before the read finished, and the pins
+  /// were left alone.
+  Future<bool> loadCourseScopedPins(
     String courseId, {
     CourseListRules rules = CourseListRules.none,
     String? courseRoomId,
   }) async {
+    final load = _courseLoad = Object();
     _courseScopedCopyRevision = rules.revision;
     // The outline the course page reads, so the two share one read.
     // [courseRoomId] admits the quest owner's private activities when this
@@ -793,14 +805,15 @@ class WorldMapPinsManager {
       copyRevision: rules.revision,
       activityIds: rules.activityIds,
     );
+    if (!identical(_courseLoad, load)) return false;
     final outline = outlineResult.result;
     if (outline == null) {
       // A rate-limit pause means we never asked (#8360), so the course is not
       // known to be empty — hold the pins we have instead of blanking the map
       // for the length of the pause. Any real failure still empties it.
-      if (outlineResult.error is RateLimitedException) return;
+      if (outlineResult.error is RateLimitedException) return true;
       _pins = [];
-      return;
+      return true;
     }
 
     // The course's own list: its copy's per-Mission activities, else the
@@ -816,6 +829,7 @@ class WorldMapPinsManager {
       selections: outline.quest.activitySelections,
       listedLoIds: outline.quest.learningObjectiveIds.toSet(),
     ).where((card) => card.point != null).toList();
+    return true;
   }
 
   Future<void> loadWorldScopedPins({
@@ -823,6 +837,7 @@ class WorldMapPinsManager {
     String? l2,
     String? l1,
   }) async {
+    _courseLoad = null;
     final pins = (await ActivityMapRepo.bboxPins(
       bounds: bounds,
       l2: l2,
@@ -834,7 +849,7 @@ class WorldMapPinsManager {
     // on a transient network blip is worse than holding the last good
     // viewport, and the next camera settle refetches. Only a successful empty
     // list means the viewport is genuinely empty, and that still clears.
-    if (pins == null) return;
+    if (pins == null || _courseLoad != null) return;
     // A discussion is a course's activity: it shows on a course's map, never
     // the world map. The bbox read leaves discussions out too; this keeps the
     // rule if an older server sends one.

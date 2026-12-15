@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
 
+import 'package:async/async.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
@@ -10,8 +12,10 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
+import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/routes/world/map_context.dart';
 import 'package:fluffychat/routes/world/world_map_pins_manager.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -316,6 +320,47 @@ void main() {
       expect(manager.focusPoints, isNotEmpty);
     });
 
+    test('opened twice shows the course opened last, whichever is read '
+        'first', () async {
+      final reads = <String, Completer<Result<QuestOutline>>>{};
+      QuestRepo.debugBuildOutline = (id, {courseRoomId}) =>
+          (reads[courseRoomId!] = Completer()).future;
+      addTearDown(() => QuestRepo.debugBuildOutline = null);
+      const empty = QuestOutline(
+        quest: QuestPlan(
+          id: 'q1',
+          name: '',
+          description: '',
+          targetLanguage: 'es',
+          sequence: [],
+        ),
+        groups: [],
+      );
+      final manager = WorldMapPinsManager();
+
+      final first = manager.loadCourseScopedPins('q1', courseRoomId: '!a');
+      final last = manager.loadCourseScopedPins('q1', courseRoomId: '!b');
+      reads['!b']!.complete(Result.value(empty));
+      expect(await last, isTrue);
+      reads['!a']!.complete(Result.value(empty));
+      expect(await first, isFalse);
+    });
+
+    test('ranks from the course page\'s one read too', () async {
+      final requests = <Uri>[];
+      final manager = WorldMapPinsManager();
+      await serving(placed, requests, () async {
+        await Future.wait([
+          manager.ensureScopedCourseOutline(
+            const CourseMapContext('q1'),
+            courseRoomId: '!r',
+          ),
+          manager.loadCourseScopedPins('q1', courseRoomId: '!r'),
+        ]);
+      });
+      expect(requests, hasLength(1));
+    });
+
     test('keeps its pins while the server has asked us to wait', () async {
       addTearDown(QuestRepo.activityReadPause.reset);
       final requests = <Uri>[];
@@ -498,6 +543,22 @@ void main() {
     expect(shown.quest.learningObjectiveIds, ['lo1', 'lo-added']);
     // The original is hidden but its stars still reach the copy.
     expect(shown.credit.canonicalOf('a1'), 'c1');
+  });
+
+  test('a read that waited asks in the language it is kept under', () async {
+    final requests = <Uri>[];
+    await serving(listing(), requests, () async {
+      final reads = [
+        for (var i = 0; i <= QuestRepo.maxOutlineReads; i++)
+          QuestRepo.outline('q1', courseRoomId: '!r$i'),
+      ];
+      QuestRepo.debugDisplayL1 = 'es';
+      await Future.wait(reads);
+    });
+    expect(
+      {for (final request in requests) request.queryParameters['l1']},
+      {'en'},
+    );
   });
 
   test('a new record revision misses the cached listing', () async {

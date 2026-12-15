@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:collection/collection.dart';
 
 /// Runs at most [maxRunning] reads at once. The rest wait, and the one asked
-/// for last runs next, so what the learner just opened never sits behind the
-/// reads the app started in the background.
+/// for last runs next, so what the learner just opened goes ahead of the reads
+/// the app had already queued.
 class ConcurrentReadLimit {
   ConcurrentReadLimit({required this.maxRunning, required this.maxHold});
 

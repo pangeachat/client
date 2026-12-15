@@ -370,6 +370,7 @@ class QuestRepo {
   /// first failed read is the result.
   static Future<Result<Map<String, dynamic>>> _questOutlineBodies(
     String questId, {
+    required String l1,
     String? courseRoomId,
     List<String> extraLoIds = const [],
     Set<String> activityIds = const {},
@@ -389,6 +390,7 @@ class QuestRepo {
     for (final chunk in chunks) {
       final result = await _questOutlineBody(
         questId,
+        l1: l1,
         courseRoomId: courseRoomId,
         extraLoIds: chunk,
         activityIds: activityIds,
@@ -516,6 +518,7 @@ class QuestRepo {
   /// activation, not once per suppressed read (client#8507).
   static Future<Result<Map<String, dynamic>>> _questOutlineBody(
     String questId, {
+    required String l1,
     String? courseRoomId,
     List<String> extraLoIds = const [],
     Set<String> activityIds = const {},
@@ -546,7 +549,7 @@ class QuestRepo {
           // per activity (#8577). `version_id` is computed over canonical
           // content, so it is identical across `l1` values and session
           // pinning is unaffected.
-          'l1': displayL1,
+          'l1': l1,
         },
       );
       final requests = Requests(
@@ -560,7 +563,7 @@ class QuestRepo {
           : await requests.post(
               url: PApiUrls.questActivities(questId),
               body: {
-                'l1': displayL1,
+                'l1': l1,
                 'activity_ids': activityIds.toList(),
                 if (extraLoIds.isNotEmpty) 'extra_lo_ids': extraLoIds,
               },
@@ -724,6 +727,7 @@ class QuestRepo {
   >
   _questOutlineRead(
     String questId, {
+    required String l1,
     String? courseRoomId,
     List<String> extraLoIds = const [],
     Set<String> activityIds = const {},
@@ -731,6 +735,7 @@ class QuestRepo {
     try {
       final bodyResult = await _questOutlineBodies(
         questId,
+        l1: l1,
         courseRoomId: courseRoomId,
         extraLoIds: extraLoIds,
         activityIds: activityIds,
@@ -915,8 +920,10 @@ class QuestRepo {
   }) async {
     final previewIds = courseRoomId == null ? activityIds : const <String>{};
     final previewLoIds = courseRoomId == null ? courseLoIds : const <String>{};
+    // Read once: a queued read must ask in the language it is cached under.
+    final l1 = displayL1;
     final cacheKey =
-        '$questId|${courseRoomId ?? ''}|$displayL1'
+        '$questId|${courseRoomId ?? ''}|$l1'
         '${copyRevision > 0 ? '|r$copyRevision' : ''}'
         '${previewIds.isEmpty ? '' : '|${(previewIds.toList()..sort()).join(',')}'}'
         '${previewLoIds.isEmpty ? '' : '|lo:${(previewLoIds.toList()..sort()).join(',')}'}';
@@ -938,6 +945,7 @@ class QuestRepo {
           // bypasses the persisted removed verdict, not just this memo.
           : _buildOutline(
               questId,
+              l1: l1,
               courseRoomId: courseRoomId,
               forceRefresh: forceRefresh,
               courseLoIds: courseLoIds,
@@ -960,6 +968,7 @@ class QuestRepo {
   /// for its Missions and activities). Uncached; callers use [outline].
   static Future<Result<QuestOutline>> _buildOutline(
     String questId, {
+    required String l1,
     String? courseRoomId,
     bool forceRefresh = false,
     Set<String> courseLoIds = const {},
@@ -974,6 +983,7 @@ class QuestRepo {
 
       final outlineResult = await _questOutlineRead(
         questId,
+        l1: l1,
         courseRoomId: courseRoomId,
         extraLoIds: extraLoIdsFor(courseLoIds, quest.learningObjectiveIds),
         activityIds: activityIds,
