@@ -591,9 +591,17 @@ void main() {
       testWidgets('$name words keep their places when highlighted', (
         tester,
       ) async {
+        // The bot's plain text, before its tokens arrive.
+        await pump(tester, parts, langCode, withTokens: false, width: null);
+        final plain = tester.getSize(find.byType(HtmlMessage));
+
         await pump(tester, parts, langCode, withTokens: true, width: null);
         expect(find.byType(HighlightBox), findsNothing);
         final size = tester.getSize(find.byType(HtmlMessage));
+        expect(size.height, closeTo(plain.height, 1));
+        // A wrapped right-to-left message is as wide as its longest line once
+        // it has tokens, highlighted or not; its plain text fills the bubble.
+        if (langCode == 'es') expect(size.width, closeTo(plain.width, 1));
         final boxes = tokenRects(tester);
         expect(
           boxes.map((b) => b.top).toSet().length,

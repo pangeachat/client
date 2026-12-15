@@ -27,8 +27,9 @@ TextStyle highlightTextStyle({
 );
 
 /// How far a [HighlightBox] reaches past each side of its word. Half a space at
-/// the message font size, so the boxes of two neighbouring words meet rather
-/// than overlap.
+/// the message font size, so the boxes of two words with a space between them
+/// meet. Boxes of words written with no space, as in Chinese, overlap by twice
+/// this, which shows as a faint darker sliver.
 const double highlightOverhang = 2;
 
 /// The rounded backfill box behind `TokenRenderingUtil.vocabHighlight`: [color]
