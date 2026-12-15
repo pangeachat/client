@@ -5,6 +5,7 @@ import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/features/student_invitations/pending_claims.dart';
 import 'package:fluffychat/features/student_invitations/student_invitation_api.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/routes/home/join_course_badge.dart';
 
 /// The seat invitation card on the sign-up and login pages (SPEC §4 Student
@@ -53,23 +54,24 @@ class _InvitationNoticeState extends State<InvitationNotice> {
     try {
       final hint = await _api.hint(widget.pending.invitationId);
       if (mounted) setState(() => _hint = hint);
-    } on StudentInvitationApiException catch (e) {
+    } on PangeaHttpException catch (e, s) {
       if (e.statusCode != 404) {
-        _keepWithoutHint();
+        _keepWithoutHint(e, s);
         return;
       }
       await SpaceCodeRepo.clearPendingInvitationIf(widget.pending.invitationId);
       if (!mounted) return;
       setState(() => _gone = true);
       widget.onDropped?.call();
-    } catch (_) {
-      _keepWithoutHint();
+    } catch (e, s) {
+      _keepWithoutHint(e, s);
     }
   }
 
-  // silent-ok: the hint only names the course; without it the card still
-  // shows, and the open after sign-in decides.
-  void _keepWithoutHint() {
+  /// The card still shows, and the open after sign-in decides. Reported,
+  /// because without the hint nothing tells the student which address to use.
+  void _keepWithoutHint(Object e, StackTrace s) {
+    logInvitationError(e, s);
     if (mounted) setState(() => _hint = const InvitationHint());
   }
 
