@@ -406,7 +406,10 @@ class QuestObjectivesLoader {
     if (allCourses) {
       _setShared(resolution);
     } else {
-      _progression.value = _progression.value.mergedWith(resolution);
+      _progression.value = _progression.value.withCourseFrom(
+        resolution,
+        cache.outlines.single.courseId,
+      );
     }
   }
 
@@ -597,16 +600,15 @@ class QuestObjectivesLoader {
     }
     _updateQuest(AsyncLoaded(outline), loadGen);
 
-    if (courseRoomId != null) {
-      await _ownCourseCache.rebuildFromJoinedCourses(
-        client,
-        onlyRoomId: courseRoomId,
-        onError: reportCourseOutlineFailure,
-      );
-      _resolveProgression(loadGen);
-    }
-
     try {
+      if (courseRoomId != null) {
+        await _ownCourseCache.rebuildFromJoinedCourses(
+          client,
+          onlyRoomId: courseRoomId,
+          onError: reportCourseOutlineFailure,
+        );
+        _resolveProgression(loadGen);
+      }
       await _objectiveCache.rebuildFromJoinedCourses(
         client,
         // The SAME reporter the world map's rebuild passes — one throttle
