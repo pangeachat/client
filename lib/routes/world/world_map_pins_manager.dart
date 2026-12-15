@@ -669,7 +669,7 @@ class WorldMapPinsManager {
     if (_objectiveCache.ids.isNotEmpty ||
         (_objectiveCacheBuilt &&
             (client == null || client.joinedCourseRooms.isEmpty))) {
-      QuestObjectivesLoader.publishProgression(_progression);
+      QuestObjectivesLoader.publishProgression(_progression, client);
     }
   }
 

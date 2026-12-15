@@ -20,6 +20,7 @@ import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orche
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
+import 'package:fluffychat/routes/world/world_map_pins_manager.dart';
 import '../courses/course_missions_fixtures.dart';
 import '../get_test_client.dart';
 
@@ -46,6 +47,7 @@ void main() {
     QuestRepo.resetOutlineCacheForTest();
     QuestRepo.debugDisplayL1 = 'en';
     MissionXpCache.instance.seed();
+    QuestObjectivesLoader.resetSharedForTest();
   });
 
   tearDown(() async {
@@ -259,6 +261,43 @@ void main() {
     expect(loader.progression.value.forCourse(otherRoomId), isNotNull);
     expect(loader.progression.value.quests, hasLength(2));
     expect(QuestObjectivesLoader.sharedProgressionReady, isTrue);
+  });
+
+  test('a map update that could not read the open course leaves its progress '
+      'in place until the learner leaves the course', () async {
+    stubOutline();
+    final stubbed = QuestRepo.debugBuildOutline!;
+    const otherRoomId = '!other:fakeServer.notExisting';
+    registerCourseSpace();
+    registerCourseSpace(roomId: otherRoomId);
+    registerSession();
+
+    // The map's read of the course fails; the learner then opens it.
+    QuestRepo.debugBuildOutline = (id, {courseRoomId}) async =>
+        courseRoomId == otherRoomId
+        ? stubbed(id, courseRoomId: courseRoomId)
+        : Result.error(Exception('503'));
+    final map = WorldMapPinsManager();
+    map.recomputeProgress(client);
+    await map.rebuildObjectiveCache(client);
+    await pumpEventQueue();
+    expect(map.progression.forCourse(courseRoomId), isNull);
+
+    QuestRepo.debugBuildOutline = stubbed;
+    final loader = QuestObjectivesLoader(client: client);
+    addTearDown(loader.dispose);
+    await loader.loadOutline(questId, courseRoomId: courseRoomId);
+
+    MissionXpCache.instance.seed(xpByRoom: {sessionId: 10});
+    map.recomputeProgress(client);
+    await pumpEventQueue();
+    expect(loader.missionProgress(missionId)?.xp, 10);
+
+    client.getRoomById(courseRoomId)!.membership = Membership.leave;
+    map.recomputeProgress(client);
+    await pumpEventQueue();
+    expect(loader.progression.value.forCourse(courseRoomId), isNull);
+    expect(loader.progression.value.forCourse(otherRoomId), isNotNull);
   });
 
   test('a goal awarded while the panel is open updates its Mission XP '

@@ -212,8 +212,8 @@ class QuestObjectivesLoader {
   /// notifier fired there marks every listening builder dirty mid-build,
   /// which the framework rejects. A microtask runs once the build has
   /// unwound, and the pins manager's own copy stays synchronous for the map.
-  static void publishProgression(ProgressionResolution value) =>
-      scheduleMicrotask(() => _setShared(value));
+  static void publishProgression(ProgressionResolution value, Client? client) =>
+      scheduleMicrotask(() => _setShared(value, client));
 
   /// Whether [sharedProgression] holds a real resolution yet — one resolved
   /// from loaded outlines. Until then its value is the empty placeholder, so
@@ -221,9 +221,27 @@ class QuestObjectivesLoader {
   static bool get sharedProgressionReady => _sharedProgressionReady;
   static bool _sharedProgressionReady = false;
 
-  static void _setShared(ProgressionResolution value) {
+  /// A publisher whose read of a course failed resolves without it, so that
+  /// course keeps the entry another publisher gave it, as long as it is still
+  /// joined on the same plan and in the learner's language. Dropping it took
+  /// an open course's progress back to loading (#9864).
+  static void _setShared(ProgressionResolution value, Client? client) {
     _sharedProgressionReady = true;
-    _progression.value = value;
+    _progression.value = value.keepingFrom(_progression.value, (quest) {
+      final room = client?.getRoomById(quest.courseId);
+      return room != null &&
+          room.membership == Membership.join &&
+          room.coursePlan?.uuid == quest.questId &&
+          CourseLanguageScope.courseInTargetLanguage(room);
+    });
+  }
+
+  /// The shared resolution outlives a test, so a test that reads its starting
+  /// state clears it first.
+  @visibleForTesting
+  static void resetSharedForTest() {
+    _sharedProgressionReady = false;
+    _progression.value = ProgressionResolution.empty;
   }
 
   void _onXpChanged() => _resolveProgression(_loadGeneration);
@@ -404,7 +422,7 @@ class QuestObjectivesLoader {
     _plansAwaited = plansAwaited;
     if (plansAwaited) _recheckPlans();
     if (allCourses) {
-      _setShared(resolution);
+      _setShared(resolution, client);
     } else {
       _progression.value = _progression.value.withCourseFrom(
         resolution,
