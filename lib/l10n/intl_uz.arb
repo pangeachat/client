@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-14 14:23:01.311035",
+    "@@last_modified": "2026-12-15 13:36:06.556924",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10023,5 +10023,7 @@
     "practiceCorrectionReview": "Tuzatishni ko'rib chiqish",
     "practiceGrammarTypeNothingNow": "Hozircha bu usulda mashq qilish uchun hech narsa yo'q. Suhbatni davom ettiring yoki ertaga qayta urinib ko'ring.",
     "grammarPractice": "Grammatika amaliyoti",
-    "vocabPractice": "Lug'at amaliyoti"
+    "vocabPractice": "Lug'at amaliyoti",
+    "courseInviteEmailHint": "Kurs sizni topishi uchun {email} dan foydalaning.",
+    "courseInviteOtherEmailMessage": "Siz baribir kursga qo'shilasiz."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-14 14:22:52.442288",
+    "@@last_modified": "2026-12-15 13:35:59.069894",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Ուղղման վերանայում",
     "practiceGrammarTypeNothingNow": "Այս պահին այս կերպ պարապելու ոչինչ չկա։ Շարունակեք զրուցել կամ նորից փորձեք վաղը։",
     "grammarPractice": "Քերականության պրակտիկա",
-    "vocabPractice": "Բառապաշարի պրակտիկա"
+    "vocabPractice": "Բառապաշարի պրակտիկա",
+    "courseInviteEmailHint": "Օգտագործեք {email}, որպեսզի ձեր դասընթացը գտնի ձեզ։",
+    "courseInviteOtherEmailMessage": "Դուք, միևնույն է, կմիանաք դասընթացին։"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-14 14:22:59.947906",
+    "@@last_modified": "2026-12-15 13:36:05.497232",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Rishikimi i korrigjimit",
     "practiceGrammarTypeNothingNow": "Asgjë për të praktikuar në këtë mënyrë tani. Vazhdoni të bisedoni, ose provoni përsëri nesër.",
     "grammarPractice": "Praktikë gramatikore",
-    "vocabPractice": "Praktikë fjalori"
+    "vocabPractice": "Praktikë fjalori",
+    "courseInviteEmailHint": "Përdorni {email} në mënyrë që kursi juaj t'ju gjejë.",
+    "courseInviteOtherEmailMessage": "Gjithsesi do t'i bashkoheni kursit."
 }

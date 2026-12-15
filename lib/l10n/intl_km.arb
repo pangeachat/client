@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-12-14 14:22:53.298270",
+    "@@last_modified": "2026-12-15 13:36:00.681290",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "ការត្រួតពិនិត្យកែតម្រូវ",
     "practiceGrammarTypeNothingNow": "គ្មានអ្វីត្រូវអនុវត្តតាមវិធីនេះនៅពេលនេះទេ។ បន្តជជែក ឬព្យាយាមម្ដងទៀតនៅថ្ងៃស្អែក។",
     "grammarPractice": "ការអនុវត្តវេយ្យាករណ៍",
-    "vocabPractice": "ការអនុវត្តវាក្យសព្ទ"
+    "vocabPractice": "ការអនុវត្តវាក្យសព្ទ",
+    "courseInviteEmailHint": "ប្រើ {email} ដើម្បីឱ្យវគ្គសិក្សារបស់អ្នកស្វែងរកអ្នក។",
+    "courseInviteOtherEmailMessage": "អ្នកនឹងនៅតែចូលរួមវគ្គសិក្សា។"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-14 14:22:53.965129",
+    "@@last_modified": "2026-12-15 13:36:01.684305",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "پێداچوونەوەی ڕاستکردنەوە",
     "practiceGrammarTypeNothingNow": "هیچ شتێک نییە بۆ ڕاهێنان بەم شێوەیە لە ئێستادا. بەردەوام بە لە چاتکردن، یان سبەی دووبارە هەوڵبدەوە.",
     "grammarPractice": "ڕاهێنانی ڕێزمان",
-    "vocabPractice": "ڕاهێنانی وشەسازی"
+    "vocabPractice": "ڕاهێنانی وشەسازی",
+    "courseInviteEmailHint": "بۆ ئەوەی خولەکەت بدۆزێتەوە، {email} بەکاربهێنە.",
+    "courseInviteOtherEmailMessage": "هێشتا بەشداری خولەکە دەکەیت."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-14 14:22:58.260286",
+    "@@last_modified": "2026-12-15 13:36:03.863745",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "ਸੁਧਾਰ ਦੀ ਸਮੀਖਿਆ",
     "practiceGrammarTypeNothingNow": "ਇਸ ਤਰੀਕੇ ਨਾਲ ਅਭਿਆਸ ਕਰਨ ਲਈ ਇਸ ਵੇਲੇ ਕੁਝ ਨਹੀਂ ਹੈ। ਗੱਲਬਾਤ ਜਾਰੀ ਰੱਖੋ, ਜਾਂ ਕੱਲ੍ਹ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
     "grammarPractice": "ਵਿਆਕਰਨ ਅਭਿਆਸ",
-    "vocabPractice": "ਸ਼ਬਦਾਵਲੀ ਅਭਿਆਸ"
+    "vocabPractice": "ਸ਼ਬਦਾਵਲੀ ਅਭਿਆਸ",
+    "courseInviteEmailHint": "ਆਪਣੇ ਕੋਰਸ ਨੂੰ ਲੱਭਣ ਲਈ {email} ਦੀ ਵਰਤੋਂ ਕਰੋ।",
+    "courseInviteOtherEmailMessage": "ਤੁਸੀਂ ਫਿਰ ਵੀ ਕੋਰਸ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋਗੇ।"
 }

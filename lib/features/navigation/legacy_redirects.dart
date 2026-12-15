@@ -37,10 +37,12 @@ abstract class LegacyRedirects {
     if (PRoutes.isWorldObjectId(segment)) return _resolveActivityLink(uri);
     if (PRoutes.isJoinCode(segment)) {
       // Every other link param is dropped (this link IS the join); a seat
-      // invitation id is kept for the confirmation after sign-in (V4).
+      // invitation id is kept for the confirmation after sign-in (V4), and a
+      // course invitation id for the sign-up and login pages.
       return PRoutes.joinWithCode(
         segment,
         invitationId: PRoutes.invitationIdIn(uri),
+        courseInvitationId: PRoutes.courseInvitationIdIn(uri),
       );
     }
     return null;

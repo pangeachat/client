@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-14 14:22:59.807610",
+    "@@last_modified": "2026-12-15 13:36:05.303743",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -10962,5 +10962,7 @@
     "practiceCorrectionReview": "Pregled ispravki",
     "practiceGrammarTypeNothingNow": "Trenutno nema ničega za vežbanje na ovaj način. Nastavite sa ćaskanjem ili pokušajte ponovo sutra.",
     "grammarPractice": "Vežbanje gramatike",
-    "vocabPractice": "Vežbanje rečnika"
+    "vocabPractice": "Vežbanje rečnika",
+    "courseInviteEmailHint": "Koristite {email} kako bi vas kurs pronašao.",
+    "courseInviteOtherEmailMessage": "I dalje ćete se pridružiti kursu."
 }

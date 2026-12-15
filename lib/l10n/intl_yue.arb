@@ -1226,7 +1226,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-14 14:23:02.218111",
+    "@@last_modified": "2026-12-15 13:36:06.894663",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -10970,5 +10970,7 @@
     "practiceCorrectionReview": "更正複習",
     "practiceGrammarTypeNothingNow": "暫時冇嘢可以練習。繼續傾偈，或者聽日再試吓。",
     "grammarPractice": "文法練習",
-    "vocabPractice": "詞彙練習"
+    "vocabPractice": "詞彙練習",
+    "courseInviteEmailHint": "用{email}，咁你嘅課程就搵到你。",
+    "courseInviteOtherEmailMessage": "你仍然會加入課程。"
 }

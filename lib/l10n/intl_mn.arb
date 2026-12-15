@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-14 14:22:55.766334",
+    "@@last_modified": "2026-12-15 13:36:02.595656",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Засварын тойм",
     "practiceGrammarTypeNothingNow": "Одоогоор ийм байдлаар дадлага хийх зүйл алга. Үргэлжлүүлэн чатлаарай, эсвэл маргааш дахин оролдоно уу.",
     "grammarPractice": "Дүрэм дасгал",
-    "vocabPractice": "Үгийн сангийн дасгал"
+    "vocabPractice": "Үгийн сангийн дасгал",
+    "courseInviteEmailHint": "Таны хичээл таныг олохын тулд {email} хаягийг ашиглана уу.",
+    "courseInviteOtherEmailMessage": "Та хичээлдээ нэгдэх болно."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-14 14:23:01.360448",
+    "@@last_modified": "2026-12-15 13:36:06.663323",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7370,5 +7370,7 @@
     "practiceCorrectionReview": "Ôn tập sửa lỗi",
     "practiceGrammarTypeNothingNow": "Hiện tại không có gì để luyện tập theo cách này. Hãy tiếp tục trò chuyện hoặc thử lại vào ngày mai.",
     "grammarPractice": "Luyện ngữ pháp",
-    "vocabPractice": "Luyện từ vựng"
+    "vocabPractice": "Luyện từ vựng",
+    "courseInviteEmailHint": "Sử dụng {email} để khóa học tìm thấy bạn.",
+    "courseInviteOtherEmailMessage": "Bạn vẫn sẽ tham gia khóa học."
 }

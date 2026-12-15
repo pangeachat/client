@@ -1297,7 +1297,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-14 14:22:51.544146",
+    "@@last_modified": "2026-12-15 13:35:55.866712",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10933,5 +10933,7 @@
     "practiceCorrectionReview": "Gennemgang af rettelse",
     "practiceGrammarTypeNothingNow": "Intet at øve på denne måde lige nu. Fortsæt med at chatte, eller prøv igen i morgen.",
     "grammarPractice": "Grammatikøvelse",
-    "vocabPractice": "Ordforrådsøvelse"
+    "vocabPractice": "Ordforrådsøvelse",
+    "courseInviteEmailHint": "Brug {email}, så dit kursus kan finde dig.",
+    "courseInviteOtherEmailMessage": "Du vil stadig deltage i kurset."
 }

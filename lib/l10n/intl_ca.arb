@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-14 14:22:49.965481",
+    "@@last_modified": "2026-12-15 13:35:55.621483",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10146,5 +10146,7 @@
     "practiceCorrectionReview": "Revisió de la correcció",
     "practiceGrammarTypeNothingNow": "Res a practicar d'aquesta manera ara mateix. Continua xatejant o torna-ho a provar demà.",
     "grammarPractice": "Pràctica de gramàtica",
-    "vocabPractice": "Pràctica de vocabulari"
+    "vocabPractice": "Pràctica de vocabulari",
+    "courseInviteEmailHint": "Utilitza {email} perquè el teu curs et trobi.",
+    "courseInviteOtherEmailMessage": "Igualment t'uniràs al curs."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-14 14:22:49.535648",
+    "@@last_modified": "2026-12-15 13:35:55.129531",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "የእርምት ግምገማ",
     "practiceGrammarTypeNothingNow": "በአሁኑ ጊዜ በዚህ መንገድ የሚለማመዱት ምንም ነገር የለም። ማውራትዎን ይቀጥሉ ወይም ነገ እንደገና ይሞክሩ።",
     "grammarPractice": "ሰዋሰው ልምምድ",
-    "vocabPractice": "የቃላት ልምምድ"
+    "vocabPractice": "የቃላት ልምምድ",
+    "courseInviteEmailHint": "ኮርስዎ እርስዎን እንዲያገኝ {email} ይጠቀሙ።",
+    "courseInviteOtherEmailMessage": "አሁንም ኮርሱን ይቀላቀላሉ።"
 }

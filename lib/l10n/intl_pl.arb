@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-14 14:22:57.864022",
+    "@@last_modified": "2026-12-15 13:36:03.934697",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10104,5 +10104,7 @@
     "practiceCorrectionReview": "Przegląd poprawek",
     "practiceGrammarTypeNothingNow": "Na razie nie ma nic do ćwiczenia w ten sposób. Kontynuuj czatowanie lub spróbuj ponownie jutro.",
     "grammarPractice": "Ćwiczenie gramatyki",
-    "vocabPractice": "Ćwiczenie słownictwa"
+    "vocabPractice": "Ćwiczenie słownictwa",
+    "courseInviteEmailHint": "Użyj adresu {email}, aby kurs Cię znalazł.",
+    "courseInviteOtherEmailMessage": "Nadal dołączysz do kursu."
 }

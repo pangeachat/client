@@ -1287,7 +1287,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-12-14 14:23:00.379028",
+    "@@last_modified": "2026-12-15 13:36:06.514255",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10963,5 +10963,7 @@
     "practiceCorrectionReview": "దిద్దుబాటు సమీక్ష",
     "practiceGrammarTypeNothingNow": "ప్రస్తుతానికి ఈ విధంగా ప్రాక్టీస్ చేయడానికి ఏమీ లేదు. చాట్ చేస్తూ ఉండండి లేదా రేపు మళ్లీ ప్రయత్నించండి.",
     "grammarPractice": "వ్యాకరణ సాధన",
-    "vocabPractice": "పదజాల సాధన"
+    "vocabPractice": "పదజాల సాధన",
+    "courseInviteEmailHint": "మీ కోర్సు మిమ్మల్ని కనుగొనడానికి {email} ఉపయోగించండి.",
+    "courseInviteOtherEmailMessage": "మీరు ఇప్పటికీ కోర్సులో చేరతారు."
 }

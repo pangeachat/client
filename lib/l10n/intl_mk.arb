@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-14 14:22:58.962212",
+    "@@last_modified": "2026-12-15 13:36:02.480675",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Преглед на корекции",
     "practiceGrammarTypeNothingNow": "Моментално нема ништо за вежбање на овој начин. Продолжете да разговарате или обидете се повторно утре.",
     "grammarPractice": "Вежбање граматика",
-    "vocabPractice": "Вежбање речник"
+    "vocabPractice": "Вежбање речник",
+    "courseInviteEmailHint": "Користете {email} за да може курсот да ве најде.",
+    "courseInviteOtherEmailMessage": "Сепак ќе се приклучите на курсот."
 }

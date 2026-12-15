@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-14 14:22:50.638152",
+    "@@last_modified": "2026-12-15 13:35:57.046932",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10016,5 +10016,7 @@
     "practiceCorrectionReview": "Paranduste ülevaade",
     "practiceGrammarTypeNothingNow": "Hetkel pole sel viisil midagi harjutada. Jätka vestlemist või proovi homme uuesti.",
     "grammarPractice": "Grammatikaharjutus",
-    "vocabPractice": "Sõnavaraharjutus"
+    "vocabPractice": "Sõnavaraharjutus",
+    "courseInviteEmailHint": "Kasuta {email}, et kursus sind leiaks.",
+    "courseInviteOtherEmailMessage": "Liitud kursusega ikkagi."
 }

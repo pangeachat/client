@@ -8,10 +8,11 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/routes/home/join_course_badge.dart';
 
-/// The seat invitation card on the sign-up and login pages (SPEC §4 Student
-/// 3): the course name and invited address from the public hint, so the
-/// student signs in with the invited address. Nothing is sent from here;
-/// the invitation is opened after sign-in.
+/// The invitation card on the sign-up and login pages (SPEC §4 Student 3):
+/// the course name and invited address from the public hint, so a student
+/// signs in with the address their teacher invited, and a teacher who opened a
+/// claim link with the one the course was requested from. Nothing is sent from
+/// here; a seat invitation is opened after sign-in.
 ///
 /// An invitation the module no longer knows (withdrawn, used) is dropped,
 /// and [fallback] (the class code card) shows instead: the class code still
@@ -52,7 +53,7 @@ class _InvitationNoticeState extends State<InvitationNotice> {
 
   Future<void> _loadHint() async {
     try {
-      final hint = await _api.hint(widget.pending.invitationId);
+      final hint = await _api.hint(widget.pending);
       if (mounted) setState(() => _hint = hint);
     } on PangeaHttpException catch (e, s) {
       if (e.statusCode != 404) {
@@ -109,7 +110,9 @@ class _InvitationNoticeState extends State<InvitationNotice> {
                   ),
                   if (invitedEmail != null)
                     Text(
-                      l10n.seatInviteEmailHint(invitedEmail),
+                      widget.pending.claimCode == null
+                          ? l10n.seatInviteEmailHint(invitedEmail)
+                          : l10n.courseInviteEmailHint(invitedEmail),
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),

@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-14 14:22:59.755620",
+    "@@last_modified": "2026-12-15 13:36:05.298279",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Dib u eegista sixitaanka",
     "practiceGrammarTypeNothingNow": "Hadda ma jirto wax lagu tababarto sidan. Sii wad sheekaysiga, ama berri isku day mar kale.",
     "grammarPractice": "Layliga naxwaha",
-    "vocabPractice": "Layliga erayada"
+    "vocabPractice": "Layliga erayada",
+    "courseInviteEmailHint": "Isticmaal {email} si koorsadaadu kuu hesho.",
+    "courseInviteOtherEmailMessage": "Weli waxaad ku biiri doontaa koorsada."
 }

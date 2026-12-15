@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-14 14:22:50.845826",
+    "@@last_modified": "2026-12-15 13:35:57.306108",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10371,5 +10371,7 @@
     "practiceCorrectionReview": "Révision des corrections",
     "practiceGrammarTypeNothingNow": "Rien à pratiquer de cette façon pour le moment. Continuez à discuter ou réessayez demain.",
     "grammarPractice": "Pratique de la grammaire",
-    "vocabPractice": "Pratique du vocabulaire"
+    "vocabPractice": "Pratique du vocabulaire",
+    "courseInviteEmailHint": "Utilisez {email} pour que votre cours vous trouve.",
+    "courseInviteOtherEmailMessage": "Vous rejoindrez quand même le cours."
 }

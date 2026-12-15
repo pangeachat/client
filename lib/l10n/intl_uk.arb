@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-14 14:23:00.854116",
+    "@@last_modified": "2026-12-15 13:36:06.314355",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10019,5 +10019,7 @@
     "practiceCorrectionReview": "Перегляд виправлень",
     "practiceGrammarTypeNothingNow": "Наразі немає чого практикувати таким чином. Продовжуйте спілкуватися або спробуйте ще раз завтра.",
     "grammarPractice": "Практика граматики",
-    "vocabPractice": "Практика лексики"
+    "vocabPractice": "Практика лексики",
+    "courseInviteEmailHint": "Використовуйте {email}, щоб курс вас знайшов.",
+    "courseInviteOtherEmailMessage": "Ви все одно приєднаєтеся до курсу."
 }

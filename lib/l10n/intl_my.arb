@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-14 14:22:57.348618",
+    "@@last_modified": "2026-12-15 13:36:03.493581",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "ပြင်ဆင်ချက် ပြန်လည်သုံးသပ်ခြင်း",
     "practiceGrammarTypeNothingNow": "ဒီနည်းနဲ့ လေ့ကျင့်စရာ ဘာမှမရှိသေးပါဘူး။ ဆက်ပြီး စကားပြောပါ၊ ဒါမှမဟုတ် မနက်ဖြန် ထပ်ကြိုးစားပါ။",
     "grammarPractice": "သဒ္ဒါလေ့ကျင့်ခန်း",
-    "vocabPractice": "ဝေါဟာရလေ့ကျင့်ခန်း"
+    "vocabPractice": "ဝေါဟာရလေ့ကျင့်ခန်း",
+    "courseInviteEmailHint": "{email} ကိုသုံးပါ၊ သို့မှသာ သင့်သင်တန်းက သင့်ကို ရှာတွေ့နိုင်မည်။",
+    "courseInviteOtherEmailMessage": "သင်သည် သင်တန်းသို့ ဆက်လက်ဝင်ရောက်နိုင်မည်ဖြစ်သည်။"
 }

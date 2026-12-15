@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-14 14:22:51.529479",
+    "@@last_modified": "2026-12-15 13:35:57.888566",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Bita gyara",
     "practiceGrammarTypeNothingNow": "Babu abin da za a yi a yanzu. Ci gaba da hira, ko gwada gobe.",
     "grammarPractice": "Aikin nahawu",
-    "vocabPractice": "Aikin kalmomi"
+    "vocabPractice": "Aikin kalmomi",
+    "courseInviteEmailHint": "Yi amfani da {email} don kwas ɗinka ya same ka.",
+    "courseInviteOtherEmailMessage": "Har yanzu za ka shiga kwas ɗin."
 }

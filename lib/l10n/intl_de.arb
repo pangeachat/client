@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-14 14:22:49.993516",
+    "@@last_modified": "2026-12-15 13:36:38.739920",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10006,5 +10006,7 @@
     "practiceCorrectionReview": "Korrekturüberprüfung",
     "practiceGrammarTypeNothingNow": "Im Moment gibt es nichts zu üben. Chatte weiter oder versuche es morgen noch einmal.",
     "grammarPractice": "Grammatikübung",
-    "vocabPractice": "Vokabelübung"
+    "vocabPractice": "Vokabelübung",
+    "courseInviteEmailHint": "Verwende {email}, damit dein Kurs dich findet.",
+    "courseInviteOtherEmailMessage": "Du nimmst trotzdem am Kurs teil."
 }

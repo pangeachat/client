@@ -10,6 +10,8 @@ import 'package:universal_html/html.dart' as html;
 
 import 'package:fluffychat/features/dm_invite/dm_invite_controller.dart';
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
+import 'package:fluffychat/features/navigation/legacy_redirects.dart';
+import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/route_paths.dart';
 import 'package:fluffychat/features/navigation/user_id_url.dart';
 import 'package:fluffychat/features/shared_signin/shared_signin_web.dart';
@@ -84,6 +86,9 @@ class PAuthGaurd {
   /// malformed id is dropped. It is opened once after sign-in
   /// (PendingClaimsConsumer), which the signal wakes when it is already
   /// mounted and the landing changes nothing it watches.
+  ///
+  /// A claim link's id (`cinv=`) moves the same way, with the link's code, for
+  /// the signed-out screens (SpaceCodeRepo.pendingCourseInvitation).
   static Future<String?> stashInvitation(Uri uri) async {
     final location = PRoutes.locationWithoutInvitation(uri);
     if (location == null) return null;
@@ -92,12 +97,26 @@ class PAuthGaurd {
       await SpaceCodeRepo.setPendingInvitation(PendingInvitation(id));
       PendingClaimsFlow.signalPending();
     }
+    final courseInvitation = _courseInvitationIn(uri);
+    if (courseInvitation != null) {
+      await SpaceCodeRepo.setPendingCourseInvitation(courseInvitation);
+    }
     return location;
+  }
+
+  /// The course invitation on a claim link, or null. The link that opened the
+  /// web app has not been folded yet, so it is folded here to read its code.
+  static PendingInvitation? _courseInvitationIn(Uri uri) {
+    final id = PRoutes.courseInvitationIdIn(uri);
+    if (id == null) return null;
+    final link = LegacyRedirects.resolve(uri) ?? uri.toString();
+    final code = joinCodeFor(Uri.parse(link));
+    return code == null ? null : PendingInvitation(id, claimCode: code);
   }
 
   /// [stashInvitation] for the link that opened the web app, before analytics
   /// and error reporting start: both report the page's address, and an
-  /// invitation's id is enough to look up the invited email address.
+  /// invitation link is enough to look up the invited email address.
   static Future<void> stashInvitationAtStart() async {
     if (!kIsWeb || PRoutes.locationWithoutInvitation(Uri.base) == null) return;
     await GetStorage.init('class_storage');
@@ -148,7 +167,11 @@ class PAuthGaurd {
   /// landing already on the destination — a logged-in user opening the very
   /// link a stale entry holds — just clears it. The DM invite link keeps its
   /// own entry, consumed from inside the shell (DmInviteFerryConsumer).
+  ///
+  /// A claim link's id goes too, whether or not a destination was kept: with
+  /// its code it is the whole link, and only the signed-out screens use it.
   static Future<String?> consumeCachedDestination(Uri current) async {
+    await SpaceCodeRepo.clearPendingCourseInvitation();
     final destination = SpaceCodeRepo.destination;
     if (destination == null) return null;
     await SpaceCodeRepo.clearDestination();

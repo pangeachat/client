@@ -1900,7 +1900,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-14 14:22:52.881820",
+    "@@last_modified": "2026-12-15 13:36:00.683056",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10913,5 +10913,7 @@
     "practiceCorrectionReview": "შესწორების მიმოხილვა",
     "practiceGrammarTypeNothingNow": "ამჟამად არაფერია სავარჯიშო ამ გზით. გააგრძელეთ ჩეთი, ან სცადეთ ხვალ.",
     "grammarPractice": "გრამატიკის პრაქტიკა",
-    "vocabPractice": "ლექსიკის პრაქტიკა"
+    "vocabPractice": "ლექსიკის პრაქტიკა",
+    "courseInviteEmailHint": "გამოიყენეთ {email}, რათა კურსმა გიპოვოთ.",
+    "courseInviteOtherEmailMessage": "კურსზე მაინც ჩაეწერებით."
 }
