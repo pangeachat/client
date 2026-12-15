@@ -221,7 +221,11 @@ class HtmlMessage extends StatelessWidget {
   late final List<PangeaToken>? tokens = _displayTokens
       ?.where(
         (t) =>
-            !_skippedPos.contains(t.pos) && !t.lemma.text.contains(_digitRegex),
+            !_skippedPos.contains(t.pos) &&
+            !t.lemma.text.contains(_digitRegex) &&
+            // Messages from before May 2026 can hold a token for a line
+            // break. It is no word, and as one the break would not be drawn.
+            t.text.content.trim().isNotEmpty,
       )
       .toList();
 
@@ -276,7 +280,7 @@ class HtmlMessage extends StatelessWidget {
         : [];
 
     for (final TokenPosition tokenPosition in tokenPositions) {
-      String tokenSpanText = tokens!
+      final tokenSpanText = tokens!
           .sublist(tokenPosition.startIndex, tokenPosition.endIndex + 1)
           .map((t) => t.text.content)
           .join();
@@ -304,11 +308,6 @@ class HtmlMessage extends StatelessWidget {
       final after = result[substringIndex].characters
           .skip(tokenIndex + tokenLength)
           .toString();
-
-      if (after.startsWith('\n')) {
-        after.replaceFirst('\n', '');
-        tokenSpanText += '\n';
-      }
 
       result.replaceRange(substringIndex, substringIndex + 1, [
         if (before.isNotEmpty) before,
@@ -474,20 +473,8 @@ class HtmlMessage extends StatelessWidget {
         lines.last.add([(span as WidgetSpan).child]);
         lines.add([]);
       } else {
-        // A token's text ends with the line break after it, which
-        // [_addTokenTags] also leaves at the start of the next node. That
-        // node starts the new line, so the break is counted once and the
-        // token is one line tall.
-        final tokenSpan =
-            span is TextSpan &&
-                child is dom.Element &&
-                child.localName == 'token'
-            ? span.children?.whereType<WidgetSpan>().singleOrNull
-            : null;
         final piece = span is WidgetSpan
             ? span.child
-            : tokenSpan != null
-            ? tokenSpan.child
             : RichText(
                 textScaler: TextScaler.noScaling,
                 text: TextSpan(style: style, children: [span]),
@@ -558,6 +545,31 @@ class HtmlMessage extends StatelessWidget {
     if (blockHtmlTags.contains(node.localName)) return 2;
     if (fullLineHtmlTag.contains(node.localName)) return 1;
     return 0;
+  }
+
+  /// The lines of [nontoken], a run of text between words or tags, without
+  /// the line breaks that only format the HTML source: those after a `<br>`,
+  /// and a single one with no word beside it, such as between two blocks.
+  ///
+  /// A run with nothing beside it on its lines, such as a whole message
+  /// before its tokens arrive, stays in one piece.
+  static List<String> _linesOf(dom.Element nontoken) {
+    final previous = nontoken.previousElementSibling?.localName;
+    final next = nontoken.nextElementSibling?.localName;
+    final text = previous == 'br'
+        ? nontoken.text.replaceFirst(RegExp(r'^\n+'), '')
+        : nontoken.text;
+    if ((previous == null || previous == 'br') &&
+        (next == null || next == 'br')) {
+      return [text];
+    }
+    final besideWord =
+        previous == 'token' ||
+        previous != null &&
+            !blockHtmlTags.contains(previous) &&
+            !fullLineHtmlTag.contains(previous) &&
+            next == 'token';
+    return text == '\n' && !besideWord ? const [] : text.split('\n');
   }
 
   static bool _containsWidget(InlineSpan span) {
@@ -727,104 +739,98 @@ class HtmlMessage extends StatelessWidget {
             ? MatrixState.pAnyState.layerLinkAndKey(tokenTargetKey)
             : null;
 
-        return TextSpan(
-          children: [
-            WidgetSpan(
-              alignment: isPracticeMode
-                  ? PlaceholderAlignment.bottom
-                  : PlaceholderAlignment.middle,
-              child: MediaQuery.withNoTextScaling(
-                child: Column(
-                  children: [
-                    if (token != null &&
-                        overlayController != null &&
-                        !isPracticeMode)
-                      TokenEmojiButton(
-                        token: token,
-                        enabled: token.lemma.saveVocab,
-                        targetId: overlayController!.tokenEmojiPopupKey(token),
-                        selectModeNotifier: overlayController!.selectedMode,
-                        onTap: () => overlayController!
-                            .onClickOverlayMessageToken(token),
-                        textColor: textColor,
+        return WidgetSpan(
+          alignment: isPracticeMode
+              ? PlaceholderAlignment.bottom
+              : PlaceholderAlignment.middle,
+          child: MediaQuery.withNoTextScaling(
+            child: Column(
+              children: [
+                if (token != null &&
+                    overlayController != null &&
+                    !isPracticeMode)
+                  TokenEmojiButton(
+                    token: token,
+                    enabled: token.lemma.saveVocab,
+                    targetId: overlayController!.tokenEmojiPopupKey(token),
+                    selectModeNotifier: overlayController!.selectedMode,
+                    onTap: () =>
+                        overlayController!.onClickOverlayMessageToken(token),
+                    textColor: textColor,
+                  ),
+                if (isPracticeMode &&
+                    token != null &&
+                    overlayController != null)
+                  TokenPracticeButton(
+                    token: token,
+                    controller: overlayController!.practiceController,
+                    textStyle: existingStyle,
+                    width: tokenWidth,
+                    textColor: textColor,
+                  ),
+                CompositedTransformTarget(
+                  link: layerLinkAndKey?.link ?? LayerLink(),
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.translucent,
+                    onTap: onClick != null && token != null
+                        ? () => onClick?.call(token)
+                        : null,
+                    // One MouseRegion per token: HoverBuilder carries the
+                    // cursor and the overlay target key, replacing the
+                    // second wrapper region (issue #8426).
+                    child: HoverBuilder(
+                      key: layerLinkAndKey?.key,
+                      cursor: SystemMouseCursors.click,
+                      builder: (context, hovered) {
+                        final underlineTextWidget = UnderlineText(
+                          text: node.text.trim(),
+                          style: existingStyle,
+                          linkStyle: linkStyle,
+                          textDirection: pangeaMessageEvent?.textDirection,
+                          underlineColor: TokenRenderingUtil.underlineColor(
+                            context,
+                            underlineColor,
+                            selected: selected,
+                            highlighted: highlighted,
+                            isNew: isNew,
+                            practiceMode: isPracticeMode,
+                            hovered: hovered,
+                          ),
+                        );
+                        return ShimmerBackground(
+                          enabled: showShimmer,
+                          borderRadius: BorderRadius.circular(4.0),
+                          child: TokenRenderingUtil.vocabHighlight(
+                            highlight: isVocabHighlight,
+                            child: underlineTextWidget,
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+                if (isPracticeMode &&
+                    token != null &&
+                    overlayController != null)
+                  ListenableBuilder(
+                    listenable: overlayController!.practiceController,
+                    builder: (context, _) => AnimatedSize(
+                      duration: const Duration(
+                        milliseconds: AppConfig.overlayAnimationDuration,
                       ),
-                    if (isPracticeMode &&
-                        token != null &&
-                        overlayController != null)
-                      TokenPracticeButton(
-                        token: token,
-                        controller: overlayController!.practiceController,
-                        textStyle: existingStyle,
+                      curve: Curves.easeOut,
+                      child: SizedBox(
+                        height: practiceMode != MessagePracticeMode.noneSelected
+                            ? 4.0
+                            : 0.0,
                         width: tokenWidth,
-                        textColor: textColor,
-                      ),
-                    CompositedTransformTarget(
-                      link: layerLinkAndKey?.link ?? LayerLink(),
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.translucent,
-                        onTap: onClick != null && token != null
-                            ? () => onClick?.call(token)
-                            : null,
-                        // One MouseRegion per token: HoverBuilder carries the
-                        // cursor and the overlay target key, replacing the
-                        // second wrapper region (issue #8426).
-                        child: HoverBuilder(
-                          key: layerLinkAndKey?.key,
-                          cursor: SystemMouseCursors.click,
-                          builder: (context, hovered) {
-                            final underlineTextWidget = UnderlineText(
-                              text: node.text.trim(),
-                              style: existingStyle,
-                              linkStyle: linkStyle,
-                              textDirection: pangeaMessageEvent?.textDirection,
-                              underlineColor: TokenRenderingUtil.underlineColor(
-                                context,
-                                underlineColor,
-                                selected: selected,
-                                highlighted: highlighted,
-                                isNew: isNew,
-                                practiceMode: isPracticeMode,
-                                hovered: hovered,
-                              ),
-                            );
-                            return ShimmerBackground(
-                              enabled: showShimmer,
-                              borderRadius: BorderRadius.circular(4.0),
-                              child: TokenRenderingUtil.vocabHighlight(
-                                highlight: isVocabHighlight,
-                                child: underlineTextWidget,
-                              ),
-                            );
-                          },
-                        ),
                       ),
                     ),
-                    if (isPracticeMode &&
-                        token != null &&
-                        overlayController != null)
-                      ListenableBuilder(
-                        listenable: overlayController!.practiceController,
-                        builder: (context, _) => AnimatedSize(
-                          duration: const Duration(
-                            milliseconds: AppConfig.overlayAnimationDuration,
-                          ),
-                          curve: Curves.easeOut,
-                          child: SizedBox(
-                            height:
-                                practiceMode != MessagePracticeMode.noneSelected
-                                ? 4.0
-                                : 0.0,
-                            width: tokenWidth,
-                          ),
-                        ),
-                      ),
-                  ],
-                  // ),
-                ),
-              ),
+                  ),
+              ],
+              // ),
             ),
-            if (node.text.endsWith('\n')) const TextSpan(text: '\n'),
-          ],
+          ),
         );
       // Pangea#
       case 'br':
@@ -1265,6 +1271,29 @@ class HtmlMessage extends StatelessWidget {
       block:
       default:
         // #Pangea
+        if (node.localName == 'nontoken' &&
+            node.parent != null &&
+            node.text.contains('\n')) {
+          // Each line is its own inline widget, like a word, with the breaks
+          // between them in the paragraph. A break inside the widget would
+          // make it two lines tall beside the words on its line (#10097).
+          // The lines are drawn from new nodes, which have no parent.
+          return TextSpan(
+            style: existingStyle,
+            children: [
+              for (final (i, line) in _linesOf(node).indexed) ...[
+                if (i > 0) const TextSpan(text: '\n'),
+                if (line.isNotEmpty)
+                  _renderHtml(
+                    dom.Element.tag('nontoken')..text = line,
+                    context,
+                    textStyle,
+                    depth: depth,
+                  ),
+              ],
+            ],
+          );
+        }
         final style = switch (node.localName) {
           'body' => TextStyle(fontSize: fontSize, color: textColor),
           // Text between words takes the words' style, line height included,
