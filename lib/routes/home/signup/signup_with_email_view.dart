@@ -36,12 +36,14 @@ class SignupWithEmailView extends StatelessWidget {
             automaticallyImplyLeading: false,
           ),
           body: Center(
-            child: Container(
-              padding: const EdgeInsets.symmetric(vertical: 16.0),
+            child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 300, maxHeight: 600),
               child: Align(
                 alignment: Alignment.bottomCenter,
                 child: SingleChildScrollView(
+                  // Inside the scroll view, so the first field's floating label,
+                  // which sits above its border, is not clipped.
+                  padding: const EdgeInsets.symmetric(vertical: 16.0),
                   child: Column(
                     spacing: 24.0,
                     children: [

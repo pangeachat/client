@@ -11,6 +11,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
+import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/features/navigation/route_paths.dart';
 import 'package:fluffychat/features/student_invitations/invitation_notice.dart';
@@ -69,6 +70,15 @@ void main() {
       MaterialApp(
         localizationsDelegates: L10n.localizationsDelegates,
         supportedLocales: L10n.supportedLocales,
+        // The app's fields have an outline, with the label across its top.
+        builder: (context, child) => Theme(
+          data: FluffyThemes.buildTheme(
+            context,
+            Brightness.light,
+            Colors.deepPurple,
+          ),
+          child: child!,
+        ),
         home: SignupPage(
           withEmail: withEmail,
           invitationApi: StudentInvitationApi(
@@ -184,14 +194,22 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('a phone on its side can scroll to Create account', (
-    tester,
-  ) async {
+  testWidgets('a phone on its side scrolls from the whole username label to '
+      'Create account', (tester) async {
     tester.view.physicalSize = const Size(667, 320);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await pumpEmailForm(tester);
     expect(tester.takeException(), isNull);
+
+    await tester.enterText(find.byType(TextFormField).first, 'Ana');
+    await tester.pumpAndSettle();
+    expect(
+      tester.getRect(find.text('Your username')).top,
+      greaterThanOrEqualTo(
+        tester.getRect(find.byType(SingleChildScrollView)).top,
+      ),
+    );
 
     final button = find.widgetWithText(ElevatedButton, 'Create account');
     await tester.ensureVisible(button);
