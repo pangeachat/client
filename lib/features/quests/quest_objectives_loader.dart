@@ -616,7 +616,9 @@ class QuestObjectivesLoader {
     );
     final outline = outlineResult.result?.forRules(rules);
 
-    if (_disposed) return;
+    // A slow read of a course this loader has since left must not replace what
+    // it holds for the one it shows now.
+    if (_disposed || loadGen != _loadGeneration) return;
 
     if (outline == null) {
       _rebuildSettled = true;

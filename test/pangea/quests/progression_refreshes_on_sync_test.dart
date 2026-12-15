@@ -263,6 +263,40 @@ void main() {
     expect(QuestObjectivesLoader.sharedProgressionReady, isTrue);
   });
 
+  test('a slow read of the previous course leaves the open course updating '
+      'while the others load', () async {
+    stubOutline();
+    final stubbed = QuestRepo.debugBuildOutline!;
+    const previousRoomId = '!previous:fakeServer.notExisting';
+    const otherRoomId = '!other:fakeServer.notExisting';
+    final previousRead = Completer<void>();
+    final otherRead = Completer<void>();
+    QuestRepo.debugBuildOutline = (id, {courseRoomId}) async {
+      if (courseRoomId == previousRoomId) await previousRead.future;
+      if (courseRoomId == otherRoomId) await otherRead.future;
+      return stubbed(id, courseRoomId: courseRoomId);
+    };
+    registerCourseSpace();
+    registerCourseSpace(roomId: previousRoomId);
+    registerCourseSpace(roomId: otherRoomId);
+    registerSession();
+
+    final loader = QuestObjectivesLoader(client: client);
+    addTearDown(loader.dispose);
+    final left = loader.loadOutline(questId, courseRoomId: previousRoomId);
+    final open = loader.loadOutline(questId, courseRoomId: courseRoomId);
+    await pumpEventQueue();
+    previousRead.complete();
+    await pumpEventQueue();
+
+    MissionXpCache.instance.seed(xpByRoom: {sessionId: 50});
+    await pumpEventQueue();
+    expect(loader.missionProgress(missionId)?.xp, 50);
+
+    otherRead.complete();
+    await Future.wait([left, open]);
+  });
+
   test('an open course keeps its progress through a map update that could not '
       'read it, and none of it outlasts the page', () async {
     stubOutline();
