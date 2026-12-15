@@ -9,10 +9,17 @@ extension CourseAccessRoomExtension on Room {
   /// a write that failed halfway, or another admin's change not yet synced,
   /// the cached join rule can be stale.
   Future<CourseAccess?> fetchCourseAccess() async {
-    final (visibility, joinRule) = await (
-      client.getRoomVisibilityOnDirectory(id),
-      client.getRoomStateWithKey(id, EventTypes.RoomJoinRules, ''),
-    ).wait;
+    final visibilityRead = client.getRoomVisibilityOnDirectory(id);
+    final joinRuleRead = client.getRoomStateWithKey(
+      id,
+      EventTypes.RoomJoinRules,
+      '',
+    );
+    // Not a record's `.wait`: it wraps a failed read in a ParallelWaitError,
+    // which callers don't recognize as a lost connection.
+    await Future.wait([visibilityRead, joinRuleRead]);
+    final visibility = await visibilityRead;
+    final joinRule = await joinRuleRead;
     return CourseAccess.fromSettings(
       visibility,
       JoinRules.values.singleWhereOrNull(
