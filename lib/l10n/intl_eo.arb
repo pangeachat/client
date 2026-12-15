@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-14 14:22:50.219736",
+    "@@last_modified": "2026-12-15 13:35:56.526416",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10958,5 +10958,7 @@
     "practiceCorrectionReview": "Revizio de korektoj",
     "practiceGrammarTypeNothingNow": "Nenio por praktiki tiamaniere nun. Daŭrigu babili, aŭ provu denove morgaŭ.",
     "grammarPractice": "Gramatika praktikado",
-    "vocabPractice": "Vortproviza praktikado"
+    "vocabPractice": "Vortproviza praktikado",
+    "courseInviteEmailHint": "Uzu {email} por ke via kurso trovu vin.",
+    "courseInviteOtherEmailMessage": "Vi ankoraŭ aliĝos al la kurso."
 }

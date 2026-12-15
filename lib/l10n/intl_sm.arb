@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-14 14:22:59.542436",
+    "@@last_modified": "2026-12-15 13:36:05.071476",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Iloiloga o le faasaʻoga",
     "practiceGrammarTypeNothingNow": "Leai se mea e faataʻitaʻi ai i le taimi nei. Ia faʻaauau le talatalanoa, pe toe taumafai taeao.",
     "grammarPractice": "Faʻataʻitaʻiga o le kalama",
-    "vocabPractice": "Faʻataʻitaʻiga o upu"
+    "vocabPractice": "Faʻataʻitaʻiga o upu",
+    "courseInviteEmailHint": "Fa'aaoga le {email} ina ia maua oe e lau kosi.",
+    "courseInviteOtherEmailMessage": "O le a e auai lava i le kosi."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-14 14:22:56.905619",
+    "@@last_modified": "2026-12-15 13:35:58.249995",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Nānā hoʻoponopono",
     "practiceGrammarTypeNothingNow": "ʻAʻohe mea e hoʻomaʻamaʻa ma kēia ʻano i kēia manawa. E hoʻomau i ke kamaʻilio ʻana, a i ʻole e hoʻāʻo hou i ka lā ʻapōpō.",
     "grammarPractice": "Hoʻomaʻamaʻa grammar",
-    "vocabPractice": "Hoʻomaʻamaʻa huaʻōlelo"
+    "vocabPractice": "Hoʻomaʻamaʻa huaʻōlelo",
+    "courseInviteEmailHint": "E hoʻohana iā {email} i loaʻa ai ʻoe i kāu papa.",
+    "courseInviteOtherEmailMessage": "E komo nō ʻoe i ka papa."
 }

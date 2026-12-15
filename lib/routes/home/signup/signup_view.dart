@@ -27,7 +27,7 @@ class SignupPageView extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final joinCode = SpaceCodeRepo.pendingJoinCode;
-    final invitation = SpaceCodeRepo.pendingInvitation;
+    final invitation = SpaceCodeRepo.arrivedInvitation;
     // Keyed, so a reorder keeps the state of a sign-in in progress.
     final methods = [
       PangeaSsoButton(
@@ -90,6 +90,7 @@ class SignupPageView extends StatelessWidget {
                     children: [
                       if (invitation != null)
                         InvitationNotice(
+                          key: ValueKey(invitation.invitationId),
                           pending: invitation,
                           api: controller.widget.invitationApi,
                           onDropped: controller.onInvitationDropped,
@@ -139,10 +140,11 @@ class SignupPageView extends StatelessWidget {
                             textAlign: TextAlign.center,
                           ),
                         ),
-                      // An invited student should use the invited address: email
+                      // Someone invited should use the invited address: email
                       // first, and Apple, which can hide it, last.
                       ...(invitation == null ? methods : methods.reversed),
-                      if (invitation != null)
+                      // A claim link needs no approval, whatever the address.
+                      if (invitation != null && invitation.claimCode == null)
                         Text(
                           L10n.of(context).seatInviteAppleApprovalNote,
                           textAlign: TextAlign.center,

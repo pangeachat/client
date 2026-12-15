@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-14 14:22:58.671187",
+    "@@last_modified": "2026-12-15 13:36:04.237498",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -10019,5 +10019,7 @@
     "practiceCorrectionReview": "Revisão de correção",
     "practiceGrammarTypeNothingNow": "Nada para praticar assim agora. Continue conversando ou tente novamente amanhã.",
     "grammarPractice": "Prática de gramática",
-    "vocabPractice": "Prática de vocabulário"
+    "vocabPractice": "Prática de vocabulário",
+    "courseInviteEmailHint": "Use {email} para que seu curso te encontre.",
+    "courseInviteOtherEmailMessage": "Você ainda entrará no curso."
 }

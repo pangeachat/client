@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-14 14:22:49.370226",
+    "@@last_modified": "2026-12-15 13:35:54.909905",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Pregled ispravki",
     "practiceGrammarTypeNothingNow": "Trenutno nema ništa za vježbanje na ovaj način. Nastavite razgovarati ili pokušajte ponovo sutra.",
     "grammarPractice": "Vježbanje gramatike",
-    "vocabPractice": "Vježbanje rječnika"
+    "vocabPractice": "Vježbanje rječnika",
+    "courseInviteEmailHint": "Koristite {email} kako bi vas kurs pronašao.",
+    "courseInviteOtherEmailMessage": "I dalje ćete se pridružiti kursu."
 }

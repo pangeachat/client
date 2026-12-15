@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-14 14:23:02.047959",
+    "@@last_modified": "2026-12-15 13:36:07.390252",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "קאָרעקטירונג איבערבליק",
     "practiceGrammarTypeNothingNow": "גאָרנישט צו פּראַקטיצירן אַזוי איצט. האַלטן שמועסן, אָדער פּרובירן ווידער מאָרגן.",
     "grammarPractice": "גראַמאַטיק פּראַקטיק",
-    "vocabPractice": "וואָקאַבולאַר פּראַקטיק"
+    "vocabPractice": "וואָקאַבולאַר פּראַקטיק",
+    "courseInviteEmailHint": "ניצט {email} כּדי אײַער קורס זאָל אײַך געפֿינען.",
+    "courseInviteOtherEmailMessage": "איר װעט נאָך אַלץ בײַטרעטן צום קורס."
 }

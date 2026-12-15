@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-14 14:22:50.050404",
+    "@@last_modified": "2026-12-15 13:35:56.158659",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Adolygiad cywiriadau",
     "practiceGrammarTypeNothingNow": "Dim byd i'w ymarfer fel hyn ar hyn o bryd. Daliwch i sgwrsio, neu rhowch gynnig arall yfory.",
     "grammarPractice": "Ymarfer gramadeg",
-    "vocabPractice": "Ymarfer geirfa"
+    "vocabPractice": "Ymarfer geirfa",
+    "courseInviteEmailHint": "Defnyddiwch {email} fel y bydd eich cwrs yn dod o hyd i chi.",
+    "courseInviteOtherEmailMessage": "Byddwch yn dal i ymuno â'r cwrs."
 }

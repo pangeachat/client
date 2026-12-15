@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-14 14:22:56.014793",
+    "@@last_modified": "2026-12-15 13:36:01.398242",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "ತಿದ್ದುಪಡಿ ಪರಿಶೀಲನೆ",
     "practiceGrammarTypeNothingNow": "ಸದ್ಯಕ್ಕೆ ಈ ರೀತಿ ಅಭ್ಯಾಸ ಮಾಡಲು ಏನೂ ಇಲ್ಲ. ಚಾಟ್ ಮಾಡುವುದನ್ನು ಮುಂದುವರಿಸಿ, ಅಥವಾ ನಾಳೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "grammarPractice": "ವ್ಯಾಕರಣ ಅಭ್ಯಾಸ",
-    "vocabPractice": "ಪದಸಂಪತ್ತು ಅಭ್ಯಾಸ"
+    "vocabPractice": "ಪದಸಂಪತ್ತು ಅಭ್ಯಾಸ",
+    "courseInviteEmailHint": "ನಿಮ್ಮ ಕೋರ್ಸ್ ನಿಮ್ಮನ್ನು ಹುಡುಕಲು {email} ಬಳಸಿ.",
+    "courseInviteOtherEmailMessage": "ನೀವು ಇನ್ನೂ ಕೋರ್ಸ್‌ಗೆ ಸೇರುತ್ತೀರಿ."
 }

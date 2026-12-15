@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-14 14:22:51.733315",
+    "@@last_modified": "2026-12-15 13:35:58.635839",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Revizyon koreksyon",
     "practiceGrammarTypeNothingNow": "Pa gen anyen pou pratike konsa kounye a. Kontinye chat, oswa eseye ankò demen.",
     "grammarPractice": "Pratik gramè",
-    "vocabPractice": "Pratik vokabilè"
+    "vocabPractice": "Pratik vokabilè",
+    "courseInviteEmailHint": "Itilize {email} pou kou a ka jwenn ou.",
+    "courseInviteOtherEmailMessage": "W ap toujou antre nan kou a."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-14 14:22:57.312460",
+    "@@last_modified": "2026-12-15 13:35:56.951580",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10019,5 +10019,7 @@
     "practiceCorrectionReview": "Zuzenketaren berrikuspena",
     "practiceGrammarTypeNothingNow": "Ez dago ezer praktikatzeko modu honetan orain. Jarraitu txateatzen, edo saiatu berriro bihar.",
     "grammarPractice": "Gramatika-praktika",
-    "vocabPractice": "Hiztegi-praktika"
+    "vocabPractice": "Hiztegi-praktika",
+    "courseInviteEmailHint": "Erabili {email} zure ikastaroak aurki zaitzan.",
+    "courseInviteOtherEmailMessage": "Dena den, ikastaroan sartuko zara."
 }

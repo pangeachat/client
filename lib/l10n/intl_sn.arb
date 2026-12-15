@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-14 14:22:59.712732",
+    "@@last_modified": "2026-12-15 13:36:05.205036",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Ongororo yekugadzirisa",
     "practiceGrammarTypeNothingNow": "Hapana chekudzidzira nenzira iyi parizvino. Ramba uchitaura, kana edza zvakare mangwana.",
     "grammarPractice": "Kudzidzira girama",
-    "vocabPractice": "Kudzidzira mazwi"
+    "vocabPractice": "Kudzidzira mazwi",
+    "courseInviteEmailHint": "Shandisa {email} kuitira kuti kosi yako ikuwane.",
+    "courseInviteOtherEmailMessage": "Uchabatana nekosi zvakadaro."
 }

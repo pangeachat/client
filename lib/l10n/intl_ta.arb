@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-14 14:23:19.427973",
+    "@@last_modified": "2026-12-15 13:36:05.976117",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -10111,5 +10111,7 @@
     "practiceCorrectionReview": "திருத்த மறுபரிசீலனை",
     "practiceGrammarTypeNothingNow": "தற்போது இந்த வழியில் பயிற்சி செய்ய எதுவும் இல்லை. தொடர்ந்து அரட்டையடிக்கவும் அல்லது நாளை மீண்டும் முயற்சிக்கவும்.",
     "grammarPractice": "இலக்கணப் பயிற்சி",
-    "vocabPractice": "சொல்லகராதிப் பயிற்சி"
+    "vocabPractice": "சொல்லகராதிப் பயிற்சி",
+    "courseInviteEmailHint": "உங்கள் பாடத்திட்டம் உங்களைக் கண்டறிய {email} ஐப் பயன்படுத்தவும்.",
+    "courseInviteOtherEmailMessage": "நீங்கள் இன்னும் பாடத்திட்டத்தில் சேருவீர்கள்."
 }

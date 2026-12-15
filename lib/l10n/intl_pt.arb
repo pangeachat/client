@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-14 14:22:58.320059",
+    "@@last_modified": "2026-12-15 13:36:04.219859",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -10957,5 +10957,7 @@
     "practiceCorrectionReview": "Revisão da correção",
     "practiceGrammarTypeNothingNow": "Nada para praticar assim agora. Continue conversando ou tente novamente amanhã.",
     "grammarPractice": "Prática de gramática",
-    "vocabPractice": "Prática de vocabulário"
+    "vocabPractice": "Prática de vocabulário",
+    "courseInviteEmailHint": "Use {email} para que seu curso encontre você.",
+    "courseInviteOtherEmailMessage": "Você ainda entrará no curso."
 }

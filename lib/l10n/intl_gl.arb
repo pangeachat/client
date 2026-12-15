@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-14 14:22:51.203059",
+    "@@last_modified": "2026-12-15 13:35:57.897828",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10019,5 +10019,7 @@
     "practiceCorrectionReview": "Revisión da corrección",
     "practiceGrammarTypeNothingNow": "Non hai nada que practicar deste xeito agora mesmo. Continúa conversando ou téntao de novo mañá.",
     "grammarPractice": "Práctica de gramática",
-    "vocabPractice": "Práctica de vocabulario"
+    "vocabPractice": "Práctica de vocabulario",
+    "courseInviteEmailHint": "Usa {email} para que o teu curso te atope.",
+    "courseInviteOtherEmailMessage": "Igualmente te unirás ao curso."
 }

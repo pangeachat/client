@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-14 14:22:56.845061",
+    "@@last_modified": "2026-12-15 13:36:03.431323",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Reviżjoni tal-korrezzjoni",
     "practiceGrammarTypeNothingNow": "M'hemm xejn x'tipprattika b'dan il-mod bħalissa. Kompli ċċettja, jew erġa' pprova għada.",
     "grammarPractice": "Prattika tal-grammatika",
-    "vocabPractice": "Prattika tal-vokabularju"
+    "vocabPractice": "Prattika tal-vokabularju",
+    "courseInviteEmailHint": "Uża {email} biex il-kors isibek.",
+    "courseInviteOtherEmailMessage": "Xorta waħda se tingħaqad mal-kors."
 }

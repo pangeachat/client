@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-14 14:23:04.053149",
+    "@@last_modified": "2026-12-15 13:36:01.421289",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10212,5 +10212,7 @@
     "practiceCorrectionReview": "첨삭 복습",
     "practiceGrammarTypeNothingNow": "지금은 연습할 내용이 없습니다. 계속 채팅하거나 내일 다시 시도해 보세요.",
     "grammarPractice": "문법 연습",
-    "vocabPractice": "어휘 연습"
+    "vocabPractice": "어휘 연습",
+    "courseInviteEmailHint": "코스에서 회원님을 찾을 수 있도록 {email}을(를) 사용하세요.",
+    "courseInviteOtherEmailMessage": "그래도 코스에 참여하게 됩니다."
 }

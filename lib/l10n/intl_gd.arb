@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-14 14:22:50.956366",
+    "@@last_modified": "2026-12-15 13:35:58.006882",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Ath-sgrùdadh ceartachaidh",
     "practiceGrammarTypeNothingNow": "Chan eil dad ri chleachdadh san dòigh seo an-dràsta. Cùm a’ cabadaich, no feuch a-rithist a-màireach.",
     "grammarPractice": "Cleachdadh gràmair",
-    "vocabPractice": "Cleachdadh briathrachais"
+    "vocabPractice": "Cleachdadh briathrachais",
+    "courseInviteEmailHint": "Cleachd {email} gus am faigh do chùrsa thu.",
+    "courseInviteOtherEmailMessage": "Thèid thu fhathast a-steach don chùrsa."
 }

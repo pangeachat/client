@@ -401,6 +401,25 @@ void main() {
     );
   });
 
+  test('a claim link reads its hint with its code in the body', () async {
+    routes['POST $prefix/course_invitations/hint'] = (_) => json(200, {
+      'course_name': 'Spanish 101',
+      'invited_email': 'ana@school.edu',
+    });
+
+    final hint = await api().hint(
+      const PendingInvitation(inv, claimCode: 'abc2def'),
+    );
+
+    expect(hint.courseName, 'Spanish 101');
+    expect(hint.invitedEmail, 'ana@school.edu');
+    expect(sent.single.url.query, isEmpty);
+    expect(jsonDecode(sent.single.body), {
+      'invitation_id': inv,
+      'access_code': 'abc2def',
+    });
+  });
+
   test('no email or Matrix id is ever put in a request URL', () async {
     routes['GET $prefix/student_invitations/hint'] = (_) => json(200, {
       'course_name': 'Spanish 101',
@@ -408,7 +427,7 @@ void main() {
     });
     await SpaceCodeRepo.setPendingInvitation(const PendingInvitation(inv));
 
-    await api().hint(inv);
+    await api().hint(const PendingInvitation(inv));
     await flow().consumeInvitation();
 
     expect(sent, hasLength(2));

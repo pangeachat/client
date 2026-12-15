@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-14 14:22:52.438085",
+    "@@last_modified": "2026-12-15 13:35:59.251699",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10122,5 +10122,7 @@
     "practiceCorrectionReview": "Javítás áttekintése",
     "practiceGrammarTypeNothingNow": "Jelenleg nincs mit gyakorolni ezen a módon. Folytasd a csevegést, vagy próbáld meg holnap.",
     "grammarPractice": "Nyelvtani gyakorlás",
-    "vocabPractice": "Szókincsgyakorlás"
+    "vocabPractice": "Szókincsgyakorlás",
+    "courseInviteEmailHint": "Használd a(z) {email} címet, hogy a kurzus megtaláljon téged.",
+    "courseInviteOtherEmailMessage": "Így is csatlakozni fogsz a kurzushoz."
 }

@@ -4,14 +4,16 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/features/student_invitations/pending_claims.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
 
-/// The Synapse module routes the student side calls (C2 open and H1).
+/// The Synapse module routes the student side calls (C2 open and H1), and the
+/// hint of a teacher's claim link.
 ///
-/// Ids and bodies stay out of every error and log: an open carries an
+/// Ids, codes and bodies stay out of every error and log: an open carries an
 /// invitation id, and the hint carries the invited email. Each failure is
 /// therefore raised here, as the type the error handler knows how to class,
 /// and names its route with `{id}` where the id was.
@@ -43,13 +45,24 @@ class StudentInvitationApi {
   static const String alreadyClaimedInCourse =
       'ORG.PANGEA.ALREADY_CLAIMED_IN_COURSE';
 
-  /// H1 — the course name and invited address, no token.
-  Future<InvitationHint> hint(String invitationId) async {
-    final json = await _send(
-      'GET',
-      'student_invitations/hint',
-      query: {'invitation_id': invitationId},
-    );
+  /// The course name and invited address, no token: H1 for a seat, the claim
+  /// hint for a teacher's claim link. That one takes the link's code as well,
+  /// in the body because a request's address is logged.
+  Future<InvitationHint> hint(PendingInvitation invitation) async {
+    final json = invitation.claimCode == null
+        ? await _send(
+            'GET',
+            'student_invitations/hint',
+            query: {'invitation_id': invitation.invitationId},
+          )
+        : await _send(
+            'POST',
+            'course_invitations/hint',
+            body: {
+              'invitation_id': invitation.invitationId,
+              'access_code': invitation.claimCode,
+            },
+          );
     return InvitationHint(
       courseName: _nonEmpty(json['course_name']),
       invitedEmail: _nonEmpty(json['invited_email']),

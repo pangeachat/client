@@ -3052,7 +3052,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-14 14:22:52.433728",
+    "@@last_modified": "2026-12-15 13:35:59.014102",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10645,5 +10645,7 @@
     "practiceCorrectionReview": "Athbhreithniú ceartúcháin",
     "practiceGrammarTypeNothingNow": "Níl aon rud le cleachtadh mar seo faoi láthair. Lean ort ag comhrá, nó bain triail eile as amárach.",
     "grammarPractice": "Cleachtadh gramadaí",
-    "vocabPractice": "Cleachtadh foclóra"
+    "vocabPractice": "Cleachtadh foclóra",
+    "courseInviteEmailHint": "Use {email} so your course finds you.",
+    "courseInviteOtherEmailMessage": "You'll still join the course."
 }
