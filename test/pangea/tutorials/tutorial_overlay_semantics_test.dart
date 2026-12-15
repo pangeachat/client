@@ -222,7 +222,7 @@ void main() {
       expect(focusedLabel(), 'tutorial message');
     });
 
-    testWidgets('is on a greeting whose word cannot be tapped', (tester) async {
+    testWidgets('is on the greeting', (tester) async {
       await tester.pumpWidget(
         harness(
           tutorial: TutorialModel.welcome(const TutorialGreeting('Hello')),
@@ -420,6 +420,37 @@ void main() {
   });
 
   group('a branch step', () {
+    testWidgets(
+      'accepted by keyboard, hands focus to the next card\'s message, '
+      'so Enter goes on rather than skipping',
+      (tester) async {
+        final tour = model(TutorialEnum.appTour);
+        Widget card(int stepIndex) => harness(
+          tutorial: tour,
+          stepIndex: stepIndex,
+          kind: TutorialSequenceKind.appTour,
+          totalSteps: 6,
+        );
+        await tester.pumpWidget(card(0));
+        await pumpFrames(tester);
+        await pumpPastFirstMoment(tester);
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await pumpFrames(tester, 2);
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await pumpTransition(tester);
+        expect((forwards, skips), (1, 0));
+
+        await tester.pumpWidget(card(1));
+        await pumpFrames(tester);
+        expect(focusedLabel(), 'tutorial message');
+        await pumpPastFirstMoment(tester);
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await pumpTransition(tester);
+        expect((forwards, skips), (2, 0));
+      },
+    );
+
     testWidgets(
       'the message is a focused group, not a button; Enter does nothing; '
       'Escape declines',

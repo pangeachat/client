@@ -82,14 +82,17 @@ class _TutorialTooltipWidgetState extends State<TutorialTooltipWidget> {
   }
 
   /// A step can drop the button that moved to it: the map introduction has
-  /// Next and the pin card after it has none. The focus that button held goes
-  /// to the message, since an unmounted control leaves it nowhere (#9050).
+  /// Next and the pin card after it has none, and the tour offer's answers go
+  /// with the offer. The focus that button held goes to the message, since an
+  /// unmounted control leaves it nowhere (#9050).
   @override
   void didUpdateWidget(TutorialTooltipWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
     final droppedNext = oldWidget.onNext != null && widget.onNext == null;
     final droppedSkip = oldWidget.onSkip != null && widget.onSkip == null;
-    if (!droppedNext && !droppedSkip) return;
+    final droppedChoices =
+        oldWidget.choices.isNotEmpty && widget.choices.isEmpty;
+    if (!droppedNext && !droppedSkip && !droppedChoices) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final focused = FocusManager.instance.primaryFocus;
@@ -266,9 +269,12 @@ class _TutorialTooltipWidgetState extends State<TutorialTooltipWidget> {
             ),
           ),
           // Under the progress bar, the card's bottom line. A branch step's
-          // two answers take the same places, in the same styles.
+          // two answers take the same places, in the same styles. Keyed apart:
+          // as one row, the offer's "no" became the next card's Skip and took
+          // the focus, so Enter after accepting the tour ended it.
           if (choices.isNotEmpty)
             _TutorialActionRow(
+              key: const ValueKey('tutorial-choices'),
               skipLabel: _choiceLabel(TutorialChoiceOutcome.decline),
               onSkip: () =>
                   widget.onChoice?.call(TutorialChoiceOutcome.decline),
@@ -278,6 +284,7 @@ class _TutorialTooltipWidgetState extends State<TutorialTooltipWidget> {
             )
           else if (widget.onSkip != null || widget.onNext != null)
             _TutorialActionRow(
+              key: const ValueKey('tutorial-actions'),
               skipLabel: L10n.of(context).skip,
               onSkip: widget.onSkip,
               nextLabel: L10n.of(context).next,
@@ -315,6 +322,7 @@ class _TutorialActionRow extends StatelessWidget {
     required this.onSkip,
     required this.nextLabel,
     required this.onNext,
+    super.key,
   });
 
   @override

@@ -65,21 +65,16 @@ class TutorialOverlayWidget extends StatefulWidget {
       !style.isBranch &&
       style.showsSkip;
 
-  /// Whether this card carries a Next button: every card with nothing to tap
-  /// (#10106). A card that lights something to tap
-  /// ([TutorialStepTemplate.lightsTapTarget]), an armed step, whose tap is the
-  /// learner's own choice, and the greeting's word each leave that as the way
-  /// forward, and a branch's choices are its own. A greeting that fell
-  /// back to plain text has no word to tap, so it does get Next.
+  /// Whether this card carries a Next button: every card with no tap that
+  /// moves on (#10106). A card that lights something to tap
+  /// ([TutorialStepTemplate.lightsTapTarget]) and an armed step, whose tap is
+  /// the learner's own choice, leave that as the way forward, and a branch's
+  /// choices are its own. The greeting has Next even when its word can be
+  /// tapped: that only collects the word and opens its card.
   static bool showsNext({
     required TutorialStepData data,
     required TutorialStepStyle style,
-    required TutorialGreeting? wordBubble,
-  }) =>
-      !style.isBranch &&
-      !data.isArmed &&
-      !style.lightsTapTarget &&
-      !(wordBubble?.isBubble ?? false);
+  }) => !style.isBranch && !data.isArmed && !style.lightsTapTarget;
 
   @override
   State<TutorialOverlayWidget> createState() => _TutorialOverlayWidgetState();
@@ -381,7 +376,6 @@ class _TutorialOverlayWidgetState extends State<TutorialOverlayWidget> {
     final showsNext = TutorialOverlayWidget.showsNext(
       data: data,
       style: step.style,
-      wordBubble: wordBubble,
     );
 
     // What a tap anywhere does — on the scrim and on the card alike. An armed

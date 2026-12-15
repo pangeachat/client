@@ -93,7 +93,7 @@ class TutorialOverlayController {
   final ValueNotifier<int> _sequenceEnded = ValueNotifier(0);
 
   /// The catalog identity of the running sequence — what the card reads for
-  /// its title and Skip control. Null while nothing runs, or for a sequence
+  /// its Skip control. Null while nothing runs, or for a sequence
   /// the catalog does not know (a test's).
   TutorialSequenceKind? get activeSequenceKind =>
       TutorialSequenceKind.of(_activeSequence);

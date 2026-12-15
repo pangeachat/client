@@ -40,7 +40,7 @@ class TutorialStepTemplates {
   static final List<TutorialStepTemplate> welcome = [
     TutorialStepTemplate(
       tooltip: (l10n, _) => l10n.tutorialWelcome,
-      tooltipSize: const Size(280, 200),
+      tooltipSize: const Size(280, 220),
       // No Skip on the greeting alone: it fronts a longer run, so "Skip" here
       // is ambiguous between "skip this hello" and "skip the walkthrough".
       // The way out starts on the next card, where the run's progress shows.

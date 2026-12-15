@@ -13,6 +13,7 @@ import 'package:fluffychat/features/tutorials/tutorial_seen_backfill.dart';
 import 'package:fluffychat/features/tutorials/tutorial_sequences.dart';
 import 'package:fluffychat/features/tutorials/tutorial_state_transition_events.dart';
 import 'package:fluffychat/features/tutorials/tutorial_step_model.dart';
+import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dart';
@@ -1053,24 +1054,25 @@ void main() {
       expect(greeting.isBubble, isTrue);
     });
 
-    test('a bubble is the way forward, so its card shows no Next; a plain '
-        'greeting leaves nothing to tap, so its card does', () {
-      bool showsNext(TutorialGreeting greeting) =>
+    test('the greeting shows Next whether or not its word can be tapped, since '
+        'tapping it only opens the word', () async {
+      final l10n = await lookupL10n(const Locale('en'));
+      for (final greeting in [
+        TutorialGreeting('Bienvenido', token: token(), langCode: 'es'),
+        const TutorialGreeting('Welcome!'),
+      ]) {
+        expect(
           TutorialOverlayWidget.showsNext(
             data: TutorialModel.welcome(greeting).dataAt(0),
-            style: const TutorialStepStyle(
-              tooltip: 'x',
-              tooltipSize: Size(1, 1),
+            style: TutorialEnum.welcome.stepTemplates.single.resolve(
+              l10n,
+              const [],
             ),
-            wordBubble: greeting,
-          );
-      expect(
-        showsNext(
-          TutorialGreeting('Bienvenido', token: token(), langCode: 'es'),
-        ),
-        isFalse,
-      );
-      expect(showsNext(const TutorialGreeting('Welcome!')), isTrue);
+          ),
+          isTrue,
+          reason: greeting.word,
+        );
+      }
     });
 
     test('a greeting with no token is not a bubble — the fallback paths leave '
