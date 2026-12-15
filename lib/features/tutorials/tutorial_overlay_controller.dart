@@ -396,7 +396,7 @@ class TutorialOverlayController {
     // Subsequent tutorials in the sequence reuse this overlay so that the
     // blocking dark layer is never removed between steps.
     // The kind is captured at entry creation: the entry lives exactly as long
-    // as its sequence, so it can never show another sequence's title.
+    // as its sequence, so it never reads another sequence's Skip rule.
     final sequenceKind = activeSequenceKind;
     final entry = OverlayEntry(
       builder: (overlayContext) {

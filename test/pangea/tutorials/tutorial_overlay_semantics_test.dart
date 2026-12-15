@@ -420,6 +420,25 @@ void main() {
   });
 
   group('a branch step', () {
+    testWidgets('gives its longer answer the width the shorter one leaves', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        harness(
+          tutorial: model(TutorialEnum.appTour),
+          kind: TutorialSequenceKind.appTour,
+          totalSteps: 6,
+        ),
+      );
+      await pumpFrames(tester);
+      final accept = find.byKey(const ValueKey('tutorial-next'));
+      final row = find.ancestor(of: accept, matching: find.byType(Row)).first;
+      expect(
+        tester.getSize(accept).width,
+        greaterThan(tester.getSize(row).width / 2),
+      );
+    });
+
     testWidgets(
       'accepted by keyboard, hands focus to the next card\'s message, '
       'so Enter goes on rather than skipping',

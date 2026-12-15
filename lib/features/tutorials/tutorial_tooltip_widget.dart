@@ -338,23 +338,20 @@ class _TutorialActionRow extends StatelessWidget {
             ? MainAxisAlignment.end
             : MainAxisAlignment.spaceBetween,
         children: [
+          // Skip takes only its own width, one short word in every locale, so
+          // a long way on ("Give me a tour") has the rest. Two flexible
+          // children would each stop at half the row.
           if (onSkip != null)
-            Flexible(
+            TextButton(
               key: const ValueKey('tutorial-skip'),
-              child: TextButton(
-                onPressed: onSkip,
-                style: TextButton.styleFrom(
-                  foregroundColor: theme.colorScheme.onSurfaceVariant,
-                  textStyle: textStyle,
-                  minimumSize: minimumSize,
-                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                ),
-                child: Text(
-                  skipLabel,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+              onPressed: onSkip,
+              style: TextButton.styleFrom(
+                foregroundColor: theme.colorScheme.onSurfaceVariant,
+                textStyle: textStyle,
+                minimumSize: minimumSize,
+                padding: const EdgeInsets.symmetric(horizontal: 8.0),
               ),
+              child: Text(skipLabel, maxLines: 1),
             ),
           // Keyed, so keyboard focus stays on Next from one card to the next
           // even where Skip comes or goes beside it.
