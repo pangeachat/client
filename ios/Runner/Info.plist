@@ -97,10 +97,11 @@
 		<!-- A call keeps running when the app leaves the screen. LiveKit puts
 		     the session in playAndRecord/videoChat on connect, but without this
 		     iOS suspends the process on background and the call dies. Camera
-		     capture still stops -- iOS does not allow it in the background --
+		     capture still stops, since iOS does not allow it in the background,
 		     so a backgrounded video call continues as audio. "voip" lets a
 		     VoIP push wake the app to ring on the call screen (CallKit,
-		     client#9411). -->
+		     client#9411). No double hyphens in these comments: XML forbids
+		     them, and fastlane then fails the TestFlight build. -->
 		<string>audio</string>
 		<string>fetch</string>
 		<string>processing</string>
