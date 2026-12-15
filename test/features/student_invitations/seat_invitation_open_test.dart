@@ -18,6 +18,7 @@ import 'package:fluffychat/features/student_invitations/pending_claims_flow.dart
 import 'package:fluffychat/features/student_invitations/student_invitation_api.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/courses/private/course_code_page.dart';
+import '../../pangea/sentry_capture_harness.dart';
 
 /// Spec amendment 2026-10-10 §1: no checkbox anywhere. After sign-in the
 /// app opens the stored invitation (`POST …/student_invitations/{id}/open`,
@@ -380,6 +381,24 @@ void main() {
     });
   });
 
+  test('the signed-out hint goes to the homeserver when SYNAPSE_URL is a bare '
+      'host, as it is in the deployed app', () {
+    addTearDown(
+      () => dotenv.testLoad(
+        mergeWith: {
+          'CHOREO_API': 'https://choreo.example.org',
+          'SYNAPSE_URL': homeserver,
+        },
+      ),
+    );
+    dotenv.testLoad(mergeWith: {'SYNAPSE_URL': 'matrix.example.org'});
+
+    expect(
+      StudentInvitationApi.signedOut().homeserver,
+      Uri.parse('https://matrix.example.org'),
+    );
+  });
+
   test('no email or Matrix id is ever put in a request URL', () async {
     routes['GET $prefix/student_invitations/hint'] = (_) => json(200, {
       'course_name': 'Spanish 101',
@@ -397,13 +416,53 @@ void main() {
     }
   });
 
-  group('no checkbox is rendered anywhere', () {
-    Widget host(Widget child) => MaterialApp(
-      localizationsDelegates: L10n.localizationsDelegates,
-      supportedLocales: L10n.supportedLocales,
-      home: Scaffold(body: SingleChildScrollView(child: child)),
-    );
+  Widget host(Widget child) => MaterialApp(
+    localizationsDelegates: L10n.localizationsDelegates,
+    supportedLocales: L10n.supportedLocales,
+    home: Scaffold(body: SingleChildScrollView(child: child)),
+  );
 
+  group('a failed look-up', () {
+    late SentryEventCounter sentry;
+
+    setUp(() async {
+      sentry = SentryEventCounter();
+      await sentry.init();
+      await SpaceCodeRepo.setPendingInvitation(const PendingInvitation(inv));
+    });
+    tearDown(() => sentry.close());
+
+    Future<void> showCard(WidgetTester tester) async {
+      await tester.pumpWidget(
+        host(
+          InvitationNotice(pending: const PendingInvitation(inv), api: api()),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.runAsync(pumpEventQueue);
+    }
+
+    testWidgets('keeps the card and is reported', (tester) async {
+      // What the app's own web address answers: its page, with a 200.
+      routes['GET $prefix/student_invitations/hint'] = (_) =>
+          http.Response('<!DOCTYPE html>', 200);
+      await showCard(tester);
+
+      expect(sentry.events, 1);
+      expect(find.text('Join your course'), findsOneWidget);
+      expect(SpaceCodeRepo.pendingInvitation?.invitationId, inv);
+    });
+
+    testWidgets('for a withdrawn invitation is not reported', (tester) async {
+      await showCard(tester);
+
+      expect(sentry.events, 0);
+      expect(find.text('Join your course'), findsNothing);
+      expect(SpaceCodeRepo.pendingInvitation, isNull);
+    });
+  });
+
+  group('no checkbox is rendered anywhere', () {
     testWidgets('the sign-up/sign-in invitation card', (tester) async {
       routes['GET $prefix/student_invitations/hint'] = (_) => json(200, {
         'course_name': 'Spanish 101',

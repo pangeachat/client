@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 
 /// The Synapse module routes the student side calls (C2 open and H1).
 ///
@@ -27,7 +28,7 @@ class StudentInvitationApi {
   StudentInvitationApi.signedOut()
     : this(
         httpClient: http.Client(),
-        homeserver: Uri.parse(AppConfig.defaultHomeserver),
+        homeserver: AppConfig.defaultHomeserverUri,
       );
 
   static const String _prefix = '_synapse/client/pangea/v1';
@@ -141,6 +142,14 @@ class StudentInvitationApiException implements Exception {
   String toString() =>
       'StudentInvitationApiException($statusCode, ${errcode ?? 'no errcode'})';
 }
+
+/// Reports a failed module call. The error carries its status and errcode
+/// only, so no invitation id or body reaches Sentry.
+void logInvitationError(Object e, StackTrace s) => ErrorHandler.logError(
+  e: e,
+  s: s,
+  data: const {'feature': 'student_invitations'},
+);
 
 class InvitationHint {
   final String? courseName;
