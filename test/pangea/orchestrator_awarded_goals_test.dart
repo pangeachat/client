@@ -51,7 +51,7 @@ void main() {
         'awards': <String, dynamic>{},
         'progress': {
           'guest': {
-            'slug-1': {'done': 1, 'total': 3},
+            'slug-1': {'done': 1, 'total': 3, 'hint': ' Say why. '},
             'g2': {'done': 5, 'total': 4},
             'g3': {'done': 'one', 'total': 3},
           },
@@ -62,7 +62,9 @@ void main() {
       expect(first?.done, 1);
       expect(first?.total, 3);
       expect(first?.fraction, closeTo(1 / 3, 0.0001));
+      expect(first?.hint, 'Say why.');
       expect(goals.progressForRole('guest', 'g2')?.fraction, 1.0);
+      expect(goals.progressForRole('guest', 'g2')?.hint, '');
       expect(goals.progressForRole('guest', 'g3'), isNull);
       expect(goals.progressForRole('host', 'g1'), isNull);
       expect(

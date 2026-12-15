@@ -209,6 +209,29 @@ void main() {
       expect(tester.widget<LinearProgressIndicator>(bar).value, 2 / 3);
     });
 
+    testWidgets(
+      'shows the hint under the current goal, and makes room for it',
+      (tester) async {
+        final hint = find.byKey(const ValueKey('goal-progress-hint'));
+        await pumpHeader(tester, roleplay());
+        final plain = tester.getSize(find.byType(ActivityGoalBand)).height;
+        expect(hint, findsNothing);
+
+        await pumpHeader(
+          tester,
+          withProgress({
+            'slug-1': {'done': 1, 'total': 3, 'hint': 'Say why you like it.'},
+          }),
+        );
+        expect(find.text('Say why you like it.'), findsOneWidget);
+        expect(
+          tester.getSize(find.byType(ActivityGoalBand)).height,
+          greaterThan(plain),
+        );
+        expect(tester.takeException(), isNull);
+      },
+    );
+
     testWidgets('is absent for a goal with no progress recorded', (
       tester,
     ) async {

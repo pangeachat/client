@@ -10,13 +10,15 @@
 /// declares the goal (callers only ask about ids from a role's own goals
 /// list), matching the bot's expansion semantics.
 /// How far a role is toward one goal that takes several steps to earn:
-/// [done] of [total]. Provisional (#10084): the shape is settled with the
+/// [done] of [total], and a [hint] on what would add the next step (empty
+/// when there is none). Provisional (#10084): the shape is settled with the
 /// orchestrator work in pangeachat/2-step-choreographer#3430.
 class GoalProgress {
   final int done;
   final int total;
+  final String hint;
 
-  const GoalProgress({required this.done, required this.total});
+  const GoalProgress({required this.done, required this.total, this.hint = ''});
 
   double get fraction => total <= 0 ? 0 : (done / total).clamp(0.0, 1.0);
 }
@@ -55,7 +57,7 @@ class OrchestratorAwardedGoals {
     return (goalSlug == null ? null : byGoal[goalSlug]) ?? byGoal[goalId];
   }
 
-  /// Reads `{role_id: {goal_id: {"done": n, "total": n}}}`, skipping any
+  /// Reads `{role_id: {goal_id: {"done": n, "total": n, "hint": s}}}`, skipping any
   /// entry that is not two whole numbers.
   static Map<String, Map<String, GoalProgress>> _progress(
     Map<String, dynamic> json,
@@ -68,10 +70,12 @@ class OrchestratorAwardedGoals {
       byGoal.forEach((goalId, entry) {
         final done = entry is Map ? entry["done"] : null;
         final total = entry is Map ? entry["total"] : null;
+        final hint = entry is Map ? entry["hint"] : null;
         if (goalId is String && done is int && total is int) {
           (progress[roleId] ??= {})[goalId] = GoalProgress(
             done: done,
             total: total,
+            hint: hint is String ? hint.trim() : '',
           );
         }
       });

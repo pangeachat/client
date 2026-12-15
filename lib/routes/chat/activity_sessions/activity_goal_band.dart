@@ -66,6 +66,18 @@ class ActivityGoalBand extends StatelessWidget {
       final full = measure('$text ${l10n.showLess}', null);
       if (full > textHeight) textHeight = full;
     }
+    final hint = _hintText(model);
+    if (hint.isNotEmpty) {
+      final painter = TextPainter(
+        text: TextSpan(text: hint, style: _hintStyle(context)),
+        maxLines: _hintMaxLines,
+        textDirection: Directionality.of(context),
+        textAlign: TextAlign.center,
+        textScaler: MediaQuery.textScalerOf(context),
+      )..layout(maxWidth: maxWidth);
+      textHeight += _hintGap + painter.height.ceilToDouble();
+      painter.dispose();
+    }
     final height =
         chrome +
         (textHeight + _textGap > _closedMinRow
@@ -82,6 +94,30 @@ class ActivityGoalBand extends StatelessWidget {
         GoalHeaderConstants.bandLabelStyle,
       );
 
+  /// The hint's style: smaller and softer than the goal above it.
+  static TextStyle _hintStyle(BuildContext context) =>
+      _textStyle(context).copyWith(
+        fontSize: (_textStyle(context).fontSize ?? 14.0) * 0.85,
+        fontStyle: FontStyle.italic,
+        fontWeight: FontWeight.normal,
+      );
+
+  /// What would add the learner's next step on the current goal (#10084),
+  /// shown under it while it is part done. Empty whenever the band is not
+  /// naming the current goal.
+  static String _hintText(GoalHeaderModel model) {
+    if (model.goals.isEmpty ||
+        (model.callSaving && !model.ownRoleDone) ||
+        model.showDoneButtonHint ||
+        model.ownRoleDone ||
+        model.activeGoal == null) {
+      return '';
+    }
+    return model.activeGoalProgress?.hint ?? '';
+  }
+
+  static const int _hintMaxLines = 2;
+  static const double _hintGap = 2.0;
   static const int _closedMaxLines = 3;
   static const double _closedMinRow = 32.0;
   static const double _verticalPadding = 4.0;
@@ -233,15 +269,44 @@ class ActivityGoalBand extends StatelessWidget {
                                             minHeight: line.maxHeight,
                                           ),
                                           child: Center(
-                                            child: ExpandableText(
-                                              _closedText(l10n, model),
-                                              maxLines: _closedMaxLines,
-                                              textAlign: TextAlign.center,
-                                              style: _textStyle(context),
-                                              expanded: expandedNotifier.value,
-                                              onExpandedChanged: (expanded) =>
-                                                  expandedNotifier.value =
-                                                      expanded,
+                                            child: Column(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                ExpandableText(
+                                                  _closedText(l10n, model),
+                                                  maxLines: _closedMaxLines,
+                                                  textAlign: TextAlign.center,
+                                                  style: _textStyle(context),
+                                                  expanded:
+                                                      expandedNotifier.value,
+                                                  onExpandedChanged:
+                                                      (expanded) =>
+                                                          expandedNotifier
+                                                                  .value =
+                                                              expanded,
+                                                ),
+                                                if (_hintText(model).isNotEmpty)
+                                                  Padding(
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                          top: _hintGap,
+                                                        ),
+                                                    child: Text(
+                                                      _hintText(model),
+                                                      key: const ValueKey(
+                                                        'goal-progress-hint',
+                                                      ),
+                                                      maxLines: _hintMaxLines,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                      textAlign:
+                                                          TextAlign.center,
+                                                      style: _hintStyle(
+                                                        context,
+                                                      ),
+                                                    ),
+                                                  ),
+                                              ],
                                             ),
                                           ),
                                         ),
