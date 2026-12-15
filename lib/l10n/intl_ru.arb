@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-14 14:22:59.017211",
+    "@@last_modified": "2026-12-15 13:36:04.553449",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -10990,5 +10990,7 @@
     "practiceCorrectionReview": "Проверка исправлений",
     "practiceGrammarTypeNothingNow": "Сейчас нечего практиковать таким образом. Продолжайте общаться или попробуйте снова завтра.",
     "grammarPractice": "Практика грамматики",
-    "vocabPractice": "Практика лексики"
+    "vocabPractice": "Практика лексики",
+    "courseInviteEmailHint": "Используйте {email}, чтобы курс вас нашел.",
+    "courseInviteOtherEmailMessage": "Вы все равно присоединитесь к курсу."
 }

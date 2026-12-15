@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-14 14:22:49.408330",
+    "@@last_modified": "2026-12-15 13:35:54.854243",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Düzəlişə baxış",
     "practiceGrammarTypeNothingNow": "Hal-hazırda bu şəkildə məşq etmək üçün heç nə yoxdur. Söhbətə davam edin və ya sabah yenidən cəhd edin.",
     "grammarPractice": "Qrammatika təcrübəsi",
-    "vocabPractice": "Lüğət təcrübəsi"
+    "vocabPractice": "Lüğət təcrübəsi",
+    "courseInviteEmailHint": "Kursunuz sizi tapsın deyə {email} istifadə edin.",
+    "courseInviteOtherEmailMessage": "Yenə də kursa qoşulacaqsınız."
 }

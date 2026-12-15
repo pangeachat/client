@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-14 14:23:01.757762",
+    "@@last_modified": "2026-12-15 13:36:06.994449",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Uhlaziyo loLungiso",
     "practiceGrammarTypeNothingNow": "Akukho nto yakuziqhelanisa ngale ndlela okwangoku. Qhubeka uncokola, okanye zama kwakhona ngomso.",
     "grammarPractice": "Uqheliso lwegrama",
-    "vocabPractice": "Uqheliso lwesigama"
+    "vocabPractice": "Uqheliso lwesigama",
+    "courseInviteEmailHint": "Sebenzisa {email} ukuze ikhosi yakho ikufumane.",
+    "courseInviteOtherEmailMessage": "Usazokujoyina ikhosi."
 }

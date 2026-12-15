@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-14 14:22:58.954103",
+    "@@last_modified": "2026-12-15 13:36:04.739418",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "درستگي جو جائزو",
     "practiceGrammarTypeNothingNow": "هن وقت هن طريقي سان مشق ڪرڻ لاءِ ڪجهه به ناهي. ڳالهيون جاري رکو، يا سڀاڻي وري ڪوشش ڪريو.",
     "grammarPractice": "گرامر جي مشق",
-    "vocabPractice": "لفظن جي مشق"
+    "vocabPractice": "لفظن جي مشق",
+    "courseInviteEmailHint": "استعمال ڪريو {email} ته جيئن توهان جو ڪورس توهان کي ڳولي سگهي.",
+    "courseInviteOtherEmailMessage": "توهان اڃا به ڪورس ۾ شامل ٿيندا."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-14 14:22:58.315101",
+    "@@last_modified": "2026-12-15 13:36:04.019377",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "د سمون بیاکتنه",
     "practiceGrammarTypeNothingNow": "اوس مهال د دې لارې د تمرین لپاره هیڅ شی نشته. خبرو ته دوام ورکړئ، یا سبا بیا هڅه وکړئ.",
     "grammarPractice": "د ګرامر تمرین",
-    "vocabPractice": "د لغتونو تمرین"
+    "vocabPractice": "د لغتونو تمرین",
+    "courseInviteEmailHint": "د {email} څخه کار واخلئ ترڅو ستاسو کورس تاسو ومومي.",
+    "courseInviteOtherEmailMessage": "تاسو به بیا هم په کورس کې شامل شئ."
 }

@@ -5,6 +5,8 @@ class PLocalKey {
   static const String cachedDmInviteUserIdAt = "cacheddminviteuseridat";
   static const String cachedInvitation = "cachedinvitation";
   static const String cachedInvitationAt = "cachedinvitationat";
+  static const String cachedCourseInvitation = "cachedcourseinvitation";
+  static const String cachedCourseInvitationAt = "cachedcourseinvitationat";
   static const String seatApprovalPending = "seatapprovalpending";
   static const String seatApprovalPendingAt = "seatapprovalpendingat";
   static const String beganPayment = "beganWebPayment";

@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-14 14:22:57.332133",
+    "@@last_modified": "2026-12-15 13:36:03.117920",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "सुधार समीक्षा",
     "practiceGrammarTypeNothingNow": "अहिले यसरी अभ्यास गर्न केही छैन। कुराकानी जारी राख्नुहोस्, वा भोलि फेरि प्रयास गर्नुहोस्।",
     "grammarPractice": "व्याकरण अभ्यास",
-    "vocabPractice": "शब्द संग्रह अभ्यास"
+    "vocabPractice": "शब्द संग्रह अभ्यास",
+    "courseInviteEmailHint": "तपाईंको कोर्सले तपाईंलाई फेला पार्न {email} प्रयोग गर्नुहोस्।",
+    "courseInviteOtherEmailMessage": "तपाईं अझै पनि कोर्समा सामेल हुनुहुनेछ।"
 }

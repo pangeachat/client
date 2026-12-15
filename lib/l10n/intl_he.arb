@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-14 14:22:57.004372",
+    "@@last_modified": "2026-12-15 13:35:58.078061",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10927,5 +10927,7 @@
     "practiceCorrectionReview": "סקירת תיקונים",
     "practiceGrammarTypeNothingNow": "אין כרגע מה לתרגל בדרך זו. המשך לשוחח, או נסה שוב מחר.",
     "grammarPractice": "תרגול דקדוק",
-    "vocabPractice": "תרגול אוצר מילים"
+    "vocabPractice": "תרגול אוצר מילים",
+    "courseInviteEmailHint": "השתמש/י ב-{email} כדי שהקורס שלך ימצא אותך.",
+    "courseInviteOtherEmailMessage": "עדיין תצטרף לקורס."
 }

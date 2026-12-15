@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-14 14:23:03.936510",
+    "@@last_modified": "2026-12-15 13:36:06.322863",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10317,5 +10317,7 @@
     "practiceCorrectionReview": "Düzeltme incelemesi",
     "practiceGrammarTypeNothingNow": "Şu an bu şekilde pratik yapılacak bir şey yok. Sohbet etmeye devam edin veya yarın tekrar deneyin.",
     "grammarPractice": "Dil bilgisi alıştırması",
-    "vocabPractice": "Kelime alıştırması"
+    "vocabPractice": "Kelime alıştırması",
+    "courseInviteEmailHint": "Kursunuzun sizi bulabilmesi için {email} adresini kullanın.",
+    "courseInviteOtherEmailMessage": "Yine de kursa katılacaksınız."
 }

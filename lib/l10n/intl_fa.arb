@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-14 14:22:50.630186",
+    "@@last_modified": "2026-12-15 13:35:56.625922",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10107,5 +10107,7 @@
     "practiceCorrectionReview": "بازبینی تصحیح",
     "practiceGrammarTypeNothingNow": "در حال حاضر چیزی برای تمرین به این روش وجود ندارد. به چت کردن ادامه دهید یا فردا دوباره امتحان کنید.",
     "grammarPractice": "تمرین گرامر",
-    "vocabPractice": "تمرین واژگان"
+    "vocabPractice": "تمرین واژگان",
+    "courseInviteEmailHint": "از {email} استفاده کنید تا دوره شما را پیدا کند.",
+    "courseInviteOtherEmailMessage": "شما همچنان به دوره ملحق خواهید شد."
 }

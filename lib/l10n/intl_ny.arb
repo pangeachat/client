@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-14 14:22:57.820773",
+    "@@last_modified": "2026-12-15 13:36:03.778013",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Kuwunika zolakwika",
     "practiceGrammarTypeNothingNow": "Palibe choti muchite panopa. Pitirizani kucheza, kapena yesaninso mawa.",
     "grammarPractice": "Kuchita masewera a galamala",
-    "vocabPractice": "Kuchita masewera a mawu"
+    "vocabPractice": "Kuchita masewera a mawu",
+    "courseInviteEmailHint": "Gwiritsani ntchito {email} kuti kosi yanu ikupezeni.",
+    "courseInviteOtherEmailMessage": "Mudzalowabe mu kosi."
 }

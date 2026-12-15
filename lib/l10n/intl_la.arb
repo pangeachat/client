@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-14 14:23:40.353823",
+    "@@last_modified": "2026-12-15 13:36:01.644966",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Recognitio correctionis",
     "practiceGrammarTypeNothingNow": "Nihil est quod hoc modo nunc exerceas. Perge fabulari, aut cras iterum conare.",
     "grammarPractice": "Grammatica exercitatio",
-    "vocabPractice": "Vocabulorum exercitatio"
+    "vocabPractice": "Vocabulorum exercitatio",
+    "courseInviteEmailHint": "Utere {email} ut cursus tuus te inveniat.",
+    "courseInviteOtherEmailMessage": "Tamen cursum coniunges."
 }

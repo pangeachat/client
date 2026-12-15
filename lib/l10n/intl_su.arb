@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-14 14:23:38.931156",
+    "@@last_modified": "2026-12-15 13:36:05.551805",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Tilik koreksi",
     "practiceGrammarTypeNothingNow": "Henteu aya nu tiasa dilatih ku cara ieu ayeuna. Teraskeun ngobrol, atanapi cobian deui énjing.",
     "grammarPractice": "Latihan tatabasa",
-    "vocabPractice": "Latihan kosakata"
+    "vocabPractice": "Latihan kosakata",
+    "courseInviteEmailHint": "Anggo {email} supados kursus anjeun kapendak.",
+    "courseInviteOtherEmailMessage": "Anjeun tetep bakal ngiringan kursus."
 }

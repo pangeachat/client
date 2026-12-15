@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-14 14:22:49.328936",
+    "@@last_modified": "2026-12-15 13:35:54.933164",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10641,5 +10641,7 @@
     "practiceCorrectionReview": "সংশোধন পর্যালোচনা",
     "practiceGrammarTypeNothingNow": "এই মুহূর্তে এভাবে অনুশীলন করার মতো কিছু নেই। চ্যাট করতে থাকুন, অথবা আগামীকাল আবার চেষ্টা করুন।",
     "grammarPractice": "ব্যাকরণ অনুশীলন",
-    "vocabPractice": "শব্দভান্ডার অনুশীলন"
+    "vocabPractice": "শব্দভান্ডার অনুশীলন",
+    "courseInviteEmailHint": "আপনার কোর্স আপনাকে খুঁজে পেতে {email} ব্যবহার করুন।",
+    "courseInviteOtherEmailMessage": "আপনি এখনও কোর্সে যোগ দেবেন।"
 }

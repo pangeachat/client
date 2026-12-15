@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-14 14:22:49.416455",
+    "@@last_modified": "2026-12-15 13:35:54.817074",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Преглед на корекциите",
     "practiceGrammarTypeNothingNow": "В момента няма какво да упражнявате по този начин. Продължавайте да чатите или опитайте отново утре.",
     "grammarPractice": "Практика по граматика",
-    "vocabPractice": "Практика по лексика"
+    "vocabPractice": "Практика по лексика",
+    "courseInviteEmailHint": "Използвайте {email}, за да може курсът да ви намери.",
+    "courseInviteOtherEmailMessage": "Все пак ще се присъедините към курса."
 }

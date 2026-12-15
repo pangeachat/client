@@ -2926,7 +2926,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-14 14:22:54.495330",
+    "@@last_modified": "2026-12-15 13:36:01.718126",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10794,5 +10794,7 @@
     "practiceCorrectionReview": "Klaidų peržiūra",
     "practiceGrammarTypeNothingNow": "Šiuo metu nėra ką praktikuoti. Tęskite pokalbį arba bandykite dar kartą rytoj.",
     "grammarPractice": "Gramatikos praktika",
-    "vocabPractice": "Žodyno praktika"
+    "vocabPractice": "Žodyno praktika",
+    "courseInviteEmailHint": "Naudokite {email}, kad kursas jus rastų.",
+    "courseInviteOtherEmailMessage": "Vis tiek prisijungsite prie kurso."
 }

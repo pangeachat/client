@@ -2881,7 +2881,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-14 14:22:49.442242",
+    "@@last_modified": "2026-12-15 13:35:55.692588",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9628,5 +9628,7 @@
     "practiceCorrectionReview": "ནོར་བཅོས་བསྐྱར་ཞིབ།",
     "practiceGrammarTypeNothingNow": "ད་ལྟ་འདི་ལྟར་སྦྱོང་བརྡར་བྱེད་རྒྱུ་གང་ཡང་མི་འདུག ཁ་བརྡ་མུ་མཐུད་དུ་གནང་རོགས། ཡང་ན་སང་ཉིན་བསྐྱར་དུ་ཚོད་ལྟ་གནང་།",
     "grammarPractice": "བརྡ་སྤྲོད་སྦྱོང་བརྡར།",
-    "vocabPractice": "ཐ་སྙད་སྦྱོང་བརྡར།"
+    "vocabPractice": "ཐ་སྙད་སྦྱོང་བརྡར།",
+    "courseInviteEmailHint": "{email} བེད་སྤྱོད་གྱིས་ དེ་ནས་ཁྱེད་རང་གི་སློབ་ཚན་གྱིས་ཁྱེད་རང་རྙེད་ངེས།",
+    "courseInviteOtherEmailMessage": "ཁྱེད་རང་ད་དུང་སློབ་ཚན་ནང་ཞུགས་ངེས།"
 }

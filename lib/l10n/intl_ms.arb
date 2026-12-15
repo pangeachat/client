@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-14 14:22:56.569382",
+    "@@last_modified": "2026-12-15 13:36:02.524077",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Semakan pembetulan",
     "practiceGrammarTypeNothingNow": "Tiada apa-apa untuk dilatih dengan cara ini sekarang. Teruskan berbual, atau cuba lagi esok.",
     "grammarPractice": "Latihan tatabahasa",
-    "vocabPractice": "Latihan kosa kata"
+    "vocabPractice": "Latihan kosa kata",
+    "courseInviteEmailHint": "Gunakan {email} supaya kursus anda dapat mencari anda.",
+    "courseInviteOtherEmailMessage": "Anda masih akan menyertai kursus."
 }

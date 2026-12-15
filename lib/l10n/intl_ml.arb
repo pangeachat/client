@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-14 14:22:55.474633",
+    "@@last_modified": "2026-12-15 13:36:02.213289",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "തെറ്റ് തിരുത്തൽ അവലോകനം",
     "practiceGrammarTypeNothingNow": "ഇപ്പോൾ ഈ രീതിയിൽ പരിശീലിക്കാൻ ഒന്നുമില്ല. ചാറ്റ് ചെയ്യുന്നത് തുടരുക, അല്ലെങ്കിൽ നാളെ വീണ്ടും ശ്രമിക്കുക.",
     "grammarPractice": "വ്യാകരണ പരിശീലനം",
-    "vocabPractice": "പദസമ്പത്ത് പരിശീലനം"
+    "vocabPractice": "പദസമ്പത്ത് പരിശീലനം",
+    "courseInviteEmailHint": "നിങ്ങളുടെ കോഴ്‌സ് നിങ്ങളെ കണ്ടെത്താൻ {email} ഉപയോഗിക്കുക.",
+    "courseInviteOtherEmailMessage": "നിങ്ങൾ കോഴ്‌സിൽ ചേരും."
 }

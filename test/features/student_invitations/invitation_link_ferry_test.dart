@@ -36,6 +36,7 @@ void main() {
   setUp(() async {
     await SpaceCodeRepo.clearDestination();
     await SpaceCodeRepo.clearPendingInvitation();
+    await SpaceCodeRepo.clearPendingCourseInvitation();
   });
 
   const code = 'vj3pc8b';
@@ -193,6 +194,122 @@ void main() {
             .millisecondsSinceEpoch,
       );
       expect(SpaceCodeRepo.pendingInvitation, isNull);
+    });
+  });
+
+  /// A teacher's claim link, `<app>/<claim code>?cinv=<id>`: the code claims
+  /// the course, and the id only feeds the signed-out screens (.github#1101).
+  group('a claim link', () {
+    const course = '3f2b8c1e-7f1c-4a58-9d1e-0c4d1c9e2a11';
+
+    /// What the router and the `/` guard do with [link] for a signed-out
+    /// visitor: fold it, stash its id, keep the rest as the destination.
+    Future<void> openSignedOut(String link) async {
+      final folded = Uri.parse(
+        LegacyRedirects.resolve(Uri.parse(link)) ?? link,
+      );
+      final kept = await PAuthGaurd.stashInvitation(folded) ?? '$folded';
+      await PAuthGaurd.preserveDestination(Uri.parse(kept));
+    }
+
+    test('its id waits with its code, out of the kept destination', () async {
+      await openSignedOut('/$code?cinv=$course');
+
+      expect(SpaceCodeRepo.destination, PRoutes.joinWithCode(code));
+      expect(SpaceCodeRepo.pendingCourseInvitation?.invitationId, course);
+      expect(SpaceCodeRepo.pendingCourseInvitation?.claimCode, code);
+      expect(SpaceCodeRepo.arrivedInvitation?.invitationId, course);
+    });
+
+    test('its id leaves the address of the page that opened the app', () async {
+      // Read before the router folds the link, as stashInvitationAtStart does.
+      final location = await PAuthGaurd.stashInvitation(
+        Uri.parse('https://app.pangea.chat/$code?cinv=$course'),
+      );
+      expect(location, '/$code');
+
+      await openSignedOut(location!);
+      expect(SpaceCodeRepo.pendingCourseInvitation?.invitationId, course);
+    });
+
+    test('nothing opens it after sign-in as a student invitation', () async {
+      var signalled = false;
+      void signal() => signalled = true;
+      PendingClaimsFlow.pendingSignal.addListener(signal);
+      addTearDown(() => PendingClaimsFlow.pendingSignal.removeListener(signal));
+
+      await openSignedOut('/$code?cinv=$course');
+
+      expect(signalled, isFalse);
+      expect(PendingClaimsFlow.hasPendingClaim, isFalse);
+      expect(SpaceCodeRepo.seatInvitationWaiting, isFalse);
+    });
+
+    test('the last link opened is the one the screens show', () async {
+      await openSignedOut('/$code?cinv=$course');
+      await openSignedOut('/k7m2qa9?inv=$inv');
+      expect(SpaceCodeRepo.pendingCourseInvitation, isNull);
+      expect(SpaceCodeRepo.arrivedInvitation?.invitationId, inv);
+
+      await openSignedOut('/$code?cinv=$course');
+      expect(SpaceCodeRepo.arrivedInvitation?.invitationId, course);
+    });
+
+    test('a malformed id, or one with no code, is dropped', () async {
+      await openSignedOut('/$code?cinv=${Uri.encodeQueryComponent('a b')}');
+      expect(SpaceCodeRepo.destination, PRoutes.joinWithCode(code));
+      expect(SpaceCodeRepo.pendingCourseInvitation, isNull);
+
+      expect(
+        await PAuthGaurd.stashInvitation(Uri.parse('/?cinv=$course')),
+        '/',
+      );
+      expect(SpaceCodeRepo.pendingCourseInvitation, isNull);
+    });
+
+    // With its code, the stored id is the whole link.
+    String? stored() =>
+        GetStorage('class_storage').read(PLocalKey.cachedCourseInvitation);
+
+    test(
+      'a signed-in landing clears it, with a destination or without',
+      () async {
+        await openSignedOut('/$code?cinv=$course');
+        expect(stored(), isNotNull);
+        expect(
+          await PAuthGaurd.consumeCachedDestination(Uri.parse('/')),
+          PRoutes.joinWithCode(code),
+        );
+        expect(stored(), isNull);
+
+        // Opened while signed in: its id is stored, and no destination is kept.
+        final kept = await PAuthGaurd.stashInvitation(
+          Uri.parse(PRoutes.joinWithCode(code, courseInvitationId: course)),
+        );
+        expect(stored(), isNotNull);
+        await PAuthGaurd.consumeCachedDestination(Uri.parse(kept!));
+        expect(stored(), isNull);
+      },
+    );
+
+    test('a stale one is cleared, though its destination went first', () async {
+      await openSignedOut('/$code?cinv=$course');
+      await SpaceCodeRepo.clearDestination();
+      await GetStorage('class_storage').write(
+        PLocalKey.cachedCourseInvitationAt,
+        DateTime.now()
+            .subtract(SpaceCodeRepo.cacheTTL + const Duration(minutes: 1))
+            .millisecondsSinceEpoch,
+      );
+      expect(SpaceCodeRepo.arrivedInvitation, isNull);
+      expect(stored(), isNull);
+    });
+
+    test('once the course is gone it is cleared by its id', () async {
+      await openSignedOut('/$code?cinv=$course');
+      await SpaceCodeRepo.clearPendingInvitationIf(course);
+      expect(SpaceCodeRepo.arrivedInvitation, isNull);
+      expect(SpaceCodeRepo.pendingJoinCode, code, reason: 'the code stays');
     });
   });
 }

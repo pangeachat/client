@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-14 14:22:53.857031",
+    "@@last_modified": "2026-12-15 13:36:01.629783",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Korektin rivyu",
     "practiceGrammarTypeNothingNow": "Natin nɔ de fɔ praktis naw. Kian chat, ɔ tray bak tumara.",
     "grammarPractice": "Grammar patis",
-    "vocabPractice": "Vocab patis"
+    "vocabPractice": "Vocab patis",
+    "courseInviteEmailHint": "Yuz {email} so dat yu kɔs go fɛn yu.",
+    "courseInviteOtherEmailMessage": "Yu go stil jɔyn di kɔs."
 }

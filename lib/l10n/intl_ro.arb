@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-14 14:22:58.767436",
+    "@@last_modified": "2026-12-15 13:36:04.293212",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10745,5 +10745,7 @@
     "practiceCorrectionReview": "Revizuire corecții",
     "practiceGrammarTypeNothingNow": "Nimic de exersat în acest fel acum. Continuă să conversezi sau încearcă din nou mâine.",
     "grammarPractice": "Exersare gramatică",
-    "vocabPractice": "Exersare vocabular"
+    "vocabPractice": "Exersare vocabular",
+    "courseInviteEmailHint": "Folosește {email} pentru ca cursul să te găsească.",
+    "courseInviteOtherEmailMessage": "Te vei alătura oricum cursului."
 }

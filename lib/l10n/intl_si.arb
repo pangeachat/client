@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-14 14:22:59.252532",
+    "@@last_modified": "2026-12-15 13:36:04.794121",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "නිවැරදි කිරීම් සමාලෝචනය",
     "practiceGrammarTypeNothingNow": "මේ ආකාරයෙන් පුහුණු වීමට දැනට කිසිවක් නැත. කතාබස් කිරීම දිගටම කරගෙන යන්න, නැතහොත් හෙට නැවත උත්සාහ කරන්න.",
     "grammarPractice": "ව්‍යාකරණ පුහුණුව",
-    "vocabPractice": "වචන මාලා පුහුණුව"
+    "vocabPractice": "වචන මාලා පුහුණුව",
+    "courseInviteEmailHint": "ඔබගේ පාඨමාලාවට ඔබව සොයා ගැනීමට {email} භාවිතා කරන්න.",
+    "courseInviteOtherEmailMessage": "ඔබ තවමත් පාඨමාලාවට සම්බන්ධ වනු ඇත."
 }

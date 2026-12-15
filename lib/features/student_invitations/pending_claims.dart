@@ -1,14 +1,19 @@
 import 'dart:convert';
 
-/// A seat invitation the visitor arrived with (`<app>/<class code>?inv=<id>`),
-/// ferried across the login bounce (SpaceCodeRepo.pendingInvitation) until it
-/// is opened once after sign-in.
+/// An invitation the visitor arrived with, ferried across the login bounce: a
+/// seat (`<app>/<class code>?inv=<id>`, SpaceCodeRepo.pendingInvitation),
+/// opened once after sign-in, or a teacher's own course
+/// (`<app>/<claim code>?cinv=<id>`, SpaceCodeRepo.pendingCourseInvitation),
+/// which its code claims as it joins.
 class PendingInvitation {
   final String invitationId;
 
-  const PendingInvitation(this.invitationId);
+  /// The code on a teacher's claim link; null for a seat invitation.
+  final String? claimCode;
 
-  String encode() => jsonEncode({'id': invitationId});
+  const PendingInvitation(this.invitationId, {this.claimCode});
+
+  String encode() => jsonEncode({'id': invitationId, 'code': ?claimCode});
 
   /// Null for anything that is not an entry this class wrote.
   static PendingInvitation? decode(String raw) {
@@ -20,7 +25,11 @@ class PendingInvitation {
       // reader clears it.
       return null;
     }
-    final id = decoded is Map<String, Object?> ? decoded['id'] : null;
-    return id is String && id.isNotEmpty ? PendingInvitation(id) : null;
+    if (decoded is! Map<String, Object?>) return null;
+    final id = decoded['id'];
+    final code = decoded['code'];
+    return id is String && id.isNotEmpty
+        ? PendingInvitation(id, claimCode: code is String ? code : null)
+        : null;
   }
 }

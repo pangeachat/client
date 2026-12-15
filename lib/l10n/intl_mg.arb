@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-14 14:22:55.057065",
+    "@@last_modified": "2026-12-15 13:36:02.318903",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Famerenana fanitsiana",
     "practiceGrammarTypeNothingNow": "Tsy misy azo ampiharina amin'izao fotoana izao. Tohizo ny resaka, na andramo indray rahampitso.",
     "grammarPractice": "Fanazaran-tena amin'ny fitsipiky ny fiteny",
-    "vocabPractice": "Fanazaran-tena amin'ny voambolana"
+    "vocabPractice": "Fanazaran-tena amin'ny voambolana",
+    "courseInviteEmailHint": "Ampiasao ny {email} mba hahitan'ny taranja anao.",
+    "courseInviteOtherEmailMessage": "Mbola hiditra amin'ny taranja ihany ianao."
 }

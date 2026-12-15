@@ -6513,6 +6513,19 @@
     "@seatInviteContinueAnyway": {
         "description": "Second button of that confirmation: signs up with the address the student typed."
     },
+    "courseInviteEmailHint": "Use {email} so your course finds you.",
+    "@courseInviteEmailHint": {
+        "description": "Line on the same invitation card when a teacher opened the link to a course made for them; seatInviteEmailHint is the line a student sees. The placeholder is the email address the teacher requested the course from.",
+        "placeholders": {
+            "email": {
+                "type": "String"
+            }
+        }
+    },
+    "courseInviteOtherEmailMessage": "You'll still join the course.",
+    "@courseInviteOtherEmailMessage": {
+        "description": "Body of the same confirmation when a teacher who opened the link to their course signs up with another address than the one they requested it from; seatInviteOtherEmailApprovalMessage is the student's. A teacher needs no approval."
+    },
     "seatInviteClaimed": "You're in {course}.",
     "@seatInviteClaimed": {
         "description": "Shown after a student opens their course invitation and it is claimed.",

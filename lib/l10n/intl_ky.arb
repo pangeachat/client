@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-14 14:22:54.096350",
+    "@@last_modified": "2026-12-15 13:36:01.608532",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Оңдоону карап чыгуу",
     "practiceGrammarTypeNothingNow": "Учурда мындай жол менен машыгууга эч нерсе жок. Сүйлөшүүнү улантыңыз же эртең кайра аракет кылыңыз.",
     "grammarPractice": "Грамматикалык практика",
-    "vocabPractice": "Сөздүк практикасы"
+    "vocabPractice": "Сөздүк практикасы",
+    "courseInviteEmailHint": "Курсуңуз сизди табышы үчүн {email} колдонуңуз.",
+    "courseInviteOtherEmailMessage": "Сиз дагы эле курска кошуласыз."
 }

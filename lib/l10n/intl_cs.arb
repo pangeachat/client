@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-14 14:22:50.160779",
+    "@@last_modified": "2026-12-15 13:35:55.840761",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10507,5 +10507,7 @@
     "practiceCorrectionReview": "Kontrola opravy",
     "practiceGrammarTypeNothingNow": "Momentálně nic k procvičování. Pokračujte v chatování, nebo to zkuste zítra znovu.",
     "grammarPractice": "Procvičování gramatiky",
-    "vocabPractice": "Procvičování slovní zásoby"
+    "vocabPractice": "Procvičování slovní zásoby",
+    "courseInviteEmailHint": "Použijte {email}, aby vás kurz našel.",
+    "courseInviteOtherEmailMessage": "Do kurzu se i tak připojíte."
 }

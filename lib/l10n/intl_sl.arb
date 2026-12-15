@@ -1765,7 +1765,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-14 14:22:59.335624",
+    "@@last_modified": "2026-12-15 13:36:04.603678",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10958,5 +10958,7 @@
     "practiceCorrectionReview": "Pregled popravkov",
     "practiceGrammarTypeNothingNow": "Trenutno ni ničesar za vadbo na ta način. Nadaljujte s klepetom ali poskusite znova jutri.",
     "grammarPractice": "Vadba slovnice",
-    "vocabPractice": "Vadba besedišča"
+    "vocabPractice": "Vadba besedišča",
+    "courseInviteEmailHint": "Uporabite {email}, da vas bo tečaj našel.",
+    "courseInviteOtherEmailMessage": "Še vedno se boste pridružili tečaju."
 }

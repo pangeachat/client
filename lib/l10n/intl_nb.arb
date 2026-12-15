@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-14 14:22:57.194899",
+    "@@last_modified": "2026-12-15 13:36:02.927278",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10076,5 +10076,7 @@
     "practiceCorrectionReview": "Gjennomgang av rettelser",
     "practiceGrammarTypeNothingNow": "Ingenting å øve på akkurat nå. Fortsett å chatte, eller prøv igjen i morgen.",
     "grammarPractice": "Grammatikkøvelse",
-    "vocabPractice": "Ordforrådsøvelse"
+    "vocabPractice": "Ordforrådsøvelse",
+    "courseInviteEmailHint": "Bruk {email} slik at kurset finner deg.",
+    "courseInviteOtherEmailMessage": "Du blir fortsatt med på kurset."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-14 14:23:01.044655",
+    "@@last_modified": "2026-12-15 13:36:06.330081",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "تۈزىتىشنى تەكشۈرۈش",
     "practiceGrammarTypeNothingNow": "ھازىر بۇ ئۇسۇلدا مەشىق قىلىدىغان ھېچقانداق نەرسە يوق. پاراڭلىشىشنى داۋاملاشتۇرۇڭ ياكى ئەتە قايتا سىناپ بېقىڭ.",
     "grammarPractice": "گرامماتىكا مەشىقى",
-    "vocabPractice": "سۆزلۈك مەشىقى"
+    "vocabPractice": "سۆزلۈك مەشىقى",
+    "courseInviteEmailHint": "كۇرسىڭىز سىزنى تاپالايدىغان قىلىش ئۈچۈن {email} ئىشلىتىڭ.",
+    "courseInviteOtherEmailMessage": "سىز يەنىلا كۇرسقا قاتنىشىسىز."
 }

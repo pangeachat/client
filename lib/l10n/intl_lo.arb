@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-14 14:22:54.532628",
+    "@@last_modified": "2026-12-15 13:36:01.469132",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "ທົບທວນການແກ້ໄຂ",
     "practiceGrammarTypeNothingNow": "ບໍ່ມີຫຍັງໃຫ້ຝຶກແບບນີ້ໃນຕອນນີ້. ສືບຕໍ່ສົນທະນາ, ຫຼືລອງໃໝ່ໃນມື້ອື່ນ.",
     "grammarPractice": "ຝຶກໄວຍາກອນ",
-    "vocabPractice": "ຝຶກຄຳສັບ"
+    "vocabPractice": "ຝຶກຄຳສັບ",
+    "courseInviteEmailHint": "ໃຊ້ {email} ເພື່ອໃຫ້ຫຼັກສູດຂອງທ່ານຊອກຫາທ່ານ.",
+    "courseInviteOtherEmailMessage": "ທ່ານຈະຍັງເຂົ້າຮ່ວມຫຼັກສູດ."
 }

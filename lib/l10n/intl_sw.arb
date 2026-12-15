@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-14 14:23:00.306263",
+    "@@last_modified": "2026-12-15 13:36:05.526855",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Pitia masahihisho",
     "practiceGrammarTypeNothingNow": "Hakuna cha kufanya mazoezi kwa njia hii kwa sasa. Endelea kupiga gumzo, au jaribu tena kesho.",
     "grammarPractice": "Mazoezi ya sarufi",
-    "vocabPractice": "Mazoezi ya msamiati"
+    "vocabPractice": "Mazoezi ya msamiati",
+    "courseInviteEmailHint": "Tumia {email} ili kozi yako ikupate.",
+    "courseInviteOtherEmailMessage": "Bado utajiunga na kozi."
 }

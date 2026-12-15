@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-14 14:22:51.119941",
+    "@@last_modified": "2026-12-15 13:35:57.485442",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Korreksje beoardieling",
     "practiceGrammarTypeNothingNow": "Op dit stuit neat te oefenjen op dizze manier. Bliuw petearje, of besykje it moarn opnij.",
     "grammarPractice": "Grammatika oefenje",
-    "vocabPractice": "Wurdskat oefenje"
+    "vocabPractice": "Wurdskat oefenje",
+    "courseInviteEmailHint": "Brûk {email} sadat dyn kursus dy fine kin.",
+    "courseInviteOtherEmailMessage": "Jo sille noch meidwaan oan de kursus."
 }

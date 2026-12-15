@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-14 14:22:53.357686",
+    "@@last_modified": "2026-12-15 13:35:59.029769",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10092,5 +10092,7 @@
     "practiceCorrectionReview": "Tinjauan koreksi",
     "practiceGrammarTypeNothingNow": "Tidak ada yang bisa dilatih dengan cara ini sekarang. Teruslah mengobrol, atau coba lagi besok.",
     "grammarPractice": "Latihan tata bahasa",
-    "vocabPractice": "Latihan kosakata"
+    "vocabPractice": "Latihan kosakata",
+    "courseInviteEmailHint": "Gunakan {email} agar kursus Anda dapat menemukan Anda.",
+    "courseInviteOtherEmailMessage": "Anda akan tetap bergabung dengan kursus."
 }

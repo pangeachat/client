@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-14 14:22:49.313316",
+    "@@last_modified": "2026-12-15 13:35:55.111429",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2645,5 +2645,7 @@
     "practiceCorrectionReview": "Korreksie-oorsig",
     "practiceGrammarTypeNothingNow": "Niks om nou op hierdie manier te oefen nie. Hou aan gesels, of probeer môre weer.",
     "grammarPractice": "Grammatika-oefening",
-    "vocabPractice": "Woordeskat-oefening"
+    "vocabPractice": "Woordeskat-oefening",
+    "courseInviteEmailHint": "Gebruik {email} sodat jou kursus jou kan vind.",
+    "courseInviteOtherEmailMessage": "Jy sal steeds by die kursus aansluit."
 }
