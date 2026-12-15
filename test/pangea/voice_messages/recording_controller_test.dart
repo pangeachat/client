@@ -87,7 +87,7 @@ void main() {
       expect(message.wav.length, 44 + 16 * 2 * 300);
       expect(message.waveform, hasLength(2));
       expect(sentCount, 1);
-      expect(phone.files.listSync(), isEmpty);
+      await until(() => phone.files.listSync().isEmpty);
       expect(mic().isOn, isFalse);
     });
 
