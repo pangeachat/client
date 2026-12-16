@@ -160,6 +160,8 @@ class _SharedAnalyticsDescription extends StatelessWidget {
     builder: (context, _) {
       final l10n = L10n.of(context);
       return ListTile(
+        // Without a title, a tile still leaves room for one above a single row.
+        minTileHeight: 0,
         subtitle: Text(
           courses.any((shared) => shared.course.offersLeave)
               ? l10n.sharedAnalyticsDesc

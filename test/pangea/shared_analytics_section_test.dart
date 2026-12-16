@@ -248,6 +248,32 @@ void main() {
       expect(find.text(canStop), findsOneWidget);
     });
 
+    // On a wide panel the line without leaving fits on one row.
+    testWidgets('keeps its line as close to the heading on one row as on two', (
+      tester,
+    ) async {
+      await tester.binding.setSurfaceSize(const Size(900, 600));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final store = ProtectedCourseStatusStore.instance;
+      addTearDown(store.clear);
+      final protected = course(client, courseId, [teacherId]);
+      protected.setState(
+        stateEvent(protected, PangeaEventTypes.courseManagement, {
+          'protected': true,
+        }),
+      );
+      client.rooms = [protected];
+      await open(tester);
+      final oneRow = tester.getRect(find.text(cannotStop));
+
+      store.debugSet(learnerId, const ProtectedCourseStatus());
+      await tester.pumpAndSettle();
+      final twoRows = tester.getRect(find.text(canStop));
+
+      expect(twoRows.height, oneRow.height * 2);
+      expect(oneRow.top, twoRows.top);
+    });
+
     testWidgets('names leaving when one of two courses can be left', (
       tester,
     ) async {
