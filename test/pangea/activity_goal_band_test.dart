@@ -17,6 +17,7 @@ import 'package:fluffychat/routes/chat/activity_sessions/activity_goal_title.dar
 import 'package:fluffychat/routes/chat/activity_sessions/activity_media_jump_button.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_status_widget.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/widgets/goal_diamond.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'activity_session_fixtures.dart';
 import 'fake_pangea_controller.dart';
@@ -180,7 +181,7 @@ void main() {
     expect(toggles, [true, false]);
   });
 
-  group('the goal progress bar (#10084)', () {
+  group('goal progress in the diamonds (#10084)', () {
     Room withProgress(Map<String, dynamic> progress) {
       final room = roleplay();
       room.setState(
@@ -196,17 +197,31 @@ void main() {
       return room;
     }
 
-    final bar = find.byKey(const ValueKey('goal-progress-bar'));
+    List<double> fills(WidgetTester tester) => tester
+        .widgetList<GoalStatusWidget>(find.byType(GoalStatusWidget))
+        .map((w) => w.fill)
+        .toList();
 
-    testWidgets('shows the steps done toward the current goal', (tester) async {
+    testWidgets("fills the current goal's diamond by the share done", (
+      tester,
+    ) async {
       await pumpHeader(
         tester,
         withProgress({
-          'slug-1': {'done': 2, 'total': 3},
+          'slug-1': {'done': 40, 'total': 100},
         }),
       );
 
-      expect(tester.widget<LinearProgressIndicator>(bar).value, 2 / 3);
+      expect(fills(tester).first, 0.4);
+      expect(fills(tester).skip(1), everyElement(0.0));
+      expect(find.byType(LinearProgressIndicator), findsNothing);
+    });
+
+    testWidgets('fills by area, so a small share still shows', (tester) async {
+      // 12% of the area reaches about a quarter of the way up.
+      expect(GoalDiamond.levelFor(0.12), closeTo(0.245, 0.001));
+      expect(GoalDiamond.levelFor(0.5), 0.5);
+      expect(GoalDiamond.levelFor(1), 1.0);
     });
 
     testWidgets(
@@ -232,15 +247,17 @@ void main() {
       },
     );
 
-    testWidgets('is absent for a goal with no progress recorded', (
+    testWidgets('leaves the diamond empty with no progress recorded', (
       tester,
     ) async {
       await pumpHeader(tester, roleplay());
 
-      expect(bar, findsNothing);
+      expect(fills(tester), everyElement(0.0));
     });
 
-    testWidgets('is absent for a goal earned in one step', (tester) async {
+    testWidgets('leaves the diamond empty for a goal earned in one step', (
+      tester,
+    ) async {
       await pumpHeader(
         tester,
         withProgress({
@@ -248,20 +265,21 @@ void main() {
         }),
       );
 
-      expect(bar, findsNothing);
+      expect(fills(tester), everyElement(0.0));
     });
 
-    testWidgets('ignores progress on a goal that is not the current one', (
+    testWidgets('shows no hint for a goal that is not the current one', (
       tester,
     ) async {
       await pumpHeader(
         tester,
         withProgress({
-          'slug-2': {'done': 1, 'total': 3},
+          'slug-2': {'done': 1, 'total': 3, 'hint': 'Add a reason.'},
         }),
       );
 
-      expect(bar, findsNothing);
+      expect(find.text('Add a reason.'), findsNothing);
+      expect(fills(tester)[1], closeTo(1 / 3, 0.001));
     });
   });
 

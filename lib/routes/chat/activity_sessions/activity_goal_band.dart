@@ -187,7 +187,6 @@ class ActivityGoalBand extends StatelessWidget {
       final language = model.sessionLanguage;
 
       final showList = open && goals.isNotEmpty;
-      final progress = model.activeGoalProgress;
       return Material(
         color: GoalHeaderConstants.bandColor(
           theme,
@@ -332,20 +331,6 @@ class ActivityGoalBand extends StatelessWidget {
                     ),
                   ),
                 ),
-                // Steps done toward the current goal, plain for now (#10084).
-                if (progress != null)
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    child: LinearProgressIndicator(
-                      key: const ValueKey('goal-progress-bar'),
-                      value: progress.fraction,
-                      minHeight: 4.0,
-                      color: theme.pangea.goldGraphic,
-                      backgroundColor: theme.pangea.goldGraphic.withAlpha(50),
-                    ),
-                  ),
               ],
             ),
           ),

@@ -48,7 +48,10 @@ class ActivityGoalTitle extends StatelessWidget {
       return LayoutBuilder(
         builder: (context, constraints) {
           final width = constraints.maxWidth;
-          final diamondsWidth = GoalDiamondRow.widthFor(goals.length);
+          final diamondsWidth = GoalDiamondRow.widthFor(
+            goals.length,
+            hasActive: activeId != null,
+          );
           // Centred in the whole row while the button leaves room for that;
           // otherwise centred in what the button leaves.
           final trueCentre =
@@ -75,6 +78,7 @@ class ActivityGoalTitle extends StatelessWidget {
                     child: GoalDiamondRow(
                       goals: goals,
                       isGoalCompleted: model.isGoalCompleted,
+                      fillFor: model.fillFor,
                       activeGoalId: activeId,
                       isStarTarget: true,
                     ),

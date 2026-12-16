@@ -13,6 +13,11 @@ class PointsGainedAnimation extends StatefulWidget {
   final String targetID;
   final bool invert;
 
+  /// Whether the particles leave in every direction and keep going, rather
+  /// than up and then falling: for an anchor at the top of the screen, where
+  /// up is off it (#10084).
+  final bool outward;
+
   /// The overlay this burst opens, so a second burst on the same anchor (a
   /// goal's, beside the message's own) opens its own rather than being refused.
   final String? overlayKey;
@@ -23,6 +28,7 @@ class PointsGainedAnimation extends StatefulWidget {
     required this.targetID,
     this.overlayKey,
     this.invert = false,
+    this.outward = false,
   });
 
   /// Hosted in the Overlay nearest the anchor itself, resolved from the
@@ -31,7 +37,12 @@ class PointsGainedAnimation extends StatefulWidget {
   /// overlay resolved from the chat's context lives in its nested Navigator,
   /// where an anchor in another panel never paints (#8613). No-op when the
   /// anchor isn't mounted: an unlinked follower wouldn't paint either.
-  static void show(String targetId, int points, {String tag = 'points'}) {
+  static void show(
+    String targetId,
+    int points, {
+    String tag = 'points',
+    bool outward = false,
+  }) {
     final anchorContext = MatrixState.pAnyState
         .layerLinkAndKey(targetId)
         .key
@@ -44,11 +55,12 @@ class PointsGainedAnimation extends StatefulWidget {
         points: points,
         targetID: targetId,
         overlayKey: overlayKey,
+        outward: outward,
       ),
       displayDetails: TransformOverlayDisplayDetails(
         overlayKey: overlayKey,
-        followerAnchor: Alignment.bottomCenter,
-        targetAnchor: Alignment.bottomCenter,
+        followerAnchor: outward ? Alignment.center : Alignment.bottomCenter,
+        targetAnchor: outward ? Alignment.center : Alignment.bottomCenter,
         transformTargetId: targetId,
         closePrevOverlay: false,
         backDropToDismiss: false,
@@ -78,6 +90,9 @@ class PointsGainedAnimationState extends State<PointsGainedAnimation>
 
   static const double _particleSpeed = 50;
   static const double gravity = 15;
+
+  /// A third of how far an outward particle ends from its anchor.
+  static const double _outwardSpeed = 26;
   static const int duration = 2000;
 
   /// Size of the "+" / "-" particles. Deliberately independent of the device
@@ -118,6 +133,14 @@ class PointsGainedAnimationState extends State<PointsGainedAnimation>
 
   void initParticleTrajectories() {
     for (int i = 0; i < _points.abs(); i++) {
+      if (widget.outward) {
+        // Spread evenly round the anchor, each a little off its spoke.
+        final angle =
+            (i + (_random.nextDouble() - 0.5) * 0.6) / _points.abs() * 2 * pi;
+        final speed = _outwardSpeed * (0.6 + _random.nextDouble() * 0.4);
+        _trajectories.add(Offset(speed * cos(angle), speed * sin(angle)));
+        continue;
+      }
       final angle =
           (i - _points.abs() / 2) / _points.abs() * (pi / 3) +
           (_random.nextDouble() - 0.5) * pi / 6 +
@@ -191,7 +214,8 @@ class PointsGainedAnimationState extends State<PointsGainedAnimation>
                     return Transform.translate(
                       offset: Offset(
                         trajectory.dx * progress,
-                        trajectory.dy * progress + gravity * pow(progress, 2),
+                        trajectory.dy * progress +
+                            (widget.outward ? 0 : gravity * pow(progress, 2)),
                       ),
                       child: plusWidget,
                     );

@@ -77,13 +77,20 @@ class GoalHeaderModel with GoalProgressMixin {
       ? null
       : (activeGoalOverride ?? firstIncompleteGoal(goals, isGoalCompleted));
 
-  /// Progress toward the current goal, for the band's bar (#10084); null for
+  /// Progress toward the current goal, for the band's hint (#10084); null for
   /// a goal earned in one step, so its header looks as it always has.
   GoalProgress? get activeGoalProgress {
     final goal = activeGoal;
     if (goal == null) return null;
     final progress = room.ownGoalProgress(goal);
     return progress == null || progress.total <= 1 ? null : progress;
+  }
+
+  /// How much of [goal]'s diamond is gold while it is unearned, 0 to 1
+  /// (#10084); nothing for a goal earned in one step.
+  double fillFor(ActivityRoleGoal goal) {
+    final progress = room.ownGoalProgress(goal);
+    return progress == null || progress.total <= 1 ? 0.0 : progress.fraction;
   }
 
   /// Once the summary is on screen it carries the goals itself (#8289). A
