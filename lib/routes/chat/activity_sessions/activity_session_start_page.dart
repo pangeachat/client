@@ -419,10 +419,23 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     });
   }
 
+  /// Whether the plan on screen is already the one the session is pinned to,
+  /// so the page needn't empty while it is read again (#10120). Another
+  /// version's plan can't stand in for it: its role ids differ.
+  bool get _showsSessionPlan {
+    final pinned = activityRoom?.pinnedActivityVersionId;
+    return pinned != null &&
+        activity?.activityId == widget.activityId &&
+        activity?.versionId == pinned;
+  }
+
   Future<void> _load() async {
+    final activityId = widget.activityId;
+    final roomId = widget.roomId;
+    final keepsPlan = _showsSessionPlan;
     try {
       setState(() {
-        loading = true;
+        loading = !keepsPlan;
         error = null;
         activityRemoved = false;
       });
@@ -433,33 +446,30 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
       // (#7085, #7159).
       await _loadActivity();
     } catch (e, s) {
-      error = e;
+      // A plan kept on screen is still good when its re-read fails.
+      if (_stillShows(activityId, roomId) && !keepsPlan) error = e;
       ErrorHandler.logError(
         e: e,
         s: s,
         data: {
-          "activityId": widget.activityId,
-          "roomId": widget.roomId,
+          "activityId": activityId,
+          "roomId": roomId,
           "parentId": widget.parentId,
         },
       );
-    } finally {
-      if (mounted) {
-        setState(() => loading = false);
-      }
     }
+    if (!_stillShows(activityId, roomId)) return;
+    setState(() => loading = false);
     // Refresh summary-derived UI (member counts, role availability) when it
     // lands; never awaited, so a slow or stalled summary fetch cannot block the
     // activity-or-error render.
-    if (mounted) {
-      unawaited(_loadSummary());
-      _maybeStartStartPageTutorials();
-    }
+    unawaited(_loadSummary());
+    _maybeStartStartPageTutorials();
   }
 
-  /// Whether the page still shows what a read was started for. A phone sheet
-  /// keeps this page while its session changes, and the change starts a read
-  /// of its own, so an older one must not replace its answer.
+  /// Whether the page still shows what a read was started for. The page stays
+  /// while its session changes, and the change starts a read of its own, so an
+  /// older one must not replace its answer.
   bool _stillShows(String activityId, String? roomId) =>
       mounted && widget.activityId == activityId && widget.roomId == roomId;
 
@@ -644,10 +654,13 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     // read makes every assignedRoles lookup miss and renders occupied role
     // cards as OPEN (#8213). Null (no room, or legacy embedded room) reads the
     // latest, as before.
+    final activityId = widget.activityId;
+    final roomId = widget.roomId;
     final lookup = await ActivityPlanRepo.instance.lookup(
-      widget.activityId,
+      activityId,
       version: activityRoom?.pinnedActivityVersionId,
     );
+    if (!_stillShows(activityId, roomId)) return;
     switch (lookup.status) {
       case ActivityPlanLookupStatus.found:
         activity = lookup.plan;
@@ -658,11 +671,12 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
         // plan in room state — render it view-only; with no plan anywhere the
         // view shows the archived body
         // built from role/goal state.
-        if (!mounted) return;
         final statePlan = activityRoom?.activityPlan;
-        activity = statePlan == null
+        final plan = statePlan == null
             ? null
             : await ActivityPlanRepo.instance.resolveMedia(statePlan);
+        if (!_stillShows(activityId, roomId)) return;
+        activity = plan;
         activityRemoved = true;
       case ActivityPlanLookupStatus.failed:
         // Re-throw the lookup's own failure when it has one: the error view

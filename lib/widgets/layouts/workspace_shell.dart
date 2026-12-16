@@ -173,6 +173,27 @@ String _recencyKey(PanelToken token) {
   return rootType.name;
 }
 
+/// The key a left panel's state is kept under: its token, or for an activity
+/// its id alone, so the page stays up as a session starts or opens (#10120).
+@visibleForTesting
+String leftPanelKey(PanelToken token) => switch (token) {
+  ActivityPanelToken(:final param?) => '${token.type.name}:${param.activityId}',
+  _ => token.encode(),
+};
+
+/// A left panel's place in the shell's stack, kept under [leftPanelKey].
+class LeftPanelSlot extends Positioned {
+  LeftPanelSlot({
+    required PanelToken token,
+    super.top,
+    super.bottom,
+    super.height,
+    super.left,
+    super.width,
+    required super.child,
+  }) : super(key: ValueKey(leftPanelKey(token)));
+}
+
 /// Whether the narrow rail's 4th slot — the course shortcut — is showing the
 /// surface the cavity currently hosts, which makes its tap the
 /// tap-the-active-item TOGGLE rather than a navigation
@@ -529,9 +550,10 @@ class WorkspaceShell extends StatelessWidget {
                         /// settings/profile menu) from `?left=`, each at its allocator slot. The
                         /// floating-card chrome AND margin live in [PanelCard] (inside
                         /// WorkspaceLeftPanel), shared with the right column and the center detail.
-                        /// Keyed by token so opening/closing a sibling panel doesn't shift indices and
-                        /// remount this one; a `room` panel additionally carries a roomId GlobalKey so
-                        /// its ChatController repositions rather than remounts when the slot moves.
+                        /// Keyed by token ([leftPanelKey]) so opening/closing a sibling panel doesn't
+                        /// shift indices and remount this one; a `room` panel additionally carries a
+                        /// roomId GlobalKey so its ChatController repositions rather than remounts when
+                        /// the slot moves.
                         ...[
                           for (var i = 0; i < l.leftTokens.length; i++)
                             // Skip the cavity-hosted surface (the chat list, the Courses
@@ -539,8 +561,8 @@ class WorkspaceShell extends StatelessWidget {
                             // cavity, not as a full-screen left panel (no double-render).
                             if (i != l.cavityIndex &&
                                 l.allocation.left[i].vis != PanelVis.hidden)
-                              Positioned(
-                                key: ValueKey(l.leftTokens[i].encode()),
+                              LeftPanelSlot(
+                                token: l.leftTokens[i],
                                 // The narrow full-screen focus (a live room / session) is
                                 // FULL-BLEED: no card chrome, top 0 of the safe area, and
                                 // the shell paints the safe-area bands around it in its

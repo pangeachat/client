@@ -22,6 +22,8 @@ import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/features/analytics_data/derived_analytics_data_model.dart';
+import 'package:fluffychat/features/navigation/panel_registry.dart';
+import 'package:fluffychat/features/navigation/panel_token.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/room_summaries/room_summary_extension.dart';
@@ -29,6 +31,8 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/world/activity_detail_panel.dart';
+import 'package:fluffychat/widgets/layouts/workspace_shell.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../activity_session_fixtures.dart';
 import '../fake_pangea_controller.dart';
@@ -43,12 +47,26 @@ const ana = '@ana:fakeServer.notExisting';
 
 /// The Matrix server as the start page meets it: everything is answered by
 /// [FakeMatrixApi] except a join, which answers at once and puts the joined
-/// room in the client. Every request is recorded, so a test can say which
-/// room was joined and whether a room was created.
+/// room in the client, that room's member list, which is empty, and a read of
+/// the courses' sessions, which answers [sessionPreviews]. Every request is
+/// recorded, so a test can say which room was joined and whether a room was
+/// created.
 class RecordingMatrixApi extends http.BaseClient {
   final FakeMatrixApi _inner = FakeMatrixApi();
   Client? client;
   final List<String> requests = [];
+
+  /// While set, answers wait for it, as on a slow connection.
+  Completer<void>? hold;
+
+  /// The session previews the learner's courses list, by room id. Null fails
+  /// the read.
+  Map<String, Object?>? sessionPreviews;
+
+  /// The sessions the page offers, by room id, and the activity version they
+  /// were started on.
+  Map<String, RoomSummaryResponse> openSessions = {};
+  String sessionVersion = 'v1';
 
   static const _joinPrefix = '/_matrix/client/v3/join/';
 
@@ -83,6 +101,13 @@ class RecordingMatrixApi extends http.BaseClient {
   Future<http.StreamedResponse> send(http.BaseRequest request) {
     final path = Uri.decodeComponent(request.url.path);
     requests.add('${request.method} $path');
+    final hold = this.hold;
+    return hold == null
+        ? _answer(request, path)
+        : hold.future.then((_) => _answer(request, path));
+  }
+
+  Future<http.StreamedResponse> _answer(http.BaseRequest request, String path) {
     if (request.method == 'PUT' && path.contains('/typing/')) {
       return Future.value(_json({}));
     }
@@ -101,9 +126,26 @@ class RecordingMatrixApi extends http.BaseClient {
     if (request.method == 'POST' && path.startsWith(_joinPrefix)) {
       final roomId = path.substring(_joinPrefix.length);
       final client = this.client!;
-      client.rooms.add(
-        Room(id: roomId, client: client, membership: Membership.join),
+      final room = Room(
+        id: roomId,
+        client: client,
+        membership: Membership.join,
       );
+      if (openSessions[roomId] case final session?) {
+        // The joined room carries its plan reference, as a sync brings it.
+        room.setState(
+          activitySessionStateEvent(
+            room,
+            type: PangeaEventTypes.activityPlan,
+            content: {
+              'activity_id': session.activityId,
+              'version_id': sessionVersion,
+              'play_level': session.playLevel.value,
+            },
+          ),
+        );
+      }
+      client.rooms.add(room);
       return Future.value(
         http.StreamedResponse(
           Stream.value(utf8.encode(jsonEncode({'room_id': roomId}))),
@@ -111,6 +153,15 @@ class RecordingMatrixApi extends http.BaseClient {
           headers: {'content-type': 'application/json'},
         ),
       );
+    }
+    if (joinedRoomIds.any(
+      (id) => path == '/_matrix/client/v3/rooms/$id/members',
+    )) {
+      return Future.value(_json({'chunk': []}));
+    }
+    if (path == '/_synapse/client/pangea/v1/activity_session_previews' &&
+        sessionPreviews != null) {
+      return Future.value(_json({'rooms': sessionPreviews}));
     }
     return _inner.send(request);
   }
@@ -178,6 +229,9 @@ class StartPageHarness {
     );
     await GetStorage.init('env_override');
     await GetStorage.init('activity_plan_storage');
+    // Opened by the first join; opened inside one test, it would never answer
+    // in the next.
+    await GetStorage.init('activity_session_preview_storage');
     SharedPreferences.setMockInitialValues({});
     store = await SharedPreferences.getInstance();
     await AppSettings.init(loadWebConfigFile: false);
@@ -233,47 +287,69 @@ class StartPageHarness {
   /// An open session of [activityId] played at [level]: one learner seated,
   /// one seat free.
   static RoomSummaryResponse openSession(String activityId, PlayLevel level) =>
-      RoomSummaryResponse.fromJson({
-        'pangea.activity_plan': {
-          'default': {
-            'content': {'activity_id': activityId, 'play_level': level.value},
-          },
+      RoomSummaryResponse.fromJson(
+        openSessionJson(activityId, level),
+        l1Code: 'en',
+      );
+
+  /// [openSession] as the server sends it.
+  static Map<String, dynamic> openSessionJson(
+    String activityId,
+    PlayLevel level,
+  ) => {
+    'pangea.activity_plan': {
+      'default': {
+        'content': {'activity_id': activityId, 'play_level': level.value},
+      },
+    },
+    'pangea.activity_roles': {
+      'default': {
+        'content': {
+          'Waiter': {'id': 'Waiter', 'user_id': ana, 'role': 'Waiter'},
         },
-        'pangea.activity_roles': {
-          'default': {
-            'content': {
-              'Waiter': {'id': 'Waiter', 'user_id': ana, 'role': 'Waiter'},
-            },
-          },
-        },
-        'membership_summary': {ana: 'join'},
-      }, l1Code: 'en');
+      },
+    },
+    'membership_summary': {ana: 'join'},
+  };
 
   /// Puts the open sessions the page will offer into the discovery cache.
   void seedOpenSessions(
     String activityId,
     Map<String, RoomSummaryResponse> sessions,
-  ) => DiscoveredSessionsCache.instance.updateActivity(activityId, sessions);
+  ) {
+    api.openSessions = sessions;
+    DiscoveredSessionsCache.instance.updateActivity(activityId, sessions);
+  }
 
   /// Opens [activityId]'s start page and waits for its plan. A launch token in
   /// the address (what Play with Pangea Bot and Start my own add) opens the
   /// role picker, as in the app.
-  /// [parentId] opens it in that course, as the course plan does.
+  /// [parentId] opens it in that course, as the course plan does. [wide] opens
+  /// it in the wide layout's left panel.
   Future<void> openStartPage(
     WidgetTester tester,
     String activityId, {
     String? parentId,
+    bool wide = false,
   }) async {
+    if (wide) {
+      tester.view.physicalSize = const Size(1280, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+    }
     router = GoRouter(
       initialLocation: WorkspaceNav.openActivity(Uri.parse('/'), activityId),
       routes: [
         GoRoute(
           path: '/',
-          builder: (context, state) => ActivitySessionStartPage(
-            activityId: activityId,
-            parentId: parentId,
-            launch: activityFor(state)?.launch ?? false,
-          ),
+          builder: (context, state) => wide
+              ? _WideLeftPanel(state.uri)
+              : ActivitySessionStartPage(
+                  activityId: activityId,
+                  parentId: parentId,
+                  roomId: activityFor(state)?.roomId,
+                  launch: activityFor(state)?.launch ?? false,
+                ),
         ),
       ],
     );
@@ -406,6 +482,32 @@ class StartPageHarness {
 
   /// Whether the address asks for the role picker (a launch).
   bool get launching => activityInfoFor(location)?.launch ?? false;
+}
+
+/// The open activity in the slot `WorkspaceShell` gives a left panel.
+class _WideLeftPanel extends StatelessWidget {
+  final Uri uri;
+
+  const _WideLeftPanel(this.uri);
+
+  @override
+  Widget build(BuildContext context) {
+    final token = parseOpenPanels(uri).left.single;
+    return Stack(
+      children: [
+        LeftPanelSlot(
+          token: token,
+          top: 0,
+          bottom: 0,
+          left: 0,
+          width: PanelWidths.wideIdeal,
+          child: LeftPanelActivityDetailsSubpage(
+            param: (token as ActivityPanelToken).param!,
+          ),
+        ),
+      ],
+    );
+  }
 }
 
 /// Skips `initMatrix()`: the page reads the client and the analytics service
