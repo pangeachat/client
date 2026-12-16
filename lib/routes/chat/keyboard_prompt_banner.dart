@@ -154,13 +154,26 @@ class KeyboardPromptBannerState extends State<KeyboardPromptBanner>
     final detection = await KeyboardLanguageRepo.detect(languageCode);
     if (!_stillCurrent(generation, languageCode)) return;
 
-    final step = resolveKeyboardPromptStep(
+    var step = resolveKeyboardPromptStep(
       platform: defaultTargetPlatform,
       detection: detection,
       hasObservedKeyboard: ObservedKeyboardStore.hasObservedKeyboard(
         languageCode,
       ),
     );
+
+    // A learner already typing on the keyboard has nothing to switch to, and
+    // the poll's first tick is too late to find that out: the prompt would
+    // already be on screen.
+    if (step == KeyboardPromptStep.switchKeyboard) {
+      final isLive = await _isLiveKeyboard(languageCode);
+      if (!_stillCurrent(generation, languageCode)) return;
+      if (isLive) {
+        await ObservedKeyboardStore.markObserved(languageCode);
+        if (!_stillCurrent(generation, languageCode)) return;
+        step = null;
+      }
+    }
 
     if (step == KeyboardPromptStep.switchKeyboard) {
       _startPolling(languageCode);
@@ -183,6 +196,14 @@ class KeyboardPromptBannerState extends State<KeyboardPromptBanner>
       widget.targetLanguageCode() == languageCode &&
       widget.composerFocusNode.hasFocus;
 
+  /// Whether the keyboard attached to the composer right now is one for
+  /// [languageCode]. False when the platform reports nothing.
+  Future<bool> _isLiveKeyboard(String languageCode) async {
+    final current = await KeyboardLanguages.getCurrentInputModeLanguage();
+    return current != null &&
+        primaryLanguageSubtag(current) == primaryLanguageSubtag(languageCode);
+  }
+
   /// While the "switch to it" step is showing, polls the live keyboard mode
   /// so the step clears itself the moment the learner taps the globe key —
   /// see target-language-keyboard.instructions.md, "The prompt ladder".
@@ -192,18 +213,14 @@ class KeyboardPromptBannerState extends State<KeyboardPromptBanner>
     final generation = _pollGeneration;
     _polledLanguageCode = languageCode;
     _pollTimer = Timer.periodic(const Duration(seconds: 2), (_) async {
-      final current = await KeyboardLanguages.getCurrentInputModeLanguage();
+      final isLive = await _isLiveKeyboard(languageCode);
       // This tick may have been suspended at the await while the learner
       // changed target language. Cancelling the timer cannot undo that, and
       // the generation alone is not enough — the replacement poll may not
       // have started yet — so the language it was started for has to still
       // be the current one.
       if (!_pollStillCurrent(generation, languageCode)) return;
-      if (current == null) return;
-      if (primaryLanguageSubtag(current) !=
-          primaryLanguageSubtag(languageCode)) {
-        return;
-      }
+      if (!isLive) return;
       await ObservedKeyboardStore.markObserved(languageCode);
       if (!_pollStillCurrent(generation, languageCode)) return;
       _stopPolling();
