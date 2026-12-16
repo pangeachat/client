@@ -30,10 +30,12 @@ class ErrorHandler {
     // Every capture below no-ops without init.
     final sentryEnvironment = Environment.sentryEnvironment;
     if (sentryEnvironment != null) {
-      await SentryFlutter.init(
-        (options) => configureSentry(options, sentryEnvironment),
-      );
-      await applyBuildTags();
+      await startSentry(() async {
+        await SentryFlutter.init(
+          (options) => configureSentry(options, sentryEnvironment),
+        );
+        await applyBuildTags();
+      });
     }
 
     // Error handling. Both global sinks route through [logError] rather than
@@ -46,6 +48,25 @@ class ErrorHandler {
       onUncaughtError(exception, stack);
       return true;
     };
+  }
+
+  /// Completes when Sentry has started; null when it is not starting.
+  static Future<void>? _sentryStarting;
+
+  /// Runs [start], during which [logError] holds its reports. Sentry drops a
+  /// report made before it is ready, and on web that takes as long as
+  /// downloading its script. The language list loads meanwhile, so its quick
+  /// failures were never reported (#10125).
+  @visibleForTesting
+  static Future<void> startSentry(Future<void> Function() start) async {
+    final started = Completer<void>();
+    _sentryStarting = started.future;
+    try {
+      await start();
+    } finally {
+      _sentryStarting = null;
+      started.complete();
+    }
   }
 
   /// The options [initialize] starts Sentry with. Split out so a test can
@@ -373,6 +394,10 @@ class ErrorHandler {
     if (collapsed != null && !_reportedOnceKeys.add(collapsed.last)) return;
 
     debugPrint("error message: $e");
+    final stackTrace = s ?? StackTrace.current;
+
+    final starting = _sentryStarting;
+    if (starting != null) await starting;
 
     // A self-describing error carries data that no call site has to pass,
     // such as an undecodable response's status and lengths.
@@ -384,7 +409,7 @@ class ErrorHandler {
 
     Sentry.captureException(
       e,
-      stackTrace: s ?? StackTrace.current,
+      stackTrace: stackTrace,
       withScope: (scope) {
         scope.level =
             level ??
