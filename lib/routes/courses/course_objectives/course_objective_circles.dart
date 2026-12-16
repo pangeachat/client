@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
+import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
@@ -43,14 +44,11 @@ class CourseObjectiveCircles extends StatelessWidget {
     List<QuestObjectiveGroup> groups,
     DateTime now,
   ) {
-    int? lastDated;
-    for (var i = 0; i < groups.length; i++) {
-      final dueAt = groups[i].pacing?.dueAt;
-      if (dueAt == null) continue;
-      if (dueAt.isAfter(now)) return i;
-      lastDated = i;
-    }
-    return lastDated;
+    final dueDates = [for (final group in groups) group.pacing?.dueAt];
+    final stillDue = CourseLoOutline.firstStillDue(dueDates, now);
+    if (stillDue != null) return stillDue;
+    final lastDated = dueDates.lastIndexWhere((dueAt) => dueAt != null);
+    return lastDated < 0 ? null : lastDated;
   }
 
   /// Whether a coursemate pinged a session of [group] that is still open to
@@ -85,8 +83,9 @@ class CourseObjectiveCircles extends StatelessWidget {
       final currentId = objectivesProvider.currentObjectiveGroup?.objective.id;
       final loading = objectivesProvider.progressLoading;
       // While progress loads the current Mission isn't known yet (it falls
-      // back to the first), so no circle is pointed at unless the learner
-      // picked one — the pointer would land on Mission 1, then jump (#9559).
+      // back to the class's, else the first), so no circle is pointed at
+      // unless the learner picked one — the pointer would land there, then
+      // jump (#9559).
       final shownId =
           objectivesProvider.objectiveGroup(selectedMissionId)?.objective.id ??
           (loading ? null : currentId);

@@ -190,6 +190,7 @@ class JoinedObjectiveCache {
               xpToComplete:
                   xpToCompleteOf?.call(key) ?? kDefaultXpToCompleteObjective,
               credit: o.credit,
+              dueAtByLo: o.dueAtByLo,
             ),
           );
         } catch (e, s) {

@@ -128,11 +128,14 @@ class QuestProgress {
 
   final List<String> orderedMissionIds;
 
-  /// The anchor (next) Mission: the first Mission in order that is not
-  /// complete. Null when there is no next step — every scored Mission
-  /// complete, or none scored at all.
+  /// The anchor (next) Mission: the one the class is on until it is complete,
+  /// else the first in course order that is not ([_learnerOrder]). Null when
+  /// there is no next step — every scored Mission complete, or none scored at
+  /// all.
   final String? anchorMissionId;
 
+  /// Each Mission's place in the order the learner takes them
+  /// ([_learnerOrder]), which [missionGradient] measures along.
   final Map<String, int> indexByMission;
 
   /// This quest's OWN per-Mission rollup, scoped to the activities its outline
@@ -309,11 +312,13 @@ class ProgressionResolution {
 /// quests are the
 /// learner's joined courses by default, or whatever the world map's quest filter
 /// selects — the caller decides which outlines to pass; this only resolves them.
+/// [now], the current time by default, decides which due dates are still ahead.
 ProgressionResolution resolveProgression({
   required Iterable<CourseLoOutline> outlines,
   required Map<String, int> xpByActivity,
   Map<String, int> practiceXpByLemma = const {},
   Map<String, Map<String, CanDoProgress>> recordedByCourse = const {},
+  DateTime? now,
 }) {
   // Resolved per outline, NOT unioned across them. A Mission's XP total is
   // only meaningful against the activity set it was summed over, and Missions
@@ -369,6 +374,7 @@ ProgressionResolution resolveProgression({
       );
     }
 
+    final order = _learnerOrder(outline, rollup, now ?? DateTime.now());
     quests.add(
       QuestProgress(
         courseId: outline.courseId,
@@ -377,14 +383,43 @@ ProgressionResolution resolveProgression({
         // behavior.
         questId: outline.questId ?? outline.courseId,
         orderedMissionIds: seq,
-        anchorMissionId: _anchorFor(seq, rollup),
-        indexByMission: {for (var i = 0; i < seq.length; i++) seq[i]: i},
+        anchorMissionId: _anchorFor(order, rollup),
+        indexByMission: {for (var i = 0; i < order.length; i++) order[i]: i},
         rollup: rollup,
       ),
     );
   }
 
   return ProgressionResolution(quests: quests);
+}
+
+/// The order the learner takes [outline]'s Missions in: the course's own, with
+/// the Mission the class is on at [now] moved ahead of any they missed until it
+/// is complete (#9504). The class is never on a Mission absent from [rollup]:
+/// it has nothing to play, and the course page doesn't show it.
+List<String> _learnerOrder(
+  CourseLoOutline outline,
+  Map<String, MissionProgress> rollup,
+  DateTime now,
+) {
+  final seq = outline.orderedLoIds;
+  final scored = seq.where(rollup.containsKey).toList();
+  final classIndex = CourseLoOutline.firstStillDue([
+    for (final missionId in scored) outline.dueAtByLo[missionId],
+  ], now);
+  if (classIndex == null) return seq;
+  final classMission = scored[classIndex];
+  if (rollup[classMission]!.satisfied) return seq;
+  final firstIncomplete = _anchorFor(seq, rollup);
+  if (firstIncomplete == classMission) return seq;
+  return [
+    for (final missionId in seq)
+      if (missionId == firstIncomplete) ...[
+        classMission,
+        missionId,
+      ] else if (missionId != classMission)
+        missionId,
+  ];
 }
 
 /// The anchor (next) Mission for one quest's ordered [seq]: the first Mission
