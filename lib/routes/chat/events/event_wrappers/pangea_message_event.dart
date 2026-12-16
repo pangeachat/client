@@ -14,6 +14,7 @@ import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/models/llm_feedback_model.dart';
+import 'package:fluffychat/pangea/common/utils/shared_requests.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_record_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/message_constants.dart';
@@ -674,17 +675,35 @@ class PangeaMessageEvent {
     );
   }
 
-  Future<PangeaAudioFile> requestTextToSpeech(String langCode) async {
+  // Shared across instances: each practice exercise on a message makes its own.
+  static final _audioRequests = SharedRequests<PangeaAudioFile>();
+  static final _l1TranslationRequests =
+      SharedRequests<FullTextTranslationResponseModel>();
+
+  Future<PangeaAudioFile> requestTextToSpeech(String langCode) =>
+      _audioRequests.run(
+        '$eventId $langCode',
+        (saving) => _requestTextToSpeech(langCode, saving),
+      );
+
+  Future<PangeaAudioFile> _requestTextToSpeech(
+    String langCode,
+    void Function(Future<void>) saving,
+  ) async {
     final local = _getTextToSpeechLocal(langCode, messageDisplayText);
     if (local != null) {
       final file = await local.getPangeaAudioFile();
       if (file != null) return file;
     }
 
+    // Read together, before the wait: an edit that arrives meanwhile must not
+    // get this text's audio.
+    final parentEventId = eventId;
     final rep = _representationByLanguage(langCode);
+    final text = rep?.text ?? body;
     final tokensResp = await rep?.requestTokens();
     final request = TextToSpeechRequestModel(
-      text: rep?.content.text ?? body,
+      text: text,
       tokens: tokensResp?.result?.map((t) => t.text).toList() ?? [],
       langCode: langCode,
       userL1: _l1Code ?? LanguageKeys.unknownLanguage,
@@ -719,26 +738,29 @@ class PangeaMessageEvent {
 
     // Shared with the room only where the learner may post (#9833).
     if (!room.canSendDefaultMessages) return file;
-    room.sendFileEvent(
-      file,
-      extraContent: {
-        'info': {
-          ...file.info,
-          MessageConstants.duration: response.durationMillis,
+    saving(
+      room.sendFileEvent(
+        file,
+        extraContent: {
+          'info': {
+            ...file.info,
+            MessageConstants.duration: response.durationMillis,
+          },
+          'org.matrix.msc3245.voice': {},
+          'org.matrix.msc1767.audio': {
+            MessageConstants.duration: response.durationMillis,
+            'waveform': response.waveform,
+          },
+          MessageConstants.transcription: response
+              .toPangeaAudioEventData(text, langCode)
+              .toJson(),
+          "m.relates_to": {
+            "rel_type": PangeaEventTypes.textToSpeech,
+            // The latest edit, where [ttsEvents] looks for it.
+            "event_id": parentEventId,
+          },
         },
-        'org.matrix.msc3245.voice': {},
-        'org.matrix.msc1767.audio': {
-          MessageConstants.duration: response.durationMillis,
-          'waveform': response.waveform,
-        },
-        MessageConstants.transcription: response
-            .toPangeaAudioEventData(rep?.text ?? body, langCode)
-            .toJson(),
-        "m.relates_to": {
-          "rel_type": PangeaEventTypes.textToSpeech,
-          "event_id": _event.eventId,
-        },
-      },
+      ),
     );
 
     return file;
@@ -948,21 +970,36 @@ class PangeaMessageEvent {
     return _saveRepresentation(res.result!);
   }
 
+  /// A request with [feedback] asks for a new translation, so it is not shared.
   Future<FullTextTranslationResponseModel> requestTranslationByL1({
     List<LLMFeedbackModel<FullTextTranslationResponseModel>>? feedback,
+  }) => feedback != null
+      ? _requestTranslationByL1(feedback: feedback)
+      : _l1TranslationRequests.run(
+          '$eventId $_l1Code',
+          (saving) => _requestTranslationByL1(saving: saving),
+        );
+
+  Future<FullTextTranslationResponseModel> _requestTranslationByL1({
+    List<LLMFeedbackModel<FullTextTranslationResponseModel>>? feedback,
+    void Function(Future<void>)? saving,
   }) async {
     if (_l1Code == null || _l2Code == null) {
       throw Exception("Missing language codes");
     }
 
     if (feedback == null) {
+      // The cached list may lack a translation saved through another instance.
+      // It stays, because it can hold tokens kept only on this device.
+      final known = [...representations, ..._repEvents];
       final includedIT =
           originalSent?.choreo?.endedWithIT(originalSent!.text) == true;
       // A same-base rep in another script (zh for a zh-TW reader) is not L1.
       RepresentationEvent? rep;
       if (!includedIT) {
         // if the message didn't go through translation, get any l1 rep
-        rep = _representationByLanguage(
+        rep = pickRepresentationByLanguage(
+          known,
           _l1Code!,
           filter: (rep) =>
               PLanguageStore.sameWrittenLanguage(rep.langCode, _l1Code!),
@@ -971,7 +1008,8 @@ class PangeaMessageEvent {
         // if the message went through translation, get the non-original
         // l1 rep since originalWritten could contain some l2 words
         // (https://github.com/pangeachat/client/issues/3591)
-        rep = _representationByLanguage(
+        rep = pickRepresentationByLanguage(
+          known,
           _l1Code!,
           filter: (rep) =>
               !rep.content.originalWritten &&
@@ -1011,7 +1049,7 @@ class PangeaMessageEvent {
     );
 
     if (resp.isError) throw resp.error!;
-    _saveRepresentation(
+    final save = _saveRepresentation(
       PangeaRepresentation(
         langCode: _l1Code!,
         text: resp.result!.bestTranslation,
@@ -1019,6 +1057,7 @@ class PangeaMessageEvent {
         originalWritten: false,
       ),
     );
+    saving?.call(save);
     return resp.result!;
   }
 
