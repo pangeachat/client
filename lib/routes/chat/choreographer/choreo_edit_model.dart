@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:typed_data';
 
 /// Changes made to previous choreo step's text
 /// Remove substring of length 'length', starting at position 'offset'
@@ -93,5 +94,67 @@ class ChoreoEditModel {
   /// to find the edited version of the string
   String editedText(String originalText) {
     return originalText.replaceRange(offset, offset + length, insert);
+  }
+
+  bool appliesTo(String text) =>
+      offset >= 0 && length >= 0 && offset + length <= text.length;
+
+  /// The most work [changesTo] does, which grows with the square of the text:
+  /// about 4,000 characters changed into 4,000 others.
+  static const _maxCompared = 16000000;
+
+  /// The separate changes this edit makes to [text], in order. Fixes applied
+  /// together share one edit, which runs from the first of them to the last.
+  /// An edit too long to compare counts as one change.
+  List<ChoreoEditModel> changesTo(String text) {
+    if (length * insert.length > _maxCompared) return [this];
+
+    final removed = text.substring(offset, offset + length);
+    // At [i][j], the most characters that [removed] from i and [insert] from j
+    // have in common, in the same order.
+    final common = List.generate(
+      removed.length + 1,
+      (_) => Uint16List(insert.length + 1),
+    );
+    for (var i = removed.length - 1; i >= 0; i--) {
+      for (var j = insert.length - 1; j >= 0; j--) {
+        common[i][j] = removed.codeUnitAt(i) == insert.codeUnitAt(j)
+            ? common[i + 1][j + 1] + 1
+            : max(common[i + 1][j], common[i][j + 1]);
+      }
+    }
+
+    final changes = <ChoreoEditModel>[];
+    var i = 0;
+    var j = 0;
+    while (i < removed.length || j < insert.length) {
+      final start = i;
+      final insertStart = j;
+      // On to the next character both have, or to the end of each.
+      while (common[i][j] > 0 &&
+          removed.codeUnitAt(i) != insert.codeUnitAt(j)) {
+        if (common[i + 1][j] == common[i][j]) {
+          i++;
+        } else {
+          j++;
+        }
+      }
+      if (common[i][j] == 0) {
+        i = removed.length;
+        j = insert.length;
+      }
+      if (i > start || j > insertStart) {
+        changes.add(
+          ChoreoEditModel(
+            offset: offset + start,
+            length: i - start,
+            insert: insert.substring(insertStart, j),
+          ),
+        );
+      }
+      i++;
+      j++;
+    }
+    return changes;
   }
 }

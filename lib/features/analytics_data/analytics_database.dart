@@ -926,7 +926,7 @@ class AnalyticsDatabase with DatabaseFileStorage {
   });
 
   /// Sum of `xp` over a raw `uses` JSON list, mirroring
-  /// [OneConstructUse.fromJson]'s `xp ?? useType.pointValue` fallback.
+  /// [OneConstructUse.fromJson]'s `xp ?? useType.unrecordedXP` fallback.
   static int _rawUsesXP(dynamic uses) {
     if (uses is! List) return 0;
     var total = 0;
@@ -938,7 +938,7 @@ class AnalyticsDatabase with DatabaseFileStorage {
       } else if (xp is num) {
         total += xp.toInt();
       } else {
-        total += ConstructUseTypeEnum.fromString(u['useType']).pointValue;
+        total += ConstructUseTypeEnum.fromString(u['useType']).unrecordedXP;
       }
     }
     return total;
