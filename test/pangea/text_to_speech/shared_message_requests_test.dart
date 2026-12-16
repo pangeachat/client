@@ -16,6 +16,8 @@ import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/pangea/common/models/llm_feedback_model.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_data_service.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/message_constants.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
@@ -29,6 +31,8 @@ import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_repo
 import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_response_model.dart';
 import 'package:fluffychat/routes/chat/events/translation/full_text_translation_repo.dart';
 import 'package:fluffychat/routes/chat/events/translation/full_text_translation_response_model.dart';
+import 'package:fluffychat/routes/chat/toolbar/practice_exercises/multiple_choice_practice_exercise_model.dart';
+import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
@@ -43,10 +47,18 @@ const _messageId = r'$message:fakeServer.notExisting';
 const _editId = r'$edit:fakeServer.notExisting';
 const _text = 'Hola a todos';
 
+final _adios = PangeaToken.fromJson({
+  'text': {'content': 'Adios', 'offset': 0, 'length': 5},
+  'lemma': {'text': 'adios', 'save_vocab': true, 'form': 'Adios'},
+  'pos': 'INTJ',
+  'morph': <String, dynamic>{},
+});
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   late _Homeserver homeserver;
+  final learner = _Learner();
   late Client client;
   late Room room;
   late int choreoRequests;
@@ -61,7 +73,7 @@ void main() {
           const MethodChannel('plugins.flutter.io/path_provider'),
           (_) async => tempDir.path,
         );
-    MatrixState.pangeaController = _Learner();
+    MatrixState.pangeaController = learner;
     dotenv.testLoad(mergeWith: {'CHOREO_API': 'https://choreo.test'});
     await GetStorage.init('env_override');
   });
@@ -365,9 +377,13 @@ void main() {
     expect(choreoRequests, 2);
   });
 
-  /// The message, its saved audio and translation and (if [withEdit]) a later
+  /// The message, its saved audio and translation and (if [withEdit]) an
   /// edit, then [newer] messages, as a sync stores them on the device.
-  Future<void> seed({required int newer, bool withEdit = false}) async {
+  Future<void> seed({
+    required int newer,
+    bool withEdit = false,
+    bool savedOnEdit = false,
+  }) async {
     var at = DateTime.now().millisecondsSinceEpoch - 100000;
     MatrixEvent e(String id, String type, Map<String, dynamic> content) =>
         MatrixEvent(
@@ -377,6 +393,10 @@ void main() {
           originServerTs: DateTime.fromMillisecondsSinceEpoch(at++),
           content: content,
         );
+    final adiosTokens = PangeaMessageTokens(
+      tokens: [_adios],
+      detections: const [LanguageDetectionModel(langCode: 'es', confidence: 1)],
+    ).toJson();
     final attached = [
       e(_messageId, EventTypes.Message, {'msgtype': 'm.text', 'body': _text}),
       e(r'$audio', EventTypes.Message, {
@@ -385,13 +405,13 @@ void main() {
         'url': 'mxc://fakeServer.notExisting/audio',
         'info': {'mimetype': 'audio/mpeg', 'duration': 3000},
         MessageConstants.transcription: PangeaAudioEventData(
-          text: _text,
+          text: savedOnEdit ? 'Adios' : _text,
           langCode: 'es',
           tokens: const [],
         ).toJson(),
         'm.relates_to': {
           'rel_type': PangeaEventTypes.textToSpeech,
-          'event_id': _messageId,
+          'event_id': savedOnEdit ? _editId : _messageId,
         },
       }),
       e(r'$rep', PangeaEventTypes.representation, {
@@ -403,14 +423,20 @@ void main() {
         ).toJson(),
         'm.relates_to': {
           'rel_type': PangeaEventTypes.representation,
-          'event_id': _messageId,
+          'event_id': savedOnEdit ? _editId : _messageId,
         },
       }),
       if (withEdit)
         e(_editId, EventTypes.Message, {
           'msgtype': 'm.text',
           'body': '* Adios',
-          'm.new_content': {'msgtype': 'm.text', 'body': 'Adios'},
+          // A sent edit carries its content twice, inside and out.
+          MessageConstants.tokensSent: adiosTokens,
+          'm.new_content': {
+            'msgtype': 'm.text',
+            'body': 'Adios',
+            MessageConstants.tokensSent: adiosTokens,
+          },
           'm.relates_to': {'rel_type': 'm.replace', 'event_id': _messageId},
         }),
     ];
@@ -473,6 +499,34 @@ void main() {
       expect(homeserver.posts, isEmpty);
       expect(homeserver.relationReads, hasLength(1));
       expect(homeserver.relationReads.single.queryParameters['limit'], '100');
+    });
+  }
+
+  for (final newer in [5, 40]) {
+    test('a listening exercise made from an edit finds what is saved on the '
+        'edit, with $newer newer events', () async {
+      await seed(newer: newer, withEdit: true, savedOnEdit: true);
+      learner.matrixState = FakePangeaController(client: client).matrixState;
+      final exercise = VocabAudioPracticeExerciseModel(
+        tokens: [_adios],
+        langCode: 'es',
+        multipleChoiceContent: MultipleChoicePracticeExercise(
+          choices: {'adios'},
+          answers: {'adios'},
+        ),
+        roomId: _roomId,
+        eventId: _editId,
+        exampleMessage: const ExampleMessageInfo(exampleMessage: []),
+      );
+      final data = AnalyticsPracticeDataService();
+
+      await withChoreo(() => data.prefetchExerciseInfo(exercise));
+      await settle();
+
+      expect(data.getAudioFile(exercise)?.bytes, [1, 2, 3]);
+      expect(data.getAudioTranslation(exercise), 'Hello everyone');
+      expect(choreoRequests, 0);
+      expect(homeserver.posts, isEmpty);
     });
   }
 
@@ -642,7 +696,7 @@ class _Learner implements PangeaController {
   final UserController userController = _LearnerSettings();
 
   @override
-  final MatrixState matrixState = FakePangeaController().matrixState;
+  MatrixState matrixState = FakePangeaController().matrixState;
 
   @override
   dynamic noSuchMethod(Invocation invocation) => null;
