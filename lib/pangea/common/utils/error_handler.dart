@@ -30,11 +30,9 @@ class ErrorHandler {
     // Every capture below no-ops without init.
     final sentryEnvironment = Environment.sentryEnvironment;
     if (sentryEnvironment != null) {
-      await SentryFlutter.init((options) {
-        options.dsn = Environment.sentryDsn;
-        options.tracesSampleRate = 0.02;
-        options.environment = sentryEnvironment;
-      });
+      await SentryFlutter.init(
+        (options) => configureSentry(options, sentryEnvironment),
+      );
       await applyBuildTags();
     }
 
@@ -48,6 +46,22 @@ class ErrorHandler {
       onUncaughtError(exception, stack);
       return true;
     };
+  }
+
+  /// The options [initialize] starts Sentry with. Split out so a test can
+  /// start the real SDK on them.
+  @visibleForTesting
+  static void configureSentry(
+    SentryFlutterOptions options,
+    String environment,
+  ) {
+    options.dsn = Environment.sentryDsn;
+    options.tracesSampleRate = 0.02;
+    options.environment = environment;
+    // To list the app's packages, the SDK reads every licence before it sends
+    // the first error. If the NOTICES asset fails to load, that read never
+    // ends and the error is lost (#10116). The list carries no versions.
+    options.reportPackages = false;
   }
 
   /// Runs the app's startup, [body], so that an error no caller handled
