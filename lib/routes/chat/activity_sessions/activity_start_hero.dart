@@ -139,6 +139,17 @@ class _ActivityStartHeroState extends State<ActivityStartHero> {
     }
   }
 
+  /// The page keeps this hero from one screen to the next, and each screen
+  /// opens with its media closed: open, it would hide the role cards the
+  /// learner is there to pick from.
+  @override
+  void didUpdateWidget(ActivityStartHero oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.sessionController == widget.sessionController) return;
+    _mediaOpen = false;
+    _overlaysMounted = true;
+  }
+
   @override
   void dispose() {
     _posterFocus.dispose();
