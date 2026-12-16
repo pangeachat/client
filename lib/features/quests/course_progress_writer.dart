@@ -177,7 +177,10 @@ class CourseProgressWriter {
         for (final missionId in next.awaitingReplay)
           if (!_unreplayable.contains('${course.id}|$missionId')) missionId,
       ];
-      if (awaiting.isNotEmpty) {
+      // Replayed without a loading plan's goals, a completion would be dated
+      // too late, and a stored date is never replaced: it stays undated until
+      // a check that has the plans.
+      if (awaiting.isNotEmpty && !awaitingPlan) {
         final history = replay ??= MissionCompletionReplay(
           uses: await _readUses(language),
           sessions: sessions,

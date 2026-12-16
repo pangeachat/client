@@ -483,6 +483,40 @@ void main() {
       contains('"first_completed_at":"2026-05-01T12:00:00.000Z"'),
     );
   });
+
+  test('a completion is not dated until the plans are loaded', () async {
+    stubOutline();
+    registerCourse();
+    registerSavedSession(awardedGoals: 5);
+    await readXp(sessionXp: 900);
+    // Practice a month after the save completes the Mission without its goals;
+    // with them, the save already had.
+    analytics.store['es']!.add(
+      use(lemma: 'casa', xp: 100, ts: DateTime.utc(2026, 6, 1)),
+    );
+    await cache.refresh();
+    final analyticsRoom = analyticsRoomWithRecord(null, filesSession: true);
+    final writer = CourseProgressWriter(
+      readUses: (language) async {
+        // The plan lands while the uses are read.
+        storePlan();
+        return analytics.store[language]!;
+      },
+    );
+    String lastWritten() =>
+        FakeMatrixApi.calledEndpoints[progressWrites().single]!.last.toString();
+
+    await writer.update(analyticsRoom, 'es');
+    expect(lastWritten(), contains('"completed":true'));
+    expect(lastWritten(), contains('"first_completed_at":null'));
+
+    storePlan();
+    await writer.update(analyticsRoom, 'es');
+    expect(
+      lastWritten(),
+      contains('"first_completed_at":"2026-05-01T12:00:00.000Z"'),
+    );
+  });
 }
 
 /// A session room that says when its state is about to be read.
