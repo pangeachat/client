@@ -24,6 +24,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/analyti
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_notifier.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_controller.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_repo.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_ui_controller.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_view.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/end_practice_session_dialog.dart';
@@ -193,10 +194,12 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
   /// Attach to the held session: start it fresh if it hasn't been started, or
   /// pick it up wherever it is — an exercise already on screen renders as-is,
   /// and a load left in flight by a closed panel re-renders through
-  /// [practiceExerciseState] when it lands.
+  /// [practiceExerciseState] when it lands. One that found no words looks
+  /// again: words pause for a day, and come back.
   void _resumeOrStart() {
     if (session.session == null &&
-        session.sessionError == null &&
+        (session.sessionError == null ||
+            session.sessionError is InsufficientDataException) &&
         !session.isLoadingSession) {
       startSession();
     }

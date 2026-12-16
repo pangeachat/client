@@ -33,7 +33,14 @@ class InsufficientDataException implements Exception {
   /// device. See practice-exercises.instructions.md, "Offline practice".
   final bool offline;
 
-  const InsufficientDataException({this.offline = false});
+  /// The session practises a finished activity session, which no new message
+  /// can add words to: those it has were practised in the last 24 hours.
+  final bool pausedToday;
+
+  const InsufficientDataException({
+    this.offline = false,
+    this.pausedToday = false,
+  });
 }
 
 class AnalyticsPracticeSessionRepo {
@@ -83,7 +90,14 @@ class AnalyticsPracticeSessionRepo {
 
     QuestObjectiveGroup? scope;
     ActivityPlanModel? activity;
-    var pausedLemmas = const <String>{};
+    // The plan's words not to offer as never used: those the learner removed
+    // from their vocabulary, and for an activity session, those paused.
+    final withheld = {
+      if (missionId != null || activityRoomId != null)
+        for (final id in analytics.blockedConstructs)
+          if (id.type == ConstructTypeEnum.vocab)
+            QuestObjectiveGroup.lemmaKey(id.lemma),
+    };
     if (missionId != null && type == ConstructTypeEnum.vocab) {
       scope = await MatrixState.pangeaController.matrixState.client
           .joinedMissionGroup(missionId);
@@ -100,13 +114,13 @@ class AnalyticsPracticeSessionRepo {
       }
     } else if (activityRoomId != null && type == ConstructTypeEnum.vocab) {
       activity = await _activityPractised(activityRoomId, offline: offline);
-      pausedLemmas = {
+      withheld.addAll({
         for (final construct in vocabConstructs)
           if (construct.shouldSkipForRecentPractice(
             PracticeExerciseTypeEnum.lemmaMeaning,
           ))
             QuestObjectiveGroup.lemmaKey(construct.lemma),
-      };
+      });
       vocabConstructs = vocabConstructs
           .where((c) => usedInSession(c, activityRoomId))
           .toList();
@@ -162,16 +176,21 @@ class AnalyticsPracticeSessionRepo {
             },
           ),
         );
-        if (scope != null) addPlanWords(words, scope.vocab);
+        if (scope != null) addPlanWords(words, scope.vocab, except: withheld);
         // Another language's words are not the learner's to practise now.
         if (activity != null &&
             activity.req.targetLanguage.split('-').first ==
                 userL2.langCodeShort) {
-          addPlanWords(words, activity.vocab, except: pausedLemmas);
+          addPlanWords(words, activity.vocab, except: withheld);
         }
       }
 
-      if (words.isEmpty) throw InsufficientDataException(offline: offline);
+      if (words.isEmpty) {
+        throw InsufficientDataException(
+          offline: offline,
+          pausedToday: activityRoomId != null,
+        );
+      }
 
       // Shuffled once, so the ten the session plans to show are a random ten
       // of those picked rather than always the top-ranked, which seldom
@@ -273,12 +292,15 @@ class AnalyticsPracticeSessionRepo {
   }
 
   /// Whether the learner used or looked up [construct] in the session in
-  /// [roomId]. Only hearing it there does not count.
+  /// [roomId]. Only hearing it there does not count, nor does anything a
+  /// practice session recorded: its examples can come from other chats, and
+  /// their words carry this room too.
   @visibleForTesting
   static bool usedInSession(ConstructUses construct, String roomId) =>
       construct.uses.any(
         (use) =>
             use.metadata.roomId == roomId &&
+            use.metadata.sessionId == null &&
             use.useType != ConstructUseTypeEnum.hrd,
       );
 

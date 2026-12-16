@@ -207,7 +207,10 @@ class AnalyticsPracticeView extends StatelessWidget {
         final error = controller.session.sessionError;
         if (error != null) {
           if (error is InsufficientDataException) {
-            return InsufficientDataIndicator(offline: error.offline);
+            return InsufficientDataIndicator(
+              offline: error.offline,
+              pausedToday: error.pausedToday,
+            );
           }
 
           return error is UnsubscribedException

@@ -85,27 +85,30 @@ void main() {
 
   // #10060: practice of a finished activity session's words.
   group('a finished activity session', () {
-    ConstructUses word(Map<ConstructUseTypeEnum, String?> roomByUse) =>
-        ConstructUses(
-          lemma: 'casa',
-          constructType: ConstructTypeEnum.vocab,
-          category: 'noun',
-          uses: [
-            for (final MapEntry(key: type, value: roomId) in roomByUse.entries)
-              OneConstructUse(
-                useType: type,
-                lemma: 'casa',
-                constructType: ConstructTypeEnum.vocab,
-                metadata: ConstructUseMetaData(
-                  roomId: roomId,
-                  timeStamp: DateTime.utc(2026, 12),
-                ),
-                category: 'noun',
-                form: 'casa',
-                xp: type.pointValue,
-              ),
-          ],
-        );
+    ConstructUses word(
+      Map<ConstructUseTypeEnum, String?> roomByUse, {
+      String? practiceId,
+    }) => ConstructUses(
+      lemma: 'casa',
+      constructType: ConstructTypeEnum.vocab,
+      category: 'noun',
+      uses: [
+        for (final MapEntry(key: type, value: roomId) in roomByUse.entries)
+          OneConstructUse(
+            useType: type,
+            lemma: 'casa',
+            constructType: ConstructTypeEnum.vocab,
+            metadata: ConstructUseMetaData(
+              roomId: roomId,
+              timeStamp: DateTime.utc(2026, 12),
+              sessionId: practiceId,
+            ),
+            category: 'noun',
+            form: 'casa',
+            xp: type.pointValue,
+          ),
+      ],
+    );
     bool used(Map<ConstructUseTypeEnum, String?> roomByUse) =>
         AnalyticsPracticeSessionRepo.usedInSession(word(roomByUse), 'r1');
 
@@ -122,6 +125,20 @@ void main() {
         isFalse,
       );
     });
+
+    test(
+      'nor those a practice of it recorded, from another chat\'s message',
+      () {
+        final practised = word({
+          ConstructUseTypeEnum.corLA: 'r1',
+          ConstructUseTypeEnum.pvm: 'r1',
+        }, practiceId: 'p1');
+        expect(
+          AnalyticsPracticeSessionRepo.usedInSession(practised, 'r1'),
+          isFalse,
+        );
+      },
+    );
 
     test("the activity's other words follow, meaning only, without repeats, "
         'set phrases or paused words', () {

@@ -14,8 +14,8 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/practic
 /// session is confirmed and ended first. The one tap site for every Practice
 /// control that can start a scoped session — the course page's tile, the
 /// Learning Objectives page's buttons, the course-complete card, a finished
-/// activity session's end card — so they cannot disagree on the replace rule (routing.instructions.md § Practice is
-/// a persistent background session).
+/// activity session's end card — so they cannot disagree on the replace rule
+/// (routing.instructions.md § Practice is a persistent background session).
 Future<void> startPractice(
   BuildContext context,
   ConstructTypeEnum type, {

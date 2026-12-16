@@ -37,8 +37,14 @@ class RightPanelAnalyticsPracticeSubpage extends StatelessWidget {
     // duplicated the identical "Practice page" group inside it.
     return PanelCard(
       child: PanelNavigator(
+        // Keyed by the scope too: opening practice of another session or
+        // Mission over this panel has to mount its page, which claims the
+        // session it shows only once.
         key: MatrixState.pAnyState
-            .layerLinkAndKey("${type.name}_analytics_practice_page")
+            .layerLinkAndKey(
+              "${type.name}_analytics_practice_page_"
+              "${param.missionId ?? param.activityRoomId ?? ''}",
+            )
             .key,
         // Name the route's own scopesRoute semantics node (see the room
         // subpage, #8729) — same name source as the panel group.
