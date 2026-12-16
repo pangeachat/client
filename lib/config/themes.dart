@@ -201,4 +201,12 @@ extension BubbleColorTheme on ThemeData {
   Color get onBubbleColor => brightness == Brightness.light
       ? colorScheme.onPrimary
       : colorScheme.onPrimaryContainer;
+
+  /// The red of an error icon drawn inside a message bubble filled with [fill].
+  /// `error` sits at the same tone as `primary`, so on the user's own bubble,
+  /// and on their failed bubble, which is `error` itself, it disappears.
+  Color errorIconOnBubble(Color fill) =>
+      fill == colorScheme.primary || fill == colorScheme.error
+      ? colorScheme.errorContainer
+      : colorScheme.error;
 }
