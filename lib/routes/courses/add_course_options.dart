@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:fluffychat/features/navigation/token_params/add_course_token.dart';
@@ -12,11 +13,15 @@ import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 /// keeps the two presentations in lockstep: the full-width buttons
 /// ([AddCourseOptions], the Courses panel's empty state) and the compact header
 /// icons ([AddCourseHeaderActions], shown once the learner is in a course).
-const List<({IconData icon, AddCourseSubpageEnum step})> _addCourseActions = [
-  (icon: Icons.auto_stories_outlined, step: AddCourseSubpageEnum.own),
-  (icon: Icons.vpn_key_outlined, step: AddCourseSubpageEnum.private),
-  (icon: Icons.travel_explore_outlined, step: AddCourseSubpageEnum.browse),
-];
+///
+/// The icons are the map variants from the "Add Course Icons" component set in
+/// the "Everything outside of Chat" Figma file, exported as 24px SVGs.
+const List<({String iconAsset, AddCourseSubpageEnum step})> _addCourseActions =
+    [
+      (iconAsset: AddCourseIcon.startAsset, step: AddCourseSubpageEnum.own),
+      (iconAsset: AddCourseIcon.codeAsset, step: AddCourseSubpageEnum.private),
+      (iconAsset: AddCourseIcon.browseAsset, step: AddCourseSubpageEnum.browse),
+    ];
 
 String _addCourseLabel(L10n l10n, AddCourseSubpageEnum step) => switch (step) {
   AddCourseSubpageEnum.own => l10n.addCourseStartMyOwn,
@@ -105,7 +110,7 @@ class AddCourseOptions extends StatelessWidget {
         for (final (index, action) in _addCourseActions.indexed) ...[
           if (index > 0) const SizedBox(height: 8.0),
           _HubButton(
-            icon: action.icon,
+            iconAsset: action.iconAsset,
             label: _addCourseLabel(l10n, action.step),
             onTap: () => _goToStep(context, action.step),
           ),
@@ -130,7 +135,7 @@ class AddCourseHeaderActions extends StatelessWidget {
         for (final action in _addCourseActions)
           IconButton(
             tooltip: _addCourseLabel(l10n, action.step),
-            icon: Icon(action.icon),
+            icon: AddCourseIcon(action.iconAsset),
             onPressed: () => _goToStep(context, action.step),
           ),
       ],
@@ -138,13 +143,42 @@ class AddCourseHeaderActions extends StatelessWidget {
   }
 }
 
+/// One of the add-course map icons, drawn like an [Icon]: it takes its size
+/// and colour from the surrounding [IconTheme], so it matches the header's
+/// other icon buttons and the tonal buttons' foreground in either theme.
+class AddCourseIcon extends StatelessWidget {
+  static const startAsset = 'assets/pangea/add_course/start.svg';
+  static const codeAsset = 'assets/pangea/add_course/code.svg';
+  static const browseAsset = 'assets/pangea/add_course/browse.svg';
+
+  final String asset;
+  final double? size;
+
+  const AddCourseIcon(this.asset, {super.key, this.size});
+
+  @override
+  Widget build(BuildContext context) {
+    final iconTheme = IconTheme.of(context);
+    final size = this.size ?? iconTheme.size ?? 24.0;
+    final color = iconTheme.color;
+    return SvgPicture.asset(
+      asset,
+      width: size,
+      height: size,
+      colorFilter: color == null
+          ? null
+          : ColorFilter.mode(color, BlendMode.srcIn),
+    );
+  }
+}
+
 class _HubButton extends StatelessWidget {
-  final IconData icon;
+  final String iconAsset;
   final String label;
   final VoidCallback onTap;
 
   const _HubButton({
-    required this.icon,
+    required this.iconAsset,
     required this.label,
     required this.onTap,
   });
@@ -156,7 +190,7 @@ class _HubButton extends StatelessWidget {
       width: double.infinity,
       child: FilledButton.tonalIcon(
         onPressed: onTap,
-        icon: Icon(icon, size: 20.0),
+        icon: AddCourseIcon(iconAsset, size: 20.0),
         label: Text(label),
         style: FilledButton.styleFrom(
           backgroundColor: theme.colorScheme.primary,

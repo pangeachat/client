@@ -31,11 +31,13 @@ void main() {
     );
 
     for (final icon in [
-      Icons.auto_stories_outlined,
-      Icons.vpn_key_outlined,
-      Icons.travel_explore_outlined,
+      AddCourseIcon.startAsset,
+      AddCourseIcon.codeAsset,
+      AddCourseIcon.browseAsset,
     ]) {
-      final iconFinder = find.byIcon(icon);
+      final iconFinder = find.byWidgetPredicate(
+        (w) => w is AddCourseIcon && w.asset == icon,
+      );
       final button = find.ancestor(
         of: iconFinder,
         matching: find.byType(FilledButton),
