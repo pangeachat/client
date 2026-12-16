@@ -41,6 +41,19 @@ SpeechToTextResponseModel _rich() =>
       STTToken(token: _token('mundo', 5)),
     ]);
 
+/// [_rich] with the transcript's `lang_code` replaced, or left out when null.
+SpeechToTextResponseModel _richWithLang(String? langCode) {
+  final json = jsonDecode(jsonEncode(_rich())) as Map<String, dynamic>;
+  final transcript =
+      json['results'][0]['transcripts'][0] as Map<String, dynamic>;
+  transcript.remove('lang_code');
+  if (langCode != null) transcript['lang_code'] = langCode;
+  return SpeechToTextResponseModel.fromJson(json);
+}
+
+/// The ways the server says it does not know the language: none, or `unk`.
+const _unknownLangs = [null, '', 'unk'];
+
 const _snapshot = SttLangSnapshot(
   fullText: 'hola mundo',
   langCode: 'es',
@@ -536,6 +549,49 @@ void main() {
       await recorder(_skipTokenizeBase());
       expect(ctx.calls, 0);
     });
+
+    // Driven through the coordinator, which owns the report and the overlay.
+    Future<({List<String> langs, int overlays, List<Object> errors})> send(
+      SpeechToTextResponseModel richStt,
+    ) async {
+      final langs = <String>[];
+      final errors = <Object>[];
+      var overlays = 0;
+      await runVoiceTranscriptEnrichment(
+        baseStt: _skipTokenizeBase(),
+        snapshot: _snapshot,
+        resolveSenderId: _ownSender,
+        clientUserId: _me,
+        enrich: (_, _) async => richStt,
+        recordAnalytics: buildVoiceAnalyticsRecorder(
+          roomId: '!r:server',
+          eventId: r'$audio:server',
+          sink: (_, _, langCode) async => langs.add(langCode),
+        ),
+        attach: (_) async => null,
+        showFeedback: (_) async => overlays++,
+        onError: (e, _) => errors.add(e),
+      );
+      return (langs: langs, overlays: overlays, errors: errors);
+    }
+
+    for (final lang in _unknownLangs) {
+      test('language $lang: records nothing, shows no overlay, reports '
+          'once', () async {
+        final result = await send(_richWithLang(lang));
+        expect(result.langs, isEmpty);
+        expect(result.overlays, 0);
+        expect(result.errors.single, isA<UnknownTranscriptLanguageException>());
+      });
+    }
+
+    test('a known language records under its base code, with the '
+        'overlay', () async {
+      final result = await send(_richWithLang('es-MX'));
+      expect(result.langs, ['es']);
+      expect(result.overlays, 1);
+      expect(result.errors, isEmpty);
+    });
   });
 
   group(
@@ -665,6 +721,44 @@ void main() {
           expect(ctx.calls, 0);
         },
       );
+
+      Future<({List<String> langs, int overlays, List<Object> errors})> send(
+        SpeechToTextResponseModel stt,
+      ) async {
+        final langs = <String>[];
+        final errors = <Object>[];
+        var overlays = 0;
+        await recordInlineVoiceAnalytics(
+          stt: stt,
+          roomId: '!r:server',
+          eventId: r'$audio:server',
+          sink: (_, _, langCode) async => langs.add(langCode),
+          showFeedback: (_, _, _) async => overlays++,
+          onError: (e, _) => errors.add(e),
+        );
+        return (langs: langs, overlays: overlays, errors: errors);
+      }
+
+      for (final lang in _unknownLangs) {
+        test('language $lang: records nothing, shows no overlay, reports '
+            'once', () async {
+          final result = await send(_richWithLang(lang));
+          expect(result.langs, isEmpty);
+          expect(result.overlays, 0);
+          expect(
+            result.errors.single,
+            isA<UnknownTranscriptLanguageException>(),
+          );
+        });
+      }
+
+      test('a known language records under its base code, with the '
+          'overlay', () async {
+        final result = await send(_richWithLang('es-MX'));
+        expect(result.langs, ['es']);
+        expect(result.overlays, 1);
+        expect(result.errors, isEmpty);
+      });
     },
   );
 
