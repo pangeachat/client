@@ -11,13 +11,24 @@ Practice exercises are short solo drills on the vocabulary and grammar a learner
 
 - **Vocab** and **grammar practice**: a session of 10 exercises from the analytics page. Vocab mixes meaning, listening and speaking; grammar mixes the learner's own corrections with naming grammar values.
 - **Objective practice**: a vocab session from a Can-Do's Practice button.
+- **Session practice**, intended and not yet implemented: a vocab session from a finished activity session's end card.
 - **Message practice**: from a target-language message's toolbar ([practice-targets](practice-targets.instructions.md#message-practice)).
 
-The first three are standalone practice, which needs a subscription. Which words every entry point drills, and in what order, is in [practice-targets](practice-targets.instructions.md).
+All but message practice are standalone practice, which needs a subscription. Which words every entry point drills, and in what order, is in [practice-targets](practice-targets.instructions.md).
 
 ### Objective practice
 
 A Can-Do's Practice button drills that Can-Do's target vocabulary, from the first joined course that carries it. Words the learner has used come first; the course plan's other words, set phrases aside, fill the rest with meaning exercises, so they can be practised before they come up in conversation. With no joined course behind it, the usual session runs. Its XP counts as [any practice outside a session](quests.instructions.md#what-fills-a-can-do) does.
+
+### Session practice
+
+**Intended — not yet implemented** ([client#10060](https://github.com/pangeachat/client/issues/10060)). Once a roleplay or discussion session has saved, the learner's end card has a button to practise its words.
+
+- **Words:** first the ones the learner used or looked up in that session, then the activity's target vocab they did not use, as meaning exercises. With fewer than 10 the practice is shorter; words from elsewhere do not fill it.
+- **XP:** all of it, bonuses included, counts toward that session and its Can-Do only, as message practice does, even when other Can-Dos list the word. Practising again has no limit beyond the [cap on each word](analytics-system.instructions.md#growth-and-levels).
+- **Language:** a session in another language first offers [the switch](language-switching.instructions.md#where-a-switch-is-offered).
+
+The start page names the activity.
 
 ## Start page
 

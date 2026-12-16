@@ -43,6 +43,7 @@ What a learner sees while playing a conversation activity, and when it ends. Fin
 - A session saves even if it finished while the learner was away.
 - A discussion saves when the learner ends their own part, which also mutes the room. If muting fails, the ending is undone and the learner sees the failure, so nothing is half done.
 - Once saved, the end card says so, subscribed or not, and opens the [page that lists it](activities.instructions.md#the-can-dos-page).
+- **Intended — not yet implemented:** below that line, a subscriber gets a button to [practise the session's words](practice-exercises.instructions.md#session-practice). It stays after they practise, and the card's XP goes up by what practice earned.
 
 ## The bot's seat
 
