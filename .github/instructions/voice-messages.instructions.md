@@ -16,7 +16,7 @@ A voice message is speech a learner records and sends in a chat, with its transc
 
 People start talking as they press, so recording starts on the press, before the app knows whether it is a hold or a tap. The microphone opens first. [Live transcription](../../../2-step-choreographer/.github/instructions/streaming-stt.instructions.md), in the languages that have it, connects while the learner is already talking. The sound saved in the meantime is transcribed too, so a slow connection costs no words.
 
-A microphone takes a moment to open, and anything said before that is lost. The app therefore shows at once that it is getting ready, sooner than [other waits](interaction-latency.instructions.md), and starts the timer when sound is being kept. If a hold ends before then, nothing is sent and the app says so.
+A microphone takes a moment to open, and anything said before that is lost. The app therefore shows at once that it is getting ready, sooner than [other waits](interaction-latency.instructions.md), and starts the timer when sound is being kept. If a hold ends before then, nothing is sent and the app says so. If the learner may still have to allow the microphone, recording carries on hands-free instead.
 
 ## The first time
 
@@ -33,7 +33,7 @@ Where the target language has live transcription, the learner sees their words a
 
 Recording stops after five minutes, and what was said can still be sent.
 
-A phone call or a microphone that stops working ends a recording too. The app says why and keeps what was said, and the learner chooses whether to send it.
+A phone call or a microphone that stops working ends a recording too (**Intended — not yet implemented** for a call answered on Android without leaving the app). The app says why and keeps what was said, and the learner chooses whether to send it.
 
 A recording with no sound is not sent, and the app says so.
 
