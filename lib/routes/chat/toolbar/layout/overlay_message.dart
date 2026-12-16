@@ -318,7 +318,7 @@ class OverlayMessage extends StatelessWidget {
                       },
                     )
                   : content,
-              _MessageSelectModeContent(
+              MessageSelectModeContent(
                 controller: selectModeController,
                 style: style,
                 maxWidth: maxWidth,
@@ -332,17 +332,19 @@ class OverlayMessage extends StatelessWidget {
   }
 }
 
-class _MessageSelectModeContent extends StatelessWidget {
+@visibleForTesting
+class MessageSelectModeContent extends StatelessWidget {
   final SelectModeController controller;
   final TextStyle style;
   final double maxWidth;
   final double minWidth;
 
-  const _MessageSelectModeContent({
+  const MessageSelectModeContent({
     required this.controller,
     required this.style,
     required this.maxWidth,
     required this.minWidth,
+    super.key,
   });
 
   Future<void> onFlagTranslation(BuildContext context) async {
@@ -398,6 +400,13 @@ class _MessageSelectModeContent extends StatelessWidget {
         final AsyncState<String> state = mode == SelectMode.translate
             ? controller.translationState.value
             : controller.speechTranslationState.value;
+
+        // A voice message with no words has no translation to show.
+        if (mode == SelectMode.speechTranslation &&
+            state is AsyncLoaded<String> &&
+            state.value.isEmpty) {
+          return const SizedBox();
+        }
 
         return Container(
           padding: const EdgeInsets.all(12.0),

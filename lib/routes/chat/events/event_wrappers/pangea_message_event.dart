@@ -863,6 +863,8 @@ class PangeaMessageEvent {
 
   /// Translates the transcript into [langCode], the reader's full L1 code.
   /// [l1Code] and [l2Code] are only the transcription's language hints.
+  /// Empty when the recording has no words: there is nothing to translate, and
+  /// the choreographer answers an empty text with a 500.
   Future<String> requestSttTranslation({
     required String langCode,
     required String l1Code,
@@ -873,6 +875,8 @@ class PangeaMessageEvent {
     if (local != null) return local.translation;
 
     final stt = await requestSpeechToText(l1Code, l2Code);
+    if (!stt.hasUsableTranscript) return '';
+
     final res = await FullTextTranslationRepo.instance.get(
       FullTextTranslationRequestModel(
         text: stt.transcript.text,
