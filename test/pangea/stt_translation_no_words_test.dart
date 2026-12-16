@@ -179,6 +179,8 @@ void main() {
   });
 
   group('drawing the translation', () {
+    const errorIconColor = Color(0xFF123456);
+
     Future<void> pump(WidgetTester tester, AsyncState<String> state) async {
       final controller = SelectModeController(_AnyMessage());
       addTearDown(controller.dispose);
@@ -193,6 +195,7 @@ void main() {
             child: MessageSelectModeContent(
               controller: controller,
               style: const TextStyle(),
+              errorIconColor: errorIconColor,
               maxWidth: 300,
               minWidth: 100,
             ),
@@ -218,6 +221,10 @@ void main() {
       expect(
         find.textContaining(l10n.translationError, findRichText: true),
         findsOneWidget,
+      );
+      expect(
+        tester.widget<Icon>(find.byIcon(Icons.error)).color,
+        errorIconColor,
       );
     });
   });
