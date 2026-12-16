@@ -291,11 +291,17 @@ extension CourseMissionsRoomExtension on Room {
 /// teacher removed from this Can-Do together with its family, since removing
 /// is for good. [familyIdsByActivity] is the listing's `family_ids` (root
 /// first).
+///
+/// Without an available entry selection the fallback is cut to [limit]
+/// ([questEntryFallbackLimit]); null leaves it whole, which is what the
+/// Can-Do credits, so a learner's sessions on an activity that drops out of
+/// the shown few still count (Will, 2026-12-16: "count all, show 5").
 List<String> missionShownActivityIds(
   CourseMission mission, {
   required List<String> available,
   required List<String>? entrySelection,
   required Map<String, List<String>> familyIdsByActivity,
+  int? limit = questEntryFallbackLimit,
 }) {
   final availableIds = available.toSet();
   final listed = [
@@ -334,7 +340,7 @@ List<String> missionShownActivityIds(
   // Can-Do. In a course room the listing is newest first, not ranked, until
   // client#9864.
   final entryWins = entrySelection?.any(candidates.toSet().contains) ?? false;
-  return entryWins ? shown : shown.take(questEntryFallbackLimit).toList();
+  return entryWins || limit == null ? shown : shown.take(limit).toList();
 }
 
 /// The most activities a Can-Do shows when neither the course nor its quest
@@ -374,17 +380,29 @@ extension QuestOutlineForCourse on QuestOutline {
       for (final g in [...groups, ...addedGroups]) g.objective.id: g,
     };
     final selections = quest.activitySelections;
-    final shownByLo = <String, List<String>>{
-      for (final mission in copy.missions)
-        if (groupsById[mission.loId] case final group?)
-          mission.loId: missionShownActivityIds(
-            mission,
-            available: [for (final a in group.activities) a.activityId],
-            entrySelection: selections[mission.loId],
-            familyIdsByActivity: familyIdsByActivity,
-          ),
-    };
-    final credit = _creditFor(copy, shownByLo);
+    final shownByLo = <String, List<String>>{};
+    // A capped fallback's activities past the shown few: not shown, still
+    // credited (see [missionShownActivityIds]).
+    final unshownByLo = <String, List<String>>{};
+    for (final mission in copy.missions) {
+      final group = groupsById[mission.loId];
+      if (group == null) continue;
+      List<String> ids({int? limit}) => missionShownActivityIds(
+        mission,
+        available: [for (final a in group.activities) a.activityId],
+        entrySelection: selections[mission.loId],
+        familyIdsByActivity: familyIdsByActivity,
+        limit: limit,
+      );
+      final shown = ids(limit: questEntryFallbackLimit);
+      shownByLo[mission.loId] = shown;
+      final unshown = [
+        for (final id in ids())
+          if (!shown.contains(id)) id,
+      ];
+      if (unshown.isNotEmpty) unshownByLo[mission.loId] = unshown;
+    }
+    final credit = _creditFor(copy, shownByLo, unshownByLo);
     final stepsById = {for (final s in quest.sequence) s.objective.id: s};
     final nextGroups = <QuestObjectiveGroup>[];
     final nextSteps = <QuestObjectiveStep>[];
@@ -395,7 +413,10 @@ extension QuestOutlineForCourse on QuestOutline {
       // activities (Content Studio v2). Records written before that listed
       // the library's order, so they read as they always did. An id the
       // listing no longer returns is dropped.
-      final hidden = mission.removedActivityIds.toSet();
+      final hidden = {
+        ...mission.removedActivityIds,
+        ...?unshownByLo[mission.loId],
+      };
       final shownIds = shownByLo[mission.loId]!;
       final shownIdSet = shownIds.toSet();
       // Family members of what this Can-Do shows (an original the record
@@ -405,6 +426,7 @@ extension QuestOutlineForCourse on QuestOutline {
           ...mission.activityIds,
           ...shownIds,
           ...mission.removedActivityIds,
+          ...?unshownByLo[mission.loId],
         ])
           credit.canonicalOf(id),
       };
@@ -454,10 +476,12 @@ extension QuestOutlineForCourse on QuestOutline {
   /// [shownByLo] is what each Can-Do the outline carries shows
   /// ([missionShownActivityIds]); a quest entry's activities shown in place
   /// of an empty selection are credited as shown, after the ids the copy
-  /// names.
+  /// names. [unshownByLo] is a capped fallback's rest: credited like a
+  /// removed activity, unseen but counted.
   CourseCredit _creditFor(
     CourseMissionsEvent copy,
     Map<String, List<String>> shownByLo,
+    Map<String, List<String>> unshownByLo,
   ) {
     ListedActivity listed(String id, {required bool shown}) => ListedActivity(
       activityId: id,
@@ -472,12 +496,15 @@ extension QuestOutlineForCourse on QuestOutline {
       for (final m in copy.missions) ...[
         for (final id in shownIdsByLo[m.loId]!) listed(id, shown: true),
         for (final id in m.removedActivityIds) listed(id, shown: false),
+        for (final id in unshownByLo[m.loId] ?? const <String>[])
+          listed(id, shown: false),
       ],
       for (final rm in copy.removedMissions)
         for (final id in rm.activityIds) listed(id, shown: false),
     ];
     final hasHidden =
         copy.removedMissions.isNotEmpty ||
+        unshownByLo.isNotEmpty ||
         copy.missions.any((m) => m.removedActivityIds.isNotEmpty);
     final hasFamily = credited.any(
       (a) => a.familyIds.any((id) => id != a.activityId),
@@ -487,7 +514,9 @@ extension QuestOutlineForCourse on QuestOutline {
       family: activityFamily(credited),
       removedByLo: {
         for (final m in copy.missions)
-          if (m.removedActivityIds.isNotEmpty) m.loId: m.removedActivityIds,
+          if (m.removedActivityIds.isNotEmpty ||
+              unshownByLo.containsKey(m.loId))
+            m.loId: [...m.removedActivityIds, ...?unshownByLo[m.loId]],
       },
       removedMissionActivityIds: {
         for (final rm in copy.removedMissions) ...rm.activityIds,
