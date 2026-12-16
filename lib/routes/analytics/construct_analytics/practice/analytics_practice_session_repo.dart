@@ -34,11 +34,16 @@ class InsufficientDataException implements Exception {
   final bool offline;
 
   /// The session practises a finished activity session, which no new message
-  /// can add words to: those it has were practised in the last 24 hours.
+  /// can add words to.
+  final bool ofActivitySession;
+
+  /// Words of that activity session were left out because the learner practised
+  /// them in the last 24 hours.
   final bool pausedToday;
 
   const InsufficientDataException({
     this.offline = false,
+    this.ofActivitySession = false,
     this.pausedToday = false,
   });
 }
@@ -90,6 +95,8 @@ class AnalyticsPracticeSessionRepo {
 
     QuestObjectiveGroup? scope;
     ActivityPlanModel? activity;
+    var targetWords = const <Vocab>[];
+    var pausedToday = false;
     // The plan's words not to offer as never used: those the learner removed
     // from their vocabulary, and for an activity session, those paused.
     final withheld = {
@@ -114,16 +121,27 @@ class AnalyticsPracticeSessionRepo {
       }
     } else if (activityRoomId != null && type == ConstructTypeEnum.vocab) {
       activity = await _activityPractised(activityRoomId, offline: offline);
-      withheld.addAll({
+      // Another language's words are not the learner's to practise now.
+      if (activity != null &&
+          activity.req.targetLanguage.split('-').first ==
+              userL2.langCodeShort) {
+        targetWords = activity.vocab;
+      }
+      final paused = {
         for (final construct in vocabConstructs)
           if (construct.shouldSkipForRecentPractice(
             PracticeExerciseTypeEnum.lemmaMeaning,
           ))
             QuestObjectiveGroup.lemmaKey(construct.lemma),
-      });
+      };
+      withheld.addAll(paused);
       vocabConstructs = vocabConstructs
           .where((c) => usedInSession(c, activityRoomId))
           .toList();
+      pausedToday = [
+        for (final construct in vocabConstructs) construct.lemma,
+        for (final word in targetWords) word.lemma,
+      ].any((lemma) => paused.contains(QuestObjectiveGroup.lemmaKey(lemma)));
     }
 
     final userL1Code =
@@ -177,18 +195,14 @@ class AnalyticsPracticeSessionRepo {
           ),
         );
         if (scope != null) addPlanWords(words, scope.vocab, except: withheld);
-        // Another language's words are not the learner's to practise now.
-        if (activity != null &&
-            activity.req.targetLanguage.split('-').first ==
-                userL2.langCodeShort) {
-          addPlanWords(words, activity.vocab, except: withheld);
-        }
+        addPlanWords(words, targetWords, except: withheld);
       }
 
       if (words.isEmpty) {
         throw InsufficientDataException(
           offline: offline,
-          pausedToday: activityRoomId != null,
+          ofActivitySession: activityRoomId != null,
+          pausedToday: pausedToday,
         );
       }
 

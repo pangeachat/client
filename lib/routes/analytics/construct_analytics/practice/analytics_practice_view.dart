@@ -209,6 +209,7 @@ class AnalyticsPracticeView extends StatelessWidget {
           if (error is InsufficientDataException) {
             return InsufficientDataIndicator(
               offline: error.offline,
+              ofActivitySession: error.ofActivitySession,
               pausedToday: error.pausedToday,
             );
           }

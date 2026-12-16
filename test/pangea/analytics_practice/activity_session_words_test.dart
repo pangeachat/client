@@ -184,6 +184,7 @@ void main() {
       planLanguage: 'fr',
     );
     expect(lemmas(session), ['fresa']);
+    expect(session.scopeLabel, 'At the market');
   });
 
   test('with every word practised today, says they are paused', () async {
@@ -208,4 +209,24 @@ void main() {
       ),
     );
   });
+
+  for (final (reason, planWords, planLanguage) in [
+    ('in another language', ['fromage'], 'fr'),
+    ('with no words', const <String>[], 'es'),
+  ]) {
+    test('a session $reason is empty, not paused', () async {
+      await expectLater(
+        pick(
+          _Analytics(const []),
+          planWords: planWords,
+          planLanguage: planLanguage,
+        ),
+        throwsA(
+          isA<InsufficientDataException>()
+              .having((e) => e.ofActivitySession, 'ofActivitySession', isTrue)
+              .having((e) => e.pausedToday, 'pausedToday', isFalse),
+        ),
+      );
+    });
+  }
 }
