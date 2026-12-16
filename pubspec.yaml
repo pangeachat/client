@@ -220,6 +220,7 @@ flutter:
     # fetched from the web root at runtime (see lib/pangea/common/config/env_loader.dart).
     # - .env
     - assets/pangea/
+    - assets/pangea/add_course/
     - assets/pangea/bot_faces/
     # Pangea#
     - assets/sounds/
