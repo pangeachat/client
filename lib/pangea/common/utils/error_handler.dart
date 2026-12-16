@@ -57,16 +57,28 @@ class ErrorHandler {
   /// report made before it is ready, and on web that takes as long as
   /// downloading its script. The language list loads meanwhile, so its quick
   /// failures were never reported (#10125).
+  ///
+  /// Returns after [maxWait] even if [start] has not finished, so that the app
+  /// opens when the script's host never answers (#10129). Reports stay held
+  /// until [start] does finish.
   @visibleForTesting
-  static Future<void> startSentry(Future<void> Function() start) async {
+  static Future<void> startSentry(
+    Future<void> Function() start, {
+    Duration maxWait = const Duration(seconds: 3),
+  }) {
     final started = Completer<void>();
     _sentryStarting = started.future;
-    try {
-      await start();
-    } finally {
-      _sentryStarting = null;
-      started.complete();
+    Future<void> run() async {
+      try {
+        await start();
+      } finally {
+        _sentryStarting = null;
+        started.complete();
+      }
     }
+
+    // silent-ok: Sentry itself is what is missing, so nothing can report it.
+    return run().timeout(maxWait, onTimeout: () {});
   }
 
   /// The options [initialize] starts Sentry with. Split out so a test can
@@ -396,9 +408,32 @@ class ErrorHandler {
     debugPrint("error message: $e");
     final stackTrace = s ?? StackTrace.current;
 
+    void send() => _send(
+      e,
+      stackTrace: stackTrace,
+      data: data,
+      level: level,
+      collapsed: collapsed,
+      tags: tags,
+    );
+    // Not awaited: the app may be in use while Sentry is still starting, and
+    // a caller that awaits its report must not be held up with it.
     final starting = _sentryStarting;
-    if (starting != null) await starting;
+    if (starting == null) {
+      send();
+    } else {
+      unawaited(starting.then((_) => send()));
+    }
+  }
 
+  static void _send(
+    Object e, {
+    required StackTrace stackTrace,
+    required Map<String, dynamic> data,
+    required SentryLevel? level,
+    required List<String>? collapsed,
+    required Map<String, String>? tags,
+  }) {
     // A self-describing error carries data that no call site has to pass,
     // such as an undecodable response's status and lengths.
     final reported = e is SelfDescribingError
