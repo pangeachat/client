@@ -4,6 +4,7 @@ import 'package:fluffychat/features/activity_sessions/activity_media_enum.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
+import 'package:fluffychat/features/quests/activity_family.dart';
 import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
@@ -287,6 +288,65 @@ void main() {
           }),
         );
         expect(idsOf(shown, 'lo-2'), {'b2'});
+      });
+
+      test('with no entry selection left, the fallback shows at most '
+          '$questEntryFallbackLimit, in listing order', () {
+        final many = [for (var i = 1; i <= 8; i++) activity('c$i')];
+        final source = outline({'lo-3': many});
+        final shown = source.forRules(withCopy({'lo-3': []}));
+        expect(idsOf(shown, 'lo-3'), {'c1', 'c2', 'c3', 'c4', 'c5'});
+      });
+
+      test('the fallback\'s activities past the shown $questEntryFallbackLimit '
+          'are still credited, unseen', () {
+        final many = [for (var i = 1; i <= 8; i++) activity('c$i')];
+        final shown = outline({'lo-3': many}).forRules(withCopy({'lo-3': []}));
+        final group = shown.groups.single;
+        expect(group.credit.removedByLo['lo-3'], ['c6', 'c7', 'c8']);
+        expect(group.credit.family.keys, containsAll(['c6', 'c7', 'c8']));
+        expect(group.hiddenActivities.map((a) => a.activityId), [
+          'c6',
+          'c7',
+          'c8',
+        ]);
+        // A session on an unseen one counts toward the Can-Do.
+        final credited = group.credit.creditedBy({'c7': 120, 'c2': 30});
+        expect(
+          creditedForMission(
+            shownIds: [for (final a in group.activities) a.activityId],
+            loId: 'lo-3',
+            credit: group.credit,
+            credited: credited,
+          ),
+          150,
+        );
+      });
+
+      test('the entry\'s own selection is shown whole, not cut', () {
+        final many = [for (var i = 1; i <= 8; i++) activity('c$i')];
+        final source = outline({'lo-3': many});
+        final withSelection = QuestOutline(
+          quest: source.quest.withSequence([
+            for (final step in source.quest.sequence)
+              QuestObjectiveStep(
+                objective: step.objective,
+                wasMinted: false,
+                activityIds: [for (var i = 8; i >= 2; i--) 'c$i'],
+              ),
+          ]),
+          groups: source.groups,
+        );
+        final shown = withSelection.forRules(withCopy({'lo-3': []}));
+        expect(shown.groups.single.activities.map((a) => a.activityId), [
+          'c8',
+          'c7',
+          'c6',
+          'c5',
+          'c4',
+          'c3',
+          'c2',
+        ]);
       });
 
       test('a selection with one available activity shows only that one', () {
