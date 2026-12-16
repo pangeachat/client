@@ -10,6 +10,7 @@ import livekit_client
   /// Already declared on both Runner and the Notification Service Extension.
   private static let appGroupId = "group.com.talktolearn.chat"
   private static let sessionFileName = "nse_session.json"
+  private static let pictureFolder = "Library/Caches/nse_pictures"
 
   /// Rings for incoming calls on the iOS call screen. Created at launch,
   /// because a VoIP push can be what launched the app.
@@ -45,8 +46,19 @@ import livekit_client
           return
         }
         result(Self.writeSession(json))
+      case "savePicture":
+        guard let args = call.arguments as? [String: Any],
+              let mxc = args["mxc"] as? String,
+              let bytes = args["bytes"] as? FlutterStandardTypedData else {
+          result(false)
+          return
+        }
+        result(Self.savePicture(bytes.data, mxc: mxc))
       case "clear":
-        result(Self.writeSession(nil))
+        // The session goes first: the extension saves nothing without it.
+        let cleared = Self.writeSession(nil)
+        Self.clearPictures()
+        result(cleared)
       default:
         result(FlutterMethodNotImplemented)
       }
@@ -79,6 +91,30 @@ import livekit_client
         result(FlutterMethodNotImplemented)
       }
     }
+  }
+
+  /// Saved under the name the extension's `PictureStore` looks for.
+  private static func savePicture(_ data: Data, mxc: String) -> Bool {
+    guard let folder = FileManager.default
+      .containerURL(forSecurityApplicationGroupIdentifier: appGroupId)?
+      .appendingPathComponent(pictureFolder, isDirectory: true),
+      let name = mxc.addingPercentEncoding(withAllowedCharacters: .alphanumerics)
+    else { return false }
+    do {
+      try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+      try data.write(
+        to: folder.appendingPathComponent(name),
+        options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  private static func clearPictures() {
+    guard let container = FileManager.default
+      .containerURL(forSecurityApplicationGroupIdentifier: appGroupId) else { return }
+    try? FileManager.default.removeItem(at: container.appendingPathComponent(pictureFolder))
   }
 
   private static func writeSession(_ json: String?) -> Bool {
