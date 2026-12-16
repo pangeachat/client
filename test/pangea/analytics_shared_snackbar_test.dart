@@ -9,6 +9,7 @@ import 'package:fluffychat/features/analytics_access/join_room_analytics_access_
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/world/settings_page_enum.dart';
+import 'package:fluffychat/widgets/layouts/workspace_shell.dart';
 import 'analytics_sharing_rooms.dart';
 import 'get_test_client.dart';
 import 'snackbar_finders.dart';
@@ -32,9 +33,15 @@ void main() {
     await client.dispose();
   });
 
-  /// Shows it under the app's own theme, in a messenger of its own as the
-  /// workspace has.
-  Future<GoRouter> show(WidgetTester tester, Size screen) async {
+  /// Shows it under the app's own theme, on a page of the workspace or on one
+  /// outside it, such as sign-up. [fromApp] sends it from the app's navigator,
+  /// as an accepted invitation does, rather than from the page.
+  Future<GoRouter> show(
+    WidgetTester tester,
+    Size screen, {
+    bool inWorkspace = true,
+    bool fromApp = false,
+  }) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = screen;
     addTearDown(tester.view.reset);
@@ -44,16 +51,22 @@ void main() {
       routes: [
         GoRoute(
           path: '/',
-          builder: (_, _) => ScaffoldMessenger(
-            child: Scaffold(
+          builder: (_, _) {
+            final page = Scaffold(
               body: Builder(
                 builder: (value) {
                   context = value;
                   return const SizedBox.expand();
                 },
               ),
-            ),
-          ),
+            );
+            return inWorkspace
+                ? ScaffoldMessenger(
+                    key: WorkspaceShell.messengerKey,
+                    child: page,
+                  )
+                : page;
+          },
         ),
       ],
     );
@@ -79,7 +92,10 @@ void main() {
     room.setState(
       stateEvent(room, EventTypes.RoomName, {'name': 'Chinese 101'}),
     );
-    showAnalyticsSharedSnackbar(context, room);
+    showAnalyticsSharedSnackbar(
+      fromApp ? router.routerDelegate.navigatorKey.currentContext! : context,
+      room,
+    );
     await tester.pumpAndSettle();
     return router;
   }
@@ -143,6 +159,20 @@ void main() {
       });
     });
   }
+
+  testWidgets('it shows in the workspace for a join made from outside it', (
+    tester,
+  ) async {
+    await show(tester, const Size(360, 806), fromApp: true);
+
+    expect(find.text(message), findsOneWidget);
+  });
+
+  testWidgets('it shows on a page outside the workspace', (tester) async {
+    await show(tester, const Size(360, 806), inWorkspace: false, fromApp: true);
+
+    expect(find.text(message), findsOneWidget);
+  });
 
   testWidgets('a screen reader reads it out', (tester) async {
     await show(tester, const Size(360, 806));

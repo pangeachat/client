@@ -14,6 +14,7 @@ import 'package:fluffychat/routes/world/settings_page_enum.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
 import 'package:fluffychat/widgets/fluffy_chat_app.dart';
+import 'package:fluffychat/widgets/layouts/workspace_shell.dart';
 
 /// The step after a course join. When the course requires sharing analytics,
 /// its teachers are added to the learner's analytics room without asking, and
@@ -78,7 +79,11 @@ class JoinRoomAnalyticsAccessHandler {
 /// stays until they close it. The button is in the content, below the message:
 /// a [SnackBarAction] takes 40% of the width from the message (#10143).
 void showAnalyticsSharedSnackbar(BuildContext context, Room course) {
-  final messenger = ScaffoldMessenger.maybeOf(context);
+  // An accepted invitation sends the app navigator's context, whose messenger
+  // has no page to show on until the learner signs out.
+  final messenger =
+      WorkspaceShell.messengerKey.currentState ??
+      ScaffoldMessenger.maybeOf(context);
   // A dialog's context cannot read GoRouterState; the router's own URI is the
   // same location.
   final router = GoRouter.maybeOf(context);
