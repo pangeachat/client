@@ -294,7 +294,8 @@ class UserToolSettings {
 
   /// Device autocorrect defaults on only where the composer can tell the
   /// keyboard which language to correct in — Android, via `hintLocales`
-  /// (#8466). iOS stays off until #8465 gives it a language-targeted keyboard.
+  /// (#8466). iOS is off here; [Profile.effectiveAutocorrect] turns it on once
+  /// the learner has been seen using a target-language keyboard.
   /// Reads [defaultTargetPlatform] rather than dart:io so tests can override it.
   static bool get enableAutocorrectPlatformDefault =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;

@@ -69,10 +69,10 @@ abstract final class ObservedKeyboardStore {
 /// Per-device record of which keyboard-prompt ladder steps the learner has
 /// dismissed, per target language — dismissing the prompt for Spanish says
 /// nothing about Japanese (target-language-keyboard.instructions.md,
-/// "Delivery"). Local for the same reason as [ObservedKeyboardStore]:
-/// keyboard setup is a per-device fact, so a dismissal on one device
-/// shouldn't hide the prompt on another where the learner hasn't equipped
-/// that device yet.
+/// "The keyboard prompts"). Local for the same reason as
+/// [ObservedKeyboardStore]: keyboard setup is a per-device fact, so a
+/// dismissal on one device shouldn't hide the prompt on another where the
+/// learner hasn't equipped that device yet.
 abstract final class KeyboardPromptDismissalStore {
   static const _prefsKey = 'keyboard_prompt_dismissed_steps';
 

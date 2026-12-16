@@ -16,6 +16,12 @@ import UIKit
 /// became first responder with identifier X keeps reporting X for its whole
 /// life even after Dart clears the identifier for the next field, and a view
 /// created while the identifier is nil stays nil.
+///
+/// Don't also override `textInputMode` on that view to pick a keyboard for the
+/// learner: UIKit then ignores the identifier, so the keyboard they last chose
+/// is no longer restored (`UIResponder.h`: "Use of -textInputMode above will
+/// supersede use of -textInputContextIdentifier"). Reading it is safe, and is
+/// all `KeyboardLanguagesPlugin` does.
 public class TextInputContextPlugin: NSObject, FlutterPlugin {
   private static let channelName = "pangea/text_input_context"
   private static let flutterTextInputViewClassName = "FlutterTextInputView"

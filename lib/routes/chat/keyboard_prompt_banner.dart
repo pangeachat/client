@@ -13,9 +13,13 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/settings/settings_learning/enable_autocorrect_dialog.dart';
 
 /// The two-step keyboard-setup ladder shown above the composer — see
-/// target-language-keyboard.instructions.md, "The prompt ladder". Renders
+/// target-language-keyboard.instructions.md, "The keyboard prompts". Renders
 /// nothing until detection says a step applies, and nothing once the
 /// learner dismisses it or resolves it themselves.
+///
+/// Shown in the chat because the dialog in learning settings opens only when
+/// a learner turns autocorrect on, and Android has it on by default: the
+/// learners who most need these steps would never see that dialog.
 ///
 /// A sibling of the composer's Material box, not a child of it — matching
 /// how DegradationBanner sits in ChatInputBar, so its shadow isn't clipped
@@ -104,7 +108,7 @@ class KeyboardPromptBannerState extends State<KeyboardPromptBanner>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     // Adding a keyboard sends the learner to Settings and back — re-check
     // what they did the moment they return (target-language-keyboard
-    // .instructions.md, "What each platform tells us").
+    // .instructions.md, "The keyboard prompts").
     if (state == AppLifecycleState.resumed) _refresh();
   }
 
@@ -206,7 +210,7 @@ class KeyboardPromptBannerState extends State<KeyboardPromptBanner>
 
   /// While the "switch to it" step is showing, polls the live keyboard mode
   /// so the step clears itself the moment the learner taps the globe key —
-  /// see target-language-keyboard.instructions.md, "The prompt ladder".
+  /// see target-language-keyboard.instructions.md, "The keyboard prompts".
   void _startPolling(String languageCode) {
     if (_pollTimer != null && _polledLanguageCode == languageCode) return;
     _stopPolling();
