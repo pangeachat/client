@@ -1,0 +1,358 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:matrix/matrix.dart';
+
+import 'package:fluffychat/features/languages/language_model.dart';
+import 'package:fluffychat/features/user/user_controller.dart';
+import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
+import 'package:fluffychat/pangea/common/models/llm_feedback_model.dart';
+import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
+import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_repo.dart';
+import 'package:fluffychat/routes/chat/events/translation/full_text_translation_repo.dart';
+import 'package:fluffychat/routes/chat/events/translation/full_text_translation_response_model.dart';
+import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_pangea_controller.dart';
+import '../get_test_client.dart';
+
+/// Practice asks for the audio and translation of one message once per
+/// exercise on it, at the same time and each through its own
+/// [PangeaMessageEvent]. Each is saved to the room once.
+
+/// The one room [FakeMatrixApi] accepts posts to.
+const _roomId = '!1234:fakeServer.notExisting';
+const _messageId = r'$message:fakeServer.notExisting';
+const _editId = r'$edit:fakeServer.notExisting';
+const _text = 'Hola a todos';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  late _Homeserver homeserver;
+  late Client client;
+  late Room room;
+  late int choreoRequests;
+  late int choreoStatus;
+
+  setUpAll(() async {
+    // `Environment.choreoApi` reads GetStorage, which asks for a folder.
+    final tempDir = await Directory.systemTemp.createTemp('shared_requests');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (_) async => tempDir.path,
+        );
+    MatrixState.pangeaController = _Learner();
+    dotenv.testLoad(mergeWith: {'CHOREO_API': 'https://choreo.test'});
+    await GetStorage.init('env_override');
+  });
+
+  setUp(() async {
+    choreoRequests = 0;
+    choreoStatus = 200;
+    homeserver = _Homeserver();
+    client = await getTestClient(httpClient: homeserver);
+    room = Room(id: _roomId, client: client);
+    client.rooms.add(room);
+    await TextToSpeechRepo.instance.clearCache();
+    await FullTextTranslationRepo.instance.clearCache();
+  });
+
+  tearDown(() => client.dispose());
+
+  Event textEvent(String id, Map<String, dynamic> content) => Event(
+    type: EventTypes.Message,
+    eventId: id,
+    senderId: '@friend:fakeServer.notExisting',
+    originServerTs: DateTime.now(),
+    content: {'msgtype': MessageTypes.Text, 'body': _text, ...content},
+    room: room,
+  );
+
+  /// One exercise's own wrapper of the message, on its own timeline.
+  Future<PangeaMessageEvent> message({bool edited = false}) async {
+    final timeline = await room.getTimeline();
+    addTearDown(timeline.cancelSubscriptions);
+    if (edited) {
+      timeline.addAggregatedEvent(
+        textEvent(_editId, {
+          'm.new_content': {'msgtype': MessageTypes.Text, 'body': _text},
+          'm.relates_to': {
+            'rel_type': RelationshipTypes.edit,
+            'event_id': _messageId,
+          },
+        }),
+      );
+    }
+    return PangeaMessageEvent(
+      event: textEvent(_messageId, {}),
+      timeline: timeline,
+      ownMessage: false,
+    );
+  }
+
+  Future<T> withChoreo<T>(Future<T> Function() work) => http.runWithClient(
+    work,
+    () => MockClient((request) async {
+      choreoRequests++;
+      if (choreoStatus != 200) {
+        return http.Response('{"detail": "no"}', choreoStatus);
+      }
+      return http.Response(
+        jsonEncode(
+          request.url.path.endsWith('text_to_speech')
+              ? {
+                  'audio_content': base64Encode([1, 2, 3]),
+                  'mime_type': 'audio/mpeg',
+                  'duration_millis': 3000,
+                  'wave_form': <int>[],
+                  'file_extension': 'mp3',
+                  'tts_tokens': <Map<String, dynamic>>[],
+                }
+              : {
+                  'translation': 'Hello everyone',
+                  'translations': ['Hello everyone'],
+                  'src_lang': 'es',
+                },
+        ),
+        200,
+      );
+    }),
+  );
+
+  /// Lets every unawaited post reach the room.
+  Future<void> settle() =>
+      Future<void>.delayed(const Duration(milliseconds: 300));
+
+  test(
+    'requests for one message at the same time post its audio once',
+    () async {
+      final messages = [await message(), await message(), await message()];
+
+      final files = await withChoreo(
+        () => Future.wait(messages.map((m) => m.requestTextToSpeech('es'))),
+      );
+      await settle();
+
+      expect(files.map((f) => f.bytes), everyElement([1, 2, 3]));
+      expect(homeserver.posts, [EventTypes.Message]);
+    },
+  );
+
+  test('a request made while the audio is still being posted does not post it '
+      'again, and the audio does not wait for the post', () async {
+    homeserver.upload = Completer<void>();
+    final first = await message();
+    final second = await message();
+
+    await withChoreo(() => first.requestTextToSpeech('es'));
+    await withChoreo(() => second.requestTextToSpeech('es'));
+    homeserver.upload!.complete();
+    await settle();
+
+    expect(homeserver.posts, [EventTypes.Message]);
+  });
+
+  test('once the audio is saved, a later request reads it', () async {
+    await withChoreo(() async => (await message()).requestTextToSpeech('es'));
+    await settle();
+    await TextToSpeechRepo.instance.clearCache();
+
+    final later = await message();
+    final file = await withChoreo(() => later.requestTextToSpeech('es'));
+    await settle();
+
+    expect(file.bytes, [1, 2, 3]);
+    expect(choreoRequests, 1);
+    expect(homeserver.posts, [EventTypes.Message]);
+  });
+
+  test("an edited message's audio is found again", () async {
+    final edited = await message(edited: true);
+    await withChoreo(() => edited.requestTextToSpeech('es'));
+    await settle();
+
+    final later = await message(edited: true);
+    await withChoreo(() => later.requestTextToSpeech('es'));
+    await settle();
+
+    expect(homeserver.posts, [EventTypes.Message]);
+  });
+
+  test('each language of a message gets its own audio', () async {
+    final messages = [await message(), await message()];
+
+    await withChoreo(
+      () => Future.wait([
+        messages[0].requestTextToSpeech('es'),
+        messages[1].requestTextToSpeech('fr'),
+      ]),
+    );
+    await settle();
+
+    expect(homeserver.posts, hasLength(2));
+  });
+
+  test(
+    'a failed audio request fails every caller and can be retried',
+    () async {
+      choreoStatus = 502;
+      final messages = [await message(), await message()];
+
+      Future<Object?> failure(PangeaMessageEvent m) async {
+        try {
+          await m.requestTextToSpeech('es');
+          return null;
+        } catch (e) {
+          // Straight from the failure, before anything else runs.
+          choreoStatus = 200;
+          expect((await m.requestTextToSpeech('es')).bytes, [1, 2, 3]);
+          return e;
+        }
+      }
+
+      final failures = await withChoreo(
+        () => Future.wait(messages.map(failure)),
+      );
+      await settle();
+
+      expect(failures, everyElement(isA<PangeaHttpException>()));
+      expect(homeserver.posts, [EventTypes.Message]);
+    },
+  );
+
+  test('translations of one message at the same time post one '
+      'representation', () async {
+    final messages = [await message(), await message(), await message()];
+
+    final translations = await withChoreo(
+      () => Future.wait(messages.map((m) => m.requestTranslationByL1())),
+    );
+    await settle();
+
+    expect(
+      translations.map((t) => t.bestTranslation),
+      everyElement('Hello everyone'),
+    );
+    expect(homeserver.posts, [PangeaEventTypes.representation]);
+  });
+
+  test('an exercise that looked at the message before its translation was '
+      'saved finds it', () async {
+    final first = await message();
+    final second = await message();
+    expect(second.representations, isEmpty);
+
+    await withChoreo(first.requestTranslationByL1);
+    await settle();
+    await withChoreo(second.requestTranslationByL1);
+    await settle();
+
+    expect(homeserver.posts, [PangeaEventTypes.representation]);
+  });
+
+  test('a translation asked for with feedback is its own request', () async {
+    final messages = [await message(), await message()];
+    final previous = FullTextTranslationResponseModel(
+      translation: 'Hi',
+      translations: const ['Hi'],
+      source: 'es',
+    );
+
+    await withChoreo(
+      () => Future.wait([
+        messages[0].requestTranslationByL1(),
+        messages[1].requestTranslationByL1(
+          feedback: [
+            LLMFeedbackModel(
+              feedback: 'too short',
+              content: previous,
+              contentToJson: (c) => c.toJson(),
+            ),
+          ],
+        ),
+      ]),
+    );
+    await settle();
+
+    expect(choreoRequests, 2);
+  });
+}
+
+/// Serves every request with [FakeMatrixApi], plus the media it has no answer
+/// for. Records the event type of every post.
+class _Homeserver extends http.BaseClient {
+  final _fake = FakeMatrixApi();
+  final posts = <String>[];
+
+  /// When set, an upload waits for it.
+  Completer<void>? upload;
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    final path = request.url.pathSegments;
+    if (path.contains('upload')) {
+      await upload?.future;
+      return _answer(
+        request,
+        utf8.encode('{"content_uri": "mxc://fakeServer.notExisting/audio"}'),
+      );
+    }
+    if (path.contains('download')) return _answer(request, [1, 2, 3]);
+
+    final send = path.indexOf('send');
+    if (request.method == 'PUT' && send > 0) posts.add(path[send + 1]);
+    return _fake.send(request);
+  }
+
+  http.StreamedResponse _answer(http.BaseRequest request, List<int> body) =>
+      http.StreamedResponse(Stream.value(body), 200, request: request);
+}
+
+/// A learner of Spanish whose base language is English.
+class _Learner implements PangeaController {
+  @override
+  final UserController userController = _LearnerSettings();
+
+  @override
+  final MatrixState matrixState = FakePangeaController().matrixState;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
+}
+
+class _LearnerSettings implements UserController {
+  @override
+  final LanguageModel userL1 = LanguageModel(
+    langCode: 'en',
+    displayName: 'English',
+  );
+
+  @override
+  final LanguageModel userL2 = LanguageModel(
+    langCode: 'es',
+    displayName: 'Spanish',
+  );
+
+  @override
+  String get userL1Code => userL1.langCode;
+
+  @override
+  String get userL2Code => userL2.langCode;
+
+  @override
+  String get accessToken => 'test-token';
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
+}
