@@ -26,8 +26,8 @@ A learner who still has something to set up sees a prompt above the composer, a 
 | What the app can see | Android | iOS |
 | --- | --- | --- |
 | No keyboard for the target language | Add the keyboard | Add the keyboard |
-| A keyboard for it, not in use | No prompt | Switch to it with the globe key |
-| A keyboard for it, in use | No prompt | No prompt |
+| A keyboard for it, not used yet | No prompt | Switch to it with the globe key |
+| A keyboard for it, already used | No prompt | No prompt |
 
 A prompt goes away by itself once the learner has done what it asks. The learner can also dismiss it, which is remembered on that device for that target language, so a new target language asks again.
 
