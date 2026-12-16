@@ -10336,5 +10336,6 @@
     "recordingMicrophoneOffTitle": "الميكروفون متوقف",
     "recordingMicrophoneOffApp": "لتسجيل رسالة صوتية، اسمح لتطبيق Pangea Chat باستخدام الميكروفون في إعدادات جهازك. ثم حاول مرة أخرى.",
     "recordingMicrophoneOffWeb": "لتسجيل رسالة صوتية، اسمح للميكروفون لهذا الموقع في إعدادات متصفحك. ثم حاول مرة أخرى.",
-    "recordingMicrophoneUnavailable": "لم يبدأ الميكروفون. تحقق من توصيله وعدم استخدام أي تطبيق آخر له، ثم حاول مرة أخرى."
+    "recordingMicrophoneUnavailable": "لم يبدأ الميكروفون. تحقق من توصيله وعدم استخدام أي تطبيق آخر له، ثم حاول مرة أخرى.",
+    "recordingPaused": "تم إيقاف التسجيل مؤقتًا"
 }

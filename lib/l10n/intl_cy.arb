@@ -2663,5 +2663,6 @@
     "recordingMicrophoneOffTitle": "Mae'r meicroffon i ffwrdd",
     "recordingMicrophoneOffApp": "I recordio neges llais, caniatewch i Pangea Chat ddefnyddio'r meicroffon yn gosodiadau eich dyfais. Yna rhowch gynnig arall arni.",
     "recordingMicrophoneOffWeb": "I recordio neges llais, caniatewch y meicroffon ar gyfer y wefan hon yn gosodiadau eich porwr. Yna rhowch gynnig arall arni.",
-    "recordingMicrophoneUnavailable": "Ni ddechreuodd y meicroffon. Gwiriwch ei fod wedi'i gysylltu ac nad oes unrhyw ap arall yn ei ddefnyddio, yna rhowch gynnig arall arni."
+    "recordingMicrophoneUnavailable": "Ni ddechreuodd y meicroffon. Gwiriwch ei fod wedi'i gysylltu ac nad oes unrhyw ap arall yn ei ddefnyddio, yna rhowch gynnig arall arni.",
+    "recordingPaused": "Recordio wedi'i oedi"
 }

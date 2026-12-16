@@ -2663,5 +2663,6 @@
     "recordingMicrophoneOffTitle": "Maikorofoni yakadzimwa",
     "recordingMicrophoneOffApp": "Kuti urecode meseji yezwi, bvumira Pangea Chat kushandisa maikorofoni muzvirongwa zvechigadzirwa chako. Wobva waedza zvakare.",
     "recordingMicrophoneOffWeb": "Kuti urecode meseji yezwi, bvumira maikorofoni yesaiti ino muzvirongwa zvebhurausa rako. Wobva waedza zvakare.",
-    "recordingMicrophoneUnavailable": "Maikorofoni haina kutanga. Tarisa kuti yakabatana uye kuti hapana imwe app iri kuishandisa, wobva waedza zvakare."
+    "recordingMicrophoneUnavailable": "Maikorofoni haina kutanga. Tarisa kuti yakabatana uye kuti hapana imwe app iri kuishandisa, wobva waedza zvakare.",
+    "recordingPaused": "Kurekodha kwakamira"
 }

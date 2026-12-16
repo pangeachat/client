@@ -10984,5 +10984,6 @@
     "recordingMicrophoneOffTitle": "麥克風已關閉",
     "recordingMicrophoneOffApp": "要錄製語音訊息，請在您的裝置設定中允許Pangea Chat使用麥克風。然後再試一次。",
     "recordingMicrophoneOffWeb": "要錄製語音訊息，請在瀏覽器設定中允許此網站使用麥克風。然後再試一次。",
-    "recordingMicrophoneUnavailable": "麥克風未啟動。請檢查它是否已連接以及沒有其他應用程式正在使用它，然後再試一次。"
+    "recordingMicrophoneUnavailable": "麥克風未啟動。請檢查它是否已連接以及沒有其他應用程式正在使用它，然後再試一次。",
+    "recordingPaused": "錄音已暫停"
 }

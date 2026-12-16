@@ -10226,5 +10226,6 @@
     "recordingMicrophoneOffTitle": "마이크가 꺼져 있습니다",
     "recordingMicrophoneOffApp": "음성 메시지를 녹음하려면 기기 설정에서 Pangea Chat이 마이크를 사용하도록 허용하세요. 그런 다음 다시 시도하세요.",
     "recordingMicrophoneOffWeb": "음성 메시지를 녹음하려면 브라우저 설정에서 이 사이트의 마이크를 허용하세요. 그런 다음 다시 시도하세요.",
-    "recordingMicrophoneUnavailable": "마이크가 시작되지 않았습니다. 연결되어 있고 다른 앱에서 사용하고 있지 않은지 확인한 후 다시 시도하세요."
+    "recordingMicrophoneUnavailable": "마이크가 시작되지 않았습니다. 연결되어 있고 다른 앱에서 사용하고 있지 않은지 확인한 후 다시 시도하세요.",
+    "recordingPaused": "녹음 일시중지됨"
 }

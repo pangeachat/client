@@ -2663,5 +2663,6 @@
     "recordingMicrophoneOffTitle": "Mikrofon söndürülüb",
     "recordingMicrophoneOffApp": "Səsli mesaj yazmaq üçün Pangea Chat-ə cihazınızın parametrlərində mikrofonu istifadə etməyə icazə verin. Sonra yenidən cəhd edin.",
     "recordingMicrophoneOffWeb": "Səsli mesaj yazmaq üçün brauzerinizin parametrlərində bu sayt üçün mikrofona icazə verin. Sonra yenidən cəhd edin.",
-    "recordingMicrophoneUnavailable": "Mikrofon işə düşmədi. Qoşulduğundan və başqa heç bir tətbiqin onu istifadə etmədiyindən əmin olun, sonra yenidən cəhd edin."
+    "recordingMicrophoneUnavailable": "Mikrofon işə düşmədi. Qoşulduğundan və başqa heç bir tətbiqin onu istifadə etmədiyindən əmin olun, sonra yenidən cəhd edin.",
+    "recordingPaused": "Yazı dayandırıldı"
 }

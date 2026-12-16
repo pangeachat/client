@@ -2663,5 +2663,6 @@
     "recordingMicrophoneOffTitle": "Di maykrofon ɔf",
     "recordingMicrophoneOffApp": "Fɔ rɛkɔd vɔys mɛsej, alaw Pangea Chat fɔ yuz di maykrofon insay yu divays in sɛtin dɛn. Dɛn tray igen.",
     "recordingMicrophoneOffWeb": "Fɔ rɛkɔd vɔys mɛsej, alaw di maykrofon fɔ dis sayt insay yu brauza in sɛtin dɛn. Dɛn tray igen.",
-    "recordingMicrophoneUnavailable": "Di maykrofon nɔ stat. Chɛk se i kɔnɛkt ɛn se nɔ ɔda ap nɔ de yuz am, dɛn tray igen."
+    "recordingMicrophoneUnavailable": "Di maykrofon nɔ stat. Chɛk se i kɔnɛkt ɛn se nɔ ɔda ap nɔ de yuz am, dɛn tray igen.",
+    "recordingPaused": "Dɛn dɔn stɔp fɔ rikɔd"
 }

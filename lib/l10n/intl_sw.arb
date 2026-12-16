@@ -2663,5 +2663,6 @@
     "recordingMicrophoneOffTitle": "Maikrofoni imezimwa",
     "recordingMicrophoneOffApp": "Ili kurekodi ujumbe wa sauti, ruhusu Pangea Chat kutumia maikrofoni katika mipangilio ya kifaa chako. Kisha jaribu tena.",
     "recordingMicrophoneOffWeb": "Ili kurekodi ujumbe wa sauti, ruhusu maikrofoni kwa tovuti hii katika mipangilio ya kivinjari chako. Kisha jaribu tena.",
-    "recordingMicrophoneUnavailable": "Maikrofoni haikuanza. Hakikisha imeunganishwa na kwamba hakuna programu nyingine inayoitumia, kisha jaribu tena."
+    "recordingMicrophoneUnavailable": "Maikrofoni haikuanza. Hakikisha imeunganishwa na kwamba hakuna programu nyingine inayoitumia, kisha jaribu tena.",
+    "recordingPaused": "Kurekodi kumesitishwa"
 }

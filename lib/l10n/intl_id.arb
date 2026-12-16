@@ -10106,5 +10106,6 @@
     "recordingMicrophoneOffTitle": "Mikrofon mati",
     "recordingMicrophoneOffApp": "Untuk merekam pesan suara, izinkan Pangea Chat menggunakan mikrofon di pengaturan perangkat Anda. Lalu coba lagi.",
     "recordingMicrophoneOffWeb": "Untuk merekam pesan suara, izinkan mikrofon untuk situs ini di pengaturan browser Anda. Lalu coba lagi.",
-    "recordingMicrophoneUnavailable": "Mikrofon tidak menyala. Periksa apakah sudah terhubung dan tidak ada aplikasi lain yang menggunakannya, lalu coba lagi."
+    "recordingMicrophoneUnavailable": "Mikrofon tidak menyala. Periksa apakah sudah terhubung dan tidak ada aplikasi lain yang menggunakannya, lalu coba lagi.",
+    "recordingPaused": "Perekaman dijeda"
 }

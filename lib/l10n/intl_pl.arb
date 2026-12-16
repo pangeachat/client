@@ -10118,5 +10118,6 @@
     "recordingMicrophoneOffTitle": "Mikrofon jest wyłączony",
     "recordingMicrophoneOffApp": "Aby nagrać wiadomość głosową, zezwól Pangea Chat na używanie mikrofonu w ustawieniach urządzenia. Następnie spróbuj ponownie.",
     "recordingMicrophoneOffWeb": "Aby nagrać wiadomość głosową, zezwól na użycie mikrofonu dla tej witryny w ustawieniach przeglądarki. Następnie spróbuj ponownie.",
-    "recordingMicrophoneUnavailable": "Mikrofon nie uruchomił się. Sprawdź, czy jest podłączony i czy żadna inna aplikacja go nie używa, a następnie spróbuj ponownie."
+    "recordingMicrophoneUnavailable": "Mikrofon nie uruchomił się. Sprawdź, czy jest podłączony i czy żadna inna aplikacja go nie używa, a następnie spróbuj ponownie.",
+    "recordingPaused": "Nagrywanie wstrzymane"
 }

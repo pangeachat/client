@@ -10160,5 +10160,6 @@
     "recordingMicrophoneOffTitle": "El micròfon està apagat",
     "recordingMicrophoneOffApp": "Per gravar un missatge de veu, permet que Pangea Chat utilitzi el micròfon a la configuració del teu dispositiu. Després torna-ho a provar.",
     "recordingMicrophoneOffWeb": "Per gravar un missatge de veu, permet el micròfon per a aquest lloc a la configuració del teu navegador. Després torna-ho a provar.",
-    "recordingMicrophoneUnavailable": "El micròfon no s'ha iniciat. Comprova que estigui connectat i que cap altra aplicació l'estigui utilitzant, després torna-ho a provar."
+    "recordingMicrophoneUnavailable": "El micròfon no s'ha iniciat. Comprova que estigui connectat i que cap altra aplicació l'estigui utilitzant, després torna-ho a provar.",
+    "recordingPaused": "Enregistrament en pausa"
 }

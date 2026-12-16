@@ -10090,5 +10090,6 @@
     "recordingMicrophoneOffTitle": "Mikrofonen er av",
     "recordingMicrophoneOffApp": "For å spille inn en talemelding, tillat Pangea Chat å bruke mikrofonen i enhetens innstillinger. Prøv deretter igjen.",
     "recordingMicrophoneOffWeb": "For å spille inn en talemelding, tillat mikrofonen for dette nettstedet i nettleserens innstillinger. Prøv deretter igjen.",
-    "recordingMicrophoneUnavailable": "Mikrofonen startet ikke. Sjekk at den er tilkoblet og at ingen annen app bruker den, og prøv deretter igjen."
+    "recordingMicrophoneUnavailable": "Mikrofonen startet ikke. Sjekk at den er tilkoblet og at ingen annen app bruker den, og prøv deretter igjen.",
+    "recordingPaused": "Opptaket er satt på pause"
 }

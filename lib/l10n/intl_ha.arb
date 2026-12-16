@@ -2663,5 +2663,6 @@
     "recordingMicrophoneOffTitle": "Makirfon a kashe yake",
     "recordingMicrophoneOffApp": "Don yin rikodin saƙon murya, ba Pangea Chat damar amfani da makirfon a cikin saitunan na'urarka. Sannan ka sake gwadawa.",
     "recordingMicrophoneOffWeb": "Don yin rikodin saƙon murya, ba da izinin makirfon don wannan shafin a cikin saitunan burauzarka. Sannan ka sake gwadawa.",
-    "recordingMicrophoneUnavailable": "Makirfon bai fara ba. Bincika cewa an haɗa shi kuma babu wata manhaja da ke amfani da shi, sannan ka sake gwadawa."
+    "recordingMicrophoneUnavailable": "Makirfon bai fara ba. Bincika cewa an haɗa shi kuma babu wata manhaja da ke amfani da shi, sannan ka sake gwadawa.",
+    "recordingPaused": "An dakatar da rikodi"
 }

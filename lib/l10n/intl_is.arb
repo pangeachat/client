@@ -2663,5 +2663,6 @@
     "recordingMicrophoneOffTitle": "Hljóðneminn er óvirkur",
     "recordingMicrophoneOffApp": "Til að taka upp raddskilaboð, leyfðu Pangea Chat að nota hljóðnemann í stillingum tækisins þíns. Reyndu svo aftur.",
     "recordingMicrophoneOffWeb": "Til að taka upp raddskilaboð, leyfðu hljóðnemann fyrir þessa síðu í stillingum vafrans þíns. Reyndu svo aftur.",
-    "recordingMicrophoneUnavailable": "Hljóðneminn fór ekki í gang. Athugaðu að hann sé tengdur og að ekkert annað forrit sé að nota hann, reyndu svo aftur."
+    "recordingMicrophoneUnavailable": "Hljóðneminn fór ekki í gang. Athugaðu að hann sé tengdur og að ekkert annað forrit sé að nota hann, reyndu svo aftur.",
+    "recordingPaused": "Upptöku hléð"
 }

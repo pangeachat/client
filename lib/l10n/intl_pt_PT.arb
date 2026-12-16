@@ -10944,5 +10944,6 @@
     "recordingMicrophoneOffTitle": "O microfone está desligado",
     "recordingMicrophoneOffApp": "Para gravar uma mensagem de voz, permita que o Pangea Chat utilize o microfone nas definições do seu dispositivo. Depois, tente novamente.",
     "recordingMicrophoneOffWeb": "Para gravar uma mensagem de voz, permita o microfone para este site nas definições do seu navegador. Depois, tente novamente.",
-    "recordingMicrophoneUnavailable": "O microfone não iniciou. Verifique se está ligado e se nenhuma outra aplicação o está a utilizar, depois tente novamente."
+    "recordingMicrophoneUnavailable": "O microfone não iniciou. Verifique se está ligado e se nenhuma outra aplicação o está a utilizar, depois tente novamente.",
+    "recordingPaused": "Gravação em pausa"
 }

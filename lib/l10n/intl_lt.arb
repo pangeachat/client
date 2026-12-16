@@ -10808,5 +10808,6 @@
     "recordingMicrophoneOffTitle": "Mikrofonas išjungtas",
     "recordingMicrophoneOffApp": "Norėdami įrašyti balso pranešimą, leiskite „Pangea Chat“ naudoti mikrofoną savo įrenginio nustatymuose. Tada bandykite dar kartą.",
     "recordingMicrophoneOffWeb": "Norėdami įrašyti balso pranešimą, leiskite mikrofoną šiai svetainei savo naršyklės nustatymuose. Tada bandykite dar kartą.",
-    "recordingMicrophoneUnavailable": "Mikrofonas neįsijungė. Patikrinkite, ar jis prijungtas ir ar jokia kita programa jo nenaudoja, tada bandykite dar kartą."
+    "recordingMicrophoneUnavailable": "Mikrofonas neįsijungė. Patikrinkite, ar jis prijungtas ir ar jokia kita programa jo nenaudoja, tada bandykite dar kartą.",
+    "recordingPaused": "Įrašymas pristabdytas"
 }

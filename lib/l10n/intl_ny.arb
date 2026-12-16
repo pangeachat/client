@@ -2663,5 +2663,6 @@
     "recordingMicrophoneOffTitle": "Maikolofoni yazimitsidwa",
     "recordingMicrophoneOffApp": "Kuti mujambule uthenga wamawu, lolani Pangea Chat kugwiritsa ntchito maikolofoni pazokonda za chipangizo chanu. Kenako yesaninso.",
     "recordingMicrophoneOffWeb": "Kuti mujambule uthenga wamawu, lolani maikolofoni patsamba lino pazokonda za msakatuli wanu. Kenako yesaninso.",
-    "recordingMicrophoneUnavailable": "Maikolofoni sinayambe. Onetsetsani kuti yalumikizidwa komanso kuti palibe pulogalamu ina yomwe ikugwiritsa ntchito, kenako yesaninso."
+    "recordingMicrophoneUnavailable": "Maikolofoni sinayambe. Onetsetsani kuti yalumikizidwa komanso kuti palibe pulogalamu ina yomwe ikugwiritsa ntchito, kenako yesaninso.",
+    "recordingPaused": "Kujambula kwayimitsidwa"
 }

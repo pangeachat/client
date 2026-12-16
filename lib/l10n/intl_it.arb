@@ -10106,5 +10106,6 @@
     "recordingMicrophoneOffTitle": "Il microfono è spento",
     "recordingMicrophoneOffApp": "Per registrare un messaggio vocale, consenti a Pangea Chat di usare il microfono nelle impostazioni del tuo dispositivo. Poi riprova.",
     "recordingMicrophoneOffWeb": "Per registrare un messaggio vocale, consenti il microfono per questo sito nelle impostazioni del tuo browser. Poi riprova.",
-    "recordingMicrophoneUnavailable": "Il microfono non si è avviato. Controlla che sia collegato e che nessuna altra app lo stia usando, poi riprova."
+    "recordingMicrophoneUnavailable": "Il microfono non si è avviato. Controlla che sia collegato e che nessuna altra app lo stia usando, poi riprova.",
+    "recordingPaused": "Registrazione in pausa"
 }

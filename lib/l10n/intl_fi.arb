@@ -10070,5 +10070,6 @@
     "recordingMicrophoneOffTitle": "Mikrofoni on pois päältä",
     "recordingMicrophoneOffApp": "Voit tallentaa ääniviestin sallimalla Pangea Chatin käyttää mikrofonia laitteesi asetuksissa. Yritä sitten uudelleen.",
     "recordingMicrophoneOffWeb": "Voit tallentaa ääniviestin sallimalla mikrofonin tälle sivustolle selaimesi asetuksissa. Yritä sitten uudelleen.",
-    "recordingMicrophoneUnavailable": "Mikrofoni ei käynnistynyt. Tarkista, että se on kytketty ja ettei mikään muu sovellus käytä sitä, ja yritä sitten uudelleen."
+    "recordingMicrophoneUnavailable": "Mikrofoni ei käynnistynyt. Tarkista, että se on kytketty ja ettei mikään muu sovellus käytä sitä, ja yritä sitten uudelleen.",
+    "recordingPaused": "Tallennus keskeytetty"
 }

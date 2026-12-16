@@ -2663,5 +2663,6 @@
     "recordingMicrophoneOffTitle": "ማይክሮፎኑ ጠፍቷል",
     "recordingMicrophoneOffApp": "የድምጽ መልእክት ለመቅዳት፣ Pangea Chat በመሳሪያዎ ቅንብሮች ውስጥ ማይክሮፎኑን እንዲጠቀም ይፍቀዱለት። ከዚያ እንደገና ይሞክሩ።",
     "recordingMicrophoneOffWeb": "የድምጽ መልእክት ለመቅዳት፣ በዚህ ጣቢያ ማይክሮፎኑን በአሳሽዎ ቅንብሮች ውስጥ ይፍቀዱለት። ከዚያ እንደገና ይሞክሩ።",
-    "recordingMicrophoneUnavailable": "ማይክሮፎኑ አልጀመረም። መገናኘቱን እና ሌላ ምንም መተግበሪያ እንደማይጠቀምበት ያረጋግጡ፣ ከዚያ እንደገና ይሞክሩ።"
+    "recordingMicrophoneUnavailable": "ማይክሮፎኑ አልጀመረም። መገናኘቱን እና ሌላ ምንም መተግበሪያ እንደማይጠቀምበት ያረጋግጡ፣ ከዚያ እንደገና ይሞክሩ።",
+    "recordingPaused": "ቀረጻ ቆሟል"
 }

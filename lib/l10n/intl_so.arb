@@ -2663,5 +2663,6 @@
     "recordingMicrophoneOffTitle": "Makarafoonku wuu dansan yahay",
     "recordingMicrophoneOffApp": "Si aad u duubto fariin cod ah, u oggolow Pangea Chat inuu isticmaalo makarafoonka goobaha qalabkaaga. Kadibna mar kale isku day.",
     "recordingMicrophoneOffWeb": "Si aad u duubto fariin cod ah, u oggolow makarafoonka goobaha biraawsarkaaga. Kadibna mar kale isku day.",
-    "recordingMicrophoneUnavailable": "Makarafoonku ma bilaabmin. Hubi inuu ku xiran yahay oo aanu jirin app kale oo isticmaalaya, ka dibna mar kale isku day."
+    "recordingMicrophoneUnavailable": "Makarafoonku ma bilaabmin. Hubi inuu ku xiran yahay oo aanu jirin app kale oo isticmaalaya, ka dibna mar kale isku day.",
+    "recordingPaused": "Duubista waa la hakiyay"
 }

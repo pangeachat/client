@@ -10030,5 +10030,6 @@
     "recordingMicrophoneOffTitle": "Mikrofon on välja lülitatud",
     "recordingMicrophoneOffApp": "Häälsõnumi salvestamiseks lubage Pangea Chatil kasutada mikrofoni oma seadme seadetes. Seejärel proovige uuesti.",
     "recordingMicrophoneOffWeb": "Häälsõnumi salvestamiseks lubage selle saidi mikrofon oma brauseri seadetes. Seejärel proovige uuesti.",
-    "recordingMicrophoneUnavailable": "Mikrofon ei käivitunud. Kontrollige, kas see on ühendatud ja et ükski teine rakendus seda ei kasuta, seejärel proovige uuesti."
+    "recordingMicrophoneUnavailable": "Mikrofon ei käivitunud. Kontrollige, kas see on ühendatud ja et ükski teine rakendus seda ei kasuta, seejärel proovige uuesti.",
+    "recordingPaused": "Salvestamine peatatud"
 }

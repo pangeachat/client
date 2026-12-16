@@ -2663,5 +2663,6 @@
     "recordingMicrophoneOffTitle": "Ua pio ka microphone",
     "recordingMicrophoneOffApp": "No ka hoʻopaʻa ʻana i ka leka uila leo, e ʻae iā Pangea Chat e hoʻohana i ka microphone ma nā hoʻonohonoho o kāu hāmeʻa. A laila e hoʻāʻo hou.",
     "recordingMicrophoneOffWeb": "No ka hoʻopaʻa ʻana i ka leka uila leo, e ʻae i ka microphone no kēia pūnaewele ma nā hoʻonohonoho o kāu polokalamu kele pūnaewele. A laila e hoʻāʻo hou.",
-    "recordingMicrophoneUnavailable": "ʻAʻole i hoʻomaka ka microphone. E nānā ua hoʻopili ʻia a ʻaʻohe polokalamu ʻē aʻe e hoʻohana ana, a laila e hoʻāʻo hou."
+    "recordingMicrophoneUnavailable": "ʻAʻole i hoʻomaka ka microphone. E nānā ua hoʻopili ʻia a ʻaʻohe polokalamu ʻē aʻe e hoʻohana ana, a laila e hoʻāʻo hou.",
+    "recordingPaused": "Ua hoʻomaha ʻia ke hoʻopaʻa leo ʻana"
 }

@@ -2663,5 +2663,6 @@
     "recordingMicrophoneOffTitle": "Microphonum est off",
     "recordingMicrophoneOffApp": "Ut nuntium vocis memorias, permitte Pangea Chat ut microphono utatur in uncinis machinae tuae. Deinde iterum tenta.",
     "recordingMicrophoneOffWeb": "Ut nuntium vocis memorias, permitte microphonum huic situ in uncinis navigatri tui. Deinde iterum tenta.",
-    "recordingMicrophoneUnavailable": "Microphonum non incepit. Compesce ut coniunctum sit et ut nulla alia applicatio eo utatur, deinde iterum tenta."
+    "recordingMicrophoneUnavailable": "Microphonum non incepit. Compesce ut coniunctum sit et ut nulla alia applicatio eo utatur, deinde iterum tenta.",
+    "recordingPaused": "Registratio intermissa"
 }

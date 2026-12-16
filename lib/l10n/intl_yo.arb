@@ -2663,5 +2663,6 @@
     "recordingMicrophoneOffTitle": "Gbohungbohun ti wà ní pípàá",
     "recordingMicrophoneOffApp": "Láti gba ifiranṣẹ́ ohùn sílẹ̀, fàyè gba Pangea Chat láti lo gbohungbohun nínú àwọn ètò ẹ̀rọ rẹ. Lẹ́yìn náà tún gbìyànjú.",
     "recordingMicrophoneOffWeb": "Láti gba ifiranṣẹ́ ohùn sílẹ̀, fàyè gba gbohungbohun fún ojúlé yìí nínú àwọn ètò aṣàwákiri rẹ. Lẹ́yìn náà tún gbìyànjú.",
-    "recordingMicrophoneUnavailable": "Gbohungbohun kò bẹ̀rẹ̀. Ṣàyẹ̀wò pé ó ti sopọ̀ àti pé kò sí ohun èlò mìíràn tí ó ń lò ó, lẹ́yìn náà tún gbìyànjú."
+    "recordingMicrophoneUnavailable": "Gbohungbohun kò bẹ̀rẹ̀. Ṣàyẹ̀wò pé ó ti sopọ̀ àti pé kò sí ohun èlò mìíràn tí ó ń lò ó, lẹ́yìn náà tún gbìyànjú.",
+    "recordingPaused": "Ìgbàsílẹ̀ ti dádúró"
 }

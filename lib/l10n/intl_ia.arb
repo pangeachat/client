@@ -10963,5 +10963,6 @@
     "recordingMicrophoneOffTitle": "Le microphono es disactivate",
     "recordingMicrophoneOffApp": "Pro registrar un message vocal, permitte a Pangea Chat de usar le microphono in le configurationes de tu apparato. Postea reprova.",
     "recordingMicrophoneOffWeb": "Pro registrar un message vocal, permitte le microphono pro iste sito in le configurationes de tu navigator. Postea reprova.",
-    "recordingMicrophoneUnavailable": "Le microphono non initiava. Verifica que illo es connectite e que nulle altere application lo usa, postea reprova."
+    "recordingMicrophoneUnavailable": "Le microphono non initiava. Verifica que illo es connectite e que nulle altere application lo usa, postea reprova.",
+    "recordingPaused": "Registration pausate"
 }

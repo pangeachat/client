@@ -2663,5 +2663,6 @@
     "recordingMicrophoneOffTitle": "Tsy mandeha ny mikrôfona",
     "recordingMicrophoneOffApp": "Handraketana hafatra am-peo, avelao ny Pangea Chat hampiasa ny mikrôfona ao amin'ny fanovana ny fitaovanao. Dia andramo indray.",
     "recordingMicrophoneOffWeb": "Handraketana hafatra am-peo, avelao ny mikrôfona ho an'ity tranonkala ity ao amin'ny fanovana ny navigateur-nao. Dia andramo indray.",
-    "recordingMicrophoneUnavailable": "Tsy nanomboka ny mikrôfona. Hamarino fa mifandray izy ary tsy misy fampiharana hafa mampiasa azy, dia andramo indray."
+    "recordingMicrophoneUnavailable": "Tsy nanomboka ny mikrôfona. Hamarino fa mifandray izy ary tsy misy fampiharana hafa mampiasa azy, dia andramo indray.",
+    "recordingPaused": "Najanona ny fandraisam-peo"
 }

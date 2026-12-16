@@ -2663,5 +2663,6 @@
     "recordingMicrophoneOffTitle": "Lub microphone raug kaw",
     "recordingMicrophoneOffApp": "Txhawm rau kaw lus hais, tso cai rau Pangea Chat siv lub microphone hauv koj lub cuab yeej qhov chaw. Tom qab ntawd sim dua.",
     "recordingMicrophoneOffWeb": "Txhawm rau kaw lus hais, tso cai lub microphone rau lub vev xaib no hauv koj tus browser qhov chaw. Tom qab ntawd sim dua.",
-    "recordingMicrophoneUnavailable": "Lub microphone tsis pib. Tshawb xyuas tias nws txuas nrog thiab tsis muaj lwm daim ntawv thov siv nws, tom qab ntawd sim dua."
+    "recordingMicrophoneUnavailable": "Lub microphone tsis pib. Tshawb xyuas tias nws txuas nrog thiab tsis muaj lwm daim ntawv thov siv nws, tom qab ntawd sim dua.",
+    "recordingPaused": "Kaw suab lawm"
 }

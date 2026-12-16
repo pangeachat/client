@@ -10796,5 +10796,6 @@
     "recordingMicrophoneOffTitle": "マイクがオフです",
     "recordingMicrophoneOffApp": "ボイスメッセージを録音するには、デバイスの設定でPangea Chatにマイクの使用を許可してください。その後、もう一度お試しください。",
     "recordingMicrophoneOffWeb": "ボイスメッセージを録音するには、ブラウザの設定でこのサイトのマイクを許可してください。その後、もう一度お試しください。",
-    "recordingMicrophoneUnavailable": "マイクが起動しませんでした。接続されていること、および他のアプリが使用していないことを確認してから、もう一度お試しください。"
+    "recordingMicrophoneUnavailable": "マイクが起動しませんでした。接続されていること、および他のアプリが使用していないことを確認してから、もう一度お試しください。",
+    "recordingPaused": "録音一時停止"
 }

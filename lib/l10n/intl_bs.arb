@@ -2663,5 +2663,6 @@
     "recordingMicrophoneOffTitle": "Mikrofon je isključen",
     "recordingMicrophoneOffApp": "Da biste snimili glasovnu poruku, dozvolite Pangea Chatu da koristi mikrofon u postavkama vašeg uređaja. Zatim pokušajte ponovo.",
     "recordingMicrophoneOffWeb": "Da biste snimili glasovnu poruku, dozvolite mikrofon za ovu stranicu u postavkama vašeg preglednika. Zatim pokušajte ponovo.",
-    "recordingMicrophoneUnavailable": "Mikrofon se nije pokrenuo. Provjerite je li povezan i da ga ne koristi nijedna druga aplikacija, zatim pokušajte ponovo."
+    "recordingMicrophoneUnavailable": "Mikrofon se nije pokrenuo. Provjerite je li povezan i da ga ne koristi nijedna druga aplikacija, zatim pokušajte ponovo.",
+    "recordingPaused": "Snimanje pauzirano"
 }

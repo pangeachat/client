@@ -10972,5 +10972,6 @@
     "recordingMicrophoneOffTitle": "Mikrofón je vypnutý",
     "recordingMicrophoneOffApp": "Ak chcete nahrať hlasovú správu, povoľte aplikácii Pangea Chat používať mikrofón v nastaveniach vášho zariadenia. Potom to skúste znova.",
     "recordingMicrophoneOffWeb": "Ak chcete nahrať hlasovú správu, povoľte mikrofón pre túto stránku v nastaveniach vášho prehliadača. Potom to skúste znova.",
-    "recordingMicrophoneUnavailable": "Mikrofón sa nespustil. Skontrolujte, či je pripojený a či ho nepoužíva žiadna iná aplikácia, a potom to skúste znova."
+    "recordingMicrophoneUnavailable": "Mikrofón sa nespustil. Skontrolujte, či je pripojený a či ho nepoužíva žiadna iná aplikácia, a potom to skúste znova.",
+    "recordingPaused": "Nahrávanie pozastavené"
 }

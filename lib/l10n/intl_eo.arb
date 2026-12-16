@@ -10972,5 +10972,6 @@
     "recordingMicrophoneOffTitle": "La mikrofono estas malŝaltita",
     "recordingMicrophoneOffApp": "Por registri voĉmesaĝon, permesu al Pangea Chat uzi la mikrofonon en la agordoj de via aparato. Poste reprovu.",
     "recordingMicrophoneOffWeb": "Por registri voĉmesaĝon, permesu la mikrofonon por ĉi tiu retejo en la agordoj de via retumilo. Poste reprovu.",
-    "recordingMicrophoneUnavailable": "La mikrofono ne ekfunkciis. Kontrolu, ke ĝi estas konektita kaj ke neniu alia aplikaĵo uzas ĝin, poste reprovu."
+    "recordingMicrophoneUnavailable": "La mikrofono ne ekfunkciis. Kontrolu, ke ĝi estas konektita kaj ke neniu alia aplikaĵo uzas ĝin, poste reprovu.",
+    "recordingPaused": "Registrado paŭzita"
 }

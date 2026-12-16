@@ -2663,5 +2663,6 @@
     "recordingMicrophoneOffTitle": "Mikropon mati",
     "recordingMicrophoneOffApp": "Kanggo ngrekam pesen swara, ijini Pangea Chat nggunakake mikropon ing setelan piranti sampeyan. Banjur coba maneh.",
     "recordingMicrophoneOffWeb": "Kanggo ngrekam pesen swara, ijini mikropon kanggo situs iki ing setelan browser sampeyan. Banjur coba maneh.",
-    "recordingMicrophoneUnavailable": "Mikropon ora diwiwiti. Priksa manawa wis nyambung lan ora ana aplikasi liyane sing nggunakake, banjur coba maneh."
+    "recordingMicrophoneUnavailable": "Mikropon ora diwiwiti. Priksa manawa wis nyambung lan ora ana aplikasi liyane sing nggunakake, banjur coba maneh.",
+    "recordingPaused": "Rekaman dipause"
 }

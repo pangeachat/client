@@ -10331,5 +10331,6 @@
     "recordingMicrophoneOffTitle": "Mikrofon kapalı",
     "recordingMicrophoneOffApp": "Sesli mesaj kaydetmek için Pangea Chat'in cihazınızın ayarlarında mikrofonu kullanmasına izin verin. Ardından tekrar deneyin.",
     "recordingMicrophoneOffWeb": "Sesli mesaj kaydetmek için tarayıcınızın ayarlarında bu site için mikrofona izin verin. Ardından tekrar deneyin.",
-    "recordingMicrophoneUnavailable": "Mikrofon başlamadı. Bağlı olduğundan ve başka hiçbir uygulamanın kullanmadığından emin olun, ardından tekrar deneyin."
+    "recordingMicrophoneUnavailable": "Mikrofon başlamadı. Bağlı olduğundan ve başka hiçbir uygulamanın kullanmadığından emin olun, ardından tekrar deneyin.",
+    "recordingPaused": "Kayıt duraklatıldı"
 }

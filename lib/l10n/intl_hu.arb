@@ -10136,5 +10136,6 @@
     "recordingMicrophoneOffTitle": "A mikrofon ki van kapcsolva",
     "recordingMicrophoneOffApp": "Hangüzenet rögzítéséhez engedélyezze a Pangea Chat számára a mikrofon használatát az eszköz beállításaiban. Ezután próbálja újra.",
     "recordingMicrophoneOffWeb": "Hangüzenet rögzítéséhez engedélyezze a mikrofont ehhez az oldalhoz a böngésző beállításaiban. Ezután próbálja újra.",
-    "recordingMicrophoneUnavailable": "A mikrofon nem indult el. Ellenőrizze, hogy csatlakoztatva van-e, és hogy más alkalmazás nem használja-e, majd próbálja újra."
+    "recordingMicrophoneUnavailable": "A mikrofon nem indult el. Ellenőrizze, hogy csatlakoztatva van-e, és hogy más alkalmazás nem használja-e, majd próbálja újra.",
+    "recordingPaused": "Felvétel szünetel"
 }

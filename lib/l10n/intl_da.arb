@@ -10947,5 +10947,6 @@
     "recordingMicrophoneOffTitle": "Mikrofonen er slået fra",
     "recordingMicrophoneOffApp": "For at optage en talebesked skal du give Pangea Chat tilladelse til at bruge mikrofonen i din enheds indstillinger. Prøv derefter igen.",
     "recordingMicrophoneOffWeb": "For at optage en talebesked skal du give tilladelse til mikrofonen for dette websted i din browsers indstillinger. Prøv derefter igen.",
-    "recordingMicrophoneUnavailable": "Mikrofonen startede ikke. Tjek, at den er tilsluttet, og at ingen anden app bruger den, og prøv derefter igen."
+    "recordingMicrophoneUnavailable": "Mikrofonen startede ikke. Tjek, at den er tilsluttet, og at ingen anden app bruger den, og prøv derefter igen.",
+    "recordingPaused": "Optagelse sat på pause"
 }

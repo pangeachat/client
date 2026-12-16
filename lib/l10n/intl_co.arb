@@ -2663,5 +2663,6 @@
     "recordingMicrophoneOffTitle": "U microfonu hè spente",
     "recordingMicrophoneOffApp": "Per arregistrà un missaghju vocale, permettite à Pangea Chat d'utilizà u microfonu in i paràmetri di u vostru dispositivu. Dopu pruvate di novu.",
     "recordingMicrophoneOffWeb": "Per arregistrà un missaghju vocale, permettite u microfonu per stu situ in i paràmetri di u vostru navigatore. Dopu pruvate di novu.",
-    "recordingMicrophoneUnavailable": "U microfonu ùn hà micca principiatu. Verificate ch'ellu sia cunnessu è chì nisun'altra app ùn l'utilizeghja, dopu pruvate di novu."
+    "recordingMicrophoneUnavailable": "U microfonu ùn hà micca principiatu. Verificate ch'ellu sia cunnessu è chì nisun'altra app ùn l'utilizeghja, dopu pruvate di novu.",
+    "recordingPaused": "Registrazione in pausa"
 }

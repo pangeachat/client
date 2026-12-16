@@ -2663,5 +2663,6 @@
     "recordingMicrophoneOffTitle": "Mikwofòn nan etenn",
     "recordingMicrophoneOffApp": "Pou anrejistre yon mesaj vwa, pèmèt Pangea Chat itilize mikwofòn nan paramèt aparèy ou an. Lè sa a, eseye ankò.",
     "recordingMicrophoneOffWeb": "Pou anrejistre yon mesaj vwa, pèmèt mikwofòn nan pou sit sa a nan paramèt navigatè w la. Lè sa a, eseye ankò.",
-    "recordingMicrophoneUnavailable": "Mikwofòn nan pa t kòmanse. Tcheke si li konekte e si pa gen okenn lòt aplikasyon k ap itilize l, lè sa a eseye ankò."
+    "recordingMicrophoneUnavailable": "Mikwofòn nan pa t kòmanse. Tcheke si li konekte e si pa gen okenn lòt aplikasyon k ap itilize l, lè sa a eseye ankò.",
+    "recordingPaused": "Anrejistreman an poz"
 }

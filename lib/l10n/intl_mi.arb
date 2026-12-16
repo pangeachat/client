@@ -2663,5 +2663,6 @@
     "recordingMicrophoneOffTitle": "Kua weto te hopuoro",
     "recordingMicrophoneOffApp": "Kia hopukina he karere reo, tukua a Pangea Chat kia whakamahi i te hopuoro i ngā tautuhinga o tō pūrere. Kātahi ka ngana anō.",
     "recordingMicrophoneOffWeb": "Kia hopukina he karere reo, tukua te hopuoro mō tēnei pae i ngā tautuhinga o tō pūtirotiro. Kātahi ka ngana anō.",
-    "recordingMicrophoneUnavailable": "Kāore i tīmata te hopuoro. Tirohia kei te hono, ā, kāore he atu taupānga e whakamahi ana, kātahi ka ngana anō."
+    "recordingMicrophoneUnavailable": "Kāore i tīmata te hopuoro. Tirohia kei te hono, ā, kāore he atu taupānga e whakamahi ana, kātahi ka ngana anō.",
+    "recordingPaused": "Kua okioki te hopukanga"
 }

@@ -10033,5 +10033,6 @@
     "recordingMicrophoneOffTitle": "De microfoon is uitgeschakeld",
     "recordingMicrophoneOffApp": "Om een spraakbericht op te nemen, moet je Pangea Chat toestemming geven om de microfoon te gebruiken in de instellingen van je apparaat. Probeer het daarna opnieuw.",
     "recordingMicrophoneOffWeb": "Om een spraakbericht op te nemen, moet je de microfoon voor deze site toestaan in de instellingen van je browser. Probeer het daarna opnieuw.",
-    "recordingMicrophoneUnavailable": "De microfoon is niet gestart. Controleer of deze is aangesloten en of geen andere app deze gebruikt, en probeer het daarna opnieuw."
+    "recordingMicrophoneUnavailable": "De microfoon is niet gestart. Controleer of deze is aangesloten en of geen andere app deze gebruikt, en probeer het daarna opnieuw.",
+    "recordingPaused": "Opname gepauzeerd"
 }

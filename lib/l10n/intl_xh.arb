@@ -2663,5 +2663,6 @@
     "recordingMicrophoneOffTitle": "Imakrofoni icinyiwe",
     "recordingMicrophoneOffApp": "Ukuze urekhode isigidimi selizwi, vumela i-Pangea Chat ukuba isebenzise imakrofoni kuseto lwesixhobo sakho. Emva koko zama kwakhona.",
     "recordingMicrophoneOffWeb": "Ukuze urekhode isigidimi selizwi, vumela imakrofoni yale sayithi kuseto lwesikhangeli sakho. Emva koko zama kwakhona.",
-    "recordingMicrophoneUnavailable": "Imakrofoni ayiqalanga. Khangela ukuba iqhagamshelwe kwaye akukho enye iapp eyisebenzisayo, emva koko zama kwakhona."
+    "recordingMicrophoneUnavailable": "Imakrofoni ayiqalanga. Khangela ukuba iqhagamshelwe kwaye akukho enye iapp eyisebenzisayo, emva koko zama kwakhona.",
+    "recordingPaused": "Ukuqoshwa kumisiwe okwethutyana"
 }

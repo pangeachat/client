@@ -10385,5 +10385,6 @@
     "recordingMicrophoneOffTitle": "Le microphone est désactivé",
     "recordingMicrophoneOffApp": "Pour enregistrer un message vocal, autorisez Pangea Chat à utiliser le microphone dans les paramètres de votre appareil. Ensuite, réessayez.",
     "recordingMicrophoneOffWeb": "Pour enregistrer un message vocal, autorisez le microphone pour ce site dans les paramètres de votre navigateur. Ensuite, réessayez.",
-    "recordingMicrophoneUnavailable": "Le microphone n'a pas démarré. Vérifiez qu'il est connecté et qu'aucune autre application ne l'utilise, puis réessayez."
+    "recordingMicrophoneUnavailable": "Le microphone n'a pas démarré. Vérifiez qu'il est connecté et qu'aucune autre application ne l'utilise, puis réessayez.",
+    "recordingPaused": "Enregistrement en pause"
 }

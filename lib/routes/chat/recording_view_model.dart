@@ -196,6 +196,7 @@ class RecordingViewModelState extends State<RecordingViewModel> {
     _announce(switch (controller.phase) {
       RecordingPhase.starting => l10n.readAloudStarting,
       RecordingPhase.recording => l10n.recording,
+      RecordingPhase.paused => l10n.recordingPaused,
       RecordingPhase.checking when _lastPhase == RecordingPhase.finishing =>
         l10n.recordingCheckWords,
       RecordingPhase.sending => l10n.recordingSending,

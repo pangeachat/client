@@ -7144,5 +7144,9 @@
     "recordingMicrophoneUnavailable": "The microphone didn't start. Check that it is connected and that no other app is using it, then try again.",
     "@recordingMicrophoneUnavailable": {
         "description": "Shown when the microphone can't be opened for a reason other than permission."
+    },
+    "recordingPaused": "Recording paused",
+    "@recordingPaused": {
+        "description": "Read out by a screen reader when the learner pauses a recording."
     }
 }

@@ -10033,5 +10033,6 @@
     "recordingMicrophoneOffTitle": "麦克风已关闭",
     "recordingMicrophoneOffApp": "要录制语音消息，请在设备设置中允许 Pangea Chat 使用麦克风。然后重试。",
     "recordingMicrophoneOffWeb": "要录制语音消息，请在浏览器设置中允许此站点使用麦克风。然后重试。",
-    "recordingMicrophoneUnavailable": "麦克风未启动。请检查它是否已连接且没有其他应用正在使用它，然后重试。"
+    "recordingMicrophoneUnavailable": "麦克风未启动。请检查它是否已连接且没有其他应用正在使用它，然后重试。",
+    "recordingPaused": "录音已暂停"
 }

@@ -10033,5 +10033,6 @@
     "recordingMicrophoneOffTitle": "Mikrofons ir izslēgts",
     "recordingMicrophoneOffApp": "Lai ierakstītu balss ziņojumu, atļaujiet Pangea Chat izmantot mikrofonu ierīces iestatījumos. Pēc tam mēģiniet vēlreiz.",
     "recordingMicrophoneOffWeb": "Lai ierakstītu balss ziņojumu, atļaujiet mikrofonu šai vietnei pārlūkprogrammas iestatījumos. Pēc tam mēģiniet vēlreiz.",
-    "recordingMicrophoneUnavailable": "Mikrofons nesāka darboties. Pārbaudiet, vai tas ir pievienots un vai to neizmanto cita lietotne, pēc tam mēģiniet vēlreiz."
+    "recordingMicrophoneUnavailable": "Mikrofons nesāka darboties. Pārbaudiet, vai tas ir pievienots un vai to neizmanto cita lietotne, pēc tam mēģiniet vēlreiz.",
+    "recordingPaused": "Ierakstīšana apturēta"
 }

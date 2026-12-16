@@ -2663,5 +2663,6 @@
     "recordingMicrophoneOffTitle": "Tha am micreofon dheth",
     "recordingMicrophoneOffApp": "Gus teachdaireachd-gutha a chlàradh, leig le Pangea Chat am micreofon a chleachdadh ann an roghainnean an uidheim agad. An uairsin feuch a-rithist.",
     "recordingMicrophoneOffWeb": "Gus teachdaireachd-gutha a chlàradh, leig leis a' mhicreofon airson an làraich seo ann an roghainnean do bhrabhsair. An uairsin feuch a-rithist.",
-    "recordingMicrophoneUnavailable": "Cha do thòisich am micreofon. Dèan cinnteach gu bheil e ceangailte agus nach eil aplacaid eile ga chleachdadh, an uairsin feuch a-rithist."
+    "recordingMicrophoneUnavailable": "Cha do thòisich am micreofon. Dèan cinnteach gu bheil e ceangailte agus nach eil aplacaid eile ga chleachdadh, an uairsin feuch a-rithist.",
+    "recordingPaused": "Clàradh air a stad"
 }

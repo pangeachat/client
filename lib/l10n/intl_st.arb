@@ -2663,5 +2663,6 @@
     "recordingMicrophoneOffTitle": "Maekrofounu e tingoe",
     "recordingMicrophoneOffApp": "Ho rekota molaetsa oa lentsoe, lumella Pangea Chat ho sebelisa maekrofounu litlhophisong tsa sesebelisoa sa hau. Ebe u leka hape.",
     "recordingMicrophoneOffWeb": "Ho rekota molaetsa oa lentsoe, lumella maekrofounu bakeng sa sebaka sena litlhophisong tsa sebatli sa hau. Ebe u leka hape.",
-    "recordingMicrophoneUnavailable": "Maekrofounu ha ea ka ea qala. Lekola hore e hokahantsoe le hore ha ho sesebelisoa se seng se e sebelisang, ebe u leka hape."
+    "recordingMicrophoneUnavailable": "Maekrofounu ha ea ka ea qala. Lekola hore e hokahantsoe le hore ha ho sesebelisoa se seng se e sebelisang, ebe u leka hape.",
+    "recordingPaused": "Ho emisitsoe ho rekota"
 }

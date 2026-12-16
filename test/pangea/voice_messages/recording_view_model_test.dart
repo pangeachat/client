@@ -258,10 +258,16 @@ void main() {
     await pump(tester);
     state.startHandsFree();
     await speak(tester);
+    state.controller.pause();
+    await settle(tester);
+    state.controller.resume();
+    await settle(tester);
     state.controller.send();
     await settle(tester);
     expect(tester.takeAnnouncements().map((a) => a.message), [
       l10n.readAloudStarting,
+      l10n.recording,
+      l10n.recordingPaused,
       l10n.recording,
       l10n.recordingSending,
       l10n.recordingSent,

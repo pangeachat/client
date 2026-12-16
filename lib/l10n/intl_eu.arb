@@ -10033,5 +10033,6 @@
     "recordingMicrophoneOffTitle": "Mikrofonoa itzalita dago",
     "recordingMicrophoneOffApp": "Ahots-mezu bat grabatzeko, baimendu Pangea Chat-i mikrofonoa erabiltzea zure gailuaren ezarpenetan. Ondoren, saiatu berriro.",
     "recordingMicrophoneOffWeb": "Ahots-mezu bat grabatzeko, baimendu mikrofonoa gune honetarako zure nabigatzailearen ezarpenetan. Ondoren, saiatu berriro.",
-    "recordingMicrophoneUnavailable": "Mikrofonoa ez da abiarazi. Egiaztatu konektatuta dagoela eta beste aplikaziorik ez dagoela erabiltzen, eta gero saiatu berriro."
+    "recordingMicrophoneUnavailable": "Mikrofonoa ez da abiarazi. Egiaztatu konektatuta dagoela eta beste aplikaziorik ez dagoela erabiltzen, eta gero saiatu berriro.",
+    "recordingPaused": "Grabaketa pausatuta"
 }
