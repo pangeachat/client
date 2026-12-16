@@ -16,8 +16,8 @@ class MissionRoomXp {
   /// practice nets to zero or less has none.
   final Map<String, Map<ConstructUseTypeEnum, int>> practiceByUse = {};
 
-  /// Each room's [speaking] split by use type (voice messages, call speech,
-  /// read-aloud), the same way, so a room's figures add up to its [speaking]
+  /// Each room's [speaking] split by use type (voice messages, call speech),
+  /// the same way, so a room's figures add up to its [speaking]
   /// and the teacher dashboard can tell calls from voice messages.
   final Map<String, Map<ConstructUseTypeEnum, int>> speakingByUse = {};
 
@@ -61,8 +61,12 @@ class MissionRoomXp {
     return sum;
   }
 
-  /// The part [use] counts toward.
-  Map<String, int> partOf(OneConstructUse use) => use.useType.isChatUse
+  /// The part [use] counts toward. Everything a practice session recorded is
+  /// practice, words it heard read aloud included: only those uses carry a
+  /// session id (#10060).
+  Map<String, int> partOf(OneConstructUse use) => use.metadata.sessionId != null
+      ? practice
+      : use.useType.isChatUse
       ? chat
       : use.useType.skillsEnumType == LearningSkillsEnum.speaking
       ? speaking

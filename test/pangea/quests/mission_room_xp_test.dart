@@ -15,6 +15,7 @@ void main() {
     int xp, {
     String? roomId = 'r1',
     String lemma = 'casa',
+    String? sessionId,
   }) => OneConstructUse(
     useType: type,
     lemma: lemma,
@@ -22,6 +23,7 @@ void main() {
     metadata: ConstructUseMetaData(
       roomId: roomId,
       timeStamp: DateTime(2026, 10, 26),
+      sessionId: sessionId,
     ),
     category: 'NOUN',
     form: lemma,
@@ -112,6 +114,21 @@ void main() {
       xp.speakingByUse['r1']!.values.fold<int>(0, (a, b) => a + b),
       xp.speaking['r1'],
     );
+  });
+
+  // #10060: practice of a finished session's words is credited to its room.
+  test('what a practice session recorded is practice, speech included', () {
+    final xp = MissionRoomXp.of([
+      use(ConstructUseTypeEnum.pvm, 20),
+      use(ConstructUseTypeEnum.corRA, 10, sessionId: 's1'),
+      use(ConstructUseTypeEnum.pvm, 4, sessionId: 's1'),
+      use(ConstructUseTypeEnum.bonus, 2, sessionId: 's1'),
+    ]);
+    expect(xp.speaking, {'r1': 20});
+    expect(xp.practice, {'r1': 16});
+    expect(xp.speakingByUse, {
+      'r1': {ConstructUseTypeEnum.pvm: 20},
+    });
   });
 
   test('uses outside any room are not in-room XP', () {

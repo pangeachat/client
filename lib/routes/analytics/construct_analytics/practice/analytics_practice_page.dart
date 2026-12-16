@@ -56,6 +56,10 @@ class AnalyticsPractice extends StatefulWidget {
   /// the learner's usual weak-word session.
   final String? missionId;
 
+  /// Scope the session to the words of this finished activity session, which
+  /// its XP then counts toward (#10060).
+  final String? activityRoomId;
+
   /// The panel's leading close control — leaving is silent and keeps the
   /// session alive in the [PracticeSessionHolder]; only the explicit End
   /// control discards it. See routing.instructions.md § Practice is a
@@ -68,6 +72,7 @@ class AnalyticsPractice extends StatefulWidget {
     super.key,
     required this.type,
     this.missionId,
+    this.activityRoomId,
     required this.closeIcon,
     required this.closeTooltip,
     required this.close,
@@ -107,6 +112,7 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
     _holderState = PracticeSessionHolder.instance.claim(
       widget.type,
       missionId: widget.missionId,
+      activityRoomId: widget.activityRoomId,
     );
     PracticeSessionHolder.instance.attachPanel();
     PracticeSessionHolder.instance.addListener(_onHolderChanged);
@@ -310,6 +316,7 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
       final current = await session.startSession(
         widget.type,
         missionId: widget.missionId,
+        activityRoomId: widget.activityRoomId,
         skills: widget.type == ConstructTypeEnum.vocab
             ? await PracticeSkillsStore.load()
             : PracticeSkillsStore.vocabSkills,

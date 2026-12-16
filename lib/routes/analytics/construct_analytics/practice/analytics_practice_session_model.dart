@@ -250,10 +250,14 @@ class AnalyticsPracticeSessionModel {
   final String userL1;
   final String userL2;
 
-  /// The Mission this session is scoped to and its can-do statement, for the
-  /// panel's header (#9438); both null for an unscoped session.
+  /// The Mission this session is scoped to (#9438), or the room of the finished
+  /// activity session it is (#10060); at most one is set.
   final String? missionId;
-  final String? missionLabel;
+  final String? activityRoomId;
+
+  /// The scope's name for the panel's header: the Mission's can-do statement or
+  /// the activity's title. Null for an unscoped session.
+  final String? scopeLabel;
 
   /// Started while the app could not reach Pangea, so built only from what
   /// this device has. Kept for the whole session. See
@@ -300,7 +304,8 @@ class AnalyticsPracticeSessionModel {
     required this.userL1,
     required this.userL2,
     this.missionId,
-    this.missionLabel,
+    this.activityRoomId,
+    this.scopeLabel,
     this.offline = false,
     this.skills = const {},
     this.availableSkills = const {},
@@ -324,7 +329,8 @@ class AnalyticsPracticeSessionModel {
     required String userL1,
     required String userL2,
     String? missionId,
-    String? missionLabel,
+    String? activityRoomId,
+    String? scopeLabel,
     bool offline = false,
   }) {
     final groupSize = AnalyticsPracticeConstants.practiceGroupSize;
@@ -347,7 +353,8 @@ class AnalyticsPracticeSessionModel {
       userL1: userL1,
       userL2: userL2,
       missionId: missionId,
-      missionLabel: missionLabel,
+      activityRoomId: activityRoomId,
+      scopeLabel: scopeLabel,
       offline: offline,
       skills: practiced,
       availableSkills: available,
@@ -364,7 +371,8 @@ class AnalyticsPracticeSessionModel {
         userL1: userL1,
         userL2: userL2,
         missionId: missionId,
-        missionLabel: missionLabel,
+        activityRoomId: activityRoomId,
+        scopeLabel: scopeLabel,
         offline: offline,
       );
 
@@ -603,13 +611,16 @@ class AnalyticsPracticeSessionModel {
   void submitAnswer(List<OneConstructUse> uses) =>
       state = state.copyWith(completedUses: [...state.completedUses, ...uses]);
 
-  /// [uses] carrying this session's [id].
+  bool get isScoped => missionId != null || activityRoomId != null;
+
+  /// [uses] carrying this session's [id], and the room of the activity session
+  /// it practises, which their XP and their bonuses' then count toward.
   List<OneConstructUse> ownUses(List<OneConstructUse> uses) => [
     for (final use in uses)
       use.copyWith(
         metadata: ConstructUseMetaData(
           eventId: use.metadata.eventId,
-          roomId: use.metadata.roomId,
+          roomId: activityRoomId ?? use.metadata.roomId,
           timeStamp: use.metadata.timeStamp,
           sessionId: id,
         ),
@@ -635,7 +646,8 @@ class AnalyticsPracticeSessionModel {
       userL1: json['userL1'] as String,
       userL2: json['userL2'] as String,
       missionId: json['missionId'] as String?,
-      missionLabel: json['missionLabel'] as String?,
+      activityRoomId: json['activityRoomId'] as String?,
+      scopeLabel: json['scopeLabel'] as String?,
       offline: json['offline'] as bool? ?? false,
       state: AnalyticsPracticeSessionState.fromJson(json),
     );
@@ -650,7 +662,8 @@ class AnalyticsPracticeSessionModel {
       'userL1': userL1,
       'userL2': userL2,
       if (missionId != null) 'missionId': missionId,
-      if (missionLabel != null) 'missionLabel': missionLabel,
+      if (activityRoomId != null) 'activityRoomId': activityRoomId,
+      if (scopeLabel != null) 'scopeLabel': scopeLabel,
       'offline': offline,
       ...state.toJson(),
     };

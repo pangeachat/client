@@ -301,8 +301,8 @@ class AnalyticsPracticePanelToken
   const AnalyticsPracticePanelToken(AnalyticsPracticeTokenParam param)
     : super(PanelTypesEnum.practice, param);
 
-  /// The section is navigational; a Mission's id is identity, so a Mission's
-  /// session names the same screen as the usual one
+  /// The section is navigational; a scope's id (a Mission's, a session's room)
+  /// is identity, so a scoped session names the same screen as the usual one
   /// (google-analytics.instructions.md).
   @override
   String get screenName {

@@ -52,6 +52,7 @@ class RightPanelAnalyticsPracticeSubpage extends StatelessWidget {
           child: AnalyticsPractice(
             type: type,
             missionId: param.missionId,
+            activityRoomId: param.activityRoomId,
             closeIcon: icon,
             closeTooltip: tooltip,
             close: close,

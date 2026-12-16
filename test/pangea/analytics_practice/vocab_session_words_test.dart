@@ -1,5 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
+import 'package:fluffychat/features/analytics/construct_type_enum.dart';
+import 'package:fluffychat/features/analytics/construct_use_model.dart';
+import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
+import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/construct_analytics_details/learning_skills_enum.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
@@ -75,6 +80,81 @@ void main() {
         total: 15,
       );
       expect(words.length, 15);
+    });
+  });
+
+  // #10060: practice of a finished activity session's words.
+  group('a finished activity session', () {
+    ConstructUses word(Map<ConstructUseTypeEnum, String?> roomByUse) =>
+        ConstructUses(
+          lemma: 'casa',
+          constructType: ConstructTypeEnum.vocab,
+          category: 'noun',
+          uses: [
+            for (final MapEntry(key: type, value: roomId) in roomByUse.entries)
+              OneConstructUse(
+                useType: type,
+                lemma: 'casa',
+                constructType: ConstructTypeEnum.vocab,
+                metadata: ConstructUseMetaData(
+                  roomId: roomId,
+                  timeStamp: DateTime.utc(2026, 12),
+                ),
+                category: 'noun',
+                form: 'casa',
+                xp: type.pointValue,
+              ),
+          ],
+        );
+    bool used(Map<ConstructUseTypeEnum, String?> roomByUse) =>
+        AnalyticsPracticeSessionRepo.usedInSession(word(roomByUse), 'r1');
+
+    test('takes the words used or looked up in its room', () {
+      expect(used({ConstructUseTypeEnum.wa: 'r1'}), isTrue);
+      expect(used({ConstructUseTypeEnum.click: 'r1'}), isTrue);
+      expect(used({ConstructUseTypeEnum.wa: 'r2'}), isFalse);
+      expect(used({ConstructUseTypeEnum.corLM: null}), isFalse);
+    });
+
+    test('not those only heard there', () {
+      expect(
+        used({ConstructUseTypeEnum.hrd: 'r1', ConstructUseTypeEnum.wa: 'r2'}),
+        isFalse,
+      );
+    });
+
+    test("the activity's other words follow, meaning only, without repeats, "
+        'set phrases or paused words', () {
+      final words = [_word('Casa')];
+      AnalyticsPracticeSessionRepo.addPlanWords(
+        words,
+        [
+          Vocab(lemma: 'casa', pos: 'noun'),
+          Vocab(lemma: 'fresa', pos: 'noun'),
+          Vocab(lemma: 'por favor', pos: 'phrase'),
+          Vocab(lemma: 'precio', pos: 'noun'),
+        ],
+        except: {'precio'},
+      );
+      expect([for (final w in words) w.token.lemma.text], ['Casa', 'fresa']);
+      expect(words.last.skills, {LearningSkillsEnum.reading});
+      expect(
+        [for (final id in words.last.distractorCandidates) id.lemma],
+        ['casa', 'precio'],
+      );
+    });
+
+    test('keeps its scope when the start page changes the exercise types', () {
+      final session = AnalyticsPracticeSessionModel.vocab(
+        words: [_word('a')],
+        skills: PracticeSkillsStore.vocabSkills,
+        userL1: 'en',
+        userL2: 'es',
+        activityRoomId: 'r1',
+        scopeLabel: 'At the fruit market',
+      ).withSkills({LearningSkillsEnum.reading});
+      expect(session.activityRoomId, 'r1');
+      expect(session.scopeLabel, 'At the fruit market');
     });
   });
 
