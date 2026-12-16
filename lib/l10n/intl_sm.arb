@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Ua mafai nei e ou faiaoga i le {course} ona vaai i lou alualu i luma o le aʻoga.",
     "sharedAnalyticsTitle": "Faʻasoa le alualu i luma o le aʻoga",
     "sharedAnalyticsDesc": "E mafai e faiaoga i nei vasega ona vaai i lou alualu i luma o le aʻoga. Tuʻua se vasega e taofi ai le faʻasoaina.",
+    "sharedAnalyticsDescNoLeave": "E mafai e faiaoga i nei vasega ona vaai i lou alualu i luma o le aʻoga.",
     "sharedAnalyticsNone": "E te le o faʻasoaina lou alualu i luma o le aʻoga i soʻo se vasega.",
     "sharedAnalyticsOthersTitle": "O isi e mafai ona vaʻai i lau alualu i luma",
     "removeAnalyticsAccess": "Aveese le avanoa",

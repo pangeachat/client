@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Yu ticha dɛn insaid {course} kin si naw aw yu de lan.",
     "sharedAnalyticsTitle": "Yu lanin we dɛn de si",
     "sharedAnalyticsDesc": "Ticha dɛn insaid dɛn kɔs ya kin si aw yu de lan. Liv wan kɔs fɔ stɔp fɔ sho dɛn.",
+    "sharedAnalyticsDescNoLeave": "Ticha dɛn insaid dɛn kɔs ya kin si aw yu de lan.",
     "sharedAnalyticsNone": "Yu nɔ de sho ɛni kɔs aw yu de lan.",
     "sharedAnalyticsOthersTitle": "Uda pipul dɛn we go ebul si yu prɔgrɛs",
     "removeAnalyticsAccess": "Pul aksɛs",

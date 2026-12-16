@@ -10757,6 +10757,7 @@
     "analyticsSharedOnJoin": "Vaši nastavnici u {course} sada mogu da vide vaš napredak u učenju.",
     "sharedAnalyticsTitle": "Deljen napredak u učenju",
     "sharedAnalyticsDesc": "Nastavnici u ovim kursevima mogu da vide vaš napredak u učenju. Napustite kurs da biste prestali sa deljenjem.",
+    "sharedAnalyticsDescNoLeave": "Nastavnici u ovim kursevima mogu da vide vaš napredak u učenju.",
     "sharedAnalyticsNone": "Ne delite svoj napredak u učenju ni sa jednim kursom.",
     "sharedAnalyticsOthersTitle": "Drugi koji mogu da vide vaš napredak",
     "removeAnalyticsAccess": "Ukloni pristup",

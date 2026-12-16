@@ -7165,6 +7165,7 @@
     "analyticsSharedOnJoin": "Giáo viên của bạn trong {course} giờ đây có thể xem tiến độ học tập của bạn.",
     "sharedAnalyticsTitle": "Tiến độ học tập được chia sẻ",
     "sharedAnalyticsDesc": "Giáo viên trong các khóa học này có thể xem tiến độ học tập của bạn. Rời khỏi khóa học để ngừng chia sẻ.",
+    "sharedAnalyticsDescNoLeave": "Giáo viên trong các khóa học này có thể xem tiến độ học tập của bạn.",
     "sharedAnalyticsNone": "Bạn không chia sẻ tiến độ học tập của mình với bất kỳ khóa học nào.",
     "sharedAnalyticsOthersTitle": "Những người khác có thể xem tiến độ của bạn",
     "removeAnalyticsAccess": "Xóa quyền truy cập",

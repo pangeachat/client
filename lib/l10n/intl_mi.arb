@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Ka taea e ō kaiako i {course} te kite i tō ahunga whakamua ako.",
     "sharedAnalyticsTitle": "Te tiri i te ahunga whakamua ako",
     "sharedAnalyticsDesc": "Ka taea e ngā kaiako i ēnei akoranga te kite i tō ahunga whakamua ako. Waiho i tētahi akoranga kia mutu ai te tiri.",
+    "sharedAnalyticsDescNoLeave": "Ka taea e ngā kaiako i ēnei akoranga te kite i tō ahunga whakamua ako.",
     "sharedAnalyticsNone": "Kāore koe e tiri ana i tō ahunga whakamua ako ki tētahi akoranga.",
     "sharedAnalyticsOthersTitle": "Ētahi atu ka kite i tō ahunga whakamua",
     "removeAnalyticsAccess": "Tangohia te urunga",

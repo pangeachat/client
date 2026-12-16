@@ -9899,6 +9899,7 @@
     "analyticsSharedOnJoin": "Twoi nauczyciele w {course} mogą teraz zobaczyć Twoje postępy w nauce.",
     "sharedAnalyticsTitle": "Udostępnione postępy w nauce",
     "sharedAnalyticsDesc": "Nauczyciele na tych kursach mogą zobaczyć Twoje postępy w nauce. Opuść kurs, aby przestać udostępniać.",
+    "sharedAnalyticsDescNoLeave": "Nauczyciele na tych kursach mogą zobaczyć Twoje postępy w nauce.",
     "sharedAnalyticsNone": "Nie udostępniasz swoich postępów w nauce żadnemu kursowi.",
     "sharedAnalyticsOthersTitle": "Inni, którzy widzą Twoje postępy",
     "removeAnalyticsAccess": "Usuń dostęp",

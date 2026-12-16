@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Guru anda dalam {course} kini boleh melihat kemajuan pembelajaran anda.",
     "sharedAnalyticsTitle": "Kemajuan pembelajaran yang dikongsi",
     "sharedAnalyticsDesc": "Guru dalam kursus ini boleh melihat kemajuan pembelajaran anda. Tinggalkan kursus untuk berhenti berkongsi.",
+    "sharedAnalyticsDescNoLeave": "Guru dalam kursus ini boleh melihat kemajuan pembelajaran anda.",
     "sharedAnalyticsNone": "Anda tidak berkongsi kemajuan pembelajaran anda dengan mana-mana kursus.",
     "sharedAnalyticsOthersTitle": "Orang lain yang boleh melihat kemajuan anda",
     "removeAnalyticsAccess": "Alih keluar akses",

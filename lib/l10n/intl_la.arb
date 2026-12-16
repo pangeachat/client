@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Magistri tui in {course} nunc progressum discendi tui videre possunt.",
     "sharedAnalyticsTitle": "Progressus discendi communicatus",
     "sharedAnalyticsDesc": "Magistri in his cursuibus progressum discendi tui videre possunt. Cursum relinque ut communicationem desinas.",
+    "sharedAnalyticsDescNoLeave": "Magistri in his cursuibus progressum discendi tui videre possunt.",
     "sharedAnalyticsNone": "Progressum discendi tui cum ullo cursu non communicatis.",
     "sharedAnalyticsOthersTitle": "Alii qui progressum tuum videre possunt",
     "removeAnalyticsAccess": "Aditum remove",

@@ -9825,6 +9825,7 @@
     "analyticsSharedOnJoin": "Is féidir le do mhúinteoirí i {course} do dhul chun cinn foghlama a fheiceáil anois.",
     "sharedAnalyticsTitle": "Dul chun cinn foghlama roinnte",
     "sharedAnalyticsDesc": "Is féidir le múinteoirí sna cúrsaí seo do dhul chun cinn foghlama a fheiceáil. Fág cúrsa chun stop a chur leis an roinnt.",
+    "sharedAnalyticsDescNoLeave": "Is féidir le múinteoirí sna cúrsaí seo do dhul chun cinn foghlama a fheiceáil.",
     "sharedAnalyticsNone": "Níl tú ag roinnt do dhul chun cinn foghlama le haon chúrsa.",
     "sharedAnalyticsOthersTitle": "Daoine eile atá in ann do dhul chun cinn a fheiceáil",
     "removeAnalyticsAccess": "Bain rochtain",

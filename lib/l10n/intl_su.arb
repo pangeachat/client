@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Guru anjeun di {course} ayeuna tiasa ningali kamajuan diajar anjeun.",
     "sharedAnalyticsTitle": "Kamajuan diajar dibagikeun",
     "sharedAnalyticsDesc": "Guru dina kursus ieu tiasa ningali kamajuan diajar anjeun. Kaluar tina kursus pikeun ngeureunkeun ngabagikeun.",
+    "sharedAnalyticsDescNoLeave": "Guru dina kursus ieu tiasa ningali kamajuan diajar anjeun.",
     "sharedAnalyticsNone": "Anjeun henteu ngabagikeun kamajuan diajar anjeun sareng kursus mana waé.",
     "sharedAnalyticsOthersTitle": "Batur anu tiasa ningali kamajuan anjeun",
     "removeAnalyticsAccess": "Pupus aksés",

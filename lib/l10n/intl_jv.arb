@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Guru sampeyan ing {course} saiki bisa ndeleng kemajuan sinau sampeyan.",
     "sharedAnalyticsTitle": "Kemajuan sinau sing dienggo bareng",
     "sharedAnalyticsDesc": "Guru ing kursus iki bisa ndeleng kemajuan sinau sampeyan. Metu saka kursus kanggo mandheg nuduhake.",
+    "sharedAnalyticsDescNoLeave": "Guru ing kursus iki bisa ndeleng kemajuan sinau sampeyan.",
     "sharedAnalyticsNone": "Sampeyan ora nuduhake kemajuan sinau sampeyan karo kursus apa wae.",
     "sharedAnalyticsOthersTitle": "Liyane sing bisa ndeleng kemajuanmu",
     "removeAnalyticsAccess": "Busak akses",

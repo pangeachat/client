@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "ਤੁਹਾਡੇ ਅਧਿਆਪਕ {course} ਵਿੱਚ ਹੁਣ ਤੁਹਾਡੀ ਸਿੱਖਣ ਦੀ ਪ੍ਰਗਤੀ ਦੇਖ ਸਕਦੇ ਹਨ।",
     "sharedAnalyticsTitle": "ਸਾਂਝੀ ਸਿੱਖਣ ਦੀ ਪ੍ਰਗਤੀ",
     "sharedAnalyticsDesc": "ਇਹਨਾਂ ਕੋਰਸਾਂ ਦੇ ਅਧਿਆਪਕ ਤੁਹਾਡੀ ਸਿੱਖਣ ਦੀ ਪ੍ਰਗਤੀ ਦੇਖ ਸਕਦੇ ਹਨ। ਸਾਂਝਾ ਕਰਨਾ ਬੰਦ ਕਰਨ ਲਈ ਕੋਰਸ ਛੱਡੋ।",
+    "sharedAnalyticsDescNoLeave": "ਇਹਨਾਂ ਕੋਰਸਾਂ ਦੇ ਅਧਿਆਪਕ ਤੁਹਾਡੀ ਸਿੱਖਣ ਦੀ ਪ੍ਰਗਤੀ ਦੇਖ ਸਕਦੇ ਹਨ।",
     "sharedAnalyticsNone": "ਤੁਸੀਂ ਕਿਸੇ ਵੀ ਕੋਰਸ ਨਾਲ ਆਪਣੀ ਸਿੱਖਣ ਦੀ ਪ੍ਰਗਤੀ ਸਾਂਝੀ ਨਹੀਂ ਕਰ ਰਹੇ ਹੋ।",
     "sharedAnalyticsOthersTitle": "ਹੋਰ ਜੋ ਤੁਹਾਡੀ ਪ੍ਰਗਤੀ ਦੇਖ ਸਕਦੇ ਹਨ",
     "removeAnalyticsAccess": "ਪਹੁੰਚ ਹਟਾਓ",

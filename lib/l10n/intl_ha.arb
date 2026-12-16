@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Malamanka a {course} yanzu za su iya ganin ci gaban karatunka.",
     "sharedAnalyticsTitle": "An raba ci gaban karatu",
     "sharedAnalyticsDesc": "Malamai a waɗannan darussan za su iya ganin ci gaban karatunka. Fita daga kwas don dakatar da rabawa.",
+    "sharedAnalyticsDescNoLeave": "Malamai a waɗannan darussan za su iya ganin ci gaban karatunka.",
     "sharedAnalyticsNone": "Ba ka raba ci gaban karatunka da kowane kwas.",
     "sharedAnalyticsOthersTitle": "Wasu da za su iya ganin ci gabanka",
     "removeAnalyticsAccess": "Cire damar shiga",

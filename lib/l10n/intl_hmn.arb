@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Koj cov xib fwb hauv {course} tam sim no tuaj yeem pom koj txoj kev kawm.",
     "sharedAnalyticsTitle": "Kev kawm tau qhia tawm",
     "sharedAnalyticsDesc": "Cov xib fwb hauv cov chav kawm no tuaj yeem pom koj txoj kev kawm. Tawm ntawm chav kawm kom tsis txhob qhia tawm.",
+    "sharedAnalyticsDescNoLeave": "Cov xib fwb hauv cov chav kawm no tuaj yeem pom koj txoj kev kawm.",
     "sharedAnalyticsNone": "Koj tsis tau qhia koj txoj kev kawm nrog ib chav kawm twg.",
     "sharedAnalyticsOthersTitle": "Lwm tus uas pom koj txoj kev kawm",
     "removeAnalyticsAccess": "Tshem tawm kev nkag mus",

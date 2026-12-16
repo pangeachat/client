@@ -10112,6 +10112,7 @@
     "analyticsSharedOnJoin": "{course} içindeki öğretmenleriniz artık öğrenme ilerlemenizi görebilir.",
     "sharedAnalyticsTitle": "Paylaşılan öğrenme ilerlemesi",
     "sharedAnalyticsDesc": "Bu kurslardaki öğretmenler öğrenme ilerlemenizi görebilir. Paylaşımı durdurmak için bir kurstan ayrılın.",
+    "sharedAnalyticsDescNoLeave": "Bu kurslardaki öğretmenler öğrenme ilerlemenizi görebilir.",
     "sharedAnalyticsNone": "Öğrenme ilerlemenizi hiçbir kursla paylaşmıyorsunuz.",
     "sharedAnalyticsOthersTitle": "İlerlemenizi görebilen diğerleri",
     "removeAnalyticsAccess": "Erişimi kaldır",

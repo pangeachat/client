@@ -10589,6 +10589,7 @@
     "analyticsSharedOnJoin": "Jūsų mokytojai kurse „{course}“ dabar gali matyti jūsų mokymosi pažangą.",
     "sharedAnalyticsTitle": "Bendrinama mokymosi pažanga",
     "sharedAnalyticsDesc": "Šių kursų mokytojai gali matyti jūsų mokymosi pažangą. Išeikite iš kurso, kad nustotumėte bendrinti.",
+    "sharedAnalyticsDescNoLeave": "Šių kursų mokytojai gali matyti jūsų mokymosi pažangą.",
     "sharedAnalyticsNone": "Jūs nebendrinate savo mokymosi pažangos su jokiu kursu.",
     "sharedAnalyticsOthersTitle": "Kiti, kurie gali matyti jūsų pažangą",
     "removeAnalyticsAccess": "Pašalinti prieigą",

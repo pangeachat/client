@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Lærerne dine i {course} kan nå se læringsfremgangen din.",
     "sharedAnalyticsTitle": "Delt læringsfremgang",
     "sharedAnalyticsDesc": "Lærere i disse kursene kan se læringsfremgangen din. Forlat et kurs for å slutte å dele.",
+    "sharedAnalyticsDescNoLeave": "Lærere i disse kursene kan se læringsfremgangen din.",
     "sharedAnalyticsNone": "Du deler ikke læringsfremgangen din med noe kurs.",
     "sharedAnalyticsOthersTitle": "Andre som kan se fremgangen din",
     "removeAnalyticsAccess": "Fjern tilgang",

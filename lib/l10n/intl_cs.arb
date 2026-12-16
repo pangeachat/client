@@ -10302,6 +10302,7 @@
     "analyticsSharedOnJoin": "Vaši učitelé v kurzu {course} nyní vidí váš pokrok v učení.",
     "sharedAnalyticsTitle": "Sdílený pokrok v učení",
     "sharedAnalyticsDesc": "Učitelé v těchto kurzech vidí váš pokrok v učení. Opusťte kurz, abyste sdílení zastavili.",
+    "sharedAnalyticsDescNoLeave": "Učitelé v těchto kurzech vidí váš pokrok v učení.",
     "sharedAnalyticsNone": "Nesdílíte svůj pokrok v učení s žádným kurzem.",
     "sharedAnalyticsOthersTitle": "Ostatní, kdo vidí váš pokrok",
     "removeAnalyticsAccess": "Odebrat přístup",

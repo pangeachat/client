@@ -1,10 +1,16 @@
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/analytics_access/course_settings_model.dart';
+import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
 extension CourseSettingsExtension on Room {
   bool get requireAnalyticsAccess => _courseSettings.requireAnalyticsAccess;
+
+  /// Whether the signed-in member shares their analytics with this course's
+  /// teachers by being in it: it requires that, and they are not one of those
+  /// teachers themselves.
+  bool get requiresMyAnalytics => requireAnalyticsAccess && !isRoomAdmin;
 
   CourseSettingsModel get _courseSettings {
     final event = getState(PangeaEventTypes.courseSettings);

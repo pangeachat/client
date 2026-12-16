@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Jou onderwysers in {course} kan nou jou leervordering sien.",
     "sharedAnalyticsTitle": "Gedeelde leervordering",
     "sharedAnalyticsDesc": "Onderwysers in hierdie kursusse kan jou leervordering sien. Verlaat 'n kursus om op te hou deel.",
+    "sharedAnalyticsDescNoLeave": "Onderwysers in hierdie kursusse kan jou leervordering sien.",
     "sharedAnalyticsNone": "Jy deel nie jou leervordering met enige kursus nie.",
     "sharedAnalyticsOthersTitle": "Ander wat jou vordering kan sien",
     "removeAnalyticsAccess": "Verwyder toegang",

@@ -10,7 +10,6 @@ import 'package:fluffychat/features/analytics_access/join_room_analytics_access_
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
-import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/world/settings_page_enum.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
@@ -30,7 +29,7 @@ class JoinRoomAnalyticsAccessHandler {
   /// always carries on into the room.
   Future<String> handle(BuildContext context) async {
     // A teacher joining their own course shares nothing with themselves.
-    if (room.requireAnalyticsAccess && !room.isRoomAdmin) {
+    if (room.requiresMyAnalytics) {
       // In the background: landing in the course does not wait on the grant,
       // which reports its own failures.
       unawaited(room.client.grantInstructorsAnalyticsAccess(room.id));
@@ -58,9 +57,7 @@ class JoinRoomAnalyticsAccessHandler {
         await client.onSync.stream.firstWhere((_) => joinedRoom() != null);
       }
       final room = joinedRoom()!;
-      if (!room.isSpace || !room.requireAnalyticsAccess || room.isRoomAdmin) {
-        return;
-      }
+      if (!room.isSpace || !room.requiresMyAnalytics) return;
 
       unawaited(client.grantInstructorsAnalyticsAccess(roomId));
       final context = (navigatorContext ?? _appNavigatorContext)();
@@ -77,7 +74,9 @@ class JoinRoomAnalyticsAccessHandler {
 }
 
 /// Tells the learner their teachers in [course] can now see their learning
-/// progress, with a link to the shared-courses list in Learning settings.
+/// progress, with a button to the shared-courses list in Learning settings. It
+/// stays until they close it. The button is in the content, below the message:
+/// a [SnackBarAction] takes 40% of the width from the message (#10143).
 void showAnalyticsSharedSnackbar(BuildContext context, Room course) {
   final messenger = ScaffoldMessenger.maybeOf(context);
   // A dialog's context cannot read GoRouterState; the router's own URI is the
@@ -85,24 +84,35 @@ void showAnalyticsSharedSnackbar(BuildContext context, Room course) {
   final router = GoRouter.maybeOf(context);
   if (messenger == null) return;
   final l10n = L10n.of(context);
+  final message = l10n.analyticsSharedOnJoin(
+    course.getLocalizedDisplayname(MatrixLocals(l10n)),
+  );
   messenger.showSnackBarAnnounced(
     SnackBar(
-      content: Text(
-        l10n.analyticsSharedOnJoin(
-          course.getLocalizedDisplayname(MatrixLocals(l10n)),
-        ),
-      ),
-      action: router == null
-          ? null
-          : SnackBarAction(
-              label: l10n.learningSettings,
-              onPressed: () => router.go(
-                WorkspaceNav.openSettings(
-                  router.routeInformationProvider.value.uri,
-                  page: SettingsPageEnum.learning.name,
-                ),
-              ),
+      persist: true,
+      showCloseIcon: true,
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 8.0,
+        children: [
+          Text(message),
+          if (router != null)
+            OutlinedButton(
+              onPressed: () {
+                messenger.hideCurrentSnackBar();
+                router.go(
+                  WorkspaceNav.openSettings(
+                    router.routeInformationProvider.value.uri,
+                    page: SettingsPageEnum.learning.name,
+                  ),
+                );
+              },
+              child: Text(l10n.learningSettings),
             ),
+        ],
+      ),
     ),
+    announcement: message,
   );
 }

@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "توھان جا استاد {course} ۾ ھاڻي توھان جي سکيا جي ترقي ڏسي سگھن ٿا.",
     "sharedAnalyticsTitle": "گڏيل سکيا جي ترقي",
     "sharedAnalyticsDesc": "ھنن ڪورسن ۾ استاد توھان جي سکيا جي ترقي ڏسي سگھن ٿا. شيئرنگ بند ڪرڻ لاءِ ڪورس ڇڏي ڏيو.",
+    "sharedAnalyticsDescNoLeave": "ھنن ڪورسن ۾ استاد توھان جي سکيا جي ترقي ڏسي سگھن ٿا.",
     "sharedAnalyticsNone": "توھان ڪنھن به ڪورس سان پنھنجي سکيا جي ترقي شيئر نٿا ڪريو.",
     "sharedAnalyticsOthersTitle": "ٻيا جيڪي توهان جي ترقي ڏسي سگهن ٿا",
     "removeAnalyticsAccess": "رسائي ختم ڪريو",

@@ -9851,6 +9851,7 @@
     "analyticsSharedOnJoin": "Opettajasi kurssilla {course} näkevät nyt oppimisesi edistymisen.",
     "sharedAnalyticsTitle": "Jaettu oppimisen edistyminen",
     "sharedAnalyticsDesc": "Näiden kurssien opettajat näkevät oppimisesi edistymisen. Poistu kurssilta lopettaaksesi jakamisen.",
+    "sharedAnalyticsDescNoLeave": "Näiden kurssien opettajat näkevät oppimisesi edistymisen.",
     "sharedAnalyticsNone": "Et jaa oppimisesi edistymistä minkään kurssin kanssa.",
     "sharedAnalyticsOthersTitle": "Muut, jotka näkevät edistymisesi",
     "removeAnalyticsAccess": "Poista pääsy",

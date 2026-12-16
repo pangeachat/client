@@ -8,13 +8,33 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
+import 'package:provider/provider.dart';
 
 import 'package:fluffychat/features/analytics_access/analytics_sharing_extension.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
+import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/course_avatar.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/settings/settings_learning/shared_analytics_section.dart';
+import 'package:fluffychat/widgets/matrix.dart';
+import 'analytics_sharing_rooms.dart';
 import 'get_test_client.dart';
+
+class _FakeMatrix implements MatrixState {
+  _FakeMatrix(this.client);
+
+  @override
+  final Client client;
+
+  @override
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) =>
+      '_FakeMatrix';
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -105,5 +125,146 @@ void main() {
       router.routeInformationProvider.value.uri.toString(),
       WorkspaceNav.openCourse(Uri.parse('/'), courseId),
     );
+  });
+
+  group('the section', () {
+    const secondCourseId = '!second:fakeServer.notExisting';
+    const sharingWithNoOne =
+        "You aren't sharing your learning progress with any course.";
+    const canStop =
+        'Teachers in these courses can see your learning progress. '
+        'Leave a course to stop sharing.';
+    const cannotStop =
+        'Teachers in these courses can see your learning progress.';
+
+    Future<void> open(WidgetTester tester) async {
+      await tester.pumpWidget(
+        Provider<MatrixState>.value(
+          value: _FakeMatrix(client),
+          child: const MaterialApp(
+            localizationsDelegates: L10n.localizationsDelegates,
+            supportedLocales: L10n.supportedLocales,
+            home: Scaffold(
+              body: SingleChildScrollView(child: SharedAnalyticsSection()),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    /// The server tells the app that [userId] joined [room].
+    Future<void> syncJoin(WidgetTester tester, Room room, String userId) async {
+      client.onSync.add(
+        SyncUpdate(
+          nextBatch: 'next',
+          rooms: RoomsUpdate(
+            join: {
+              room.id: JoinedRoomUpdate(state: [joinEvent(room, userId)]),
+            },
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    final courseTile = find.byType(SharedCourseTile);
+
+    // The popup on joining opens this page, often before the server has let
+    // the course's teachers into the analytics the learner already has.
+    testWidgets('lists a course once its teacher is let into the analytics', (
+      tester,
+    ) async {
+      final analytics = analyticsRoom(client, []);
+      client.rooms = [
+        course(client, courseId, [teacherId]),
+        analytics,
+      ];
+      await open(tester);
+      expect(find.text(sharingWithNoOne), findsOneWidget);
+      expect(courseTile, findsNothing);
+
+      joinAll(analytics, [teacherId]);
+      await syncJoin(tester, analytics, teacherId);
+
+      expect(courseTile, findsOneWidget);
+      expect(find.text(sharingWithNoOne), findsNothing);
+    });
+
+    testWidgets('lists a course joined while it is open', (tester) async {
+      client.rooms = [];
+      await open(tester);
+      expect(find.text(sharingWithNoOne), findsOneWidget);
+
+      final joined = course(client, courseId, [teacherId]);
+      client.rooms = [joined];
+      await syncJoin(tester, joined, learnerId);
+
+      expect(courseTile, findsOneWidget);
+    });
+
+    testWidgets('keeps the course while the first analytics wait for its '
+        'teachers', (tester) async {
+      final joined = course(client, courseId, [teacherId]);
+      client.rooms = [joined];
+      await open(tester);
+      expect(courseTile, findsOneWidget);
+
+      final analytics = analyticsRoom(client, []);
+      client.rooms = [joined, analytics];
+      await syncJoin(tester, analytics, learnerId);
+
+      expect(courseTile, findsOneWidget);
+    });
+
+    // A course that manages the learner cannot be left
+    // (managed-accounts.instructions.md).
+    testWidgets('names leaving only when a listed course can be left', (
+      tester,
+    ) async {
+      final store = ProtectedCourseStatusStore.instance;
+      addTearDown(store.clear);
+      final protected = course(client, courseId, [teacherId]);
+      protected.setState(
+        stateEvent(protected, PangeaEventTypes.courseManagement, {
+          'protected': true,
+        }),
+      );
+      client.rooms = [protected];
+      await open(tester);
+      expect(courseTile, findsOneWidget);
+      expect(find.text(cannotStop), findsOneWidget);
+
+      store.debugSet(
+        learnerId,
+        const ProtectedCourseStatus(managedBy: [courseId]),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(cannotStop), findsOneWidget);
+
+      // Graduated: the course no longer manages them, so they may leave it.
+      store.debugSet(learnerId, const ProtectedCourseStatus());
+      await tester.pumpAndSettle();
+      expect(find.text(canStop), findsOneWidget);
+    });
+
+    testWidgets('names leaving when one of two courses can be left', (
+      tester,
+    ) async {
+      final protected = course(client, courseId, [teacherId]);
+      protected.setState(
+        stateEvent(protected, PangeaEventTypes.courseManagement, {
+          'protected': true,
+        }),
+      );
+      client.rooms = [
+        protected,
+        course(client, secondCourseId, [teacherId]),
+      ];
+      await open(tester);
+
+      expect(courseTile, findsNWidgets(2));
+      expect(find.text(canStop), findsOneWidget);
+    });
   });
 }

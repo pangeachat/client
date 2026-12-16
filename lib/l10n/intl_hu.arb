@@ -9917,6 +9917,7 @@
     "analyticsSharedOnJoin": "A {course} tanárai mostantól láthatják a tanulási folyamatodat.",
     "sharedAnalyticsTitle": "Megosztott tanulási folyamat",
     "sharedAnalyticsDesc": "Az ezeken a kurzusokon lévő tanárok láthatják a tanulási folyamatodat. Lépj ki egy kurzusból a megosztás leállításához.",
+    "sharedAnalyticsDescNoLeave": "Az ezeken a kurzusokon lévő tanárok láthatják a tanulási folyamatodat.",
     "sharedAnalyticsNone": "Nem osztod meg a tanulási folyamatodat egyetlen kurzussal sem.",
     "sharedAnalyticsOthersTitle": "Mások, akik láthatják a fejlődésedet",
     "removeAnalyticsAccess": "Hozzáférés eltávolítása",

@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "{course} میں آپ کے اساتذہ اب آپ کی سیکھنے کی پیشرفت دیکھ سکتے ہیں۔",
     "sharedAnalyticsTitle": "سیکھنے کی پیشرفت کا اشتراک کیا گیا",
     "sharedAnalyticsDesc": "ان کورسز میں اساتذہ آپ کی سیکھنے کی پیشرفت دیکھ سکتے ہیں۔ اشتراک بند کرنے کے لیے کورس چھوڑ دیں۔",
+    "sharedAnalyticsDescNoLeave": "ان کورسز میں اساتذہ آپ کی سیکھنے کی پیشرفت دیکھ سکتے ہیں۔",
     "sharedAnalyticsNone": "آپ کسی بھی کورس کے ساتھ اپنی سیکھنے کی پیشرفت کا اشتراک نہیں کر رہے ہیں۔",
     "sharedAnalyticsOthersTitle": "دوسرے جو آپ کی پیشرفت دیکھ سکتے ہیں",
     "removeAnalyticsAccess": "رسائی ہٹائیں",

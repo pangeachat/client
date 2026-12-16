@@ -191,7 +191,7 @@ void main() {
         find.textContaining('can now see your learning progress'),
         findsOneWidget,
       );
-      // Let the snackbar time out so no timer outlives the test.
+      // Let the snackbar's timer run out, so it does not outlive the test.
       await tester.pump(const Duration(seconds: 10));
       await tester.pumpAndSettle();
     });

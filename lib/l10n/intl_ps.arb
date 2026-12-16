@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "ستاسو ښوونکي په {course} کې اوس ستاسو د زده کړې پرمختګ لیدلی شي.",
     "sharedAnalyticsTitle": "شریک شوی زده کړې پرمختګ",
     "sharedAnalyticsDesc": "په دې کورسونو کې ښوونکي ستاسو د زده کړې پرمختګ لیدلی شي. د شریکولو بندولو لپاره له کورس څخه ووځئ.",
+    "sharedAnalyticsDescNoLeave": "په دې کورسونو کې ښوونکي ستاسو د زده کړې پرمختګ لیدلی شي.",
     "sharedAnalyticsNone": "تاسو خپل د زده کړې پرمختګ له هیڅ کورس سره نه شریکوئ.",
     "sharedAnalyticsOthersTitle": "نور کسان چې ستاسو پرمختګ لیدلی شي",
     "removeAnalyticsAccess": "لاسرسی لرې کړئ",

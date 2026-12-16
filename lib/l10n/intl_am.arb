@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "በ{course} ውስጥ ያሉ አስተማሪዎችዎ አሁን የመማር ሂደትዎን ማየት ይችላሉ።",
     "sharedAnalyticsTitle": "የተጋራ የመማር ሂደት",
     "sharedAnalyticsDesc": "በእነዚህ ኮርሶች ውስጥ ያሉ አስተማሪዎች የመማር ሂደትዎን ማየት ይችላሉ። ማጋራቱን ለማቆም ከኮርስ ይውጡ።",
+    "sharedAnalyticsDescNoLeave": "በእነዚህ ኮርሶች ውስጥ ያሉ አስተማሪዎች የመማር ሂደትዎን ማየት ይችላሉ።",
     "sharedAnalyticsNone": "የመማር ሂደትዎን ከማንኛውም ኮርስ ጋር እያጋሩ አይደሉም።",
     "sharedAnalyticsOthersTitle": "ሂደትዎን ማየት የሚችሉ ሌሎች",
     "removeAnalyticsAccess": "መዳረሻን አስወግድ",

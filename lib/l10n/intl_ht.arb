@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Pwofesè w yo nan {course} kapab kounye a wè pwogrè w nan aprantisaj.",
     "sharedAnalyticsTitle": "Pwogrè aprantisaj pataje",
     "sharedAnalyticsDesc": "Pwofesè nan kou sa yo kapab wè pwogrè w nan aprantisaj. Kite yon kou pou sispann pataje.",
+    "sharedAnalyticsDescNoLeave": "Pwofesè nan kou sa yo kapab wè pwogrè w nan aprantisaj.",
     "sharedAnalyticsNone": "Ou pa pataje pwogrè w nan aprantisaj ak okenn kou.",
     "sharedAnalyticsOthersTitle": "Lòt moun ki ka wè pwogrè ou",
     "removeAnalyticsAccess": "Retire aksè",

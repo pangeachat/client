@@ -9801,6 +9801,7 @@
     "analyticsSharedOnJoin": "Ihre Lehrer in {course} können jetzt Ihren Lernfortschritt sehen.",
     "sharedAnalyticsTitle": "Geteilter Lernfortschritt",
     "sharedAnalyticsDesc": "Lehrer in diesen Kursen können Ihren Lernfortschritt sehen. Verlassen Sie einen Kurs, um die Freigabe zu beenden.",
+    "sharedAnalyticsDescNoLeave": "Lehrer in diesen Kursen können Ihren Lernfortschritt sehen.",
     "sharedAnalyticsNone": "Sie teilen Ihren Lernfortschritt mit keinem Kurs.",
     "sharedAnalyticsOthersTitle": "Andere, die deinen Fortschritt sehen können",
     "removeAnalyticsAccess": "Zugriff entfernen",
