@@ -4,6 +4,7 @@ import 'package:matrix/matrix.dart' show Logs;
 
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/languages/language_constants.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/utils/base_response.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_constants.dart';
@@ -129,6 +130,14 @@ class SpeechToTextResponseModel extends BaseResponse {
   }
 
   String get langCode => results.first.transcripts.first.langCode;
+
+  /// The language to file this transcript's uses under, without its region, or
+  /// null when the language is unknown. The server names none (read as empty),
+  /// or echoes the `unk` the app sends when the learner's languages are unset.
+  String? get analyticsLangCode {
+    final code = langCode.split('-').first;
+    return code.isEmpty || code == LanguageKeys.unknownLanguage ? null : code;
+  }
 
   factory SpeechToTextResponseModel.fromJson(Map<String, dynamic> json) {
     // An exhausted-fallback choreo response is `{"results": [], ...}` --
