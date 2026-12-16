@@ -786,10 +786,13 @@ class PangeaMessageEvent {
   /// The toolbar loader passes `requireTokens: true`; text-only callers
   /// (e.g. [requestSttTranslation]) leave the default `false` so a usable
   /// token-less embed is served fast, never dragged through the tokenizer.
+  /// [allowNoResults] returns a transcription with no results, the
+  /// choreographer's answer to silence, instead of throwing.
   Future<SpeechToTextResponseModel> requestSpeechToText(
     String l1Code,
     String l2Code, {
     bool requireTokens = false,
+    bool allowNoResults = false,
   }) async {
     if (!isAudioMessage) {
       throw 'Calling getSpeechToText on non-audio message';
@@ -849,6 +852,7 @@ class PangeaMessageEvent {
 
     final stt = result.result!;
     if (stt.results.isEmpty) {
+      if (allowNoResults) return stt;
       // Exhausted-fallback: fromJson no longer throws for `results: []`
       // (R0-2), but this on-demand request has nothing usable to hand back.
       // Throw here so the existing AsyncLoader/AsyncError "transcription
@@ -874,7 +878,7 @@ class PangeaMessageEvent {
     final local = _getSttTranslationLocal(langCode);
     if (local != null) return local.translation;
 
-    final stt = await requestSpeechToText(l1Code, l2Code);
+    final stt = await requestSpeechToText(l1Code, l2Code, allowNoResults: true);
     if (!stt.hasUsableTranscript) return '';
 
     final res = await FullTextTranslationRepo.instance.get(

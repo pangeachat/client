@@ -21,7 +21,7 @@ import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/common/widgets/error_indicator.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
-import 'package:fluffychat/routes/chat/events/speech_to_text/speech_to_text_response_model.dart';
+import 'package:fluffychat/routes/chat/events/speech_to_text/speech_to_text_repo.dart';
 import 'package:fluffychat/routes/chat/events/translation/full_text_translation_repo.dart';
 import 'package:fluffychat/routes/chat/toolbar/layout/overlay_message.dart';
 import 'package:fluffychat/routes/chat/toolbar/reading_assistance/select_mode_buttons.dart';
@@ -31,8 +31,8 @@ import 'get_test_client.dart';
 import 'sentry_capture_harness.dart';
 
 /// Translate on a voice message with no words: nothing is requested, saved,
-/// reported or drawn. The choreographer transcribes such a recording to an
-/// empty text, and answers a translation of that text with a 500.
+/// reported or drawn. The choreographer answers such a recording with an empty
+/// text, or with no results, and a translation of an empty text with a 500.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -54,6 +54,7 @@ void main() {
     late Timeline timeline;
     late List<String> requests;
     final reports = SentryEventCounter();
+    const translationPath = '/choreo/translation/direct';
 
     setUp(() async {
       client = await getTestClient();
@@ -62,6 +63,7 @@ void main() {
       requests = [];
       await reports.init();
       await FullTextTranslationRepo.instance.clearCache();
+      await SpeechToTextRepo.instance.clearCache();
     });
 
     tearDown(() async {
@@ -70,33 +72,38 @@ void main() {
       await reports.close();
     });
 
-    Event audio([Map<String, dynamic> content = const {}]) => Event(
-      type: EventTypes.Message,
-      eventId: r'$audio:fakeServer.notExisting',
-      senderId: '@sender:fakeServer.notExisting',
-      originServerTs: DateTime.now(),
-      content: {'msgtype': 'm.audio', 'body': 'recording.wav', ...content},
-      room: room,
-    );
-
-    /// Taps Translate on [message], with the choreographer answering [status].
-    Future<AsyncState<String>> translate(
-      PangeaMessageEvent message, {
-      int status = 200,
+    /// Taps Translate on a recording the choreographer transcribes as
+    /// [transcription], with its translation answered by [translationStatus].
+    Future<AsyncState<String>> translate({
+      Map<String, dynamic> content = const {},
+      Map<String, dynamic> transcription = const {'results': []},
+      int transcriptionStatus = 200,
+      int translationStatus = 200,
     }) async {
-      final controller = SelectModeController(message);
+      final controller = SelectModeController(
+        PangeaMessageEvent(
+          event: _Recording(content: content, room: room),
+          timeline: timeline,
+          ownMessage: false,
+        ),
+      );
       addTearDown(controller.dispose);
       await http.runWithClient(
         controller.fetchSpeechTranslation,
         () => MockClient((request) async {
           requests.add(request.url.path);
+          final isTranslation = request.url.path == translationPath;
           return http.Response(
-            jsonEncode({
-              'translation': 'hello',
-              'translations': ['hello'],
-              'src_lang': 'es',
-            }),
-            status,
+            jsonEncode(
+              isTranslation
+                  ? {
+                      'translation': 'hello',
+                      'translations': ['hello'],
+                      'src_lang': 'es',
+                    }
+                  : transcription,
+            ),
+            isTranslation ? translationStatus : transcriptionStatus,
             request: request,
           );
         }),
@@ -106,60 +113,67 @@ void main() {
       return controller.speechTranslationState.value;
     }
 
-    final wordless = <String, PangeaMessageEvent Function()>{
-      'an empty transcript': () =>
-          _Recording(audio(), timeline, heard: _transcript('')),
-      'no transcript in the first result': () => _Recording(
-        audio(),
-        timeline,
-        heard: SpeechToTextResponseModel(
-          results: [SpeechToTextResult(transcripts: [])],
-        ),
-      ),
-      "a call's merged recording, which has no results": () =>
-          PangeaMessageEvent(
-            event: audio({
-              ActivityCallCopy.marker: {'kind': ActivityCallCopy.mergedKind},
-            }),
-            timeline: timeline,
-            ownMessage: false,
-          ),
-    };
-    for (final MapEntry(key: name, value: message) in wordless.entries) {
-      test('$name: nothing is requested, saved or reported', () async {
-        final state = await translate(message(), status: 500);
-
-        expect(
-          state,
-          isA<AsyncLoaded<String>>().having((s) => s.value, 'value', isEmpty),
-        );
-        expect(requests, isEmpty);
-        expect(room.sent, isEmpty);
-        expect(reports.events, 0);
-      });
+    void expectNothingToTranslate(AsyncState<String> state) {
+      expect(
+        state,
+        isA<AsyncLoaded<String>>().having((s) => s.value, 'value', isEmpty),
+      );
+      expect(requests, isNot(contains(translationPath)));
+      expect(room.sent, isNot(contains(PangeaEventTypes.sttTranslation)));
+      expect(reports.events, 0);
     }
 
-    test('a recording with words is translated and saved', () async {
+    test('an empty transcript has nothing to translate', () async {
       final state = await translate(
-        _Recording(audio(), timeline, heard: _transcript('hola')),
+        transcription: _transcript(''),
+        translationStatus: 500,
       );
+      expect(requests, hasLength(1), reason: 'it was transcribed');
+      expectNothingToTranslate(state);
+    });
+
+    test('a transcription with no results has nothing to translate', () async {
+      final state = await translate(translationStatus: 500);
+      expect(requests, hasLength(1), reason: 'it was transcribed');
+      expectNothingToTranslate(state);
+    });
+
+    test("a call's merged recording has nothing to translate", () async {
+      final state = await translate(
+        content: {
+          ActivityCallCopy.marker: {'kind': ActivityCallCopy.mergedKind},
+        },
+      );
+      expect(requests, isEmpty, reason: 'it is never transcribed');
+      expectNothingToTranslate(state);
+    });
+
+    test('a recording with words is translated and saved', () async {
+      final state = await translate(transcription: _transcript('hola'));
 
       expect(
         state,
         isA<AsyncLoaded<String>>().having((s) => s.value, 'value', 'hello'),
       );
-      expect(requests, ['/choreo/translation/direct']);
-      expect(room.sent, [PangeaEventTypes.sttTranslation]);
+      expect(requests, contains(translationPath));
+      expect(room.sent, contains(PangeaEventTypes.sttTranslation));
     });
 
     test('a failed translation of real words is still an error', () async {
       final state = await translate(
-        _Recording(audio(), timeline, heard: _transcript('hola')),
-        status: 500,
+        transcription: _transcript('hola'),
+        translationStatus: 500,
       );
 
       expect(state, isA<AsyncError<String>>());
-      expect(room.sent, isEmpty);
+      expect(room.sent, isNot(contains(PangeaEventTypes.sttTranslation)));
+      expect(reports.events, greaterThan(0));
+    });
+
+    test('a failed transcription is still an error', () async {
+      final state = await translate(transcriptionStatus: 500);
+
+      expect(state, isA<AsyncError<String>>());
       expect(reports.events, greaterThan(0));
     });
   });
@@ -209,36 +223,44 @@ void main() {
   });
 }
 
-SpeechToTextResponseModel _transcript(String text) =>
-    SpeechToTextResponseModel.fromJson({
-      'results': [
+Map<String, dynamic> _transcript(String text) => {
+  'results': [
+    {
+      'transcripts': [
         {
-          'transcripts': [
-            {
-              'confidence': 90,
-              'lang_code': 'es',
-              'transcript': text,
-              'words_per_hr': 100,
-              'stt_tokens': <Map<String, dynamic>>[],
-            },
-          ],
+          'confidence': 90,
+          'lang_code': 'es',
+          'transcript': text,
+          'words_per_hr': 100,
+          'stt_tokens': <Map<String, dynamic>>[],
         },
       ],
-    });
+    },
+  ],
+};
 
-/// A voice message the choreographer transcribes as [heard].
-class _Recording extends PangeaMessageEvent {
-  _Recording(Event event, Timeline timeline, {required this.heard})
-    : super(event: event, timeline: timeline, ownMessage: false);
-
-  final SpeechToTextResponseModel heard;
+/// Another user's voice message that carries no transcript.
+class _Recording extends Event {
+  _Recording({required Map<String, dynamic> content, required super.room})
+    : super(
+        type: EventTypes.Message,
+        eventId: r'$audio:fakeServer.notExisting',
+        senderId: '@sender:fakeServer.notExisting',
+        originServerTs: DateTime.now(),
+        content: {'msgtype': 'm.audio', 'body': 'recording.wav', ...content},
+      );
 
   @override
-  Future<SpeechToTextResponseModel> requestSpeechToText(
-    String l1Code,
-    String l2Code, {
-    bool requireTokens = false,
-  }) async => heard;
+  Future<MatrixFile> downloadAndDecryptAttachment({
+    bool getThumbnail = false,
+    Future<Uint8List> Function(Uri)? downloadCallback,
+    bool fromLocalStoreOnly = false,
+    void Function(int)? onDownloadProgress,
+  }) async => MatrixFile(
+    bytes: Uint8List(1),
+    name: 'recording.wav',
+    mimeType: 'audio/wav',
+  );
 }
 
 /// A room that keeps the type of each event sent to it.
