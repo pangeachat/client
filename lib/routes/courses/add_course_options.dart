@@ -143,9 +143,10 @@ class AddCourseHeaderActions extends StatelessWidget {
   }
 }
 
-/// One of the add-course map icons, drawn like an [Icon]: it takes its size
-/// and colour from the surrounding [IconTheme], so it matches the header's
-/// other icon buttons and the tonal buttons' foreground in either theme.
+/// One of the add-course map icons, drawn like an [Icon]: unless given, its
+/// size and colour come from the surrounding [IconTheme], so it matches the
+/// header's other icon buttons and the tonal buttons' foreground in either
+/// theme.
 class AddCourseIcon extends StatelessWidget {
   static const startAsset = 'assets/pangea/add_course/start.svg';
   static const codeAsset = 'assets/pangea/add_course/code.svg';
@@ -153,14 +154,15 @@ class AddCourseIcon extends StatelessWidget {
 
   final String asset;
   final double? size;
+  final Color? color;
 
-  const AddCourseIcon(this.asset, {super.key, this.size});
+  const AddCourseIcon(this.asset, {super.key, this.size, this.color});
 
   @override
   Widget build(BuildContext context) {
     final iconTheme = IconTheme.of(context);
     final size = this.size ?? iconTheme.size ?? 24.0;
-    final color = iconTheme.color;
+    final color = this.color ?? iconTheme.color;
     return SvgPicture.asset(
       asset,
       width: size,

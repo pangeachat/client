@@ -76,4 +76,32 @@ void main() {
       }
     });
   }
+
+  // The Join with code page draws the code icon large and in its own colour,
+  // overriding the surrounding IconTheme.
+  testWidgets('an explicit size and colour override the IconTheme', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _app(
+        const IconTheme(
+          data: IconThemeData(size: 24.0, color: Colors.red),
+          child: AddCourseIcon(
+            AddCourseIcon.codeAsset,
+            size: 120.0,
+            color: Colors.blue,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final svg = tester.widget<SvgPicture>(find.byType(SvgPicture));
+    expect(svg.width, 120.0);
+    expect(svg.height, 120.0);
+    expect(
+      svg.colorFilter,
+      const ColorFilter.mode(Colors.blue, BlendMode.srcIn),
+    );
+  });
 }
