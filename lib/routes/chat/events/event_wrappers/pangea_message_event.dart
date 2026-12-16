@@ -696,10 +696,14 @@ class PangeaMessageEvent {
       if (file != null) return file;
     }
 
+    // Read together, before the wait: an edit that arrives meanwhile must not
+    // get this text's audio.
+    final parentEventId = eventId;
     final rep = _representationByLanguage(langCode);
+    final text = rep?.text ?? body;
     final tokensResp = await rep?.requestTokens();
     final request = TextToSpeechRequestModel(
-      text: rep?.content.text ?? body,
+      text: text,
       tokens: tokensResp?.result?.map((t) => t.text).toList() ?? [],
       langCode: langCode,
       userL1: _l1Code ?? LanguageKeys.unknownLanguage,
@@ -748,12 +752,12 @@ class PangeaMessageEvent {
             'waveform': response.waveform,
           },
           MessageConstants.transcription: response
-              .toPangeaAudioEventData(rep?.text ?? body, langCode)
+              .toPangeaAudioEventData(text, langCode)
               .toJson(),
           "m.relates_to": {
             "rel_type": PangeaEventTypes.textToSpeech,
-            // Where [ttsEvents] looks for it: on the latest edit.
-            "event_id": eventId,
+            // The latest edit, where [ttsEvents] looks for it.
+            "event_id": parentEventId,
           },
         },
       ),
@@ -985,15 +989,17 @@ class PangeaMessageEvent {
     }
 
     if (feedback == null) {
-      // A translation saved through another instance is not in the cached list.
-      _representations = null;
+      // The cached list may lack a translation saved through another instance.
+      // It stays, because it can hold tokens kept only on this device.
+      final known = [...representations, ..._repEvents];
       final includedIT =
           originalSent?.choreo?.endedWithIT(originalSent!.text) == true;
       // A same-base rep in another script (zh for a zh-TW reader) is not L1.
       RepresentationEvent? rep;
       if (!includedIT) {
         // if the message didn't go through translation, get any l1 rep
-        rep = _representationByLanguage(
+        rep = pickRepresentationByLanguage(
+          known,
           _l1Code!,
           filter: (rep) =>
               PLanguageStore.sameWrittenLanguage(rep.langCode, _l1Code!),
@@ -1002,7 +1008,8 @@ class PangeaMessageEvent {
         // if the message went through translation, get the non-original
         // l1 rep since originalWritten could contain some l2 words
         // (https://github.com/pangeachat/client/issues/3591)
-        rep = _representationByLanguage(
+        rep = pickRepresentationByLanguage(
+          known,
           _l1Code!,
           filter: (rep) =>
               !rep.content.originalWritten &&

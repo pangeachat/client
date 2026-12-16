@@ -16,8 +16,14 @@ import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/pangea/common/models/llm_feedback_model.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/routes/chat/events/constants/message_constants.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
+import 'package:fluffychat/routes/chat/events/models/language_detection_model.dart';
+import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
+import 'package:fluffychat/routes/chat/events/models/tokens_event_content_model.dart';
+import 'package:fluffychat/routes/chat/events/repo/token_api_models.dart';
+import 'package:fluffychat/routes/chat/events/repo/tokens_repo.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_repo.dart';
 import 'package:fluffychat/routes/chat/events/translation/full_text_translation_repo.dart';
 import 'package:fluffychat/routes/chat/events/translation/full_text_translation_response_model.dart';
@@ -43,6 +49,7 @@ void main() {
   late Room room;
   late int choreoRequests;
   late int choreoStatus;
+  void Function()? whenChoreoAnswers;
 
   setUpAll(() async {
     // `Environment.choreoApi` reads GetStorage, which asks for a folder.
@@ -60,6 +67,7 @@ void main() {
   setUp(() async {
     choreoRequests = 0;
     choreoStatus = 200;
+    whenChoreoAnswers = null;
     homeserver = _Homeserver();
     client = await getTestClient(httpClient: homeserver);
     room = Room(id: _roomId, client: client);
@@ -79,23 +87,26 @@ void main() {
     room: room,
   );
 
+  Event edit(String text) => textEvent(_editId, {
+    'm.new_content': {'msgtype': MessageTypes.Text, 'body': text},
+    'm.relates_to': {
+      'rel_type': RelationshipTypes.edit,
+      'event_id': _messageId,
+    },
+  });
+
   /// One exercise's own wrapper of the message, on its own timeline.
-  Future<PangeaMessageEvent> message({bool edited = false}) async {
+  Future<PangeaMessageEvent> message({
+    bool edited = false,
+    Map<String, dynamic> content = const {},
+  }) async {
     final timeline = await room.getTimeline();
     addTearDown(timeline.cancelSubscriptions);
     if (edited) {
-      timeline.addAggregatedEvent(
-        textEvent(_editId, {
-          'm.new_content': {'msgtype': MessageTypes.Text, 'body': _text},
-          'm.relates_to': {
-            'rel_type': RelationshipTypes.edit,
-            'event_id': _messageId,
-          },
-        }),
-      );
+      timeline.addAggregatedEvent(edit(_text));
     }
     return PangeaMessageEvent(
-      event: textEvent(_messageId, {}),
+      event: textEvent(_messageId, content),
       timeline: timeline,
       ownMessage: false,
     );
@@ -105,6 +116,7 @@ void main() {
     work,
     () => MockClient((request) async {
       choreoRequests++;
+      whenChoreoAnswers?.call();
       if (choreoStatus != 200) {
         return http.Response('{"detail": "no"}', choreoStatus);
       }
@@ -189,6 +201,24 @@ void main() {
     expect(homeserver.posts, [EventTypes.Message]);
   });
 
+  test('an edit that arrives while the audio is made does not get the old '
+      "text's audio", () async {
+    final edited = await message();
+    whenChoreoAnswers = () {
+      edited.timeline.addAggregatedEvent(edit('Adios'));
+      whenChoreoAnswers = null;
+    };
+
+    await withChoreo(() => edited.requestTextToSpeech('es'));
+    await settle();
+    expect(edited.body, 'Adios');
+    expect(edited.ttsEvents, isEmpty);
+
+    await withChoreo(() => edited.requestTextToSpeech('es'));
+    expect(choreoRequests, 2);
+    await settle();
+  });
+
   test('each language of a message gets its own audio', () async {
     final messages = [await message(), await message()];
 
@@ -260,6 +290,51 @@ void main() {
 
     expect(homeserver.posts, [PangeaEventTypes.representation]);
   });
+
+  test(
+    'a translation keeps the words the toolbar got for the message',
+    () async {
+      final shown = await message(
+        content: {
+          MessageConstants.tokensSent: PangeaMessageTokens(
+            tokens: const [],
+            detections: const [
+              LanguageDetectionModel(langCode: 'es', confidence: 1),
+            ],
+          ).toJson(),
+        },
+      );
+      await TokensRepo.instance.setCached(
+        TokensRequestModel(
+          fullText: _text,
+          langCode: 'es',
+          senderL1: 'en',
+          senderL2: 'es',
+        ),
+        TokensResponseModel(
+          lang: 'es',
+          detections: const [
+            LanguageDetectionModel(langCode: 'es', confidence: 1),
+          ],
+          tokens: [
+            PangeaToken.fromJson({
+              'text': {'content': 'Hola', 'offset': 0, 'length': 4},
+              'lemma': {'text': 'hola', 'save_vocab': true, 'form': 'Hola'},
+              'pos': 'INTJ',
+              'morph': <String, dynamic>{},
+            }),
+          ],
+        ),
+      );
+      await withChoreo(shown.requestDisplayTokens);
+      expect(shown.messageDisplayRepresentation?.tokens, hasLength(1));
+
+      await withChoreo(shown.requestTranslationByL1);
+      await settle();
+
+      expect(shown.messageDisplayRepresentation?.tokens, hasLength(1));
+    },
+  );
 
   test('a translation asked for with feedback is its own request', () async {
     final messages = [await message(), await message()];
