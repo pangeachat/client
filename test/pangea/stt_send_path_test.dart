@@ -576,8 +576,8 @@ void main() {
     }
 
     for (final lang in _unknownLangs) {
-      test('language $lang: records nothing, shows no overlay, reports '
-          'once', () async {
+      test('language ${jsonEncode(lang)}: records nothing, shows no overlay, '
+          'reports once', () async {
         final result = await send(_richWithLang(lang));
         expect(result.langs, isEmpty);
         expect(result.overlays, 0);
@@ -740,8 +740,8 @@ void main() {
       }
 
       for (final lang in _unknownLangs) {
-        test('language $lang: records nothing, shows no overlay, reports '
-            'once', () async {
+        test('language ${jsonEncode(lang)}: records nothing, shows no overlay, '
+            'reports once', () async {
           final result = await send(_richWithLang(lang));
           expect(result.langs, isEmpty);
           expect(result.overlays, 0);
