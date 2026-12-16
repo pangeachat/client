@@ -5244,6 +5244,8 @@
     "enterAName": "Please enter a name.",
     "writingAssistanceNoSub": "Writing assistance",
     "writingAssistanceSuggestion": "Suggestion",
+    "goalHint": "Hint",
+    "currentGoalLabel": "Current goal",
     "viewError": "View error",
     "gotIt": "Got it!",
     "chatDownloadDesc": "Downloads the full message history, including sender, date sent, original message, sent message, and use type.",

@@ -47,6 +47,10 @@ void main() {
         reason: '$state',
       );
     }
+    // #10084 — the same lightbulb opens the hint on the current goal.
+    expect(AssistanceStateEnum.hinting.icon, Icons.lightbulb_outline);
+    expect(AssistanceStateEnum.hinting.tooltip(context), l10n.goalHint);
+    expect(AssistanceStateEnum.hinting.allowsFeedback, isTrue);
     expect(AssistanceStateEnum.error.tooltip(context), l10n.viewError);
   });
 }

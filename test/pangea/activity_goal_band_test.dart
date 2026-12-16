@@ -224,28 +224,20 @@ void main() {
       expect(GoalDiamond.levelFor(1), 1.0);
     });
 
-    testWidgets(
-      'shows the hint under the current goal, and makes room for it',
-      (tester) async {
-        final hint = find.byKey(const ValueKey('goal-progress-hint'));
-        await pumpHeader(tester, roleplay());
-        final plain = tester.getSize(find.byType(ActivityGoalBand)).height;
-        expect(hint, findsNothing);
+    testWidgets('keeps the hint out of the header', (tester) async {
+      await pumpHeader(tester, roleplay());
+      final plain = tester.getSize(find.byType(ActivityGoalBand)).height;
 
-        await pumpHeader(
-          tester,
-          withProgress({
-            'slug-1': {'done': 1, 'total': 3, 'hint': 'Say why you like it.'},
-          }),
-        );
-        expect(find.text('Say why you like it.'), findsOneWidget);
-        expect(
-          tester.getSize(find.byType(ActivityGoalBand)).height,
-          greaterThan(plain),
-        );
-        expect(tester.takeException(), isNull);
-      },
-    );
+      await pumpHeader(
+        tester,
+        withProgress({
+          'slug-1': {'done': 1, 'total': 3, 'hint': 'Say why you like it.'},
+        }),
+      );
+      // It opens from the lightbulb, above the message field.
+      expect(find.text('Say why you like it.'), findsNothing);
+      expect(tester.getSize(find.byType(ActivityGoalBand)).height, plain);
+    });
 
     testWidgets('leaves the diamond empty with no progress recorded', (
       tester,
@@ -268,9 +260,7 @@ void main() {
       expect(fills(tester), everyElement(0.0));
     });
 
-    testWidgets('shows no hint for a goal that is not the current one', (
-      tester,
-    ) async {
+    testWidgets('fills a later goal that already has progress', (tester) async {
       await pumpHeader(
         tester,
         withProgress({
@@ -278,7 +268,6 @@ void main() {
         }),
       );
 
-      expect(find.text('Add a reason.'), findsNothing);
       expect(fills(tester)[1], closeTo(1 / 3, 0.001));
     });
   });

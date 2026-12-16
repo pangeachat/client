@@ -83,6 +83,7 @@ import 'package:fluffychat/routes/chat/activity_sessions/goal_header_session_xp.
 import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 import 'package:fluffychat/routes/chat/chat_view.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/filling_goal_diamond.dart';
+import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_hint_card.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_star_animation.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_output.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
@@ -3431,6 +3432,33 @@ class ChatController extends State<ChatPageWithRoom>
     );
   }
 
+  /// Opens the hint on the current goal in the slot the span card and the
+  /// suggestion card share (#10084).
+  void showGoalHint() {
+    final slot = WritingAssistancePopupSlot.measure(context);
+    _spanCardOverlayController.open(
+      context,
+      openOverlay: (overlayKey) => OverlayUtil.showPositionedCard(
+        context: context,
+        cardToShow: GoalHintCard(
+          controller: choreographer.orchestratorController,
+          popupManager: _spanCardOverlayController,
+          maxHeight: slot.cardMaxHeight,
+        ),
+        displayDetails: PositionedOverlayDisplayDetails(
+          overlayKey: overlayKey,
+          maxHeight: slot.maxHeight,
+          maxWidth: slot.maxWidth,
+          transformTargetId: ChoreoConstants.inputTransformTargetKey,
+          ignorePointer: true,
+          blockPointerThrough: true,
+          isScrollable: false,
+        ),
+        overlayPosition: OverlayPosition.above,
+      ),
+    );
+  }
+
   Future<void> onManualWritingAssistance() =>
       _onRequestWritingAssistance(manual: true);
 
@@ -3482,6 +3510,16 @@ class ChatController extends State<ChatPageWithRoom>
     }
 
     if (assistanceState == AssistanceStateEnum.fetching) {
+      return;
+    }
+
+    // Nothing to check in an empty composer: the lightbulb only opens and
+    // closes the hint.
+    if (assistanceState == AssistanceStateEnum.hinting) {
+      if (!manual) return;
+      _spanCardOverlayController.isOpen
+          ? await _spanCardOverlayController.close()
+          : showGoalHint();
       return;
     }
 

@@ -199,6 +199,7 @@ class _StartIGCButtonState extends State<StartIGCButton>
           );
         }).toList();
       case AssistanceStateEnum.suggesting:
+      case AssistanceStateEnum.hinting:
         final segmentPercent = (100 - 2 * 5) / 2; // size of each segment
         return List.generate(2, (_) {
           return Segment(segmentPercent, state.stateColor(context));
