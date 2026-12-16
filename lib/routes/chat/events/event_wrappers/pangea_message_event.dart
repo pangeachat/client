@@ -687,39 +687,39 @@ class PangeaMessageEvent {
   Future<void>? _olderRelatedEvents;
 
   /// Adds what the server has attached to this message, such as its saved
-  /// audio, translations and edits, to [timeline]. Needed only for a message
-  /// older than the loaded events, as in practice: whatever was attached to a
-  /// loaded message is newer than it, so it is loaded too.
+  /// audio and translations, to [timeline]. Needed only for a message older
+  /// than the loaded events, as in practice.
   Future<void> _loadOlderRelatedEvents() async {
-    if (timeline.events.any((e) => e.eventId == _event.eventId)) return;
-    await (_olderRelatedEvents ??= _fetchRelatedEvents());
+    final id = eventId;
+    if (timeline.events.any((e) => e.eventId == id)) return;
+    await (_olderRelatedEvents ??= _fetchRelatedEvents(id));
   }
 
-  Future<void> _fetchRelatedEvents() async {
+  Future<void> _fetchRelatedEvents(String id) async {
     try {
       final related = await _relatedEventRequests.run(
-        '${room.id} ${_event.eventId}',
+        '${room.id} $id',
         (_) async => (await room.client.getRelatingEvents(
           room.id,
-          _event.eventId,
+          id,
           // The server's default is 5. The newest come first.
           limit: 100,
-          // An edited message's audio and translations are on its edit.
-          recurse: true,
         )).chunk,
       );
-      if (related.isEmpty) return;
-      for (final event in related) {
-        timeline.addAggregatedEvent(Event.fromMatrixEvent(event, room));
+      for (final matrixEvent in related) {
+        final event = Event.fromMatrixEvent(matrixEvent, room);
+        // An exercise has already picked its words from this version, so its
+        // audio and translation must not switch to an edit's.
+        if (event.relationshipType == RelationshipTypes.edit) continue;
+        timeline.addAggregatedEvent(event);
+        _representations = null;
       }
-      _representations = null;
     } catch (e, s) {
       // The caller makes a new copy, as it does when none is saved.
       ErrorHandler.logError(
         e: e,
         s: s,
-        level: SentryLevel.warning,
-        data: {'roomId': room.id, 'eventId': _event.eventId},
+        data: {'roomId': room.id, 'eventId': id},
       );
     }
   }

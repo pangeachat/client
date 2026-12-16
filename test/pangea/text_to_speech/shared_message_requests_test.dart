@@ -365,8 +365,8 @@ void main() {
     expect(choreoRequests, 2);
   });
 
-  /// The message and its saved audio, translation and (if [withEdit]) edit,
-  /// then [newer] messages, as a sync stores them on the device.
+  /// The message, its saved audio and translation and (if [withEdit]) a later
+  /// edit, then [newer] messages, as a sync stores them on the device.
   Future<void> seed({required int newer, bool withEdit = false}) async {
     var at = DateTime.now().millisecondsSinceEpoch - 100000;
     MatrixEvent e(String id, String type, Map<String, dynamic> content) =>
@@ -377,29 +377,21 @@ void main() {
           originServerTs: DateTime.fromMillisecondsSinceEpoch(at++),
           content: content,
         );
-    final parent = withEdit ? _editId : _messageId;
     final attached = [
       e(_messageId, EventTypes.Message, {'msgtype': 'm.text', 'body': _text}),
-      if (withEdit)
-        e(_editId, EventTypes.Message, {
-          'msgtype': 'm.text',
-          'body': '* Adios',
-          'm.new_content': {'msgtype': 'm.text', 'body': 'Adios'},
-          'm.relates_to': {'rel_type': 'm.replace', 'event_id': _messageId},
-        }),
       e(r'$audio', EventTypes.Message, {
         'msgtype': 'm.audio',
         'body': 'a.mp3',
         'url': 'mxc://fakeServer.notExisting/audio',
         'info': {'mimetype': 'audio/mpeg', 'duration': 3000},
         MessageConstants.transcription: PangeaAudioEventData(
-          text: withEdit ? 'Adios' : _text,
+          text: _text,
           langCode: 'es',
           tokens: const [],
         ).toJson(),
         'm.relates_to': {
           'rel_type': PangeaEventTypes.textToSpeech,
-          'event_id': parent,
+          'event_id': _messageId,
         },
       }),
       e(r'$rep', PangeaEventTypes.representation, {
@@ -411,9 +403,16 @@ void main() {
         ).toJson(),
         'm.relates_to': {
           'rel_type': PangeaEventTypes.representation,
-          'event_id': parent,
+          'event_id': _messageId,
         },
       }),
+      if (withEdit)
+        e(_editId, EventTypes.Message, {
+          'msgtype': 'm.text',
+          'body': '* Adios',
+          'm.new_content': {'msgtype': 'm.text', 'body': 'Adios'},
+          'm.relates_to': {'rel_type': 'm.replace', 'event_id': _messageId},
+        }),
     ];
     homeserver.related = attached.skip(1).toList();
     final events = [
@@ -468,15 +467,12 @@ void main() {
         results.map((r) => r.$2.bestTranslation),
         everyElement('Hello everyone'),
       );
-      expect(exercises.map((m) => m.body), everyElement(isNot(contains('*'))));
-      expect(exercises.first.body, withEdit ? 'Adios' : _text);
+      // The version the exercises picked their words from.
+      expect(exercises.map((m) => m.body), everyElement(_text));
       expect(choreoRequests, 0);
       expect(homeserver.posts, isEmpty);
       expect(homeserver.relationReads, hasLength(1));
-      expect(homeserver.relationReads.single.queryParameters, {
-        'limit': '100',
-        'recurse': 'true',
-      });
+      expect(homeserver.relationReads.single.queryParameters['limit'], '100');
     });
   }
 
@@ -519,6 +515,39 @@ void main() {
     expect(audio.bytes, [1, 2, 3]);
     expect(choreoRequests, 1);
     expect(homeserver.posts, [EventTypes.Message]);
+  });
+
+  test('where the learner may not post, an edit that arrives while the '
+      "translation is made does not get the old text's translation", () async {
+    room.setState(
+      Event(
+        type: EventTypes.RoomPowerLevels,
+        content: {'events_default': 50},
+        stateKey: '',
+        senderId: '@friend:fakeServer.notExisting',
+        eventId: r'$powerLevels',
+        originServerTs: DateTime.now(),
+        room: room,
+      ),
+    );
+    final edited = await message();
+    whenChoreoAnswers = () {
+      edited.timeline.addAggregatedEvent(edit('Adios'));
+      // What a rebuild reads once the edit is here.
+      edited.updateLatestEdit();
+      edited.representations;
+      whenChoreoAnswers = null;
+    };
+
+    await withChoreo(edited.requestTranslationByL1);
+    expect(edited.body, 'Adios');
+    expect(edited.representations, isEmpty);
+    edited.updateLatestEdit();
+    expect(edited.representations, isEmpty);
+
+    await withChoreo(edited.requestTranslationByL1);
+    expect(choreoRequests, 2);
+    expect(homeserver.posts, isEmpty);
   });
 
   test('an edit that arrives while the translation is made does not get the '
