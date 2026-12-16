@@ -122,13 +122,20 @@ class CourseProgressWriter {
     // learner's own app reads them; read the room's state in full first, or
     // a stored completion date would be missed and overwritten.
     if (analyticsRoom.partial) await analyticsRoom.postLoad();
-    final xpByActivity = client.userXpByActivity(cache.creditedXpByRoom);
-    final byActivity = client.cachedXpBreakdownByActivity;
+    // The sessions are read once, for the ring, the split and the replay: a
+    // session's goals leave with its plan, which can lapse between two reads
+    // or during the awaits below, and the figures would part (#10114).
+    final sessionsByActivity = client.savedSessionsByActivity;
+    final sessions = client.savedSessionXpOf(sessionsByActivity);
+    final xpByActivity = client.userXpByActivity(
+      cache.creditedXpByRoom,
+      sessions: sessions,
+    );
+    final byActivity = client.cachedXpBreakdownOf(sessions);
     // Read with [byActivity], before the awaits below: practice and speaking
     // by use read after them could part from the breakdown figures they
-    // split. The
-    // cache replaces its maps rather than editing them, so these hold still.
-    final sessionsByActivity = client.savedSessionsByActivity;
+    // split. The cache replaces its maps rather than editing them, so these
+    // hold still.
     final practiceXpByUseByRoom = cache.practiceXpByUseByRoom;
     final speakingXpByUseByRoom = cache.speakingXpByUseByRoom;
     final awaitingPlan = await _awaitingPlan(client);
@@ -173,7 +180,7 @@ class CourseProgressWriter {
       if (awaiting.isNotEmpty) {
         final history = replay ??= MissionCompletionReplay(
           uses: await _readUses(language),
-          sessions: client.savedSessionXp,
+          sessions: sessions,
         );
         next = next.withReplayedDates(
           await _replayedDates(
