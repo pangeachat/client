@@ -63,6 +63,9 @@ Future<void> guardFeedbackDispatch(
 ///
 /// [showFeedback] is dispatched BEFORE the record on purpose -- the overlay
 /// reports how many constructs are NEW, a count the record itself would zero.
+///
+/// Words whose language is unknown are neither recorded nor announced, only
+/// reported to [onError].
 Future<void> recordInlineVoiceAnalytics({
   required SpeechToTextResponseModel stt,
   required String roomId,
@@ -82,7 +85,10 @@ Future<void> recordInlineVoiceAnalytics({
     if (!stt.hasUsableTokens) return;
     final constructs = stt.constructs(roomId, eventId);
     if (constructs.isEmpty) return;
-    final langCode = stt.langCode.split('-').first;
+    final langCode = stt.analyticsLangCode;
+    if (langCode == null) {
+      throw UnknownTranscriptLanguageException(stt.langCode);
+    }
 
     if (showFeedback != null) {
       unawaited(
