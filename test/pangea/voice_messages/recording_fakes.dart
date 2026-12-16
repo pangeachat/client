@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
@@ -19,6 +18,7 @@ import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/live_transcript.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_provenance.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_stream_repo.dart';
+import 'package:fluffychat/routes/chat/recording_result.dart';
 
 /// A microphone the test speaks into.
 class FakeMicrophone extends RecordPlatform {
@@ -203,28 +203,17 @@ class FakeWakelock extends WakelockPlusPlatformInterface
 
 /// A message as the chat's send path receives it.
 class SentMessage {
-  SentMessage(
-    this.path,
-    this.duration,
-    this.waveform,
-    this.fileName,
-    this.words,
-  ) : wav = File(path).readAsBytesSync();
+  SentMessage(this.recording, this.words);
 
-  final String path;
-  final int duration;
-  final List<int> waveform;
-  final String? fileName;
+  final RecordingResult recording;
   final StreamingSttSendData? words;
-  final Uint8List wav;
 }
 
-/// The phone around the recorder: a microphone, a screen lock, files and the
-/// answer to whether the microphone was allowed before.
+/// The phone around the recorder: a microphone, a screen lock and the answer to
+/// whether the microphone was allowed before.
 class FakePhone {
   final FakeMicrophone microphone = FakeMicrophone();
   final FakeWakelock wakelock = FakeWakelock();
-  final Directory files = Directory.systemTemp.createTempSync('voice_message');
   bool wasAllowed = true;
 
   final List<SentMessage> sent = [];
@@ -232,6 +221,9 @@ class FakePhone {
   /// Holds each send until completed.
   Completer<void>? sending;
   bool sendFails = false;
+
+  /// The server refuses the message, and the learner is told.
+  bool isRefusedByServer = false;
 
   Future<void> setUp() async {
     final messenger =
@@ -241,10 +233,6 @@ class FakePhone {
     RecordPlatform.instance = microphone;
     wakelockPlusPlatformInstance = wakelock;
     messenger.setMockMethodCallHandler(
-      const MethodChannel('plugins.flutter.io/path_provider'),
-      (_) async => files.path,
-    );
-    messenger.setMockMethodCallHandler(
       const MethodChannel('flutter.baseflow.com/permissions/methods'),
       (_) async => wasAllowed
           ? PermissionStatus.granted.index
@@ -252,19 +240,15 @@ class FakePhone {
     );
   }
 
-  Future<void> onSend(
-    String path,
-    int duration,
-    List<int> waveform,
-    String? fileName, {
+  Future<bool> onSend(
+    Future<RecordingResult?> recording, {
     StreamingSttSendData? streamedTranscript,
   }) async {
-    sent.add(
-      SentMessage(path, duration, waveform, fileName, streamedTranscript),
-    );
+    final recorded = await recording;
+    if (recorded == null) return false;
+    sent.add(SentMessage(recorded, streamedTranscript));
     await sending?.future;
     if (sendFails) throw StateError('no connection');
+    return !isRefusedByServer;
   }
-
-  void tearDown() => files.deleteSync(recursive: true);
 }

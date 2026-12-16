@@ -35,10 +35,10 @@ class RecordingTake {
   /// to switch to its microphone.
   static const Duration _firstSoundTimeout = Duration(seconds: 5);
 
-  /// How long an allowed microphone may take to start in a browser.
+  /// How long recording may take to start once a browser opens the microphone.
   static const Duration _startTimeout = Duration(seconds: 5);
 
-  /// How long without sound means the microphone died. No platform reports it,
+  /// How long without sound means the microphone died. Phones don't report it,
   /// and a working microphone sends sound even in a silent room.
   static const Duration _stallTimeout = Duration(seconds: 2);
 
@@ -67,6 +67,9 @@ class RecordingTake {
   Future<void>? _stopping;
   bool _isPaused = false;
 
+  /// A browser's recorder that failed to start never answers again.
+  bool _isStuck = false;
+
   /// How loud each piece of the sound was, 0 to 100.
   final List<double> amplitudes = <double>[];
 
@@ -86,18 +89,22 @@ class RecordingTake {
 
   /// Opens the microphone. False when the learner refuses it; throws when it
   /// can't open for another reason.
-  /// [isAllowed] says that the learner already allowed the microphone.
-  Future<bool> open({bool isAllowed = false}) => _opening ??= _open(isAllowed);
+  Future<bool> open() => _opening ??= _open();
 
-  Future<bool> _open(bool isAllowed) async {
+  Future<bool> _open() async {
     if (!kIsWeb && !await _recorder.hasPermission()) return false;
     if (_stopping != null) return false;
     final Stream<Uint8List> sound;
     try {
       sound = kIsWeb
-          ? await _startInBrowser(isAllowed)
+          ? await BrowserMicrophone.watch(
+              () => _recorder.startStream(config),
+              startTimeout: _startTimeout,
+              onLost: () => _endByItself(RecordingEnd.microphoneStopped),
+            )
           : await _recorder.startStream(config);
     } catch (e) {
+      _isStuck = kIsWeb;
       // silent-ok: the learner refused the microphone, which is an answer.
       if (kIsWeb && '$e'.contains('NotAllowedError')) return false;
       rethrow;
@@ -109,17 +116,6 @@ class RecordingTake {
     ]);
     _expectSoundWithin(_firstSoundTimeout);
     return true;
-  }
-
-  /// Asks the browser first unless it already said yes, because the recorder
-  /// never answers after a refusal. Open meanwhile, so it asks only once.
-  Future<Stream<Uint8List>> _startInBrowser(bool isAllowed) async {
-    final asked = isAllowed ? null : await BrowserMicrophone.open();
-    try {
-      return await _recorder.startStream(config).timeout(_startTimeout);
-    } finally {
-      asked?.close();
-    }
   }
 
   void _onData(Uint8List data) {
@@ -188,6 +184,7 @@ class RecordingTake {
     _stallTimer?.cancel();
     // silent-ok: whoever called open() gets this error.
     await _opening?.catchError((_) => false);
+    if (_isStuck) return;
     await _orLog(_recorder.stop().timeout(_stopTimeout));
     await Future.wait(_subscriptions.map((sub) => sub.cancel()));
     await _orLog(_recorder.dispose().timeout(_stopTimeout));

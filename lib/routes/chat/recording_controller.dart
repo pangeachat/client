@@ -12,18 +12,19 @@ import 'package:fluffychat/routes/chat/degradation_banner.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/editable_transcript.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/live_transcript.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_provenance.dart';
-import 'package:fluffychat/routes/chat/events/streaming_stt/wav_temp_file.dart';
+import 'package:fluffychat/routes/chat/recording_result.dart';
 import 'package:fluffychat/routes/chat/recording_take.dart';
 import 'package:fluffychat/routes/chat/recording_waveform.dart';
 
-/// Sends a recording (`ChatController.onVoiceMessageSend`). Without a
-/// [streamedTranscript], the whole recording is transcribed before it is sent.
+/// Sends a recording (`ChatController.onVoiceMessageSend`). Called before the
+/// microphone is off, so [recording] comes later, or is null if it was silent.
+/// Without a [streamedTranscript], the whole recording is transcribed first.
+///
+/// True when the message was sent. False when it was not and the learner has
+/// been told, for example when the server refused it.
 typedef VoiceMessageSend =
-    Future<void> Function(
-      String path,
-      int duration,
-      List<int> waveform,
-      String? fileName, {
+    Future<bool> Function(
+      Future<RecordingResult?> recording, {
       StreamingSttSendData? streamedTranscript,
     });
 
@@ -198,7 +199,7 @@ class RecordingController extends ChangeNotifier {
   Future<bool> _open(RecordingTake take) async {
     var problem = RecordingProblem.refused;
     try {
-      final isOpen = await take.open(isAllowed: _wasAllowed);
+      final isOpen = await take.open();
       if (isOpen) return identical(_take, take);
     } catch (e, s) {
       ErrorHandler.logError(e: e, s: s, data: {});
@@ -236,7 +237,8 @@ class RecordingController extends ChangeNotifier {
   void _onWordsLost() {
     unawaited(_live?.close());
     _live = null;
-    _banner = DegradationBannerKind.degradedToBatch;
+    // Once the microphone is off, why it ended matters more than this.
+    if (isCapturing) _banner = DegradationBannerKind.degradedToBatch;
     notifyListeners();
   }
 
@@ -350,20 +352,26 @@ class RecordingController extends ChangeNotifier {
     final checked = editable?.buildSendData();
     _setPhase(RecordingPhase.sending);
     unawaited(_live?.close());
-    await take.stop();
+    final bool isSent;
+    try {
+      isSent = await onSend(_resultOf(take), streamedTranscript: checked);
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: {});
+      if (identical(_take, take)) _keepUnsent(editable);
+      return;
+    }
     if (!identical(_take, take)) return;
     if (!take.isAudible) {
       _drop(RecordingProblem.noSound);
       return;
     }
-    final isSent = await _deliver(take, checked);
-    if (!identical(_take, take)) return;
-    if (isSent) {
-      editable?.markSent();
-      _reset();
-      onSent();
-      return;
-    }
+    editable?.markSent();
+    _reset();
+    if (isSent) onSent();
+  }
+
+  /// Lets the learner try again.
+  void _keepUnsent(EditableTranscript? editable) {
     _isHold = false;
     _setPhase(
       editable == null ? RecordingPhase.ended : RecordingPhase.checking,
@@ -379,29 +387,16 @@ class RecordingController extends ChangeNotifier {
     _ => false,
   };
 
-  /// False when it failed and can be tried again. `onSend` deals with a message
-  /// the server refuses, which stays in the chat.
-  Future<bool> _deliver(RecordingTake take, StreamingSttSendData? words) async {
-    // Read first: leaving the chat meanwhile drops the recording.
-    final milliseconds = take.duration.inMilliseconds;
-    final waveform = RecordingWaveform.fromAmplitudes(take.amplitudes);
-    String? path;
-    try {
-      path = await WavTempFile.write(take.toWav());
-      await onSend(
-        path,
-        milliseconds,
-        waveform,
-        'recording${DateTime.now().microsecondsSinceEpoch}.wav',
-        streamedTranscript: words,
-      );
-      return true;
-    } catch (e, s) {
-      ErrorHandler.logError(e: e, s: s, data: {});
-      return false;
-    } finally {
-      if (path != null) unawaited(WavTempFile.delete(path));
-    }
+  /// The recording once the microphone is off, or null if it was silent. Left
+  /// to finish if the learner leaves the chat meanwhile: they already sent it.
+  static Future<RecordingResult?> _resultOf(RecordingTake take) async {
+    await take.stop();
+    if (!take.isAudible) return null;
+    return RecordingResult(
+      wav: take.toWav(),
+      milliseconds: take.duration.inMilliseconds,
+      waveform: RecordingWaveform.fromAmplitudes(take.amplitudes),
+    );
   }
 
   /// Drops the recording. A message being sent can't be called back.

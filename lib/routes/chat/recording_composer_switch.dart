@@ -20,7 +20,11 @@ class RecordingComposerSwitch extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     mainAxisSize: MainAxisSize.min,
     children: [
-      if (state.isRecording) RecordingInputRow(state: state),
+      if (state.isRecording)
+        Focus(
+          focusNode: state.rowFocus,
+          child: RecordingInputRow(state: state),
+        ),
       // Kept, hidden, while the microphone is held: removing the text field
       // would close the phone's keyboard mid-press.
       if (!state.isRecording || state.controller.isHold)

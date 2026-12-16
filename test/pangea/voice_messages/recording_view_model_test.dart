@@ -35,7 +35,6 @@ void main() {
     await phone.setUp();
     server = FakeServer();
   });
-  tearDown(() => phone.tearDown());
 
   Future<void> pump(
     WidgetTester tester, {
@@ -226,6 +225,35 @@ void main() {
     await finish(tester);
   });
 
+  for (final (key, button) in [
+    (LogicalKeyboardKey.enter, l10n.cancel),
+    (LogicalKeyboardKey.escape, l10n.cancel),
+    (LogicalKeyboardKey.escape, l10n.pause),
+  ]) {
+    testWidgets('${key.keyLabel} on $button gives the microphone the focus '
+        'back', (tester) async {
+      await pump(tester);
+      state.startHandsFree();
+      await speak(tester);
+      Focus.of(
+        tester.element(
+          find.descendant(
+            of: find.byTooltip(button),
+            matching: find.byType(Icon),
+          ),
+        ),
+      ).requestFocus();
+      await tester.pump();
+      expect(state.controlsFocus.hasFocus, isFalse);
+      await tester.sendKeyEvent(key);
+      await tester.pump();
+      await tester.pump();
+      expect(state.isRecording, isFalse);
+      expect(state.micFocus.hasPrimaryFocus, isTrue);
+      await finish(tester);
+    });
+  }
+
   testWidgets('each change is announced', (tester) async {
     await pump(tester);
     state.startHandsFree();
@@ -314,7 +342,7 @@ void main() {
     await finish(tester);
   });
 
-  testWidgets('a send that lands after the chat is left does no harm '
+  testWidgets('a message sent just before the chat is left is still sent '
       '(CLIENT-AN1)', (tester) async {
     await pump(tester);
     state.startHandsFree();
@@ -322,6 +350,7 @@ void main() {
     state.controller.send();
     await tester.pumpWidget(const SizedBox());
     await settle(tester);
+    expect(phone.sent.single.recording.milliseconds, 100);
     expect(tester.takeException(), isNull);
     expect(RecordingViewModelState.isRecordingAnywhere, isFalse);
     await tester.pump(const Duration(seconds: 6));

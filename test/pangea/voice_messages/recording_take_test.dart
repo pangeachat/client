@@ -17,7 +17,6 @@ void main() {
     await phone.setUp();
     ends = [];
   });
-  tearDown(() => phone.tearDown());
 
   RecordingTake take({Duration limit = const Duration(minutes: 5)}) =>
       RecordingTake(

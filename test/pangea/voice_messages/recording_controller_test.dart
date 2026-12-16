@@ -34,7 +34,6 @@ void main() {
   tearDown(() async {
     recording.dispose();
     await pumpEventQueue();
-    phone.tearDown();
   });
 
   Future<void> until(bool Function() isSo) async {
@@ -81,13 +80,11 @@ void main() {
 
       final message = phone.sent.single;
       expect(message.words, isNull);
-      expect(message.duration, 300);
-      expect(message.fileName, endsWith('.wav'));
-      expect(message.wav.sublist(0, 4), 'RIFF'.codeUnits);
-      expect(message.wav.length, 44 + 16 * 2 * 300);
-      expect(message.waveform, hasLength(2));
+      expect(message.recording.milliseconds, 300);
+      expect(message.recording.wav.sublist(0, 4), 'RIFF'.codeUnits);
+      expect(message.recording.wav.length, 44 + 16 * 2 * 300);
+      expect(message.recording.waveform, hasLength(2));
       expect(sentCount, 1);
-      await until(() => phone.files.listSync().isEmpty);
       expect(mic().isOn, isFalse);
     });
 
@@ -131,7 +128,7 @@ void main() {
 
       recording.letGo();
       await reaches(RecordingPhase.idle);
-      expect(phone.sent.single.duration, 300000);
+      expect(phone.sent.single.recording.milliseconds, 300000);
     });
 
     test('that a call interrupts is kept, and the learner sends it', () async {
@@ -194,7 +191,7 @@ void main() {
       mic().speak();
       await pumpEventQueue();
       await recording.send();
-      expect(phone.sent.single.duration, 200);
+      expect(phone.sent.single.recording.milliseconds, 200);
       expect(mic().configs.single.sampleRate, isNot(16000));
     });
 
@@ -231,6 +228,16 @@ void main() {
       expect(recording.phase, RecordingPhase.idle);
     });
 
+    test('a message the server refuses is not called sent', () async {
+      phone.isRefusedByServer = true;
+      await record(isHold: false);
+      await recording.send();
+      expect(recording.phase, RecordingPhase.idle);
+      expect(phone.sent, hasLength(1));
+      expect(sentCount, 0);
+      expect(problems, isEmpty);
+    });
+
     test('a microphone that dies leaves the words to check', () async {
       await record(isHold: false, isLive: true);
       server.settle('hola');
@@ -258,7 +265,17 @@ void main() {
     await pumpEventQueue();
     await recording.send();
     expect(phone.sent.single.words, isNull);
-    expect(phone.sent.single.duration, 200);
+    expect(phone.sent.single.recording.milliseconds, 200);
+  });
+
+  test('live words that stop after the limit leave its message up', () async {
+    await record(isHold: true, isLive: true);
+    mic().speak(5 * 60 * 1000);
+    await reaches(RecordingPhase.ended);
+    expect(recording.banner, DegradationBannerKind.limitReached);
+    server.hangUp();
+    await until(() => !recording.isLive);
+    expect(recording.banner, DegradationBannerKind.limitReached);
   });
 
   test('a backup engine is mentioned and stays live', () async {

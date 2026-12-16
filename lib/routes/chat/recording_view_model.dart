@@ -58,6 +58,12 @@ class RecordingViewModelState extends State<RecordingViewModel> {
   /// The recording row's main button, which stays through every phase.
   final FocusNode controlsFocus = FocusNode();
 
+  /// Around the recording row, to know whether the focus is in it.
+  final FocusNode rowFocus = FocusNode(
+    canRequestFocus: false,
+    skipTraversal: true,
+  );
+
   RecordingPress? _press;
   RecordingPhase _lastPhase = RecordingPhase.idle;
   DegradationBannerKind _lastBanner = DegradationBannerKind.none;
@@ -94,6 +100,7 @@ class RecordingViewModelState extends State<RecordingViewModel> {
     controller.dispose();
     micFocus.dispose();
     controlsFocus.dispose();
+    rowFocus.dispose();
     super.dispose();
   }
 
@@ -170,7 +177,7 @@ class RecordingViewModelState extends State<RecordingViewModel> {
     final wasHandsFree = _lastPhase != RecordingPhase.idle && !_wasHold;
     if (isHandsFree && !wasHandsFree) {
       _focusNextFrame(controlsFocus);
-    } else if (!isRecording && controlsFocus.hasFocus && _returnsFocusToMic) {
+    } else if (!isRecording && rowFocus.hasFocus && _returnsFocusToMic) {
       _focusNextFrame(micFocus);
     }
   }

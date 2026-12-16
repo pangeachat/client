@@ -121,6 +121,7 @@ import 'package:fluffychat/routes/chat/events/tokens/tokens_util.dart';
 import 'package:fluffychat/routes/chat/gain_points_animation.dart';
 import 'package:fluffychat/routes/chat/growth_animation.dart';
 import 'package:fluffychat/routes/chat/message_analytics_feedback.dart';
+import 'package:fluffychat/routes/chat/recording_result.dart';
 import 'package:fluffychat/routes/chat/recording_view_model.dart';
 import 'package:fluffychat/routes/chat/scroll_target_move.dart';
 import 'package:fluffychat/routes/chat/send_refused_dialog.dart';
@@ -1974,11 +1975,10 @@ class ChatController extends State<ChatPageWithRoom>
     );
   }
 
-  Future<void> onVoiceMessageSend(
-    String path,
-    int duration,
-    List<int> waveform,
-    String? fileName, {
+  /// Returns whether the message was sent. When it was not, the learner has
+  /// been told why.
+  Future<bool> onVoiceMessageSend(
+    Future<RecordingResult?> recording, {
     // #Pangea
     // Phase-2 D8: when the streaming path sends a (possibly edited) transcript,
     // it hands the settled D9 provenance here so the send SKIPS re-transcribing
@@ -2037,28 +2037,24 @@ class ChatController extends State<ChatPageWithRoom>
           message: L10n.of(context).unsupportedAndroidVersionLong,
           okLabel: L10n.of(context).close,
         );
-        return;
+        return false;
       }
     }
-    // Pangea#
 
-    final audioFile = XFile(path);
-
-    final bytesResult = await showFutureLoadingDialog(
-      context: context,
-      future: audioFile.readAsBytes,
-    );
-    final bytes = bytesResult.result;
-    if (bytes == null) return;
-    // #Pangea
+    final recorded = await recording;
+    if (recorded == null) return false;
+    final bytes = recorded.wav;
     // Every voice message carries its length, so speaking minutes can count it:
     // when the recorder reported none, it is read from the recorded WAV itself.
-    final lengthMs = voiceMessageDurationMs(reported: duration, bytes: bytes);
+    final lengthMs = voiceMessageDurationMs(
+      reported: recorded.milliseconds,
+      bytes: bytes,
+    );
     // Pangea#
 
     final file = MatrixAudioFile(
       bytes: bytes,
-      name: fileName ?? audioFile.path,
+      name: 'recording${DateTime.now().microsecondsSinceEpoch}.wav',
     );
 
     // #Pangea
@@ -2127,7 +2123,7 @@ class ChatController extends State<ChatPageWithRoom>
         'org.matrix.msc3245.voice': {},
         'org.matrix.msc1767.audio': {
           'duration': lengthMs,
-          'waveform': waveform,
+          'waveform': recorded.waveform,
         },
         'speaker_l1': voiceLangs.speakerL1,
         // For a streamed send, the spoken (target) language is the gated
@@ -2138,7 +2134,7 @@ class ChatController extends State<ChatPageWithRoom>
         MessageConstants.userStt: ?userSttJson,
       },
     );
-    if (eventId == null) return;
+    if (eventId == null) return false;
 
     // Best-effort dosage envelope for the voice send — the EXISTENCE half of
     // speaking (#104). It reports only that the message exists (and, via the
@@ -2248,7 +2244,7 @@ class ChatController extends State<ChatPageWithRoom>
         );
       }
     }
-    return;
+    return true;
   }
 
   /// Thin wiring for the decoupled voice send's background half: builds the

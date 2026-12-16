@@ -1,35 +1,75 @@
+import 'dart:async';
 import 'dart:js_interop';
+import 'dart:js_interop_unsafe';
 
-@JS('navigator.mediaDevices.getUserMedia')
-external JSPromise<_MediaStream> _getUserMedia(_Constraints constraints);
+import 'package:flutter/foundation.dart';
 
-extension type _Constraints._(JSObject _) implements JSObject {
-  external factory _Constraints({bool audio});
+@JS('navigator.mediaDevices')
+external _MediaDevices get _mediaDevices;
+
+extension type _MediaDevices(JSObject _) implements JSObject {
+  external JSPromise<_MediaStream> getUserMedia(JSObject? constraints);
 }
 
 extension type _MediaStream(JSObject _) implements JSObject {
-  external JSArray<_MediaStreamTrack> getTracks();
+  external JSArray<_MediaStreamTrack> getAudioTracks();
 }
 
 extension type _MediaStreamTrack(JSObject _) implements JSObject {
   external void stop();
+  external void addEventListener(String type, JSFunction listener);
 }
 
-/// The microphone, opened by the browser itself. The recorder package never
-/// answers when a browser refuses it (its `startStream` hangs), so this asks.
-class BrowserMicrophone {
-  final _MediaStream _stream;
+/// Hears what the recorder package doesn't pass on from the browser. Its
+/// `startStream` never answers when the microphone is refused, and it sends
+/// silence when the microphone is unplugged or taken away.
+abstract final class BrowserMicrophone {
+  static const String _open = 'getUserMedia';
 
-  BrowserMicrophone._(this._stream);
+  /// Runs [start], which opens the microphone once. Throws the browser's error
+  /// when it won't open, such as `NotAllowedError` when the learner refuses.
+  /// [onLost] fires if the open microphone ends, but not when it is turned off.
+  static Future<T> watch<T>(
+    Future<T> Function() start, {
+    required Duration startTimeout,
+    required VoidCallback onLost,
+  }) async {
+    final failed = Completer<T>();
+    Timer? slowStart;
 
-  /// Throws the browser's `NotAllowedError` when the learner refuses.
-  static Future<BrowserMicrophone> open() async => BrowserMicrophone._(
-    await _getUserMedia(_Constraints(audio: true)).toDart,
-  );
+    Future<void> follow(JSPromise<_MediaStream> opening) async {
+      try {
+        final stream = await opening.toDart;
+        final tracks = stream.getAudioTracks().toDart;
+        for (final track in tracks) {
+          track.addEventListener('ended', ((JSAny? _) => onLost()).toJS);
+        }
+        slowStart = Timer(startTimeout, () {
+          for (final track in tracks) {
+            track.stop();
+          }
+          failed.completeError(TimeoutException('recorder', startTimeout));
+        });
+      } catch (e, s) {
+        failed.completeError(e, s);
+      }
+    }
 
-  void close() {
-    for (final track in _stream.getTracks().toDart) {
-      track.stop();
+    // In front of the browser's own function for this one call.
+    final browsers = _mediaDevices[_open];
+    JSPromise<_MediaStream> openOnce(JSObject? constraints) {
+      _mediaDevices[_open] = browsers;
+      final opening = _mediaDevices.getUserMedia(constraints);
+      unawaited(follow(opening));
+      return opening;
+    }
+
+    _mediaDevices[_open] = openOnce.toJS;
+    try {
+      return await Future.any([start(), failed.future]);
+    } finally {
+      slowStart?.cancel();
+      _mediaDevices[_open] = browsers;
     }
   }
 }
