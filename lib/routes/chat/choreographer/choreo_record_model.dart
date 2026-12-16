@@ -1,4 +1,7 @@
 import 'dart:convert';
+import 'dart:ui' show TextRange;
+
+import 'package:characters/characters.dart';
 
 import 'package:fluffychat/routes/chat/choreographer/choreo_edit_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_model.dart';
@@ -224,17 +227,9 @@ class ChoreoRecordModel {
       if (step.edits == null) continue;
       final edits = step.edits!;
 
-      if (edits.offset < 0 ||
-          edits.length < 0 ||
-          edits.offset + edits.length > text.length) {
-        return text;
-      }
+      if (!edits.appliesTo(text)) return text;
 
-      text = text.replaceRange(
-        edits.offset,
-        edits.offset + edits.length,
-        edits.insert,
-      );
+      text = edits.editedText(text);
     }
 
     return text;
@@ -291,7 +286,8 @@ class ChoreoRecordModel {
   /// Takes back [step], a correction the learner undid, leaving the composer
   /// at [textAfter]; false when [step] is not in this record. The last step
   /// leaves the record. An earlier one, which later steps were measured
-  /// against, stays as a plain edit with the undo after it.
+  /// against, stays as a flag looked at and not taken, with the undo after it:
+  /// its edit can hold the fixes applied with it, so it is not the learner's.
   bool undoCorrection(ChoreoRecordStepModel step, {required String textAfter}) {
     final index = choreoSteps.indexWhere((s) => identical(s, step));
     if (index < 0) return false;
@@ -300,19 +296,31 @@ class ChoreoRecordModel {
       choreoSteps.removeAt(index);
       return true;
     }
-    choreoSteps[index] = ChoreoRecordStepModel(edits: step.edits);
+    choreoSteps[index] = ChoreoRecordStepModel(
+      edits: step.edits,
+      acceptedOrIgnoredMatch: PangeaMatch(
+        match: step.acceptedOrIgnoredMatch!.match.withoutSelection,
+        status: PangeaMatchStatusEnum.viewed,
+      ),
+    );
     addRecord(textAfter);
     return true;
   }
 
   /// [edit], made to the latest step's text, as the same edit to
-  /// [originalText]; null when it starts before or inside some step's change.
+  /// [originalText]; null when it starts before or inside some step's change
+  /// or correction.
   ChoreoEditModel? _beforeAllSteps(ChoreoEditModel edit) {
     var offset = edit.offset;
-    for (final step in choreoSteps.reversed) {
+    for (var i = choreoSteps.length - 1; i >= 0; i--) {
+      final step = choreoSteps[i];
       final changed = step.edits;
       if (changed == null) return null;
       if (offset < changed.offset + changed.insert.length) return null;
+      if (step.acceptedOrIgnoredMatch != null) {
+        final correction = step.correctionIn(stepText(stepIndex: i));
+        if (correction != null && offset < correction.end) return null;
+      }
       offset -= changed.insert.length - changed.length;
     }
     return ChoreoEditModel(
@@ -406,23 +414,33 @@ class ChoreoRecordStepModel {
     return data;
   }
 
-  List<String>? get choices {
-    if (itStep != null) {
-      return itStep!.continuances.map((e) => e.text).toList().cast<String>();
-    }
-
-    return acceptedOrIgnoredMatch?.match.choices
-        ?.map((e) => e.value)
-        .toList()
-        .cast<String>();
-  }
-
   String? get selectedChoice {
     if (itStep != null) {
       return itStep!.chosenContinuance?.text;
     }
 
     return acceptedOrIgnoredMatch?.match.selectedChoice?.value;
+  }
+
+  /// Where this step's correction is in [text], the composer's after the step;
+  /// null when it has none there.
+  TextRange? correctionIn(String text) {
+    final correction = acceptedOrIgnoredMatch;
+    final choice = correction?.match.selectedChoice?.value ?? '';
+    if (correction == null ||
+        correction.status.isOpen ||
+        choice.isEmpty ||
+        correction.match.offset < 0) {
+      return null;
+    }
+
+    final start = text.characters
+        .take(correction.match.offset)
+        .toString()
+        .length;
+    // silent-ok: a step rebuilt from an old event can lack its correction
+    if (!text.startsWith(choice, start)) return null;
+    return TextRange(start: start, end: start + choice.length);
   }
 
   bool get isGrammarErrorPracticeTarget {

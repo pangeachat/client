@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -748,6 +750,43 @@ void main() {
         testLang,
       )).where((r) => r.id.storageKey == vocabId('casa').storageKey);
       expect(casaRows.length, 2);
+    });
+
+    test('matches full deserialization for uses stored without xp', () async {
+      await db.updateServerAnalytics([
+        events.event([
+          for (final useType in ConstructUseTypeEnum.values)
+            use(lemma: useType.name, useType: useType, ts: at(1)),
+        ], ts: at(60)),
+      ], testLang);
+      // The app fills in a missing xp before it stores a use, so take it out
+      // of the stored rows.
+      const table = 'box_aggregated_server_vocab_constructs';
+      final sqlite = db.database!;
+      for (final row in await sqlite.query(table)) {
+        final value = jsonDecode(row['v'] as String);
+        for (final use in value['uses']) {
+          use.remove('xp');
+        }
+        await sqlite.update(
+          table,
+          {'v': jsonEncode(value)},
+          where: 'k = ?',
+          whereArgs: [row['k']],
+        );
+      }
+      db = await AnalyticsDatabase.init(
+        'analytics_test',
+        database: sqlite,
+        sqfliteFactory: databaseFactoryFfi,
+      );
+
+      final sums = byKey(
+        await db.getAggregateXPSums(ConstructTypeEnum.vocab, testLang),
+      );
+      expect(sums, await referenceSums(ConstructTypeEnum.vocab));
+      expect(sums[vocabId('incWL').storageKey], -2);
+      expect(sums[vocabId('wa').storageKey], 3);
     });
   });
 

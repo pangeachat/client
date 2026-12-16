@@ -1097,6 +1097,18 @@ void main() {
       );
     });
 
+    test('an emptied Can-Do\'s markers are cut to the same '
+        '$questEntryFallbackLimit as the course page', () {
+      final many = [
+        for (var i = 1; i <= 8; i++) card('d$i', ['lo-d']),
+      ];
+      final copy = CourseMissionsEvent.tryParse(copyContent({'lo-d': []}));
+      expect(
+        ids(restrictCardsForCourse(many, CourseListRules(missions: copy))),
+        ['d1', 'd2', 'd3', 'd4', 'd5'],
+      );
+    });
+
     test('an emptied Can-Do\'s markers leave out a course copy', () {
       QuestActivityCard familyCard(String id, List<String> family) =>
           QuestActivityCard.fromJson({

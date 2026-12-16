@@ -3094,6 +3094,8 @@ class ChatController extends State<ChatPageWithRoom>
     // #Pangea
     // sendController.text = pendingText;
     sendController.setSystemText(pendingText, EditTypeEnum.other);
+    // The record of the text just dropped goes with it (#10060).
+    if (pendingText.isEmpty) choreographer.clearWritingAssistance();
     // Pangea#
     pendingText = '';
     // #Pangea

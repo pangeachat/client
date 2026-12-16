@@ -853,6 +853,9 @@ class AnalyticsDataService {
 
     int newConstructCount = 0;
     for (final entry in constructPoints.entries) {
+      // A word that gained nothing, such as a flagged one left as written, is
+      // not a word the learner just collected.
+      if (entry.value == 0) continue;
       final construct = constructs[entry.key]!;
       if (construct.points == entry.value) {
         newConstructCount++;

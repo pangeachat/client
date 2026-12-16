@@ -54,4 +54,41 @@ void main() {
           'needs it to exist in order to uncomment it for mobile builds',
     );
   });
+
+  // The store workflows run `git apply` on this patch and stop if it no longer
+  // fits, and nothing else applies it. So an edit next to the `.env` line can
+  // break both phone builds unnoticed until a release.
+  test('the mobile patch applies and enables the .env asset', () {
+    final dir = Directory.systemTemp.createTempSync('mobile_env_patch');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    for (final path in ['pubspec.yaml', 'scripts/enable_mobile_env.patch']) {
+      final show = Process.runSync('git', ['show', 'HEAD:$path']);
+      if (show.exitCode != 0) {
+        markTestSkipped('not a git checkout; nothing committed to check');
+        return;
+      }
+      File(
+        '${dir.path}/${path.split('/').last}',
+      ).writeAsStringSync(show.stdout as String);
+    }
+
+    final apply = Process.runSync('git', [
+      'apply',
+      'enable_mobile_env.patch',
+    ], workingDirectory: dir.path);
+    expect(
+      apply.exitCode,
+      0,
+      reason:
+          'scripts/enable_mobile_env.patch no longer fits pubspec.yaml, so the '
+          'iOS and Android store builds will fail. Regenerate it: uncomment '
+          '`# - .env`, run `git diff -U1 pubspec.yaml > '
+          'scripts/enable_mobile_env.patch`, and comment the line again.\n'
+          '${apply.stderr}',
+    );
+    expect(
+      File('${dir.path}/pubspec.yaml').readAsLinesSync(),
+      contains('    - .env'),
+    );
+  });
 }

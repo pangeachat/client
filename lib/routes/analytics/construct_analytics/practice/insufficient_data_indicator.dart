@@ -1,12 +1,24 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_repo.dart';
 
 class InsufficientDataIndicator extends StatelessWidget {
   /// The session was to run offline, from what this device has saved.
   final bool offline;
 
-  const InsufficientDataIndicator({this.offline = false, super.key});
+  /// See [InsufficientDataException.ofActivitySession].
+  final bool ofActivitySession;
+
+  /// See [InsufficientDataException.pausedToday].
+  final bool pausedToday;
+
+  const InsufficientDataIndicator({
+    this.offline = false,
+    this.ofActivitySession = false,
+    this.pausedToday = false,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +37,10 @@ class InsufficientDataIndicator extends StatelessWidget {
             TextSpan(
               text: offline
                   ? L10n.of(context).offlinePracticeNothingSaved
+                  : pausedToday
+                  ? L10n.of(context).practiceSkillPausedToday
+                  : ofActivitySession
+                  ? L10n.of(context).nothingFound
                   : L10n.of(context).noAnalyticsActivitiesAvailable,
               style: DefaultTextStyle.of(context).style,
             ),

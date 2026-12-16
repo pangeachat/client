@@ -40,7 +40,7 @@ class VocabAudioTargetGenerator {
       // here forced N serial event fetches before the first exercise could
       // show. An audio target that fails to resolve at generation falls back
       // to a meaning exercise (VocabAudioPracticeExerciseGenerator).
-      if (!construct.cappedUses.any(
+      if (!construct.exampleUses.any(
         (u) => u.metadata.eventId != null && u.metadata.roomId != null,
       )) {
         continue;

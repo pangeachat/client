@@ -105,7 +105,8 @@ class CourseCredit {
   final Map<String, String> family;
 
   /// Per Can-Do: the activity ids it credits that students do not see — its
-  /// `removed_activity_ids`. Shown ids come from the outline itself.
+  /// `removed_activity_ids`, and a capped fallback's activities past the
+  /// shown few. Shown ids come from the outline itself.
   final Map<String, List<String>> removedByLo;
 
   /// Every activity of the Can-Dos the teacher removed. Credited to the

@@ -127,6 +127,7 @@ extension InitWithRestoreExtension on Client {
       );
     }
     await NseSession.store(accessToken: accessToken, homeserver: homeserver);
+    if (PlatformInfos.isIOS) await NseSession.saveBotPicture(this);
   }
 
   Future<void> initWithRestore({void Function()? onMigration}) async {

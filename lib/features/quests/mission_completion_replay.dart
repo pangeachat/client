@@ -25,7 +25,7 @@ class MissionCompletionReplay {
   const MissionCompletionReplay._(this._uses, this._sessions);
 
   /// [uses] as `AnalyticsDataService.getUses` returns them, and [sessions]
-  /// as `Client.savedSessionXp` lists them.
+  /// as `Client.savedSessionXpOf` lists them.
   factory MissionCompletionReplay({
     required Iterable<OneConstructUse> uses,
     required List<SavedSessionXp> sessions,

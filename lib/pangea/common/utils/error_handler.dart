@@ -30,12 +30,12 @@ class ErrorHandler {
     // Every capture below no-ops without init.
     final sentryEnvironment = Environment.sentryEnvironment;
     if (sentryEnvironment != null) {
-      await SentryFlutter.init((options) {
-        options.dsn = Environment.sentryDsn;
-        options.tracesSampleRate = 0.02;
-        options.environment = sentryEnvironment;
+      await startSentry(() async {
+        await SentryFlutter.init(
+          (options) => configureSentry(options, sentryEnvironment),
+        );
+        await applyBuildTags();
       });
-      await applyBuildTags();
     }
 
     // Error handling. Both global sinks route through [logError] rather than
@@ -48,6 +48,53 @@ class ErrorHandler {
       onUncaughtError(exception, stack);
       return true;
     };
+  }
+
+  /// Completes when Sentry has started; null when it is not starting.
+  static Future<void>? _sentryStarting;
+
+  /// Runs [start], during which [logError] holds its reports. Sentry drops a
+  /// report made before it is ready, and on web that takes as long as
+  /// downloading its script. The language list loads meanwhile, so its quick
+  /// failures were never reported (#10125).
+  ///
+  /// Returns after [maxWait] even if [start] has not finished, so that the app
+  /// opens when the script's host never answers (#10129). Reports stay held
+  /// until [start] does finish.
+  @visibleForTesting
+  static Future<void> startSentry(
+    Future<void> Function() start, {
+    Duration maxWait = const Duration(seconds: 3),
+  }) {
+    final started = Completer<void>();
+    _sentryStarting = started.future;
+    Future<void> run() async {
+      try {
+        await start();
+      } finally {
+        _sentryStarting = null;
+        started.complete();
+      }
+    }
+
+    // silent-ok: Sentry itself is what is missing, so nothing can report it.
+    return run().timeout(maxWait, onTimeout: () {});
+  }
+
+  /// The options [initialize] starts Sentry with. Split out so a test can
+  /// start the real SDK on them.
+  @visibleForTesting
+  static void configureSentry(
+    SentryFlutterOptions options,
+    String environment,
+  ) {
+    options.dsn = Environment.sentryDsn;
+    options.tracesSampleRate = 0.02;
+    options.environment = environment;
+    // To list the app's packages, the SDK reads every licence before it sends
+    // the first error. If the NOTICES asset fails to load, that read never
+    // ends and the error is lost (#10116). The list carries no versions.
+    options.reportPackages = false;
   }
 
   /// Runs the app's startup, [body], so that an error no caller handled
@@ -359,7 +406,34 @@ class ErrorHandler {
     if (collapsed != null && !_reportedOnceKeys.add(collapsed.last)) return;
 
     debugPrint("error message: $e");
+    final stackTrace = s ?? StackTrace.current;
 
+    void send() => _send(
+      e,
+      stackTrace: stackTrace,
+      data: data,
+      level: level,
+      collapsed: collapsed,
+      tags: tags,
+    );
+    // Not awaited: the app may be in use while Sentry is still starting, and
+    // a caller that awaits its report must not be held up with it.
+    final starting = _sentryStarting;
+    if (starting == null) {
+      send();
+    } else {
+      unawaited(starting.then((_) => send()));
+    }
+  }
+
+  static void _send(
+    Object e, {
+    required StackTrace stackTrace,
+    required Map<String, dynamic> data,
+    required SentryLevel? level,
+    required List<String>? collapsed,
+    required Map<String, String>? tags,
+  }) {
     // A self-describing error carries data that no call site has to pass,
     // such as an undecodable response's status and lengths.
     final reported = e is SelfDescribingError
@@ -370,7 +444,7 @@ class ErrorHandler {
 
     Sentry.captureException(
       e,
-      stackTrace: s ?? StackTrace.current,
+      stackTrace: stackTrace,
       withScope: (scope) {
         scope.level =
             level ??

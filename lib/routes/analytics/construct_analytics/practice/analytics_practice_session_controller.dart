@@ -94,6 +94,7 @@ class PracticeSessionController {
   Future<bool> startSession(
     ConstructTypeEnum type, {
     String? missionId,
+    String? activityRoomId,
     Set<LearningSkillsEnum> skills = PracticeSkillsStore.vocabSkills,
     Set<PracticeExerciseTypeEnum> grammarTypes =
         PracticeSkillsStore.grammarTypes,
@@ -114,6 +115,7 @@ class PracticeSessionController {
         l1,
         l2,
         missionId: missionId,
+        activityRoomId: activityRoomId,
         skills: skills,
         grammarTypes: grammarTypes,
       );

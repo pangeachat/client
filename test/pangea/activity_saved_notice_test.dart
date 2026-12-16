@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -19,8 +20,13 @@ import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_response_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
+import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
+import 'package:fluffychat/features/languages/language_model.dart';
+import 'package:fluffychat/features/languages/p_language_store.dart';
+import 'package:fluffychat/features/navigation/panel_token.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
+import 'package:fluffychat/features/navigation/token_params/analytics_practice_token.dart';
 import 'package:fluffychat/features/navigation/token_params/analytics_token.dart';
 import 'package:fluffychat/features/navigation/token_params/objective_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
@@ -35,6 +41,7 @@ import 'package:fluffychat/routes/chat/chat.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
+import 'package:fluffychat/routes/settings/settings_learning/language_mismatch_popup.dart';
 import 'package:fluffychat/widgets/analytics_summary/progress_indicators_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'courses/course_missions_fixtures.dart';
@@ -131,8 +138,21 @@ void main() {
         );
     await GetStorage.init('env_override');
     // The gate's unlock button reads its click volume from app settings.
-    SharedPreferences.setMockInitialValues({});
+    // The language store reads Spanish from its cache instead of the network.
+    SharedPreferences.setMockInitialValues({
+      PrefKey.lastFetched: DateTime.now().toIso8601String(),
+      PrefKey.languagesKey: jsonEncode({
+        PrefKey.languagesKey: [
+          {
+            'language_code': 'es',
+            'language_name': 'Spanish',
+            'l2_support': 'full',
+          },
+        ],
+      }),
+    });
     await AppSettings.init(loadWebConfigFile: false);
+    await PLanguageStore.initialize();
   });
 
   setUp(() async => client = await getTestClient());
@@ -184,27 +204,29 @@ void main() {
     return room;
   }
 
+  /// A Spanish activity's plan.
+  final plan = ActivityPlanModel(
+    req: ActivityPlanRequest(
+      topic: '',
+      mode: '',
+      objective: '',
+      media: MediaEnum.nan,
+      cefrLevel: LanguageLevelTypeEnum.a1,
+      languageOfInstructions: 'en',
+      targetLanguage: 'es',
+      numberOfParticipants: 1,
+    ),
+    title: activityId,
+    learningObjective: '',
+    instructions: '',
+    vocab: const [],
+    activityId: activityId,
+    roles: const {},
+  );
+
   /// A joined course whose Mission lo-1 lists [activityId]. No language is
   /// recorded on it, so it counts in the learner's current one.
   void joinCourseListingActivity() {
-    final plan = ActivityPlanModel(
-      req: ActivityPlanRequest(
-        topic: '',
-        mode: '',
-        objective: '',
-        media: MediaEnum.nan,
-        cefrLevel: LanguageLevelTypeEnum.a1,
-        languageOfInstructions: 'en',
-        targetLanguage: 'es',
-        numberOfParticipants: 1,
-      ),
-      title: activityId,
-      learningObjective: '',
-      instructions: '',
-      vocab: const [],
-      activityId: activityId,
-      roles: const {},
-    );
     final mission = LearningObjective(id: 'lo-1', objective: 'Order a coffee');
     QuestRepo.debugBuildOutline = (id, {courseRoomId}) async => Result.value(
       QuestOutline(
@@ -244,8 +266,14 @@ void main() {
     Room room, {
     required bool subscribed,
     String location = '/',
+    LanguageModel? userL1,
+    LanguageModel? userL2,
   }) async {
-    MatrixState.pangeaController = FakePangeaController(subscribed: subscribed);
+    MatrixState.pangeaController = FakePangeaController(
+      subscribed: subscribed,
+      userL1: userL1,
+      userL2: userL2,
+    );
     router = GoRouter(
       initialLocation: location,
       routes: [
@@ -375,5 +403,94 @@ void main() {
       right.whereType<AnalyticsTokenParam>().single.subpage,
       ProgressIndicatorEnum.activities,
     );
+  });
+
+  // #10060: practise the session's words from its end card
+  // (practice-exercises.instructions.md, "Session practice").
+  group('the practice button', () {
+    final spanish = LanguageModel(langCode: 'es', displayName: 'Spanish');
+    final french = LanguageModel(langCode: 'fr', displayName: 'French');
+    final button = find.widgetWithText(FilledButton, 'Practice vocabulary');
+
+    AnalyticsPracticeTokenParam? openPractice() => parseOpenPanels(
+      router.routerDelegate.currentConfiguration.uri,
+    ).right.whereType<AnalyticsPracticePanelToken>().firstOrNull?.param;
+
+    testWidgets('joins a subscriber\'s card under the saved line once the '
+        'session is saved', (tester) async {
+      final room = finishedSession(saved: false);
+      await pumpEndCard(tester, room, subscribed: true, userL2: spanish);
+      expect(button, findsNothing);
+
+      room.setState(roleState(room, saved: true));
+      await tester.pump();
+
+      expect(
+        tester.getRect(button).top,
+        greaterThanOrEqualTo(tester.getRect(find.text(savedLine)).bottom),
+      );
+    });
+
+    testWidgets('is not on an unsubscribed learner\'s card', (tester) async {
+      await pumpEndCard(
+        tester,
+        finishedSession(saved: true),
+        subscribed: false,
+        userL2: spanish,
+      );
+      expect(button, findsNothing);
+    });
+
+    testWidgets('opens practice of this session, the chat still open', (
+      tester,
+    ) async {
+      final room = finishedSession(saved: true);
+      await pumpEndCard(
+        tester,
+        room,
+        subscribed: true,
+        userL2: spanish,
+        location: WorkspaceNav.openRoomById(Uri.parse('/'), room.id),
+      );
+      await tester.tap(button);
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(openPractice()?.constructType, ConstructTypeEnum.vocab);
+      expect(openPractice()?.activityRoomId, room.id);
+      expect(
+        activeRoomIdFromPanels(router.routerDelegate.currentConfiguration.uri),
+        room.id,
+      );
+    });
+
+    testWidgets('offers the switch first in a session in another language', (
+      tester,
+    ) async {
+      final room = finishedSession(saved: true);
+      putState(room, PangeaEventTypes.activityPlan, plan.toJson());
+      await pumpEndCard(tester, room, subscribed: true, userL2: french);
+      await tester.tap(button);
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(openPractice(), isNull);
+      expect(find.byType(LanguageMismatchPopup), findsOneWidget);
+      MatrixState.pAnyState.closeAllOverlays();
+      await tester.pump();
+    });
+
+    testWidgets('is not on a session in the learner\'s base language, which '
+        'they can\'t switch to', (tester) async {
+      final room = finishedSession(saved: true);
+      putState(room, PangeaEventTypes.activityPlan, plan.toJson());
+      await pumpEndCard(
+        tester,
+        room,
+        subscribed: true,
+        userL1: spanish,
+        userL2: french,
+      );
+      expect(find.text(savedLine), findsOneWidget);
+      expect(button, findsNothing);
+    });
   });
 }

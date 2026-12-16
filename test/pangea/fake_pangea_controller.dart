@@ -44,22 +44,26 @@ class FakePangeaController implements PangeaController {
   /// field existed (#8792). [client] is what `matrixState.client` answers, for
   /// a widget that reads the signed-in client through here — the course plan
   /// does, via `TutorialSeenBackfill`. [userL2] is the learner's target
-  /// language; none by default.
+  /// language and [userL1] their base language as a model; none by default.
+  /// [analytics] replaces the analytics of a learner who has used no words.
   FakePangeaController({
     String? userL1Code = 'en',
+    LanguageModel? userL1,
     LanguageModel? userL2,
     String? accessToken,
     Map<String, AnalyticsProfileModel> analyticsProfiles = const {},
     bool subscribed = true,
     Client? client,
+    AnalyticsDataService? analytics,
   }) : userController = _FakeUserController(
          userL1Code,
+         userL1,
          userL2,
          accessToken,
          analyticsProfiles,
        ),
        subscriptionController = _FakeSubscriptionController(subscribed),
-       matrixState = _FakeMatrixState(client);
+       matrixState = _FakeMatrixState(client, analytics);
 
   /// The one slice of [MatrixState] a widget test reaches through this
   /// controller: `MissionXpCache.ensureWired` subscribes to
@@ -76,7 +80,8 @@ class FakePangeaController implements PangeaController {
 }
 
 class _FakeMatrixState implements MatrixState {
-  _FakeMatrixState(this._client);
+  _FakeMatrixState(this._client, AnalyticsDataService? analytics)
+    : analyticsDataService = analytics ?? _FakeAnalyticsDataService();
 
   final Client? _client;
 
@@ -86,7 +91,7 @@ class _FakeMatrixState implements MatrixState {
   Client get client => _client ?? noSuchMethod(Invocation.getter(#client));
 
   @override
-  final AnalyticsDataService analyticsDataService = _FakeAnalyticsDataService();
+  final AnalyticsDataService analyticsDataService;
 
   @override
   AnalyticsDataService? get analyticsServiceIfExists => analyticsDataService;
@@ -156,18 +161,23 @@ class _FakeSubscriptionController implements SubscriptionController {
 class _FakeUserController implements UserController {
   _FakeUserController(
     this._userL1Code,
+    this._userL1,
     this._userL2,
     this._accessToken,
     this._analyticsProfiles,
   );
 
   final String? _userL1Code;
+  final LanguageModel? _userL1;
   final LanguageModel? _userL2;
   final String? _accessToken;
   final Map<String, AnalyticsProfileModel> _analyticsProfiles;
 
   @override
   String? get userL1Code => _userL1Code;
+
+  @override
+  LanguageModel? get userL1 => _userL1;
 
   @override
   LanguageModel? get userL2 => _userL2;

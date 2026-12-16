@@ -2,8 +2,13 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
+import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
+import 'package:fluffychat/features/analytics/construct_use_model.dart';
+import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/connection_status/connection_status_controller.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
@@ -28,7 +33,19 @@ class InsufficientDataException implements Exception {
   /// device. See practice-exercises.instructions.md, "Offline practice".
   final bool offline;
 
-  const InsufficientDataException({this.offline = false});
+  /// The session practises a finished activity session, which no new message
+  /// can add words to.
+  final bool ofActivitySession;
+
+  /// Words of that activity session were left out because the learner practised
+  /// them in the last 24 hours.
+  final bool pausedToday;
+
+  const InsufficientDataException({
+    this.offline = false,
+    this.ofActivitySession = false,
+    this.pausedToday = false,
+  });
 }
 
 class AnalyticsPracticeSessionRepo {
@@ -36,8 +53,11 @@ class AnalyticsPracticeSessionRepo {
   /// to that Mission's target vocabulary (#9438): the learner's own
   /// constructs for those words first, then a meaning exercise built straight
   /// from the plan for each word they have never used, so a Mission's words
-  /// can be practised before they have come up in a conversation. Grammar
-  /// practice has no vocabulary to scope by and ignores the Mission.
+  /// can be practised before they have come up in a conversation. With
+  /// [activityRoomId], it is scoped to that finished activity session (#10060):
+  /// the words the learner used or looked up there first, then the activity's
+  /// other target words the same way, and nothing from elsewhere. Grammar
+  /// practice has no vocabulary to scope by and ignores both.
   ///
   /// A vocab session's words are picked here once, whatever [skills] the
   /// learner has on at the start page; [skills] only decides which exercise
@@ -50,6 +70,7 @@ class AnalyticsPracticeSessionRepo {
     LanguageModel userL1,
     LanguageModel userL2, {
     String? missionId,
+    String? activityRoomId,
     Set<LearningSkillsEnum> skills = PracticeSkillsStore.vocabSkills,
     Set<PracticeExerciseTypeEnum> grammarTypes =
         PracticeSkillsStore.grammarTypes,
@@ -68,7 +89,22 @@ class AnalyticsPracticeSessionRepo {
         .getAggregatedConstructs(ConstructTypeEnum.vocab, userL2.langCodeShort)
         .then((map) => map.values.toList());
 
+    // Decided once, at the start: the session keeps this mode if the
+    // connection comes or goes while it runs.
+    final offline = ConnectionStatusController.instance.cannotReachPangea;
+
     QuestObjectiveGroup? scope;
+    ActivityPlanModel? activity;
+    var targetWords = const <Vocab>[];
+    var pausedToday = false;
+    // The plan's words not to offer as never used: those the learner removed
+    // from their vocabulary, and for an activity session, those paused.
+    final withheld = {
+      if (missionId != null || activityRoomId != null)
+        for (final id in analytics.blockedConstructs)
+          if (id.type == ConstructTypeEnum.vocab)
+            QuestObjectiveGroup.lemmaKey(id.lemma),
+    };
     if (missionId != null && type == ConstructTypeEnum.vocab) {
       scope = await MatrixState.pangeaController.matrixState.client
           .joinedMissionGroup(missionId);
@@ -83,11 +119,31 @@ class AnalyticsPracticeSessionRepo {
             )
             .toList();
       }
+    } else if (activityRoomId != null && type == ConstructTypeEnum.vocab) {
+      activity = await _activityPractised(activityRoomId, offline: offline);
+      // Another language's words are not the learner's to practise now.
+      if (activity != null &&
+          activity.req.targetLanguage.split('-').first ==
+              userL2.langCodeShort) {
+        targetWords = activity.vocab;
+      }
+      final paused = {
+        for (final construct in vocabConstructs)
+          if (construct.shouldSkipForRecentPractice(
+            PracticeExerciseTypeEnum.lemmaMeaning,
+          ))
+            QuestObjectiveGroup.lemmaKey(construct.lemma),
+      };
+      withheld.addAll(paused);
+      vocabConstructs = vocabConstructs
+          .where((c) => usedInSession(c, activityRoomId))
+          .toList();
+      pausedToday = [
+        for (final construct in vocabConstructs) construct.lemma,
+        for (final word in targetWords) word.lemma,
+      ].any((lemma) => paused.contains(QuestObjectiveGroup.lemmaKey(lemma)));
     }
 
-    // Decided once, at the start: the session keeps this mode if the
-    // connection comes or goes while it runs.
-    final offline = ConnectionStatusController.instance.cannotReachPangea;
     final userL1Code =
         MatrixState.pangeaController.userController.userL1!.langCode;
     final userL2Code =
@@ -138,17 +194,33 @@ class AnalyticsPracticeSessionRepo {
             },
           ),
         );
-        if (scope != null) _addMissionWords(words, scope);
+        if (scope != null) addPlanWords(words, scope.vocab, except: withheld);
+        addPlanWords(words, targetWords, except: withheld);
       }
 
-      if (words.isEmpty) throw InsufficientDataException(offline: offline);
+      if (words.isEmpty) {
+        throw InsufficientDataException(
+          offline: offline,
+          ofActivitySession: activityRoomId != null,
+          pausedToday: pausedToday,
+        );
+      }
 
       // Shuffled once, so the ten the session plans to show are a random ten
       // of those picked rather than always the top-ranked, which seldom
       // include the words a learner has given an emoji to. The order is then
       // fixed for the session: the chips re-deal the words' exercises, but
       // never reorder or replace them.
-      words.shuffle();
+      if (activityRoomId == null) {
+        words.shuffle();
+      } else {
+        // The words used in the session come before the activity's others, so
+        // only those it plans to show change places.
+        final planned =
+            words.take(AnalyticsPracticeConstants.practiceGroupSize).toList()
+              ..shuffle();
+        words.setRange(0, planned.length, planned);
+      }
       // startedAt is deliberately left unset here — selection is not the
       // start of practice. The clock is stamped when the first exercise
       // paints.
@@ -158,7 +230,8 @@ class AnalyticsPracticeSessionRepo {
         userL1: userL1Code,
         userL2: userL2Code,
         missionId: scope?.objective.id,
-        missionLabel: scope?.objective.objective,
+        activityRoomId: activityRoomId,
+        scopeLabel: scope?.objective.objective ?? activity?.title,
         offline: offline,
       );
     }
@@ -213,20 +286,56 @@ class AnalyticsPracticeSessionRepo {
     return words;
   }
 
-  /// The Mission's words the learner has never used — no construct, so no
-  /// example message — as meaning-only words from the plan's own lemma and
-  /// part of speech, after the learner's own. Phrases are skipped: the
-  /// meaning generator's distractors are per lemma, not per set phrase.
-  static void _addMissionWords(
+  /// The plan of the activity played in [roomId], for its target words and its
+  /// title. Null once the learner has left the room, or when it can't be read
+  /// (the repo reports that); the words used in the session are still practised.
+  static Future<ActivityPlanModel?> _activityPractised(
+    String roomId, {
+    required bool offline,
+  }) async {
+    final room = MatrixState.pangeaController.matrixState.client.getRoomById(
+      roomId,
+    );
+    final loaded = room?.activityPlan;
+    final activityId = room?.activityId;
+    if (loaded != null || activityId == null || offline) return loaded;
+    return ActivityPlanRepo.instance.getPlan(
+      activityId,
+      version: room!.pinnedActivityVersionId,
+    );
+  }
+
+  /// Whether the learner used or looked up [construct] in the session in
+  /// [roomId]. Only hearing it there does not count, nor does anything a
+  /// practice session recorded: its examples can come from other chats, and
+  /// their words carry this room too.
+  @visibleForTesting
+  static bool usedInSession(ConstructUses construct, String roomId) =>
+      construct.uses.any(
+        (use) =>
+            use.metadata.roomId == roomId &&
+            use.metadata.sessionId == null &&
+            use.useType != ConstructUseTypeEnum.hrd,
+      );
+
+  /// The words of [vocab], a plan's target vocabulary, that [words] lacks,
+  /// added after the learner's own as meaning-only words from the plan's own
+  /// lemma and part of speech: they may have no example message. Phrases are
+  /// skipped: the meaning generator's distractors are per lemma, not per set
+  /// phrase. [except] are lemma keys to leave out.
+  @visibleForTesting
+  static void addPlanWords(
     List<PracticeWord> words,
-    QuestObjectiveGroup scope,
-  ) {
+    List<Vocab> vocab, {
+    Set<String> except = const {},
+  }) {
     final covered = {
+      ...except,
       for (final word in words)
         QuestObjectiveGroup.lemmaKey(word.token.lemma.text),
     };
     final planWords = [
-      for (final word in scope.vocab)
+      for (final word in vocab)
         if (word.pos != 'phrase') word,
     ];
     for (final word in planWords) {
@@ -237,7 +346,7 @@ class AnalyticsPracticeSessionRepo {
         PracticeWord(
           token: word.asToken(),
           skills: {LearningSkillsEnum.reading},
-          // The Mission's other words as wrong answers, so a learner with
+          // The plan's other words as wrong answers, so a learner with
           // little vocabulary of their own still gets a real multiple choice.
           distractorCandidates: [
             for (final other in planWords)

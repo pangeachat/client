@@ -356,9 +356,9 @@ enum ConstructUseTypeEnum {
 
       case ConstructUseTypeEnum.corIGC:
       case ConstructUseTypeEnum.corL:
-      case ConstructUseTypeEnum.click:
         return 2;
 
+      case ConstructUseTypeEnum.click:
       case ConstructUseTypeEnum.corIt:
       case ConstructUseTypeEnum.corMM:
       case ConstructUseTypeEnum.bonus:
@@ -397,15 +397,24 @@ enum ConstructUseTypeEnum {
       case ConstructUseTypeEnum.incLA:
       case ConstructUseTypeEnum.incGC:
       case ConstructUseTypeEnum.incGE:
-        return -1;
-
       case ConstructUseTypeEnum.incPA:
       case ConstructUseTypeEnum.incWL:
       case ConstructUseTypeEnum.incHWL:
       case ConstructUseTypeEnum.incL:
-        return -2;
+        return -1;
     }
   }
+
+  /// XP of a stored use that carries none. Only apps from before April 2025
+  /// wrote such uses, and these four wrong answers cost 2 then and until
+  /// #10060. Reading them at [pointValue] would change XP already earned.
+  int get unrecordedXP => switch (this) {
+    ConstructUseTypeEnum.incPA ||
+    ConstructUseTypeEnum.incWL ||
+    ConstructUseTypeEnum.incHWL ||
+    ConstructUseTypeEnum.incL => -2,
+    _ => pointValue,
+  };
 
   bool get sentByUser {
     switch (this) {
@@ -619,6 +628,11 @@ enum ConstructUseTypeEnum {
         return false;
     }
   }
+
+  /// Whether the learner left a word as written after writing assistance
+  /// flagged it, so its message shows the word uncorrected.
+  bool get isIgnoredChatUse =>
+      this == ConstructUseTypeEnum.ignIGC || this == ConstructUseTypeEnum.ignIt;
 
   /// Whether this is an incorrect answer in any practice exercise.
   bool get isIncorrectPractice {

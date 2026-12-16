@@ -84,6 +84,8 @@ class ActivitySummaryAnalyticsModel {
   void addConstructs(String userId, List<OneConstructUse> uses) {
     final user = constructs[userId] ??= UserConstructAnalytics(userId);
     for (final use in uses) {
+      // The card counts words used, and a flagged word is a mistake.
+      if (use.useType.isIgnoredChatUse) continue;
       user.addUsage(use);
     }
 

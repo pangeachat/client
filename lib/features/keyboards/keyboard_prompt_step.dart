@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:fluffychat/features/keyboards/keyboard_language_repo.dart';
 
 /// Which rung of the keyboard-setup ladder to show above the composer. See
-/// target-language-keyboard.instructions.md, "The prompt ladder": getting
+/// target-language-keyboard.instructions.md, "The keyboard prompts": getting
 /// equipped is two steps on iOS, one on Android, and each step is shown only
 /// to a learner who hasn't already completed it.
 enum KeyboardPromptStep {

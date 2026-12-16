@@ -17,6 +17,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/extensions/localized_display_name_extension.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_participant_indicator.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/activity_practice_button.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_saved_notice.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_summary_goals.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_summary_unsubscribed_card.dart';
@@ -166,6 +167,7 @@ class _SummaryBlock extends StatelessWidget {
                   activityController: activityController,
                 ),
                 ActivitySavedNotice(room: room),
+                ActivityPracticeButton(room: room),
               ],
             ),
           ),

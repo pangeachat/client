@@ -1,17 +1,28 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_media_block.dart';
+import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
+import 'package:fluffychat/features/activity_sessions/play_with_bot_intent.dart';
+import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_button_widget.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_page.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/activity_video_close_button.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/not_started_session_controller.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/select_role_session_controller.dart';
 import 'package:fluffychat/routes/chat/discussions/discussion_join_cta.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/widgets/url_image_widget.dart';
+import '../activity_session_fixtures.dart';
 import '../activity_session_launch_wait_test.dart' show seedActivityPlanState;
 import '../launch_activity_session_harness.dart';
 import 'start_page_harness.dart';
@@ -93,6 +104,48 @@ void main() {
     await tester.pump(const Duration(seconds: 31));
   }
 
+  const courseId = '!course:fakeServer.notExisting';
+
+  /// A course the learner is in with a classmate, whose sessions are
+  /// [sessionIds]. The test removes it once it is done with it.
+  Room addCourse({List<String> sessionIds = const []}) {
+    final room = Room(
+      id: courseId,
+      client: h.client,
+      membership: Membership.join,
+    );
+    h.client.rooms.add(room);
+    final states = <(String, String, Map<String, Object?>)>[
+      // A course is a space.
+      (EventTypes.RoomCreate, '', {'type': RoomCreationTypes.mSpace}),
+      (PangeaEventTypes.coursePlan, '', {'uuid': 'plan-course'}),
+      for (final id in [h.client.userID!, ana])
+        (EventTypes.RoomMember, id, {'membership': 'join'}),
+      for (final id in sessionIds)
+        (
+          EventTypes.SpaceChild,
+          id,
+          {
+            'via': ['fakeServer.notExisting'],
+          },
+        ),
+    ];
+    for (final (i, (type, stateKey, content)) in states.indexed) {
+      room.setState(
+        Event(
+          type: type,
+          content: content,
+          stateKey: stateKey,
+          senderId: '@teacher:fakeServer.notExisting',
+          eventId: '\$course$i',
+          originServerTs: DateTime.now(),
+          room: room,
+        ),
+      );
+    }
+    return room;
+  }
+
   testWidgets('the open-session list shows each session\'s level', (
     tester,
   ) async {
@@ -164,15 +217,13 @@ void main() {
   // A Protected course that refuses sessions with other people says so
   // before the learner is asked how to play, once, and nothing starts.
   group('a course that refuses sessions with other people', () {
-    const course = '!course:fakeServer.notExisting';
-
     void refuse(bool refused) => ProtectedCourseStatusStore.instance.debugSet(
       h.client.userID!,
       ProtectedCourseStatus.fromJson({
         'courses': [
           if (refused)
             {
-              'room_id': course,
+              'room_id': courseId,
               'admin': false,
               'management': {
                 'in_course': {
@@ -193,40 +244,12 @@ void main() {
     /// refuse sessions with other people, with an open session so "Start my
     /// own" is offered. Returns the course room, to remove afterwards.
     Future<Room> openInRefusingCourse(WidgetTester tester) async {
-      final room = Room(
-        id: course,
-        client: h.client,
-        membership: Membership.join,
-      );
-      h.client.rooms.add(room);
-      // A course is a space.
-      room.setState(
-        Event(
-          type: EventTypes.RoomCreate,
-          content: {'type': RoomCreationTypes.mSpace},
-          stateKey: '',
-          senderId: '@teacher:fakeServer.notExisting',
-          eventId: r'$create',
-          originServerTs: DateTime.now(),
-          room: room,
-        ),
-      );
-      room.setState(
-        Event(
-          type: PangeaEventTypes.coursePlan,
-          content: {'uuid': 'plan-course'},
-          stateKey: '',
-          senderId: '@teacher:fakeServer.notExisting',
-          eventId: r'$plan',
-          originServerTs: DateTime.now(),
-          room: room,
-        ),
-      );
+      final room = addCourse();
       refuse(true);
       h.seedOpenSessions(twoSeatId, {
         easyRoom: StartPageHarness.openSession(twoSeatId, PlayLevel.easy),
       });
-      await h.openStartPage(tester, twoSeatId, parentId: course);
+      await h.openStartPage(tester, twoSeatId, parentId: courseId);
       return room;
     }
 
@@ -377,6 +400,54 @@ void main() {
       await leave(tester);
     });
 
+    testWidgets('with three seats on a phone, the level choice takes exactly '
+        'the Start button\'s place', (tester) async {
+      await h.openStartPage(tester, threeSeatId);
+      final start = h.l10n(tester).start;
+      await tester.ensureVisible(find.text(start));
+      await h.settle(tester);
+      final button = tester.getRect(find.byType(ActivitySessionCTAButton));
+
+      await tapAction(tester, start);
+
+      expect(tester.getRect(find.byType(PlayLevelChoices)), button);
+      await leave(tester);
+    });
+
+    // One button is too short for a level's two lines at the wide tiles'
+    // padding, and on a phone once the text is enlarged: the second line was
+    // squeezed out (#10120).
+    for (final (screen, wide, textScale) in [
+      ('a wide screen', true, 1.0),
+      ('a phone with larger text', false, 1.3),
+      ('a phone with very large text', false, 2.2),
+    ]) {
+      testWidgets('with three seats on $screen, each level shows its line in '
+          'full', (tester) async {
+        tester.platformDispatcher.textScaleFactorTestValue = textScale;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await h.openStartPage(tester, threeSeatId, wide: wide);
+        final l10n = h.l10n(tester);
+        await tapAction(tester, l10n.start);
+
+        // Three seats offer no call (Hard).
+        for (final level in [PlayLevel.easy, PlayLevel.medium]) {
+          final line = tester.renderObject<RenderParagraph>(
+            find.descendant(
+              of: option(level, tester),
+              matching: find.text(level.tileLine(l10n)),
+            ),
+          );
+          expect(
+            line.size.height,
+            line.getMaxIntrinsicHeight(line.size.width),
+            reason: level.title(l10n),
+          );
+        }
+        await leave(tester);
+      });
+    }
+
     for (final entry in {
       'Play with Pangea Bot': (StartPageHarness h, WidgetTester t) =>
           h.l10n(t).playWithBot,
@@ -402,6 +473,312 @@ void main() {
         await leave(tester);
       });
     }
+  });
+
+  // The play choice used to come back, live, while the app looked for a
+  // session to join: it flashed up after every pick, and a second tap landed
+  // on it (#10120).
+  group('after the pick, the level tiles stay until the next screen', () {
+    final easy = find.widgetWithText(ElevatedButton, 'Easy');
+
+    /// Runs frames, with the real work between them, until the role screen
+    /// opens. The level tiles are up in each, so nothing else shows on the way.
+    Future<void> watchUntilRoleScreen(WidgetTester tester) async {
+      var frames = 0;
+      var emptied = false;
+      tester.binding.addPersistentFrameCallback((_) {
+        final page = find.byType(ActivitySessionStartPage).evaluate();
+        if (page.isEmpty) return;
+        final state = (page.single as StatefulElement).state;
+        emptied |= (state as ActivitySessionStartState).loading;
+      });
+      while (find.byType(SelectRoleSession).evaluate().isEmpty) {
+        expect(
+          find.byType(PlayLevelChoices),
+          findsOneWidget,
+          reason: 'frame $frames after the pick',
+        );
+        expect(++frames, lessThan(300), reason: 'the role screen never opened');
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 1)),
+        );
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      expect(emptied, isFalse, reason: 'the page emptied on the way');
+    }
+
+    /// Time on the real clock, where the plan reads run, and a frame after.
+    Future<void> letReadsEnd(WidgetTester tester) async {
+      for (var i = 0; i < 30; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+    }
+
+    /// Each way to start: its button, its activity, and whether a session at
+    /// the picked level is waiting.
+    final starts = [
+      ('Play with Pangea Bot', twoSeatId, false),
+      ('Play with others', twoSeatId, false),
+      ('Play with others', twoSeatId, true),
+      ('Start my own', twoSeatId, true),
+      ('Start', threeSeatId, false),
+      ('Join open session', threeSeatId, true),
+    ];
+    for (final (label, activityId, waiting) in starts) {
+      for (final wide in [false, true]) {
+        testWidgets('$label in the $activityId, '
+            '${waiting ? 'a' : 'no'} session waiting, on a '
+            '${wide ? 'wide screen' : 'phone'}', (tester) async {
+          if (waiting) {
+            h.seedOpenSessions(activityId, {
+              easyRoom: StartPageHarness.openSession(
+                activityId,
+                PlayLevel.easy,
+              ),
+            });
+          }
+          await h.openStartPage(tester, activityId, wide: wide);
+          final page = tester.state(find.byType(ActivitySessionStartPage));
+          await tapAction(tester, label);
+
+          await tester.ensureVisible(easy);
+          await tester.tap(easy);
+          await watchUntilRoleScreen(tester);
+          // The session's plan is read again, and here that read fails.
+          await letReadsEnd(tester);
+          expect(find.text('Choose a role to participate!'), findsOneWidget);
+          // The same page: the panel isn't rebuilt around it, which blanks it.
+          expect(
+            tester.state(find.byType(ActivitySessionStartPage)),
+            same(page),
+          );
+          await leave(tester);
+        });
+      }
+    }
+
+    testWidgets('a session on another version of the activity waits for that '
+        'version', (tester) async {
+      h.api.sessionVersion = 'v2';
+      h.seedOpenSessions(threeSeatId, {
+        easyRoom: StartPageHarness.openSession(threeSeatId, PlayLevel.easy),
+      });
+      await h.openStartPage(tester, threeSeatId);
+      final page = tester.state<ActivitySessionStartState>(
+        find.byType(ActivitySessionStartPage),
+      );
+      await tapAction(tester, 'Join open session');
+      await tester.tap(easy);
+      for (var i = 0; i < 300 && page.widget.roomId == null; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 1)),
+        );
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      expect(page.widget.roomId, easyRoom);
+      expect(page.loading, isTrue);
+
+      // Back to the activity before that read ends: its failure isn't the
+      // activity's.
+      h.router!.go(WorkspaceNav.openActivity(Uri.parse('/'), threeSeatId));
+      await tester.pump();
+      await letReadsEnd(tester);
+      expect(page.mounted, isTrue);
+      expect(page.error, isNull);
+      expect(page.loading, isFalse);
+      await leave(tester);
+    });
+
+    testWidgets('leaving with the level question open throws nothing', (
+      tester,
+    ) async {
+      await h.openStartPage(tester, twoSeatId);
+      await tapAction(tester, 'Play with others');
+      expect(find.byType(PlayLevelChoices), findsOneWidget);
+
+      h.router!.go(
+        WorkspaceNav.openActivity(Uri.parse('/'), twoSeatId, launch: true),
+      );
+      await tester.pump();
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      expect(find.byType(SelectRoleSession), findsOneWidget);
+      final page = tester.state<ActivitySessionStartState>(
+        find.byType(ActivitySessionStartPage),
+      );
+      expect(page.stepBack.value, isNull);
+      await leave(tester);
+    });
+
+    testWidgets('a second tap neither starts again nor lands on another '
+        'choice', (tester) async {
+      await h.openStartPage(tester, twoSeatId);
+      await tapAction(tester, h.l10n(tester).playWithOthers);
+      await tester.ensureVisible(easy);
+      // Play with Pangea Bot sits under Easy.
+      final at = tester.getCenter(easy);
+
+      await tester.tapAt(at);
+      await tester.pump(const Duration(milliseconds: 16));
+      await tester.tapAt(at);
+      await watchUntilRoleScreen(tester);
+
+      expect(h.launching, isTrue);
+      expect(PlayWithBotIntent.isPending(twoSeatId), isFalse);
+      await leave(tester);
+    });
+
+    testWidgets('the level tapped first is marked, and none takes another '
+        'tap', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await h.openStartPage(tester, twoSeatId);
+      await tapAction(tester, h.l10n(tester).playWithOthers);
+      await tester.ensureVisible(easy);
+
+      // Both land before the next frame.
+      await tester.tap(easy);
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Hard'));
+      await tester.pump(const Duration(milliseconds: 16));
+
+      for (final name in ['Easy', 'Medium', 'Hard']) {
+        expect(
+          tester.getSemantics(find.text(name)),
+          isSemantics(isSelected: name == 'Easy', isEnabled: false),
+          reason: name,
+        );
+      }
+      semantics.dispose();
+      await leave(tester);
+    });
+
+    testWidgets('Start my own waits for the start under way', (tester) async {
+      h.seedOpenSessions(twoSeatId, {
+        easyRoom: StartPageHarness.openSession(twoSeatId, PlayLevel.easy),
+      });
+      await h.openStartPage(tester, twoSeatId);
+      final page = tester.state<NotStartedSessionController>(
+        find.byType(NotStartedSession),
+      );
+      await tapAction(tester, h.l10n(tester).playWithOthers);
+      await tester.ensureVisible(easy);
+      await tester.tap(easy);
+      await tester.pump(const Duration(milliseconds: 16));
+
+      unawaited(page.startOwnSession());
+      await watchUntilRoleScreen(tester);
+
+      expect(h.launching, isFalse, reason: 'it joined the waiting session');
+      expect(h.api.joinedRoomIds, [easyRoom]);
+      await leave(tester);
+    });
+
+    testWidgets('a failed start says so and brings the play choice back, '
+        'ready to use', (tester) async {
+      // A course's sessions are read again at the tap; this read fails.
+      final course = addCourse();
+      await h.openStartPage(tester, twoSeatId, parentId: courseId);
+      final l10n = h.l10n(tester);
+      final others = find.text(l10n.playWithOthers);
+      await until(tester, () => others.evaluate().isNotEmpty);
+      await tapAction(tester, l10n.playWithOthers);
+      await tester.ensureVisible(easy);
+      await tester.tap(easy);
+      await until(tester, () => find.text(l10n.close).evaluate().isNotEmpty);
+      expect(find.byType(PlayLevelChoices), findsOneWidget);
+
+      await tester.tap(find.text(l10n.close));
+      await h.settle(tester);
+      expect(find.byType(PlayLevelChoices), findsNothing);
+      await tester.ensureVisible(others);
+      expect(others.hitTestable(), findsOneWidget);
+
+      await tapAction(tester, l10n.playWithOthers);
+      expect(find.byType(PlayLevelChoices), findsOneWidget);
+      h.client.rooms.remove(course);
+      await leave(tester);
+    });
+
+    testWidgets('Continue does not show for the session being joined', (
+      tester,
+    ) async {
+      final course = addCourse(sessionIds: [easyRoom]);
+      h.api.sessionPreviews = {
+        easyRoom: StartPageHarness.openSessionJson(twoSeatId, PlayLevel.easy),
+      };
+      await h.openStartPage(tester, twoSeatId, parentId: courseId);
+      final l10n = h.l10n(tester);
+      final others = find.text(l10n.playWithOthers);
+      await until(tester, () => others.evaluate().isNotEmpty);
+      await tapAction(tester, l10n.playWithOthers);
+      await tester.ensureVisible(easy);
+      await tester.tap(easy);
+      await until(tester, () => h.api.joinedRoomIds.isNotEmpty);
+
+      // The learner's seat arrives while the start is still under way, and
+      // the page is drawn again.
+      h.api.hold = Completer<void>();
+      h.client.rooms
+        ..removeWhere((room) => room.id == easyRoom)
+        ..add(
+          activitySessionRoom(
+            h.client,
+            roomId: easyRoom,
+            activityId: twoSeatId,
+            roles: {
+              'Customer': ActivityRoleModel(
+                id: 'Customer',
+                userId: h.client.userID!,
+                role: 'Customer',
+              ),
+            },
+          ),
+        );
+      final page = tester.state<NotStartedSessionController>(
+        find.byType(NotStartedSession),
+      );
+      expect(page.joinedActivityRoomId, easyRoom);
+      h.seedOpenSessions(twoSeatId, {});
+      await tester.pump();
+
+      expect(find.byType(PlayLevelChoices), findsOneWidget);
+      expect(find.text(l10n.continueText), findsNothing);
+      expect(find.text(l10n.inOngoingActivity), findsNothing);
+      h.api.hold!.complete();
+      h.client.rooms.remove(course);
+      await leave(tester);
+    });
+  });
+
+  // Opened, the picture covers the role cards. The page keeps its hero from one
+  // screen to the next, so it stayed open over the cards to pick from.
+  testWidgets('an open picture closes for the role screen', (tester) async {
+    await h.openStartPage(tester, twoSeatId);
+    final page = tester.state<ActivitySessionStartState>(
+      find.byType(ActivitySessionStartPage),
+    );
+    // A host the app loads no image from, so the test needs no network.
+    page.activity = page.activity!.withMedia(const [
+      ActivityMediaBlock(
+        blockType: 'image',
+        resolvedUrl: 'https://example.com/cafe.jpg',
+      ),
+    ]);
+    h.seedOpenSessions(twoSeatId, {});
+    await tester.pump();
+    await tester.tap(find.byType(ImageByUrl));
+    await h.settle(tester);
+    expect(find.byType(ActivityVideoCloseButton), findsOneWidget);
+
+    await tapAction(tester, h.l10n(tester).playWithBot);
+    await pickAndContinue(tester, PlayLevel.easy);
+
+    expect(find.byType(SelectRoleSession), findsOneWidget);
+    expect(find.byType(ActivityVideoCloseButton), findsNothing);
+    expect(find.text('Waiter').hitTestable(), findsOneWidget);
+    await leave(tester);
   });
 
   group('no screen where there is no choice', () {

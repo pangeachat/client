@@ -24,6 +24,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/analyti
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_notifier.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_controller.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_repo.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_ui_controller.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_view.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/end_practice_session_dialog.dart';
@@ -56,6 +57,10 @@ class AnalyticsPractice extends StatefulWidget {
   /// the learner's usual weak-word session.
   final String? missionId;
 
+  /// Scope the session to the words of this finished activity session, which
+  /// its XP then counts toward (#10060).
+  final String? activityRoomId;
+
   /// The panel's leading close control — leaving is silent and keeps the
   /// session alive in the [PracticeSessionHolder]; only the explicit End
   /// control discards it. See routing.instructions.md § Practice is a
@@ -68,6 +73,7 @@ class AnalyticsPractice extends StatefulWidget {
     super.key,
     required this.type,
     this.missionId,
+    this.activityRoomId,
     required this.closeIcon,
     required this.closeTooltip,
     required this.close,
@@ -107,6 +113,7 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
     _holderState = PracticeSessionHolder.instance.claim(
       widget.type,
       missionId: widget.missionId,
+      activityRoomId: widget.activityRoomId,
     );
     PracticeSessionHolder.instance.attachPanel();
     PracticeSessionHolder.instance.addListener(_onHolderChanged);
@@ -187,10 +194,12 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
   /// Attach to the held session: start it fresh if it hasn't been started, or
   /// pick it up wherever it is — an exercise already on screen renders as-is,
   /// and a load left in flight by a closed panel re-renders through
-  /// [practiceExerciseState] when it lands.
+  /// [practiceExerciseState] when it lands. One that found no words looks
+  /// again: words pause for a day, and come back.
   void _resumeOrStart() {
     if (session.session == null &&
-        session.sessionError == null &&
+        (session.sessionError == null ||
+            session.sessionError is InsufficientDataException) &&
         !session.isLoadingSession) {
       startSession();
     }
@@ -310,6 +319,7 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
       final current = await session.startSession(
         widget.type,
         missionId: widget.missionId,
+        activityRoomId: widget.activityRoomId,
         skills: widget.type == ConstructTypeEnum.vocab
             ? await PracticeSkillsStore.load()
             : PracticeSkillsStore.vocabSkills,

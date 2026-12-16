@@ -293,11 +293,13 @@ abstract class WorkspaceNav {
   /// the analytics master: it hides that surface while live, so closing it
   /// could never reveal it. See `routing.instructions.md`.
   /// [missionId] scopes the session to a Mission's target vocabulary (#9438);
-  /// the scope rides the token so it survives a panel swap and can be linked.
+  /// [activityRoomId] scopes it to that activity session's words (#10060).
+  /// The scope rides the token so it survives a panel swap and can be linked.
   static String openPractice(
     Uri current,
     ConstructTypeEnum type, {
     String? missionId,
+    String? activityRoomId,
   }) => _mutateBoth(
     current,
     (left) => left.where((t) => t.type != PanelTypesEnum.session).toList(),
@@ -311,6 +313,7 @@ abstract class WorkspaceNav {
           AnalyticsPracticeTokenParam(
             constructType: type,
             missionId: missionId,
+            activityRoomId: activityRoomId,
           ),
         ),
       );
