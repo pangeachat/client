@@ -21,10 +21,12 @@ import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart'
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
 import 'package:fluffychat/routes/chat/events/models/language_detection_model.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
+import 'package:fluffychat/routes/chat/events/models/representation_content_model.dart';
 import 'package:fluffychat/routes/chat/events/models/tokens_event_content_model.dart';
 import 'package:fluffychat/routes/chat/events/repo/token_api_models.dart';
 import 'package:fluffychat/routes/chat/events/repo/tokens_repo.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_repo.dart';
+import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_response_model.dart';
 import 'package:fluffychat/routes/chat/events/translation/full_text_translation_repo.dart';
 import 'package:fluffychat/routes/chat/events/translation/full_text_translation_response_model.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -362,6 +364,180 @@ void main() {
 
     expect(choreoRequests, 2);
   });
+
+  /// The message and its saved audio, translation and (if [withEdit]) edit,
+  /// then [newer] messages, as a sync stores them on the device.
+  Future<void> seed({required int newer, bool withEdit = false}) async {
+    var at = DateTime.now().millisecondsSinceEpoch - 100000;
+    MatrixEvent e(String id, String type, Map<String, dynamic> content) =>
+        MatrixEvent(
+          type: type,
+          eventId: id,
+          senderId: '@friend:fakeServer.notExisting',
+          originServerTs: DateTime.fromMillisecondsSinceEpoch(at++),
+          content: content,
+        );
+    final parent = withEdit ? _editId : _messageId;
+    final attached = [
+      e(_messageId, EventTypes.Message, {'msgtype': 'm.text', 'body': _text}),
+      if (withEdit)
+        e(_editId, EventTypes.Message, {
+          'msgtype': 'm.text',
+          'body': '* Adios',
+          'm.new_content': {'msgtype': 'm.text', 'body': 'Adios'},
+          'm.relates_to': {'rel_type': 'm.replace', 'event_id': _messageId},
+        }),
+      e(r'$audio', EventTypes.Message, {
+        'msgtype': 'm.audio',
+        'body': 'a.mp3',
+        'url': 'mxc://fakeServer.notExisting/audio',
+        'info': {'mimetype': 'audio/mpeg', 'duration': 3000},
+        MessageConstants.transcription: PangeaAudioEventData(
+          text: withEdit ? 'Adios' : _text,
+          langCode: 'es',
+          tokens: const [],
+        ).toJson(),
+        'm.relates_to': {
+          'rel_type': PangeaEventTypes.textToSpeech,
+          'event_id': parent,
+        },
+      }),
+      e(r'$rep', PangeaEventTypes.representation, {
+        PangeaEventTypes.representation: PangeaRepresentation(
+          langCode: 'en',
+          text: 'Hello everyone',
+          originalSent: false,
+          originalWritten: false,
+        ).toJson(),
+        'm.relates_to': {
+          'rel_type': PangeaEventTypes.representation,
+          'event_id': parent,
+        },
+      }),
+    ];
+    homeserver.related = attached.skip(1).toList();
+    final events = [
+      ...attached,
+      for (var i = 0; i < newer; i++)
+        e('\$n$i', EventTypes.Message, {'msgtype': 'm.text', 'body': '$i'}),
+    ];
+    await client.handleSync(
+      SyncUpdate(
+        nextBatch: 'b',
+        rooms: RoomsUpdate(
+          join: {
+            _roomId: JoinedRoomUpdate(timeline: TimelineUpdate(events: events)),
+          },
+        ),
+      ),
+    );
+  }
+
+  /// The seeded message as one practice exercise loads it.
+  Future<PangeaMessageEvent> practiceMessage() async {
+    final stored = client.getRoomById(_roomId)!;
+    final timeline = await stored.getTimeline();
+    addTearDown(timeline.cancelSubscriptions);
+    return PangeaMessageEvent(
+      event: (await stored.getEventById(_messageId))!,
+      timeline: timeline,
+      ownMessage: false,
+    );
+  }
+
+  for (final withEdit in [false, true]) {
+    final name = withEdit ? 'an edited message' : 'a message';
+
+    test('practice on $name older than the loaded events uses its saved '
+        'audio and translation, for one request', () async {
+      await seed(newer: 40, withEdit: withEdit);
+      final exercises = [await practiceMessage(), await practiceMessage()];
+
+      final results = await withChoreo(
+        () => Future.wait(
+          exercises.map((m) async {
+            final audio = await m.requestTextToSpeech('es');
+            return (audio, await m.requestTranslationByL1());
+          }),
+        ),
+      );
+      await settle();
+
+      expect(results.map((r) => r.$1.bytes), everyElement([1, 2, 3]));
+      expect(
+        results.map((r) => r.$2.bestTranslation),
+        everyElement('Hello everyone'),
+      );
+      expect(exercises.map((m) => m.body), everyElement(isNot(contains('*'))));
+      expect(exercises.first.body, withEdit ? 'Adios' : _text);
+      expect(choreoRequests, 0);
+      expect(homeserver.posts, isEmpty);
+      expect(homeserver.relationReads, hasLength(1));
+      expect(homeserver.relationReads.single.queryParameters, {
+        'limit': '100',
+        'recurse': 'true',
+      });
+    });
+  }
+
+  test('an older message with nothing saved is asked about once', () async {
+    await seed(newer: 40);
+    homeserver.related = [];
+    final exercise = await practiceMessage();
+
+    await withChoreo(() => exercise.requestTextToSpeech('es'));
+    await withChoreo(exercise.requestTranslationByL1);
+    await settle();
+
+    expect(homeserver.relationReads, hasLength(1));
+    expect(
+      homeserver.posts,
+      unorderedEquals([EventTypes.Message, PangeaEventTypes.representation]),
+    );
+  });
+
+  test('a message among the loaded events needs no request', () async {
+    await seed(newer: 5);
+    final exercise = await practiceMessage();
+
+    await withChoreo(() => exercise.requestTextToSpeech('es'));
+    await withChoreo(() => exercise.requestTextToSpeech('fr'));
+    await withChoreo(exercise.requestTranslationByL1);
+    await settle();
+
+    expect(homeserver.relationReads, isEmpty);
+  });
+
+  test('when the server cannot say what is saved, the audio is made', () async {
+    await seed(newer: 40);
+    homeserver.related = null;
+    final exercise = await practiceMessage();
+
+    final audio = await withChoreo(() => exercise.requestTextToSpeech('es'));
+    await settle();
+
+    expect(audio.bytes, [1, 2, 3]);
+    expect(choreoRequests, 1);
+    expect(homeserver.posts, [EventTypes.Message]);
+  });
+
+  test('an edit that arrives while the translation is made does not get the '
+      "old text's translation", () async {
+    final edited = await message();
+    whenChoreoAnswers = () {
+      edited.timeline.addAggregatedEvent(edit('Adios'));
+      whenChoreoAnswers = null;
+    };
+
+    await withChoreo(edited.requestTranslationByL1);
+    await settle();
+    expect(edited.body, 'Adios');
+
+    await withChoreo(edited.requestTranslationByL1);
+    await settle();
+    expect(choreoRequests, 2);
+    expect(homeserver.postedOn, [_messageId, _editId]);
+  });
 }
 
 /// Serves every request with [FakeMatrixApi], plus the media it has no answer
@@ -369,6 +545,13 @@ void main() {
 class _Homeserver extends http.BaseClient {
   final _fake = FakeMatrixApi();
   final posts = <String>[];
+
+  /// The message each post is attached to.
+  final postedOn = <String?>[];
+
+  /// What the server has attached to the message, or null when it cannot say.
+  List<MatrixEvent>? related = [];
+  final relationReads = <Uri>[];
 
   /// When set, an upload waits for it.
   Completer<void>? upload;
@@ -385,13 +568,43 @@ class _Homeserver extends http.BaseClient {
     }
     if (path.contains('download')) return _answer(request, [1, 2, 3]);
 
+    if (path.contains('relations')) {
+      relationReads.add(request.url);
+      final events = related;
+      if (events == null) {
+        return _answer(
+          request,
+          utf8.encode('{"errcode": "M_UNKNOWN", "error": "no"}'),
+          status: 500,
+        );
+      }
+      return _answer(
+        request,
+        utf8.encode(
+          jsonEncode({
+            'chunk': [
+              for (final e in events.reversed)
+                {...e.toJson(), 'room_id': _roomId},
+            ],
+          }),
+        ),
+      );
+    }
+
     final send = path.indexOf('send');
-    if (request.method == 'PUT' && send > 0) posts.add(path[send + 1]);
+    if (request.method == 'PUT' && send > 0) {
+      posts.add(path[send + 1]);
+      final content = jsonDecode((request as http.Request).body) as Map;
+      postedOn.add((content['m.relates_to'] as Map?)?['event_id'] as String?);
+    }
     return _fake.send(request);
   }
 
-  http.StreamedResponse _answer(http.BaseRequest request, List<int> body) =>
-      http.StreamedResponse(Stream.value(body), 200, request: request);
+  http.StreamedResponse _answer(
+    http.BaseRequest request,
+    List<int> body, {
+    int status = 200,
+  }) => http.StreamedResponse(Stream.value(body), status, request: request);
 }
 
 /// A learner of Spanish whose base language is English.

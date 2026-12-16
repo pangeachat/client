@@ -186,7 +186,9 @@ class PangeaMessageEvent {
 
   List<RepresentationEvent> get representations {
     if (_representations != null) return _representations!;
-    _representations = [..._localRepresentations];
+    _representations = _localRepresentations
+        .where((rep) => rep.parentMessageEvent.eventId == eventId)
+        .toList();
     final related = _repEvents;
     try {
       final tokens = _tokensSafe(
@@ -680,11 +682,57 @@ class PangeaMessageEvent {
   static final _l1TranslationRequests =
       SharedRequests<FullTextTranslationResponseModel>();
 
-  Future<PangeaAudioFile> requestTextToSpeech(String langCode) =>
-      _audioRequests.run(
-        '$eventId $langCode',
-        (saving) => _requestTextToSpeech(langCode, saving),
+  static final _relatedEventRequests = SharedRequests<List<MatrixEvent>>();
+
+  Future<void>? _olderRelatedEvents;
+
+  /// Adds what the server has attached to this message, such as its saved
+  /// audio, translations and edits, to [timeline]. Needed only for a message
+  /// older than the loaded events, as in practice: whatever was attached to a
+  /// loaded message is newer than it, so it is loaded too.
+  Future<void> _loadOlderRelatedEvents() async {
+    if (timeline.events.any((e) => e.eventId == _event.eventId)) return;
+    await (_olderRelatedEvents ??= _fetchRelatedEvents());
+  }
+
+  Future<void> _fetchRelatedEvents() async {
+    try {
+      final related = await _relatedEventRequests.run(
+        '${room.id} ${_event.eventId}',
+        (_) async => (await room.client.getRelatingEvents(
+          room.id,
+          _event.eventId,
+          // The server's default is 5. The newest come first.
+          limit: 100,
+          // An edited message's audio and translations are on its edit.
+          recurse: true,
+        )).chunk,
       );
+      if (related.isEmpty) return;
+      for (final event in related) {
+        timeline.addAggregatedEvent(Event.fromMatrixEvent(event, room));
+      }
+      _representations = null;
+    } catch (e, s) {
+      // The caller makes a new copy, as it does when none is saved.
+      ErrorHandler.logError(
+        e: e,
+        s: s,
+        level: SentryLevel.warning,
+        data: {'roomId': room.id, 'eventId': _event.eventId},
+      );
+    }
+  }
+
+  Future<PangeaAudioFile> requestTextToSpeech(String langCode) async {
+    if (_getTextToSpeechLocal(langCode, messageDisplayText) == null) {
+      await _loadOlderRelatedEvents();
+    }
+    return _audioRequests.run(
+      '$eventId $langCode',
+      (saving) => _requestTextToSpeech(langCode, saving),
+    );
+  }
 
   Future<PangeaAudioFile> _requestTextToSpeech(
     String langCode,
@@ -973,12 +1021,35 @@ class PangeaMessageEvent {
   /// A request with [feedback] asks for a new translation, so it is not shared.
   Future<FullTextTranslationResponseModel> requestTranslationByL1({
     List<LLMFeedbackModel<FullTextTranslationResponseModel>>? feedback,
-  }) => feedback != null
-      ? _requestTranslationByL1(feedback: feedback)
-      : _l1TranslationRequests.run(
-          '$eventId $_l1Code',
-          (saving) => _requestTranslationByL1(saving: saving),
-        );
+  }) async {
+    if (feedback != null) return _requestTranslationByL1(feedback: feedback);
+    if (_savedL1Translation == null) await _loadOlderRelatedEvents();
+    return _l1TranslationRequests.run(
+      '$eventId $_l1Code',
+      (saving) => _requestTranslationByL1(saving: saving),
+    );
+  }
+
+  RepresentationEvent? get _savedL1Translation {
+    final l1Code = _l1Code;
+    if (l1Code == null) return null;
+    // The cached list may lack a translation saved through another instance.
+    // It stays, because it can hold tokens kept only on this device.
+    final known = [...representations, ..._repEvents];
+    // If the message went through translation, get the non-original l1 rep,
+    // since originalWritten could contain some l2 words
+    // (https://github.com/pangeachat/client/issues/3591).
+    final includedIT =
+        originalSent?.choreo?.endedWithIT(originalSent!.text) == true;
+    return pickRepresentationByLanguage(
+      known,
+      l1Code,
+      // A same-base rep in another script (zh for a zh-TW reader) is not L1.
+      filter: (rep) =>
+          !(includedIT && rep.content.originalWritten) &&
+          PLanguageStore.sameWrittenLanguage(rep.langCode, l1Code),
+    );
+  }
 
   Future<FullTextTranslationResponseModel> _requestTranslationByL1({
     List<LLMFeedbackModel<FullTextTranslationResponseModel>>? feedback,
@@ -989,33 +1060,7 @@ class PangeaMessageEvent {
     }
 
     if (feedback == null) {
-      // The cached list may lack a translation saved through another instance.
-      // It stays, because it can hold tokens kept only on this device.
-      final known = [...representations, ..._repEvents];
-      final includedIT =
-          originalSent?.choreo?.endedWithIT(originalSent!.text) == true;
-      // A same-base rep in another script (zh for a zh-TW reader) is not L1.
-      RepresentationEvent? rep;
-      if (!includedIT) {
-        // if the message didn't go through translation, get any l1 rep
-        rep = pickRepresentationByLanguage(
-          known,
-          _l1Code!,
-          filter: (rep) =>
-              PLanguageStore.sameWrittenLanguage(rep.langCode, _l1Code!),
-        );
-      } else {
-        // if the message went through translation, get the non-original
-        // l1 rep since originalWritten could contain some l2 words
-        // (https://github.com/pangeachat/client/issues/3591)
-        rep = pickRepresentationByLanguage(
-          known,
-          _l1Code!,
-          filter: (rep) =>
-              !rep.content.originalWritten &&
-              PLanguageStore.sameWrittenLanguage(rep.langCode, _l1Code!),
-        );
-      }
+      final rep = _savedL1Translation;
       if (rep != null) {
         return FullTextTranslationResponseModel(
           translation: rep.text,
@@ -1034,6 +1079,9 @@ class PangeaMessageEvent {
         ? (originalWritten?.langCode ?? _l1Code!)
         : (correctedSent?.langCode ?? _l2Code!);
 
+    // Read with the text, before the wait: an edit that arrives meanwhile must
+    // not get this text's translation.
+    final parent = _latestEdit;
     final text = includedIT ? originalWrittenContent : messageDisplayText;
     final resp = await FullTextTranslationRepo.instance.get(
       FullTextTranslationRequestModel(
@@ -1056,6 +1104,7 @@ class PangeaMessageEvent {
         originalSent: false,
         originalWritten: false,
       ),
+      parent: parent,
     );
     saving?.call(save);
     return resp.result!;
@@ -1136,17 +1185,21 @@ class PangeaMessageEvent {
 
   /// Posts [representation] for everyone in the room. Where the learner may not
   /// post one, as in a course's Announcements chat, it is kept for them alone.
+  /// [parent] is the version of the message it was made from, by default the
+  /// latest.
   Future<RepresentationEvent?> _saveRepresentation(
-    PangeaRepresentation representation,
-  ) async {
+    PangeaRepresentation representation, {
+    Event? parent,
+  }) async {
+    parent ??= _latestEdit;
     if (!room.canSendEvent(PangeaEventTypes.representation)) {
       final local = RepresentationEvent(
-        parentMessageEvent: _latestEdit,
+        parentMessageEvent: parent,
         content: representation,
         timeline: timeline,
       );
       _localRepresentations.insert(0, local);
-      if (_representations != null) {
+      if (_representations != null && parent.eventId == eventId) {
         _representations = [local, ..._representations!];
       }
       return local;
@@ -1154,7 +1207,7 @@ class PangeaMessageEvent {
 
     final event = await room.sendPangeaEvent(
       content: representation.toJson(),
-      parentEventId: _latestEdit.eventId,
+      parentEventId: parent.eventId,
       type: PangeaEventTypes.representation,
     );
     if (event == null) return null;
@@ -1162,7 +1215,7 @@ class PangeaMessageEvent {
     timeline.addAggregatedEvent(event);
     return RepresentationEvent(
       event: event,
-      parentMessageEvent: _latestEdit,
+      parentMessageEvent: parent,
       timeline: timeline,
     );
   }
