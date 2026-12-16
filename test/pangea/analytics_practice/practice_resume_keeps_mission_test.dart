@@ -36,10 +36,13 @@ class _FakeAnalyticsService implements AnalyticsDataService {
 
 /// A Mission's vocab session whose clock has started, so the tracker shows
 /// its timer and a tap there resumes it.
-PracticeSessionState _liveMissionSession() {
+PracticeSessionState _liveMissionSession() => _liveSession(missionId: 'lo-1');
+
+PracticeSessionState _liveSession({String? missionId, String? activityRoomId}) {
   final state = PracticeSessionHolder.instance.claim(
     ConstructTypeEnum.vocab,
-    missionId: 'lo-1',
+    missionId: missionId,
+    activityRoomId: activityRoomId,
   );
   state.sessionController.session = AnalyticsPracticeSessionModel(
     startedAt: DateTime.now().subtract(const Duration(seconds: 90)),
@@ -97,12 +100,17 @@ void _expectResumes(GoRouter router, PracticeSessionState live) {
     router.routeInformationProvider.value.uri,
   ).right.whereType<AnalyticsPracticePanelToken>().single.param!;
   final holder = PracticeSessionHolder.instance;
-  final claimed = holder.claim(param.constructType, missionId: param.missionId);
+  final claimed = holder.claim(
+    param.constructType,
+    missionId: param.missionId,
+    activityRoomId: param.activityRoomId,
+  );
   // Before asserting: ending cancels the idle watchdog the claim armed, which
   // the test's fake clock would otherwise report as a pending timer.
   holder.end();
 
   expect(param.missionId, live.missionId);
+  expect(param.activityRoomId, live.activityRoomId);
   expect(claimed, same(live));
 }
 
@@ -163,5 +171,20 @@ void main() {
     );
 
     _expectResumes(router, live);
+  });
+
+  // #10060
+  testWidgets('the tracker and a vocab tap resume the practice of an activity '
+      'session with its scope', (tester) async {
+    for (final onTap in <void Function(BuildContext)>[
+      (context) => viewModel.openAnalytics(context, AnalyticsPanelTab.vocab),
+      (context) => AnalyticsNavigationUtil.navigateToAnalytics(
+        context: context,
+        view: ProgressIndicatorEnum.wordsUsed,
+      ),
+    ]) {
+      final live = _liveSession(activityRoomId: '!r:example.org');
+      _expectResumes(await _tapInWorkspace(tester, onTap), live);
+    }
   });
 }

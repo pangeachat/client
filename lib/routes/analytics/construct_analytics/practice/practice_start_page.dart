@@ -26,9 +26,9 @@ class PracticeStartPage extends StatelessWidget {
   final List<ConstructIdentifier> emojiWords;
   final bool offline;
 
-  /// Whether the session practices one course goal's words, which practice
-  /// meanings only.
-  final bool goalPractice;
+  /// Whether the session practices one course goal's or one activity
+  /// session's words. Those the learner has not used practice meanings only.
+  final bool scoped;
 
   /// The exercise types on, and those the session has words for.
   final Set<LearningSkillsEnum> skills;
@@ -49,7 +49,7 @@ class PracticeStartPage extends StatelessWidget {
     required this.count,
     required this.emojiWords,
     required this.offline,
-    this.goalPractice = false,
+    this.scoped = false,
     required this.skills,
     required this.availableSkills,
     required this.onSkillsChanged,
@@ -79,7 +79,7 @@ class PracticeStartPage extends StatelessWidget {
   /// those, a type is off because every word had it in the last 24 hours.
   String _unavailableReason(L10n l10n) => offline
       ? l10n.practiceSkillNeedsConnection
-      : goalPractice
+      : scoped
       ? l10n.practiceSkillMeaningOnly
       : l10n.practiceSkillPausedToday;
 

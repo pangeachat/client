@@ -40,13 +40,14 @@ class AnalyticsNavigationUtil {
     }.contains(view)) {
       final constructType = view!.constructType;
       if (PracticeSessionHolder.instance.blocksAnalytics(constructType)) {
-        // With the session's Mission, or the panel claims an unscoped session
+        // With the session's scope, or the panel claims an unscoped session
         // and replaces the live one.
         context.go(
           WorkspaceNav.openPractice(
             uri,
             constructType,
             missionId: PracticeSessionHolder.instance.liveMissionId,
+            activityRoomId: PracticeSessionHolder.instance.liveActivityRoomId,
           ),
         );
         return;

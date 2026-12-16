@@ -73,12 +73,13 @@ class AnalyticsPracticeView extends StatelessWidget {
           // Silent leave: the session stays alive in the holder.
           onPressed: controller.widget.close,
         ),
-        // A Mission-scoped session names its Mission under the title (#9438),
+        // A scoped session names its Mission (#9438) or its activity (#10060)
+        // under the title,
         // so the learner knows which words the session draws on.
         title: ValueListenableBuilder(
           valueListenable: controller.practiceExerciseState,
           builder: (context, _, _) {
-            final label = controller.session.session?.missionLabel;
+            final label = controller.session.session?.scopeLabel;
             final l10n = L10n.of(context);
             final title = Text(
               controller.widget.type == ConstructTypeEnum.morph
@@ -206,7 +207,11 @@ class AnalyticsPracticeView extends StatelessWidget {
         final error = controller.session.sessionError;
         if (error != null) {
           if (error is InsufficientDataException) {
-            return InsufficientDataIndicator(offline: error.offline);
+            return InsufficientDataIndicator(
+              offline: error.offline,
+              ofActivitySession: error.ofActivitySession,
+              pausedToday: error.pausedToday,
+            );
           }
 
           return error is UnsubscribedException
@@ -229,7 +234,7 @@ class AnalyticsPracticeView extends StatelessWidget {
                   ]
                 : const [],
             offline: session.offline,
-            goalPractice: session.missionId != null,
+            scoped: session.isScoped,
             skills: session.skills,
             availableSkills: session.availableSkills,
             onSkillsChanged: controller.setSkills,

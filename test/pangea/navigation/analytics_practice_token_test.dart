@@ -40,6 +40,49 @@ void main() {
     });
   });
 
+  // #10060: a practice of a finished activity session's words.
+  group('an activity session scope', () {
+    const param = AnalyticsPracticeTokenParam(
+      constructType: ConstructTypeEnum.vocab,
+      activityRoomId: '!abc:example.org',
+    );
+
+    test('round-trips, and is not read as a Mission', () {
+      expect(param.build(), 'vocab/room/!abc:example.org');
+      final parsed = AnalyticsPracticeTokenParam.parse(param.build());
+      expect(parsed, param);
+      expect(parsed.missionId, isNull);
+    });
+
+    test('survives the URL', () {
+      final loc = WorkspaceNav.openPractice(
+        Uri.parse('/'),
+        ConstructTypeEnum.vocab,
+        activityRoomId: '!abc:example.org',
+      );
+      expect(
+        parseOpenPanels(Uri.parse(loc)).right.single,
+        const AnalyticsPracticePanelToken(param),
+      );
+    });
+
+    test('a link that lost its room opens the usual practice', () {
+      expect(
+        AnalyticsPracticeTokenParam.parse('vocab/room/'),
+        const AnalyticsPracticeTokenParam(
+          constructType: ConstructTypeEnum.vocab,
+        ),
+      );
+    });
+
+    test('its room stays out of the screen name', () {
+      expect(
+        const AnalyticsPracticePanelToken(param).screenName,
+        'practice:vocab',
+      );
+    });
+  });
+
   group('WorkspaceNav.openPractice with a missionId', () {
     test('seats a Mission-scoped practice token the URL carries', () {
       final loc = WorkspaceNav.openPractice(

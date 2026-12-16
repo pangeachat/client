@@ -20,12 +20,14 @@ OneConstructUse _use(String lemma, int xp, {String? sessionId}) =>
       xp: xp,
     );
 
-AnalyticsPracticeSessionModel _session() => AnalyticsPracticeSessionModel(
-  type: ConstructTypeEnum.vocab,
-  practiceTargets: const [],
-  userL1: 'en',
-  userL2: 'es',
-);
+AnalyticsPracticeSessionModel _session({String? activityRoomId}) =>
+    AnalyticsPracticeSessionModel(
+      type: ConstructTypeEnum.vocab,
+      practiceTargets: const [],
+      activityRoomId: activityRoomId,
+      userL1: 'en',
+      userL2: 'es',
+    );
 
 void main() {
   group('the practice session id on a use', () {
@@ -60,6 +62,29 @@ void main() {
         model.state.recordedUses.map((u) => u.metadata.sessionId).toSet(),
         {model.id},
       );
+    });
+
+    // #10060
+    test("credits a finished activity session's room with its answers and "
+        'their bonuses', () {
+      final model = AnalyticsPracticeSessionModel.fromJson(
+        _session(activityRoomId: '!r:s').toJson(),
+      );
+      model.submitAnswer(model.ownUses([_use('casa', 5)]));
+      model.finishSession();
+      expect(model.state.bonusUses, isNotEmpty);
+      expect(model.state.recordedUses.map((u) => u.metadata.roomId).toSet(), {
+        '!r:s',
+      });
+    });
+
+    test('credits no room otherwise', () {
+      final model = _session();
+      model.submitAnswer(model.ownUses([_use('casa', 5)]));
+      model.finishSession();
+      expect(model.state.recordedUses.map((u) => u.metadata.roomId).toSet(), {
+        null,
+      });
     });
 
     test('keeps its id through a save and restore', () {

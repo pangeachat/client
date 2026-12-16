@@ -83,8 +83,19 @@ class CourseLanguageScope {
   /// when there is nothing to offer: the course is in their current
   /// language, in their base language (a switch there is refused), or has no
   /// language.
-  static LanguageModel? courseSwitchLanguage(Room? course) {
-    final language = courseLanguage(course);
+  static LanguageModel? courseSwitchLanguage(Room? course) =>
+      _switchLanguage(courseLanguage(course));
+
+  /// [session]'s activity's language when the learner could switch to it, as
+  /// [courseSwitchLanguage]. Null until its plan has loaded.
+  static LanguageModel? sessionSwitchLanguage(Room session) {
+    final code = session.activityPlan?.req.targetLanguage;
+    return code == null
+        ? null
+        : _switchLanguage(PLanguageStore.byLangCode(code));
+  }
+
+  static LanguageModel? _switchLanguage(LanguageModel? language) {
     if (language == null || !MatrixState.isPangeaControllerInitialized) {
       return null;
     }

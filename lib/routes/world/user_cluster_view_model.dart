@@ -264,12 +264,13 @@ class WorldUserClusterViewModel implements UserClusterViewModel {
     if (!PracticeSessionHolder.instance.blocksAnalytics(type)) return false;
     _open(
       context,
-      // With the session's Mission, or the panel claims an unscoped session
+      // With the session's scope, or the panel claims an unscoped session
       // and replaces the live one.
       WorkspaceNav.openPractice(
         GoRouterState.of(context).uri,
         type,
         missionId: PracticeSessionHolder.instance.liveMissionId,
+        activityRoomId: PracticeSessionHolder.instance.liveActivityRoomId,
       ),
     );
     return true;
