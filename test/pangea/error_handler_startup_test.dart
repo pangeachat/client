@@ -31,16 +31,13 @@ void main() {
     final first = Exception('first');
     final noResponse = ClientException('Failed to fetch');
     final stack = StackTrace.current;
-    final reports = [
-      ErrorHandler.logError(e: first, s: stack, data: {'id': 1}),
-      ErrorHandler.logError(e: noResponse, data: {}),
-    ];
+    ErrorHandler.logError(e: first, s: stack, data: {'id': 1});
+    ErrorHandler.logError(e: noResponse, data: {});
     await pumpEventQueue();
     expect(harness.events, isEmpty);
 
     scriptLoaded.complete();
     await started;
-    await Future.wait(reports);
     await pumpEventQueue();
 
     expect(harness.events.map((e) => e.throwable), [first, noResponse]);
@@ -48,18 +45,34 @@ void main() {
     expect(harness.events.last.level, SentryLevel.warning);
   });
 
+  test('a start that never finishes holds up neither the app nor a caller '
+      'awaiting its report', () async {
+    final scriptLoaded = Completer<void>();
+    await ErrorHandler.startSentry(() async {
+      await scriptLoaded.future;
+      await harness.init();
+    }, maxWait: const Duration(milliseconds: 10));
+
+    final error = Exception('raised while the app is in use');
+    await ErrorHandler.logError(e: error, data: {});
+    expect(harness.events, isEmpty);
+
+    // The script arrives after all.
+    scriptLoaded.complete();
+    await pumpEventQueue();
+    expect(harness.events.map((e) => e.throwable), [error]);
+  });
+
   test('a failed start does not hold reports for good', () async {
     await harness.init();
     final failure = StateError('no Sentry');
-    late Future<void> report;
     await expectLater(
       ErrorHandler.startSentry(() async {
-        report = ErrorHandler.logError(e: Exception('held'), data: {});
+        ErrorHandler.logError(e: Exception('held'), data: {});
         throw failure;
       }),
       throwsA(failure),
     );
-    await report;
     await pumpEventQueue();
     expect(harness.events, hasLength(1));
 
