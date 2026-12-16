@@ -127,4 +127,16 @@ void main() {
     expect(requests.last.path, contains('/media/'));
     expect(calls, isEmpty);
   });
+
+  // Two targets that share no code, so nothing else notices them drift apart.
+  test('the app and the extension name the same picture folder', () {
+    String folder(String path) => RegExp(
+      'pictureFolder = "([^"]+)"',
+    ).firstMatch(File(path).readAsStringSync())!.group(1)!;
+
+    expect(
+      folder('ios/Runner/AppDelegate.swift'),
+      folder('ios/Notification Service Extension/NotificationService.swift'),
+    );
+  });
 }

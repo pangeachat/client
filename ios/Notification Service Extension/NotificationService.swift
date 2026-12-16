@@ -60,11 +60,13 @@ private struct SharedSession: Decodable {
 private struct PictureStore {
     private static let limit = 200
     private let folder: URL
+    private let session: URL
 
     init?() {
         guard let container = FileManager.default
             .containerURL(forSecurityApplicationGroupIdentifier: appGroupId) else { return nil }
         folder = container.appendingPathComponent(pictureFolder, isDirectory: true)
+        session = container.appendingPathComponent(sessionFileName)
     }
 
     func picture(_ mxc: String) -> Data? { read(mxc) }
@@ -101,6 +103,9 @@ private struct PictureStore {
     }
 
     private func write(_ data: Data, key: String) {
+        // Signing out during a download removes the session and this folder,
+        // and the download must not bring the folder back.
+        guard FileManager.default.fileExists(atPath: session.path) else { return }
         do {
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             try data.write(
@@ -147,7 +152,7 @@ private struct AvatarLoader {
                    log: log, type: .default)
             return nil
         }
-        os_log("no room avatar, falling back to sender %{public}@",
+        os_log("no usable room avatar, falling back to sender %{public}@",
                log: log, type: .default, sender)
         guard let avatar = await senderAvatar(userId: sender),
               let image = await image(avatar) else {
@@ -163,7 +168,7 @@ private struct AvatarLoader {
         guard let media = Self.parseMxc(avatar) else {
             return Self.attachable(await allowListedImage(avatar))
         }
-        if let saved = store?.picture(avatar) { return saved }
+        if let saved = Self.attachable(store?.picture(avatar)) { return saved }
         let data = Self.attachable(await thumbnail(server: media.server, mediaId: media.id))
         if let data { store?.save(data, picture: avatar) }
         return data
@@ -188,8 +193,11 @@ private struct AvatarLoader {
             let avatar = (json as? [String: Any])?["url"] as? String
             store?.save(roomAvatar: avatar, roomId: roomId)
             return avatar
-        case 403, 404:
+        case 404:
             store?.save(roomAvatar: nil, roomId: roomId)
+            return nil
+        case 403:
+            // An invite, or a room another account on this phone is in.
             return nil
         default:
             // An expired token or no answer says nothing about the room.

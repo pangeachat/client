@@ -55,8 +55,10 @@ import livekit_client
         }
         result(Self.savePicture(bytes.data, mxc: mxc))
       case "clear":
+        // The session goes first: the extension saves nothing without it.
+        let cleared = Self.writeSession(nil)
         Self.clearPictures()
-        result(Self.writeSession(nil))
+        result(cleared)
       default:
         result(FlutterMethodNotImplemented)
       }

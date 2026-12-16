@@ -21,6 +21,7 @@ import 'package:fluffychat/features/languages/intl_locale_data_fallback.dart';
 import 'package:fluffychat/features/languages/locale_provider.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/navigation/workspace_screen_tracker.dart';
+import 'package:fluffychat/features/notifications/nse_session.dart';
 import 'package:fluffychat/features/shared_signin/shared_signin_web.dart';
 import 'package:fluffychat/pangea/common/config/env_loader.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
@@ -208,6 +209,9 @@ Future<void> startGui(List<Client> clients, SharedPreferences store) async {
   }
   final loggedInClient = clients.firstWhereOrNull((c) => c.isLogged());
   await GoogleAnalytics.analyticsUserUpdate(loggedInClient?.userID);
+  // A session ended during startup went unseen by MatrixState, which clears
+  // this on every later sign-out.
+  if (loggedInClient == null) await NseSession.clear();
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp, // Lock to portrait mode
   ]);
