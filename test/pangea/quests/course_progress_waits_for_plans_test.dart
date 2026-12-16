@@ -35,6 +35,8 @@ import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
@@ -67,12 +69,18 @@ void main() {
   const activityId = 'activity-1';
   const courseRoomId = '!course:fakeServer.notExisting';
   const sessionId = '!session:fakeServer.notExisting';
+  const planKey = '${activityId}_en_v1';
   // FakeMatrixApi answers state writes for this room only.
   const analyticsRoomId = '!1234:fakeServer.notExisting';
 
   final cache = MissionXpCache.instance;
   final analytics = _Analytics()..loaded = 'es';
   late Client client;
+
+  /// Takes the session's plan out of the plan cache, as the cache does when
+  /// its hour is up.
+  void lapsePlan() =>
+      unawaited(GetStorage('activity_plan_storage').remove(planKey));
 
   setUpAll(() async {
     await GetStorage.init('activity_plan_storage');
@@ -90,6 +98,7 @@ void main() {
     client = await getTestClient();
     QuestRepo.resetOutlineCacheForTest();
     QuestRepo.debugDisplayL1 = 'en';
+    ErrorHandler.resetReportedOnceKeysForTest();
     FakeMatrixApi.calledEndpoints.clear();
   });
 
@@ -97,6 +106,7 @@ void main() {
     QuestRepo.debugBuildOutline = null;
     QuestRepo.debugDisplayL1 = null;
     QuestRepo.resetOutlineCacheForTest();
+    lapsePlan();
     await client.dispose();
   });
 
@@ -185,8 +195,8 @@ void main() {
   /// A saved session whose state holds only a reference to its plan, which
   /// loads from the backend. Whether it is filed under a language is the
   /// analytics room's ([analyticsRoomWithRecord]).
-  void registerSavedSession() {
-    final room = Room(
+  _SessionRoom registerSavedSession({int awardedGoals = 0}) {
+    final room = _SessionRoom(
       id: sessionId,
       client: client,
       membership: Membership.join,
@@ -223,12 +233,62 @@ void main() {
         }).toJson(),
       ),
     );
+    if (awardedGoals > 0) {
+      room.setState(
+        stateEvent(
+          room,
+          type: PangeaEventTypes.orchestratorAwardedGoals,
+          content: {
+            'awards': {
+              'r1': [for (var i = 1; i <= awardedGoals; i++) 'slug-$i'],
+            },
+          },
+        ),
+      );
+    }
     client.rooms.add(room);
+    return room;
   }
 
+  /// Puts the session's plan, with five goals for the learner's role, in the
+  /// plan cache as a read from the backend leaves it.
+  void storePlan() => unawaited(
+    GetStorage('activity_plan_storage').write(planKey, {
+      'timestamp': DateTime.now().millisecondsSinceEpoch,
+      'response': {
+        'plan': {
+          'activity_id': activityId,
+          'title': 'At the market',
+          'learning_objective': 'order food',
+          'l2': 'es',
+          'mode': 'Roleplay',
+          'cefr_level': 'A1',
+          'roles': [
+            {'role_id': 'r1', 'name': 'Buyer'},
+          ],
+          'goals': [
+            for (var i = 1; i <= 5; i++)
+              {
+                'id': 'g$i',
+                'goal': 'goal $i',
+                'goal_slug': 'slug-$i',
+                'role_ids': ['r1'],
+              },
+          ],
+          'vocab': [
+            {'lemma': 'casa', 'pos': 'NOUN'},
+          ],
+        },
+        'l1': 'en',
+        'version_id': 'v1',
+      },
+    }),
+  );
+
   /// The learner's Spanish analytics room, holding the course's record at
-  /// [xp], and filing the session under Spanish when [filesSession].
-  Room analyticsRoomWithRecord(int xp, {bool filesSession = false}) {
+  /// [xp] (no record when null), and filing the session under Spanish when
+  /// [filesSession].
+  Room analyticsRoomWithRecord(int? xp, {bool filesSession = false}) {
     final room = Room(
       id: analyticsRoomId,
       client: client,
@@ -253,6 +313,7 @@ void main() {
       );
     }
     client.rooms.add(room);
+    if (xp == null) return room;
     room.setState(
       stateEvent(
         room,
@@ -275,11 +336,11 @@ void main() {
     return room;
   }
 
-  /// 300 XP earned in the session and 50 practising the Mission's word
+  /// [sessionXp] earned in the session and 50 practising the Mission's word
   /// outside any session.
-  Future<void> readXp() async {
+  Future<void> readXp({int sessionXp = 300}) async {
     analytics.store['es'] = [
-      use(lemma: 'mesa', xp: 300, ts: at(0), roomId: sessionId),
+      use(lemma: 'mesa', xp: sessionXp, ts: at(0), roomId: sessionId),
       use(lemma: 'casa', xp: 50, ts: at(1)),
     ];
     cache.ensureWired();
@@ -351,6 +412,128 @@ void main() {
 
     expect(progressWrites(), hasLength(1));
   });
+
+  // CLIENT-FA2: a plan that left the cache between the read of the ring and
+  // the read of its split took the goals out of one of them only. The plan
+  // lapses before each read of the session in turn, so the test holds however
+  // many times the check reads it.
+  test('a plan that lapses during the check parts no figure', () async {
+    stubOutline();
+    registerCourse();
+    final session = registerSavedSession(awardedGoals: 5);
+    await readXp();
+    final analyticsRoom = analyticsRoomWithRecord(0, filesSession: true);
+    expect(session.ownCompletedGoals, isEmpty);
+    storePlan();
+    expect(session.ownCompletedGoals, hasLength(5));
+
+    var lapses = 0;
+    while (true) {
+      storePlan();
+      var readsLeft = lapses;
+      var lapsed = false;
+      session.beforeRead = () {
+        if (lapsed || readsLeft-- > 0) return;
+        lapsed = true;
+        lapsePlan();
+      };
+      await CourseProgressWriter(
+        readUses: (_) async => const [],
+      ).update(analyticsRoom, 'es');
+      session.beforeRead = null;
+      expect(
+        ErrorHandler.reportedOnceKeysForTest,
+        isNot(contains('mission-split-mismatch:$missionId')),
+        reason: 'the plan lapsed before read $lapses of the session',
+      );
+      if (!lapsed) break;
+      lapses++;
+    }
+    expect(lapses, greaterThan(0), reason: 'the plan never lapsed');
+  });
+
+  // CLIENT-FA3: the replay counted the goals again, seconds after the ring.
+  test('a plan that lapses before the replay still gets a date', () async {
+    stubOutline();
+    registerCourse();
+    registerSavedSession(awardedGoals: 5);
+    // Complete only with the session's goals: 900 and 50, and 250 for them.
+    await readXp(sessionXp: 900);
+    final analyticsRoom = analyticsRoomWithRecord(null, filesSession: true);
+    storePlan();
+
+    var replays = 0;
+    await CourseProgressWriter(
+      readUses: (language) async {
+        replays++;
+        lapsePlan();
+        return analytics.store[language]!;
+      },
+    ).update(analyticsRoom, 'es');
+
+    expect(replays, 1);
+    expect(
+      ErrorHandler.reportedOnceKeysForTest,
+      isNot(contains('course-progress-replay:$courseRoomId:$missionId')),
+    );
+    final written = FakeMatrixApi.calledEndpoints[progressWrites().single]!;
+    // The session was saved after its uses, so its save completed the Mission.
+    expect(
+      written.single.toString(),
+      contains('"first_completed_at":"2026-05-01T12:00:00.000Z"'),
+    );
+  });
+
+  test('a completion is not dated until the plans are loaded', () async {
+    stubOutline();
+    registerCourse();
+    registerSavedSession(awardedGoals: 5);
+    await readXp(sessionXp: 900);
+    // Practice a month after the save completes the Mission without its goals;
+    // with them, the save already had.
+    analytics.store['es']!.add(
+      use(lemma: 'casa', xp: 100, ts: DateTime.utc(2026, 6, 1)),
+    );
+    await cache.refresh();
+    final analyticsRoom = analyticsRoomWithRecord(null, filesSession: true);
+    final writer = CourseProgressWriter(
+      readUses: (language) async {
+        // The plan lands while the uses are read.
+        storePlan();
+        return analytics.store[language]!;
+      },
+    );
+    String lastWritten() =>
+        FakeMatrixApi.calledEndpoints[progressWrites().single]!.last.toString();
+
+    await writer.update(analyticsRoom, 'es');
+    expect(lastWritten(), contains('"completed":true'));
+    expect(lastWritten(), contains('"first_completed_at":null'));
+
+    storePlan();
+    await writer.update(analyticsRoom, 'es');
+    expect(
+      lastWritten(),
+      contains('"first_completed_at":"2026-05-01T12:00:00.000Z"'),
+    );
+  });
+}
+
+/// A session room that says when its state is about to be read.
+class _SessionRoom extends Room {
+  _SessionRoom({
+    required super.id,
+    required super.client,
+    required super.membership,
+  });
+
+  void Function()? beforeRead;
+
+  @override
+  StrippedStateEvent? getState(String typeKey, [String stateKey = '']) {
+    beforeRead?.call();
+    return super.getState(typeKey, stateKey);
+  }
 }
 
 class _Analytics implements AnalyticsDataService {
