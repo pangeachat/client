@@ -289,6 +289,32 @@ void main() {
         expect(idsOf(shown, 'lo-2'), {'b2'});
       });
 
+      test('with no entry selection left, the fallback shows at most '
+          '$questEntryFallbackLimit, in listing order', () {
+        final many = [for (var i = 1; i <= 8; i++) activity('c$i')];
+        final source = outline({'lo-3': many});
+        final shown = source.forRules(withCopy({'lo-3': []}));
+        expect(idsOf(shown, 'lo-3'), {'c1', 'c2', 'c3', 'c4', 'c5'});
+      });
+
+      test('the entry\'s own selection is shown whole, not cut', () {
+        final many = [for (var i = 1; i <= 8; i++) activity('c$i')];
+        final source = outline({'lo-3': many});
+        final withSelection = QuestOutline(
+          quest: source.quest.withSequence([
+            for (final step in source.quest.sequence)
+              QuestObjectiveStep(
+                objective: step.objective,
+                wasMinted: false,
+                activityIds: [for (var i = 8; i >= 2; i--) 'c$i'],
+              ),
+          ]),
+          groups: source.groups,
+        );
+        final shown = withSelection.forRules(withCopy({'lo-3': []}));
+        expect(idsOf(shown, 'lo-3').length, 7);
+      });
+
       test('a selection with one available activity shows only that one', () {
         final shown = withEntrySelection().forRules(
           withCopy({

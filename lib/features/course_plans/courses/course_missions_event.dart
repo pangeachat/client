@@ -323,12 +323,24 @@ List<String> missionShownActivityIds(
   final candidates = library.isNotEmpty ? library : notRemoved;
   // In the entry's selection order when it wins, else the listing's, as for
   // a course with no list of its own ([QuestOutline.restrictedTo]).
-  return effectivePinnedActivityIds(
+  final shown = effectivePinnedActivityIds(
     candidates.toSet(),
     null,
     selected: entrySelection,
   ).toList();
+  // The entry's own selection is shown whole, as the quest shows it. Without
+  // one, the quest shows a short ranked list, so the fallback is cut to the
+  // same length rather than every activity the listing returns for the
+  // Can-Do. In a course room the listing is newest first, not ranked, until
+  // client#9864.
+  final entryWins = entrySelection?.any(candidates.toSet().contains) ?? false;
+  return entryWins ? shown : shown.take(questEntryFallbackLimit).toList();
 }
+
+/// The most activities a Can-Do shows when neither the course nor its quest
+/// entry has any selected activity left: the quests doc's short ranked list,
+/// at most about five. Mirrors choreo's `QUEST_ENTRY_LISTING_LIMIT`.
+const questEntryFallbackLimit = 5;
 
 extension QuestOutlineForCourse on QuestOutline {
   /// This outline as [room]'s course shows it — the one helper every reader of
