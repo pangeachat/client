@@ -1988,7 +1988,7 @@
     "activityRatingMeterLabel": "{percent}% positive ({count, plural, =1{1 ireyithingi} other{{count} iireyithingi}})",
     "newActivityBadge": "ENTSHA",
     "exitVocabPracticeSession": "Oku kuza kuphelisa umthambo wakho wamagama. Uza kugcina i-XP oyizuzileyo, kodwa uphoswe nayiphi na ibhonasi yokugqiba.",
-    "exitGrammarPracticeSession": "Oku kuza kuphelisa umthambo wakho wegama. Uza kugcina i-XP oyizuzileyo, kodwa uphoswe nayiphi na ibhonasi yokugqiba.",
+    "exitGrammarPracticeSession": "Oku kuza kuphelisa umthambo wakho wegrama. Uza kugcina i-XP oyizuzileyo, kodwa uphoswe nayiphi na ibhonasi yokugqiba.",
     "activityFilterButtonsLabel": "Inqanaba, abadlali, kunye namaqhosha okucoca isimo",
     "mapFilterAllLevels": "Onke amanqanaba",
     "mapFilterAllPlayers": "Bonke abadlali",
