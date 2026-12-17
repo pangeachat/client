@@ -8,6 +8,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 import 'package:provider/provider.dart';
+import 'package:universal_html/controller.dart';
+import 'package:universal_html/html.dart' as html;
 
 import 'package:fluffychat/features/subscription/widgets/star_background.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -44,7 +46,8 @@ void main() {
   tearDownAll(() => client.dispose());
 
   /// Reports a keyboard of [height] the way a phone does: it covers the
-  /// navigation bar first, so the page only gets shorter once it is past it.
+  /// navigation bar first, so a page that stops above the bar only gets shorter
+  /// once the keyboard is past it.
   void setKeyboardHeight(WidgetTester tester, double height) {
     tester.view.viewInsets = FakeViewPadding(bottom: height * pixelRatio);
     tester.view.viewPadding = const FakeViewPadding(
@@ -123,6 +126,29 @@ void main() {
     await expectKeyboardLeavesStarsAlone(tester);
   });
 
+  // Chrome on Android closes its keyboard in two steps. By the first one the
+  // field has lost focus, and then the web engine reports no keyboard: it gives
+  // the app only the part of the browser's window that is still in sight.
+  testWidgets('a keyboard closing in an Android browser leaves them alone', (
+    tester,
+  ) async {
+    final noBrowser = WindowController.instance.window;
+    WindowController.instance.window = _BrowserWindow(innerHeight: 800);
+    addTearDown(() => WindowController.instance.window = noBrowser);
+    await pumpDiscountCodePage(tester);
+    final withoutKeyboard = tester.getRect(art);
+
+    for (final heightInSight in [564.0, 800.0]) {
+      tester.view.physicalSize = Size(360, heightInSight) * pixelRatio;
+      await tester.pump();
+      expect(
+        tester.getRect(art),
+        withoutKeyboard,
+        reason: '$heightInSight of the window in sight',
+      );
+    }
+  });
+
   testWidgets('turning the phone fits the stars to the page again', (
     tester,
   ) async {
@@ -135,4 +161,11 @@ void main() {
     expect(tester.getSize(page).width, 800);
     expect(tester.getRect(art), tester.getRect(page));
   });
+}
+
+class _BrowserWindow extends Fake implements html.Window {
+  @override
+  final int innerHeight;
+
+  _BrowserWindow({required this.innerHeight});
 }

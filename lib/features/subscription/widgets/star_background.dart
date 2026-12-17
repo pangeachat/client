@@ -1,8 +1,10 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:universal_html/html.dart' as html;
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/subscription/subscription_constants.dart';
@@ -27,8 +29,21 @@ class StarBackground extends StatelessWidget {
   double _heightBehindKeyboard(BuildContext context) {
     final view = View.of(context);
     final stripBelowPage = reachesScreenBottom ? 0.0 : view.viewPadding.bottom;
-    return math.max(0, view.viewInsets.bottom - stripBelowPage) /
+    final reported =
+        math.max(0, view.viewInsets.bottom - stripBelowPage) /
         view.devicePixelRatio;
+
+    // A browser on Android closes the keyboard in steps. From the moment the
+    // field loses focus, the web engine reports no keyboard: it gives the app
+    // only the part of the browser's window that is still in sight. The
+    // installed app has no such window, and reads null here.
+    final windowHeight = html.window.innerHeight;
+    if (windowHeight == null ||
+        defaultTargetPlatform != TargetPlatform.android) {
+      return reported;
+    }
+    final appHeight = view.physicalSize.height / view.devicePixelRatio;
+    return reported + math.max(0, windowHeight - appHeight);
   }
 
   @override
