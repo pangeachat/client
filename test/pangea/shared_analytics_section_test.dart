@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -272,6 +273,34 @@ void main() {
 
       expect(twoRows.height, oneRow.height * 2);
       expect(oneRow.top, twoRows.top);
+    });
+
+    // Each picture stands beside the name it belongs to.
+    testWidgets('reads a teacher and another viewer out once each', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      const tutorId = '@tutor:fakeServer.notExisting';
+      client.rooms = [
+        course(client, courseId, [teacherId]),
+        analyticsRoom(client, [teacherId, tutorId]),
+      ];
+      await open(tester);
+
+      final spoken = <String>[];
+      void listen(SemanticsNode node) {
+        spoken.add(node.label);
+        node.visitChildren((child) {
+          listen(child);
+          return true;
+        });
+      }
+
+      listen(tester.getSemantics(find.byType(Scaffold)));
+      final heard = spoken.join('\n');
+      expect('Rivera'.allMatches(heard), hasLength(1), reason: heard);
+      expect('Tutor'.allMatches(heard), hasLength(1), reason: heard);
+      semantics.dispose();
     });
 
     testWidgets('names leaving when one of two courses can be left', (

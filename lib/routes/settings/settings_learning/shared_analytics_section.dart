@@ -125,9 +125,11 @@ class _SharedAnalyticsSectionState extends State<SharedAnalyticsSection> {
                   ListTile(subtitle: Text(l10n.sharedAnalyticsOthersTitle)),
                   for (final viewer in sharing.others)
                     ListTile(
-                      leading: Avatar(
-                        mxContent: viewer.avatarUrl,
-                        name: viewer.calcDisplayname(),
+                      leading: ExcludeSemantics(
+                        child: Avatar(
+                          mxContent: viewer.avatarUrl,
+                          name: viewer.calcDisplayname(),
+                        ),
                       ),
                       title: Text(viewer.calcDisplayname()),
                       trailing: IconButton(
@@ -199,10 +201,12 @@ class SharedCourseTile extends StatelessWidget {
             Row(
               spacing: 8.0,
               children: [
-                Avatar(
-                  mxContent: teacher.avatarUrl,
-                  name: teacher.calcDisplayname(),
-                  size: 24.0,
+                ExcludeSemantics(
+                  child: Avatar(
+                    mxContent: teacher.avatarUrl,
+                    name: teacher.calcDisplayname(),
+                    size: 24.0,
+                  ),
                 ),
                 Flexible(child: Text(teacher.calcDisplayname())),
               ],
