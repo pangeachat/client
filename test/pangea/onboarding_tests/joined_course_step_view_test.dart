@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:async/async.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -356,6 +357,22 @@ void main() {
       await tester.ensureVisible(find.text(notice));
       await tester.pumpAndSettle();
       expect(find.text(notice).hitTestable(), findsOneWidget);
+    });
+
+    testWidgets('in a short window, where the keyboard scrolls the page', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(667, 220);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      seedCourse(requireAccess: true);
+      await pumpPage(tester);
+      final top = tester.getTopLeft(find.text(notice)).dy;
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyEvent(LogicalKeyboardKey.pageDown);
+      await tester.pumpAndSettle();
+      expect(tester.getTopLeft(find.text(notice)).dy, lessThan(top));
     });
   });
 }
