@@ -64,11 +64,14 @@ class DeleteSpaceDialog extends StatefulWidget {
       future: () => room.deleteSpace(deleteRoomIds ?? []),
     );
 
-    if (!result.isError) {
-      // Deleting a course is the World/home reset (parity with leaving one):
-      // drop every panel and the `?c=` scope, back to the world map.
-      router.go(WorkspaceNav.clearAll());
+    if (result.isError) {
+      SpaceGoneGate.unsuppressFor(room.id);
+      return;
     }
+
+    // Deleting a course is the World/home reset (parity with leaving one):
+    // drop every panel and the `?c=` scope, back to the world map.
+    router.go(WorkspaceNav.clearAll());
   }
 
   @override

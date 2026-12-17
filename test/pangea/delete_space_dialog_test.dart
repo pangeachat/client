@@ -18,6 +18,7 @@ import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/tutorials/tutorial_enum.dart';
 import 'package:fluffychat/features/tutorials/tutorial_overlay_controller.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/spaces/space_gone_gate.dart';
 import 'package:fluffychat/routes/chat/chat_details/confirm_delete_space_dialog.dart';
 import 'package:fluffychat/routes/chat/chat_details/delete_space_dialog.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details.dart';
@@ -312,6 +313,21 @@ void main() {
     await tester.tap(find.text('Close'));
     await letRequestsAnswer(tester);
     expect(router.state.uri.path, coursePath);
+
+    // Another admin deletes the course later: this one is still told.
+    final room = client.getRoomById(spaceId)!..membership = Membership.leave;
+    room.setState(
+      Event(
+        type: EventTypes.RoomMember,
+        content: {'membership': 'leave', SpaceGoneGate.deletedContentKey: true},
+        stateKey: userId,
+        senderId: userId,
+        eventId: '\$leave',
+        originServerTs: DateTime.now(),
+        room: room,
+      ),
+    );
+    expect(SpaceGoneGate.reasonFor(room), SpaceGoneReason.deleted);
   });
 }
 
