@@ -15,14 +15,19 @@ import 'package:fluffychat/features/subscription/subscription_constants.dart';
 /// would shrink with it (#10145). This art keeps the height the page has
 /// without a keyboard, so the stars hold still and the keyboard covers them.
 class StarBackground extends StatelessWidget {
-  const StarBackground({super.key});
+  /// Whether the page runs to the bottom edge of the screen, behind the home
+  /// indicator or navigation bar. A page in the workspace shell stops above it.
+  final bool reachesScreenBottom;
 
-  /// How much the keyboard has shortened the page: what it covers beyond the
-  /// home indicator's strip, which the page never reaches into. Read from the
+  const StarBackground({super.key, this.reachesScreenBottom = false});
+
+  /// How much the keyboard has shortened the page: all that it covers, less the
+  /// home indicator's strip where the page never reached into it. Read from the
   /// window, as a [Scaffold] hides the keyboard from the body it resizes.
-  static double _heightBehindKeyboard(BuildContext context) {
+  double _heightBehindKeyboard(BuildContext context) {
     final view = View.of(context);
-    return math.max(0, view.viewInsets.bottom - view.viewPadding.bottom) /
+    final stripBelowPage = reachesScreenBottom ? 0.0 : view.viewPadding.bottom;
+    return math.max(0, view.viewInsets.bottom - stripBelowPage) /
         view.devicePixelRatio;
   }
 

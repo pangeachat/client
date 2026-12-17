@@ -63,7 +63,7 @@ class FreeTrialStepView extends StatelessWidget {
             Expanded(
               child: Stack(
                 children: [
-                  const StarBackground(),
+                  const StarBackground(reachesScreenBottom: true),
                   Center(
                     child: Container(
                       // Matches the wizard shell in onboarding_page.dart.
