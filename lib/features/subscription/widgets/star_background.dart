@@ -33,17 +33,20 @@ class StarBackground extends StatelessWidget {
         math.max(0, view.viewInsets.bottom - stripBelowPage) /
         view.devicePixelRatio;
 
-    // A browser on Android closes the keyboard in steps. From the moment the
-    // field loses focus, the web engine reports no keyboard: it gives the app
-    // only the part of the browser's window that is still in sight. The
-    // installed app has no such window, and reads null here.
+    // Chrome on Android takes away its own bar above the keyboard first, and
+    // the keyboard a moment later. If the field has lost focus by then, the web
+    // engine reports no keyboard in between: it gives the app only the part of
+    // the browser's window that is still in sight. The installed app has no
+    // such window, and reads null here.
     final windowHeight = html.window.innerHeight;
     if (windowHeight == null ||
         defaultTargetPlatform != TargetPlatform.android) {
       return reported;
     }
     final appHeight = view.physicalSize.height / view.devicePixelRatio;
-    return reported + math.max(0, windowHeight - appHeight);
+    // The larger of the two, not their sum: just after the field loses focus,
+    // both hold the whole keyboard.
+    return math.max(reported, windowHeight - appHeight);
   }
 
   @override

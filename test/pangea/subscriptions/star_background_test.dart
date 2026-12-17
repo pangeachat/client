@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 
@@ -126,27 +127,76 @@ void main() {
     await expectKeyboardLeavesStarsAlone(tester);
   });
 
-  // Chrome on Android closes its keyboard in two steps. By the first one the
-  // field has lost focus, and then the web engine reports no keyboard: it gives
-  // the app only the part of the browser's window that is still in sight.
-  testWidgets('a keyboard closing in an Android browser leaves them alone', (
+  /// Runs the rest of the test as in a browser whose window is [height] high.
+  _BrowserWindow useBrowserWindow({required int height}) {
+    final noBrowser = WindowController.instance.window;
+    final browserWindow = _BrowserWindow(innerHeight: height);
+    WindowController.instance.window = browserWindow;
+    addTearDown(() => WindowController.instance.window = noBrowser);
+    return browserWindow;
+  }
+
+  // Chrome takes away its own bar above the keyboard first, and the keyboard a
+  // moment later. If the field has lost focus by then, the web engine reports
+  // no keyboard in between: it gives the app only the part of the browser's
+  // window that is still in sight.
+  testWidgets('a keyboard in an Android browser leaves them alone', (
     tester,
   ) async {
-    final noBrowser = WindowController.instance.window;
-    WindowController.instance.window = _BrowserWindow(innerHeight: 800);
-    addTearDown(() => WindowController.instance.window = noBrowser);
+    final browserWindow = useBrowserWindow(height: 800);
     await pumpDiscountCodePage(tester);
     final withoutKeyboard = tester.getRect(art);
 
-    for (final heightInSight in [564.0, 800.0]) {
-      tester.view.physicalSize = Size(360, heightInSight) * pixelRatio;
+    for (final (state, windowHeight, appHeight, keyboardHeight) in [
+      ('open', 800, 800.0, 300.0),
+      ('closing, after the first step', 800, 564.0, 0.0),
+      ('closed', 800, 800.0, 0.0),
+      ('open where the browser hides its toolbar for it', 856, 800.0, 300.0),
+      ('open where the window itself gets shorter', 500, 800.0, 300.0),
+    ]) {
+      browserWindow.innerHeight = windowHeight;
+      tester.view.physicalSize = Size(360, appHeight) * pixelRatio;
+      setKeyboardHeight(tester, keyboardHeight);
       await tester.pump();
-      expect(
-        tester.getRect(art),
-        withoutKeyboard,
-        reason: '$heightInSight of the window in sight',
-      );
+      expect(tester.getRect(art), withoutKeyboard, reason: 'keyboard $state');
     }
+  });
+
+  // A finger on a button takes the field's focus as it goes down, and opens the
+  // next page as it lifts. Between the two, the web engine has already measured
+  // the app without the keyboard's part, but still reports the keyboard. It
+  // tells the app of both at the browser's next step.
+  testWidgets('a page opened before that keyboard closes has them in place', (
+    tester,
+  ) async {
+    useBrowserWindow(height: 800);
+    await pumpOnPhone(tester, const Scaffold(body: TextField()));
+    setKeyboardHeight(tester, 300);
+    await tester.pump();
+
+    tester.platformDispatcher.onMetricsChanged = null;
+    tester.view.physicalSize = const Size(360, 500) * pixelRatio;
+    tester.platformDispatcher.onMetricsChanged =
+        tester.binding.handleMetricsChanged;
+    unawaited(
+      tester
+          .state<NavigatorState>(find.byType(Navigator))
+          .push(
+            PageRouteBuilder(
+              transitionDuration: Duration.zero,
+              pageBuilder: (_, _, _) =>
+                  FreeTrialStepView(client: client, forward: () {}),
+            ),
+          ),
+    );
+    await tester.pump();
+    final asItOpened = tester.getRect(art);
+
+    tester.view.physicalSize = const Size(360, 800) * pixelRatio;
+    setKeyboardHeight(tester, 0);
+    await tester.pump(const Duration(milliseconds: 10));
+    expect(tester.getRect(art), tester.getRect(find.byType(StarBackground)));
+    expect(asItOpened, tester.getRect(art));
   });
 
   testWidgets('turning the phone fits the stars to the page again', (
@@ -165,7 +215,7 @@ void main() {
 
 class _BrowserWindow extends Fake implements html.Window {
   @override
-  final int innerHeight;
+  int innerHeight;
 
   _BrowserWindow({required this.innerHeight});
 }
