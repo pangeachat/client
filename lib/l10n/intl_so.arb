@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-15 13:36:05.298279",
+    "@@last_modified": "2026-12-17 09:45:09.623482",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "Waad ku mahadsan tahay jawaab celintaada!",
     "activityRatingMeterLabel": "{percent}% mid wanaagsan ({count, plural, =1{1 qiimayn} other{{count} qiimayn}})",
     "newActivityBadge": "CUSUB",
-    "exitVocabPracticeSession": "Horumarkaaga fadhiga ku celcelinta erayada hadda lama kaydin doono.",
-    "exitGrammarPracticeSession": "Horumarkaaga fadhiga ku celcelinta naxwaha hadda lama kaydin doono.",
+    "exitVocabPracticeSession": "Tani waxay soo afjari doontaa ku celcelinta erayadaada. Waxaad heli doontaa XP-da aad kasbatay, laakiin waxaad waayi doontaa gunno kasta oo aad ku dhammaysato.",
+    "exitGrammarPracticeSession": "Tani waxay soo afjari doontaa ku celcelinta naxwahaaga. Waxaad heli doontaa XP-da aad kasbatay, laakiin waxaad waayi doontaa gunno kasta oo aad ku dhammaysato.",
     "activityFilterButtonsLabel": "Badhamada shaandhaynta heerka, ciyaartoyda, iyo heerka",
     "mapFilterAllLevels": "Dhammaan heerarka",
     "mapFilterAllPlayers": "Dhammaan ciyaartoyda",

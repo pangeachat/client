@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-15 13:35:55.251103",
+    "@@last_modified": "2026-12-17 09:45:00.145061",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "আপোনাৰ মতামতৰ বাবে ধন্যবাদ!",
     "activityRatingMeterLabel": "{percent}% ধনাত্মক ({count, plural, =1{1 ৰেটিং} other{{count} ৰেটিং}})",
     "newActivityBadge": "নতুন",
-    "exitVocabPracticeSession": "আপোনাৰ বৰ্তমানৰ শব্দভাণ্ডাৰ অনুশীলনৰ অগ্ৰগতি সংৰক্ষণ কৰা নহ'ব।",
-    "exitGrammarPracticeSession": "আপোনাৰ বৰ্তমানৰ ব্যাকৰণ অনুশীলনৰ অগ্ৰগতি সংৰক্ষণ কৰা নহ'ব।",
+    "exitVocabPracticeSession": "ইয়াৰ ফলত আপোনাৰ বৰ্তমানৰ শব্দভাণ্ডাৰ অনুশীলন শেষ হ'ব। আপুনি অৰ্জন কৰা XP ৰাখিব, কিন্তু শেষ কৰাৰ বাবে কোনো বোনাছ হেৰুৱাব।",
+    "exitGrammarPracticeSession": "ইয়াৰ ফলত আপোনাৰ বৰ্তমানৰ ব্যাকৰণ অনুশীলন শেষ হ'ব। আপুনি অৰ্জন কৰা XP ৰাখিব, কিন্তু শেষ কৰাৰ বাবে কোনো বোনাছ হেৰুৱাব।",
     "activityFilterButtonsLabel": "স্তৰ, খেলুৱৈ, আৰু স্থিতি ফিল্টাৰ বুটাম",
     "mapFilterAllLevels": "সকলো স্তৰ",
     "mapFilterAllPlayers": "সকলো খেলুৱৈ",

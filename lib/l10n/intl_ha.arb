@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-15 13:35:57.888566",
+    "@@last_modified": "2026-12-17 09:45:02.950058",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "Godiya da ra'ayinka!",
     "activityRatingMeterLabel": "{percent}% mai kyau ({count, plural, =1{ƙima 1} other{ƙididdiga {count}}})",
     "newActivityBadge": "SABO",
-    "exitVocabPracticeSession": "Ba za a adana ci gaban zaman koyon kalmomin da kake yi yanzu ba.",
-    "exitGrammarPracticeSession": "Ba za a adana ci gaban zaman koyon nahawun da kake yi yanzu ba.",
+    "exitVocabPracticeSession": "Wannan zai kawo ƙarshen zaman horon kalmomin ku na yanzu. Za ku riƙe XP ɗin da kuka samu, amma za ku rasa duk wani kari don gamawa.",
+    "exitGrammarPracticeSession": "Wannan zai kawo ƙarshen zaman horon nahawu na yanzu. Za ku riƙe XP ɗin da kuka samu, amma za ku rasa duk wani kari don gamawa.",
     "activityFilterButtonsLabel": "Mataki, 'yan wasa, da maɓallan tace matsayi",
     "mapFilterAllLevels": "Duk matakan",
     "mapFilterAllPlayers": "Duk 'yan wasan",

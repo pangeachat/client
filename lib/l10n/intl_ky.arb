@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-15 13:36:01.608532",
+    "@@last_modified": "2026-12-17 09:45:05.611828",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "Пикириңиз үчүн рахмат!",
     "activityRatingMeterLabel": "{percent}% оң ({count, plural, =1{1 баа} other{{count} баа}})",
     "newActivityBadge": "ЖАҢЫ",
-    "exitVocabPracticeSession": "Учурдагы сөз байлыгын үйрөнүү сессияңыздын жүрүшү сакталбайт.",
-    "exitGrammarPracticeSession": "Учурдагы грамматикалык практика сессияңыздын жүрүшү сакталбайт.",
+    "exitVocabPracticeSession": "Бул учурдагы сөз байлыгын үйрөнүү сессияңызды аяктайт. Сиз тапкан XP сакталып калат, бирок аягына чейин жеткендигиңиз үчүн берилүүчү бонусту өткөрүп жибересиз.",
+    "exitGrammarPracticeSession": "Бул учурдагы грамматикалык практикаңызды аяктайт. Сиз тапкан XP сакталып калат, бирок аягына чейин жеткендигиңиз үчүн берилүүчү бонусту өткөрүп жибересиз.",
     "activityFilterButtonsLabel": "Деңгээл, оюнчулар жана абал чыпкалоо баскычтары",
     "mapFilterAllLevels": "Бардык деңгээлдер",
     "mapFilterAllPlayers": "Бардык оюнчулар",

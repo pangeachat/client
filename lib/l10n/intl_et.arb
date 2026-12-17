@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-15 13:35:57.046932",
+    "@@last_modified": "2026-12-17 09:45:01.534290",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -9354,8 +9354,8 @@
     "rateActivityThanks": "Täname tagasiside eest!",
     "activityRatingMeterLabel": "{percent}% positiivne ({count, plural, =1{1 hinnang} other{{count} hinnangut}})",
     "newActivityBadge": "UUS",
-    "exitVocabPracticeSession": "Sinu praeguse sõnavara harjutamise seansi edenemist ei salvestata.",
-    "exitGrammarPracticeSession": "Sinu praeguse grammatika harjutamise seansi edenemist ei salvestata.",
+    "exitVocabPracticeSession": "See lõpetab sinu praeguse sõnavara harjutamise. Sa säilitad teenitud XP-d, kuid kaotad lõpetamise eest saadava boonuse.",
+    "exitGrammarPracticeSession": "See lõpetab sinu praeguse grammatika harjutamise. Sa säilitad teenitud XP-d, kuid kaotad lõpetamise eest saadava boonuse.",
     "activityFilterButtonsLabel": "Taseme, mängijate ja oleku filtri nupud",
     "mapFilterAllLevels": "Kõik tasemed",
     "mapFilterAllPlayers": "Kõik mängijad",

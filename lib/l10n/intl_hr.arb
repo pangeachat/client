@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-15 13:35:58.699148",
+    "@@last_modified": "2026-12-17 09:45:03.130747",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -9790,8 +9790,8 @@
     "rateActivityThanks": "Hvala na povratnim informacijama!",
     "activityRatingMeterLabel": "{percent}% pozitivno ({count, plural, =1{1 ocjena} other{{count} ocjena}})",
     "newActivityBadge": "NOVO",
-    "exitVocabPracticeSession": "Napredak vaše trenutne sesije vježbanja vokabulara neće biti spremljen.",
-    "exitGrammarPracticeSession": "Napredak vaše trenutne sesije vježbanja gramatike neće biti spremljen.",
+    "exitVocabPracticeSession": "Ovo će prekinuti vašu trenutnu vježbu rječnika. Zadržat ćete osvojeni XP, ali ćete propustiti bonus za završetak.",
+    "exitGrammarPracticeSession": "Ovo će prekinuti vašu trenutnu vježbu gramatike. Zadržat ćete osvojeni XP, ali ćete propustiti bonus za završetak.",
     "activityFilterButtonsLabel": "Gumbi za filtriranje razine, igrača i statusa",
     "mapFilterAllLevels": "Sve razine",
     "mapFilterAllPlayers": "Svi igrači",

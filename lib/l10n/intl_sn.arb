@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-15 13:36:05.205036",
+    "@@last_modified": "2026-12-17 09:45:09.246746",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "Ndatenda nemhinduro yako!",
     "activityRatingMeterLabel": "{percent}% yakanaka ({count, plural, =1{1 chiyero} other{{count} zviero}})",
     "newActivityBadge": "CHITSVA",
-    "exitVocabPracticeSession": "Kufambira mberi kwako kwechikamu chekudzidzira mazwi hakuzochengetedzwe.",
-    "exitGrammarPracticeSession": "Kufambira mberi kwako kwechikamu chekudzidzira girama hakuzochengetedzwe.",
+    "exitVocabPracticeSession": "Izvi zvichapedza kudzidzira kwako mazwi. Ucharamba uine XP yawawana, asi uchapotsa bhonasi yekupedza.",
+    "exitGrammarPracticeSession": "Izvi zvichapedza kudzidzira kwako girama. Ucharamba uine XP yawawana, asi uchapotsa bhonasi yekupedza.",
     "activityFilterButtonsLabel": "Mazinga, vatambi, uye mabhatani ekusefa mamiriro",
     "mapFilterAllLevels": "Mazinga ese",
     "mapFilterAllPlayers": "Vatambi vese",

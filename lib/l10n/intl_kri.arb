@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-15 13:36:01.629783",
+    "@@last_modified": "2026-12-17 09:45:05.085334",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "Tɛnki fɔ yu fidbak!",
     "activityRatingMeterLabel": "{percent}% pozitiv ({count, plural, =1{1 reting} other{{count} reting dɛn}})",
     "newActivityBadge": "FƆNƆN",
-    "exitVocabPracticeSession": "Yu vocab praktis seshɔn we yu de du naw nɔ go sev.",
-    "exitGrammarPracticeSession": "Yu grama praktis seshɔn we yu de du naw nɔ go sev.",
+    "exitVocabPracticeSession": "Dis go end yu vocab practice. Yu go kip di XP we yu don gɛt, but yu go mis ɛni bɔnɔs fɔ finish.",
+    "exitGrammarPracticeSession": "Dis go end yu grama practice. Yu go kip di XP we yu don gɛt, but yu go mis ɛni bɔnɔs fɔ finish.",
     "activityFilterButtonsLabel": "Level, pleya, ɛn status fita bɔtin dɛn",
     "mapFilterAllLevels": "Ɔl level dɛn",
     "mapFilterAllPlayers": "Ɔl pleya dɛn",

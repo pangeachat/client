@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-15 13:36:03.934697",
+    "@@last_modified": "2026-12-17 09:45:07.956166",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -9442,8 +9442,8 @@
     "rateActivityThanks": "Dziękujemy za Twoją opinię!",
     "activityRatingMeterLabel": "{percent}% pozytywnych ({count, plural, =1{1 ocena} other{{count} ocen}})",
     "newActivityBadge": "NOWOŚĆ",
-    "exitVocabPracticeSession": "Postępy w bieżącej sesji ćwiczenia słownictwa nie zostaną zapisane.",
-    "exitGrammarPracticeSession": "Postępy w bieżącej sesji ćwiczenia gramatyki nie zostaną zapisane.",
+    "exitVocabPracticeSession": "To zakończy aktualną sesję ćwiczenia słownictwa. Zachowasz zdobyte PD, ale stracisz bonus za ukończenie.",
+    "exitGrammarPracticeSession": "To zakończy aktualną sesję ćwiczenia gramatyki. Zachowasz zdobyte PD, ale stracisz bonus za ukończenie.",
     "activityFilterButtonsLabel": "Przyciski filtrowania: poziom, gracze i status",
     "mapFilterAllLevels": "Wszystkie poziomy",
     "mapFilterAllPlayers": "Wszyscy gracze",

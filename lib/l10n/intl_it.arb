@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-15 13:36:00.666861",
+    "@@last_modified": "2026-12-17 09:45:04.004558",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -9430,8 +9430,8 @@
     "rateActivityThanks": "Grazie per il tuo feedback!",
     "activityRatingMeterLabel": "{percent}% positivo ({count, plural, =1{1 valutazione} other{{count} valutazioni}})",
     "newActivityBadge": "NOVITÀ",
-    "exitVocabPracticeSession": "I progressi della tua attuale sessione di pratica del vocabolario non verranno salvati.",
-    "exitGrammarPracticeSession": "I progressi della tua attuale sessione di pratica della grammatica non verranno salvati.",
+    "exitVocabPracticeSession": "Questo terminerà la tua attuale pratica di vocabolario. Manterrai gli XP guadagnati, ma perderai qualsiasi bonus per il completamento.",
+    "exitGrammarPracticeSession": "Questo terminerà la tua attuale pratica di grammatica. Manterrai gli XP guadagnati, ma perderai qualsiasi bonus per il completamento.",
     "activityFilterButtonsLabel": "Pulsanti filtro per livello, giocatori e stato",
     "mapFilterAllLevels": "Tutti i livelli",
     "mapFilterAllPlayers": "Tutti i giocatori",

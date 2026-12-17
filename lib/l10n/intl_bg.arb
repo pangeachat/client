@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-15 13:35:54.817074",
+    "@@last_modified": "2026-12-17 09:44:59.819415",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "Благодарим за обратната връзка!",
     "activityRatingMeterLabel": "{percent}% положителни ({count, plural, =1{1 оценка} other{{count} оценки}})",
     "newActivityBadge": "НОВО",
-    "exitVocabPracticeSession": "Напредъкът ви в текущата тренировка за лексика няма да бъде запазен.",
-    "exitGrammarPracticeSession": "Напредъкът ви в текущата тренировка за граматика няма да бъде запазен.",
+    "exitVocabPracticeSession": "Това ще прекрати текущата ви практика на лексика. Ще запазите спечеления XP, но ще пропуснете всеки бонус за завършване.",
+    "exitGrammarPracticeSession": "Това ще прекрати текущата ви практика на граматика. Ще запазите спечеления XP, но ще пропуснете всеки бонус за завършване.",
     "activityFilterButtonsLabel": "Бутони за филтриране по ниво, играчи и статус",
     "mapFilterAllLevels": "Всички нива",
     "mapFilterAllPlayers": "Всички играчи",

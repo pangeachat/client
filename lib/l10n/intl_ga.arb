@@ -3512,7 +3512,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-15 13:35:57.856955",
+    "@@last_modified": "2026-12-17 09:45:02.312328",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -9368,8 +9368,8 @@
     "rateActivityThanks": "Go raibh maith agat as d'aiseolas!",
     "activityRatingMeterLabel": "{percent}% dearfach ({count, plural, =1{1 rátáil} other{{count} rátáil}})",
     "newActivityBadge": "NUA",
-    "exitVocabPracticeSession": "Ní shábhálfar do dhul chun cinn sa seisiún cleachtaidh foclóra reatha.",
-    "exitGrammarPracticeSession": "Ní shábhálfar do dhul chun cinn sa seisiún cleachtaidh gramadaí reatha.",
+    "exitVocabPracticeSession": "Cuirfidh sé seo deireadh le do sheisiún cleachtaidh foclóra reatha. Coinneoidh tú an XP atá tuillte agat, ach caillfidh tú aon bhónas as críochnú.",
+    "exitGrammarPracticeSession": "Cuirfidh sé seo deireadh le do sheisiún cleachtaidh gramadaí reatha. Coinneoidh tú an XP atá tuillte agat, ach caillfidh tú aon bhónas as críochnú.",
     "activityFilterButtonsLabel": "Cnaipí scagaire leibhéil, imreoirí, agus stádais",
     "mapFilterAllLevels": "Gach leibhéal",
     "mapFilterAllPlayers": "Gach imreoir",

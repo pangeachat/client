@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-15 13:36:03.117920",
+    "@@last_modified": "2026-12-17 09:45:07.254638",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "तपाईंको प्रतिक्रियाको लागि धन्यवाद!",
     "activityRatingMeterLabel": "{percent}% सकारात्मक ({count, plural, =1{१ मूल्याङ्कन} other{{count} मूल्याङ्कनहरू}})",
     "newActivityBadge": "नयाँ",
-    "exitVocabPracticeSession": "तपाईंको हालको शब्दावली अभ्यास सत्रको प्रगति बचत गरिने छैन।",
-    "exitGrammarPracticeSession": "तपाईंको हालको व्याकरण अभ्यास सत्रको प्रगति बचत गरिने छैन।",
+    "exitVocabPracticeSession": "यसले तपाईंको हालको शब्दावली अभ्यास समाप्त गर्नेछ। तपाईंले कमाएको XP राख्नुहुनेछ, तर पूरा गरेबापतको कुनै पनि बोनस गुमाउनुहुनेछ।",
+    "exitGrammarPracticeSession": "यसले तपाईंको हालको व्याकरण अभ्यास समाप्त गर्नेछ। तपाईंले कमाएको XP राख्नुहुनेछ, तर पूरा गरेबापतको कुनै पनि बोनस गुमाउनुहुनेछ।",
     "activityFilterButtonsLabel": "स्तर, खेलाडी र स्थिति फिल्टर बटनहरू",
     "mapFilterAllLevels": "सबै स्तरहरू",
     "mapFilterAllPlayers": "सबै खेलाडीहरू",

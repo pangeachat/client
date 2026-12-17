@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-15 13:36:05.561003",
+    "@@last_modified": "2026-12-17 09:45:10.231498",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "Re leboha maikutlo a hao!",
     "activityRatingMeterLabel": "{percent}% e ntle ({count, plural, =1{tekanyetso e 1} other{ditekanyetso tse {count}}})",
     "newActivityBadge": "E NCHA",
-    "exitVocabPracticeSession": "Tsoelo-pele ea hau ea hajoale ea ho itloaetsa mantsoe a macha e ke ke ea bolokoa.",
-    "exitGrammarPracticeSession": "Tsoelo-pele ea hau ea hajoale ea ho itloaetsa sebōpeho-puo e ke ke ea bolokoa.",
+    "exitVocabPracticeSession": "Sena se tla fedisa tloaelo ya hao ya ha jwale ya mantswe. O tla boloka XP eo o e fumaneng, empa o tla fosa bonase leha e le bofe ba ho qeta.",
+    "exitGrammarPracticeSession": "Sena se tla fedisa tloaelo ya hao ya ha jwale ya sebōpeho-puo. O tla boloka XP eo o e fumaneng, empa o tla fosa bonase leha e le bofe ba ho qeta.",
     "activityFilterButtonsLabel": "Maemo, libapali, le likonopo tsa ho sefa boemo",
     "mapFilterAllLevels": "Maemo ohle",
     "mapFilterAllPlayers": "Libapali tsohle",

@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-12-15 13:36:00.681290",
+    "@@last_modified": "2026-12-17 09:45:04.982562",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "អរគុណ​សម្រាប់​មតិយោបល់​របស់​អ្នក!",
     "activityRatingMeterLabel": "{percent}% វិជ្ជមាន ({count, plural, =1{1 ការ​វាយតម្លៃ} other{{count} ការ​វាយតម្លៃ}})",
     "newActivityBadge": "ថ្មី",
-    "exitVocabPracticeSession": "វឌ្ឍនភាពវគ្គហ្វឹកហាត់វាក្យសព្ទបច្ចុប្បន្នរបស់អ្នកនឹងមិនត្រូវបានរក្សាទុកទេ។",
-    "exitGrammarPracticeSession": "វឌ្ឍនភាពវគ្គហ្វឹកហាត់វេយ្យាករណ៍បច្ចុប្បន្នរបស់អ្នកនឹងមិនត្រូវបានរក្សាទុកទេ។",
+    "exitVocabPracticeSession": "វានឹងបញ្ចប់ការអនុវត្តវាក្យសព្ទបច្ចុប្បន្នរបស់អ្នក។ អ្នកនឹងទទួលបាន XP ដែលអ្នករកបាន ប៉ុន្តែបាត់បង់រង្វាន់សម្រាប់ការបញ្ចប់។",
+    "exitGrammarPracticeSession": "វានឹងបញ្ចប់ការអនុវត្តវេយ្យាករណ៍បច្ចុប្បន្នរបស់អ្នក។ អ្នកនឹងទទួលបាន XP ដែលអ្នករកបាន ប៉ុន្តែបាត់បង់រង្វាន់សម្រាប់ការបញ្ចប់។",
     "activityFilterButtonsLabel": "ប៊ូតុង​ត្រង​កម្រិត អ្នកលេង និង​ស្ថានភាព",
     "mapFilterAllLevels": "គ្រប់​កម្រិត",
     "mapFilterAllPlayers": "គ្រប់​អ្នកលេង",
