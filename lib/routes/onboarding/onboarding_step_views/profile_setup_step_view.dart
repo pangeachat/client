@@ -89,6 +89,8 @@ class ProfileSetupStepViewState extends State<ProfileSetupStepView> {
     final client = Matrix.of(context).client;
     final userID = client.userID!;
     final profile = await client.fetchOwnProfile();
+    // Left before the profile loaded. The step saves its own defaults.
+    if (!mounted) return;
 
     // A random preset only for an account with no avatar yet: onboarding
     // restarted before the learning language was saved keeps the saved one.
