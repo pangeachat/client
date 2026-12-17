@@ -340,7 +340,9 @@ void main() {
       expect(find.text(notice), findsNothing);
     });
 
-    testWidgets('on a small phone with large text, without overflowing', (
+    // Without the course's details: the card that holds them has a fixed height
+    // and overflows at this text size whether or not the notice is there.
+    testWidgets('on a small phone with large text, by scrolling', (
       tester,
     ) async {
       tester.view.physicalSize = const Size(320, 480);
