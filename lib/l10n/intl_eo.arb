@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-15 13:35:56.526416",
+    "@@last_modified": "2026-12-17 09:45:01.111583",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10296,8 +10296,8 @@
     "rateActivityThanks": "Dankon pro via reagoj!",
     "activityRatingMeterLabel": "{percent}% pozitiva ({count, plural, =1{1 takso} other{{count} taksoj}})",
     "newActivityBadge": "NOVA",
-    "exitVocabPracticeSession": "Via nuna progreso en la vortopraktika sesio ne estos konservita.",
-    "exitGrammarPracticeSession": "Via nuna progreso en la gramatikpraktika sesio ne estos konservita.",
+    "exitVocabPracticeSession": "Ĉi tio finos vian nunan vortopraktikon. Vi konservos la XP-on, kiun vi gajnis, sed maltrafos ajnan gratifikon pro kompletigo.",
+    "exitGrammarPracticeSession": "Ĉi tio finos vian nunan gramatikpraktikon. Vi konservos la XP-on, kiun vi gajnis, sed maltrafos ajnan gratifikon pro kompletigo.",
     "activityFilterButtonsLabel": "Filtraj butonoj por nivelo, ludantoj kaj stato",
     "mapFilterAllLevels": "Ĉiuj niveloj",
     "mapFilterAllPlayers": "Ĉiuj ludantoj",

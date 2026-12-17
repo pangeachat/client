@@ -422,7 +422,10 @@ class ChatView extends StatelessWidget {
                           //     child: ChatEventList(controller: controller),
                           //   ),
                           // ),
+                          // Keyed so the list keeps its state when the goal
+                          // band above and the bar below change in one frame.
                           Expanded(
+                            key: const ValueKey('chat-timeline'),
                             child: Stack(
                               children: [
                                 GestureDetector(

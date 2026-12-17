@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-15 13:35:59.251699",
+    "@@last_modified": "2026-12-17 09:45:03.432002",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -9460,8 +9460,8 @@
     "rateActivityThanks": "Köszönjük visszajelzésedet!",
     "activityRatingMeterLabel": "{percent}% pozitív ({count, plural, =1{1 értékelés} other{{count} értékelés}})",
     "newActivityBadge": "ÚJ",
-    "exitVocabPracticeSession": "Az aktuális szókincsgyakorló-munkamenet előrehaladása nem lesz elmentve.",
-    "exitGrammarPracticeSession": "Az aktuális nyelvtani gyakorló-munkamenet előrehaladása nem lesz elmentve.",
+    "exitVocabPracticeSession": "Ezzel befejezed az aktuális szókincsgyakorlást. Megtartod a megszerzett XP-t, de elveszíted a befejezésért járó bónuszt.",
+    "exitGrammarPracticeSession": "Ezzel befejezed az aktuális nyelvtani gyakorlást. Megtartod a megszerzett XP-t, de elveszíted a befejezésért járó bónuszt.",
     "activityFilterButtonsLabel": "Szint, játékosok és állapot szűrőgombok",
     "mapFilterAllLevels": "Minden szint",
     "mapFilterAllPlayers": "Minden játékos",

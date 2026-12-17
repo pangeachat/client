@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-15 13:36:04.728998",
+    "@@last_modified": "2026-12-17 09:45:08.898569",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -10296,8 +10296,8 @@
     "rateActivityThanks": "Ďakujeme za vašu spätnú väzbu!",
     "activityRatingMeterLabel": "{percent}% pozitívnych ({count, plural, =1{1 hodnotenie} other{{count} hodnotení}})",
     "newActivityBadge": "NOVÉ",
-    "exitVocabPracticeSession": "Váš aktuálny pokrok v precvičovaní slovnej zásoby sa neuloží.",
-    "exitGrammarPracticeSession": "Váš aktuálny pokrok v precvičovaní gramatiky sa neuloží.",
+    "exitVocabPracticeSession": "Týmto sa ukončí vaše aktuálne precvičovanie slovnej zásoby. Získané XP vám zostanú, ale prídete o bonus za dokončenie.",
+    "exitGrammarPracticeSession": "Týmto sa ukončí vaše aktuálne precvičovanie gramatiky. Získané XP vám zostanú, ale prídete o bonus za dokončenie.",
     "activityFilterButtonsLabel": "Tlačidlá filtra úrovne, hráčov a stavu",
     "mapFilterAllLevels": "Všetky úrovne",
     "mapFilterAllPlayers": "Všetci hráči",

@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-15 13:36:07.390252",
+    "@@last_modified": "2026-12-17 09:45:11.907928",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "אַ דאַנק פֿאַר אײַער פֿידבעק!",
     "activityRatingMeterLabel": "{percent}% פּאָזיטיוו ({count, plural, =1{1 רייטינג} other{{count} רייטינגען}})",
     "newActivityBadge": "נײַ",
-    "exitVocabPracticeSession": "דיין איצטיקער וואָקאַבולאַר פּראַקטיש סעסיע פּראָגרעס וועט נישט געראַטעוועט ווערן.",
-    "exitGrammarPracticeSession": "דיין איצטיקער גראַמאַטיק פּראַקטיש סעסיע פּראָגרעס וועט נישט געראַטעוועט ווערן.",
+    "exitVocabPracticeSession": "דאָס וועט ענדיקן אייער איצטיקע וואָקאַבולאַר-פּראַקטיק. איר וועט האַלטן די XP וואָס איר האָט פאַרדינט, אָבער פאַרפעלן יעדן באָנוס פֿאַר ענדיקן.",
+    "exitGrammarPracticeSession": "דאָס וועט ענדיקן אייער איצטיקע גראַמאַטיק-פּראַקטיק. איר וועט האַלטן די XP וואָס איר האָט פאַרדינט, אָבער פאַרפעלן יעדן באָנוס פֿאַר ענדיקן.",
     "activityFilterButtonsLabel": "פֿילטער קנעפּלעך פֿאַר ניוואָ, שפּילערס און סטאַטוס",
     "mapFilterAllLevels": "אַלע ניוואָען",
     "mapFilterAllPlayers": "אַלע שפּילערס",

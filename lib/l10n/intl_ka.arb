@@ -1900,7 +1900,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-15 13:36:00.683056",
+    "@@last_modified": "2026-12-17 09:45:04.539994",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10251,8 +10251,8 @@
     "rateActivityThanks": "გმადლობთ გამოხმაურებისთვის!",
     "activityRatingMeterLabel": "{percent}% დადებითი ({count, plural, =1{1 შეფასება} other{{count} შეფასება}})",
     "newActivityBadge": "ახალი",
-    "exitVocabPracticeSession": "თქვენი მიმდინარე ლექსიკის სავარჯიშო სესიის პროგრესი არ შეინახება.",
-    "exitGrammarPracticeSession": "თქვენი მიმდინარე გრამატიკის სავარჯიშო სესიის პროგრესი არ შეინახება.",
+    "exitVocabPracticeSession": "ეს დაასრულებს თქვენს მიმდინარე ლექსიკის პრაქტიკას. თქვენ შეინარჩუნებთ მიღებულ XP-ს, მაგრამ დაკარგავთ დასრულებისთვის განკუთვნილ ბონუსს.",
+    "exitGrammarPracticeSession": "ეს დაასრულებს თქვენს მიმდინარე გრამატიკის პრაქტიკას. თქვენ შეინარჩუნებთ მიღებულ XP-ს, მაგრამ დაკარგავთ დასრულებისთვის განკუთვნილ ბონუსს.",
     "activityFilterButtonsLabel": "დონე, მოთამაშეები და სტატუსის ფილტრის ღილაკები",
     "mapFilterAllLevels": "ყველა დონე",
     "mapFilterAllPlayers": "ყველა მოთამაშე",

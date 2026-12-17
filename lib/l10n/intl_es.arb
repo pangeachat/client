@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-15 13:35:56.597064",
+    "@@last_modified": "2026-12-17 09:45:01.481349",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -7634,8 +7634,8 @@
     "rateActivityThanks": "¡Gracias por tus comentarios!",
     "activityRatingMeterLabel": "{percent}% positivo ({count, plural, =1{1 calificación} other{{count} calificaciones}})",
     "newActivityBadge": "NUEVO",
-    "exitVocabPracticeSession": "No se guardará el progreso de tu sesión actual de práctica de vocabulario.",
-    "exitGrammarPracticeSession": "No se guardará el progreso de tu sesión actual de práctica de gramática.",
+    "exitVocabPracticeSession": "Esto finalizará tu práctica de vocabulario actual. Conservarás la XP que hayas ganado, pero perderás cualquier bonificación por terminar.",
+    "exitGrammarPracticeSession": "Esto finalizará tu práctica de gramática actual. Conservarás la XP que hayas ganado, pero perderás cualquier bonificación por terminar.",
     "activityFilterButtonsLabel": "Botones de filtro por nivel, jugadores y estado",
     "mapFilterAllLevels": "Todos los niveles",
     "mapFilterAllPlayers": "Todos los jugadores",

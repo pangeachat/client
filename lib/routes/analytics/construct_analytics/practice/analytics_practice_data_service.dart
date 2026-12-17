@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:matrix/matrix.dart' show RelationshipTypes;
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
@@ -241,10 +242,26 @@ class AnalyticsPracticeDataService {
       throw Exception("Event not found in _prefetchAudioInfo");
     }
 
+    final timeline = await room.getTimeline();
+    var message = event;
+    final originalId = event.relationshipType == RelationshipTypes.edit
+        ? event.relationshipEventId
+        : null;
+    if (originalId != null) {
+      // An exercise on an edited message names the edit. Only through the
+      // message it edits does the edit read as its new text.
+      final original = await room.getEventById(originalId);
+      if (original == null) {
+        throw Exception("Edited message not found in _prefetchAudioInfo");
+      }
+      message = original;
+      timeline.addAggregatedEvent(event);
+    }
+
     final pangeaEvent = PangeaMessageEvent(
-      event: event,
-      timeline: await room.getTimeline(),
-      ownMessage: event.senderId == client.userID,
+      event: message,
+      timeline: timeline,
+      ownMessage: message.senderId == client.userID,
     );
 
     final tokens = pangeaEvent.correctedSent?.tokens;

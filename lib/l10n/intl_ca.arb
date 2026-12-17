@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-15 13:35:55.621483",
+    "@@last_modified": "2026-12-17 09:45:00.678845",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -9484,8 +9484,8 @@
     "rateActivityThanks": "Gràcies pels teus comentaris!",
     "activityRatingMeterLabel": "{percent}% positiu ({count, plural, =1{1 valoració} other{{count} valoracions}})",
     "newActivityBadge": "NOU",
-    "exitVocabPracticeSession": "El progrés de la sessió actual de pràctica de vocabulari no es desarà.",
-    "exitGrammarPracticeSession": "El progrés de la sessió actual de pràctica de gramàtica no es desarà.",
+    "exitVocabPracticeSession": "Això finalitzarà la teva pràctica de vocabulari actual. Conservaràs l'XP que has guanyat, però perdràs qualsevol bonificació per acabar.",
+    "exitGrammarPracticeSession": "Això finalitzarà la teva pràctica de gramàtica actual. Conservaràs l'XP que has guanyat, però perdràs qualsevol bonificació per acabar.",
     "activityFilterButtonsLabel": "Botons de filtre de nivell, jugadors i estat",
     "mapFilterAllLevels": "Tots els nivells",
     "mapFilterAllPlayers": "Tots els jugadors",

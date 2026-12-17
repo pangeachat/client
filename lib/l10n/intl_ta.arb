@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-15 13:36:05.976117",
+    "@@last_modified": "2026-12-17 09:45:10.311028",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -9449,8 +9449,8 @@
     "rateActivityThanks": "உங்கள் கருத்துகளுக்கு நன்றி!",
     "activityRatingMeterLabel": "{percent}% நேர்மறை ({count, plural, =1{1 மதிப்பீடு} other{{count} மதிப்பீடுகள்}})",
     "newActivityBadge": "புதியது",
-    "exitVocabPracticeSession": "தற்போதைய உங்கள் சொற்களஞ்சியப் பயிற்சி அமர்வின் முன்னேற்றம் சேமிக்கப்படாது.",
-    "exitGrammarPracticeSession": "தற்போதைய உங்கள் இலக்கணப் பயிற்சி அமர்வின் முன்னேற்றம் சேமிக்கப்படாது.",
+    "exitVocabPracticeSession": "இது உங்கள் தற்போதைய சொற்களஞ்சியப் பயிற்சியை முடிக்கும். நீங்கள் சம்பாதித்த XP-ஐ வைத்திருப்பீர்கள், ஆனால் முடிப்பதற்கான எந்த போனஸையும் இழப்பீர்கள்.",
+    "exitGrammarPracticeSession": "இது உங்கள் தற்போதைய இலக்கணப் பயிற்சியை முடிக்கும். நீங்கள் சம்பாதித்த XP-ஐ வைத்திருப்பீர்கள், ஆனால் முடிப்பதற்கான எந்த போனஸையும் இழப்பீர்கள்.",
     "activityFilterButtonsLabel": "நிலை, வீரர்கள் மற்றும் நிலை வடிகட்டி பொத்தான்கள்",
     "mapFilterAllLevels": "அனைத்து நிலைகளும்",
     "mapFilterAllPlayers": "அனைத்து வீரர்களும்",

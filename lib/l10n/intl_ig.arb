@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-15 13:36:00.676017",
+    "@@last_modified": "2026-12-17 09:45:04.644120",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "Daalụ maka nzaghachi gị!",
     "activityRatingMeterLabel": "{percent}% dị mma ({count, plural, =1{1 ọkwa} other{{count} ọkwa}})",
     "newActivityBadge": "ỌHỤRỤ",
-    "exitVocabPracticeSession": "Ọganihu gị na nnọkọ omume okwu gị ugbu a agaghị echekwa.",
-    "exitGrammarPracticeSession": "Ọganihu gị na nnọkọ omume ụtọasụsụ gị ugbu a agaghị echekwa.",
+    "exitVocabPracticeSession": "Nke a ga-akwụsị omume okwu gị ugbu a. Ị ga-ejigide XP ị nwetara, mana ị ga-atụfu bonus ọ bụla maka imecha.",
+    "exitGrammarPracticeSession": "Nke a ga-akwụsị omume ụtọ asụsụ gị ugbu a. Ị ga-ejigide XP ị nwetara, mana ị ga-atụfu bonus ọ bụla maka imecha.",
     "activityFilterButtonsLabel": "Ọkwa, ndị egwuregwu, na bọtịnụ nzacha ọnọdụ",
     "mapFilterAllLevels": "Ọkwa niile",
     "mapFilterAllPlayers": "Ndị egwuregwu niile",

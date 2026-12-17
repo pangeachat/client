@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-15 13:36:01.469132",
+    "@@last_modified": "2026-12-17 09:45:05.957513",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "ຂອບໃຈສຳລັບຄຳຕິຊົມຂອງທ່ານ!",
     "activityRatingMeterLabel": "{percent}% ຖືກໃຈ ({count, plural, =1{1 ການໃຫ້ຄະແນນ} other{{count} ການໃຫ້ຄະແນນ}})",
     "newActivityBadge": "ໃໝ່",
-    "exitVocabPracticeSession": "ຄວາມຄືບໜ້າຂອງການຝຶກຄຳສັບໃນປັດຈຸບັນຂອງທ່ານຈະບໍ່ຖືກບັນທຶກ.",
-    "exitGrammarPracticeSession": "ຄວາມຄືບໜ້າຂອງການຝຶກໄວຍາກອນໃນປັດຈຸບັນຂອງທ່ານຈະບໍ່ຖືກບັນທຶກ.",
+    "exitVocabPracticeSession": "ອັນນີ້ຈະສິ້ນສຸດການຝຶກຄຳສັບປັດຈຸບັນຂອງທ່ານ. ທ່ານຈະຮັກສາຄ່າ XP ທີ່ໄດ້ຮັບ, ແຕ່ຈະພາດໂບນັດສຳລັບການສຳເລັດ.",
+    "exitGrammarPracticeSession": "ອັນນີ້ຈະສິ້ນສຸດການຝຶກໄວຍາກອນປັດຈຸບັນຂອງທ່ານ. ທ່ານຈະຮັກສາຄ່າ XP ທີ່ໄດ້ຮັບ, ແຕ່ຈະພາດໂບນັດສຳລັບການສຳເລັດ.",
     "activityFilterButtonsLabel": "ປຸ່ມຕົວກອງລະດັບ, ຜູ້ຫຼິ້ນ, ແລະສະຖານະ",
     "mapFilterAllLevels": "ທຸກລະດັບ",
     "mapFilterAllPlayers": "ຜູ້ຫຼິ້ນທັງໝົດ",

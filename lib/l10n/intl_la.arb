@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-15 13:36:01.644966",
+    "@@last_modified": "2026-12-17 09:45:05.320520",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "Gratias pro sententia tua!",
     "activityRatingMeterLabel": "{percent}% positivum ({count, plural, =1{1 aestimatio} other{{count} aestimationes}})",
     "newActivityBadge": "NOVUM",
-    "exitVocabPracticeSession": "Progressus sessionis praesentis exercitationis vocabulorum non servabitur.",
-    "exitGrammarPracticeSession": "Progressus sessionis praesentis exercitationis grammaticae non servabitur.",
+    "exitVocabPracticeSession": "Haec exercitatio vocabulorum finietur. XP merita retinebis, sed praemium perfectionis amittes.",
+    "exitGrammarPracticeSession": "Haec exercitatio grammaticae finietur. XP merita retinebis, sed praemium perfectionis amittes.",
     "activityFilterButtonsLabel": "Gradus, lusores, et status globuli colum",
     "mapFilterAllLevels": "Omnes gradus",
     "mapFilterAllPlayers": "Omnes lusores",

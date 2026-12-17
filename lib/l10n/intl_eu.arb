@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-15 13:35:56.951580",
+    "@@last_modified": "2026-12-17 09:45:01.905169",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -9357,8 +9357,8 @@
     "rateActivityThanks": "Eskerrik asko zure iritziagatik!",
     "activityRatingMeterLabel": "%{percent} positibo ({count, plural, =1{balorazio 1} other{{count} balorazio}})",
     "newActivityBadge": "BERRIA",
-    "exitVocabPracticeSession": "Zure egungo hiztegi-praktika saioaren aurrerapena ez da gordeko.",
-    "exitGrammarPracticeSession": "Zure egungo gramatika-praktika saioaren aurrerapena ez da gordeko.",
+    "exitVocabPracticeSession": "Honek zure egungo hiztegi-praktika amaituko du. Irabazitako XP-ak mantenduko dituzu, baina amaitzeagatik lortutako edozein hobari galduko duzu.",
+    "exitGrammarPracticeSession": "Honek zure egungo gramatika-praktika amaituko du. Irabazitako XP-ak mantenduko dituzu, baina amaitzeagatik lortutako edozein hobari galduko duzu.",
     "activityFilterButtonsLabel": "Maila, jokalariak eta egoera iragazteko botoiak",
     "mapFilterAllLevels": "Maila guztiak",
     "mapFilterAllPlayers": "Jokalari guztiak",

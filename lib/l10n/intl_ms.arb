@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-15 13:36:02.524077",
+    "@@last_modified": "2026-12-17 09:45:06.796209",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "Terima kasih atas maklum balas anda!",
     "activityRatingMeterLabel": "{percent}% positif ({count, plural, =1{1 penilaian} other{{count} penilaian}})",
     "newActivityBadge": "BAHARU",
-    "exitVocabPracticeSession": "Kemajuan sesi latihan kosa kata anda sekarang tidak akan disimpan.",
-    "exitGrammarPracticeSession": "Kemajuan sesi latihan tatabahasa anda sekarang tidak akan disimpan.",
+    "exitVocabPracticeSession": "Ini akan menamatkan latihan kosa kata anda sekarang. Anda akan mengekalkan XP yang anda peroleh, tetapi terlepas sebarang bonus untuk menyelesaikannya.",
+    "exitGrammarPracticeSession": "Ini akan menamatkan latihan tatabahasa anda sekarang. Anda akan mengekalkan XP yang anda peroleh, tetapi terlepas sebarang bonus untuk menyelesaikannya.",
     "activityFilterButtonsLabel": "Butang penapis tahap, pemain dan status",
     "mapFilterAllLevels": "Semua tahap",
     "mapFilterAllPlayers": "Semua pemain",

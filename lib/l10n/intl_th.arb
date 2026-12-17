@@ -3052,7 +3052,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-15 13:36:06.097581",
+    "@@last_modified": "2026-12-17 09:45:10.356390",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9983,8 +9983,8 @@
     "rateActivityThanks": "ขอบคุณสำหรับความคิดเห็นของคุณ!",
     "activityRatingMeterLabel": "{percent}% เป็นบวก ({count, plural, =1{1 การให้คะแนน} other{{count} การให้คะแนน}})",
     "newActivityBadge": "ใหม่",
-    "exitVocabPracticeSession": "ความคืบหน้าของเซสชันฝึกคำศัพท์ปัจจุบันของคุณจะไม่ถูกบันทึก",
-    "exitGrammarPracticeSession": "ความคืบหน้าของเซสชันฝึกไวยากรณ์ปัจจุบันของคุณจะไม่ถูกบันทึก",
+    "exitVocabPracticeSession": "การดำเนินการนี้จะสิ้นสุดการฝึกคำศัพท์ปัจจุบันของคุณ คุณจะยังคงได้รับ XP ที่คุณได้รับ แต่จะพลาดโบนัสสำหรับการทำจบ",
+    "exitGrammarPracticeSession": "การดำเนินการนี้จะสิ้นสุดการฝึกไวยากรณ์ปัจจุบันของคุณ คุณจะยังคงได้รับ XP ที่คุณได้รับ แต่จะพลาดโบนัสสำหรับการทำจบ",
     "activityFilterButtonsLabel": "ปุ่มตัวกรองระดับ, ผู้เล่น และสถานะ",
     "mapFilterAllLevels": "ทุกระดับ",
     "mapFilterAllPlayers": "ผู้เล่นทั้งหมด",

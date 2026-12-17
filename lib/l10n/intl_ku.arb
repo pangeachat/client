@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-15 13:36:01.684305",
+    "@@last_modified": "2026-12-17 09:45:05.975657",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "سوپاس بۆ فیدباکەکەت!",
     "activityRatingMeterLabel": "{percent}% ئەرێنی ({count, plural, =1{1 هەڵسەنگاندن} other{{count} هەڵسەنگاندن}})",
     "newActivityBadge": "نوێ",
-    "exitVocabPracticeSession": "پێشکەوتنی دانیشتنی ئێستای ڕاهێنانی وشەکانت پاشەکەوت ناکرێت.",
-    "exitGrammarPracticeSession": "پێشکەوتنی دانیشتنی ئێستای ڕاهێنانی ڕێزمانت پاشەکەوت ناکرێت.",
+    "exitVocabPracticeSession": "ئەمە کۆتایی بە ڕاهێنانی وشەسازی ئێستات دەهێنێت. ئەو XPیەی بەدەستت هێناوە دەیپارێزیت، بەڵام هەر پاداشتێک بۆ تەواوکردن لەدەست دەدەیت.",
+    "exitGrammarPracticeSession": "ئەمە کۆتایی بە ڕاهێنانی ڕێزمانی ئێستات دەهێنێت. ئەو XPیەی بەدەستت هێناوە دەیپارێزیت، بەڵام هەر پاداشتێک بۆ تەواوکردن لەدەست دەدەیت.",
     "activityFilterButtonsLabel": "ئاست، یاریزانەکان، و دوگمەکانی فلتەری دۆخ",
     "mapFilterAllLevels": "هەموو ئاستەکان",
     "mapFilterAllPlayers": "هەموو یاریزانەکان",

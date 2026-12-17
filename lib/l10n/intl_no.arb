@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-15 13:36:03.388986",
+    "@@last_modified": "2026-12-17 09:45:08.003123",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "Takk for tilbakemeldingen din!",
     "activityRatingMeterLabel": "{percent}% positive ({count, plural, =1{1 vurdering} other{{count} vurderinger}})",
     "newActivityBadge": "NY",
-    "exitVocabPracticeSession": "Fremdriften din i denne ordforrådsøkten blir ikke lagret.",
-    "exitGrammarPracticeSession": "Fremdriften din i denne grammatikkøkten blir ikke lagret.",
+    "exitVocabPracticeSession": "Dette vil avslutte din nåværende ordforrådsøvelse. Du beholder XP-en du har tjent, men går glipp av eventuell bonus for å fullføre.",
+    "exitGrammarPracticeSession": "Dette vil avslutte din nåværende grammatikkøvelse. Du beholder XP-en du har tjent, men går glipp av eventuell bonus for å fullføre.",
     "activityFilterButtonsLabel": "Filterknapper for nivå, spillere og status",
     "mapFilterAllLevels": "Alle nivåer",
     "mapFilterAllPlayers": "Alle spillere",

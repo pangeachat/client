@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-15 13:36:05.497232",
+    "@@last_modified": "2026-12-17 09:45:09.320780",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "Faleminderit për reagimin tuaj!",
     "activityRatingMeterLabel": "{percent}% pozitive ({count, plural, =1{1 vlerësim} other{{count} vlerësime}})",
     "newActivityBadge": "E RE",
-    "exitVocabPracticeSession": "Progresi i seancës aktuale të praktikës së fjalorit nuk do të ruhet.",
-    "exitGrammarPracticeSession": "Progresi i seancës aktuale të praktikës së gramatikës nuk do të ruhet.",
+    "exitVocabPracticeSession": "Kjo do t'i japë fund praktikës suaj aktuale të fjalorit. Do të mbani XP-në që keni fituar, por do të humbni çdo bonus për përfundimin.",
+    "exitGrammarPracticeSession": "Kjo do t'i japë fund praktikës suaj aktuale të gramatikës. Do të mbani XP-në që keni fituar, por do të humbni çdo bonus për përfundimin.",
     "activityFilterButtonsLabel": "Niveli, lojtarët dhe butonat e filtrit të statusit",
     "mapFilterAllLevels": "Të gjitha nivelet",
     "mapFilterAllPlayers": "Të gjithë lojtarët",

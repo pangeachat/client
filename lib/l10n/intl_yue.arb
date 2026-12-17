@@ -1226,7 +1226,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-15 13:36:06.894663",
+    "@@last_modified": "2026-12-17 09:45:11.309964",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -10308,8 +10308,8 @@
     "rateActivityThanks": "感謝你的意見！",
     "activityRatingMeterLabel": "{percent}% 正面評價（{count, plural, =1{1 個評分} other{{count} 個評分}}）",
     "newActivityBadge": "新",
-    "exitVocabPracticeSession": "你目前嘅詞彙練習進度將唔會被儲存。",
-    "exitGrammarPracticeSession": "你目前嘅文法練習進度將唔會被儲存。",
+    "exitVocabPracticeSession": "呢個會結束你嘅詞彙練習。你將會保留已賺取嘅經驗值，但會錯過完成練習嘅任何獎勵。",
+    "exitGrammarPracticeSession": "呢個會結束你嘅文法練習。你將會保留已賺取嘅經驗值，但會錯過完成練習嘅任何獎勵。",
     "activityFilterButtonsLabel": "等級、玩家同狀態篩選按鈕",
     "mapFilterAllLevels": "所有等級",
     "mapFilterAllPlayers": "所有玩家",

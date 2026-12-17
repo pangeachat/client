@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-15 13:36:02.213289",
+    "@@last_modified": "2026-12-17 09:45:06.061671",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "നിങ്ങളുടെ പ്രതികരണത്തിന് നന്ദി!",
     "activityRatingMeterLabel": "{percent}% പോസിറ്റീവ് ({count, plural, =1{1 റേറ്റിംഗ്} other{{count} റേറ്റിംഗുകൾ}})",
     "newActivityBadge": "പുതിയത്",
-    "exitVocabPracticeSession": "നിങ്ങളുടെ നിലവിലെ പദസമ്പത്ത് പരിശീലന സെഷൻ പുരോഗതി സംരക്ഷിക്കപ്പെടില്ല.",
-    "exitGrammarPracticeSession": "നിങ്ങളുടെ നിലവിലെ വ്യാകരണ പരിശീലന സെഷൻ പുരോഗതി സംരക്ഷിക്കപ്പെടില്ല.",
+    "exitVocabPracticeSession": "ഇത് നിങ്ങളുടെ നിലവിലെ പദസമ്പത്ത് പരിശീലനം അവസാനിപ്പിക്കും. നിങ്ങൾ നേടിയ XP നിലനിർത്തും, പക്ഷേ പൂർത്തിയാക്കുന്നതിനുള്ള ബോണസ് നഷ്ടപ്പെടും.",
+    "exitGrammarPracticeSession": "ഇത് നിങ്ങളുടെ നിലവിലെ വ്യാകരണ പരിശീലനം അവസാനിപ്പിക്കും. നിങ്ങൾ നേടിയ XP നിലനിർത്തും, പക്ഷേ പൂർത്തിയാക്കുന്നതിനുള്ള ബോണസ് നഷ്ടപ്പെടും.",
     "activityFilterButtonsLabel": "ലെവൽ, കളിക്കാർ, സ്റ്റാറ്റസ് ഫിൽട്ടർ ബട്ടണുകൾ",
     "mapFilterAllLevels": "എല്ലാ ലെവലുകളും",
     "mapFilterAllPlayers": "എല്ലാ കളിക്കാരും",

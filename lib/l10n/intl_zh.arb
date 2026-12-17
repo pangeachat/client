@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-15 13:36:07.054607",
+    "@@last_modified": "2026-12-17 09:45:11.345744",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -9357,8 +9357,8 @@
     "rateActivityThanks": "感谢您的反馈！",
     "activityRatingMeterLabel": "{percent}% 好评（{count, plural, =1{1 条评分} other{{count} 条评分}}）",
     "newActivityBadge": "新",
-    "exitVocabPracticeSession": "您当前词汇练习的进度将不会被保存。",
-    "exitGrammarPracticeSession": "您当前语法练习的进度将不会被保存。",
+    "exitVocabPracticeSession": "这将结束您当前的词汇练习。您将保留已获得的经验值，但会错过完成练习的任何奖励。",
+    "exitGrammarPracticeSession": "这将结束您当前的语法练习。您将保留已获得的经验值，但会错过完成练习的任何奖励。",
     "activityFilterButtonsLabel": "等级、玩家和状态筛选按钮",
     "mapFilterAllLevels": "所有等级",
     "mapFilterAllPlayers": "所有玩家",
