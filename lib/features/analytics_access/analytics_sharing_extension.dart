@@ -1,3 +1,4 @@
+import 'package:async/async.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
@@ -91,27 +92,32 @@ extension AnalyticsSharingClientExtension on Client {
   }
 
   /// Fires when [analyticsSharing] may answer differently: someone joined or
-  /// left one of the learner's courses or analytics rooms. A course's teachers
-  /// are let into the analytics a moment after the learner joins the course.
-  Stream<SyncUpdate> get onAnalyticsSharingChanged => onSync.stream.where(
-    (update) =>
-        update.rooms?.leave?.isNotEmpty == true ||
-        update.rooms?.join?.entries.any((entry) {
-              final room = getRoomById(entry.key);
-              final ownAnalytics = room?.isAnalyticsRoomOfUser(userID!) == true;
-              if (room?.isSpace != true && !ownAnalytics) return false;
-              return [
-                ...?entry.value.state,
-                ...?entry.value.timeline?.events,
-              ].any(
-                (e) =>
-                    e.type == EventTypes.RoomMember &&
-                    // Making the room is no news: the teachers come next.
-                    !(ownAnalytics && e.stateKey == userID),
-              );
-            }) ==
-            true,
-  );
+  /// left one of the learner's courses or analytics rooms, or a course's
+  /// teachers are being let into the analytics, which follows the learner's
+  /// join of the course.
+  Stream<void> get onAnalyticsSharingChanged => StreamGroup.merge([
+    onTeachersLetIn,
+    onSync.stream.where(
+      (update) =>
+          update.rooms?.leave?.isNotEmpty == true ||
+          update.rooms?.join?.entries.any((entry) {
+                final room = getRoomById(entry.key);
+                final ownAnalytics =
+                    room?.isAnalyticsRoomOfUser(userID!) == true;
+                if (room?.isSpace != true && !ownAnalytics) return false;
+                return [
+                  ...?entry.value.state,
+                  ...?entry.value.timeline?.events,
+                ].any(
+                  (e) =>
+                      e.type == EventTypes.RoomMember &&
+                      // Making the room is no news: the teachers come next.
+                      !(ownAnalytics && e.stateKey == userID),
+                );
+              }) ==
+              true,
+    ),
+  ]);
 
   /// Takes [userId] out of every one of the learner's analytics rooms. Offered
   /// only for someone who teaches none of the learner's courses, since a

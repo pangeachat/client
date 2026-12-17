@@ -243,6 +243,26 @@ void main() {
       expect(courseTile, findsOneWidget);
     });
 
+    // Sync brings the join before the app asks the server to let the course's
+    // teachers into the analytics the learner already has.
+    testWidgets('lists a course joined while it is open, its teachers not yet '
+        'let into the analytics', (tester) async {
+      final analytics = analyticsRoom(client, []);
+      client.rooms = [analytics];
+      await open(tester);
+      final joined = course(client, courseId, [teacherId]);
+      client.rooms = [joined, analytics];
+      await syncJoin(tester, joined, learnerId);
+
+      await tester.runAsync(
+        () => client.grantInstructorsAnalyticsAccess(courseId),
+      );
+      await tester.pumpAndSettle();
+
+      expect(courseTile, findsOneWidget);
+      expect(find.text(sharingWithNoOne), findsNothing);
+    });
+
     testWidgets('drops a course the learner leaves while it is open', (
       tester,
     ) async {

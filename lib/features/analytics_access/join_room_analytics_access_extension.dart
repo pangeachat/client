@@ -25,6 +25,10 @@ import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart'
 /// restarts.
 final Expando<Map<String, Set<String>>> _teachersLetIn = Expando();
 
+/// The client whose [_teachersLetIn] changed.
+final StreamController<Client> _teachersLetInChanges =
+    StreamController.broadcast();
+
 class JoinResponse {
   final String roomId;
 
@@ -174,8 +178,14 @@ extension JoinRoomAnalyticsAccessClientExtension on Client {
   Set<String> teachersLetIn(Room course) =>
       _teachersLetIn[this]?['$userID ${course.id}'] ?? const {};
 
-  void _rememberTeachersLetIn(Room course) =>
-      (_teachersLetIn[this] ??= {})['$userID ${course.id}'] = course.teacherIds;
+  /// Fires when [teachersLetIn] changes for one of the learner's courses.
+  Stream<void> get onTeachersLetIn =>
+      _teachersLetInChanges.stream.where((client) => client == this);
+
+  void _rememberTeachersLetIn(Room course) {
+    (_teachersLetIn[this] ??= {})['$userID ${course.id}'] = course.teacherIds;
+    _teachersLetInChanges.add(this);
+  }
 
   Future<void> grantInstructorsAnalyticsAccess(String roomId) async {
     try {

@@ -39,7 +39,7 @@ class _SharedAnalyticsSectionState extends State<SharedAnalyticsSection> {
   /// The last list read, which stays on screen when reading it again fails.
   AnalyticsSharing? _lastRead;
 
-  late final StreamSubscription<SyncUpdate> _changes;
+  late final StreamSubscription<void> _changes;
 
   @override
   void initState() {

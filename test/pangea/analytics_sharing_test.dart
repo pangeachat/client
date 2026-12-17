@@ -282,17 +282,23 @@ void main() {
       });
     });
 
-    test('is not listed for another account on the device', () async {
+    test('is forgotten for the next account signed in', () async {
+      const nextLearner = '@next:fakeServer.notExisting';
+      final joined = client.getRoomById(courseA)!;
       await client.grantInstructorsAnalyticsAccess(courseA);
+      expect(client.teachersLetIn(joined), {teacherA});
 
-      final other = await getTestClient(name: 'another');
-      addTearDown(other.dispose);
-      other.rooms = [
-        course(other, courseA, [teacherA]),
-        analyticsRoom(other, []),
-      ];
+      await client.logout();
+      api.api['POST']!['/client/v3/login'] = (_) => {
+        'user_id': nextLearner,
+        'access_token': 'next',
+        'device_id': 'NEXT',
+      };
+      await client.checkHomeserver(Uri.parse('https://fakeserver.notexisting'));
+      await client.login(LoginType.mLoginToken, token: 'next');
+      expect(client.userID, nextLearner);
 
-      expect((await other.analyticsSharing()).courses, isEmpty);
+      expect(client.teachersLetIn(joined), isEmpty);
     });
   });
 
