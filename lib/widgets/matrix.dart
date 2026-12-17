@@ -1011,6 +1011,12 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
 
   Client? _loginClientCandidate;
 
+  /// The creation of [_loginClientCandidate] while it runs, shared by every
+  /// page that asks meanwhile. Two pages once had a client made each: the
+  /// sign-up ran on one, and the app showed the other, which nobody was signed
+  /// in to (#10169).
+  Future<Client>? _creatingLoginClient;
+
   AudioPlayer? audioPlayer;
   final ValueNotifier<String?> voiceMessageEventId = ValueNotifier(null);
 
@@ -1041,82 +1047,94 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
   void markClientTearingDownForTest(String clientName) =>
       _clientsTearingDown.add(clientName);
 
+  /// Makes a client for [getLoginClient]. Tests replace it with an in-memory
+  /// one: the app's own writes an encrypted database to disk.
+  @protected
+  @visibleForTesting
+  Future<Client> createLoginClient() => ClientManager.createClient(
+    '${AppSettings.applicationName.value}-${DateTime.now().millisecondsSinceEpoch}',
+    store,
+  );
+
+  Future<Client> _createLoginCandidate() async {
+    final candidate = await createLoginClient();
+    candidate.onLoginStateChanged.stream
+        .where((l) => l == LoginState.loggedIn)
+        .first
+        .then((_) => _onLoginCandidateSignedIn(candidate));
+    return _loginClientCandidate = candidate;
+  }
+
+  Future<void> _onLoginCandidateSignedIn(Client candidate) async {
+    // #Pangea
+    // The `client` getter (and anything handleLoginStateChange
+    // reads through it, e.g. PangeaController._onLogin) must
+    // resolve to THIS candidate before handleLoginStateChange
+    // runs — added to Matrix.clients and made active first.
+    // Otherwise, on a fresh single-account login, Matrix.clients
+    // is still empty at this point and `client` falls back to
+    // the previous (already logged-out, torn-down) account, so
+    // _onLogin's network calls hang against a dead client and
+    // the login dialog never closes (#8514).
+    // The bump below is said HERE rather than left to
+    // setActiveClient: the list changing and the ACTIVE account
+    // changing are two different facts, and only the first decides
+    // which accounts ring. A later edit that stopped making a new
+    // login active would otherwise stop it ever ringing.
+    if (!widget.clients.contains(candidate)) {
+      widget.clients.add(candidate);
+      _accountsChanged();
+    }
+    // The listener that tells the teacher dashboard about a
+    // sign-in is registered below, after this one: a sign-in on a
+    // fresh client (the old one still tearing down) reports here.
+    SharedSignIn.onSessionChange(widget.clients, signedIn: true);
+    setActiveClient(candidate);
+    await MatrixState.pangeaController.handleLoginStateChange(
+      LoginState.loggedIn,
+      candidate.userID,
+      context,
+    );
+    // Pangea#
+    ClientManager.addClientNameToStore(candidate.clientName, store);
+    _registerSubs(candidate.clientName);
+    // #Pangea
+    // Update BackgroundPush with the new client so push
+    // notifications work after logout/login without a restart.
+    backgroundPush?.client = candidate;
+    backgroundPush?.setupPush();
+    // Pangea#
+    _loginClientCandidate = null;
+    // #Pangea
+    // FluffyChatApp.router.go('/backup');
+    final finished = await pangeaController.userController.finishedOnboarding;
+    if (!finished) {
+      // A new user's onboarding joins with any join code in the
+      // destination cached across the login bounce and clears it
+      // at completion (user_type_onboarding_step.dart); any other
+      // destination waits for onboarding to end on `/`.
+      FluffyChatApp.router.go('/registration');
+    } else {
+      // The destination cached across the login bounce is
+      // consumed by the world route's auth guard on this landing
+      // (PAuthGaurd.consumeCachedDestination) — the one
+      // consumption point shared with logins that never pass
+      // through this listener (a restored session, a new account
+      // leaving onboarding).
+      FluffyChatApp.router.go(PRoutes.world);
+    }
+    // Pangea#
+  }
+
   Future<Client> getLoginClient() async {
     if (canReuseClientForLogin) {
       return client;
     }
-    final candidate = _loginClientCandidate ??=
-        await ClientManager.createClient(
-            '${AppSettings.applicationName.value}-${DateTime.now().millisecondsSinceEpoch}',
-            store,
-          )
-          ..onLoginStateChanged.stream
-              .where((l) => l == LoginState.loggedIn)
-              .first
-              .then((_) async {
-                // #Pangea
-                // The `client` getter (and anything handleLoginStateChange
-                // reads through it, e.g. PangeaController._onLogin) must
-                // resolve to THIS candidate before handleLoginStateChange
-                // runs — added to Matrix.clients and made active first.
-                // Otherwise, on a fresh single-account login, Matrix.clients
-                // is still empty at this point and `client` falls back to
-                // the previous (already logged-out, torn-down) account, so
-                // _onLogin's network calls hang against a dead client and
-                // the login dialog never closes (#8514).
-                // The bump below is said HERE rather than left to
-                // setActiveClient: the list changing and the ACTIVE account
-                // changing are two different facts, and only the first decides
-                // which accounts ring. A later edit that stopped making a new
-                // login active would otherwise stop it ever ringing.
-                if (!widget.clients.contains(_loginClientCandidate)) {
-                  widget.clients.add(_loginClientCandidate!);
-                  _accountsChanged();
-                }
-                // The listener that tells the teacher dashboard about a
-                // sign-in is registered below, after this one: a sign-in on a
-                // fresh client (the old one still tearing down) reports here.
-                SharedSignIn.onSessionChange(widget.clients, signedIn: true);
-                setActiveClient(_loginClientCandidate);
-                await MatrixState.pangeaController.handleLoginStateChange(
-                  LoginState.loggedIn,
-                  _loginClientCandidate!.userID,
-                  context,
-                );
-                // Pangea#
-                ClientManager.addClientNameToStore(
-                  _loginClientCandidate!.clientName,
-                  store,
-                );
-                _registerSubs(_loginClientCandidate!.clientName);
-                // #Pangea
-                // Update BackgroundPush with the new client so push
-                // notifications work after logout/login without a restart.
-                backgroundPush?.client = _loginClientCandidate!;
-                backgroundPush?.setupPush();
-                // Pangea#
-                _loginClientCandidate = null;
-                // #Pangea
-                // FluffyChatApp.router.go('/backup');
-                final finished =
-                    await pangeaController.userController.finishedOnboarding;
-                if (!finished) {
-                  // A new user's onboarding joins with any join code in the
-                  // destination cached across the login bounce and clears it
-                  // at completion (user_type_onboarding_step.dart); any other
-                  // destination waits for onboarding to end on `/`.
-                  FluffyChatApp.router.go('/registration');
-                } else {
-                  // The destination cached across the login bounce is
-                  // consumed by the world route's auth guard on this landing
-                  // (PAuthGaurd.consumeCachedDestination) — the one
-                  // consumption point shared with logins that never pass
-                  // through this listener (a restored session, a new account
-                  // leaving onboarding).
-                  FluffyChatApp.router.go(PRoutes.world);
-                }
-                // Pangea#
-              });
+    final candidate =
+        _loginClientCandidate ??
+        await (_creatingLoginClient ??= _createLoginCandidate().whenComplete(
+          () => _creatingLoginClient = null,
+        ));
     // #Pangea
     candidate.homeserver = AppConfig.defaultHomeserverUri;
 

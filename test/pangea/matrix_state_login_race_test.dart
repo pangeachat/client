@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -6,11 +7,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:matrix/matrix.dart' show Client;
+import 'package:matrix/matrix.dart' show Client, LoginState, LoginType;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/widgets/matrix.dart';
 import '../utils/test_client.dart';
+import 'fake_pangea_controller.dart';
 
 /// Keeps [MatrixState]'s real `getLoginClient` guard but skips `initState`
 /// (and therefore `initMatrix()`), which wires background push, notification
@@ -18,9 +20,19 @@ import '../utils/test_client.dart';
 /// none of which stand up under `flutter test`. Mirrors
 /// `matrix_state_client_no_accounts_test.dart`.
 class _TestMatrixState extends MatrixState {
+  /// Why the next login client can't be made, or null when it can.
+  Object? creationFailure;
+
   @override
   // ignore: must_call_super
   void initState() {}
+
+  @override
+  Future<Client> createLoginClient() async {
+    final failure = creationFailure;
+    if (failure != null) throw failure;
+    return prepareTestClient();
+  }
 }
 
 class _TestMatrix extends Matrix {
@@ -32,6 +44,22 @@ class _TestMatrix extends Matrix {
 
   @override
   MatrixState createState() => _TestMatrixState();
+}
+
+/// Records who the app says signed in and goes no further: what follows a
+/// sign-in starts speech, push and analytics, which need plugins.
+class _SignInRecorder extends FakePangeaController {
+  final List<String?> signedInUsers = [];
+
+  @override
+  Future<void> handleLoginStateChange(
+    LoginState state,
+    String? userID,
+    BuildContext context,
+  ) {
+    signedInUsers.add(userID);
+    return Completer<void>().future;
+  }
 }
 
 /// #8514 — logging out, then immediately logging in as a different account,
@@ -72,7 +100,7 @@ void main() {
     await client.dispose();
   });
 
-  Future<MatrixState> pumpMatrix(
+  Future<_TestMatrixState> pumpMatrix(
     WidgetTester tester,
     List<Client> clients,
   ) async {
@@ -101,5 +129,78 @@ void main() {
     state.markClientTearingDownForTest(client.clientName);
 
     expect(state.canReuseClientForLogin, isFalse);
+  });
+
+  /// #10169 — an account that had just signed up sat on an empty map, loading
+  /// for good.
+  ///
+  /// Signing out leaves no client, so the next page to ask for one has it
+  /// made. The login page and its email page both ask as they open, and the
+  /// second opened while the first one's client was still being made. Each got
+  /// its own: the sign-up ran on one, and the app then showed the other, which
+  /// nobody was signed in to.
+  group('two pages that ask for a login client at once', () {
+    /// The app after its only account signed out.
+    Future<_TestMatrixState> pumpSignedOut(WidgetTester tester) async {
+      final clients = <Client>[client];
+      final state = await pumpMatrix(tester, clients);
+      expect(state.client, same(client));
+      clients.remove(client);
+      return state;
+    }
+
+    testWidgets('get the same one', (tester) async {
+      final state = await pumpSignedOut(tester);
+
+      await tester.runAsync(() async {
+        final [first, second] = await Future.wait([
+          state.getLoginClient(),
+          state.getLoginClient(),
+        ]);
+        addTearDown(first.dispose);
+
+        expect(second, same(first));
+        expect(state.widget.clients, [same(first)]);
+      });
+    });
+
+    testWidgets('leave the app on the account that signs in next', (
+      tester,
+    ) async {
+      final state = await pumpSignedOut(tester);
+      final signIns = _SignInRecorder();
+      MatrixState.pangeaController = signIns;
+
+      await tester.runAsync(() async {
+        await Future.wait([state.getLoginClient(), state.getLoginClient()]);
+
+        // The sign-up page asks for itself, once the login pages are closed.
+        final signUpClient = await state.getLoginClient();
+        addTearDown(signUpClient.dispose);
+        await signUpClient.login(LoginType.mLoginToken, token: 'token');
+
+        expect(signUpClient.userID, isNotNull);
+        expect(state.client, same(signUpClient));
+        expect(signIns.signedInUsers, [signUpClient.userID]);
+      });
+    });
+
+    testWidgets('can ask again when it could not be made', (tester) async {
+      final state = await pumpSignedOut(tester);
+
+      await tester.runAsync(() async {
+        state.creationFailure = StateError('no room for a database');
+        await expectLater(
+          Future.wait([state.getLoginClient(), state.getLoginClient()]),
+          throwsStateError,
+        );
+
+        state.creationFailure = null;
+        final retried = await state.getLoginClient();
+        addTearDown(retried.dispose);
+
+        expect(state.widget.clients, [same(retried)]);
+      });
+    });
   });
 }
