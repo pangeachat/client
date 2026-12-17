@@ -9,7 +9,9 @@
 # Pulls the shared `staging_automated_tests` Matrix credentials from AWS
 # Secrets Manager (/staging/test-user/matrix-credentials) into your local
 # client/.env, for Playwright + manual auth flows. Same source CI's e2e
-# workflow uses.
+# workflow uses. Also pulls the staging promo accounts' logins
+# (/staging/test-user/promo-accounts); write them to the staging profile with
+# `--out .env.staging`.
 #
 # Usage:
 #   AWS_PROFILE=PangeaChat-Dev ./scripts/sync-dev-secrets.sh [--dry-run] [--out PATH]
@@ -44,6 +46,22 @@ fi
 SECRET_MAP=(
   "TEST_MATRIX_USERNAME=/staging/test-user/matrix-credentials#username"
   "TEST_MATRIX_PASSWORD=/staging/test-user/matrix-credentials#password"
+  # Shared staging promo accounts; which one plays which role is in
+  # .github/instructions/matrix-auth.instructions.md.
+  "PROMO_TEACHER_USERNAME=/staging/test-user/promo-accounts#PROMO_TEACHER_USERNAME"
+  "PROMO_TEACHER_PASSWORD=/staging/test-user/promo-accounts#PROMO_TEACHER_PASSWORD"
+  "PROMO_MAYA_USERNAME=/staging/test-user/promo-accounts#PROMO_MAYA_USERNAME"
+  "PROMO_MAYA_PASSWORD=/staging/test-user/promo-accounts#PROMO_MAYA_PASSWORD"
+  "PROMO_SAM_USERNAME=/staging/test-user/promo-accounts#PROMO_SAM_USERNAME"
+  "PROMO_SAM_PASSWORD=/staging/test-user/promo-accounts#PROMO_SAM_PASSWORD"
+  "PROMO_LUCIA_USERNAME=/staging/test-user/promo-accounts#PROMO_LUCIA_USERNAME"
+  "PROMO_LUCIA_PASSWORD=/staging/test-user/promo-accounts#PROMO_LUCIA_PASSWORD"
+  "PROMO_NOAH_USERNAME=/staging/test-user/promo-accounts#PROMO_NOAH_USERNAME"
+  "PROMO_NOAH_PASSWORD=/staging/test-user/promo-accounts#PROMO_NOAH_PASSWORD"
+  "PROMO_CATHERINE_USERNAME=/staging/test-user/promo-accounts#PROMO_CATHERINE_USERNAME"
+  "PROMO_CATHERINE_PASSWORD=/staging/test-user/promo-accounts#PROMO_CATHERINE_PASSWORD"
+  "PROMO_DIEGO_USERNAME=/staging/test-user/promo-accounts#PROMO_DIEGO_USERNAME"
+  "PROMO_DIEGO_PASSWORD=/staging/test-user/promo-accounts#PROMO_DIEGO_PASSWORD"
   "GOOGLE_ANALYTICS_FIREBASE_OPTIONS_BASE64=/staging/firebase/google-analytics#web"
   "GOOGLE_SERVICES_JSON=/staging/firebase/google-analytics#android"
   "GOOGLE_SERVICES_PLIST=/staging/firebase/google-analytics#ios"
