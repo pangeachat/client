@@ -195,12 +195,13 @@ void main() {
       });
 
       await tapInvite(tester);
-
-      expect(find.text(l10n.youreInvited), findsNothing);
+      final prompts = find.text(l10n.youreInvited).evaluate().length;
       await tester.runAsync(() async {
         await syncJoin();
         await join;
       });
+
+      expect(prompts, 0);
     });
 
     testWidgets('asks when the learner left the course and is invited back', (
@@ -260,10 +261,11 @@ void main() {
       await joinAccepted.future;
       await pumpEventQueue();
 
-      expect(await shownFor(), 0);
-
+      final shown = await shownFor();
       await syncJoin();
       await join;
+
+      expect(shown, 0);
     });
 
     test('is not shown when it arrives after the code join', () async {
