@@ -8,7 +8,6 @@ import 'package:fluffychat/features/course_plans/courses/course_plan_room_extens
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
-import 'package:fluffychat/pangea/spaces/space_constants.dart';
 
 /// A joined course with those of its teachers the learner shares their
 /// analytics with.
@@ -36,20 +35,22 @@ class AnalyticsSharing {
 extension AnalyticsSharingClientExtension on Client {
   /// Everyone joined to one of the learner's analytics rooms, grouped by the
   /// joined courses they teach; those who teach none of them are [others]. A
-  /// course waiting for the learner's first analytics ([_awaitsAnalytics]) is
-  /// listed with all its teachers.
+  /// course also lists the teachers on their way in ([_awaitedTeachers]).
   Future<AnalyticsSharing> analyticsSharing() async {
     final viewers = await _joinedMembers(allMyAnalyticsRooms);
     final teaching = <String>{};
     final courses = <SharedCourse>[];
     for (final course in _joinedCourses()) {
-      final teacherIds = _teacherIds(course);
+      final teacherIds = course.teacherIds;
       teaching.addAll(teacherIds);
-      final sharedWith = {
-        if (await _awaitsAnalytics(course)) ...await _joinedMembers([course]),
-        ...viewers,
-      };
-      final teachers = [for (final id in teacherIds) ?sharedWith[id]];
+      final awaited = await _awaitedTeachers(course);
+      final members = awaited.isEmpty
+          ? const <String, User>{}
+          : await _joinedMembers([course], cache: true);
+      final teachers = [
+        for (final id in teacherIds)
+          ?viewers[id] ?? (awaited.contains(id) ? members[id] : null),
+      ];
       if (teachers.isNotEmpty) {
         courses.add(SharedCourse(course: course, teachers: teachers));
       }
@@ -63,26 +64,30 @@ extension AnalyticsSharingClientExtension on Client {
     );
   }
 
-  /// Whether [course] requires the learner's analytics before they have any in
-  /// its language. [grantAnalyticsAccessByAnalyticsRoom] lets its teachers into
-  /// the analytics room their first ones make, so it counts as shared from the
-  /// join. Once that room exists, who is in it says whether it is shared: a
-  /// course that began to require analytics later is not let into it.
-  Future<bool> _awaitsAnalytics(Room course) async {
-    if (!course.requiresMyAnalytics || course.coursePlan == null) return false;
+  /// The teachers of [course] who count as let into the learner's analytics
+  /// though sync does not show them there. While the learner has no analytics in
+  /// its language that is all of them: [grantAnalyticsAccessByAnalyticsRoom]
+  /// lets them into the first. After that it is those just let in
+  /// ([teachersLetIn]). Anyone else counts once sync shows them there, so a
+  /// course that began to require analytics later is not listed.
+  Future<Set<String>> _awaitedTeachers(Room course) async {
+    if (!course.requiresMyAnalytics || course.coursePlan == null) {
+      return const {};
+    }
     final lang = await getCourseLanguage(course);
     if (lang == null) {
       ErrorHandler.logErrorOnce(
         key: 'shared-course-language:${course.id}',
-        e: "Course language unresolved; left off the shared courses",
+        e: "Course language unresolved for the shared courses",
         data: {
           "course_room_id": course.id,
           "course_id": course.coursePlan?.uuid,
         },
       );
-      return false;
+    } else if (ownAnalyticsRoomLocal(lang: lang) == null) {
+      return course.teacherIds;
     }
-    return ownAnalyticsRoomLocal(lang: lang) == null;
+    return teachersLetIn(course);
   }
 
   /// Fires when [analyticsSharing] may answer differently: someone joined or
@@ -133,9 +138,9 @@ extension AnalyticsSharingClientExtension on Client {
   Future<void> removeCourseTeachersFromAnalytics(Room course) async {
     final stillTeaching = {
       for (final other in _joinedCourses())
-        if (other.id != course.id) ..._teacherIds(other),
+        if (other.id != course.id) ...other.teacherIds,
     };
-    final leaving = _teacherIds(course).difference(stillTeaching);
+    final leaving = course.teacherIds.difference(stillTeaching);
     if (leaving.isEmpty) return;
 
     for (final analyticsRoom in allMyAnalyticsRooms) {
@@ -165,27 +170,20 @@ extension AnalyticsSharingClientExtension on Client {
   List<Room> _joinedCourses() =>
       rooms.where((r) => r.isSpace && r.membership == Membership.join).toList();
 
-  /// A course's teachers by power level, which is always in local state, unlike
-  /// the member list: everyone at admin level but the bot and the learner.
-  Set<String> _teacherIds(Room course) {
-    final users = course
-        .getState(EventTypes.RoomPowerLevels)
-        ?.content
-        .tryGetMap<String, Object?>('users');
-    return {
-      for (final entry in users?.entries ?? <MapEntry<String, Object?>>[])
-        if (entry.value is int &&
-            (entry.value as int) >= SpaceConstants.powerLevelOfAdmin &&
-            entry.key != BotName.byEnvironment &&
-            entry.key != userID)
-          entry.key,
-    };
-  }
-
   /// Everyone but the learner and the bot joined to one of [rooms], by id.
-  Future<Map<String, User>> _joinedMembers(List<Room> rooms) async => {
+  /// [cache] keeps them, so a course's whole class is downloaded once. The
+  /// analytics rooms' are not kept: someone just removed would stay listed
+  /// until sync took them out.
+  Future<Map<String, User>> _joinedMembers(
+    List<Room> rooms, {
+    bool? cache,
+  }) async => {
     for (final room in rooms)
-      for (final user in await room.requestParticipants([Membership.join]))
+      for (final user in await room.requestParticipants(
+        [Membership.join],
+        true,
+        cache,
+      ))
         if (user.id != userID && user.id != BotName.byEnvironment)
           user.id: user,
   };

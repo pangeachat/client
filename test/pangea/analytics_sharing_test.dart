@@ -10,6 +10,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/analytics_access/analytics_sharing_extension.dart';
+import 'package:fluffychat/features/analytics_access/join_room_analytics_access_extension.dart';
 import 'package:fluffychat/features/analytics_access/join_room_analytics_access_handler.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -78,6 +79,25 @@ void main() {
     await client.dispose();
   });
 
+  /// The server answers that the learner and [others] are in [roomId].
+  void serverMembers(String roomId, List<String> Function() others) {
+    final path = '/client/v3/rooms/${Uri.encodeComponent(roomId)}/members';
+    api.api['GET']![path.replaceFirst('%21', '!')] = (_) => {
+      'chunk': [
+        for (final id in [learnerId, ...others()])
+          {
+            'type': EventTypes.RoomMember,
+            'state_key': id,
+            'sender': id,
+            'event_id': '\$member-$id',
+            'room_id': roomId,
+            'origin_server_ts': 1,
+            'content': {'membership': 'join'},
+          },
+      ],
+    };
+  }
+
   /// Each listed course's teachers, by course.
   Future<Map<String, List<String>>> listedCourses() async => {
     for (final shared in (await client.analyticsSharing()).courses)
@@ -131,6 +151,25 @@ void main() {
       ]);
     });
 
+    test('has its members downloaded once', () async {
+      var downloads = 0;
+      serverMembers(courseA, () {
+        downloads++;
+        return [teacherA, coTeacher];
+      });
+      final room = course(client, courseA, [teacherA, coTeacher]);
+      // Sync brought only some of its members.
+      room.states[EventTypes.RoomMember]!.remove(coTeacher);
+      client.rooms = [room];
+
+      for (var read = 0; read < 3; read++) {
+        expect(await listedCourses(), {
+          courseA: [teacherA, coTeacher],
+        });
+      }
+      expect(downloads, 1);
+    });
+
     test('is not listed when it does not require sharing', () async {
       client.rooms = [
         course(client, courseA, [teacherA], requireAnalyticsAccess: false),
@@ -156,6 +195,107 @@ void main() {
     });
   });
 
+  // The server lets the teachers in after the request, and sync shows them
+  // later still; the popup has already said they see the progress (#10143).
+  group('a course whose teachers are being let into the analytics', () {
+    late Future<void> granting;
+
+    setUp(() {
+      client.rooms = [
+        course(client, courseA, [teacherA]),
+        // Began to require sharing after the learner joined.
+        course(client, courseB, [coTeacher]),
+        analyticsRoom(client, []),
+      ];
+    });
+
+    test('is listed from the join, and the others are not', () async {
+      granting = client.grantInstructorsAnalyticsAccess(courseA);
+
+      expect(await listedCourses(), {
+        courseA: [teacherA],
+      });
+      await granting;
+      expect(grants.single['mx_course_id'], courseA);
+      expect(await listedCourses(), {
+        courseA: [teacherA],
+      });
+    });
+
+    test('stays listed when the server fails to let them in', () async {
+      api.api['POST']!.remove(grantPath);
+
+      await client.grantInstructorsAnalyticsAccess(courseA);
+
+      expect(grants, isEmpty);
+      expect(await listedCourses(), {
+        courseA: [teacherA],
+      });
+    });
+
+    test('does not list a teacher it gains after that', () async {
+      final joined = course(client, courseA, [teacherA]);
+      client.rooms = [joined, analyticsRoom(client, [])];
+      await client.grantInstructorsAnalyticsAccess(courseA);
+
+      joined.setState(
+        stateEvent(joined, EventTypes.RoomPowerLevels, {
+          'users': {learnerId: 0, teacherA: 100, coTeacher: 100},
+        }),
+      );
+      joinAll(joined, [teacherA, coTeacher]);
+
+      expect(await listedCourses(), {
+        courseA: [teacherA],
+      });
+    });
+
+    test(
+      'is listed once the first analytics in its language are made',
+      () async {
+        client.rooms = [
+          course(client, courseA, [teacherA]),
+          analyticsRoom(client, []),
+        ];
+
+        await client.grantAnalyticsAccessByAnalyticsRoom(analyticsRoomId, 'de');
+
+        expect(await listedCourses(), {
+          courseA: [teacherA],
+        });
+      },
+    );
+
+    test('is the only one listed when those are made, not a course in another '
+        'language', () async {
+      client.rooms = [
+        course(client, courseA, [teacherA]),
+        // Began to require sharing after the learner joined.
+        course(client, courseB, [coTeacher], lang: 'fr'),
+        analyticsRoom(client, [], lang: 'fr'),
+      ];
+
+      await client.grantAnalyticsAccessByAnalyticsRoom('!german:x', 'de');
+
+      expect(await listedCourses(), {
+        courseA: [teacherA],
+      });
+    });
+
+    test('is not listed for another account on the device', () async {
+      await client.grantInstructorsAnalyticsAccess(courseA);
+
+      final other = await getTestClient(name: 'another');
+      addTearDown(other.dispose);
+      other.rooms = [
+        course(other, courseA, [teacherA]),
+        analyticsRoom(other, []),
+      ];
+
+      expect((await other.analyticsSharing()).courses, isEmpty);
+    });
+  });
+
   test('removing someone takes them out of the analytics room', () async {
     client.rooms = [
       analyticsRoom(client, [formerTeacher]),
@@ -166,20 +306,35 @@ void main() {
     expect(kicked, [formerTeacher]);
   });
 
-  // Leaving stops the sharing (course-analytics-access.instructions.md).
-  test('leaving removes the course\'s teachers, but not one who still teaches '
-      'another of the learner\'s courses', () async {
-    final leaving = course(client, courseA, [teacherA, coTeacher]);
-    client.rooms = [
-      leaving,
-      course(client, courseB, [coTeacher]),
-      analyticsRoom(client, [teacherA, coTeacher]),
-    ];
+  test('someone removed is off the list before sync says so', () async {
+    serverMembers(analyticsRoomId, () => [if (kicked.isEmpty) formerTeacher]);
+    final room = analyticsRoom(client, [formerTeacher]);
+    room.states[EventTypes.RoomMember]!.remove(formerTeacher);
+    client.rooms = [room];
+    expect((await client.analyticsSharing()).others, hasLength(1));
 
-    await client.removeCourseTeachersFromAnalytics(leaving);
+    await client.removeAnalyticsViewer(formerTeacher);
 
-    expect(kicked, [teacherA]);
+    expect((await client.analyticsSharing()).others, isEmpty);
   });
+
+  // Leaving stops the sharing (course-analytics-access.instructions.md).
+  test(
+    'leaving removes the course\'s teachers, but not the bot or one who still '
+    'teaches another of the learner\'s courses',
+    () async {
+      final leaving = course(client, courseA, [teacherA, coTeacher, bot]);
+      client.rooms = [
+        leaving,
+        course(client, courseB, [coTeacher]),
+        analyticsRoom(client, [teacherA, coTeacher, bot]),
+      ];
+
+      await client.removeCourseTeachersFromAnalytics(leaving);
+
+      expect(kicked, [teacherA]);
+    },
+  );
 
   testWidgets(
     'a join that outran sync grants and tells once the course lands',

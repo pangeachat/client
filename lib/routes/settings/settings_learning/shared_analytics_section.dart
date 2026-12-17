@@ -35,6 +35,10 @@ class SharedAnalyticsSection extends StatefulWidget {
 
 class _SharedAnalyticsSectionState extends State<SharedAnalyticsSection> {
   late Future<AnalyticsSharing> _sharing = _load();
+
+  /// The last list read, which stays on screen when reading it again fails.
+  AnalyticsSharing? _lastRead;
+
   late final StreamSubscription<SyncUpdate> _changes;
 
   @override
@@ -52,12 +56,13 @@ class _SharedAnalyticsSectionState extends State<SharedAnalyticsSection> {
   }
 
   void _reload() => setState(() {
-    _sharing = _load();
+    // It can fail, which [_load] reports, before the next frame listens to it.
+    _sharing = _load()..ignore();
   });
 
   Future<AnalyticsSharing> _load() async {
     try {
-      return await Matrix.of(context).client.analyticsSharing();
+      return _lastRead = await Matrix.of(context).client.analyticsSharing();
     } catch (e, s) {
       ErrorHandler.logError(
         e: e,
@@ -98,17 +103,17 @@ class _SharedAnalyticsSectionState extends State<SharedAnalyticsSection> {
         FutureBuilder<AnalyticsSharing>(
           future: _sharing,
           builder: (context, snapshot) => _SharedAnalyticsDescription(
-            courses: snapshot.data?.courses ?? const [],
+            courses: (snapshot.data ?? _lastRead)?.courses ?? const [],
           ),
         ),
         FutureBuilder<AnalyticsSharing>(
           future: _sharing,
           builder: (context, snapshot) {
-            // A failed read shows nothing rather than an empty list, which
-            // would claim the learner shares with no one.
-            if (snapshot.hasError) return const SizedBox.shrink();
-            final sharing = snapshot.data;
+            final sharing = snapshot.data ?? _lastRead;
             if (sharing == null) {
+              // A failed read shows nothing rather than an empty list, which
+              // would claim the learner shares with no one.
+              if (snapshot.hasError) return const SizedBox.shrink();
               return const Padding(
                 padding: EdgeInsets.all(16.0),
                 child: CircularProgressIndicator.adaptive(),

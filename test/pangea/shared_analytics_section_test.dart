@@ -12,12 +12,15 @@ import 'package:matrix/matrix.dart';
 import 'package:provider/provider.dart';
 
 import 'package:fluffychat/features/analytics_access/analytics_sharing_extension.dart';
+import 'package:fluffychat/features/analytics_access/join_room_analytics_access_extension.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/widgets/course_avatar.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
 import 'package:fluffychat/routes/settings/settings_learning/shared_analytics_section.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'analytics_sharing_rooms.dart';
@@ -35,6 +38,26 @@ class _FakeMatrix implements MatrixState {
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+/// The learner's analytics room while its members cannot be read.
+class _UnreadableAnalyticsRoom extends Room {
+  _UnreadableAnalyticsRoom(Client client)
+    : super(id: analyticsRoomId, client: client, membership: Membership.join) {
+    setState(
+      stateEvent(this, EventTypes.RoomCreate, {
+        'type': PangeaRoomTypes.analytics,
+        ModelKey.langCode: 'de',
+      }),
+    );
+  }
+
+  @override
+  Future<List<User>> requestParticipants([
+    List<Membership> membershipFilter = const [],
+    bool suppressWarning = false,
+    bool? cache,
+  ]) async => throw Exception('no connection');
 }
 
 void main() {
@@ -173,6 +196,22 @@ void main() {
 
     // The popup on joining opens this page, often before the server has let
     // the course's teachers into the analytics the learner already has.
+    testWidgets('lists a course just joined before its teachers are let into '
+        'the analytics', (tester) async {
+      client.rooms = [
+        course(client, courseId, [teacherId]),
+        analyticsRoom(client, []),
+      ];
+      await tester.runAsync(
+        () => client.grantInstructorsAnalyticsAccess(courseId),
+      );
+      await open(tester);
+
+      expect(courseTile, findsOneWidget);
+      expect(find.text(sharingWithNoOne), findsNothing);
+    });
+
+    // One that began to require sharing after the learner joined.
     testWidgets('lists a course once its teacher is let into the analytics', (
       tester,
     ) async {
@@ -202,6 +241,41 @@ void main() {
       await syncJoin(tester, joined, learnerId);
 
       expect(courseTile, findsOneWidget);
+    });
+
+    testWidgets('drops a course the learner leaves while it is open', (
+      tester,
+    ) async {
+      client.rooms = [
+        course(client, courseId, [teacherId]),
+      ];
+      await open(tester);
+      expect(courseTile, findsOneWidget);
+
+      client.rooms = [];
+      client.onSync.add(
+        SyncUpdate(
+          nextBatch: 'next',
+          rooms: RoomsUpdate(leave: {courseId: LeftRoomUpdate()}),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(courseTile, findsNothing);
+      expect(find.text(sharingWithNoOne), findsOneWidget);
+    });
+
+    testWidgets('keeps its list when a refresh of it fails', (tester) async {
+      final joined = course(client, courseId, [teacherId]);
+      client.rooms = [joined];
+      await open(tester);
+      expect(courseTile, findsOneWidget);
+
+      client.rooms = [joined, _UnreadableAnalyticsRoom(client)];
+      await syncJoin(tester, joined, teacherId);
+
+      expect(courseTile, findsOneWidget);
+      expect(find.text(canStop), findsOneWidget);
     });
 
     testWidgets('keeps the course while the first analytics wait for its '

@@ -1,7 +1,9 @@
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/analytics_access/course_settings_model.dart';
+import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
+import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
 extension CourseSettingsExtension on Room {
@@ -11,6 +13,23 @@ extension CourseSettingsExtension on Room {
   /// teachers by being in it: it requires that, and they are not one of those
   /// teachers themselves.
   bool get requiresMyAnalytics => requireAnalyticsAccess && !isRoomAdmin;
+
+  /// This course's teachers by power level, which is always in local state,
+  /// unlike the member list: everyone at admin level but the bot and the
+  /// signed-in member.
+  Set<String> get teacherIds {
+    final users = getState(
+      EventTypes.RoomPowerLevels,
+    )?.content.tryGetMap<String, Object?>('users');
+    return {
+      for (final entry in users?.entries ?? <MapEntry<String, Object?>>[])
+        if (entry.value is int &&
+            (entry.value as int) >= SpaceConstants.powerLevelOfAdmin &&
+            entry.key != BotName.byEnvironment &&
+            entry.key != client.userID)
+          entry.key,
+    };
+  }
 
   CourseSettingsModel get _courseSettings {
     final event = getState(PangeaEventTypes.courseSettings);

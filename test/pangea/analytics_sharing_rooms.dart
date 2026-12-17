@@ -45,8 +45,8 @@ void joinAll(Room room, List<String> others) {
   room.partial = false;
 }
 
-/// A joined German course. [teachers] are its admins; those in [gone] keep
-/// their power level but have left it.
+/// A joined course, German unless [lang] says otherwise. [teachers] are its
+/// admins; those in [gone] keep their power level but have left it.
 Room course(
   Client client,
   String id,
@@ -54,6 +54,7 @@ Room course(
   List<String> gone = const [],
   bool requireAnalyticsAccess = true,
   int ownLevel = 0,
+  String lang = 'de',
 }) {
   final room = Room(id: id, client: client, membership: Membership.join);
   room.setState(
@@ -72,7 +73,7 @@ Room course(
     stateEvent(
       room,
       PangeaEventTypes.coursePlan,
-      CoursePlanEvent(uuid: 'quest-1', l2: 'de').toJson(),
+      CoursePlanEvent(uuid: 'quest-1', l2: lang).toJson(),
     ),
   );
   room.setState(
