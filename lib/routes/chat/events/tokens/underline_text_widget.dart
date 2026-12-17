@@ -18,6 +18,7 @@ class UnderlineText extends StatelessWidget {
   final TextStyle style;
   final TextStyle? linkStyle;
   final TextDirection? textDirection;
+  final StrutStyle? strutStyle;
   final Color? underlineColor;
   final double underlineHeight;
   final double gap;
@@ -34,6 +35,7 @@ class UnderlineText extends StatelessWidget {
     required this.style,
     this.linkStyle,
     this.textDirection,
+    this.strutStyle,
     this.underlineColor,
     this.underlineHeight = tokenUnderlineHeight,
     this.gap = tokenUnderlineGap,
@@ -56,11 +58,12 @@ class UnderlineText extends StatelessWidget {
     // RichText and TextPainter both default to TextScaler.noScaling, so the
     // device text size reaches neither unless it is passed explicitly. The
     // underline is painted from a separate layout of the same span, so the
-    // two must be given the same scaler or every underline lands off its word.
+    // two must be given the same scaler and strut or every underline lands off its word.
     final textScaler = MediaQuery.textScalerOf(context);
 
     final richText = RichText(
       textDirection: textDirection,
+      strutStyle: strutStyle,
       text: span,
       textScaler: textScaler,
     );
@@ -75,6 +78,7 @@ class UnderlineText extends StatelessWidget {
       painter: _UnderlinePainter(
         span: span,
         textDirection: textDirection ?? TextDirection.ltr,
+        strutStyle: strutStyle,
         underlineColor: color,
         underlineHeight: underlineHeight,
         gap: gap,
@@ -89,6 +93,7 @@ class UnderlineText extends StatelessWidget {
 class _UnderlinePainter extends CustomPainter {
   final TextSpan span;
   final TextDirection textDirection;
+  final StrutStyle? strutStyle;
   final Color underlineColor;
   final double underlineHeight;
   final double gap;
@@ -98,6 +103,7 @@ class _UnderlinePainter extends CustomPainter {
   _UnderlinePainter({
     required this.span,
     required this.textDirection,
+    required this.strutStyle,
     required this.underlineColor,
     required this.underlineHeight,
     required this.gap,
@@ -110,6 +116,7 @@ class _UnderlinePainter extends CustomPainter {
     final textPainter = TextPainter(
       text: span,
       textDirection: textDirection,
+      strutStyle: strutStyle,
       textScaler: textScaler,
     );
 
@@ -147,6 +154,7 @@ class _UnderlinePainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _UnderlinePainter oldDelegate) {
     return oldDelegate.span != span ||
+        oldDelegate.strutStyle != strutStyle ||
         oldDelegate.underlineColor != underlineColor ||
         oldDelegate.gap != gap ||
         oldDelegate.underlineHeight != underlineHeight ||

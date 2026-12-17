@@ -230,6 +230,43 @@ void main() {
       expect(tokenized, closeTo(plain, 1));
     });
 
+    testWidgets('$name keeps its bubble width when its tokens arrive', (
+      tester,
+    ) async {
+      // The first is the bot's plain text, before its tokens arrive (#10160).
+      await pump(tester, parts, langCode, withTokens: false, width: null);
+      final plain = tester.getSize(find.byType(HtmlMessage));
+      expect(plain.height, greaterThan(40), reason: 'the message must wrap');
+      await pump(tester, parts, langCode, withTokens: true, width: null);
+      final tokenized = tester.getSize(find.byType(HtmlMessage));
+      expect(tokenized.width, closeTo(plain.width, 1));
+    });
+
+    testWidgets('$name lines have one height, whatever fonts are on them', (
+      tester,
+    ) async {
+      // With real fonts, a line of Arabic letters and Latin-font spaces is
+      // taller than an Arabic word alone, so the message got shorter when its
+      // tokens arrived (#10160). Tests draw every script in one font, so this
+      // checks what fixes the height: each text has the same forced strut.
+      final struts = <StrutStyle?>{};
+      for (final withTokens in [false, true]) {
+        await pump(tester, parts, langCode, withTokens: withTokens);
+        final texts = tester
+            .widgetList<RichText>(
+              find.descendant(
+                of: find.byType(HtmlMessage),
+                matching: find.byType(RichText),
+              ),
+            )
+            .where((t) => t.text.toPlainText(includePlaceholders: false) != '');
+        expect(texts, isNotEmpty);
+        struts.addAll(texts.map((t) => t.strutStyle));
+      }
+      expect(struts, hasLength(1));
+      expect(struts.single?.forceStrutHeight, isTrue);
+    });
+
     testWidgets('$name with tokens: words keep reading order across lines', (
       tester,
     ) async {
@@ -599,9 +636,7 @@ void main() {
         expect(find.byType(HighlightBox), findsNothing);
         final size = tester.getSize(find.byType(HtmlMessage));
         expect(size.height, closeTo(plain.height, 1));
-        // A wrapped right-to-left message is as wide as its longest line once
-        // it has tokens, highlighted or not; its plain text fills the bubble.
-        if (langCode == 'es') expect(size.width, closeTo(plain.width, 1));
+        expect(size.width, closeTo(plain.width, 1));
         final boxes = tokenRects(tester);
         expect(
           boxes.map((b) => b.top).toSet().length,
