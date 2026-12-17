@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/analytics_access/course_settings_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/courses/course_info_chip_widget.dart';
@@ -45,6 +46,7 @@ class JoinedCourseStepView extends StatelessWidget {
           child: Center(
             child: OnboardingStepBody(
               label: L10n.of(context).joinedCourseStepTitle,
+              scrollable: true,
               child: Column(
                 spacing: 12.0,
                 mainAxisSize: MainAxisSize.min,
@@ -79,6 +81,32 @@ class JoinedCourseStepView extends StatelessWidget {
                             Text(L10n.of(context).yourTeacher),
                           ],
                         ),
+                      ),
+                    ),
+                  // Sign-up joins the course without the snackbar every other
+                  // join shows, so this page tells the student instead
+                  // (course-analytics-access.instructions.md). Above the
+                  // course, whose description pushed it out of sight on a
+                  // small phone.
+                  if (room != null &&
+                      room.requireAnalyticsAccess &&
+                      !room.isRoomAdmin)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      child: Row(
+                        spacing: 8.0,
+                        children: [
+                          const Icon(Icons.info_outline, size: 20.0),
+                          Expanded(
+                            child: Text(
+                              L10n.of(context).analyticsSharedOnJoin(
+                                room.getLocalizedDisplayname(
+                                  MatrixLocals(L10n.of(context)),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   if (room != null || coursePlan != null)
