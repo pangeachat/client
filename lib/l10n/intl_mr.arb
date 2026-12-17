@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-15 13:36:02.666943",
+    "@@last_modified": "2026-12-17 09:45:06.758548",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "तुमच्या प्रतिसादाबद्दल धन्यवाद!",
     "activityRatingMeterLabel": "{percent}% सकारात्मक ({count, plural, =1{1 रेटिंग} other{{count} रेटिंग्ज}})",
     "newActivityBadge": "नवीन",
-    "exitVocabPracticeSession": "तुमच्या सध्याच्या शब्दसंग्रह सरावाच्या सत्राची प्रगती सेव्ह केली जाणार नाही.",
-    "exitGrammarPracticeSession": "तुमच्या सध्याच्या व्याकरण सरावाच्या सत्राची प्रगती सेव्ह केली जाणार नाही.",
+    "exitVocabPracticeSession": "यामुळे तुमचे सध्याचे शब्दसंग्रह सराव सत्र समाप्त होईल. तुम्ही मिळवलेले XP तुमच्याकडेच राहतील, पण पूर्ण केल्याबद्दल मिळणारे कोणतेही बोनस तुम्हाला मिळणार नाही.",
+    "exitGrammarPracticeSession": "यामुळे तुमचे सध्याचे व्याकरण सराव सत्र समाप्त होईल. तुम्ही मिळवलेले XP तुमच्याकडेच राहतील, पण पूर्ण केल्याबद्दल मिळणारे कोणतेही बोनस तुम्हाला मिळणार नाही.",
     "activityFilterButtonsLabel": "पातळी, खेळाडू आणि स्थिती फिल्टर बटणे",
     "mapFilterAllLevels": "सर्व स्तर",
     "mapFilterAllPlayers": "सर्व खेळाडू",

@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-15 13:35:55.111429",
+    "@@last_modified": "2026-12-17 09:44:59.912747",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "Dankie vir jou terugvoer!",
     "activityRatingMeterLabel": "{percent}% positief ({count, plural, =1{1 gradering} other{{count} graderings}})",
     "newActivityBadge": "NUUT",
-    "exitVocabPracticeSession": "Jou huidige woordeskat-oefensessie se vordering sal nie gestoor word nie.",
-    "exitGrammarPracticeSession": "Jou huidige grammatika-oefensessie se vordering sal nie gestoor word nie.",
+    "exitVocabPracticeSession": "Dit sal jou huidige woordeskat-oefensessie beëindig. Jy sal die XP wat jy verdien het behou, maar enige bonus misloop vir die voltooiing daarvan.",
+    "exitGrammarPracticeSession": "Dit sal jou huidige grammatika-oefensessie beëindig. Jy sal die XP wat jy verdien het behou, maar enige bonus misloop vir die voltooiing daarvan.",
     "activityFilterButtonsLabel": "Vlak, spelers en statusfilterknoppies",
     "mapFilterAllLevels": "Alle vlakke",
     "mapFilterAllPlayers": "Alle spelers",

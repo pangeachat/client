@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-15 13:35:54.909905",
+    "@@last_modified": "2026-12-17 09:44:59.695468",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "Hvala na povratnim informacijama!",
     "activityRatingMeterLabel": "{percent}% pozitivno ({count, plural, =1{1 ocjena} other{{count} ocjena}})",
     "newActivityBadge": "NOVO",
-    "exitVocabPracticeSession": "Napredak vaše trenutne sesije vježbanja rječnika neće biti sačuvan.",
-    "exitGrammarPracticeSession": "Napredak vaše trenutne sesije vježbanja gramatike neće biti sačuvan.",
+    "exitVocabPracticeSession": "Ovo će prekinuti vašu trenutnu vježbu vokabulara. Zadržat ćete zarađeni XP, ali ćete propustiti bonus za završetak.",
+    "exitGrammarPracticeSession": "Ovo će prekinuti vašu trenutnu vježbu gramatike. Zadržat ćete zarađeni XP, ali ćete propustiti bonus za završetak.",
     "activityFilterButtonsLabel": "Dugmad za filtriranje nivoa, igrača i statusa",
     "mapFilterAllLevels": "Svi nivoi",
     "mapFilterAllPlayers": "Svi igrači",

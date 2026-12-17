@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-15 13:36:05.071476",
+    "@@last_modified": "2026-12-17 09:45:09.488830",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "Fa'afetai mo lau tali mai!",
     "activityRatingMeterLabel": "{percent}% lelei ({count, plural, =1{1 fua faatatau} other{{count} fua faatatau}})",
     "newActivityBadge": "FOU",
-    "exitVocabPracticeSession": "O le alualu i luma o lau vasega fa'ata'ita'i upu o lo'o iai nei o le a le fa'asaoina.",
-    "exitGrammarPracticeSession": "O le alualu i luma o lau vasega fa'ata'ita'i kalama o lo'o iai nei o le a le fa'asaoina.",
+    "exitVocabPracticeSession": "O le a fa'amutaina ai lau fa'ata'ita'iga o upu. E te taofia le XP na e maua, ae misia so'o se ponesi mo le fa'amae'aina.",
+    "exitGrammarPracticeSession": "O le a fa'amutaina ai lau fa'ata'ita'iga o le kalama. E te taofia le XP na e maua, ae misia so'o se ponesi mo le fa'amae'aina.",
     "activityFilterButtonsLabel": "Fa'amau fa'amama tulaga, tagata ta'alo, ma le tulaga",
     "mapFilterAllLevels": "Tulaga uma",
     "mapFilterAllPlayers": "Tagata ta'alo uma",

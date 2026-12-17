@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-15 13:35:59.069894",
+    "@@last_modified": "2026-12-17 09:45:03.984948",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "Շնորհակալություն Ձեր կարծիքի համար։",
     "activityRatingMeterLabel": "{percent}% դրական ({count, plural, =1{1 գնահատական} other{{count} գնահատական}})",
     "newActivityBadge": "ՆՈՐ",
-    "exitVocabPracticeSession": "Բառապաշարի մարզման ընթացիկ նիստի ձեր առաջընթացը չի պահպանվի։",
-    "exitGrammarPracticeSession": "Քերականության մարզման ընթացիկ նիստի ձեր առաջընթացը չի պահպանվի։",
+    "exitVocabPracticeSession": "Սա կավարտի բառապաշարի ձեր ընթացիկ պարապմունքը։ Դուք կպահպանեք վաստակած XP-ն, բայց կկորցնեք ավարտելու համար նախատեսված ցանկացած բոնուս։",
+    "exitGrammarPracticeSession": "Սա կավարտի քերականության ձեր ընթացիկ պարապմունքը։ Դուք կպահպանեք վաստակած XP-ն, բայց կկորցնեք ավարտելու համար նախատեսված ցանկացած բոնուս։",
     "activityFilterButtonsLabel": "Մակարդակ, խաղացողներ և կարգավիճակի զտիչ կոճակներ",
     "mapFilterAllLevels": "Բոլոր մակարդակները",
     "mapFilterAllPlayers": "Բոլոր խաղացողները",

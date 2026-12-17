@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-15 13:36:05.411626",
+    "@@last_modified": "2026-12-17 09:45:09.968924",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -9869,8 +9869,8 @@
     "rateActivityThanks": "Tack för din feedback!",
     "activityRatingMeterLabel": "{percent}% positiva ({count, plural, =1{1 betyg} other{{count} betyg}})",
     "newActivityBadge": "NY",
-    "exitVocabPracticeSession": "Dina framsteg i den nuvarande ordövningssessionen sparas inte.",
-    "exitGrammarPracticeSession": "Dina framsteg i den nuvarande grammatikövningssessionen sparas inte.",
+    "exitVocabPracticeSession": "Detta avslutar din nuvarande ordövning. Du behåller den XP du har tjänat, men missar eventuell bonus för att slutföra.",
+    "exitGrammarPracticeSession": "Detta avslutar din nuvarande grammatikövning. Du behåller den XP du har tjänat, men missar eventuell bonus för att slutföra.",
     "activityFilterButtonsLabel": "Nivå, spelare och statusfilterknappar",
     "mapFilterAllLevels": "Alla nivåer",
     "mapFilterAllPlayers": "Alla spelare",

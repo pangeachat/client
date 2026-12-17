@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-15 13:35:58.878260",
+    "@@last_modified": "2026-12-17 09:45:03.277282",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "Ua tsaug rau koj cov lus qhia!",
     "activityRatingMeterLabel": "{percent}% zoo ({count, plural, =1{1 qhov ntsuas} other{{count} qhov ntsuas}})",
     "newActivityBadge": "Tshiab",
-    "exitVocabPracticeSession": "Qhov koj tab tom kawm lus tshiab yuav tsis raug cawm.",
-    "exitGrammarPracticeSession": "Qhov koj tab tom kawm kev sau ntawv yuav tsis raug cawm.",
+    "exitVocabPracticeSession": "Qhov no yuav xaus koj qhov kev xyaum lus tam sim no. Koj yuav khaws cov XP uas koj tau khwv tau, tab sis yuav tsis tau txais cov nyiaj ntxiv rau kev ua tiav.",
+    "exitGrammarPracticeSession": "Qhov no yuav xaus koj qhov kev xyaum grammar tam sim no. Koj yuav khaws cov XP uas koj tau khwv tau, tab sis yuav tsis tau txais cov nyiaj ntxiv rau kev ua tiav.",
     "activityFilterButtonsLabel": "Qib, cov neeg ua si, thiab cov nyees khawm lim xwm txheej",
     "mapFilterAllLevels": "Txhua qib",
     "mapFilterAllPlayers": "Txhua tus neeg ua si",

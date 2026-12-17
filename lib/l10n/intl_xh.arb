@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-15 13:36:06.994449",
+    "@@last_modified": "2026-12-17 09:45:11.506606",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "Enkosi ngempendulo yakho!",
     "activityRatingMeterLabel": "{percent}% positive ({count, plural, =1{1 ireyithingi} other{{count} iireyithingi}})",
     "newActivityBadge": "ENTSHA",
-    "exitVocabPracticeSession": "Inkqubela yakho yangoku yeseshoni yokuziqhelanisa nesigama ayizukugcinwa.",
-    "exitGrammarPracticeSession": "Inkqubela yakho yangoku yeseshoni yokuziqhelanisa negrama ayizukugcinwa.",
+    "exitVocabPracticeSession": "Oku kuza kuphelisa umthambo wakho wamagama. Uza kugcina i-XP oyizuzileyo, kodwa uphoswe nayiphi na ibhonasi yokugqiba.",
+    "exitGrammarPracticeSession": "Oku kuza kuphelisa umthambo wakho wegama. Uza kugcina i-XP oyizuzileyo, kodwa uphoswe nayiphi na ibhonasi yokugqiba.",
     "activityFilterButtonsLabel": "Inqanaba, abadlali, kunye namaqhosha okucoca isimo",
     "mapFilterAllLevels": "Onke amanqanaba",
     "mapFilterAllPlayers": "Bonke abadlali",

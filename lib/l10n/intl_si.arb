@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-15 13:36:04.794121",
+    "@@last_modified": "2026-12-17 09:45:09.289172",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "ඔබගේ ප්‍රතිචාරයට ස්තූතියි!",
     "activityRatingMeterLabel": "{percent}% ධනාත්මක ({count, plural, =1{1 ශ්‍රේණිගත කිරීම} other{{count} ශ්‍රේණිගත කිරීම්}})",
     "newActivityBadge": "නව",
-    "exitVocabPracticeSession": "ඔබගේ වත්මන් වචන මාලා පුහුණු සැසියේ ප්‍රගතිය සුරැකෙන්නේ නැත.",
-    "exitGrammarPracticeSession": "ඔබගේ වත්මන් ව්‍යාකරණ පුහුණු සැසියේ ප්‍රගතිය සුරැකෙන්නේ නැත.",
+    "exitVocabPracticeSession": "මෙය ඔබගේ වත්මන් වචන මාලා පුහුණුව අවසන් කරනු ඇත. ඔබ උපයාගත් XP ඔබට ලැබෙනු ඇත, නමුත් අවසන් කිරීම සඳහා කිසිදු ප්‍රසාද දීමනාවක් අහිමි වනු ඇත.",
+    "exitGrammarPracticeSession": "මෙය ඔබගේ වත්මන් ව්‍යාකරණ පුහුණුව අවසන් කරනු ඇත. ඔබ උපයාගත් XP ඔබට ලැබෙනු ඇත, නමුත් අවසන් කිරීම සඳහා කිසිදු ප්‍රසාද දීමනාවක් අහිමි වනු ඇත.",
     "activityFilterButtonsLabel": "මට්ටම, ක්‍රීඩකයින් සහ තත්ත්ව පෙරහන් බොත්තම්",
     "mapFilterAllLevels": "සියලුම මට්ටම්",
     "mapFilterAllPlayers": "සියලුම ක්‍රීඩකයින්",

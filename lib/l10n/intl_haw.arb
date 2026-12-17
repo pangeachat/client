@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-15 13:35:58.249995",
+    "@@last_modified": "2026-12-17 09:45:03.149489",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -1987,8 +1987,8 @@
     "rateActivityThanks": "Mahalo no kou manaʻo!",
     "activityRatingMeterLabel": "{percent}% maikaʻi ({count, plural, =1{1 helu} other{{count} helu}})",
     "newActivityBadge": "HOU",
-    "exitVocabPracticeSession": "ʻAʻole e mālama ʻia kāu holomua o ka hālāwai hoʻomaʻamaʻa huaʻōlelo o kēia manawa.",
-    "exitGrammarPracticeSession": "ʻAʻole e mālama ʻia kāu holomua o ka hālāwai hoʻomaʻamaʻa grammar o kēia manawa.",
+    "exitVocabPracticeSession": "E hoʻopau kēia i kāu hoʻomaʻamaʻa huaʻōlelo o kēia manawa. E mālama ʻoe i ka XP āu i loaʻa ai, akā e nalo ana nā bonus no ka hoʻopau ʻana.",
+    "exitGrammarPracticeSession": "E hoʻopau kēia i kāu hoʻomaʻamaʻa grammar o kēia manawa. E mālama ʻoe i ka XP āu i loaʻa ai, akā e nalo ana nā bonus no ka hoʻopau ʻana.",
     "activityFilterButtonsLabel": "Nā pihi kānana pae, mea pāʻani, a me ke kūlana",
     "mapFilterAllLevels": "Nā pae āpau",
     "mapFilterAllPlayers": "Nā mea pāʻani āpau",
