@@ -234,10 +234,25 @@ void main() {
       tester,
     ) async {
       // The first is the bot's plain text, before its tokens arrive (#10160).
-      await pump(tester, parts, langCode, withTokens: false, width: null);
+      // At this size no line fills the bubble exactly.
+      await pump(
+        tester,
+        parts,
+        langCode,
+        withTokens: false,
+        width: null,
+        fontSize: 15,
+      );
       final plain = tester.getSize(find.byType(HtmlMessage));
       expect(plain.height, greaterThan(40), reason: 'the message must wrap');
-      await pump(tester, parts, langCode, withTokens: true, width: null);
+      await pump(
+        tester,
+        parts,
+        langCode,
+        withTokens: true,
+        width: null,
+        fontSize: 15,
+      );
       final tokenized = tester.getSize(find.byType(HtmlMessage));
       expect(tokenized.width, closeTo(plain.width, 1));
     });
@@ -311,6 +326,39 @@ void main() {
             .map((b) => b.right)
             .reduce(max);
         expect(lineRight, closeTo(messageRight(tester), 1));
+      }
+    });
+  }
+
+  for (final (where, html, boldFirst) in [
+    ('before', '<strong>لا</strong> المستشفى والمستشفيات', true),
+    ('after', 'المستشفى والمستشفيات <strong>لا</strong>', false),
+  ]) {
+    testWidgets('a bold word $where wrapped plain text is not beside it', (
+      tester,
+    ) async {
+      // Beside a block of two lines, the word would read out of order.
+      await pump(
+        tester,
+        [(html.replaceAll(RegExp('<[^>]+>'), ''), null)],
+        'ar',
+        withTokens: false,
+        html: html,
+        // Room for the bold word beside the longest line.
+        width: 224,
+      );
+      Rect rectOf(String text) {
+        final p = paragraphOf(tester, text);
+        return p.localToGlobal(Offset.zero) & p.size;
+      }
+
+      final bold = rectOf('لا');
+      final text = rectOf('المستشفى والمستشفيات');
+      expect(text.height, greaterThan(bold.height), reason: 'it must wrap');
+      if (boldFirst) {
+        expect(bold.bottom, lessThanOrEqualTo(text.top + 0.5));
+      } else {
+        expect(bold.top, greaterThanOrEqualTo(text.bottom - 0.5));
       }
     });
   }

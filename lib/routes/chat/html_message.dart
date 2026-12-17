@@ -344,14 +344,17 @@ class HtmlMessage extends StatelessWidget {
     TextStyle spaceStyle,
   ) {
     if (!_flowsRightToLeft(node)) {
-      // A run of plain text in a right-to-left message, such as the whole
-      // message before its tokens arrive, takes the size its words will have
-      // in the [Wrap] below: as wide as the longest line, where a paragraph
-      // that wraps fills its box, and with the same line height (#10160).
       final isRtlText = _isRightToLeft && node.localName == 'nontoken';
+      // Text with its lines to itself, such as a whole message before its
+      // tokens arrive, is as wide as its longest line, as its words will be
+      // in the [Wrap] below; a paragraph that wraps would fill its box
+      // (#10160). Text beside another piece, such as a bold word, still fills
+      // the box, so that it starts on a line of its own when it wraps.
+      final hasOwnLines =
+          isRtlText && node.attributes.containsKey(_ownLinesAttribute);
       return RichText(
         textScaler: TextScaler.noScaling,
-        textWidthBasis: isRtlText
+        textWidthBasis: hasOwnLines
             ? TextWidthBasis.longestLine
             : TextWidthBasis.parent,
         strutStyle: isRtlText ? _rtlStrut(style) : null,
@@ -395,6 +398,9 @@ class HtmlMessage extends StatelessWidget {
     // at the edges of its spaces. Each break starts a new line, and the
     // spaces around the text become the gap between words, as they do
     // around a token, so the text takes no extra room.
+    final isOnlyText = node.nodes.every(
+      (n) => n is dom.Element && {'nontoken', 'br'}.contains(n.localName),
+    );
     final children = <dom.Node>[
       for (final child in node.nodes)
         if (child is dom.Element &&
@@ -404,7 +410,9 @@ class HtmlMessage extends StatelessWidget {
             if (i > 0) dom.Text('\n'),
             if (part != part.trimLeft()) dom.Text(' '),
             if (part.trim().isNotEmpty) ...[
-              dom.Element.tag('nontoken')..text = part.trim(),
+              dom.Element.tag('nontoken')
+                ..text = part.trim()
+                ..attributes.addAll({if (isOnlyText) _ownLinesAttribute: ''}),
               if (part != part.trimRight()) dom.Text(' '),
             ],
           ]
@@ -543,6 +551,9 @@ class HtmlMessage extends StatelessWidget {
   /// right-to-left message's element holding words, which render as widgets.
   bool _flowsRightToLeft(dom.Element node) =>
       _isRightToLeft && node.querySelector('token, nontoken') != null;
+
+  /// Marks a run of text that [_flow] puts on lines with nothing else.
+  static const _ownLinesAttribute = 'data-own-lines';
 
   bool get _isRightToLeft =>
       pangeaMessageEvent?.textDirection == TextDirection.rtl;
