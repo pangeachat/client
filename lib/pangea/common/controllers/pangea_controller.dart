@@ -27,6 +27,7 @@ import 'package:fluffychat/pangea/extensions/local_store_check_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_provider.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_session_holder.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_skills_store.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/tts_controller.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../utils/firebase_analytics.dart';
@@ -278,6 +279,8 @@ class PangeaController {
       // can serve a stale plan. Erasing it blanked every saved session's
       // goals until its plan was fetched again (#9683).
       'activity_plan_storage',
+      // The learner's own choice of exercise types, kept until logout.
+      PracticeSkillsStore.storageKey,
     ];
 
     // only clear course data if the base language has changed
@@ -326,6 +329,6 @@ class PangeaController {
     'notifications_request_storage',
     'subscription_app_ids_storage',
     'all_products_storage',
-    'practice_skills_storage',
+    PracticeSkillsStore.storageKey,
   ];
 }
