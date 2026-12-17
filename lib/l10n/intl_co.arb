@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "I vostri prufessori in {course} ponu avà vede u vostru prugressu d'apprendimentu.",
     "sharedAnalyticsTitle": "Prugressu d'apprendimentu spartutu",
     "sharedAnalyticsDesc": "I prufessori in sti corsi ponu vede u vostru prugressu d'apprendimentu. Lasciate un corsu per piantà di sparte.",
+    "sharedAnalyticsDescNoLeave": "I prufessori in sti corsi ponu vede u vostru prugressu d'apprendimentu.",
     "sharedAnalyticsNone": "Ùn sparte micca u vostru prugressu d'apprendimentu cù alcun corsu.",
     "sharedAnalyticsOthersTitle": "Altri chì ponu vede u vostru prugressu",
     "removeAnalyticsAccess": "Caccià l'accessu",

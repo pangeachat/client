@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Ang imong mga magtutudlo sa {course} makakita na sa imong pag-uswag sa pagkat-on.",
     "sharedAnalyticsTitle": "Gipaambit nga pag-uswag sa pagkat-on",
     "sharedAnalyticsDesc": "Ang mga magtutudlo niining mga kurso makakita sa imong pag-uswag sa pagkat-on. Biya sa usa ka kurso aron mohunong sa pagpaambit.",
+    "sharedAnalyticsDescNoLeave": "Ang mga magtutudlo niining mga kurso makakita sa imong pag-uswag sa pagkat-on.",
     "sharedAnalyticsNone": "Wala ka nagpaambit sa imong pag-uswag sa pagkat-on sa bisan unsang kurso.",
     "sharedAnalyticsOthersTitle": "Ang uban nga makakita sa imong pag-uswag",
     "removeAnalyticsAccess": "Kuhaa ang access",

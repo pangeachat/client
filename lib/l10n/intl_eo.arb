@@ -10753,6 +10753,7 @@
     "analyticsSharedOnJoin": "Viaj instruistoj en {course} nun povas vidi vian lernan progreson.",
     "sharedAnalyticsTitle": "Kunhavigata lerna progreso",
     "sharedAnalyticsDesc": "Instruistoj en ĉi tiuj kursoj povas vidi vian lernan progreson. Forlasu kurson por ĉesi kunhavigi.",
+    "sharedAnalyticsDescNoLeave": "Instruistoj en ĉi tiuj kursoj povas vidi vian lernan progreson.",
     "sharedAnalyticsNone": "Vi ne kunhavigas vian lernan progreson kun iu ajn kurso.",
     "sharedAnalyticsOthersTitle": "Aliaj, kiuj povas vidi vian progreson",
     "removeAnalyticsAccess": "Forigi aliron",

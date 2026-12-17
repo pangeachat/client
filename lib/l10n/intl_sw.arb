@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Walimu wako katika {course} sasa wanaweza kuona maendeleo yako ya kujifunza.",
     "sharedAnalyticsTitle": "Maendeleo ya kujifunza yaliyoshirikiwa",
     "sharedAnalyticsDesc": "Walimu katika kozi hizi wanaweza kuona maendeleo yako ya kujifunza. Ondoka kwenye kozi ili uache kushiriki.",
+    "sharedAnalyticsDescNoLeave": "Walimu katika kozi hizi wanaweza kuona maendeleo yako ya kujifunza.",
     "sharedAnalyticsNone": "Hushiriki maendeleo yako ya kujifunza na kozi yoyote.",
     "sharedAnalyticsOthersTitle": "Wengine wanaoweza kuona maendeleo yako",
     "removeAnalyticsAccess": "Ondoa ufikiaji",

@@ -9811,6 +9811,7 @@
     "analyticsSharedOnJoin": "Sinu õpetajad kursusel {course} näevad nüüd sinu õppimise edenemist.",
     "sharedAnalyticsTitle": "Jagatud õppimise edenemine",
     "sharedAnalyticsDesc": "Nende kursuste õpetajad näevad sinu õppimise edenemist. Jagamise lõpetamiseks lahku kursuselt.",
+    "sharedAnalyticsDescNoLeave": "Nende kursuste õpetajad näevad sinu õppimise edenemist.",
     "sharedAnalyticsNone": "Sa ei jaga oma õppimise edenemist ühegi kursusega.",
     "sharedAnalyticsOthersTitle": "Teised, kes näevad sinu edusamme",
     "removeAnalyticsAccess": "Eemalda ligipääs",

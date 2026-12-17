@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Kennararnir þínir í {course} geta nú séð námsframvindu þína.",
     "sharedAnalyticsTitle": "Deild námsframvinda",
     "sharedAnalyticsDesc": "Kennarar í þessum námskeiðum geta séð námsframvindu þína. Farðu úr námskeiði til að hætta að deila.",
+    "sharedAnalyticsDescNoLeave": "Kennarar í þessum námskeiðum geta séð námsframvindu þína.",
     "sharedAnalyticsNone": "Þú ert ekki að deila námsframvindu þinni með neinu námskeiði.",
     "sharedAnalyticsOthersTitle": "Aðrir sem sjá framfarir þínar",
     "removeAnalyticsAccess": "Fjarlægja aðgang",

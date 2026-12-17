@@ -362,6 +362,18 @@ class WorkspaceShell extends StatelessWidget {
   static const double clusterGutter =
       _ShellLayout.chromeMargin * 2 + WorldUserCluster.minWidth;
 
+  /// How much of a phone's bottom edge the floating menu takes, its margin
+  /// included, for what should leave it free.
+  static const double phoneMenuReserve =
+      MobileNavWidget.railRowHeight + _ShellLayout.chromeMargin;
+
+  /// The workspace's own [ScaffoldMessenger], for a snackbar sent from above
+  /// it, such as from the app's navigator (see [build]). Has no state while the
+  /// workspace isn't mounted.
+  static final messengerKey = GlobalKey<ScaffoldMessengerState>(
+    debugLabel: 'workspaceMessenger',
+  );
+
   @override
   Widget build(BuildContext context) {
     final l = _ShellLayout.resolve(context, state: state, sideView: sideView);
@@ -383,8 +395,9 @@ class WorkspaceShell extends StatelessWidget {
       // that empty root messenger, and a snackbar sent to it asserts ("no
       // descendant Scaffolds to present to") rather than showing. Such a
       // surface captures its messenger from the context that OPENED it, below
-      // this point (see `showGoalReportDialog`).
+      // this point (see `showGoalReportDialog`), or uses [messengerKey].
       child: ScaffoldMessenger(
+        key: messengerKey,
         child: FocusTraversalGroup(
           // Tab order on the workspace: the [WorkspaceOrder] rank on each
           // region slot below — rail → open left panels → open right panels

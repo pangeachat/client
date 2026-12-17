@@ -10728,6 +10728,7 @@
     "analyticsSharedOnJoin": "Dine undervisere i {course} kan nu se dine fremskridt.",
     "sharedAnalyticsTitle": "Delt læringsfremgang",
     "sharedAnalyticsDesc": "Undervisere på disse kurser kan se dine fremskridt. Forlad et kursus for at stoppe deling.",
+    "sharedAnalyticsDescNoLeave": "Undervisere på disse kurser kan se dine fremskridt.",
     "sharedAnalyticsNone": "Du deler ikke dine fremskridt med noget kursus.",
     "sharedAnalyticsOthersTitle": "Andre, der kan se dine fremskridt",
     "removeAnalyticsAccess": "Fjern adgang",

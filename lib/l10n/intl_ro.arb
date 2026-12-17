@@ -10540,6 +10540,7 @@
     "analyticsSharedOnJoin": "Profesorii tăi din {course} pot vedea acum progresul tău de învățare.",
     "sharedAnalyticsTitle": "Progres de învățare partajat",
     "sharedAnalyticsDesc": "Profesorii din aceste cursuri pot vedea progresul tău de învățare. Părăsește un curs pentru a opri partajarea.",
+    "sharedAnalyticsDescNoLeave": "Profesorii din aceste cursuri pot vedea progresul tău de învățare.",
     "sharedAnalyticsNone": "Nu partajezi progresul tău de învățare cu niciun curs.",
     "sharedAnalyticsOthersTitle": "Alții care îți pot vedea progresul",
     "removeAnalyticsAccess": "Revocă accesul",

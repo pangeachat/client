@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "{course}ta leibasingna nanggi tamliba khongthang uduna leire.",
     "sharedAnalyticsTitle": "Tamliba khongthang pao faonaba",
     "sharedAnalyticsDesc": "Hingchasingna nanggi tamliba khongthang uduna leire. Paonaba thingnaba course adu thadok-u.",
+    "sharedAnalyticsDescNoLeave": "Hingchasingna nanggi tamliba khongthang uduna leire.",
     "sharedAnalyticsNone": "Nangna karisu tamliba khongthang pao faonade.",
     "sharedAnalyticsOthersTitle": "ꯑꯇꯩꯁꯤꯡꯅ ꯅꯍꯥꯛꯀꯤ ꯄꯨꯔꯣꯒ꯭ꯔꯦꯁ ꯎꯕ ꯉꯃꯒꯅꯤ",
     "removeAnalyticsAccess": "ꯑꯦꯛꯁꯦꯁ ꯂꯧꯊꯣꯛꯎ",

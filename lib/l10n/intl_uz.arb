@@ -9818,6 +9818,7 @@
     "analyticsSharedOnJoin": "{course} dagi oʻqituvchilaringiz endi sizning oʻquv jarayoningizni koʻrishlari mumkin.",
     "sharedAnalyticsTitle": "Umumiy oʻquv jarayoni",
     "sharedAnalyticsDesc": "Ushbu kurslardagi oʻqituvchilar sizning oʻquv jarayoningizni koʻrishlari mumkin. Ulashishni toʻxtatish uchun kursni tark eting.",
+    "sharedAnalyticsDescNoLeave": "Ushbu kurslardagi oʻqituvchilar sizning oʻquv jarayoningizni koʻrishlari mumkin.",
     "sharedAnalyticsNone": "Siz oʻquv jarayoningizni hech qaysi kurs bilan baham koʻrmayapsiz.",
     "sharedAnalyticsOthersTitle": "Taraqqiyotingizni koʻra oladigan boshqalar",
     "removeAnalyticsAccess": "Kirishni olib tashlash",

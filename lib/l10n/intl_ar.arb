@@ -10117,6 +10117,7 @@
     "analyticsSharedOnJoin": "يمكن لمعلميك في {course} الآن رؤية تقدمك في التعلم.",
     "sharedAnalyticsTitle": "مشاركة تقدم التعلم",
     "sharedAnalyticsDesc": "يمكن للمدرسين في هذه الدورات التدريبية رؤية تقدمك في التعلم. اترك الدورة التدريبية لإيقاف المشاركة.",
+    "sharedAnalyticsDescNoLeave": "يمكن للمدرسين في هذه الدورات التدريبية رؤية تقدمك في التعلم.",
     "sharedAnalyticsNone": "أنت لا تشارك تقدمك في التعلم مع أي دورة تدريبية.",
     "sharedAnalyticsOthersTitle": "الآخرون الذين يمكنهم رؤية تقدمك",
     "removeAnalyticsAccess": "إزالة الوصول",

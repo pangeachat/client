@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Deng Enseignanten am Cours {course} kënnen elo däi Léierfortschrëtt gesinn.",
     "sharedAnalyticsTitle": "Gedeelte Léierfortschrëtt",
     "sharedAnalyticsDesc": "Enseignanten an dëse Coursë kënnen däi Léierfortschrëtt gesinn. Verlooss e Cours fir d'Deelen ze stoppen.",
+    "sharedAnalyticsDescNoLeave": "Enseignanten an dëse Coursë kënnen däi Léierfortschrëtt gesinn.",
     "sharedAnalyticsNone": "Du deels däi Léierfortschrëtt mat kengem Cours.",
     "sharedAnalyticsOthersTitle": "Anerer, déi däi Fortschrëtt gesinn",
     "removeAnalyticsAccess": "Zougang ewechhuelen",

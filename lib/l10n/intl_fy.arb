@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Jo dosinten yn {course} kinne no jo learfoarútgong sjen.",
     "sharedAnalyticsTitle": "Dielde learfoarútgong",
     "sharedAnalyticsDesc": "Dosinten yn dizze kursussen kinne jo learfoarútgong sjen. Ferlit in kursus om it dielen te stopjen.",
+    "sharedAnalyticsDescNoLeave": "Dosinten yn dizze kursussen kinne jo learfoarútgong sjen.",
     "sharedAnalyticsNone": "Jo diele jo learfoarútgong net mei in kursus.",
     "sharedAnalyticsOthersTitle": "Oaren dy't dyn foarútgong sjen kinne",
     "removeAnalyticsAccess": "Tagong fuortsmite",

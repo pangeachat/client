@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Macallimiintaada {course} hadda waxay arki karaan horumarkaaga waxbarasho.",
     "sharedAnalyticsTitle": "Horumarka waxbarasho ee la wadaago",
     "sharedAnalyticsDesc": "Macallimiinta koorsooyinkan waxay arki karaan horumarkaaga waxbarasho. Ka bax koorsada si aad u joojiso wadaagista.",
+    "sharedAnalyticsDescNoLeave": "Macallimiinta koorsooyinkan waxay arki karaan horumarkaaga waxbarasho.",
     "sharedAnalyticsNone": "Ma wadaagaysid horumarkaaga waxbarasho koorsana.",
     "sharedAnalyticsOthersTitle": "Kuwa kale ee arki kara horumarkaaga",
     "removeAnalyticsAccess": "Ka saar gelitaanka",

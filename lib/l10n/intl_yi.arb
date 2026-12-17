@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "אײַערע לערער אין {course} קענען איצט זען אײַער לערן־פֿאָרשריט.",
     "sharedAnalyticsTitle": "געטיילטער לערן־פֿאָרשריט",
     "sharedAnalyticsDesc": "לערער אין די קורסן קענען זען אײַער לערן־פֿאָרשריט. פֿאַרלאָזט אַ קורס כּדי אויפֿצוהערן טיילן.",
+    "sharedAnalyticsDescNoLeave": "לערער אין די קורסן קענען זען אײַער לערן־פֿאָרשריט.",
     "sharedAnalyticsNone": "איר טיילט נישט אײַער לערן־פֿאָרשריט מיט קיין שום קורס.",
     "sharedAnalyticsOthersTitle": "אַנדערע וואָס קענען זען דיין פּראָגרעס",
     "removeAnalyticsAccess": "אַראָפּנעמען צוטריט",

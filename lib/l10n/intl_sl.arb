@@ -10753,6 +10753,7 @@
     "analyticsSharedOnJoin": "Vaši učitelji v {course} lahko zdaj vidijo vaš napredek pri učenju.",
     "sharedAnalyticsTitle": "Deljen napredek pri učenju",
     "sharedAnalyticsDesc": "Učitelji v teh tečajih lahko vidijo vaš napredek pri učenju. Zapustite tečaj, da prekinete deljenje.",
+    "sharedAnalyticsDescNoLeave": "Učitelji v teh tečajih lahko vidijo vaš napredek pri učenju.",
     "sharedAnalyticsNone": "S svojim napredkom pri učenju ne delite nobenega tečaja.",
     "sharedAnalyticsOthersTitle": "Drugi, ki lahko vidijo vaš napredek",
     "removeAnalyticsAccess": "Odstrani dostop",

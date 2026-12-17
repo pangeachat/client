@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Othisha bakho ku-{course} manje sebangabona intuthuko yakho yokufunda.",
     "sharedAnalyticsTitle": "Intuthuko yokufunda eyabiwe",
     "sharedAnalyticsDesc": "Othisha bakulezi zifundo bangabona intuthuko yakho yokufunda. Shiya isifundo ukuze uyeke ukwabelana.",
+    "sharedAnalyticsDescNoLeave": "Othisha bakulezi zifundo bangabona intuthuko yakho yokufunda.",
     "sharedAnalyticsNone": "Awabelani ngentuthuko yakho yokufunda nanoma yisiphi isifundo.",
     "sharedAnalyticsOthersTitle": "Abanye abangabona intuthuko yakho",
     "removeAnalyticsAccess": "Susa ukufinyelela",

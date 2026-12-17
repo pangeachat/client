@@ -9887,6 +9887,7 @@
     "analyticsSharedOnJoin": "Pengajar Anda di {course} kini dapat melihat progres belajar Anda.",
     "sharedAnalyticsTitle": "Progres belajar yang dibagikan",
     "sharedAnalyticsDesc": "Pengajar di kursus ini dapat melihat progres belajar Anda. Keluar dari kursus untuk berhenti berbagi.",
+    "sharedAnalyticsDescNoLeave": "Pengajar di kursus ini dapat melihat progres belajar Anda.",
     "sharedAnalyticsNone": "Anda tidak membagikan progres belajar Anda dengan kursus mana pun.",
     "sharedAnalyticsOthersTitle": "Orang lain yang dapat melihat progres Anda",
     "removeAnalyticsAccess": "Hapus akses",

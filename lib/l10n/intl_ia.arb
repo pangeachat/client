@@ -10744,6 +10744,7 @@
     "analyticsSharedOnJoin": "Tuos instructores in {course} pote vider tu progresso de apprendimento.",
     "sharedAnalyticsTitle": "Progresso de apprendimento compartite",
     "sharedAnalyticsDesc": "Instructores in iste cursos pote vider tu progresso de apprendimento. Quitta un curso pro cessar de compartir.",
+    "sharedAnalyticsDescNoLeave": "Instructores in iste cursos pote vider tu progresso de apprendimento.",
     "sharedAnalyticsNone": "Tu non es compartiente tu progresso de apprendimento con ulle curso.",
     "sharedAnalyticsOthersTitle": "Alteres qui pote vider tu progresso",
     "removeAnalyticsAccess": "Remover accesso",

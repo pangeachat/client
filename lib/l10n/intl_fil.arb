@@ -10668,6 +10668,7 @@
     "analyticsSharedOnJoin": "Makikita na ng iyong mga guro sa {course} ang iyong pag-unlad sa pag-aaral.",
     "sharedAnalyticsTitle": "Naibahaging pag-unlad sa pag-aaral",
     "sharedAnalyticsDesc": "Makikita ng mga guro sa mga kursong ito ang iyong pag-unlad sa pag-aaral. Umalis sa isang kurso para ihinto ang pagbabahagi.",
+    "sharedAnalyticsDescNoLeave": "Makikita ng mga guro sa mga kursong ito ang iyong pag-unlad sa pag-aaral.",
     "sharedAnalyticsNone": "Hindi mo ibinabahagi ang iyong pag-unlad sa pag-aaral sa anumang kurso.",
     "sharedAnalyticsOthersTitle": "Iba pa na makakakita ng iyong progreso",
     "removeAnalyticsAccess": "Alisin ang access",

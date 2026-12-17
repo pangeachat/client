@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Matichere a hau ho {course} joale a ka bona tsoelo-pele ea hau ea ho ithuta.",
     "sharedAnalyticsTitle": "Tsoelo-pele ea ho ithuta e arolelanoang",
     "sharedAnalyticsDesc": "Matichere a lithutong tsena a ka bona tsoelo-pele ea hau ea ho ithuta. Tloha thutong ho emisa ho arolelana.",
+    "sharedAnalyticsDescNoLeave": "Matichere a lithutong tsena a ka bona tsoelo-pele ea hau ea ho ithuta.",
     "sharedAnalyticsNone": "Ha u arolelane tsoelo-pele ea hau ea ho ithuta le thuto efe kapa efe.",
     "sharedAnalyticsOthersTitle": "Ba bang ba ka bonang tsoelo-pele ea hau",
     "removeAnalyticsAccess": "Tlosa phihlello",

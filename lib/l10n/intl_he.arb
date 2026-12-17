@@ -10722,6 +10722,7 @@
     "analyticsSharedOnJoin": "המורים שלך בקורס {course} יכולים כעת לראות את התקדמות הלמידה שלך.",
     "sharedAnalyticsTitle": "התקדמות למידה משותפת",
     "sharedAnalyticsDesc": "מורים בקורסים אלה יכולים לראות את התקדמות הלמידה שלך. עזוב קורס כדי להפסיק לשתף.",
+    "sharedAnalyticsDescNoLeave": "מורים בקורסים אלה יכולים לראות את התקדמות הלמידה שלך.",
     "sharedAnalyticsNone": "אינך משתף את התקדמות הלמידה שלך עם אף קורס.",
     "sharedAnalyticsOthersTitle": "אחרים שיכולים לראות את ההתקדמות שלך",
     "removeAnalyticsAccess": "הסר גישה",

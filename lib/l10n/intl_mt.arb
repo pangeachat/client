@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "L-għalliema tiegħek f'{course}' issa jistgħu jaraw il-progress tat-tagħlim tiegħek.",
     "sharedAnalyticsTitle": "Progress tat-tagħlim maqsum",
     "sharedAnalyticsDesc": "L-għalliema f'dawn il-korsijiet jistgħu jaraw il-progress tat-tagħlim tiegħek. Ħalli kors biex tieqaf taqsam.",
+    "sharedAnalyticsDescNoLeave": "L-għalliema f'dawn il-korsijiet jistgħu jaraw il-progress tat-tagħlim tiegħek.",
     "sharedAnalyticsNone": "M'intix qed taqsam il-progress tat-tagħlim tiegħek ma' ebda kors.",
     "sharedAnalyticsOthersTitle": "Oħrajn li jistgħu jaraw il-progress tiegħek",
     "removeAnalyticsAccess": "Neħħi l-aċċess",

@@ -9814,6 +9814,7 @@
     "analyticsSharedOnJoin": "Je docenten in {course} kunnen nu je leerprogressie zien.",
     "sharedAnalyticsTitle": "Gedeelde leerprogressie",
     "sharedAnalyticsDesc": "Docenten in deze cursussen kunnen je leerprogressie zien. Verlaat een cursus om het delen te stoppen.",
+    "sharedAnalyticsDescNoLeave": "Docenten in deze cursussen kunnen je leerprogressie zien.",
     "sharedAnalyticsNone": "Je deelt je leerprogressie met geen enkele cursus.",
     "sharedAnalyticsOthersTitle": "Anderen die je voortgang kunnen zien",
     "removeAnalyticsAccess": "Toegang verwijderen",

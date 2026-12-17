@@ -6577,6 +6577,10 @@
     "@sharedAnalyticsDesc": {
         "description": "Explanation under the shared learning progress heading in Learning settings."
     },
+    "sharedAnalyticsDescNoLeave": "Teachers in these courses can see your learning progress.",
+    "@sharedAnalyticsDescNoLeave": {
+        "description": "The first sentence of sharedAnalyticsDesc alone, for a learner who cannot leave any of the courses listed below it."
+    },
     "sharedAnalyticsNone": "You aren't sharing your learning progress with any course.",
     "@sharedAnalyticsNone": {
         "description": "Shown in Learning settings when no course's teachers can see the learner's progress."

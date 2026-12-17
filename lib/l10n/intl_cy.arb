@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Gall eich athrawon yn {course} weld eich cynnydd dysgu nawr.",
     "sharedAnalyticsTitle": "Cynnydd dysgu a rennir",
     "sharedAnalyticsDesc": "Gall athrawon yn y cyrsiau hyn weld eich cynnydd dysgu. Gadewch gwrs i roi'r gorau i rannu.",
+    "sharedAnalyticsDescNoLeave": "Gall athrawon yn y cyrsiau hyn weld eich cynnydd dysgu.",
     "sharedAnalyticsNone": "Nid ydych chi'n rhannu eich cynnydd dysgu gydag unrhyw gwrs.",
     "sharedAnalyticsOthersTitle": "Eraill sy'n gallu gweld eich cynnydd",
     "removeAnalyticsAccess": "Tynnu mynediad",

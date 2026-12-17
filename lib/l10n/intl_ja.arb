@@ -10577,6 +10577,7 @@
     "analyticsSharedOnJoin": "{course}の先生があなたの学習の進捗を見られるようになりました。",
     "sharedAnalyticsTitle": "共有された学習の進捗",
     "sharedAnalyticsDesc": "これらのコースの先生はあなたの学習の進捗を見ることができます。共有を停止するにはコースを退出してください。",
+    "sharedAnalyticsDescNoLeave": "これらのコースの先生はあなたの学習の進捗を見ることができます。",
     "sharedAnalyticsNone": "あなたはどのコースとも学習の進捗を共有していません。",
     "sharedAnalyticsOthersTitle": "進捗状況を閲覧できるその他のユーザー",
     "removeAnalyticsAccess": "アクセスを削除",

@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Aphunzitsi anu mu {course} tsopano akhoza kuona mmene mukupitira patsogolo pa maphunziro anu.",
     "sharedAnalyticsTitle": "Kugawana mmene mukupitira patsogolo pa maphunziro",
     "sharedAnalyticsDesc": "Aphunzitsi m'maphunziro awa akhoza kuona mmene mukupitira patsogolo pa maphunziro anu. Tulukani mu phunziro kuti musiye kugawana.",
+    "sharedAnalyticsDescNoLeave": "Aphunzitsi m'maphunziro awa akhoza kuona mmene mukupitira patsogolo pa maphunziro anu.",
     "sharedAnalyticsNone": "Simukugawana mmene mukupitira patsogolo pa maphunziro anu ndi phunziro lililonse.",
     "sharedAnalyticsOthersTitle": "Ena amene angathe kuona mmene mukuyendera",
     "removeAnalyticsAccess": "Chotsani mwayi",

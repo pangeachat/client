@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Chì na tidsearan agad ann an {course} a-nis an adhartas ionnsachaidh agad.",
     "sharedAnalyticsTitle": "Adhartas ionnsachaidh co-roinnte",
     "sharedAnalyticsDesc": "Chì tidsearan anns na cùrsaichean seo an adhartas ionnsachaidh agad. Fàg cùrsa gus stad a chur air co-roinn.",
+    "sharedAnalyticsDescNoLeave": "Chì tidsearan anns na cùrsaichean seo an adhartas ionnsachaidh agad.",
     "sharedAnalyticsNone": "Chan eil thu a' co-roinn an adhartais ionnsachaidh agad le cùrsa sam bith.",
     "sharedAnalyticsOthersTitle": "Daoine eile a chì an adhartas agad",
     "removeAnalyticsAccess": "Thoir air falbh cothrom",

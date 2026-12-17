@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Ndị nkuzi gị na {course} nwere ike ịhụ ọganihu mmụta gị ugbu a.",
     "sharedAnalyticsTitle": "Ekesara ọganihu mmụta",
     "sharedAnalyticsDesc": "Ndị nkuzi n'ime nkuzi ndị a nwere ike ịhụ ọganihu mmụta gị. Hapụ nkuzi iji kwụsị ikesa.",
+    "sharedAnalyticsDescNoLeave": "Ndị nkuzi n'ime nkuzi ndị a nwere ike ịhụ ọganihu mmụta gị.",
     "sharedAnalyticsNone": "Ị naghị ekesa ọganihu mmụta gị na nkuzi ọ bụla.",
     "sharedAnalyticsOthersTitle": "Ndị ọzọ nwere ike ịhụ ọganihu gị",
     "removeAnalyticsAccess": "Wepụ ohere",

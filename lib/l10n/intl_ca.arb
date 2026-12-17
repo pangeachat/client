@@ -9941,6 +9941,7 @@
     "analyticsSharedOnJoin": "Els teus professors de {course} ja poden veure el teu progrés d'aprenentatge.",
     "sharedAnalyticsTitle": "Progrés d'aprenentatge compartit",
     "sharedAnalyticsDesc": "Els professors d'aquests cursos poden veure el teu progrés d'aprenentatge. Abandona un curs per deixar de compartir.",
+    "sharedAnalyticsDescNoLeave": "Els professors d'aquests cursos poden veure el teu progrés d'aprenentatge.",
     "sharedAnalyticsNone": "No estàs compartint el teu progrés d'aprenentatge amb cap curs.",
     "sharedAnalyticsOthersTitle": "Altres que poden veure el teu progrés",
     "removeAnalyticsAccess": "Eliminar accés",

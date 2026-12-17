@@ -9814,6 +9814,7 @@
     "analyticsSharedOnJoin": "Jūsu skolotāji kursā {course} tagad var redzēt jūsu mācību progresu.",
     "sharedAnalyticsTitle": "Kopīgotais mācību progress",
     "sharedAnalyticsDesc": "Šo kursu skolotāji var redzēt jūsu mācību progresu. Lai pārtrauktu kopīgošanu, pametiet kursu.",
+    "sharedAnalyticsDescNoLeave": "Šo kursu skolotāji var redzēt jūsu mācību progresu.",
     "sharedAnalyticsNone": "Jūs nekopīgojat savu mācību progresu ne ar vienu kursu.",
     "sharedAnalyticsOthersTitle": "Citi, kas var redzēt jūsu progresu",
     "removeAnalyticsAccess": "Noņemt piekļuvi",

@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "Mësuesit tuaj në {course} tani mund të shohin progresin tuaj të të nxënit.",
     "sharedAnalyticsTitle": "Progres i përbashkët i të nxënit",
     "sharedAnalyticsDesc": "Mësuesit në këto kurse mund të shohin progresin tuaj të të nxënit. Largohuni nga një kurs për të ndaluar ndarjen.",
+    "sharedAnalyticsDescNoLeave": "Mësuesit në këto kurse mund të shohin progresin tuaj të të nxënit.",
     "sharedAnalyticsNone": "Nuk po ndani progresin tuaj të të nxënit me asnjë kurs.",
     "sharedAnalyticsOthersTitle": "Të tjerët që mund të shohin progresin tuaj",
     "removeAnalyticsAccess": "Hiq qasjen",

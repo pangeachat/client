@@ -10166,6 +10166,7 @@
     "analyticsSharedOnJoin": "Vos professeurs de {course} peuvent maintenant voir votre progression d'apprentissage.",
     "sharedAnalyticsTitle": "Progression d'apprentissage partagée",
     "sharedAnalyticsDesc": "Les professeurs de ces cours peuvent voir votre progression d'apprentissage. Quittez un cours pour arrêter le partage.",
+    "sharedAnalyticsDescNoLeave": "Les professeurs de ces cours peuvent voir votre progression d'apprentissage.",
     "sharedAnalyticsNone": "Vous ne partagez votre progression d'apprentissage avec aucun cours.",
     "sharedAnalyticsOthersTitle": "Autres personnes qui peuvent voir votre progression",
     "removeAnalyticsAccess": "Supprimer l'accès",

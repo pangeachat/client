@@ -10326,6 +10326,7 @@
     "analyticsSharedOnJoin": "Dina lärare i {course} kan nu se dina framsteg.",
     "sharedAnalyticsTitle": "Delade framsteg",
     "sharedAnalyticsDesc": "Lärare i dessa kurser kan se dina framsteg. Lämna en kurs för att sluta dela.",
+    "sharedAnalyticsDescNoLeave": "Lärare i dessa kurser kan se dina framsteg.",
     "sharedAnalyticsNone": "Du delar inte dina framsteg med någon kurs.",
     "sharedAnalyticsOthersTitle": "Andra som kan se dina framsteg",
     "removeAnalyticsAccess": "Ta bort åtkomst",

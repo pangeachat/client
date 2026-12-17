@@ -2440,6 +2440,7 @@
     "analyticsSharedOnJoin": "{course} kursundakı müəllimləriniz artıq öyrənmə tərəqqinizi görə bilərlər.",
     "sharedAnalyticsTitle": "Paylaşılan öyrənmə tərəqqisi",
     "sharedAnalyticsDesc": "Bu kurslardakı müəllimlər öyrənmə tərəqqinizi görə bilərlər. Paylaşımı dayandırmaq üçün kursdan çıxın.",
+    "sharedAnalyticsDescNoLeave": "Bu kurslardakı müəllimlər öyrənmə tərəqqinizi görə bilərlər.",
     "sharedAnalyticsNone": "Heç bir kursla öyrənmə tərəqqinizi paylaşmırsınız.",
     "sharedAnalyticsOthersTitle": "Tərəqqinizi görə bilən digərləri",
     "removeAnalyticsAccess": "Girişi sil",
