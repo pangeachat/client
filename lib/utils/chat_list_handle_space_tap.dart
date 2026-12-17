@@ -3,9 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/analytics_access/join_room_analytics_access_extension.dart';
-import 'package:fluffychat/features/join_codes/join_rule_extension.dart';
 import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
-import 'package:fluffychat/features/join_codes/space_code_repo.dart';
+import 'package:fluffychat/features/join_codes/space_code_controller.dart';
 import 'package:fluffychat/routes/chat_list/room_invite_dialog.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 
@@ -40,11 +39,7 @@ class SpaceTapUtil {
     BuildContext context,
     Room space,
   ) async {
-    final justInputtedCode = SpaceCodeRepo.recentCode;
-    final spaceCode = space.joinCode;
-    if (spaceCode != null && justInputtedCode == spaceCode) {
-      return null;
-    }
+    if (SpaceCodeController.isInviteFromCode(space)) return null;
 
     if (isAutoAcceptedInvite(space)) {
       return autoJoin(context, space);

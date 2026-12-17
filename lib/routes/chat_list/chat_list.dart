@@ -15,9 +15,7 @@ import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_preview_client_extension.dart';
 import 'package:fluffychat/features/analytics_access/join_room_analytics_access_handler.dart';
-import 'package:fluffychat/features/join_codes/join_rule_extension.dart';
 import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
-import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/features/navigation/panel_token.dart';
 import 'package:fluffychat/features/navigation/panel_types_enum.dart';
 import 'package:fluffychat/features/navigation/room_id_url.dart';
@@ -540,11 +538,6 @@ class ChatListController extends State<ChatList>
       }
 
       if (isSpace) {
-        // If user joined via code, don't show invite popup
-        final roomCode = room.joinCode?.toLowerCase();
-        final cachedCode = SpaceCodeRepo.recentCode?.toLowerCase();
-        if (cachedCode == roomCode) continue;
-
         final joinResp = await SpaceTapUtil.onInviteTap(context, room);
         if (joinResp == null) continue;
 
