@@ -1,24 +1,9 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:get_storage/get_storage.dart';
-import 'package:matrix/matrix.dart' show Client, LoginState;
-import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
-import 'package:fluffychat/features/languages/language_constants.dart';
-import 'package:fluffychat/features/languages/language_model.dart';
-import 'package:fluffychat/features/languages/locale_provider.dart';
-import 'package:fluffychat/features/languages/p_language_store.dart';
-import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/construct_analytics_details/learning_skills_enum.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
@@ -27,9 +12,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/practic
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
-import 'package:fluffychat/widgets/matrix.dart';
-import '../fake_pangea_controller.dart';
-import '../get_test_client.dart';
+import '../storage_clearing_harness.dart';
 
 /// The device keeps the exercise types a learner turned off until they log
 /// out (practice-exercises.instructions.md, "Start page"). A language change
@@ -40,82 +23,24 @@ void main() {
 
   const vocabChoice = {LearningSkillsEnum.reading, LearningSkillsEnum.hearing};
   const grammarChoice = {PracticeExerciseTypeEnum.grammarError};
-  // Any box a language change does erase, to tell when the clearing has run.
-  const erasedBox = 'lemma_storage';
 
-  late Client client;
-  late PangeaController controller;
-
-  LanguageModel lang(String code) =>
-      LanguageModel(langCode: code, displayName: code);
-
-  setUpAll(() async {
-    dotenv.testLoad(
-      mergeWith: {'SYNAPSE_URL': 'https://fakeserver.notexisting'},
-    );
-    // A saved language list, so the controller fetches none.
-    SharedPreferences.setMockInitialValues({
-      PrefKey.languagesKey: jsonEncode({
-        PrefKey.languagesKey: LanguageConstants.languageList,
-      }),
-      PrefKey.lastFetched: DateTime.now().toIso8601String(),
-    });
-    final tempDir = await Directory.systemTemp.createTemp('practice_skills');
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(
-          const MethodChannel('plugins.flutter.io/path_provider'),
-          (_) async => tempDir.path,
-        );
-    await GetStorage.init('env_override');
-    await GetStorage.init(erasedBox);
-    client = await getTestClient();
-  });
-
-  tearDownAll(() => client.dispose());
+  final harness = StorageClearingHarness();
+  setUpAll(harness.setUpAll);
+  tearDownAll(harness.tearDownAll);
 
   Future<void> makeChoice() async {
-    controller = PangeaController(
-      matrixState: FakePangeaController(client: client).matrixState,
-    );
-    MatrixState.pangeaController = controller;
+    await harness.start();
     await PracticeSkillsStore.save(vocabChoice);
     await PracticeSkillsStore.saveGrammar(grammarChoice);
-    await GetStorage(erasedBox).write('marker', true);
   }
 
-  Future<void> untilCleared() async {
-    for (var i = 0; i < 100; i++) {
-      if (GetStorage(erasedBox).read('marker') == null) break;
-      await Future<void>.delayed(const Duration(milliseconds: 10));
-    }
-    expect(GetStorage(erasedBox).read('marker'), isNull);
-    // The boxes are erased together; let the last of them finish.
-    await Future<void>.delayed(const Duration(milliseconds: 50));
-  }
-
-  final switches = {
-    'target': LanguageUpdate(
-      prevBaseLang: lang('en'),
-      baseLang: lang('en'),
-      prevTargetLang: lang('es'),
-      targetLang: lang('fr'),
-    ),
-    'base': LanguageUpdate(
-      prevBaseLang: lang('en'),
-      baseLang: lang('de'),
-      prevTargetLang: lang('es'),
-      targetLang: lang('es'),
-    ),
-  };
-
-  for (final MapEntry(key: name, value: update) in switches.entries) {
+  for (final MapEntry(key: name, value: update) in languageSwitches.entries) {
     testWidgets('the start page still shows the choice after a $name-language '
         'switch', (tester) async {
       late Set<LearningSkillsEnum> skills;
       await tester.runAsync(() async {
         await makeChoice();
-        controller.userController.languageStream.add(update);
-        await untilCleared();
+        await harness.switchLanguage(update);
         skills = await PracticeSkillsStore.load();
         expect(await PracticeSkillsStore.loadGrammar(), grammarChoice);
       });
@@ -170,26 +95,10 @@ void main() {
   }
 
   testWidgets('logging out erases the choice', (tester) async {
-    late BuildContext context;
-    await tester.pumpWidget(
-      ChangeNotifierProvider(
-        create: (_) => LocaleProvider(),
-        child: Builder(
-          builder: (c) {
-            context = c;
-            return const SizedBox();
-          },
-        ),
-      ),
-    );
+    final context = await harness.pumpLogoutContext(tester);
     await tester.runAsync(() async {
       await makeChoice();
-      await controller.handleLoginStateChange(
-        LoginState.loggedOut,
-        null,
-        context,
-      );
-      await untilCleared();
+      await harness.logOut(context);
       expect(await PracticeSkillsStore.load(), PracticeSkillsStore.vocabSkills);
       expect(
         await PracticeSkillsStore.loadGrammar(),

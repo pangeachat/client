@@ -281,6 +281,11 @@ class PangeaController {
       'activity_plan_storage',
       // The learner's own choice of exercise types, kept until logout.
       PracticeSkillsStore.storageKey,
+      // A checkout in progress, and prompts the learner has already answered
+      // (the paywall, notifications, an app update): no language's content.
+      'subscription_storage',
+      'notifications_request_storage',
+      'version_storage',
     ];
 
     // only clear course data if the base language has changed
