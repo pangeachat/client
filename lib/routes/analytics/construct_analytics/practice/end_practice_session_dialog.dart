@@ -13,17 +13,15 @@ class EndPracticeSessionDialog {
   /// Asks, and drops the held session if confirmed. Returns whether it ended,
   /// so callers close or navigate only on a yes.
   ///
-  /// [useRootNavigator] is false from inside the practice panel, which runs in
-  /// its own nested [Navigator].
+  /// Covers the whole screen, the practice panel's own [Navigator] included:
+  /// confined to the panel, it has no room for the message on a short screen.
   static Future<bool> confirmAndEnd(
     BuildContext context, {
     required ConstructTypeEnum type,
-    bool useRootNavigator = true,
   }) async {
     final l10n = L10n.of(context);
     final result = await showOkCancelAlertDialog(
       context: context,
-      useRootNavigator: useRootNavigator,
       title: l10n.areYouSure,
       okLabel: l10n.yes,
       cancelLabel: l10n.cancel,

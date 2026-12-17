@@ -431,7 +431,6 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
     final ended = await EndPracticeSessionDialog.confirmAndEnd(
       context,
       type: widget.type,
-      useRootNavigator: false,
     );
     if (ended && mounted) widget.close();
   }
