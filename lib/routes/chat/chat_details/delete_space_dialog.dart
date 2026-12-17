@@ -20,7 +20,13 @@ class DeleteSpaceDialog extends StatefulWidget {
   final List<SpaceRoomsChunk$2> roomsChunks;
   const DeleteSpaceDialog({super.key, required this.roomsChunks});
 
-  static Future<void> show(Room room, BuildContext context) async {
+  /// Runs on the root navigator's context, not [callerContext]: the phone
+  /// keyboard for the course code shrinks the course sheet to its peek, which
+  /// unmounts the Delete row while the admin is still confirming.
+  static Future<void> show(Room room, BuildContext callerContext) async {
+    final router = GoRouter.of(callerContext);
+    final context = Navigator.of(callerContext, rootNavigator: true).context;
+
     final confirmed = await showAdaptiveDialog<bool>(
       context: context,
       useRootNavigator: true,
@@ -61,7 +67,7 @@ class DeleteSpaceDialog extends StatefulWidget {
     if (!result.isError) {
       // Deleting a course is the World/home reset (parity with leaving one):
       // drop every panel and the `?c=` scope, back to the world map.
-      context.go(WorkspaceNav.clearAll());
+      router.go(WorkspaceNav.clearAll());
     }
   }
 
