@@ -252,15 +252,4 @@ class SpaceCodeRepo {
   /// stored and not yet opened, or the opened one waits for approval.
   static bool get seatInvitationWaiting =>
       pendingInvitation != null || seatApprovalPending;
-
-  static String? get recentCode =>
-      _spaceStorage.read(PLocalKey.justInputtedCode);
-
-  static Future<void> setRecentCode(String code) async {
-    await _spaceStorage.write(PLocalKey.justInputtedCode, code);
-  }
-
-  static Future<void> clearRecentCode() async {
-    await _spaceStorage.remove(PLocalKey.justInputtedCode);
-  }
 }
