@@ -19,7 +19,7 @@ Onboarding is a series of pages:
 4. **Languages.** The language they learn or teach, and the one they already speak, which starts on the device's language. The two must differ. Skipped when a joined course supplies them.
 5. **Level.** Their CEFR level, or the level they teach. Skipped when a joined course supplies it.
 6. **Course:**
-   - Someone who joined a course sees a welcome page for it.
+   - Someone who joined a course sees a welcome page for it, which says when its teachers [can see their progress](../../../.github/.github/instructions/course-analytics-access.instructions.md).
    - A teacher in no course can request a course built on their textbook, or skip.
 7. **Trial.** For an account inside its [trial window](subscriptions.instructions.md#trial-window) with no seat and no seat invitation waiting, a last page says their free trial is running and needs no credit card. It shows once.
 
@@ -49,7 +49,7 @@ Otherwise the app asks over the map which language they teach, starting on their
 
 ### Joining a course during onboarding
 
-Onboarding takes the user's L2 and CEFR level from the joined course's content, and their L1 from the device, never from the course. When the content fails to load, the L2 comes from the course's own record, the level page is shown, and the welcome page shows only the course's name, picture and teacher. Either way, if the course records no L2 or teaches the device's language, the languages and level pages are shown.
+Onboarding takes the user's L2 and CEFR level from the joined course's content, and their L1 from the device. When the content fails to load, the L2 comes from the course's own record, the level page is shown, and the welcome page leaves out the course's details. Either way, if the course records no L2 or teaches the device's language, the languages and level pages are shown.
 
 ### The course request
 
