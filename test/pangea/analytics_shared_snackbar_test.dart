@@ -1,4 +1,7 @@
+import 'dart:ui' as ui show SemanticsHitTestBehavior;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -186,14 +189,55 @@ void main() {
     expect(pageTaps, 1);
   });
 
-  testWidgets('on a computer it sits at the bottom, as others do', (
-    tester,
-  ) async {
-    const screen = Size(1440, 900);
-    await show(tester, screen);
+  // Above the menu of a phone on its side it would hide the whole course.
+  for (final MapEntry(key: device, value: screen) in const {
+    'a phone on its side': Size(667, 320),
+    'a computer': Size(1440, 900),
+  }.entries) {
+    testWidgets('on $device it sits at the bottom, as others do', (
+      tester,
+    ) async {
+      await show(tester, screen);
 
-    final card = tester.getRect(inSnackBar(find.byType(Material)).first);
-    expect(card.bottom, greaterThan(screen.height - 20));
+      final card = tester.getRect(inSnackBar(find.byType(Material)).first);
+      expect(card.bottom, greaterThan(screen.height - 20));
+    });
+  }
+
+  // On web with the semantics tree on, a tap goes to the topmost node under it
+  // that takes taps. There is no DOM here, so this checks the nodes.
+  testWidgets('a tap on its message or its edges stays on it', (tester) async {
+    await show(tester, const Size(360, 806));
+
+    final cover = tester.getSemantics(
+      inSnackBar(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is Semantics &&
+              widget.properties.hitTestBehavior ==
+                  ui.SemanticsHitTestBehavior.opaque,
+        ),
+      ),
+    );
+    var covered = cover.rect;
+    for (SemanticsNode? node = cover; node != null; node = node.parent) {
+      final transform = node.transform;
+      if (transform != null) {
+        covered = MatrixUtils.transformRect(transform, covered);
+      }
+    }
+    expect(
+      covered,
+      tester.getRect(inSnackBar(find.byType(Material)).first),
+      reason: 'it reaches the edges and no further',
+    );
+    expect(
+      cover.parent!
+          .debugListChildrenInOrder(DebugSemanticsDumpOrder.inverseHitTest)
+          .first,
+      cover,
+      reason: 'its buttons are above it, so they keep their taps',
+    );
   });
 
   testWidgets('it shows in the workspace for a join made from outside it', (

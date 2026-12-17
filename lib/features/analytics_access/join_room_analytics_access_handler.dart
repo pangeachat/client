@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' as ui show SemanticsHitTestBehavior;
 
 import 'package:flutter/material.dart';
 
@@ -75,6 +76,11 @@ class JoinRoomAnalyticsAccessHandler {
       FluffyChatApp.router.routerDelegate.navigatorKey.currentContext;
 }
 
+/// In a window shorter than this (a phone on its side), a snackbar above the
+/// bottom menu hides the course behind it. [FluffyThemes.isShortScreen] starts
+/// too early: a small phone held upright has the room.
+const double _minHeightAboveMenu = 480.0;
+
 /// Tells the learner their teachers in [course] can now see their learning
 /// progress, with a button to the shared-courses list in Learning settings. It
 /// stays until they close it. The button is in the content, below the message:
@@ -93,40 +99,61 @@ void showAnalyticsSharedSnackbar(BuildContext context, Room course) {
   final message = l10n.analyticsSharedOnJoin(
     course.getLocalizedDisplayname(MatrixLocals(l10n)),
   );
+  // Snackbars cover a phone's bottom menu. This one stays, so it sits above the
+  // menu, with Material's margin on the other sides.
+  final aboveMenu =
+      !FluffyThemes.isColumnMode(context) &&
+      MediaQuery.heightOf(context) >= _minHeightAboveMenu;
   messenger.showSnackBarAnnounced(
     SnackBar(
       persist: true,
       showCloseIcon: true,
-      // Snackbars cover a phone's bottom menu. This one stays, so it sits above
-      // the menu, with Material's margin on the other sides.
       behavior: SnackBarBehavior.floating,
-      margin: FluffyThemes.isColumnMode(context)
-          ? null
-          : const EdgeInsets.fromLTRB(
+      margin: aboveMenu
+          ? const EdgeInsets.fromLTRB(
               15.0,
               5.0,
               15.0,
               WorkspaceShell.phoneMenuReserve,
-            ),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 8.0,
+            )
+          : null,
+      content: Stack(
+        clipBehavior: Clip.none,
         children: [
-          Text(message),
-          if (router != null)
-            OutlinedButton(
-              onPressed: () {
-                messenger.hideCurrentSnackBar();
-                router.go(
-                  WorkspaceNav.openSettings(
-                    router.routeInformationProvider.value.uri,
-                    page: SettingsPageEnum.learning.name,
-                  ),
-                );
-              },
-              child: Text(l10n.learningSettings),
+          // Takes the taps that miss the buttons. On web with the semantics
+          // tree on, they reached the control behind the snackbar. It outgrows
+          // the content to the snackbar's edges, which clip it.
+          Positioned(
+            left: -64.0,
+            top: -64.0,
+            right: -64.0,
+            bottom: -64.0,
+            child: Semantics(
+              container: true,
+              hitTestBehavior: ui.SemanticsHitTestBehavior.opaque,
             ),
+          ),
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 8.0,
+            children: [
+              Text(message),
+              if (router != null)
+                OutlinedButton(
+                  onPressed: () {
+                    messenger.hideCurrentSnackBar();
+                    router.go(
+                      WorkspaceNav.openSettings(
+                        router.routeInformationProvider.value.uri,
+                        page: SettingsPageEnum.learning.name,
+                      ),
+                    );
+                  },
+                  child: Text(l10n.learningSettings),
+                ),
+            ],
+          ),
         ],
       ),
     ),
