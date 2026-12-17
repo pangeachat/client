@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/analytics_access/course_settings_extension.dart';
 import 'package:fluffychat/features/analytics_access/join_room_analytics_access_extension.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
@@ -96,6 +97,17 @@ void showAnalyticsSharedSnackbar(BuildContext context, Room course) {
     SnackBar(
       persist: true,
       showCloseIcon: true,
+      // Snackbars cover a phone's bottom menu. This one stays, so it sits above
+      // the menu, with Material's margin on the other sides.
+      behavior: SnackBarBehavior.floating,
+      margin: FluffyThemes.isColumnMode(context)
+          ? null
+          : const EdgeInsets.fromLTRB(
+              15.0,
+              5.0,
+              15.0,
+              WorkspaceShell.phoneMenuReserve,
+            ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,

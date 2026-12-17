@@ -362,6 +362,11 @@ class WorkspaceShell extends StatelessWidget {
   static const double clusterGutter =
       _ShellLayout.chromeMargin * 2 + WorldUserCluster.minWidth;
 
+  /// How much of a phone's bottom edge the floating menu takes, its margin
+  /// included, for what should leave it free.
+  static const double phoneMenuReserve =
+      MobileNavWidget.railRowHeight + _ShellLayout.chromeMargin;
+
   /// The workspace's own [ScaffoldMessenger], for a snackbar sent from above
   /// it, such as from the app's navigator (see [build]). Has no state while the
   /// workspace isn't mounted.

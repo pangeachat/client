@@ -25,8 +25,12 @@ void main() {
 
   late Client client;
 
+  /// Taps that reached the page under the snackbar.
+  late int pageTaps;
+
   setUp(() async {
     client = await getTestClient();
+    pageTaps = 0;
   });
 
   tearDown(() async {
@@ -56,7 +60,10 @@ void main() {
               body: Builder(
                 builder: (value) {
                   context = value;
-                  return const SizedBox.expand();
+                  return GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => pageTaps++,
+                  );
                 },
               ),
             );
@@ -159,6 +166,35 @@ void main() {
       });
     });
   }
+
+  // It stays until closed, so covering the menu would hide it until then.
+  testWidgets('on a phone it leaves the bottom menu in sight and in use', (
+    tester,
+  ) async {
+    const screen = Size(360, 806);
+    // The strip an iPhone keeps for its home bar, which the menu sits above.
+    const homeBar = 34.0;
+    tester.view.padding = const FakeViewPadding(bottom: homeBar);
+    tester.view.viewPadding = const FakeViewPadding(bottom: homeBar);
+    await show(tester, screen);
+
+    final menuTop = screen.height - homeBar - WorkspaceShell.phoneMenuReserve;
+    final card = tester.getRect(inSnackBar(find.byType(Material)).first);
+    expect(card.bottom, menuTop);
+
+    await tester.tapAt(Offset(card.center.dx, menuTop + 20));
+    expect(pageTaps, 1);
+  });
+
+  testWidgets('on a computer it sits at the bottom, as others do', (
+    tester,
+  ) async {
+    const screen = Size(1440, 900);
+    await show(tester, screen);
+
+    final card = tester.getRect(inSnackBar(find.byType(Material)).first);
+    expect(card.bottom, greaterThan(screen.height - 20));
+  });
 
   testWidgets('it shows in the workspace for a join made from outside it', (
     tester,
