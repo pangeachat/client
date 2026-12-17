@@ -1,17 +1,18 @@
 #!/usr/bin/env bash
 #
 # ONBOARDING / RESET ONLY — not a maintenance step. This OVERWRITES every
-# managed env var in your .env with whatever AWS Secrets Manager currently
-# holds. If your existing .env has working values you want to keep, do NOT
+# managed env var in the profile with whatever AWS Secrets Manager currently
+# holds. If the profile has working values you want to keep, do NOT
 # re-run this — it will clobber them silently. Use `aws secretsmanager
 # get-secret-value` for one-off lookups instead.
 #
-# Pulls the shared `staging_automated_tests` Matrix credentials from AWS
-# Secrets Manager (/staging/test-user/matrix-credentials) into your local
-# client/.env, for Playwright + manual auth flows. Same source CI's e2e
-# workflow uses. Also pulls the staging promo accounts' logins
-# (/staging/test-user/promo-accounts); write them to the staging profile with
-# `--out .env.staging`.
+# Pulls the shared staging secrets from AWS Secrets Manager into the staging
+# profile, client/.env.staging: the `staging_automated_tests` Matrix
+# credentials (/staging/test-user/matrix-credentials, the same source CI's e2e
+# workflow uses), the staging promo accounts' logins
+# (/staging/test-user/promo-accounts) and the staging Firebase and map keys.
+# Every value here is a staging one, so it belongs in that profile; .env is
+# generated from a profile by scripts/use-env.sh and is never edited in place.
 #
 # Usage:
 #   AWS_PROFILE=PangeaChat-Dev ./scripts/sync-dev-secrets.sh [--dry-run] [--out PATH]
@@ -26,7 +27,7 @@
 
 set -euo pipefail
 
-OUT=".env"
+OUT=".env.staging"
 DRY_RUN=0
 while [[ $# -gt 0 ]]; do
   case "$1" in

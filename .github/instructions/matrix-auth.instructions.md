@@ -19,6 +19,7 @@ These accounts exist so that anyone testing on staging, person or agent, can sig
 | `PROMO_DIEGO_*` | Student in two of the test account's courses. Teaches no course, so it is the account for a teacher who signs in to the dashboard before creating a class. |
 
 Each account keeps its role only while its courses stay as listed. A test that gives one of them a course, such as Create my class on the dashboard, deletes or leaves that course when it is done.
+
 ## Environment profiles — `.env` is generated, not edited
 
 `client/.env` is a copy of a per-environment profile (`.env.local`, `.env.staging` — gitignored), switched by [`scripts/use-env.sh`](../../scripts/use-env.sh); never edit `.env` in place. Each profile carries the routing keys **and the `TEST_MATRIX_*` credentials that exist on that profile's homeserver** (`.env.local` → the local `@learner` account, `.env.staging` → `staging_automated_tests`). The pairing is the point: `?devlogin=1` and the endpoint test suites follow `.env`, so a homeserver pointed one way with credentials from the other guarantees login 403s and hung dev-login boots. Sessions that used to sed individual keys in `.env` drifted exactly into that state — switch profiles whole, via the script.
