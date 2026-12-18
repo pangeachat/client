@@ -736,18 +736,16 @@ class UPFunctions extends UnifiedPushFunctions {
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   // Required for background isolate
   WidgetsFlutterBinding.ensureInitialized();
-  final instance = BackgroundPush._instance;
-  if (instance != null) {
-    // The main isolate is alive and already showing this through onMessage.
-    await instance._onOpenNotification(message);
-    return;
-  }
-  // onBackgroundMessage is registered on every platform, and every iOS push
-  // carries content-available, so this also runs on a backgrounded iPhone.
-  // iOS already shows the notification itself and decorates it in the
-  // notification service extension; building a second one here would
-  // duplicate it.
-  if (!PlatformInfos.isAndroid) return;
+  // Every iOS push carries content-available, so a push that arrives while
+  // the app is in the background also runs this, in the app's main isolate,
+  // where the instance is live. iOS already shows the notification itself and
+  // decorates it in the notification service extension, so building a second
+  // one here would duplicate it. The app does nothing more until the person
+  // taps it: a tap arrives through onMessageOpenedApp or getInitialMessage.
+  // Handling delivery as a tap recorded the notice as opened and moved the
+  // app with no tap (#10175). On Android this runs in its own isolate, where
+  // there is no instance, and the app draws the notification.
+  if (BackgroundPush._instance != null || !PlatformInfos.isAndroid) return;
   await BackgroundPushNotification.show(message.data);
 }
 
